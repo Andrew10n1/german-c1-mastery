@@ -1,0 +1,326 @@
+package com.example.ui.components
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.example.audio.GermanPhonemeReport
+import com.example.audio.PhonemeStatus
+import com.example.audio.PhonemeWordFeedback
+import com.example.ui.theme.LocalVibePalette
+
+/**
+ * Clean Visual Phoneme-Level German Pronunciation Feedback Card:
+ * - Interactive color-coded word chips highlighting German trouble spots (ch [ç/x], ü/ö, r/-er, sp/st, C1 stress)
+ * - Tap any word to hear model audio + reveal exact IPA & mouth-position coaching
+ * - Compact 5-category micro-bars + live acoustic DSP badge
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PhonemeFeedbackVisualCard(
+    report: GermanPhonemeReport,
+    isCloudAnalyzing: Boolean = false,
+    onSpeakWord: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var selectedWord by remember(report.transcriptAnalyzed) {
+        mutableStateOf<PhonemeWordFeedback?>(
+            report.wordBreakdown.minByOrNull { it.scorePercent }
+        )
+    }
+
+    val scoreColor = when {
+        report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
+        report.overallAccuracyPercent >= 70 -> palette.goldAccent
+        else -> palette.warningRed
+    }
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("phoneme_feedback_card"),
+        shape = RoundedCornerShape(20.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.2.dp, scoreColor.copy(alpha = 0.55f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Header row: Phoneme Score + Cloud Verification + Tempo
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = scoreColor.copy(alpha = 0.16f),
+                        modifier = Modifier.size(30.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = scoreColor, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                    Column {
+                        Text(
+                            text = "PHONEM-CHECK DEUTSCH",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = scoreColor
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            if (isCloudAnalyzing) {
+                                CircularProgressIndicator(
+                                    color = palette.secondaryAccent,
+                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(10.dp)
+                                )
+                                Text(
+                                    text = "Gemini Audio prüft Laute...",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.secondaryAccent
+                                )
+                            } else if (report.isCloudAudioVerified) {
+                                Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(12.dp))
+                                Text(
+                                    text = "Audio-verifiziert · ${report.acousticSummary.estimatedWpm} WPM",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.secondaryAccent
+                                )
+                            } else {
+                                Text(
+                                    text = "${report.acousticSummary.estimatedWpm} WPM · ${"%.1f".format(report.acousticSummary.stressDynamicRangeDb)} dB Betonung",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(99.dp),
+                    color = scoreColor.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.55f))
+                ) {
+                    Text(
+                        text = "${report.overallAccuracyPercent}% Klarheit",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = scoreColor,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+            }
+
+            // Interactive Word / Phoneme Heatmap Chips
+            if (report.wordBreakdown.isNotEmpty()) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    report.wordBreakdown.forEach { wf ->
+                        val chipColor = when (wf.status) {
+                            PhonemeStatus.CLEAR -> palette.tertiaryAccent
+                            PhonemeStatus.BORDERLINE -> palette.goldAccent
+                            PhonemeStatus.FOCUS -> palette.warningRed
+                        }
+                        val isSelected = selectedWord == wf
+                        Surface(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable {
+                                    selectedWord = wf
+                                    onSpeakWord(wf.word)
+                                },
+                            shape = RoundedCornerShape(10.dp),
+                            color = chipColor.copy(alpha = if (isSelected) 0.24f else 0.12f),
+                            border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, chipColor.copy(alpha = if (isSelected) 0.95f else 0.45f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = wf.word,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.textPrimary
+                                )
+                                Text(
+                                    text = wf.ipaSymbol,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = chipColor
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Selected Phoneme Articulation Inspector (Mouth/Tongue tip + Play word button)
+            AnimatedVisibility(
+                visible = selectedWord != null,
+                enter = expandVertically(tween(240)) + fadeIn(tween(220))
+            ) {
+                selectedWord?.let { wf ->
+                    val chipColor = when (wf.status) {
+                        PhonemeStatus.CLEAR -> palette.tertiaryAccent
+                        PhonemeStatus.BORDERLINE -> palette.goldAccent
+                        PhonemeStatus.FOCUS -> palette.warningRed
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = palette.imprintStageBg,
+                        border = BorderStroke(1.dp, chipColor.copy(alpha = 0.5f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSpeakWord(wf.word) }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                shape = CircleShape,
+                                color = chipColor.copy(alpha = 0.22f),
+                                modifier = Modifier.size(34.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Wort vorsprechen", tint = chipColor, modifier = Modifier.size(18.dp))
+                                }
+                            }
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "${wf.word} · ${wf.category.labelDe} ${wf.ipaSymbol} (${wf.scorePercent}%)",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = chipColor
+                                )
+                                Text(
+                                    text = wf.tipDe,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.imprintStageText
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Compact 5-Category Micro Progress Strip
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                report.categoryScores.forEach { catScore ->
+                    val frac by animateFloatAsState(
+                        targetValue = (catScore.scorePercent / 100f).coerceIn(0.1f, 1f),
+                        animationSpec = tween(480, easing = FastOutSlowInEasing),
+                        label = "cat_${catScore.category.id}"
+                    )
+                    val col = when {
+                        catScore.scorePercent >= 84 -> palette.tertiaryAccent
+                        catScore.scorePercent >= 70 -> palette.goldAccent
+                        else -> palette.warningRed
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = catScore.category.ipaBadge.substringBefore(" "),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = col,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(palette.elevatedSurface)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(frac)
+                                    .height(5.dp)
+                                    .clip(RoundedCornerShape(99.dp))
+                                    .background(col)
+                            )
+                        }
+                        Text(
+                            text = "${catScore.scorePercent}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+
+            if (!report.geminiAudioFeedbackDe.isNullOrBlank()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(Icons.Rounded.Hearing, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(15.dp))
+                    Text(
+                        text = report.geminiAudioFeedbackDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary
+                    )
+                }
+            }
+        }
+    }
+}

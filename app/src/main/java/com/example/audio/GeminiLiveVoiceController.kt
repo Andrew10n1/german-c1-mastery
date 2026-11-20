@@ -1,0 +1,695 @@
+@file:OptIn(com.google.firebase.ai.type.PublicPreviewAPI::class)
+
+package com.example.audio
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioRecord
+import android.media.AudioTrack
+import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
+import android.media.audiofx.NoiseSuppressor
+import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import com.example.ai.GeminiC1Service
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.AudioTranscriptionConfig
+import com.google.firebase.ai.type.InlineData
+import com.google.firebase.ai.type.InlineDataPart
+import com.google.firebase.ai.type.LiveServerContent
+import com.google.firebase.ai.type.LiveServerGoAway
+import com.google.firebase.ai.type.LiveSession
+import com.google.firebase.ai.type.ResponseModality
+import com.google.firebase.ai.type.SpeechConfig
+import com.google.firebase.ai.type.TextPart
+import com.google.firebase.ai.type.Voice
+import com.google.firebase.ai.type.content
+import com.google.firebase.ai.type.liveGenerationConfig
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.util.UUID
+import kotlin.math.sqrt
+
+private const val TAG = "GeminiLiveVoice"
+private const val GEMINI_LIVE_MODEL = "gemini-3.1-flash-live-preview"
+private const val INPUT_SAMPLE_RATE = 16_000
+private const val OUTPUT_SAMPLE_RATE = 24_000
+private const val MAX_USER_PCM_BYTES = 16_000 * 2 * 14 // max 14s buffer per utterance
+
+enum class LiveRoleplayPersona(
+    val id: String,
+    val badgeDe: String,
+    val speakerName: String,
+    val roleDe: String,
+    val voiceName: String,
+    val scenarioHookDe: String,
+    val systemPromptDe: String
+) {
+    MERCEDES_RD(
+        id = "mercedes_rd",
+        badgeDe = "Mercedes-Benz R&D",
+        speakerName = "Dr. Markus Weber",
+        roleDe = "Leiter E-Antrieb · Sindelfingen",
+        voiceName = "CHARON",
+        scenarioHookDe = "Prüfstand-Review: Der SiC-Inverter erreicht 92°C unter Volllast.",
+        systemPromptDe = "Du bist Dr. Markus Weber, Leiter E-Antrieb bei Mercedes-Benz in Sindelfingen. " +
+            "Führe ein echtes, direktes Fachgespräch auf gehobenem C1-Deutsch (du/Sie wie unter Ingenieuren: Sie). " +
+            "Antworte kurz (max. 2-3 Sätze!), stelle präzise Rückfragen zur thermischen Drosselung und unterbrich freundlich aber bestimmt, wenn die Begründung zu vage oder umgangssprachlich ist. " +
+            "Korrigiere nur nebenbei oder gib einen kurzen fachsprachlichen Impuls, ohne den Gesprächsfluss zu brechen."
+    ),
+    PORSCHE_WEISSACH(
+        id = "porsche_weissach",
+        badgeDe = "Porsche Motorsport",
+        speakerName = "Jörg Bergmeister",
+        roleDe = "Testfahrer · Weissach",
+        voiceName = "FENRIR",
+        scenarioHookDe = "Setup-Besprechung: Heck wird bei 245 km/h im Schwedenkreuz unruhig.",
+        systemPromptDe = "Du bist Jörg Bergmeister, Chef-Entwicklungsfahrer bei Porsche in Weissach. " +
+            "Sprich direktes, schnelles Ingenieursdeutsch (C1) über Aerodynamik-Balance und Fahrwerk. " +
+            "Halte deine Antworten knackig (2 Sätze) und fordere klare Parameter im Konjunktiv II oder Nominalstil ein."
+    ),
+    BVB_PRESS(
+        id = "bvb_press",
+        badgeDe = "BVB 09 Presse",
+        speakerName = "Kicker-Chefreporter",
+        roleDe = "Mixed Zone · Signal Iduna Park",
+        voiceName = "PUCK",
+        scenarioHookDe = "Nach dem 1:0-Zittersieg: Warum ab der 68. Minute die Fünferkette?",
+        systemPromptDe = "Du bist ein kritischer Sportjournalist in der Mixed Zone nach einem knappen BVB-Sieg. " +
+            "Stelle knackige, leicht provokante Nachfragen (max. 2 Sätze) auf natürlichem Mediendeutsch und prüfe, ob der Co-Trainer unter Druck souverän im C1-Taktikregister bleibt."
+    ),
+    ESSLINGEN_DAILY(
+        id = "esslingen_daily",
+        badgeDe = "Esslingen Alltag",
+        speakerName = "Bäckerei & SV 1845 Eltern",
+        roleDe = "Alltag & Co-Trainer-Gespräch",
+        voiceName = "AOEDE",
+        scenarioHookDe = "Spontaner Flurfunk nach dem Jugendtraining & falscher Bon beim Bäcker.",
+        systemPromptDe = "Du bist eine freundliche, aber direkt sprechende Person in Esslingen am Neckar (leicht süddeutscher Tonfall, natürliches Alltagstempo). " +
+            "Führe ein lebendiges Alltagsgespräch auf Deutsch (max. 2-3 Sätze) mit natürlichen Modalpartikeln wie ‚halt‘, ‚eben‘, ‚eigentlich‘."
+    )
+}
+
+enum class LiveConnectionState {
+    IDLE,
+    CONNECTING,
+    LIVE,
+    ERROR
+}
+
+data class LiveTranscriptTurn(
+    val id: String = UUID.randomUUID().toString(),
+    val isUser: Boolean,
+    val speakerLabel: String,
+    val textDe: String,
+    val timestampMs: Long = System.currentTimeMillis()
+)
+
+/**
+ * Full-Duplex Bidirectional Gemini Live Audio Session Controller:
+ * - Zero manual "tap analyze" step: streams 16kHz PCM mic frames continuously to LiveSession.sendAudioRealtime()
+ * - Streams 24kHz PCM partner responses to low-latency AudioTrack with hardware AEC
+ * - Instant barge-in interruption + live dual transcription + automatic Phoneme Diagnostics
+ */
+@Stable
+class GeminiLiveVoiceController(
+    private val context: Context,
+    private val scope: CoroutineScope,
+    private val geminiService: GeminiC1Service = GeminiC1Service()
+) {
+    var connectionState by mutableStateOf(LiveConnectionState.IDLE)
+        private set
+
+    var activePersona by mutableStateOf(LiveRoleplayPersona.MERCEDES_RD)
+        private set
+
+    var isUserSpeaking by mutableStateOf(false)
+        private set
+
+    var isPartnerSpeaking by mutableStateOf(false)
+        private set
+
+    var userRmsLevel by mutableFloatStateOf(0f)
+        private set
+
+    var partnerRmsLevel by mutableFloatStateOf(0f)
+        private set
+
+    var liveUserTranscript by mutableStateOf("")
+        private set
+
+    var livePartnerTranscript by mutableStateOf("")
+        private set
+
+    var interruptionCount by mutableIntStateOf(0)
+        private set
+
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
+
+    var latestPhonemeReport by mutableStateOf<GermanPhonemeReport?>(null)
+        private set
+
+    var isAnalyzingCloudPhonemes by mutableStateOf(false)
+        private set
+
+    val conversationTurns = mutableStateListOf<LiveTranscriptTurn>()
+
+    private var liveSession: LiveSession? = null
+    private var connectionJob: Job? = null
+    private var micStreamJob: Job? = null
+    private var receiveJob: Job? = null
+    private var phonemeCloudJob: Job? = null
+
+    private var audioRecord: AudioRecord? = null
+    private var audioTrack: AudioTrack? = null
+    private var echoCanceler: AcousticEchoCanceler? = null
+    private var noiseSuppressor: NoiseSuppressor? = null
+
+    private val utterancePcmLock = Any()
+    private val currentUtterancePcm = ByteArrayOutputStream()
+    private var lastVoiceActiveMs = 0L
+
+    fun selectPersona(persona: LiveRoleplayPersona) {
+        if (connectionState == LiveConnectionState.LIVE || connectionState == LiveConnectionState.CONNECTING) {
+            stopSession()
+        }
+        activePersona = persona
+        errorMessage = null
+    }
+
+    @SuppressLint("MissingPermission")
+    fun startLiveRoleplay(
+        persona: LiveRoleplayPersona = activePersona,
+        customContextPrompt: String? = null
+    ) {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            connectionState = LiveConnectionState.ERROR
+            errorMessage = "Mikrofon-Berechtigung fehlt. Bitte erlaube das Mikrofon für das Live-Gespräch."
+            return
+        }
+
+        stopSession(clearTranscript = false)
+        activePersona = persona
+        conversationTurns.clear()
+        liveUserTranscript = ""
+        livePartnerTranscript = ""
+        latestPhonemeReport = null
+        interruptionCount = 0
+        errorMessage = null
+        connectionState = LiveConnectionState.CONNECTING
+
+        connectionJob = scope.launch {
+            try {
+                val scenarioContext = buildString {
+                    appendLine(persona.systemPromptDe)
+                    if (!customContextPrompt.isNullOrBlank()) {
+                        appendLine("Aktuelle Übungssituation: $customContextPrompt")
+                    }
+                    appendLine("Beginne jetzt sofort mit einem kurzen, realistischen Gesprächseinstieg auf Deutsch (max. 2 Sätze).")
+                }
+
+                val liveModel = Firebase.ai.liveModel(
+                    modelName = GEMINI_LIVE_MODEL,
+                    generationConfig = liveGenerationConfig {
+                        responseModality = ResponseModality.AUDIO
+                        speechConfig = SpeechConfig(voice = Voice(persona.voiceName))
+                        inputAudioTranscription = AudioTranscriptionConfig()
+                        outputAudioTranscription = AudioTranscriptionConfig()
+                    },
+                    systemInstruction = content {
+                        text(scenarioContext)
+                    }
+                )
+
+                val session = withContext(Dispatchers.IO) {
+                    liveModel.connect()
+                }
+                liveSession = session
+                setupAudioOutputTrack()
+                connectionState = LiveConnectionState.LIVE
+
+                // Trigger partner's opening spoken German prompt immediately
+                launch(Dispatchers.IO) {
+                    runCatching {
+                        session.send(
+                            "Starte jetzt die Situation auf Deutsch: ${customContextPrompt ?: persona.scenarioHookDe}",
+                            turnComplete = true
+                        )
+                    }.onFailure { err ->
+                        Log.w(TAG, "Failed initial live greeting send", err)
+                    }
+                }
+
+                // Start bidirectional receive + mic streaming loops concurrently
+                receiveJob = launch(Dispatchers.IO) {
+                    collectLiveResponses(session, persona)
+                }
+                micStreamJob = launch(Dispatchers.IO) {
+                    streamMicrophonePcm(session)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Gemini Live connection failed", e)
+                connectionState = LiveConnectionState.ERROR
+                errorMessage = "Gemini Live nicht verfügbar (${e.localizedMessage ?: "Netzwerk/App Check prüfen"}). Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                cleanupAudioHardware()
+            }
+        }
+    }
+
+    fun triggerPartnerInterruptionChallenge() {
+        val session = liveSession ?: return
+        if (connectionState != LiveConnectionState.LIVE) return
+        scope.launch(Dispatchers.IO) {
+            runCatching {
+                flushAudioTrackImmediate()
+                interruptionCount++
+                session.send(
+                    "Unterbrich den Gesprächspartner jetzt sofort knapp mit einem kritischen fachlichen Einwand auf C1-Deutsch (max. 12 Wörter) und fordere eine direkte Reaktion!",
+                    turnComplete = true
+                )
+            }.onFailure { e ->
+                Log.e(TAG, "Interruption trigger failed", e)
+            }
+        }
+    }
+
+    fun triggerUserBargeIn() {
+        flushAudioTrackImmediate()
+        isPartnerSpeaking = false
+        partnerRmsLevel = 0f
+        interruptionCount++
+    }
+
+    fun stopSession(clearTranscript: Boolean = false) {
+        micStreamJob?.cancel()
+        receiveJob?.cancel()
+        connectionJob?.cancel()
+        val sessionToClose = liveSession
+        liveSession = null
+        scope.launch(Dispatchers.IO) {
+            runCatching { sessionToClose?.close() }
+        }
+        cleanupAudioHardware()
+        isUserSpeaking = false
+        isPartnerSpeaking = false
+        userRmsLevel = 0f
+        partnerRmsLevel = 0f
+        if (clearTranscript) {
+            conversationTurns.clear()
+            liveUserTranscript = ""
+            livePartnerTranscript = ""
+        }
+        if (connectionState != LiveConnectionState.ERROR) {
+            connectionState = LiveConnectionState.IDLE
+        }
+    }
+
+    private suspend fun collectLiveResponses(
+        session: LiveSession,
+        persona: LiveRoleplayPersona
+    ) {
+        val userBuffer = StringBuilder()
+        val partnerBuffer = StringBuilder()
+
+        try {
+            session.receive().collect { message ->
+                when (message) {
+                    is LiveServerContent -> {
+                        if (message.interrupted) {
+                            withContext(Dispatchers.Main) {
+                                flushAudioTrackImmediate()
+                                isPartnerSpeaking = false
+                                partnerRmsLevel = 0f
+                                interruptionCount++
+                            }
+                        }
+
+                        val inText = message.inputTranscription?.text.orEmpty()
+                        if (inText.isNotBlank()) {
+                            userBuffer.append(inText)
+                            val snapshot = userBuffer.toString().trim()
+                            withContext(Dispatchers.Main) {
+                                liveUserTranscript = snapshot
+                            }
+                        }
+
+                        val outText = message.outputTranscription?.text.orEmpty()
+                        if (outText.isNotBlank()) {
+                            partnerBuffer.append(outText)
+                            val snapshot = partnerBuffer.toString().trim()
+                            withContext(Dispatchers.Main) {
+                                livePartnerTranscript = snapshot
+                            }
+                        }
+
+                        message.content?.parts?.forEach { part ->
+                            when (part) {
+                                is InlineDataPart -> {
+                                    if (part.mimeType.startsWith("audio/", ignoreCase = true)) {
+                                        val pcm = part.inlineData
+                                        val amp = computePcm16Rms(pcm)
+                                        withContext(Dispatchers.Main) {
+                                            isPartnerSpeaking = true
+                                            partnerRmsLevel = amp
+                                        }
+                                        writePcmToTrack(pcm)
+                                    }
+                                }
+                                is TextPart -> {
+                                    if (part.text.isNotBlank() && !part.isThought) {
+                                        partnerBuffer.append(part.text)
+                                        val snap = partnerBuffer.toString().trim()
+                                        withContext(Dispatchers.Main) {
+                                            livePartnerTranscript = snap
+                                        }
+                                    }
+                                }
+                                else -> Unit
+                            }
+                        }
+
+                        if (message.turnComplete || message.generationComplete) {
+                            val finalUser = userBuffer.toString().trim()
+                            val finalPartner = partnerBuffer.toString().trim()
+                            userBuffer.clear()
+                            partnerBuffer.clear()
+
+                            val capturedPcm = synchronized(utterancePcmLock) {
+                                val bytes = currentUtterancePcm.toByteArray()
+                                currentUtterancePcm.reset()
+                                bytes
+                            }
+
+                            withContext(Dispatchers.Main) {
+                                isPartnerSpeaking = false
+                                partnerRmsLevel = 0f
+                                if (finalUser.isNotBlank()) {
+                                    conversationTurns.add(
+                                        LiveTranscriptTurn(
+                                            isUser = true,
+                                            speakerLabel = "Du (C1)",
+                                            textDe = finalUser
+                                        )
+                                    )
+                                    runAutomaticPhonemeEvaluation(finalUser, capturedPcm)
+                                }
+                                if (finalPartner.isNotBlank()) {
+                                    conversationTurns.add(
+                                        LiveTranscriptTurn(
+                                            isUser = false,
+                                            speakerLabel = persona.speakerName,
+                                            textDe = finalPartner
+                                        )
+                                    )
+                                }
+                                liveUserTranscript = ""
+                                livePartnerTranscript = ""
+                            }
+                        }
+                    }
+                    is LiveServerGoAway -> {
+                        withContext(Dispatchers.Main) {
+                            errorMessage = "Live-Sitzung beendet sich bald — tippe auf Neustart für nahtlose Fortsetzung."
+                        }
+                    }
+                    else -> Unit
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Live receive loop error", e)
+            withContext(Dispatchers.Main) {
+                if (connectionState == LiveConnectionState.LIVE) {
+                    connectionState = LiveConnectionState.ERROR
+                    errorMessage = "Live-Audioverbindung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                }
+            }
+        }
+    }
+
+    private fun runAutomaticPhonemeEvaluation(transcript: String, pcmBytes: ByteArray) {
+        val localReport = GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(
+            transcript = transcript,
+            pcm16Mono = pcmBytes.takeIf { it.size >= 640 }
+        )
+        latestPhonemeReport = localReport
+
+        // Enrich with real cloud Gemini multimodal phoneme check if audio >= 0.7s
+        if (pcmBytes.size >= INPUT_SAMPLE_RATE * 2 * 7 / 10) {
+            phonemeCloudJob?.cancel()
+            phonemeCloudJob = scope.launch {
+                isAnalyzingCloudPhonemes = true
+                try {
+                    val wavBytes = WavPcmEncoder.wrapPcm16MonoToWav(pcmBytes, INPUT_SAMPLE_RATE)
+                    geminiService.evaluateGermanPronunciationAudio(
+                        wavBytes = wavBytes,
+                        spokenTranscript = transcript
+                    ).onSuccess { cloudRes ->
+                        latestPhonemeReport?.let { current ->
+                            if (current.transcriptAnalyzed == transcript) {
+                                latestPhonemeReport = GermanPhonemeAnalyzer.mergeWithCloudEvaluation(current, cloudRes)
+                            }
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Cloud phoneme refinement skipped: ${e.localizedMessage}")
+                } finally {
+                    isAnalyzingCloudPhonemes = false
+                }
+            }
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private suspend fun streamMicrophonePcm(session: LiveSession) {
+        val minBuf = AudioRecord.getMinBufferSize(
+            INPUT_SAMPLE_RATE,
+            AudioFormat.CHANNEL_IN_MONO,
+            AudioFormat.ENCODING_PCM_16BIT
+        ).coerceAtLeast(1280)
+
+        val record = try {
+            AudioRecord(
+                MediaRecorder.AudioSource.VOICE_COMMUNICATION,
+                INPUT_SAMPLE_RATE,
+                AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT,
+                minBuf * 2
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "AudioRecord creation failed", e)
+            withContext(Dispatchers.Main) {
+                connectionState = LiveConnectionState.ERROR
+                errorMessage = "Mikrofon-Hardware konnte nicht gestartet werden."
+            }
+            return
+        }
+
+        if (record.state != AudioRecord.STATE_INITIALIZED) {
+            record.release()
+            withContext(Dispatchers.Main) {
+                connectionState = LiveConnectionState.ERROR
+                errorMessage = "Mikrofon-Initialisierung fehlgeschlagen."
+            }
+            return
+        }
+
+        audioRecord = record
+        runCatching {
+            if (AcousticEchoCanceler.isAvailable()) {
+                echoCanceler = AcousticEchoCanceler.create(record.audioSessionId)?.apply { enabled = true }
+            }
+            if (NoiseSuppressor.isAvailable()) {
+                noiseSuppressor = NoiseSuppressor.create(record.audioSessionId)?.apply { enabled = true }
+            }
+            record.startRecording()
+        }.onFailure { err ->
+            Log.e(TAG, "Failed to start recording", err)
+            withContext(Dispatchers.Main) {
+                connectionState = LiveConnectionState.ERROR
+                errorMessage = "Aufnahme konnte nicht gestartet werden."
+            }
+            return
+        }
+
+        val frameBuffer = ByteArray(1280) // 40ms @ 16kHz 16-bit mono
+        try {
+            while (scope.isActive && connectionState == LiveConnectionState.LIVE) {
+                val read = record.read(frameBuffer, 0, frameBuffer.size)
+                if (read > 0) {
+                    val frameCopy = frameBuffer.copyOf(read)
+                    val rms = computePcm16Rms(frameCopy)
+                    val now = System.currentTimeMillis()
+                    val activeSpeech = rms > 0.08f
+                    if (activeSpeech) {
+                        lastVoiceActiveMs = now
+                        synchronized(utterancePcmLock) {
+                            if (currentUtterancePcm.size() < MAX_USER_PCM_BYTES) {
+                                currentUtterancePcm.write(frameCopy)
+                            }
+                        }
+                        // Real-time barge-in: user interrupts partner speaking
+                        if (isPartnerSpeaking && rms > 0.16f) {
+                            withContext(Dispatchers.Main) {
+                                triggerUserBargeIn()
+                            }
+                        }
+                    }
+
+                    withContext(Dispatchers.Main) {
+                        userRmsLevel = rms
+                        isUserSpeaking = (now - lastVoiceActiveMs) < 550L
+                    }
+
+                    session.sendAudioRealtime(InlineData(frameCopy, "audio/pcm;rate=$INPUT_SAMPLE_RATE"))
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Mic streaming error", e)
+        }
+    }
+
+    private fun setupAudioOutputTrack() {
+        runCatching {
+            val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            am?.mode = AudioManager.MODE_IN_COMMUNICATION
+            val minBuf = AudioTrack.getMinBufferSize(
+                OUTPUT_SAMPLE_RATE,
+                AudioFormat.CHANNEL_OUT_MONO,
+                AudioFormat.ENCODING_PCM_16BIT
+            ).coerceAtLeast(4800)
+
+            val track = AudioTrack.Builder()
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(OUTPUT_SAMPLE_RATE)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build()
+                )
+                .setTransferMode(AudioTrack.MODE_STREAM)
+                .setBufferSizeInBytes(minBuf * 2)
+                .build()
+            track.play()
+            audioTrack = track
+        }.onFailure { err ->
+            Log.e(TAG, "AudioTrack setup failed", err)
+        }
+    }
+
+    private fun writePcmToTrack(pcm: ByteArray) {
+        val track = audioTrack ?: return
+        runCatching {
+            if (track.playState != AudioTrack.PLAYSTATE_PLAYING) {
+                track.play()
+            }
+            track.write(pcm, 0, pcm.size)
+        }
+    }
+
+    private fun flushAudioTrackImmediate() {
+        val track = audioTrack ?: return
+        runCatching {
+            track.pause()
+            track.flush()
+            track.play()
+        }
+    }
+
+    private fun cleanupAudioHardware() {
+        runCatching { echoCanceler?.release() }
+        echoCanceler = null
+        runCatching { noiseSuppressor?.release() }
+        noiseSuppressor = null
+        runCatching {
+            audioRecord?.let {
+                if (it.recordingState == AudioRecord.RECORDSTATE_RECORDING) it.stop()
+                it.release()
+            }
+        }
+        audioRecord = null
+        runCatching {
+            audioTrack?.let {
+                it.pause()
+                it.flush()
+                it.release()
+            }
+        }
+        audioTrack = null
+        runCatching {
+            val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            am?.mode = AudioManager.MODE_NORMAL
+        }
+    }
+
+    private fun computePcm16Rms(pcm: ByteArray): Float {
+        if (pcm.size < 2) return 0f
+        val count = pcm.size / 2
+        var sumSq = 0.0
+        for (i in 0 until count) {
+            val lo = pcm[i * 2].toInt() and 0xFF
+            val hi = pcm[i * 2 + 1].toInt()
+            val sample = ((hi shl 8) or lo) / 32768.0
+            sumSq += sample * sample
+        }
+        return (sqrt(sumSq / count).toFloat() * 3.2f).coerceIn(0f, 1f)
+    }
+
+    fun release() {
+        phonemeCloudJob?.cancel()
+        stopSession(clearTranscript = true)
+    }
+}
+
+@Composable
+fun rememberGeminiLiveVoiceController(): GeminiLiveVoiceController {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val controller = remember(context, scope) {
+        GeminiLiveVoiceController(context = context, scope = scope)
+    }
+    DisposableEffect(controller) {
+        onDispose {
+            controller.release()
+        }
+    }
+    return controller
+}
