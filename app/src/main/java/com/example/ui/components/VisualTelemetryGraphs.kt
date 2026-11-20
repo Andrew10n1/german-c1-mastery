@@ -63,45 +63,26 @@ import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/**
- * Glowing 7-Day Stint Momentum & Goal Line Area Sparkline (Mo - So)
- * embedded into the Streak Tracker / Daily Stint cockpit.
- */
 @Composable
-fun WeeklyMomentumAreaGraph(
+fun WeeklyActivityGraph(
     recentStudyDaysActive: List<Boolean>,
-    minutesToday: Int,
-    dailyGoalMinutes: Int,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val goal = dailyGoalMinutes.coerceAtLeast(10)
-    // Derive realistic 7-day curve anchored on actual active days and today's real minutes
-    val dayValues = recentStudyDaysActive.mapIndexed { idx, active ->
-        when {
-            idx == recentStudyDaysActive.lastIndex -> minutesToday.toFloat().coerceAtLeast(if (active) goal * 0.45f else 0f)
-            active -> (goal * (0.72f + (idx % 3) * 0.16f)).coerceAtMost(goal * 1.28f)
-            else -> goal * 0.12f
-        }
+    val activeDays = recentStudyDaysActive.takeLast(7).let { values ->
+        List(7) { index -> values.getOrElse(index - (7 - values.size)) { false } }
     }
-    val maxVal = max(goal * 1.3f, dayValues.maxOrNull() ?: goal.toFloat()).coerceAtLeast(15f)
     val animReveal by animateFloatAsState(
         targetValue = 1f,
-        animationSpec = tween(750, easing = FastOutSlowInEasing),
-        label = "momentumReveal"
+        animationSpec = tween(500, easing = FastOutSlowInEasing),
+        label = "weeklyActivityReveal"
     )
-    val inf = rememberInfiniteTransition(label = "todayDotPulse")
-    val pulseRadius by inf.animateFloat(
-        initialValue = 6f,
-        targetValue = 11f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "todayPulse"
-    )
+    val labels = listOf("−6 T", "−5 T", "−4 T", "−3 T", "−2 T", "Gestern", "Heute")
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .testTag("weekly_momentum_area_graph"),
+            .testTag("weekly_activity_graph"),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Row(
@@ -109,116 +90,62 @@ fun WeeklyMomentumAreaGraph(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(Icons.Rounded.Timeline, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(15.dp))
-                Text(
-                    text = "7-TAGE LERNKURVE VS. ZIEL (${goal}m)",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.imprintStageSubtext
-                )
-            }
             Text(
-                text = "Heute ${minutesToday}m",
+                text = "APP-AKTIVITÄT · LETZTE 7 TAGE",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
+                color = palette.imprintStageSubtext
+            )
+            Text(
+                text = "${activeDays.count { it }}/7 Tage",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.secondaryAccent
             )
         }
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(78.dp)
+                .height(70.dp)
                 .clip(RoundedCornerShape(14.dp))
                 .background(palette.imprintStageSurface)
-                .padding(horizontal = 10.dp, vertical = 10.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val count = dayValues.size.coerceAtLeast(2)
-                val stepX = size.width / (count - 1).toFloat()
-                val usableH = size.height
-
-                // Dashed target threshold line at dailyGoalMinutes
-                val goalY = usableH * (1f - (goal / maxVal).coerceIn(0.1f, 0.92f))
-                drawLine(
-                    color = palette.goldAccent.copy(alpha = 0.45f),
-                    start = Offset(0f, goalY),
-                    end = Offset(size.width, goalY),
-                    strokeWidth = 1.4.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
-                )
-
-                val pts = dayValues.mapIndexed { idx, v ->
-                    val x = idx * stepX
-                    val ratio = (v / maxVal).coerceIn(0.05f, 0.96f) * animReveal
-                    val y = usableH * (1f - ratio)
-                    Offset(x, y)
-                }
-
-                val linePath = Path().apply {
-                    moveTo(pts.first().x, pts.first().y)
-                    for (i in 1 until pts.size) {
-                        val p0 = pts[i - 1]
-                        val p1 = pts[i]
-                        val midX = (p0.x + p1.x) / 2f
-                        cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
-                    }
-                }
-
-                val areaPath = Path().apply {
-                    addPath(linePath)
-                    lineTo(pts.last().x, usableH)
-                    lineTo(pts.first().x, usableH)
-                    close()
-                }
-
-                drawPath(
-                    path = areaPath,
-                    brush = Brush.verticalGradient(
-                        listOf(
-                            palette.primaryAccent.copy(alpha = 0.38f),
-                            palette.secondaryAccent.copy(alpha = 0.04f)
-                        )
-                    )
-                )
-
-                drawPath(
-                    path = linePath,
-                    brush = Brush.horizontalGradient(
-                        listOf(palette.secondaryAccent, palette.primaryAccent, palette.goldAccent)
-                    ),
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
-                )
-
-                pts.forEachIndexed { idx, pt ->
-                    val isToday = idx == pts.lastIndex
-                    val active = recentStudyDaysActive.getOrElse(idx) { false }
-                    if (isToday) {
-                        drawCircle(
-                            color = palette.primaryAccent.copy(alpha = 0.28f),
-                            radius = pulseRadius.dp.toPx() * 0.8f,
-                            center = pt
-                        )
-                    }
-                    drawCircle(
-                        color = palette.imprintStageBg,
-                        radius = if (isToday) 5.dp.toPx() else 3.8.dp.toPx(),
-                        center = pt
-                    )
-                    drawCircle(
-                        color = when {
-                            isToday -> palette.primaryAccent
-                            active -> palette.secondaryAccent
-                            else -> palette.warningRed
-                        },
-                        radius = if (isToday) 3.4.dp.toPx() else 2.5.dp.toPx(),
-                        center = pt
+                val count = activeDays.size
+                val slotWidth = size.width / count
+                val barWidth = (slotWidth * 0.48f).coerceAtLeast(4.dp.toPx())
+                val inactiveHeight = 5.dp.toPx()
+                val activeHeight = (size.height * 0.78f) * animReveal
+                activeDays.forEachIndexed { index, active ->
+                    val barHeight = if (active) activeHeight else inactiveHeight
+                    val left = index * slotWidth + (slotWidth - barWidth) / 2f
+                    drawRoundRect(
+                        color = if (active) palette.secondaryAccent else palette.imprintStageSubtext.copy(alpha = 0.35f),
+                        topLeft = Offset(left, size.height - barHeight),
+                        size = Size(barWidth, barHeight),
+                        cornerRadius = CornerRadius(barWidth / 2f, barWidth / 2f)
                     )
                 }
             }
         }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            labels.forEachIndexed { index, label ->
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (activeDays[index]) palette.imprintStageText else palette.imprintStageSubtext
+                )
+            }
+        }
+        Text(
+            text = "Zeigt erfasste Aktivitätstage, keine Lernminuten oder Mastery.",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.imprintStageSubtext
+        )
     }
 }
 
@@ -423,8 +350,9 @@ fun CustomSrsRetentionAndLatencyChart(
                     )
                 }
 
-                val accPts = mutableListOf<Offset>()
+                val accPts = mutableListOf<Pair<Int, Offset>>()
                 snapshots.forEachIndexed { idx, snap ->
+                    if (snap.attemptsCount == 0) return@forEachIndexed
                     val cx = idx * colWidth + colWidth / 2f
                     val masteryFrac = ((snap.mastery / 100f) * animReveal).coerceIn(0.08f, 1f)
                     val barH = size.height * masteryFrac
@@ -441,27 +369,28 @@ fun CustomSrsRetentionAndLatencyChart(
 
                     val accRatio = ((if (snap.attemptsCount > 0) snap.accuracyPercent / 100f else snap.mastery / 100f) * animReveal)
                         .coerceIn(0.10f, 1f)
-                    accPts.add(Offset(cx, size.height * (1f - accRatio)))
+                    accPts.add(idx to Offset(cx, size.height * (1f - accRatio)))
                 }
 
-                // Accuracy trend cubic spline
-                val curve = Path().apply {
-                    moveTo(accPts.first().x, accPts.first().y)
-                    for (i in 1 until accPts.size) {
-                        val p0 = accPts[i - 1]
-                        val p1 = accPts[i]
-                        val midX = (p0.x + p1.x) / 2f
-                        cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                if (accPts.size == snapshots.size && accPts.size >= 2) {
+                    val curve = Path().apply {
+                        moveTo(accPts.first().second.x, accPts.first().second.y)
+                        for (i in 1 until accPts.size) {
+                            val p0 = accPts[i - 1].second
+                            val p1 = accPts[i].second
+                            val midX = (p0.x + p1.x) / 2f
+                            cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                        }
                     }
+                    drawPath(
+                        path = curve,
+                        color = palette.goldAccent,
+                        style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+                    )
                 }
-                drawPath(
-                    path = curve,
-                    color = palette.goldAccent,
-                    style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
-                )
-                accPts.forEach { pt ->
-                    drawCircle(color = palette.imprintStageBg, radius = 4.5.dp.toPx(), center = pt)
-                    drawCircle(color = palette.goldAccent, radius = 3.dp.toPx(), center = pt)
+                accPts.forEach { (_, point) ->
+                    drawCircle(color = palette.imprintStageBg, radius = 4.5.dp.toPx(), center = point)
+                    drawCircle(color = palette.goldAccent, radius = 3.dp.toPx(), center = point)
                 }
             }
         }
@@ -656,7 +585,7 @@ fun ErrorArchetypeChart(
  */
 @Composable
 fun SevenStageMasteryCircuitGraph(
-    stagesMastery: List<Int>,
+    stagesMastery: List<Int?>,
     selectedStage: Int,
     onSelectStage: (Int) -> Unit,
     modifier: Modifier = Modifier
@@ -697,7 +626,8 @@ fun SevenStageMasteryCircuitGraph(
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f)
                 )
 
-                val pts = stagesMastery.mapIndexed { idx, pct ->
+                val pts = stagesMastery.mapIndexedNotNull { idx, pct ->
+                    if (pct == null) return@mapIndexedNotNull null
                     val cx = idx * stepX + stepX / 2f
                     val ratio = ((pct.coerceIn(10, 100) / 100f) * animReveal).coerceIn(0.12f, 0.96f)
                     val barH = size.height * ratio
@@ -716,43 +646,45 @@ fun SevenStageMasteryCircuitGraph(
                         cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
                     )
 
-                    Offset(cx, size.height - barH)
+                    idx to Offset(cx, size.height - barH)
                 }
 
-                val circuitPath = Path().apply {
-                    moveTo(pts.first().x, pts.first().y)
-                    for (i in 1 until pts.size) {
-                        val p0 = pts[i - 1]
-                        val p1 = pts[i]
-                        val midX = (p0.x + p1.x) / 2f
-                        cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                if (pts.size == stagesMastery.size && pts.size >= 2) {
+                    val circuitPath = Path().apply {
+                        moveTo(pts.first().second.x, pts.first().second.y)
+                        for (i in 1 until pts.size) {
+                            val p0 = pts[i - 1].second
+                            val p1 = pts[i].second
+                            val midX = (p0.x + p1.x) / 2f
+                            cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                        }
                     }
-                }
 
-                val areaPath = Path().apply {
-                    addPath(circuitPath)
-                    lineTo(pts.last().x, size.height)
-                    lineTo(pts.first().x, size.height)
-                    close()
-                }
+                    val areaPath = Path().apply {
+                        addPath(circuitPath)
+                        lineTo(pts.last().second.x, size.height)
+                        lineTo(pts.first().second.x, size.height)
+                        close()
+                    }
 
-                drawPath(
-                    path = areaPath,
-                    brush = Brush.verticalGradient(
-                        listOf(palette.primaryAccent.copy(alpha = 0.24f), Color.Transparent)
+                    drawPath(
+                        path = areaPath,
+                        brush = Brush.verticalGradient(
+                            listOf(palette.primaryAccent.copy(alpha = 0.24f), Color.Transparent)
+                        )
                     )
-                )
 
-                drawPath(
-                    path = circuitPath,
-                    brush = Brush.horizontalGradient(
-                        listOf(palette.secondaryAccent, palette.primaryAccent, palette.goldAccent)
-                    ),
-                    style = Stroke(width = 3.2.dp.toPx(), cap = StrokeCap.Round)
-                )
+                    drawPath(
+                        path = circuitPath,
+                        brush = Brush.horizontalGradient(
+                            listOf(palette.secondaryAccent, palette.primaryAccent, palette.goldAccent)
+                        ),
+                        style = Stroke(width = 3.2.dp.toPx(), cap = StrokeCap.Round)
+                    )
+                }
 
-                pts.forEachIndexed { idx, pt ->
-                    val pct = stagesMastery[idx]
+                pts.forEach { (idx, pt) ->
+                    val pct = requireNotNull(stagesMastery[idx])
                     val isSelected = selectedStage == idx
                     drawCircle(
                         color = if (isSelected) palette.primaryAccent else palette.imprintStageBg,
@@ -798,7 +730,7 @@ fun SevenStageMasteryCircuitGraph(
                             color = if (isSelected) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText
                         )
                         Text(
-                            text = "$pct%",
+                            text = pct?.let { "$it%" } ?: "—",
                             style = MaterialTheme.typography.labelSmall,
                             color = if (isSelected) contentColorOnAccent(palette.primaryAccent).copy(alpha = 0.85f) else palette.secondaryAccent
                         )

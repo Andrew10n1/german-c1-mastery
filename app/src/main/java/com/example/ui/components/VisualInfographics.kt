@@ -199,39 +199,51 @@ fun C1RadarChart(
                     )
                 }
 
-                // Mastery polygon
-                val dataPath = Path()
-                val points = mutableListOf<Offset>()
-                ordered.forEachIndexed { i, snap ->
-                    val ratio = ((snap?.mastery ?: 50f) / 100f).coerceIn(0.12f, 1f)
+                val assessedPoints = ordered.mapIndexedNotNull { i, snap ->
+                    if (snap == null || snap.attemptsCount == 0) return@mapIndexedNotNull null
+                    val ratio = (snap.mastery / 100f).coerceIn(0.12f, 1f)
                     val angle = (-PI / 2.0 + i * (2 * PI / count)).toFloat()
-                    val pt = Offset(
+                    i to Offset(
                         center.x + radius * ratio * cos(angle),
                         center.y + radius * ratio * sin(angle)
                     )
-                    points.add(pt)
-                    if (i == 0) dataPath.moveTo(pt.x, pt.y) else dataPath.lineTo(pt.x, pt.y)
                 }
-                dataPath.close()
 
-                drawPath(
-                    path = dataPath,
-                    brush = Brush.radialGradient(
-                        colors = listOf(primaryColor.copy(alpha = 0.36f), secondaryColor.copy(alpha = 0.14f)),
-                        center = center,
-                        radius = radius
+                if (assessedPoints.size == count) {
+                    val dataPath = Path().apply {
+                        assessedPoints.forEachIndexed { index, (_, point) ->
+                            if (index == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y)
+                        }
+                        close()
+                    }
+                    drawPath(
+                        path = dataPath,
+                        brush = Brush.radialGradient(
+                            colors = listOf(primaryColor.copy(alpha = 0.36f), secondaryColor.copy(alpha = 0.14f)),
+                            center = center,
+                            radius = radius
+                        )
                     )
-                )
-                drawPath(
-                    path = dataPath,
-                    color = primaryColor,
-                    style = Stroke(width = 2.5.dp.toPx())
-                )
+                    drawPath(
+                        path = dataPath,
+                        color = primaryColor,
+                        style = Stroke(width = 2.5.dp.toPx())
+                    )
+                } else {
+                    assessedPoints.forEach { (_, point) ->
+                        drawLine(
+                            color = primaryColor.copy(alpha = 0.65f),
+                            start = center,
+                            end = point,
+                            strokeWidth = 2.dp.toPx()
+                        )
+                    }
+                }
 
-                points.forEachIndexed { idx, pt ->
+                assessedPoints.forEach { (idx, point) ->
                     val color = pillarAccentColor(C1Pillar.entries[idx])
-                    drawCircle(color = dotHalo, radius = 5.5.dp.toPx(), center = pt)
-                    drawCircle(color = color, radius = 3.8.dp.toPx(), center = pt)
+                    drawCircle(color = dotHalo, radius = 5.5.dp.toPx(), center = point)
+                    drawCircle(color = color, radius = 3.8.dp.toPx(), center = point)
                 }
             }
 
@@ -276,10 +288,12 @@ private fun RadarLabelBadge(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(color)
+                    .background(if (snapshot.attemptsCount > 0) color else LocalVibePalette.current.textSecondary)
             )
             Text(
-                text = "${snapshot.pillar.shortLabel} ${snapshot.mastery.roundToInt()}%",
+                text = "${snapshot.pillar.shortLabel} ${
+                    if (snapshot.attemptsCount > 0) "${snapshot.mastery.roundToInt()}%" else "—"
+                }",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )

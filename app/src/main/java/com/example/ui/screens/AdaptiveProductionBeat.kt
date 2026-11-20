@@ -146,7 +146,12 @@ internal fun EmbeddedAdaptiveProductionBeat(
                 val sourceUrl = prompt.sourceResourceUrl
                 if (!sourceTitle.isNullOrBlank() && !sourceUrl.isNullOrBlank() && task.stage != "DELAYED_TRANSFER") {
                     Text(
-                        text = "Themenimpuls aus einer externen Quelle; die Aufgabe nutzt Titel/Feed-Metadaten, nicht den Volltext.",
+                        text = buildString {
+                            append("Themenimpuls aus einer externen Quelle; die Aufgabe nutzt Metadaten, nicht den Volltext.")
+                            prompt.sourceResourceAccessNote?.takeIf { it.isNotBlank() }?.let {
+                                append(" Zugriff: $it.")
+                            }
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )

@@ -274,6 +274,9 @@ fun HomeHubScreen(
                     functionalPercent = controlState.functionalC1ReadinessPercent,
                     examPercent = controlState.examReadinessPercent,
                     cefrLevel = controlState.cefrLevel,
+                    hasFunctionalEvidence = controlState.hasFunctionalReadinessEvidence,
+                    hasExamEvidence = controlState.hasExamReadinessEvidence,
+                    hasScoredEvidence = controlState.hasScoredSkillEvidence,
                     directive = directive,
                     onExecuteDirective = { onExecuteDirective(directive) },
                     onOpenVisualLab = { onOpenPersonalizedLab(topExId) },
@@ -518,7 +521,11 @@ fun HomeHubScreen(
                                 title = cleanTitle,
                                 subtitle = stageSubtitleDe(stageGroup.stageIndex, activeTrack),
                                 accent = stageAccent,
-                                masteryBadge = "${stageGroup.averageMasteryPercent}%"
+                                masteryBadge = if (stageGroup.hasScoredEvidence) {
+                                    "${stageGroup.averageMasteryPercent}% Sprach-Evidenz"
+                                } else {
+                                    "Noch keine Bewertung"
+                                }
                             )
                         }
 
@@ -711,6 +718,9 @@ private fun SportChronoStintPod(
     functionalPercent: Int,
     examPercent: Int,
     cefrLevel: String,
+    hasFunctionalEvidence: Boolean,
+    hasExamEvidence: Boolean,
+    hasScoredEvidence: Boolean,
     directive: ControllerDirective,
     onExecuteDirective: () -> Unit,
     onOpenVisualLab: () -> Unit,
@@ -718,12 +728,12 @@ private fun SportChronoStintPod(
     modifier: Modifier = Modifier
 ) {
     val animFunc by animateFloatAsState(
-        targetValue = (functionalPercent / 100f).coerceIn(0.06f, 1f),
+        targetValue = if (hasFunctionalEvidence) (functionalPercent / 100f).coerceIn(0.06f, 1f) else 0f,
         animationSpec = tween(750, easing = FastOutSlowInEasing),
         label = "tachFunc"
     )
     val animExam by animateFloatAsState(
-        targetValue = (examPercent / 100f).coerceIn(0.06f, 1f),
+        targetValue = if (hasExamEvidence) (examPercent / 100f).coerceIn(0.06f, 1f) else 0f,
         animationSpec = tween(850, easing = FastOutSlowInEasing),
         label = "tachExam"
     )
@@ -848,17 +858,17 @@ private fun SportChronoStintPod(
 
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = cefrLevel,
+                                text = if (hasScoredEvidence) cefrLevel else "Noch nicht bewertet",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = AmgPetronasTeal
                             )
                             Text(
-                                text = "$functionalPercent%",
+                                text = if (hasFunctionalEvidence) "$functionalPercent%" else "—",
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                                 color = BvbSignalYellow
                             )
                             Text(
-                                text = "PRÜF $examPercent%",
+                                text = if (hasExamEvidence) "PRÜF $examPercent%" else "Keine Prüf-Evidenz",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White.copy(alpha = 0.72f)
                             )

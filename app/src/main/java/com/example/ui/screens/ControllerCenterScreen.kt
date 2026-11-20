@@ -452,7 +452,7 @@ fun ControllerCenterScreen(
                                 ) {
                                     Column {
                                         Text(
-                                            text = "Live C1 ${controlState.functionalC1ReadinessPercent}% · Goethe ${controlState.examReadinessPercent}%",
+                                            text = "C1 ${if (controlState.hasFunctionalReadinessEvidence) "${controlState.functionalC1ReadinessPercent}%" else "ohne Evidenz"} · Prüfung ${if (controlState.hasExamReadinessEvidence) "${controlState.examReadinessPercent}%" else "ohne Evidenz"}",
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                             color = palette.textPrimary
                                         )
@@ -474,12 +474,22 @@ fun ControllerCenterScreen(
                         1 -> {
                             // SUB-TAB 1: Grafik & Status (Tachometer, Graphs, 6-Pillar Grid)
 
-            ImprintTelemetryTachometer(
-                functionalPercent = controlState.functionalC1ReadinessPercent,
-                examPercent = controlState.examReadinessPercent,
-                precisionPercent = pt.diagnosticPrecisionPercent,
-                automaticityPercent = pt.automaticityIndexPercent
-            )
+            if (controlState.hasFunctionalReadinessEvidence && controlState.hasExamReadinessEvidence) {
+                ImprintTelemetryTachometer(
+                    functionalPercent = controlState.functionalC1ReadinessPercent,
+                    examPercent = controlState.examReadinessPercent,
+                    precisionPercent = pt.diagnosticPrecisionPercent,
+                    automaticityPercent = pt.automaticityIndexPercent
+                )
+            } else {
+                Text(
+                    text = "Readiness-Anzeige: " +
+                        "C1 ${if (controlState.hasFunctionalReadinessEvidence) "${controlState.functionalC1ReadinessPercent}%" else "noch keine passende Evidenz"} · " +
+                        "Prüfung ${if (controlState.hasExamReadinessEvidence) "${controlState.examReadinessPercent}%" else "noch keine passende Evidenz"}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+            }
 
             // Sector Time & EV/min Visual Distribution Bar
             Surface(
@@ -546,13 +556,21 @@ fun ControllerCenterScreen(
                         transitionSpec = { fadeIn(tween(220)).togetherWith(fadeOut(tween(180))) },
                         label = "telemetryGraphSwitch"
                     ) { tabIdx ->
-                        when (tabIdx) {
-                            0 -> C1RadarChart(snapshots = controlState.pillarSnapshots)
-                            1 -> CustomSrsRetentionAndLatencyChart(
-                                snapshots = controlState.pillarSnapshots,
-                                precisionTelemetry = pt
+                        if (controlState.pillarSnapshots.none { it.attemptsCount > 0 }) {
+                            Text(
+                                text = "Säulenprofile erscheinen nach passenden bewerteten Aufgaben.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
                             )
-                            else -> ParetoRoiVisualChart(snapshots = controlState.pillarSnapshots)
+                        } else {
+                            when (tabIdx) {
+                                0 -> C1RadarChart(snapshots = controlState.pillarSnapshots)
+                                1 -> CustomSrsRetentionAndLatencyChart(
+                                    snapshots = controlState.pillarSnapshots,
+                                    precisionTelemetry = pt
+                                )
+                                else -> ParetoRoiVisualChart(snapshots = controlState.pillarSnapshots)
+                            }
                         }
                     }
                 }
@@ -574,7 +592,7 @@ fun ControllerCenterScreen(
                         color = palette.textPrimary
                     )
                     Text(
-                        text = "Live ${controlState.functionalC1ReadinessPercent}% · Prüf ${controlState.examReadinessPercent}%",
+                        text = "C1 ${if (controlState.hasFunctionalReadinessEvidence) "${controlState.functionalC1ReadinessPercent}%" else "—"} · Prüfung ${if (controlState.hasExamReadinessEvidence) "${controlState.examReadinessPercent}%" else "—"}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.secondaryAccent
                     )
@@ -854,7 +872,7 @@ private fun FlatSixCylinderTile(
     val palette = LocalVibePalette.current
     val accent = if (snap.isParetoVital20) palette.primaryAccent else pillarAccentColor(snap.pillar)
     val animMastery by animateFloatAsState(
-        targetValue = (snap.mastery / 100f).coerceIn(0.06f, 1f),
+        targetValue = if (snap.attemptsCount > 0) (snap.mastery / 100f).coerceIn(0.06f, 1f) else 0f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 120f),
         label = "cyl_${snap.pillar.id}"
     )
@@ -902,9 +920,9 @@ private fun FlatSixCylinderTile(
                     )
                 }
                 Text(
-                    text = "${snap.mastery.roundToInt()}%",
+                    text = if (snap.attemptsCount > 0) "${snap.mastery.roundToInt()}%" else "—",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accent
+                    color = if (snap.attemptsCount > 0) accent else palette.textSecondary
                 )
             }
 
@@ -920,9 +938,13 @@ private fun FlatSixCylinderTile(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = if (snap.isParetoVital20) "★ Vital · L${snap.targetDifficultyTier}" else "Tier L${snap.targetDifficultyTier}",
+                    text = if (snap.attemptsCount > 0) {
+                        if (snap.isParetoVital20) "★ Vital · L${snap.targetDifficultyTier}" else "Tier L${snap.targetDifficultyTier}"
+                    } else {
+                        "Noch nicht bewertet"
+                    },
                     style = MaterialTheme.typography.labelSmall,
-                    color = accent
+                    color = if (snap.attemptsCount > 0) accent else palette.textSecondary
                 )
             }
         }

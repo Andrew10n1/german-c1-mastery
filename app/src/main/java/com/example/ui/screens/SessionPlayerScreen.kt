@@ -408,6 +408,7 @@ fun SessionPlayerScreen(
                         totalSectorsCount = targetTotalSectors,
                         overallIndexPercent = controlState.overallC1Index.toInt(),
                         cefrLevel = controlState.cefrLevel,
+                        hasScoredEvidence = controlState.hasScoredSkillEvidence,
                         adaptationSummary = postSessionAdaptation,
                         onBackToHome = {
                             stopAudio()

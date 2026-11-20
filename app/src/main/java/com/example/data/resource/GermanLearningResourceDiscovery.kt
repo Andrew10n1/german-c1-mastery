@@ -22,6 +22,7 @@ import java.util.Locale
 
 private const val TAG = "GermanResourceDiscovery"
 private const val MAX_FEED_BYTES = 1_000_000
+private const val MAX_SOURCE_CONTEXT_CHARS = 12_000
 private const val CACHE_TTL_MS = 6L * 60L * 60L * 1000L
 
 enum class GermanResourceFormat {
@@ -41,7 +42,8 @@ data class GermanLearningResource(
     val summaryDe: String,
     val publishedAt: String?,
     val relatedSkills: Set<C1SkillDomain>,
-    val accessNoteDe: String
+    val accessNoteDe: String,
+    val sourceTextContextDe: String? = null
 )
 
 data class ResourceDiscoveryReport(
@@ -265,6 +267,7 @@ object GermanLearningResourceDiscovery {
         var title = StringBuilder()
         var link = StringBuilder()
         var summary = StringBuilder()
+        var sourceText = StringBuilder()
         var publishedAt = StringBuilder()
         var itemLinkAttribute = ""
         var currentTag = ""
@@ -279,6 +282,7 @@ object GermanLearningResourceDiscovery {
                         title = StringBuilder()
                         link = StringBuilder()
                         summary = StringBuilder()
+                        sourceText = StringBuilder()
                         publishedAt = StringBuilder()
                         itemLinkAttribute = parser.getAttributeValue(
                             "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -297,6 +301,8 @@ object GermanLearningResourceDiscovery {
                             "title" -> title.append(text)
                             "link" -> link.append(text)
                             "description", "summary" -> if (summary.length < 1_000) summary.append(text)
+                            "encoded", "content", "transcript" ->
+                                if (sourceText.length < MAX_SOURCE_CONTEXT_CHARS) sourceText.append(text)
                             "pubdate", "date", "updated" -> publishedAt.append(text)
                         }
                     }
@@ -323,7 +329,10 @@ object GermanLearningResourceDiscovery {
                                 summaryDe = cleanSummary,
                                 publishedAt = publishedAt.toString().trim().takeIf { it.isNotBlank() },
                                 relatedSkills = feed.relatedSkills,
-                                accessNoteDe = feed.accessNoteDe
+                                accessNoteDe = feed.accessNoteDe,
+                                sourceTextContextDe = decodeText(sourceText.toString())
+                                    .take(MAX_SOURCE_CONTEXT_CHARS)
+                                    .takeIf { it.isNotBlank() }
                             )
                         }
                     }

@@ -13,7 +13,10 @@ import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
+import com.example.domain.model.ErrorArchetype
+import com.example.domain.model.VisualDiagramType
 import com.example.data.curriculum.C1CurriculumRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -107,6 +110,9 @@ class AdaptiveLearningLoopTest {
         controller.ensureInitialized()
         dao.upsertLearningObservation(observation)
         val task = controller.createAdaptiveLearningTask(plan, source)
+        val sourceWithFullText = source.copy(
+            sourceTextContextDe = "Der vollständige Feedtext enthält überprüfbare zusätzliche Belege."
+        )
         val generatedRequests = mutableListOf<String>()
         val gemini = GeminiC1Service(
             AdaptiveGeminiJsonClient { request ->
@@ -131,19 +137,25 @@ class AdaptiveLearningLoopTest {
             task = task,
             plan = plan,
             diagnosticBriefing = "Schreibkompetenz ist noch nicht stabil belegt.",
-            sourceResource = source
+            sourceResource = sourceWithFullText
         ).getOrThrow()
         assertEquals(3, prompts.size)
         assertTrue(generatedRequests.first().contains(source.title))
         assertTrue(generatedRequests.first().contains(source.url))
         assertTrue(generatedRequests.first().contains("do not claim"))
-        assertTrue(generatedRequests.first().contains("full article/video"))
+        assertTrue(generatedRequests.first().contains("überprüfbare zusätzliche Belege"))
 
         controller.persistAdaptiveTaskProductionPrompts(task, prompts)
         val storedPrompts = dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
         assertEquals(3, storedPrompts.size)
         assertEquals(source.title, storedPrompts.first().sourceResourceTitle)
         assertEquals(source.url, storedPrompts.first().sourceResourceUrl)
+        val promptVersion = dao.getGeneratedContentVersions(
+            "adaptive-production:${task.taskId}:${task.stage}:${task.cycleNumber}:0"
+        ).single()
+        assertEquals("gemini-3.8-flash", promptVersion.modelVersion)
+        assertEquals("adaptive-production-v2", promptVersion.promptVersion)
+        assertEquals("APPROVED", promptVersion.qualityStatus)
 
         val state = controller.buildMasterControlState(
             pillars = dao.getAllPillarMasteryOnce(),
@@ -182,7 +194,7 @@ class AdaptiveLearningLoopTest {
         assertEquals(3, evidence.size)
         assertTrue(evidence.all { it.scorePercent == 84 })
         val persistedResults = dao.getValidObservationsForTask("WRITING")
-            .filter { it.itemVersion.startsWith(task.taskId) }
+            .filter { it.promptId in prompts.map { prompt -> prompt.promptId } }
         assertEquals(3, persistedResults.size)
         assertTrue(persistedResults.all { it.evaluatorVersion.contains("gemini-3.8-flash") })
     }
@@ -245,5 +257,246 @@ class AdaptiveLearningLoopTest {
             diagnosticBriefing = "Schreibe präzise."
         )
         assertTrue(incomplete.isFailure)
+    }
+
+    @Test
+    fun `reading remediation records comparable skill evidence and versions generated content`() = runTest {
+        val baseline = LearningObservationEntity(
+            observationId = "reading-prior",
+            sessionId = null,
+            taskType = "READING_COMPREHENSION",
+            itemVersion = "reading-comprehension-c1-v1",
+            pillarId = C1Pillar.RHETORIK.id,
+            scorePercent = 48,
+            dimensionsJson = """{"inference":42,"argument":54}""",
+            rawEvidenceJson = """{"source":"test"}""",
+            evaluatorVersion = "fixture-v1",
+            confidence = 0.9f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = System.currentTimeMillis(),
+            skillId = C1SkillDomain.READING.id
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(baseline)))
+        )
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val passage = """
+            Kommunale Bibliotheken werden häufig als Orte des Zugangs zu Wissen beschrieben. Ihre
+            Bedeutung erschöpft sich jedoch nicht darin, Bücher bereitzustellen. Wer keinen ruhigen
+            Arbeitsplatz oder keine stabile Internetverbindung besitzt, kann dort lernen, recherchieren
+            und Unterstützung finden. Gleichzeitig verändert die Digitalisierung die Erwartungen an
+            solche Einrichtungen: Neben gedruckten Medien werden Beratung, digitale Werkzeuge und
+            Begegnungsräume wichtiger. Daraus folgt nicht, dass die klassische Ausleihe überflüssig
+            wäre. Vielmehr hängt die Zukunft der Bibliothek davon ab, verschiedene Nutzungsformen zu
+            verbinden und ihre Angebote an den konkreten Bedürfnissen der Bevölkerung auszurichten.
+            Eine rein technische Modernisierung reicht dafür ebenso wenig aus wie die bloße Bewahrung
+            gewohnter Strukturen. Entscheidend ist, ob die Einrichtung Teilhabe tatsächlich erleichtert.
+        """.trimIndent()
+        val firstItems = readingItems("reading-v1", passage)
+        val readingGemini = GeminiC1Service(AdaptiveGeminiJsonClient { error("No network call expected.") })
+        readingGemini.validateSharedReadingPassage(firstItems)
+        assertTrue(
+            runCatching {
+                readingGemini.validateSharedReadingPassage(
+                    firstItems.mapIndexed { index, item ->
+                        if (index == 1) item.copy(contextSnippet = item.contextSnippet + " Ein Zusatzsatz.")
+                        else item
+                    }
+                )
+            }.isFailure
+        )
+
+        val firstSaved = controller.persistAdaptiveTaskDrills(task, firstItems)
+        val secondSaved = controller.persistAdaptiveTaskDrills(task, readingItems("reading-v2", passage))
+        val contentKey = requireNotNull(firstSaved.first().generatedContentKey)
+        val versions = db.diagnosticDao().getGeneratedContentVersions(contentKey)
+        assertEquals(2, versions.size)
+        assertEquals(listOf(2), versions.filter { it.isActive }.map { it.versionNumber })
+        assertTrue(versions.all { it.modelVersion == "gemini-3.8-flash" })
+
+        assertTrue(
+            controller.rejectGeneratedContentVersion(
+                versionId = versions.first { it.isActive }.versionId,
+                reason = "The generated answer key was incorrect."
+            )
+        )
+        val restored = db.diagnosticDao().getAiQuizOnce()
+            .single { it.generatedContentKey == contentKey }
+        assertEquals(firstSaved.first().id, restored.id)
+        assertEquals(1, db.diagnosticDao().getGeneratedContentVersions(contentKey).single { it.isActive }.versionNumber)
+
+        val scoredItem = firstSaved.first()
+        controller.recordQuizAnswer(
+            item = scoredItem,
+            isCorrect = true,
+            responseTimeMs = 8_000L
+        )
+        val comparable = db.diagnosticDao().getComparableLearningObservations(
+            taskType = "READING_COMPREHENSION",
+            itemVersion = "reading-comprehension-c1-v1"
+        )
+        assertEquals(1, comparable.size)
+        assertEquals(C1SkillDomain.READING.id, comparable.single().skillId)
+        assertEquals(100, comparable.single().scorePercent)
+        assertEquals("reading-v1-0", firstSaved.first().id)
+        assertEquals("reading-v2-0", secondSaved.first().id)
+    }
+
+    @Test
+    fun `controller schedules a reading baseline without treating missing data as weakness`() {
+        val plan = AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(emptyList()))
+        assertNotNull(plan)
+        assertEquals(C1SkillDomain.READING, plan?.skill)
+        assertEquals(0, plan?.evidenceCount)
+        assertTrue(plan?.evidenceSummaryDe?.contains("keine bewertete Aufgabe") == true)
+    }
+
+    @Test
+    fun `weekly activity history is persisted from real app activity`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val config = requireNotNull(dao.getControllerConfigOnce()).copy(streakDays = 5)
+        val withoutHistory = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = config
+        )
+        assertFalse(withoutHistory.recentStudyDaysActive.any { it })
+
+        val item = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllQuizItems().first()
+        controller.recordQuizAnswer(
+            item = item,
+            selectedIndex = item.correctIndex,
+            isCorrect = true,
+            responseTimeMs = 5_000L
+        )
+
+        val today = System.currentTimeMillis() / 86_400_000L
+        val activity = requireNotNull(dao.getDailyActivity(today))
+        assertEquals(1, activity.activityCount)
+
+        val state = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            dailyActivity = listOf(activity)
+        )
+        assertTrue(state.recentStudyDaysActive.last())
+        assertEquals(1, state.recentStudyDaysActive.count { it })
+    }
+
+    private fun readingItems(prefix: String, passage: String): List<C1QuizItem> {
+        val questions = listOf(
+            "Welche Hauptfunktion der Bibliothek wird neben der Ausleihe hervorgehoben?",
+            "Welcher Zusammenhang besteht zwischen Digitalisierung und den Angeboten?",
+            "Welche Schlussfolgerung lässt sich aus dem Text ziehen?"
+        )
+        return questions.mapIndexed { index, question ->
+            C1QuizItem(
+                id = "$prefix-$index",
+                pillar = C1Pillar.RHETORIK,
+                difficulty = 3,
+                archetype = ErrorArchetype.REGISTER_COLLOCATION,
+                promptDe = question,
+                contextSnippet = passage,
+                options = listOf("Option A", "Option B", "Option C", "Option D"),
+                correctIndex = 0,
+                visualDiagram = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                explanationDe = "Die Antwort folgt aus dem Text.",
+                explanationEn = "The answer follows from the passage.",
+                trapNote = "",
+                isAiGenerated = true,
+                assessedSkillId = C1SkillDomain.READING.id
+            )
+        }
+    }
+
+    @Test
+    fun `remediation targets the weakest scored assessment dimension`() {
+        val observations = listOf(
+            LearningObservationEntity(
+                observationId = "writing-dimensions-1",
+                sessionId = null,
+                taskType = "WRITING",
+                itemVersion = "writing-v1",
+                pillarId = C1Pillar.RHETORIK.id,
+                scorePercent = 72,
+                dimensionsJson = """{"grammar":84,"coherence":42,"correct":false}""",
+                rawEvidenceJson = "{}",
+                evaluatorVersion = "fixture-v1",
+                confidence = 0.9f,
+                isValid = true,
+                validityReason = null,
+                promptId = null,
+                recordingUri = null,
+                createdAt = 1L,
+                skillId = C1SkillDomain.WRITING.id
+            ),
+            LearningObservationEntity(
+                observationId = "writing-dimensions-2",
+                sessionId = null,
+                taskType = "WRITING",
+                itemVersion = "writing-v2",
+                pillarId = C1Pillar.RHETORIK.id,
+                scorePercent = 74,
+                dimensionsJson = """{"grammar":80,"coherence":50}""",
+                rawEvidenceJson = "{}",
+                evaluatorVersion = "fixture-v1",
+                confidence = 0.9f,
+                isValid = true,
+                validityReason = null,
+                promptId = null,
+                recordingUri = null,
+                createdAt = 2L,
+                skillId = C1SkillDomain.WRITING.id
+            )
+        )
+
+        val evidence = AdaptiveRemediationPlanner.summarize(observations)
+            .single { it.skill == C1SkillDomain.WRITING }
+        val plan = requireNotNull(AdaptiveRemediationPlanner.createPlan(listOf(evidence)))
+
+        assertEquals("coherence", evidence.weakestDimension)
+        assertEquals(46, evidence.weakestDimensionScorePercent)
+        assertTrue(plan.objectiveDe.contains("coherence (46%)"))
+        assertTrue(plan.taskConstraintDe.contains("coherence (46%)"))
+    }
+
+    @Test
+    fun `curriculum completion does not create learner skill evidence`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val unit = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllRepoUnits().first()
+
+        controller.recordRepoUnitStep(unit.id, "VISUAL")
+
+        val state = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            mistakes = dao.getMistakeLedgerOnce(),
+            unitProgress = dao.getRepoUnitProgressOnce(),
+            learningObservations = dao.getRecentLearningObservations(200)
+        )
+        val updatedUnit = state.prioritizedRepoUnits.single { it.unit.id == unit.id }
+
+        assertEquals(1, updatedUnit.completedStepsCount)
+        assertFalse(updatedUnit.hasScoredEvidence)
+        assertEquals(0, updatedUnit.masteryPercent)
+        assertFalse(state.hasScoredSkillEvidence)
+        assertEquals("Noch nicht eingestuft", state.cefrLevel)
     }
 }

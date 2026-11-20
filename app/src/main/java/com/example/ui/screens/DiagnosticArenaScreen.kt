@@ -149,7 +149,11 @@ fun DiagnosticArenaScreen(
                             border = BorderStroke(1.dp, palette.borderStroke)
                         ) {
                             Text(
-                                text = "${controlState.cefrLevel} · ${controlState.overallC1Index.roundToInt()}%",
+                                text = if (controlState.hasScoredSkillEvidence) {
+                                    "${controlState.cefrLevel} · ${controlState.overallC1Index.roundToInt()}%"
+                                } else {
+                                    "Noch keine bewertete Sprach-Evidenz"
+                                },
                                 style = MonoTelemetryStyle.copy(fontWeight = FontWeight.Bold),
                                 color = palette.primaryAccent,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -213,7 +217,9 @@ fun DiagnosticArenaScreen(
                                 color = palette.textPrimary
                             )
                             Text(
-                                text = "Accuracy: ${arenaState.correctInSession}/${arenaState.totalQuestions} · C1 Index: ${controlState.overallC1Index.roundToInt()}% · Pruned: ${controlState.paretoSummary.prunedItemsCount}",
+                                text = "Accuracy: ${arenaState.correctInSession}/${arenaState.totalQuestions} · " +
+                                    "C1-Index: ${if (controlState.hasScoredSkillEvidence) "${controlState.overallC1Index.roundToInt()}% (intern)" else "noch nicht eingestuft"} · " +
+                                    "Pruned: ${controlState.paretoSummary.prunedItemsCount}",
                                 style = MonoTelemetryStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                                 color = palette.textSecondary
                             )

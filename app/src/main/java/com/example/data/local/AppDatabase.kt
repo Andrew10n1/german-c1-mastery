@@ -26,9 +26,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AdaptiveTaskEvidenceEntity::class,
         AdaptiveTaskPromptEntity::class,
         LearningObservationEntity::class,
-        SpeakingRecordingEntity::class
+        SpeakingRecordingEntity::class,
+        GeneratedContentVersionEntity::class,
+        DailyActivityEntity::class
     ],
-    version = 8,
+    version = 10,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -203,6 +205,60 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN generatedContentKey TEXT")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN sourceResourceAccessNote TEXT")
+                db.execSQL("ALTER TABLE adaptive_learning_tasks ADD COLUMN sourceResourceAccessNote TEXT")
+                db.execSQL("ALTER TABLE adaptive_task_prompts ADD COLUMN sourceResourceAccessNote TEXT")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS generated_content_versions (
+                        versionId TEXT NOT NULL PRIMARY KEY,
+                        contentKey TEXT NOT NULL,
+                        versionNumber INTEGER NOT NULL,
+                        contentType TEXT NOT NULL,
+                        payloadJson TEXT NOT NULL,
+                        modelVersion TEXT NOT NULL,
+                        promptVersion TEXT NOT NULL,
+                        sourceResourceTitle TEXT,
+                        sourceResourceUrl TEXT,
+                        qualityStatus TEXT NOT NULL,
+                        qualityDetails TEXT NOT NULL,
+                        isActive INTEGER NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS index_generated_content_versions_contentKey_versionNumber ON generated_content_versions(contentKey, versionNumber)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_generated_content_versions_contentKey_createdAt ON generated_content_versions(contentKey, createdAt)"
+                )
+            }
+        }
+
+        private val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS daily_activity (
+                        epochDay INTEGER NOT NULL PRIMARY KEY,
+                        activityCount INTEGER NOT NULL,
+                        lastActivityAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
+        internal val migrations: List<Migration> = listOf(
+            MIGRATION_3_4,
+            MIGRATION_4_5,
+            MIGRATION_5_6,
+            MIGRATION_6_7,
+            MIGRATION_7_8,
+            MIGRATION_8_9,
+            MIGRATION_9_10
+        )
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -210,8 +266,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "german_c1_diagnostic.db"
                 )
-                    .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
-                    .fallbackToDestructiveMigration(true)
+                    .addMigrations(*migrations.toTypedArray())
                     .build()
                     .also { INSTANCE = it }
             }

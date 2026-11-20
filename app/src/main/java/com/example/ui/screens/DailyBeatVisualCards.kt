@@ -57,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -73,6 +74,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -80,6 +82,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.PersonalizedExercise
 import com.example.ui.SpontaneousEvalUiState
@@ -104,6 +107,7 @@ internal fun EmbeddedAdaptiveProbeBeat(
     onSpeakPhrase: (String) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
+    val uriHandler = LocalUriHandler.current
     val probes = beat.quizProbes
     var probeIdx by remember(beat.id) { mutableIntStateOf(0) }
     var selectedOpt by remember(beat.id, probeIdx) { mutableStateOf<Int?>(null) }
@@ -112,6 +116,7 @@ internal fun EmbeddedAdaptiveProbeBeat(
 
     val item = probes.getOrNull(probeIdx) ?: return
     val accent = pillarAccentColor(item.pillar)
+    val isReading = item.assessedSkillId == C1SkillDomain.READING.id
     val badges = listOf("A", "B", "C", "D")
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -135,7 +140,7 @@ internal fun EmbeddedAdaptiveProbeBeat(
                         border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = item.pillar.shortLabel.uppercase(),
+                            text = if (isReading) "LESEVERSTEHEN" else item.pillar.shortLabel.uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = accent,
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -184,13 +189,20 @@ internal fun EmbeddedAdaptiveProbeBeat(
                     }
                 }
 
-                // Visual Concept Blueprint Shown BEFORE Answering (Imprint Visual Schema Mode)
-                VisualConceptInfographic(
-                    diagramType = item.visualDiagram,
-                    formulaBefore = item.trapNote.ifBlank { item.contextSnippet },
-                    formulaAfter = if (submitted) item.options[item.correctIndex] else "[ ? · C1-Muster wählen ]",
-                    highlightRule = if (submitted) item.explanationDe else item.promptDe
-                )
+                if (!isReading) {
+                    VisualConceptInfographic(
+                        diagramType = item.visualDiagram,
+                        formulaBefore = item.trapNote.ifBlank { item.contextSnippet },
+                        formulaAfter = if (submitted) item.options[item.correctIndex] else "[ ? · C1-Muster wählen ]",
+                        highlightRule = if (submitted) item.explanationDe else item.promptDe
+                    )
+                } else {
+                    Text(
+                        text = "Lies den Text und beantworte anschließend drei Fragen zu Aussage, Begründung und Schlussfolgerung.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
 
                 // Dark Imprint Focal Stage with Spoken Audio Trigger
                 Surface(
@@ -239,10 +251,40 @@ internal fun EmbeddedAdaptiveProbeBeat(
                             } else {
                                 item.contextSnippet
                             },
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            style = if (isReading) MaterialTheme.typography.bodyMedium
+                            else MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.imprintStageText,
                             modifier = Modifier.weight(1f)
                         )
+                    }
+                }
+
+                if (isReading) {
+                    Text(
+                        text = item.promptDe,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    val sourceTitle = item.sourceResourceTitle
+                    val sourceUrl = item.sourceResourceUrl
+                    Text(
+                        text = buildString {
+                            if (!sourceTitle.isNullOrBlank() && !sourceUrl.isNullOrBlank()) {
+                                append("Der Übungstext ist neu verfasst; die Quelle dient nur als Themenimpuls.")
+                                item.sourceResourceAccessNote?.takeIf { it.isNotBlank() }?.let {
+                                    append(" Zugriff: $it.")
+                                }
+                            } else {
+                                append("Eigenständig erstellter Übungstext; keine externe Quelle verfügbar.")
+                            }
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    if (!sourceTitle.isNullOrBlank() && !sourceUrl.isNullOrBlank()) {
+                        TextButton(onClick = { uriHandler.openUri(sourceUrl) }) {
+                            Text("Themenquelle öffnen: $sourceTitle", maxLines = 1)
+                        }
                     }
                 }
 

@@ -129,14 +129,10 @@ fun DailySessionScreen(
         controlState.streakDays > 0 ||
         completedUnitsCount > 0
     val totalUnitsCount = controlState.prioritizedRepoUnits.size.coerceAtLeast(28)
-    val totalCompletionPct = remember(controlState.overallC1Index, controlState.prioritizedRepoUnits, hasAnyActivity) {
-        if (!hasAnyActivity) 0
-        else {
-            val stepsDone = controlState.prioritizedRepoUnits.sumOf { it.completedStepsCount }
-            val stepsTotal = (totalUnitsCount * 4).coerceAtLeast(1)
-            val unitRatioPct = (stepsDone.toFloat() / stepsTotal.toFloat()) * 100f
-            ((controlState.overallC1Index * 0.65f) + (unitRatioPct * 0.35f)).roundToInt().coerceIn(0, 100)
-        }
+    val totalCompletionPct = remember(controlState.prioritizedRepoUnits, totalUnitsCount) {
+        val stepsDone = controlState.prioritizedRepoUnits.sumOf { it.completedStepsCount }
+        val stepsTotal = (totalUnitsCount * 4).coerceAtLeast(1)
+        ((stepsDone.toFloat() / stepsTotal.toFloat()) * 100f).roundToInt().coerceIn(0, 100)
     }
     val topPillarSnap = controlState.pillarSnapshots.firstOrNull()
     val dailyGoalProgress = if (controlState.minutesToday <= 0) 0f else {
@@ -918,7 +914,7 @@ fun DailySessionScreen(
                 }
             }
 
-            // 5. TOTAL C1 COMPLETION OVERVIEW CARD ("GESAMTFORTSCHRITT")
+            // 5. Curriculum completion is tracked separately from scored skill evidence.
             LuxuryGlassSurface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -946,7 +942,7 @@ fun DailySessionScreen(
                                 modifier = Modifier.size(19.dp)
                             )
                             Text(
-                                text = "GESAMTFORTSCHRITT",
+                                text = "CURRICULUM-FORTSCHRITT",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = palette.textPrimary
                             )
@@ -971,7 +967,7 @@ fun DailySessionScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "C1-Gesamtabschluss (${controlState.cefrLevel})",
+                                text = "Curriculum-Fortschritt",
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                                 color = palette.textSecondary
                             )
@@ -996,33 +992,47 @@ fun DailySessionScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        HomeReadinessMiniBar(
-                            label = "Live-C1",
-                            percent = if (!hasAnyActivity) 0 else controlState.functionalC1ReadinessPercent,
-                            color = palette.primaryAccent,
-                            modifier = Modifier.weight(1f)
-                        )
-                        HomeReadinessMiniBar(
-                            label = "Goethe-C1",
-                            percent = if (!hasAnyActivity) 0 else controlState.examReadinessPercent,
-                            color = palette.secondaryAccent,
-                            modifier = Modifier.weight(1f)
-                        )
+                        if (controlState.hasFunctionalReadinessEvidence) {
+                            HomeReadinessMiniBar(
+                                label = "Interne C1-Schätzung",
+                                percent = controlState.functionalC1ReadinessPercent,
+                                color = palette.primaryAccent,
+                                modifier = Modifier.weight(1f)
+                            )
+                        } else {
+                            Text(
+                                text = "C1-Schätzung: noch keine passende Evidenz",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        if (controlState.hasExamReadinessEvidence) {
+                            HomeReadinessMiniBar(
+                                label = "Interne Prüfungs-Schätzung",
+                                percent = controlState.examReadinessPercent,
+                                color = palette.secondaryAccent,
+                                modifier = Modifier.weight(1f)
+                            )
+                        } else {
+                            Text(
+                                text = "Prüfung: noch keine passende Evidenz",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
             }
 
             // 6. DAILY STREAK & MOMENTUM CARD
-            val activeStreakWindow = remember(controlState.streakDays) {
-                val activeCount = controlState.streakDays.coerceIn(0, 7)
-                List(7) { idx -> idx >= 7 - activeCount }
-            }
             ImprintStreakTrackerComponent(
                 streakDays = controlState.streakDays,
                 minutesToday = controlState.minutesToday,
                 dailyGoalMinutes = controlState.dailyGoalMinutes,
                 totalXp = controlState.totalXp,
-                recentStudyDaysActive = activeStreakWindow
+                recentStudyDaysActive = controlState.recentStudyDaysActive
             )
 
             Spacer(Modifier.height(14.dp))

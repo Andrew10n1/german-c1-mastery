@@ -93,7 +93,9 @@ data class SkillEvidenceSnapshot(
     val recentChangePoints: Int?,
     val meanConfidence: Float?,
     val lastObservedAt: Long?,
-    val primaryPillar: C1Pillar?
+    val primaryPillar: C1Pillar?,
+    val weakestDimension: String? = null,
+    val weakestDimensionScorePercent: Int? = null
 )
 
 data class AdaptiveRemediationPlan(
@@ -123,7 +125,8 @@ data class AdaptiveProductionPrompt(
     val instructionDe: String,
     val targetObjectiveDe: String,
     val sourceResourceTitle: String? = null,
-    val sourceResourceUrl: String? = null
+    val sourceResourceUrl: String? = null,
+    val sourceResourceAccessNote: String? = null
 )
 
 data class AdaptiveProductionAssessment(
@@ -239,7 +242,9 @@ data class C1QuizItem(
     val remediationCycle: Int? = null,
     val assessedSkillId: String? = null,
     val sourceResourceTitle: String? = null,
-    val sourceResourceUrl: String? = null
+    val sourceResourceUrl: String? = null,
+    val generatedContentKey: String? = null,
+    val sourceResourceAccessNote: String? = null
 )
 
 data class C1VocabCard(

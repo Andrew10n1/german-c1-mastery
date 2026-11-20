@@ -10,6 +10,7 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
+import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.resource.GermanLearningResource
@@ -157,10 +158,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val learningObservations: StateFlow<List<LearningObservationEntity>> = dao.observeValidLearningObservations()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val generatedContentVersions: StateFlow<List<GeneratedContentVersionEntity>> =
+        dao.observeGeneratedContentVersions()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val _recordingActionError = MutableStateFlow<String?>(null)
     val recordingActionError: StateFlow<String?> = _recordingActionError.asStateFlow()
+    private val _generatedContentActionError = MutableStateFlow<String?>(null)
+    val generatedContentActionError: StateFlow<String?> = _generatedContentActionError.asStateFlow()
 
-    private val coreTelemetryFlow = combine(
+    private val coreTelemetryBaseFlow = combine(
         dao.observeAllPillarMastery(),
         dao.observeErrorPatterns(),
         dao.observeSrsStates(),
@@ -168,6 +174,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         dao.observeControllerConfig()
     ) { pillars, errors, srs, logs, config ->
         CoreTelemetryBundle(pillars, errors, srs, logs, config)
+    }
+    private val coreTelemetryFlow = combine(
+        coreTelemetryBaseFlow,
+        dao.observeDailyActivity()
+    ) { core, dailyActivity ->
+        core.copy(dailyActivity = dailyActivity)
     }
 
     private val curriculumMutationFlow = combine(
@@ -256,7 +268,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             commanderOverride = sources.commanderConfig,
             learningObservations = sources.learningObservations,
             adaptiveTasks = sources.adaptiveTasks,
-            adaptiveTaskPrompts = sources.adaptiveTaskPrompts
+            adaptiveTaskPrompts = sources.adaptiveTaskPrompts,
+            dailyActivity = core.dailyActivity
         )
     }.stateIn(
         scope = viewModelScope,
@@ -699,6 +712,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     require(audioFile.parentFile == recordingsDirectory && audioFile.extension == "wav") {
                         "Recording path is outside the app's recording directory."
                     }
+
                     if (audioFile.exists() && !audioFile.delete()) {
                         throw IllegalStateException("Could not delete the saved audio file.")
                     }
@@ -709,6 +723,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 _recordingActionError.value = e.localizedMessage ?: "Aufnahme konnte nicht gelöscht werden."
+            }
+        }
+    }
+
+    fun rejectGeneratedContentVersion(versionId: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _generatedContentActionError.value = null
+            try {
+                val rejected = diagnosticController.rejectGeneratedContentVersion(
+                    versionId = versionId,
+                    reason = "Vom Lernenden als fehlerhaft markiert."
+                )
+                if (!rejected) {
+                    _generatedContentActionError.value = "Die generierte Version ist nicht mehr verfügbar."
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _generatedContentActionError.value =
+                    error.localizedMessage ?: "Die Version konnte nicht zurückgesetzt werden."
             }
         }
     }
@@ -1257,7 +1291,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val errors: List<com.example.data.local.ErrorPatternEntity>,
         val srs: List<com.example.data.local.SrsCardStateEntity>,
         val logs: List<com.example.data.local.DiagnosticSessionLogEntity>,
-        val config: com.example.data.local.ControllerConfigEntity?
+        val config: com.example.data.local.ControllerConfigEntity?,
+        val dailyActivity: List<com.example.data.local.DailyActivityEntity> = emptyList()
     )
 
     private data class ControlStateSources(

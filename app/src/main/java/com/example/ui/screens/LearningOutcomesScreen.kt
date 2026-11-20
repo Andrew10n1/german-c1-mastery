@@ -31,11 +31,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.MasterControlState
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.LearningObservationEntity
+import com.example.data.local.GeneratedContentVersionEntity
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ErrorArchetype
 import com.example.ui.theme.LocalVibePalette
@@ -45,13 +47,17 @@ fun LearningOutcomesScreen(
     controlState: MasterControlState,
     recordings: List<SpeakingRecordingEntity>,
     observations: List<LearningObservationEntity>,
+    generatedContentVersions: List<GeneratedContentVersionEntity>,
     recordingActionError: String?,
+    generatedContentActionError: String?,
     onDeleteRecording: (String) -> Unit,
+    onRejectGeneratedContentVersion: (String) -> Unit,
     onSaveBenchmark: (
         String, String, String, String, Int, Int, Int, String
     ) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val uriHandler = LocalUriHandler.current
     var recordingId by remember { mutableStateOf("") }
     var promptId by remember { mutableStateOf("") }
     var transcript by remember { mutableStateOf("") }
@@ -72,43 +78,116 @@ fun LearningOutcomesScreen(
         Text("Diese Kennzahlen nutzen tatsächliche Antworten statt Aktivitätsabschluss.")
         MasteryConstellation(controlState)
         ErrorDnaCard(controlState)
-        Text("C1-Readiness: ${controlState.functionalC1ReadinessPercent}%")
-        Text("Exam-Readiness: ${controlState.examReadinessPercent}%")
+        if (controlState.hasFunctionalReadinessEvidence) {
+            Text("Interne Funktions-C1-Schätzung: ${controlState.functionalC1ReadinessPercent}%")
+        } else {
+            Text("Funktions-C1-Schätzung: noch keine passende bewertete Evidenz")
+        }
+        if (controlState.hasExamReadinessEvidence) {
+            Text("Interne Prüfungsbereitschafts-Schätzung: ${controlState.examReadinessPercent}%")
+        } else {
+            Text("Prüfungsbereitschaft: noch keine passende bewertete Evidenz")
+        }
+        if (controlState.hasScoredSkillEvidence) {
+            Text(
+                "Sprachband: ${controlState.cefrLevel}. Diese interne Schätzung ist keine CEFR-Zertifizierung.",
+                color = LocalVibePalette.current.textSecondary
+            )
+        } else {
+            Text("Sprachband: noch nicht eingestuft")
+        }
         Text("Antwortzeitindex: ${controlState.precisionTelemetry.automaticityIndexPercent?.let { "$it%" } ?: "noch keine Daten"}")
         Text("Median-Latenz: ${controlState.precisionTelemetry.medianResponseSeconds?.let { "${it}s" } ?: "noch keine Daten"}")
 
-        Text("Bewertete Lernverläufe", style = MaterialTheme.typography.titleMedium)
+        Text("Deine persönliche Baseline & Lernverläufe", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Der erste gültige Wert je Aufgabenformat ist dein persönlicher Ausgangspunkt; spätere Werte stammen aus neuen Aufgaben.",
+            style = MaterialTheme.typography.bodySmall,
+            color = LocalVibePalette.current.textSecondary
+        )
         val comparableGroups = observations
+            .filter { it.isValid && it.scorePercent != null }
             .groupBy { it.taskType to it.itemVersion }
             .entries
-            .filter { it.value.size >= 2 }
+            .sortedByDescending { entry -> entry.value.minOfOrNull { it.createdAt } ?: Long.MAX_VALUE }
             .take(6)
         if (comparableGroups.isEmpty()) {
-            Text("Noch keine wiederholten, vergleichbaren Bewertungen vorhanden.")
+            Text("Deine Baseline entsteht mit den ersten bewerteten Aufgaben.")
         } else {
             comparableGroups.forEach { (key, group) ->
                 val ordered = group.sortedBy { it.createdAt }
                 val firstScore = ordered.first().scorePercent ?: return@forEach
                 val latestScore = ordered.last().scorePercent ?: return@forEach
                 Text("${key.first} · ${key.second}", style = MaterialTheme.typography.labelLarge)
-                Text(
-                    "${ordered.size} gültige Bewertungen · $firstScore% → $latestScore% " +
-                        "(${if (latestScore >= firstScore) "+" else ""}${latestScore - firstScore} pp)"
-                )
-                ordered.groupBy { it.createdAt / 604_800_000L }
-                    .toSortedMap()
-                    .entries
-                    .toList()
-                    .takeLast(4)
-                    .forEach { (week, weekly) ->
-                        val average = weekly.mapNotNull { it.scorePercent }.average().toInt()
-                        val weekStart = java.util.Date(week * 604_800_000L)
-                        val weekLabel = java.text.SimpleDateFormat(
-                            "yyyy-MM-dd",
-                            java.util.Locale.getDefault()
-                        ).format(weekStart)
-                        Text("Woche ab $weekLabel: $average% (${weekly.size} Bewertungen)")
+                Text("Baseline: $firstScore%")
+                if (ordered.size == 1) {
+                    Text("Noch kein späterer Vergleich vorhanden.")
+                } else {
+                    Text(
+                        "${ordered.size} gültige Bewertungen · zuletzt $latestScore% " +
+                            "(${if (latestScore >= firstScore) "+" else ""}${latestScore - firstScore} pp seit Baseline)"
+                    )
+                    ordered.groupBy { it.createdAt / 604_800_000L }
+                        .toSortedMap()
+                        .entries
+                        .toList()
+                        .takeLast(4)
+                        .forEach { (week, weekly) ->
+                            val average = weekly.mapNotNull { it.scorePercent }.average().toInt()
+                            val weekStart = java.util.Date(week * 604_800_000L)
+                            val weekLabel = java.text.SimpleDateFormat(
+                                "yyyy-MM-dd",
+                                java.util.Locale.getDefault()
+                            ).format(weekStart)
+                            Text("Woche ab $weekLabel: $average% (${weekly.size} Bewertungen)")
+                        }
+                }
+            }
+        }
+
+        Text("Generierte Inhalte & Qualität", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Geprüfte adaptive Inhalte werden versioniert. Fehler melden setzt eine frühere freigegebene Version zurück oder deaktiviert den Inhalt.",
+            style = MaterialTheme.typography.bodySmall,
+            color = LocalVibePalette.current.textSecondary
+        )
+        generatedContentActionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        val activeGeneratedContent = generatedContentVersions
+            .filter { it.isActive && it.qualityStatus == "APPROVED" }
+            .take(8)
+        if (activeGeneratedContent.isEmpty()) {
+            Text("Noch keine versionierten adaptiven Inhalte vorhanden.")
+        } else {
+            activeGeneratedContent.forEach { version ->
+                val hasFallback = generatedContentVersions.any {
+                    it.contentKey == version.contentKey &&
+                        it.versionId != version.versionId &&
+                        it.qualityStatus == "APPROVED"
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        "${version.contentType} · v${version.versionNumber} · ${version.modelVersion}",
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Text(
+                        "Prompt ${version.promptVersion} · ${version.qualityStatus}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    version.sourceResourceTitle?.let { title ->
+                        version.sourceResourceUrl?.let { url ->
+                            TextButton(onClick = { uriHandler.openUri(url) }) {
+                                Text("Quelle: $title")
+                            }
+                        }
                     }
+                    TextButton(onClick = { onRejectGeneratedContentVersion(version.versionId) }) {
+                        Text(
+                            if (hasFallback) "Fehler melden & vorherige Version wiederherstellen"
+                            else "Fehler melden & Inhalt deaktivieren"
+                        )
+                    }
+                    HorizontalDivider()
+                }
             }
         }
 

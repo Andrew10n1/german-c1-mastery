@@ -153,7 +153,9 @@ fun GermanC1AppRoot(
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
     val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
     val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+    val generatedContentVersions by viewModel.generatedContentVersions.collectAsStateWithLifecycle()
     val recordingActionError by viewModel.recordingActionError.collectAsStateWithLifecycle()
+    val generatedContentActionError by viewModel.generatedContentActionError.collectAsStateWithLifecycle()
     val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
     val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
     var pendingAutoStartSession by remember { mutableStateOf(false) }
@@ -440,8 +442,11 @@ fun GermanC1AppRoot(
                             controlState = state,
                             recordings = speakingRecordings,
                             observations = learningObservations,
+                            generatedContentVersions = generatedContentVersions,
                             recordingActionError = recordingActionError,
+                            generatedContentActionError = generatedContentActionError,
                             onDeleteRecording = viewModel::deleteSpeakingRecording,
+                            onRejectGeneratedContentVersion = viewModel::rejectGeneratedContentVersion,
                             onSaveBenchmark = { recordingId, transcript, promptId, raterId, fluency, pronunciation, interaction, notes ->
                                 viewModel.recordHumanSpeakingBenchmark(
                                     recordingId = recordingId,

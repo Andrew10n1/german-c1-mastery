@@ -29,9 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.example.ai.GeminiC1Service
+import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
-import com.example.data.local.LearningObservationEntity
 import com.example.data.local.SpeakingRecordingEntity
+import com.example.domain.engine.DiagnosticController
 import com.example.domain.model.C1SkillDomain
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
@@ -146,6 +147,14 @@ class GeminiLiveVoiceController(
     private val scope: CoroutineScope,
     private val geminiService: GeminiC1Service = GeminiC1Service()
 ) {
+    private val diagnosticController by lazy {
+        DiagnosticController(
+            dao = AppDatabase.getInstance(context).diagnosticDao(),
+            curriculum = C1CurriculumRepository(context),
+            geminiService = geminiService
+        )
+    }
+
     var connectionState by mutableStateOf(LiveConnectionState.IDLE)
         private set
 
@@ -548,16 +557,20 @@ class GeminiLiveVoiceController(
                                 val alignedReport = GermanPhonemeAnalyzer.mergeWithCloudEvaluation(current, cloudRes)
                                 latestPhonemeReport = alignedReport
                                 val observationId = "phoneme_$recordingId"
-                                AppDatabase.getInstance(context).diagnosticDao().upsertLearningObservation(
-                                    LearningObservationEntity(
-                                        observationId = observationId,
-                                        sessionId = null,
-                                        taskType = "PHONEME_PRONUNCIATION",
-                                        itemVersion = activePersona.id,
-                                        pillarId = null,
-                                        scorePercent = cloudRes.overallPronunciationPercent,
-                                        dimensionsJson = org.json.JSONObject(cloudRes.categoryScores).toString(),
-                                        rawEvidenceJson = org.json.JSONObject(
+                                val alignmentConfidence = cloudRes.alignmentEvents
+                                    .map { it.confidence }
+                                    .average()
+                                    .takeIf { it.isFinite() }
+                                    ?.toFloat()
+                                    ?: 0f
+                                diagnosticController.recordLearningObservation(
+                                    observationId = observationId,
+                                    taskType = "PHONEME_PRONUNCIATION",
+                                    itemVersion = "phoneme-alignment-v1-${activePersona.id}",
+                                    pillar = null,
+                                    scorePercent = cloudRes.overallPronunciationPercent,
+                                    dimensionsJson = org.json.JSONObject(cloudRes.categoryScores).toString(),
+                                    rawEvidenceJson = org.json.JSONObject(
                                             mapOf(
                                                 "transcript" to transcript,
                                                 "vadSegmentedDurationMs" to vadSegmentedDurationMs,
@@ -579,18 +592,21 @@ class GeminiLiveVoiceController(
                                                 "flaggedWords" to cloudRes.flaggedWords
                                             )
                                         ).toString(),
-                                        evaluatorVersion = "gemini-audio-phoneme-alignment-v1",
-                                        confidence = (cloudRes.confidence *
-                                            cloudRes.alignmentEvents.map { it.confidence }.average().toFloat())
-                                            .coerceIn(0f, 1f),
-                                        isValid = alignedReport.hasModelEstimatedPhonemeAlignment,
-                                        validityReason = if (alignedReport.hasModelEstimatedPhonemeAlignment) null
-                                            else "No model-estimated phoneme segments.",
-                                        promptId = activePersona.id,
-                                        recordingUri = savedRecordingUri,
-                                        createdAt = System.currentTimeMillis(),
-                                        skillId = C1SkillDomain.SPEAKING.id
-                                    )
+                                    evaluatorVersion = "gemini-audio-phoneme-alignment-v1",
+                                    confidence = (cloudRes.confidence * alignmentConfidence)
+                                        .takeIf { it.isFinite() }
+                                        ?.coerceIn(0f, 1f)
+                                        ?: 0f,
+                                    isValid = alignedReport.hasModelEstimatedPhonemeAlignment &&
+                                        cloudRes.alignmentEvents.isNotEmpty(),
+                                    validityReason = if (
+                                        alignedReport.hasModelEstimatedPhonemeAlignment &&
+                                        cloudRes.alignmentEvents.isNotEmpty()
+                                    ) null
+                                        else "No model-estimated phoneme segments.",
+                                    promptId = activePersona.id,
+                                    recordingUri = savedRecordingUri,
+                                    skillDomain = C1SkillDomain.SPEAKING
                                 )
                                 AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
                                     SpeakingRecordingEntity(
@@ -609,16 +625,14 @@ class GeminiLiveVoiceController(
                     }
                     evaluation.onFailure { failure ->
                         val observationId = "phoneme_$recordingId"
-                        AppDatabase.getInstance(context).diagnosticDao().upsertLearningObservation(
-                            LearningObservationEntity(
-                                observationId = observationId,
-                                sessionId = null,
-                                taskType = "PHONEME_PRONUNCIATION",
-                                itemVersion = activePersona.id,
-                                pillarId = null,
-                                scorePercent = null,
-                                dimensionsJson = "{}",
-                                rawEvidenceJson = org.json.JSONObject(
+                        diagnosticController.recordLearningObservation(
+                            observationId = observationId,
+                            taskType = "PHONEME_PRONUNCIATION",
+                            itemVersion = "phoneme-alignment-v1-${activePersona.id}",
+                            pillar = null,
+                            scorePercent = null,
+                            dimensionsJson = "{}",
+                            rawEvidenceJson = org.json.JSONObject(
                                     mapOf(
                                         "transcript" to transcript,
                                         "vadSegmentedDurationMs" to vadSegmentedDurationMs,
@@ -626,15 +640,13 @@ class GeminiLiveVoiceController(
                                         "failure" to failure.localizedMessage
                                     )
                                 ).toString(),
-                                evaluatorVersion = "evaluation-failed",
-                                confidence = 0f,
-                                isValid = false,
-                                validityReason = failure.localizedMessage ?: "Audio evaluation failed.",
-                                promptId = activePersona.id,
-                                recordingUri = savedRecordingUri,
-                                createdAt = System.currentTimeMillis(),
-                                skillId = C1SkillDomain.SPEAKING.id
-                            )
+                            evaluatorVersion = "evaluation-failed",
+                            confidence = 0f,
+                            isValid = false,
+                            validityReason = failure.localizedMessage ?: "Audio evaluation failed.",
+                            promptId = activePersona.id,
+                            recordingUri = savedRecordingUri,
+                            skillDomain = C1SkillDomain.SPEAKING
                         )
                         AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
                             SpeakingRecordingEntity(

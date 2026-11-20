@@ -100,6 +100,7 @@ data class AdaptiveLearningTaskEntity(
     val sourceResourceTitle: String?,
     val sourceResourceUrl: String?,
     val sourceResourceSummary: String?,
+    val sourceResourceAccessNote: String? = null,
     val createdAt: Long,
     val updatedAt: Long
 )
@@ -137,6 +138,7 @@ data class AdaptiveTaskPromptEntity(
     val targetObjectiveDe: String,
     val sourceResourceTitle: String?,
     val sourceResourceUrl: String?,
+    val sourceResourceAccessNote: String? = null,
     val createdAt: Long
 )
 
@@ -193,6 +195,13 @@ data class ControllerConfigEntity(
     val lastActiveEpochDay: Long,
     val diagnosticCalibrated: Boolean,
     val selectedContextTrackId: String = "GENERAL"
+)
+
+@Entity(tableName = "daily_activity")
+data class DailyActivityEntity(
+    @PrimaryKey val epochDay: Long,
+    val activityCount: Int,
+    val lastActivityAt: Long
 )
 
 @Entity(tableName = "mistake_ledger")
@@ -276,7 +285,32 @@ data class AiGeneratedQuizEntity(
     val remediationCycle: Int? = null,
     val assessedSkillId: String? = null,
     val sourceResourceTitle: String? = null,
-    val sourceResourceUrl: String? = null
+    val sourceResourceUrl: String? = null,
+    val generatedContentKey: String? = null,
+    val sourceResourceAccessNote: String? = null
+)
+
+@Entity(
+    tableName = "generated_content_versions",
+    indices = [
+        Index(value = ["contentKey", "versionNumber"], unique = true),
+        Index(value = ["contentKey", "createdAt"])
+    ]
+)
+data class GeneratedContentVersionEntity(
+    @PrimaryKey val versionId: String,
+    val contentKey: String,
+    val versionNumber: Int,
+    val contentType: String,
+    val payloadJson: String,
+    val modelVersion: String,
+    val promptVersion: String,
+    val sourceResourceTitle: String?,
+    val sourceResourceUrl: String?,
+    val qualityStatus: String,
+    val qualityDetails: String,
+    val isActive: Boolean,
+    val createdAt: Long
 )
 
 @Entity(tableName = "repo_unit_progress")
