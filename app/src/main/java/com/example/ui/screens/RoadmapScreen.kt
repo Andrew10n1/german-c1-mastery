@@ -121,14 +121,14 @@ fun RoadmapScreen(
             val modeMatch = when (filterMode) {
                 RoadmapFilterMode.ALL -> true
                 RoadmapFilterMode.VITAL_80_20 -> item.isParetoVital20
-                RoadmapFilterMode.ACTIVE_OR_DONE -> item.completedStepsCount > 0 || item.masteryPercent >= 78
+                RoadmapFilterMode.ACTIVE_OR_DONE -> item.completedStepsCount > 0
             }
             val stageMatch = selectedStageFilter == -1 || item.unit.stage == selectedStageFilter
             modeMatch && stageMatch
         }
     }
 
-    val completedUnitsCount = orderedUnits.count { it.masteryPercent >= 80 || it.completedStepsCount >= 4 }
+    val completedUnitsCount = orderedUnits.count { it.completedStepsCount >= 4 }
     val totalPhasesDone = orderedUnits.sumOf { it.completedStepsCount }
 
     var showRadarOverlay by remember { mutableStateOf(true) }
@@ -187,11 +187,19 @@ fun RoadmapScreen(
                         // Upgraded 7-Stage Telemetry Circuit Graph (bars + area spline + interactive markers)
                         SevenStageMasteryCircuitGraph(
                             stagesMastery = (0..6).map { stage ->
-                                val stageUnits = orderedUnits.filter { it.unit.stage == stage }
-                                if (stageUnits.isEmpty()) 0 else stageUnits.map { it.masteryPercent }.average().roundToInt()
+                                val stageUnits = orderedUnits.filter {
+                                    it.unit.stage == stage && it.hasScoredEvidence
+                                }
+                                stageUnits.map { it.masteryPercent }.average()
+                                    .takeIf { stageUnits.isNotEmpty() }?.roundToInt()
                             },
                             selectedStage = selectedStageFilter,
                             onSelectStage = { clicked -> selectedStageFilter = clicked }
+                        )
+                        Text(
+                            text = "Sprachwerte stammen nur aus bewerteten Aufgaben; Studio-Abschlüsse zählen separat.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
                         )
 
                         Row(
@@ -256,7 +264,11 @@ fun RoadmapScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = "${controlState.functionalC1ReadinessPercent}% Live",
+                                    text = if (controlState.hasFunctionalReadinessEvidence) {
+                                        "${controlState.functionalC1ReadinessPercent}% interne Schätzung"
+                                    } else {
+                                        "Noch keine bewertete Evidenz"
+                                    },
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = palette.primaryAccent
                                 )
@@ -358,10 +370,8 @@ fun RoadmapScreen(
                     if (showStageDivider) {
                         val stageGroup = stageByNumber[item.unit.stage]
                         val stageAccent = pillarAccentColor(item.unit.mappedPillar)
-                        val stageAvg = stageGroup?.averageMasteryPercent ?: run {
-                            val stageUnits = orderedUnits.filter { it.unit.stage == item.unit.stage }
-                            if (stageUnits.isEmpty()) 0 else stageUnits.map { it.masteryPercent }.average().roundToInt()
-                        }
+                        val stageHasEvidence = stageGroup?.hasScoredEvidence == true
+                        val stageAvg = stageGroup?.averageMasteryPercent ?: 0
 
                         Spacer(Modifier.height(4.dp))
                         RoadmapStageHeader(
@@ -369,7 +379,7 @@ fun RoadmapScreen(
                             title = stageGroup?.stageTitle ?: "C1 Ausbau-Sektor",
                             subtitle = "${stageGroup?.units?.size ?: 4} Einheiten · ${controlState.selectedContextTrack.shortLabel}-Track",
                             accent = stageAccent,
-                            masteryBadge = "$stageAvg% Ø"
+                            masteryBadge = if (stageHasEvidence) "$stageAvg% Ø belegt" else "Noch keine Bewertung"
                         )
                     } else if (prevItem != null) {
                         RoadmapSCurveConnector(

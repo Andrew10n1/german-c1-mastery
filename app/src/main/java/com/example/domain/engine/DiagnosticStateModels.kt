@@ -248,5 +248,9 @@ data class MasterControlState(
     val skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
     val remediationPlan: AdaptiveRemediationPlan? = null,
     val activeAdaptiveTask: AdaptiveLearningTaskEntity? = null,
-    val activeAdaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
+    val activeAdaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
+    val recentStudyDaysActive: List<Boolean> = List(7) { false },
+    val hasScoredSkillEvidence: Boolean = false,
+    val hasFunctionalReadinessEvidence: Boolean = false,
+    val hasExamReadinessEvidence: Boolean = false
 )

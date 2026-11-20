@@ -7,6 +7,8 @@ import com.example.domain.model.AdaptiveInterventionType
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.SkillEvidenceSnapshot
+import org.json.JSONException
+import org.json.JSONObject
 import kotlin.math.roundToInt
 
 object AdaptiveRemediationPlanner {
@@ -82,6 +84,11 @@ object AdaptiveRemediationPlanner {
                 .maxByOrNull { it.value }
                 ?.key
                 ?.let { id -> C1Pillar.entries.firstOrNull { it.id == id } }
+            val weakestDimension = recent
+                .flatMap { parseDimensionScores(it.dimensionsJson).entries }
+                .groupBy { it.key }
+                .mapValues { (_, entries) -> entries.map { it.value }.average().roundToInt() }
+                .minByOrNull { it.value }
 
             SkillEvidenceSnapshot(
                 skill = skill,
@@ -91,7 +98,9 @@ object AdaptiveRemediationPlanner {
                 recentChangePoints = recentChange,
                 meanConfidence = recent.takeIf { it.isNotEmpty() }?.map { it.confidence }?.average()?.toFloat(),
                 lastObservedAt = recent.lastOrNull()?.createdAt,
-                primaryPillar = primaryPillar
+                primaryPillar = primaryPillar,
+                weakestDimension = weakestDimension?.key,
+                weakestDimensionScorePercent = weakestDimension?.value
             )
         }
     }
@@ -107,7 +116,11 @@ object AdaptiveRemediationPlanner {
                 compareBy<SkillEvidenceSnapshot> { it.averageScorePercent }
                     .thenByDescending { it.recentChangePoints ?: Int.MIN_VALUE }
                     .thenBy { it.meanConfidence ?: 1f }
-            ) ?: return null
+            ) ?: return if (evidence.none { it.assessmentCount > 0 }) {
+                createReadingBaselinePlan()
+            } else {
+                null
+            }
 
         val average = requireNotNull(focus.averageScorePercent)
         val targetPillar = focus.primaryPillar ?: defaultPillar(focus.skill)
@@ -116,6 +129,7 @@ object AdaptiveRemediationPlanner {
             average < 75 -> 1
             else -> 0
         }
+
         val objective = when (focus.skill) {
             C1SkillDomain.LISTENING -> "Sprecherhaltung, Kontrastsignale und implizite Schlussfolgerungen sicher unterscheiden."
             C1SkillDomain.READING -> "Kernaussage, Argumentationsstruktur und implizite Position in einem neuen Text sicher erschließen."
@@ -126,6 +140,12 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.PRAGMATICS -> "Intention, Register und Gesprächswirkung in einer kontextgebundenen Reaktion passend steuern."
             C1SkillDomain.TRANSFER -> "Die geübte Sprachhandlung in einen neuen, nicht eingeübten Kontext übertragen."
         }
+        val dimensionTarget = focus.weakestDimension?.let { dimension ->
+            "$dimension (${focus.weakestDimensionScorePercent}%)"
+        }
+        val targetedObjective = if (dimensionTarget == null) objective else {
+            "$objective Schwerpunkt: $dimensionTarget."
+        }
         val constraint = when (focus.skill) {
             C1SkillDomain.LISTENING -> "Erster Durchgang ohne Transkript; benenne anschließend Haltung und ein hörbares Kontrastsignal."
             C1SkillDomain.READING -> "Lies einen neuen Text ohne Wörterbuch; markiere These, Beleg und ein kontextuell erschließbares Schlüsselwort."
@@ -135,6 +155,9 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Vervollständige eine neue Kollokation und formuliere damit einen eigenen Satz im passenden Register."
             C1SkillDomain.PRAGMATICS -> "Reagiere auf einen Gegenimpuls; signalisiere zuerst Verständnis und formuliere dann eine passende Nuance."
             C1SkillDomain.TRANSFER -> "Bearbeite eine neue Situation mit veränderter Rolle und Zielsetzung, ohne die Übungsformulierung zu übernehmen."
+        }
+        val targetedConstraint = if (dimensionTarget == null) constraint else {
+            "$constraint Zielbereich: $dimensionTarget."
         }
         val retryRule = if (average < 65) {
             "Bei einem Fehlversuch einmal eine abgestufte Hinweiskarte geben und mit einem neuen Parallelitem erneut prüfen."
@@ -157,10 +180,13 @@ object AdaptiveRemediationPlanner {
             skill = focus.skill,
             targetPillar = targetPillar,
             evidenceCount = focus.assessmentCount,
-            evidenceSummaryDe = "${focus.skill.labelDe}: Ø $average% aus ${focus.assessmentCount} gültigen Bewertungen$change.",
-            objectiveDe = objective,
+            evidenceSummaryDe = buildString {
+                append("${focus.skill.labelDe}: Ø $average% aus ${focus.assessmentCount} gültigen Bewertungen$change.")
+                dimensionTarget?.let { append(" Schwächste Dimension: $it.") }
+            },
+            objectiveDe = targetedObjective,
             scaffoldingLevel = scaffolding,
-            taskConstraintDe = constraint,
+            taskConstraintDe = targetedConstraint,
             successCriteriaDe = "Mindestens ${if (average < 65) 80 else 82}% in zwei neuen, unabhängigen Aufgaben; keine Aktivitätspunkte als Masterynachweis.",
             minimumScorePercent = if (average < 65) 80 else 82,
             maxAttempts = 2,
@@ -181,6 +207,25 @@ object AdaptiveRemediationPlanner {
     fun shouldRetry(plan: AdaptiveRemediationPlan, attemptsUsed: Int, scorePercent: Int): Boolean =
         attemptsUsed < plan.maxAttempts && scorePercent < plan.minimumScorePercent
 
+    private fun createReadingBaselinePlan(): AdaptiveRemediationPlan =
+        AdaptiveRemediationPlan(
+            planId = "reading_baseline_${System.currentTimeMillis()}",
+            skill = C1SkillDomain.READING,
+            targetPillar = C1Pillar.RHETORIK,
+            evidenceCount = 0,
+            evidenceSummaryDe = "Für das Leseverstehen liegt noch keine bewertete Aufgabe vor; diese Einheit ermittelt nur deinen persönlichen Ausgangspunkt.",
+            objectiveDe = "Hauptaussage, Argumentationsbezug und eine textgestützte Schlussfolgerung in einem neuen C1-Text erfassen.",
+            scaffoldingLevel = 0,
+            taskConstraintDe = "Lies den neu verfassten Text ohne Wörterbuch und beantworte drei unterschiedliche Verständnisfragen.",
+            successCriteriaDe = "Drei Antworten werden als persönlicher Ausgangswert gespeichert; daraus allein wird keine Mastery abgeleitet.",
+            minimumScorePercent = 67,
+            maxAttempts = 1,
+            retryRuleDe = "Bei unzureichender Evidenz wird kein Score gespeichert; der Controller erstellt später einen neuen Text.",
+            delayedTransferTaskDe = "Nach mindestens 24 Stunden die Argumentation eines neuen Textes aus einem anderen Themenbereich erschließen.",
+            transferDelayHours = 24,
+            interventionType = AdaptiveInterventionType.AUTHENTIC_CONTEXT
+        )
+
     private fun defaultPillar(skill: C1SkillDomain): C1Pillar = when (skill) {
         C1SkillDomain.LISTENING -> C1Pillar.RHETORIK
         C1SkillDomain.READING -> C1Pillar.RHETORIK
@@ -190,5 +235,16 @@ object AdaptiveRemediationPlanner {
         C1SkillDomain.VOCABULARY -> C1Pillar.NOMEN_VERB
         C1SkillDomain.PRAGMATICS -> C1Pillar.MODALPARTIKELN
         C1SkillDomain.TRANSFER -> C1Pillar.RHETORIK
+    }
+
+    private fun parseDimensionScores(json: String): Map<String, Int> = try {
+        val dimensions = JSONObject(json)
+        dimensions.keys().asSequence().mapNotNull { key ->
+            val value = dimensions.opt(key) as? Number ?: return@mapNotNull null
+            val score = value.toDouble()
+            if (score.isFinite() && score in 10.0..100.0) key to score.roundToInt() else null
+        }.toMap()
+    } catch (_: JSONException) {
+        emptyMap()
     }
 }

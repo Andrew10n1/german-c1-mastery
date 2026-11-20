@@ -267,7 +267,8 @@ data class PrioritizedRepoUnit(
     val bookDone: Boolean,
     val situationDone: Boolean,
     val completedStepsCount: Int,
-    val statusBadge: String
+    val statusBadge: String,
+    val hasScoredEvidence: Boolean = false
 )
 
 data class RoadmapStageGroup(
@@ -275,5 +276,6 @@ data class RoadmapStageGroup(
     val stageTitle: String,
     val averageMasteryPercent: Int,
     val hasVital20Unit: Boolean,
-    val units: List<PrioritizedRepoUnit>
+    val units: List<PrioritizedRepoUnit>,
+    val hasScoredEvidence: Boolean = false
 )

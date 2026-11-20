@@ -1249,6 +1249,7 @@ internal fun StintCompletedCard(
     totalSectorsCount: Int = completedCount,
     overallIndexPercent: Int,
     cefrLevel: String = "C1.1",
+    hasScoredEvidence: Boolean = false,
     adaptationSummary: PostSessionAdaptationSummary?,
     onBackToHome: () -> Unit = {},
     onNextStint: () -> Unit,
@@ -1263,8 +1264,16 @@ internal fun StintCompletedCard(
         label = "halo"
     )
 
-    val effectiveTrajectory = adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
-    val effectiveCefr = adaptationSummary?.cefrLevelAfter?.ifBlank { cefrLevel } ?: cefrLevel
+    val effectiveTrajectory = if (hasScoredEvidence) {
+        adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
+    } else {
+        null
+    }
+    val effectiveCefr = if (hasScoredEvidence) {
+        adaptationSummary?.cefrLevelAfter?.ifBlank { cefrLevel } ?: cefrLevel
+    } else {
+        "Noch nicht eingestuft"
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         // HERO CHECKMARK BANNER
@@ -1363,7 +1372,8 @@ internal fun StintCompletedCard(
                         color = palette.primaryAccent.copy(alpha = 0.14f)
                     ) {
                         Text(
-                            text = "C1-Trajektorie · $effectiveCefr · $effectiveTrajectory%",
+                            text = effectiveTrajectory?.let { "C1-Trajektorie · $effectiveCefr · $it%" }
+                                ?: "C1-Trajektorie · noch keine bewertete Sprach-Evidenz",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.primaryAccent,
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -1382,20 +1392,23 @@ internal fun StintCompletedCard(
                             color = palette.textPrimary
                         )
                         Text(
-                            text = "$effectiveTrajectory% · nicht aus Abschlüssen",
+                            text = effectiveTrajectory?.let { "$it% · interne Schätzung, nicht aus Abschlüssen" }
+                                ?: "Noch nicht einschätzbar",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.tertiaryAccent
                         )
                     }
-                    LinearProgressIndicator(
-                        progress = { (effectiveTrajectory / 100f).coerceIn(0f, 1f) },
-                        color = palette.tertiaryAccent,
-                        trackColor = palette.elevatedSurface,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(8.dp)
-                            .clip(RoundedCornerShape(99.dp))
-                    )
+                    effectiveTrajectory?.let { trajectory ->
+                        LinearProgressIndicator(
+                            progress = { (trajectory / 100f).coerceIn(0f, 1f) },
+                            color = palette.tertiaryAccent,
+                            trackColor = palette.elevatedSurface,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                        )
+                    }
                 }
 
                 Text(

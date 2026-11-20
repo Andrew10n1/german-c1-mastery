@@ -4,10 +4,35 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DiagnosticDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDailyActivity(activity: DailyActivityEntity)
+
+    @Query("SELECT * FROM daily_activity ORDER BY epochDay")
+    fun observeDailyActivity(): Flow<List<DailyActivityEntity>>
+
+    @Query("SELECT * FROM daily_activity WHERE epochDay = :epochDay LIMIT 1")
+    suspend fun getDailyActivity(epochDay: Long): DailyActivityEntity?
+
+    @Transaction
+    suspend fun recordDailyActivity(epochDay: Long, timestamp: Long) {
+        val existing = getDailyActivity(epochDay)
+        upsertDailyActivity(
+            if (existing == null) {
+                DailyActivityEntity(epochDay, activityCount = 1, lastActivityAt = timestamp)
+            } else {
+                existing.copy(
+                    activityCount = existing.activityCount + 1,
+                    lastActivityAt = timestamp
+                )
+            }
+        )
+    }
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAdaptiveLearningTask(task: AdaptiveLearningTaskEntity)
 
@@ -251,6 +276,126 @@ interface DiagnosticDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAllAiQuiz(entities: List<AiGeneratedQuizEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAiQuiz(entity: AiGeneratedQuizEntity)
+
+    @Query("DELETE FROM ai_generated_quiz WHERE generatedContentKey = :contentKey")
+    suspend fun deleteAiQuizForContentKey(contentKey: String)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertGeneratedContentVersion(version: GeneratedContentVersionEntity)
+
+    @Transaction
+    suspend fun saveGeneratedQuizVersion(
+        contentKey: String,
+        quiz: AiGeneratedQuizEntity,
+        version: GeneratedContentVersionEntity
+    ) {
+        deactivateGeneratedContentVersions(contentKey)
+        deleteAiQuizForContentKey(contentKey)
+        insertAiQuiz(quiz)
+        insertGeneratedContentVersion(version)
+    }
+
+    @Transaction
+    suspend fun saveGeneratedProductionPromptVersion(
+        contentKey: String,
+        prompt: AdaptiveTaskPromptEntity,
+        version: GeneratedContentVersionEntity
+    ) {
+        deactivateGeneratedContentVersions(contentKey)
+        upsertAdaptiveTaskPrompts(listOf(prompt))
+        insertGeneratedContentVersion(version)
+    }
+
+    @Transaction
+    suspend fun restoreGeneratedQuizVersion(
+        contentKey: String,
+        version: GeneratedContentVersionEntity,
+        quiz: AiGeneratedQuizEntity
+    ) {
+        deactivateGeneratedContentVersions(contentKey)
+        deleteAiQuizForContentKey(contentKey)
+        insertAiQuiz(quiz)
+        activateGeneratedContentVersion(version.versionId)
+    }
+
+    @Transaction
+    suspend fun restoreGeneratedProductionPromptVersion(
+        contentKey: String,
+        version: GeneratedContentVersionEntity,
+        prompt: AdaptiveTaskPromptEntity
+    ) {
+        deactivateGeneratedContentVersions(contentKey)
+        upsertAdaptiveTaskPrompts(listOf(prompt))
+        activateGeneratedContentVersion(version.versionId)
+    }
+
+    @Transaction
+    suspend fun rejectAndRestoreGeneratedQuizVersion(
+        rejectedVersionId: String,
+        reason: String,
+        contentKey: String,
+        fallbackVersion: GeneratedContentVersionEntity?,
+        fallbackQuiz: AiGeneratedQuizEntity?
+    ) {
+        rejectGeneratedContentVersion(rejectedVersionId, reason)
+        deactivateGeneratedContentVersions(contentKey)
+        deleteAiQuizForContentKey(contentKey)
+        if (fallbackVersion != null && fallbackQuiz != null) {
+            insertAiQuiz(fallbackQuiz)
+            activateGeneratedContentVersion(fallbackVersion.versionId)
+        }
+    }
+
+    @Transaction
+    suspend fun rejectAndRestoreGeneratedProductionPromptVersion(
+        rejectedVersionId: String,
+        reason: String,
+        contentKey: String,
+        taskId: String,
+        stage: String,
+        cycle: Int,
+        promptIndex: Int,
+        fallbackVersion: GeneratedContentVersionEntity?,
+        fallbackPrompt: AdaptiveTaskPromptEntity?
+    ) {
+        rejectGeneratedContentVersion(rejectedVersionId, reason)
+        deactivateGeneratedContentVersions(contentKey)
+        deleteAdaptiveTaskPrompt(taskId, stage, cycle, promptIndex)
+        if (fallbackVersion != null && fallbackPrompt != null) {
+            upsertAdaptiveTaskPrompts(listOf(fallbackPrompt))
+            activateGeneratedContentVersion(fallbackVersion.versionId)
+        }
+    }
+
+    @Query("SELECT * FROM generated_content_versions WHERE contentKey = :contentKey ORDER BY versionNumber DESC")
+    suspend fun getGeneratedContentVersions(contentKey: String): List<GeneratedContentVersionEntity>
+
+    @Query("SELECT MAX(versionNumber) FROM generated_content_versions WHERE contentKey = :contentKey")
+    suspend fun getLatestGeneratedContentVersionNumber(contentKey: String): Int?
+
+    @Query("UPDATE generated_content_versions SET isActive = 0 WHERE contentKey = :contentKey")
+    suspend fun deactivateGeneratedContentVersions(contentKey: String)
+
+    @Query("UPDATE generated_content_versions SET isActive = 1 WHERE versionId = :versionId")
+    suspend fun activateGeneratedContentVersion(versionId: String)
+
+    @Query("SELECT * FROM generated_content_versions WHERE versionId = :versionId LIMIT 1")
+    suspend fun getGeneratedContentVersion(versionId: String): GeneratedContentVersionEntity?
+
+    @Query("UPDATE generated_content_versions SET qualityStatus = 'REJECTED', qualityDetails = :reason, isActive = 0 WHERE versionId = :versionId")
+    suspend fun rejectGeneratedContentVersion(versionId: String, reason: String)
+
+    @Query("SELECT * FROM generated_content_versions WHERE isActive = 1 AND qualityStatus = 'APPROVED' ORDER BY createdAt DESC")
+    suspend fun getActiveGeneratedContentVersions(): List<GeneratedContentVersionEntity>
+
+    @Query("SELECT * FROM generated_content_versions ORDER BY createdAt DESC")
+    fun observeGeneratedContentVersions(): Flow<List<GeneratedContentVersionEntity>>
+
+    @Query("DELETE FROM adaptive_task_prompts WHERE taskId = :taskId AND stage = :stage AND cycleNumber = :cycle AND promptIndex = :promptIndex")
+    suspend fun deleteAdaptiveTaskPrompt(taskId: String, stage: String, cycle: Int, promptIndex: Int)
 
     @Query("SELECT * FROM repo_unit_progress")
     fun observeRepoUnitProgress(): Flow<List<RepoUnitProgressEntity>>

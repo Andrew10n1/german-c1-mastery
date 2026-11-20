@@ -299,6 +299,7 @@ fun RoadmapRepoUnitStation(
                     rank = unitOrderNumber,
                     pillar = item.unit.mappedPillar,
                     masteryPercent = item.masteryPercent,
+                    hasScoredEvidence = item.hasScoredEvidence,
                     isVital = item.isParetoVital20 || isPinnedInCommander,
                     isSelected = isExpanded,
                     accent = accent
@@ -308,6 +309,7 @@ fun RoadmapRepoUnitStation(
                     rank = unitOrderNumber,
                     pillar = item.unit.mappedPillar,
                     masteryPercent = item.masteryPercent,
+                    hasScoredEvidence = item.hasScoredEvidence,
                     isVital = item.isParetoVital20 || isPinnedInCommander,
                     isSelected = isExpanded,
                     accent = accent
@@ -600,6 +602,7 @@ private fun SculptedMasteryMedallion(
     rank: Int,
     pillar: C1Pillar,
     masteryPercent: Int,
+    hasScoredEvidence: Boolean,
     isVital: Boolean,
     isSelected: Boolean,
     accent: Color
@@ -634,7 +637,7 @@ private fun SculptedMasteryMedallion(
             drawArc(
                 color = accent,
                 startAngle = -90f,
-                sweepAngle = (masteryPercent.coerceIn(4, 100) / 100f) * 360f,
+                sweepAngle = if (hasScoredEvidence) (masteryPercent.coerceIn(4, 100) / 100f) * 360f else 0f,
                 useCenter = false,
                 topLeft = Offset(pad, pad),
                 size = arcSize,
@@ -655,13 +658,13 @@ private fun SculptedMasteryMedallion(
                 verticalArrangement = Arrangement.Center
             ) {
                 Icon(
-                    imageVector = if (masteryPercent >= 85) Icons.Rounded.Check else pillarIcon(pillar),
+                    imageVector = if (hasScoredEvidence && masteryPercent >= 85) Icons.Rounded.Check else pillarIcon(pillar),
                     contentDescription = pillar.titleDe,
                     tint = if (isSelected) selectedFg else accent,
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
-                    text = "$masteryPercent%",
+                    text = if (hasScoredEvidence) "$masteryPercent%" else "—",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = if (isSelected) selectedFg else palette.textPrimary
                 )
@@ -844,7 +847,7 @@ fun BlueprintOverviewRepoUnitCard(
                     }
                 }
                 Text(
-                    text = "${item.masteryPercent}%",
+                    text = if (item.hasScoredEvidence) "${item.masteryPercent}% Sprach-Evidenz" else "Noch keine Bewertung",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = accent
                 )
@@ -867,7 +870,7 @@ fun BlueprintOverviewRepoUnitCard(
             )
 
             LinearProgressIndicator(
-                progress = { item.masteryPercent / 100f },
+                progress = { item.completedStepsCount / 4f },
                 color = accent,
                 trackColor = accent.copy(alpha = 0.15f),
                 modifier = Modifier

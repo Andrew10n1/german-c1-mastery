@@ -406,8 +406,10 @@ class ExampleRobolectricTest {
         )
 
         assertEquals(42, state.prioritizedPersonalizedExercises.size)
+        assertTrue(state.hasFunctionalReadinessEvidence)
         assertTrue(state.functionalC1ReadinessPercent in 20..99)
-        assertTrue(state.examReadinessPercent in 20..99)
+        assertFalse(state.hasExamReadinessEvidence)
+        assertEquals(0, state.examReadinessPercent)
 
         val trackedEx = state.prioritizedPersonalizedExercises.first { it.exercise.id == sampleEx.id }
         assertTrue(trackedEx.blindListeningDone)
@@ -850,7 +852,11 @@ class ExampleRobolectricTest {
             AdaptiveRemediationPlanner.summarize(listOf(unscored))
                 .all { it.assessmentCount == 0 }
         )
-        assertNull(AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(unscored))))
+        val baselinePlan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(unscored)))
+        )
+        assertEquals(C1SkillDomain.READING, baselinePlan.skill)
+        assertEquals(0, baselinePlan.evidenceCount)
 
         val scored = unscored.copy(
             observationId = "writing-assessment",
@@ -1119,9 +1125,11 @@ class ExampleRobolectricTest {
             accessNoteDe = "Testzugang"
         )
         val xml = """
-            <rss><channel>
+            <rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
                 <item><title>Argumentation im Alltag</title><link>https://news.example.de/argument</link>
-                    <description>Ein kurzer Artikel zu Argumentationsmustern.</description></item>
+                    <description>Ein kurzer Artikel zu Argumentationsmustern.</description>
+                    <content:encoded><![CDATA[<article><p>Der vollständige Feedtext enthält zusätzliche Belege.</p></article>]]></content:encoded>
+                </item>
                 <item><title>Untrusted</title><link>https://evil.example/redirect</link></item>
                 <item><title>Insecure</title><link>http://news.example.de/plain</link></item>
             </channel></rss>
@@ -1133,6 +1141,7 @@ class ExampleRobolectricTest {
         assertEquals("Argumentation im Alltag", resources.single().title)
         assertEquals("https://news.example.de/argument", resources.single().url)
         assertEquals(C1SkillDomain.READING, resources.single().relatedSkills.single())
+        assertTrue(requireNotNull(resources.single().sourceTextContextDe).contains("zusätzliche Belege"))
     }
 
     @Test
@@ -1189,6 +1198,26 @@ class ExampleRobolectricTest {
             3,
             db.diagnosticDao().getAdaptiveTaskEvidence(task.taskId, "REMEDIATE", 0).size
         )
+
+        val dueTransferTask = advanced.copy(dueAt = System.currentTimeMillis())
+        db.diagnosticDao().upsertAdaptiveLearningTask(dueTransferTask)
+        controller.recordQuizAnswer(
+            item = template.copy(
+                id = "adaptive-delayed-transfer",
+                remediationTaskId = dueTransferTask.taskId,
+                remediationStage = dueTransferTask.stage,
+                remediationCycle = dueTransferTask.cycleNumber,
+                assessedSkillId = dueTransferTask.skillId
+            ),
+            selectedIndex = template.correctIndex,
+            isCorrect = true,
+            responseTimeMs = 2_500L
+        )
+        val transferObservation = db.diagnosticDao()
+            .getValidObservationsForTask("DELAYED_TRANSFER")
+            .single()
+        assertEquals(C1SkillDomain.TRANSFER.id, transferObservation.skillId)
+        assertEquals(100, transferObservation.scorePercent)
     }
 
     @Test
