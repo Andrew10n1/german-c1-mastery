@@ -2,11 +2,20 @@ package com.example.ui
 
 import android.app.Application
 import android.content.Context
+import java.io.File
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ai.GeminiC1Service
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
+import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.data.local.AdaptiveTaskPromptEntity
+import com.example.data.local.SpeakingRecordingEntity
+import com.example.data.local.LearningObservationEntity
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanLearningResourceDiscovery
+import com.example.data.resource.ResourceDiscoveryReport
+import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.ui.theme.AppVibeTheme
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
@@ -15,6 +24,8 @@ import com.example.domain.engine.MasterControlState
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
+import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
@@ -27,14 +38,21 @@ import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 
 enum class ArenaMode(val title: String) {
     ADAPTIVE_CAT("80/20 Adaptive CAT"),
@@ -57,6 +75,7 @@ data class ArenaUiState(
     val coveredPillars: Set<C1Pillar> = emptySet(),
     val interventionSlide: VisualSlide? = null,
     val sessionFinished: Boolean = false,
+    val adaptiveTaskSession: Boolean = false,
     val pinnedPillar: C1Pillar? = null,
     val questionStartMs: Long = System.currentTimeMillis()
 )
@@ -82,6 +101,29 @@ sealed interface DrillGenUiState {
     data class Success(val items: List<C1QuizItem>) : DrillGenUiState
     data class Error(val message: String) : DrillGenUiState
 }
+
+sealed interface AdaptiveProductionPreparationState {
+    data object Idle : AdaptiveProductionPreparationState
+    data class Loading(val taskId: String) : AdaptiveProductionPreparationState
+    data class Ready(val taskId: String) : AdaptiveProductionPreparationState
+    data class Error(val taskId: String, val message: String) : AdaptiveProductionPreparationState
+}
+
+sealed interface AdaptiveProductionEvalUiState {
+    data object Idle : AdaptiveProductionEvalUiState
+    data class Loading(val promptId: String) : AdaptiveProductionEvalUiState
+    data class Success(
+        val promptId: String,
+        val assessment: com.example.domain.model.AdaptiveProductionAssessment
+    ) : AdaptiveProductionEvalUiState
+    data class Error(val promptId: String, val message: String) : AdaptiveProductionEvalUiState
+}
+
+data class ExploreUiState(
+    val isLoading: Boolean = false,
+    val report: ResourceDiscoveryReport? = null,
+    val error: String? = null
+)
 
 sealed interface AiOrchestrationUiState {
     data object Idle : AiOrchestrationUiState
@@ -111,6 +153,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val curriculum = C1CurriculumRepository(application)
     private val geminiService = GeminiC1Service()
     val diagnosticController = DiagnosticController(dao, curriculum, geminiService)
+    val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = dao.observeSpeakingRecordings()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val learningObservations: StateFlow<List<LearningObservationEntity>> = dao.observeValidLearningObservations()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val _recordingActionError = MutableStateFlow<String?>(null)
+    val recordingActionError: StateFlow<String?> = _recordingActionError.asStateFlow()
 
     private val coreTelemetryFlow = combine(
         dao.observeAllPillarMastery(),
@@ -134,34 +182,81 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val stintOffsetFlow = MutableStateFlow(0)
     private val vibePrefs = application.getSharedPreferences("german_c1_vibe_prefs", Context.MODE_PRIVATE)
+    private val contentPrefs = application.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
     private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
     private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
     private val _commanderConfig = MutableStateFlow(loadCommanderConfig())
     private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
-    val controlState: StateFlow<MasterControlState?> = combine(
+    private val sessionDurationOverride = MutableStateFlow<Int?>(null)
+    private val _contentInterests = MutableStateFlow(
+        contentPrefs.getStringSet("interest_topics", emptySet()).orEmpty().toSet()
+    )
+    val contentInterests: StateFlow<Set<String>> = _contentInterests.asStateFlow()
+
+    private val baseControlStateSources = combine(
         coreTelemetryFlow,
         curriculumMutationFlow,
-        dao.observeRepoUnitProgress(),
+        dao.observeRepoUnitProgress()
+    ) { core, mut, unitProgress ->
+        Triple(core, mut, unitProgress)
+    }
+
+    private val controlStateSources = combine(
+        baseControlStateSources,
         stintOffsetFlow,
-        _commanderConfig
-    ) { core, mut, unitProgress, offset, cmdConfig ->
+        _commanderConfig,
+        dao.observeValidLearningObservations(),
+        combine(
+            dao.observeAdaptiveLearningTasks(),
+            dao.observeAdaptiveTaskPrompts(),
+            flow {
+                while (true) {
+                    emit(Unit)
+                    delay(60_000L)
+                }
+            }
+        ) { tasks, prompts, _ -> tasks to prompts }
+    ) { base, offset, cmdConfig, observations, adaptiveData ->
+        ControlStateSources(
+            base.first,
+            base.second,
+            base.third,
+            offset,
+            cmdConfig,
+            observations,
+            adaptiveData.first,
+            adaptiveData.second
+        )
+    }
+
+    val controlState: StateFlow<MasterControlState?> = combine(
+        controlStateSources,
+        sessionDurationOverride
+    ) { sources, durationOverride ->
+        val core = sources.core
+        val mut = sources.mutations
         if (core.pillars.isEmpty()) null
         else diagnosticController.buildMasterControlState(
             pillars = core.pillars,
             errorPatterns = core.errors,
             srsStates = core.srs,
             recentLogs = core.logs,
-            configEntity = core.config,
+            configEntity = core.config?.let { config ->
+                durationOverride?.let { config.copy(dailyGoalMinutes = it) } ?: config
+            },
             mistakes = mut.mistakes,
             prunedItems = mut.pruned,
             aiSlides = mut.aiSlides,
             aiVocab = mut.aiVocab,
             aiQuiz = mut.aiQuiz,
-            unitProgress = unitProgress,
-            stintOffset = offset,
-            commanderOverride = cmdConfig
+            unitProgress = sources.unitProgress,
+            stintOffset = sources.stintOffset,
+            commanderOverride = sources.commanderConfig,
+            learningObservations = sources.learningObservations,
+            adaptiveTasks = sources.adaptiveTasks,
+            adaptiveTaskPrompts = sources.adaptiveTaskPrompts
         )
     }.stateIn(
         scope = viewModelScope,
@@ -180,6 +275,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _drillGenState = MutableStateFlow<DrillGenUiState>(DrillGenUiState.Idle)
     val drillGenState: StateFlow<DrillGenUiState> = _drillGenState.asStateFlow()
+
+    private val _adaptiveProductionPreparation =
+        MutableStateFlow<AdaptiveProductionPreparationState>(AdaptiveProductionPreparationState.Idle)
+    val adaptiveProductionPreparation: StateFlow<AdaptiveProductionPreparationState> =
+        _adaptiveProductionPreparation.asStateFlow()
+    private val _adaptiveProductionEval = MutableStateFlow<AdaptiveProductionEvalUiState>(
+        AdaptiveProductionEvalUiState.Idle
+    )
+    val adaptiveProductionEval: StateFlow<AdaptiveProductionEvalUiState> =
+        _adaptiveProductionEval.asStateFlow()
+
+    private val _exploreState = MutableStateFlow(
+        ExploreUiState(
+            report = ResourceDiscoveryReport(
+                resources = GermanLearningResourceDiscovery.curatedForExplore(),
+                feedFailures = emptyList()
+            )
+        )
+    )
+    val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
 
     private val _aiOrchestrationState = MutableStateFlow<AiOrchestrationUiState>(AiOrchestrationUiState.Idle)
     val aiOrchestrationState: StateFlow<AiOrchestrationUiState> = _aiOrchestrationState.asStateFlow()
@@ -203,11 +318,148 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private var activeAiDrills: List<C1QuizItem> = emptyList()
     private var lastAutoAiMutationMs: Long = 0L
+    private var preparedAdaptiveTaskKey: String? = null
+    private var creatingAdaptivePlanKey: String? = null
 
     init {
         viewModelScope.launch {
             diagnosticController.ensureInitialized()
         }
+        viewModelScope.launch {
+            controlState.filterNotNull().collect { state ->
+                val plan = state.remediationPlan ?: return@collect
+                val activeTask = state.activeAdaptiveTask
+                if (activeTask == null) {
+                    if (creatingAdaptivePlanKey == plan.planId) return@collect
+                    if (dao.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
+                    creatingAdaptivePlanKey = plan.planId
+                    try {
+                        val resource = discoverResource(plan)
+                        diagnosticController.createAdaptiveLearningTask(plan, resource)
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        _drillGenState.value = DrillGenUiState.Error(
+                            error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
+                        )
+                    } finally {
+                        creatingAdaptivePlanKey = null
+                    }
+                    return@collect
+                }
+
+                val taskKey = "${activeTask.taskId}:${activeTask.stage}:${activeTask.cycleNumber}"
+                if (preparedAdaptiveTaskKey == taskKey) return@collect
+                preparedAdaptiveTaskKey = taskKey
+                try {
+                    val taskPlan = AdaptiveRemediationPlanner.toPlan(activeTask) ?: return@collect
+                    if (taskPlan.skill == C1SkillDomain.SPEAKING || taskPlan.skill == C1SkillDomain.WRITING) {
+                        prepareAdaptiveProductionTask(state, activeTask, taskPlan)
+                        return@collect
+                    }
+                    val storedItems = dao.getAiQuizOnce().filter {
+                        it.remediationTaskId == activeTask.taskId &&
+                            it.remediationStage == activeTask.stage &&
+                            it.remediationCycle == activeTask.cycleNumber
+                    }
+                    if (storedItems.size >= 3) return@collect
+                    val resource = discoverResource(taskPlan, activeTask)
+                    _drillGenState.value = DrillGenUiState.Loading
+                    var generationResult: Result<List<C1QuizItem>>? = null
+                    for (attempt in 0..1) {
+                        val result = geminiService.generateAdaptiveDrills(
+                            diagnosticBriefing = state.aiDiagnosticBriefing,
+                            targetPillar = taskPlan.targetPillar,
+                            targetArchetype = state.dominantErrorArchetype,
+                            remediationPlan = taskPlan,
+                            sourceResource = resource
+                        )
+                        generationResult = result
+                        if (result.isSuccess || attempt == 1) break
+                        delay(1_500L)
+                    }
+                    requireNotNull(generationResult).fold(
+                        onSuccess = { generated ->
+                            val tagged = diagnosticController.persistAdaptiveTaskDrills(activeTask, generated)
+                            activeAiDrills = tagged
+                            _drillGenState.value = DrillGenUiState.Success(tagged)
+                        },
+                        onFailure = { error ->
+                            _drillGenState.value = DrillGenUiState.Error(
+                                error.localizedMessage ?: "Adaptive Aufgaben konnten nicht erstellt werden."
+                            )
+                        }
+                    )
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    _drillGenState.value = DrillGenUiState.Error(
+                        error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun prepareAdaptiveProductionTask(
+        state: MasterControlState,
+        task: AdaptiveLearningTaskEntity,
+        plan: com.example.domain.model.AdaptiveRemediationPlan
+    ) {
+        val saved = dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
+        if (saved.size == 3) {
+            _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Ready(task.taskId)
+            return
+        }
+        _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Loading(task.taskId)
+        try {
+            val resource = discoverResource(plan, task)
+            var result: Result<List<AdaptiveProductionPrompt>>? = null
+            for (attempt in 0..1) {
+                result = geminiService.generateAdaptiveProductionPrompts(
+                    task = task,
+                    plan = plan,
+                    diagnosticBriefing = state.aiDiagnosticBriefing,
+                    sourceResource = resource
+                )
+                if (result!!.isSuccess || attempt == 1) break
+                delay(1_000L)
+            }
+            requireNotNull(result).fold(
+                onSuccess = { prompts ->
+                    diagnosticController.persistAdaptiveTaskProductionPrompts(task, prompts)
+                    _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Ready(task.taskId)
+                },
+                onFailure = { error ->
+                    _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
+                        taskId = task.taskId,
+                        message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht erstellt werden."
+                    )
+                }
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
+                taskId = task.taskId,
+                message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht vorbereitet werden."
+            )
+        }
+    }
+
+    private suspend fun discoverResource(
+        plan: com.example.domain.model.AdaptiveRemediationPlan,
+        task: AdaptiveLearningTaskEntity? = null
+    ): GermanLearningResource? {
+        val report = GermanLearningResourceDiscovery.discover(
+            getApplication(),
+            plan,
+            _contentInterests.value
+        ).getOrNull()
+        return report?.resources
+            ?.firstOrNull { it.url == task?.sourceResourceUrl }
+            ?: report?.resources?.firstOrNull { plan.skill in it.relatedSkills }
+            ?: GermanLearningResourceDiscovery.curatedFor(plan).firstOrNull()
     }
 
     private fun loadCommanderConfig(): CommanderOverrideConfig {
@@ -301,6 +553,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         vibePrefs.edit().putString("selected_vibe_theme", theme.id).apply()
     }
 
+    fun toggleContentInterest(topic: String) {
+        val updated = _contentInterests.value.toMutableSet().apply {
+            if (!add(topic)) remove(topic)
+        }.toSet()
+        _contentInterests.value = updated
+        contentPrefs.edit().putStringSet("interest_topics", updated).apply()
+    }
+
+    fun refreshExploreResources() {
+        val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
+            ?.let(C1SkillDomain::fromId)
+        viewModelScope.launch {
+            _exploreState.update { it.copy(isLoading = true, error = null) }
+            GermanLearningResourceDiscovery.discoverForExplore(
+                getApplication(), focusSkill, _contentInterests.value
+            ).fold(
+                onSuccess = { report ->
+                    _exploreState.value = ExploreUiState(
+                        isLoading = false,
+                        report = report,
+                        error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+                    )
+                },
+                onFailure = { error ->
+                    _exploreState.value = _exploreState.value.copy(
+                        isLoading = false,
+                        error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden."
+                    )
+                }
+            )
+        }
+    }
+
     fun cycleVibeTheme() {
         val all = AppVibeTheme.entries
         val next = all[(all.indexOf(_vibeTheme.value) + 1) % all.size]
@@ -323,9 +608,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun recordRepoUnitStep(unitId: String, stepType: String, scoreBoost: Float = 8f) {
+    fun recordRepoUnitStep(unitId: String, stepType: String) {
         viewModelScope.launch {
-            diagnosticController.recordRepoUnitStep(unitId, stepType, scoreBoost)
+            diagnosticController.recordRepoUnitStep(unitId, stepType)
         }
     }
 
@@ -358,6 +643,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     _situationEvalState.value = SituationEvalUiState.Success(feedback)
                 },
                 onFailure = { err ->
+                    diagnosticController.recordInvalidEvaluation(
+                        observationId = "situation_failure_${scenarioTitle.hashCode()}_${System.currentTimeMillis()}",
+                        taskType = "SITUATION_SPEAKING",
+                        itemVersion = scenarioTitle,
+                        pillar = pillar,
+                        promptId = scenarioTitle,
+                        rawFailure = err.localizedMessage ?: "AI assessment failed"
+                    )
                     _situationEvalState.value = SituationEvalUiState.Error(
                         err.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
                     )
@@ -373,6 +666,50 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun recordPersonalizedBeat(exerciseId: String, beatType: String) {
         viewModelScope.launch {
             diagnosticController.recordPersonalizedBeat(exerciseId, beatType)
+        }
+    }
+
+    fun recordHumanSpeakingBenchmark(
+        recordingId: String,
+        transcript: String,
+        promptId: String,
+        raterId: String,
+        fluency: Int,
+        pronunciation: Int,
+        interaction: Int,
+        notes: String
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordHumanSpeakingBenchmark(
+                recordingId, transcript, promptId, raterId,
+                fluency, pronunciation, interaction, notes
+            )
+        }
+    }
+
+    fun deleteSpeakingRecording(recordingId: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _recordingActionError.value = null
+            try {
+                val recording = dao.getSpeakingRecording(recordingId) ?: return@launch
+                recording.audioUri?.let { uri ->
+                    val recordingsDirectory = File(getApplication<Application>().filesDir, "speaking-recordings")
+                        .canonicalFile
+                    val audioFile = File(uri).canonicalFile
+                    require(audioFile.parentFile == recordingsDirectory && audioFile.extension == "wav") {
+                        "Recording path is outside the app's recording directory."
+                    }
+                    if (audioFile.exists() && !audioFile.delete()) {
+                        throw IllegalStateException("Could not delete the saved audio file.")
+                    }
+                }
+                dao.deleteSpeakingRecording(recordingId)
+                recording.assessmentObservationId?.let { dao.deleteLearningObservation(it) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _recordingActionError.value = e.localizedMessage ?: "Aufnahme konnte nicht gelöscht werden."
+            }
         }
     }
 
@@ -397,6 +734,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     _spontaneousEvalState.value = SpontaneousEvalUiState.Success(evaluation)
                 },
                 onFailure = { err ->
+                    diagnosticController.recordInvalidEvaluation(
+                        observationId = "spontaneous_failure_${exercise.id}_${System.currentTimeMillis()}",
+                        taskType = "SPONTANEOUS_SPEAKING",
+                        itemVersion = exercise.id,
+                        pillar = exercise.mappedPillar,
+                        promptId = exercise.id,
+                        rawFailure = err.localizedMessage ?: "AI assessment failed"
+                    )
                     _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
                         err.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
                     )
@@ -420,8 +765,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         viewModelScope.launch {
             val activePool = diagnosticController.getActiveQuizPool()
+            val activeTask = state.activeAdaptiveTask
+            val taskPool = activeTask?.let { task ->
+                val completedItemIds = dao.getAdaptiveTaskEvidence(
+                    task.taskId,
+                    task.stage,
+                    task.cycleNumber
+                ).map { it.itemId }.toSet()
+                activePool.filter {
+                    it.remediationTaskId == task.taskId &&
+                        it.remediationStage == task.stage &&
+                        it.remediationCycle == task.cycleNumber &&
+                        it.id !in completedItemIds
+                }
+            }.orEmpty()
+            val taskSession = mode == ArenaMode.ADAPTIVE_CAT && taskPool.isNotEmpty()
             val pool = if (mode == ArenaMode.AI_CUSTOM_DRILLS && activeAiDrills.isNotEmpty()) {
                 activeAiDrills
+            } else if (taskSession) {
+                taskPool
             } else {
                 activePool
             }
@@ -429,6 +791,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 ArenaMode.CALIBRATION_SWEEP -> 8
                 ArenaMode.MISTAKE_REPAIR -> state.unresolvedMistakes.size.coerceIn(4, 6)
                 ArenaMode.AI_CUSTOM_DRILLS -> pool.size.coerceAtMost(6)
+                ArenaMode.ADAPTIVE_CAT -> if (taskSession) taskPool.size else 6
                 else -> 6
             }
             val firstItem = diagnosticController.selectNextAdaptiveItem(
@@ -447,6 +810,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 totalQuestions = total,
                 questionNumber = 1,
                 pinnedPillar = pinnedPillar,
+                adaptiveTaskSession = taskSession,
                 questionStartMs = System.currentTimeMillis()
             )
         }
@@ -496,7 +860,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 selectedIndex = selected,
                 isCorrect = isCorrect,
                 responseTimeMs = elapsedMs,
-                markCalibrated = isLastCalibration || current.coveredPillars.size >= 4
+                markCalibrated = isLastCalibration || current.coveredPillars.size >= 4,
+                isLastInBurst = current.adaptiveTaskSession &&
+                    current.questionNumber >= current.totalQuestions
             )
             if (shouldMutate) {
                 maybeTriggerAutonomousAiMutation()
@@ -595,9 +961,106 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setDailyGoal(minutes: Int) {
+        val selectedMinutes = minutes.coerceIn(5, 60)
+        sessionDurationOverride.value = selectedMinutes
         viewModelScope.launch {
-            diagnosticController.updateDailyGoal(minutes)
+            diagnosticController.updateDailyGoal(selectedMinutes)
         }
+    }
+
+    fun startSessionWithDuration(minutes: Int, onReady: () -> Unit) {
+        val selectedMinutes = minutes.coerceIn(5, 60)
+        sessionDurationOverride.value = selectedMinutes
+        viewModelScope.launch {
+            diagnosticController.updateDailyGoal(selectedMinutes)
+            val currentState = controlState.first { it?.dailyGoalMinutes == selectedMinutes }
+                ?: return@launch
+            val task = currentState.activeAdaptiveTask
+            val skill = C1SkillDomain.fromId(task?.skillId)
+            if (task != null && (skill == C1SkillDomain.SPEAKING || skill == C1SkillDomain.WRITING)) {
+                if (dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                    val plan = AdaptiveRemediationPlanner.toPlan(task)
+                        ?: return@launch
+                    prepareAdaptiveProductionTask(currentState, task, plan)
+                    if (dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                        return@launch
+                    }
+                }
+                withTimeout(5_000L) {
+                    controlState.first {
+                        it != null &&
+                            it.activeAdaptiveTask?.taskId == task.taskId &&
+                            it.activeAdaptiveProductionPrompts.size == 3
+                    }
+                }
+            }
+            prepareNewSession()
+            onReady()
+        }
+    }
+
+    fun evaluateAdaptiveProductionResponse(
+        task: AdaptiveLearningTaskEntity,
+        prompt: AdaptiveProductionPrompt,
+        response: String
+    ) {
+        if (response.isBlank()) {
+            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                prompt.promptId,
+                "Bitte gib zuerst eine bewertbare Antwort ab."
+            )
+            return
+        }
+        val state = controlState.value ?: return
+        val plan = AdaptiveRemediationPlanner.toPlan(task)
+            ?: run {
+                _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                    prompt.promptId,
+                    "Die adaptive Aufgabe ist nicht mehr verfügbar."
+                )
+                return
+            }
+        viewModelScope.launch {
+            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Loading(prompt.promptId)
+            geminiService.evaluateAdaptiveProductionResponse(
+                plan = plan,
+                prompt = prompt,
+                response = response.trim(),
+                diagnosticBriefing = state.aiDiagnosticBriefing
+            ).fold(
+                onSuccess = { assessment ->
+                    try {
+                        diagnosticController.recordAdaptiveProductionAssessment(
+                            task = task,
+                            prompt = prompt,
+                            response = response.trim(),
+                            assessment = assessment
+                        )
+                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Success(
+                            prompt.promptId,
+                            assessment
+                        )
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                            prompt.promptId,
+                            error.localizedMessage ?: "Die Bewertung konnte nicht gespeichert werden."
+                        )
+                    }
+                },
+                onFailure = { error ->
+                    _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                        prompt.promptId,
+                        error.localizedMessage ?: "Die Antwort konnte nicht zuverlässig bewertet werden."
+                    )
+                }
+            )
+        }
+    }
+
+    fun resetAdaptiveProductionEval() {
+        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Idle
     }
 
     fun completeOnboarding(
@@ -657,6 +1120,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     _writingState.value = WritingEvalUiState.Success(diag)
                 },
                 onFailure = { err ->
+                    diagnosticController.recordInvalidEvaluation(
+                        observationId = "writing_failure_${System.currentTimeMillis()}",
+                        taskType = "WRITING",
+                        itemVersion = "writing-c1-v1",
+                        pillar = C1Pillar.RHETORIK,
+                        promptId = topic,
+                        rawFailure = err.localizedMessage ?: "AI assessment failed"
+                    )
                     _writingState.value = WritingEvalUiState.Error(
                         err.localizedMessage ?: "Failed to evaluate writing with Gemini."
                     )
@@ -673,8 +1144,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _drillGenState.value = DrillGenUiState.Loading
             val result = geminiService.generateAdaptiveDrills(
                 diagnosticBriefing = state.aiDiagnosticBriefing,
-                targetPillar = pillar,
-                targetArchetype = archetype
+                targetPillar = state.remediationPlan?.targetPillar ?: pillar,
+                targetArchetype = archetype,
+                remediationPlan = state.remediationPlan
             )
             result.fold(
                 onSuccess = { items ->
@@ -720,7 +1192,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun submitEmbeddedQuizProbe(
         item: C1QuizItem,
         selectedIndex: Int,
-        responseTimeMs: Long = 4500L,
+        responseTimeMs: Long,
         markCalibrated: Boolean = false
     ) {
         viewModelScope.launch {
@@ -751,14 +1223,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun concludeStintAndAdapt(completedSectorsCount: Int) {
+    fun concludeStintAndAdapt(
+        completedSectorsCount: Int,
+        sessionStartedAtMs: Long,
+        plannedDurationMinutes: Int
+    ) {
         viewModelScope.launch {
             val summary = diagnosticController.concludeDailyStintAndAdapt(
                 completedSectorsCount = completedSectorsCount,
-                nextStintOffset = stintOffsetFlow.value + 1
+                nextStintOffset = stintOffsetFlow.value + 1,
+                sessionStartedAtMs = sessionStartedAtMs,
+                plannedDurationMinutes = plannedDurationMinutes
             )
             _postSessionAdaptation.value = summary
-            maybeTriggerAutonomousAiMutation()
         }
     }
 
@@ -781,6 +1258,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val srs: List<com.example.data.local.SrsCardStateEntity>,
         val logs: List<com.example.data.local.DiagnosticSessionLogEntity>,
         val config: com.example.data.local.ControllerConfigEntity?
+    )
+
+    private data class ControlStateSources(
+        val core: CoreTelemetryBundle,
+        val mutations: CurriculumMutationBundle,
+        val unitProgress: List<com.example.data.local.RepoUnitProgressEntity>,
+        val stintOffset: Int,
+        val commanderConfig: CommanderOverrideConfig,
+        val learningObservations: List<LearningObservationEntity>,
+        val adaptiveTasks: List<AdaptiveLearningTaskEntity>,
+        val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>
     )
 
     private data class CurriculumMutationBundle(

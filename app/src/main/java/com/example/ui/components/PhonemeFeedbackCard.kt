@@ -51,10 +51,7 @@ import com.example.audio.PhonemeWordFeedback
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Clean Visual Phoneme-Level German Pronunciation Feedback Card:
- * - Interactive color-coded word chips highlighting German trouble spots (ch [ç/x], ü/ö, r/-er, sp/st, C1 stress)
- * - Tap any word to hear model audio + reveal exact IPA & mouth-position coaching
- * - Compact 5-category micro-bars + live acoustic DSP badge
+ * German phoneme target guide. Scores and timing are shown only when aligned evidence exists.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -67,13 +64,14 @@ fun PhonemeFeedbackVisualCard(
     val palette = LocalVibePalette.current
     var selectedWord by remember(report.transcriptAnalyzed) {
         mutableStateOf<PhonemeWordFeedback?>(
-            report.wordBreakdown.minByOrNull { it.scorePercent }
+            report.wordBreakdown.minByOrNull { it.scorePercent ?: Int.MAX_VALUE }
         )
     }
 
     val scoreColor = when {
-        report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
-        report.overallAccuracyPercent >= 70 -> palette.goldAccent
+        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
+        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 70 -> palette.goldAccent
+        report.overallAccuracyPercent == null -> palette.textSecondary
         else -> palette.warningRed
     }
 
@@ -89,7 +87,7 @@ fun PhonemeFeedbackVisualCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Header row: Phoneme Score + Cloud Verification + Tempo
+            // Header row: assessment status and measured speech telemetry
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -129,16 +127,28 @@ fun PhonemeFeedbackVisualCard(
                                     style = MaterialTheme.typography.labelSmall,
                                     color = palette.secondaryAccent
                                 )
-                            } else if (report.isCloudAudioVerified) {
+                            } else if (report.hasCloudAudioAssessment) {
                                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(12.dp))
                                 Text(
-                                    text = "Audio-verifiziert · ${report.acousticSummary.estimatedWpm} WPM",
+                                    text = buildString {
+                                        append("KI-Audioanalyse · Zeitmarken geschätzt")
+                                        report.acousticSummary.estimatedWpm?.let { append(" · $it WPM") }
+                                        report.acousticSummary.stressDynamicRangeDb?.let {
+                                            append(" · ${"%.1f".format(it)} dB")
+                                        }
+                                    },
                                     style = MaterialTheme.typography.labelSmall,
                                     color = palette.secondaryAccent
                                 )
+                            } else if (report.acousticSummary.estimatedWpm != null) {
+                                Text(
+                                    text = "${report.acousticSummary.estimatedWpm} WPM · Dauer gemessen",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
                             } else {
                                 Text(
-                                    text = "${report.acousticSummary.estimatedWpm} WPM · ${"%.1f".format(report.acousticSummary.stressDynamicRangeDb)} dB Betonung",
+                                    text = "Sprechtempo nicht messbar",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = palette.textSecondary
                                 )
@@ -153,7 +163,8 @@ fun PhonemeFeedbackVisualCard(
                     border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.55f))
                 ) {
                     Text(
-                        text = "${report.overallAccuracyPercent}% Klarheit",
+                        text = report.overallAccuracyPercent?.let { "$it% phonetische Klarheit" }
+                            ?: "Noch keine Lautbewertung",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = scoreColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -172,6 +183,7 @@ fun PhonemeFeedbackVisualCard(
                             PhonemeStatus.CLEAR -> palette.tertiaryAccent
                             PhonemeStatus.BORDERLINE -> palette.goldAccent
                             PhonemeStatus.FOCUS -> palette.warningRed
+                            PhonemeStatus.UNASSESSED -> palette.textSecondary
                         }
                         val isSelected = selectedWord == wf
                         Surface(
@@ -216,6 +228,7 @@ fun PhonemeFeedbackVisualCard(
                         PhonemeStatus.CLEAR -> palette.tertiaryAccent
                         PhonemeStatus.BORDERLINE -> palette.goldAccent
                         PhonemeStatus.FOCUS -> palette.warningRed
+                        PhonemeStatus.UNASSESSED -> palette.textSecondary
                     }
                     Surface(
                         shape = RoundedCornerShape(14.dp),
@@ -241,7 +254,11 @@ fun PhonemeFeedbackVisualCard(
                             }
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = "${wf.word} · ${wf.category.labelDe} ${wf.ipaSymbol} (${wf.scorePercent}%)",
+                                    text = buildString {
+                                        append("${wf.word} · ${wf.category.labelDe} ${wf.ipaSymbol}")
+                                        wf.scorePercent?.let { append(" ($it%)") }
+                                        if (wf.startMs != null && wf.endMs != null) append(" ${wf.startMs}-${wf.endMs} ms")
+                                    },
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = chipColor
                                 )
@@ -263,11 +280,12 @@ fun PhonemeFeedbackVisualCard(
             ) {
                 report.categoryScores.forEach { catScore ->
                     val frac by animateFloatAsState(
-                        targetValue = (catScore.scorePercent / 100f).coerceIn(0.1f, 1f),
+                        targetValue = ((catScore.scorePercent ?: 0) / 100f).coerceIn(0f, 1f),
                         animationSpec = tween(480, easing = FastOutSlowInEasing),
                         label = "cat_${catScore.category.id}"
                     )
                     val col = when {
+                        catScore.scorePercent == null -> palette.textSecondary
                         catScore.scorePercent >= 84 -> palette.tertiaryAccent
                         catScore.scorePercent >= 70 -> palette.goldAccent
                         else -> palette.warningRed
@@ -300,7 +318,7 @@ fun PhonemeFeedbackVisualCard(
                             )
                         }
                         Text(
-                            text = "${catScore.scorePercent}%",
+                            text = catScore.scorePercent?.let { "$it%" } ?: "—",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
                         )

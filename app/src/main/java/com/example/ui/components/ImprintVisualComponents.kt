@@ -899,7 +899,7 @@ fun ImprintTelemetryTachometer(
     functionalPercent: Int,
     examPercent: Int,
     precisionPercent: Int,
-    automaticityPercent: Int,
+    automaticityPercent: Int?,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -1034,24 +1034,24 @@ fun ImprintTelemetryTachometer(
                 )
                 TelemetryGaugeRow("Goethe-Prüfung", examPercent, palette.secondaryAccent)
                 TelemetryGaugeRow("Treffer-Präzision", precisionPercent, palette.goldAccent)
-                TelemetryGaugeRow("Freisprech-Tempo", automaticityPercent, palette.tertiaryAccent)
+                TelemetryGaugeRow("Antwortzeitindex", automaticityPercent, palette.tertiaryAccent)
             }
         }
     }
 }
 
 @Composable
-private fun TelemetryGaugeRow(label: String, percent: Int, color: Color) {
+private fun TelemetryGaugeRow(label: String, percent: Int?, color: Color) {
     val palette = LocalVibePalette.current
     val frac by animateFloatAsState(
-        targetValue = (percent.coerceIn(0, 100) / 100f),
+        targetValue = ((percent ?: 0).coerceIn(0, 100) / 100f),
         animationSpec = tween(550, easing = FastOutSlowInEasing),
         label = label
     )
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(label, style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
-            Text("$percent%", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color)
+            Text(percent?.let { "$it%" } ?: "—", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color)
         }
         Box(
             modifier = Modifier
@@ -1062,7 +1062,7 @@ private fun TelemetryGaugeRow(label: String, percent: Int, color: Color) {
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(frac.coerceAtLeast(0.05f))
+                    .fillMaxWidth(if (percent == null) 0f else frac.coerceAtLeast(0.05f))
                     .height(6.dp)
                     .clip(RoundedCornerShape(99.dp))
                     .background(color)

@@ -66,6 +66,9 @@ import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.AdaptiveProductionPrompt
+import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
@@ -90,17 +93,20 @@ fun SessionPlayerScreen(
     initialBeatIndex: Int = 0,
     spontaneousEvalState: SpontaneousEvalUiState,
     situationEvalState: SituationEvalUiState,
+    adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
-    onRecordRepoStep: (String, String, Float) -> Unit,
+    onRecordRepoStep: (String, String) -> Unit,
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
+    onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
+    onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
-    onConcludeStint: (Int) -> Unit,
+    onConcludeStint: (Int, Long, Int) -> Unit,
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
@@ -115,6 +121,7 @@ fun SessionPlayerScreen(
     val stintResetKey = "${controlState.dailyGoalMinutes}_${trackResetToken}_${cmd.commanderEnabled}_${cmd.pinnedFocusPillar?.id}_${cmd.enabledBeatTypes.size}_${cmd.difficultyOffset}"
     var manualLapCounter by remember { mutableIntStateOf(0) }
     val sessionKey = "${stintResetKey}_${manualLapCounter}_$initialBeatIndex"
+    val sessionStartedAtMs = remember(sessionKey) { System.currentTimeMillis() }
 
     val startBeat = queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
     val completedBeats = remember(sessionKey) {
@@ -173,7 +180,11 @@ fun SessionPlayerScreen(
 
     LaunchedEffect(stintCompleted, sessionKey) {
         if (stintCompleted && postSessionAdaptation == null) {
-            onConcludeStint(completedBeats.size.coerceAtLeast(1))
+            onConcludeStint(
+                completedBeats.size,
+                sessionStartedAtMs,
+                controlState.dailyGoalMinutes
+            )
         }
     }
 
@@ -192,6 +203,7 @@ fun SessionPlayerScreen(
         stopAudio()
         onResetSpontaneousEval()
         onResetSituationEval()
+        onResetAdaptiveProductionEval()
         pinnedBeat?.let { finished ->
             if (completedBeats.none { it.id == finished.id }) {
                 completedBeats.add(finished)
@@ -224,10 +236,6 @@ fun SessionPlayerScreen(
         animationSpec = tween(420, easing = FastOutSlowInEasing),
         label = "sessionLinearProgress"
     )
-
-    val completedUnitsCount = remember(controlState.prioritizedRepoUnits) {
-        controlState.prioritizedRepoUnits.count { it.completedStepsCount >= 1 }
-    }
 
     AmbientVibeBackdrop(modifier = modifier) {
         Column(
@@ -398,15 +406,8 @@ fun SessionPlayerScreen(
                     StintCompletedCard(
                         completedCount = completedBeats.size.coerceAtLeast(queue.size),
                         totalSectorsCount = targetTotalSectors,
-                        functionalPercent = controlState.functionalC1ReadinessPercent,
-                        examPercent = controlState.examReadinessPercent,
                         overallIndexPercent = controlState.overallC1Index.toInt(),
                         cefrLevel = controlState.cefrLevel,
-                        completedUnitsCount = completedUnitsCount,
-                        totalUnitsCount = controlState.prioritizedRepoUnits.size.coerceAtLeast(28),
-                        streakDays = controlState.streakDays,
-                        minutesToday = controlState.minutesToday,
-                        dailyGoalMinutes = controlState.dailyGoalMinutes,
                         adaptationSummary = postSessionAdaptation,
                         onBackToHome = {
                             stopAudio()
@@ -444,6 +445,17 @@ fun SessionPlayerScreen(
                         label = "focusedSessionBeat"
                     ) { _ ->
                         when (activeBeat.beatType) {
+                            DailyBeatType.ADAPTIVE_PRODUCTION -> {
+                                EmbeddedAdaptiveProductionBeat(
+                                    beat = activeBeat,
+                                    evalState = adaptiveProductionEvalState,
+                                    onEvaluate = onEvaluateAdaptiveProduction,
+                                    onResetEvaluation = onResetAdaptiveProductionEval,
+                                    onSpeakPhrase = { phrase -> speakGerman(phrase, 1.0f) },
+                                    onSectorDone = { advanceToNextSector() },
+                                    liveVoiceController = liveVoiceController
+                                )
+                            }
                             DailyBeatType.ADAPTIVE_PROBE_BURST -> {
                                 EmbeddedAdaptiveProbeBeat(
                                     beat = activeBeat,

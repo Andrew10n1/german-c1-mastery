@@ -91,7 +91,7 @@ import com.example.ui.AiOrchestrationUiState
 import com.example.ui.components.C1RadarChart
 import com.example.ui.components.DailySectorMixVisualBar
 import com.example.ui.components.ErrorArchetypeChart
-import com.example.ui.components.FsrsRetentionAndLatencyChart
+import com.example.ui.components.CustomSrsRetentionAndLatencyChart
 import com.example.ui.components.GarageVibeGallerySelector
 import com.example.ui.components.ImprintGoetheVisualMatrix
 import com.example.ui.components.ImprintTelemetryTachometer
@@ -493,9 +493,9 @@ fun ControllerCenterScreen(
                 }
             }
 
-            // Interactive 3-Graph Telemetry Analytics Suite (6-Pillar Radar / FSRS & Latency / Pareto 80-20)
+            // Interactive 3-Graph Telemetry Analytics Suite (6-Pillar Radar / SRS & Latency / Pareto 80-20)
             var activeTelemetryGraphTab by remember { mutableIntStateOf(0) }
-            val telemetryTabs = listOf("6-Säulen Radar", "FSRS & Latenz", "Pareto 80/20")
+            val telemetryTabs = listOf("6-Säulen Radar", "SRS & Latenz", "Pareto 80/20")
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = palette.cardSurface,
@@ -548,7 +548,7 @@ fun ControllerCenterScreen(
                     ) { tabIdx ->
                         when (tabIdx) {
                             0 -> C1RadarChart(snapshots = controlState.pillarSnapshots)
-                            1 -> FsrsRetentionAndLatencyChart(
+                            1 -> CustomSrsRetentionAndLatencyChart(
                                 snapshots = controlState.pillarSnapshots,
                                 precisionTelemetry = pt
                             )

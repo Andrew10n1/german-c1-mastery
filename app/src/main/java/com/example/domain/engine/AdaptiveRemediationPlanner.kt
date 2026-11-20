@@ -1,0 +1,194 @@
+package com.example.domain.engine
+
+import com.example.data.local.LearningObservationEntity
+import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.domain.model.AdaptiveRemediationPlan
+import com.example.domain.model.AdaptiveInterventionType
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1SkillDomain
+import com.example.domain.model.SkillEvidenceSnapshot
+import kotlin.math.roundToInt
+
+object AdaptiveRemediationPlanner {
+    fun toPlan(task: AdaptiveLearningTaskEntity): AdaptiveRemediationPlan? {
+        val skill = C1SkillDomain.fromId(task.skillId) ?: return null
+        val pillar = C1Pillar.entries.firstOrNull { it.id == task.targetPillarId } ?: return null
+        val intervention = AdaptiveInterventionType.entries.firstOrNull { it.name == task.interventionType } ?: return null
+        return AdaptiveRemediationPlan(
+            planId = task.planId,
+            skill = skill,
+            targetPillar = pillar,
+            evidenceCount = task.evidenceCount,
+            evidenceSummaryDe = task.evidenceSummaryDe,
+            objectiveDe = task.objectiveDe,
+            scaffoldingLevel = task.scaffoldingLevel,
+            taskConstraintDe = if (task.stage == "DELAYED_TRANSFER") task.delayedTransferTaskDe else task.taskConstraintDe,
+            successCriteriaDe = task.successCriteriaDe,
+            minimumScorePercent = task.minimumScorePercent,
+            maxAttempts = task.maxAttempts,
+            retryRuleDe = task.retryRuleDe,
+            delayedTransferTaskDe = task.delayedTransferTaskDe,
+            transferDelayHours = task.transferDelayHours,
+            interventionType = intervention
+        )
+    }
+
+    fun skillFor(taskType: String, pillarId: String?): C1SkillDomain? = when (taskType.uppercase()) {
+        "MEDIA_COMPREHENSION", "LISTENING", "PODCAST_COMPREHENSION" -> C1SkillDomain.LISTENING
+        "READING", "READING_COMPREHENSION", "ARTICLE_COMPREHENSION", "EXTERNAL_READING" -> C1SkillDomain.READING
+        "PHONEME_PRONUNCIATION", "LIVE_ROLEPLAY", "SPONTANEOUS_SPEAKING",
+        "HUMAN_SPEAKING_BENCHMARK" -> C1SkillDomain.SPEAKING
+        "WRITING" -> C1SkillDomain.WRITING
+        "SRS_RECALL", "VOCABULARY_RECALL" -> C1SkillDomain.VOCABULARY
+        "SITUATION_SPEAKING", "MEDIATION", "PRAGMATICS" -> C1SkillDomain.PRAGMATICS
+        "TRANSFER", "SPEAKING_TRANSFER", "DELAYED_TRANSFER" -> C1SkillDomain.TRANSFER
+        "QUIZ" -> when (pillarId) {
+            C1Pillar.NOMEN_VERB.id -> C1SkillDomain.VOCABULARY
+            C1Pillar.MODALPARTIKELN.id -> C1SkillDomain.PRAGMATICS
+            else -> C1SkillDomain.GRAMMAR
+        }
+        else -> null
+    }
+
+    fun summarize(observations: List<LearningObservationEntity>): List<SkillEvidenceSnapshot> {
+        val scored = observations
+            .filter { it.isValid && it.scorePercent != null }
+            .mapNotNull { observation ->
+                val skill = C1SkillDomain.fromId(observation.skillId)
+                    ?: skillFor(observation.taskType, observation.pillarId)
+                    ?: return@mapNotNull null
+                skill to observation
+            }
+
+        return C1SkillDomain.entries.map { skill ->
+            val records = scored
+                .filter { it.first == skill }
+                .map { it.second }
+                .sortedBy { it.createdAt }
+            val recent = records.takeLast(8)
+            val scores = recent.mapNotNull { it.scorePercent }
+            val recentChange = if (scores.size >= 4) {
+                val split = scores.size / 2
+                (scores.drop(split).average() - scores.take(split).average()).roundToInt()
+            } else if (scores.size >= 2) {
+                scores.last() - scores[scores.lastIndex - 1]
+            } else {
+                null
+            }
+            val primaryPillar = recent
+                .mapNotNull { it.pillarId }
+                .groupingBy { it }
+                .eachCount()
+                .maxByOrNull { it.value }
+                ?.key
+                ?.let { id -> C1Pillar.entries.firstOrNull { it.id == id } }
+
+            SkillEvidenceSnapshot(
+                skill = skill,
+                assessmentCount = records.size,
+                averageScorePercent = scores.takeIf { it.isNotEmpty() }?.average()?.roundToInt(),
+                latestScorePercent = scores.lastOrNull(),
+                recentChangePoints = recentChange,
+                meanConfidence = recent.takeIf { it.isNotEmpty() }?.map { it.confidence }?.average()?.toFloat(),
+                lastObservedAt = recent.lastOrNull()?.createdAt,
+                primaryPillar = primaryPillar
+            )
+        }
+    }
+
+    fun createPlan(evidence: List<SkillEvidenceSnapshot>): AdaptiveRemediationPlan? {
+        val focus = evidence
+            .filter {
+                it.assessmentCount > 0 &&
+                    it.averageScorePercent != null &&
+                    it.averageScorePercent < 82
+            }
+            .minWithOrNull(
+                compareBy<SkillEvidenceSnapshot> { it.averageScorePercent }
+                    .thenByDescending { it.recentChangePoints ?: Int.MIN_VALUE }
+                    .thenBy { it.meanConfidence ?: 1f }
+            ) ?: return null
+
+        val average = requireNotNull(focus.averageScorePercent)
+        val targetPillar = focus.primaryPillar ?: defaultPillar(focus.skill)
+        val scaffolding = when {
+            average < 55 -> 2
+            average < 75 -> 1
+            else -> 0
+        }
+        val objective = when (focus.skill) {
+            C1SkillDomain.LISTENING -> "Sprecherhaltung, Kontrastsignale und implizite Schlussfolgerungen sicher unterscheiden."
+            C1SkillDomain.READING -> "Kernaussage, Argumentationsstruktur und implizite Position in einem neuen Text sicher erschließen."
+            C1SkillDomain.SPEAKING -> "Die diagnostizierte Laut- und Sprechflussanforderung in einer freien Äußerung präzise umsetzen."
+            C1SkillDomain.WRITING -> "Die schwächste bewertete Schreibdimension gezielt in einem argumentativen C1-Absatz verbessern."
+            C1SkillDomain.GRAMMAR -> "Das diagnostizierte Satzbau- oder Flexionsmuster in neuen C1-Sätzen korrekt abrufen."
+            C1SkillDomain.VOCABULARY -> "Bedeutung, Rektion und Register der schwächsten Kollokation im Kontext sicher abrufen."
+            C1SkillDomain.PRAGMATICS -> "Intention, Register und Gesprächswirkung in einer kontextgebundenen Reaktion passend steuern."
+            C1SkillDomain.TRANSFER -> "Die geübte Sprachhandlung in einen neuen, nicht eingeübten Kontext übertragen."
+        }
+        val constraint = when (focus.skill) {
+            C1SkillDomain.LISTENING -> "Erster Durchgang ohne Transkript; benenne anschließend Haltung und ein hörbares Kontrastsignal."
+            C1SkillDomain.READING -> "Lies einen neuen Text ohne Wörterbuch; markiere These, Beleg und ein kontextuell erschließbares Schlüsselwort."
+            C1SkillDomain.SPEAKING -> "Antworte frei in 30–60 Sekunden; verwende die Zielform einmal, ohne einen Beispielsatz abzulesen."
+            C1SkillDomain.WRITING -> "Schreibe 80–120 Wörter; überarbeite nur die diagnostizierte Dimension und markiere den Beleg."
+            C1SkillDomain.GRAMMAR -> "Löse drei neue Satzkontexte ohne Regelhinweis; begründe danach das tragende Strukturmerkmal."
+            C1SkillDomain.VOCABULARY -> "Vervollständige eine neue Kollokation und formuliere damit einen eigenen Satz im passenden Register."
+            C1SkillDomain.PRAGMATICS -> "Reagiere auf einen Gegenimpuls; signalisiere zuerst Verständnis und formuliere dann eine passende Nuance."
+            C1SkillDomain.TRANSFER -> "Bearbeite eine neue Situation mit veränderter Rolle und Zielsetzung, ohne die Übungsformulierung zu übernehmen."
+        }
+        val retryRule = if (average < 65) {
+            "Bei einem Fehlversuch einmal eine abgestufte Hinweiskarte geben und mit einem neuen Parallelitem erneut prüfen."
+        } else {
+            "Bei einem Fehlversuch einmal einen knappen Strukturhinweis geben und mit einem neuen Parallelitem prüfen."
+        }
+        val delayedTransfer = when (focus.skill) {
+            C1SkillDomain.LISTENING -> "Nach mindestens 24 Stunden einen unbekannten Sprecher mit derselben Hörabsicht beurteilen."
+            C1SkillDomain.READING -> "Nach mindestens 24 Stunden die Argumentationsstruktur eines neuen Textes aus einem anderen Themenbereich erschließen."
+            C1SkillDomain.SPEAKING -> "Nach mindestens 24 Stunden dieselbe Zielfertigkeit in einer neuen spontanen Gesprächssituation zeigen."
+            C1SkillDomain.WRITING -> "Nach mindestens 24 Stunden einen neuen Schreibimpuls mit derselben Argumentationsanforderung bearbeiten."
+            C1SkillDomain.GRAMMAR -> "Nach mindestens 24 Stunden das Muster in einem neuen Satzkontext ohne Hinweis abrufen."
+            C1SkillDomain.VOCABULARY -> "Nach mindestens 24 Stunden die Kollokation in einem neuen Registerkontext produktiv verwenden."
+            C1SkillDomain.PRAGMATICS -> "Nach mindestens 24 Stunden auf einen neuen Gesprächsgegenstand mit derselben kommunikativen Funktion reagieren."
+            C1SkillDomain.TRANSFER -> "Nach mindestens 24 Stunden die Sprachhandlung in einer neuen Rolle ohne Vorentlastung zeigen."
+        }
+        val change = focus.recentChangePoints?.let { " · letzte Veränderung ${if (it >= 0) "+" else ""}$it Punkte" }.orEmpty()
+        return AdaptiveRemediationPlan(
+            planId = "${focus.skill.id.lowercase()}_${focus.lastObservedAt ?: "baseline"}",
+            skill = focus.skill,
+            targetPillar = targetPillar,
+            evidenceCount = focus.assessmentCount,
+            evidenceSummaryDe = "${focus.skill.labelDe}: Ø $average% aus ${focus.assessmentCount} gültigen Bewertungen$change.",
+            objectiveDe = objective,
+            scaffoldingLevel = scaffolding,
+            taskConstraintDe = constraint,
+            successCriteriaDe = "Mindestens ${if (average < 65) 80 else 82}% in zwei neuen, unabhängigen Aufgaben; keine Aktivitätspunkte als Masterynachweis.",
+            minimumScorePercent = if (average < 65) 80 else 82,
+            maxAttempts = 2,
+            retryRuleDe = retryRule,
+            delayedTransferTaskDe = delayedTransfer,
+            transferDelayHours = 24,
+            interventionType = when {
+                average < 55 -> AdaptiveInterventionType.VISUAL_EXPLANATION
+                focus.skill == C1SkillDomain.SPEAKING || focus.skill == C1SkillDomain.WRITING ->
+                    AdaptiveInterventionType.SCAFFOLDED_RETRIEVAL
+                focus.skill == C1SkillDomain.READING || focus.skill == C1SkillDomain.LISTENING ->
+                    AdaptiveInterventionType.AUTHENTIC_CONTEXT
+                else -> AdaptiveInterventionType.CONTRASTIVE_REPAIR
+            }
+        )
+    }
+
+    fun shouldRetry(plan: AdaptiveRemediationPlan, attemptsUsed: Int, scorePercent: Int): Boolean =
+        attemptsUsed < plan.maxAttempts && scorePercent < plan.minimumScorePercent
+
+    private fun defaultPillar(skill: C1SkillDomain): C1Pillar = when (skill) {
+        C1SkillDomain.LISTENING -> C1Pillar.RHETORIK
+        C1SkillDomain.READING -> C1Pillar.RHETORIK
+        C1SkillDomain.SPEAKING -> C1Pillar.MODALPARTIKELN
+        C1SkillDomain.WRITING -> C1Pillar.RHETORIK
+        C1SkillDomain.GRAMMAR -> C1Pillar.SATZGEFUEGE
+        C1SkillDomain.VOCABULARY -> C1Pillar.NOMEN_VERB
+        C1SkillDomain.PRAGMATICS -> C1Pillar.MODALPARTIKELN
+        C1SkillDomain.TRANSFER -> C1Pillar.RHETORIK
+    }
+}

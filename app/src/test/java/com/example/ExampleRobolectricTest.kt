@@ -13,7 +13,12 @@ import com.example.data.local.AiGeneratedQuizEntity
 import com.example.data.local.AiGeneratedSlideEntity
 import com.example.data.local.AiGeneratedVocabEntity
 import com.example.data.local.AppDatabase
+import com.example.data.local.LearningObservationEntity
 import com.example.data.local.SrsCardStateEntity
+import com.example.data.resource.GermanLearningResourceDiscovery
+import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.ResourceFeed
+import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.AutomaticityClassification
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
@@ -21,6 +26,8 @@ import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.DirectiveActionType
 import com.example.domain.engine.PsychometricMathEngine
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1SkillDomain
+import com.example.domain.model.CognitiveLoadLevel
 import com.example.domain.model.ContextTrack
 import com.example.audio.CloudPhonemeResult
 import com.example.audio.GeminiLiveVoiceController
@@ -29,7 +36,10 @@ import com.example.audio.GermanPhonemeCategory
 import com.example.audio.GermanSpeechRecognizerController
 import com.example.audio.LiveConnectionState
 import com.example.audio.LiveRoleplayPersona
+import com.example.audio.PcmVoiceActivityDetector
+import com.example.audio.PhonemeAlignmentEvent
 import com.example.audio.PhonemeStatus
+import com.example.audio.SpeechDurationSource
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.PersonalizationErrorCategory11
@@ -47,6 +57,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -77,6 +88,14 @@ class ExampleRobolectricTest {
         db.close()
     }
 
+    private fun ShortArray.toPcm16Bytes(): ByteArray =
+        ByteArray(size * 2).also { bytes ->
+            forEachIndexed { index, sample ->
+                bytes[index * 2] = (sample.toInt() and 0xFF).toByte()
+                bytes[index * 2 + 1] = (sample.toInt() shr 8).toByte()
+            }
+        }
+
     @Test
     fun `authentic repo curriculum book bridges visual decks and situations are loaded`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -93,6 +112,14 @@ class ExampleRobolectricTest {
         assertTrue(repoUnits.any { it.bookBridge?.bookReference?.contains("Aspekte neu C1") == true })
         assertTrue(repoUnits.any { it.bookBridge?.bookReference?.contains("Sicher! C1") == true })
         assertTrue(repoUnits.all { it.visualDeck != null })
+        val visualDecks = repoUnits.mapNotNull { it.visualDeck }
+        assertEquals(28, visualDecks.size)
+        assertTrue(visualDecks.map { it.motionSpec.style }.distinct().size > 1)
+        assertTrue(visualDecks.all { deck ->
+            deck.motionSpec.revealOrder.size == deck.steps.size &&
+                deck.motionSpec.highlightSequence.size == deck.steps.size &&
+                deck.motionSpec.revealOrder.sorted() == deck.steps.indices.toList()
+        })
 
         // Verify 4 Context Tracks + Interactive Situations-Training Datasets
         assertTrue(repoUnits.first().contexts.containsKey(ContextTrack.ENGINEERING))
@@ -115,10 +142,18 @@ class ExampleRobolectricTest {
     fun `diagnostic controller orchestrates 28 repo units context tracks and zero initial assessment`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
+        val baseline = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = emptyList(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            unitProgress = dao.getRepoUnitProgressOnce()
+        )
 
         controller.updateContextTrack(ContextTrack.ENGINEERING)
-        controller.recordRepoUnitStep("s1-explain", "VISUAL", 10f)
-        controller.recordRepoUnitStep("s1-explain", "PUZZLE", 10f)
+        controller.recordRepoUnitStep("s1-explain", "VISUAL")
+        controller.recordRepoUnitStep("s1-explain", "PUZZLE")
 
         val state = controller.buildMasterControlState(
             pillars = dao.getAllPillarMasteryOnce(),
@@ -144,6 +179,11 @@ class ExampleRobolectricTest {
         assertEquals(ControllerStrategyMode.PARETO_80_20, state.strategyMode)
         assertNotEquals(DirectiveActionType.RUN_CALIBRATION_SWEEP, state.directive.actionType)
         assertEquals(DirectiveActionType.LAUNCH_REPO_UNIT, state.directive.actionType)
+        assertEquals(baseline.functionalC1ReadinessPercent, state.functionalC1ReadinessPercent)
+        assertEquals(baseline.examReadinessPercent, state.examReadinessPercent)
+        assertNull(state.precisionTelemetry.medianResponseSeconds)
+        assertNull(state.precisionTelemetry.automaticityIndexPercent)
+        assertEquals(CognitiveLoadLevel.UNKNOWN, state.cognitiveLoad)
 
         val nextItem = controller.selectNextAdaptiveItem(
             pool = curriculum.getAllQuizItems(),
@@ -412,11 +452,11 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `state of the art 3pl rt irt fsrs 4 5 and evpm content modification reorder decisively`() = runTest {
+    fun `3pl response time custom srs and evpm content reorder decisively`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
 
-        // 1. Verify 3PL + Response-Time IRT distinguishes Automatic C1 (<5s) from Translation Latency (>15s)
+        // 1. Verify 3PL + response-time evidence distinguishes fast and long correct responses.
         val fastPosterior = PsychometricMathEngine.computeBayesian3PlUpdate(
             priorMastery = 55f,
             priorSigma = 20f,
@@ -437,15 +477,15 @@ class ExampleRobolectricTest {
             isCorrect = true,
             responseTimeMs = 16_500L
         )
-        assertEquals(AutomaticityClassification.AUTOMATIC_C1, fastPosterior.automaticity)
-        assertEquals(AutomaticityClassification.TRANSLATION_LATENCY, slowTranslatedPosterior.automaticity)
+        assertEquals(AutomaticityClassification.FAST_CORRECT_RESPONSE, fastPosterior.automaticity)
+        assertEquals(AutomaticityClassification.LONG_RESPONSE_TIME, slowTranslatedPosterior.automaticity)
         assertTrue(fastPosterior.updatedMastery > slowTranslatedPosterior.updatedMastery)
         assertTrue(fastPosterior.updatedSigma < slowTranslatedPosterior.updatedSigma)
 
-        // 2. Verify FSRS-4.5 Power-Law Retrievability R(t = S, S) == 0.90 (90% target retention)
+        // 2. Verify the local power-law scheduler's retention at its stability parameter.
         val now = System.currentTimeMillis()
         val sampleStateAtStability = SrsCardStateEntity(
-            cardId = "test_fsrs",
+            cardId = "test_custom_srs",
             stabilityDays = 10f,
             difficulty = 5f,
             repetitions = 3,
@@ -453,7 +493,7 @@ class ExampleRobolectricTest {
             nextReviewAt = now, // elapsed == 10d == stabilityDays
             lastQuality = 3
         )
-        val rAtStability = PsychometricMathEngine.computeFsrsRetrievability(sampleStateAtStability, now)
+        val rAtStability = PsychometricMathEngine.computeCustomSrsRetrievability(sampleStateAtStability, now)
         assertEquals(0.90f, rAtStability, 0.01f)
 
         // 3. Verify slow >15s responses trigger Translation Risk & modify Spontaneous Speaking constraint
@@ -548,6 +588,7 @@ class ExampleRobolectricTest {
         // 3. Stint media immersion emission + Active Post-Session Controller Adaptation
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
+        val sessionStartedAtMs = System.currentTimeMillis()
         controller.updateDailyGoal(25)
         val qItem = curriculum.getAllQuizItems().first()
         controller.recordQuizAnswer(qItem, qItem.correctIndex, isCorrect = true, responseTimeMs = 15_200L)
@@ -564,13 +605,20 @@ class ExampleRobolectricTest {
         )
         assertTrue(state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION })
 
-        val adaptation = controller.concludeDailyStintAndAdapt(completedSectorsCount = 5, nextStintOffset = 1)
+        val adaptation = controller.concludeDailyStintAndAdapt(
+            completedSectorsCount = 5,
+            nextStintOffset = 1,
+            sessionStartedAtMs = sessionStartedAtMs,
+            plannedDurationMinutes = 25
+        )
         assertEquals(5, adaptation.completedSectorsCount)
         assertEquals(100, adaptation.sessionAccuracyPercent)
         assertTrue(adaptation.nextStintPreviewTitles.isNotEmpty())
         assertTrue(adaptation.adjustedPillarsSummary.isNotEmpty())
-        assertTrue(adaptation.totalCompletionPercent in 1..100)
-        assertEquals(28, adaptation.totalUnitsCount)
+        assertEquals(25, adaptation.plannedDurationMinutes)
+        assertTrue(adaptation.scoredAssessmentCount > 0)
+        assertEquals(100, adaptation.averageScorePercent)
+        assertTrue(adaptation.primaryAdaptationReasonDe.contains("bewertete Ergebnisse"))
         assertTrue(adaptation.weakestPillarLabel.isNotBlank())
         assertTrue(adaptation.strongestPillarLabel.isNotBlank())
         assertTrue(adaptation.automaticityVerdictDe.isNotBlank())
@@ -590,6 +638,8 @@ class ExampleRobolectricTest {
 
         val palettes = AppVibeTheme.entries.map { paletteForVibe(it) }
         assertEquals(4, palettes.map { it.primaryAccent }.toSet().size)
+        assertEquals(4, palettes.map { it.visualStyle }.toSet().size)
+        assertEquals(4, palettes.map { it.visualStyle.heroRadiusDp }.toSet().size)
         assertEquals(4, palettes.map { it.heroDrawableRes }.toSet().size)
         assertTrue(palettes.all { it.heroDrawableRes != 0 })
 
@@ -709,19 +759,118 @@ class ExampleRobolectricTest {
         assertEquals(0, metricsFluent!!.fillerWordCount)
         assertTrue(metricsFluent.detectedFillers.isEmpty())
         assertTrue("WPM should be in fluent range", metricsFluent.wordsPerMinute in 100..160)
-        assertTrue("Flow score should be high without fillers", metricsFluent.flowScorePercent >= 85)
+        assertTrue("Measured duration should produce a flow score", metricsFluent.flowScorePercent != null)
+        assertTrue("Flow score should be high without fillers", metricsFluent.flowScorePercent!! >= 85)
 
-        // 2. Fragmented sentence with German fillers ("ähm", "halt", "sozusagen")
-        val fillerSpeech = "Wir müssen ähm halt sozusagen das Auto drosseln weil ähm der Motor kocht."
+        // 2. Hesitation markers are counted; legitimate discourse particles are not.
+        val fillerSpeech = "Also, wir müssen ähm halt eigentlich das Auto drosseln, weil ähm der Motor kocht."
         controller.analyzeProsody(fillerSpeech, customDurationSec = 7.0f)
 
         val metricsFiller = controller.prosodyMetrics
         assertNotNull(metricsFiller)
-        assertTrue("Should detect at least 3 fillers", metricsFiller!!.fillerWordCount >= 3)
-        assertTrue("Fillers should contain äh/ähm/halt/sozusagen", metricsFiller.detectedFillers.contains("ähm"))
-        assertTrue(metricsFiller.detectedFillers.contains("halt"))
-        assertTrue(metricsFiller.detectedFillers.contains("sozusagen"))
-        assertTrue("Flow score should be penalized for fillers", metricsFiller.flowScorePercent < metricsFluent.flowScorePercent)
+        assertEquals(2, metricsFiller!!.fillerWordCount)
+        assertTrue(metricsFiller.detectedFillers.contains("ähm"))
+        assertFalse(metricsFiller.detectedFillers.contains("also"))
+        assertFalse(metricsFiller.detectedFillers.contains("halt"))
+        assertFalse(metricsFiller.detectedFillers.contains("eigentlich"))
+        assertTrue(
+            "Flow score should be penalized for fillers",
+            metricsFiller.flowScorePercent!! < metricsFluent.flowScorePercent!!
+        )
+
+        controller.analyzeProsody("Das war sehr, sehr präzise. Also, wir setzen den Vorschlag um.", customDurationSec = 5f)
+        assertTrue(
+            "Legitimate intensification and discourse markers are not hesitation fillers",
+            requireNotNull(controller.prosodyMetrics).detectedFillers.isEmpty()
+        )
+
+        controller.analyzeProsody("Also, also, wir sollten den Ablauf prüfen.", customDurationSec = 4f)
+        assertEquals(listOf("also"), requireNotNull(controller.prosodyMetrics).detectedFillers)
+    }
+
+    @Test
+    fun `pcm voice activity detection uses onset hysteresis pre-roll and silence hangover`() {
+        val detector = PcmVoiceActivityDetector()
+        val silence = ShortArray(640).toPcm16Bytes()
+        val speech = ShortArray(640) { 1_200 }.toPcm16Bytes()
+
+        repeat(4) { detector.process(silence) }
+        assertFalse(detector.process(speech).speechStarted)
+        val onset = detector.process(speech)
+        assertTrue(onset.speechStarted)
+        assertTrue(onset.isSpeech)
+        assertEquals(3, onset.captureFrames.size)
+        assertEquals(1_280, onset.voicedSamples)
+
+        repeat(9) {
+            val active = detector.process(silence)
+            assertTrue(active.isSpeech)
+            assertFalse(active.speechEnded)
+            assertEquals(0, active.voicedSamples)
+        }
+        val ended = detector.process(silence)
+        assertTrue(ended.speechEnded)
+        assertFalse(ended.isSpeech)
+    }
+
+    @Test
+    fun `prosody estimates duration without presenting estimated speed as measured`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val controller = GermanSpeechRecognizerController(context)
+        controller.analyzeProsody("Eine kurze spontane Antwort ohne Sprachgrenzen.")
+
+        val metrics = requireNotNull(controller.prosodyMetrics)
+        assertEquals(SpeechDurationSource.ESTIMATED_FROM_TRANSCRIPT, metrics.durationSource)
+        assertNull(metrics.durationSeconds)
+        assertNotNull(metrics.estimatedDurationSeconds)
+        assertEquals(0, metrics.wordsPerMinute)
+        assertNull(metrics.flowScorePercent)
+    }
+
+    @Test
+    fun `adaptive remediation plans use valid scored skill evidence only`() {
+        val unscored = LearningObservationEntity(
+            observationId = "completion-only",
+            sessionId = "session",
+            taskType = "VISUAL_LESSON",
+            itemVersion = "unit-1",
+            pillarId = C1Pillar.SATZGEFUEGE.id,
+            scorePercent = null,
+            dimensionsJson = "{}",
+            rawEvidenceJson = "{}",
+            evaluatorVersion = "none",
+            confidence = 0.9f,
+            isValid = false,
+            validityReason = "Activity completion is not assessment evidence.",
+            promptId = null,
+            recordingUri = null,
+            createdAt = 1L
+        )
+        assertTrue(
+            AdaptiveRemediationPlanner.summarize(listOf(unscored))
+                .all { it.assessmentCount == 0 }
+        )
+        assertNull(AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(unscored))))
+
+        val scored = unscored.copy(
+            observationId = "writing-assessment",
+            taskType = "WRITING",
+            pillarId = null,
+            scorePercent = 58,
+            isValid = true,
+            validityReason = null,
+            skillId = C1SkillDomain.WRITING.id,
+            createdAt = 2L
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(unscored, scored)))
+        )
+        assertEquals(C1SkillDomain.WRITING, plan.skill)
+        assertEquals(C1Pillar.RHETORIK, plan.targetPillar)
+        assertTrue(plan.taskConstraintDe.isNotBlank())
+        assertTrue(plan.successCriteriaDe.contains("80%"))
+        assertTrue(AdaptiveRemediationPlanner.shouldRetry(plan, attemptsUsed = 1, scorePercent = 70))
+        assertFalse(AdaptiveRemediationPlanner.shouldRetry(plan, attemptsUsed = 2, scorePercent = 70))
     }
 
     @Test
@@ -749,7 +898,7 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `german phoneme analyzer detects ch umlaut sp st uvular r and merges cloud audio evaluation`() {
+    fun `german phoneme analyzer does not score transcript alone and merges aligned cloud evaluation`() {
         // 1. Analyze German phrase with key trouble spots & explicit substitution traps ('isch', 'konnen')
         val sampleWithTraps = "Ich sprechen über Prüfung für Standpunkt fertig vernünftig Nacht konnen isch"
         val report = GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(
@@ -758,20 +907,17 @@ class ExampleRobolectricTest {
             durationSecOverride = 4.2f
         )
 
-        assertTrue(report.overallAccuracyPercent in 40..99)
+        assertNull(report.overallAccuracyPercent)
         assertEquals(5, report.categoryScores.size)
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.ICH_ACH_CH })
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.UMLAUT_ROUNDING })
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS })
 
-        // Verify 'isch' substitution and unrounded 'konnen' are flagged as FOCUS
-        val ischItem = report.wordBreakdown.firstOrNull { it.word.equals("isch", ignoreCase = true) }
-        assertNotNull(ischItem)
-        assertEquals(PhonemeStatus.FOCUS, ischItem!!.status)
-
-        val konnenItem = report.wordBreakdown.firstOrNull { it.word.equals("konnen", ignoreCase = true) }
+        // Target guidance is sourced from the reference; the transcript alone yields no phoneme score.
+        val konnenItem = report.wordBreakdown.firstOrNull { it.word.equals("können", ignoreCase = true) }
         assertNotNull(konnenItem)
-        assertEquals(PhonemeStatus.FOCUS, konnenItem!!.status)
+        assertEquals(PhonemeStatus.UNASSESSED, konnenItem!!.status)
+        assertNull(konnenItem.scorePercent)
 
         // Verify Ach-Laut [x] detection in "Nacht", [ʃt] in "Standpunkt", and '-ig' [ɪç] in "fertig"
         val nachtItem = report.wordBreakdown.firstOrNull { it.word.equals("Nacht", ignoreCase = true) }
@@ -789,10 +935,25 @@ class ExampleRobolectricTest {
                 GermanPhonemeCategory.UMLAUT_ROUNDING.id to 71,
                 GermanPhonemeCategory.ICH_ACH_CH.id to 88
             ),
-            actionableTipDe = "Lippen bei 'Prüfung' stärker runden."
+            actionableTipDe = "Lippen bei 'Prüfung' stärker runden.",
+            alignmentEvents = listOf(
+                PhonemeAlignmentEvent(
+                    word = "Prüfung",
+                    phoneme = "ü",
+                    expectedIpa = "[y:]",
+                    observedSound = "[ʏ] with reduced rounding",
+                    observation = "The vowel is fronted but the lips remain insufficiently rounded.",
+                    startMs = 1_200,
+                    endMs = 1_480,
+                    scorePercent = 62,
+                    confidence = 0.91f,
+                    errorLabel = "Lippen stärker runden."
+                )
+            ),
+            confidence = 0.91f
         )
         val merged = GermanPhonemeAnalyzer.mergeWithCloudEvaluation(report, cloud)
-        assertTrue(merged.isCloudAudioVerified)
+        assertTrue(merged.hasCloudAudioAssessment)
         assertEquals("Lippen bei 'Prüfung' stärker runden.", merged.geminiAudioFeedbackDe)
         val pruefungMerged = merged.wordBreakdown.first { it.word == "Prüfung" }
         assertEquals(PhonemeStatus.FOCUS, pruefungMerged.status)
@@ -817,11 +978,11 @@ class ExampleRobolectricTest {
             sampleRate = sampleRate,
             wordCount = 3
         )
-        assertTrue("Duration should be ~1.0s", summary.durationSec in 0.9f..1.1f)
-        assertTrue("RMS should be meaningful > 0.05", summary.energyRms > 0.05f)
-        assertTrue("ZCR for 440Hz at 16kHz should be ~0.055", summary.fricativeSharpnessRatio in 0.02f..0.15f)
-        assertTrue("Syllable amplitude step should produce > 8 dB dynamic range", summary.stressDynamicRangeDb > 8.0f)
-        assertTrue("WPM should be calculated cleanly", summary.estimatedWpm in 100..220)
+        assertTrue("Duration should be ~1.0s", requireNotNull(summary.durationSec) in 0.9f..1.1f)
+        assertTrue("RMS should be meaningful > 0.05", requireNotNull(summary.energyRms) > 0.05f)
+        assertTrue("ZCR for 440Hz at 16kHz should be ~0.055", requireNotNull(summary.fricativeSharpnessRatio) in 0.02f..0.15f)
+        assertTrue("Syllable amplitude step should produce > 8 dB dynamic range", requireNotNull(summary.stressDynamicRangeDb) > 8.0f)
+        assertTrue("WPM should be calculated cleanly", requireNotNull(summary.estimatedWpm) in 100..220)
     }
 
     @Test
@@ -944,6 +1105,145 @@ class ExampleRobolectricTest {
         val restored3 = snapshotAt(3)
         assertTrue(restored3.isAutoRotateTrack)
         assertEquals(ContextTrack.COACHING, restored3.selectedContextTrack)
+    }
+
+    @Test
+    fun `resource feed parser accepts only https links on curated hosts`() {
+        val feed = ResourceFeed(
+            id = "test",
+            name = "Test publisher",
+            feedUrl = "https://news.example.de/feed",
+            allowedHosts = setOf("news.example.de"),
+            format = GermanResourceFormat.ARTICLE,
+            relatedSkills = setOf(C1SkillDomain.READING),
+            accessNoteDe = "Testzugang"
+        )
+        val xml = """
+            <rss><channel>
+                <item><title>Argumentation im Alltag</title><link>https://news.example.de/argument</link>
+                    <description>Ein kurzer Artikel zu Argumentationsmustern.</description></item>
+                <item><title>Untrusted</title><link>https://evil.example/redirect</link></item>
+                <item><title>Insecure</title><link>http://news.example.de/plain</link></item>
+            </channel></rss>
+        """.trimIndent()
+
+        val resources = GermanLearningResourceDiscovery.parseFeed(xml, feed)
+
+        assertEquals(1, resources.size)
+        assertEquals("Argumentation im Alltag", resources.single().title)
+        assertEquals("https://news.example.de/argument", resources.single().url)
+        assertEquals(C1SkillDomain.READING, resources.single().relatedSkills.single())
+    }
+
+    @Test
+    fun `adaptive remediation advances to delayed transfer only after three scored probes`() = runTest {
+        controller.ensureInitialized()
+        val base = LearningObservationEntity(
+            observationId = "weak-writing",
+            sessionId = "session",
+            taskType = "WRITING",
+            itemVersion = "prompt-v1",
+            pillarId = null,
+            scorePercent = 58,
+            dimensionsJson = "{}",
+            rawEvidenceJson = "{}",
+            evaluatorVersion = "test",
+            confidence = 0.8f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = 10L,
+            skillId = C1SkillDomain.WRITING.id
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(base)))
+        )
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val template = curriculum.getAllQuizItems().first()
+
+        repeat(3) { index ->
+            val item = template.copy(
+                id = "adaptive-${index + 1}",
+                isAiGenerated = true,
+                remediationTaskId = task.taskId,
+                remediationStage = task.stage,
+                remediationCycle = task.cycleNumber,
+                assessedSkillId = task.skillId
+            )
+            controller.recordQuizAnswer(
+                item = item,
+                selectedIndex = item.correctIndex,
+                isCorrect = true,
+                responseTimeMs = 1_500L,
+                isLastInBurst = index == 2
+            )
+        }
+
+        val advanced = requireNotNull(db.diagnosticDao().getAdaptiveLearningTask(task.taskId))
+        assertEquals("DELAYED_TRANSFER", advanced.stage)
+        assertEquals("DELAYED_TRANSFER", advanced.interventionType)
+        assertEquals(1, advanced.cycleNumber)
+        assertTrue(advanced.dueAt > System.currentTimeMillis())
+        assertEquals(
+            3,
+            db.diagnosticDao().getAdaptiveTaskEvidence(task.taskId, "REMEDIATE", 0).size
+        )
+    }
+
+    @Test
+    fun `failed adaptive cycles change intervention after the allowed retry`() = runTest {
+        controller.ensureInitialized()
+        val weakEvidence = LearningObservationEntity(
+            observationId = "weak-writing-retry",
+            sessionId = "session",
+            taskType = "WRITING",
+            itemVersion = "prompt-v1",
+            pillarId = null,
+            scorePercent = 58,
+            dimensionsJson = "{}",
+            rawEvidenceJson = "{}",
+            evaluatorVersion = "test",
+            confidence = 0.8f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = 10L,
+            skillId = C1SkillDomain.WRITING.id
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(weakEvidence)))
+        )
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val template = curriculum.getAllQuizItems().first()
+
+        repeat(2) { cycle ->
+            repeat(3) { probe ->
+                val item = template.copy(
+                    id = "adaptive-fail-$cycle-$probe",
+                    isAiGenerated = true,
+                    remediationTaskId = task.taskId,
+                    remediationStage = "REMEDIATE",
+                    remediationCycle = cycle,
+                    assessedSkillId = task.skillId
+                )
+                val wrongIndex = (item.correctIndex + 1) % item.options.size
+                controller.recordQuizAnswer(
+                    item = item,
+                    selectedIndex = wrongIndex,
+                    isCorrect = false,
+                    responseTimeMs = 1_500L,
+                    isLastInBurst = probe == 2
+                )
+            }
+        }
+
+        val retried = requireNotNull(db.diagnosticDao().getAdaptiveLearningTask(task.taskId))
+        assertEquals("REMEDIATE", retried.stage)
+        assertEquals(2, retried.cycleNumber)
+        assertEquals("AUTHENTIC_CONTEXT", retried.interventionType)
+        assertEquals(0, retried.attemptedCount)
     }
 }
 

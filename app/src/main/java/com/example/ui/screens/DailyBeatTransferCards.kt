@@ -94,7 +94,6 @@ import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.SituationEvalUiState
 import com.example.ui.components.ImprintLiveWaveformBars
 import com.example.ui.components.ImprintMentalModelCanvas
-import com.example.ui.components.ImprintTelemetryTachometer
 import com.example.ui.components.InteractiveTacticalPitchCanvas
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.VisualMediationFunnelCard
@@ -109,7 +108,7 @@ internal fun EmbeddedTextbookBlueprintBeat(
     beat: DailySessionBeat,
     activeTrack: ContextTrack,
     onSpeakPhrase: (String) -> Unit,
-    onRecordStep: (String, String, Float) -> Unit,
+    onRecordStep: (String, String) -> Unit,
     onSectorDone: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -205,15 +204,18 @@ internal fun EmbeddedTextbookBlueprintBeat(
 
         // Imprint Animated Geometric Mental Model Diagram + 3-Step Explorer
         if (deck != null && deck.steps.isNotEmpty()) {
-            val safeIdx = activeStepIdx.coerceIn(0, deck.steps.lastIndex)
-            val currentStep = deck.steps[safeIdx]
+            val safeIdx = activeStepIdx.coerceIn(0, deck.motionSpec.revealOrder.lastIndex)
+            val stepIndex = deck.motionSpec.revealOrder[safeIdx]
+            val currentStep = deck.steps[stepIndex]
 
             ImprintMentalModelCanvas(
                 diagramType = deck.diagramType,
                 modelTitle = deck.modelTitle,
                 visualHook = deck.visualHook,
                 nodes = currentStep.nodes,
-                highlightIndex = currentStep.highlightIndex,
+                highlightIndex = deck.motionSpec.highlightSequence
+                    .getOrElse(safeIdx) { currentStep.highlightIndex },
+                motionSpec = deck.motionSpec,
                 accent = unitAccent
             )
 
@@ -221,7 +223,8 @@ internal fun EmbeddedTextbookBlueprintBeat(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                deck.steps.forEachIndexed { idx, step ->
+                deck.motionSpec.revealOrder.forEachIndexed { idx, contentIndex ->
+                    val step = deck.steps[contentIndex]
                     val sel = idx == safeIdx
                     Surface(
                         modifier = Modifier
@@ -349,8 +352,8 @@ internal fun EmbeddedTextbookBlueprintBeat(
                                         if (selectedTiles.size == puzzle.targetOrder.size) {
                                             if (selectedTiles.toList() == puzzle.targetOrder) {
                                                 puzzleSolved = true
-                                                onRecordStep(unit.id, "VISUAL", 10f)
-                                                onRecordStep(unit.id, "PUZZLE", 10f)
+                                                onRecordStep(unit.id, "VISUAL")
+                                                onRecordStep(unit.id, "PUZZLE")
                                                 onSpeakPhrase(puzzle.targetOrder.joinToString(" "))
                                             } else {
                                                 selectedTiles.clear()
@@ -1244,15 +1247,8 @@ internal fun EmbeddedNativeMediaImmersionBeat(
 internal fun StintCompletedCard(
     completedCount: Int,
     totalSectorsCount: Int = completedCount,
-    functionalPercent: Int,
-    examPercent: Int,
-    overallIndexPercent: Int = ((functionalPercent + examPercent) / 2),
+    overallIndexPercent: Int,
     cefrLevel: String = "C1.1",
-    completedUnitsCount: Int = 0,
-    totalUnitsCount: Int = 28,
-    streakDays: Int = 1,
-    minutesToday: Int,
-    dailyGoalMinutes: Int,
     adaptationSummary: PostSessionAdaptationSummary?,
     onBackToHome: () -> Unit = {},
     onNextStint: () -> Unit,
@@ -1267,11 +1263,7 @@ internal fun StintCompletedCard(
         label = "halo"
     )
 
-    val effectiveTotalPct = adaptationSummary?.totalCompletionPercent?.takeIf { it > 0 } ?: overallIndexPercent
-    val effectiveLivePct = adaptationSummary?.functionalC1AfterPercent?.takeIf { it > 0 } ?: functionalPercent
-    val effectiveExamPct = adaptationSummary?.examReadinessAfterPercent?.takeIf { it > 0 } ?: examPercent
-    val effectiveUnitsDone = adaptationSummary?.completedUnitsCount ?: completedUnitsCount
-    val effectiveUnitsTotal = adaptationSummary?.totalUnitsCount?.coerceAtLeast(1) ?: totalUnitsCount.coerceAtLeast(1)
+    val effectiveTrajectory = adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
     val effectiveCefr = adaptationSummary?.cefrLevelAfter?.ifBlank { cefrLevel } ?: cefrLevel
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -1307,63 +1299,32 @@ internal fun StintCompletedCard(
                 }
 
                 Text(
-                    text = "SESSION ABGESCHLOSSEN · $completedCount/${totalSectorsCount.coerceAtLeast(completedCount)} SCHRITTE",
+                    text = "LERNSESSION ABGESCHLOSSEN · ${adaptationSummary?.elapsedDurationMinutes ?: 0} MIN.",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = palette.tertiaryAccent,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Starke Leistung! Dein C1-Plan wurde direkt aktualisiert.",
+                    text = "Dein nächster Lernschritt wurde vorbereitet.",
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = palette.imprintStageText,
                     textAlign = TextAlign.Center
                 )
-
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(99.dp),
-                        color = palette.goldAccent.copy(alpha = 0.2f),
-                        border = BorderStroke(1.dp, palette.goldAccent.copy(alpha = 0.6f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                Icons.Rounded.LocalFireDepartment,
-                                contentDescription = null,
-                                tint = palette.goldAccent,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "$streakDays Tage Streak",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.goldAccent
-                            )
-                        }
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(99.dp),
-                        color = palette.primaryAccent.copy(alpha = 0.2f),
-                        border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.6f))
-                    ) {
-                        Text(
-                            text = "Heute ${minutesToday}/${dailyGoalMinutes} Min.",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
-                    }
-                }
+                Text(
+                    text = if ((adaptationSummary?.scoredAssessmentCount ?: 0) > 0) {
+                        "${adaptationSummary?.scoredAssessmentCount} gültige bewertete Ergebnisse · " +
+                            "${completedCount}/${totalSectorsCount.coerceAtLeast(completedCount)} Trainingsschritte"
+                    } else {
+                        "Keine bewerteten Ergebnisse in dieser Sitzung; daher wurde kein Lernzuwachs gutgeschrieben."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                    textAlign = TextAlign.Center
+                )
             }
         }
 
-        // 1. TOTAL COMPLETION SECTION ("GESAMTFORTSCHRITT")
+        // Session performance and the longer-term readiness estimate are separate measures.
         Surface(
             shape = RoundedCornerShape(22.dp),
             color = palette.cardSurface,
@@ -1392,7 +1353,7 @@ internal fun StintCompletedCard(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "1. GESAMTFORTSCHRITT",
+                            text = "SITZUNGSERGEBNISSE",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.primaryAccent
                         )
@@ -1402,7 +1363,7 @@ internal fun StintCompletedCard(
                         color = palette.primaryAccent.copy(alpha = 0.14f)
                     ) {
                         Text(
-                            text = "Niveau $effectiveCefr · $effectiveTotalPct%",
+                            text = "C1-Trajektorie · $effectiveCefr · $effectiveTrajectory%",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.primaryAccent,
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -1416,18 +1377,18 @@ internal fun StintCompletedCard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Gesamter C1-Kursabschluss",
+                            text = "Langfristige Readiness-Schätzung",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = palette.textPrimary
                         )
                         Text(
-                            text = "$effectiveTotalPct% ($effectiveUnitsDone/$effectiveUnitsTotal Einheiten)",
+                            text = "$effectiveTrajectory% · nicht aus Abschlüssen",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.tertiaryAccent
                         )
                     }
                     LinearProgressIndicator(
-                        progress = { (effectiveTotalPct / 100f).coerceIn(0.03f, 1f) },
+                        progress = { (effectiveTrajectory / 100f).coerceIn(0f, 1f) },
                         color = palette.tertiaryAccent,
                         trackColor = palette.elevatedSurface,
                         modifier = Modifier
@@ -1437,13 +1398,38 @@ internal fun StintCompletedCard(
                     )
                 }
 
+                Text(
+                    text = "Bewertete Leistung: ${adaptationSummary?.averageScorePercent?.let { "$it%" } ?: "nicht erhoben"}" +
+                        " · Vergleichbare Veränderung: ${adaptationSummary?.comparableScoreChangePoints?.let { "${if (it >= 0) "+" else ""}$it Punkte" } ?: "noch nicht verfügbar"}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    StintMetricPill("Live-C1", "$effectiveLivePct%", palette.primaryAccent, Modifier.weight(1f))
-                    StintMetricPill("Goethe-C1", "$effectiveExamPct%", palette.secondaryAccent, Modifier.weight(1f))
-                    StintMetricPill("Tagesziel", "${minutesToday}/${dailyGoalMinutes}m", palette.tertiaryAccent, Modifier.weight(1f))
+                    StintMetricPill(
+                        "Abruf",
+                        adaptationSummary?.let { summary ->
+                            summary.retentionAccuracyPercent?.let { "$it% · ${summary.retentionReviewCount}" }
+                        } ?: "not tested",
+                        palette.primaryAccent,
+                        Modifier.weight(1f)
+                    )
+                    StintMetricPill(
+                        "Transfer",
+                        adaptationSummary?.let { summary ->
+                            summary.transferAverageScorePercent?.let { "$it% · ${summary.transferAssessmentCount}" }
+                        } ?: "not tested",
+                        palette.secondaryAccent,
+                        Modifier.weight(1f)
+                    )
+                    StintMetricPill(
+                        "Zeit",
+                        adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
+                        palette.tertiaryAccent,
+                        Modifier.weight(1f)
+                    )
                 }
             }
         }
@@ -1485,7 +1471,8 @@ internal fun StintCompletedCard(
                     if (adaptationSummary != null) {
                         Surface(shape = RoundedCornerShape(99.dp), color = palette.secondaryAccent.copy(alpha = 0.14f)) {
                             Text(
-                                text = "${adaptationSummary.sessionAccuracyPercent}% · ${adaptationSummary.medianLatencySeconds}s",
+                                text = "${adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—"} · " +
+                                    (adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—"),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.secondaryAccent,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -1501,14 +1488,14 @@ internal fun StintCompletedCard(
                     ) {
                         StintMetricPill(
                             "Präzision",
-                            "${adaptationSummary.sessionAccuracyPercent}%",
+                            adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—",
                             palette.tertiaryAccent,
                             Modifier.weight(1f)
                         )
                         StintMetricPill(
                             "Reaktion",
-                            "${adaptationSummary.medianLatencySeconds}s",
-                            if (adaptationSummary.medianLatencySeconds > 12.5f) palette.warningRed else palette.secondaryAccent,
+                            adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—",
+                            if ((adaptationSummary.medianLatencySeconds ?: 0f) > 12.5f) palette.warningRed else palette.secondaryAccent,
                             Modifier.weight(1f)
                         )
                         StintMetricPill(
@@ -1594,13 +1581,6 @@ internal fun StintCompletedCard(
                 }
             }
         }
-
-        ImprintTelemetryTachometer(
-            functionalPercent = effectiveLivePct,
-            examPercent = effectiveExamPct,
-            precisionPercent = adaptationSummary?.sessionAccuracyPercent ?: effectiveLivePct,
-            automaticityPercent = effectiveLivePct
-        )
 
         // 3. WHAT THE CONTROLLER DECIDED ("ENTSCHEIDUNG DES CONTROLLERS")
         if (adaptationSummary != null) {
@@ -1704,13 +1684,13 @@ internal fun StintCompletedCard(
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "NÄCHSTE SESSION IM PLAN",
+                                    text = "NÄCHSTER FOKUS",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = palette.secondaryAccent
                                 )
-                                adaptationSummary.nextStintPreviewTitles.take(4).forEachIndexed { idx, line ->
+                                adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
                                     Text(
-                                        text = "${idx + 1}. $line",
+                                        text = line,
                                         style = MaterialTheme.typography.labelSmall,
                                         color = palette.textPrimary,
                                         maxLines = 1,

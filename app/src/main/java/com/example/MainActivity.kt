@@ -20,12 +20,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Route
-import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,17 +52,15 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ai.configureAppCheck
-import com.example.ui.ArenaMode
 import com.example.ui.MainViewModel
-import com.example.ui.screens.AiC1StudioScreen
-import com.example.ui.screens.ControllerCenterScreen
-import com.example.ui.screens.DailySessionScreen
-import com.example.ui.screens.DiagnosticArenaScreen
+import com.example.ui.AdaptiveProductionPreparationState
+import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.OnboardingScreen
-import com.example.ui.screens.RepoUnitStudioScreen
-import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.SessionPlayerScreen
-import com.example.ui.screens.VisualLessonScreen
+import com.example.ui.screens.LearningOutcomesScreen
+import com.example.ui.screens.ExploreScreen
+import com.example.ui.screens.ProfileScreen
+import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.theme.DockDestinationSpec
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
@@ -71,39 +68,57 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 const val ROUTE_HUB = "hub"
-const val ROUTE_ROADMAP = "roadmap"
-const val ROUTE_CONTROLLER = "controller"
+const val ROUTE_EXPLORE = "explore"
+const val ROUTE_SPEAK = "speak"
+const val ROUTE_OUTCOMES = "outcomes"
+const val ROUTE_PROFILE = "profile"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
-const val ROUTE_ARENA = "arena"
-const val ROUTE_AI_STUDIO = "ai_studio"
-const val ROUTE_REPO_UNIT = "unit/{unitId}"
-const val ROUTE_LESSON = "lesson/{moduleId}"
 
 private val TopDestinations = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
-        label = "Daily Stint",
-        selectedIcon = Icons.Filled.PlayCircle,
-        unselectedIcon = Icons.Outlined.PlayCircle,
+        label = "Learn",
+        selectedIcon = Icons.Rounded.AutoAwesome,
+        unselectedIcon = Icons.Rounded.AutoAwesome,
         testTag = "nav_hub"
     ),
     DockDestinationSpec(
-        route = ROUTE_ROADMAP,
-        label = "Roadmap",
-        selectedIcon = Icons.Filled.Route,
-        unselectedIcon = Icons.Outlined.Route,
-        testTag = "nav_roadmap"
+        route = ROUTE_EXPLORE,
+        label = "Explore",
+        selectedIcon = Icons.Rounded.Explore,
+        unselectedIcon = Icons.Rounded.Explore,
+        testTag = "nav_explore"
     ),
     DockDestinationSpec(
-        route = ROUTE_CONTROLLER,
-        label = "Engine",
-        selectedIcon = Icons.Filled.Speed,
-        unselectedIcon = Icons.Outlined.Speed,
-        testTag = "nav_engine"
+        route = ROUTE_SPEAK,
+        label = "Speak",
+        selectedIcon = Icons.Rounded.GraphicEq,
+        unselectedIcon = Icons.Rounded.GraphicEq,
+        testTag = "nav_speak"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_OUTCOMES,
+        label = "Progress",
+        selectedIcon = Icons.Rounded.Insights,
+        unselectedIcon = Icons.Rounded.Insights,
+        testTag = "nav_progress"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_PROFILE,
+        label = "Profile",
+        selectedIcon = Icons.Rounded.Person,
+        unselectedIcon = Icons.Rounded.Person,
+        testTag = "nav_profile"
     )
 )
 
-private val TopLevelRouteSet = setOf(ROUTE_HUB, ROUTE_ROADMAP, ROUTE_CONTROLLER)
+private val TopLevelRouteSet = setOf(
+    ROUTE_HUB,
+    ROUTE_EXPLORE,
+    ROUTE_SPEAK,
+    ROUTE_OUTCOMES,
+    ROUTE_PROFILE
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -130,26 +145,32 @@ fun GermanC1AppRoot(
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val vibeTheme by viewModel.vibeTheme.collectAsStateWithLifecycle()
-    val arenaState by viewModel.arenaState.collectAsStateWithLifecycle()
-    val writingState by viewModel.writingState.collectAsStateWithLifecycle()
-    val tutorState by viewModel.tutorState.collectAsStateWithLifecycle()
-    val drillGenState by viewModel.drillGenState.collectAsStateWithLifecycle()
-    val aiOrchestrationState by viewModel.aiOrchestrationState.collectAsStateWithLifecycle()
-    val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
-    val lastPruneCount by viewModel.lastPruneCount.collectAsStateWithLifecycle()
+    val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
+    val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
+    val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
+    val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
+    val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+    val recordingActionError by viewModel.recordingActionError.collectAsStateWithLifecycle()
+    val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+    val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
     var pendingAutoStartSession by remember { mutableStateOf(false) }
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val isFocusedSubScreen = currentRoute?.startsWith("lesson/") == true ||
-        currentRoute?.startsWith("unit/") == true ||
-        currentRoute?.startsWith("session") == true ||
-        currentRoute == ROUTE_ARENA ||
-        currentRoute == ROUTE_AI_STUDIO
+    val isFocusedSubScreen = currentRoute?.startsWith("session") == true
+    val activePreparation = when (val preparation = adaptiveProductionPreparation) {
+        is AdaptiveProductionPreparationState.Loading ->
+            preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
+        is AdaptiveProductionPreparationState.Error ->
+            preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
+        else -> null
+    }
+    val isPreparingAdaptiveTask = activePreparation is AdaptiveProductionPreparationState.Loading
+    val adaptiveTaskPreparationError = (activePreparation as? AdaptiveProductionPreparationState.Error)?.message
 
     fun navigateTop(route: String) {
         navController.navigate(route) {
@@ -317,28 +338,30 @@ fun GermanC1AppRoot(
                     modifier = Modifier.weight(1f)
                 ) {
                     composable(ROUTE_HUB) {
-                        DailySessionScreen(
+                        CoachHomeScreen(
                             controlState = state,
-                            selectedVibeTheme = vibeTheme,
-                            onSelectVibeTheme = { theme -> viewModel.selectVibeTheme(theme) },
-                            onSelectContextTrack = { track -> viewModel.selectContextTrack(track) },
-                            onStartSession = { startIndex ->
-                                viewModel.prepareNewSession()
-                                openSubScreen("session?startIndex=$startIndex")
-                            },
-                            onOpenRoadmap = {
-                                navigateTop(ROUTE_ROADMAP)
-                            },
-                            onOpenEngineSettings = {
-                                navigateTop(ROUTE_CONTROLLER)
-                            },
-                            onOpenAiStudio = {
-                                openSubScreen(ROUTE_AI_STUDIO)
-                            },
-                            onOpenArena = {
-                                openSubScreen(ROUTE_ARENA)
+                            learningObservations = learningObservations,
+                            isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
+                            adaptiveTaskPreparationError = adaptiveTaskPreparationError,
+                            onSelectDuration = { minutes -> viewModel.setDailyGoal(minutes) },
+                            onStartSession = { minutes ->
+                                viewModel.startSessionWithDuration(minutes) {
+                                    openSubScreen("session?startIndex=0")
+                                }
                             }
                         )
+                    }
+
+                    composable(ROUTE_EXPLORE) {
+                        ExploreScreen(
+                            state = exploreUiState,
+                            interestTopics = contentInterests,
+                            onRefresh = viewModel::refreshExploreResources
+                        )
+                    }
+
+                    composable(ROUTE_SPEAK) {
+                        SpeakHomeScreen(controlState = state)
                     }
 
                     composable(
@@ -356,6 +379,7 @@ fun GermanC1AppRoot(
                             initialBeatIndex = startIndex,
                             spontaneousEvalState = spontaneousEvalState,
                             situationEvalState = situationEvalState,
+                            adaptiveProductionEvalState = adaptiveProductionEval,
                             postSessionAdaptation = postSessionAdaptation,
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
@@ -369,8 +393,8 @@ fun GermanC1AppRoot(
                             onRateSrsCard = { card, quality ->
                                 viewModel.rateSrsCard(card, quality)
                             },
-                            onRecordRepoStep = { uId, stepType, boost ->
-                                viewModel.recordRepoUnitStep(uId, stepType, boost)
+                            onRecordRepoStep = { uId, stepType ->
+                                viewModel.recordRepoUnitStep(uId, stepType)
                             },
                             onRecordMediaMission = { missionId, ok ->
                                 viewModel.recordMediaMissionCompleted(missionId, ok)
@@ -386,18 +410,24 @@ fun GermanC1AppRoot(
                             onEvaluateSituationReply = { title, prompt, obj, reply, pillar ->
                                 viewModel.evaluateSituationReply(title, prompt, obj, reply, pillar)
                             },
+                            onEvaluateAdaptiveProduction = viewModel::evaluateAdaptiveProductionResponse,
+                            onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {
                                 viewModel.resetSituationEval()
                             },
-                            onConcludeStint = { completedCount ->
-                                viewModel.concludeStintAndAdapt(completedCount)
+                            onConcludeStint = { completedCount, sessionStartedAtMs, plannedDurationMinutes ->
+                                viewModel.concludeStintAndAdapt(
+                                    completedCount,
+                                    sessionStartedAtMs,
+                                    plannedDurationMinutes
+                                )
                             },
                             onAdvanceStintCycle = {
                                 viewModel.advanceStintCycle()
                             },
                             onOpenEngineSettings = {
                                 navController.popBackStack()
-                                navigateTop(ROUTE_CONTROLLER)
+                                navigateTop(ROUTE_OUTCOMES)
                             },
                             onExitToHome = {
                                 popOrGoHome()
@@ -405,166 +435,42 @@ fun GermanC1AppRoot(
                         )
                     }
 
-                    composable(ROUTE_ROADMAP) {
-                        RoadmapScreen(
+                    composable(ROUTE_OUTCOMES) {
+                        LearningOutcomesScreen(
                             controlState = state,
-                            onOpenUnitStudio = { unitId ->
-                                viewModel.resetSituationEval()
-                                openSubScreen("unit/$unitId")
-                            },
-                            onStartUnitDrill = { pillar ->
-                                viewModel.startArenaSession(
-                                    mode = ArenaMode.PINNED_PILLAR,
-                                    pinnedPillar = pillar
+                            recordings = speakingRecordings,
+                            observations = learningObservations,
+                            recordingActionError = recordingActionError,
+                            onDeleteRecording = viewModel::deleteSpeakingRecording,
+                            onSaveBenchmark = { recordingId, transcript, promptId, raterId, fluency, pronunciation, interaction, notes ->
+                                viewModel.recordHumanSpeakingBenchmark(
+                                    recordingId = recordingId,
+                                    transcript = transcript,
+                                    promptId = promptId,
+                                    raterId = raterId,
+                                    fluency = fluency,
+                                    pronunciation = pronunciation,
+                                    interaction = interaction,
+                                    notes = notes
                                 )
-                                openSubScreen(ROUTE_ARENA)
-                            },
-                            onPinPillarToEngine = { pillar ->
-                                val alreadyPinned = state.commanderConfig.commanderEnabled &&
-                                    state.commanderConfig.pinnedFocusPillar == pillar
-                                viewModel.pinFocusPillarInCommander(if (alreadyPinned) null else pillar)
-                            },
-                            onOpenCalibration = {
-                                viewModel.startArenaSession(ArenaMode.CALIBRATION_SWEEP)
-                                openSubScreen(ROUTE_ARENA)
-                            },
-                            onOpenAiStudio = { openSubScreen(ROUTE_AI_STUDIO) }
+                            }
                         )
                     }
 
-                    composable(ROUTE_CONTROLLER) {
-                        ControllerCenterScreen(
-                            controlState = state,
-                            selectedVibeTheme = vibeTheme,
-                            aiOrchestrationState = aiOrchestrationState,
-                            lastPruneCount = lastPruneCount,
-                            onSelectVibeTheme = { theme -> viewModel.selectVibeTheme(theme) },
-                            onRunAiOptimizer = { viewModel.runAiCurriculumOptimizer() },
-                            onRunParetoPruneSweep = { viewModel.runParetoPruneSweep() },
-                            onRestorePrunedItem = { id -> viewModel.restorePrunedItem(id) },
-                            onLaunchMistakeRepair = {
-                                viewModel.prepareNewSession()
-                                openSubScreen("session?startIndex=0")
-                            },
-                            onSelectStrategy = { mode -> viewModel.setStrategyMode(mode) },
-                            onUpdateDailyGoal = { mins -> viewModel.setDailyGoal(mins) },
-                            onSelectContextTrack = { track -> viewModel.selectContextTrack(track) },
-                            onStartCalibration = {
-                                viewModel.startArenaSession(ArenaMode.CALIBRATION_SWEEP)
-                                openSubScreen(ROUTE_ARENA)
-                            },
-                            onJumpToPillarModule = { pillar ->
-                                val targetUnit = state.prioritizedRepoUnits
-                                    .firstOrNull { it.unit.mappedPillar == pillar }?.unit
-                                if (targetUnit != null) {
-                                    viewModel.resetSituationEval()
-                                    openSubScreen("unit/${targetUnit.id}")
-                                } else {
-                                    val mod = state.orderedModules.firstOrNull { it.module.pillar == pillar }?.module
-                                        ?: state.orderedModules.first().module
-                                    openSubScreen("lesson/${mod.id}")
-                                }
-                            },
-                            onOpenAiStudio = { openSubScreen(ROUTE_AI_STUDIO) },
-                            onResetTelemetry = { viewModel.resetDiagnostics() },
-                            onSetCommanderEnabled = { enabled -> viewModel.setCommanderEnabled(enabled) },
-                            onPinFocusPillar = { pillar -> viewModel.pinFocusPillarInCommander(pillar) },
-                            onToggleBeatType = { beatType -> viewModel.toggleBeatTypeInCommander(beatType) },
-                            onSetAudioSpeed = { speed -> viewModel.setCommanderAudioSpeed(speed) },
-                            onSetDifficultyOffset = { offset -> viewModel.setCommanderDifficultyOffset(offset) },
-                            onResetCommanderAutopilot = { viewModel.resetCommanderToAutopilot() }
+                    composable(ROUTE_PROFILE) {
+                        ProfileScreen(
+                            selectedTheme = vibeTheme,
+                            dailyGoalMinutes = state.dailyGoalMinutes,
+                            selectedTrack = state.selectedContextTrack,
+                            isAutoRotateTrack = state.isAutoRotateTrack,
+                            selectedInterests = contentInterests,
+                            onSelectTheme = viewModel::selectVibeTheme,
+                            onSelectGoal = viewModel::setDailyGoal,
+                            onSelectTrack = viewModel::selectContextTrack,
+                            onToggleInterest = viewModel::toggleContentInterest
                         )
                     }
 
-                    composable(
-                        route = ROUTE_REPO_UNIT,
-                        arguments = listOf(navArgument("unitId") { type = NavType.StringType })
-                    ) { backStack ->
-                        val unitId = backStack.arguments?.getString("unitId") ?: "s0-profile"
-                        val repoUnit = viewModel.getRepoUnitById(unitId)
-                        if (repoUnit != null) {
-                            RepoUnitStudioScreen(
-                                unit = repoUnit,
-                                activeContextTrack = state.selectedContextTrack,
-                                situationEvalState = situationEvalState,
-                                onSelectContextTrack = { track -> viewModel.selectContextTrack(track) },
-                                onStepCompleted = { uId, stepType, boost ->
-                                    viewModel.recordRepoUnitStep(uId, stepType, boost)
-                                },
-                                onEvaluateSituationReply = { title, prompt, obj, reply, pillar ->
-                                    viewModel.evaluateSituationReply(title, prompt, obj, reply, pillar)
-                                },
-                                onResetSituationEval = { viewModel.resetSituationEval() },
-                                onLaunchPillarDrill = { pillar ->
-                                    viewModel.startArenaSession(
-                                        mode = ArenaMode.PINNED_PILLAR,
-                                        pinnedPillar = pillar
-                                    )
-                                    navController.popBackStack()
-                                    openSubScreen(ROUTE_ARENA)
-                                },
-                                onBack = { popOrGoHome() }
-                            )
-                        }
-                    }
-
-                    composable(
-                        route = ROUTE_LESSON,
-                        arguments = listOf(navArgument("moduleId") { type = NavType.StringType })
-                    ) { backStack ->
-                        val moduleId = backStack.arguments?.getString("moduleId")
-                        val module = moduleId?.let { viewModel.getModuleById(it) }
-                            ?: state.orderedModules.first().module
-                        VisualLessonScreen(
-                            module = module,
-                            onSlideViewed = { pillar, idx, cpCorrect ->
-                                viewModel.recordSlideSeen(pillar, idx, cpCorrect)
-                            },
-                            onLaunchPillarDrill = { pillar ->
-                                viewModel.startArenaSession(
-                                    mode = ArenaMode.PINNED_PILLAR,
-                                    pinnedPillar = pillar
-                                )
-                                navController.popBackStack()
-                                openSubScreen(ROUTE_ARENA)
-                            },
-                            onBack = { popOrGoHome() }
-                        )
-                    }
-
-                    composable(ROUTE_ARENA) {
-                        DiagnosticArenaScreen(
-                            controlState = state,
-                            arenaState = arenaState,
-                            onStartSession = { mode -> viewModel.startArenaSession(mode) },
-                            onSelectOption = { idx -> viewModel.selectArenaOption(idx) },
-                            onSubmitAnswer = { viewModel.submitArenaAnswer() },
-                            onDismissIntervention = { viewModel.dismissIntervention() },
-                            onAdvanceQuestion = { viewModel.advanceArenaQuestion() },
-                            onOpenAiForge = { openSubScreen(ROUTE_AI_STUDIO) },
-                            onBack = { popOrGoHome() }
-                        )
-                    }
-
-                    composable(ROUTE_AI_STUDIO) {
-                        AiC1StudioScreen(
-                            controlState = state,
-                            writingState = writingState,
-                            tutorState = tutorState,
-                            drillGenState = drillGenState,
-                            onEvaluateWriting = { draft, topic -> viewModel.evaluateWriting(draft, topic) },
-                            onGenerateDrills = { pillar -> viewModel.generateAdaptiveAiDrills(pillar) },
-                            onLaunchGeneratedDrills = { items ->
-                                viewModel.startArenaSession(
-                                    mode = ArenaMode.AI_CUSTOM_DRILLS,
-                                    customAiItems = items
-                                )
-                                openSubScreen(ROUTE_ARENA)
-                            },
-                            onAskCoach = { q -> viewModel.askSocraticCoach(q) },
-                            onBack = { popOrGoHome() }
-                        )
-                    }
                 }
             }
         }

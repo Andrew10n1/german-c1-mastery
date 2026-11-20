@@ -21,6 +21,8 @@ import com.example.domain.model.RepoUnitContent
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.UnexpectedInterruptionItem
 import com.example.domain.model.UnitVisualDeck
+import com.example.domain.model.UnitVisualMotionSpec
+import com.example.domain.model.UnitVisualMotionStyle
 import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualStepCard
 import java.io.File
@@ -135,6 +137,20 @@ object RepoBundleLoader {
                 val mc = d.getJSONObject("microCheck")
                 val cp = d.getJSONObject("clausePuzzle")
                 val sg = d.getJSONObject("surgery")
+                val motion = d.getJSONObject("motion")
+                val revealOrder = motion.getJSONArray("revealOrder")
+                val highlightSequence = motion.getJSONArray("highlightSequence")
+                val revealOrderIndices = (0 until revealOrder.length()).map { revealOrder.getInt(it) }
+                val highlightIndices = (0 until highlightSequence.length()).map {
+                    highlightSequence.getInt(it)
+                }
+                require(
+                    revealOrderIndices.size == steps.size &&
+                        revealOrderIndices.sorted() == steps.indices.toList()
+                ) { "Visual reveal order is incomplete for unit $uId." }
+                require(highlightIndices.size == steps.size) {
+                    "Visual highlight sequence is incomplete for unit $uId."
+                }
                 visualDecksByUnit[uId] = UnitVisualDeck(
                     unitId = uId,
                     modelTitle = d.optString("modelTitle"),
@@ -160,6 +176,15 @@ object RepoBundleLoader {
                         diagnosis = sg.optString("diagnosis"),
                         after = sg.optString("after"),
                         steps = sg.getJSONArray("steps").toStringList()
+                    ),
+                    motionSpec = UnitVisualMotionSpec(
+                        style = UnitVisualMotionStyle.valueOf(motion.getString("style")),
+                        pulseDurationMs = motion.getInt("pulseDurationMs"),
+                        flowDurationMs = motion.getInt("flowDurationMs"),
+                        revealDurationMs = motion.getInt("revealDurationMs"),
+                        staggerDelayMs = motion.getInt("staggerDelayMs"),
+                        revealOrder = revealOrderIndices,
+                        highlightSequence = highlightIndices
                     )
                 )
             }
@@ -243,7 +268,7 @@ object RepoBundleLoader {
                 )
             }
 
-            // Convert top C1 Redemittel from each unit into FSRS Vocab Cards
+            // Convert top C1 Redemittel from each unit into SRS vocabulary cards
             content.expressions.take(2).forEachIndexed { expIdx, expr ->
                 val generalTransform = deck?.contextTransforms?.get(ContextTrack.GENERAL)
                 unitVocabCards.add(

@@ -103,6 +103,36 @@ data class SentenceSurgeryItem(
     val steps: List<String>
 )
 
+enum class UnitVisualMotionStyle {
+    FLOW,
+    MATRIX,
+    ORBIT,
+    BALANCE,
+    SPECTRUM,
+    BRIDGE,
+    FUNNEL,
+    BRACKET
+}
+
+data class UnitVisualMotionSpec(
+    val style: UnitVisualMotionStyle,
+    val pulseDurationMs: Int,
+    val flowDurationMs: Int,
+    val revealDurationMs: Int,
+    val staggerDelayMs: Int,
+    val revealOrder: List<Int>,
+    val highlightSequence: List<Int>
+) {
+    init {
+        require(pulseDurationMs in 250..3_000)
+        require(flowDurationMs in 500..8_000)
+        require(revealDurationMs in 100..2_000)
+        require(staggerDelayMs in 0..300)
+        require(revealOrder.isNotEmpty() && revealOrder.distinct().size == revealOrder.size)
+        require(highlightSequence.all { it in 0..2 })
+    }
+}
+
 data class UnitVisualDeck(
     val unitId: String,
     val modelTitle: String,
@@ -112,7 +142,8 @@ data class UnitVisualDeck(
     val contextTransforms: Map<ContextTrack, ContextTransformPair>,
     val microCheck: EmbeddedMicroCheck,
     val clausePuzzle: ClauseSnapPuzzle,
-    val surgery: SentenceSurgeryItem
+    val surgery: SentenceSurgeryItem,
+    val motionSpec: UnitVisualMotionSpec
 )
 
 data class BookBridgeInfo(
@@ -220,7 +251,9 @@ data class SituationAiFeedback(
     val registerVerdict: String,
     val strengthsDe: String,
     val upgradedResponseDe: String,
-    val keyTakeawayDe: String
+    val keyTakeawayDe: String,
+    val dimensionScores: Map<String, Int> = emptyMap(),
+    val confidence: Float = 0f
 )
 
 data class PrioritizedRepoUnit(

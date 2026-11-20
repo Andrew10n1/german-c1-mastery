@@ -188,5 +188,7 @@ data class SpontaneousCoachingEvaluation(
     val registerAnalysisDe: String,
     val naturalAlternatives: List<String>,
     val targetedRepetitionPromptDe: String,
-    val liveTransferChallengeDe: String
+    val liveTransferChallengeDe: String,
+    val dimensionScores: Map<String, Int> = emptyMap(),
+    val confidence: Float = 0f
 )

@@ -107,7 +107,7 @@ fun SrsVisualTrainerScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "80/20 FSRS VOCAB TRAINER",
+                        text = "80/20 SRS VOCAB TRAINER",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -373,7 +373,7 @@ fun SrsVisualTrainerScreen(
                     }
                 }
 
-                // FSRS Rating Buttons
+                // SRS rating buttons
                 if (flipped) {
                     Text(
                         text = "Rate Recall (updates SRS stability, auto-pruning & Pillar Mastery)",

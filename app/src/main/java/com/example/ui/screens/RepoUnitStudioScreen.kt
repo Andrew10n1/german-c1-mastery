@@ -7,8 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -51,7 +48,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -60,11 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,13 +66,12 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.TranscriptTurn
 import com.example.ui.SituationEvalUiState
-import com.example.ui.components.ImprintMentalModelCanvas
 import com.example.ui.components.InteractiveClauseSnapCard
 import com.example.ui.components.SentenceSurgeryVisualCard
 import com.example.ui.components.VisualComicDialogueStage
 import com.example.ui.components.VisualStoryMapFlow
+import com.example.ui.components.UnitVisualLearningExperience
 import com.example.ui.components.pillarAccentColor
-import com.example.ui.components.visualIllustrationResFor
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
@@ -97,7 +88,7 @@ fun RepoUnitStudioScreen(
     activeContextTrack: ContextTrack,
     situationEvalState: SituationEvalUiState,
     onSelectContextTrack: (ContextTrack) -> Unit,
-    onStepCompleted: (String, String, Float) -> Unit,
+    onStepCompleted: (String, String) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onResetSituationEval: () -> Unit,
     onLaunchPillarDrill: (C1Pillar) -> Unit,
@@ -111,8 +102,6 @@ fun RepoUnitStudioScreen(
 
     // 4 Studio Sections: 0 = Visual Deck, 1 = Chirurgie & Quiz, 2 = Buch & Hören, 3 = Situation
     var studioTab by remember(unit.id) { mutableIntStateOf(0) }
-    var activeStepIdx by remember(unit.id) { mutableIntStateOf(0) }
-    var microCheckChoice by remember(unit.id) { mutableStateOf<Int?>(null) }
     var unitQuizChoice by remember(unit.id) { mutableStateOf<Int?>(null) }
     var roleplayTurn by remember(unit.id, activeContextTrack) { mutableIntStateOf(0) }
     var userReply by remember(unit.id, roleplayTurn, activeContextTrack) { mutableStateOf("") }
@@ -122,10 +111,6 @@ fun RepoUnitStudioScreen(
 
     fun speakLine(line: String) {
         audioController.speakPhrase(line, 1.0f)
-    }
-
-    LaunchedEffect(unit.id) {
-        onStepCompleted(unit.id, "VISUAL", 6f)
     }
 
     AmbientVibeBackdrop(
@@ -198,7 +183,7 @@ fun RepoUnitStudioScreen(
                     selectedIndex = studioTab,
                     onSelect = { idx ->
                         studioTab = idx
-                        if (idx == 2) onStepCompleted(unit.id, "BOOK", 5f)
+                        if (idx == 2) onStepCompleted(unit.id, "BOOK")
                     },
                     modifier = Modifier.fillMaxWidth(),
                     testTagPrefix = "unit_studio_tab"
@@ -261,211 +246,15 @@ fun RepoUnitStudioScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             when (currentTab) {
                                 0 -> {
-                                    // === TAB 0: IMPRINT VISUAL MENTAL MODEL & 4-CONTEXT TRANSFORMS ===
                                     if (deck != null) {
-                                        val currentStep = deck.steps.getOrElse(activeStepIdx) { deck.steps.first() }
-                                        ImprintMentalModelCanvas(
-                                            diagramType = deck.diagramType,
-                                            modelTitle = deck.modelTitle,
-                                            visualHook = deck.visualHook,
-                                            nodes = currentStep.nodes,
-                                            highlightIndex = currentStep.highlightIndex,
-                                            accent = accent
+                                        UnitVisualLearningExperience(
+                                            deck = deck,
+                                            activeContextTrack = activeContextTrack,
+                                            accent = accent,
+                                            onSpeakLine = ::speakLine,
+                                            onVisualStoryCompleted = { onStepCompleted(unit.id, "VISUAL") },
+                                            onRecallCompleted = { onStepCompleted(unit.id, "PUZZLE") }
                                         )
-
-                                        // Interactive 3-Step Visual Cards
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            deck.steps.forEachIndexed { idx, st ->
-                                                val sel = idx == activeStepIdx
-                                                val stepBg = if (sel) accent.copy(alpha = 0.16f) else palette.cardSurface
-                                                val stepBorder = if (sel) accent else palette.borderStroke
-
-                                                Surface(
-                                                    modifier = Modifier
-                                                        .weight(1f)
-                                                        .clip(RoundedCornerShape(16.dp))
-                                                        .clickable { activeStepIdx = idx }
-                                                        .tactilePressScale(0.96f),
-                                                    shape = RoundedCornerShape(16.dp),
-                                                    color = stepBg,
-                                                    border = BorderStroke(if (sel) 1.6.dp else 1.dp, stepBorder)
-                                                ) {
-                                                    Column(
-                                                        modifier = Modifier.padding(10.dp),
-                                                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                                                    ) {
-                                                        Text(st.tag, style = MaterialTheme.typography.labelSmall, color = accent)
-                                                        Text(
-                                                            st.title,
-                                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                                            color = palette.textPrimary,
-                                                            maxLines = 2
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        // Visual Step Caption Pill + Illustrated Before -> After Split Diagram
-                                        val ctxPair = deck.contextTransforms[activeContextTrack] ?: deck.contextTransforms.values.first()
-                                        LuxuryGlassSurface(
-                                            shape = RoundedCornerShape(22.dp),
-                                            elevation = 4.dp
-                                        ) {
-                                            Column {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .height(130.dp)
-                                                ) {
-                                                    Image(
-                                                        painter = painterResource(id = visualIllustrationResFor(track = activeContextTrack)),
-                                                        contentDescription = activeContextTrack.titleDe,
-                                                        contentScale = ContentScale.Crop,
-                                                        modifier = Modifier.fillMaxSize()
-                                                    )
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .fillMaxSize()
-                                                            .background(
-                                                                Brush.verticalGradient(
-                                                                    listOf(
-                                                                        palette.dockSurface.copy(alpha = 0.25f),
-                                                                        palette.dockSurface.copy(alpha = 0.94f)
-                                                                    )
-                                                                )
-                                                            )
-                                                    )
-                                                    Column(
-                                                        modifier = Modifier
-                                                            .align(Alignment.BottomStart)
-                                                            .padding(14.dp),
-                                                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                                                    ) {
-                                                        Text(
-                                                            text = "${activeContextTrack.shortLabel.uppercase()} · ${ctxPair.sceneLabel.uppercase()}",
-                                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                            color = palette.primaryAccent
-                                                        )
-                                                        Text(
-                                                            text = currentStep.caption,
-                                                            style = MaterialTheme.typography.bodySmall,
-                                                            color = Color.White,
-                                                            maxLines = 2,
-                                                            overflow = TextOverflow.Ellipsis
-                                                        )
-                                                    }
-                                                }
-                                                Column(
-                                                    modifier = Modifier.padding(14.dp),
-                                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                                ) {
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                                    ) {
-                                                        Surface(
-                                                            modifier = Modifier.weight(1f),
-                                                            shape = RoundedCornerShape(14.dp),
-                                                            color = palette.errorColor.copy(alpha = 0.14f),
-                                                            border = BorderStroke(1.dp, palette.errorColor.copy(alpha = 0.5f))
-                                                        ) {
-                                                            Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                                Text("✕ ${ctxPair.avoidLabel}", style = MaterialTheme.typography.labelSmall, color = palette.errorColor)
-                                                                Text(ctxPair.avoidPhrase, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                                                            }
-                                                        }
-                                                        Icon(
-                                                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                                            contentDescription = null,
-                                                            tint = palette.primaryAccent,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                        Surface(
-                                                            modifier = Modifier
-                                                                .weight(1.2f)
-                                                                .clip(RoundedCornerShape(14.dp))
-                                                                .clickable { speakLine(ctxPair.c1Phrase) }
-                                                                .tactilePressScale(0.97f),
-                                                            shape = RoundedCornerShape(14.dp),
-                                                            color = palette.tertiaryAccent.copy(alpha = 0.18f),
-                                                            border = BorderStroke(1.2.dp, palette.tertiaryAccent)
-                                                        ) {
-                                                            Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                                Text("🔊 ✓ SOUVERÄN C1", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
-                                                                Text(
-                                                                    ctxPair.c1Phrase,
-                                                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                                                    color = palette.textPrimary
-                                                                )
-                                                            }
-                                                        }
-                                                    }
-                                                    Surface(
-                                                        shape = RoundedCornerShape(99.dp),
-                                                        color = palette.elevatedSurface,
-                                                        border = BorderStroke(1.dp, palette.borderStroke)
-                                                    ) {
-                                                        Text(
-                                                            text = "⚡ ${ctxPair.grammarHint}",
-                                                            style = MaterialTheme.typography.labelSmall,
-                                                            color = palette.primaryAccent,
-                                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        // Embedded Visual MicroCheck
-                                        val mc = deck.microCheck
-                                        LuxuryGlassSurface(
-                                            shape = RoundedCornerShape(20.dp),
-                                            elevation = 2.dp
-                                        ) {
-                                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                                Text("VISUAL MICRO-CHECK", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = accent)
-                                                Text(mc.prompt, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
-                                                mc.options.forEachIndexed { idx, opt ->
-                                                    val isCorr = idx == mc.correctIndex
-                                                    val chosen = microCheckChoice == idx
-                                                    val optBg = when {
-                                                        microCheckChoice == null -> palette.elevatedSurface
-                                                        isCorr -> palette.tertiaryAccent.copy(alpha = 0.20f)
-                                                        chosen -> palette.errorColor.copy(alpha = 0.18f)
-                                                        else -> palette.cardSurface.copy(alpha = 0.5f)
-                                                    }
-                                                    val optBorder = when {
-                                                        microCheckChoice == null -> palette.borderStroke
-                                                        isCorr -> palette.tertiaryAccent
-                                                        chosen -> palette.errorColor
-                                                        else -> palette.borderStroke.copy(alpha = 0.4f)
-                                                    }
-
-                                                    Surface(
-                                                        modifier = Modifier
-                                                            .fillMaxWidth()
-                                                            .clip(RoundedCornerShape(12.dp))
-                                                            .clickable(enabled = microCheckChoice == null) {
-                                                                microCheckChoice = idx
-                                                            }
-                                                            .tactilePressScale(0.98f),
-                                                        shape = RoundedCornerShape(12.dp),
-                                                        color = optBg,
-                                                        border = BorderStroke(1.dp, optBorder)
-                                                    ) {
-                                                        Text(opt, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, modifier = Modifier.padding(12.dp))
-                                                    }
-                                                }
-                                                if (microCheckChoice != null) {
-                                                    Text(mc.explanation, style = MaterialTheme.typography.bodySmall, color = palette.tertiaryAccent)
-                                                }
-                                            }
-                                        }
                                     }
                                 }
 
@@ -474,7 +263,7 @@ fun RepoUnitStudioScreen(
                                     if (deck != null) {
                                         InteractiveClauseSnapCard(
                                             puzzle = deck.clausePuzzle,
-                                            onSolved = { onStepCompleted(unit.id, "PUZZLE", 8f) }
+                                            onSolved = { onStepCompleted(unit.id, "PUZZLE") }
                                         )
                                         SentenceSurgeryVisualCard(surgery = deck.surgery)
                                     }
@@ -509,7 +298,7 @@ fun RepoUnitStudioScreen(
                                                         .clip(RoundedCornerShape(12.dp))
                                                         .clickable(enabled = unitQuizChoice == null) {
                                                             unitQuizChoice = idx
-                                                            if (isCorr) onStepCompleted(unit.id, "PUZZLE", 6f)
+                                                            if (isCorr) onStepCompleted(unit.id, "PUZZLE")
                                                         }
                                                         .tactilePressScale(0.98f),
                                                     shape = RoundedCornerShape(12.dp),
@@ -732,7 +521,7 @@ fun RepoUnitStudioScreen(
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Button(
                                             onClick = {
-                                                onStepCompleted(unit.id, "SITUATION", 10f)
+                                                onStepCompleted(unit.id, "SITUATION")
                                                 onEvaluateSituationReply(
                                                     "${unit.title} (${activeContextTrack.shortLabel})",
                                                     partnerPrompt,
@@ -839,7 +628,7 @@ fun RepoUnitStudioScreen(
                         onClick = {
                             if (studioTab < 3) {
                                 studioTab++
-                                if (studioTab == 2) onStepCompleted(unit.id, "BOOK", 5f)
+                                if (studioTab == 2) onStepCompleted(unit.id, "BOOK")
                             } else {
                                 onLaunchPillarDrill(unit.mappedPillar)
                             }

@@ -2,8 +2,14 @@ package com.example.ai
 
 import android.util.Log
 import com.example.domain.model.AiOrchestrationPlan
+import com.example.domain.model.AdaptiveRemediationPlan
+import com.example.domain.model.AdaptiveProductionAssessment
+import com.example.domain.model.AdaptiveProductionPrompt
+import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.data.resource.GermanLearningResource
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ErrorArchetype
@@ -30,7 +36,58 @@ import java.util.UUID
 private const val TAG = "GeminiC1Service"
 private const val MODEL_NAME = "gemini-3.8-flash"
 
-class GeminiC1Service {
+fun interface AdaptiveGeminiJsonClient {
+    suspend fun generate(prompt: String): String
+}
+
+private class FirebaseAdaptiveGeminiJsonClient : AdaptiveGeminiJsonClient {
+    private val model by lazy {
+        Firebase.ai.generativeModel(
+            modelName = MODEL_NAME,
+            generationConfig = generationConfig {
+                responseMimeType = "application/json"
+                temperature = 0.35f
+            }
+        )
+    }
+
+    override suspend fun generate(prompt: String): String =
+        model.generateContent(content { text(prompt) }).text
+            ?: throw IllegalStateException("Gemini returned an empty adaptive response.")
+}
+
+class GeminiC1Service(
+    private val adaptiveJsonClient: AdaptiveGeminiJsonClient = FirebaseAdaptiveGeminiJsonClient()
+) {
+    private fun requiredString(obj: JSONObject, key: String): String {
+        val value = if (obj.has(key) && !obj.isNull(key)) obj.get(key) as? String else null
+        return value?.takeIf { it.isNotBlank() }
+            ?: throw IllegalStateException("AI evaluation is missing required string '$key'.")
+    }
+
+    private fun requiredPossiblyBlankString(obj: JSONObject, key: String): String {
+        val value = if (obj.has(key) && !obj.isNull(key)) obj.get(key) as? String else null
+        return value ?: throw IllegalStateException("AI response is missing required string '$key'.")
+    }
+
+    private fun requiredBoolean(obj: JSONObject, key: String): Boolean {
+        val value = if (obj.has(key) && !obj.isNull(key)) obj.get(key) as? Boolean else null
+        return value ?: throw IllegalStateException("AI response is missing required boolean '$key'.")
+    }
+
+    private fun requiredScore(obj: JSONObject, key: String, min: Int = 0, max: Int = 100): Int {
+        if (!obj.has(key) || obj.isNull(key)) {
+            throw IllegalStateException("AI evaluation is missing required score '$key'.")
+        }
+        val raw = obj.get(key)
+        if (raw !is Number) throw IllegalStateException("AI score '$key' must be a JSON number.")
+        val numeric = raw.toDouble()
+        if (!numeric.isFinite() || numeric % 1.0 != 0.0 || numeric !in min.toDouble()..max.toDouble()) {
+            throw IllegalStateException("AI score '$key' must be an integer in $min..$max.")
+        }
+        return numeric.toInt()
+    }
+
 
     private val drillSchema = Schema.obj(
         properties = mapOf(
@@ -55,10 +112,39 @@ class GeminiC1Service {
         )
     )
 
+    private val drillReviewSchema = Schema.obj(
+        properties = mapOf(
+            "reviews" to Schema.array(
+                items = Schema.obj(
+                    properties = mapOf(
+                        "index" to Schema.integer(description = "Candidate item index"),
+                        "grammarCorrect" to Schema.boolean(description = "Whether the independently selected best answer is grammatical"),
+                        "idiomaticGerman" to Schema.boolean(description = "Whether the independently selected best answer is idiomatic German"),
+                        "c1Relevant" to Schema.boolean(description = "Whether the task tests relevant C1 language use"),
+                        "plausibleDistractors" to Schema.boolean(description = "Whether all distractors are plausible but clearly incorrect"),
+                        "defensibleAnswerCount" to Schema.integer(description = "Number of defensible answers, must be exactly 1"),
+                        "bestAnswerIndex" to Schema.integer(description = "Blindly selected uniquely defensible answer index"),
+                        "issues" to Schema.array(items = Schema.string())
+                    )
+                ),
+                description = "Independent blind reviews, one for each submitted item"
+            )
+        )
+    )
+
     private val writingSchema = Schema.obj(
         properties = mapOf(
             "estimatedLevel" to Schema.string(description = "CEFR estimate like B2.2, C1.1, C1.2, or C1+"),
             "c1Score" to Schema.integer(description = "Numeric C1 quality score from 30 to 100"),
+            "dimensionScores" to Schema.obj(
+                properties = mapOf(
+                    "grammar" to Schema.integer(description = "Grammar accuracy 0..100"),
+                    "lexicalRange" to Schema.integer(description = "Lexical range and precision 0..100"),
+                    "coherence" to Schema.integer(description = "Coherence and cohesion 0..100"),
+                    "taskAchievement" to Schema.integer(description = "Task achievement 0..100")
+                )
+            ),
+            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100; lower when evidence is ambiguous"),
             "upgradedText" to Schema.string(description = "Rewritten text in authentic C1 Bildungssprache"),
             "diagnosticFeedback" to Schema.string(description = "Actionable coaching note tailored to the learner profile"),
             "detectedArchetypes" to Schema.array(
@@ -165,6 +251,17 @@ class GeminiC1Service {
         )
     }
 
+    private val drillReviewModel by lazy {
+        Firebase.ai.generativeModel(
+            modelName = MODEL_NAME,
+            generationConfig = generationConfig {
+                responseMimeType = "application/json"
+                responseSchema = drillReviewSchema
+                temperature = 0f
+            }
+        )
+    }
+
     private val writingModel by lazy {
         Firebase.ai.generativeModel(
             modelName = MODEL_NAME,
@@ -194,7 +291,7 @@ class GeminiC1Service {
                 text(
                     "You are an elite German C1 (Goethe-Zertifikat C1 / TestDaF) visual & diagnostic coach applying the 80/20 Pareto rule. " +
                         "Always respond clearly with high-ROI micro-insights, visual Before -> After transformations, " +
-                        "and exact grammatical explanations tailored to the learner's diagnostic briefing. Keep responses concise and scannable."
+                        "and exact grammatical explanations tailored to the learner's diagnostic briefing. Keep responses concise and scannable. Do not omit any required score dimension."
                 )
             }
         )
@@ -208,8 +305,8 @@ class GeminiC1Service {
         return try {
             val prompt = """
                 You are the state-of-the-art psychometric DiagnosticController AI engine for a personalized German C1 Mastery Programme.
-                Apply Bayesian 3PL Item Response Theory, Response-Time Automaticity (eliminating mental translation from English/Arabic), FSRS-4.5 retention, and the 80/20 Pareto Principle:
-                1. Analyze the learner's 6-pillar Bayesian mastery, posterior uncertainty (±sigma), response latency / TranslationRisk, FSRS retrievability, and active Mistake Ledger.
+                Apply Bayesian 3PL Item Response Theory, response-time evidence, the app's local power-law SRS retention model (not canonical FSRS), and the 80/20 Pareto Principle:
+                1. Analyze the learner's 6-pillar Bayesian mastery, posterior uncertainty (±sigma), response latency / TranslationRisk, local SRS retrievability, and active Mistake Ledger.
                 2. Decisively calibrate difficulty tiers (1=B2+ Bridge, 2=C1.1 Core, 3=C1.2 Exam, 4=C1+ Sovereign Mastery) per pillar.
                 3. Prune IDs from 'LowRoiMasteredCandidates' that yield low Fisher Information so the learner never wastes time on mastered material.
                 4. Synthesize 1 vivid Before->After VisualSlide, 1 contextual C1VocabCard, and 2 surgical minimal-pair C1QuizItem remediation probes tailored directly to the active Context Track (Mercedes-AMG / Porsche 911 Powertrain, BVB 09 / SV 1845 Football Coaching, or Esslingen Everyday Spoken German) and exact logged errors.
@@ -226,33 +323,37 @@ class GeminiC1Service {
             )
             val root = JSONObject(rawJson)
 
-            val focusPillarId = root.optString("nextFocusPillarId", fallbackFocusPillar.id)
-            val focusPillar = C1Pillar.entries.find { it.id == focusPillarId } ?: fallbackFocusPillar
+            val focusPillarId = requiredString(root, "nextFocusPillarId")
+            val focusPillar = C1Pillar.entries.find { it.id == focusPillarId }
+                ?: throw IllegalStateException("AI orchestration returned an unknown focus pillar.")
 
-            val strategyId = root.optString("recommendedStrategyId", ControllerStrategyMode.PARETO_80_20.id)
+            val strategyId = requiredString(root, "recommendedStrategyId")
             val strategy = ControllerStrategyMode.entries.find { it.id == strategyId }
-                ?: ControllerStrategyMode.PARETO_80_20
+                ?: throw IllegalStateException("AI orchestration returned an unknown strategy.")
 
-            val adjArray = root.optJSONArray("difficultyAdjustments")
-            val adjustments = if (adjArray != null) {
-                (0 until adjArray.length()).mapNotNull { idx ->
-                    val o = adjArray.getJSONObject(idx)
-                    val p = C1Pillar.entries.find { it.id == o.optString("pillarId") } ?: return@mapNotNull null
-                    PillarDifficultyAdjustment(
-                        pillar = p,
-                        newDifficultyTier = o.optInt("newDifficultyTier", 2).coerceIn(1, 4),
-                        roiReason = o.optString("roiReason", "Optimized for 80/20 ROI")
-                    )
-                }
-            } else {
-                emptyList()
+            val adjArray = root.getJSONArray("difficultyAdjustments")
+            if (adjArray.length() !in 2..C1Pillar.entries.size) {
+                throw IllegalStateException("AI orchestration must calibrate between two and six pillars.")
+            }
+            val adjustments = (0 until adjArray.length()).map { idx ->
+                val adjustment = adjArray.getJSONObject(idx)
+                val pillarId = requiredString(adjustment, "pillarId")
+                val pillar = C1Pillar.entries.find { it.id == pillarId }
+                    ?: throw IllegalStateException("AI orchestration returned an unknown adjustment pillar.")
+                PillarDifficultyAdjustment(
+                    pillar = pillar,
+                    newDifficultyTier = requiredInteger(adjustment, "newDifficultyTier", 1, 4),
+                    roiReason = requiredString(adjustment, "roiReason")
+                )
+            }
+            if (adjustments.map { it.pillar }.distinct().size != adjustments.size) {
+                throw IllegalStateException("AI orchestration duplicated a difficulty-adjustment pillar.")
             }
 
-            val pruneJson = root.optJSONArray("pruneCandidateIds")
-            val pruneIds = if (pruneJson != null) {
-                (0 until pruneJson.length()).map { pruneJson.getString(it) }.filter { it.isNotBlank() }
-            } else {
-                emptyList()
+            val pruneJson = root.getJSONArray("pruneCandidateIds")
+            val pruneIds = (0 until pruneJson.length()).map { requiredStringFromArray(pruneJson, it) }
+            if (pruneIds.distinct().size != pruneIds.size) {
+                throw IllegalStateException("AI orchestration duplicated a prune candidate.")
             }
 
             val slideObj = root.getJSONObject("newVisualSlide")
@@ -261,16 +362,16 @@ class GeminiC1Service {
                 pillar = focusPillar,
                 slideIndex = 5,
                 totalSlides = 5,
-                headline = slideObj.getString("headline"),
-                subheadline = slideObj.getString("subheadline"),
+                headline = requiredString(slideObj, "headline"),
+                subheadline = requiredString(slideObj, "subheadline"),
                 diagramType = diagramForPillar(focusPillar),
-                formulaBefore = slideObj.getString("formulaBefore"),
-                formulaAfter = slideObj.getString("formulaAfter"),
-                highlightRule = slideObj.getString("highlightRule"),
-                keyInsight = slideObj.getString("keyInsight"),
-                microExampleDe = slideObj.getString("microExampleDe"),
-                microExampleGloss = slideObj.getString("microExampleGloss"),
-                commonTrap = slideObj.getString("commonTrap"),
+                formulaBefore = requiredString(slideObj, "formulaBefore"),
+                formulaAfter = requiredString(slideObj, "formulaAfter"),
+                highlightRule = requiredString(slideObj, "highlightRule"),
+                keyInsight = requiredString(slideObj, "keyInsight"),
+                microExampleDe = requiredString(slideObj, "microExampleDe"),
+                microExampleGloss = requiredString(slideObj, "microExampleGloss"),
+                commonTrap = requiredString(slideObj, "commonTrap"),
                 checkpoint = null,
                 isAiSynthesized = true
             )
@@ -279,55 +380,60 @@ class GeminiC1Service {
             val newVocab = C1VocabCard(
                 id = "ai_voc_${focusPillar.id}_${UUID.randomUUID().toString().take(6)}",
                 pillar = focusPillar,
-                expression = vocabObj.getString("expression"),
-                grammarTag = vocabObj.getString("grammarTag"),
-                register = vocabObj.getString("register"),
-                meaningEn = vocabObj.getString("meaningEn"),
-                exampleDe = vocabObj.getString("exampleDe"),
-                trapWarning = vocabObj.getString("trapWarning"),
-                visualHint = vocabObj.getString("visualHint"),
+                expression = requiredString(vocabObj, "expression"),
+                grammarTag = requiredString(vocabObj, "grammarTag"),
+                register = requiredString(vocabObj, "register"),
+                meaningEn = requiredString(vocabObj, "meaningEn"),
+                exampleDe = requiredString(vocabObj, "exampleDe"),
+                trapWarning = requiredString(vocabObj, "trapWarning"),
+                visualHint = requiredString(vocabObj, "visualHint"),
                 diagramType = diagramForPillar(focusPillar),
                 isAiGenerated = true
             )
 
             val probesArray = root.optJSONArray("newRemediationProbes")
-            val newProbes = if (probesArray != null) {
-                (0 until probesArray.length()).mapNotNull { idx ->
-                    val obj = probesArray.getJSONObject(idx)
-                    val optsJson = obj.getJSONArray("options")
-                    val opts = (0 until optsJson.length()).map { optsJson.getString(it) }
-                    if (opts.size < 4) return@mapNotNull null
-                    C1QuizItem(
-                        id = "ai_q_${focusPillar.id}_${UUID.randomUUID().toString().take(6)}",
-                        pillar = focusPillar,
-                        difficulty = obj.optInt("difficulty", 3).coerceIn(1, 4),
-                        archetype = dominantArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
-                        promptDe = obj.getString("promptDe"),
-                        contextSnippet = obj.getString("contextSnippet"),
-                        options = opts.take(4),
-                        correctIndex = obj.optInt("correctIndex", 0).coerceIn(0, 3),
-                        visualDiagram = diagramForPillar(focusPillar),
-                        explanationDe = obj.getString("explanationDe"),
-                        explanationEn = obj.getString("explanationEn"),
-                        trapNote = obj.getString("trapNote"),
-                        isAiGenerated = true
-                    )
-                }
-            } else {
-                emptyList()
+                ?: throw IllegalStateException("AI orchestration response omitted newRemediationProbes.")
+            if (probesArray.length() != 2) {
+                throw IllegalStateException("AI orchestration response must contain exactly two remediation probes.")
             }
+            val newProbes = (0 until probesArray.length()).map { idx ->
+                val obj = probesArray.getJSONObject(idx)
+                val optsJson = obj.getJSONArray("options")
+                val opts = (0 until optsJson.length()).map { optsJson.getString(it) }
+                if (opts.size != 4 || opts.any { it.isBlank() } ||
+                    opts.map { it.trim().lowercase() }.distinct().size != 4
+                ) {
+                    throw IllegalStateException("AI remediation probe must contain exactly four distinct non-empty options.")
+                }
+                C1QuizItem(
+                    id = "ai_q_${focusPillar.id}_${UUID.randomUUID().toString().take(6)}",
+                    pillar = focusPillar,
+                    difficulty = requiredInteger(obj, "difficulty", 2, 4),
+                    archetype = dominantArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
+                    promptDe = requiredString(obj, "promptDe"),
+                    contextSnippet = requiredString(obj, "contextSnippet"),
+                    options = opts,
+                    correctIndex = requiredInteger(obj, "correctIndex", 0, 3),
+                    visualDiagram = diagramForPillar(focusPillar),
+                    explanationDe = requiredString(obj, "explanationDe"),
+                    explanationEn = requiredString(obj, "explanationEn"),
+                    trapNote = requiredString(obj, "trapNote"),
+                    isAiGenerated = true
+                )
+            }
+            val reviewedProbes = reviewGeneratedDrills(newProbes)
 
             Result.success(
                 AiOrchestrationPlan(
-                    executiveSummary = root.getString("executiveSummary"),
-                    paretoInsight = root.getString("paretoInsight"),
+                    executiveSummary = requiredString(root, "executiveSummary"),
+                    paretoInsight = requiredString(root, "paretoInsight"),
                     recommendedStrategy = strategy,
                     nextFocusPillar = focusPillar,
                     difficultyAdjustments = adjustments,
                     pruneCandidateIds = pruneIds,
                     newVisualSlide = newSlide,
                     newVocabCard = newVocab,
-                    newRemediationProbes = newProbes
+                    newRemediationProbes = reviewedProbes
                 )
             )
         } catch (e: TimeoutCancellationException) {
@@ -344,58 +450,91 @@ class GeminiC1Service {
     suspend fun generateAdaptiveDrills(
         diagnosticBriefing: String,
         targetPillar: C1Pillar,
-        targetArchetype: ErrorArchetype?
+        targetArchetype: ErrorArchetype?,
+        remediationPlan: AdaptiveRemediationPlan? = null,
+        sourceResource: GermanLearningResource? = null
     ): Result<List<C1QuizItem>> {
         return try {
             val archetypeFocus = targetArchetype?.labelDe ?: "allgemeine C1-Präzision"
+            val remediationInstructions = remediationPlan?.let { plan ->
+                """
+                Evidence-backed remediation plan:
+                Skill: ${plan.skill.labelDe}
+                Intervention strategy: ${plan.interventionType.labelDe}
+                Objective: ${plan.objectiveDe}
+                Scaffolding level: ${plan.scaffoldingLevel} (0 = minimal support, 2 = substantial support)
+                Task constraint: ${plan.taskConstraintDe}
+                Success criteria: ${plan.successCriteriaDe}
+                Retry policy: ${plan.retryRuleDe}
+                Delayed transfer target: ${plan.delayedTransferTaskDe}
+                """.trimIndent()
+            } ?: "No scored evidence supports a specific remediation plan; produce diagnostic items, not mastery claims."
+            val resourceContext = sourceResource?.let { resource ->
+                """
+                Optional authentic-context inspiration (metadata only; do not reproduce or closely paraphrase source text):
+                Source: ${resource.sourceName}
+                Title: ${resource.title}
+                Summary: ${resource.summaryDe}
+                Link: ${resource.url}
+                Access: ${resource.accessNoteDe}
+                Build original German examples around the topic, without claiming the learner read or heard the source.
+                """.trimIndent()
+            }.orEmpty()
             val prompt = """
                 Learner Diagnostic Profile: $diagnosticBriefing
                 Target Pillar: ${targetPillar.titleDe} (${targetPillar.subtitleEn})
                 Target Error Archetype: $archetypeFocus
+                $remediationInstructions
+                $resourceContext
 
                 Generate exactly 3 brand-new, high-ROI German C1 multiple-choice diagnostic items specifically targeting this learner's weak spot (80/20 rule).
                 Each item MUST have:
-                - exactly 4 options (index 0..3) where only 1 is completely idiomatic and grammatically accurate at C1 level
+                - exactly 4 distinct options (index 0..3) where only 1 is completely idiomatic and grammatically accurate at C1 level
                 - realistic distractors reflecting typical B2 fossilizations
                 - concise German & English explanations and a trapNote.
+                Do not fabricate learner errors or scores absent from the diagnostic evidence.
             """.trimIndent()
 
             val response = withTimeout(60_000L) {
                 drillModel.generateContent(prompt)
             }
+
             val rawJson = response.text ?: return Result.failure(
                 IllegalStateException("Gemini returned an empty drill response.")
             )
             val root = JSONObject(rawJson)
             val itemsArray = root.getJSONArray("items")
-            val parsed = (0 until itemsArray.length()).mapNotNull { idx ->
+            if (itemsArray.length() != 3) {
+                throw IllegalStateException("Adaptive drill response must contain exactly three items.")
+            }
+            val parsed = (0 until itemsArray.length()).map { idx ->
                 val obj = itemsArray.getJSONObject(idx)
                 val optsJson = obj.getJSONArray("options")
                 val options = (0 until optsJson.length()).map { optsJson.getString(it) }
-                if (options.size < 2) return@mapNotNull null
-                val correctIdx = obj.optInt("correctIndex", 0).coerceIn(0, options.lastIndex)
-                val diff = obj.optInt("difficulty", 3).coerceIn(1, 4)
+                if (options.size != 4 || options.any { it.isBlank() } ||
+                    options.map { it.trim().lowercase() }.distinct().size != 4
+                ) {
+                    throw IllegalStateException("Drill item $idx must contain exactly four distinct non-empty options.")
+                }
+                val correctIdx = requiredInteger(obj, "correctIndex", 0, 3)
+                val diff = requiredInteger(obj, "difficulty", 1, 4)
                 C1QuizItem(
                     id = "ai_${targetPillar.id}_${UUID.randomUUID().toString().take(6)}",
                     pillar = targetPillar,
                     difficulty = diff,
                     archetype = targetArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
-                    promptDe = obj.getString("promptDe"),
-                    contextSnippet = obj.getString("contextSnippet"),
+                    promptDe = requiredString(obj, "promptDe"),
+                    contextSnippet = requiredString(obj, "contextSnippet"),
                     options = options,
                     correctIndex = correctIdx,
                     visualDiagram = diagramForPillar(targetPillar),
-                    explanationDe = obj.getString("explanationDe"),
-                    explanationEn = obj.getString("explanationEn"),
-                    trapNote = obj.getString("trapNote"),
+                    explanationDe = requiredString(obj, "explanationDe"),
+                    explanationEn = requiredString(obj, "explanationEn"),
+                    trapNote = requiredString(obj, "trapNote"),
                     isAiGenerated = true
                 )
             }
-            if (parsed.isEmpty()) {
-                Result.failure(IllegalStateException("No valid C1 items were parsed from AI response."))
-            } else {
-                Result.success(parsed)
-            }
+            Result.success(reviewGeneratedDrills(parsed))
         } catch (e: TimeoutCancellationException) {
             Log.e(TAG, "Adaptive drill generation timed out", e)
             Result.failure(Exception("Drill generation timed out after 60 seconds. Please try again."))
@@ -405,6 +544,258 @@ class GeminiC1Service {
             Log.e(TAG, "Adaptive drill generation failed", e)
             Result.failure(e)
         }
+    }
+
+    suspend fun generateAdaptiveProductionPrompts(
+        task: AdaptiveLearningTaskEntity,
+        plan: AdaptiveRemediationPlan,
+        diagnosticBriefing: String,
+        sourceResource: GermanLearningResource?
+    ): Result<List<AdaptiveProductionPrompt>> = try {
+        require(plan.skill == C1SkillDomain.SPEAKING || plan.skill == C1SkillDomain.WRITING) {
+            "Production prompts are only valid for speaking or writing tasks."
+        }
+        val source = sourceResource?.let {
+            "Source title: ${it.title}\nSource publisher: ${it.sourceName}\n" +
+                "Short feed summary: ${it.summaryDe}\nSource URL: ${it.url}\n" +
+                "Access note: ${it.accessNoteDe}"
+        } ?: "No external source is available."
+        val prompt = """
+            Create exactly three new, skill-native German C1 learning prompts for one learner.
+            Output only JSON: {"prompts":[{"titleDe":"...","contextDe":"...","instructionDe":"...","targetObjectiveDe":"..."}]}
+            Learner profile: $diagnosticBriefing
+            Skill: ${plan.skill.labelDe}
+            Objective: ${plan.objectiveDe}
+            Required task constraint: ${plan.taskConstraintDe}
+            Scaffolding level: ${plan.scaffoldingLevel}
+            Current stage: ${task.stage}; intervention: ${task.interventionType}; cycle: ${task.cycleNumber}
+            Delayed transfer target: ${plan.delayedTransferTaskDe}
+            Resource metadata (not the full source): $source
+
+            The three prompts must be distinct, usable without multiple-choice options, and require
+            the learner to ${if (plan.skill == C1SkillDomain.SPEAKING) "speak aloud for 30-60 seconds" else "write a focused C1 response"}.
+            Vary the communicative move across the three prompts. The final prompt must test transfer
+            in a new context. If a resource is listed, use only its topic as inspiration: do not claim
+            what its full article/video says, do not quote it, and do not imply the learner opened it.
+            Keep all instructional text in German. Include no answers, scores, or invented learner errors.
+        """.trimIndent()
+
+        val prompts = parseAdaptiveProductionPrompts(
+            withTimeout(60_000L) { adaptiveJsonClient.generate(prompt) },
+            task,
+            plan
+        )
+        val payload = org.json.JSONArray().apply {
+            prompts.forEach { item ->
+                put(
+                    JSONObject()
+                        .put("titleDe", item.titleDe)
+                        .put("contextDe", item.contextDe)
+                        .put("instructionDe", item.instructionDe)
+                        .put("targetObjectiveDe", item.targetObjectiveDe)
+                )
+            }
+        }
+        val reviewPrompt = """
+            Independently quality-check these three German C1 ${plan.skill.labelDe} prompts.
+            Return only JSON: {"approved":true,"issues":[]}
+            Reject if any prompt is ungrammatical, unclear, repetitive, not skill-native, below C1,
+            relies on unsupported facts about the linked source, or if the final prompt lacks a new-context transfer.
+            Prompts: $payload
+        """.trimIndent()
+        val review = JSONObject(withTimeout(60_000L) { adaptiveJsonClient.generate(reviewPrompt) })
+        val issues = review.optJSONArray("issues")
+        if (!review.has("approved") || review.isNull("approved") ||
+            review.get("approved") !is Boolean || !review.getBoolean("approved") ||
+            issues == null || issues.length() != 0
+        ) {
+            throw IllegalStateException("Independent review rejected adaptive production prompts.")
+        }
+        Result.success(prompts)
+    } catch (error: TimeoutCancellationException) {
+        Log.e(TAG, "Adaptive production prompt generation timed out", error)
+        Result.failure(IllegalStateException("Production prompt generation timed out. Please try again.", error))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Log.e(TAG, "Adaptive production prompt generation failed", error)
+        Result.failure(error)
+    }
+
+    internal fun parseAdaptiveProductionPrompts(
+        rawJson: String,
+        task: AdaptiveLearningTaskEntity,
+        plan: AdaptiveRemediationPlan
+    ): List<AdaptiveProductionPrompt> {
+        val array = JSONObject(rawJson).getJSONArray("prompts")
+        if (array.length() != 3) {
+            throw IllegalStateException("Adaptive production response must contain exactly three prompts.")
+        }
+        val prompts = (0 until array.length()).map { index ->
+            val item = array.getJSONObject(index)
+            AdaptiveProductionPrompt(
+                promptId = "${task.taskId}_${task.stage}_${task.cycleNumber}_$index",
+                promptIndex = index,
+                skill = plan.skill,
+                titleDe = requiredString(item, "titleDe").take(120),
+                contextDe = requiredString(item, "contextDe").take(500),
+                instructionDe = requiredString(item, "instructionDe").take(800),
+                targetObjectiveDe = requiredString(item, "targetObjectiveDe").take(300),
+                sourceResourceTitle = task.sourceResourceTitle,
+                sourceResourceUrl = task.sourceResourceUrl
+            )
+        }
+        val normalized = prompts.map {
+            "${it.titleDe} ${it.instructionDe}".lowercase().replace(Regex("\\s+"), " ").trim()
+        }
+        if (normalized.distinct().size != prompts.size) {
+            throw IllegalStateException("Adaptive production prompts must be distinct.")
+        }
+        return prompts
+    }
+
+    suspend fun evaluateAdaptiveProductionResponse(
+        plan: AdaptiveRemediationPlan,
+        prompt: AdaptiveProductionPrompt,
+        response: String,
+        diagnosticBriefing: String
+    ): Result<AdaptiveProductionAssessment> = try {
+        require(response.isNotBlank()) { "Production response cannot be blank." }
+        val requiredDimensions = if (plan.skill == C1SkillDomain.SPEAKING) {
+            listOf("grammar", "lexicalRange", "coherence", "communication")
+        } else {
+            listOf("grammar", "lexicalRange", "coherence", "taskAchievement")
+        }
+        val request = """
+            Evaluate this original German C1 ${plan.skill.labelDe} response against the task.
+            Return JSON with required fields: assessmentStatus ("complete" or "insufficient_evidence"),
+            scorePercent (0..100), dimensionScores (all required dimensions
+            ${requiredDimensions.joinToString()} as integers 0..100), assessmentConfidence (0..100),
+            feedbackDe, nextStepDe. If the response is empty, too short, or cannot support a reliable
+            assessment, return assessmentStatus "insufficient_evidence" and do not invent score fields.
+            Do not score pronunciation from a transcript. Do not invent evidence. Score only the submitted response.
+            Learner diagnostic context: $diagnosticBriefing
+            Task: ${prompt.instructionDe}
+            Objective: ${prompt.targetObjectiveDe}
+            Response: $response
+        """.trimIndent()
+        val json = JSONObject(withTimeout(60_000L) { adaptiveJsonClient.generate(request) })
+        if (requiredString(json, "assessmentStatus") != "complete") {
+            throw IllegalStateException("Adaptive evaluator did not return a complete assessment.")
+        }
+        val dimensionsObject = json.getJSONObject("dimensionScores")
+        val dimensions = requiredDimensions.associateWith { requiredScore(dimensionsObject, it) }
+        val score = requiredScore(json, "scorePercent")
+        val confidence = requiredScore(json, "assessmentConfidence")
+        if (confidence < 35) throw IllegalStateException("Adaptive evaluator confidence is too low to score.")
+        if (kotlin.math.abs(score - dimensions.values.average()) > 25) {
+            throw IllegalStateException("Adaptive overall score conflicts with its dimensions.")
+        }
+        Result.success(
+            AdaptiveProductionAssessment(
+                scorePercent = score,
+                dimensionScores = dimensions,
+                feedbackDe = requiredString(json, "feedbackDe"),
+                nextStepDe = requiredString(json, "nextStepDe"),
+                confidence = confidence / 100f,
+                evaluatorVersion = "$MODEL_NAME-adaptive-production-v1"
+            )
+        )
+    } catch (error: TimeoutCancellationException) {
+        Log.e(TAG, "Adaptive production assessment timed out", error)
+        Result.failure(IllegalStateException("Production assessment timed out. Please try again.", error))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Log.e(TAG, "Adaptive production assessment failed", error)
+        Result.failure(error)
+    }
+
+    private suspend fun reviewGeneratedDrills(items: List<C1QuizItem>): List<C1QuizItem> {
+        require(items.isNotEmpty())
+        items.forEachIndexed { index, item ->
+            require(
+                item.promptDe.isNotBlank() &&
+                    item.contextSnippet.isNotBlank() &&
+                    item.options.size == 4 &&
+                    item.correctIndex in item.options.indices &&
+                    item.options.map { it.trim().lowercase() }.distinct().size == 4 &&
+                    item.explanationDe.isNotBlank() &&
+                    item.explanationEn.isNotBlank() &&
+                    item.trapNote.isNotBlank()
+            ) { "Generated drill $index failed structural validation." }
+        }
+
+        val candidatePayload = org.json.JSONArray().apply {
+            items.forEach { item ->
+                put(
+                    JSONObject()
+                        .put("promptDe", item.promptDe)
+                        .put("contextSnippet", item.contextSnippet)
+                        .put("options", org.json.JSONArray(item.options))
+                        .put("difficulty", item.difficulty)
+                )
+            }
+        }
+        val reviewPrompt = """
+            Independently review these German C1 multiple-choice items. You are a separate blind reviewer.
+            The original answer key is intentionally omitted. Choose the uniquely defensible answer yourself.
+            For every item judge grammatical correctness, idiomatic German, C1 relevance, and whether every distractor is plausible but clearly wrong.
+            Reject ambiguous items, register mismatches, malformed German, and any item with zero or multiple defensible answers.
+            Return exactly one review for every input index, preserving the index. Do not repair or rewrite items.
+            Candidate items:
+            $candidatePayload
+        """.trimIndent()
+        val response = withTimeout(45_000L) { drillReviewModel.generateContent(reviewPrompt) }
+        val root = JSONObject(
+            response.text ?: throw IllegalStateException("Independent drill reviewer returned an empty response.")
+        )
+        val reviews = root.getJSONArray("reviews")
+        if (reviews.length() != items.size) {
+            throw IllegalStateException("Independent drill reviewer returned an incomplete review set.")
+        }
+        val seen = mutableSetOf<Int>()
+        for (reviewPosition in 0 until reviews.length()) {
+            val review = reviews.getJSONObject(reviewPosition)
+            val index = requiredInteger(review, "index", 0, items.lastIndex)
+            if (!seen.add(index)) throw IllegalStateException("Independent reviewer duplicated drill $index.")
+            val issues = review.getJSONArray("issues")
+            val issueText = (0 until issues.length()).joinToString("; ") {
+                requiredStringFromArray(issues, it)
+            }
+            val approved = requiredBoolean(review, "grammarCorrect") &&
+                requiredBoolean(review, "idiomaticGerman") &&
+                requiredBoolean(review, "c1Relevant") &&
+                requiredBoolean(review, "plausibleDistractors") &&
+                requiredInteger(review, "defensibleAnswerCount", 0, 4) == 1
+            val blindAnswer = requiredInteger(review, "bestAnswerIndex", 0, 3)
+            if (!approved || blindAnswer != items[index].correctIndex) {
+                throw IllegalStateException(
+                    "Independent linguistic review rejected drill $index: ${issueText.ifBlank { "criteria failed or answer key disagreed" }}"
+                )
+            }
+        }
+        if (seen.size != items.size) throw IllegalStateException("Independent reviewer omitted a drill.")
+        return items
+    }
+
+    private fun requiredStringFromArray(array: org.json.JSONArray, index: Int): String {
+        val value = array.get(index) as? String
+        return value?.takeIf { it.isNotBlank() }
+            ?: throw IllegalStateException("AI review issues must contain non-empty strings.")
+    }
+
+    private fun requiredInteger(obj: JSONObject, key: String, min: Int, max: Int): Int {
+        if (!obj.has(key) || obj.isNull(key)) {
+            throw IllegalStateException("AI response is missing required integer '$key'.")
+        }
+        val raw = obj.get(key)
+        if (raw !is Number) throw IllegalStateException("AI field '$key' must be an integer.")
+        val number = raw.toDouble()
+        if (!number.isFinite() || number % 1.0 != 0.0 || number !in min.toDouble()..max.toDouble()) {
+            throw IllegalStateException("AI field '$key' must be an integer in $min..$max.")
+        }
+        return number.toInt()
     }
 
     suspend fun evaluateAndUpgradeWriting(
@@ -433,38 +824,57 @@ class GeminiC1Service {
                 IllegalStateException("Gemini returned an empty writing evaluation.")
             )
             val json = JSONObject(rawJson)
-            val archArray = json.optJSONArray("detectedArchetypes")
-            val archetypes = if (archArray != null) {
-                (0 until archArray.length()).mapNotNull { i ->
-                    val id = archArray.getString(i)
-                    ErrorArchetype.entries.find { it.id == id }
-                }.distinct()
-            } else {
-                emptyList()
-            }
+            val dimensionScores = json.getJSONObject("dimensionScores")
+            val grammar = requiredScore(dimensionScores, "grammar")
+            val lexicalRange = requiredScore(dimensionScores, "lexicalRange")
+            val coherence = requiredScore(dimensionScores, "coherence")
+            val taskAchievement = requiredScore(dimensionScores, "taskAchievement")
+            val assessmentConfidence = requiredScore(json, "assessmentConfidence")
+            if (assessmentConfidence < 35) throw IllegalStateException("Writing evaluator confidence is too low to score.")
+            val archArray = json.getJSONArray("detectedArchetypes")
+            val archetypes = (0 until archArray.length()).map { i ->
+                val id = archArray.getString(i)
+                ErrorArchetype.entries.find { it.id == id }
+                    ?: throw IllegalStateException("AI returned unknown error archetype '$id'.")
+            }.distinct()
             val transArray = json.optJSONArray("transformations")
             val transformations = if (transArray != null) {
                 (0 until transArray.length()).map { i ->
                     val t = transArray.getJSONObject(i)
                     WritingTransformation(
-                        originalPhrase = t.getString("originalPhrase"),
-                        upgradedPhrase = t.getString("upgradedPhrase"),
-                        ruleTag = t.getString("ruleTag"),
-                        explanation = t.getString("explanation")
+                        originalPhrase = requiredString(t, "originalPhrase"),
+                        upgradedPhrase = requiredString(t, "upgradedPhrase"),
+                        ruleTag = requiredString(t, "ruleTag"),
+                        explanation = requiredString(t, "explanation")
                     )
                 }
             } else {
                 emptyList()
             }
 
+            if (userText.isBlank() || transformations.size > 4) {
+                throw IllegalStateException("Writing response failed input or transformation completeness validation.")
+            }
+            val score = requiredScore(json, "c1Score", min = 30)
+            val avgDimension = (grammar + lexicalRange + coherence + taskAchievement) / 4
+            if (kotlin.math.abs(score - avgDimension) > 25) {
+                throw IllegalStateException("AI overall writing score conflicts with its dimension scores.")
+            }
             Result.success(
                 WritingDiagnosticResult(
-                    estimatedLevel = json.getString("estimatedLevel"),
-                    c1Score = json.optInt("c1Score", 65).coerceIn(30, 100),
-                    upgradedText = json.getString("upgradedText"),
-                    diagnosticFeedback = json.getString("diagnosticFeedback"),
+                    estimatedLevel = requiredString(json, "estimatedLevel"),
+                    c1Score = score,
+                    upgradedText = requiredString(json, "upgradedText"),
+                    diagnosticFeedback = requiredString(json, "diagnosticFeedback"),
                     detectedArchetypes = archetypes,
-                    transformations = transformations
+                    transformations = transformations,
+                    dimensionScores = mapOf(
+                        "grammar" to grammar,
+                        "lexicalRange" to lexicalRange,
+                        "coherence" to coherence,
+                        "taskAchievement" to taskAchievement
+                    ),
+                    confidence = assessmentConfidence / 100f
                 )
             )
         } catch (e: TimeoutCancellationException) {
@@ -497,6 +907,15 @@ class GeminiC1Service {
     private val situationSchema = Schema.obj(
         properties = mapOf(
             "scorePercent" to Schema.integer(description = "C1 pragmatic & register score from 35 to 100"),
+            "dimensionScores" to Schema.obj(
+                properties = mapOf(
+                    "grammar" to Schema.integer(description = "Grammar accuracy 0..100"),
+                    "fluency" to Schema.integer(description = "Fluency and response construction 0..100"),
+                    "register" to Schema.integer(description = "Register fit and pragmatics 0..100"),
+                    "goalAchievement" to Schema.integer(description = "Communicative goal achievement 0..100")
+                )
+            ),
+            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100"),
             "registerVerdict" to Schema.string(description = "Short German verdict on tone, register, and interruption handling"),
             "strengthsDe" to Schema.string(description = "What worked well in the learner response"),
             "upgradedResponseDe" to Schema.string(description = "Native sovereign C1 model response for this exact situation"),
@@ -535,14 +954,29 @@ class GeminiC1Service {
                     Bewerte Pragmatik, Registertreffsicherheit, Souveränität (auch bei Unterbrechung/Gegenwind) und liefere eine idiomatische C1-Musterformulierung.
                 """.trimIndent()
                 val response = situationModel.generateContent(content { text(prompt) })
-                val obj = JSONObject(response.text ?: "{}")
+                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty situation assessment."))
+                val dimensions = obj.getJSONObject("dimensionScores")
+                val dimensionScores = mapOf(
+                    "grammar" to requiredScore(dimensions, "grammar"),
+                    "fluency" to requiredScore(dimensions, "fluency"),
+                    "register" to requiredScore(dimensions, "register"),
+                    "goalAchievement" to requiredScore(dimensions, "goalAchievement")
+                )
+                val score = requiredScore(obj, "scorePercent", min = 30)
+                val confidence = requiredScore(obj, "assessmentConfidence")
+                if (confidence < 35) throw IllegalStateException("Situation evaluator confidence is too low to score.")
+                if (kotlin.math.abs(score - dimensionScores.values.average()) > 25) {
+                    throw IllegalStateException("Situation total conflicts with dimension scores.")
+                }
                 Result.success(
                     SituationAiFeedback(
-                        scorePercent = obj.optInt("scorePercent", 75).coerceIn(30, 100),
-                        registerVerdict = obj.optString("registerVerdict", "Solide Reaktion mit C1-Ausbaupotenzial"),
-                        strengthsDe = obj.optString("strengthsDe", "Klarer Bezug auf das Gesprächsziel."),
-                        upgradedResponseDe = obj.optString("upgradedResponseDe", userReply),
-                        keyTakeawayDe = obj.optString("keyTakeawayDe", "Nutzen Sie konzessive Einstiege („Zwar …, allerdings …“) für souveräne Abwägung.")
+                        scorePercent = score,
+                        registerVerdict = requiredString(obj, "registerVerdict"),
+                        strengthsDe = requiredString(obj, "strengthsDe"),
+                        upgradedResponseDe = requiredString(obj, "upgradedResponseDe"),
+                        keyTakeawayDe = requiredString(obj, "keyTakeawayDe"),
+                        dimensionScores = dimensionScores,
+                        confidence = confidence / 100f
                     )
                 )
             }
@@ -562,6 +996,15 @@ class GeminiC1Service {
             "meaningCommunicatedWell" to Schema.boolean(description = "True if the learner's German was understandable and addressed the communicative goal"),
             "meaningFeedbackDe" to Schema.string(description = "Constructive German assessment of communicative meaning without marking understandable sentences as completely wrong"),
             "naturalnessPercent" to Schema.integer(description = "Idiomatic C1 naturalness & situational fit from 40 to 100"),
+            "dimensionScores" to Schema.obj(
+                properties = mapOf(
+                    "grammar" to Schema.integer(description = "Grammar under speaking pressure 0..100"),
+                    "fluency" to Schema.integer(description = "Speech fluency 0..100"),
+                    "lexicalRange" to Schema.integer(description = "Spoken lexical range 0..100"),
+                    "coherence" to Schema.integer(description = "Coherence and interaction 0..100")
+                )
+            ),
+            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100"),
             "primaryErrorCategory" to Schema.enumeration(
                 values = listOf(
                     "LISTENING_RECOGNITION",
@@ -624,25 +1067,42 @@ class GeminiC1Service {
                     4. Provide 2-3 natural German alternatives, 1 targeted repetition cue, and 1 fresh unfamiliar transfer situation.
                 """.trimIndent()
                 val response = spontaneousModel.generateContent(content { text(prompt) })
-                val obj = JSONObject(response.text ?: "{}")
-                val altsArr = obj.optJSONArray("naturalAlternatives")
-                val alts = if (altsArr != null) {
-                    (0 until altsArr.length()).map { altsArr.optString(it) }.filter { it.isNotBlank() }
-                } else emptyList()
+                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty speaking assessment."))
+                val dimensions = obj.getJSONObject("dimensionScores")
+                val dimensionScores = mapOf(
+                    "grammar" to requiredScore(dimensions, "grammar"),
+                    "fluency" to requiredScore(dimensions, "fluency"),
+                    "lexicalRange" to requiredScore(dimensions, "lexicalRange"),
+                    "coherence" to requiredScore(dimensions, "coherence")
+                )
+                val altsArr = obj.getJSONArray("naturalAlternatives")
+                val alts = (0 until altsArr.length()).map { altsArr.getString(it) }
+                    .filter { it.isNotBlank() }
+                if (alts.size < 2) throw IllegalStateException("Speaking evaluation requires at least two alternatives.")
+                val categoryId = requiredString(obj, "primaryErrorCategory")
+                val category = com.example.domain.model.PersonalizationErrorCategory11.entries
+                    .find { it.id == categoryId }
+                    ?: throw IllegalStateException("AI returned unknown speaking error category '$categoryId'.")
+                val naturalness = requiredScore(obj, "naturalnessPercent", min = 35)
+                val confidence = requiredScore(obj, "assessmentConfidence")
+                if (confidence < 35) throw IllegalStateException("Speaking evaluator confidence is too low to score.")
+                if (kotlin.math.abs(naturalness - dimensionScores.values.average()) > 30) {
+                    throw IllegalStateException("Speaking score conflicts with its dimension scores.")
+                }
 
                 Result.success(
                     com.example.domain.model.SpontaneousCoachingEvaluation(
-                        meaningCommunicatedWell = obj.optBoolean("meaningCommunicatedWell", true),
-                        meaningFeedbackDe = obj.optString("meaningFeedbackDe", "Ihre Aussage war inhaltlich verständlich und zielgerichtet."),
-                        naturalnessPercent = obj.optInt("naturalnessPercent", 76).coerceIn(35, 100),
-                        primaryErrorCategory = com.example.domain.model.PersonalizationErrorCategory11.fromId(
-                            obj.optString("primaryErrorCategory")
-                        ),
-                        detectedTranslationArtifactDe = obj.optString("detectedTranslationArtifactDe", "Kein direkter Übersetzungsbruch erkannt; Fokus liegt auf natürlicher Abtönung."),
-                        registerAnalysisDe = obj.optString("registerAnalysisDe", "Passend für $subRegister mit Feinschliff-Potenzial."),
+                        meaningCommunicatedWell = obj.getBoolean("meaningCommunicatedWell"),
+                        meaningFeedbackDe = requiredString(obj, "meaningFeedbackDe"),
+                        naturalnessPercent = naturalness,
+                        primaryErrorCategory = category,
+                        detectedTranslationArtifactDe = requiredString(obj, "detectedTranslationArtifactDe"),
+                        registerAnalysisDe = requiredString(obj, "registerAnalysisDe"),
                         naturalAlternatives = alts,
-                        targetedRepetitionPromptDe = obj.optString("targetedRepetitionPromptDe", "Formulieren Sie denselben Gedanken noch einmal mit einer natürlichen Modalpartikel."),
-                        liveTransferChallengeDe = obj.optString("liveTransferChallengeDe", "Übertragen Sie dieselbe Reaktion auf ein kurzes Flurgespräch unter Zeitdruck.")
+                        targetedRepetitionPromptDe = requiredString(obj, "targetedRepetitionPromptDe"),
+                        liveTransferChallengeDe = requiredString(obj, "liveTransferChallengeDe"),
+                        dimensionScores = dimensionScores,
+                        confidence = confidence / 100f
                     )
                 )
             }
@@ -659,16 +1119,34 @@ class GeminiC1Service {
 
     private val pronunciationSchema = Schema.obj(
         properties = mapOf(
-            "overallPronunciationPercent" to Schema.integer(description = "Overall German C1 articulation & phoneme clarity 35..100"),
+            "overallPronunciationPercent" to Schema.integer(description = "Overall German C1 articulation & phoneme clarity 0..100"),
             "flaggedWords" to Schema.array(
                 items = Schema.string(description = "Specific German word(s) with audible phoneme weakness"),
                 description = "Up to 4 German words needing phoneme refinement"
             ),
-            "ichAchScore" to Schema.integer(description = "Ich-Laut [ç] vs Ach-Laut [x] vs sch [ʃ] precision 35..100"),
-            "umlautScore" to Schema.integer(description = "Rounded front vowels ü/ö precision 35..100"),
-            "rLautScore" to Schema.integer(description = "Uvular R [ʁ] & vocalic -er [ɐ] precision 35..100"),
-            "clustersScore" to Schema.integer(description = "Initial sp-/st- [ʃp/ʃt] & final devoicing precision 35..100"),
-            "stressScore" to Schema.integer(description = "C1 word stress & reduced prefix schwa [ə] 35..100"),
+            "ichAchScore" to Schema.integer(description = "Ich-Laut [ç] vs Ach-Laut [x] vs sch [ʃ] precision 0..100"),
+            "umlautScore" to Schema.integer(description = "Rounded front vowels ü/ö precision 0..100"),
+            "rLautScore" to Schema.integer(description = "Uvular R [ʁ] & vocalic -er [ɐ] precision 0..100"),
+            "clustersScore" to Schema.integer(description = "Initial sp-/st- [ʃp/ʃt] & final devoicing precision 0..100"),
+            "stressScore" to Schema.integer(description = "C1 word stress & reduced prefix schwa [ə] 0..100"),
+            "assessmentConfidence" to Schema.integer(description = "Audio evaluator confidence 0..100"),
+            "phonemeAlignments" to Schema.array(
+                items = Schema.obj(
+                    properties = mapOf(
+                        "word" to Schema.string(description = "Exact word from the spoken transcript"),
+                        "phoneme" to Schema.string(description = "Target German phoneme being assessed"),
+                        "expectedIpa" to Schema.string(description = "Expected IPA for this target segment"),
+                        "observedSound" to Schema.string(description = "Audibly perceived realization, described as IPA or a concrete sound"),
+                        "observation" to Schema.string(description = "Specific acoustic observation supporting the score"),
+                        "startMs" to Schema.integer(description = "Estimated segment start relative to audio start"),
+                        "endMs" to Schema.integer(description = "Estimated segment end relative to audio start"),
+                        "scorePercent" to Schema.integer(description = "Acoustic phoneme realization score 0..100"),
+                        "confidence" to Schema.integer(description = "Alignment confidence 0..100"),
+                        "errorLabel" to Schema.string(description = "Specific observed substitution, or empty when no error")
+                    )
+                ),
+                description = "Model-estimated timed word/phoneme segments based on the supplied audio"
+            ),
             "actionableTipDe" to Schema.string(description = "1 concise German mouth/tongue articulation tip addressing the exact audible phoneme")
         )
     )
@@ -690,6 +1168,9 @@ class GeminiC1Service {
         targetReference: String? = null
     ): Result<com.example.audio.CloudPhonemeResult> {
         return try {
+            require(wavBytes.size > 44 && spokenTranscript.isNotBlank()) {
+                "Pronunciation assessment requires audio bytes and an ASR transcript."
+            }
             withTimeout(45_000L) {
                 val prompt = buildString {
                     appendLine("You are an elite German phonetics & C1 articulation coach (DaF Phonetik-Experte).")
@@ -701,7 +1182,7 @@ class GeminiC1Service {
                     if (!targetReference.isNullOrBlank()) {
                         appendLine("Target reference phrase: \"$targetReference\"")
                     }
-                    appendLine("Return concrete flagged German words, per-category scores (35..100), and ONE crisp German mouth-position coaching tip.")
+                    appendLine("Return all five category scores, nonempty model-estimated timed phoneme segments based on the supplied audio, confidence, concrete flagged words, and ONE crisp German mouth-position coaching tip. Do not infer pronunciation from transcript alone.")
                 }
                 val response = pronunciationModel.generateContent(
                     content {
@@ -709,29 +1190,70 @@ class GeminiC1Service {
                         text(prompt)
                     }
                 )
-                val obj = JSONObject(response.text ?: "{}")
-                val flaggedArr = obj.optJSONArray("flaggedWords")
-                val flagged = if (flaggedArr != null) {
-                    (0 until flaggedArr.length()).map { flaggedArr.optString(it) }.filter { it.isNotBlank() }
-                } else emptyList()
+                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty pronunciation evaluation."))
+                val flaggedArr = obj.getJSONArray("flaggedWords")
+                if (flaggedArr.length() > 4) throw IllegalStateException("Pronunciation response flagged too many words.")
+                val flagged = (0 until flaggedArr.length()).map { requiredStringFromArray(flaggedArr, it) }
+                val alignmentArray = obj.getJSONArray("phonemeAlignments")
+                if (alignmentArray.length() == 0) throw IllegalStateException("Pronunciation response has no model-estimated timed phoneme segments.")
+                val audioDurationMs = ((wavBytes.size - 44L).coerceAtLeast(0L) * 1000L / (16_000L * 2L)).toInt()
+                val transcriptWords = spokenTranscript.split(Regex("\\s+")).map { it.trim(',', '.', '!', '?', ';', ':') }
+                val alignments = (0 until alignmentArray.length()).map { index ->
+                    val item = alignmentArray.getJSONObject(index)
+                    val word = requiredString(item, "word")
+                    val startMs = requiredInteger(item, "startMs", 0, audioDurationMs)
+                    val endMs = requiredInteger(item, "endMs", 1, audioDurationMs)
+                    val confidence = requiredScore(item, "confidence") / 100f
+                    if (transcriptWords.none { it.equals(word, ignoreCase = true) } ||
+                        endMs <= startMs ||
+                        confidence < 0.35f
+                    ) throw IllegalStateException("Pronunciation response contains invalid or ungrounded alignment.")
+                    com.example.audio.PhonemeAlignmentEvent(
+                        word = word,
+                        phoneme = requiredString(item, "phoneme"),
+                        expectedIpa = requiredString(item, "expectedIpa"),
+                        observedSound = requiredString(item, "observedSound"),
+                        observation = requiredString(item, "observation"),
+                        startMs = startMs,
+                        endMs = endMs,
+                        scorePercent = requiredScore(item, "scorePercent"),
+                        confidence = confidence,
+                        errorLabel = requiredPossiblyBlankString(item, "errorLabel").takeIf { it.isNotBlank() }
+                    )
+                }
+                val confidence = requiredScore(obj, "assessmentConfidence")
+                if (confidence < 35) throw IllegalStateException("Audio evaluator confidence is too low to score.")
+                if (flagged.any { word -> transcriptWords.none { it.equals(word, ignoreCase = true) } }) {
+                    throw IllegalStateException("Pronunciation response flags a word absent from the transcript.")
+                }
+                if (flagged.any { word -> alignments.none { it.word.equals(word, ignoreCase = true) } }) {
+                    throw IllegalStateException("Flagged pronunciation words require aligned phoneme evidence.")
+                }
+                if (alignments.zipWithNext().any { (left, right) -> right.startMs < left.startMs }) {
+                    throw IllegalStateException("Pronunciation alignment timestamps are not ordered.")
+                }
 
                 val scoresMap = mapOf(
-                    com.example.audio.GermanPhonemeCategory.ICH_ACH_CH.id to obj.optInt("ichAchScore", 80).coerceIn(35, 100),
-                    com.example.audio.GermanPhonemeCategory.UMLAUT_ROUNDING.id to obj.optInt("umlautScore", 80).coerceIn(35, 100),
-                    com.example.audio.GermanPhonemeCategory.UVULAR_R_VOCALIC.id to obj.optInt("rLautScore", 80).coerceIn(35, 100),
-                    com.example.audio.GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS.id to obj.optInt("clustersScore", 82).coerceIn(35, 100),
-                    com.example.audio.GermanPhonemeCategory.C1_WORD_STRESS.id to obj.optInt("stressScore", 82).coerceIn(35, 100)
+                    com.example.audio.GermanPhonemeCategory.ICH_ACH_CH.id to requiredScore(obj, "ichAchScore"),
+                    com.example.audio.GermanPhonemeCategory.UMLAUT_ROUNDING.id to requiredScore(obj, "umlautScore"),
+                    com.example.audio.GermanPhonemeCategory.UVULAR_R_VOCALIC.id to requiredScore(obj, "rLautScore"),
+                    com.example.audio.GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS.id to requiredScore(obj, "clustersScore"),
+                    com.example.audio.GermanPhonemeCategory.C1_WORD_STRESS.id to requiredScore(obj, "stressScore")
                 )
 
+                val overall = requiredScore(obj, "overallPronunciationPercent")
+                val categoryMean = scoresMap.values.average()
+                if (kotlin.math.abs(overall - categoryMean) > 30) {
+                    throw IllegalStateException("Pronunciation total conflicts with category scores.")
+                }
                 Result.success(
                     com.example.audio.CloudPhonemeResult(
-                        overallPronunciationPercent = obj.optInt("overallPronunciationPercent", 80).coerceIn(35, 100),
+                        overallPronunciationPercent = overall,
                         flaggedWords = flagged,
                         categoryScores = scoresMap,
-                        actionableTipDe = obj.optString(
-                            "actionableTipDe",
-                            "Achte beim Ich-Laut [ç] und bei den Umlauten ü/ö auf eine bewusste Zungen- und Lippenposition."
-                        )
+                        actionableTipDe = requiredString(obj, "actionableTipDe"),
+                        alignmentEvents = alignments,
+                        confidence = confidence / 100f
                     )
                 )
             }

@@ -1,9 +1,13 @@
 package com.example.domain.engine
 
 import com.example.data.local.MistakeLedgerEntity
+import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.AdaptiveRemediationPlan
+import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.CognitiveLoadLevel
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ErrorArchetype
@@ -46,7 +50,10 @@ object StintSequenceOptimizer {
         stintOffset: Int,
         mediaMissions: List<MediaImmersionMission> = emptyList(),
         completedMediaIds: Set<String> = emptySet(),
-        commanderOverride: CommanderOverrideConfig = CommanderOverrideConfig()
+        commanderOverride: CommanderOverrideConfig = CommanderOverrideConfig(),
+        remediationPlan: AdaptiveRemediationPlan? = null,
+        adaptiveTask: AdaptiveLearningTaskEntity? = null,
+        adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -56,16 +63,30 @@ object StintSequenceOptimizer {
         }
 
         val activePinnedPillar = if (commanderOverride.commanderEnabled) commanderOverride.pinnedFocusPillar else null
-        val topVital = activePinnedPillar?.let { p -> snapshots.find { it.pillar == p } } ?: snapshots.first()
+        val topVital = activePinnedPillar?.let { p -> snapshots.find { it.pillar == p } }
+            ?: remediationPlan?.let { plan -> snapshots.find { it.pillar == plan.targetPillar } }
+            ?: snapshots.first()
         val pillarMap = snapshots.associateBy { it.pillar }
         val candidates = mutableListOf<DailySessionBeat>()
 
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
-        if (activeQuizPool.isNotEmpty()) {
+        val productionTask = adaptiveTask?.takeIf {
+            it.skillId == C1SkillDomain.SPEAKING.id || it.skillId == C1SkillDomain.WRITING.id
+        }
+        if (activeQuizPool.isNotEmpty() && productionTask == null) {
             val mistakeSourceIds = unresolvedMistakes.map { it.sourceItemId }.toSet()
             val mistakeArchetypeIds = unresolvedMistakes.map { it.archetypeId }.toSet()
 
-            val selectedProbes = if (unresolvedMistakes.isNotEmpty()) {
+            val taskProbes = adaptiveTask?.let { task ->
+                activeQuizPool.filter {
+                    it.remediationTaskId == task.taskId &&
+                        it.remediationStage == task.stage &&
+                        it.remediationCycle == task.cycleNumber
+                }
+            }.orEmpty()
+            val selectedProbes = if (taskProbes.isNotEmpty()) {
+                taskProbes.take(3)
+            } else if (unresolvedMistakes.isNotEmpty()) {
                 val exactMatches = activeQuizPool.filter { it.id in mistakeSourceIds }
                 val siblingMatches = activeQuizPool.filter {
                     it.id !in mistakeSourceIds &&
@@ -73,6 +94,11 @@ object StintSequenceOptimizer {
                 }.sortedByDescending { if (it.isAiGenerated) 2 else 1 }
                 (exactMatches + siblingMatches + activeQuizPool.filter { it.pillar == topVital.pillar })
                     .distinctBy { it.id }
+                    .take(3)
+            } else if (remediationPlan != null) {
+                val targetedPool = activeQuizPool.filter { it.pillar == remediationPlan.targetPillar }
+                (targetedPool.ifEmpty { activeQuizPool })
+                    .sortedBy { kotlin.math.abs(it.difficulty - topVital.targetDifficultyTier) }
                     .take(3)
             } else {
                 val baseTier = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) {
@@ -105,12 +131,19 @@ object StintSequenceOptimizer {
                 else -> 13.8f + (topVital.roiScore * 0.14f)
             } * cognitiveFitMultiplier(DailyBeatType.ADAPTIVE_PROBE_BURST, cognitiveLoad)
 
-            val probeAdaptation = craftProbeAdaptation(
+            val baseProbeAdaptation = craftProbeAdaptation(
                 mistakesCount = unresolvedMistakes.size,
                 topVital = topVital,
                 cognitiveLoad = cognitiveLoad,
                 translationRisk = translationRiskDetected
             )
+            val probeAdaptation = remediationPlan?.let { plan ->
+                baseProbeAdaptation.copy(
+                    adaptationBadge = "EVIDENZ-REMEDIATION · ${plan.skill.labelDe}",
+                    modifiedConstraintDe = plan.taskConstraintDe,
+                    scaffoldingLevel = plan.scaffoldingLevel
+                )
+            } ?: baseProbeAdaptation
 
             candidates.add(
                 DailySessionBeat(
@@ -119,11 +152,19 @@ object StintSequenceOptimizer {
                     beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
                     title = if (unresolvedMistakes.isNotEmpty()) {
                         "Präzisions-Reparatur: ${unresolvedMistakes.size} aktive Fehler"
+                    } else if (adaptiveTask?.stage == "DELAYED_TRANSFER") {
+                        "Verzögerter Transfer · ${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}"
+                    } else if (adaptiveTask != null) {
+                        "${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}: ${remediationPlan?.interventionType?.labelDe ?: "gezielte Reparatur"}"
+                    } else if (remediationPlan != null) {
+                        "${remediationPlan.skill.labelDe}: gezielte Reparatur"
                     } else {
                         "Goethe & C1 Präzisions-Impuls: ${topVital.pillar.shortLabel} (L${topVital.targetDifficultyTier})"
                     },
                     controllerReason = if (unresolvedMistakes.isNotEmpty()) {
                         "Höchster Grenz-ROI (${probeEvpm.roundToInt()} EV/m) · Eliminiert wiederkehrende Fehlermuster"
+                    } else if (remediationPlan != null) {
+                        "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}"
                     } else {
                         "80/20 Vital-Hebel · Deckt ${topVital.roiSharePercent}% Ihres nächsten C1-Sprungs ab"
                     },
@@ -131,7 +172,33 @@ object StintSequenceOptimizer {
                     targetPillar = selectedProbes.firstOrNull()?.pillar ?: topVital.pillar,
                     evPerMinute = probeEvpm,
                     adaptation = probeAdaptation,
-                    quizProbes = selectedProbes
+                    quizProbes = selectedProbes,
+                    remediationPlan = remediationPlan,
+                    adaptiveTask = adaptiveTask
+                )
+            )
+        }
+
+        if (productionTask != null && adaptiveProductionPrompts.size == 3 && remediationPlan != null) {
+            val label = remediationPlan.skill.labelDe
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_production_${productionTask.taskId}_${productionTask.stage}_${productionTask.cycleNumber}",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
+                    title = "$label · ${if (productionTask.stage == "DELAYED_TRANSFER") "Transfer" else "gezielte Praxis"}",
+                    controllerReason = "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}",
+                    estimatedMinutes = 8,
+                    targetPillar = remediationPlan.targetPillar,
+                    evPerMinute = 1_000f,
+                    adaptation = BeatAdaptationSpec(
+                        adaptationBadge = "NATIVE ${label.uppercase()} · ${remediationPlan.interventionType.labelDe.uppercase()}",
+                        modifiedConstraintDe = remediationPlan.taskConstraintDe,
+                        scaffoldingLevel = remediationPlan.scaffoldingLevel
+                    ),
+                    remediationPlan = remediationPlan,
+                    adaptiveTask = productionTask,
+                    adaptiveProductionPrompts = adaptiveProductionPrompts
                 )
             )
         }
@@ -245,7 +312,7 @@ object StintSequenceOptimizer {
             )
         }
 
-        // --- CANDIDATE E: FSRS-4.5 Desirable-Difficulty Contextual Sentence Frames ---
+        // --- CANDIDATE E: Local SRS contextual sentence frames ---
         if (orderedSrs.isNotEmpty()) {
             val start = (stintOffset * 3) % orderedSrs.size
             val srsSlice = (0 until 3)
@@ -284,7 +351,7 @@ object StintSequenceOptimizer {
                     id = "beat_srs_$stintOffset",
                     sectorNumber = 5,
                     beatType = DailyBeatType.SRS_VOCAB_BURST,
-                    title = "FSRS-4.5 Satzrahmen-Anker (${srsSlice.size} Kollokationen)",
+                    title = "Lokaler SRS-Satzrahmen-Anker (${srsSlice.size} Kollokationen)",
                     controllerReason = "Abrufwahrscheinlichkeit Ø ${avgRet.roundToInt()}% (${srsEvpm.roundToInt()} EV/m) · Keine Wortlisten",
                     estimatedMinutes = 3,
                     targetPillar = srsSlice.first().card.pillar,
@@ -479,6 +546,7 @@ object StintSequenceOptimizer {
         beatType: DailyBeatType,
         load: CognitiveLoadLevel
     ): Float = when (load) {
+        CognitiveLoadLevel.UNKNOWN -> 1.0f
         CognitiveLoadLevel.FATIGUED -> when (beatType) {
             DailyBeatType.BLIND_LISTENING_SCENE -> 1.18f
             DailyBeatType.NATIVE_MEDIA_IMMERSION -> 1.16f
@@ -486,6 +554,7 @@ object StintSequenceOptimizer {
             DailyBeatType.SPONTANEOUS_SPEAKING -> 0.96f
             DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> 0.82f
             DailyBeatType.ADAPTIVE_PROBE_BURST -> 0.90f
+            DailyBeatType.ADAPTIVE_PRODUCTION -> 0.88f
             DailyBeatType.LIVE_TACTICAL_TRANSFER -> 0.88f
         }
         CognitiveLoadLevel.ELEVATED -> when (beatType) {

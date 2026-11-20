@@ -55,9 +55,22 @@ enum class AppVibeTheme(
     }
 }
 
+enum class VibeVisualStyle(
+    val smallRadiusDp: Int,
+    val mediumRadiusDp: Int,
+    val largeRadiusDp: Int,
+    val heroRadiusDp: Int
+) {
+    WEISSACH_GALLERY(10, 16, 24, 30),
+    AFFALTERBACH_PERFORMANCE(7, 12, 18, 20),
+    EQ_AURORA(16, 22, 30, 34),
+    SIGNAL_IDUNA(6, 10, 16, 18)
+}
+
 @Immutable
 data class VibePalette(
     val theme: AppVibeTheme,
+    val visualStyle: VibeVisualStyle,
     val isDark: Boolean,
     val canvasBg: Color,
     val cardSurface: Color,
@@ -88,21 +101,22 @@ data class VibePalette(
 fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
     AppVibeTheme.PORSCHE_911 -> VibePalette(
         theme = theme,
+        visualStyle = VibeVisualStyle.WEISSACH_GALLERY,
         isDark = false,
-        canvasBg = Color(0xFFF7F5F0),           // Warm Weissach Gallery Chalk
-        cardSurface = Color(0xFFFFFFFF),        // Pure Architectural White
-        elevatedSurface = Color(0xFFEDEAE1),    // Warm Slate Container
+        canvasBg = Color(0xFFF5F2EC),           // Warm Weissach Gallery Chalk
+        cardSurface = Color(0xFFFFFEFB),        // Porcelain Gallery Surface
+        elevatedSurface = Color(0xFFE7E3D9),    // Warm Slate Container
         imprintStageBg = Color(0xFF11151E),     // Porsche Graphite Cockpit Stage
         imprintStageSurface = Color(0xFF1A202C),
         imprintStageText = Color(0xFFF8FAFC),
         imprintStageSubtext = Color(0xFFCBD5E1),
-        borderStroke = Color(0xFFDFDBD0),
-        primaryAccent = Color(0xFFD80922),      // Porsche Guards Red
+        borderStroke = Color(0xFFD8D3C8),
+        primaryAccent = Color(0xFFC8102E),      // Porsche Guards Red
         onPrimaryAccent = Color.White,
-        secondaryAccent = Color(0xFF0B6B65),    // Weissach Telemetry Teal
+        secondaryAccent = Color(0xFF087A72),    // Weissach Telemetry Teal
         onSecondaryAccent = Color.White,
-        tertiaryAccent = Color(0xFF15803D),     // Track Sector Green
-        goldAccent = Color(0xFFC58300),         // Sport Chrono Aurum Gold
+        tertiaryAccent = Color(0xFF2E7D56),     // Track Sector Green
+        goldAccent = Color(0xFFB57A20),         // Sport Chrono Aurum Gold
         warningRed = Color(0xFFC81E32),
         textPrimary = Color(0xFF11151E),
         textSecondary = Color(0xFF525B6C),
@@ -116,21 +130,22 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.AMG_RED -> VibePalette(
         theme = theme,
+        visualStyle = VibeVisualStyle.AFFALTERBACH_PERFORMANCE,
         isDark = true,
-        canvasBg = Color(0xFF07080C),           // Affalterbach Deep Matte Carbon
-        cardSurface = Color(0xFF11141C),        // Brushed Gunmetal
-        elevatedSurface = Color(0xFF1A1F2B),    // Alcantara Slate
+        canvasBg = Color(0xFF080A10),           // Affalterbach Deep Matte Carbon
+        cardSurface = Color(0xFF121620),        // Brushed Gunmetal
+        elevatedSurface = Color(0xFF1D2330),    // Alcantara Slate
         imprintStageBg = Color(0xFF0B0D14),
         imprintStageSurface = Color(0xFF151924),
         imprintStageText = Color(0xFFF8FAFC),
         imprintStageSubtext = Color(0xFFB4BFCE),
-        borderStroke = Color(0xFF272D3C),
+        borderStroke = Color(0xFF2A3040),
         primaryAccent = Color(0xFFFF2440),      // AMG Performance Crimson
         onPrimaryAccent = Color.White,
         secondaryAccent = Color(0xFF00D2BE),    // Petronas Aero Teal (high contrast on carbon)
         onSecondaryAccent = Color(0xFF061314),
-        tertiaryAccent = Color(0xFF22C55E),     // Telemetry Emerald
-        goldAccent = Color(0xFFFF9500),         // Track Amber-Orange
+        tertiaryAccent = Color(0xFF36B887),     // Telemetry Emerald
+        goldAccent = Color(0xFFEFA04A),         // Track Amber-Orange
         warningRed = Color(0xFFFF4D61),
         textPrimary = Color(0xFFF4F6FA),
         textSecondary = Color(0xFF9CA8BC),
@@ -144,21 +159,22 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.MERCEDES_EQ_CYAN -> VibePalette(
         theme = theme,
+        visualStyle = VibeVisualStyle.EQ_AURORA,
         isDark = true,
-        canvasBg = Color(0xFF050A14),           // Aero Midnight Indigo
-        cardSurface = Color(0xFF0B1424),        // EQ Cockpit Surface
-        elevatedSurface = Color(0xFF132138),    // Luminous Navy Slate
+        canvasBg = Color(0xFF070B16),           // Aero Midnight Indigo
+        cardSurface = Color(0xFF0F192A),        // EQ Cockpit Surface
+        elevatedSurface = Color(0xFF182842),    // Luminous Navy Slate
         imprintStageBg = Color(0xFF07101C),
         imprintStageSurface = Color(0xFF101D30),
         imprintStageText = Color(0xFFF1F7FC),
         imprintStageSubtext = Color(0xFFA7C0D8),
-        borderStroke = Color(0xFF1D3250),
-        primaryAccent = Color(0xFF00E5D1),      // Petronas Electric Cyan
+        borderStroke = Color(0xFF253B58),
+        primaryAccent = Color(0xFF2DE6D3),      // Petronas Electric Cyan
         onPrimaryAccent = Color(0xFF051318),
-        secondaryAccent = Color(0xFF38BDF8),    // High-Volt Sky Blue
+        secondaryAccent = Color(0xFF64C8F6),    // High-Volt Sky Blue
         onSecondaryAccent = Color(0xFF051318),
-        tertiaryAccent = Color(0xFF10B981),     // Recuperation Green
-        goldAccent = Color(0xFFFBBF24),         // Amber Telemetry
+        tertiaryAccent = Color(0xFF24B58A),     // Recuperation Green
+        goldAccent = Color(0xFFF2BB54),         // Amber Telemetry
         warningRed = Color(0xFFFF4D67),
         textPrimary = Color(0xFFF1F5FA),
         textSecondary = Color(0xFF94ACC7),
@@ -172,20 +188,21 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.BVB_DORTMUND -> VibePalette(
         theme = theme,
+        visualStyle = VibeVisualStyle.SIGNAL_IDUNA,
         isDark = true,
-        canvasBg = Color(0xFF07080B),           // Borussia Pitch Black
-        cardSurface = Color(0xFF11141A),        // Westfalen Anthracite
-        elevatedSurface = Color(0xFF1A1F28),    // Tunnel Slate
+        canvasBg = Color(0xFF0A0B0F),           // Borussia Pitch Black
+        cardSurface = Color(0xFF14171F),        // Westfalen Anthracite
+        elevatedSurface = Color(0xFF1E2430),    // Tunnel Slate
         imprintStageBg = Color(0xFF0A0C10),
         imprintStageSurface = Color(0xFF161A22),
         imprintStageText = Color(0xFFFAFAFA),
         imprintStageSubtext = Color(0xFFB5BCC9),
-        borderStroke = Color(0xFF282E3A),
-        primaryAccent = Color(0xFFFFE000),      // Signal Yellow 09
+        borderStroke = Color(0xFF303644),
+        primaryAccent = Color(0xFFFFD52A),      // Signal Yellow 09
         onPrimaryAccent = Color(0xFF090B0F),
-        secondaryAccent = Color(0xFFF59E0B),    // Floodlight Amber
+        secondaryAccent = Color(0xFFF3A51C),    // Floodlight Amber
         onSecondaryAccent = Color(0xFF090B0F),
-        tertiaryAccent = Color(0xFF22C55E),     // Signal Iduna Turf Emerald
+        tertiaryAccent = Color(0xFF36B96E),     // Signal Iduna Turf Emerald
         goldAccent = Color(0xFFFBBF24),         // Trophy Gold
         warningRed = Color(0xFFFF3B54),
         textPrimary = Color(0xFFF8F9FA),

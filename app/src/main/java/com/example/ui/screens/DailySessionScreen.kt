@@ -1063,6 +1063,7 @@ private fun HomeReadinessMiniBar(
 }
 
 private fun iconForBeatType(type: DailyBeatType): ImageVector = when (type) {
+    DailyBeatType.ADAPTIVE_PRODUCTION -> Icons.Rounded.AutoAwesome
     DailyBeatType.ADAPTIVE_PROBE_BURST -> Icons.Rounded.Bolt
     DailyBeatType.BLIND_LISTENING_SCENE -> Icons.Rounded.Headphones
     DailyBeatType.SPONTANEOUS_SPEAKING -> Icons.Rounded.RecordVoiceOver

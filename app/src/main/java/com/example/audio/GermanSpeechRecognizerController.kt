@@ -3,6 +3,7 @@ package com.example.audio
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -17,17 +18,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
-import kotlin.math.max
 import kotlin.math.roundToInt
 
 data class ProsodyMetrics(
     val wordsPerMinute: Int = 0,
     val fillerWordCount: Int = 0,
     val detectedFillers: List<String> = emptyList(),
-    val durationSeconds: Float = 0f,
-    val flowScorePercent: Int = 0,
+    val durationSeconds: Float? = null,
+    val estimatedDurationSeconds: Float? = null,
+    val flowScorePercent: Int? = null,
+    val durationSource: SpeechDurationSource = SpeechDurationSource.UNAVAILABLE,
     val summaryFeedbackDe: String = ""
 )
+
+enum class SpeechDurationSource {
+    MEASURED_SPEECH_BOUNDARIES,
+    PROVIDED_DURATION_OVERRIDE,
+    ESTIMATED_FROM_TRANSCRIPT,
+    UNAVAILABLE
+}
 
 /**
  * Controller for on-device German Speech Recognition with live microphone RMS amplitude
@@ -58,11 +67,12 @@ class GermanSpeechRecognizerController(private val context: Context) {
         private set
 
     private var speechRecognizer: SpeechRecognizer? = null
-    private var recordingStartTimeMs: Long = 0L
+    private var speechStartElapsedMs: Long? = null
+    private var speechEndElapsedMs: Long? = null
 
-    private val commonGermanFillers = setOf(
-        "ähm", "äh", "öhm", "öh", "mhm", "halt", "quasi", "sozusagen",
-        "irgendwie", "gewissermaßen", "also", "eigentlich"
+    private val hesitationFillers = setOf("ähm", "äh", "öhm", "öh")
+    private val restartableFunctionWords = setOf(
+        "also", "aber", "das", "der", "die", "den", "dem", "ein", "eine", "ich", "und", "so"
     )
 
     fun initialize() {
@@ -86,11 +96,13 @@ class GermanSpeechRecognizerController(private val context: Context) {
         override fun onReadyForSpeech(params: Bundle?) {
             isListening = true
             errorMessage = null
-            recordingStartTimeMs = System.currentTimeMillis()
+            speechStartElapsedMs = null
+            speechEndElapsedMs = null
         }
 
         override fun onBeginningOfSpeech() {
             isListening = true
+            speechStartElapsedMs = SystemClock.elapsedRealtime()
         }
 
         override fun onRmsChanged(rmsdB: Float) {
@@ -103,6 +115,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
         override fun onEndOfSpeech() {
             isListening = false
             rmsLevel = 0f
+            speechEndElapsedMs = SystemClock.elapsedRealtime()
         }
 
         override fun onError(error: Int) {
@@ -149,6 +162,8 @@ class GermanSpeechRecognizerController(private val context: Context) {
         finalTranscription = ""
         liveTranscription = ""
         prosodyMetrics = null
+        speechStartElapsedMs = null
+        speechEndElapsedMs = null
         rmsLevel = 0.1f
 
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -163,7 +178,6 @@ class GermanSpeechRecognizerController(private val context: Context) {
         runCatching {
             recognizer.startListening(intent)
             isListening = true
-            recordingStartTimeMs = System.currentTimeMillis()
         }.onFailure {
             isListening = false
             errorMessage = "Konnte Aufnahme nicht starten: ${it.message}"
@@ -187,35 +201,47 @@ class GermanSpeechRecognizerController(private val context: Context) {
     }
 
     fun analyzeProsody(text: String, customDurationSec: Float? = null) {
-        val durationSec = customDurationSec ?: if (recordingStartTimeMs > 0L) {
-            max(0.8f, (System.currentTimeMillis() - recordingStartTimeMs) / 1000f)
-        } else {
-            max(0.8f, text.split(Regex("\\s+")).filter { it.isNotBlank() }.size * 0.45f)
+        val durationOverrideSec = customDurationSec?.takeIf { it > 0f }
+        val durationSec = durationOverrideSec ?: run {
+            val start = speechStartElapsedMs
+            val end = speechEndElapsedMs
+            if (start != null && end != null && end > start) (end - start) / 1000f else null
         }
         val tokens = text.lowercase(Locale.GERMANY)
-            .split(Regex("[\\s,;.!?-]+"))
+            .split(Regex("[\\s,;.!?…-]+"))
             .filter { it.isNotBlank() }
 
         val wordCount = tokens.size
-        val wpm = ((wordCount / durationSec) * 60f).roundToInt().coerceIn(0, 240)
+        val wpm = durationSec?.let { ((wordCount / it) * 60f).roundToInt().coerceIn(0, 240) } ?: 0
+        val estimatedDurationSec = if (durationSec == null && wordCount > 0) {
+            wordCount * 60f / ESTIMATED_WORDS_PER_MINUTE
+        } else {
+            null
+        }
 
-        val foundFillers = tokens.filter { it in commonGermanFillers }
+        val foundFillers = detectContextualFillers(text)
         val fillerCount = foundFillers.size
 
         // C1 German Conversational Benchmarks: Ideal speed ~110-145 WPM, <2 fillers per 30 words
-        val tempoScore = when (wpm) {
-            in 105..150 -> 100
-            in 85..104 -> 85
-            in 151..175 -> 88
-            in 60..84 -> 68
+        val tempoScore = when {
+            durationSec == null -> null
+            wpm in 105..150 -> 100
+            wpm in 85..104 -> 85
+            wpm in 151..175 -> 88
+            wpm in 60..84 -> 68
             else -> 55
         }
+
         val fillerPenalty = (fillerCount * 12).coerceAtMost(35)
-        val flowScore = (tempoScore - fillerPenalty).coerceIn(40, 100)
+        val flowScore = tempoScore?.let { (it - fillerPenalty).coerceIn(40, 100) }
 
         val feedback = when {
+            durationSec == null && estimatedDurationSec != null ->
+                "Geschätzte Sprechdauer: %.1f s; Tempo nicht bewertet, da keine Sprachgrenzen erfasst wurden."
+                    .format(Locale.GERMANY, estimatedDurationSec)
+            durationSec == null -> "Sprechdauer nicht messbar; Tempo-Bewertung ausgelassen."
             wpm in 105..150 && fillerCount == 0 -> "Exzellenter C1-Sprechfluss: Natürlich, flüssig und ohne Zögern."
-            wpm in 105..150 -> "Gutes C1-Tempo ($wpm WPM), aber achte auf $fillerCount Füllpartikel."
+            wpm in 105..150 -> "Gutes C1-Tempo ($wpm WPM), mit $fillerCount erkannten Zögerungen oder Wiederholungen."
             wpm < 85 -> "Leicht stockend ($wpm WPM). Versuche Gedanken im Satzrahmen flüssiger zu verbinden."
             else -> "Sehr schnelles Sprechtempo ($wpm WPM). Achte auf präzise Artikulation im Nominalstil."
         }
@@ -223,11 +249,38 @@ class GermanSpeechRecognizerController(private val context: Context) {
         prosodyMetrics = ProsodyMetrics(
             wordsPerMinute = wpm,
             fillerWordCount = fillerCount,
-            detectedFillers = foundFillers.distinct(),
+            detectedFillers = foundFillers,
             durationSeconds = durationSec,
+            estimatedDurationSeconds = estimatedDurationSec,
             flowScorePercent = flowScore,
+            durationSource = when {
+                durationOverrideSec != null -> SpeechDurationSource.PROVIDED_DURATION_OVERRIDE
+                speechStartElapsedMs != null && speechEndElapsedMs != null && durationSec != null ->
+                    SpeechDurationSource.MEASURED_SPEECH_BOUNDARIES
+                estimatedDurationSec != null -> SpeechDurationSource.ESTIMATED_FROM_TRANSCRIPT
+                else -> SpeechDurationSource.UNAVAILABLE
+            },
             summaryFeedbackDe = feedback
         )
+    }
+
+    private fun detectContextualFillers(text: String): List<String> {
+        val matches = Regex("[\\p{L}\\p{M}]+", RegexOption.IGNORE_CASE)
+            .findAll(text.lowercase(Locale.GERMANY))
+            .toList()
+        return matches.mapIndexedNotNull { index, match ->
+            val token = match.value
+            val previous = matches.getOrNull(index - 1)
+            val restartAfterComma = previous != null &&
+                previous.value == token &&
+                token in restartableFunctionWords &&
+                text.substring(previous.range.last + 1, match.range.first).contains(',')
+            when {
+                token in hesitationFillers -> token
+                restartAfterComma -> token
+                else -> null
+            }
+        }
     }
 
     fun release() {
@@ -235,6 +288,10 @@ class GermanSpeechRecognizerController(private val context: Context) {
             speechRecognizer?.destroy()
         }
         speechRecognizer = null
+    }
+
+    private companion object {
+        const val ESTIMATED_WORDS_PER_MINUTE = 125f
     }
 }
 

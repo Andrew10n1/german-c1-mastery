@@ -51,6 +51,90 @@ enum class C1Pillar(
     )
 }
 
+enum class C1SkillDomain(val id: String, val labelDe: String) {
+    LISTENING("LISTENING", "Hörverstehen"),
+    READING("READING", "Leseverstehen"),
+    SPEAKING("SPEAKING", "Sprechen"),
+    WRITING("WRITING", "Schreiben"),
+    GRAMMAR("GRAMMAR", "Grammatik"),
+    VOCABULARY("VOCABULARY", "Wortschatz"),
+    PRAGMATICS("PRAGMATICS", "Pragmatik"),
+    TRANSFER("TRANSFER", "Transfer");
+
+    companion object {
+        fun fromId(raw: String?): C1SkillDomain? =
+            entries.firstOrNull { it.id.equals(raw, ignoreCase = true) }
+    }
+}
+
+enum class AdaptiveInterventionType(val labelDe: String) {
+    VISUAL_EXPLANATION("Visuelle Erklärung"),
+    CONTRASTIVE_REPAIR("Kontrastive Reparatur"),
+    SCAFFOLDED_RETRIEVAL("Gestützter Abruf"),
+    AUTHENTIC_CONTEXT("Authentischer Kontext"),
+    SPONTANEOUS_PRODUCTION("Freie Produktion"),
+    DELAYED_TRANSFER("Verzögerter Transfer");
+
+    fun next(): AdaptiveInterventionType = when (this) {
+        VISUAL_EXPLANATION -> CONTRASTIVE_REPAIR
+        CONTRASTIVE_REPAIR -> SCAFFOLDED_RETRIEVAL
+        SCAFFOLDED_RETRIEVAL -> AUTHENTIC_CONTEXT
+        AUTHENTIC_CONTEXT -> SPONTANEOUS_PRODUCTION
+        SPONTANEOUS_PRODUCTION -> VISUAL_EXPLANATION
+        DELAYED_TRANSFER -> CONTRASTIVE_REPAIR
+    }
+}
+
+data class SkillEvidenceSnapshot(
+    val skill: C1SkillDomain,
+    val assessmentCount: Int,
+    val averageScorePercent: Int?,
+    val latestScorePercent: Int?,
+    val recentChangePoints: Int?,
+    val meanConfidence: Float?,
+    val lastObservedAt: Long?,
+    val primaryPillar: C1Pillar?
+)
+
+data class AdaptiveRemediationPlan(
+    val planId: String,
+    val skill: C1SkillDomain,
+    val targetPillar: C1Pillar,
+    val evidenceCount: Int,
+    val evidenceSummaryDe: String,
+    val objectiveDe: String,
+    val scaffoldingLevel: Int,
+    val taskConstraintDe: String,
+    val successCriteriaDe: String,
+    val minimumScorePercent: Int,
+    val maxAttempts: Int,
+    val retryRuleDe: String,
+    val delayedTransferTaskDe: String,
+    val transferDelayHours: Int,
+    val interventionType: AdaptiveInterventionType = AdaptiveInterventionType.CONTRASTIVE_REPAIR
+)
+
+data class AdaptiveProductionPrompt(
+    val promptId: String,
+    val promptIndex: Int,
+    val skill: C1SkillDomain,
+    val titleDe: String,
+    val contextDe: String,
+    val instructionDe: String,
+    val targetObjectiveDe: String,
+    val sourceResourceTitle: String? = null,
+    val sourceResourceUrl: String? = null
+)
+
+data class AdaptiveProductionAssessment(
+    val scorePercent: Int,
+    val dimensionScores: Map<String, Int>,
+    val feedbackDe: String,
+    val nextStepDe: String,
+    val confidence: Float,
+    val evaluatorVersion: String
+)
+
 enum class ErrorArchetype(
     val id: String,
     val labelDe: String,
@@ -149,7 +233,13 @@ data class C1QuizItem(
     val explanationDe: String,
     val explanationEn: String,
     val trapNote: String,
-    val isAiGenerated: Boolean = false
+    val isAiGenerated: Boolean = false,
+    val remediationTaskId: String? = null,
+    val remediationStage: String? = null,
+    val remediationCycle: Int? = null,
+    val assessedSkillId: String? = null,
+    val sourceResourceTitle: String? = null,
+    val sourceResourceUrl: String? = null
 )
 
 data class C1VocabCard(
@@ -211,6 +301,7 @@ enum class ControllerStrategyMode(
 }
 
 enum class CognitiveLoadLevel(val label: String) {
+    UNKNOWN("Not enough response evidence"),
     FRESH("Peak Focus"),
     OPTIMAL("Optimal Flow"),
     ELEVATED("Rising Load"),
@@ -230,7 +321,9 @@ data class WritingDiagnosticResult(
     val upgradedText: String,
     val diagnosticFeedback: String,
     val detectedArchetypes: List<ErrorArchetype>,
-    val transformations: List<WritingTransformation>
+    val transformations: List<WritingTransformation>,
+    val dimensionScores: Map<String, Int> = emptyMap(),
+    val confidence: Float = 0f
 )
 
 data class PillarDifficultyAdjustment(

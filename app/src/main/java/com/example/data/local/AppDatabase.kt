@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -17,9 +19,16 @@ import androidx.room.RoomDatabase
         AiGeneratedSlideEntity::class,
         AiGeneratedVocabEntity::class,
         AiGeneratedQuizEntity::class,
-        RepoUnitProgressEntity::class
+        RepoUnitProgressEntity::class,
+        AssessmentResultEntity::class,
+        SpeakingBenchmarkRatingEntity::class,
+        AdaptiveLearningTaskEntity::class,
+        AdaptiveTaskEvidenceEntity::class,
+        AdaptiveTaskPromptEntity::class,
+        LearningObservationEntity::class,
+        SpeakingRecordingEntity::class
     ],
-    version = 3,
+    version = 8,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -29,6 +38,171 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE pillar_mastery ADD COLUMN activityCompletionCount INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS assessment_results (
+                        assessmentId TEXT NOT NULL PRIMARY KEY,
+                        assessmentType TEXT NOT NULL,
+                        pillarId TEXT,
+                        scorePercent INTEGER NOT NULL,
+                        durationMs INTEGER,
+                        structuredPayload TEXT NOT NULL,
+                        modelVersion TEXT NOT NULL,
+                        provenance TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS speaking_benchmark_ratings (
+                        recordingId TEXT NOT NULL PRIMARY KEY,
+                        transcript TEXT NOT NULL,
+                        promptId TEXT NOT NULL,
+                        humanRaterId TEXT NOT NULL,
+                        fluencyRating INTEGER NOT NULL,
+                        pronunciationRating INTEGER NOT NULL,
+                        interactionRating INTEGER NOT NULL,
+                        notes TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS learning_observations (
+                        observationId TEXT NOT NULL PRIMARY KEY,
+                        sessionId TEXT,
+                        taskType TEXT NOT NULL,
+                        itemVersion TEXT NOT NULL,
+                        pillarId TEXT,
+                        scorePercent INTEGER,
+                        dimensionsJson TEXT NOT NULL,
+                        rawEvidenceJson TEXT NOT NULL,
+                        evaluatorVersion TEXT NOT NULL,
+                        confidence REAL NOT NULL,
+                        isValid INTEGER NOT NULL,
+                        validityReason TEXT,
+                        promptId TEXT,
+                        recordingUri TEXT,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS speaking_recordings (
+                        recordingId TEXT NOT NULL PRIMARY KEY,
+                        promptId TEXT NOT NULL,
+                        taskType TEXT NOT NULL,
+                        audioUri TEXT,
+                        transcript TEXT NOT NULL,
+                        assessmentObservationId TEXT,
+                        evaluatorVersion TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
+        private val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE learning_observations ADD COLUMN skillId TEXT")
+            }
+        }
+
+        private val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN remediationTaskId TEXT")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN remediationStage TEXT")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN remediationCycle INTEGER")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN assessedSkillId TEXT")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN sourceResourceTitle TEXT")
+                db.execSQL("ALTER TABLE ai_generated_quiz ADD COLUMN sourceResourceUrl TEXT")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS adaptive_learning_tasks (
+                        taskId TEXT NOT NULL PRIMARY KEY,
+                        planId TEXT NOT NULL,
+                        skillId TEXT NOT NULL,
+                        targetPillarId TEXT NOT NULL,
+                        evidenceCount INTEGER NOT NULL,
+                        evidenceSummaryDe TEXT NOT NULL,
+                        objectiveDe TEXT NOT NULL,
+                        scaffoldingLevel INTEGER NOT NULL,
+                        taskConstraintDe TEXT NOT NULL,
+                        successCriteriaDe TEXT NOT NULL,
+                        minimumScorePercent INTEGER NOT NULL,
+                        maxAttempts INTEGER NOT NULL,
+                        retryRuleDe TEXT NOT NULL,
+                        delayedTransferTaskDe TEXT NOT NULL,
+                        transferDelayHours INTEGER NOT NULL,
+                        interventionType TEXT NOT NULL,
+                        stage TEXT NOT NULL,
+                        cycleNumber INTEGER NOT NULL,
+                        attemptedCount INTEGER NOT NULL,
+                        correctCount INTEGER NOT NULL,
+                        dueAt INTEGER NOT NULL,
+                        status TEXT NOT NULL,
+                        sourceResourceTitle TEXT,
+                        sourceResourceUrl TEXT,
+                        sourceResourceSummary TEXT,
+                        createdAt INTEGER NOT NULL,
+                        updatedAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_adaptive_learning_tasks_status_dueAt ON adaptive_learning_tasks(status, dueAt)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_adaptive_learning_tasks_skillId_status ON adaptive_learning_tasks(skillId, status)"
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS adaptive_task_evidence (
+                        taskId TEXT NOT NULL,
+                        stage TEXT NOT NULL,
+                        cycleNumber INTEGER NOT NULL,
+                        itemId TEXT NOT NULL,
+                        isCorrect INTEGER NOT NULL,
+                        observedAt INTEGER NOT NULL,
+                        PRIMARY KEY(taskId, stage, cycleNumber, itemId)
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_adaptive_task_evidence_taskId_stage_cycleNumber ON adaptive_task_evidence(taskId, stage, cycleNumber)"
+                )
+            }
+        }
+
+        private val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE adaptive_task_evidence ADD COLUMN scorePercent INTEGER")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS adaptive_task_prompts (
+                        taskId TEXT NOT NULL,
+                        stage TEXT NOT NULL,
+                        cycleNumber INTEGER NOT NULL,
+                        promptIndex INTEGER NOT NULL,
+                        promptId TEXT NOT NULL,
+                        skillId TEXT NOT NULL,
+                        titleDe TEXT NOT NULL,
+                        contextDe TEXT NOT NULL,
+                        instructionDe TEXT NOT NULL,
+                        targetObjectiveDe TEXT NOT NULL,
+                        sourceResourceTitle TEXT,
+                        sourceResourceUrl TEXT,
+                        createdAt INTEGER NOT NULL,
+                        PRIMARY KEY(taskId, stage, cycleNumber, promptIndex)
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_adaptive_task_prompts_taskId_stage_cycleNumber ON adaptive_task_prompts(taskId, stage, cycleNumber)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -36,6 +210,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "german_c1_diagnostic.db"
                 )
+                    .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                     .fallbackToDestructiveMigration(true)
                     .build()
                     .also { INSTANCE = it }
