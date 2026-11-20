@@ -3,7 +3,6 @@ package com.example.audio
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.log10
-import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
@@ -46,6 +45,7 @@ enum class GermanPhonemeCategory(
 }
 
 enum class PhonemeStatus {
+    UNASSESSED,
     CLEAR,
     BORDERLINE,
     FOCUS
@@ -58,39 +58,64 @@ data class PhonemeWordFeedback(
     val category: GermanPhonemeCategory,
     val status: PhonemeStatus,
     val tipDe: String,
-    val scorePercent: Int
+    val scorePercent: Int?,
+    val startMs: Int? = null,
+    val endMs: Int? = null
 )
 
 data class PhonemeCategoryScore(
     val category: GermanPhonemeCategory,
-    val scorePercent: Int,
+    val scorePercent: Int?,
     val sampleCount: Int
 )
 
 data class AcousticTelemetrySummary(
+    val durationSec: Float?,
+    val fricativeSharpnessRatio: Float?,
+    val stressDynamicRangeDb: Float?,
+    val estimatedWpm: Int?,
+    val energyRms: Float?
+)
+
+data class PhonemeAcousticEvidence(
     val durationSec: Float,
-    val fricativeSharpnessRatio: Float,
-    val stressDynamicRangeDb: Float,
-    val estimatedWpm: Int,
-    val energyRms: Float
+    val zeroCrossingRate: Float,
+    val rms: Float
 )
 
 data class CloudPhonemeResult(
     val overallPronunciationPercent: Int,
     val flaggedWords: List<String>,
     val categoryScores: Map<String, Int>,
-    val actionableTipDe: String
+    val actionableTipDe: String,
+    val alignmentEvents: List<PhonemeAlignmentEvent>,
+    val confidence: Float
+)
+
+data class PhonemeAlignmentEvent(
+    val word: String,
+    val phoneme: String,
+    val expectedIpa: String,
+    val observedSound: String,
+    val observation: String,
+    val startMs: Int,
+    val endMs: Int,
+    val scorePercent: Int,
+    val confidence: Float,
+    val errorLabel: String?
 )
 
 data class GermanPhonemeReport(
-    val overallAccuracyPercent: Int,
+    val overallAccuracyPercent: Int?,
     val transcriptAnalyzed: String,
     val wordBreakdown: List<PhonemeWordFeedback>,
     val categoryScores: List<PhonemeCategoryScore>,
     val acousticSummary: AcousticTelemetrySummary,
     val primaryCoachingTipDe: String,
     val geminiAudioFeedbackDe: String? = null,
-    val isCloudAudioVerified: Boolean = false
+    val hasCloudAudioAssessment: Boolean = false,
+    val alignmentEvents: List<PhonemeAlignmentEvent> = emptyList(),
+    val hasModelEstimatedPhonemeAlignment: Boolean = false
 )
 
 /**
@@ -100,37 +125,44 @@ data class GermanPhonemeReport(
  */
 object GermanPhonemeAnalyzer {
 
-    private val unroundingConfusionStems = setOf(
-        "uber", "ubermorgen", "fur", "furs", "konnen", "konnte", "mussen", "musste",
-        "grosse", "groser", "losung", "prufstand", "prufung", "brucke", "moglich",
-        "moglichkeit", "funf", "ruckkehr", "ruckkopplung", "tur", "schuler", "wahlen",
-        "gewahrleistung", "begrussung", "spurensuche", "ausfuhrung"
-    )
-
-    private val ichLautConfusionWords = setOf(
-        "isch", "misch", "disch", "sisch", "technisch", "wesentlisch", "eigentlisch",
-        "wirklisch", "naturlisch", "moglisch", "richtisch", "wichtisch"
-    )
+    fun computePhonemeAcousticEvidence(
+        pcm16Mono: ByteArray,
+        startFraction: Float,
+        endFraction: Float,
+        sampleRate: Int = 16_000
+    ): PhonemeAcousticEvidence {
+        if (pcm16Mono.size < 4) return PhonemeAcousticEvidence(0f, 0f, 0f)
+        val sampleCount = pcm16Mono.size / 2
+        val start = (sampleCount * startFraction.coerceIn(0f, 1f)).toInt()
+        val end = (sampleCount * endFraction.coerceIn(0f, 1f)).toInt().coerceAtLeast(start + 1)
+        var crossings = 0
+        var sumSquares = 0.0
+        var previous = 0
+        for (i in start until end.coerceAtMost(sampleCount)) {
+            val sample = ((pcm16Mono[i * 2 + 1].toInt() shl 8) or
+                (pcm16Mono[i * 2].toInt() and 0xFF))
+            val normalized = sample / 32768.0
+            sumSquares += normalized * normalized
+            if (i > start && ((sample >= 0 && previous < 0) || (sample < 0 && previous >= 0))) crossings++
+            previous = sample
+        }
+        val count = (end - start).coerceAtLeast(1)
+        return PhonemeAcousticEvidence(
+            durationSec = count.toFloat() / sampleRate.coerceAtLeast(8000),
+            zeroCrossingRate = crossings.toFloat() / count,
+            rms = sqrt(sumSquares / count).toFloat()
+        )
+    }
 
     fun computeAcousticTelemetry(
         pcm16Mono: ByteArray,
         sampleRate: Int = 16_000,
         wordCount: Int = 0
     ): AcousticTelemetrySummary {
-        if (pcm16Mono.size < 4) {
-            val estSec = max(0.8f, wordCount * 0.45f)
-            val estWpm = if (wordCount > 0) ((wordCount / estSec) * 60f).roundToInt().coerceIn(50, 190) else 0
-            return AcousticTelemetrySummary(
-                durationSec = estSec,
-                fricativeSharpnessRatio = 0.24f,
-                stressDynamicRangeDb = 11.5f,
-                estimatedWpm = estWpm,
-                energyRms = 0.18f
-            )
-        }
+        if (pcm16Mono.size < 4) return AcousticTelemetrySummary(null, null, null, null, null)
 
         val sampleCount = pcm16Mono.size / 2
-        val durationSec = max(0.3f, sampleCount.toFloat() / sampleRate.coerceAtLeast(8000))
+        val durationSec = sampleCount.toFloat() / sampleRate.coerceAtLeast(8000)
         var sumSquares = 0.0
         var zeroCrossings = 0
         var prevSample = 0
@@ -173,11 +205,11 @@ object GermanPhonemeAnalyzer {
             val p90 = sorted[(sorted.size * 0.90f).toInt().coerceIn(0, sorted.lastIndex)]
             val p25 = sorted[(sorted.size * 0.25f).toInt().coerceIn(0, sorted.lastIndex)].coerceAtLeast(0.004f)
             (20.0 * log10((p90 / p25).toDouble())).toFloat().coerceIn(3f, 28f)
-        } else {
-            10.5f
-        }
+        } else null
 
-        val estWpm = if (wordCount > 0) ((wordCount / durationSec) * 60f).roundToInt().coerceIn(45, 220) else 0
+        val estWpm = if (wordCount > 0 && durationSec > 0f) {
+            ((wordCount / durationSec) * 60f).roundToInt().coerceIn(45, 220)
+        } else null
 
         return AcousticTelemetrySummary(
             durationSec = durationSec,
@@ -203,154 +235,54 @@ object GermanPhonemeAnalyzer {
         val acoustic = if (pcm16Mono != null && pcm16Mono.size >= 320) {
             computeAcousticTelemetry(pcm16Mono, 16_000, cleanTokens.size)
         } else {
-            val dur = durationSecOverride ?: max(0.8f, cleanTokens.size * 0.45f)
-            val wpm = if (cleanTokens.isNotEmpty()) ((cleanTokens.size / dur) * 60f).roundToInt().coerceIn(50, 210) else 0
+            val dur = durationSecOverride?.takeIf { it.isFinite() && it > 0f }
+            val wpm = if (dur != null && cleanTokens.isNotEmpty()) {
+                ((cleanTokens.size / dur) * 60f).roundToInt().coerceIn(50, 210)
+            } else null
             AcousticTelemetrySummary(
                 durationSec = dur,
-                fricativeSharpnessRatio = 0.22f,
-                stressDynamicRangeDb = 11.2f,
+                fricativeSharpnessRatio = null,
+                stressDynamicRangeDb = null,
                 estimatedWpm = wpm,
-                energyRms = 0.20f
+                energyRms = null
             )
         }
 
-        val refWordsLower = targetReference
-            ?.lowercase(Locale.GERMANY)
-            ?.split(Regex("\\s+"))
-            ?.map { it.trim(',', '.', '!', '?', ';', ':') }
-            ?.filter { it.isNotBlank() }
-            ?.toSet()
-            ?: emptySet()
-
-        // Acoustic modulation bonuses/penalties from real PCM features
-        val fricativeAcousticScore = when {
-            acoustic.fricativeSharpnessRatio in 0.14f..0.42f -> 92
-            acoustic.fricativeSharpnessRatio in 0.08f..0.52f -> 80
-            else -> 68
-        }
-        val stressAcousticScore = when {
-            acoustic.stressDynamicRangeDb in 9.0f..22.0f -> 91
-            acoustic.stressDynamicRangeDb in 6.5f..25.0f -> 80
-            else -> 67
-        }
-        val tempoScore = when (acoustic.estimatedWpm) {
-            0 -> 78
-            in 100..155 -> 92
-            in 80..99, in 156..178 -> 82
-            else -> 68
-        }
-
-        val wordFeedbackList = mutableListOf<PhonemeWordFeedback>()
-        val categoryAccumulator = GermanPhonemeCategory.entries.associateWith { mutableListOf<Int>() }
-
-        for (rawWord in cleanTokens) {
-            val lower = rawWord.lowercase(Locale.GERMANY)
-            val classified = classifyWordPhonemeTarget(lower)
-            if (classified != null) {
-                val (span, ipa, cat, customTip) = classified
-                var score = when (cat) {
-                    GermanPhonemeCategory.ICH_ACH_CH -> (fricativeAcousticScore * 0.55f + tempoScore * 0.45f).roundToInt()
-                    GermanPhonemeCategory.UMLAUT_ROUNDING -> (tempoScore * 0.50f + stressAcousticScore * 0.50f).roundToInt()
-                    GermanPhonemeCategory.UVULAR_R_VOCALIC -> (tempoScore * 0.55f + 38).roundToInt().coerceIn(62, 95)
-                    GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS -> (fricativeAcousticScore * 0.5f + stressAcousticScore * 0.5f).roundToInt()
-                    GermanPhonemeCategory.C1_WORD_STRESS -> stressAcousticScore
-                }
-
-                // Explicit phonetic substitution flags from ASR transcript or target drift
-                var tip = customTip
-                if (lower in ichLautConfusionWords || (lower.endsWith("isch") && lower != "tisch" && lower != "fisch" && lower != "frisch")) {
-                    score = (score - 26).coerceIn(42, 72)
-                    tip = "Achtung: ‚$rawWord‘ klingt nach ‚sch‘ [ʃ]. Zungenspitze unten lassen und Zungenrücken weich für [ç] anheben."
-                } else if (lower in unroundingConfusionStems) {
-                    score = (score - 24).coerceIn(45, 74)
-                    tip = "Umlaut-Rundung fehlt in ‚$rawWord‘: Lippen nach vorn runden wie beim Küssen, Zunge bleibt vorn."
-                } else if (refWordsLower.isNotEmpty() && lower !in refWordsLower) {
-                    // Slight penalty when speaker drifted from shadowed/expected target word
-                    val closeUmlautMatch = refWordsLower.any { ref -> stripUmlauts(ref) == stripUmlauts(lower) && ref != lower }
-                    if (closeUmlautMatch) {
-                        score = (score - 22).coerceIn(45, 75)
-                        tip = "Umlaut präzisieren: Im Zielwort steht ‚ü/ö/ä‘ — Lippenrundung klarer formen."
-                    } else {
-                        score = (score - 8).coerceIn(58, 92)
-                    }
-                }
-
-                val status = when {
-                    score >= 84 -> PhonemeStatus.CLEAR
-                    score >= 70 -> PhonemeStatus.BORDERLINE
-                    else -> PhonemeStatus.FOCUS
-                }
-
-                wordFeedbackList.add(
-                    PhonemeWordFeedback(
-                        word = rawWord,
-                        targetPhonemeSpan = span,
-                        ipaSymbol = ipa,
-                        category = cat,
-                        status = status,
-                        tipDe = tip,
-                        scorePercent = score
-                    )
-                )
-                categoryAccumulator[cat]?.add(score)
-            }
-        }
-
-        // If user said a very short phrase without marked tokens, add at least baseline C1 stress check
-        if (wordFeedbackList.isEmpty() && cleanTokens.isNotEmpty()) {
-            val firstWord = cleanTokens.first()
-            wordFeedbackList.add(
+        val cueTokens = (targetReference?.takeIf { it.isNotBlank() } ?: transcript)
+            .trim()
+            .split(Regex("\\s+"))
+            .map { it.trim(',', '.', '!', '?', ';', ':', '„', '“', '"', '(', ')') }
+            .filter { it.isNotBlank() }
+        val wordFeedbackList = cueTokens.mapNotNull { rawWord ->
+            classifyWordPhonemeTarget(rawWord.lowercase(Locale.GERMANY))?.let { target ->
                 PhonemeWordFeedback(
-                    word = firstWord,
-                    targetPhonemeSpan = firstWord.take(4),
-                    ipaSymbol = "[ˈaʊ̯sˌʃpʁaːxə]",
-                    category = GermanPhonemeCategory.C1_WORD_STRESS,
-                    status = if (stressAcousticScore >= 82) PhonemeStatus.CLEAR else PhonemeStatus.BORDERLINE,
-                    tipDe = GermanPhonemeCategory.C1_WORD_STRESS.articulationTipDe,
-                    scorePercent = stressAcousticScore
+                    word = rawWord,
+                    targetPhonemeSpan = target.span,
+                    ipaSymbol = target.ipa,
+                    category = target.category,
+                    status = PhonemeStatus.UNASSESSED,
+                    tipDe = target.tip,
+                    scorePercent = null
                 )
-            )
-            categoryAccumulator[GermanPhonemeCategory.C1_WORD_STRESS]?.add(stressAcousticScore)
-        }
-
-        val catScores = GermanPhonemeCategory.entries.map { cat ->
-            val samples = categoryAccumulator[cat].orEmpty()
-            val avg = if (samples.isNotEmpty()) {
-                samples.average().roundToInt().coerceIn(40, 99)
-            } else {
-                when (cat) {
-                    GermanPhonemeCategory.ICH_ACH_CH -> fricativeAcousticScore
-                    GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS -> (fricativeAcousticScore + tempoScore) / 2
-                    GermanPhonemeCategory.C1_WORD_STRESS -> stressAcousticScore
-                    else -> tempoScore
-                }
             }
-            PhonemeCategoryScore(category = cat, scorePercent = avg, sampleCount = samples.size)
+        }
+        val categories = GermanPhonemeCategory.entries.map { category ->
+            PhonemeCategoryScore(category = category, scorePercent = null, sampleCount = 0)
         }
 
-        val overall = if (wordFeedbackList.isNotEmpty()) {
-            wordFeedbackList.map { it.scorePercent }.average().roundToInt().coerceIn(45, 99)
-        } else {
-            ((tempoScore + stressAcousticScore) / 2).coerceIn(45, 98)
-        }
-
-        val weakestCat = catScores.minByOrNull { it.scorePercent } ?: catScores.first()
-        val weakestWord = wordFeedbackList.minByOrNull { it.scorePercent }
         val primaryTip = when {
             cleanTokens.isEmpty() -> "Noch keine deutsche Äußerung erkannt — sprich einen vollständigen Satz auf Deutsch."
-            weakestWord != null && weakestWord.status == PhonemeStatus.FOCUS ->
-                "Fokus auf ‚${weakestWord.word}‘ ${weakestWord.ipaSymbol}: ${weakestWord.tipDe}"
-            else ->
-                "${weakestCat.category.labelDe} ${weakestCat.category.ipaBadge}: ${weakestCat.category.articulationTipDe}"
+            else -> "Transkript erkannt. Eine Lautbewertung erfordert zeitlich ausgerichtete Audioevidenz."
         }
 
         return GermanPhonemeReport(
-            overallAccuracyPercent = overall,
+            overallAccuracyPercent = null,
             transcriptAnalyzed = transcript.trim(),
             wordBreakdown = wordFeedbackList.take(14),
-            categoryScores = catScores,
+            categoryScores = categories,
             acousticSummary = acoustic,
-            primaryCoachingTipDe = primaryTip
+            primaryCoachingTipDe = primaryTip,
+            hasModelEstimatedPhonemeAlignment = false
         )
     }
 
@@ -381,17 +313,8 @@ object GermanPhonemeAnalyzer {
                 }
             )
         }
-        if (lower in ichLautConfusionWords) {
-            return PhonemeClassification(
-                span = "isch",
-                ipa = "[ç] statt [ʃ]",
-                category = GermanPhonemeCategory.ICH_ACH_CH,
-                tip = "Hier wurde ‚sch‘ statt ‚ch‘ [ç] gehört. Zungenspitze an die unteren Schneidezähne!"
-            )
-        }
-
         // 2. Rounded front vowels ü / ö
-        if (lower.contains('ü') || lower.contains('ö') || lower in unroundingConfusionStems) {
+        if (lower.contains('ü') || lower.contains('ö')) {
             val targetChar = when {
                 lower.contains('ü') -> "ü"
                 lower.contains('ö') -> "ö"
@@ -471,41 +394,45 @@ object GermanPhonemeAnalyzer {
         return null
     }
 
-    private fun stripUmlauts(s: String): String =
-        s.replace('ü', 'u').replace('ö', 'o').replace('ä', 'a')
-
     fun mergeWithCloudEvaluation(
         local: GermanPhonemeReport,
         cloud: CloudPhonemeResult
     ): GermanPhonemeReport {
         val flaggedLower = cloud.flaggedWords.map { it.lowercase(Locale.GERMANY) }.toSet()
         val updatedWords = local.wordBreakdown.map { wf ->
-            val flagged = flaggedLower.any { fw -> wf.word.lowercase(Locale.GERMANY).contains(fw) || fw.contains(wf.word.lowercase(Locale.GERMANY)) }
-            if (flagged) {
-                wf.copy(
-                    status = PhonemeStatus.FOCUS,
-                    scorePercent = wf.scorePercent.coerceAtMost(66)
+            val events = cloud.alignmentEvents.filter { it.word.equals(wf.word, ignoreCase = true) }
+            val best = events.minByOrNull { it.scorePercent }
+            when {
+                best != null -> wf.copy(
+                    status = when {
+                        best.scorePercent >= 84 -> PhonemeStatus.CLEAR
+                        best.scorePercent >= 70 -> PhonemeStatus.BORDERLINE
+                        else -> PhonemeStatus.FOCUS
+                    },
+                    scorePercent = best.scorePercent,
+                    startMs = events.minOf { it.startMs },
+                    endMs = events.maxOf { it.endMs },
+                    tipDe = best.errorLabel ?: wf.tipDe
                 )
-            } else {
-                wf
+                else -> wf
             }
         }
         val updatedCats = local.categoryScores.map { cs ->
             val cloudVal = cloud.categoryScores[cs.category.id]
             if (cloudVal != null) {
-                cs.copy(scorePercent = ((cs.scorePercent + cloudVal * 2) / 3).coerceIn(35, 100))
+                cs.copy(scorePercent = cloudVal)
             } else cs
         }
-        val blendedOverall = ((local.overallAccuracyPercent + cloud.overallPronunciationPercent * 2) / 3)
-            .coerceIn(38, 100)
 
         return local.copy(
-            overallAccuracyPercent = blendedOverall,
+            overallAccuracyPercent = cloud.overallPronunciationPercent,
             wordBreakdown = updatedWords,
             categoryScores = updatedCats,
             primaryCoachingTipDe = cloud.actionableTipDe.ifBlank { local.primaryCoachingTipDe },
             geminiAudioFeedbackDe = cloud.actionableTipDe,
-            isCloudAudioVerified = true
+            hasCloudAudioAssessment = true,
+            alignmentEvents = cloud.alignmentEvents,
+            hasModelEstimatedPhonemeAlignment = cloud.alignmentEvents.isNotEmpty()
         )
     }
 }

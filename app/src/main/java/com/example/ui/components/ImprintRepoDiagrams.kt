@@ -7,6 +7,9 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -39,6 +42,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +65,8 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.model.ClauseSnapPuzzle
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.SentenceSurgeryItem
+import com.example.domain.model.UnitVisualMotionSpec
+import com.example.domain.model.UnitVisualMotionStyle
 import com.example.ui.theme.CoralCrimson
 import com.example.ui.theme.EmeraldSage
 import com.example.ui.theme.LocalVibePalette
@@ -77,6 +83,7 @@ fun ImprintMentalModelCanvas(
     visualHook: String,
     nodes: List<String>,
     highlightIndex: Int,
+    motionSpec: UnitVisualMotionSpec,
     accent: Color,
     modifier: Modifier = Modifier
 ) {
@@ -85,15 +92,28 @@ fun ImprintMentalModelCanvas(
     val pulse by inf.animateFloat(
         initialValue = 0.85f,
         targetValue = 1.25f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        animationSpec = infiniteRepeatable(
+            tween(motionSpec.pulseDurationMs, easing = FastOutSlowInEasing),
+            RepeatMode.Reverse
+        ),
         label = "nodePulse"
     )
     val flowPhase by inf.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(
+            tween(motionSpec.flowDurationMs, easing = LinearEasing),
+            RepeatMode.Restart
+        ),
         label = "flowDot"
     )
+    val motionPhase = when (motionSpec.style) {
+        UnitVisualMotionStyle.ORBIT -> (flowPhase + 0.25f) % 1f
+        UnitVisualMotionStyle.MATRIX, UnitVisualMotionStyle.BALANCE ->
+            if (flowPhase < 0.5f) flowPhase * 2f else (1f - flowPhase) * 2f
+        UnitVisualMotionStyle.SPECTRUM, UnitVisualMotionStyle.BRACKET -> 1f - flowPhase
+        else -> flowPhase
+    }
 
     val n0 = nodes.getOrElse(0) { "Impuls" }
     val n1 = nodes.getOrElse(1) { "Struktur" }
@@ -164,7 +184,7 @@ fun ImprintMentalModelCanvas(
                             brush = Brush.horizontalGradient(trackColors),
                             style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
                         )
-                        val t = flowPhase
+                        val t = motionPhase
                         val qx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2
                         val qy = (1 - t) * (1 - t) * (cy + 16.dp.toPx()) + 2 * (1 - t) * t * 6.dp.toPx() + t * t * (cy + 16.dp.toPx())
                         drawCircle(palette.imprintStageText, radius = 4.5.dp.toPx(), center = Offset(qx, qy))
@@ -225,7 +245,7 @@ fun ImprintMentalModelCanvas(
                             strokeWidth = 4.5.dp.toPx(),
                             cap = StrokeCap.Round
                         )
-                        val px = x0 + (x2 - x0) * flowPhase
+                        val px = x0 + (x2 - x0) * motionPhase
                         drawCircle(palette.imprintStageText, radius = 4.5.dp.toPx(), center = Offset(px, cy))
                     }
                 }
@@ -253,26 +273,45 @@ fun ImprintMentalModelCanvas(
             }
 
             // 3 Node Labels Row
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf(n0, n1, n2).forEachIndexed { idx, label ->
-                    val active = idx == highlightIndex
-                    Surface(
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(10.dp),
-                        color = if (active) palette.primaryAccent else Color.White.copy(alpha = 0.08f)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (active) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 7.dp)
-                        )
+            key(highlightIndex) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(n0, n1, n2).forEachIndexed { idx, label ->
+                        val active = idx == highlightIndex
+                        AnimatedVisibility(
+                            visible = true,
+                            modifier = Modifier.weight(1f),
+                            enter = fadeIn(
+                                tween(
+                                    durationMillis = 220,
+                                    delayMillis = idx * motionSpec.staggerDelayMs
+                                )
+                            ) + slideInVertically(
+                                animationSpec = tween(
+                                    durationMillis = 220,
+                                    delayMillis = idx * motionSpec.staggerDelayMs
+                                ),
+                                initialOffsetY = { it / 5 }
+                            )
+                        ) {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (active) palette.primaryAccent else Color.White.copy(alpha = 0.08f)
+                            ) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = if (active) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 7.dp)
+                                )
+                            }
+                        }
                     }
                 }
             }

@@ -1458,6 +1458,23 @@
           "Konkrete Strategie (zusammenfassen)",
           "Reihenfolge mit „bevor“ fixieren"
         ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s0-diagnose": {
@@ -1567,6 +1584,23 @@
           "Stärke benennen (Während…)",
           "Auslöser markieren (bei spontanen Einwänden)",
           "Konkretes Symptom nennen (Verbendstellung)"
+        ]
+      },
+      "motion": {
+        "style": "MATRIX",
+        "pulseDurationMs": 940,
+        "flowDurationMs": 2200,
+        "revealDurationMs": 420,
+        "staggerDelayMs": 90,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -1678,6 +1712,23 @@
           "Fokus schärfen (nicht A, sondern B)",
           "Ruhiger Ton ohne Partikel „doch“"
         ]
+      },
+      "motion": {
+        "style": "ORBIT",
+        "pulseDurationMs": 820,
+        "flowDurationMs": 2100,
+        "revealDurationMs": 390,
+        "staggerDelayMs": 80,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s0-retrieve": {
@@ -1787,6 +1838,23 @@
           "Bedingung setzen (Ohne…)",
           "Konkrete Zahl/Kategorie (drei Kriterien)",
           "Präpositionalen Relativsatz nutzen (nach denen)"
+        ]
+      },
+      "motion": {
+        "style": "ORBIT",
+        "pulseDurationMs": 880,
+        "flowDurationMs": 2350,
+        "revealDurationMs": 450,
+        "staggerDelayMs": 110,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -1898,6 +1966,23 @@
           "Fehlerfall mit vorangestelltem Verb („Misslingt…“)",
           "Abschwächer „lediglich“ klärt geringe Konsequenz"
         ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 760,
+        "flowDurationMs": 1800,
+        "revealDurationMs": 360,
+        "staggerDelayMs": 60,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s1-justify": {
@@ -2007,6 +2092,23 @@
           "Geltungsbereich auf bisherige Daten einengen",
           "Konkreten Kostentreiber nennen",
           "Revisionspunkt ergänzen"
+        ]
+      },
+      "motion": {
+        "style": "BALANCE",
+        "pulseDurationMs": 980,
+        "flowDurationMs": 2300,
+        "revealDurationMs": 470,
+        "staggerDelayMs": 100,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -2118,6 +2220,23 @@
           "Konjunktiv II („wäre“) für Alternativen",
           "„entweder … oder“ offen halten"
         ]
+      },
+      "motion": {
+        "style": "SPECTRUM",
+        "pulseDurationMs": 1050,
+        "flowDurationMs": 2500,
+        "revealDurationMs": 480,
+        "staggerDelayMs": 120,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s1-feedback": {
@@ -2227,6 +2346,23 @@
           "Subjekt auf die Information verlagern",
           "Konkreten Fall nennen (am Dienstag)",
           "Verantwortung & Frist klären"
+        ]
+      },
+      "motion": {
+        "style": "BRIDGE",
+        "pulseDurationMs": 910,
+        "flowDurationMs": 2050,
+        "revealDurationMs": 420,
+        "staggerDelayMs": 90,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -2338,6 +2474,23 @@
           "Einschränkung mit „doch“",
           "Alternative Ursache nennen („oder…“)"
         ]
+      },
+      "motion": {
+        "style": "FUNNEL",
+        "pulseDurationMs": 860,
+        "flowDurationMs": 2200,
+        "revealDurationMs": 410,
+        "staggerDelayMs": 80,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s4-challenge": {
@@ -2447,6 +2600,23 @@
           "Konkrete Spielszene benennen (Fehlpässe im Zentrum)",
           "Zwei konkurrierende Ursachen gegenüberstellen",
           "Offenheit markieren"
+        ]
+      },
+      "motion": {
+        "style": "MATRIX",
+        "pulseDurationMs": 990,
+        "flowDurationMs": 2400,
+        "revealDurationMs": 500,
+        "staggerDelayMs": 130,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -2558,6 +2728,23 @@
           "Konjunktionaladverb „gleichwohl“ ergänzt Grenze",
           "Präzise Abstufung herstellen"
         ]
+      },
+      "motion": {
+        "style": "SPECTRUM",
+        "pulseDurationMs": 1120,
+        "flowDurationMs": 2600,
+        "revealDurationMs": 520,
+        "staggerDelayMs": 140,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s4-argument": {
@@ -2667,6 +2854,23 @@
           "Nominalstil („Entscheidungsdichte“)",
           "Konzessives „zwar … jedoch“",
           "Geltungsbedingung mit „sofern“"
+        ]
+      },
+      "motion": {
+        "style": "BALANCE",
+        "pulseDurationMs": 930,
+        "flowDurationMs": 2150,
+        "revealDurationMs": 430,
+        "staggerDelayMs": 90,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -2778,6 +2982,23 @@
           "Wirkmechanismus beschreiben",
           "Leistungsgrenze mit „verhindert aber keine“ ziehen"
         ]
+      },
+      "motion": {
+        "style": "FUNNEL",
+        "pulseDurationMs": 820,
+        "flowDurationMs": 1950,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s5-revise": {
@@ -2887,6 +3108,23 @@
           "Genitivkette in aktiven „Als“-Satz auflösen",
           "Handelnde Subjekte klar trennen",
           "Gefühl präzisieren („verunsichert“)"
+        ]
+      },
+      "motion": {
+        "style": "BRACKET",
+        "pulseDurationMs": 870,
+        "flowDurationMs": 2050,
+        "revealDurationMs": 400,
+        "staggerDelayMs": 80,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -2998,6 +3236,23 @@
           "Beobachtung neutralisieren (Abweichung)",
           "Machbare Frist setzen (erste Einschätzung)"
         ]
+      },
+      "motion": {
+        "style": "SPECTRUM",
+        "pulseDurationMs": 1040,
+        "flowDurationMs": 2450,
+        "revealDurationMs": 470,
+        "staggerDelayMs": 110,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s3-negotiate": {
@@ -3107,6 +3362,23 @@
           "Kernbedarf präzisieren (sechzig Meter Tiefe)",
           "Zeitversatz als Variable einführen",
           "Konjunktiv/Konditional als Angebot"
+        ]
+      },
+      "motion": {
+        "style": "BRIDGE",
+        "pulseDurationMs": 920,
+        "flowDurationMs": 2180,
+        "revealDurationMs": 440,
+        "staggerDelayMs": 95,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -3218,6 +3490,23 @@
           "Gegenwärtige Datenlage benennen (momentan noch keine)",
           "Nächsten Prüfschritt vorschlagen"
         ]
+      },
+      "motion": {
+        "style": "BALANCE",
+        "pulseDurationMs": 1010,
+        "flowDurationMs": 2350,
+        "revealDurationMs": 490,
+        "staggerDelayMs": 125,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s3-deescalate": {
@@ -3327,6 +3616,23 @@
           "Konjunktiv II Vergangenheit („Hätten wir…“) für Selbstkritik",
           "Wirkung beim anderen anerkennen",
           "Nächste Handlung mit Frist setzen"
+        ]
+      },
+      "motion": {
+        "style": "ORBIT",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1850,
+        "revealDurationMs": 350,
+        "staggerDelayMs": 55,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -3438,6 +3744,23 @@
           "Kanal & Rückmeldewort festlegen",
           "Bedingung für Ausnahmen ergänzen"
         ]
+      },
+      "motion": {
+        "style": "MATRIX",
+        "pulseDurationMs": 890,
+        "flowDurationMs": 2100,
+        "revealDurationMs": 420,
+        "staggerDelayMs": 85,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s5-spontaneous": {
@@ -3547,6 +3870,23 @@
           "Signalkopf „Kurz gesagt:“ setzen",
           "Status in zwei Teilen benennen",
           "Mit „genauer gesagt“ nachschärfen"
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 760,
+        "flowDurationMs": 1750,
+        "revealDurationMs": 340,
+        "staggerDelayMs": 50,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -3658,6 +3998,23 @@
           "Verbale Redevariation („mahnt … an“)",
           "Abhängigkeit sichtbar machen"
         ]
+      },
+      "motion": {
+        "style": "FUNNEL",
+        "pulseDurationMs": 850,
+        "flowDurationMs": 2000,
+        "revealDurationMs": 390,
+        "staggerDelayMs": 75,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s2-mediate": {
@@ -3767,6 +4124,23 @@
           "Emotionale Zuspitzung neutralisieren",
           "Sorge hinter dem Vorwurf benennen",
           "Gegenseite mit „gleichzeitig“ einbinden"
+        ]
+      },
+      "motion": {
+        "style": "BRIDGE",
+        "pulseDurationMs": 940,
+        "flowDurationMs": 2250,
+        "revealDurationMs": 460,
+        "staggerDelayMs": 105,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -3878,6 +4252,23 @@
           "Begrenzte Option formulieren",
           "Reihenfolge klären"
         ]
+      },
+      "motion": {
+        "style": "BALANCE",
+        "pulseDurationMs": 1070,
+        "flowDurationMs": 2500,
+        "revealDurationMs": 510,
+        "staggerDelayMs": 135,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s5-facilitate": {
@@ -3987,6 +4378,23 @@
           "Beitrag kurz würdigen",
           "Zeit-/Gruppenziel mit „damit“ benennen",
           "Übergabe sachlich aussprechen"
+        ]
+      },
+      "motion": {
+        "style": "MATRIX",
+        "pulseDurationMs": 960,
+        "flowDurationMs": 2300,
+        "revealDurationMs": 480,
+        "staggerDelayMs": 115,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -4098,6 +4506,23 @@
           "Fachbegriff „Ladestand“ statt „spät“",
           "Ursache mit „aus Schutzgründen“ einfügen"
         ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 800,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 370,
+        "staggerDelayMs": 65,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s6-specialist": {
@@ -4207,6 +4632,23 @@
           "Uneingeleiteten Konditionalsatz („Erreicht…“) einsetzen",
           "Deutschen Fachbegriff „Aktionspriorität“ nutzen",
           "Prozessfolge klar benennen"
+        ]
+      },
+      "motion": {
+        "style": "MATRIX",
+        "pulseDurationMs": 1020,
+        "flowDurationMs": 2550,
+        "revealDurationMs": 500,
+        "staggerDelayMs": 130,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     },
@@ -4318,6 +4760,23 @@
           "Natürliche Verben wählen („prüfen“) statt Floskeln",
           "Zeitbogen mit „bevor“ schließen"
         ]
+      },
+      "motion": {
+        "style": "ORBIT",
+        "pulseDurationMs": 900,
+        "flowDurationMs": 2250,
+        "revealDurationMs": 440,
+        "staggerDelayMs": 95,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
       }
     },
     "s6-checkpoint": {
@@ -4427,6 +4886,23 @@
           "Stärke knapp benennen",
           "Zeitlich begrenzten Fokus wählen (zehn Tage)",
           "Prüfinstanz festlegen"
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 830,
+        "flowDurationMs": 1950,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
         ]
       }
     }

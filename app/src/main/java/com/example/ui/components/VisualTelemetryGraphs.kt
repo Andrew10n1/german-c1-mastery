@@ -348,11 +348,11 @@ private fun sectorSegmentColor(index: Int, palette: com.example.ui.theme.VibePal
 }
 
 /**
- * Dual-Series FSRS Retention & Response Latency Telemetry Graph across the 6 C1 Pillars:
+ * Dual-Series local SRS retention & response latency telemetry graph across the 6 C1 pillars:
  * Plots Memory Mastery (%) bars alongside Accuracy (%) smooth curve + 75% C1 Benchmark line.
  */
 @Composable
-fun FsrsRetentionAndLatencyChart(
+fun CustomSrsRetentionAndLatencyChart(
     snapshots: List<PillarDiagnosticSnapshot>,
     precisionTelemetry: EnginePrecisionTelemetry,
     modifier: Modifier = Modifier
@@ -363,13 +363,13 @@ fun FsrsRetentionAndLatencyChart(
     val animReveal by animateFloatAsState(
         targetValue = 1f,
         animationSpec = tween(700, easing = FastOutSlowInEasing),
-        label = "fsrsReveal"
+        label = "srsReveal"
     )
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .testTag("fsrs_retention_latency_chart"),
+            .testTag("custom_srs_retention_latency_chart"),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // KPI strip
@@ -378,20 +378,20 @@ fun FsrsRetentionAndLatencyChart(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TelemetryMiniBadge(
-                label = "FSRS Abruf",
-                value = "${precisionTelemetry.meanRetrievabilityPercent}%",
+                label = "SRS Abruf",
+                value = precisionTelemetry.meanRetrievabilityPercent?.let { "$it%" } ?: "—",
                 accent = palette.secondaryAccent,
                 modifier = Modifier.weight(1f)
             )
             TelemetryMiniBadge(
                 label = "Ø Latenz",
-                value = "${precisionTelemetry.medianResponseSeconds}s",
+                value = precisionTelemetry.medianResponseSeconds?.let { "${it}s" } ?: "—",
                 accent = if (precisionTelemetry.translationRiskDetected) palette.warningRed else palette.tertiaryAccent,
                 modifier = Modifier.weight(1f)
             )
             TelemetryMiniBadge(
                 label = "Automatik",
-                value = "${precisionTelemetry.automaticityIndexPercent}%",
+                value = precisionTelemetry.automaticityIndexPercent?.let { "$it%" } ?: "—",
                 accent = palette.primaryAccent,
                 modifier = Modifier.weight(1f)
             )

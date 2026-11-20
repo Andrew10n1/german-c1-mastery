@@ -28,6 +28,13 @@ val AppShapes = Shapes(
     extraLarge = RoundedCornerShape(30.dp)
 )
 
+private fun shapesForVibe(style: VibeVisualStyle) = Shapes(
+    small = RoundedCornerShape(style.smallRadiusDp.dp),
+    medium = RoundedCornerShape(style.mediumRadiusDp.dp),
+    large = RoundedCornerShape(style.largeRadiusDp.dp),
+    extraLarge = RoundedCornerShape(style.heroRadiusDp.dp)
+)
+
 @Composable
 private fun animateThemeColor(target: Color, label: String): Color {
     val animated by animateColorAsState(
@@ -59,6 +66,7 @@ fun GermanC1Theme(
 
     val animatedPalette = VibePalette(
         theme = target.theme,
+        visualStyle = target.visualStyle,
         isDark = target.isDark,
         canvasBg = animateThemeColor(target.canvasBg, "canvasBg"),
         cardSurface = animateThemeColor(target.cardSurface, "cardSurface"),
@@ -143,7 +151,7 @@ fun GermanC1Theme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
-            shapes = AppShapes,
+            shapes = shapesForVibe(target.visualStyle),
             content = content
         )
     }

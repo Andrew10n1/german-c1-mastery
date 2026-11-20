@@ -29,6 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.example.ai.GeminiC1Service
+import com.example.data.local.AppDatabase
+import com.example.data.local.LearningObservationEntity
+import com.example.data.local.SpeakingRecordingEntity
+import com.example.domain.model.C1SkillDomain
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.AudioTranscriptionConfig
@@ -51,6 +55,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.UUID
 import kotlin.math.sqrt
 
@@ -174,10 +179,20 @@ class GeminiLiveVoiceController(
     var latestPhonemeReport by mutableStateOf<GermanPhonemeReport?>(null)
         private set
 
+    var keepSpeakingRecordings by mutableStateOf(false)
+        private set
+
+    var latestRecordingId by mutableStateOf<String?>(null)
+        private set
+
     var isAnalyzingCloudPhonemes by mutableStateOf(false)
         private set
 
     val conversationTurns = mutableStateListOf<LiveTranscriptTurn>()
+
+    fun updateSpeakingRecordingConsent(enabled: Boolean) {
+        keepSpeakingRecordings = enabled
+    }
 
     private var liveSession: LiveSession? = null
     private var connectionJob: Job? = null
@@ -192,7 +207,8 @@ class GeminiLiveVoiceController(
 
     private val utterancePcmLock = Any()
     private val currentUtterancePcm = ByteArrayOutputStream()
-    private var lastVoiceActiveMs = 0L
+    private val voiceActivityDetector = PcmVoiceActivityDetector()
+    private var vadVoicedSampleCount = 0
 
     fun selectPersona(persona: LiveRoleplayPersona) {
         if (connectionState == LiveConnectionState.LIVE || connectionState == LiveConnectionState.CONNECTING) {
@@ -221,6 +237,11 @@ class GeminiLiveVoiceController(
         latestPhonemeReport = null
         interruptionCount = 0
         errorMessage = null
+        synchronized(utterancePcmLock) {
+            currentUtterancePcm.reset()
+            vadVoicedSampleCount = 0
+        }
+        voiceActivityDetector.reset()
         connectionState = LiveConnectionState.CONNECTING
 
         connectionJob = scope.launch {
@@ -401,11 +422,14 @@ class GeminiLiveVoiceController(
                             userBuffer.clear()
                             partnerBuffer.clear()
 
-                            val capturedPcm = synchronized(utterancePcmLock) {
+                            val (capturedPcm, voicedSamples) = synchronized(utterancePcmLock) {
                                 val bytes = currentUtterancePcm.toByteArray()
                                 currentUtterancePcm.reset()
-                                bytes
+                                val voiced = vadVoicedSampleCount
+                                vadVoicedSampleCount = 0
+                                bytes to voiced
                             }
+                            voiceActivityDetector.reset()
 
                             withContext(Dispatchers.Main) {
                                 isPartnerSpeaking = false
@@ -418,7 +442,7 @@ class GeminiLiveVoiceController(
                                             textDe = finalUser
                                         )
                                     )
-                                    runAutomaticPhonemeEvaluation(finalUser, capturedPcm)
+                                    runAutomaticPhonemeEvaluation(finalUser, capturedPcm, voicedSamples)
                                 }
                                 if (finalPartner.isNotBlank()) {
                                     conversationTurns.add(
@@ -455,12 +479,56 @@ class GeminiLiveVoiceController(
         }
     }
 
-    private fun runAutomaticPhonemeEvaluation(transcript: String, pcmBytes: ByteArray) {
+    private fun runAutomaticPhonemeEvaluation(
+        transcript: String,
+        pcmBytes: ByteArray,
+        voicedSampleCount: Int
+    ) {
+        val recordingId = UUID.randomUUID().toString()
+        val vadSegmentedDurationMs = voicedSampleCount * 1000L / INPUT_SAMPLE_RATE
         val localReport = GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(
             transcript = transcript,
             pcm16Mono = pcmBytes.takeIf { it.size >= 640 }
         )
         latestPhonemeReport = localReport
+        latestRecordingId = recordingId
+        val recordingFile = if (keepSpeakingRecordings && pcmBytes.size >= 640) {
+            File(File(context.filesDir, "speaking-recordings").apply { mkdirs() }, "$recordingId.wav")
+        } else null
+        var savedRecordingUri: String? = null
+        val recordingPersistenceJob = scope.launch(Dispatchers.IO) {
+            if (recordingFile != null) {
+                try {
+                    val wavBytes = WavPcmEncoder.wrapPcm16MonoToWav(pcmBytes, INPUT_SAMPLE_RATE)
+                    recordingFile.writeBytes(wavBytes)
+                    savedRecordingUri = recordingFile.absolutePath
+                } catch (e: Exception) {
+                    Log.e(TAG, "Could not save opted-in speaking recording", e)
+                    withContext(Dispatchers.Main) {
+                        errorMessage = "Aufnahme konnte nicht gespeichert werden: ${e.localizedMessage ?: "Dateifehler"}"
+                    }
+                }
+            }
+            try {
+                AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
+                    SpeakingRecordingEntity(
+                        recordingId = recordingId,
+                        promptId = activePersona.id,
+                        taskType = "LIVE_ROLEPLAY",
+                        audioUri = savedRecordingUri,
+                        transcript = transcript,
+                        assessmentObservationId = null,
+                        evaluatorVersion = "pending-audio-evaluation",
+                        createdAt = System.currentTimeMillis()
+                    )
+                )
+            } catch (e: Exception) {
+                Log.e(TAG, "Could not persist speaking transcript history", e)
+                withContext(Dispatchers.Main) {
+                    errorMessage = "Sprechverlauf konnte nicht gespeichert werden: ${e.localizedMessage ?: "Datenbankfehler"}"
+                }
+            }
+        }
 
         // Enrich with real cloud Gemini multimodal phoneme check if audio >= 0.7s
         if (pcmBytes.size >= INPUT_SAMPLE_RATE * 2 * 7 / 10) {
@@ -468,21 +536,129 @@ class GeminiLiveVoiceController(
             phonemeCloudJob = scope.launch {
                 isAnalyzingCloudPhonemes = true
                 try {
+                    recordingPersistenceJob.join()
                     val wavBytes = WavPcmEncoder.wrapPcm16MonoToWav(pcmBytes, INPUT_SAMPLE_RATE)
-                    geminiService.evaluateGermanPronunciationAudio(
+                    val evaluation = geminiService.evaluateGermanPronunciationAudio(
                         wavBytes = wavBytes,
                         spokenTranscript = transcript
-                    ).onSuccess { cloudRes ->
+                    )
+                    evaluation.onSuccess { cloudRes ->
                         latestPhonemeReport?.let { current ->
                             if (current.transcriptAnalyzed == transcript) {
-                                latestPhonemeReport = GermanPhonemeAnalyzer.mergeWithCloudEvaluation(current, cloudRes)
+                                val alignedReport = GermanPhonemeAnalyzer.mergeWithCloudEvaluation(current, cloudRes)
+                                latestPhonemeReport = alignedReport
+                                val observationId = "phoneme_$recordingId"
+                                AppDatabase.getInstance(context).diagnosticDao().upsertLearningObservation(
+                                    LearningObservationEntity(
+                                        observationId = observationId,
+                                        sessionId = null,
+                                        taskType = "PHONEME_PRONUNCIATION",
+                                        itemVersion = activePersona.id,
+                                        pillarId = null,
+                                        scorePercent = cloudRes.overallPronunciationPercent,
+                                        dimensionsJson = org.json.JSONObject(cloudRes.categoryScores).toString(),
+                                        rawEvidenceJson = org.json.JSONObject(
+                                            mapOf(
+                                                "transcript" to transcript,
+                                                "vadSegmentedDurationMs" to vadSegmentedDurationMs,
+                                                "speechDurationSource" to "PCM_VAD_SEGMENTED_CAPTURE",
+                                                "alignmentEvents" to cloudRes.alignmentEvents.map {
+                                                    mapOf(
+                                                        "word" to it.word,
+                                                        "targetPhoneme" to it.phoneme,
+                                                        "expectedIpa" to it.expectedIpa,
+                                                        "observedSound" to it.observedSound,
+                                                        "observation" to it.observation,
+                                                        "startMs" to it.startMs,
+                                                        "endMs" to it.endMs,
+                                                        "scorePercent" to it.scorePercent,
+                                                        "confidence" to it.confidence,
+                                                        "errorLabel" to it.errorLabel
+                                                    )
+                                                },
+                                                "flaggedWords" to cloudRes.flaggedWords
+                                            )
+                                        ).toString(),
+                                        evaluatorVersion = "gemini-audio-phoneme-alignment-v1",
+                                        confidence = (cloudRes.confidence *
+                                            cloudRes.alignmentEvents.map { it.confidence }.average().toFloat())
+                                            .coerceIn(0f, 1f),
+                                        isValid = alignedReport.hasModelEstimatedPhonemeAlignment,
+                                        validityReason = if (alignedReport.hasModelEstimatedPhonemeAlignment) null
+                                            else "No model-estimated phoneme segments.",
+                                        promptId = activePersona.id,
+                                        recordingUri = savedRecordingUri,
+                                        createdAt = System.currentTimeMillis(),
+                                        skillId = C1SkillDomain.SPEAKING.id
+                                    )
+                                )
+                                AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
+                                    SpeakingRecordingEntity(
+                                        recordingId = recordingId,
+                                        promptId = activePersona.id,
+                                        taskType = "LIVE_ROLEPLAY",
+                                        audioUri = savedRecordingUri,
+                                        transcript = transcript,
+                                        assessmentObservationId = observationId,
+                                        evaluatorVersion = "gemini-audio-phoneme-alignment-v1",
+                                        createdAt = System.currentTimeMillis()
+                                    )
+                                )
                             }
+                        }
+                    }
+                    evaluation.onFailure { failure ->
+                        val observationId = "phoneme_$recordingId"
+                        AppDatabase.getInstance(context).diagnosticDao().upsertLearningObservation(
+                            LearningObservationEntity(
+                                observationId = observationId,
+                                sessionId = null,
+                                taskType = "PHONEME_PRONUNCIATION",
+                                itemVersion = activePersona.id,
+                                pillarId = null,
+                                scorePercent = null,
+                                dimensionsJson = "{}",
+                                rawEvidenceJson = org.json.JSONObject(
+                                    mapOf(
+                                        "transcript" to transcript,
+                                        "vadSegmentedDurationMs" to vadSegmentedDurationMs,
+                                        "speechDurationSource" to "PCM_VAD_SEGMENTED_CAPTURE",
+                                        "failure" to failure.localizedMessage
+                                    )
+                                ).toString(),
+                                evaluatorVersion = "evaluation-failed",
+                                confidence = 0f,
+                                isValid = false,
+                                validityReason = failure.localizedMessage ?: "Audio evaluation failed.",
+                                promptId = activePersona.id,
+                                recordingUri = savedRecordingUri,
+                                createdAt = System.currentTimeMillis(),
+                                skillId = C1SkillDomain.SPEAKING.id
+                            )
+                        )
+                        AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
+                            SpeakingRecordingEntity(
+                                recordingId = recordingId,
+                                promptId = activePersona.id,
+                                taskType = "LIVE_ROLEPLAY",
+                                audioUri = savedRecordingUri,
+                                transcript = transcript,
+                                assessmentObservationId = observationId,
+                                evaluatorVersion = "evaluation-failed",
+                                createdAt = System.currentTimeMillis()
+                            )
+                        )
+                        withContext(Dispatchers.Main) {
+                            errorMessage = "Aussprachebewertung fehlgeschlagen: ${failure.localizedMessage ?: "unbekannter Fehler"}"
                         }
                     }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "Cloud phoneme refinement skipped: ${e.localizedMessage}")
+                    Log.e(TAG, "Cloud phoneme evaluation or persistence failed", e)
+                    withContext(Dispatchers.Main) {
+                        errorMessage = "Aussprachebewertung konnte nicht abgeschlossen werden: ${e.localizedMessage ?: "unbekannter Fehler"}"
+                    }
                 } finally {
                     isAnalyzingCloudPhonemes = false
                 }
@@ -549,17 +725,18 @@ class GeminiLiveVoiceController(
                 if (read > 0) {
                     val frameCopy = frameBuffer.copyOf(read)
                     val rms = computePcm16Rms(frameCopy)
-                    val now = System.currentTimeMillis()
-                    val activeSpeech = rms > 0.08f
-                    if (activeSpeech) {
-                        lastVoiceActiveMs = now
+                    val vad = voiceActivityDetector.process(frameCopy)
+                    if (vad.captureFrames.isNotEmpty()) {
                         synchronized(utterancePcmLock) {
-                            if (currentUtterancePcm.size() < MAX_USER_PCM_BYTES) {
-                                currentUtterancePcm.write(frameCopy)
+                            vadVoicedSampleCount += vad.voicedSamples
+                            vad.captureFrames.forEach { speechFrame ->
+                                if (currentUtterancePcm.size() < MAX_USER_PCM_BYTES) {
+                                    currentUtterancePcm.write(speechFrame)
+                                }
                             }
                         }
                         // Real-time barge-in: user interrupts partner speaking
-                        if (isPartnerSpeaking && rms > 0.16f) {
+                        if (isPartnerSpeaking && vad.isSpeech && rms > 0.16f) {
                             withContext(Dispatchers.Main) {
                                 triggerUserBargeIn()
                             }
@@ -568,7 +745,7 @@ class GeminiLiveVoiceController(
 
                     withContext(Dispatchers.Main) {
                         userRmsLevel = rms
-                        isUserSpeaking = (now - lastVoiceActiveMs) < 550L
+                        isUserSpeaking = vad.isSpeech
                     }
 
                     session.sendAudioRealtime(InlineData(frameCopy, "audio/pcm;rate=$INPUT_SAMPLE_RATE"))

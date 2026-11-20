@@ -1,6 +1,8 @@
 package com.example.data.local
 
 import androidx.room.Entity
+import androidx.room.ColumnInfo
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "pillar_mastery")
@@ -13,7 +15,141 @@ data class PillarMasteryEntity(
     val correctCount: Int,
     val recentStreak: Int,
     val visualSlidesCompleted: Int,
-    val lastPracticedAt: Long
+    val lastPracticedAt: Long,
+    /** Completion is engagement evidence, not demonstrated language mastery. */
+    @ColumnInfo(defaultValue = "0")
+    val activityCompletionCount: Int = 0
+)
+
+@Entity(tableName = "assessment_results")
+data class AssessmentResultEntity(
+    @PrimaryKey val assessmentId: String,
+    val assessmentType: String,
+    val pillarId: String?,
+    val scorePercent: Int,
+    val durationMs: Long?,
+    val structuredPayload: String,
+    val modelVersion: String,
+    val provenance: String,
+    val createdAt: Long
+)
+
+@Entity(tableName = "speaking_benchmark_ratings")
+data class SpeakingBenchmarkRatingEntity(
+    @PrimaryKey val recordingId: String,
+    val transcript: String,
+    val promptId: String,
+    val humanRaterId: String,
+    val fluencyRating: Int,
+    val pronunciationRating: Int,
+    val interactionRating: Int,
+    val notes: String,
+    val createdAt: Long
+)
+
+@Entity(tableName = "learning_observations")
+data class LearningObservationEntity(
+    @PrimaryKey val observationId: String,
+    val sessionId: String?,
+    val taskType: String,
+    val itemVersion: String,
+    val pillarId: String?,
+    val scorePercent: Int?,
+    val dimensionsJson: String,
+    val rawEvidenceJson: String,
+    val evaluatorVersion: String,
+    val confidence: Float,
+    val isValid: Boolean,
+    val validityReason: String?,
+    val promptId: String?,
+    val recordingUri: String?,
+    val createdAt: Long,
+    val skillId: String? = null
+)
+
+@Entity(
+    tableName = "adaptive_learning_tasks",
+    indices = [
+        Index(value = ["status", "dueAt"]),
+        Index(value = ["skillId", "status"])
+    ]
+)
+data class AdaptiveLearningTaskEntity(
+    @PrimaryKey val taskId: String,
+    val planId: String,
+    val skillId: String,
+    val targetPillarId: String,
+    val evidenceCount: Int,
+    val evidenceSummaryDe: String,
+    val objectiveDe: String,
+    val scaffoldingLevel: Int,
+    val taskConstraintDe: String,
+    val successCriteriaDe: String,
+    val minimumScorePercent: Int,
+    val maxAttempts: Int,
+    val retryRuleDe: String,
+    val delayedTransferTaskDe: String,
+    val transferDelayHours: Int,
+    val interventionType: String,
+    val stage: String,
+    val cycleNumber: Int,
+    val attemptedCount: Int,
+    val correctCount: Int,
+    val dueAt: Long,
+    val status: String,
+    val sourceResourceTitle: String?,
+    val sourceResourceUrl: String?,
+    val sourceResourceSummary: String?,
+    val createdAt: Long,
+    val updatedAt: Long
+)
+
+@Entity(
+    tableName = "adaptive_task_evidence",
+    primaryKeys = ["taskId", "stage", "cycleNumber", "itemId"],
+    indices = [Index(value = ["taskId", "stage", "cycleNumber"])]
+)
+data class AdaptiveTaskEvidenceEntity(
+    val taskId: String,
+    val stage: String,
+    val cycleNumber: Int,
+    val itemId: String,
+    val isCorrect: Boolean,
+    val scorePercent: Int? = null,
+    val observedAt: Long
+)
+
+@Entity(
+    tableName = "adaptive_task_prompts",
+    primaryKeys = ["taskId", "stage", "cycleNumber", "promptIndex"],
+    indices = [Index(value = ["taskId", "stage", "cycleNumber"])]
+)
+data class AdaptiveTaskPromptEntity(
+    val taskId: String,
+    val stage: String,
+    val cycleNumber: Int,
+    val promptIndex: Int,
+    val promptId: String,
+    val skillId: String,
+    val titleDe: String,
+    val contextDe: String,
+    val instructionDe: String,
+    val targetObjectiveDe: String,
+    val sourceResourceTitle: String?,
+    val sourceResourceUrl: String?,
+    val createdAt: Long
+)
+
+@Entity(tableName = "speaking_recordings")
+data class SpeakingRecordingEntity(
+    @PrimaryKey val recordingId: String,
+    val promptId: String,
+    val taskType: String,
+    val audioUri: String?,
+    val transcript: String,
+    val assessmentObservationId: String?,
+    val evaluatorVersion: String,
+    val createdAt: Long
 )
 
 @Entity(tableName = "error_patterns")
@@ -134,7 +270,13 @@ data class AiGeneratedQuizEntity(
     val explanationDe: String,
     val explanationEn: String,
     val trapNote: String,
-    val createdAt: Long
+    val createdAt: Long,
+    val remediationTaskId: String? = null,
+    val remediationStage: String? = null,
+    val remediationCycle: Int? = null,
+    val assessedSkillId: String? = null,
+    val sourceResourceTitle: String? = null,
+    val sourceResourceUrl: String? = null
 )
 
 @Entity(tableName = "repo_unit_progress")

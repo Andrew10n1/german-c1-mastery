@@ -8,6 +8,126 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DiagnosticDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAdaptiveLearningTask(task: AdaptiveLearningTaskEntity)
+
+    @Query("SELECT * FROM adaptive_learning_tasks ORDER BY dueAt ASC")
+    fun observeAdaptiveLearningTasks(): Flow<List<AdaptiveLearningTaskEntity>>
+
+    @Query("SELECT * FROM adaptive_learning_tasks WHERE taskId = :taskId LIMIT 1")
+    suspend fun getAdaptiveLearningTask(taskId: String): AdaptiveLearningTaskEntity?
+
+    @Query("SELECT * FROM adaptive_learning_tasks WHERE skillId = :skillId AND status = 'PENDING' ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getPendingAdaptiveTaskForSkill(skillId: String): AdaptiveLearningTaskEntity?
+
+    @Query("SELECT * FROM adaptive_learning_tasks WHERE status = 'PENDING' AND dueAt <= :now ORDER BY dueAt ASC")
+    suspend fun getDueAdaptiveLearningTasks(now: Long): List<AdaptiveLearningTaskEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAdaptiveTaskPrompts(prompts: List<AdaptiveTaskPromptEntity>)
+
+    @Query("SELECT * FROM adaptive_task_prompts")
+    fun observeAdaptiveTaskPrompts(): Flow<List<AdaptiveTaskPromptEntity>>
+
+    @Query(
+        "SELECT * FROM adaptive_task_prompts WHERE taskId = :taskId AND stage = :stage " +
+            "AND cycleNumber = :cycleNumber ORDER BY promptIndex"
+    )
+    suspend fun getAdaptiveTaskPrompts(
+        taskId: String,
+        stage: String,
+        cycleNumber: Int
+    ): List<AdaptiveTaskPromptEntity>
+
+    @Query("DELETE FROM adaptive_task_prompts WHERE taskId = :taskId")
+    suspend fun clearAdaptiveTaskPrompts(taskId: String)
+
+    @Query("DELETE FROM adaptive_task_prompts")
+    suspend fun clearAllAdaptiveTaskPrompts()
+
+    @Query("UPDATE adaptive_learning_tasks SET status = :status, updatedAt = :updatedAt WHERE taskId = :taskId")
+    suspend fun setAdaptiveTaskStatus(taskId: String, status: String, updatedAt: Long)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAdaptiveTaskEvidence(evidence: AdaptiveTaskEvidenceEntity)
+
+    @Query("SELECT * FROM adaptive_task_evidence WHERE taskId = :taskId AND stage = :stage AND cycleNumber = :cycleNumber")
+    suspend fun getAdaptiveTaskEvidence(
+        taskId: String,
+        stage: String,
+        cycleNumber: Int
+    ): List<AdaptiveTaskEvidenceEntity>
+
+    @Query("DELETE FROM adaptive_task_evidence WHERE taskId = :taskId")
+    suspend fun clearAdaptiveTaskEvidence(taskId: String)
+
+    @Query("DELETE FROM adaptive_task_evidence")
+    suspend fun clearAllAdaptiveTaskEvidence()
+
+    @Query("DELETE FROM adaptive_learning_tasks")
+    suspend fun clearAdaptiveLearningTasks()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertLearningObservation(entity: LearningObservationEntity)
+
+    @Query("SELECT * FROM learning_observations ORDER BY createdAt DESC LIMIT :limit")
+    suspend fun getRecentLearningObservations(limit: Int): List<LearningObservationEntity>
+
+    @Query("SELECT * FROM learning_observations WHERE isValid = 1 AND scorePercent IS NOT NULL ORDER BY createdAt DESC LIMIT 200")
+    fun observeValidLearningObservations(): Flow<List<LearningObservationEntity>>
+
+    @Query("DELETE FROM learning_observations WHERE observationId = :observationId")
+    suspend fun deleteLearningObservation(observationId: String)
+
+    @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND isValid = 1 ORDER BY createdAt")
+    suspend fun getValidObservationsForTask(taskType: String): List<LearningObservationEntity>
+
+    @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND itemVersion = :itemVersion AND isValid = 1 ORDER BY createdAt")
+    suspend fun getComparableLearningObservations(taskType: String, itemVersion: String): List<LearningObservationEntity>
+
+    @Query("SELECT * FROM learning_observations WHERE createdAt >= :startedAt AND isValid = 1 AND scorePercent IS NOT NULL ORDER BY createdAt")
+    suspend fun getScoredLearningObservationsSince(startedAt: Long): List<LearningObservationEntity>
+
+    @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND itemVersion = :itemVersion AND isValid = 1 AND scorePercent IS NOT NULL AND createdAt < :beforeTime ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getPreviousComparableLearningObservation(
+        taskType: String,
+        itemVersion: String,
+        beforeTime: Long
+    ): LearningObservationEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSpeakingRecording(entity: SpeakingRecordingEntity)
+
+    @Query("SELECT * FROM speaking_recordings ORDER BY createdAt DESC")
+    fun observeSpeakingRecordings(): Flow<List<SpeakingRecordingEntity>>
+
+    @Query("SELECT * FROM speaking_recordings WHERE promptId = :promptId ORDER BY createdAt ASC")
+    suspend fun getRecordingsForPrompt(promptId: String): List<SpeakingRecordingEntity>
+
+    @Query("SELECT * FROM speaking_recordings WHERE recordingId = :recordingId")
+    suspend fun getSpeakingRecording(recordingId: String): SpeakingRecordingEntity?
+
+    @Query("DELETE FROM speaking_recordings WHERE recordingId = :recordingId")
+    suspend fun deleteSpeakingRecording(recordingId: String)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAssessmentResult(entity: AssessmentResultEntity)
+
+    @Query("SELECT * FROM assessment_results ORDER BY createdAt DESC")
+    fun observeAssessmentResults(): Flow<List<AssessmentResultEntity>>
+
+    @Query("SELECT * FROM assessment_results ORDER BY createdAt DESC LIMIT :limit")
+    suspend fun getRecentAssessmentResults(limit: Int): List<AssessmentResultEntity>
+
+    @Query("SELECT AVG(scorePercent) FROM assessment_results WHERE assessmentType = :assessmentType")
+    suspend fun getAverageAssessmentScore(assessmentType: String): Float?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSpeakingBenchmarkRating(entity: SpeakingBenchmarkRatingEntity)
+
+    @Query("SELECT * FROM speaking_benchmark_ratings ORDER BY createdAt DESC")
+    fun observeSpeakingBenchmarkRatings(): Flow<List<SpeakingBenchmarkRatingEntity>>
+
     @Query("SELECT * FROM pillar_mastery")
     fun observeAllPillarMastery(): Flow<List<PillarMasteryEntity>>
 
@@ -49,6 +169,9 @@ interface DiagnosticDao {
 
     @Query("SELECT * FROM diagnostic_session_logs ORDER BY timestamp DESC LIMIT 60")
     suspend fun getRecentLogsOnce(): List<DiagnosticSessionLogEntity>
+
+    @Query("SELECT * FROM diagnostic_session_logs WHERE timestamp >= :startedAt ORDER BY timestamp")
+    suspend fun getSessionLogsSince(startedAt: Long): List<DiagnosticSessionLogEntity>
 
     @Insert
     suspend fun insertSessionLog(log: DiagnosticSessionLogEntity)
@@ -115,6 +238,16 @@ interface DiagnosticDao {
 
     @Query("SELECT * FROM ai_generated_quiz")
     suspend fun getAiQuizOnce(): List<AiGeneratedQuizEntity>
+
+    @Query(
+        "SELECT * FROM ai_generated_quiz WHERE remediationTaskId = :taskId " +
+            "AND remediationStage = :stage AND remediationCycle = :cycle ORDER BY createdAt DESC"
+    )
+    suspend fun getAiQuizForAdaptiveTaskCycle(
+        taskId: String,
+        stage: String,
+        cycle: Int
+    ): List<AiGeneratedQuizEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAllAiQuiz(entities: List<AiGeneratedQuizEntity>)

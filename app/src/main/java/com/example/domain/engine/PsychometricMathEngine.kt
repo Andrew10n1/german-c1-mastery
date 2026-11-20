@@ -12,10 +12,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 enum class AutomaticityClassification(val labelDe: String) {
-    AUTOMATIC_C1("C1-Automatik (<6s)"),
-    CONTROLLED_FLUENT("Kontrolliert-Flüssig"),
-    TRANSLATION_LATENCY("Übersetzungs-Latenz (>13s)"),
-    IMPULSIVE_ERROR("Impulsiv-Fehler (<1.8s)")
+    FAST_CORRECT_RESPONSE("Schnelle korrekte Antwort (RT-Hinweis)"),
+    MODERATE_RESPONSE_TIME("Mittlere Antwortzeit"),
+    LONG_RESPONSE_TIME("Lange Antwortzeit (mögliche Übersetzung)"),
+    RAPID_INCORRECT_RESPONSE("Sehr schnelle falsche Antwort")
 }
 
 data class Bayesian3PlPosterior(
@@ -27,7 +27,7 @@ data class Bayesian3PlPosterior(
     val automaticity: AutomaticityClassification
 )
 
-data class FsrsNextSchedule(
+data class CustomSrsNextSchedule(
     val stabilityDays: Float,
     val difficulty: Float,
     val retrievabilityNow: Float,
@@ -39,13 +39,13 @@ data class FsrsNextSchedule(
  * State-of-the-Art Psychometric & Memory Engine:
  * 1. Kalman-Filtered Temporal Decay + 3-Parameter Logistic (3PL) Item Response Theory
  *    coupled with Hierarchical Response-Time (RT-IRT) Automaticity Scoring.
- * 2. FSRS-4.5 Power-Law Forgetting Curve R(t, S) & Desirable-Difficulty Scheduling.
+ * 2. Locally parameterized power-law SRS scheduler (not canonical FSRS).
  * 3. Drift-Diffusion Cognitive Load & Translation-Latency Detection.
  */
 object PsychometricMathEngine {
 
-    private const val FSRS_FACTOR = 19f / 81f
-    private const val FSRS_DECAY = -0.5f
+    private const val CUSTOM_SRS_FACTOR = 19f / 81f
+    private const val CUSTOM_SRS_DECAY = -0.5f
     private const val TARGET_RETENTION = 0.90f
 
     /**
@@ -76,6 +76,71 @@ object PsychometricMathEngine {
         2 -> -0.25f
         3 -> 0.60f
         else -> 1.40f
+    }
+
+    fun probabilityAtMastery(mastery: Float, difficultyTier: Int, isAiSurgical: Boolean = false): Float {
+        return probabilityAtDifficulty(mastery, difficultyTier.toFloat(), isAiSurgical)
+    }
+
+    fun probabilityAtDifficulty(mastery: Float, difficulty: Float, isAiSurgical: Boolean = false): Float {
+        val d = difficulty.coerceIn(1f, 4f)
+        val lower = d.toInt()
+        val upper = (lower + 1).coerceAtMost(4)
+        val fraction = d - lower
+        val beta = difficultyToBeta(lower) * (1f - fraction) + difficultyToBeta(upper) * fraction
+        val discrimination = difficultyToDiscrimination(lower, isAiSurgical) * (1f - fraction) +
+            difficultyToDiscrimination(upper, isAiSurgical) * fraction
+        return prob3Pl(
+            theta = masteryToTheta(mastery),
+            a = discrimination,
+            b = beta
+        )
+    }
+
+    fun predictedSuccess(
+        mastery: Float,
+        sigma: Float,
+        difficulty: Int,
+        isAiSurgical: Boolean = false
+    ): Float {
+        val conservativeAbility = (mastery - sigma * 0.65f).coerceIn(15f, 99f)
+        return probabilityAtMastery(conservativeAbility, difficulty, isAiSurgical)
+    }
+
+    fun selectDifficultyTier(
+        mastery: Float,
+        sigma: Float,
+        currentTier: Int,
+        targetSuccessProbability: Float = 0.72f,
+        challengeBias: Float = 0f
+    ): Int {
+        val target = (targetSuccessProbability + challengeBias * 0.06f - (sigma / 100f) * 0.08f)
+            .coerceIn(0.55f, 0.82f)
+        val candidateCosts = (1..4).associateWith { tier ->
+            val probability = predictedSuccess(mastery, sigma, tier)
+            kotlin.math.abs(probability - target) + if (tier == currentTier.coerceIn(1, 4)) 0f else 0.035f
+        }
+        val bestTier = candidateCosts.minByOrNull { it.value }?.key ?: currentTier.coerceIn(1, 4)
+        val currentCost = candidateCosts[currentTier.coerceIn(1, 4)] ?: Float.MAX_VALUE
+        val bestCost = candidateCosts[bestTier] ?: Float.MAX_VALUE
+        return if (bestTier != currentTier && currentCost - bestCost < 0.07f) currentTier.coerceIn(1, 4) else bestTier
+    }
+
+    fun updateFromScoredEvidence(
+        priorMastery: Float,
+        priorSigma: Float,
+        scorePercent: Int,
+        evidenceReliability: Float
+    ): Pair<Float, Float> {
+        require(scorePercent in 0..100) { "Score must be in 0..100." }
+        require(evidenceReliability in 0.1f..1f) { "Evidence reliability must be in 0.1..1." }
+        val measurementSigma = (16f / kotlin.math.sqrt(evidenceReliability)).coerceIn(12f, 40f)
+        val priorVariance = priorSigma.coerceIn(4.5f, 26.5f).let { it * it }
+        val measurementVariance = measurementSigma * measurementSigma
+        val posteriorVariance = 1f / (1f / priorVariance + 1f / measurementVariance)
+        val posteriorMean = posteriorVariance *
+            (priorMastery / priorVariance + scorePercent / measurementVariance)
+        return posteriorMean.coerceIn(15f, 99f) to sqrt(posteriorVariance).coerceIn(4.5f, 26.5f)
     }
 
     fun difficultyToDiscrimination(difficultyTier: Int, isAiSurgical: Boolean): Float {
@@ -110,27 +175,30 @@ object PsychometricMathEngine {
     }
 
     fun classifyAutomaticity(isCorrect: Boolean, responseTimeMs: Long, difficulty: Int): AutomaticityClassification {
-        val targetFastMs = when (difficulty) {
-            1, 2 -> 5_500L
-            3 -> 6_800L
-            else -> 8_200L
+        require(responseTimeMs >= 0L) { "Response time cannot be negative." }
+        val targetFastMs = when (difficulty.coerceIn(1, 4)) {
+            1 -> 4_500L
+            2 -> 5_500L
+            3 -> 7_000L
+            else -> 8_500L
         }
-        val translationThresholdMs = when (difficulty) {
-            1, 2 -> 11_500L
-            3 -> 13_500L
+        val translationThresholdMs = when (difficulty.coerceIn(1, 4)) {
+            1 -> 10_000L
+            2 -> 12_000L
+            3 -> 14_000L
             else -> 16_000L
         }
         return when {
-            !isCorrect && responseTimeMs < 1_800L -> AutomaticityClassification.IMPULSIVE_ERROR
-            isCorrect && responseTimeMs <= targetFastMs -> AutomaticityClassification.AUTOMATIC_C1
-            responseTimeMs >= translationThresholdMs -> AutomaticityClassification.TRANSLATION_LATENCY
-            else -> AutomaticityClassification.CONTROLLED_FLUENT
+            !isCorrect && responseTimeMs < 1_800L -> AutomaticityClassification.RAPID_INCORRECT_RESPONSE
+            isCorrect && responseTimeMs <= targetFastMs -> AutomaticityClassification.FAST_CORRECT_RESPONSE
+            responseTimeMs >= translationThresholdMs -> AutomaticityClassification.LONG_RESPONSE_TIME
+            else -> AutomaticityClassification.MODERATE_RESPONSE_TIME
         }
     }
 
     /**
      * Computes a full Bayesian 3PL + Response-Time IRT posterior update.
-     * Distinguishes true automatic C1 mastery from slow mental-translation accuracy.
+     * Uses response time as a secondary signal; it cannot establish automaticity on its own.
      */
     fun computeBayesian3PlUpdate(
         priorMastery: Float,
@@ -143,6 +211,7 @@ object PsychometricMathEngine {
         responseTimeMs: Long,
         guessingFloorC: Float = 0.22f
     ): Bayesian3PlPosterior {
+        require(responseTimeMs > 0L) { "A scored quiz response requires a measured response time." }
         val theta = masteryToTheta(priorMastery)
         val a = difficultyToDiscrimination(itemDifficulty, isAiSurgical)
         val b = difficultyToBeta(itemDifficulty)
@@ -154,13 +223,12 @@ object PsychometricMathEngine {
         val sigmaTheta = (priorSigma / 22f).coerceIn(0.20f, 1.30f)
         val priorPrecision = 1f / (sigmaTheta * sigmaTheta)
 
-        // RT-IRT evidence weight: slow correct responses indicate mental translation from EN/AR,
-        // yielding lower mastery jump than automatic retrieval!
+        // Response time is a secondary signal, not proof of automaticity or translation.
         val rtWeight = when (autoClass) {
-            AutomaticityClassification.AUTOMATIC_C1 -> 1.24f
-            AutomaticityClassification.CONTROLLED_FLUENT -> 1.00f
-            AutomaticityClassification.TRANSLATION_LATENCY -> if (isCorrect) 0.62f else 1.12f
-            AutomaticityClassification.IMPULSIVE_ERROR -> 0.72f
+            AutomaticityClassification.FAST_CORRECT_RESPONSE -> 1.24f
+            AutomaticityClassification.MODERATE_RESPONSE_TIME -> 1.00f
+            AutomaticityClassification.LONG_RESPONSE_TIME -> if (isCorrect) 0.62f else 1.12f
+            AutomaticityClassification.RAPID_INCORRECT_RESPONSE -> 0.72f
         }
 
         val posteriorPrecision = priorPrecision + info * rtWeight
@@ -178,16 +246,13 @@ object PsychometricMathEngine {
         val updatedMastery = thetaToMastery(updatedTheta)
         val updatedSigma = (posteriorSigmaTheta * 22f).coerceIn(4.5f, 26f)
 
-        val optimalTierFromMastery = computeOptimalDifficultyTier(updatedMastery, updatedSigma)
+        val targetTier = selectDifficultyTier(updatedMastery, updatedSigma, currentTier)
         val adaptedTier = when {
-            isCorrect && autoClass == AutomaticityClassification.AUTOMATIC_C1 &&
-                recentStreak >= 1 && itemDifficulty >= currentTier ->
-                min(4, max(currentTier + 1, optimalTierFromMastery))
-            isCorrect && autoClass == AutomaticityClassification.TRANSLATION_LATENCY ->
-                currentTier // Hold tier steady until retrieval becomes automatic without translation!
-            !isCorrect && recentStreak == 0 ->
-                max(1, min(currentTier - 1, optimalTierFromMastery))
-            else -> optimalTierFromMastery
+            isCorrect && autoClass == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
+                recentStreak >= 1 && targetTier > currentTier -> min(4, currentTier + 1)
+            isCorrect && autoClass == AutomaticityClassification.LONG_RESPONSE_TIME -> currentTier
+            !isCorrect && targetTier < currentTier -> max(1, currentTier - 1)
+            else -> targetTier
         }
 
         val actual = if (isCorrect) 1f else 0f
@@ -201,22 +266,10 @@ object PsychometricMathEngine {
         )
     }
 
-    fun computeOptimalDifficultyTier(mastery: Float, sigma: Float): Int {
-        // Target ~72% success zone (Zone of Proximal Development), slightly conservative when sigma is high
-        val conservativeMastery = mastery - (sigma - 10f).coerceAtLeast(0f) * 0.25f
-        return when {
-            conservativeMastery < 46f -> 1
-            conservativeMastery < 63f -> 2
-            conservativeMastery < 79f -> 3
-            else -> 4
-        }
-    }
-
     /**
-     * Exact FSRS-4.5 Power-Law Forgetting Curve: R(t, S) = (1 + 19/81 * t / S)^(-0.5)
-     * At t = S days, R = (1 + 19/81)^(-0.5) = (100/81)^(-0.5) = 9/10 = 0.90 (90% retention).
+     * The app's local power-law retention curve; its transition weights are not canonical FSRS.
      */
-    fun computeFsrsRetrievability(
+    fun computeCustomSrsRetrievability(
         state: SrsCardStateEntity?,
         nowMs: Long
     ): Float {
@@ -225,14 +278,14 @@ object PsychometricMathEngine {
         val scheduledMs = (stability * 86_400_000f).toLong()
         val lastReviewMs = state.nextReviewAt - scheduledMs
         val elapsedDays = ((nowMs - lastReviewMs).coerceAtLeast(0L) / 86_400_000f)
-        return (1f + FSRS_FACTOR * (elapsedDays / stability)).pow(FSRS_DECAY).coerceIn(0.05f, 1.0f)
+        return (1f + CUSTOM_SRS_FACTOR * (elapsedDays / stability)).pow(CUSTOM_SRS_DECAY).coerceIn(0.05f, 1.0f)
     }
 
     /**
      * Desirable-Difficulty Urgency Curve:
      * Peaks sharply as retrievability approaches and drops below the 90% retention cliff.
      */
-    fun computeFsrsUrgency(
+    fun computeCustomSrsUrgency(
         state: SrsCardStateEntity?,
         retrievability: Float
     ): Float {
@@ -247,15 +300,15 @@ object PsychometricMathEngine {
     }
 
     /**
-     * FSRS-4.5 State Transition for Rating q in {1=Again, 2=Hard, 3=Good, 4=Easy}.
+     * Local SRS transition for Rating q in {1=Again, 2=Hard, 3=Good, 4=Easy}; not canonical FSRS.
      */
-    fun computeFsrsNextState(
+    fun computeCustomSrsNextState(
         prev: SrsCardStateEntity?,
         quality: Int,
         nowMs: Long
-    ): FsrsNextSchedule {
+    ): CustomSrsNextSchedule {
         val q = quality.coerceIn(1, 4)
-        val rNow = computeFsrsRetrievability(prev, nowMs)
+        val rNow = computeCustomSrsRetrievability(prev, nowMs)
 
         if (prev == null) {
             val initS = when (q) {
@@ -270,7 +323,7 @@ object PsychometricMathEngine {
                 3 -> 4.9f
                 else -> 3.6f
             }
-            return FsrsNextSchedule(
+            return CustomSrsNextSchedule(
                 stabilityDays = initS,
                 difficulty = initD,
                 retrievabilityNow = rNow,
@@ -287,7 +340,7 @@ object PsychometricMathEngine {
         val nextD = (0.15f * 5.0f + 0.85f * rawD).coerceIn(1.2f, 9.8f)
 
         val nextS = if (q == 1) {
-            // Post-lapse stability (FSRS forget formula)
+            // Post-lapse stability transition for the local scheduler.
             (0.32f * nextD.pow(-0.35f) * (prevS + 1f).pow(0.42f)).coerceIn(0.20f, max(0.5f, prevS * 0.45f))
         } else {
             val hardPenalty = if (q == 2) 0.58f else 1.0f
@@ -299,7 +352,7 @@ object PsychometricMathEngine {
 
         // Interval for target retention R_target = 0.90 -> I = S * 81/19 * (R^(-2) - 1) = S when R=0.90
         val intervalDays = nextS * (81f / 19f) * (TARGET_RETENTION.pow(-2f) - 1f)
-        return FsrsNextSchedule(
+        return CustomSrsNextSchedule(
             stabilityDays = nextS,
             difficulty = nextD,
             retrievabilityNow = rNow,
@@ -319,18 +372,18 @@ object PsychometricMathEngine {
         val avgSigma = if (pillarSigmas.isNotEmpty()) pillarSigmas.average().toFloat() else 22f
         val precisionPct = (100f - (avgSigma - 4.5f) * 3.4f).roundToInt().coerceIn(24, 99)
 
-        val meanRetPct = if (srsRetrievabilities.isNotEmpty()) {
-            (srsRetrievabilities.average() * 100.0).roundToInt().coerceIn(35, 100)
-        } else 82
+        val meanRetPct = srsRetrievabilities.takeIf { it.isNotEmpty() }?.let {
+            (it.average() * 100.0).roundToInt().coerceIn(35, 100)
+        }
 
         if (logs.isEmpty()) {
-            return CognitiveLoadLevel.FRESH to EnginePrecisionTelemetry(
+            return CognitiveLoadLevel.UNKNOWN to EnginePrecisionTelemetry(
                 diagnosticPrecisionPercent = precisionPct,
-                automaticityIndexPercent = 64,
+                automaticityIndexPercent = null,
                 meanRetrievabilityPercent = meanRetPct,
-                medianResponseSeconds = 6.2f,
+                medianResponseSeconds = null,
                 translationRiskDetected = false,
-                reorderedSectorsReason = "Bayesianischer Kaltstart · Priorisiert Kalibrierung & Blind-Hören",
+                reorderedSectorsReason = "No scored response-time observations yet.",
                 activeContentModificationsCount = 0
             )
         }

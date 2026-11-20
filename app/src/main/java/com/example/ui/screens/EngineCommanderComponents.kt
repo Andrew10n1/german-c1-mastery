@@ -63,7 +63,7 @@ import kotlin.math.roundToInt
 /**
  * Transparent Real-Time Diagnostic Decision Log Card:
  * Shows *why* the Controller ordered Sector 1..N, detected latency / translation risk,
- * FSRS forgetting-cliff reviews, and mistake/pruner ROI.
+ * local SRS forgetting-curve reviews, and mistake/pruner ROI.
  */
 @Composable
 fun VisibleControllerFeedbackCard(
@@ -128,14 +128,22 @@ fun VisibleControllerFeedbackCard(
 
                 Surface(
                     shape = RoundedCornerShape(99.dp),
-                    color = if (pt.translationRiskDetected) palette.warningRed.copy(alpha = 0.14f)
+                    color = if (pt.medianResponseSeconds == null) palette.textSecondary.copy(alpha = 0.14f)
+                    else if (pt.translationRiskDetected) palette.warningRed.copy(alpha = 0.14f)
                     else palette.tertiaryAccent.copy(alpha = 0.14f)
                 ) {
                     Text(
-                        text = if (pt.translationRiskDetected) "⚠ ${pt.medianResponseSeconds}s Latenz"
-                        else "✓ ${pt.medianResponseSeconds}s Direkt",
+                        text = when {
+                            pt.medianResponseSeconds == null -> "Keine RT-Daten"
+                            pt.translationRiskDetected -> "⚠ ${pt.medianResponseSeconds}s lange RT"
+                            else -> "${pt.medianResponseSeconds}s Antwortzeit"
+                        },
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (pt.translationRiskDetected) palette.warningRed else palette.tertiaryAccent,
+                        color = when {
+                            pt.medianResponseSeconds == null -> palette.textSecondary
+                            pt.translationRiskDetected -> palette.warningRed
+                            else -> palette.tertiaryAccent
+                        },
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }

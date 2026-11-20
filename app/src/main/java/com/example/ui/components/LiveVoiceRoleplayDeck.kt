@@ -45,6 +45,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -176,6 +177,25 @@ fun LiveVoiceRoleplayDeck(
                             )
                         }
                     }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Aufnahmen lokal behalten", style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Optional · nur auf diesem Gerät",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.imprintStageSubtext
+                        )
+                    }
+                    Switch(
+                        checked = liveController.keepSpeakingRecordings,
+                        onCheckedChange = liveController::updateSpeakingRecordingConsent
+                    )
                 }
 
                 // Clean horizontal persona selector pills

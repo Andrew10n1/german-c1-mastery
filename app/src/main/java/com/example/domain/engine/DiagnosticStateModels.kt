@@ -3,11 +3,15 @@ package com.example.domain.engine
 import com.example.data.local.MistakeLedgerEntity
 import com.example.data.local.PrunedContentEntity
 import com.example.data.local.SrsCardStateEntity
+import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.AdaptiveRemediationPlan
+import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.CognitiveLoadLevel
 import com.example.domain.model.ContextTrack
+import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ConversationScenarioItem
 import com.example.domain.model.ErrorArchetype
@@ -115,6 +119,7 @@ data class ParetoSummary(
 
 enum class DailyBeatType(val shortSectorLabel: String) {
     ADAPTIVE_PROBE_BURST("Präzision"),
+    ADAPTIVE_PRODUCTION("Produktion"),
     BLIND_LISTENING_SCENE("Hören"),
     SPONTANEOUS_SPEAKING("Spontan"),
     NATIVE_MEDIA_IMMERSION("Echt-Podcast"),
@@ -137,9 +142,9 @@ data class BeatAdaptationSpec(
 
 data class EnginePrecisionTelemetry(
     val diagnosticPrecisionPercent: Int = 74,
-    val automaticityIndexPercent: Int = 68,
-    val meanRetrievabilityPercent: Int = 86,
-    val medianResponseSeconds: Float = 6.0f,
+    val automaticityIndexPercent: Int? = null,
+    val meanRetrievabilityPercent: Int? = null,
+    val medianResponseSeconds: Float? = null,
     val translationRiskDetected: Boolean = false,
     val reorderedSectorsReason: String = "",
     val activeContentModificationsCount: Int = 0
@@ -167,6 +172,19 @@ data class ControllerDecisionEvent(
     val isOverride: Boolean = false
 )
 
+data class LearningOutcomeSummary(
+    val assessmentCount: Int,
+    val averageScorePercent: Int?,
+    val latestScorePercent: Int?,
+    val modelVersions: List<String>
+)
+
+data class LearningTrendPoint(
+    val weekStartEpochMs: Long,
+    val averageScorePercent: Int,
+    val observationCount: Int
+)
+
 data class DailySessionBeat(
     val id: String,
     val sectorNumber: Int,
@@ -183,7 +201,10 @@ data class DailySessionBeat(
     val srsCards: List<PrioritizedSrsCard> = emptyList(),
     val quizProbes: List<C1QuizItem> = emptyList(),
     val footballScenario: FootballTacticalScenario? = null,
-    val mediationScenario: MediationScenarioItem? = null
+    val mediationScenario: MediationScenarioItem? = null,
+    val remediationPlan: AdaptiveRemediationPlan? = null,
+    val adaptiveTask: AdaptiveLearningTaskEntity? = null,
+    val adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
 )
 
 data class MasterControlState(
@@ -223,5 +244,9 @@ data class MasterControlState(
     val totalXp: Int,
     val aiDiagnosticBriefing: String,
     val commanderConfig: CommanderOverrideConfig = CommanderOverrideConfig(),
-    val decisionFeed: List<ControllerDecisionEvent> = emptyList()
+    val decisionFeed: List<ControllerDecisionEvent> = emptyList(),
+    val skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
+    val remediationPlan: AdaptiveRemediationPlan? = null,
+    val activeAdaptiveTask: AdaptiveLearningTaskEntity? = null,
+    val activeAdaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
 )

@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.GermanSpeechRecognizerController
+import com.example.audio.SpeechDurationSource
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.abs
@@ -278,9 +279,9 @@ fun GermanVoiceInputDeck(
                                 )
                             }
                             Text(
-                                text = "${metrics.flowScorePercent}% C1 Flow",
+                                text = metrics.flowScorePercent?.let { "$it% C1 Flow" } ?: "Tempo nicht bewertet",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = if (metrics.flowScorePercent >= 80) palette.tertiaryAccent else palette.goldAccent
+                                color = if ((metrics.flowScorePercent ?: 0) >= 80) palette.tertiaryAccent else palette.goldAccent
                             )
                         }
 
@@ -294,7 +295,15 @@ fun GermanVoiceInputDeck(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Column(modifier = Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("${metrics.wordsPerMinute}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                                    Text(
+                                        if (metrics.durationSource == SpeechDurationSource.MEASURED_SPEECH_BOUNDARIES) {
+                                            "${metrics.wordsPerMinute}"
+                                        } else {
+                                            "—"
+                                        },
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.imprintStageText
+                                    )
                                     Text("WPM (Tempo)", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
                                 }
                             }
@@ -315,8 +324,18 @@ fun GermanVoiceInputDeck(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Column(modifier = Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("%.1fs".format(metrics.durationSeconds), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                                    Text("Dauer", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
+                                    Text(
+                                        metrics.durationSeconds?.let { "%.1fs".format(it) }
+                                            ?: metrics.estimatedDurationSeconds?.let { "~%.1fs".format(it) }
+                                            ?: "—",
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.imprintStageText
+                                    )
+                                    Text(
+                                        if (metrics.durationSource == SpeechDurationSource.ESTIMATED_FROM_TRANSCRIPT) "geschätzt" else "Dauer",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.imprintStageSubtext
+                                    )
                                 }
                             }
                         }
