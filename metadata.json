@@ -1,0 +1,6 @@
+{
+  "name": "German C1",
+  "description": "Advanced German C1 learning app with personalized visual themes (AMG Red, EQ Cyan, Porsche 911, BVB 09), real-time microphone prosody analysis, sentence shadowing karaoke, and executive workplace roleplay simulators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
