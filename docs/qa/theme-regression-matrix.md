@@ -14,3 +14,5 @@ Run every screen against every theme on a phone and a smaller-screen device. Cap
 | Profile, selected controls and delete dialog | PENDING-DEVICE | PENDING-DEVICE | PENDING-DEVICE | PENDING-DEVICE |
 
 For each cell, verify text and icons remain legible, selected states remain distinguishable without color alone, focus/pressed states are visible, and content fits at 200% font scale.
+
+Differentiation check (design-system contract): for each screen, confirm the theme reads beyond color — corner radii, type voice, icon glyph set, backdrop texture and glow intensity match the theme personality in [themes-and-visuals.md](../visuals/themes-and-visuals.md). A theme that only differs in palette is a fail.
