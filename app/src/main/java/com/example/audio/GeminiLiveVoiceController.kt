@@ -66,6 +66,19 @@ private const val INPUT_SAMPLE_RATE = 16_000
 private const val OUTPUT_SAMPLE_RATE = 24_000
 private const val MAX_USER_PCM_BYTES = 16_000 * 2 * 14 // max 14s buffer per utterance
 
+private fun isFirebaseAppCheckTokenFailure(error: Throwable): Boolean {
+    var current: Throwable? = error
+    val visited = mutableSetOf<Throwable>()
+    while (current != null && visited.add(current)) {
+        val message = current.message.orEmpty().lowercase()
+        val mentionsAppCheck = message.contains("app check") || message.contains("appcheck")
+        val invalidToken = message.contains("invalid") || message.contains("rejected") || message.contains("unauthorized")
+        if (mentionsAppCheck && invalidToken) return true
+        current = current.cause
+    }
+    return false
+}
+
 enum class LiveRoleplayPersona(
     val id: String,
     val badgeDe: String,
@@ -307,7 +320,11 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Gemini Live connection failed", e)
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Gemini Live nicht verfügbar (${e.localizedMessage ?: "Netzwerk/App Check prüfen"}). Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                errorMessage = if (isFirebaseAppCheckTokenFailure(e)) {
+                    "Firebase App Check hat den Zugriff abgelehnt (Token ungültig). Bei Debug-Builds: Debug-Token aus Logcat in Firebase Console > App Check > Android-App > Manage debug tokens registrieren, dann App neu starten. Das Transkript-/Diktat-Training bleibt verfügbar."
+                } else {
+                    "Gemini Live nicht verfügbar (${e.localizedMessage ?: "Netzwerk prüfen"}). Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                }
                 cleanupAudioHardware()
             }
         }
