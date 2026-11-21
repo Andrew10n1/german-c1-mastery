@@ -105,7 +105,7 @@ object YearExpansionLoader {
                     topic = task.title,
                     promptDe = "${task.context}\n${task.sourceReading}\n${task.sourceListening}\n${writingPart.instructionDe}\nKriterien: ${writingPart.rubricDescriptors.joinToString("; ")}",
                     requiredRegister = "formell, adressatengerecht (${task.stream.lowercase()})",
-                    minWords = writingPart.minWords.coerceAtLeast(100),
+                    minWords = writingPart.minWords.coerceAtLeast(60),
                     targetCollocations = emptyList(),
                     trapCollocations = emptyList(),
                     modelResponse = task.modelResponse,

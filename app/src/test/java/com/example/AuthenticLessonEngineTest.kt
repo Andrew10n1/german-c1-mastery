@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.domain.engine.AuthenticLessonEngine
+import com.example.domain.engine.primarySkill
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
@@ -132,5 +133,13 @@ class AuthenticLessonEngineTest {
         val a = AuthenticLessonEngine.assembleFromMission(missions.first(), 20780L)
         val b = AuthenticLessonEngine.assembleFromMission(missions.first(), 20781L)
         assertNotEquals(a.beats.first().id, b.beats.first().id)
+    }
+    @Test
+    fun `resource provenance does not turn production into listening`() {
+        val plan = AuthenticLessonEngine.assembleFromMission(missions.first(), 20780L)
+        val production = plan.beats.first { it.beatType == DailyBeatType.SPONTANEOUS_SPEAKING }
+        assertEquals(C1SkillDomain.SPEAKING, production.primarySkill())
+        val listening = plan.beats.first { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
+        assertEquals(C1SkillDomain.LISTENING, listening.primarySkill())
     }
 }

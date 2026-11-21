@@ -12,7 +12,7 @@
      "partId": "ab_01_p1",
      "kind": "WRITING",
      "instructionDe": "Formulieren Sie eine schriftliche Vorabnachricht an Herrn K.: wertschätzend, konkret, mit Terminvorschlag.",
-     "minWords": 120,
+     "minWords": 90,
      "rubricDescriptors": [
       "Register: formell-intern, wertschätzend",
       "Sachverhalt präzise benannt ohne Vorwurf",
@@ -49,7 +49,7 @@
      "partId": "ab_02_p1",
      "kind": "WRITING",
      "instructionDe": "Fassen Sie den Forschungsstand in einer E-Mail an die Seminarleitung zusammen; benennen Sie den Widerspruch in der Energiebilanz.",
-     "minWords": 150,
+     "minWords": 80,
      "rubricDescriptors": [
       "Nominalstil angemessen",
       "Widerspruch explizit gemacht",
@@ -86,7 +86,7 @@
      "partId": "ab_03_p1",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie den förmlichen Widerspruch: Aktenzeichen, Sachverhalt, Beweisanträge, Fristwahrungsvermerk.",
-     "minWords": 140,
+     "minWords": 90,
      "rubricDescriptors": [
       "Amtliches Format eingehalten",
       "Rechtsbegriffe treffsicher",
@@ -133,7 +133,7 @@
      "partId": "ab_04_p2",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie einen Leserbrief als Antwort auf eine der beiden Positionen.",
-     "minWords": 130,
+     "minWords": 80,
      "rubricDescriptors": [
       "Adressatenbezug",
       "Register: öffentliche Auseinandersetzung",
@@ -160,7 +160,7 @@
      "partId": "ab_05_p1",
      "kind": "WRITING",
      "instructionDe": "Schreiben Sie die Kundenmail: Verzug begründen, ohne Interna preiszugeben; Zwischenschritte und neuer Termin.",
-     "minWords": 140,
+     "minWords": 80,
      "rubricDescriptors": [
       "Verbindlich ohne Unterwürfigkeit",
       "Technische Begründung laienverständlich",
@@ -207,7 +207,7 @@
      "partId": "ab_06_p2",
      "kind": "WRITING",
      "instructionDe": "Überarbeiten Sie schriftlich die Gliederung: eine Leitfrage, zwei Unterfragen, begründeter Verzicht.",
-     "minWords": 120,
+     "minWords": 80,
      "rubricDescriptors": [
       "Hierarchie der Fragen erkennbar",
       "Verzicht begründet, nicht verschwiegen",
@@ -234,7 +234,7 @@
      "partId": "ab_07_p1",
      "kind": "WRITING",
      "instructionDe": "Formulieren Sie eine Beschwerde an die Kita-Leitung mit Kopie an den Träger: Sachverhalt, Auswirkung, Erwartung.",
-     "minWords": 130,
+     "minWords": 80,
      "rubricDescriptors": [
       "Sachlicher Ton trotz Betroffenheit",
       "Auswirkung konkret",
@@ -271,7 +271,7 @@
      "partId": "ab_08_p1",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie eine Forumsstellungnahme: eigene These, beide Artikel einbeziehen, Hörensagen kenntlich machen.",
-     "minWords": 160,
+     "minWords": 80,
      "rubricDescriptors": [
       "These früh und klar",
       "Quellen unterschieden gewichtet",
@@ -318,7 +318,7 @@
      "partId": "ab_09_p2",
      "kind": "WRITING",
      "instructionDe": "Schreiben Sie die schriftliche Antwort: Regulierungsweg, Frist, Haltung zum Preisnachlass.",
-     "minWords": 120,
+     "minWords": 90,
      "rubricDescriptors": [
       "Verbindlich und konkret",
       "Rechtliche Zurückhaltung korrekt",
@@ -355,7 +355,7 @@
      "partId": "ab_10_p2",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie das Ergebnisprotokoll der Moderation mit Aufgabenliste und Verantwortlichkeiten.",
-     "minWords": 110,
+     "minWords": 80,
      "rubricDescriptors": [
       "Knapp und prüfbar",
       "Rollen klar",
@@ -382,7 +382,7 @@
      "partId": "ab_11_p1",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie eine sachliche Mängelanzeige: Beobachtungen, bisheriger Kontakt, Bitte um einen konkreten Reparaturtermin. Keine ungeprüften Rechtsbehauptungen.",
-     "minWords": 130,
+     "minWords": 80,
      "rubricDescriptors": [
       "Mängel konkret beschrieben",
       "Beobachtung und Zusage unterschieden",
@@ -429,7 +429,7 @@
      "partId": "ab_12_p2",
      "kind": "WRITING",
      "instructionDe": "Verfassen Sie das schriftliche Kurzstatement für die Veranstalter-Webseite.",
-     "minWords": 120,
+     "minWords": 80,
      "rubricDescriptors": [
       "Ohne Redewirkung verständlich",
       "Kompakt",

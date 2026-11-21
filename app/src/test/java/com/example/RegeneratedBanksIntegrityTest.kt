@@ -54,6 +54,7 @@ class RegeneratedBanksIntegrityTest {
             assertTrue(prompt!!.promptDe.contains(task.sourceReading))
             assertTrue(prompt.promptDe.contains(task.sourceListening))
             assertEquals(task.modelResponse, prompt.modelResponse)
+            assertTrue(prompt.modelResponse.trim().split(Regex("\\s+")).size >= prompt.minWords)
             assertTrue(prompt.goethePart.isBlank())
         }
     }

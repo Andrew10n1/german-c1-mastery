@@ -44,8 +44,8 @@ object WeeklyRhythm {
 fun DailySessionBeat.primarySkill(): C1SkillDomain = when {
     writingPrompt != null -> C1SkillDomain.WRITING
     readingPassage != null -> C1SkillDomain.READING
-    authenticListeningMission != null || mediaMission != null -> C1SkillDomain.LISTENING
     adaptiveProductionPrompts.isNotEmpty() -> adaptiveProductionPrompts.first().skill
+    authenticListeningMission != null || mediaMission != null -> C1SkillDomain.LISTENING
     beatType == DailyBeatType.BLIND_LISTENING_SCENE -> C1SkillDomain.LISTENING
     beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION -> C1SkillDomain.LISTENING
     beatType == DailyBeatType.SPONTANEOUS_SPEAKING -> C1SkillDomain.SPEAKING
