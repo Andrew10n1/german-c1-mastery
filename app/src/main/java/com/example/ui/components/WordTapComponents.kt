@@ -17,7 +17,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -87,18 +93,54 @@ fun WordMeaningSheet(
         ) {
             when (state) {
                 is WordLookupUiState.Loading -> {
+                    // Same editorial frame as the ready state, skeleton pulsing
+                    val pulse = rememberInfiniteTransition(label = "sheet-loading")
+                    val alpha by pulse.animateFloat(
+                        initialValue = 0.35f,
+                        targetValue = 0.9f,
+                        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+                        label = "sheet-pulse"
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(3.dp)
+                                .height(14.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(palette.accentFor(DsMood.PRIMARY))
+                        )
+                        Text(
+                            text = "WORTERKLÄRUNG",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textSecondary
+                        )
+                    }
+                    SheetSkeletonBar(fraction = 0.55f, height = 30.dp, alpha = alpha)
+                    SheetSkeletonBar(fraction = 0.35f, height = 16.dp, alpha = alpha)
+                    SheetSkeletonBar(fraction = 1f, height = 12.dp, alpha = alpha)
+                    SheetSkeletonBar(fraction = 0.92f, height = 12.dp, alpha = alpha)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(84.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.elevatedSurface.copy(alpha = alpha))
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(14.dp),
                             color = palette.accentFor(DsMood.PRIMARY),
                             strokeWidth = 2.dp
                         )
                         Text(
                             text = "„${state.word}“ wird erklärt …",
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.labelMedium,
                             color = palette.textSecondary
                         )
                     }
@@ -216,4 +258,16 @@ fun WordMeaningSheet(
             }
         }
     }
+}
+
+@Composable
+private fun SheetSkeletonBar(fraction: Float, height: androidx.compose.ui.unit.Dp, alpha: Float) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth(fraction)
+            .height(height)
+            .clip(RoundedCornerShape(height / 2))
+            .background(palette.elevatedSurface.copy(alpha = alpha))
+    )
 }

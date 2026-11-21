@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,14 +37,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
@@ -86,6 +92,58 @@ private val interestTopics = listOf(
  * All behavior (Gemini key storage, track/goal selection, data deletion)
  * is unchanged; only the presentation moved to ds primitives.
  */
+@Composable
+/** Preview companion tone (warm sand) — promote to a palette token on Owner's approval (audit owns Color.kt). */
+private val DuWarmSand = Color(0xFFCDB684)
+
+@Composable
+private fun MiniRing(
+    percent: Int,
+    color: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 40.dp,
+    strokeWidth: Dp = 4.dp,
+    centerText: String? = null
+) {
+    val palette = LocalVibePalette.current
+    Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.size(size)) {
+            val strokePx = strokeWidth.toPx()
+            val diameter = this.size.minDimension - strokePx
+            val topLeft = Offset((this.size.width - diameter) / 2f, (this.size.height - diameter) / 2f)
+            val arcSize = Size(diameter, diameter)
+            drawArc(
+                color = palette.elevatedSurface,
+                startAngle = 0f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokePx, cap = StrokeCap.Round)
+            )
+            drawArc(
+                color = color,
+                startAngle = -90f,
+                sweepAngle = percent.coerceIn(0, 100) * 3.6f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokePx, cap = StrokeCap.Round)
+            )
+        }
+        if (centerText != null) {
+            Text(
+                text = centerText,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum"
+                ),
+                color = palette.textPrimary
+            )
+        }
+    }
+}
+
 @Composable
 fun ProfileScreen(
     dailyGoalMinutes: Int,
@@ -152,6 +210,39 @@ fun ProfileScreen(
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
                 DsCard {
                     DsSectionHeader(title = "Sprachprofil")
+                    // Visual anchor: weighted overall ring, then the per-skill bars
+                    val competencies = proficiencyProfile.demonstratedCompetencies
+                    val totalEvidence = competencies.sumOf { it.assessmentCount }
+                    val overall = if (totalEvidence > 0) {
+                        competencies.sumOf { it.averageScorePercent * it.assessmentCount } / totalEvidence
+                    } else {
+                        0
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
+                        MiniRing(
+                            percent = overall,
+                            color = palette.accentFor(DsMood.PRIMARY),
+                            size = 64.dp,
+                            strokeWidth = 5.dp,
+                            centerText = "$overall"
+                        )
+                        Column {
+                            Text(
+                                text = "Gesamtniveau",
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = "$totalEvidence Belege · ${competencies.size} Kompetenzen",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(DsSpace.sm))
                     proficiencyProfile.demonstratedCompetencies
                         .sortedByDescending { it.averageScorePercent }
                         .take(5)
@@ -189,6 +280,12 @@ fun ProfileScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                         ) {
+                            MiniRing(
+                                percent = comp.averageScorePercent,
+                                color = DuWarmSand,
+                                size = 28.dp,
+                                strokeWidth = 3.dp
+                            )
                             Text(
                                 text = comp.competencyLabelDe,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
@@ -198,7 +295,7 @@ fun ProfileScreen(
                             Text(
                                 text = "Ø ${comp.averageScorePercent}%",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.SUCCESS)
+                                color = DuWarmSand
                             )
                         }
                         Text(
