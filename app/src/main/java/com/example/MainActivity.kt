@@ -134,6 +134,8 @@ fun GermanC1AppRoot(
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
     val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+    val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+    val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
@@ -356,7 +358,14 @@ fun GermanC1AppRoot(
                             isSaved = viewModel::isResourceSaved,
                             // No generate-from-resource backend exists yet; the screen
                             // already reuses this callback as its save toggle.
-                            onGenerateExercise = viewModel::toggleSaveResource
+                            onGenerateExercise = viewModel::toggleSaveResource,
+                            articleReaderState = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onOpenArticle = viewModel::openNativeArticle,
+                            onDismissArticle = viewModel::dismissArticleReader,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup
                         )
                     }
 

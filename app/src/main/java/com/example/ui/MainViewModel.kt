@@ -10,6 +10,7 @@ import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
+import com.example.data.local.SavedWordSenseEntity
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.LearningObservationEntity
@@ -121,6 +122,13 @@ sealed interface AdaptiveProductionEvalUiState {
         val assessment: com.example.domain.model.AdaptiveProductionAssessment
     ) : AdaptiveProductionEvalUiState
     data class Error(val promptId: String, val message: String) : AdaptiveProductionEvalUiState
+}
+
+sealed interface ArticleReaderUiState {
+    data object Idle : ArticleReaderUiState
+    data class Loading(val resource: GermanLearningResource) : ArticleReaderUiState
+    data class Ready(val article: com.example.data.resource.NativeArticle) : ArticleReaderUiState
+    data class Failed(val message: String, val resource: GermanLearningResource) : ArticleReaderUiState
 }
 
 sealed interface WordLookupUiState {
@@ -365,11 +373,63 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
     val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
 
-    fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "") {
+    /** Personal saved-word senses (separate from C1 grammar pillar cards; saving creates no mastery). */
+    val savedWords: StateFlow<List<SavedWordSenseEntity>> =
+        personalVocabularyRepository.words
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun reviewSavedWord(id: String, quality: Int) {
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.review(id, quality.coerceIn(1, 4))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Self-rated practice only; a failed rating never blocks reading.
+            }
+        }
+    }
+
+    fun removeSavedWord(id: String) {
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.remove(id)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // List state stays authoritative via the words flow.
+            }
+        }
+    }
+
+    private val _articleReaderState = MutableStateFlow<ArticleReaderUiState>(ArticleReaderUiState.Idle)
+    val articleReaderState: StateFlow<ArticleReaderUiState> = _articleReaderState.asStateFlow()
+
+    fun openNativeArticle(resource: GermanLearningResource) {
+        _articleReaderState.value = ArticleReaderUiState.Loading(resource)
+        viewModelScope.launch {
+            val result = com.example.data.resource.NativeArticleRepository.load(resource)
+            _articleReaderState.value = result.fold(
+                onSuccess = { ArticleReaderUiState.Ready(it) },
+                onFailure = {
+                    ArticleReaderUiState.Failed(
+                        it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
+                        resource
+                    )
+                }
+            )
+        }
+    }
+
+    fun dismissArticleReader() {
+        _articleReaderState.value = ArticleReaderUiState.Idle
+    }
+
+    fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "", sourceUrl: String? = null) {
         if (word.isBlank() || sentence.isBlank()) return
         _wordLookupState.value = WordLookupUiState.Loading(word, sentence)
         viewModelScope.launch {
-            val result = personalVocabularyRepository.lookup(word, sentence, sourceTitle)
+            val result = personalVocabularyRepository.lookup(word, sentence, sourceTitle, sourceUrl)
             _wordLookupState.value = result.fold(
                 onSuccess = { WordLookupUiState.Ready(word, sentence, it) },
                 onFailure = {

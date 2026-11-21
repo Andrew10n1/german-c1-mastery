@@ -131,7 +131,7 @@ fun VisualSessionBeat(
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
     wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
-    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
     situationEvalState: SituationEvalUiState,
@@ -441,7 +441,7 @@ private fun renderVisualLessonBeat(
     beat: DailySessionBeat,
     module: VisualLessonModule?,
     pillarColor: Color,
-    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -462,7 +462,7 @@ private fun renderVisualLessonBeat(
                     if (!retrievalMode) {
                         TappableGermanText(
                             text = passage.text,
-                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title) },
+                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title, null) },
                             style = DsReadingBody,
                             color = palette.textPrimary
                         )
@@ -1060,7 +1060,7 @@ private fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRecordMission: (String, Boolean) -> Unit,
-    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -1087,7 +1087,7 @@ private fun renderVisualMediaBeat(
                 else -> {
                     TappableGermanText(
                         text = mission.transcriptDe,
-                        onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title) },
+                        onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
                         style = DsReadingBody,
                         color = palette.textPrimary
                     )

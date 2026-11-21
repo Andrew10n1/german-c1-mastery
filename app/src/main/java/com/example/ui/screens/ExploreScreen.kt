@@ -75,6 +75,13 @@ fun ExploreScreen(
     onToggleSave: (GermanLearningResource) -> Unit,
     isSaved: (GermanLearningResource) -> Boolean,
     onGenerateExercise: (GermanLearningResource) -> Unit,
+    articleReaderState: com.example.ui.ArticleReaderUiState = com.example.ui.ArticleReaderUiState.Idle,
+    wordLookupState: com.example.ui.WordLookupUiState = com.example.ui.WordLookupUiState.Idle,
+    onOpenArticle: (GermanLearningResource) -> Unit = {},
+    onDismissArticle: () -> Unit = {},
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -105,6 +112,17 @@ fun ExploreScreen(
         }
 
     val featuredResource = resources.firstOrNull()
+
+    // Native reader for article formats; everything else keeps the external link
+    val openResource: (GermanLearningResource) -> Unit = { resource ->
+        if (resource.format == GermanResourceFormat.ARTICLE ||
+            resource.format == GermanResourceFormat.VISUAL_MAGAZINE
+        ) {
+            onOpenArticle(resource)
+        } else {
+            uriHandler.openUri(resource.url)
+        }
+    }
 
     AmbientVibeBackdrop(modifier = modifier) {
         LazyColumn(
@@ -213,7 +231,7 @@ fun ExploreScreen(
                         }
                         DsGlowButton(
                             text = "Lesen",
-                            onClick = { uriHandler.openUri(featuredResource.url) },
+                            onClick = { openResource(featuredResource) },
                             icon = AppIcon.READING
                         )
                         DsGhostAction(
@@ -239,7 +257,7 @@ fun ExploreScreen(
                             resource = resource,
                             palette = palette,
                             saved = isSaved(resource),
-                            onOpen = { uriHandler.openUri(resource.url) },
+                            onOpen = { openResource(resource) },
                             onToggleSave = { onToggleSave(resource) },
                             isCompact = false
                         )
@@ -262,7 +280,7 @@ fun ExploreScreen(
                             resource = resource,
                             palette = palette,
                             saved = isSaved(resource),
-                            onOpen = { uriHandler.openUri(resource.url) },
+                            onOpen = { openResource(resource) },
                             onToggleSave = { onToggleSave(resource) },
                             isCompact = true
                         )
@@ -284,7 +302,7 @@ fun ExploreScreen(
                         ExploreFeedCard(
                             resource = resource,
                             palette = palette,
-                            onOpen = { uriHandler.openUri(resource.url) }
+                            onOpen = { openResource(resource) }
                         )
                     }
                 }
@@ -352,6 +370,17 @@ fun ExploreScreen(
             }
         }
     }
+
+    // Native article reader overlay (magazine mode, tap-a-word gloss)
+    ArticleReaderOverlay(
+        state = articleReaderState,
+        wordLookupState = wordLookupState,
+        onWordTapped = onWordTapped,
+        onSaveTappedWord = onSaveTappedWord,
+        onDismissWordSheet = onDismissWordSheet,
+        onClose = onDismissArticle,
+        onOpenOriginal = { url -> uriHandler.openUri(url) }
+    )
 }
 
 @Composable

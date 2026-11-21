@@ -67,7 +67,7 @@ fun SessionPlayerScreen(
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
     wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
-    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
