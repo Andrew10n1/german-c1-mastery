@@ -686,6 +686,17 @@ object StintSequenceOptimizer {
             .take(targetSectorCount)
             .toMutableList()
 
+        // Guaranteed remediation slot: a beat carrying the active remediation plan
+        // must always reach the queue, so weak scored evidence changes the next session.
+        val remediationBeat = adaptiveWeighted
+            .filter { it.remediationPlan != null }
+            .maxByOrNull { it.evPerMinute }
+        if (remediationBeat != null && topSelected.isNotEmpty() &&
+            topSelected.none { it.remediationPlan != null }
+        ) {
+            topSelected[topSelected.lastIndex] = remediationBeat
+        }
+
         // --- STEP 3: Cognitive-Ergonomic Interleaving & Urgency Ordering ---
         val ordered = reorderForCognitiveErgonomics(
             selected = topSelected,

@@ -15,7 +15,7 @@ class ErrorPatternEngineTest {
     fun diagnosis_requires_linked_scored_history_and_changes_when_evidence_changes() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "case_government",
+            archetypeId = "CASE_GOVERNMENT",
             occurrences = 1,
             isResolved = false
         )
@@ -54,7 +54,7 @@ class ErrorPatternEngineTest {
     fun persona_remediation_strategies_generated_for_all_tracks() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "case_government",
+            archetypeId = "CASE_GOVERNMENT",
             occurrences = 3,
             isResolved = false
         )
@@ -84,7 +84,7 @@ class ErrorPatternEngineTest {
     fun engineering_persona_focuses_on_technical_genitiv() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "case_government",
+            archetypeId = "CASE_GOVERNMENT",
             occurrences = 2,
             isResolved = false
         )
@@ -106,7 +106,7 @@ class ErrorPatternEngineTest {
     fun coaching_persona_focuses_on_tactical_kasus() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "word_order_klammer",
+            archetypeId = "WORD_ORDER_KLAMMER",
             occurrences = 2,
             isResolved = false
         )
@@ -127,7 +127,7 @@ class ErrorPatternEngineTest {
     fun social_persona_uses_alltagskollokationen() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "register_collocation",
+            archetypeId = "REGISTER_COLLOCATION",
             occurrences = 2,
             isResolved = false
         )
@@ -148,7 +148,7 @@ class ErrorPatternEngineTest {
     fun context_insights_generated_for_all_archetypes_and_tracks() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "mood_modality",
+            archetypeId = "MOOD_MODALITY",
             occurrences = 2,
             isResolved = false
         )

@@ -2006,7 +2006,8 @@ class DiagnosticController(
                 "archetypeId" to item.archetype.id,
                 "selectedIndex" to selectedIndex,
                 "isCorrect" to isCorrect
-            )
+            ) +
+                (item.remediationTaskId?.let { mapOf("remediationTaskId" to it) } ?: emptyMap())
         )
         persistLearningObservation(
             LearningObservationEntity(

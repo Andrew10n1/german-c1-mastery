@@ -111,14 +111,19 @@ class ContentGateTest {
 
     private fun candidate() = ContentGateCandidate(
         id = "gate-control",
-        promptDe = "Welche Formulierung passt in den gegebenen Kontext?",
-        contextSnippet = "Die Entscheidung wurde nach eingehender Prüfung getroffen.",
-        options = listOf("Option A", "Option B", "Option C", "Option D"),
+        promptDe = "Welcher Nebensatz lässt sich stilistisch am besten durch eine Nominalisierung mit Genitivattribut ersetzen, ohne die Aussage zu verändern?",
+        contextSnippet = "Weil die Energiekosten seit Monaten steigen, muss der Vorstand trotz laufender Sparprogramme nun reagieren.",
+        options = listOf(
+            "Wegen die steigenden Kosten, muss der Vorstand nun handeln.",
+            "Aufgrund des seit Monaten steigenden Kostendrucks sieht sich der Vorstand zum Handeln gezwungen, wie aus internen Kreisen verlautet.",
+            "Die Kosten steigen seit Monaten, deshalb muss der Vorstand nun reagieren.",
+            "Trotz des steigenden Kostendrucks der Vorstand bleibt untätig, was kritisiert wird."
+        ),
         correctIndex = 1,
         difficulty = 3,
-        explanationDe = "Die zweite Option entspricht dem Kontext.",
-        explanationEn = "The second option fits the context.",
-        trapNote = "A similar form has a different register."
+        explanationDe = "Die Nominalisierung 'des steigenden Kostendrucks' mit Genitivattribut verdichtet den Kausalsatz bildungssprachlich; Option A scheitert am Kasus, Option D an der Verbstellung.",
+        explanationEn = "The nominalization with a genitive attribute compresses the causal clause into C1 register; options A and D fail on case and verb position respectively.",
+        trapNote = "Akkusativ nach 'wegen' ist ein hartnäckiger Interferenzfehler aus der Alltagssprache; auf C1-Niveau gilt der Genitiv."
     )
 
     private fun passingReview() = ContentGateModelReview(

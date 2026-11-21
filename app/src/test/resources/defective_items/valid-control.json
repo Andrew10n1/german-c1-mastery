@@ -1,1 +1,16 @@
-{"id":"fixture","promptDe":"Welche Antwort passt?","contextSnippet":"Kontext.","options":["A","B","C","D"],"correctIndex":1,"difficulty":2,"explanationDe":"Erklärung.","explanationEn":"Explanation.","trapNote":"Falle."}
+{
+  "id": "fixture-valid-c1",
+  "promptDe": "Welcher Nebensatz lässt sich stilistisch am besten durch eine Nominalisierung mit Genitivattribut ersetzen, ohne die Aussage zu verändern?",
+  "contextSnippet": "Weil die Energiekosten seit Monaten steigen, muss der Vorstand trotz laufender Sparprogramme nun reagieren.",
+  "options": [
+    "Wegen die steigenden Kosten, muss der Vorstand nun handeln.",
+    "Aufgrund des seit Monaten steigenden Kostendrucks sieht sich der Vorstand zum Handeln gezwungen, wie aus internen Kreisen verlautet.",
+    "Die Kosten steigen seit Monaten, deshalb muss der Vorstand nun reagieren.",
+    "Trotz des steigenden Kostendrucks der Vorstand bleibt untätig, was kritisiert wird."
+  ],
+  "correctIndex": 1,
+  "difficulty": 3,
+  "explanationDe": "Die Nominalisierung 'des steigenden Kostendrucks' mit Genitivattribut verdichtet den Kausalsatz bildungssprachlich; Option A scheitert am Kasus, Option D an der Verbstellung.",
+  "explanationEn": "The nominalization with a genitive attribute compresses the causal clause into C1 register; options A and D fail on case and verb position respectively.",
+  "trapNote": "Akkusativ nach 'wegen' ist ein hartnäckiger Interferenzfehler aus der Alltagssprache; auf C1-Niveau gilt der Genitiv."
+}
