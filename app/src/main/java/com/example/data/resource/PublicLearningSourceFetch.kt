@@ -30,18 +30,21 @@ internal object PublicLearningSourceFetch {
     }
     suspend fun download(url: String, file: File, maxBytes: Long, deadlineMs: Long) = withContext(Dispatchers.IO) {
         try {
-            fetch(url, maxBytes) { body -> file.outputStream().use { out ->
+            fetch(url, maxBytes, deadlineMs) { body -> file.outputStream().use { out ->
                 body.byteStream().use { copyBounded(it, out, maxBytes, deadlineMs) }
             } }
         } catch (error: Exception) { file.delete(); throw error }
     }
-    private fun <T> fetch(url: String, maxBytes: Long, consume: (okhttp3.ResponseBody) -> T): T {
+    private fun <T> fetch(url: String, maxBytes: Long, deadlineMs: Long = Long.MAX_VALUE, consume: (okhttp3.ResponseBody) -> T): T {
         var next = url
         repeat(4) {
             val uri = URI(next)
             require(uri.scheme == "https" && uri.userInfo == null && uri.port in listOf(-1, 443)) { "Only public HTTPS sources are supported" }
             require(uri.host != null)
-            client.newCall(Request.Builder().url(next).header("User-Agent", "GermanC1MasteryApp/2.0").build()).execute().use { response ->
+            client.newBuilder().callTimeout(
+                if (deadlineMs == Long.MAX_VALUE) 30_000L else (deadlineMs - android.os.SystemClock.elapsedRealtime()).also { require(it > 0) { "Source processing deadline exceeded" } },
+                TimeUnit.MILLISECONDS
+            ).build().newCall(Request.Builder().url(next).header("User-Agent", "GermanC1MasteryApp/2.0").build()).execute().use { response ->
                 if (response.code in 300..399) next = uri.resolve(requireNotNull(response.header("Location"))).toString()
                 else {
                     require(response.isSuccessful) { "Source unavailable (HTTP ${response.code})" }
