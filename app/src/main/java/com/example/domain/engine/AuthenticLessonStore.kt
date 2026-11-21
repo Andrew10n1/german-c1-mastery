@@ -35,13 +35,15 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         val mission = missions.first { it.id == plan.missionId }
         val lessonId = lessonKey(epochDay, mission.id)
         val stages = plan.beats.mapIndexed { index, beat ->
-            val skill = beat.primarySkill()
+            val skill = if (index == 0) C1SkillDomain.READING else beat.primarySkill()
             val payload = JSONObject().apply {
-                put("titleDe", beat.title)
+                put("titleDe", if (index == 0) "Kontext verstehen: ${mission.title}" else beat.title)
                 put("contextDe", beat.adaptiveProductionPrompts.firstOrNull()?.contextDe
                     ?: mission.transcriptDe.ifBlank { mission.listeningMissionDe })
-                put("instructionDe", beat.adaptiveProductionPrompts.firstOrNull()?.instructionDe
-                    ?: beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
+                put("instructionDe", if (index == 0)
+                    "Lesen Sie den bereitgestellten Übungskontext. Fassen Sie die Kernaussage und zwei wichtige Details in eigenen Worten zusammen. Der Text ist keine verifizierte Abschrift der verlinkten Medienquelle."
+                    else beat.adaptiveProductionPrompts.firstOrNull()?.instructionDe
+                        ?: beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
                 put("objectiveDe", beat.controllerReason)
                 put("provenance", "ORIGINAL_REPOSITORY_TASK")
             }.toString()

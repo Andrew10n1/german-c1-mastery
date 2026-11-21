@@ -65,6 +65,13 @@ object PodcastRssClient {
             categoryDe = "Gesellschaft, Politik & Goethe-C1-Debatte",
             rssUrl = "https://www.deutschlandfunk.de/der-tag-100.xml",
             websiteUrl = "https://www.deutschlandfunk.de/der-tag-100.html"
+        ),
+        PodcastFeedSpec(
+            id = "deutschland3000",
+            name = "Deutschland3000 mit Eva Schulz",
+            categoryDe = "Umgangssprache · Erzählen und Nachfragen",
+            rssUrl = "https://www.ndr.de/n-joy/podcast/podcast4504.xml",
+            websiteUrl = "https://www.ardsounds.de/sendung/deutschland3000-mit-eva-schulz/urn:ard:show:c2c6cf0ba1f70fe4/"
         )
     )
 

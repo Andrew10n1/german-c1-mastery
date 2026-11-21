@@ -554,6 +554,9 @@ interface DiagnosticDao {
     @Query("DELETE FROM offline_assessment_queue")
     suspend fun clearOfflineAssessmentQueue()
 
+    @Query("DELETE FROM saved_word_senses")
+    suspend fun clearSavedWordSenses()
+
     @Transaction
     suspend fun deleteAllLearnerData() {
         clearPillarMastery()
@@ -582,5 +585,6 @@ interface DiagnosticDao {
         clearReadingMissionSteps()
         clearOfflineAssessmentQueue()
         clearWritingSubmissions()
+        clearSavedWordSenses()
     }
 }
