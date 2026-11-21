@@ -22,8 +22,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +50,7 @@ import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -57,7 +61,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -77,10 +83,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.PillarDiagnosticSnapshot
@@ -88,6 +97,7 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
 import com.example.ui.AiOrchestrationUiState
+import com.example.ui.ExploreUiState
 import com.example.ui.components.C1RadarChart
 import com.example.ui.components.DailySectorMixVisualBar
 import com.example.ui.components.ErrorArchetypeChart
@@ -115,24 +125,33 @@ fun ControllerCenterScreen(
     selectedVibeTheme: AppVibeTheme = AppVibeTheme.PORSCHE_911,
     aiOrchestrationState: AiOrchestrationUiState,
     lastPruneCount: Int?,
-    onSelectVibeTheme: (AppVibeTheme) -> Unit = {},
-    onSelectContextTrack: (ContextTrack?) -> Unit = {},
+    onSelectVibeTheme: (AppVibeTheme) -> Unit,
+    onSelectContextTrack: (ContextTrack?) -> Unit,
     onRunAiOptimizer: () -> Unit,
     onRunParetoPruneSweep: () -> Unit,
     onRestorePrunedItem: (String) -> Unit,
-    onLaunchMistakeRepair: () -> Unit = {},
+    onLaunchMistakeRepair: () -> Unit,
+    isSessionPreparing: Boolean = false,
+    sessionPreparationError: String? = null,
     onSelectStrategy: (ControllerStrategyMode) -> Unit,
     onUpdateDailyGoal: (Int) -> Unit,
     onStartCalibration: () -> Unit = {},
     onJumpToPillarModule: (C1Pillar) -> Unit = {},
     onOpenAiStudio: () -> Unit = {},
     onResetTelemetry: () -> Unit,
-    onSetCommanderEnabled: (Boolean) -> Unit = {},
-    onPinFocusPillar: (C1Pillar?) -> Unit = {},
-    onToggleBeatType: (DailyBeatType) -> Unit = {},
-    onSetAudioSpeed: (Float) -> Unit = {},
-    onSetDifficultyOffset: (Int) -> Unit = {},
-    onResetCommanderAutopilot: () -> Unit = {},
+    onSetCommanderEnabled: (Boolean) -> Unit,
+    onPinFocusPillar: (C1Pillar?) -> Unit,
+    onToggleBeatType: (DailyBeatType) -> Unit,
+    onSetAudioSpeed: (Float) -> Unit,
+    onSetDifficultyOffset: (Int) -> Unit,
+    onResetCommanderAutopilot: () -> Unit,
+    resourceState: ExploreUiState,
+    onRefreshResources: () -> Unit,
+    onMoveSessionBeat: (DailyBeatType, Int) -> Unit,
+    onRemoveSessionBeat: (DailyBeatType) -> Unit,
+    onAddSessionBeat: (DailyBeatType) -> Unit,
+    onResetSessionQueue: () -> Unit,
+    onRegenerateSessionQueue: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -141,6 +160,41 @@ fun ControllerCenterScreen(
     var activeEngineTab by remember { mutableIntStateOf(0) }
     var showAdvancedPruner by remember { mutableStateOf(false) }
     var showAuditMatrix by remember { mutableStateOf(false) }
+    var showResetConfirmation by remember { mutableStateOf(false) }
+
+    if (showResetConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirmation = false },
+            title = { Text("Diagnose und Trainingsdaten zurücksetzen?") },
+            text = {
+                Text(
+                    "Dabei werden Diagnose- und Sessionverlauf, SRS-Zustände, Fehlerspeicher, " +
+                        "Filter, Kursfortschritt, aktive KI-Folien, KI-Wortschatz und KI-Quiz sowie " +
+                        "adaptive Aufgaben und deren Evidenz gelöscht. Säulenwerte, Tageswerte " +
+                        "und Kontextauswahl werden zurückgesetzt; die manuelle Session-Auswahl entfällt. " +
+                        "Lernbeobachtungen, Bewertungen, Aufnahmen und Profil bleiben erhalten und " +
+                        "können spätere Vorschläge weiterhin beeinflussen. Dies kann nicht rückgängig gemacht werden."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        if (showResetConfirmation) {
+                            showResetConfirmation = false
+                            onResetTelemetry()
+                        }
+                    },
+                    modifier = Modifier.testTag("confirm_reset_diagnostics_btn")
+                ) { Text("Jetzt zurücksetzen", color = palette.warningRed) }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showResetConfirmation = false },
+                    modifier = Modifier.testTag("cancel_reset_diagnostics_btn")
+                ) { Text("Abbrechen") }
+            }
+        )
+    }
 
     AmbientVibeBackdrop(modifier = modifier) {
         Column(
@@ -393,6 +447,11 @@ fun ControllerCenterScreen(
                                 Text("AI 80/20 Stint-Inhalte optimieren", color = btnFg)
                             }
                         }
+                        Text(
+                            text = "Erstellt KI-Vorschläge und kann Strategie, Schwierigkeitsstufen und Inhaltssperren ändern. KI-Inhalte sind nicht unabhängig verifiziert; bitte kritisch prüfen.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.imprintStageSubtext
+                        )
                     }
                 }
             }
@@ -422,7 +481,7 @@ fun ControllerCenterScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                text = "✓ NEUE KI-INHALTE IN TAGES-STINT EINGEBETTET",
+                                text = "KI-VORSCHLÄGE GESPEICHERT · AUSWAHL KANN VARIIEREN",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.tertiaryAccent
                             )
@@ -614,9 +673,38 @@ fun ControllerCenterScreen(
 
                         else -> {
                             // SUB-TAB 2: Steuerung & Matrix (Visible Coach Decisions, Commander Deck, Strategy, Pruner & Audit Matrix)
+                            SessionQueueEditorDeck(
+                                controlState = controlState,
+                                onMove = onMoveSessionBeat,
+                                onRemove = onRemoveSessionBeat,
+                                onAdd = onAddSessionBeat,
+                                onReset = onResetSessionQueue,
+                                onRegenerate = onRegenerateSessionQueue
+                            )
+
+                            Button(
+                                onClick = onLaunchMistakeRepair,
+                                enabled = !isSessionPreparing && controlState.dailySessionQueue.isNotEmpty(),
+                                colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
+                                modifier = Modifier.fillMaxWidth().testTag("controller_start_session_btn")
+                            ) {
+                                Text(
+                                    if (isSessionPreparing) "Session wird vorbereitet …" else "Konfigurierte Session starten",
+                                    color = contentColorOnAccent(palette.primaryAccent)
+                                )
+                            }
+                            sessionPreparationError?.let { error ->
+                                Text("Vorbereitung fehlgeschlagen: $error", color = palette.warningRed, style = MaterialTheme.typography.bodySmall)
+                            }
+
+                            ControllerResourceDeck(
+                                state = resourceState,
+                                onRefresh = onRefreshResources
+                            )
+
                             VisibleControllerFeedbackCard(controlState = controlState)
 
-                            CommanderControlDeck(
+                            ControllerCommanderDeck(
                                 config = controlState.commanderConfig,
                                 pillarSnapshots = controlState.pillarSnapshots,
                                 onSetCommanderEnabled = onSetCommanderEnabled,
@@ -624,8 +712,7 @@ fun ControllerCenterScreen(
                                 onToggleBeatType = onToggleBeatType,
                                 onSetAudioSpeed = onSetAudioSpeed,
                                 onSetDifficultyOffset = onSetDifficultyOffset,
-                                onResetAutopilot = onResetCommanderAutopilot,
-                                onLaunchConfiguredStint = onLaunchMistakeRepair
+                                onResetAutopilot = onResetCommanderAutopilot
                             )
 
             // 4. Controller Strategy Selector
@@ -789,13 +876,13 @@ fun ControllerCenterScreen(
                             }
 
                             OutlinedButton(
-                                onClick = onResetTelemetry,
+                                onClick = { showResetConfirmation = true },
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("reset_diagnostics_btn")
                             ) {
                                 Icon(Icons.Rounded.RestartAlt, contentDescription = null, tint = palette.warningRed)
                                 Spacer(Modifier.width(8.dp))
-                                Text("Alles auf 0 zurücksetzen (Neustart)", color = palette.warningRed)
+                                Text("Diagnose und Trainingsdaten zurücksetzen", color = palette.warningRed)
                             }
                         }
                     }
@@ -860,6 +947,138 @@ fun ControllerCenterScreen(
             }
 
             Spacer(Modifier.height(10.dp))
+        }
+    }
+}
+
+/** Controller-specific deck: launching the edited queue is a separate, always-visible action. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ControllerCommanderDeck(
+    config: CommanderOverrideConfig,
+    pillarSnapshots: List<PillarDiagnosticSnapshot>,
+    onSetCommanderEnabled: (Boolean) -> Unit,
+    onPinFocusPillar: (C1Pillar?) -> Unit,
+    onToggleBeatType: (DailyBeatType) -> Unit,
+    onSetAudioSpeed: (Float) -> Unit,
+    onSetDifficultyOffset: (Int) -> Unit,
+    onResetAutopilot: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("commander_control_deck"),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.dp, if (config.commanderEnabled) palette.primaryAccent else palette.borderStroke)
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        if (config.commanderEnabled) "COMMANDER MODUS AKTIV" else "AUTOPILOT · COMMANDER STEUERUNG",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    Text("Fokus und Session-Mix steuern", style = MaterialTheme.typography.bodySmall, color = palette.imprintStageSubtext)
+                }
+                Switch(
+                    checked = config.commanderEnabled,
+                    onCheckedChange = onSetCommanderEnabled,
+                    modifier = Modifier.testTag("commander_mode_switch")
+                )
+            }
+            if (config.commanderEnabled) {
+                TextButton(onClick = onResetAutopilot, modifier = Modifier.testTag("commander_reset_btn")) {
+                    Text("Auf Autopilot zurücksetzen")
+                }
+            }
+
+            Text("FOKUS-SÄULE", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ControllerCommanderChoice(
+                    label = "Auto 80/20",
+                    selected = config.pinnedFocusPillar == null,
+                    enabled = config.pinnedFocusPillar != null,
+                    tag = "cmd_pillar_auto",
+                    onClick = { onPinFocusPillar(null) }
+                )
+                pillarSnapshots.forEach { snap ->
+                    val selected = config.pinnedFocusPillar == snap.pillar
+                    ControllerCommanderChoice(
+                        label = snap.pillar.shortLabel,
+                        selected = selected,
+                        tag = "cmd_pillar_${snap.pillar.id}",
+                        onClick = { onPinFocusPillar(if (selected) null else snap.pillar) }
+                    )
+                }
+            }
+
+            Text("AKTIVE SEKTOREN (${config.enabledBeatTypes.size}/${DailyBeatType.entries.size})", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                DailyBeatType.entries.forEach { type ->
+                    val selected = type in config.enabledBeatTypes
+                    ControllerCommanderChoice(
+                        label = type.shortSectorLabel,
+                        selected = selected,
+                        enabled = !selected || config.enabledBeatTypes.size > 1,
+                        tag = "cmd_beat_${type.name}",
+                        onClick = { onToggleBeatType(type) }
+                    )
+                }
+            }
+            Text("Mindestens ein Sektortyp bleibt ausgewählt.", style = MaterialTheme.typography.bodySmall, color = palette.imprintStageSubtext)
+
+            Text("AUDIO-TEMPO", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(0.90f to "0.9×", 1.00f to "Auto", 1.15f to "1.15×").forEachIndexed { index, (speed, label) ->
+                    ControllerCommanderChoice(
+                        label = label,
+                        selected = kotlin.math.abs(config.audioSpeedBias - speed) < 0.04f,
+                        tag = "cmd_speed_$index",
+                        onClick = { onSetAudioSpeed(speed) }
+                    )
+                }
+            }
+            Text("SCHWIERIGKEIT", style = MaterialTheme.typography.labelSmall, color = palette.imprintStageSubtext)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(-1 to "−1 Klar", 0 to "Auto", 1 to "+1 C1+").forEach { (offset, label) ->
+                    ControllerCommanderChoice(
+                        label = label,
+                        selected = config.difficultyOffset == offset,
+                        tag = "cmd_difficulty_$offset",
+                        onClick = { onSetDifficultyOffset(offset) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ControllerCommanderChoice(
+    label: String,
+    selected: Boolean,
+    tag: String,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier.testTag(tag).defaultMinSize(minHeight = 40.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .semantics { this.selected = selected }
+            .clickable(enabled = enabled, onClick = onClick),
+        shape = RoundedCornerShape(10.dp),
+        color = if (selected) palette.primaryAccent else palette.imprintStageSurface,
+        border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                label,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText
+            )
         }
     }
 }

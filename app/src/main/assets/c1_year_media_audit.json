@@ -1,76 +1,52 @@
 {
   "yearAuditReport": {
-    "releaseVersion": "2026.12 · 365-Day Personal C1 Final Release",
-    "totalAnnualCapacityDays": 365,
-    "audioArchitectureSummaryDe": "Dual-Engine Echt-Audio (Null Android-Roboter-TTS): 1) Gemini 3.1 Flash Studio Mehrsprecher-Dialoge (lokal als WAV gecacht + Tempo-Steuerung) & 2) Live-RSS-MP3-Streaming echter deutscher Sender (auto motor und sport Moove, Rasenfunk, SWR Kultur, Tagesschau 100s, Deutschlandfunk) + YouTube-/Buch-Brücken.",
+    "releaseVersion": "Übungsbestand · kein C1-Zertifikat",
+    "totalAnnualCapacityDays": 0,
+    "audioArchitectureSummaryDe": "Dialogtexte können je nach verfügbarer Technik synthetisch vorgelesen werden. Externe Medien benötigen einen Zugang beim jeweiligen Anbieter; native Aufnahmen und Transkripte sind nicht für alle Szenen vorhanden.",
     "gapResolutions": [
       {
-        "dimension": "1. Natürliches Hörverstehen & Schnellsprech-Reduktionen",
-        "previousStatus": "Robotisches Android-TTS & zu wenig Mehrsprecher-/Dialektdialoge",
-        "finalReleaseSolution": "42 Mehrsprecher-Dialoge mit Gemini 3.1 Studio Audio + 16 Echt-Podcast-/Doku-Missionen (Moove, Rasenfunk, SWR, DLF, Tagesschau, Bloch/JP/Manu Thiele).",
-        "itemCountDelivered": 58
-      },
-      {
-        "dimension": "2. Spontanes Sprechen & Direktabruf (<5s) ohne Übersetzen",
-        "previousStatus": "Antwort-Latenz & Lehnübersetzungen aus EN/AR, fehlende Telefon-Ohne-Kontext-Drills",
-        "finalReleaseSolution": "Reaktionszeit-IRT (>12.5s Latenz-Detektor), 4 Telefon-/Zero-Visual-Szenarien, 3-Sekunden-Umschreibungs-Reparatur & Gegenwind-Twists.",
+        "dimension": "Hörverstehen",
+        "previousStatus": "Dialoge und Medienmissionen vorhanden, aber keine flächendeckend geprüften nativen Aufnahmen.",
+        "finalReleaseSolution": "Synthetische Vorschauen und externe Medien sind Übungen, kein Ersatz für unabhängige Hörkompetenzprüfung.",
         "itemCountDelivered": 42
       },
       {
-        "dimension": "3. Alltags-Pragmatik, Esslingen & Schwäbisch vs. Standarddeutsch",
-        "previousStatus": "Verständliche Sätze wie ‚Das steht zweimal hier‘ wurden kaum natürlich hochgestuft",
-        "finalReleaseSolution": "Register-Regler (Verständlich -> Herzlich -> Souverän C1) für Kasse, Nachbarn, Kehrwoche, Handwerker, Arzt, Wohnungssuche & schwäbische Partikeln (fei, gell).",
-        "itemCountDelivered": 18
+        "dimension": "Sprachliche Breite",
+        "previousStatus": "Starker Schwerpunkt auf bestimmten technischen, regionalen und sportlichen Situationen.",
+        "finalReleaseSolution": "Allgemeine Texte, Sprachmittlung und erklärende Grammatik ergänzen den Bestand; weitere Themen und längere Aufgaben bleiben nötig.",
+        "itemCountDelivered": 8
       },
       {
-        "dimension": "4. Kollokationen, Modalpartikeln & Funktionsverbgefüge",
-        "previousStatus": "Teilweise lose Einzelphrasen ohne FSRS-Retention",
-        "finalReleaseSolution": "220+ kontextuelle Satzrahmen-Karten mit FSRS-4.5 Power-Law-Gedächtniskurve & Zero-Word-Lists-Prinzip.",
-        "itemCountDelivered": 220
-      },
-      {
-        "dimension": "5. Mercedes-AMG / Porsche 911 / HS Esslingen Powertrain",
-        "previousStatus": "Basis-Technik abgedeckt, Lücken bei 8D/NVH-Hedging, Prüfstand-Jargon vs. Protokoll, ISO 26262",
-        "finalReleaseSolution": "Tiefe Ingenieurs-Runden: Tip-in vs. Inverter-Derating, 8D-Stirnrad-NVH, GT-Power/Simulink-Offset an der HS Esslingen, FuSi-FTTI & Bloch/AMS-Analysen.",
-        "itemCountDelivered": 24
-      },
-      {
-        "dimension": "6. SV 1845 Esslingen F-Jugend & BVB / DFB Trainerlizenz",
-        "previousStatus": "Nur U15-Einzelkarten; fehlende Eltern-Diplomatie & kindgerechte FUNiño-Kommandos",
-        "finalReleaseSolution": "Doppel-Register: Kurze Kinder-Kommandos (<6 Wörter) + Elternarbeit an der Seitenlinie + BVB-Restverteidigung/Rasenfunk/Manu-Thiele-Analysen.",
-        "itemCountDelivered": 20
-      },
-      {
-        "dimension": "7. Offizielles modulares Goethe-Zertifikat C1 (2024+)",
-        "previousStatus": "Lesen/Hören/Schreiben/Sprechen waren nicht explizit modular auditiert",
-        "finalReleaseSolution": "Alle 4 Goethe-Module systematisch verankert (125+ IRT-Proben, 28 Lehrbuch-Units, Vortrag Teil 1, Verhandlung Teil 2, Schreiben Teil 1/2).",
-        "itemCountDelivered": 125
+        "dimension": "Prüfung und Kompetenz",
+        "previousStatus": "Übungsanzahl ist kein Nachweis der Prüfungsvorbereitung oder C1-Kompetenz.",
+        "finalReleaseSolution": "Offizielle Musterprüfungen und unabhängige Bewertung ergänzen die Übungen; ein Zertifikat erteilt nur die jeweilige Prüfungsstelle.",
+        "itemCountDelivered": 0
       }
     ],
     "goetheExamMatrix": [
       {
-        "moduleCode": "LESEN (T1–T4)",
-        "officialFormatDe": "65 Min · Fachtext-Rekonstruktion, Standpunkt-Zuordnung & erweiterte Partizipialattribute",
-        "targetedSubskillsDe": "Linke Satzklammer entpacken, implizite Autorenhaltung erkennen, Lücken im kohärenten Text schließen",
-        "embeddedPracticeCount": 44
+        "moduleCode": "LESEN",
+        "officialFormatDe": "Offizielle Aufgaben und Formate: goethe.de/ins/us/en/spr/prf/ueb/pc1.html",
+        "targetedSubskillsDe": "Längere Texte, Argumentation und implizite Bedeutung üben; keine vollständige Prüfungssimulation.",
+        "embeddedPracticeCount": 0
       },
       {
-        "moduleCode": "HÖREN (T1–T4)",
-        "officialFormatDe": "40 Min · Alltagsstatements (1× hören), Experten-Interview, Gespräch & Fachvortrag",
-        "targetedSubskillsDe": "Blind-First ohne Transkript, Tonfall-/Ironie-Detektion & echte Podcasts (DLF / SWR / Rasenfunk / Moove)",
-        "embeddedPracticeCount": 58
+        "moduleCode": "HÖREN",
+        "officialFormatDe": "Offizielle Aufgaben und Formate: goethe.de/ins/us/en/spr/prf/ueb/pc1.html",
+        "targetedSubskillsDe": "Dialogtexte und Medienmissionen üben; authentisches Audio und Prüfungssimulation gesondert prüfen.",
+        "embeddedPracticeCount": 0
       },
       {
-        "moduleCode": "SCHREIBEN (T1–T2)",
-        "officialFormatDe": "75 Min · Teil 1 Diskussionsbeitrag (ca. 230 Wörter) + Teil 2 formelle/halbformelle Korrespondenz",
-        "targetedSubskillsDe": "Nominalstil, Genitiv-Präpositionen, Nomen-Verb-Verbindungen, Konjunktiv II & Gemini-C1-Stil-Chirurgie",
-        "embeddedPracticeCount": 36
+        "moduleCode": "SCHREIBEN",
+        "officialFormatDe": "Offizielle Aufgaben und Formate: goethe.de/ins/us/en/spr/prf/ueb/pc1.html",
+        "targetedSubskillsDe": "Schreibimpulse ergänzen; längere Texte und menschliches Feedback zusätzlich nötig.",
+        "embeddedPracticeCount": 0
       },
       {
-        "moduleCode": "SPRECHEN (T1–T2)",
-        "officialFormatDe": "15–20 Min · Teil 1 Strukturierter Kurzvortrag (3 Min) + Teil 2 Gemeinsame Aushandlung",
-        "targetedSubskillsDe": "Spontane Verteidigung bei Prüfer-Unterbrechung, Pro-Contra-Synthese & Konzessions-Brücken",
-        "embeddedPracticeCount": 42
+        "moduleCode": "SPRECHEN",
+        "officialFormatDe": "Offizielle Aufgaben und Formate: goethe.de/ins/us/en/spr/prf/ueb/pc1.html",
+        "targetedSubskillsDe": "Rollenspiel und Vermittlung üben; unabhängige Bewertung und Gesprächspartner zusätzlich nötig.",
+        "embeddedPracticeCount": 0
       }
     ]
   },

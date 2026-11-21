@@ -1347,6 +1347,366 @@
         "transfer": "Unbekannter Jugendfußball-Kontext: Zwei Eltern einer U11-Mannschaft haben eine kurzfristige Platzänderung nicht erfahren; die Zuständigkeit im Trainerteam war unklar. Führen Sie ein vertrauliches Feedbackgespräch mit der zuständigen erwachsenen Person, reagieren Sie auf 'Ich dachte halt, das macht jemand anders' und vereinbaren Sie, wer die Eltern bis wann über welchen Kanal informiert. 'Halt' kann hier eine Erklärung oder ein Ausweichen signalisieren; fragen Sie nach, statt Absichten zu unterstellen. Lassen Sie nach mindestens sieben Tagen ein neues Gespräch in einem weiteren Kontext menschlich beurteilen.",
         "feedback": "Modellrückmeldung: Ihr Einstieg gibt dem Gegenüber Raum, und die Bitte ist umsetzbar. 'Du hast die Eltern ignoriert' unterstellt jedoch eine Absicht; benennen Sie die nicht angekommene Platzinformation. Beim U12-Spieler ist 'Vor diesen beiden Pässen fehlte der Schulterblick' hilfreicher als ein Charakterurteil. Im EV-FMEA-Gespräch erkennen Sie Zeitdruck an, ohne offene Nachweise zu verschweigen. Halten Sie in jedem Kontext fest, wer was bis wann überprüft."
       }
+    },
+    {
+      "id": "c1x-data-evidence",
+      "title": "Daten lesen: Zusammenhang ist nicht Ursache",
+      "stage": 2,
+      "prerequisites": [],
+      "objectives": [
+        "Beobachtung, Deutung und Kausalbehauptung unterscheiden.",
+        "Grenzen einer Erhebung präzise benennen und einen Prüfschritt vorschlagen."
+      ],
+      "contexts": {
+        "GENERAL": "Evidenz und vorsichtige Schlussfolgerungen",
+        "SOCIAL": "Evidenz und vorsichtige Schlussfolgerungen",
+        "ENGINEERING": "Evidenz und vorsichtige Schlussfolgerungen",
+        "COACHING": "Evidenz und vorsichtige Schlussfolgerungen"
+      },
+      "content": {
+        "reading": "In einer fiktiven Stadt wurden während eines Probejahres zwei Bibliotheken auch sonntags geöffnet. Dort stieg die Zahl der Besuche um 15 Prozent gegenüber dem Vorjahr. Zugleich führte die Stadt kostenlose Familienausweise ein und erneuerte die Räume. Eine dritte Bibliothek blieb sonntags geschlossen; für sie liegen in diesem Beispiel keine vergleichbaren Besuchszahlen vor.\n\nDer Anstieg ist eine Beobachtung, die Ursachen sind dagegen offen. Die verlängerten Öffnungszeiten könnten eine Rolle gespielt haben; der neue Ausweis, die Räume oder andere Veränderungen könnten ebenfalls beigetragen haben. Ohne passende Vergleichsdaten lässt sich ihr jeweiliger Anteil nicht bestimmen. „Die Sonntagsöffnung führte zu 15 Prozent mehr Besuchen“ geht also über die Angaben hinaus. „Die Besuche stiegen während des Probejahres; ein ursächlicher Anteil der Öffnung ist nicht geklärt“ trennt Ergebnis und Deutung.\n\nÜbung: Formulieren Sie eine nächste Untersuchungsfrage. Muster: „Wie entwickelten sich die Besuche in vergleichbaren Bibliotheken ohne Sonntagsöffnung, wenn die übrigen Änderungen berücksichtigt werden?“ Auch ein Vergleich allein schließt nicht jede andere Erklärung aus.",
+        "listening": "A: Können wir sagen, die Sonntagsöffnung habe den Anstieg verursacht? B: Das wäre voreilig; gleichzeitig wurden die Ausweise kostenlos. A: Dann brauchen wir einen Vergleich, der diese Änderung mitdenkt.",
+        "expressions": [
+          "Die Besuche stiegen; der Beitrag der Sonntagsöffnung bleibt offen.",
+          "Die Besuche nahmen zu. Ob die Sonntagsöffnung dafür verantwortlich war, bleibt offen, weil gleichzeitig weitere Änderungen erfolgten.",
+          "Die Daten legen nahe, dass …",
+          "Ein ursächlicher Zusammenhang ist damit nicht belegt.",
+          "Eine alternative Erklärung wäre …",
+          "Um das zu prüfen, könnten wir …"
+        ],
+        "grammar": "„Könnte“ markiert eine Möglichkeit, keinen Nachweis. „Während“ bezeichnet hier Gleichzeitigkeit; aus ihr folgt nicht automatisch eine Ursache.",
+        "question": "In einer fiktiven Bibliothek stiegen die Besuche nach längeren Öffnungszeiten; gleichzeitig gab es kostenlose Ausweise. Welche Aussage ist durch diese Angaben gedeckt?",
+        "options": [
+          "Die Öffnungszeiten allein verursachten den Anstieg.",
+          "Die Besuche stiegen; der Beitrag der einzelnen Änderungen ist offen.",
+          "Kostenlose Ausweise hatten sicher keinen Einfluss.",
+          "Der Anstieg beweist einen langfristigen Trend."
+        ],
+        "correctOption": 1,
+        "explanation": "Nur B trennt beobachteten Anstieg und ungeklärte Ursache. A und C behaupten unbelegte Ursachen; D behauptet eine Entwicklung über den genannten Zeitraum hinaus.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Besuche nahmen zu. Ob die Sonntagsöffnung dafür verantwortlich war, bleibt offen, weil gleichzeitig weitere Änderungen erfolgten.",
+        "speaking": "Erklären Sie einer Bürgerinitiative den Befund in 90 Sekunden. Nennen Sie Ergebnis, zwei mögliche Erklärungen und eine offene Frage.",
+        "interaction": "Eine Person sagt: „Die Sonntagsöffnung war offensichtlich die Ursache.“ Erkennen Sie den Nutzen der Beobachtung an und erläutern Sie freundlich, warum ein Vergleich nötig ist.",
+        "writing": "Verfassen Sie eine Stellungnahme mit Befund, Einschränkung und Vorschlag für eine Folgeerhebung.",
+        "transfer": "In einer Schule steigen nach Einführung von Tablets die Noten; zugleich wurde der Unterricht umgestellt. Welche Schlüsse sind möglich und welche nicht?",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-summarise-attribution",
+      "title": "Indirekte Rede: Quelle und eigene Aussage",
+      "stage": 2,
+      "prerequisites": [],
+      "objectives": [
+        "Aussagen einer Quelle korrekt zuordnen, ohne sie als Tatsache auszugeben.",
+        "Konjunktiv I und Ersatzformen im Kontext unterscheiden."
+      ],
+      "contexts": {
+        "GENERAL": "Berichten und Quellenzuordnung",
+        "SOCIAL": "Berichten und Quellenzuordnung",
+        "ENGINEERING": "Berichten und Quellenzuordnung",
+        "COACHING": "Berichten und Quellenzuordnung"
+      },
+      "content": {
+        "reading": "In einem fiktiven Interview sagt eine Schulleiterin: „Unsere Schule benötigt mehr Räume. Die Lehrkräfte haben schon einen Antrag gestellt.“ Eine Zeitung berichtet: „Die Schulleiterin erklärt, die Schule benötige mehr Räume. Die Lehrkräfte hätten bereits einen Antrag gestellt.“ „Benötige“ markiert die indirekte Rede; bei „hätten“ ist der Konjunktiv II eine mögliche Ersatzform, weil Konjunktiv I „haben“ hier wie der Indikativ aussieht.\n\nDer Modus ordnet die Aussage einer Quelle zu; er beweist weder, dass die Aussage falsch, noch dass sie richtig ist. Wer eine eigene überprüfte Feststellung ergänzen will, muss sie erkennbar abgrenzen: „Der Antrag ging laut Eingangsbestätigung am Montag ein.“ Im Gespräch kann auch der Indikativ in indirekter Rede vorkommen; in einem Bericht ist die ausdrückliche Markierung oft hilfreich.\n\nÜbung: Geben Sie „Wir sind mit dem Termin nicht einverstanden“ als Äußerung der Elternvertretung wieder. Muster: „Die Elternvertretung erklärte, sie sei mit dem Termin nicht einverstanden.“ Nicht hinzufügen, dass der Termin tatsächlich ungeeignet sei.",
+        "listening": "A: Laut Elternvertretung sei die Information zu spät gekommen. B: Wissen wir das? A: Wir wissen zunächst nur, dass sie es so darstellt; den Versandzeitpunkt prüfen wir noch.",
+        "expressions": [
+          "Die Schulleiterin erklärt, die Schule brauche mehr Räume.",
+          "Die Mietervertretung erklärt, die Reparatur dauere zu lange; wann sie abgeschlossen sein wird, ist noch offen.",
+          "Die Sprecherin erklärte, …",
+          "Nach Angaben der Beteiligten …",
+          "Unabhängig davon lässt sich belegen, dass …",
+          "Ob dies zutrifft, ist noch offen."
+        ],
+        "grammar": "Konjunktiv I markiert häufig indirekte Rede. Fallen Formen mit dem Indikativ zusammen, kann zur Verdeutlichung Konjunktiv II verwendet werden; der Modus allein belegt keinen Wahrheitswert.",
+        "question": "Eine Sprecherin sagt: „Die Schule braucht mehr Räume.“ Welche Fassung gibt ihre Aussage ausdrücklich als indirekte Rede wieder?",
+        "options": [
+          "Die Schule brauche mehr Räume, erklärte die Sprecherin.",
+          "Die Schule braucht nachweislich mehr Räume.",
+          "Die Sprecherin widerlegte, dass die Schule Räume braucht.",
+          "Die Schule benötigte früher mehr Räume, aber heute nicht mehr."
+        ],
+        "correctOption": 0,
+        "explanation": "A markiert mit „brauche“ indirekte Rede und nennt die Quelle. B fügt einen Nachweis hinzu; C kehrt die Aussage um und D erfindet eine zeitliche Einschränkung.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Mietervertretung erklärt, die Reparatur dauere zu lange; wann sie abgeschlossen sein wird, ist noch offen.",
+        "speaking": "Berichten Sie einer Kollegin neutral, was zwei Beteiligte behauptet haben, und kennzeichnen Sie, was Sie selbst noch prüfen müssen.",
+        "interaction": "Ihr Gegenüber behandelt die Meinung einer Sprecherin als gesicherte Tatsache. Fragen Sie nach der Quelle und formulieren Sie die Aussage anschließend mit Quellenangabe neu.",
+        "writing": "Schreiben Sie eine kurze Nachricht, die eine fremde Aussage und einen unabhängig überprüften Sachverhalt getrennt wiedergibt.",
+        "transfer": "Eine Mietervertretung sagt, die Reparatur dauere zu lange. Berichten Sie darüber, ohne die Ursache oder den Ausgang zu erfinden.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-explain-passive",
+      "title": "Möglichkeit, Pflicht und Passiversatz",
+      "stage": 1,
+      "prerequisites": [],
+      "objectives": [
+        "Möglichkeit und Notwendigkeit in Passivumschreibungen unterscheiden.",
+        "Einen unklaren Verwaltungs- oder Arbeitsauftrag präzise wiedergeben."
+      ],
+      "contexts": {
+        "GENERAL": "Passiv und modale Bedeutung",
+        "SOCIAL": "Passiv und modale Bedeutung",
+        "ENGINEERING": "Passiv und modale Bedeutung",
+        "COACHING": "Passiv und modale Bedeutung"
+      },
+      "content": {
+        "reading": "Eine fiktive Bibliothek verschickt diesen Hinweis: „Der Ausweis lässt sich online verlängern. Der Antrag ist bis Freitag einzureichen.“ Der erste Satz sagt, dass die Verlängerung online möglich ist; er zwingt niemanden, diesen Weg zu wählen. Der zweite formuliert eine Pflicht oder Anforderung: Der Antrag muss bis Freitag eingereicht werden.\n\nVergleichen Sie: „Die Unterlagen können online eingereicht werden“ nennt eine Möglichkeit; „Die Unterlagen müssen online eingereicht werden“ nennt eine Verpflichtung. „Die Unterlagen sind einzureichen“ lässt offen, wer handelt. Ist die Zuständigkeit wichtig, ist eine aktive Fassung genauer: „Bitte reichen Sie die Unterlagen bis Freitag ein.“ Bei „sein + zu + Infinitiv“ ergibt sich die modale Lesart aus dem Kontext; sie kann Notwendigkeit oder Möglichkeit ausdrücken.\n\nÜbung: Erklären Sie jemandem, was „Der Termin lässt sich verschieben“ bedeutet. Muster: „Eine Verschiebung ist möglich.“ Es bedeutet nicht, dass der Termin verschoben werden muss.",
+        "listening": "A: Muss ich den Ausweis online verlängern? B: Nein. Online geht es auch, aber Sie können weiterhin vorbeikommen. A: Und die Frist? B: Der Antrag muss bis Freitag eingehen.",
+        "expressions": [
+          "Der Onlineweg kann benutzt werden.",
+          "Die Datei kann komprimiert werden; sie muss vor Freitag abgegeben werden.",
+          "etwas lässt sich erledigen",
+          "etwas ist bis Freitag einzureichen",
+          "eine Möglichkeit von einer Pflicht unterscheiden",
+          "Wer übernimmt welchen Schritt?"
+        ],
+        "grammar": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+        "question": "Im Hinweis steht: „Der Ausweis lässt sich online verlängern.“ Was folgt daraus?",
+        "options": [
+          "Die Verlängerung online ist möglich.",
+          "Die Verlängerung online ist zwingend vorgeschrieben.",
+          "Die Verlängerung ist bereits erfolgt.",
+          "Die Verlängerung ist unmöglich."
+        ],
+        "correctOption": 0,
+        "explanation": "A gibt die Möglichkeit wieder. „Lässt sich“ verpflichtet hier nicht zur Online-Nutzung und sagt nichts über eine bereits erfolgte Verlängerung.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Datei kann komprimiert werden; sie muss vor Freitag abgegeben werden.",
+        "speaking": "Erklären Sie einer Person den Unterschied zwischen einem möglichen Onlineweg und einer verbindlichen Frist.",
+        "interaction": "Eine Person hält den Onlineweg für Pflicht. Korrigieren Sie das respektvoll und fragen Sie, welcher Weg für sie zugänglich ist.",
+        "writing": "Formulieren Sie eine kurze, verständliche Mitteilung mit einer Wahlmöglichkeit und einer eindeutig benannten Frist.",
+        "transfer": "Bei einem Projekt „lässt sich“ eine Datei komprimieren, aber sie „ist vor Freitag abzugeben“. Formulieren Sie Möglichkeit und Pflicht getrennt.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-argument-concession",
+      "title": "Einwände aufnehmen, ohne die Logik zu verlieren",
+      "stage": 4,
+      "prerequisites": [],
+      "objectives": [
+        "Konzession und Gegensatz in Satzverbindungen unterscheiden.",
+        "Ein Gegenargument fair darstellen und begrenzt beantworten."
+      ],
+      "contexts": {
+        "GENERAL": "Konzession und argumentative Kohärenz",
+        "SOCIAL": "Konzession und argumentative Kohärenz",
+        "ENGINEERING": "Konzession und argumentative Kohärenz",
+        "COACHING": "Konzession und argumentative Kohärenz"
+      },
+      "content": {
+        "reading": "Eine fiktive Kommune prüft, ob ein leerstehendes Gebäude zur Begegnungsstätte werden soll. Eine Gruppe begrüßt den zusätzlichen Raum, eine andere verweist auf die laufenden Betriebskosten. Eine tragfähige Stellungnahme nennt den Einwand, bevor sie ihn abwägt: „Zwar könnte das Haus Begegnungen erleichtern; allerdings sind die jährlichen Kosten noch nicht gedeckt.“ Das Wort „zwar“ signalisiert ein eingeräumtes Argument, „allerdings“ leitet die Einschränkung im Hauptsatz ein.\n\n„Obwohl das Haus Begegnungen erleichtern könnte, sind die Kosten offen“ verwendet einen Nebensatz mit Verb am Ende. „Das Haus könnte Begegnungen erleichtern. Trotzdem sind die Kosten offen“ verbindet zwei Hauptsätze; nach „trotzdem“ steht das finite Verb an zweiter Stelle. „Trotz der offenen Kosten“ ist eine Präpositionalgruppe, kein vollständiger Nebensatz. Alle drei Varianten benötigen einen inhaltlich nachvollziehbaren Gegensatz.\n\nÜbung: Antworten Sie auf „Die Kosten sind hoch, also darf es das Haus nicht geben“. Muster: „Die Kosten müssen wir ernst nehmen. Ob ein Verzicht nötig ist, hängt aber auch davon ab, welche Finanzierungsmöglichkeiten geprüft wurden.“ Die Antwort erfindet keine gesicherte Finanzierung.",
+        "listening": "A: Das Gebäude wäre ein Gewinn für die Nachbarschaft. B: Einverstanden, aber wer trägt die laufenden Kosten? A: Das müssen wir klären, bevor wir eine Zusage geben.",
+        "expressions": [
+          "Zwar bietet das Haus einen Nutzen; allerdings sind die laufenden Kosten noch offen.",
+          "Zwar wäre das Haus ein Gewinn, allerdings muss die Finanzierung der laufenden Kosten geklärt werden.",
+          "Zwar …, allerdings …",
+          "Ein berechtigter Einwand ist …",
+          "Daraus folgt jedoch nicht zwingend, dass …",
+          "Unter der Voraussetzung, dass …"
+        ],
+        "grammar": "„Obwohl“ leitet einen Verbend-Nebensatz ein; „trotzdem“ steht im Hauptsatz vor dem finiten Verb. Ein Einwand wird nicht allein durch ein Signalwort widerlegt.",
+        "question": "Welche Verbindung ist grammatisch korrekt und stellt einen Gegensatz her: Die Kosten sind ungeklärt; der Nutzen ist möglich?",
+        "options": [
+          "Obwohl der Nutzen möglich ist, bleiben die Kosten ungeklärt.",
+          "Obwohl der Nutzen ist möglich, bleiben die Kosten ungeklärt.",
+          "Trotzdem der Nutzen möglich ist, die Kosten bleiben ungeklärt.",
+          "Weil die Kosten ungeklärt sind, obwohl ist der Nutzen möglich."
+        ],
+        "correctOption": 0,
+        "explanation": "A hat im Obwohl-Satz Verbendstellung und im Hauptsatz Verbzweitstellung. B–D verletzen die Struktur oder verknüpfen die Aussagen ungrammatisch.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Zwar wäre das Haus ein Gewinn, allerdings muss die Finanzierung der laufenden Kosten geklärt werden.",
+        "speaking": "Nehmen Sie in zwei Minuten zur Begegnungsstätte Stellung: Nutzen, starker Einwand, Antwort und Bedingung für eine Entscheidung.",
+        "interaction": "Ihr Gegenüber fürchtet steigende Kosten. Fassen Sie die Sorge fair zusammen und fragen Sie, welche Information für eine Entscheidung fehlt.",
+        "writing": "Schreiben Sie eine begründete Stellungnahme mit Gegenargument und einer expliziten Einschränkung Ihrer eigenen Position.",
+        "transfer": "Diskutieren Sie bei einer neuen Verkehrsregel einen Nutzen und ein Risiko, ohne unbekannte Zahlen zu erfinden.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-explain-participles",
+      "title": "Partizipialattribute sicher entpacken",
+      "stage": 2,
+      "prerequisites": [],
+      "objectives": [
+        "Kernnomen und Bezüge in erweiterten Attributen erkennen.",
+        "Aktive und passive Lesarten am konkreten Verb prüfen."
+      ],
+      "contexts": {
+        "GENERAL": "Komplexe Nominalgruppen lesen",
+        "SOCIAL": "Komplexe Nominalgruppen lesen",
+        "ENGINEERING": "Komplexe Nominalgruppen lesen",
+        "COACHING": "Komplexe Nominalgruppen lesen"
+      },
+      "content": {
+        "reading": "In einem fiktiven Bericht steht: „Die von der Arbeitsgruppe im Frühjahr vorgeschlagenen Änderungen wurden vorerst zurückgestellt.“ Suchen Sie zuerst das Nomen: „Änderungen“. Die Gruppe davor beantwortet, welche Änderungen gemeint sind. Entpackt lautet der Satz: „Die Änderungen, die die Arbeitsgruppe im Frühjahr vorgeschlagen hatte, wurden vorerst zurückgestellt.“\n\nVergleichen Sie „die wartenden Gäste“ und „die eingeladenen Gäste“: Im ersten Beispiel warten die Gäste selbst; im zweiten sind sie diejenigen, die eingeladen wurden. Aber Partizip II ist nicht immer passiv. „Der bereits angekommene Zug“ bezeichnet einen Zug, der angekommen ist. Ob ein Attribut möglich ist und was es bedeutet, hängt vom Verb ab. Lange Attribute können in einem Bericht Platz sparen, erschweren aber das schnelle Verstehen.\n\nÜbung: Formulieren Sie „die gestern eingetroffene Lieferung“ als Relativsatz. Muster: „die Lieferung, die gestern eingetroffen ist“. Die Lieferung wurde nicht „eingetroffen“; sie ist selbst eingetroffen.",
+        "listening": "A: Welche Änderungen sind gemeint? B: Die, die die Arbeitsgruppe im Frühjahr vorgeschlagen hat. A: Und wurden sie beschlossen? B: Nein, sie wurden vorerst zurückgestellt.",
+        "expressions": [
+          "Die von der Gruppe vorgeschlagenen Änderungen wurden zurückgestellt.",
+          "Die Beschwerden, die nach der Besprechung eingegangen sind.",
+          "das Kernnomen identifizieren",
+          "ein Attribut in einen Relativsatz auflösen",
+          "eine Änderung zurückstellen",
+          "den Bezug eindeutig machen"
+        ],
+        "grammar": "Partizip I beschreibt hier einen aktiven Vorgang. Partizip II transitiver Verben bezeichnet oft ein betroffenes Objekt; bei manchen intransitiven Verben beschreibt es ein abgeschlossenes aktives Geschehen.",
+        "question": "Was bedeutet „die gestern eingetroffene Lieferung“?",
+        "options": [
+          "Die Lieferung, die gestern eingetroffen ist.",
+          "Die Lieferung, die gestern etwas eingetroffen hat.",
+          "Die Lieferung, die morgen eintreffen soll.",
+          "Die Lieferung, die gestern verschickt werden muss."
+        ],
+        "correctOption": 0,
+        "explanation": "A löst das Attribut korrekt auf. „Eintreffen“ ist hier intransitiv; die Lieferung ist selbst eingetroffen, statt Objekt einer passiven Handlung zu sein.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Beschwerden, die nach der Besprechung eingegangen sind.",
+        "speaking": "Erklären Sie einem neuen Teammitglied den Unterschied zwischen wartenden und eingeladenen Gästen und geben Sie je ein einfaches Beispiel.",
+        "interaction": "Eine Kollegin versteht ein langes Attribut im Bericht nicht. Formulieren Sie es als Relativsatz um und fragen Sie nach, ob der Bezug jetzt klar ist.",
+        "writing": "Überarbeiten Sie einen Absatz mit zwei langen Attributen und entscheiden Sie begründet, welches Sie in einen Relativsatz auflösen.",
+        "transfer": "Entpacken Sie „die nach der Besprechung eingegangenen Beschwerden“ und nennen Sie das Kernnomen und den Zeitpunkt.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-mediate-health",
+      "title": "Sprachmittlung: verständlich, ohne Versprechen",
+      "stage": 5,
+      "prerequisites": [],
+      "objectives": [
+        "Für eine konkrete Person relevante Angaben auswählen.",
+        "Unsicherheit und offene Fragen erhalten, statt rechtliche oder medizinische Zusicherungen zu erfinden."
+      ],
+      "contexts": {
+        "GENERAL": "Adressatengerecht vermitteln",
+        "SOCIAL": "Adressatengerecht vermitteln",
+        "ENGINEERING": "Adressatengerecht vermitteln",
+        "COACHING": "Adressatengerecht vermitteln"
+      },
+      "content": {
+        "reading": "Eine fiktive Praxis schreibt: „Bei Verhinderung bitten wir um möglichst frühzeitige Absage. Ob ein Ersatztermin kurzfristig möglich ist, hängt von freien Kapazitäten ab.“ Ihre Nachbarin möchte wissen, was sie tun soll, wenn sie ihren Termin nicht wahrnehmen kann. Eine Vermittlung lautet: „Sag der Praxis möglichst früh Bescheid, falls du nicht kommen kannst. Ein Ersatztermin ist vielleicht kurzfristig möglich, aber das hängt davon ab, ob etwas frei ist. Frag am besten direkt nach.“\n\nDiese Fassung überträgt die zwei relevanten Punkte in verständliche Sprache und bewahrt die Einschränkung. „Du bekommst sofort einen neuen Termin“ wäre eine Zusicherung, die im Ausgangstext nicht steht. Ebenso wenig nennt der Text eine Gebühr oder eine bestimmte Absagefrist. „Möglichst früh“ bedeutet nicht automatisch „spätestens 24 Stunden vorher“.\n\nÜbung: Die Nachbarin kann nicht telefonieren. Formulieren Sie eine passende Rückfrage. Muster: „Kann ich den Termin auch per E-Mail absagen, und wie erfahre ich, ob ein neuer Termin frei ist?“ Der Kommunikationsweg wird erfragt, nicht behauptet.",
+        "listening": "A: Ich kann morgen nicht kommen. Bekomme ich sofort einen neuen Termin? B: Das steht nicht fest. Sag der Praxis möglichst früh Bescheid und frag nach freien Terminen.",
+        "expressions": [
+          "Ein kurzfristiger Ersatztermin hängt davon ab, ob Kapazität frei ist.",
+          "Die Veranstaltung ist kostenlos, aber eine Anmeldung ist nötig und die Plätze sind begrenzt. Fragen Sie nach, ob noch ein Platz frei ist.",
+          "Im Hinweis steht, dass …",
+          "Ob …, hängt davon ab, ob …",
+          "Dazu enthält der Text keine Angabe.",
+          "Fragen Sie am besten direkt nach."
+        ],
+        "grammar": "Indirekte Fragen mit „ob“ haben Verbendstellung. Möglichkeit und Zusage sind unterschiedliche Aussagen: „vielleicht möglich“ ist nicht „garantiert“.",
+        "question": "Ein fiktiver Praxishinweis lautet: „Kurzfristige Ersatztermine hängen von freien Kapazitäten ab.“ Welche Vermittlung bewahrt die Einschränkung?",
+        "options": [
+          "Ein kurzfristiger Ersatztermin hängt von freien Kapazitäten ab; fragen Sie bei der Praxis nach.",
+          "Ein Ersatztermin wird immer am nächsten Tag angeboten.",
+          "Es gibt grundsätzlich keine Ersatztermine.",
+          "Für jede Absage wird eine Gebühr fällig."
+        ],
+        "correctOption": 0,
+        "explanation": "A erhält die Bedingung und empfiehlt eine Rückfrage. B und C behaupten zu viel; eine Gebühr wird im Hinweis nicht erwähnt.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Veranstaltung ist kostenlos, aber eine Anmeldung ist nötig und die Plätze sind begrenzt. Fragen Sie nach, ob noch ein Platz frei ist.",
+        "speaking": "Erklären Sie Ihrer Nachbarin die zwei wichtigsten Punkte ohne Fachsprache und benennen Sie, was nur die Praxis beantworten kann.",
+        "interaction": "Ihre Nachbarin fragt: „Muss ich genau 24 Stunden vorher absagen?“ Antworten Sie nur auf Basis des Hinweises und formulieren Sie eine Nachfrage.",
+        "writing": "Verfassen Sie eine kurze barrierearme Nachricht mit klarer Handlung, Einschränkung und Rückfrage, ohne medizinischen Rat zu erfinden.",
+        "transfer": "Vermitteln Sie eine Veranstaltungsinformation: Eintritt ist frei, Anmeldung erforderlich, Plätze begrenzt. Vermeiden Sie die Zusicherung eines sicheren Platzes.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-revise-cohesion",
+      "title": "Textzusammenhang: Bezüge und Perspektiven",
+      "stage": 5,
+      "prerequisites": [],
+      "objectives": [
+        "Mehrdeutige Pronomen und unklare Bezüge auflösen.",
+        "Sätze so verbinden, dass Kontrast und Perspektive erkennbar bleiben."
+      ],
+      "contexts": {
+        "GENERAL": "Kohäsion und missverständliche Pronomen",
+        "SOCIAL": "Kohäsion und missverständliche Pronomen",
+        "ENGINEERING": "Kohäsion und missverständliche Pronomen",
+        "COACHING": "Kohäsion und missverständliche Pronomen"
+      },
+      "content": {
+        "reading": "Ein fiktiver Veranstaltungsbericht enthält den Satz: „Die Leiterin sprach mit der Referentin, nachdem sie ihren Vortrag beendet hatte.“ Wer hat den Vortrag beendet? Grammatisch kann „sie“ auf beide Personen weisen. Der Zusammenhang könnte die Frage klären, muss es aber nicht. Wenn die Referentin gemeint ist, schafft die Wiederholung des Nomens Klarheit: „Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.“ Wiederholung ist hier kein Stilfehler, sondern eine Hilfe für Leserinnen und Leser.\n\nAuch Konnektoren setzen Beziehungen voraus. „Die Veranstaltung war gut besucht. Deshalb wurden mehr Stühle benötigt“ stellt eine Ursache-Folge-Beziehung her. „Die Veranstaltung war gut besucht. Dennoch blieben einige Plätze leer“ bezeichnet einen Gegensatz, der plausibel ist, wenn die Kapazität groß war. Ein elegantes Verbindungswort ersetzt keine nachvollziehbare Beziehung.\n\nÜbung: Schreiben Sie den ersten Satz um, falls die Leiterin ihren eigenen Vortrag beendet hat. Muster: „Nachdem die Leiterin ihren Vortrag beendet hatte, sprach sie mit der Referentin.“ Prüfen Sie, ob „ihren“ im konkreten Zusammenhang eindeutig ist.",
+        "listening": "A: Wer hatte den Vortrag beendet? B: Die Referentin. A: Dann nennen wir sie noch einmal, sonst ist „sie“ nicht eindeutig.",
+        "expressions": [
+          "Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.",
+          "Die Leiterin sprach mit der Referentin, nachdem diese ihren Vortrag beendet hatte.",
+          "sich auf eine Person beziehen",
+          "einen unklaren Bezug auflösen",
+          "einen Gegensatz deutlich machen",
+          "die Perspektive wechseln"
+        ],
+        "grammar": "Pronomen können bei mehreren möglichen Bezugspersonen mehrdeutig sein. Ein wiederholtes Nomen oder ein umgestellter Satz kann den Bezug klären.",
+        "question": "„Die Leiterin sprach mit der Referentin, nachdem sie ihren Vortrag beendet hatte.“ Was ist ohne weiteren Kontext unklar?",
+        "options": [
+          "Welche der beiden Frauen ihren Vortrag beendet hatte.",
+          "Ob überhaupt zwei Personen erwähnt werden.",
+          "Ob der Satz ein Verb enthält.",
+          "Ob ein Gespräch stattfand."
+        ],
+        "correctOption": 0,
+        "explanation": "„Sie“ und „ihren“ können sich ohne weiteren Kontext auf verschiedene Personen beziehen. Das Gespräch und die beiden Personen sind dagegen genannt.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Die Leiterin sprach mit der Referentin, nachdem diese ihren Vortrag beendet hatte.",
+        "speaking": "Erklären Sie einer Kollegin das Problem im Satz und bieten Sie eine eindeutige Fassung für die Referentin an.",
+        "interaction": "Ihr Gegenüber verteidigt das Pronomen als „eleganter“. Erläutern Sie den Nutzen der Wiederholung, ohne die Person abzuwerten.",
+        "writing": "Schreiben Sie einen kurzen Bericht und prüfen Sie jedes Pronomen mit mehreren möglichen Bezugspersonen; überarbeiten Sie mindestens einen Bezug.",
+        "transfer": "Prüfen Sie „Der Arzt rief den Nachbarn an, nachdem er zurückgekehrt war“ auf Mehrdeutigkeit und formulieren Sie beide Lesarten.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
+    },
+    {
+      "id": "c1x-data-percent",
+      "title": "Prozent und Prozentpunkte unterscheiden",
+      "stage": 2,
+      "prerequisites": [],
+      "objectives": [
+        "Eine absolute Differenz von Prozentanteilen von einer relativen Veränderung unterscheiden.",
+        "Eine Zahl mit Bezugsgröße und Einschränkung erläutern."
+      ],
+      "contexts": {
+        "GENERAL": "Zahlen in einem Bericht einordnen",
+        "SOCIAL": "Zahlen in einem Bericht einordnen",
+        "ENGINEERING": "Zahlen in einem Bericht einordnen",
+        "COACHING": "Zahlen in einem Bericht einordnen"
+      },
+      "content": {
+        "reading": "In einem fiktiven Kurs steigt der Anteil bestandener Aufgaben von 40 Prozent auf 50 Prozent. Die Differenz beträgt zehn Prozentpunkte: 50 minus 40. Relativ zum Ausgangswert entspricht das einer Steigerung um 25 Prozent: zehn geteilt durch 40. Beide Aussagen beschreiben dieselbe Veränderung, aber sie benutzen unterschiedliche Bezugsgrößen. „Um zehn Prozent gestiegen“ wäre hier ungenau und als relative Steigerung falsch.\n\nFür eine faire Interpretation fehlt noch mehr: Wie viele Aufgaben wurden bearbeitet? War der zweite Test vergleichbar schwierig? Waren die Teilnehmenden dieselben? Aus den beiden Anteilen allein folgt weder eine Ursache noch ein langfristiger Trend. Bei kleinen Gruppen kann schon eine einzelne Person den Anteil deutlich verändern.\n\nÜbung: Ein Anteil sinkt von 30 auf 27 Prozent. Muster: Er sinkt um drei Prozentpunkte; relativ zum Ausgangswert von 30 Prozent beträgt der Rückgang zehn Prozent. Die Angabe „um drei Prozent“ wäre für die Punktdifferenz missverständlich.",
+        "listening": "A: Wir sind von 40 auf 50 Prozent gestiegen. B: Also um zehn Prozent? A: Um zehn Prozentpunkte; relativ zum Ausgangswert sind es 25 Prozent.",
+        "expressions": [
+          "Der Anteil stieg von 40 auf 50 Prozent, also um zehn Prozentpunkte.",
+          "Der Anteil steigt um zehn Prozentpunkte; relativ zum Ausgangswert von 20 Prozent ist das ein Anstieg um 50 Prozent.",
+          "um zehn Prozentpunkte steigen",
+          "relativ zum Ausgangswert",
+          "die Bezugsgröße nennen",
+          "eine Veränderung vorsichtig interpretieren"
+        ],
+        "grammar": "„Von … auf …“ bezeichnet Anfangs- und Endwert. Prozentpunkte nennen die Differenz zweier Prozentanteile; Prozent können eine relative Veränderung beschreiben.",
+        "question": "Ein Anteil steigt von 40 % auf 50 %. Wie groß ist die absolute Veränderung des Anteils?",
+        "options": [
+          "10 Prozentpunkte",
+          "10 Prozent relativ zum Ausgangswert",
+          "50 Prozentpunkte",
+          "25 Prozentpunkte"
+        ],
+        "correctOption": 0,
+        "explanation": "50 % minus 40 % sind zehn Prozentpunkte. Relativ zum Ausgangswert 40 % sind zehn geteilt durch 40 eine Steigerung um 25 %.",
+        "controlledPrompt": "Formulieren Sie das Kernergebnis in einem eigenen Satz.",
+        "controlledModel": "Der Anteil steigt um zehn Prozentpunkte; relativ zum Ausgangswert von 20 Prozent ist das ein Anstieg um 50 Prozent.",
+        "speaking": "Erklären Sie einem Publikum den Unterschied zwischen zehn Prozentpunkten und einer relativen Steigerung um 25 Prozent.",
+        "interaction": "Eine Person sagt „Das sind zehn Prozent Wachstum“. Fragen Sie nach der Bezugsgröße und erläutern Sie die beiden möglichen Maße.",
+        "writing": "Berichten Sie über eine Änderung von 30 % auf 27 % und benennen Sie eine Information, die zur Interpretation fehlt.",
+        "transfer": "Ein Anteil steigt von 20 % auf 30 %. Nennen Sie die Differenz in Prozentpunkten und die relative Veränderung zum Ausgangswert.",
+        "feedback": "Vergleichen Sie Ihre Antwort mit dem Modell und prüfen Sie, ob Sie Einschränkungen und Quelle bewahrt haben."
+      }
     }
   ],
   "visualLessonDecks": {
@@ -4905,6 +5265,830 @@
           2
         ]
       }
+    },
+    "c1x-data-evidence": {
+      "modelTitle": "Evidenz und vorsichtige Schlussfolgerungen",
+      "diagramType": "PIPELINE",
+      "visualHook": "„Könnte“ markiert eine Möglichkeit, keinen Nachweis. „Während“ bezeichnet hier Gleichzeitigkeit; aus ihr folgt nicht automatisch eine Ursache.",
+      "steps": [
+        {
+          "tag": "1 · BEFUND",
+          "title": "Was wurde beobachtet?",
+          "caption": "Die Zahl der Besuche stieg im Probejahr; das ist der berichtete Befund.",
+          "nodes": [
+            "BEFUND",
+            "DEUTUNG",
+            "GRENZE"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · DEUTUNG",
+          "title": "Welche Erklärung ist möglich?",
+          "caption": "Auch kostenlose Ausweise und neue Räume könnten zum Anstieg beigetragen haben.",
+          "nodes": [
+            "BEFUND",
+            "DEUTUNG",
+            "GRENZE"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · GRENZE",
+          "title": "Was bleibt offen?",
+          "caption": "Ohne Vergleich lässt sich der Anteil der Sonntagsöffnung nicht bestimmen.",
+          "nodes": [
+            "BEFUND",
+            "DEUTUNG",
+            "GRENZE"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Evidenz und vorsichtige Schlussfolgerungen",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Die Sonntagsöffnung hat den Anstieg bewiesen.",
+          "c1Phrase": "Die Besuche stiegen; der Beitrag der Sonntagsöffnung bleibt offen.",
+          "grammarHint": "„Könnte“ markiert eine Möglichkeit, keinen Nachweis. „Während“ bezeichnet hier Gleichzeitigkeit; aus ihr folgt nicht automatisch eine Ursache."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Formulierung markiert eine mögliche, nicht belegte Erklärung?",
+        "options": [
+          "Die Öffnung könnte zum Anstieg beigetragen haben.",
+          "Die Öffnung beweist den Anstieg.",
+          "Die Öffnung war nachweislich der einzige Grund."
+        ],
+        "correctIndex": 0,
+        "explanation": "„Könnte“ markiert Möglichkeit; ein Beweis oder ein Alleingrund wird nicht behauptet."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "bleibt jedoch offen.",
+          "der Sonntagsöffnung",
+          "der Beitrag",
+          "Die Besuche stiegen,"
+        ],
+        "targetOrder": [
+          "Die Besuche stiegen,",
+          "der Beitrag",
+          "der Sonntagsöffnung",
+          "bleibt jedoch offen."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Die Sonntagsöffnung hat den Anstieg bewiesen.",
+        "diagnosis": "„Könnte“ markiert eine Möglichkeit, keinen Nachweis. „Während“ bezeichnet hier Gleichzeitigkeit; aus ihr folgt nicht automatisch eine Ursache.",
+        "after": "Die Besuche stiegen; der Beitrag der Sonntagsöffnung bleibt offen.",
+        "steps": [
+          "Die Zahl der Besuche stieg im Probejahr; das ist der berichtete Befund.",
+          "Auch kostenlose Ausweise und neue Räume könnten zum Anstieg beigetragen haben.",
+          "Ohne Vergleich lässt sich der Anteil der Sonntagsöffnung nicht bestimmen."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-summarise-attribution": {
+      "modelTitle": "Berichten und Quellenzuordnung",
+      "diagramType": "PIPELINE",
+      "visualHook": "Konjunktiv I markiert häufig indirekte Rede. Fallen Formen mit dem Indikativ zusammen, kann zur Verdeutlichung Konjunktiv II verwendet werden; der Modus allein belegt keinen Wahrheitswert.",
+      "steps": [
+        {
+          "tag": "1 · QUELLE",
+          "title": "Wer sagt es?",
+          "caption": "Nennen Sie die Sprecherin: Die Aussage gehört zunächst ihr.",
+          "nodes": [
+            "QUELLE",
+            "MODUS",
+            "GRENZE"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · MODUS",
+          "title": "Wie wird berichtet?",
+          "caption": "„Die Schule brauche“ markiert indirekte Rede; im Plural kann „hätten“ eine gleichlautende Form ersetzen.",
+          "nodes": [
+            "QUELLE",
+            "MODUS",
+            "GRENZE"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · GRENZE",
+          "title": "Was weiß ich selbst?",
+          "caption": "Ein Hinweis auf die Quelle ist kein Nachweis für oder gegen die Aussage.",
+          "nodes": [
+            "QUELLE",
+            "MODUS",
+            "GRENZE"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Berichten und Quellenzuordnung",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Die Schule braucht ganz sicher mehr Räume.",
+          "c1Phrase": "Die Schulleiterin erklärt, die Schule brauche mehr Räume.",
+          "grammarHint": "Konjunktiv I markiert häufig indirekte Rede. Fallen Formen mit dem Indikativ zusammen, kann zur Verdeutlichung Konjunktiv II verwendet werden; der Modus allein belegt keinen Wahrheitswert."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Form ersetzt „sie haben“ zur ausdrücklichen Markierung indirekter Rede?",
+        "options": [
+          "sie hätten",
+          "sie hatten gestern",
+          "sie haben tatsächlich"
+        ],
+        "correctIndex": 0,
+        "explanation": "„Hätten“ ist hier eine Konjunktiv-II-Ersatzform. Der Kontext klärt, ob Bericht oder Irrealität gemeint ist."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "mehr Räume.",
+          "brauche",
+          "die Schule",
+          "Die Schulleiterin erklärt,"
+        ],
+        "targetOrder": [
+          "Die Schulleiterin erklärt,",
+          "die Schule",
+          "brauche",
+          "mehr Räume."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Die Schule braucht ganz sicher mehr Räume.",
+        "diagnosis": "Konjunktiv I markiert häufig indirekte Rede. Fallen Formen mit dem Indikativ zusammen, kann zur Verdeutlichung Konjunktiv II verwendet werden; der Modus allein belegt keinen Wahrheitswert.",
+        "after": "Die Schulleiterin erklärt, die Schule brauche mehr Räume.",
+        "steps": [
+          "Nennen Sie die Sprecherin: Die Aussage gehört zunächst ihr.",
+          "„Die Schule brauche“ markiert indirekte Rede; im Plural kann „hätten“ eine gleichlautende Form ersetzen.",
+          "Ein Hinweis auf die Quelle ist kein Nachweis für oder gegen die Aussage."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-explain-passive": {
+      "modelTitle": "Passiv und modale Bedeutung",
+      "diagramType": "PIPELINE",
+      "visualHook": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+      "steps": [
+        {
+          "tag": "1 · MÖGLICH",
+          "title": "Welche Option besteht?",
+          "caption": "„Der Ausweis lässt sich online verlängern“ bezeichnet hier eine Möglichkeit.",
+          "nodes": [
+            "MÖGLICH",
+            "PFLICHT",
+            "HANDELNDE"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · PFLICHT",
+          "title": "Was ist verlangt?",
+          "caption": "„Der Antrag ist bis Freitag einzureichen“ nennt im gegebenen Hinweis eine Anforderung.",
+          "nodes": [
+            "MÖGLICH",
+            "PFLICHT",
+            "HANDELNDE"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · HANDELNDE",
+          "title": "Wer tut es?",
+          "caption": "Das Passiv nennt die handelnde Person nicht; ein aktiver Auftrag kann sie klären.",
+          "nodes": [
+            "MÖGLICH",
+            "PFLICHT",
+            "HANDELNDE"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Passiv und modale Bedeutung",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Der Onlineweg muss benutzt werden.",
+          "c1Phrase": "Der Onlineweg kann benutzt werden.",
+          "grammarHint": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Aussage bezeichnet eine Pflicht?",
+        "options": [
+          "Der Antrag muss bis Freitag eingehen.",
+          "Der Antrag kann online eingehen.",
+          "Der Antrag lässt sich online einreichen."
+        ],
+        "correctIndex": 0,
+        "explanation": "„Muss“ formuliert eine Verpflichtung. „Kann“ und „lässt sich“ nennen in diesen Beispielen Möglichkeiten."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "einzureichen.",
+          "bis Freitag",
+          "ist",
+          "Der Antrag"
+        ],
+        "targetOrder": [
+          "Der Antrag",
+          "ist",
+          "bis Freitag",
+          "einzureichen."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Der Onlineweg muss benutzt werden.",
+        "diagnosis": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+        "after": "Der Onlineweg kann benutzt werden.",
+        "steps": [
+          "„Der Ausweis lässt sich online verlängern“ bezeichnet hier eine Möglichkeit.",
+          "„Der Antrag ist bis Freitag einzureichen“ nennt im gegebenen Hinweis eine Anforderung.",
+          "Das Passiv nennt die handelnde Person nicht; ein aktiver Auftrag kann sie klären."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-argument-concession": {
+      "modelTitle": "Konzession und argumentative Kohärenz",
+      "diagramType": "PIPELINE",
+      "visualHook": "„Obwohl“ leitet einen Verbend-Nebensatz ein; „trotzdem“ steht im Hauptsatz vor dem finiten Verb. Ein Einwand wird nicht allein durch ein Signalwort widerlegt.",
+      "steps": [
+        {
+          "tag": "1 · EINRÄUMEN",
+          "title": "Welches Argument zählt?",
+          "caption": "„Zwar“ macht sichtbar, dass das Gegenargument Gewicht haben kann.",
+          "nodes": [
+            "EINRÄUMEN",
+            "ABWÄGEN",
+            "PRÜFEN"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · ABWÄGEN",
+          "title": "Was schränkt es ein?",
+          "caption": "„Allerdings“ leitet im Hauptsatz die offene Kostenfrage ein.",
+          "nodes": [
+            "EINRÄUMEN",
+            "ABWÄGEN",
+            "PRÜFEN"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · PRÜFEN",
+          "title": "Was würde entscheiden?",
+          "caption": "Eine Finanzierungsprüfung ist ein nächster Schritt, kein bereits bewiesenes Ergebnis.",
+          "nodes": [
+            "EINRÄUMEN",
+            "ABWÄGEN",
+            "PRÜFEN"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Konzession und argumentative Kohärenz",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Der Nutzen ist gut. Die Kosten sind schlecht.",
+          "c1Phrase": "Zwar bietet das Haus einen Nutzen; allerdings sind die laufenden Kosten noch offen.",
+          "grammarHint": "„Obwohl“ leitet einen Verbend-Nebensatz ein; „trotzdem“ steht im Hauptsatz vor dem finiten Verb. Ein Einwand wird nicht allein durch ein Signalwort widerlegt."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Fassung hat nach „trotzdem“ die richtige Wortstellung?",
+        "options": [
+          "Trotzdem bleiben die Kosten offen.",
+          "Trotzdem die Kosten bleiben offen.",
+          "Trotzdem bleiben offen die Kosten sind."
+        ],
+        "correctIndex": 0,
+        "explanation": "„Trotzdem“ steht im Vorfeld; das finite Verb „bleiben“ folgt an zweiter Stelle."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "die Kosten offen.",
+          "bleiben",
+          "erkennbar ist,",
+          "Obwohl der Nutzen"
+        ],
+        "targetOrder": [
+          "Obwohl der Nutzen",
+          "erkennbar ist,",
+          "bleiben",
+          "die Kosten offen."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Der Nutzen ist gut. Die Kosten sind schlecht.",
+        "diagnosis": "„Obwohl“ leitet einen Verbend-Nebensatz ein; „trotzdem“ steht im Hauptsatz vor dem finiten Verb. Ein Einwand wird nicht allein durch ein Signalwort widerlegt.",
+        "after": "Zwar bietet das Haus einen Nutzen; allerdings sind die laufenden Kosten noch offen.",
+        "steps": [
+          "„Zwar“ macht sichtbar, dass das Gegenargument Gewicht haben kann.",
+          "„Allerdings“ leitet im Hauptsatz die offene Kostenfrage ein.",
+          "Eine Finanzierungsprüfung ist ein nächster Schritt, kein bereits bewiesenes Ergebnis."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-explain-participles": {
+      "modelTitle": "Komplexe Nominalgruppen lesen",
+      "diagramType": "PIPELINE",
+      "visualHook": "Partizip I beschreibt hier einen aktiven Vorgang. Partizip II transitiver Verben bezeichnet oft ein betroffenes Objekt; bei manchen intransitiven Verben beschreibt es ein abgeschlossenes aktives Geschehen.",
+      "steps": [
+        {
+          "tag": "1 · KERN",
+          "title": "Wo ist das Nomen?",
+          "caption": "Bei „die gestern eingetroffene Lieferung“ ist „Lieferung“ der Kern.",
+          "nodes": [
+            "KERN",
+            "BEZUG",
+            "AUFLÖSEN"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · BEZUG",
+          "title": "Was geschieht damit?",
+          "caption": "Die Lieferung ist eingetroffen; sie ist hier nicht Objekt einer passiven Handlung.",
+          "nodes": [
+            "KERN",
+            "BEZUG",
+            "AUFLÖSEN"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · AUFLÖSEN",
+          "title": "Wie lautet der Relativsatz?",
+          "caption": "„Die Lieferung, die gestern eingetroffen ist“ macht den Bezug sichtbar.",
+          "nodes": [
+            "KERN",
+            "BEZUG",
+            "AUFLÖSEN"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Komplexe Nominalgruppen lesen",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "die von der Gruppe vorgeschlagenen Änderungen",
+          "c1Phrase": "die Änderungen, die die Gruppe vorgeschlagen hat",
+          "grammarHint": "Partizip I beschreibt hier einen aktiven Vorgang. Partizip II transitiver Verben bezeichnet oft ein betroffenes Objekt; bei manchen intransitiven Verben beschreibt es ein abgeschlossenes aktives Geschehen."
+        }
+      },
+      "microCheck": {
+        "prompt": "Was bedeutet „die eingeladenen Gäste“?",
+        "options": [
+          "Die Gäste, die eingeladen wurden.",
+          "Die Gäste, die alle anderen eingeladen haben.",
+          "Die Gäste, die gerade warten müssen."
+        ],
+        "correctIndex": 0,
+        "explanation": "Das transitive „einladen“ bezieht sich hier auf die eingeladenen Personen."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "wird geprüft.",
+          "eingetroffen ist,",
+          "die gestern",
+          "Die Lieferung,"
+        ],
+        "targetOrder": [
+          "Die Lieferung,",
+          "die gestern",
+          "eingetroffen ist,",
+          "wird geprüft."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "die von der Gruppe vorgeschlagenen Änderungen",
+        "diagnosis": "Partizip I beschreibt hier einen aktiven Vorgang. Partizip II transitiver Verben bezeichnet oft ein betroffenes Objekt; bei manchen intransitiven Verben beschreibt es ein abgeschlossenes aktives Geschehen.",
+        "after": "die Änderungen, die die Gruppe vorgeschlagen hat",
+        "steps": [
+          "Bei „die gestern eingetroffene Lieferung“ ist „Lieferung“ der Kern.",
+          "Die Lieferung ist eingetroffen; sie ist hier nicht Objekt einer passiven Handlung.",
+          "„Die Lieferung, die gestern eingetroffen ist“ macht den Bezug sichtbar."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-mediate-health": {
+      "modelTitle": "Adressatengerecht vermitteln",
+      "diagramType": "PIPELINE",
+      "visualHook": "Indirekte Fragen mit „ob“ haben Verbendstellung. Möglichkeit und Zusage sind unterschiedliche Aussagen: „vielleicht möglich“ ist nicht „garantiert“.",
+      "steps": [
+        {
+          "tag": "1 · AUSWÄHLEN",
+          "title": "Was braucht die Person?",
+          "caption": "Früh absagen und nach einem Ersatztermin fragen sind hier relevant.",
+          "nodes": [
+            "AUSWÄHLEN",
+            "BEGRENZEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · BEGRENZEN",
+          "title": "Welche Bedingung gilt?",
+          "caption": "Ein kurzfristiger Termin hängt von freien Kapazitäten ab.",
+          "nodes": [
+            "AUSWÄHLEN",
+            "BEGRENZEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · KLÄREN",
+          "title": "Was steht nicht im Text?",
+          "caption": "Die genaue Frist und der Kommunikationsweg müssen gegebenenfalls erfragt werden.",
+          "nodes": [
+            "AUSWÄHLEN",
+            "BEGRENZEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Adressatengerecht vermitteln",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Du bekommst garantiert sofort einen Ersatztermin.",
+          "c1Phrase": "Ein kurzfristiger Ersatztermin hängt davon ab, ob Kapazität frei ist.",
+          "grammarHint": "Indirekte Fragen mit „ob“ haben Verbendstellung. Möglichkeit und Zusage sind unterschiedliche Aussagen: „vielleicht möglich“ ist nicht „garantiert“."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Aussage fügt dem Praxishinweis unzulässig etwas hinzu?",
+        "options": [
+          "Sie bekommen garantiert sofort einen Ersatztermin.",
+          "Ein Ersatztermin hängt von freien Kapazitäten ab.",
+          "Fragen Sie bei der Praxis nach."
+        ],
+        "correctIndex": 0,
+        "explanation": "Die Quelle verspricht keinen sofortigen Termin; sie nennt ausdrücklich eine Bedingung."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "bei der Praxis erfragen.",
+          "müssen Sie",
+          "kurzfristig frei ist,",
+          "Ob ein Termin"
+        ],
+        "targetOrder": [
+          "Ob ein Termin",
+          "kurzfristig frei ist,",
+          "müssen Sie",
+          "bei der Praxis erfragen."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Du bekommst garantiert sofort einen Ersatztermin.",
+        "diagnosis": "Indirekte Fragen mit „ob“ haben Verbendstellung. Möglichkeit und Zusage sind unterschiedliche Aussagen: „vielleicht möglich“ ist nicht „garantiert“.",
+        "after": "Ein kurzfristiger Ersatztermin hängt davon ab, ob Kapazität frei ist.",
+        "steps": [
+          "Früh absagen und nach einem Ersatztermin fragen sind hier relevant.",
+          "Ein kurzfristiger Termin hängt von freien Kapazitäten ab.",
+          "Die genaue Frist und der Kommunikationsweg müssen gegebenenfalls erfragt werden."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-revise-cohesion": {
+      "modelTitle": "Kohäsion und missverständliche Pronomen",
+      "diagramType": "PIPELINE",
+      "visualHook": "Pronomen können bei mehreren möglichen Bezugspersonen mehrdeutig sein. Ein wiederholtes Nomen oder ein umgestellter Satz kann den Bezug klären.",
+      "steps": [
+        {
+          "tag": "1 · SUCHEN",
+          "title": "Welche Personen kommen vor?",
+          "caption": "Leiterin und Referentin können beide als Bezug für „sie“ infrage kommen.",
+          "nodes": [
+            "SUCHEN",
+            "PRÜFEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · PRÜFEN",
+          "title": "Was sagt der Kontext?",
+          "caption": "Ohne weitere Angaben bleibt unklar, wer den Vortrag beendet hat.",
+          "nodes": [
+            "SUCHEN",
+            "PRÜFEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · KLÄREN",
+          "title": "Wie wird es eindeutig?",
+          "caption": "Nennen Sie die gemeinte Person erneut oder formulieren Sie den Satz um.",
+          "nodes": [
+            "SUCHEN",
+            "PRÜFEN",
+            "KLÄREN"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Kohäsion und missverständliche Pronomen",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Sie sprach mit ihr, nachdem sie fertig war.",
+          "c1Phrase": "Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.",
+          "grammarHint": "Pronomen können bei mehreren möglichen Bezugspersonen mehrdeutig sein. Ein wiederholtes Nomen oder ein umgestellter Satz kann den Bezug klären."
+        }
+      },
+      "microCheck": {
+        "prompt": "Welche Fassung macht eindeutig, dass die Referentin fertig war?",
+        "options": [
+          "Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.",
+          "Nachdem sie fertig war, sprach sie mit ihr.",
+          "Sie sprach mit ihr und war fertig."
+        ],
+        "correctIndex": 0,
+        "explanation": "Das wiederholte Nomen legt fest, welche Person den Vortrag beendet hatte."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "mit ihr.",
+          "sprach die Leiterin",
+          "ihren Vortrag beendet hatte,",
+          "Nachdem die Referentin"
+        ],
+        "targetOrder": [
+          "Nachdem die Referentin",
+          "ihren Vortrag beendet hatte,",
+          "sprach die Leiterin",
+          "mit ihr."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Sie sprach mit ihr, nachdem sie fertig war.",
+        "diagnosis": "Pronomen können bei mehreren möglichen Bezugspersonen mehrdeutig sein. Ein wiederholtes Nomen oder ein umgestellter Satz kann den Bezug klären.",
+        "after": "Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.",
+        "steps": [
+          "Leiterin und Referentin können beide als Bezug für „sie“ infrage kommen.",
+          "Ohne weitere Angaben bleibt unklar, wer den Vortrag beendet hat.",
+          "Nennen Sie die gemeinte Person erneut oder formulieren Sie den Satz um."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "c1x-data-percent": {
+      "modelTitle": "Zahlen in einem Bericht einordnen",
+      "diagramType": "PIPELINE",
+      "visualHook": "„Von … auf …“ bezeichnet Anfangs- und Endwert. Prozentpunkte nennen die Differenz zweier Prozentanteile; Prozent können eine relative Veränderung beschreiben.",
+      "steps": [
+        {
+          "tag": "1 · AUSGANG",
+          "title": "Welcher Bezugswert?",
+          "caption": "Der Ausgangsanteil beträgt 40 Prozent.",
+          "nodes": [
+            "AUSGANG",
+            "DIFFERENZ",
+            "RELATIV"
+          ],
+          "highlightIndex": 0
+        },
+        {
+          "tag": "2 · DIFFERENZ",
+          "title": "Wie viele Prozentpunkte?",
+          "caption": "50 minus 40 ergibt zehn Prozentpunkte.",
+          "nodes": [
+            "AUSGANG",
+            "DIFFERENZ",
+            "RELATIV"
+          ],
+          "highlightIndex": 1
+        },
+        {
+          "tag": "3 · RELATIV",
+          "title": "Wie groß im Verhältnis?",
+          "caption": "Zehn geteilt durch 40 ergibt 0,25, also 25 Prozent des Ausgangswerts.",
+          "nodes": [
+            "AUSGANG",
+            "DIFFERENZ",
+            "RELATIV"
+          ],
+          "highlightIndex": 2
+        }
+      ],
+      "contextTransforms": {
+        "GENERAL": {
+          "sceneLabel": "Zahlen in einem Bericht einordnen",
+          "avoidLabel": "Ungenau oder mehrdeutig",
+          "avoidPhrase": "Der Anteil stieg von 40 auf 50 Prozent, also um zehn Prozent.",
+          "c1Phrase": "Der Anteil stieg von 40 auf 50 Prozent, also um zehn Prozentpunkte.",
+          "grammarHint": "„Von … auf …“ bezeichnet Anfangs- und Endwert. Prozentpunkte nennen die Differenz zweier Prozentanteile; Prozent können eine relative Veränderung beschreiben."
+        }
+      },
+      "microCheck": {
+        "prompt": "Von 30 % auf 27 %: Wie groß ist die Punktdifferenz?",
+        "options": [
+          "Ein Rückgang um drei Prozentpunkte.",
+          "Ein Rückgang um 30 Prozentpunkte.",
+          "Ein Anstieg um drei Prozentpunkte."
+        ],
+        "correctIndex": 0,
+        "explanation": "30 minus 27 ergibt drei Prozentpunkte; der Anteil ist gesunken."
+      },
+      "clausePuzzle": {
+        "instruction": "Ordnen Sie die Bausteine zu einem sinnvollen Satz.",
+        "tiles": [
+          "gestiegen.",
+          "um zehn Prozentpunkte",
+          "ist",
+          "Der Anteil"
+        ],
+        "targetOrder": [
+          "Der Anteil",
+          "ist",
+          "um zehn Prozentpunkte",
+          "gestiegen."
+        ],
+        "syntaxRule": "Lesen Sie die Satzteile nach dem Ordnen laut vor und prüfen Sie den Bezug sowie die Verbposition."
+      },
+      "surgery": {
+        "label": "Präzise umformulieren",
+        "before": "Der Anteil stieg von 40 auf 50 Prozent, also um zehn Prozent.",
+        "diagnosis": "„Von … auf …“ bezeichnet Anfangs- und Endwert. Prozentpunkte nennen die Differenz zweier Prozentanteile; Prozent können eine relative Veränderung beschreiben.",
+        "after": "Der Anteil stieg von 40 auf 50 Prozent, also um zehn Prozentpunkte.",
+        "steps": [
+          "Der Ausgangsanteil beträgt 40 Prozent.",
+          "50 minus 40 ergibt zehn Prozentpunkte.",
+          "Zehn geteilt durch 40 ergibt 0,25, also 25 Prozent des Ausgangswerts."
+        ]
+      },
+      "motion": {
+        "style": "FLOW",
+        "pulseDurationMs": 780,
+        "flowDurationMs": 1900,
+        "revealDurationMs": 380,
+        "staggerDelayMs": 70,
+        "revealOrder": [
+          0,
+          1,
+          2
+        ],
+        "highlightSequence": [
+          0,
+          1,
+          2
+        ]
+      }
     }
   },
   "lessonBookBridges": [
@@ -5978,6 +7162,78 @@
         "Strafmaße des Staffelleiters vorwegnehmen oder verharmlosen"
       ],
       "targetReformulationModel": "Liebe Eltern, im gestrigen C-Jugend-Spiel hat der Schiedsrichter die Partie in der Schlussphase für drei Minuten unterbrochen, nachdem es wiederholte Zwischenrufe von außerhalb des Feldes gegeben hatte. Nach einer kurzen Klärung über die Spielführer wurde das Spiel regulär zu Ende gespielt. Der Vorfall wird nun sachlich an den Jugendstaffelleiter gemeldet; ob und welche Auflagen daraus folgen, liegt allein beim Verband und ist offen. Für den kommenden Samstag gilt unsere vereinbarte Fairplay-Zone entlang der Seitenlinie."
+    },
+    {
+      "id": "c1x-med-housing",
+      "title": "Hausversammlung: Energie und Transparenz",
+      "mediationType": "Beschlussentwurf → Bewohnerinformation",
+      "sourceMaterial": "Fiktiver Entwurf: Die Hausgemeinschaft erwägt, die Heizung nachts um ein Grad abzusenken. Ein vierwöchiger Versuch wird vorgeschlagen. Bewohnerinnen und Bewohner sollen währenddessen Rückmeldungen zur Raumtemperatur geben. Über eine dauerhafte Änderung soll erst nach Auswertung der Rückmeldungen und der Verbrauchsdaten entschieden werden.",
+      "recipientContext": "Eine Nachbarin möchte wissen, ob die Absenkung bereits dauerhaft beschlossen ist.",
+      "criticalPitfallsToAvoid": [
+        "Vorschlag nicht als endgültigen Beschluss ausgeben",
+        "keinen garantierten Einspareffekt behaupten."
+      ],
+      "targetReformulationModel": "Der Versuch ist vorgeschlagen, aber eine dauerhafte Änderung ist noch nicht beschlossen. Während der vier Wochen sollen die Bewohner ihre Erfahrungen mit der Raumtemperatur melden. Erst danach werden Rückmeldungen und Verbrauchsdaten ausgewertet und eine Entscheidung über das weitere Vorgehen getroffen."
+    },
+    {
+      "id": "c1x-med-library",
+      "title": "Bibliothek: Anmeldung und begrenzte Plätze",
+      "mediationType": "Veranstaltungshinweis → mündliche Auskunft",
+      "sourceMaterial": "Fiktiver Hinweis: Der Lesekreis ist kostenlos. Eine Anmeldung ist erforderlich; es gibt zwölf Plätze. Wer sich anmeldet, erhält zunächst eine Eingangsbestätigung. Eine Zusage oder Absage folgt nach Ende der Anmeldefrist.",
+      "recipientContext": "Eine Person fragt, ob die Eingangsbestätigung ihr bereits einen Platz garantiert.",
+      "criticalPitfallsToAvoid": [
+        "Bestätigung des Eingangs nicht mit Platzzusage verwechseln",
+        "keine Auswahlregel erfinden."
+      ],
+      "targetReformulationModel": "Die Teilnahme kostet nichts, aber man muss sich anmelden. Die Eingangsbestätigung sagt nur, dass die Anmeldung eingegangen ist. Ob ein Platz frei ist, teilt die Bibliothek erst nach Ablauf der Anmeldefrist mit."
+    },
+    {
+      "id": "c1x-med-museum",
+      "title": "Museum: Zugang vorab klären",
+      "mediationType": "Organisationshinweis → persönliche Nachricht",
+      "sourceMaterial": "Fiktiver Hinweis: Der Haupteingang des Museums ist über eine Treppe erreichbar. Ein stufenloser Nebeneingang steht während der regulären Öffnungszeiten zur Verfügung. Der Aufzug zum zweiten Stock wird derzeit gewartet; die Dauer der Wartung ist noch unbekannt.",
+      "recipientContext": "Ein Freund nutzt einen Rollstuhl und plant einen Besuch der Ausstellung im zweiten Stock.",
+      "criticalPitfallsToAvoid": [
+        "Stufenlosen Eingang nicht mit Zugang zu allen Stockwerken gleichsetzen",
+        "keine Dauer der Wartung erfinden."
+      ],
+      "targetReformulationModel": "Der Nebeneingang ist während der regulären Öffnungszeiten stufenlos zugänglich. Der Aufzug zum zweiten Stock wird jedoch gewartet; es steht noch nicht fest, wie lange. Frag vor dem Besuch beim Museum nach, ob und wie du die Ausstellung erreichen kannst."
+    },
+    {
+      "id": "c1x-med-research",
+      "title": "Studie: Ergebnis und Grenzen vermitteln",
+      "mediationType": "Fiktiver Forschungsbericht → allgemeinverständliche Zusammenfassung",
+      "sourceMaterial": "Fiktiver Bericht: In einer Befragung von 120 Beschäftigten berichteten nach Einführung flexibler Pausenzeiten 70 Personen von besserer Erholung. Es gab keine Vergleichsgruppe. Gleichzeitig wurden die Schichtpläne verändert. Der Bericht empfiehlt weitere Untersuchungen.",
+      "recipientContext": "Eine Kollegin will wissen, ob flexible Pausenzeiten nachweislich die Erholung verbessern.",
+      "criticalPitfallsToAvoid": [
+        "Selbstbericht nicht als objektiven Wirkungsnachweis darstellen",
+        "Anzahl und Einschränkungen bewahren."
+      ],
+      "targetReformulationModel": "70 der 120 Befragten berichteten von besserer Erholung. Ob die flexiblen Pausen allein dafür verantwortlich waren, lässt sich nicht sagen: Es gab keine Vergleichsgruppe und auch die Schichtpläne wurden verändert. Der Bericht empfiehlt deshalb weitere Untersuchungen."
+    },
+    {
+      "id": "c1x-med-school",
+      "title": "Schule: zwei Perspektiven fair zusammenfassen",
+      "mediationType": "Gesprächsnotizen → Vorbereitung einer Sitzung",
+      "sourceMaterial": "Fiktive Notizen: Die Elternvertretung befürwortet einen späteren Unterrichtsbeginn, weil viele Kinder lange Anfahrtswege haben. Die Schulleitung befürchtet Überschneidungen mit Nachmittagsangeboten und hat noch keine Entscheidung getroffen. Beide Seiten möchten zunächst die Fahrpläne und Betreuungszeiten prüfen.",
+      "recipientContext": "Eine neue Teilnehmerin braucht vor der Sitzung die wichtigsten Positionen und den gemeinsamen nächsten Schritt.",
+      "criticalPitfallsToAvoid": [
+        "Keine Zustimmung oder Ablehnung der Schulleitung erfinden",
+        "den gemeinsamen Prüfschritt nicht auslassen."
+      ],
+      "targetReformulationModel": "Die Elternvertretung wünscht einen späteren Beginn wegen der langen Anfahrt. Die Schulleitung sieht mögliche Probleme für Nachmittagsangebote; entschieden ist noch nichts. Beide Seiten wollen zunächst Fahrpläne und Betreuungszeiten prüfen."
+    },
+    {
+      "id": "c1x-med-digital",
+      "title": "Digitale Anmeldung: Alternative erfragen",
+      "mediationType": "Servicehinweis → konkrete Unterstützung",
+      "sourceMaterial": "Fiktiver Hinweis: Für die Online-Anmeldung wird eine E-Mail-Adresse benötigt. Wer keine E-Mail-Adresse nutzen kann, soll das Serviceteam kontaktieren; es prüft eine alternative Anmeldung im Einzelfall. Der Hinweis nennt weder eine Telefonnummer noch eine Frist.",
+      "recipientContext": "Ein Nachbar ohne E-Mail-Adresse möchte sich anmelden und fragt, ob die Alternative sicher verfügbar ist.",
+      "criticalPitfallsToAvoid": [
+        "Einzelfallprüfung nicht als Garantie darstellen",
+        "keine Kontaktdaten oder Frist erfinden."
+      ],
+      "targetReformulationModel": "Für die Online-Anmeldung ist eine E-Mail-Adresse nötig. Falls du keine nutzen kannst, kontaktiere das Serviceteam und frag nach einer Alternative. Der Hinweis verspricht nicht, dass sie in jedem Fall verfügbar ist; Telefonnummer und Frist stehen dort ebenfalls nicht."
     }
   ],
   "speakingPrompts": [
@@ -6497,7 +7753,7 @@
       "taskType": "GRAMMAR_PRECISION",
       "skillCategory": "GRAMMATIK",
       "subTopicName": "Passiversatzformen (Modale Bedeutung)",
-      "headlineDe": "1. Passiversatzformen (Modale Notwendigkeit)",
+      "headlineDe": "1. Passiversatzformen (Modale Möglichkeit)",
       "contextDe": "Rechtliche & behördliche Vorgaben im Sicherheitsbericht.",
       "promptText": "Welcher Satz drückt die Aussage 'Diese Sicherheitsrichtlinie kann keinesfalls umgangen werden' mit einer grammatisch einwandfreien C1-Passiversatzform aus?",
       "spokenAudioText": null,
@@ -6510,7 +7766,7 @@
         "Diese Sicherheitsrichtlinie ist ohne Umgehen zu sein."
       ],
       "correctOptionIndex": 0,
-      "analysisRationaleDe": "C1-Passiversatz: 'sich lassen + Infinitiv' drückt die modale Möglichkeit bzw. Notwendigkeit ('kann umgangen werden') präzise und elegant aus.",
+      "analysisRationaleDe": "„Sich lassen + Infinitiv“ drückt hier Möglichkeit aus; mit „keinesfalls“ wird diese Möglichkeit verneint. Das bedeutet nicht, dass ein Umgehen verboten oder notwendig ist.",
       "maxLatencyBenchmarkSeconds": 3
     },
     {

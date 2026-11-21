@@ -22,7 +22,7 @@ object C1VisualModulesData {
                     slideIndex = 1,
                     totalSlides = 2,
                     headline = "Kausal-Verdichtung auf einen Blick",
-                    subheadline = "Aus ‚weil‘ wird ‚infolge / angesichts + Genitiv‘",
+                    subheadline = "‚Weil‘ kann durch ‚infolge + Genitiv‘ verdichtet werden",
                     diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
                     formulaBefore = "weil die Batterietemperatur steigt",
                     formulaAfter = "infolge steigender Batterietemperatur",
@@ -30,7 +30,7 @@ object C1VisualModulesData {
                     keyInsight = "Spart ein ganzes Verb-Ende und bündelt die Ursache am Satzanfang.",
                     microExampleDe = "Infolge steigender Lastanforderungen regelt das Steuergerät nach.",
                     microExampleGloss = "Due to rising load demands, the ECU adjusts.",
-                    commonTrap = "Kein Dativ nach ‚infolge‘ oder ‚angesichts‘ im Prüfungsregister.",
+                    commonTrap = "‚Infolge‘ nennt eine Folge; ‚angesichts‘ nennt einen berücksichtigten Umstand und behauptet nicht notwendig eine Ursache. Im formellen Standard: Genitiv.",
                     checkpoint = SlideCheckpoint(
                         prompt = "Welche Form verdichtet ‚obwohl die Messdaten schwanken‘ korrekt?",
                         options = listOf(
@@ -82,9 +82,9 @@ object C1VisualModulesData {
                     keyInsight = "Im Statusbericht trennen Sie Messung und Behauptung glasklar.",
                     microExampleDe = "Der Prüfbericht hält fest, die Abweichung trete nur kalt auf.",
                     microExampleGloss = "The test report states the deviation only occurs cold.",
-                    commonTrap = "Bei Formgleichheit mit dem Indikativ (Pl. ‚haben‘) auf ‚hätten‘ ausweichen.",
+                    commonTrap = "Bei Formgleichheit mit dem Indikativ kann zur Markierung indirekter Rede Konjunktiv II stehen: ‚sie hätten‘ statt ‚sie haben‘. Auch Indikativ ist je nach Kontext möglich.",
                     checkpoint = SlideCheckpoint(
-                        prompt = "Welche Form wahrt neutrale indirekte Rede im Plural?",
+                        prompt = "Welche Form markiert in ‚Der Bericht erklärt, die Sensoren …‘ die indirekte Rede ausdrücklich?",
                         options = listOf(
                             "Die Sensoren hätten keine Aussetzer gezeigt.",
                             "Die Sensoren haben keine Aussetzer gezeigt.",
@@ -134,7 +134,7 @@ object C1VisualModulesData {
                     keyInsight = "Beim Hören und Lesen springen Sie zuerst vom Artikel zum Nomen.",
                     microExampleDe = "Das im Warmlauf auftretende Ruckeln ließ sich reproduzieren.",
                     microExampleGloss = "The judder occurring during warm-up was reproducible.",
-                    commonTrap = "Partizip I (-end) = aktiv/gleichzeitig; Partizip II = passiv/abgeschlossen.",
+                    commonTrap = "Oft beschreibt Partizip I einen aktiven Vorgang, Partizip II bei transitiven Verben ein betroffenes Objekt. Bei manchen intransitiven Verben ist Partizip II aktiv: ‚der angekommene Zug‘.",
                     checkpoint = SlideCheckpoint(
                         prompt = "Welche Form beschreibt eine laufende aktive Messung korrekt?",
                         options = listOf(
@@ -257,10 +257,10 @@ object C1VisualModulesData {
                     formulaBefore = "Unterschätz die Glätte heute nicht!",
                     formulaAfter = "Des isch heut fei glatt draußen, gell!",
                     highlightRule = "fei = wichtiger Hinweis / Überraschung",
-                    keyInsight = "Verstehen Sie regionale Färbung sicher, antworten Sie entspannt standardnah.",
+                    keyInsight = "Regionale Ausdrücke sind vielfältig; erschließen Sie ihre Bedeutung aus Kontext und Tonfall und fragen Sie bei Bedarf nach.",
                     microExampleDe = "Des hat fei schon noch e Gschmäckle bei der Freigabe.",
                     microExampleGloss = "That still leaves a dubious aftertaste regarding the sign-off.",
-                    commonTrap = "‚Net gschimpft isch globt gnug‘ ist im Schwäbischen echtes Anerkennungslob!"
+                    commonTrap = "‚Net gschimpft isch globt gnug‘ ist ein bekanntes Sprichwort, keine verlässliche Regel für das Urteil einzelner Personen. Fragen Sie konkret nach."
                 )
             )
         ),

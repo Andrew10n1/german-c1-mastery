@@ -33,6 +33,8 @@ enum class GermanResourceFormat {
     LEARNING_REFERENCE
 }
 
+enum class ResourceOrigin { CURATED, LIVE_FEED, CACHED_FEED, STALE_FEED }
+
 data class GermanLearningResource(
     val id: String,
     val title: String,
@@ -43,7 +45,8 @@ data class GermanLearningResource(
     val publishedAt: String?,
     val relatedSkills: Set<C1SkillDomain>,
     val accessNoteDe: String,
-    val sourceTextContextDe: String? = null
+    val sourceTextContextDe: String? = null,
+    val origin: ResourceOrigin = ResourceOrigin.CURATED
 )
 
 data class ResourceDiscoveryReport(
@@ -175,15 +178,18 @@ object GermanLearningResourceDiscovery {
     suspend fun discoverForExplore(
         context: Context,
         skillFocus: C1SkillDomain? = null,
-        interestTopics: Set<String> = emptySet()
+        interestTopics: Set<String> = emptySet(),
+        forceRefresh: Boolean = false
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
         val results = coroutineScope {
             feeds.map { feed ->
-                async { feed to fetchFeed(context, feed) }
+                async { feed to fetchFeed(context, feed, forceRefresh) }
             }.awaitAll()
         }
         val failures = results.mapNotNull { (feed, result) ->
             result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
+                ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
+                    ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
         val liveResources = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
         val catalog = (liveResources + curatedResources)
@@ -236,6 +242,8 @@ object GermanLearningResourceDiscovery {
     ): Result<ResourceDiscoveryReport> {
         val failures = results.mapNotNull { (feed, result) ->
             result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
+                ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
+                    ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
         val articles = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
         if (articles.isEmpty()) {
@@ -346,15 +354,16 @@ object GermanLearningResourceDiscovery {
 
     private suspend fun fetchFeed(
         context: Context,
-        feed: ResourceFeed
+        feed: ResourceFeed,
+        forceRefresh: Boolean = false
     ): Result<List<GermanLearningResource>> = withContext(Dispatchers.IO) {
         val directory = File(context.cacheDir, "learning_resource_feeds").apply { mkdirs() }
         val cache = File(directory, "${feed.id}.xml")
-        if (cache.exists() && System.currentTimeMillis() - cache.lastModified() < CACHE_TTL_MS) {
+        if (!forceRefresh && cache.exists() && System.currentTimeMillis() - cache.lastModified() < CACHE_TTL_MS) {
             runCatching { parseFeed(cache.readText(), feed) }
                 .getOrNull()
                 ?.takeIf { it.isNotEmpty() }
-                ?.let { return@withContext Result.success(it) }
+                ?.let { return@withContext Result.success(it.map { resource -> resource.copy(origin = ResourceOrigin.CACHED_FEED) }) }
         }
 
         val networkResult = runCatching {
@@ -385,7 +394,7 @@ object GermanLearningResourceDiscovery {
                 val parsed = parseFeed(body, feed)
                 if (parsed.isEmpty()) error("RSS-Feed von ${feed.name} enthält keine nutzbaren Einträge.")
                 cache.writeText(body)
-                parsed
+                parsed.map { it.copy(origin = ResourceOrigin.LIVE_FEED) }
             } finally {
                 connection.disconnect()
             }
@@ -394,7 +403,7 @@ object GermanLearningResourceDiscovery {
 
         if (cache.exists()) {
             val stale = runCatching { parseFeed(cache.readText(), feed) }.getOrNull()
-            if (!stale.isNullOrEmpty()) return@withContext Result.success(stale)
+            if (!stale.isNullOrEmpty()) return@withContext Result.success(stale.map { it.copy(origin = ResourceOrigin.STALE_FEED) })
         }
         Result.failure(networkResult.exceptionOrNull() ?: IllegalStateException("Ressourcenfeed nicht verfügbar."))
     }

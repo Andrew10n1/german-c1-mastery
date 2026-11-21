@@ -248,7 +248,8 @@ object RepoBundleLoader {
             )
             units.add(unit)
 
-            // Convert each unit's core comprehension/situation question into an adaptive CAT probe
+            // Keep the source passage with older comprehension questions: many refer to it.
+            // New c1x questions were deliberately authored to stand alone.
             if (content.options.size >= 4) {
                 unitQuizItems.add(
                     C1QuizItem(
@@ -257,7 +258,11 @@ object RepoBundleLoader {
                         difficulty = (stage / 2 + 1).coerceIn(1, 4),
                         archetype = mapStageToArchetype(stage),
                         promptDe = content.question,
-                        contextSnippet = "[$title${bookBridge?.let { " · ${it.shortBookBadge}" } ?: ""}] ${contextsMap[ContextTrack.GENERAL]}",
+                        contextSnippet = if (id.startsWith("c1x-")) {
+                            "[$title] ${contextsMap[ContextTrack.GENERAL]}"
+                        } else {
+                            "[$title] ${content.reading}"
+                        },
                         options = content.options.take(4),
                         correctIndex = content.correctOption.coerceIn(0, 3),
                         visualDiagram = mapPillarDiagram(mappedPillar),
@@ -279,7 +284,7 @@ object RepoBundleLoader {
                         grammarTag = bookBridge?.shortBookBadge ?: "Stufe $stage Redemittel",
                         register = title,
                         meaningEn = unit.objectives.firstOrNull() ?: stageTitle,
-                        exampleDe = generalTransform?.c1Phrase ?: content.controlledModel,
+                        exampleDe = if (id.startsWith("c1x-")) expr else generalTransform?.c1Phrase ?: content.controlledModel,
                         trapWarning = generalTransform?.let { "Vermeiden (${it.avoidLabel}): „${it.avoidPhrase}“" } ?: content.grammar,
                         visualHint = deck?.visualHook ?: stageTitle,
                         diagramType = mapPillarDiagram(mappedPillar)

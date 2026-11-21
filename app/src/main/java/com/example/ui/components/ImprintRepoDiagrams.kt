@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -73,8 +74,9 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 /**
- * Custom Imprint-style visual diagram renderer for all 8 MentalDiagramArchetypes
- * from visualLessonDecks.ts, highlighting the active step's 3 nodes with smooth animated flow.
+ * A text-first relationship map. Each node comes from the lesson, remains readable
+ * at large font scales and is exposed to accessibility services in reading order.
+ * Comparison archetypes use a neutral connector rather than implying a causal chain.
  */
 @Composable
 fun ImprintMentalModelCanvas(
@@ -88,239 +90,70 @@ fun ImprintMentalModelCanvas(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val inf = rememberInfiniteTransition(label = "imprintDiagramAnim")
-    val pulse by inf.animateFloat(
-        initialValue = 0.85f,
-        targetValue = 1.25f,
-        animationSpec = infiniteRepeatable(
-            tween(motionSpec.pulseDurationMs, easing = FastOutSlowInEasing),
-            RepeatMode.Reverse
-        ),
-        label = "nodePulse"
-    )
-    val flowPhase by inf.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            tween(motionSpec.flowDurationMs, easing = LinearEasing),
-            RepeatMode.Restart
-        ),
-        label = "flowDot"
-    )
-    val motionPhase = when (motionSpec.style) {
-        UnitVisualMotionStyle.ORBIT -> (flowPhase + 0.25f) % 1f
-        UnitVisualMotionStyle.MATRIX, UnitVisualMotionStyle.BALANCE ->
-            if (flowPhase < 0.5f) flowPhase * 2f else (1f - flowPhase) * 2f
-        UnitVisualMotionStyle.SPECTRUM, UnitVisualMotionStyle.BRACKET -> 1f - flowPhase
-        else -> flowPhase
+    val comparison = diagramType == MentalDiagramArchetype.MATRIX_2X2 ||
+        diagramType == MentalDiagramArchetype.SCALE
+    val heading = when (diagramType) {
+        MentalDiagramArchetype.SPECTRUM -> "SPEKTRUM"
+        MentalDiagramArchetype.MATRIX_2X2 -> "PERSPEKTIVEN VERGLEICHEN"
+        MentalDiagramArchetype.SCALE -> "ABWÄGUNG"
+        MentalDiagramArchetype.LOOP -> "KREISLAUF"
+        MentalDiagramArchetype.FUNNEL -> "VOM AUSGANGSPUNKT ZUM ERGEBNIS"
+        MentalDiagramArchetype.BRIDGE -> "VERBINDUNG"
+        MentalDiagramArchetype.BRACKET -> "ZUSAMMENHANG"
+        MentalDiagramArchetype.PIPELINE -> "ABLAUF"
     }
-
-    val n0 = nodes.getOrElse(0) { "Impuls" }
-    val n1 = nodes.getOrElse(1) { "Struktur" }
-    val n2 = nodes.getOrElse(2) { "Wirkung" }
-
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(20.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.2.dp, palette.primaryAccent.copy(alpha = 0.4f))
+        border = BorderStroke(1.dp, palette.borderStroke)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = palette.primaryAccent.copy(alpha = 0.2f)
-                ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(heading, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+            Text(modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+            nodes.forEachIndexed { index, node ->
+                if (index > 0) {
                     Text(
-                        text = "IMPRINT SCHEMA · ${diagramType.name}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        text = when {
+                            comparison -> "  ·  ·  ·"
+                            diagramType == MentalDiagramArchetype.SPECTRUM -> "  ↕"
+                            else -> "  ↓"
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = palette.imprintStageSubtext
                     )
                 }
-                Text(
-                    text = "Step ${highlightIndex + 1}/3",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.imprintStageSubtext
-                )
-            }
-
-            Text(
-                text = modelTitle,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.imprintStageText
-            )
-
-            // Custom Animated Geometric Canvas matching the MentalDiagramArchetype
-            Canvas(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(88.dp)
-            ) {
-                val w = size.width
-                val h = size.height
-                val x0 = w * 0.17f
-                val x1 = w * 0.50f
-                val x2 = w * 0.83f
-                val cy = h * 0.52f
-                val xs = listOf(x0, x1, x2)
-                val trackColors = listOf(palette.secondaryAccent, palette.primaryAccent, palette.tertiaryAccent)
-
-                when (diagramType) {
-                    MentalDiagramArchetype.BRACKET, MentalDiagramArchetype.BRIDGE -> {
-                        val arch = Path().apply {
-                            moveTo(x0, cy + 16.dp.toPx())
-                            quadraticTo(x1, 6.dp.toPx(), x2, cy + 16.dp.toPx())
-                        }
-                        drawPath(
-                            path = arch,
-                            brush = Brush.horizontalGradient(trackColors),
-                            style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
-                        )
-                        val t = motionPhase
-                        val qx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2
-                        val qy = (1 - t) * (1 - t) * (cy + 16.dp.toPx()) + 2 * (1 - t) * t * 6.dp.toPx() + t * t * (cy + 16.dp.toPx())
-                        drawCircle(palette.imprintStageText, radius = 4.5.dp.toPx(), center = Offset(qx, qy))
-                    }
-                    MentalDiagramArchetype.FUNNEL -> {
-                        val funnel = Path().apply {
-                            moveTo(w * 0.08f, 12.dp.toPx())
-                            lineTo(w * 0.92f, 12.dp.toPx())
-                            lineTo(w * 0.62f, h - 10.dp.toPx())
-                            lineTo(w * 0.38f, h - 10.dp.toPx())
-                            close()
-                        }
-                        drawPath(
-                            path = funnel,
-                            color = palette.primaryAccent.copy(alpha = 0.22f)
-                        )
-                        drawPath(
-                            path = funnel,
-                            color = palette.primaryAccent.copy(alpha = 0.72f),
-                            style = Stroke(width = 2.dp.toPx())
-                        )
-                    }
-                    MentalDiagramArchetype.SCALE -> {
-                        drawLine(
-                            color = palette.imprintStageSubtext.copy(alpha = 0.55f),
-                            start = Offset(x0, cy + 8.dp.toPx()),
-                            end = Offset(x2, cy - 8.dp.toPx()),
-                            strokeWidth = 3.5.dp.toPx(),
-                            cap = StrokeCap.Round
-                        )
-                        val fulcrum = Path().apply {
-                            moveTo(x1, cy)
-                            lineTo(x1 - 12.dp.toPx(), h - 8.dp.toPx())
-                            lineTo(x1 + 12.dp.toPx(), h - 8.dp.toPx())
-                            close()
-                        }
-                        drawPath(fulcrum, color = palette.primaryAccent)
-                    }
-                    MentalDiagramArchetype.LOOP -> {
-                        drawRoundRect(
-                            brush = Brush.horizontalGradient(trackColors),
-                            topLeft = Offset(x0 - 16.dp.toPx(), 16.dp.toPx()),
-                            size = Size((x2 - x0) + 32.dp.toPx(), h - 32.dp.toPx()),
-                            cornerRadius = CornerRadius(28.dp.toPx(), 28.dp.toPx()),
-                            style = Stroke(width = 3.dp.toPx())
-                        )
-                    }
-                    MentalDiagramArchetype.MATRIX_2X2 -> {
-                        drawLine(Color.White.copy(alpha = 0.2f), Offset(w * 0.1f, cy), Offset(w * 0.9f, cy), 1.5.dp.toPx())
-                        drawLine(Color.White.copy(alpha = 0.2f), Offset(x1, 10.dp.toPx()), Offset(x1, h - 10.dp.toPx()), 1.5.dp.toPx())
-                        drawLine(palette.primaryAccent, Offset(x0, cy + 12.dp.toPx()), Offset(x2, cy - 14.dp.toPx()), 3.dp.toPx(), StrokeCap.Round)
-                    }
-                    else -> {
-                        drawLine(
-                            brush = Brush.horizontalGradient(trackColors),
-                            start = Offset(x0, cy),
-                            end = Offset(x2, cy),
-                            strokeWidth = 4.5.dp.toPx(),
-                            cap = StrokeCap.Round
-                        )
-                        val px = x0 + (x2 - x0) * motionPhase
-                        drawCircle(palette.imprintStageText, radius = 4.5.dp.toPx(), center = Offset(px, cy))
-                    }
-                }
-
-                xs.forEachIndexed { idx, nx ->
-                    val isActive = idx == highlightIndex
-                    if (isActive) {
-                        drawCircle(
-                            color = palette.primaryAccent.copy(alpha = 0.30f),
-                            radius = 20.dp.toPx() * pulse,
-                            center = Offset(nx, cy)
-                        )
-                    }
-                    drawCircle(
-                        color = if (isActive) palette.primaryAccent else palette.imprintStageSurface,
-                        radius = if (isActive) 13.dp.toPx() else 10.dp.toPx(),
-                        center = Offset(nx, cy)
-                    )
-                    drawCircle(
-                        color = if (isActive) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageSubtext,
-                        radius = 4.dp.toPx(),
-                        center = Offset(nx, cy)
-                    )
-                }
-            }
-
-            // 3 Node Labels Row
-            key(highlightIndex) {
-                Row(
+                val highlighted = index == highlightIndex
+                Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    shape = RoundedCornerShape(14.dp),
+                    color = palette.imprintStageSurface,
+                    border = BorderStroke(if (highlighted) 2.dp else 1.dp, if (highlighted) accent else palette.borderStroke)
                 ) {
-                    listOf(n0, n1, n2).forEachIndexed { idx, label ->
-                        val active = idx == highlightIndex
-                        AnimatedVisibility(
-                            visible = true,
-                            modifier = Modifier.weight(1f),
-                            enter = fadeIn(
-                                tween(
-                                    durationMillis = 220,
-                                    delayMillis = idx * motionSpec.staggerDelayMs
-                                )
-                            ) + slideInVertically(
-                                animationSpec = tween(
-                                    durationMillis = 220,
-                                    delayMillis = idx * motionSpec.staggerDelayMs
-                                ),
-                                initialOffsetY = { it / 5 }
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(shape = CircleShape, color = if (highlighted) accent else palette.elevatedSurface) {
+                            Text(
+                                text = "${index + 1}",
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                color = if (highlighted) contentColorOnAccent(accent) else palette.imprintStageText
                             )
-                        ) {
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (active) palette.primaryAccent else Color.White.copy(alpha = 0.08f)
-                            ) {
-                                Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = if (active) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 7.dp)
-                                )
-                            }
+                        }
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            if (highlighted) Text("IM FOKUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+                            Text(node, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = palette.imprintStageText)
                         }
                     }
                 }
             }
-
-            Text(
-                text = visualHook,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.imprintStageSubtext
-            )
+            if (diagramType == MentalDiagramArchetype.LOOP && nodes.isNotEmpty()) {
+                Text("↻  Erneut prüfen", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageSubtext)
+            }
+            Text(visualHook, style = MaterialTheme.typography.bodyLarge, color = palette.imprintStageText)
         }
     }
 }
@@ -456,7 +289,7 @@ fun InteractiveClauseSnapCard(
                         selectedIndices.clear()
                     },
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.weight(1f).height(48.dp)
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
@@ -475,7 +308,7 @@ fun InteractiveClauseSnapCard(
                         contentColor = contentColorOnAccent(palette.primaryAccent)
                     ),
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.weight(1.4f).height(48.dp)
+                    modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
                 ) {
                     Text("Prüfen")
                 }
@@ -504,7 +337,7 @@ fun InteractiveClauseSnapCard(
                             Text(
                                 text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = feedbackAccent
+                                color = palette.textPrimary
                             )
                         }
                         if (!isSolved) {
@@ -557,7 +390,7 @@ fun SentenceSurgeryVisualCard(
                         color = palette.goldAccent
                     )
                     Text(
-                        text = "B2-Rohsatz → C1-Präzision",
+                        text = "Ausgangssatz → präzisere Formulierung",
                         style = MaterialTheme.typography.titleSmall,
                         color = palette.textPrimary
                     )
@@ -571,7 +404,7 @@ fun SentenceSurgeryVisualCard(
                 border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.28f))
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
-                    Text("VORHER (UNGESCHÄRFT)", style = MaterialTheme.typography.labelSmall, color = palette.warningRed)
+                    Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                     Text("„${surgery.before}“", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -604,7 +437,7 @@ fun SentenceSurgeryVisualCard(
                 border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.4f))
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
-                    Text("C1-ZIELFORMULIERUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
+                    Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text(
                         text = "„${surgery.after}“",
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),

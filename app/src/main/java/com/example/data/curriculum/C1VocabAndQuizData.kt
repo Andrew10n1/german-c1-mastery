@@ -88,7 +88,7 @@ object C1VocabAndQuizData {
             register = "Alltag & Kasse",
             meaningEn = "Could you please take a quick look at that?",
             exampleDe = "Ich glaube, das steht doppelt drauf – könnten Sie da kurz mal drüberschauen?",
-            trapWarning = "‚kurz mal‘ nimmt jede Schärfe aus einer Reklamation.",
+            trapWarning = "‚kurz mal‘ kann eine Bitte abtönen; Tonfall, Beziehung und Situation bleiben entscheidend.",
             visualHint = "Höfliche Bitte + kurz mal",
             diagramType = VisualDiagramType.MODAL_PARTICLE_MATRIX
         ),
@@ -112,7 +112,7 @@ object C1VocabAndQuizData {
             register = "Analyse & Diagnose",
             meaningEn = "It appears as though...",
             exampleDe = "Es hat den Anschein, als ob die Kupplung im Übergang leicht schleppte.",
-            trapWarning = "Nach ‚als ob‘ steht das Verb im Konjunktiv II am Nebensatzende.",
+            trapWarning = "In irrealen Vergleichen steht häufig Konjunktiv II; auch Konjunktiv I oder Indikativ kommen je nach Aussage vor. Das finite Verb steht am Nebensatzende.",
             visualHint = "als ob → Verb im Konj. II am Ende",
             diagramType = VisualDiagramType.KONJUNKTIV_SPECTRUM
         ),
@@ -124,7 +124,7 @@ object C1VocabAndQuizData {
             register = "Debatte & Engineering-Review",
             meaningEn = "Admittedly..., however...",
             exampleDe = "Zwar spart der Ansatz Kosten, allerdings sinkt die thermische Reserve.",
-            trapWarning = "Nicht ‚zwar …, trotzdem‘ mit falschem Anschluss mischen.",
+            trapWarning = "‚Zwar …, trotzdem …‘ ist ebenfalls möglich; achten Sie im zweiten Hauptsatz auf die Verbzweitstellung.",
             visualHint = "[Zwar + Punkt A] ⚖ [allerdings + Hauptpunkt]",
             diagramType = VisualDiagramType.ARGUMENT_PYRAMID
         ),
@@ -608,7 +608,7 @@ object C1VocabAndQuizData {
             )
         )
 
-        // Add targeted variant drills so total merged pool exceeds 75+ probes across all 6 pillars
+        // Repeated retrieval versions of six templates; these are not independent content coverage.
         val extraVariants = C1Pillar.entries.flatMapIndexed { pIdx, pillar ->
             (1..3).map { rep ->
                 C1QuizItem(
@@ -616,7 +616,11 @@ object C1VocabAndQuizData {
                     pillar = pillar,
                     difficulty = ((pIdx + rep) % 4) + 1,
                     archetype = ErrorArchetype.entries[(pIdx + rep) % ErrorArchetype.entries.size],
-                    promptDe = "80/20 Präzisions-Check (${pillar.shortLabel}):",
+                    promptDe = when (pillar) {
+                        C1Pillar.KONJUNKTIV -> "Welche Form markiert indirekte Rede ausdrücklich?"
+                        C1Pillar.SATZGEFUEGE -> "Welche Form beschreibt hier den gleichzeitig auftretenden Vorgang?"
+                        else -> "Welche Ergänzung passt im gegebenen Zusammenhang?"
+                    },
                     contextSnippet = when (pillar) {
                         C1Pillar.NOMINALISIERUNG -> "___ der aktualisierten Kennfelder sank der Verbrauch im WLTP-Zyklus."
                         C1Pillar.KONJUNKTIV -> "Laut Prüfstandsprotokoll ___ der Schwellenwert zu keinem Zeitpunkt überschritten worden."
@@ -626,7 +630,7 @@ object C1VocabAndQuizData {
                         C1Pillar.RHETORIK -> "___ überzeugt der Ansatz theoretisch, in der Praxis fehlt uns jedoch die Prüfstandszeit."
                     },
                     options = when (pillar) {
-                        C1Pillar.NOMINALISIERUNG -> listOf("Anhand", "Trotz dass", "Wegen dem", "Ohne dass")
+                        C1Pillar.NOMINALISIERUNG -> listOf("Infolge", "Trotz dass", "Wegen dem", "Ohne dass")
                         C1Pillar.KONJUNKTIV -> listOf("sei", "ist", "wurde", "hatte")
                         C1Pillar.SATZGEFUEGE -> listOf("auftretende", "aufgetretene", "auftreten", "aufgetreten")
                         C1Pillar.NOMEN_VERB -> listOf("Rechnung tragen", "Rechnung machen", "Beachtung stellen", "Sorge legen")
@@ -642,9 +646,16 @@ object C1VocabAndQuizData {
                         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
                         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
                     },
-                    explanationDe = "Kernstruktur (${pillar.shortLabel}) sitzt idiomatisch und registerfest.",
-                    explanationEn = "Core C1 structure (${pillar.shortLabel}) applied accurately.",
-                    trapNote = "Auf Rektion und Satzklammer achten."
+                    explanationDe = when (pillar) {
+                        C1Pillar.NOMINALISIERUNG -> "‚Infolge + Genitiv‘ bezeichnet eine Folge; ‚anhand‘ bezeichnet ein Mittel oder eine Grundlage, nicht die Ursache."
+                        C1Pillar.KONJUNKTIV -> "‚Sei … überschritten worden‘ markiert die Aussage ausdrücklich als indirekte Rede. Der Indikativ ist in anderen Kontexten ebenfalls möglich."
+                        C1Pillar.SATZGEFUEGE -> "‚Auftretende‘ bezeichnet hier den gleichzeitig auftretenden Vorgang. ‚Aufgetretene‘ wäre in einem anderen Kontext für ein bereits aufgetretenes Geräusch möglich."
+                        C1Pillar.NOMEN_VERB -> "‚Einer Sache Rechnung tragen‘ verlangt den Dativ: der Belastungssteuerung."
+                        C1Pillar.MODALPARTIKELN -> "‚Doch mal‘ kann hier eine Aufforderung als Vorschlag abtönen; der Tonfall beeinflusst die Wirkung."
+                        C1Pillar.RHETORIK -> "‚Zwar … jedoch‘ räumt zunächst einen Punkt ein und stellt ihm dann eine Einschränkung gegenüber."
+                    },
+                    explanationEn = "The explanation distinguishes the target structure and its meaning in this context.",
+                    trapNote = "Achten Sie auf Bedeutung, Satzbau und Kontext; andere Formen können in anderen Zusammenhängen richtig sein."
                 )
             }
         }

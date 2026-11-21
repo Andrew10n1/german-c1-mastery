@@ -16,7 +16,7 @@
         "deliveryStyle": "Zügiges Telefonat mit leicht blechernem Bandpass-Gefühl, Rückfrage und Terminvorgabe",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Standard",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -108,7 +108,7 @@
         "deliveryStyle": "Direkte Werkstattsituation am Telefon, schnelles Nachhaken",
         "speakerCount": 2,
         "regionalVariety": "Schwäbisch-Standard",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -187,7 +187,7 @@
         "deliveryStyle": "Abwehrender Standard-Abwimmelton am Telefon vs. bestimmte Höflichkeit",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Alltag",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -265,7 +265,7 @@
         "deliveryStyle": "Hektische Praxis-Anmeldung, typische Rückfrage nach Kasse und Beschwerdebeginn",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -329,7 +329,7 @@
     },
     {
       "id": "yr_alltag_05",
-      "scenarioFamilyId": "fam_alltag_kasse",
+      "scenarioFamilyId": "fam_everyday_kasse_service",
       "title": "Mehrpersonendiskussion in der Esslinger WG / Nachbarschaft: Ruhezeit & Besuch",
       "skill": "SITUATIONAL_PRAGMATICS",
       "subskill": "Zwischen zwei Positionen vermitteln & locker-respektvoll deeskalieren",
@@ -343,7 +343,7 @@
         "deliveryStyle": "Übereinander Reden zweier gereizter Personen mit schnellem Themenwechsel",
         "speakerCount": 2,
         "regionalVariety": "Schwäbisch im Treppenhaus",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -407,7 +407,7 @@
     },
     {
       "id": "yr_alltag_06",
-      "scenarioFamilyId": "fam_alltag_kasse",
+      "scenarioFamilyId": "fam_everyday_kasse_service",
       "title": "Reklamation & Garantie-Diskussion im Elektronik- oder Autozubehörladen",
       "skill": "SITUATIONAL_PRAGMATICS",
       "subskill": "Rechtssicher, freundlich und hartnäckig auf Gewährleistung statt Kulanz-Ausrede bestehen",
@@ -421,7 +421,7 @@
         "deliveryStyle": "Geschulter Abwimmel-Ton am Service-Tresen",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -485,7 +485,7 @@
     },
     {
       "id": "yr_swab_07",
-      "scenarioFamilyId": "fam_swabian_colleagues",
+      "scenarioFamilyId": "fam_swabian_colleagues_multi",
       "title": "Schwäbischer Vereins- & Nachbarschaftscode: ‚Fei‘, ‚Schaffen‘, ‚Stückle‘ & Einladung richtig deuten",
       "skill": "NATURAL_LISTENING",
       "subskill": "Regionale Partikeln & typische Esslinger Alltagskultur sofort entschlüsseln",
@@ -499,7 +499,7 @@
         "deliveryStyle": "Herzlicher, aber schneller Esslinger Ton mit echten Dialekteinschüben",
         "speakerCount": 2,
         "regionalVariety": "Esslinger Schwäbisch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -564,7 +564,7 @@
     },
     {
       "id": "yr_swab_08",
-      "scenarioFamilyId": "fam_swabian_colleagues",
+      "scenarioFamilyId": "fam_swabian_colleagues_multi",
       "title": "Ironie, Understatement & ‚Schaffe‘-Humor in der schwäbischen Kantine",
       "skill": "NATURAL_LISTENING",
       "subskill": "Trockenen Humor, Untertreibung (‚Net g'schumpfe isch g'lobt g'nug‘) & schlagfertiges Mitlachen beherrschen",
@@ -578,7 +578,7 @@
         "deliveryStyle": "Entspanntes Kantinen-Frotzeln mit trockenem Humor",
         "speakerCount": 2,
         "regionalVariety": "Schwäbisch-Mittelstand / Daimler-Kultur",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [

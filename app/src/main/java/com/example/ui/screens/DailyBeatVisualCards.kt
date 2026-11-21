@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -192,7 +193,7 @@ internal fun EmbeddedAdaptiveProbeBeat(
                 if (!isReading) {
                     VisualConceptInfographic(
                         diagramType = item.visualDiagram,
-                        formulaBefore = item.trapNote.ifBlank { item.contextSnippet },
+                        formulaBefore = if (submitted) item.trapNote.ifBlank { item.promptDe } else "Kontext lesen · Antwort wählen",
                         formulaAfter = if (submitted) item.options[item.correctIndex] else "[ ? · C1-Muster wählen ]",
                         highlightRule = if (submitted) item.explanationDe else item.promptDe
                     )
@@ -251,7 +252,7 @@ internal fun EmbeddedAdaptiveProbeBeat(
                             } else {
                                 item.contextSnippet
                             },
-                            style = if (isReading) MaterialTheme.typography.bodyMedium
+                            style = if (isReading || item.contextSnippet.length > 400) MaterialTheme.typography.bodyMedium
                             else MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.imprintStageText,
                             modifier = Modifier.weight(1f)
@@ -1222,12 +1223,18 @@ internal fun EmbeddedSrsVocabBurstBeat(
                         }
                     }
 
-                    VisualConceptInfographic(
-                        diagramType = card.diagramType,
-                        formulaBefore = card.grammarTag,
-                        formulaAfter = card.expression,
-                        highlightRule = card.visualHint
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = palette.elevatedSurface,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "Was bedeutet diese Wendung? Bilde einen eigenen Satz, bevor du die Karte aufdeckst.",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = palette.textPrimary,
+                            modifier = Modifier.padding(14.dp)
+                        )
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -1290,6 +1297,10 @@ internal fun EmbeddedSrsVocabBurstBeat(
 
                     Text(card.expression, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                     Text(card.meaningEn, style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
+                    if (card.visualHint.isNotBlank()) {
+                        Text("Muster: ${card.visualHint}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    }
+                    Text("↓ IM KONTEXT", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
 
                     Surface(
                         shape = RoundedCornerShape(16.dp),
@@ -1325,6 +1336,7 @@ internal fun EmbeddedSrsVocabBurstBeat(
                         }
                     }
 
+                    Text("↓ DARAUF ACHTEN", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = palette.warningRed.copy(alpha = 0.12f),
@@ -1353,40 +1365,23 @@ internal fun EmbeddedSrsVocabBurstBeat(
                 Text("Aufdecken", color = contentColorOnAccent(palette.primaryAccent), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
             }
         } else {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    Triple("1" to "Nochmal", palette.warningRed, 1),
-                    Triple("2" to "Schwer", palette.goldAccent, 2),
-                    Triple("3" to "Gut", palette.secondaryAccent, 3),
-                    Triple("4" to "Sicher", palette.tertiaryAccent, 4)
-                ).forEach { (labels, col, q) ->
-                    val fg = contentColorOnAccent(col)
-                    Button(
-                        onClick = {
-                            onRateCard(card, q)
-                            if (idx < cards.lastIndex) {
-                                idx++
-                            } else {
-                                onSectorDone()
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Wie gut konntest du dich erinnern?", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                listOf(listOf("Nochmal" to 1, "Schwer" to 2), listOf("Gut" to 3, "Sicher" to 4)).forEach { choices ->
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        choices.forEach { (label, quality) ->
+                            Button(
+                                onClick = {
+                                    onRateCard(card, quality)
+                                    if (idx < cards.lastIndex) idx++ else onSectorDone()
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = palette.elevatedSurface, contentColor = palette.textPrimary),
+                                shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                                modifier = Modifier.weight(1f).heightIn(min = 52.dp)
+                            ) {
+                                Text("$quality · $label", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
                             }
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = col),
-                        shape = RoundedCornerShape(12.dp),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                        modifier = Modifier.weight(1f).height(54.dp)
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = labels.first,
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
-                                color = fg
-                            )
-                            Text(
-                                text = labels.second,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = fg,
-                                maxLines = 1
-                            )
                         }
                     }
                 }

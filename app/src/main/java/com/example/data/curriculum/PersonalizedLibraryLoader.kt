@@ -34,16 +34,22 @@ object PersonalizedLibraryLoader {
 
             val mergedFamilies = (baseBundle.scenarioFamilies + expansion.extraFamilies)
                 .distinctBy { it.id }
-            val mergedExercises = (baseBundle.exercises + expansion.extraExercises)
-                .distinctBy { it.id }
+            val allExercises = baseBundle.exercises + expansion.extraExercises
+            val mergedExercises = allExercises.distinctBy { it.id }
 
             val mergedReport = baseBundle.validationReport.copy(
-                batchName = "365-Day Final Release · Personal German C1 Mastery",
+                batchName = "Übungsbibliothek · Bestandsaufnahme",
                 totalExercises = mergedExercises.size,
                 scenarioFamiliesCount = mergedFamilies.size,
-                duplicatesDetected = 0,
-                missingAudioAssets = emptyList(),
-                integrationStatus = "READY_YEAR_RELEASE"
+                skillsCovered = mergedExercises.groupingBy { it.skill }.eachCount(),
+                contextDistribution = mergedExercises.groupingBy { it.context }.eachCount(),
+                difficultyDistribution = mergedExercises.groupingBy { it.difficulty }.eachCount(),
+                duplicatesDetected = allExercises.size - mergedExercises.size,
+                missingAudioAssets = mergedExercises.filter {
+                    it.audioRequirements.nativeAudioAsset.isBlank() ||
+                        it.audioRequirements.nativeAudioAsset == "MISSING_NATIVE_AUDIO"
+                }.map { it.id },
+                integrationStatus = "Übungen geladen; Audio und sprachliche Qualität nicht vollständig geprüft"
             )
 
             val fullBundle = baseBundle.copy(
