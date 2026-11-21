@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.example.ROUTE_PLAN
 import com.example.domain.engine.ControllerDirective
 import com.example.domain.engine.DirectiveActionType
 import com.example.domain.engine.MasterControlState
@@ -29,18 +30,17 @@ class CoachHomeScreenTest {
     val compose = createComposeRule()
 
     @Test
-    fun showsWeiterWithoutFocusOrModuleChoicesAndStartsPlannedDuration() {
+    fun showsGreetingAndStartButtonWithoutFocusOrModuleChoicesAndOpensPlan() {
         val controlState = controlState()
-        val startedMinutes = mutableListOf<Int>()
+        val openedRoutes = mutableListOf<String>()
 
         compose.setContent {
             GermanC1Theme {
                 CoachHomeScreen(
+                    openSubScreen = { openedRoutes.add(it) },
                     controlState = controlState,
                     learningObservations = emptyList(),
-                    onStartSession = { startedMinutes.add(it) },
-                    onOpenController = {},
-                    onOpenExplore = {},
+                    onStartSession = {},
                     onOpenProfile = {}
                 )
             }
@@ -48,11 +48,11 @@ class CoachHomeScreenTest {
 
         compose.onNodeWithText("Willkommen").assertExists()
         compose.onNodeWithText("Hallo, Owner").assertDoesNotExist()
-        compose.onNodeWithText("Weiter").assertExists()
+        compose.onNodeWithText("Session starten", substring = true).assertExists()
         compose.onNodeWithText("Fokus", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Modul", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Weiter").performClick()
-        compose.runOnIdle { assertEquals(listOf(15), startedMinutes) }
+        compose.onNodeWithText("Session starten", substring = true).performClick()
+        compose.runOnIdle { assertEquals(listOf(ROUTE_PLAN), openedRoutes) }
     }
 
     private fun controlState() = MasterControlState(
@@ -61,7 +61,7 @@ class CoachHomeScreenTest {
         functionalC1ReadinessPercent = 0,
         examReadinessPercent = 0,
         selectedContextTrack = ContextTrack.GENERAL,
-        strategyMode = ControllerStrategyMode.BALANCED,
+        strategyMode = ControllerStrategyMode.BALANCED_GROWTH,
         cognitiveLoad = CognitiveLoadLevel.UNKNOWN,
         calibrated = false,
         paretoSummary = ParetoSummary(
