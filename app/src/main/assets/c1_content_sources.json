@@ -1,43 +1,82 @@
 {
  "version": "1.0",
  "updated": "2026-11-21",
- "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time.",
+ "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links.",
  "feeds": [
   {
    "id": "quarks",
    "name": "Quarks",
    "feedUrl": "https://www.quarks.de/feed/",
-   "allowedHosts": ["quarks.de", "www.quarks.de"],
+   "allowedHosts": [
+    "quarks.de",
+    "www.quarks.de"
+   ],
    "format": "VISUAL_MAGAZINE",
-   "relatedSkills": ["READING", "LISTENING", "VOCABULARY", "GRAMMAR"],
-   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge"
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "VOCABULARY",
+    "GRAMMAR"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge",
+   "roleDe": "Visueller Primäreinstieg",
+   "sessionUseDe": "Einen illustrierten Artikel lesen, das Konzept anhand der Grafiken verstehen, Redemittel extrahieren, die Wissenschaft laut erklären und die Implikationen diskutieren."
   },
   {
    "id": "zdfheute",
    "name": "ZDFheute",
    "feedUrl": "https://www.zdf.de/rss/zdf/nachrichten",
-   "allowedHosts": ["zdf.de", "www.zdf.de", "zdfheute.de", "www.zdfheute.de"],
+   "allowedHosts": [
+    "zdf.de",
+    "www.zdf.de",
+    "zdfheute.de",
+    "www.zdfheute.de"
+   ],
    "format": "VIDEO",
-   "relatedSkills": ["LISTENING", "READING", "PRAGMATICS"],
-   "accessNoteDe": "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren"
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren",
+   "roleDe": "Nachrichtensprache & Aktualität",
+   "sessionUseDe": "Die Hauptmeldung verstehen, formale Nachrichtensprache lernen, das Geschehen zusammenfassen und dieselbe Meldung mit einer zweiten Quelle vergleichen."
   },
   {
    "id": "zeit",
    "name": "DIE ZEIT",
    "feedUrl": "https://newsfeed.zeit.de/index",
-   "allowedHosts": ["zeit.de", "www.zeit.de"],
+   "allowedHosts": [
+    "zeit.de",
+    "www.zeit.de"
+   ],
    "format": "VISUAL_MAGAZINE",
-   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
-   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig"
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig",
+   "roleDe": "C1-Lektüre & Argumentation",
+   "sessionUseDe": "Kommentare, Analysen und Reportagen lesen, die These des Autors bestimmen, Ton und Implikaturen erkennen und eine eigene Argumentation schreiben."
   },
   {
    "id": "dw",
    "name": "Deutsche Welle",
    "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
-   "allowedHosts": ["dw.com", "www.dw.com"],
+   "allowedHosts": [
+    "dw.com",
+    "www.dw.com"
+   ],
    "format": "ARTICLE",
-   "relatedSkills": ["READING", "LISTENING", "VOCABULARY"],
-   "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote"
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote",
+   "roleDe": "Nachrichten & Lernmedien",
+   "sessionUseDe": "Aktuelle Beiträge mit Sprachfokus nutzen, zentrale Aussagen identifizieren und den Wortschatz des Themas aktivieren."
   }
  ],
  "curatedResources": [
@@ -47,8 +86,14 @@
    "url": "https://www.youtube.com/@EasyGerman",
    "format": "VIDEO",
    "summaryDe": "Authentische Gespräche, regionale Varianten und alltagsnahe Pragmatik.",
-   "relatedSkills": ["LISTENING", "SPEAKING", "PRAGMATICS"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Natürliche Alltagskonversation",
+   "sessionUseDe": "Umgangssprachliche Ausdrücke lernen, Reduktionen und Füllwörter beobachten, natürliche Formulierungen und Rhythmus nachsprechen."
   },
   {
    "id": "arte",
@@ -56,8 +101,13 @@
    "url": "https://www.arte.tv/de/",
    "format": "VIDEO",
    "summaryDe": "Dokumentationen zu Kultur, Gesellschaft, Wissenschaft und Kunst.",
-   "relatedSkills": ["LISTENING", "READING"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "LISTENING",
+    "READING"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Visuelles Tiefenverständnis",
+   "sessionUseDe": "Dokumentationen folgen, komplexen Erklärungen folgen, Themenwortschatz aufbauen und längere mündliche Zusammenfassungen entwickeln."
   },
   {
    "id": "zdf-terra-x",
@@ -65,8 +115,14 @@
    "url": "https://www.zdf.de/doku-wissen/terra-x-100",
    "format": "VIDEO",
    "summaryDe": "Visuelle Erklärungen zu Wissenschaft, Geschichte und Zusammenhängen.",
-   "relatedSkills": ["LISTENING", "VOCABULARY", "READING"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "LISTENING",
+    "VOCABULARY",
+    "READING"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Visuelles Tiefenverständnis",
+   "sessionUseDe": "Dokumentarisches Erzählen verfolgen, wissenschaftliche Konzepte sprachlich nachvollziehen und Inhalte in eigenen Worten wiedergeben."
   },
   {
    "id": "zeit-magazin",
@@ -74,8 +130,14 @@
    "url": "https://www.zeit.de/zeit-magazin/index",
    "format": "VISUAL_MAGAZINE",
    "summaryDe": "Visueller Journalismus, Kultur und längere Lesestücke; teilweise kostenpflichtig.",
-   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
-   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig"
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig",
+   "roleDe": "C1-Lektüre & Reportage",
+   "sessionUseDe": "Longform-Reportagen lesen, Perspektive und Erzählhaltung analysieren und anspruchsvolle Ausdrücke sammeln."
   },
   {
    "id": "dlf",
@@ -83,8 +145,14 @@
    "url": "https://www.deutschlandfunk.de/",
    "format": "PODCAST",
    "summaryDe": "Interviews, Hintergrund und differenzierte Debatten auf anspruchsvollem Sprachniveau.",
-   "relatedSkills": ["LISTENING", "READING", "PRAGMATICS"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Anspruchsvolles Hörverstehen & Diskussion",
+   "sessionUseDe": "Zuerst ohne Transkript hören, die Diskussion zusammenfassen, Argumente und Sprecherpositionen bestimmen und kritisch reagieren."
   },
   {
    "id": "dw-lernen",
@@ -92,8 +160,14 @@
    "url": "https://learngerman.dw.com/de/",
    "format": "LEARNING_REFERENCE",
    "summaryDe": "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
-   "relatedSkills": ["READING", "LISTENING", "VOCABULARY"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Gestufte Lernmedien",
+   "sessionUseDe": "Nach Niveau abgestufte Beiträge als Brücke zu ungefiltertem Material nutzen und gezielt Redemittel übernehmen."
   },
   {
    "id": "grammis",
@@ -101,8 +175,13 @@
    "url": "https://grammis.ids-mannheim.de/",
    "format": "LEARNING_REFERENCE",
    "summaryDe": "Wissenschaftlich fundierte Grammatikbeschreibungen des Deutschen.",
-   "relatedSkills": ["GRAMMAR", "WRITING"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "GRAMMAR",
+    "WRITING"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Grammatik-Referenz",
+   "sessionUseDe": "Korpusbasierte Grammatikinformationen gezielt nachschlagen, wenn eine Struktur im Training unsicher bleibt."
   },
   {
    "id": "duden",
@@ -110,8 +189,13 @@
    "url": "https://www.duden.de/",
    "format": "LEARNING_REFERENCE",
    "summaryDe": "Rechtschreibung, Wortbedeutungen und Gebrauchshinweise.",
-   "relatedSkills": ["VOCABULARY", "WRITING"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "VOCABULARY",
+    "WRITING"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Wörterbuch-Referenz",
+   "sessionUseDe": "Bedeutung, Rechtschreibung und Gebrauch gezielt prüfen; Referenz, keine Lektion."
   },
   {
    "id": "fluter",
@@ -119,8 +203,14 @@
    "url": "https://www.fluter.de/",
    "format": "VISUAL_MAGAZINE",
    "summaryDe": "Kostenfreie junge Perspektiven auf Politik, Gesellschaft und Kultur.",
-   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Gesellschaftliche Themen lesen",
+   "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
   },
   {
    "id": "nachrichtenleicht",
@@ -128,8 +218,13 @@
    "url": "https://www.nachrichtenleicht.de/",
    "format": "ARTICLE",
    "summaryDe": "Nachrichten in vereinfachter Sprache als zusätzliche Hör-/Lese-Stütze.",
-   "relatedSkills": ["READING", "LISTENING"],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+   "relatedSkills": [
+    "READING",
+    "LISTENING"
+   ],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+   "roleDe": "Nachrichten in leichter Sprache",
+   "sessionUseDe": "Als Brücke zu ungefilterten Nachrichten lesen und denselben Inhalt anschließend in Standardsprache wiedergeben."
   }
  ]
 }

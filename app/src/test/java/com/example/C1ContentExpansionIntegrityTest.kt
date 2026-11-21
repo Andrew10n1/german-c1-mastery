@@ -350,6 +350,10 @@ class C1ContentExpansionIntegrityTest {
                 feed.getString("feedUrl").startsWith("https://"))
             assertTrue("No allowlisted hosts: ${feed.getString("id")}",
                 feed.getJSONArray("allowedHosts").length() > 0)
+            assertTrue("Feed without curriculum role: ${feed.getString("id")}",
+                feed.optString("roleDe").isNotBlank())
+            assertTrue("Feed without session use: ${feed.getString("id")}",
+                feed.optString("sessionUseDe").length > 40)
         }
         val curated = objects(root.getJSONArray("curatedResources"))
         assertUnique("curated resource", curated.map { it.getString("id") })
@@ -358,6 +362,10 @@ class C1ContentExpansionIntegrityTest {
                 c.getString("url").startsWith("https://"))
             assertTrue("No skills: ${c.getString("id")}",
                 c.getJSONArray("relatedSkills").length() > 0)
+            assertTrue("Curated resource without curriculum role: ${c.getString("id")}",
+                c.optString("roleDe").isNotBlank())
+            assertTrue("Curated resource without session use: ${c.getString("id")}",
+                c.optString("sessionUseDe").length > 40)
         }
         val bundle = asset("c1_repo_bundle.json")
         val ext = bundle.getJSONArray("externalListeningSources")
