@@ -265,8 +265,8 @@ private fun BoxScope.DsCanvasMotifLayer() {
             }
             DsCanvasMotif.CARBON_WEAVE -> {
                 // Diagonal crosshatch, carbon-fiber weave.
-                val carbon = palette.textPrimary.copy(alpha = 0.045f)
-                val step = 22.dp.toPx()
+                val carbon = palette.textPrimary.copy(alpha = 0.028f)
+                val step = 28.dp.toPx()
                 var x = -h
                 while (x < w) {
                     drawLine(carbon, Offset(x, 0f), Offset(x + h, h), strokeWidth = 1.dp.toPx())
