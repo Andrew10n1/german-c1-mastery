@@ -77,14 +77,10 @@ import com.example.ui.components.RoadmapStageHeader
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.roadmapSlotForIndex
 import com.example.ui.components.visualIllustrationResFor
-import com.example.ui.theme.AmberGold
-import com.example.ui.theme.AmgPetronasTeal
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.CobaltBright
 import com.example.ui.theme.CoralCrimson
 import com.example.ui.theme.DeepInk
-import com.example.ui.theme.EmeraldSage
-import com.example.ui.theme.PorscheRedline
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.PI
 import kotlin.math.cos
@@ -112,6 +108,8 @@ fun HomeHubScreen(
 ) {
     val palette = LocalVibePalette.current
     val cockpitAccent = palette.primaryAccent
+    val secondaryAccent = palette.secondaryAccent
+    val tertiaryAccent = palette.tertiaryAccent
     val pareto = controlState.paretoSummary
     val activeTrack = controlState.selectedContextTrack
     val stages = controlState.stagesRoadmap
@@ -170,7 +168,7 @@ fun HomeHubScreen(
                                 )
                             }
                             Text(
-                                text = "C1 Cockpit",
+                                text = "German C1 Mastery",
                                 style = MaterialTheme.typography.headlineLarge,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
@@ -210,12 +208,12 @@ fun HomeHubScreen(
                                     .clickable { onOpenControllerCenter() },
                                 shape = RoundedCornerShape(99.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant,
-                                border = BorderStroke(1.dp, AmgPetronasTeal.copy(alpha = 0.55f))
+                                border = BorderStroke(1.dp, secondaryAccent.copy(alpha = 0.55f))
                             ) {
                                 Text(
                                     text = "${controlState.minutesToday}/${controlState.dailyGoalMinutes}m",
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = AmgPetronasTeal,
+                                    color = secondaryAccent,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                                 )
                             }
@@ -302,7 +300,7 @@ fun HomeHubScreen(
                         Text(
                             text = "Hören · Spontan · Transfer",
                             style = MaterialTheme.typography.labelSmall,
-                            color = AmgPetronasTeal
+                            color = secondaryAccent
                         )
                     }
                     Row(
@@ -317,8 +315,8 @@ fun HomeHubScreen(
                             val famEx = famExercises.firstOrNull()
                             val accent = when (idx % 3) {
                                 0 -> cockpitAccent
-                                1 -> AmgPetronasTeal
-                                else -> EmeraldSage
+                                1 -> secondaryAccent
+                                else -> tertiaryAccent
                             }
                             val artRes = visualIllustrationResFor(sceneType = fam.visualTheme, familyId = fam.id)
                             Surface(
@@ -445,7 +443,7 @@ fun HomeHubScreen(
                         FilterChipPill(
                             label = "Alle (28)",
                             selected = stageFilter == -2,
-                            accent = AmgPetronasTeal,
+                            accent = secondaryAccent,
                             onClick = { stageFilter = -2 }
                         )
                         FilterChipPill(
@@ -500,7 +498,7 @@ fun HomeHubScreen(
                                     fromSlot = slot,
                                     toSlot = roadmapSlotForIndex(idx + 1),
                                     fromColor = cockpitAccent,
-                                    toColor = AmgPetronasTeal,
+                                    toColor = secondaryAccent,
                                     isHighlighted = true
                                 )
                             }
@@ -587,7 +585,7 @@ fun HomeHubScreen(
                                         fromSlot = NodeHorizontalSlot.CENTER,
                                         toSlot = roadmapSlotForIndex(1),
                                         fromColor = cockpitAccent,
-                                        toColor = AmgPetronasTeal,
+                                        toColor = secondaryAccent,
                                         isHighlighted = true
                                     )
                                 }
@@ -602,7 +600,7 @@ fun HomeHubScreen(
                                         title = "Situations-Simulator & Taktiktafel",
                                         subtitle = "Unterbrechungen im Meeting kontern, Sprachmittlung & Coaching-Kommandos.",
                                         ctaLabel = "Match",
-                                        accent = AmgPetronasTeal,
+                                        accent = secondaryAccent,
                                         icon = Icons.Rounded.RecordVoiceOver,
                                         onClick = onOpenSituationsSimulator,
                                         testTag = "roadmap_situations_gate"
@@ -610,8 +608,8 @@ fun HomeHubScreen(
                                     RoadmapSCurveConnector(
                                         fromSlot = NodeHorizontalSlot.CENTER,
                                         toSlot = roadmapSlotForIndex(12),
-                                        fromColor = AmgPetronasTeal,
-                                        toColor = EmeraldSage,
+                                        fromColor = secondaryAccent,
+                                        toColor = tertiaryAccent,
                                         isHighlighted = true
                                     )
                                 }
@@ -628,7 +626,7 @@ fun HomeHubScreen(
                                         subtitle = if (hasMistakes) "Gespeicherte Stolpersteine gezielt beheben."
                                         else "Prüft Präzision über alle 70+ C1-Items.",
                                         ctaLabel = if (hasMistakes) "Fix" else "Scan",
-                                        accent = if (hasMistakes) CoralCrimson else EmeraldSage,
+                                        accent = if (hasMistakes) CoralCrimson else tertiaryAccent,
                                         icon = Icons.Rounded.Radar,
                                         onClick = { if (hasMistakes) onOpenMistakeRepair() else onOpenCalibration() },
                                         testTag = "roadmap_checkpoint_gate"
@@ -636,7 +634,7 @@ fun HomeHubScreen(
                                     RoadmapSCurveConnector(
                                         fromSlot = NodeHorizontalSlot.CENTER,
                                         toSlot = roadmapSlotForIndex(20),
-                                        fromColor = EmeraldSage,
+                                        fromColor = tertiaryAccent,
                                         toColor = cockpitAccent,
                                         isHighlighted = controlState.calibrated
                                     )
@@ -732,6 +730,9 @@ private fun SportChronoStintPod(
     val palette = LocalVibePalette.current
     val secondaryAccent = palette.secondaryAccent
     val onAccent = palette.onPrimaryAccent
+    val palette = LocalVibePalette.current
+    val secondaryAccent = palette.secondaryAccent
+    val onAccent = palette.onPrimaryAccent
     val animFunc by animateFloatAsState(
         targetValue = if (hasFunctionalEvidence) (functionalPercent / 100f).coerceIn(0.06f, 1f) else 0f,
         animationSpec = tween(750, easing = FastOutSlowInEasing),
@@ -808,7 +809,7 @@ private fun SportChronoStintPod(
                                 val rad = (deg * PI / 180.0).toFloat()
                                 val rOuter = size.minDimension / 2f - 3.dp.toPx()
                                 val rInner = rOuter - if (i % 4 == 0) 6.dp.toPx() else 3.dp.toPx()
-                                val tickColor = if (i >= 13) PorscheRedline else Color.White.copy(alpha = 0.32f)
+                                val tickColor = if (i >= 13) cockpitAccent else Color.White.copy(alpha = 0.32f)
                                 drawLine(
                                     color = tickColor,
                                     start = Offset(center.x + rInner * cos(rad), center.y + rInner * sin(rad)),
@@ -998,14 +999,18 @@ private fun SportChronoStintPod(
     }
 }
 
-private fun stageAccentColor(stageIndex: Int): Color = when (stageIndex) {
-    0 -> cockpitAccent
-    1 -> AmgPetronasTeal
-    2 -> PorscheRedline
-    3 -> EmeraldSage
-    4 -> AmgPetronasTeal
-    5 -> AmberGold
-    else -> cockpitAccent
+@Composable
+private fun stageAccentColor(stageIndex: Int): Color {
+    val palette = LocalVibePalette.current
+    return when (stageIndex) {
+        0 -> palette.primaryAccent
+        1 -> palette.secondaryAccent
+        2 -> palette.primaryAccent
+        3 -> palette.tertiaryAccent
+        4 -> palette.secondaryAccent
+        5 -> palette.goldAccent
+        else -> palette.primaryAccent
+    }
 }
 
 private fun stageSubtitleDe(stageIndex: Int, track: ContextTrack): String = when (stageIndex) {

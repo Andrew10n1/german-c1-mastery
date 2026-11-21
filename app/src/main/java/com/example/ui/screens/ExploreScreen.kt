@@ -90,6 +90,32 @@ fun ExploreScreen(
             .orEmpty()
         val featuredResource = resources.firstOrNull()
 
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = palette.imprintStageBg,
+            border = androidx.compose.foundation.BorderStroke(1.dp, palette.surfaceBorderRim.copy(alpha = 0.65f))
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text(
+                    text = "C1 CONTENT INTELLIGENCE",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
+                Text(
+                    text = "Entdecke echtes Deutsch.",
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.imprintStageText
+                )
+                Text(
+                    text = "Aktuelle Artikel, Podcasts und Videos. Nach deinen Interessen priorisiert.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.imprintStageSubtext
+                )
+            }
+        }
+
+
         if (featuredResource != null) {
             GlowHero(
                 title = featuredResource.title,
@@ -185,11 +211,11 @@ private fun ResourceStoryCard(
         color = palette.cardSurface,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            palette.borderStroke
+            palette.surfaceBorderRim.copy(alpha = 0.75f)
         )
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
