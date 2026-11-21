@@ -302,7 +302,10 @@ object YearExpansionLoader {
                 difficulty = diffTier,
                 archetype = arch,
                 promptDe = comp.question,
-                contextSnippet = ex.transcriptTurns.joinToString(" · ") { "${it.speaker}: „${it.line}“" }.take(280),
+                // Keep the full source dialogue as context; only cap below the
+                // ContentGate CONTEXT_MAX_LENGTH (6000) so derived probes never
+                // lose the turns a comprehension question refers to.
+                contextSnippet = ex.transcriptTurns.joinToString(" · ") { "${it.speaker}: „${it.line}“" }.take(5_900),
                 options = comp.options,
                 correctIndex = comp.correctIndex,
                 visualDiagram = VisualDiagramType.MODAL_PARTICLE_MATRIX,

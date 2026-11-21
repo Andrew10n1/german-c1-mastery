@@ -290,10 +290,22 @@ class C1ContentExpansionIntegrityTest {
             assertTrue("No transfer task $id", ex.getString("transferTask").isNotBlank())
             assertTrue("Thin correction guidance $id", ex.getString("correctionGuidance").length > 60)
         }
-        val quizIds = C1CurriculumRepository(context).getAllQuizItems().map { it.id }.toSet()
+        val quizItems = C1CurriculumRepository(context).getAllQuizItems()
+        val quizIds = quizItems.map { it.id }.toSet()
         exercises.forEach { ex ->
             val id = ex.getString("id")
             assertTrue("Derived probe missing for $id", "sc_irt_$id" in quizIds)
+            val probe = quizItems.first { it.id == "sc_irt_$id" }
+            val turns = ex.getJSONArray("transcriptTurns")
+            val fullJoin = (0 until turns.length()).joinToString(" · ") { i ->
+                val t = turns.getJSONObject(i)
+                "${t.getString("speaker")}: „${t.getString("line")}“"
+            }
+            if (fullJoin.length <= 5_900) {
+                val lastLine = turns.getJSONObject(turns.length() - 1).getString("line")
+                assertTrue("Derived probe for $id lost transcript context",
+                    probe.contextSnippet.contains(lastLine))
+            }
         }
         val cardIds = C1CurriculumRepository(context).getAllVocabCards().map { it.id }.toSet()
         exercises.forEach { ex ->
