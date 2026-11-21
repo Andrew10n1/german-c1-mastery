@@ -48,10 +48,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
+import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.VibeSignatureMark
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsScreen
@@ -91,6 +94,7 @@ fun ProfileScreen(
     selectedTrack: ContextTrack,
     isAutoRotateTrack: Boolean,
     selectedInterests: Set<String>,
+    proficiencyProfile: ProficiencyProfileSnapshot,
     learnerProfile: String,
     learnerDataDeletionError: String?,
     pendingOfflineAssessmentCount: Int,
@@ -126,9 +130,93 @@ fun ProfileScreen(
     DsScreen(modifier = modifier) {
         DsScreenHeader(
             kicker = "Dein Studio",
-            title = "Dein Stil. Dein Rhythmus.",
-            subtitle = "Persönliche Einstellungen bleiben bei dir und ändern nicht, wie Fortschritt gemessen wird."
+            title = "Du",
+            subtitle = "Dein echtes Niveau, dein Stil, dein Rhythmus."
         )
+
+        // Dein Niveau — evaluated proficiency only; never XP, minutes or completions
+        if (proficiencyProfile.validScoredSkillCount == 0 &&
+            proficiencyProfile.demonstratedCompetencies.isEmpty() &&
+            proficiencyProfile.remainingWeaknesses.isEmpty()
+        ) {
+            DsCard {
+                DsSectionHeader(title = "Dein Niveau")
+                Text(
+                    text = "Noch keine belastbaren Ergebnisse. Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        } else {
+            if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
+                DsCard {
+                    DsSectionHeader(title = "Das kannst du schon")
+                    proficiencyProfile.demonstratedCompetencies.take(4).forEach { comp ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                        ) {
+                            Text(
+                                text = comp.competencyLabelDe,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                                color = palette.textPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            DsPill(
+                                text = "Ø ${comp.averageScorePercent}% · ${comp.assessmentCount} Belege",
+                                mood = DsMood.SUCCESS
+                            )
+                        }
+                    }
+                }
+            }
+            if (proficiencyProfile.remainingWeaknesses.isNotEmpty()) {
+                DsCard {
+                    DsSectionHeader(title = "Daran arbeitest du")
+                    proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = weakness.pillar.titleDe,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            DsPill(
+                                text = "${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}",
+                                mood = DsMood.SECONDARY
+                            )
+                        }
+                        DsLinearProgress(
+                            progress = (weakness.mastery / 100f).coerceIn(0f, 1f),
+                            mood = DsMood.PRIMARY
+                        )
+                        Text(
+                            text = weakness.evidenceSummaryDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+            if (proficiencyProfile.retiredErrorPatterns.isNotEmpty()) {
+                DsCard {
+                    DsSectionHeader(title = "Überwundene Stolpersteine")
+                    proficiencyProfile.retiredErrorPatterns.take(3).forEach { retired ->
+                        Text(
+                            text = "„${retired.wrongExample}“ → „${retired.correctForm}“",
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                            color = palette.textPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
 
         DsCard {
             DsSectionHeader(title = "Optionaler Lernkontext")

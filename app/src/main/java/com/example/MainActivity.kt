@@ -52,6 +52,7 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
+import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.OnboardingScreen
@@ -449,6 +450,7 @@ fun GermanC1AppRoot(
                                 selectedTrack = state.selectedContextTrack,
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
+                                proficiencyProfile = remember(state) { state.toProficiencyProfile() },
                                 learnerProfile = learnerProfile,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
