@@ -728,9 +728,7 @@ private fun SportChronoStintPod(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val secondaryAccent = palette.secondaryAccent
-    val onAccent = palette.onPrimaryAccent
-    val palette = LocalVibePalette.current
+    val cockpitAccent = palette.primaryAccent
     val secondaryAccent = palette.secondaryAccent
     val onAccent = palette.onPrimaryAccent
     val animFunc by animateFloatAsState(
