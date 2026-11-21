@@ -561,10 +561,9 @@ class AdaptiveLearningLoopTest {
             isCorrect = true,
             responseTimeMs = 8_000L
         )
-        val comparable = db.diagnosticDao().getComparableLearningObservations(
-            taskType = "READING_COMPREHENSION",
-            itemVersion = "reading-comprehension-c1-v1"
-        )
+        // Quiz templates are versioned by content fingerprint now; assert on the
+        // comparable reading evidence itself, not a hardcoded version string.
+        val comparable = db.diagnosticDao().getValidObservationsForTask("READING_COMPREHENSION")
         assertEquals(1, comparable.size)
         assertEquals(C1SkillDomain.READING.id, comparable.single().skillId)
         assertEquals(100, comparable.single().scorePercent)
@@ -1049,7 +1048,7 @@ class AdaptiveLearningLoopTest {
                 trapNote = "",
                 isAiGenerated = true,
                 assessedSkillId = C1SkillDomain.READING.id,
-                qualityGateChecksJson = """{"structure":true,"required_fields":true,"exactly_four_options":true,"non_empty_options":true,"distinct_options":true,"correct_index_range":true,"difficulty_range":true,"length_limits":true,"grammar_correct":true,"idiomatic_german":true,"naturalness":true,"register_appropriate":true,"c1_relevant":true,"plausible_distractors":true,"explanation_quality":true,"answer_index_consistency":true}""",
+                qualityGateChecksJson = """{"structure":true,"required_fields":true,"exactly_four_options":true,"non_empty_options":true,"distinct_options":true,"correct_index_range":true,"difficulty_range":true,"length_limits":true,"grammar_correct":true,"idiomatic_german":true,"naturalness":true,"register_appropriate":true,"c1_relevant":true,"plausible_distractors":true,"explanation_quality":true,"answer_index_consistency":true,"difficulty_suitability":true,"c1_relevance_heuristic":true,"duplicate_detection":true,"basic_naturalness":true,"educational_value":true,"answer_validity_deterministic":true}""",
                 qualityGateEvaluatorVersion = "gemini-3.8-flash-drill-review-v1"
             )
         }

@@ -8,7 +8,7 @@
    "register": "Goethe C1 / Technischer Bericht",
    "meaningEn": "to subject sth. to critical scrutiny / thorough review",
    "exampleDe": "Vor der Serienfreigabe müssen wir die thermischen Randbedingungen einer kritischen Prüfung unterziehen.",
-   "trapWarning": "Strikter Dativ bei ‚einer Prüfung‘ — niemals ‚unterziehen zu‘!",
+   "trapWarning": "Strikter Dativ bei ‚einer Prüfung‘ : niemals ‚unterziehen zu‘!",
    "visualHint": "Prüfung [Dativ] + unterziehen",
    "diagramType": "COLLOCATION_NETWORK"
   },
@@ -20,7 +20,7 @@
    "register": "Projekt- & Behördendeutsch",
    "meaningEn": "to remedy an issue / provide effective relief promptly",
    "exampleDe": "Durch das angepasste Lüfterkennfeld konnten wir beim Hitzestau im Standbetrieb kurzfristig Abhilfe schaffen.",
-   "trapWarning": "Feste Verbindung ‚Abhilfe schaffen‘ — nicht ‚Abhilfe machen‘!",
+   "trapWarning": "Feste Verbindung ‚Abhilfe schaffen‘ : nicht ‚Abhilfe machen‘!",
    "visualHint": "Problem -> Abhilfe schaffen",
    "diagramType": "COLLOCATION_NETWORK"
   },
@@ -79,7 +79,7 @@
    "grammarTag": "Süddeutsch / Schwäbisch Subtext-Signal",
    "register": "Esslingen / Stuttgart Alltag & Werkstatt",
    "meaningEn": "Mind you, that's really not trivial / don't underestimate that!",
-   "exampleDe": "Bei Nässe auf Kopfsteinpflaster isch das Heckmoment fei net ganz ohne — da musst du gefühlvoll ans Gas.",
+   "exampleDe": "Bei Nässe auf Kopfsteinpflaster isch das Heckmoment fei net ganz ohne : da musst du gefühlvoll ans Gas.",
    "trapWarning": "‚fei‘ signalisiert freundliche, aber sehr ernst gemeinte Warnung; ‚nicht ohne sein‘ = durchaus anspruchsvoll/heikel.",
    "visualHint": "fei = Achtung, wichtiger Unterton!",
    "diagramType": "MODAL_PARTICLE_MATRIX"
@@ -92,18 +92,18 @@
    "register": "Kollegiale Abstimmung bei Mercedes",
    "meaningEn": "Let's quickly sanity-check that together.",
    "exampleDe": "Bevor wir die Folie in den Lenkungskreis schicken, lass uns die Verbrauchswerte mal kurz auf Plausibilität abklopfen.",
-   "trapWarning": "‚mal‘ macht die Aufforderung kollegial und senkt die Hürde — ‚auf etw. abklopfen‘ = pragmatisch prüfen.",
+   "trapWarning": "‚mal‘ macht die Aufforderung kollegial und senkt die Hürde : ‚auf etw. abklopfen‘ = pragmatisch prüfen.",
    "visualHint": "mal = lockerer Kooperations-Weichzeichner",
    "diagramType": "MODAL_PARTICLE_MATRIX"
   },
   {
    "id": "yr_voc_09",
    "pillar": "MODALPARTIKELN",
-   "expression": "Mir liegt der genaue Fachbegriff gerade auf der Zunge — ich meine die Stelle, an der...",
+   "expression": "Mir liegt der genaue Fachbegriff gerade auf der Zunge : ich meine die Stelle, an der...",
    "grammarTag": "3-Sekunden-Gesprächsreparatur (Anti-Übersetzungs-Anker)",
    "register": "Telefon & Live-Meeting",
-   "meaningEn": "The exact term is on the tip of my tongue — I mean the part where...",
-   "exampleDe": "Mir liegt der genaue Begriff gerade auf der Zunge — ich meine das kleine Ventil gegenüber vom Regler, über das man Luft ablässt.",
+   "meaningEn": "The exact term is on the tip of my tongue : I mean the part where...",
+   "exampleDe": "Mir liegt der genaue Begriff gerade auf der Zunge : ich meine das kleine Ventil gegenüber vom Regler, über das man Luft ablässt.",
    "trapWarning": "Niemals ins Englische fallen oder verstummen: Mit diesem Satzrahmen überbrücken auch Muttersprachler jede Wortlücke.",
    "visualHint": "Wort fehlt -> Funktion im Relativsatz erklären",
    "diagramType": "SENTENCE_BRACKET_ARCH"
@@ -115,7 +115,7 @@
    "grammarTag": "Diplomatischer Widerspruch (Goethe C1 Sprechen T2)",
    "register": "Fachdebatte & Prüfungsverhandlung",
    "meaningEn": "On this point, that explanation honestly falls short / oversimplifies things.",
-   "exampleDe": "Alles auf verlorene Zweikämpfe zu schieben, greift mir zu kurz — uns hat schon vorher die Absicherung im Zentrum gefehlt.",
+   "exampleDe": "Alles auf verlorene Zweikämpfe zu schieben, greift mir zu kurz : uns hat schon vorher die Absicherung im Zentrum gefehlt.",
    "trapWarning": "Intellektuell stark, aber niemals persönlich verletzend: Kritik richtet sich an die These, nicht an die Person.",
    "visualHint": "zu kurz greifen = Ursache nicht tief genug erfassen",
    "diagramType": "MODAL_PARTICLE_MATRIX"
@@ -140,7 +140,7 @@
    "register": "Technische Dokumentation & E-Mail",
    "meaningEn": "for the purpose of narrowing down the root cause early on",
    "exampleDe": "Zwecks frühzeitiger Eingrenzung der Störungsursache wurden zusätzliche Temperatursensoren am Ladergehäuse appliziert.",
-   "trapWarning": "Im gesprochenen Gespräch lieber ‚damit wir die Ursache früh eingrenzen‘ — schriftlich ist ‚zwecks + Genitiv‘ hocheffizient.",
+   "trapWarning": "Im gesprochenen Gespräch lieber ‚damit wir die Ursache früh eingrenzen‘ : schriftlich ist ‚zwecks + Genitiv‘ hocheffizient.",
    "visualHint": "damit ... eingegrenzt wird -> zwecks + -ung",
    "diagramType": "NOMINAL_TRANSFORM_FLOW"
   },
@@ -231,11 +231,11 @@
   {
    "id": "yr_voc_20",
    "pillar": "RHETORIK",
-   "expression": "Lass mich den Gedanken bitte kurz zu Ende führen — auf deinen Einwand gehe ich sofort ein.",
+   "expression": "Lass mich den Gedanken bitte kurz zu Ende führen : auf deinen Einwand gehe ich sofort ein.",
    "grammarTag": "Souveräne Unterbrechungs-Abwehr",
    "register": "Meeting, Stammtisch & Prüfungsdiskussion",
-   "meaningEn": "Let me quickly finish this thought — I'll address your objection right away.",
-   "exampleDe": "Lass mich den Punkt zum Wärmemanagement kurz zu Ende führen — auf die Kostenfrage gehe ich direkt danach ein.",
+   "meaningEn": "Let me quickly finish this thought : I'll address your objection right away.",
+   "exampleDe": "Lass mich den Punkt zum Wärmemanagement kurz zu Ende führen : auf die Kostenfrage gehe ich direkt danach ein.",
    "trapWarning": "Ruhige Stimme behalten: Die Kombination aus Grenze + Zusage sichert sofort Respekt in Mehrsprecher-Runden.",
    "visualHint": "Grenze ziehen + Rückbezug versprechen",
    "diagramType": "ARGUMENT_PYRAMID"
@@ -243,11 +243,11 @@
   {
    "id": "yr_voc_21",
    "pillar": "MODALPARTIKELN",
-   "expression": "Ich mache es ganz kurz: Mir ist berufsbedingt etwas dazwischengekommen — könnten wir den Termin verlegen?",
+   "expression": "Ich mache es ganz kurz: Mir ist berufsbedingt etwas dazwischengekommen : könnten wir den Termin verlegen?",
    "grammarTag": "Telefon-Einstieg ohne Sichtkontakt",
    "register": "Arztpraxis, Werkstatt & Bürgeramt",
-   "meaningEn": "I'll keep it very brief: something came up at work — could we reschedule?",
-   "exampleDe": "Ich mache es ganz kurz: Wegen einer kurzfristigen Messfahrt muss ich morgen um zehn Uhr leider absagen — wäre Donnerstag noch eine Lücke frei?",
+   "meaningEn": "I'll keep it very brief: something came up at work : could we reschedule?",
+   "exampleDe": "Ich mache es ganz kurz: Wegen einer kurzfristigen Messfahrt muss ich morgen um zehn Uhr leider absagen : wäre Donnerstag noch eine Lücke frei?",
    "trapWarning": "‚etwas ist mir dazwischengekommen‘ + ‚einen Termin verlegen‘ ersetzt jede holprige Übersetzung aus dem Englischen.",
    "visualHint": "Kürze ankündigen -> Grund -> konkrete Frage",
    "diagramType": "SENTENCE_BRACKET_ARCH"
@@ -279,10 +279,10 @@
   {
    "id": "yr_voc_24",
    "pillar": "MODALPARTIKELN",
-   "expression": "Da müssen wir heute nichts übers Knie brechen — die Lösung soll Hand und Fuß haben.",
+   "expression": "Da müssen wir heute nichts übers Knie brechen : die Lösung soll Hand und Fuß haben.",
    "grammarTag": "Doppel-Idiom Alltag & Projektkultur",
    "register": "Werkstatt, Büro & Verein",
-   "meaningEn": "No need to rush things prematurely today — the solution should be rock-solid.",
+   "meaningEn": "No need to rush things prematurely today : the solution should be rock-solid.",
    "exampleDe": "Bevor wir einen halbfertigen Datenstand flashen, brechen wir lieber nichts übers Knie, damit die Freigabe morgen Hand und Fuß hat.",
    "trapWarning": "Zwei extrem hochfrequente deutsche Idiome in einem natürlichen Gedankengang.",
    "visualHint": "nicht überstürzen -> Hand und Fuß haben",
@@ -959,6 +959,294 @@
    "trapWarning": "Die Präposition bleibt erhalten und wandert mit: nicht *'die bezogene auf die Lieferzeiten Beschwerde'.",
    "visualHint": "Ast mit Präposition klappt als Ganzes ein",
    "diagramType": "PARTICIPLE_UNPACK_TREE"
+  },
+  {
+   "id": "vis_voc_09",
+   "pillar": "NOMINALISIERUNG",
+   "expression": "Verbalstil → Nominalstil: die Grundtransformation",
+   "grammarTag": "Nominalisierung von Verb und Nebensatz",
+   "register": "C1 Schriftlichkeit / Gutachten, Bericht",
+   "meaningEn": "turning a full clause into a noun phrase to compress information",
+   "exampleDe": "Weil die Mieten rapide stiegen, verließen viele Familien das Viertel. → Wegen des raschen Anstiegs der Mieten verließen viele Familien das Viertel.",
+   "trapWarning": "Das Verb wird nicht einfach großgeschrieben: aus steigen wird Anstieg, und die Mieten rücken als Genitivattribut nach (des Anstiegs der Mieten).",
+   "visualHint": "Fluss: Nebensatz (weil ...) → Präposition + Nomen + Genitiv",
+   "diagramType": "NOMINAL_TRANSFORM_FLOW"
+  },
+  {
+   "id": "vis_voc_10",
+   "pillar": "NOMINALISIERUNG",
+   "expression": "Temporalsatz nominalisieren: als/während → bei",
+   "grammarTag": "Präposition bei + nominalisiertes Verb",
+   "register": "C1 Schriftlichkeit / Protokoll, Chronik",
+   "meaningEn": "shrinking a time clause into 'bei' + noun",
+   "exampleDe": "Als das neue Tarifgesetz verabschiedet wurde, protestierten die Gewerkschaften. → Bei der Verabschiedung des neuen Tarifgesetzes protestierten die Gewerkschaften.",
+   "trapWarning": "Bei der Verabschiedung ist hier die knappe, übliche Nominalform. Auch substantivierte Infinitive können grammatisch korrekt sein; die passende Form hängt vom Kontext ab.",
+   "visualHint": "Fluss: als-Satz → bei + der/die/das + Nomen",
+   "diagramType": "NOMINAL_TRANSFORM_FLOW"
+  },
+  {
+   "id": "vis_voc_11",
+   "pillar": "NOMINALISIERUNG",
+   "expression": "Kausalsatz nominalisieren: weil → wegen/aufgrund + Genitiv",
+   "grammarTag": "Präpositionale Kausalangabe mit Genitivattribut",
+   "register": "C1 Schriftlichkeit / Begründung, Stellungnahme",
+   "meaningEn": "shrinking a reason clause into 'wegen/aufgrund' + noun + genitive",
+   "exampleDe": "Da die Nachfrage unerwartet zurückging, senkte der Konzern die Prognose. → Aufgrund des unerwarteten Rückgangs der Nachfrage senkte der Konzern die Prognose.",
+   "trapWarning": "wegen + Dativ (wegen dem Rückgang) ist Alltagssprache; im C1-Text steht der Genitiv: wegen des Rückgangs.",
+   "visualHint": "Fluss: weil-Satz → wegen/aufgrund + des ... + Nomen",
+   "diagramType": "NOMINAL_TRANSFORM_FLOW"
+  },
+  {
+   "id": "vis_voc_12",
+   "pillar": "NOMINALISIERUNG",
+   "expression": "Konzessivsatz nominalisieren: obwohl → trotz + Genitiv",
+   "grammarTag": "Präpositionale Konzessivangabe",
+   "register": "C1 Schriftlichkeit / Essay, Kommentar",
+   "meaningEn": "shrinking a concession clause into 'trotz' + noun",
+   "exampleDe": "Obwohl die Studie methodisch sauber war, stieß sie auf Skepsis. → Trotz der methodischen Sauberkeit der Studie stieß sie auf Skepsis.",
+   "trapWarning": "trotz + Dativ (trotz dem Widerstand) gilt im gehobenen Text als umgangssprachlich; sicher ist der Genitiv: trotz des Widerstands.",
+   "visualHint": "Fluss: obwohl-Satz → trotz + des/der + Nomen",
+   "diagramType": "NOMINAL_TRANSFORM_FLOW"
+  },
+  {
+   "id": "vis_voc_13",
+   "pillar": "KONJUNKTIV",
+   "expression": "Distanzierungsspektrum: Indikativ → Konjunktiv I → Konjunktiv II",
+   "grammarTag": "Modus als Stufenleiter der Verantwortungsübernahme",
+   "register": "C1 / Nachrichten, Kommentar, Gespräch",
+   "meaningEn": "a scale from stated fact to reported claim to counterfactual",
+   "exampleDe": "Er hat keine Zeit. (Fakt) → Er sagte, er habe keine Zeit. (Wiedergabe) → Hätte er doch nur Zeit! (Irrealer Wunsch)",
+   "trapWarning": "Konjunktiv I markiert fremde Aussage, Konjunktiv II Nicht-Wirklichkeit; die Stufen sind nicht austauschbar.",
+   "visualHint": "Spektrum: Fakt ─ Wiedergabe ─ Irrealis",
+   "diagramType": "KONJUNKTIV_SPECTRUM"
+  },
+  {
+   "id": "vis_voc_14",
+   "pillar": "KONJUNKTIV",
+   "expression": "Konjunktiv I der indirekten Rede",
+   "grammarTag": "Berichtete Aussage ohne eigene Wahrheitsgarantie",
+   "register": "C1 Schriftlichkeit / Presse, Protokoll",
+   "meaningEn": "reporting someone's words without endorsing them",
+   "exampleDe": "Der Vorstand erklärte, die Ergebnisse seien vorläufig und eine Entscheidung stehe noch aus.",
+   "trapWarning": "Wenn die Form des Konjunktivs I mit dem Indikativ zusammenfällt, kann Konjunktiv II die Redewiedergabe deutlicher markieren.",
+   "visualHint": "Spektrum: Zitatnähe : habe, sei, stehe",
+   "diagramType": "KONJUNKTIV_SPECTRUM"
+  },
+  {
+   "id": "vis_voc_15",
+   "pillar": "KONJUNKTIV",
+   "expression": "Konjunktiv II: Höflichkeit und Irrealis",
+   "grammarTag": "Abschwächung von Bitten; nicht eingetretene Bedingungen",
+   "register": "C1 / Beratung, Bitte, Hypothese",
+   "meaningEn": "softening requests and marking unreal conditions",
+   "exampleDe": "Könnten Sie den Bericht bis Freitag prüfen? : Wäre die Frist früher bekannt gewesen, hätten wir reagiert.",
+   "trapWarning": "Bei haben, sein und den Modalverben steht die echte KII-Form (hätte, wäre, könnte), nicht die würde-Ersatzform.",
+   "visualHint": "Spektrum: real nah (könnte) : fern (hätte ... gekonnt)",
+   "diagramType": "KONJUNKTIV_SPECTRUM"
+  },
+  {
+   "id": "vis_voc_16",
+   "pillar": "KONJUNKTIV",
+   "expression": "Vergangenheits-Irrealis: hätte/wäre + Partizip II",
+   "grammarTag": "Nicht realisierte Vergangenheit im Bedingungsgefüge",
+   "register": "C1 / Erörterung, Reflexion",
+   "meaningEn": "talking about what did not happen in the past",
+   "exampleDe": "Wäre die Warnung früher eingegangen, hätte man die Produktion rechtzeitig stoppen können.",
+   "trapWarning": "Das Hilfsverb richtet sich nach dem Vollverb: Bewegung/Zustandswechsel mit sein (wäre eingegangen), sonst haben (hätte stoppen können).",
+   "visualHint": "Spektrum: Bedingung wäre ─ Folge hätte",
+   "diagramType": "KONJUNKTIV_SPECTRUM"
+  },
+  {
+   "id": "vis_voc_17",
+   "pillar": "SATZGEFUEGE",
+   "expression": "Verbalklammer: V2 + Satzende",
+   "grammarTag": "Finite Form an Position 2, Restinfinitiv/Partizip am Schluss",
+   "register": "C1 / alle Register",
+   "meaningEn": "the verb frame enclosing the middle field",
+   "exampleDe": "Der Senat hat die Vorlage nach langer Debatte mit großer Mehrheit angenommen.",
+   "trapWarning": "Alles zwischen hat und angenommen steht im Mittelfeld; was die Klammer sprengt (Nachfeld), wirkt gesprochen oder markiert.",
+   "visualHint": "Bogen: hat ......... angenommen",
+   "diagramType": "SENTENCE_BRACKET_ARCH"
+  },
+  {
+   "id": "vis_voc_18",
+   "pillar": "SATZGEFUEGE",
+   "expression": "Ersatzinfinitiv in der Klammer: hat machen müssen",
+   "grammarTag": "Doppelinfinitiv bei Modalverb im Perfekt",
+   "register": "C1 / Bericht, Erzählung",
+   "meaningEn": "the double infinitive replacing an expected participle",
+   "exampleDe": "Sie hat die Unterlagen noch einmal prüfen müssen, bevor sie unterschrieb.",
+   "trapWarning": "Nicht *geprüft gemusst: nach dem Modalverb steht der Ersatzinfinitiv (prüfen müssen), und haben rückt vor die Infinitivkette.",
+   "visualHint": "Bogen: hat ... prüfen müssen",
+   "diagramType": "SENTENCE_BRACKET_ARCH"
+  },
+  {
+   "id": "vis_voc_19",
+   "pillar": "SATZGEFUEGE",
+   "expression": "Nebensatzklammer: Verb-Endstellung",
+   "grammarTag": "Konjunktion eröffnet, Verbum finitum schließt",
+   "register": "C1 / alle Register",
+   "meaningEn": "the subordinate clause frame ending with the finite verb",
+   "exampleDe": "..., obwohl die Kommission das Papier bereits im März vorgelegt hatte.",
+   "trapWarning": "Im Nebensatz wandert das finite Verb ganz ans Ende; ein frühes Verb (obwohl ... hatte vorgelegt) zerstört die Klammer.",
+   "visualHint": "Bogen: obwohl ......... hatte",
+   "diagramType": "SENTENCE_BRACKET_ARCH"
+  },
+  {
+   "id": "vis_voc_20",
+   "pillar": "SATZGEFUEGE",
+   "expression": "Ausklammerung ins Nachfeld",
+   "grammarTag": "Schwere Glieder hinter der rechten Klammer",
+   "register": "C1 / mündlich markiert, schriftlich dosiert",
+   "meaningEn": "placing heavy material after the closing verb",
+   "exampleDe": "Er hat sich entschuldigt für die Verzögerung, die durch den Systemausfall entstanden war.",
+   "trapWarning": "Die Ausklammerung ist Stilmittel, keine Regel: kurze Angaben gehören ins Mittelfeld; nur lange Relativsätze oder Infinitivgruppen stehen gern im Nachfeld.",
+   "visualHint": "Bogen: hat sich entschuldigt | Nachfeld",
+   "diagramType": "SENTENCE_BRACKET_ARCH"
+  },
+  {
+   "id": "vis_voc_21",
+   "pillar": "NOMEN_VERB",
+   "expression": "Funktionsverbgefuege-Netz: in Betracht ziehen, zur Sprache bringen, in Kauf nehmen",
+   "grammarTag": "Präposition + Akkusativ-Objekt + abgeschwächtes Verb",
+   "register": "C1 Schriftlichkeit / Verwaltung, Wissenschaft",
+   "meaningEn": "support-verb constructions carrying formal meaning",
+   "exampleDe": "Der Rat zog mehrere Optionen in Betracht, brachte die Kostenfrage zur Sprache und nahm Verzögerungen in Kauf.",
+   "trapWarning": "Der Kasus im Gefüge ist fix: in Betracht ziehen, zur Sprache bringen, in Kauf nehmen : ein Wechsel zerstört die Wendung.",
+   "visualHint": "Netz: Präposition–Nomen–Verb mit festem Kasus",
+   "diagramType": "COLLOCATION_NETWORK"
+  },
+  {
+   "id": "vis_voc_22",
+   "pillar": "NOMEN_VERB",
+   "expression": "Kollokationsnetz um treffen: Entscheidung, Vorbereitung, Maßnahme",
+   "grammarTag": "Feste Nomen-Verb-Verbindungen",
+   "register": "C1 / Bericht, Protokoll",
+   "meaningEn": "what 'treffen' can and cannot govern",
+   "exampleDe": "Der Ausschuss traf eine Entscheidung, traf Vorbereitungen für den Umzug und traf Maßnahmen gegen den Missbrauch.",
+   "trapWarning": "Eine Wahl treffen ist ebenfalls korrekt. Nicht jedes bedeutungsähnliche Nomen verbindet sich jedoch mit treffen: einen Entschluss fasst man.",
+   "visualHint": "Netz: treffen ─ Entscheidung / Vorbereitung / Maßnahme",
+   "diagramType": "COLLOCATION_NETWORK"
+  },
+  {
+   "id": "vis_voc_23",
+   "pillar": "NOMEN_VERB",
+   "expression": "Rektionsnetz: sich beziehen auf, zielen ab auf, beruhen auf",
+   "grammarTag": "Verb + feste Präposition + Kasus",
+   "register": "C1 / Wissenschaft, Essay",
+   "meaningEn": "verbs welded to a preposition and case",
+   "exampleDe": "Die Analyse bezieht sich auf die aktuellen Daten, zielt auf eine Neubewertung ab und beruht auf einer breiten Stichprobe.",
+   "trapWarning": "Die Präposition gehört zum Verb wie ein Vorsilbenteil: *beziehen über, *zielen an, *beruhen von sind Fehlgriffe; der Kasus folgt der Präposition.",
+   "visualHint": "Netz: Verb ─ Präposition ─ Kasus als Einheit",
+   "diagramType": "COLLOCATION_NETWORK"
+  },
+  {
+   "id": "vis_voc_24",
+   "pillar": "NOMEN_VERB",
+   "expression": "Gehobenes Register: zur Diskussion stellen, Quellen heranziehen",
+   "grammarTag": "Gehobene Funktionsverbgefüge",
+   "register": "C1+ / akademisch, redaktionell",
+   "meaningEn": "raising the register with support-verb phrases",
+   "exampleDe": "Der Beitrag stellt die bisherige Lesart zur Diskussion und zieht bislang unbeachtete Quellen heran.",
+   "trapWarning": "zur Diskussion stellen ist markiert gehoben; im Gespräch sagt man eher diskutieren. Der Registerwechsel muss zum Text passen.",
+   "visualHint": "Netz: gehoben ─ neutral ─ gesprochen",
+   "diagramType": "COLLOCATION_NETWORK"
+  },
+  {
+   "id": "vis_voc_25",
+   "pillar": "MODALPARTIKELN",
+   "expression": "Matrix der Faktizität: ja / doch / eben / halt",
+   "grammarTag": "Modalpartikel markieren gemeinsames Wissen und Unveränderbarkeit",
+   "register": "C1 / mündlich, literarische Rede",
+   "meaningEn": "particles that mark shared knowledge or unchangeability",
+   "exampleDe": "Das ist ja allseits bekannt. : Das Ergebnis ist doch überraschend. : Er ist eben ein Perfektionist. : Dann ist das halt so.",
+   "trapWarning": "ja setzt Bekanntheit voraus, doch appelliert ans Erinnern, eben/halt markieren Unabänderlichkeit; sie ersetzen einander nicht.",
+   "visualHint": "Matrix: bekannt (ja) ─ erinnernd (doch) ─ unveränderlich (eben/halt)",
+   "diagramType": "MODAL_PARTICLE_MATRIX"
+  },
+  {
+   "id": "vis_voc_26",
+   "pillar": "MODALPARTIKELN",
+   "expression": "denn in Fragen",
+   "grammarTag": "Fragepartikel der Anteilnahme",
+   "register": "C1 / Gespräch, Befragung",
+   "meaningEn": "softening a question and signaling interest",
+   "exampleDe": "Wie weit ist das Projekt denn gediehen? : Was spricht denn dagegen?",
+   "trapWarning": "denn macht die Frage zugewandt; ohne denn klingt dieselbe Frage nüchtern bis kontrollierend. In Aufforderungen steht denn nicht.",
+   "visualHint": "Matrix: Frage ohne denn = Prüfung; mit denn = Gespräch",
+   "diagramType": "MODAL_PARTICLE_MATRIX"
+  },
+  {
+   "id": "vis_voc_27",
+   "pillar": "MODALPARTIKELN",
+   "expression": "Dämpfer der Aufforderung: mal / ruhig / doch mal",
+   "grammarTag": "Imperativ-Weichzeichner",
+   "register": "C1 / Alltag, Teamarbeit",
+   "meaningEn": "making imperatives collegial",
+   "exampleDe": "Schauen Sie sich die Zahlen mal an. : Legen Sie den Entwurf ruhig hier ab. : Probieren Sie es doch mal mit der anderen Fassung.",
+   "trapWarning": "mal lockert, ruhig entwarnt (bedenkenlos), doch mal drängt freundlich; der bloße Imperativ (Schauen Sie an!) wirkt barsch.",
+   "visualHint": "Matrix: Imperativ ─ +mal ─ +ruhig ─ +doch mal",
+   "diagramType": "MODAL_PARTICLE_MATRIX"
+  },
+  {
+   "id": "vis_voc_28",
+   "pillar": "MODALPARTIKELN",
+   "expression": "Vermutung und Warnung: wohl / etwa / nur",
+   "grammarTag": "Einstellungspartikel in Aussage und Frage",
+   "register": "C1 / Kommentar, mündliche Warnung",
+   "meaningEn": "particles of conjecture and warning",
+   "exampleDe": "Er wird wohl längst gegangen sein. : Hast du etwa die Frist verpasst? : Fahr nur nicht so schnell!",
+   "trapWarning": "wohl = Vermutung, etwa = beunruhigte Nachfrage, nur (im Imperativ) = Warnung; standardsprachlich stehen sie mitten im Satz, nicht am Ende.",
+   "visualHint": "Matrix: wohl (Vermutung) ─ etwa (Besorgnis) ─ nur (Warnung)",
+   "diagramType": "MODAL_PARTICLE_MATRIX"
+  },
+  {
+   "id": "vis_voc_29",
+   "pillar": "RHETORIK",
+   "expression": "Argumentationspyramide: These → Argument → Beleg → Fazit",
+   "grammarTag": "Aufbaumuster der Erörterung",
+   "register": "C1 Schriftlichkeit / Essay, Stellungnahme",
+   "meaningEn": "the load-bearing order of a written argument",
+   "exampleDe": "Fiktives Argumentationsbeispiel: These: Homeoffice kann Betriebskosten senken. Argument: Weniger Bürofläche kann Mietkosten reduzieren. Beleg: Eine betriebsinterne Abrechnung könnte die Einsparung dokumentieren. Fazit: Die Kostenwirkung hängt von der tatsächlichen Flächennutzung ab.",
+   "trapWarning": "Die Pyramide trägt nur, wenn jede Stufe ausgefüllt ist: eine These mit drei Belegen, aber ohne Argument, bleibt Behauptung mit Fußnoten.",
+   "visualHint": "Pyramide: These oben, Belege unten : ohne Lücken",
+   "diagramType": "ARGUMENT_PYRAMID"
+  },
+  {
+   "id": "vis_voc_30",
+   "pillar": "RHETORIK",
+   "expression": "Einwand einbauen: Zwar ..., jedoch ...",
+   "grammarTag": "Konzessive Verankerung des Gegenarguments",
+   "register": "C1 Schriftlichkeit / Erörterung",
+   "meaningEn": "building the counterargument into your own case",
+   "exampleDe": "Zwar steigen die Anschaffungskosten deutlich; jedoch amortisieren sie sich über die Laufzeit.",
+   "trapWarning": "Der Einwand gehört auf eine Zwischenstufe der Pyramide, nicht ans Ende: wer ihn erst im Fazit erwähnt, wirkt überrumpelt.",
+   "visualHint": "Pyramide: Gegenstimme als tragendes Stockwerk",
+   "diagramType": "ARGUMENT_PYRAMID"
+  },
+  {
+   "id": "vis_voc_31",
+   "pillar": "RHETORIK",
+   "expression": "Gewichtungssignale: entscheidend, vor allem, in erster Linie",
+   "grammarTag": "Hierarchisierung mehrerer Argumente",
+   "register": "C1 / Rede, Kommentar",
+   "meaningEn": "ranking arguments instead of listing them",
+   "exampleDe": "Dafür sprechen drei Gründe; entscheidend ist jedoch der Zeitfaktor, in erster Linie wegen der Fristsetzung.",
+   "trapWarning": "Signale ohne Rangordnung (erstens ... zweitens ... entscheidend ...), ohne dass etwas gewichtet wird, gelten als leere Rhetorik.",
+   "visualHint": "Pyramide: Gewichtung zeigt, welche Stufe trägt",
+   "diagramType": "ARGUMENT_PYRAMID"
+  },
+  {
+   "id": "vis_voc_32",
+   "pillar": "RHETORIK",
+   "expression": "Schlussfolgerungsmarker: Daraus ergibt sich / folglich / mithin",
+   "grammarTag": "Explizite Herleitung des Fazits",
+   "register": "C1 Schriftlichkeit / akademisch, juristisch",
+   "meaningEn": "signaling that the conclusion is derived, not asserted",
+   "exampleDe": "Die Kosten steigen, die Nachfrage sinkt; daraus ergibt sich ein Handlungsdruck, den kein Beteiligter mehr leugnen kann.",
+   "trapWarning": "Marker ohne Herleitung wirken aufgeblasen: folglich darf nur stehen, wenn vorher wirklich argumentiert wurde.",
+   "visualHint": "Pyramide: Die Spitze muss aus den Stufen folgen",
+   "diagramType": "ARGUMENT_PYRAMID"
   }
  ],
  "quizProbes": [
@@ -987,7 +1275,7 @@
    "difficulty": 2,
    "archetype": "MOOD_MODALITY",
    "promptDe": "Süddeutscher Subtext in Esslingen: Was signalisiert Ihr Kollege mit dem Satz?",
-   "contextSnippet": "„Du kannst den Kennfeldstand heut Abend scho noch flashen — des wird vor dem morgigen Kaltstartlauf fei sportlich, gell.“",
+   "contextSnippet": "„Du kannst den Kennfeldstand heut Abend scho noch flashen : des wird vor dem morgigen Kaltstartlauf fei sportlich, gell.“",
    "options": [
     "Er lobt Ihre sportliche Fitness.",
     "Er rät Ihnen dringend zur Vorsicht: Zeitlich/technisch ist das extrem knapp und riskant für den Kaltstartlauf morgen früh.",
@@ -1093,7 +1381,7 @@
    "visualDiagram": "SENTENCE_BRACKET_ARCH",
    "explanationDe": "Flüssige Umschreibung über Ort + Aussehen + Funktion im Relativsatz („den Behälter, in den man…“) löst jede Wortlücke ohne Sprachwechsel.",
    "explanationEn": "Circumlocution via location + visual cue + relative clause keeps communication effortless without switching to English.",
-   "trapNote": "Englische Fachwörter versteht der KFZ-Meister im Alltag oft nicht — Funktionsbeschreibung versteht jeder sofort!"
+   "trapNote": "Englische Fachwörter versteht der KFZ-Meister im Alltag oft nicht : Funktionsbeschreibung versteht jeder sofort!"
   },
   {
    "id": "yr_q_08",
@@ -1148,7 +1436,7 @@
    ],
    "correctIndex": 1,
    "visualDiagram": "KONJUNKTIV_SPECTRUM",
-   "explanationDe": "Vergangenheits-Konjunktiv II mit Modalverb wird immer mit „hätten + Infinitiv + Ersatzinfinitiv (müssen)“ gebildet — niemals mit „würden“!",
+   "explanationDe": "Vergangenheits-Konjunktiv II mit Modalverb wird immer mit „hätten + Infinitiv + Ersatzinfinitiv (müssen)“ gebildet : niemals mit „würden“!",
    "explanationEn": "Past counterfactual with modal verbs strictly uses 'hätten + infinitive + modal infinitive' ('hätten ... bedaten müssen').",
    "trapNote": "‚würden … müssen‘ bezieht sich nur auf Gegenwart/Zukunft, nie auf abgeschlossene Vergangenheit!"
   },
@@ -1187,7 +1475,7 @@
    "correctIndex": 1,
    "visualDiagram": "TEKAMOLO_PIPELINE",
    "explanationDe": "Echte C1-Beherrschung heißt nicht, überall Behördendeutsch zu reden, sondern jedes Umfeld (8-jährige Kinder vs. WFV-Prüfer vs. Mercedes-Projektleiter) im exakt passenden Register anzusprechen!",
-   "explanationEn": "True C1 mastery means precision register control — short, vivid action cues for 8-year-olds on the pitch vs. analytical terminology with fellow coaches.",
+   "explanationEn": "True C1 mastery means precision register control : short, vivid action cues for 8-year-olds on the pitch vs. analytical terminology with fellow coaches.",
    "trapNote": "Wer mit Kindern im Nominalstil spricht, verliert sie nach drei Sekunden!"
   },
   {
@@ -2574,7 +2862,7 @@
    "correctIndex": 0,
    "visualDiagram": "TEKAMOLO_PIPELINE",
    "explanationDe": "Die Grundreihenfolge lautet Zeit – Grund – Art und Weise – Ort: gestern (Zeit) → wegen der Haushaltslage (Grund) → unter großem Zeitdruck (Art) → im Rathaus (Ort).",
-   "explanationEn": "German's unmarked adverbial order is temporal, causal, modal, local (TeKaMoLo); only the first option follows it.",
+   "explanationEn": "German's unmarked adverbial order is temporal, causal, modal, local (TeKaMoLo); the keyed sentence follows this pattern.",
    "trapNote": "Die anderen Reihenfolgen sind nicht falsch, aber markiert: Sie setzen Akzente, die in einer neutralen Protokollnotiz nichts zu suchen haben."
   },
   {
@@ -2586,11 +2874,11 @@
    "contextSnippet": "„Der Ausschuss hat gestern im Rathaus unter großem Zeitdruck wegen der Haushaltslage entschieden – und nicht aus Prestigegründen.“",
    "options": [
     "die Zeit (gestern)",
-    "der Ort (im Rathaus)",
     "der Grund (wegen der Haushaltslage)",
+    "der Ort (im Rathaus)",
     "die Art und Weise (unter großem Zeitdruck)"
    ],
-   "correctIndex": 2,
+   "correctIndex": 1,
    "visualDiagram": "TEKAMOLO_PIPELINE",
    "explanationDe": "Die kausale Angabe ist aus ihrer Grundposition an das Ende des Mittelfelds gerückt; diese Fokusstellung hebt den Grund hervor, was der Nachsatz ('und nicht aus Prestigegründen') bestätigt.",
    "explanationEn": "Pulling the causal phrase to the end of the middle field marks it as the focus, which the appended contrast confirms.",
@@ -2605,11 +2893,11 @@
    "contextSnippet": "Im Bericht heißt es zuerst: 'Die Novelle der Wärmeplanung lag gestern vor.' Der nächste Satz nimmt sie mit einem Pronomen wieder auf.",
    "options": [
     "Der Ausschuss hat gestern die Novelle sie einstimmig beschlossen.",
-    "Der Ausschuss hat sie gestern einstimmig beschlossen.",
     "Der Ausschuss hat gestern sie einstimmig die Novelle beschlossen.",
+    "Der Ausschuss hat sie gestern einstimmig beschlossen.",
     "Der Ausschuss hat einstimmig sie gestern beschlossen."
    ],
-   "correctIndex": 1,
+   "correctIndex": 2,
    "visualDiagram": "TEKAMOLO_PIPELINE",
    "explanationDe": "Unbetonte Pronomen stehen im Mittelfeld weit vorn, vor den übrigen Angaben: 'hat sie gestern einstimmig beschlossen'.",
    "explanationEn": "Unstressed pronouns move to the front of the German middle field, ahead of adverbials and full noun phrases.",
@@ -2623,12 +2911,12 @@
    "promptDe": "Endgewicht: Welche Fassung entlastet das Mittelfeld am stärksten, ohne die Bedeutung zu ändern?",
    "contextSnippet": "Ausgangsversion: 'Wir haben über die von allen Fraktionen seit Monaten kontrovers diskutierte Novelle der kommunalen Wärmeplanung gestern im Rathaus abgestimmt.'",
    "options": [
-    "Wir haben gestern im Rathaus über die von allen Fraktionen seit Monaten kontrovers diskutierte Novelle der kommunalen Wärmeplanung abgestimmt.",
     "Wir haben über die Novelle gestern im Rathaus abgestimmt, die von allen Fraktionen seit Monaten kontrovers diskutierte kommunale Wärmeplanung betreffend.",
     "Über die von allen Fraktionen seit Monaten kontrovers diskutierte Novelle der kommunalen Wärmeplanung haben wir gestern im Rathaus abgestimmt, das war schwierig.",
-    "Wir haben gestern abgestimmt im Rathaus über die Novelle der kommunalen Wärmeplanung von allen Fraktionen seit Monaten kontrovers diskutiert."
+    "Wir haben gestern abgestimmt im Rathaus über die Novelle der kommunalen Wärmeplanung von allen Fraktionen seit Monaten kontrovers diskutiert.",
+    "Wir haben gestern im Rathaus über die von allen Fraktionen seit Monaten kontrovers diskutierte Novelle der kommunalen Wärmeplanung abgestimmt."
    ],
-   "correctIndex": 0,
+   "correctIndex": 3,
    "visualDiagram": "TEKAMOLO_PIPELINE",
    "explanationDe": "Kurze Angaben (gestern, im Rathaus) stehen vorn, das lange Präpositionalobjekt mit verschachteltem Attribut bildet das Endgewicht direkt vor der Satzklammer.",
    "explanationEn": "Short adverbials first, the heavy prepositional phrase last: the law of increasing constituents keeps the middle field readable.",
@@ -2681,11 +2969,11 @@
    "contextSnippet": "Im Reisebericht: 'Der pünktlich angekommene Zug stand bereits auf Gleis 4, als die Anschlussreisenden einstiegen.'",
    "options": [
     "Der Zug wurde pünktlich angekommen (passivisch).",
-    "Der Zug ist pünktlich angekommen (aktivisch-abgeschlossen).",
     "Der Zug kommt gerade pünktlich an (gleichzeitig).",
+    "Der Zug ist pünktlich angekommen (aktivisch-abgeschlossen).",
     "Der Zug sollte pünktlich ankommen (irreal)."
    ],
-   "correctIndex": 1,
+   "correctIndex": 2,
    "visualDiagram": "PARTICIPLE_UNPACK_TREE",
    "explanationDe": "Bei unakkusativischen Verben wie 'ankommen' (Bewegung/Zustandswechsel mit 'sein') ist das attributive Partizip II aktivisch und abgeschlossen – anders als beim passivischen 'die geprüfte Lieferung'.",
    "explanationEn": "With unaccusative verbs the participial Partizip II is active-completed ('that has arrived'), not passive.",
@@ -2700,15 +2988,471 @@
    "contextSnippet": "Gemeint ist: Die Beschwerde bezieht sich auf die Lieferzeiten. Gesucht ist die komprimierte Attributform für einen Geschäftsbrief.",
    "options": [
     "die bezogene auf die Lieferzeiten Beschwerde",
-    "die auf die Lieferzeiten bezogene Beschwerde",
     "die auf die Lieferzeiten beziehende Beschwerde",
-    "die Beschwerde bezogen auf die Lieferzeiten"
+    "die Beschwerde bezogen auf die Lieferzeiten",
+    "die auf die Lieferzeiten bezogene Beschwerde"
    ],
-   "correctIndex": 1,
+   "correctIndex": 3,
    "visualDiagram": "PARTICIPLE_UNPACK_TREE",
    "explanationDe": "Die Präpositionalrektion ('sich beziehen auf + Akk.') wandert als Ganzes vor das Partizip: 'die auf die Lieferzeiten bezogene Beschwerde'.",
    "explanationEn": "The prepositional government moves in front of the participle as one block inside the attribute.",
    "trapNote": "Das Partizip I ('beziehende') klingt hier falsch, weil die Beschwerde als Ergebnis gemeint ist; und die Präposition darf nie hinter dem Partizip stehen."
+  },
+  {
+   "id": "vis_q_09",
+   "pillar": "NOMINALISIERUNG",
+   "difficulty": 3,
+   "archetype": "CASE_GOVERNMENT",
+   "promptDe": "Nominal-Transformationsfluss: Welche Fassung überführt den Nebensatz korrekt in eine Nominalphrase?",
+   "contextSnippet": "Sie redigieren einen Berichtssatz: 'Weil die Lagerkosten stetig gestiegen sind, hat der Versandhändler seine Preise angehoben.' Der Nebensatz soll verdichtet werden.",
+   "options": [
+    "Wegen des stetigen Anstiegs der Lagerkosten hat der Versandhändler seine Preise angehoben.",
+    "Wegen dem stetigen Anstieg der Lagerkosten hat der Versandhändler seine Preise angehoben.",
+    "Wegen die Lagerkosten stiegen stetig, hat der Versandhändler seine Preise angehoben.",
+    "Wegen stiegen die Lagerkosten stetig, hat der Versandhändler seine Preise angehoben."
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
+   "explanationDe": "weil-Satz → wegen + Nomen (Anstieg) + Genitivattribute: des stetigen Anstiegs der Lagerkosten.",
+   "explanationEn": "A reason clause compresses to wegen + noun + genitive chain; the dative after wegen is colloquial.",
+   "trapNote": "Häufige Falle: wegen + Dativ oder ein unveränderter Nebensatz nach wegen."
+  },
+  {
+   "id": "vis_q_10",
+   "pillar": "NOMINALISIERUNG",
+   "difficulty": 3,
+   "archetype": "CASE_GOVERNMENT",
+   "promptDe": "Transformationsfluss: Welcher Satz verdichtet den Als-Satz stilsicher?",
+   "contextSnippet": "Aus einem Protokoll: 'Als der Ausschuss die Ergebnisse bekannt gab, erhob sich Widerspruch im Plenum.' Gesucht ist die nominale Kurzfassung.",
+   "options": [
+    "Bei das Bekanntgeben der Ergebnisse durch den Ausschuss erhob sich Widerspruch im Plenum.",
+    "Bei der Bekanntgabe der Ergebnisse durch den Ausschuss erhob sich Widerspruch im Plenum.",
+    "Bei der Ausschuss gab die Ergebnisse bekannt, erhob sich Widerspruch im Plenum.",
+    "Bei bekannt geben die Ergebnisse der Ausschuss, erhob sich Widerspruch im Plenum."
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
+   "explanationDe": "als-Satz → bei + das Nomen: die Bekanntgabe; der Genitiv (der Ergebnisse) trägt das Objekt.",
+   "explanationEn": "A time clause compresses to bei + nominalized process noun (Bekanntgabe) with a genitive object.",
+   "trapNote": "Falle: *bei das Bekanntgeben klingt maschinell; der etablierte Prozessbegriff lautet Bekanntgabe."
+  },
+  {
+   "id": "vis_q_11",
+   "pillar": "NOMINALISIERUNG",
+   "difficulty": 4,
+   "archetype": "CASE_GOVERNMENT",
+   "promptDe": "Transformationsfluss: Welche konzessive Nominalphrase ist auf C1-Niveau korrekt?",
+   "contextSnippet": "In einer Stellungnahme steht: 'Obwohl die Rahmenbedingungen schwierig waren, hielt das Team den Zeitplan ein.' Der Satzanfang soll nominalisiert werden.",
+   "options": [
+    "Trotz die schwierigen Rahmenbedingungen hielt das Team den Zeitplan ein.",
+    "Trotz der schwierige Rahmenbedingungen hielt das Team den Zeitplan ein.",
+    "Trotz der schwierigen Rahmenbedingungen hielt das Team den Zeitplan ein.",
+    "Trotz dass die Rahmenbedingungen schwierig waren, hielt das Team den Zeitplan ein."
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
+   "explanationDe": "obwohl-Satz → trotz + Genitiv: trotz der schwierigen Rahmenbedingungen.",
+   "explanationEn": "A concession clause compresses to trotz + genitive; trotz dass + clause is nonstandard.",
+   "trapNote": "Falle: trotz + Dativ oder trotz dass + Satz : beides unter C1-Niveau."
+  },
+  {
+   "id": "vis_q_12",
+   "pillar": "NOMINALISIERUNG",
+   "difficulty": 4,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Welche Fassung nominalisiert reagieren, ohne die handelnde Institution zu verändern?",
+   "contextSnippet": "Ein Gutachten soll dichter werden: 'Das Ministerium reagierte auf die Kritik, und es ordnete eine Prüfung an.' Beide Teile sollen in eine Wendung münden.",
+   "options": [
+    "Das Ministerium reagierte auf die Kritik und die Prüfung wurde angeordnet.",
+    "Auf die Kritik reagierend, die Prüfung wurde vom Ministerium angeordnet.",
+    "Das Ministerium reagierte, und die Anordnung der Prüfung auf die Kritik.",
+    "Als Reaktion auf die Kritik ordnete das Ministerium eine Prüfung an."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
+   "explanationDe": "reagieren auf → die Reaktion auf: Als Reaktion auf die Kritik ... : die klassische Stützkonstruktion.",
+   "explanationEn": "The verb pair react/order compresses into the support construction 'Als Reaktion auf ... ordnete ... an'.",
+   "trapNote": "Falle: Partizipialkonstruktionen mit falschem Bezug (reagierend = das Ministerium, nicht die Prüfung)."
+  },
+  {
+   "id": "vis_q_13",
+   "pillar": "KONJUNKTIV",
+   "difficulty": 3,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Konjunktiv-Spektrum: Welcher Satz gibt eine fremde Aussage neutral wieder, ohne sie zu übernehmen?",
+   "contextSnippet": "Sie schreiben eine Meldung über ein Interview mit der Bürgermeisterin. Ihre Behauptung, das Bauprojekt sei ungefährdet, soll wiedergegeben werden.",
+   "options": [
+    "Die Bürgermeisterin sagte, das Bauprojekt sei ungefährdet.",
+    "Die Bürgermeisterin sagte, das Bauprojekt ist ungefährdet.",
+    "Die Bürgermeisterin sagte, das Bauprojekt wäre ungefährdet gewesen.",
+    "Die Bürgermeisterin sagte, ungefährdet das Bauprojekt sei."
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "KONJUNKTIV_SPECTRUM",
+   "explanationDe": "Konjunktiv I (sei) markiert die Aussage hier ausdrücklich als fremde Rede. Auch der Indikativ kann in indirekter Rede vorkommen, kennzeichnet die Berichtsdistanz aber weniger deutlich.",
+   "explanationEn": "Konjunktiv I explicitly marks reported speech here. Indicative reported speech is also possible, but does not mark reportative distance as clearly.",
+   "trapNote": "Wäre ungefährdet gewesen verschiebt den Zeitbezug und erfüllt deshalb die geforderte Wiedergabe nicht."
+  },
+  {
+   "id": "vis_q_14",
+   "pillar": "KONJUNKTIV",
+   "difficulty": 3,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Konjunktiv-Spektrum: In welcher Meldung ist die Ersatzform korrekt gelöst?",
+   "contextSnippet": "Im Plural fällt Konjunktiv I mit dem Indikativ zusammen ('sie kommen'). Ein Redaktionsteam berichtet die Ankündigung mehrerer Verlage.",
+   "options": [
+    "Die Verlage kündigten an, sie kommen im Herbst mit neuen Preisen.",
+    "Die Verlage kündigten an, sie kämen im Herbst mit neuen Preisen.",
+    "Die Verlage kündigten an, sie würden gekommen im Herbst mit neuen Preisen.",
+    "Die Verlage kündigten an, gekommen sie im Herbst mit neuen Preisen."
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "KONJUNKTIV_SPECTRUM",
+   "explanationDe": "Deckt sich KI mit dem Indikativ (kommen), tritt die KII-Ersatzform ein: kämen.",
+   "explanationEn": "When Konjunktiv I matches the indicative plural, the Konjunktiv II substitute (kämen) keeps the report marked.",
+   "trapNote": "Falle: *würden gekommen ist eine Doppelperfekt-Fehlform."
+  },
+  {
+   "id": "vis_q_15",
+   "pillar": "KONJUNKTIV",
+   "difficulty": 4,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Konjunktiv-Spektrum: Welche Bitte erreicht das gehobene Höflichkeitsregister?",
+   "contextSnippet": "Eine E-Mail an die Behörde soll verbindlich, aber nicht forsch klingen. Vier Entwürfe liegen vor.",
+   "options": [
+    "Prüfen Sie den Antrag bis Dienstag.",
+    "Sie werden den Antrag bis Dienstag prüfen.",
+    "Könnten Sie den Antrag bis Dienstag prüfen?",
+    "Prüfen würden Sie den Antrag bis Dienstag!"
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "KONJUNKTIV_SPECTRUM",
+   "explanationDe": "Könnten Sie ...? ist die etablierte KII-Höflichkeitsform: Distanz ohne Befehlston.",
+   "explanationEn": "'Könnten Sie ...?' is the standard polite Konjunktiv II request; the imperative sounds brusque.",
+   "trapNote": "Falle: Das Futur (Sie werden prüfen) wirkt wie eine Anweisung, nicht wie eine Bitte."
+  },
+  {
+   "id": "vis_q_16",
+   "pillar": "KONJUNKTIV",
+   "difficulty": 4,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Konjunktiv-Spektrum: Welcher Satz beschreibt eine nicht eingetretene Vergangenheit korrekt?",
+   "contextSnippet": "In einer Krisensitzung wird bilanziert: Die Information lag vor, gehandelt wurde nicht. Gesucht ist die irreale Rückschau.",
+   "options": [
+    "Wenn die Information früher vorlag, handelte man sofort.",
+    "Hätte die Information früher vorgelegen, würde man sofort gehandelt haben.",
+    "Wäre die Information früher vorgelegen, hätte man sofort gehandelt werden.",
+    "Hätte die Information früher vorgelegen, hätte man sofort gehandelt."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "KONJUNKTIV_SPECTRUM",
+   "explanationDe": "Irrealis der Vergangenheit: hätte/wäre + Partizip II in beiden Gliedern; vorliegen bildet das Perfekt mit haben → hätte vorgelegen.",
+   "explanationEn": "Past counterfactuals use hätte/wäre + participle in both clauses; vorliegen takes haben.",
+   "trapNote": "Falle: würde + Perfektinfinitiv (würde gehandelt haben) ersetzt hier nicht die echte KII-Form."
+  },
+  {
+   "id": "vis_q_17",
+   "pillar": "SATZGEFUEGE",
+   "difficulty": 3,
+   "archetype": "WORD_ORDER_KLAMMER",
+   "promptDe": "Satzklammer-Bogen: Welcher Satz schließt die Verbalklammer regelhaft?",
+   "contextSnippet": "Ein Nachrichtensatz soll das Mittelfeld vollständig zwischen die beiden Verbkörperteile legen: Vorlage : Senat : gestern : nach kurzer Beratung : annehmen.",
+   "options": [
+    "Der Senat hat gestern nach kurzer Beratung die Vorlage angenommen.",
+    "Der Senat hat angenommen gestern nach kurzer Beratung die Vorlage.",
+    "Der Senat angenommen hat gestern nach kurzer Beratung die Vorlage.",
+    "Gestern der Senat hat nach kurzer Beratung die Vorlage angenommen."
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "SENTENCE_BRACKET_ARCH",
+   "explanationDe": "hat öffnet die Klammer an V2, angenommen schließt sie; alle Angaben stehen im Mittelfeld.",
+   "explanationEn": "The finite auxiliary opens the frame at V2 and the participle closes it; all adverbials sit inside.",
+   "trapNote": "Falle: angenommen vor dem Mittelfeld (hat angenommen gestern ...) sprengt die Klammer."
+  },
+  {
+   "id": "vis_q_18",
+   "pillar": "SATZGEFUEGE",
+   "difficulty": 3,
+   "archetype": "WORD_ORDER_KLAMMER",
+   "promptDe": "Satzklammer-Bogen: Welche Perfektform des Modalverbs ist korrekt?",
+   "contextSnippet": "Aus einem Arbeitsbericht: Die Praktikantin musste die komplette Datenbank neu aufbauen. Gesucht ist das Perfekt.",
+   "options": [
+    "Die Praktikantin hat die komplette Datenbank neu aufbauen gemusst.",
+    "Die Praktikantin hat die komplette Datenbank neu aufbauen müssen.",
+    "Die Praktikantin ist die komplette Datenbank neu aufbauen müssen.",
+    "Die Praktikantin hatte die komplette Datenbank neu aufbauen müssen gewesen."
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "SENTENCE_BRACKET_ARCH",
+   "explanationDe": "Modalverb + Infinitiv verlangt den Ersatzinfinitiv: hat ... aufbauen müssen, nicht *gemusst.",
+   "explanationEn": "A modal verb followed by an infinitive uses the substitute infinitive: hat aufbauen müssen.",
+   "trapNote": "Falle: *aufgebaut gemusst mischt Partizip mit Ersatzinfinitiv."
+  },
+  {
+   "id": "vis_q_19",
+   "pillar": "SATZGEFUEGE",
+   "difficulty": 4,
+   "archetype": "WORD_ORDER_KLAMMER",
+   "promptDe": "Welche Fassung beschreibt eine nicht genutzte Möglichkeit in der Vergangenheit?",
+   "contextSnippet": "Die Behörde konnte die Mängel tatsächlich früher erkennen, tat es aber nicht. Gesucht ist ein obwohl-Satz mit eindeutigem Konjunktiv II der Vergangenheit.",
+   "options": [
+    "..., obwohl die Behörde die Mängel früher hatte erkennen können.",
+    "..., obwohl die Behörde früher die Mängel erkennen hätte können.",
+    "..., obwohl die Behörde die Mängel früher hätte erkennen können.",
+    "..., obwohl die Behörde hatte die Mängel früher erkennen können."
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "SENTENCE_BRACKET_ARCH",
+   "explanationDe": "Hätte erkennen können markiert die nicht genutzte Möglichkeit. Bei diesem Ersatzinfinitiv steht das finite Hilfsverb vor den beiden Infinitiven, nicht am Ende der Gruppe.",
+   "explanationEn": "Hätte erkennen können expresses the past unreal possibility. With this substitute-infinitive construction, the finite auxiliary precedes the two infinitives.",
+   "trapNote": "Hatte erkennen können ist grammatisch möglich, markiert aber nicht den hier verlangten Konjunktiv II."
+  },
+  {
+   "id": "vis_q_20",
+   "pillar": "SATZGEFUEGE",
+   "difficulty": 4,
+   "archetype": "WORD_ORDER_KLAMMER",
+   "promptDe": "Welche Fassung nutzt das Nachfeld für einen langen Nebensatz?",
+   "contextSnippet": "Eine Redaktion prüft vier Fassungen; nur eine setzt das Nachfeld funktional für ein schweres Glied ein.",
+   "options": [
+    "Sie hat abgesagt aus Krankheitsgründen.",
+    "Sie hat die Tagung abgesagt wegen Unwetter.",
+    "Sie hat wegen des Wetters die Tagung am Montag in München abgesagt kurzfristig.",
+    "Sie hat abgesagt, nachdem sich abzeichnete, dass der Keynote-Speaker wegen eines Streiks nicht anreisen konnte."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "SENTENCE_BRACKET_ARCH",
+   "explanationDe": "Die Fassung mit dem nachdem-Satz stellt einen umfangreichen Nebensatz ins Nachfeld. Auch kürzere Ausklammerungen sind möglich, wirken aber je nach Kontext gesprochensprachlich.",
+   "explanationEn": "The version with the nachdem clause places a long subordinate clause in the postfield. Shorter postfield phrases are also possible, depending on context and register.",
+   "trapNote": "Falle: kurze Präpositionalgruppen hinter dem Verb wirken nachgehängt, nicht elegant."
+  },
+  {
+   "id": "vis_q_21",
+   "pillar": "NOMEN_VERB",
+   "difficulty": 3,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Kollokationsnetz: Welche Fassung schließt das Funktionsverbgefüge korrekt?",
+   "contextSnippet": "Im Sitzungsprotokoll steht der Satzbaustein: Der Senat ________ die geplanten Einsparungen ________.",
+   "options": [
+    "zog ... in Betracht",
+    "zog ... im Betracht",
+    "nahm ... in Betracht",
+    "stellte ... in Betracht"
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "COLLOCATION_NETWORK",
+   "explanationDe": "Das Gefüge lautet in Betracht ziehen: feste Präposition, Akkusativ, festes Verb.",
+   "explanationEn": "The fixed construction is in Betracht ziehen : fixed preposition, accusative, fixed verb.",
+   "trapNote": "Falle: Das Verb ist nicht austauschbar (*in Betracht nehmen/stellen)."
+  },
+  {
+   "id": "vis_q_22",
+   "pillar": "NOMEN_VERB",
+   "difficulty": 3,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Kollokationsnetz: Welches Nomen passt NICHT zum Verb treffen?",
+   "contextSnippet": "Ein Lektorat prüft eine Liste: 'Vorbereitungen treffen, Maßnahmen treffen, eine Entscheidung treffen, ...' : ein Eintrag fällt aus dem Netz.",
+   "options": [
+    "Vorbereitungen treffen",
+    "einen Entschluss treffen",
+    "Maßnahmen treffen",
+    "eine Entscheidung treffen"
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "COLLOCATION_NETWORK",
+   "explanationDe": "Die übliche Verbindung lautet einen Entschluss fassen. Eine Entscheidung, eine Wahl oder Vorbereitungen kann man dagegen treffen.",
+   "explanationEn": "The usual collocation is einen Entschluss fassen. Eine Wahl treffen is also correct.",
+   "trapNote": "Bedeutungsähnliche Nomen verlangen nicht immer dasselbe Verb: Entscheidung treffen, Entschluss fassen."
+  },
+  {
+   "id": "vis_q_23",
+   "pillar": "NOMEN_VERB",
+   "difficulty": 4,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Kollokationsnetz: Welcher Satz hält Verb, Präposition und Kasus als Einheit?",
+   "contextSnippet": "Aus einem Forschungsbericht: Die Erhebung ________ ________ einer repräsentativen Stichprobe von 4.000 Haushalten.",
+   "options": [
+    "beruht ... an",
+    "bezieht ... auf",
+    "beruht ... auf",
+    "zielt ... auf"
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "COLLOCATION_NETWORK",
+   "explanationDe": "beruhen auf + Dativ benennt die Grundlage; sich beziehen auf und abzielen auf bräuchten andere Ergänzungen.",
+   "explanationEn": "'beruhen auf' (+dative) states the basis of something; the other verbs take different complements.",
+   "trapNote": "Falle: *beruht an ist keine Wendung; die Präposition ist Bestandteil des Verbs."
+  },
+  {
+   "id": "vis_q_24",
+   "pillar": "NOMEN_VERB",
+   "difficulty": 4,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Kollokationsnetz: Welche Version hebt das Register, ohne übertrieben zu wirken?",
+   "contextSnippet": "Ein Neutraltext lautet: 'Der Artikel benutzt alte Quellen und diskutiert die gängige Deutung neu.' Für einen Sammelband soll er gehobener klingen.",
+   "options": [
+    "Der Artikel nutzt voll die alten Quellen und diskutiert mega die gängige Deutung neu.",
+    "Der Artikel macht Gebrauch von alten Quellen und macht eine Diskussion über die gängige Deutung.",
+    "Der Artikel benutzt alte Quellen zur Diskussion und nimmt die Deutung in Anspruch.",
+    "Der Artikel zieht alte Quellen heran und stellt die gängige Deutung zur Diskussion."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "COLLOCATION_NETWORK",
+   "explanationDe": "Quellen heranziehen und eine Deutung zur Diskussion stellen passen in einen wissenschaftlichen Text.",
+   "explanationEn": "Quellen heranziehen and zur Diskussion stellen are idiomatic in academic writing.",
+   "trapNote": "Falle: *macht eine Diskussion ist kein Funktionsverbgefüge; benutzen + zur Diskussion vermischt zwei Wendungen."
+  },
+  {
+   "id": "vis_q_25",
+   "pillar": "MODALPARTIKELN",
+   "difficulty": 3,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Partikel-Matrix: Welche Partikel markiert die Aussage als ohnehin bekannt?",
+   "contextSnippet": "Im Gespräch fällt der Satz: 'Das Rathaus ist ________ seit Jahren eine Baustelle.' Alle Anwesenden kennen den Zustand längst.",
+   "options": [
+    "ja",
+    "wohl",
+    "etwa",
+    "nur"
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "MODAL_PARTICLE_MATRIX",
+   "explanationDe": "ja signalisiert: Das wisst ihr doch. wohl wäre Vermutung, etwa/nur passen nicht in die Aussage.",
+   "explanationEn": "'ja' presupposes shared knowledge; 'wohl' would mark conjecture instead.",
+   "trapNote": "Falle: doch statt ja appelliert ans Wiedererinnern, nicht an dauerndes Wissen."
+  },
+  {
+   "id": "vis_q_26",
+   "pillar": "MODALPARTIKELN",
+   "difficulty": 3,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Partikel-Matrix: In welcher Frage steht denn funktional richtig?",
+   "contextSnippet": "Eine Projektleiterin will zugewandt nachfragen, ohne zu kontrollieren. Vier Varianten liegen auf dem Tisch.",
+   "options": [
+    "Kommt denn herein!",
+    "Wie weit seid ihr denn mit der Analyse?",
+    "Ihr seid denn fertig geworden.",
+    "Denn die Analyse ist fertig, oder?"
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "MODAL_PARTICLE_MATRIX",
+   "explanationDe": "denn mildert W-Fragen und signalisiert Anteilnahme; in Aufforderungen und Aussagen ist es fehlplatziert.",
+   "explanationEn": "'denn' softens wh-questions and signals interest; it does not belong in imperatives or statements.",
+   "trapNote": "Falle: denn als Konjunktion (weil) ist ein anderes Wort : hier geht es um die Partikel."
+  },
+  {
+   "id": "vis_q_27",
+   "pillar": "MODALPARTIKELN",
+   "difficulty": 4,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Partikel-Matrix: Welche Aufforderung klingt kollegial statt befehlshaft?",
+   "contextSnippet": "Im Teamchat soll der Imperativ 'Lies den Vermerk.' entschärft werden, ohne den Auftrag zu verwässern.",
+   "options": [
+    "Lies den Vermerk gefälligst!",
+    "Lies den Vermerk eben!",
+    "Lies den Vermerk mal!",
+    "Lies den Vermerk wohl!"
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "MODAL_PARTICLE_MATRIX",
+   "explanationDe": "mal dämpft den Imperativ zur Bitte; gefälligst drängt ungeduldig, wohl passt nicht in den Imperativ.",
+   "explanationEn": "'mal' turns an order into a friendly request; 'gefälligst' adds impatience.",
+   "trapNote": "Falle: ruhig würde hier Bedenkenlosigkeit signalisieren (Lies ruhig = es schadet nichts)."
+  },
+  {
+   "id": "vis_q_28",
+   "pillar": "MODALPARTIKELN",
+   "difficulty": 4,
+   "archetype": "MOOD_MODALITY",
+   "promptDe": "Partikel-Matrix: Welcher Satz drückt eine begründete Vermutung aus?",
+   "contextSnippet": "Ein Kommentar spekuliert über das Schweigen des Ausschusses. Gesucht ist die Vermutungslesart, nicht die Feststellung.",
+   "options": [
+    "Der Ausschuss hat ja beschlossen zu schweigen.",
+    "Der Ausschuss hat nur beschlossen zu schweigen!",
+    "Der Ausschuss hat etwa beschlossen zu schweigen?",
+    "Der Ausschuss wird wohl beschlossen haben zu schweigen."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "MODAL_PARTICLE_MATRIX",
+   "explanationDe": "werden + wohl + Infinitiv II bildet die Vermutung über Vergangenes; ja wäre die Behauptung gemeinsamen Wissens.",
+   "explanationEn": "'wird wohl ... haben' conjectures about the past; 'ja' would assert shared knowledge.",
+   "trapNote": "Falle: etwa gehört in die beunruhigte Frage, nicht in die Behauptung."
+  },
+  {
+   "id": "vis_q_29",
+   "pillar": "RHETORIK",
+   "difficulty": 3,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Argumentpyramide: Welche Reihenfolge trägt die Erörterung?",
+   "contextSnippet": "Ein Aufsatzentwurf liegt in vier Bausteinen vor: (A) Beleg aus einer Studie, (B) These, (C) Fazit, (D) Argument. Gesucht ist die tragende Folge.",
+   "options": [
+    "B → D → A → C",
+    "A → B → C → D",
+    "C → B → A → D",
+    "D → A → B → C"
+   ],
+   "correctIndex": 0,
+   "visualDiagram": "ARGUMENT_PYRAMID",
+   "explanationDe": "These → Argument → Beleg → Fazit: erst die Behauptung, dann die Begründung, dann der Nachweis, zuletzt der Schluss.",
+   "explanationEn": "Thesis, argument, evidence, conclusion : the pyramid only stands in that order.",
+   "trapNote": "Falle: Beleg vor These liest sich wie eine Materialsammlung ohne Leitgedanke."
+  },
+  {
+   "id": "vis_q_30",
+   "pillar": "RHETORIK",
+   "difficulty": 3,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Argumentpyramide: Welche Fassung baut den Einwand sauber ein?",
+   "contextSnippet": "In einer Stellungnahme soll der Kosteneinwand ernst genommen und gleichzeitig entkräftet werden.",
+   "options": [
+    "Die Kosten sind hoch. Trotzdem machen wir weiter.",
+    "Zwar sind die Anschaffungskosten hoch; jedoch amortisieren sie sich binnen fünf Jahren.",
+    "Die Kosten sind ja egal, jedoch machen wir weiter.",
+    "Jedoch sind die Kosten hoch, zwar amortisieren sie sich."
+   ],
+   "correctIndex": 1,
+   "visualDiagram": "ARGUMENT_PYRAMID",
+   "explanationDe": "Zwar ... jedoch ... räumt den Einwand ein und gewichtet die Entgegnung : die Standardkonzession auf C1.",
+   "explanationEn": "'Zwar ..., jedoch ...' concedes the point and weights the rebuttal : the standard C1 concession frame.",
+   "trapNote": "Trotzdem ist korrekt, nennt hier aber anders als die Musterlösung keinen Grund für die positive Bewertung."
+  },
+  {
+   "id": "vis_q_31",
+   "pillar": "RHETORIK",
+   "difficulty": 4,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Argumentpyramide: Welcher Satz gewichtet die Argumente statt sie nur zu zählen?",
+   "contextSnippet": "Eine Rede nennt drei Gründe für die Reform. Der wichtigste soll herausgehoben werden.",
+   "options": [
+    "Erstens der Preis, zweitens die Zeit, drittens die Qualität, und alle sind wichtig.",
+    "Vor allem sprechen Preis, Zeit und Qualität dafür, vor allem aber alle drei.",
+    "Dafür sprechen Preis, Zeit und Qualität; entscheidend ist jedoch der Zeitfaktor.",
+    "In erster Linie gibt es drei Gründe: Preis und Zeit und auch Qualität."
+   ],
+   "correctIndex": 2,
+   "visualDiagram": "ARGUMENT_PYRAMID",
+   "explanationDe": "entscheidend ist jedoch weist einem Argument den ersten Rang zu; die anderen bleiben sichtbar.",
+   "explanationEn": "'entscheidend ist jedoch' ranks one argument above the rest without dropping the others.",
+   "trapNote": "Falle: Doppeltes vor allem gewichtet zweimal und damit gar nicht."
+  },
+  {
+   "id": "vis_q_32",
+   "pillar": "RHETORIK",
+   "difficulty": 4,
+   "archetype": "REGISTER_COLLOCATION",
+   "promptDe": "Argumentpyramide: Welcher Schlussmarker ist hier gerechtfertigt?",
+   "contextSnippet": "Nach drei belegten Argumenten über steigende Kosten und sinkende Nachfrage soll das Fazit eingeleitet werden.",
+   "options": [
+    "Trotzdem bleibt alles beim Alten.",
+    "Übrigens gibt es Handlungsdruck.",
+    "Zwar gibt es Handlungsdruck.",
+    "Daraus ergibt sich ein deutlicher Handlungsdruck."
+   ],
+   "correctIndex": 3,
+   "visualDiagram": "ARGUMENT_PYRAMID",
+   "explanationDe": "Daraus ergibt sich ... verweist sichtbar auf die vorangegangene Argumentation; übrigens und zwar brechen die Herleitung.",
+   "explanationEn": "'Daraus ergibt sich' visibly derives the conclusion from the arguments; 'übrigens' would break the chain.",
+   "trapNote": "Falle: Ein Schlussmarker ohne vorherige Argumentation ist Rhetorik ohne Pyramide."
   }
  ]
 }

@@ -1,6 +1,9 @@
 package com.example.data.curriculum
 
 import android.content.Context
+import com.example.domain.model.C1SpeakingPromptSpec
+import com.example.domain.model.C1AssessmentTask
+import com.example.domain.model.C1OwnedDialogueBrief
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.C1Pillar
@@ -56,6 +59,13 @@ class C1CurriculumRepository(context: Context? = null) {
         totalTextbookUnits = bundle.units.size,
         totalLiveMediaMissions = yearExpansion.mediaMissions.size + yearExpansion.authenticListeningMissions.size
     )
+
+    fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
+
+    fun getAssessmentTasks(): List<C1AssessmentTask> = yearExpansion.assessmentTasks
+
+    // Production briefs are audit inputs only, never learner-facing dialogue.
+    fun getOwnedDialogueBriefsForAudit(): List<C1OwnedDialogueBrief> = yearExpansion.ownedDialogueBriefs
 
     fun getStages(): List<String> = bundle.stages
 

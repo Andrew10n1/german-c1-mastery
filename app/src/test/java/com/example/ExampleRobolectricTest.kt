@@ -10,6 +10,7 @@ import com.example.audio.PodcastRssClient
 import com.example.audio.WavPcmEncoder
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AiGeneratedQuizEntity
+import com.example.data.local.PillarMasteryEntity
 import com.example.data.local.AiGeneratedSlideEntity
 import com.example.data.local.AiGeneratedVocabEntity
 import com.example.data.local.AppDatabase
@@ -131,13 +132,17 @@ class ExampleRobolectricTest {
         // Merged Vocab & Quiz Pools (365-Day Expansion)
         assertTrue(curriculum.getAllVocabCards().size >= 160)
         assertTrue(curriculum.getAllQuizItems().size >= 120)
-        assertEquals(16, curriculum.getMediaImmersionMissions().size)
+        // Content grows over time; guard the floor and audit consistency, not an exact count.
+        assertTrue(curriculum.getMediaImmersionMissions().size >= 16)
         val audit = curriculum.getYearAuditReport()
         assertEquals(
             curriculum.getPersonalizedLibrary().exercises.size + curriculum.getAllGeneratedExercises().size,
             audit.totalMultiSpeakerScenarios
         )
-        assertEquals(16, audit.totalLiveMediaMissions)
+        assertEquals(
+            curriculum.getMediaImmersionMissions().size + curriculum.getAuthenticListeningMissions().size,
+            audit.totalLiveMediaMissions
+        )
         assertEquals(4, audit.goetheExamMatrix.size)
     }
 
@@ -267,6 +272,22 @@ class ExampleRobolectricTest {
         )
         val afterRepair = dao.getMistakeLedgerOnce()
         assertTrue(afterRepair.first().isResolved)
+
+        // Seed mastery above the prune threshold on a pillar with difficulty-1 items,
+        // so the 80/20 sweep has a legitimate low-ROI candidate to prune.
+        val trivialPillar = curriculum.getAllQuizItems().first { it.difficulty == 1 }.pillar
+        dao.upsertPillarMastery(
+            PillarMasteryEntity(
+                pillarId = trivialPillar.id,
+                masteryScore = 60f,
+                confidenceSigma = 18f,
+                attemptsCount = 12,
+                correctCount = 10,
+                recentStreak = 4,
+                visualSlidesCompleted = 2,
+                lastPracticedAt = System.currentTimeMillis()
+            )
+        )
 
         val initialPoolSize = controller.getActiveQuizPool().size
         val prunedCount = controller.runParetoPruneSweep()
@@ -608,7 +629,9 @@ class ExampleRobolectricTest {
             mistakes = dao.getMistakeLedgerOnce(),
             unitProgress = dao.getRepoUnitProgressOnce()
         )
-        assertTrue(state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION })
+        assertTrue(
+            state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
+        )
 
         val adaptation = controller.concludeDailyStintAndAdapt(
             completedSectorsCount = 5,

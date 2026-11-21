@@ -48,7 +48,12 @@ data class GermanLearningResource(
     val relatedSkills: Set<C1SkillDomain>,
     val accessNoteDe: String,
     val sourceTextContextDe: String? = null,
-    val origin: ResourceOrigin = ResourceOrigin.CURATED
+    val origin: ResourceOrigin = ResourceOrigin.CURATED,
+    // Curriculum role of this source (e.g. visual primary entry, argumentation
+    // reading) and how a session should use it. Sources are the learning
+    // backbone with defined roles, not optional links.
+    val roleDe: String? = null,
+    val sessionUseDe: String? = null
 )
 
 data class ResourceDiscoveryReport(
@@ -63,7 +68,9 @@ internal data class ResourceFeed(
     val allowedHosts: Set<String>,
     val format: GermanResourceFormat,
     val relatedSkills: Set<C1SkillDomain>,
-    val accessNoteDe: String
+    val accessNoteDe: String,
+    val roleDe: String? = null,
+    val sessionUseDe: String? = null
 )
 
 object GermanLearningResourceDiscovery {
@@ -209,7 +216,9 @@ object GermanLearningResourceDiscovery {
                 allowedHosts = f.getJSONArray("allowedHosts").toStringSet(),
                 format = GermanResourceFormat.valueOf(f.getString("format")),
                 relatedSkills = parseSkills(f.getJSONArray("relatedSkills")),
-                accessNoteDe = f.optString("accessNoteDe")
+                accessNoteDe = f.optString("accessNoteDe"),
+                roleDe = f.optString("roleDe").ifBlank { null },
+                sessionUseDe = f.optString("sessionUseDe").ifBlank { null }
             )
         }
         require(parsedFeeds.isNotEmpty()) { "content sources asset contains no feeds" }
@@ -230,7 +239,9 @@ object GermanLearningResourceDiscovery {
                 summaryDe = c.optString("summaryDe"),
                 publishedAt = null,
                 relatedSkills = parseSkills(c.getJSONArray("relatedSkills")),
-                accessNoteDe = c.optString("accessNoteDe").ifBlank { "Kostenfreie Ressourcen verfügbar" }
+                accessNoteDe = c.optString("accessNoteDe").ifBlank { "Kostenfreie Ressourcen verfügbar" },
+                roleDe = c.optString("roleDe").ifBlank { null },
+                sessionUseDe = c.optString("sessionUseDe").ifBlank { null }
             )
         }
         return parsedFeeds to (parsedCurated + externalListeningResources(context))

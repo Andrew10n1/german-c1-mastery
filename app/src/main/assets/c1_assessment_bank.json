@@ -1,0 +1,449 @@
+{
+ "assessmentTasks": [
+  {
+   "taskId": "ab_01",
+   "stream": "BERUF",
+   "context": "Teamleitung im technischen Umfeld",
+   "title": "Kritische Rückmeldung an ein Teammitglied formulieren",
+   "sourceReading": "Herr K. hat am Montag 42 ausgelieferte Geräte gemeldet; im Lagerbeleg stehen 24. Am Mittwoch fehlte im Bericht die Kennzeichnung vorläufiger Zahlen. Die Fehler wurden vor dem Versand entdeckt. Für Freitag ist ein Kundengespräch geplant. Bis Donnerstag 14 Uhr braucht die Teamleitung eine geprüfte Fassung. Die Kollegin Frau L. kann heute bei der Gegenprüfung helfen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nKollegin: Die Fehler wurden doch noch rechtzeitig entdeckt. Teamleitung: Das stimmt. Vor dem Kundentermin brauchen wir trotzdem eine geprüfte Fassung. Kollegin: Ich kann die Zahlen heute mit ihm abgleichen.",
+   "parts": [
+    {
+     "partId": "ab_01_p1",
+     "kind": "WRITING",
+     "instructionDe": "Formulieren Sie eine schriftliche Vorabnachricht an Herrn K.: wertschätzend, konkret, mit Terminvorschlag.",
+     "minWords": 90,
+     "rubricDescriptors": [
+      "Register: formell-intern, wertschätzend",
+      "Sachverhalt präzise benannt ohne Vorwurf",
+      "Klare Handlungsaufforderung mit Termin"
+     ]
+    },
+    {
+     "partId": "ab_01_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Sprechen Sie die Rückmeldung frei: Problem benennen, Wirkung erläutern, Lösung anbieten (ca. 90 Sekunden).",
+     "rubricDescriptors": [
+      "Struktur: Beobachtung, Wirkung, Erwartung",
+      "Abschwächungen gezielt eingesetzt",
+      "Keine Relativierung des Problems"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Keine Floskeln ohne Inhalt",
+    "Mindestens zwei konkrete Belege aus dem Szenario",
+    "Unbeabsichtigte Wechsel in die Umgangssprache vermieden"
+   ],
+   "modelResponse": "Sehr geehrter Herr K., vielen Dank für Ihren Einsatz bei der Berichterstellung. Vor unserem Kundengespräch müssen wir zwei Angaben gemeinsam prüfen: Im Montagsbericht stehen 42 Geräte, während der Lagerbeleg 24 ausweist. Außerdem fehlte am Mittwoch die Kennzeichnung vorläufiger Zahlen. Damit wir verlässliche Angaben weitergeben, bitte ich Sie um eine geprüfte Fassung bis Donnerstag um 14 Uhr. Frau L. bietet heute Unterstützung beim Abgleich an. Können wir uns heute um 15 Uhr kurz zu Vorgehen und offenen Fragen abstimmen? Mir ist wichtig, dass wir die Fehlerursachen klären und eine einfache Gegenprüfung vereinbaren."
+  },
+  {
+   "taskId": "ab_02",
+   "stream": "STUDIUM",
+   "context": "Seminar im ingenieurwissenschaftlichen Master",
+   "title": "Forschungsstand knapp referieren",
+   "sourceReading": "Fiktive Kurzquellen für das Seminar: Quelle A vergleicht die Pyrometallurgie mit der Hydrometallurgie und bewertet den Energiebedarf pro Tonne Eingangsmaterial. Unter dieser Annahme schneidet das nasschemische Verfahren günstiger ab. Quelle B rechnet pro Kilogramm zurückgewonnenen Metalls und bezieht die Aufbereitung der Chemikalien ein. Sie kommt zu einem anderen Ergebnis. Quelle C untersucht Direktrecycling nur bei sortenreinen Zellen. Die Quellen verwenden also unterschiedliche Bezugsgrößen und Systemgrenzen; ihre Ergebnisse sind nicht unmittelbar vergleichbar.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nKommilitone: Quelle A beweist, dass das Verfahren immer weniger Energie braucht. Seminarleitung: Immer? Quelle A rechnet pro Tonne Eingangsmaterial; Quelle B pro Kilogramm Produkt. Kommilitone: Dann muss ich meine Aussage einschränken.",
+   "parts": [
+    {
+     "partId": "ab_02_p1",
+     "kind": "WRITING",
+     "instructionDe": "Fassen Sie den Forschungsstand in einer E-Mail an die Seminarleitung zusammen; benennen Sie den Widerspruch in der Energiebilanz.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Nominalstil angemessen",
+      "Widerspruch explizit gemacht",
+      "Konjunktiv I für referierte Aussagen"
+     ]
+    },
+    {
+     "partId": "ab_02_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Erläutern Sie mündlich, welche Methode Sie für weiterführend halten und warum (ca. 2 Minuten).",
+     "rubricDescriptors": [
+      "Klare Position",
+      "Bezug auf mindestens zwei Quellen",
+      "Einschränkungen benannt"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Konjunktiv I korrekt",
+    "Keine Quellen vermischt",
+    "Eigene Bewertung von Quellendarstellung getrennt"
+   ],
+   "modelResponse": "Sehr geehrte Seminarleitung, die drei Kurzquellen lassen sich nur eingeschränkt vergleichen. Quelle A bewertet den Energiebedarf pro Tonne Eingangsmaterial und hält das nasschemische Verfahren unter diesen Bedingungen für günstiger. Quelle B bezieht dagegen die Chemikalienaufbereitung ein und verwendet die Masse des zurückgewonnenen Metalls als Bezugsgröße. Ihr abweichendes Ergebnis widerlegt Quelle A daher nicht unmittelbar. Quelle C untersucht Direktrecycling nur an sortenreinen Zellen. Für eine belastbare Gegenüberstellung müssten zunächst Bezugsgrößen und Systemgrenzen vereinheitlicht werden. Ich schlage vor, diese Vergleichbarkeit im Seminar ausdrücklich zum Thema zu machen."
+  },
+  {
+   "taskId": "ab_03",
+   "stream": "ALLTAG_AMT",
+   "context": "Einwohnermeldeamt und Wohnungsmarkt",
+   "title": "Widerspruch gegen einen Bescheid einlegen",
+   "sourceReading": "Fiktiver Übungsbescheid vom 12. Mai, Aktenzeichen WZ-17: Ein Zuschuss soll zurückgezahlt werden, weil eine Änderungsmeldung nach Darstellung der Behörde erst am 8. Mai eingegangen sei. Als Frist war im Schreiben der 6. Mai genannt. Sie besitzen eine digitale Eingangsbestätigung vom 5. Mai, 10:14 Uhr. Für die Übung gilt: Ein Widerspruch ist bis zum 12. Juni schriftlich möglich. Bitten Sie um Prüfung der Bestätigung und eine schriftliche Antwort. Alle Angaben gelten nur im fiktiven Szenario.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nSachbearbeiterin: Im System steht der 8. Mai. Bürger: Ich habe eine Bestätigung vom 5. Mai. Sachbearbeiterin: Bitte reichen Sie diese mit dem Aktenzeichen ein. Für dieses Übungsbeispiel ist ein Widerspruch bis zum 12. Juni möglich.",
+   "parts": [
+    {
+     "partId": "ab_03_p1",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie den förmlichen Widerspruch: Aktenzeichen, Sachverhalt, Beweisanträge, Fristwahrungsvermerk.",
+     "minWords": 90,
+     "rubricDescriptors": [
+      "Amtliches Format eingehalten",
+      "Rechtsbegriffe treffsicher",
+      "Keine emotionale Überhitzung"
+     ]
+    },
+    {
+     "partId": "ab_03_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Bereiten Sie einen Rückruf vor: Fassen Sie Ihren Standpunkt in 60 Sekunden telefontauglich zusammen.",
+     "rubricDescriptors": [
+      "Sachlich und knapp",
+      "Aktenzeichen und Fristen korrekt",
+      "Lösungsvorschlag enthalten"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Genitiv bei Amtsformeln korrekt",
+    "Fristen rechnerisch stimmig",
+    "Keine Drohkulisse"
+   ],
+   "modelResponse": "Sehr geehrte Damen und Herren, unter dem Aktenzeichen WZ-17 lege ich gegen den Übungsbescheid vom 12. Mai Widerspruch ein. Nach Ihrer Darstellung ging meine Änderungsmeldung erst am 8. Mai ein. Die beigefügte digitale Bestätigung dokumentiert jedoch den Eingang am 5. Mai um 10:14 Uhr und damit vor der im Schreiben genannten Frist. Ich bitte Sie, diese Bestätigung zu prüfen und die Entscheidung anhand des dokumentierten Eingangs erneut zu bewerten. Bitte bestätigen Sie den Eingang meines Widerspruchs und teilen Sie mir das Ergebnis schriftlich mit. Die Datumsangaben beziehen sich ausschließlich auf das fiktive Übungsszenario."
+  },
+  {
+   "taskId": "ab_04",
+   "stream": "DISKUSSION",
+   "context": "Bürgerversammlung zur Verkehrsberuhigung",
+   "title": "Position mit Gegenrede vertreten",
+   "sourceReading": "Zwei fiktive Leserbriefe: A befürwortet Tempo 30 vor der Schule. In seiner Straße seien im vergangenen Jahr vier Unfälle registriert worden; eine Ursache nennt er nicht. B befürchtet längere Lieferzeiten und unzuverlässige Busanschlüsse. Beide unterstützen sichere Schulwege. Die Stadt schlägt einen sechsmonatigen Versuch mit Messung von Fahrzeiten und Verkehrssicherheit vor. Eine Wirkung auf Unfallzahlen ist damit noch nicht nachgewiesen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nBürger A: Tempo 30 ist überfällig. Bürger B: Das ist bloß Ideologie. Moderatorin: Können wir die konkreten Folgen prüfen? Die Stadt bietet einen befristeten Versuch mit Messungen an.",
+   "parts": [
+    {
+     "partId": "ab_04_p1",
+     "kind": "SPEAKING",
+     "instructionDe": "Nehmen Sie in ca. 2 Minuten Stellung: Position beziehen, einen Einwand ernst nehmen und entkräften.",
+     "rubricDescriptors": [
+      "These, Argument, Beleg",
+      "Konzession (zwar/jedoch) sauber",
+      "Kein Strohmann"
+     ]
+    },
+    {
+     "partId": "ab_04_p2",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie einen Leserbrief als Antwort auf eine der beiden Positionen.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Adressatenbezug",
+      "Register: öffentliche Auseinandersetzung",
+      "Schlussfolgerungsmarker gerechtfertigt"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Beide Seiten verstanden",
+    "Statistik korrekt referiert",
+    "Eigene Position erkennbar"
+   ],
+   "modelResponse": "Sehr geehrte Redaktion, sichere Schulwege sollten weder gegen den Lieferverkehr noch gegen verlässliche Busverbindungen ausgespielt werden. Der vorgeschlagene Versuch bietet eine Möglichkeit, die Befürchtungen beider Seiten zu prüfen. Zwar weisen vier registrierte Unfälle auf ein Problem hin; daraus folgt jedoch noch nicht, dass eine bestimmte Geschwindigkeitsregel allein die passende Lösung ist. Entscheidend sind nachvollziehbare Messungen und vorher festgelegte Bewertungskriterien. Ich unterstütze deshalb den befristeten Versuch, sofern auch Fahrzeiten und Busanschlüsse erfasst werden. Nach sechs Monaten sollten die Ergebnisse offen vorgestellt und die nächsten Schritte begründet werden."
+  },
+  {
+   "taskId": "ab_05",
+   "stream": "BERUF",
+   "context": "Produktmanagement Software",
+   "title": "Release-Verzug vor Kunden begründen",
+   "sourceReading": "Interner Übungsbericht: Die Sicherheitsprüfung eines neuen Kundenportals hat einen Fehler in der Rechteverwaltung gezeigt. Es gibt keinen Hinweis auf einen Datenabfluss. Vor dem Release sind Korrektur und erneute Prüfung nötig. Der geplante 4. März verschiebt sich auf den 25. März. Am 11. März kann der Kunde eine isolierte Testversion ohne Echtdaten erhalten. Der Vertrag sieht mögliche Folgen bei Verzögerungen vor; die Projektleitung darf dazu keine eigenständigen finanziellen Zusagen machen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nKunde: Wenn der Termin wieder platzt, gehe ich zur Geschäftsführung. Projektleitung: Ich verstehe Ihren Ärger. Die Testversion ist am 11. März möglich. Den geprüften Release planen wir für den 25. März; über den Prüfstand informiere ich Sie nächste Woche.",
+   "parts": [
+    {
+     "partId": "ab_05_p1",
+     "kind": "WRITING",
+     "instructionDe": "Schreiben Sie die Kundenmail: Verzug begründen, ohne Interna preiszugeben; Zwischenschritte und neuer Termin.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Verbindlich ohne Unterwürfigkeit",
+      "Technische Begründung laienverständlich",
+      "Konkreter Zeitplan"
+     ]
+    },
+    {
+     "partId": "ab_05_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Reagieren Sie mündlich auf die Eskalationsdrohung: deeskalieren, zusagen, Grenzen nennen (ca. 90 Sekunden).",
+     "rubricDescriptors": [
+      "Ruhe und Struktur",
+      "Zusage mit Bedingung",
+      "Keine leeren Beschwichtigungen"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Kein Schuldeingeständnis über Gebühr",
+    "Sicherheitsargument korrekt gewichtet",
+    "Termin realistisch"
+   ],
+   "modelResponse": "Sehr geehrte Damen und Herren, bei der abschließenden Sicherheitsprüfung des Kundenportals haben wir einen Fehler in der Rechteverwaltung festgestellt. Um einen geprüften Betrieb zu ermöglichen, verschieben wir den Release vom 4. auf den 25. März. Wir bedauern die daraus entstehenden Planungsprobleme. Am 11. März können wir Ihnen eine isolierte Testversion ohne Echtdaten bereitstellen. Über den Stand der Korrektur und der erneuten Prüfung informieren wir Sie nächste Woche. Zu möglichen vertraglichen Folgen stimmen wir uns mit der zuständigen Stelle ab und kommen gesondert auf Sie zu."
+  },
+  {
+   "taskId": "ab_06",
+   "stream": "STUDIUM",
+   "context": "Absprache mit der Betreuerin der Abschlussarbeit",
+   "title": "Themenverengung verhandeln",
+   "sourceReading": "Exposé für eine fiktive Masterarbeit: Leitfrage 1 untersucht die Ladeleistung im Winter, Frage 2 die Kosten des Schnellladenetzes, Frage 3 die Akzeptanz bei Pendlern. Die Betreuerin hält drei Methoden und drei Datensätze für zu umfangreich. Ein Simulationsdatensatz zu Frage 1 liegt vor. Für Frage 2 fehlt der Zugang zu Kostendaten. Frage 3 würde eine neue Befragung erfordern. Die Abgabe ist in fünf Monaten. Vorgeschlagen wird eine Leitfrage zur temperaturabhängigen Ladeleistung mit zwei messbaren Unterfragen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nBetreuerin: Zwei Themen müssen entfallen. Student: Mir geht es vor allem um die winterliche Ladeleistung. Betreuerin: Dafür haben Sie Daten. Grenzen Sie Temperaturbereich und Fahrzeugtyp klar ein.",
+   "parts": [
+    {
+     "partId": "ab_06_p1",
+     "kind": "SPEAKING",
+     "instructionDe": "Argumentieren Sie mündlich für eine Verengung, die Ihr Kernanliegen bewahrt (ca. 2 Minuten).",
+     "rubricDescriptors": [
+      "Eigene Priorität benannt",
+      "Methodische Bedenken aufgegriffen",
+      "Kompromissformel angeboten"
+     ]
+    },
+    {
+     "partId": "ab_06_p2",
+     "kind": "WRITING",
+     "instructionDe": "Überarbeiten Sie schriftlich die Gliederung: eine Leitfrage, zwei Unterfragen, begründeter Verzicht.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Hierarchie der Fragen erkennbar",
+      "Verzicht begründet, nicht verschwiegen",
+      "Terminologie konsistent"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Konjunktiv bei Hypothesen korrekt",
+    "Keine Trotzreaktion",
+    "Realistischer Umfang"
+   ],
+   "modelResponse": "Überarbeitete Gliederung: Die Arbeit untersucht, wie sich unterschiedliche Umgebungstemperaturen auf die Ladeleistung eines festgelegten Fahrzeugtyps auswirken. Unterfrage eins betrifft den Verlauf der Ladeleistung innerhalb eines definierten Temperaturbereichs. Unterfrage zwei prüft, welche Unterschiede sich unter den gewählten Simulationsannahmen zeigen. Auf die Untersuchung der Netzkosten und eine eigene Akzeptanzbefragung verzichte ich. Für beide Themen fehlen derzeit geeignete Datensätze oder zeitliche Ressourcen. Der vorhandene Simulationsdatensatz erlaubt dagegen eine Bearbeitung der Leitfrage innerhalb der verbleibenden fünf Monate. Die Grenzen der Übertragbarkeit werden im Methodenteil ausdrücklich erläutert."
+  },
+  {
+   "taskId": "ab_07",
+   "stream": "ALLTAG_AMT",
+   "context": "Kindertagesstätte und Elternschaft",
+   "title": "Beschwerde konstruktiv vorbringen",
+   "sourceReading": "Fiktiver Elternbrief: Wegen zweier längerfristiger Ausfälle schließt die Kita ab dem 1. September vorübergehend um 16 statt um 17 Uhr. Eine Ersatzkraft ist angefragt, aber noch nicht zugesagt. Ihr Arbeitsweg endet gewöhnlich erst um 16:30 Uhr. Der Träger prüft eine gemeinsame Spätgruppe mit der Nachbareinrichtung. Beim Elternabend am 20. August sollen Bedarf und Transportfragen gesammelt werden. Eine Dauer der Kürzung kann die Leitung noch nicht nennen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nLeitung: Uns fehlen zwei Kräfte. Elternteil: Wir brauchen eine Lösung nach 16 Uhr. Leitung: Der Träger prüft eine Spätgruppe. Bitte nennen Sie beim Elternabend Ihren Bedarf; versprechen kann ich die Gruppe noch nicht.",
+   "parts": [
+    {
+     "partId": "ab_07_p1",
+     "kind": "WRITING",
+     "instructionDe": "Formulieren Sie eine Beschwerde an die Kita-Leitung mit Kopie an den Träger: Sachverhalt, Auswirkung, Erwartung.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Sachlicher Ton trotz Betroffenheit",
+      "Auswirkung konkret",
+      "Erwartung formulierbar"
+     ]
+    },
+    {
+     "partId": "ab_07_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Bereiten Sie einen Beitrag für den Elternabend vor: Anliegen und Lösungsvorschlag in 90 Sekunden.",
+     "rubricDescriptors": [
+      "Allgemeininteresse statt Einzelfall",
+      "Konstruktiver Vorschlag",
+      "Würdigung der Situation der Leitung"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Keine Schuldzuweisung ohne Beleg",
+    "Registerwechsel kontrolliert",
+    "Adressaten korrekt"
+   ],
+   "modelResponse": "Sehr geehrte Kita-Leitung, ich verstehe, dass die längerfristigen Personalausfälle die Betreuung erschweren. Die angekündigte Schließung um 16 Uhr stellt unsere Familie dennoch vor ein konkretes Problem: Mein Arbeitsweg endet gewöhnlich erst um 16:30 Uhr. Ich bitte deshalb darum, den Bedarf an einer Spätgruppe frühzeitig zu erfassen und die Zusammenarbeit mit der Nachbareinrichtung zu prüfen. Beim Elternabend sollten neben dem Bedarf auch Transport und Übergabe besprochen werden. Bitte teilen Sie mit, wann mit einer Entscheidung des Trägers zu rechnen ist. Eine mögliche Lösung würde ich gern konstruktiv unterstützen."
+  },
+  {
+   "taskId": "ab_08",
+   "stream": "DISKUSSION",
+   "context": "Redaktionelles Onlineforum zu KI im Bildungswesen",
+   "title": "Stellungnahme mit Quellenarbeit",
+   "sourceReading": "Zwei fiktive Artikelpositionen: Artikel A warnt davor, dass Lernende Aufgaben abgeben, ohne den Lösungsweg erklären zu können. Er fordert überprüfbare Eigenleistungen. Artikel B sieht Chancen in Tutorensystemen, die Hinweise an Fehler anpassen, betont aber die nötige Kontrolle der Antworten. Eine Lehrkraft behauptet im Gespräch, alle Lernenden arbeiteten mit KI doppelt so schnell; einen Nachweis nennt sie nicht. Entwerfen Sie eine Position, die Lernziel und Überprüfbarkeit verbindet, statt eine Quelle pauschal zu übernehmen.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nLehrkraft: Mit KI sind alle doppelt so schnell. Moderator: Haben Sie dazu Daten? Lehrkraft: Nein, das ist mein Eindruck aus zwei Kursen. Moderator: Dann sollten wir Beobachtung und Nachweis unterscheiden.",
+   "parts": [
+    {
+     "partId": "ab_08_p1",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie eine Forumsstellungnahme: eigene These, beide Artikel einbeziehen, Hörensagen kenntlich machen.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "These früh und klar",
+      "Quellen unterschieden gewichtet",
+      "Konjunktiv I für unbewiesene Behauptungen"
+     ]
+    },
+    {
+     "partId": "ab_08_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Fassen Sie Ihre Position mündlich in 60 Sekunden für eine Podiumsrunde zusammen.",
+     "rubricDescriptors": [
+      "Verdichtung ohne Verlust",
+      "Ein Kernbeleg",
+      "Schlussatz memorabel"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Hörensagen nicht als Fakt",
+    "Beide Quellen ernst genommen",
+    "Keine Werbesprache"
+   ],
+   "modelResponse": "KI-Tutoren sollten daran gemessen werden, ob Lernende anschließend selbstständig erklären und anwenden können, was sie geübt haben. Artikel A benennt zu Recht das Risiko bloßer Ergebnisübernahme. Artikel B zeigt zugleich eine sinnvolle Alternative: Hinweise, die auf konkrete Fehler reagieren. Beides lässt sich verbinden, wenn eigenständige Lösungswege überprüft werden und Antworten kontrolliert bleiben. Die Aussage einer Lehrkraft, alle Lernenden arbeiteten doppelt so schnell, ist dagegen zunächst eine persönliche Beobachtung aus zwei Kursen, kein allgemeiner Nachweis. Für den Einsatz sollten daher Lernfortschritt und Überprüfbarkeit wichtiger sein als das Tempo der Abgabe."
+  },
+  {
+   "taskId": "ab_09",
+   "stream": "BERUF",
+   "context": "Vertrieb und Reklamation",
+   "title": "Reklamation entgegennehmen und beantworten",
+   "sourceReading": "Fiktive Kundenreklamation: Bei der Lieferung vom 7. Oktober waren drei von zwölf Gehäusen eingedrückt. Die Kundin hat Fotos und Lieferschein geschickt. Sie verlangt Ersatz binnen 48 Stunden und zehn Prozent Nachlass. Der Lagerbestand ist noch ungeprüft. Der Kundenservice darf eine Bestandsprüfung bis morgen 12 Uhr zusagen, aber weder Nachlass noch Liefertermin verbindlich bestätigen. Die beschädigten Teile sollen bis zur Klärung aufbewahrt werden.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nKundin: Ich brauche sofort Ersatz und einen Nachlass! Service: Drei Gehäuse sind beschädigt, richtig? Kundin: Ja, Fotos sind geschickt. Service: Ich prüfe den Bestand bis morgen 12 Uhr und melde mich mit den möglichen Schritten.",
+   "parts": [
+    {
+     "partId": "ab_09_p1",
+     "kind": "SPEAKING",
+     "instructionDe": "Nehmen Sie die Reklamation telefonisch entgegen: zuhören, zusammenfassen, Vorgehen sichern (ca. 90 Sekunden).",
+     "rubricDescriptors": [
+      "Aktives Zuhören hörbar",
+      "Zusammenfassung korrekt",
+      "Keine überzogene Zusage"
+     ]
+    },
+    {
+     "partId": "ab_09_p2",
+     "kind": "WRITING",
+     "instructionDe": "Schreiben Sie die schriftliche Antwort: Regulierungsweg, Frist, Haltung zum Preisnachlass.",
+     "minWords": 90,
+     "rubricDescriptors": [
+      "Verbindlich und konkret",
+      "Rechtliche Zurückhaltung korrekt",
+      "Kundenbindung sichtbar"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Fristen realistisch",
+    "Kein ungeprüftes Schuldanerkenntnis",
+    "Ton professionell-warm"
+   ],
+   "modelResponse": "Sehr geehrte Kundin, vielen Dank für Ihre Nachricht und die Fotos zur Lieferung vom 7. Oktober. Nach Ihrer Schilderung sind drei von zwölf Gehäusen beschädigt. Wir prüfen den Lagerbestand und melden uns bis morgen um 12 Uhr mit den verfügbaren nächsten Schritten. Ihren Wunsch nach Ersatz innerhalb von 48 Stunden und nach einem Preisnachlass haben wir aufgenommen. Beides können wir vor Abschluss der Prüfung noch nicht verbindlich bestätigen. Bitte bewahren Sie die beschädigten Teile und die Verpackung bis zur Klärung auf. Wir bedauern die Unannehmlichkeiten und halten Sie über das weitere Vorgehen informiert."
+  },
+  {
+   "taskId": "ab_10",
+   "stream": "STUDIUM",
+   "context": "Interdisziplinäres Projekt mit Gruppenarbeit",
+   "title": "Gruppenkonflikt moderieren",
+   "sourceReading": "Fiktives Gruppenprotokoll: Mira dachte, Jonas übernehme die Datenbereinigung, weil er im letzten Treffen zustimmend nickte. Jonas verstand die Frage als Bitte, nur den Code zu prüfen. Er arbeitet parallel an den Grafiken und fühlt sich überlastet. Mira deutete seine späte Antwort als Desinteresse; Jonas war in einem Laborpraktikum ohne Zugriff auf den Gruppenchat. Der Bericht ist in zehn Tagen fällig. Beide wollen weiter zusammenarbeiten und brauchen eine schriftliche Aufgabenverteilung.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nMira: Du hattest doch zugesagt! Jonas: Ich meinte nur die Codeprüfung. Mira: Deine späte Antwort wirkte desinteressiert. Jonas: Im Labor hatte ich keinen Chat-Zugriff. Mira: Dann halten wir die Aufgaben jetzt schriftlich fest.",
+   "parts": [
+    {
+     "partId": "ab_10_p1",
+     "kind": "SPEAKING",
+     "instructionDe": "Moderieren Sie: Missverständnisse benennen, Interessen klären, nächste Schritte vereinbaren (ca. 2 Minuten).",
+     "rubricDescriptors": [
+      "Neutralität gewahrt",
+      "Interessen hinter Positionen benannt",
+      "Vereinbarung prüfbar"
+     ]
+    },
+    {
+     "partId": "ab_10_p2",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie das Ergebnisprotokoll der Moderation mit Aufgabenliste und Verantwortlichkeiten.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Knapp und prüfbar",
+      "Rollen klar",
+      "Keine Schuldzuweisung im Protokoll"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Beide Missverständnisse erkannt",
+    "Lösung nicht vorgegeben",
+    "Terminologie neutral"
+   ],
+   "modelResponse": "Ergebnisprotokoll der Moderation: Mira und Jonas haben zwei Missverständnisse geklärt. Jonas hatte nur einer Codeprüfung zugestimmt, nicht der vollständigen Datenbereinigung. Seine verzögerte Antwort hing mit dem Laborpraktikum zusammen und war kein Zeichen von Desinteresse. Für die nächsten zehn Tage wird folgende Aufgabenverteilung zur Bestätigung vorgeschlagen: Mira bereinigt die Daten, Jonas prüft den Code und erstellt die Grafiken. Beide gleichen den Stand nach drei Tagen ab. Offene Fragen werden mit verantwortlicher Person und Rückmeldetermin im gemeinsamen Dokument festgehalten. Die Aufgaben gelten erst nach ausdrücklicher Bestätigung beider Beteiligten als vereinbart."
+  },
+  {
+   "taskId": "ab_11",
+   "stream": "ALLTAG_AMT",
+   "context": "Mietverhältnis und Hausverwaltung",
+   "title": "Mängelanzeige mit Durchsetzungskraft",
+   "sourceReading": "Fiktives Mängelprotokoll: Seit vier Tagen fällt die Heizung in zwei Zimmern aus. Die gemessene Raumtemperatur lag morgens zwischen 15 und 16 Grad. Die Verwaltung wurde am ersten Tag schriftlich informiert und hat den Eingang bestätigt. Heute kündigte sie einen Rückruf des Handwerksbetriebs an, jedoch noch keinen Termin. Verfassen Sie eine sachliche Bitte um einen konkreten Reparaturtermin. Erfinden Sie weder eine rechtlich verbindliche Frist noch einen Minderungsprozentsatz; eine rechtliche Prüfung gehört nicht zu dieser Sprachübung.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nVerwaltung: Der Betrieb ruft Sie bald an. Mieterin: Gibt es schon einen Termin? Verwaltung: Noch nicht. Mieterin: Bitte teilen Sie mir schriftlich mit, wann ich eine verbindliche Terminmeldung erwarten kann.",
+   "parts": [
+    {
+     "partId": "ab_11_p1",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie eine sachliche Mängelanzeige: Beobachtungen, bisheriger Kontakt, Bitte um einen konkreten Reparaturtermin. Keine ungeprüften Rechtsbehauptungen.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Mängel konkret beschrieben",
+      "Beobachtung und Zusage unterschieden",
+      "Bestimmte Bitte ohne ungeprüfte Rechtsbehauptung"
+     ]
+    },
+    {
+     "partId": "ab_11_p2",
+     "kind": "SPEAKING",
+     "instructionDe": "Telefonat-Nachbereitung: Fassen Sie den Stand in 60 Sekunden für die Mitbewohnerin zusammen.",
+     "rubricDescriptors": [
+      "Fakten von Zusagen getrennt",
+      "Nächster Schritt klar",
+      "Keine Panikmache"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Rechtsbegriffe treffsicher",
+    "Keine unbelegte Rechtsauskunft",
+    "Belege referenziert"
+   ],
+   "modelResponse": "Sehr geehrte Damen und Herren, seit vier Tagen fällt die Heizung in zwei Zimmern aus. Morgens habe ich dort Temperaturen zwischen 15 und 16 Grad gemessen. Über den Ausfall habe ich Sie am ersten Tag schriftlich informiert; Ihre Eingangsbestätigung liegt vor. Heute wurde mir ein Rückruf des Handwerksbetriebs angekündigt, ein Reparaturtermin steht jedoch noch nicht fest. Bitte teilen Sie mir schriftlich mit, wann die Reparatur erfolgen kann und wann ich mit einer verbindlichen Terminmeldung rechnen darf. Weitere Temperaturmessungen dokumentiere ich im beigefügten Protokoll. Ich bitte um eine zeitnahe Rückmeldung."
+  },
+  {
+   "taskId": "ab_12",
+   "stream": "DISKUSSION",
+   "context": "Podiumsdiskussion zur Arbeitszeitverkürzung",
+   "title": "Impulsreferat und Erwiderung",
+   "sourceReading": "Fiktive Positionspapiere: Die Arbeitgeberseite erwartet bei gleicher Bezahlung höhere Kosten, wenn die Wochenarbeitszeit sinkt, ohne dass die Produktivität steigt. Die Gewerkschaft hält einen befristeten Modellversuch für sinnvoll, bei dem Produktivität, Fehlzeiten und Arbeitsbelastung gemeinsam erhoben werden. Sie verspricht keinen automatischen Produktivitätsgewinn. Beide Seiten wollen Fachkräfte halten. Auf dem Podium soll zwischen einer allgemeinen Verkürzung und einem ergebnisoffenen Modellversuch unterschieden werden.",
+   "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nPublikum A: Wie werden die Ergebnisse des Versuchs gemessen? Publikum B: Wer weniger arbeiten will, ist faul! Moderation: Es geht hier um die Bedingungen eines Modellversuchs, nicht um persönliche Eigenschaften. Wir prüfen Produktivität und Belastung gemeinsam.",
+   "parts": [
+    {
+     "partId": "ab_12_p1",
+     "kind": "SPEAKING",
+     "instructionDe": "Halten Sie ein Impulsreferat von 2 Minuten: These, zwei Argumente, ein Beleg; dann Erwiderung auf den polemischen Beitrag in 45 Sekunden.",
+     "rubricDescriptors": [
+      "Pyramide eingehalten",
+      "Polemik entschärft, nicht gespiegelt",
+      "Zeitrahmen eingehalten"
+     ]
+    },
+    {
+     "partId": "ab_12_p2",
+     "kind": "WRITING",
+     "instructionDe": "Verfassen Sie das schriftliche Kurzstatement für die Veranstalter-Webseite.",
+     "minWords": 80,
+     "rubricDescriptors": [
+      "Ohne Redewirkung verständlich",
+      "Kompakt",
+      "Quellenangabe"
+     ]
+    }
+   ],
+   "reviewerChecklist": [
+    "Polemik nicht mit Polemik beantwortet",
+    "Produktivitätsargument korrekt referiert",
+    "Eigene Schwerpunktsetzung erkennbar"
+   ],
+   "modelResponse": "Eine kürzere Arbeitswoche lässt sich nicht allein anhand von Erwartungen beurteilen. Die Arbeitgeberseite weist auf mögliche Mehrkosten hin, falls die Produktivität unverändert bleibt. Die Gewerkschaft schlägt dagegen einen befristeten Modellversuch vor, ohne einen automatischen Produktivitätsgewinn zu versprechen. Ich unterstütze einen solchen Versuch, sofern Produktivität, Fehlzeiten und Belastung gemeinsam und nachvollziehbar erfasst werden. Dabei sollte klar zwischen Versuch und allgemeiner Einführung unterschieden werden. Persönliche Abwertungen helfen der Bewertung nicht weiter. Entscheidend ist, welche Bedingungen im konkreten Betrieb tragfähig sind und was die erhobenen Ergebnisse tatsächlich zeigen."
+  }
+ ],
+ "provenance": "Fiktive, eigens verfasste Sprachlernszenarien. Zahlen, Personen und Termine sind erfunden. Kein Rechtsrat und keine authentischen Audioaufnahmen."
+}

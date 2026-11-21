@@ -139,6 +139,59 @@ data class WritingPromptSpec(
     val difficulty: String
 )
 
+data class PhoneticFocusWord(
+    val word: String,
+    val ipa: String,
+    val focusArea: String,
+    val tipDe: String
+)
+
+data class C1SpeakingPromptSpec(
+    val id: String,
+    val title: String,
+    val targetSentence: String,
+    val category: String,
+    val contextBrief: String,
+    val difficultyLevel: String,
+    val phoneticFocusWords: List<PhoneticFocusWord>,
+    val audioPromptSpeed: Float
+)
+
+data class AssessmentPart(
+    val partId: String,
+    val kind: String,
+    val instructionDe: String,
+    val minWords: Int = 0,
+    val rubricDescriptors: List<String>
+)
+
+data class C1AssessmentTask(
+    val taskId: String,
+    val stream: String,
+    val context: String,
+    val title: String,
+    val sourceReading: String,
+    val sourceListening: String,
+    val parts: List<AssessmentPart>,
+    val reviewerChecklist: List<String>,
+    val modelResponse: String = ""
+)
+
+data class DialogueSpeakerSpec(
+    val label: String,
+    val roleDe: String,
+    val personalityNote: String
+)
+
+data class C1OwnedDialogueBrief(
+    val id: String,
+    val situation: String,
+    val context: String,
+    val speakers: List<DialogueSpeakerSpec>,
+    val targetSignals: List<String>,
+    val requirements: List<String>
+)
+
 data class PostSessionAdaptationSummary(
     val completedSectorsCount: Int,
     val sessionAccuracyPercent: Int?,

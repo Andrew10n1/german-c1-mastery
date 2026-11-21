@@ -335,31 +335,174 @@
      "explanation": "Bis zum Termin soll der Ausschuss eine Empfehlung abgeben, nachdem drei Bereiche getrennt bewertet wurden."
     }
    ]
-  }
- ],
- "metadata": {
-  "version": "1.0",
-  "created": "2026-11-21",
-  "totalPassages": 4,
-  "totalWordCount": 1395,
-  "averageWordCount": 348,
-  "domainsCovered": [
-   "ACADEMIC_RESEARCH",
-   "LEGAL_ADMINISTRATIVE",
-   "BUSINESS_CORPORATE",
-   "POLITICS_SOCIETY"
-  ],
-  "textTypesCovered": [
-   "SCIENTIFIC_ARTICLE",
-   "ADMINISTRATIVE_CORRESPONDENCE",
-   "PROJECT_STATUS_REPORT",
-   "CITIZEN_HEARING_REPORT"
-  ],
-  "goetheCompliance": {
-   "teil1_shortTexts": 0,
-   "teil2_mediumTexts": 2,
-   "teil3_longTexts": 0
   },
-  "wordCountNote": "wordCount values are computed from the actual text field (whitespace-delimited tokens), corrected 2026-11-21; earlier values were estimates."
- }
+  {
+   "id": "rp_culture_05",
+   "domain": "CULTURE_ARTS",
+   "textType": "THEATER_REVIEW",
+   "cefrLevel": "C1",
+   "wordCount": 184,
+   "source": "Eigener fiktiver Lerntext. Keine Übernahme oder Bearbeitung einer veröffentlichten Quelle.",
+   "title": "Große Geste, leere Mitte: 'Die Perser' am Stadttheater",
+   "text": "Man muss dem Regisseur eines lassen: Er scheut den Konflikt mit dem Publikum nicht. Schon bevor der erste Ton fällt, hat er den Zuschauerraum in ein Flüchtlingslager aus Pappwänden verwandelt, durch das die Besucher zu ihren Plätzen irren. Die Ankündigung ist Programm: Hier soll keiner ungeschoren davonkommen.\n\nDoch was als radikale Vergegenwärtigung von Aischylos' Tragödie beginnt, verliert sich zusehends in einer Folge effektvoller, letztlich beliebiger Bilder. Die Choreografien der Chorszenen, anfangs von bezwingender Präzision, nutzen sich ab, weil die Inszenierung ihnen keine dramaturgische Funktion zugesteht. Wo der Text von Hybris und Vergänglichkeit spricht, setzt die Regie auf laute Projektionen, die eher überdecken als freilegen.\n\nHerausragend allein die Darstellerin der Atossa, die mit bemerkenswert ökonomischer Mimik den Zusammenbruch einer Weltordnung in wenige Gesichtszüge bannt. In ihrer Szene, und nur in ihr, erreicht der Abend die Dringlichkeit, die er über zweieinhalb Stunden verspricht.\n\nBleibt die Frage, wem diese Aufführung nutzt. Dem Stück, das aktueller kaum sein könnte, tut sie wenig. Dem Theater, das seine Mittel so aufwendig wie beliebig verschleudert, auch nicht. Applaus gab es dennoch - aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welches Gesamturteil zieht die Rezensentin?",
+     "options": [
+      "Die Inszenierung verspricht viel, verfällt aber in beliebige Effekthascherei; nur eine Szene überzeugt.",
+      "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
+      "Die Inszenierung scheitert allein an der schwachen Besetzung der Hauptrolle.",
+      "Die Inszenierung gilt als Meilenstein der klassischen Aischylos-Deutung."
+     ],
+     "correctIndex": 0,
+     "explanation": "Die Kritik konzediert den Mut des Ansatzes, moniert aber Beliebigkeit und Überdeckung; nur die Atossa-Szene wird ausdrücklich gelobt."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Was kritisiert die Rezensentin an den Chorszenen?",
+     "options": [
+      "Die Chorszenen fehlen in dieser Aufführung vollständig.",
+      "Die präzisen Choreografien verschleißen sich, weil ihnen die Inszenierung keine dramaturgische Aufgabe gibt.",
+      "Die Choreografien sind technisch fehlerhaft und unvorbereitet.",
+      "Die Chorszenen sind zu lang und werden deshalb gekürzt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Text nennt die Choreografien zunächst 'von bezwingender Präzision', bemängelt aber die fehlende dramaturgische Funktion."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet 'Hier soll keiner ungeschoren davonkommen' in diesem Zusammenhang?",
+     "options": [
+      "Kein Zuschauer wird mit unordentlicher Frisur erscheinen.",
+      "Keiner soll das Theater verlassen, bevor die Premiere endet.",
+      "Kein Zuschauer soll den Abend unbehelligt erleben: Alle sollen sich mit dem Thema auseinandersetzen.",
+      "Keiner der Schauspieler wird bei der Kritik verschont."
+     ],
+     "correctIndex": 2,
+     "explanation": "'ungeschoren davonkommen' bedeutet idiomatisch: ungeschoren = unbehelligt, ohne Schaden aus etwas herausgehen; hier: alle sollen konfrontiert werden."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was liegt dem Schlusssatz über den Applaus ('aus Erschöpfung ... mehr denn aus Überzeugung') zugrunde?",
+     "options": [
+      "Das Publikum feierte die Aufführung überschwänglich.",
+      "Das Publikum war zu erschöpft, um zu klatschen.",
+      "Die Kritikerin verweigerte selbst den Applaus.",
+      "Der Applaus war höfliche Pflichterfüllung nach einem zähen Abend, nicht echte Begeisterung."
+     ],
+     "correctIndex": 3,
+     "explanation": "Die Antithese Erschöpfung/Überzeugung ironisiert den Applaus: Er ist Ausdruck von Ermüdung, nicht Zustimmung."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Wie ist die Rezension argumentativ aufgebaut?",
+     "options": [
+      "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, abschließendes Gesamturteil in Frageform",
+      "Reihung von Zitaten ohne eigene Wertung",
+      "Chronologischer Nachtrag des Premierenabends von Anfang bis Schlussapplaus",
+      "Vergleich mit drei früheren Inszenierungen desselben Stücks"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Aufbau folgt dem klassischen Rezensionsbogen: Konzession ('Man muss ... lassen'), Kritiksteigerung, Einzellob, Schlusswertung."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Welche Haltung teilt diese Rezension mit einer kulturkritischen Kolumne, die 'Effekt um des Effekts willen' im Gegenwartstheater beklagt?",
+     "options": [
+      "Beide fordern die Rückkehr zur texttreuen Regie ohne jede Aktualisierung.",
+      "Beide beanstanden, dass aufwendige Mittel dramaturgisch beliebig eingesetzt werden.",
+      "Beide lehnen politische Theaterästhetik grundsätzlich ab.",
+      "Beide loben die ökonomische Schauspielkunst der Atossa."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der gemeinsame Nenner ist die Kritik an beliebiger Effekthascherei: Mittel ohne dramaturgische Funktion."
+    }
+   ]
+  },
+  {
+   "id": "rp_science_06",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "textType": "EXPERT_INTERVIEW",
+   "cefrLevel": "C1",
+   "wordCount": 242,
+   "source": "Eigener fiktiver Lerntext. Keine Übernahme oder Bearbeitung einer veröffentlichten Quelle.",
+   "title": "'Die Maschine versteht nicht, sie interpoliert' - Gespräch mit einer Sprachmodellforscherin",
+   "text": "Frau Berger, große Sprachmodelle schreiben inzwischen Essays, die von Menschenhand kaum zu unterscheiden sind. Verstehen diese Systeme, was sie sagen?\n\nNein - und dieser Punkt wird öffentlich systematisch unterschätzt. Die Modelle lernen statistische Verteilungen über enorme Textkorpora und interpolieren daraus Antworten. Das kann erstaunlich kohärent wirken, ist aber keine Semantik im menschlichen Sinn. Woher die Stärke kommt, ist zugleich die Grenze: Was in den Trainingsdaten selten oder widersprüchlich belegt ist, wird im Zweifel glatt und falsch zugleich ausgegeben.\n\nSie sprechen von 'glatt und falsch' - meinen Sie die berüchtigten Halluzinationen?\n\nIch vermeide den Begriff, weil er vermenschlicht. Ein Modell halluziniert nicht; es hat kein Bild von der Welt, das es verkennen könnte. Es erzeugt plausible Fortsetzungen. Das Problem für die Anwendung ist weniger der Irrtum selbst als seine Unsichtbarkeit: Die Antwort kommt im selben selbstsicheren Duktus wie die zutreffende.\n\nWelche Konsequenz ziehen Sie für Schule und Hochschule?\n\nVerbote greifen zu kurz. Wir müssen Lesekompetenz neu fassen: Wer einen flüssigen Text liest, darf Flüssigkeit nicht länger als Evidenz für Wahrheit nehmen. Das ist anspruchsvoller als die frühere Frage, ob ein Text gut geschrieben ist. Übrigens ist das auch eine Chance: Der Umgang mit den Systemen zwingt zu einer Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist.\n\nUnd wo sehen Sie die Forschung in fünf Jahren?\n\nBei Modellen, die Unsicherheit sichtbar machen, statt sie zu verbergen - und hoffentlich bei einer Öffentlichkeit, die aufgehört hat, zwischen Wunder und Weltuntergang zu pendeln.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Kernthese vertritt die Forscherin?",
+     "options": [
+      "Sprachmodelle erzeugen statistisch plausible Texte ohne Weltverständnis; ihre Fehler sind deshalb unsichtbar und gefährlich.",
+      "Sprachmodelle verstehen Sprache inzwischen wie Menschen.",
+      "Sprachmodelle sollten an Schulen und Hochschulen verboten werden.",
+      "Sprachmodelle sind ein vorübergehender Hype ohne praktische Bedeutung."
+     ],
+     "correctIndex": 0,
+     "explanation": "Die Forscherin bestreitet Verstehen ('sie interpoliert') und nennt die Unsichtbarkeit der Irrtümer das eigentliche Anwendungsproblem."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Warum lehnt die Forscherin den Begriff 'Halluzination' ab?",
+     "options": [
+      "Weil der Begriff medizinisch geschützt ist.",
+      "Weil er dem Modell ein Weltbild unterstellt, das es nicht besitzt und das es verkennen könnte.",
+      "Weil Halluzinationen bei Modellen nicht vorkommen.",
+      "Weil der Begriff aus der Werbung stammt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Sie begründet die Ablehnung mit der Vermenschlichung: Ohne Weltbild gibt es nichts zu verkennen."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was meint 'im selben selbstsicheren Duktus'?",
+     "options": [
+      "In derselben technischen Programmiersprache",
+      "Mit demselben wissenschaftlichen Literaturverzeichnis",
+      "In demselben überzeugt klingenden Sprachstil",
+      "In derselben Betriebsanleitung"
+     ],
+     "correctIndex": 2,
+     "explanation": "'Duktus' bezeichnet hier den charakteristischen Tonfall eines Textes: Falsches klingt ebenso selbstsicher wie Richtiges."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was impliziert die Forscherin über bisherige wissenschaftliche Ausbildung?",
+     "options": [
+      "Sie hat Sprachmodelle frühzeitig verboten.",
+      "Sie hat Lesekompetenz bereits neu gefasst.",
+      "Sie hat keine Beziehung mehr zur Praxis.",
+      "Sie hat das Formulieren präziser Texte bisher zu wenig trainiert."
+     ],
+     "correctIndex": 3,
+     "explanation": "'eine Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist' - indirekte Kritik am bisherigen Schreibtraining."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Wie entwickelt das Interview seine Argumentation?",
+     "options": [
+      "Vom technischen Befund über den Begriffsstreit zur bildungspolitischen Konsequenz und Prognose",
+      "Von der Prognose zurück zur Technikgeschichte der Modelle",
+      "Als Protokoll eines Streitgesprächs zwischen zwei Forscherinnen",
+      "Als Abfolge von Zitaten aus Leserbriefen"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Verlauf folgt den Fragen: Funktionsweise, Begriffskritik, Konsequenz für Bildung, Ausblick."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein Leitartikel fordert: 'Texte müssen künftig ihre Zweifel mitliefern.' Wo berührt sich das mit dem Interview?",
+     "options": [
+      "Beide fordern Kennzeichnungspflichten per Gesetz.",
+      "Beide verbindet die Forderung nach sichtbarer Unsicherheit statt glatter Selbstsicherheit.",
+      "Beide lehnen jede Nutzung von Sprachmodellen ab.",
+      "Beide propagieren ein Verbot flüssiger Textstile."
+     ],
+     "correctIndex": 1,
+     "explanation": "Die Forscherin wünscht Modelle, 'die Unsicherheit sichtbar machen, statt sie zu verbergen' - exakt die Forderung des Leitartikels."
+    }
+   ]
+  }
+ ]
 }

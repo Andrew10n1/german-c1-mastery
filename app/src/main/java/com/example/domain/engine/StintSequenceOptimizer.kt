@@ -8,6 +8,7 @@ import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.C1SpeakingPromptSpec
 import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.CognitiveLoadLevel
 import com.example.domain.model.C1SkillDomain
@@ -60,7 +61,10 @@ object StintSequenceOptimizer {
         adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
         writingPrompts: List<WritingPromptSpec> = emptyList(),
         readingPassages: List<C1ReadingPassage> = emptyList(),
-        authenticListeningMissions: List<AuthenticListeningMission> = emptyList()
+        authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
+        weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
+        authenticLessonBeats: List<DailySessionBeat> = emptyList(),
+        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -630,6 +634,36 @@ object StintSequenceOptimizer {
             )
         }
 
+        // Authentic lesson of the day: assembled beats enter the same
+        // selection pool; weakness and rhythm weighting applies to them too.
+        candidates.addAll(authenticLessonBeats)
+
+        if (speakingPrompts.isNotEmpty()) {
+            val prompt = speakingPrompts[Math.floorMod(stintOffset, speakingPrompts.size)]
+            val pronunciation = AdaptiveProductionPrompt(
+                promptId = "pron_${prompt.id}_$stintOffset",
+                promptIndex = 0,
+                skill = C1SkillDomain.SPEAKING,
+                titleDe = "Aussprache und Register: ${prompt.title}",
+                contextDe = "${prompt.contextBrief}\nZielsatz: ${prompt.targetSentence}\n" +
+                    prompt.phoneticFocusWords.joinToString("\n") { word ->
+                        "${word.word} [${word.ipa}]: ${word.tipDe}"
+                    },
+                instructionDe = "Sprechen Sie den Zielsatz, nehmen Sie sich auf und reagieren Sie danach frei auf die Situation.",
+                targetObjectiveDe = "Verständliche Aussprache und situationsgerechtes Register.",
+                sourceResourceTitle = "Eigene fiktive Ausspracheübung"
+            )
+            for (i in candidates.indices) {
+                val beat = candidates[i]
+                if (beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING) {
+                    candidates[i] = beat.copy(
+                        adaptiveProductionPrompts = beat.adaptiveProductionPrompts +
+                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size)
+                    )
+                }
+            }
+        }
+
         // --- STEP 2: Commander Filter + Decisive EVPM Selection ---
         val commanderFiltered = if (commanderOverride.commanderEnabled && commanderOverride.enabledBeatTypes.isNotEmpty()) {
             candidates.filter { it.beatType in commanderOverride.enabledBeatTypes }.ifEmpty { candidates }
@@ -667,37 +701,70 @@ object StintSequenceOptimizer {
 
         // Adaptive weighting: beats serving pillars with unresolved mistakes or low mastery
         // earn a bounded bonus, so selection follows diagnosis instead of fixed EVPM alone.
+        // Weekly-rhythm focus skills earn a smaller bounded bonus on top.
         val adaptiveWeighted = tunedCandidates.map { beat ->
             val pillarMistakeCount = unresolvedMistakes.count { it.pillarId == beat.targetPillar.id }
             val masteryGap = 100f - (pillarMap[beat.targetPillar]?.mastery ?: 52f)
             val srsDueBoost = if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST) {
                 (orderedSrs.size.coerceAtMost(24)) * 0.25f
             } else 0f
+            // Rhythm emphasis only when no acute adaptive state is driving the
+            // session: weakness, translation risk and commander locks override
+            // the weekly schedule, so the boost stays out of their way.
+            val rhythmBoost = if (
+                beat.primarySkill() in weekdayFocusSkills &&
+                unresolvedMistakes.isEmpty() &&
+                !translationRiskDetected &&
+                !commanderOverride.commanderEnabled
+            ) {
+                WeeklyRhythm.FOCUS_EVPM_BONUS
+            } else 0f
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
                     (masteryGap.coerceAtLeast(0f) * 0.05f) +
-                    srsDueBoost
+                    srsDueBoost +
+                    rhythmBoost
             )
         }
 
-        val topSelected = adaptiveWeighted
+        val lessonCandidates = adaptiveWeighted.filter { it.authenticLessonId != null }
+        val ordinaryCandidates = adaptiveWeighted.filter { it.authenticLessonId == null }
+        val lessonUnit = AuthenticLessonQueuePolicy.select(
+            ordinaryCandidates, lessonCandidates, dailyGoalMinutes, targetSectorCount,
+            acuteOverride = unresolvedMistakes.isNotEmpty() || translationRiskDetected ||
+                commanderOverride.commanderEnabled || remediationPlan != null ||
+                cognitiveLoad == CognitiveLoadLevel.FATIGUED
+        )
+        val topSelected = ordinaryCandidates
             .sortedByDescending { it.evPerMinute }
             .take(targetSectorCount)
             .toMutableList()
 
+        // Guaranteed remediation slot: a beat carrying the active remediation plan
+        // must always reach the queue, so weak scored evidence changes the next session.
+        val remediationBeat = adaptiveWeighted
+            .filter { it.remediationPlan != null }
+            .maxByOrNull { it.evPerMinute }
+        if (remediationBeat != null && topSelected.isNotEmpty() &&
+            topSelected.none { it.remediationPlan != null }
+        ) {
+            topSelected[topSelected.lastIndex] = remediationBeat
+        }
+
         // --- STEP 3: Cognitive-Ergonomic Interleaving & Urgency Ordering ---
-        val ordered = reorderForCognitiveErgonomics(
+        val ordered = (lessonUnit ?: reorderForCognitiveErgonomics(
             selected = topSelected,
             cognitiveLoad = cognitiveLoad,
             hasUrgentMistakes = unresolvedMistakes.isNotEmpty()
-        ).mapIndexed { idx, beat ->
+        )).mapIndexed { idx, beat ->
             beat.copy(sectorNumber = idx + 1)
         }
 
         val modCount = ordered.count { it.adaptation != null }
         val topBeat = ordered.firstOrNull()
         val reasonDe = when {
+            lessonUnit != null -> "Zusammenhängende Lektion · ${lessonUnit.size} geordnete Schritte · später fortsetzbar"
             commanderOverride.commanderEnabled && activePinnedPillar != null ->
                 "Commander Lock aktiv: ${activePinnedPillar.shortLabel} priorisiert (${topBeat?.evPerMinute?.roundToInt() ?: 25} EV/m)"
             commanderOverride.commanderEnabled ->
