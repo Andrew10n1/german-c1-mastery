@@ -630,7 +630,6 @@ class ExampleRobolectricTest {
             unitProgress = dao.getRepoUnitProgressOnce()
         )
         assertTrue(
-            "queue=" + state25.dailySessionQueue.joinToString { "${it.beatType}(${it.evPerMinute})" },
             state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
         )
 

@@ -120,7 +120,7 @@ class ErrorPatternEngineTest {
         assertTrue(coachingStrategy.primaryFocus.contains("Taktik") || coachingStrategy.primaryFocus.contains("Pressing"))
         assertTrue(coachingStrategy.scaffoldedExamples.any { it.contains("Pressing") || it.contains("Halbzeit") })
         assertTrue(coachingStrategy.transferSituations.any { it.contains("Spieler") || it.contains("Assistentin") })
-        assertEquals("SENTENCE_BRACKET_ARCH: Vorfeld – Mittelfeld (TeKaMoLo) – Nachfeld", coachingStrategy.visualDiagramHint)
+        assertEquals("CASE_GOVERNMENT_MATRIX: Präposition × Kasus × Kontext-Track", coachingStrategy.visualDiagramHint)
     }
 
     @Test
