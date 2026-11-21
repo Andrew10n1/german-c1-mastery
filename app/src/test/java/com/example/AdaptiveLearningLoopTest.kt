@@ -744,7 +744,7 @@ class AdaptiveLearningLoopTest {
         assertTrue(dao.getRecentLogsOnce().isEmpty())
         assertTrue(dao.getControllerDecisionRecords().isEmpty())
         assertTrue(dao.getAllPillarMasteryOnce().isNotEmpty())
-        assertEquals("pareto_80_20", dao.getControllerConfigOnce()?.strategyModeId)
+        assertEquals("PARETO_80_20", dao.getControllerConfigOnce()?.strategyModeId)
     }
 
     @Test

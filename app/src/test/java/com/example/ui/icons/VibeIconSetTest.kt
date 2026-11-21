@@ -16,7 +16,7 @@ class VibeIconSetTest {
     }
 
     @Test
-    fun appIconHasExactlyFourteenValues() {
-        assertEquals(14, AppIcon.entries.size)
+    fun appIconCountMatchesCurrentSet() {
+        assertEquals(31, AppIcon.entries.size)
     }
 }

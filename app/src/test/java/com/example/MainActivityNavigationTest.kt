@@ -23,9 +23,9 @@ class MainActivityNavigationTest {
     val compose = createComposeRule()
 
     @Test
-    fun bottomBarHasExactlyThreeNavigationItems() {
+    fun bottomBarHasExactlyTwoNavigationItems() {
         val destinations = topDestinationsFor(iconSetFor(AppVibeTheme.PORSCHE_911))
-        val expectedTags = listOf("nav_hub", "nav_speak", "nav_outcomes")
+        val expectedTags = listOf("nav_session", "nav_profile")
 
         assertEquals(expectedTags, destinations.map { it.testTag })
 
@@ -40,11 +40,11 @@ class MainActivityNavigationTest {
         }
 
         compose.onAllNodes(
-            hasTestTag("nav_hub") or hasTestTag("nav_speak") or hasTestTag("nav_outcomes")
-        ).assertCountEquals(3)
+            hasTestTag("nav_session") or hasTestTag("nav_profile")
+        ).assertCountEquals(2)
         expectedTags.forEach { compose.onNodeWithTag(it).assertExists() }
         compose.onNodeWithTag("nav_explore").assertDoesNotExist()
-        listOf("Lernen", "Sprechen", "Fortschritt").forEach {
+        listOf("Session", "Profil").forEach {
             compose.onNodeWithText(it).assertExists()
         }
     }
