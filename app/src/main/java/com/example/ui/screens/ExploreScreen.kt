@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -207,81 +209,85 @@ private fun ResourceStoryCard(
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(22.dp),
         color = palette.cardSurface,
         border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            palette.surfaceBorderRim.copy(alpha = 0.75f)
+            1.dp, palette.surfaceBorderRim.copy(alpha = 0.8f)
         )
     ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = resource.sourceName,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
-                )
-                Icon(
-                    Icons.Rounded.OpenInNew,
-                    contentDescription = "Quelle öffnen",
-                    tint = palette.textSecondary
-                )
-            }
-            Text(
-                text = resource.format.displayLabel(),
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-            Text(
-                text = resource.title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = palette.textPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (resource.summaryDe.isNotBlank()) {
-                Text(
-                    text = resource.summaryDe,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Row(
+        Column {
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onOpen),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    .height(3.dp)
+                    .background(Brush.horizontalGradient(listOf(palette.primaryAccent, palette.secondaryAccent, palette.tertiaryAccent)))
+            )
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)
             ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = resource.sourceName.uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(7.dp),
+                        color = palette.primaryAccent.copy(alpha = 0.12f)
+                    ) {
+                        Text(
+                            resource.format.displayLabel(),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                    }
+                }
                 Text(
-                    text = resource.url,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.primaryAccent,
-                    maxLines = 1,
+                    text = resource.title,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
-                Icon(
-                    Icons.Rounded.OpenInNew,
-                    contentDescription = "Quelle öffnen",
-                    tint = palette.primaryAccent,
-                    modifier = Modifier.size(14.dp)
-                )
+                if (resource.summaryDe.isNotBlank()) {
+                    Text(
+                        text = resource.summaryDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                androidx.compose.material3.HorizontalDivider(color = palette.surfaceBorderRim.copy(alpha = 0.6f))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    Text(
+                        text = resource.accessNoteDe,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Icon(
+                        Icons.Rounded.OpenInNew,
+                        contentDescription = "Quelle öffnen",
+                        tint = palette.primaryAccent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             }
-            Text(
-                text = resource.accessNoteDe,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
         }
     }
 }
