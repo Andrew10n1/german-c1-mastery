@@ -1026,6 +1026,7 @@ class DiagnosticController(
             readingPassages = curriculum.getReadingPassages(),
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
+            speakingPrompts = curriculum.getSpeakingPrompts(),
             authenticLessonBeats = AuthenticLessonEngine.todaysLesson(
                 missions = curriculum.getAuthenticListeningMissions(),
                 focusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),

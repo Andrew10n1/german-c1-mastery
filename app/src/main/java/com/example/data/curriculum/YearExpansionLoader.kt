@@ -1,6 +1,12 @@
 package com.example.data.curriculum
 
 import android.content.Context
+import com.example.domain.model.C1SpeakingPromptSpec
+import com.example.domain.model.C1AssessmentTask
+import com.example.domain.model.C1OwnedDialogueBrief
+import com.example.domain.model.PhoneticFocusWord
+import com.example.domain.model.AssessmentPart
+import com.example.domain.model.DialogueSpeakerSpec
 import com.example.domain.model.AuditGapResolutionItem
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
@@ -34,7 +40,10 @@ data class LoadedYearExpansion(
     val goetheSpeakingScenarios: List<GoetheSpeakingScenario>,
     val writingPrompts: List<WritingPromptSpec>,
     val extraVocabCards: List<C1VocabCard>,
-    val extraQuizProbes: List<C1QuizItem>
+    val extraQuizProbes: List<C1QuizItem>,
+    val speakingPrompts: List<C1SpeakingPromptSpec>,
+    val assessmentTasks: List<C1AssessmentTask>,
+    val ownedDialogueBriefs: List<C1OwnedDialogueBrief>
 )
 
 object YearExpansionLoader {
@@ -56,6 +65,9 @@ object YearExpansionLoader {
             val writingRoot = JSONObject(readAssetFile(context, "c1_year_writing_prompts.json"))
             val generalDomainRoot = JSONObject(readAssetFile(context, "c1_new_domain_scenarios.json"))
             val readingRoot = JSONObject(readAssetFile(context, "c1_reading_passages.json"))
+            val speakingPromptsRoot = JSONObject(readAssetFile(context, "c1_speaking_prompts.json"))
+            val assessmentRoot = JSONObject(readAssetFile(context, "c1_assessment_bank.json"))
+            val dialogueBriefsRoot = JSONObject(readAssetFile(context, "c1_owned_dialogue_briefs.json"))
 
             val extraFamilies = (
                 parseFamilies(auditRoot.optJSONArray("extraScenarioFamilies")) +
@@ -76,7 +88,33 @@ object YearExpansionLoader {
 
             val authenticMissions = parseAuthenticMissions(missionsRoot.optJSONArray("authenticMissions"))
             val goetheSpeakingScenarios = parseGoetheSpeakingScenarios(speakingRoot.optJSONArray("speakingScenarios"))
-            val writingPrompts = parseWritingPrompts(writingRoot.optJSONArray("writingPrompts"))
+            val baseWritingPrompts = parseWritingPrompts(writingRoot.optJSONArray("writingPrompts"))
+            val speakingPrompts = parseSpeakingPrompts(speakingPromptsRoot.optJSONArray("speakingPrompts"))
+            val assessmentTasks = parseAssessmentTasks(assessmentRoot.optJSONArray("assessmentTasks"))
+            val ownedDialogueBriefs = parseOwnedDialogueBriefs(dialogueBriefsRoot.optJSONArray("ownedDialogueBriefs"))
+            // The assessment bank doubles as a writing source: every task with
+            // a writing part contributes one production prompt to the pool the
+            // writing-cycle beat rotates through.
+            val assessmentWritingPrompts = assessmentTasks.mapNotNull { task ->
+                val writingPart = task.parts.firstOrNull { it.kind.equals("WRITING", ignoreCase = true) }
+                    ?: return@mapNotNull null
+                WritingPromptSpec(
+                    id = "awp_${task.taskId}",
+                    goethePart = "",
+                    writingType = "ASSESSMENT_TRANSFER",
+                    topic = task.title,
+                    promptDe = "${task.context}\n${task.sourceReading}\n${task.sourceListening}\n${writingPart.instructionDe}\nKriterien: ${writingPart.rubricDescriptors.joinToString("; ")}",
+                    requiredRegister = "formell, adressatengerecht (${task.stream.lowercase()})",
+                    minWords = writingPart.minWords.coerceAtLeast(100),
+                    targetCollocations = emptyList(),
+                    trapCollocations = emptyList(),
+                    modelResponse = task.modelResponse,
+                    rubricVersion = "assessment-bank-v1",
+                    contextTrack = ContextTrack.GENERAL,
+                    difficulty = "C1.1"
+                )
+            }
+            val writingPrompts = baseWritingPrompts + assessmentWritingPrompts
 
             val extraVocab = parseVocabCards(chunksRoot.optJSONArray("vocabCards"))
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
@@ -95,12 +133,67 @@ object YearExpansionLoader {
                 goetheSpeakingScenarios = goetheSpeakingScenarios,
                 writingPrompts = writingPrompts,
                 extraVocabCards = extraVocab,
-                extraQuizProbes = (explicitProbes + scenarioDerivedProbes + missionDerivedProbes).distinctBy { it.id }
+                extraQuizProbes = (explicitProbes + scenarioDerivedProbes + missionDerivedProbes).distinctBy { it.id },
+                speakingPrompts = speakingPrompts,
+                assessmentTasks = assessmentTasks,
+                ownedDialogueBriefs = ownedDialogueBriefs
             )
             cached = bundle
             return bundle
         }
     }
+
+    private fun parseSpeakingPrompts(arr: JSONArray?): List<C1SpeakingPromptSpec> =
+        (0 until (arr?.length() ?: 0)).map { i ->
+            val p = arr!!.getJSONObject(i)
+            val words = p.getJSONArray("phoneticFocusWords")
+            C1SpeakingPromptSpec(
+                id = p.getString("id"), title = p.getString("title"),
+                targetSentence = p.getString("targetSentence"), category = p.getString("category"),
+                contextBrief = p.getString("contextBrief"), difficultyLevel = p.getString("difficultyLevel"),
+                phoneticFocusWords = (0 until words.length()).map { w ->
+                    val word = words.getJSONObject(w)
+                    PhoneticFocusWord(word.getString("word"), word.getString("ipa"),
+                        word.getString("focusArea"), word.getString("tipDe"))
+                },
+                audioPromptSpeed = p.optDouble("audioPromptSpeed", 1.0).toFloat().coerceIn(0.7f, 1.2f)
+            )
+        }
+
+    private fun parseAssessmentTasks(arr: JSONArray?): List<C1AssessmentTask> =
+        (0 until (arr?.length() ?: 0)).map { i ->
+            val t = arr!!.getJSONObject(i)
+            val parts = t.getJSONArray("parts")
+            C1AssessmentTask(
+                taskId = t.getString("taskId"), stream = t.getString("stream"),
+                context = t.getString("context"), title = t.getString("title"),
+                sourceReading = t.getString("sourceReading"), sourceListening = t.optString("sourceListening"),
+                parts = (0 until parts.length()).map { j ->
+                    val part = parts.getJSONObject(j)
+                    AssessmentPart(part.getString("partId"), part.getString("kind"),
+                        part.getString("instructionDe"), part.optInt("minWords", 0),
+                        part.getJSONArray("rubricDescriptors").toStringList())
+                },
+                reviewerChecklist = t.getJSONArray("reviewerChecklist").toStringList(),
+                modelResponse = t.getString("modelResponse")
+            )
+        }
+
+    private fun parseOwnedDialogueBriefs(arr: JSONArray?): List<C1OwnedDialogueBrief> =
+        (0 until (arr?.length() ?: 0)).map { i ->
+            val b = arr!!.getJSONObject(i)
+            val speakers = b.getJSONArray("speakers")
+            C1OwnedDialogueBrief(
+                id = b.getString("id"), situation = b.getString("situation"), context = b.getString("context"),
+                speakers = (0 until speakers.length()).map { j ->
+                    val speaker = speakers.getJSONObject(j)
+                    DialogueSpeakerSpec(speaker.getString("label"), speaker.getString("roleDe"),
+                        speaker.getString("personalityNote"))
+                },
+                targetSignals = b.getJSONArray("targetSignals").toStringList(),
+                requirements = b.getJSONArray("requirements").toStringList()
+            )
+        }
 
     private fun readAssetFile(context: Context?, fileName: String): String {
         if (context != null) {

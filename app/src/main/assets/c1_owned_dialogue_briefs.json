@@ -1,0 +1,200 @@
+{
+ "ownedDialogueBriefs": [
+  {
+   "id": "db_01",
+   "situation": "Beratungsgespräch im Bürgeramt",
+   "context": "Ummeldung mit Sonderfall: Zweitwohnsitz und geteiltes Sorgerecht",
+   "speakers": [
+    {
+     "label": "Sachbearbeiterin",
+     "roleDe": "amtlich-korrekt, müde, aber hilfsbereit",
+     "personalityNote": "Spricht in Behördendeutsch, weicht bei Nachfrage ins Umgangssprachliche aus"
+    },
+    {
+     "label": "Bürger",
+     "roleDe": "gut vorbereitet, nervös",
+     "personalityNote": "Hat Belege sortiert, formuliert überkorrekt"
+    }
+   ],
+   "targetSignals": [
+    "REGISTER_WECHSEL",
+    "AMTSPRACHE_ENTSCHLUESSELN",
+    "NACHFRAGEN_STRATEGIE"
+   ],
+   "requirements": [
+    "VERIFIED_DOMAIN_VOCAB",
+    "TWO_SPEAKER_TURNS",
+    "REALISTIC_DEADLOCK_AND_RESOLUTION",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_02",
+   "situation": "Feedbackgespräch im Unternehmen",
+   "context": "Jahresgespräch mit Gehaltsthema",
+   "speakers": [
+    {
+     "label": "Vorgesetzte",
+     "roleDe": "freundlich, ausweichend",
+     "personalityNote": "Nutzt Weichmacher, vermeidet Zusagen"
+    },
+    {
+     "label": "Mitarbeiter",
+     "roleDe": "selbstbewusst, vorbereitet",
+     "personalityNote": "Bringt Erfolge belegt, bleibt sachlich"
+    }
+   ],
+   "targetSignals": [
+    "ABSTUFUNG_ERKENNEN",
+    "AUSWEICHEN_ENTTARNEN",
+    "SACHLICH_BLEIBEN"
+   ],
+   "requirements": [
+    "VERIFIED_DOMAIN_VOCAB",
+    "POWER_ASYMMETRY_AUDIBLE",
+    "NEGOTIATION_ARC",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_03",
+   "situation": "Arztgespräch mit Fachbegriffen",
+   "context": "Befundbesprechung nach MRT",
+   "speakers": [
+    {
+     "label": "Ärztin",
+     "roleDe": "fachlich präzise, zeitknapp",
+     "personalityNote": "Wechselt zwischen Fachsprache und Erklärsprache"
+    },
+    {
+     "label": "Patient",
+     "roleDe": "besorgt, gut informiert",
+     "personalityNote": "Hat Begriffe recherchiert, will Klarheit"
+    }
+   ],
+   "targetSignals": [
+    "FACHSPRACHE_NACHFRAGEN",
+    "VERUNSICHERUNG_AUSSPRECHEN",
+    "ENTSCHEIDUNGSOPTIONEN_KLAEREN"
+   ],
+   "requirements": [
+    "VERIFIED_DOMAIN_VOCAB",
+    "REGISTER_BRIDGING",
+    "EMPATHY_WITHOUT_KITSCH",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_04",
+   "situation": "Wohnungsbesichtigung mit Konkurrenz",
+   "context": "Altbau, begehrte Lage, Maklerin unter Zeitdruck",
+   "speakers": [
+    {
+     "label": "Maklerin",
+     "roleDe": "routiniert, verkäuferisch",
+     "personalityNote": "Erzeugt künstliche Verknappung"
+    },
+    {
+     "label": "Interessent",
+     "roleDe": "interessiert, skeptisch",
+     "personalityNote": "Fragt nach Mängeln und Nebenkosten"
+    }
+   ],
+   "targetSignals": [
+    "VERKAEUFERISCHE_RHETORIK_ERKENNEN",
+    "GEZIELT_NACHFRAGEN",
+    "ENTSCHEIDUNG_AUFSCHIEBEN"
+   ],
+   "requirements": [
+    "VERIFIED_DOMAIN_VOCAB",
+    "PRESSURE_TACTICS_AUDIBLE",
+    "COUNTER_QUESTIONS_NATURAL",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_05",
+   "situation": "Konflikt unter Nachbarn",
+   "context": "Lärmprotokoll und Mediationsversuch im Treppenhaus",
+   "speakers": [
+    {
+     "label": "Nachbarin",
+     "roleDe": "verletzt, vorwurfsvoll",
+     "personalityNote": "Beginnt emotional, wird zugänglich bei Anerkennung"
+    },
+    {
+     "label": "Nachbar",
+     "roleDe": "rechthaberisch, dann einlenkend",
+     "personalityNote": "Beruft sich auf Hausordnung, weicht bei konkreten Vorschlägen auf"
+    }
+   ],
+   "targetSignals": [
+    "EMOTIONALE_ESKALATION_BREMSEN",
+    "INTERESSEN_HINTER_POSITIONEN",
+    "VEREINBARUNG_FORMULIEREN"
+   ],
+   "requirements": [
+    "REALISTIC_EMOTION_ARC",
+    "NO_VILLAIN",
+    "RESOLUTION_PLAUSIBLE",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_06",
+   "situation": "Fachliche Nachfrage in der Werkstatt",
+   "context": "Reparaturkosten für älteres Fahrzeug",
+   "speakers": [
+    {
+     "label": "Meister",
+     "roleDe": "kollegial, fachlich stolz",
+     "personalityNote": "Erklärt gern, verkauft aber auch gern mehr"
+    },
+    {
+     "label": "Kundin",
+     "roleDe": "technisch interessiert, kostenbewusst",
+     "personalityNote": "Unterscheidet notwendig von empfohlen"
+    }
+   ],
+   "targetSignals": [
+    "NOTWENDIG_VS_EMPFOHLEN",
+    "FACHLICHES_INTERESSE_ZEIGEN",
+    "PREIS_TRANSPARENT_MACHEN"
+   ],
+   "requirements": [
+    "VERIFIED_DOMAIN_VOCAB",
+    "UPSIDE_SELL_ATTEMPT_AUDIBLE",
+    "FRIENDLY_TONE_THROUGHOUT",
+    "NO_EXAM_FRAMING"
+   ]
+  },
+  {
+   "id": "db_07",
+   "situation": "Planung eines Vereinsfests",
+   "context": "Ehrenamtliches Team mit knappem Budget",
+   "speakers": [
+    {
+     "label": "Vorsitzender",
+     "roleDe": "motivierend, chaotisch",
+     "personalityNote": "Springt zwischen Themen, verliert Aufgaben"
+    },
+    {
+     "label": "Kassenwartin",
+     "roleDe": "strukturiert, warnend",
+     "personalityNote": "Bremst Ideen mit Zahlen, ohne zu blockieren"
+    }
+   ],
+   "targetSignals": [
+    "THEMENWECHSEL_FOLGEN",
+    "AUFGABEN_SICHERN",
+    "BUDGET_SACHLICH_ANMAHNEN"
+   ],
+   "requirements": [
+    "OVERLAPPING_TOPICS_REALISTIC",
+    "TASK_LIST_DERIVABLE",
+    "TEAM_TONE_WARM",
+    "NO_EXAM_FRAMING"
+   ]
+  }
+ ]
+}

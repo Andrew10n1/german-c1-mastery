@@ -8,6 +8,7 @@ import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.C1SpeakingPromptSpec
 import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.CognitiveLoadLevel
 import com.example.domain.model.C1SkillDomain
@@ -62,7 +63,8 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage> = emptyList(),
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
-        authenticLessonBeats: List<DailySessionBeat> = emptyList()
+        authenticLessonBeats: List<DailySessionBeat> = emptyList(),
+        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -635,6 +637,32 @@ object StintSequenceOptimizer {
         // Authentic lesson of the day: assembled beats enter the same
         // selection pool; weakness and rhythm weighting applies to them too.
         candidates.addAll(authenticLessonBeats)
+
+        if (speakingPrompts.isNotEmpty()) {
+            val prompt = speakingPrompts[Math.floorMod(stintOffset, speakingPrompts.size)]
+            val pronunciation = AdaptiveProductionPrompt(
+                promptId = "pron_${prompt.id}_$stintOffset",
+                promptIndex = 0,
+                skill = C1SkillDomain.SPEAKING,
+                titleDe = "Aussprache und Register: ${prompt.title}",
+                contextDe = "${prompt.contextBrief}\nZielsatz: ${prompt.targetSentence}\n" +
+                    prompt.phoneticFocusWords.joinToString("\n") { word ->
+                        "${word.word} [${word.ipa}]: ${word.tipDe}"
+                    },
+                instructionDe = "Sprechen Sie den Zielsatz, nehmen Sie sich auf und reagieren Sie danach frei auf die Situation.",
+                targetObjectiveDe = "Verständliche Aussprache und situationsgerechtes Register.",
+                sourceResourceTitle = "Eigene fiktive Ausspracheübung"
+            )
+            for (i in candidates.indices) {
+                val beat = candidates[i]
+                if (beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING) {
+                    candidates[i] = beat.copy(
+                        adaptiveProductionPrompts = beat.adaptiveProductionPrompts +
+                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size)
+                    )
+                }
+            }
+        }
 
         // --- STEP 2: Commander Filter + Decisive EVPM Selection ---
         val commanderFiltered = if (commanderOverride.commanderEnabled && commanderOverride.enabledBeatTypes.isNotEmpty()) {
