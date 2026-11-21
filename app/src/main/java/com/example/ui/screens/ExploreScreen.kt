@@ -102,7 +102,7 @@ fun ExploreScreen(
                 Text(
                     text = "C1 CONTENT INTELLIGENCE",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
+                    color = palette.heroSecondaryAccent
                 )
                 Text(
                     text = "Entdecke echtes Deutsch.",
@@ -114,6 +114,22 @@ fun ExploreScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.imprintStageSubtext
                 )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(7.dp)
+                            .clip(RoundedCornerShape(99.dp))
+                            .background(palette.primaryAccent)
+                    )
+                    Text(
+                        text = "LIVE RADAR · ${resources.size} SIGNALE",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.heroSecondaryAccent
+                    )
+                }
             }
         }
 
@@ -143,17 +159,17 @@ fun ExploreScreen(
                         selectedFormat = format
                     },
                     shape = RoundedCornerShape(99.dp),
-                    color = if (selected) palette.primaryAccent else palette.cardSurface,
+                    color = if (selected) palette.heroSecondaryAccent else palette.cardSurface,
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (selected) palette.primaryAccent else palette.borderStroke
+                        if (selected) palette.heroSecondaryAccent else palette.borderStroke
                     )
                 ) {
                     Text(
                         text = label,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (selected) palette.onPrimaryAccent else palette.textPrimary
+                        color = if (selected) palette.imprintStageBg else palette.textPrimary
                     )
                 }
             }
@@ -220,7 +236,7 @@ private fun ResourceStoryCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(3.dp)
-                    .background(Brush.horizontalGradient(listOf(palette.primaryAccent, palette.secondaryAccent, palette.tertiaryAccent)))
+                    .background(Brush.horizontalGradient(listOf(palette.primaryAccent, palette.heroSecondaryAccent, palette.tertiaryAccent)))
             )
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -234,7 +250,7 @@ private fun ResourceStoryCard(
                     Text(
                         text = resource.sourceName.uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent,
+                        color = palette.heroSecondaryAccent,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -246,7 +262,7 @@ private fun ResourceStoryCard(
                             resource.format.displayLabel(),
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
+                            color = palette.heroSecondaryAccent
                         )
                     }
                 }
@@ -283,7 +299,7 @@ private fun ResourceStoryCard(
                     Icon(
                         Icons.Rounded.OpenInNew,
                         contentDescription = "Quelle öffnen",
-                        tint = palette.primaryAccent,
+                        tint = palette.heroSecondaryAccent,
                         modifier = Modifier.size(18.dp)
                     )
                 }

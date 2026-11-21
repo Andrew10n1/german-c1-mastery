@@ -7,14 +7,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -23,17 +22,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,21 +42,28 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1SkillDomain
+import com.example.ui.components.ThemeIcon
 import com.example.ui.components.VibeSignatureMark
+import com.example.ui.components.WeeklyActivityGraph
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.VibeVisualStyle
+import com.example.ui.theme.contentColorOnAccent
 
 private val SessionDurationOptions = listOf(10, 15, 20, 25, 30, 45)
 
-@OptIn(ExperimentalLayoutApi::class)
+private data class HomeLearningCard(
+    val title: String,
+    val subtitle: String,
+    val icon: com.example.ui.icons.AppIcon,
+    val skill: C1SkillDomain,
+    val accent: Color
+)
+
 @Composable
 fun CoachHomeScreen(
     controlState: MasterControlState,
@@ -68,356 +75,196 @@ fun CoachHomeScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val uriHandler = LocalUriHandler.current
     var selectedDuration by remember(controlState.dailyGoalMinutes) {
         mutableIntStateOf(controlState.dailyGoalMinutes)
     }
-    val directive = controlState.directive
+    var selectedModule by remember { mutableStateOf("Conversations") }
     val hasScoredEvidence = learningObservations.any { it.isValid && it.scorePercent != null }
-    val latestComparable = remember(learningObservations) {
-        learningObservations
-            .asSequence()
-            .filter { it.isValid && it.scorePercent != null }
-            .groupBy { it.taskType to it.itemVersion }
-            .values
-            .mapNotNull { records ->
-                val ordered = records.sortedBy { it.createdAt }
-                if (ordered.size < 2) null else ordered.takeLast(2)
-            }
-            .maxByOrNull { it.last().createdAt }
+    val skillScore: (C1SkillDomain) -> Int? = { skill ->
+        controlState.skillEvidence.firstOrNull { it.skill == skill }?.averageScorePercent
     }
+    val cards = listOf(
+        HomeLearningCard("Conversations", "Sprich sicherer im Kontext", com.example.ui.icons.AppIcon.CONVERSATION, C1SkillDomain.SPEAKING, palette.primaryAccent),
+        HomeLearningCard("Grammar Basics", "Strukturen präzise einsetzen", com.example.ui.icons.AppIcon.GRAMMAR, C1SkillDomain.GRAMMAR, palette.heroSecondaryAccent),
+        HomeLearningCard("Vocabulary Boost", "Wortschatz aktiv abrufen", com.example.ui.icons.AppIcon.VOCABULARY, C1SkillDomain.VOCABULARY, palette.goldAccent),
+        HomeLearningCard("Fluent Speaking", "Spontan und souverän reagieren", com.example.ui.icons.AppIcon.SPEAK, C1SkillDomain.SPEAKING, palette.tertiaryAccent)
+    )
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
             modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                text = "DEIN C1 STUDIO",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
-            )
-            Text(
-                text = "Heute zählt der\nnächste Schritt.",
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                lineHeight = MaterialTheme.typography.headlineMedium.lineHeight
-            )
-
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
-                color = palette.imprintStageBg,
-                border = BorderStroke(
-                    if (palette.visualStyle.heroRadiusDp <= 20) 1.5.dp else 1.dp,
-                    palette.primaryAccent.copy(alpha = 0.55f)
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(modifier = Modifier.fillMaxWidth().height(250.dp)) {
-                    Image(
-                        painter = painterResource(palette.heroDrawableRes),
-                        contentDescription = "${palette.theme.displayName} Studio",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        palette.heroTintTop,
-                                        Color.Transparent,
-                                        palette.heroTintBottom
-                                    )
-                                )
-                            )
-                    )
-                    Row(
-                        modifier = Modifier.align(Alignment.TopStart).padding(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
-                            color = palette.primaryAccent
-                        ) {
-                            Text(
-                                text = palette.theme.shortChip,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black),
-                                color = palette.onPrimaryAccent
-                            )
-                        }
+                Surface(
+                    modifier = Modifier.size(44.dp),
+                    shape = CircleShape,
+                    color = palette.heroSecondaryAccent.copy(alpha = 0.18f),
+                    border = BorderStroke(1.dp, palette.heroSecondaryAccent.copy(alpha = 0.60f))
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = "PERSONAL LEARNING STUDIO",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White.copy(alpha = 0.88f)
+                            "A",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.heroSecondaryAccent
                         )
                     }
-                    VibeSignatureMark(
-                        theme = palette.theme,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(top = 52.dp, end = 16.dp)
-                            .width(92.dp)
-                            .height(66.dp),
-                        opacity = 0.88f
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Hallo, Owner", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+                    Text("Bereit für C1?", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                }
+                Surface(
+                    shape = CircleShape,
+                    color = palette.cardSurface,
+                    border = BorderStroke(1.dp, palette.borderStroke)
+                ) {
+                    Icon(
+                        Icons.Rounded.MoreHoriz,
+                        contentDescription = "Mehr Optionen",
+                        tint = palette.textSecondary,
+                        modifier = Modifier.padding(10.dp).size(20.dp)
                     )
-                    Column(
-                        modifier = Modifier.align(Alignment.BottomStart).padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp)
-                    ) {
-                        Text(
-                            text = "DEINE MISSION · ${controlState.selectedContextTrack.shortLabel.uppercase()}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.secondaryAccent
-                        )
-                        Text(
-                            text = directive.headline,
-                            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = directive.rationale.ifBlank { controlState.aiDiagnosticBriefing },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.86f),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "${directive.estimatedMinutes} MIN  ·  ADAPTIV",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White.copy(alpha = 0.72f)
-                        )
-                    }
                 }
             }
 
             Surface(
-                shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                color = palette.cardSurface,
-                border = BorderStroke(1.dp, palette.borderStroke)
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(22.dp),
+                color = palette.imprintStageBg,
+                border = BorderStroke(1.dp, palette.heroSecondaryAccent.copy(alpha = 0.55f))
             ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
+                Box(modifier = Modifier.fillMaxWidth().height(112.dp)) {
+                    Image(
+                        painter = androidx.compose.ui.res.painterResource(palette.heroDrawableRes),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alpha = 0.34f,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(
+                        modifier = Modifier.fillMaxSize().background(
+                            Brush.horizontalGradient(
+                                listOf(palette.imprintStageBg, palette.imprintStageBg.copy(alpha = 0.70f), Color.Transparent)
+                            )
+                        )
+                    )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxSize().padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.spacedBy(14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(contentAlignment = Alignment.Center, modifier = Modifier.width(68.dp).height(68.dp)) {
-                                CircularProgressIndicator(
-                                    progress = {
-                                        if (hasScoredEvidence) {
-                                            (controlState.overallC1Index / 100f).coerceIn(0f, 1f)
-                                        } else 0f
-                                    },
-                                    modifier = Modifier.fillMaxSize(),
-                                    color = palette.tertiaryAccent,
-                                    trackColor = palette.elevatedSurface,
-                                    strokeWidth = 5.dp
-                                )
-                                Text(
-                                    text = if (hasScoredEvidence) "${controlState.overallC1Index.toInt()}" else "—",
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
-                                )
-                            }
-                            Column(
-                                modifier = Modifier.weight(1f),
-                                verticalArrangement = Arrangement.spacedBy(3.dp)
-                            ) {
-                                Text(
-                                    text = "Deine Entwicklung",
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
-                                )
-                                Text(
-                                    text = if (hasScoredEvidence) {
-                                        "${controlState.cefrLevel} · Readiness aus bewerteten Aufgaben"
-                                    } else {
-                                        "Die Baseline entsteht durch bewertete Aufgaben."
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = palette.textSecondary
-                                )
-                            }
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("${palette.theme.shortChip} · PERSONAL STUDIO", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.heroSecondaryAccent)
+                            Text("Dein C1-Training,\ndein Rhythmus.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                         }
+                        VibeSignatureMark(theme = palette.theme, modifier = Modifier.size(width = 92.dp, height = 66.dp), opacity = 0.90f)
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        MetricPill(
-                            label = "BELEGE",
-                            value = learningObservations.count { it.isValid && it.scorePercent != null }.toString(),
-                            palette = palette,
-                            modifier = Modifier.weight(1f)
-                        )
-                        MetricPill(
-                            label = "LEVEL",
-                            value = if (hasScoredEvidence) controlState.cefrLevel else "—",
-                            palette = palette,
-                            modifier = Modifier.weight(1f)
-                        )
-                        MetricPill(
-                            label = "STUDIO",
-                            value = palette.theme.shortChip,
-                            palette = palette,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    latestComparable?.let { pair ->
-                        val before = pair.first().scorePercent
-                        val after = pair.last().scorePercent
-                        if (before != null && after != null) {
-                            val label = skillLabel(pair.last().taskType)
-                            Text(
-                                text = "$label: $before% → $after% (${if (after - before >= 0) "+" else ""}${after - before} Punkte, vergleichbare Aufgabe)",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
-                    } ?: Text(
-                        text = "Vergleichbare Ergebnisse werden noch gesammelt; Aktivität allein zählt nicht als Fortschritt.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
+                }
+            }
+
+            Text(
+                "Was möchtest du heute lernen?",
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Text(
+                "Wähle einen Fokus oder lass den adaptiven Coach entscheiden.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                cards.take(2).forEach { card ->
+                    HomeLearningCardView(card, skillScore(card.skill), selectedModule == card.title, palette, Modifier.weight(1f)) { selectedModule = card.title }
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                cards.drop(2).forEach { card ->
+                    HomeLearningCardView(card, skillScore(card.skill), selectedModule == card.title, palette, Modifier.weight(1f)) { selectedModule = card.title }
                 }
             }
 
             controlState.activeAdaptiveTask?.let { task ->
                 Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
                     color = palette.cardSurface,
-                    border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.45f))
+                    border = BorderStroke(1.dp, palette.heroSecondaryAccent.copy(alpha = 0.55f))
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp)
-                    ) {
-                        Text(
-                            text = if (task.stage == "DELAYED_TRANSFER") "VERZÖGERTER TRANSFER" else "DEIN LERNFOKUS",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.secondaryAccent
-                        )
-                        Text(
-                            text = task.objectiveDe,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = palette.textPrimary
-                        )
-                        Text(
-                            text = task.evidenceSummaryDe,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                        if (
-                            C1SkillDomain.fromId(task.skillId) in
-                            setOf(C1SkillDomain.SPEAKING, C1SkillDomain.WRITING)
+                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier.size(38.dp).clip(CircleShape).background(palette.heroSecondaryAccent.copy(alpha = 0.16f)),
+                            contentAlignment = Alignment.Center
                         ) {
-                            when {
-                                isAdaptiveTaskPreparing -> Text(
-                                    text = "Erstelle eine echte ${C1SkillDomain.fromId(task.skillId)?.labelDe}-Aufgabe ...",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.secondaryAccent
-                                )
-                                adaptiveTaskPreparationError != null -> Text(
-                                    text = "Aufgabe konnte nicht vorbereitet werden: $adaptiveTaskPreparationError",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.warningRed
-                                )
-                                controlState.activeAdaptiveProductionPrompts.size == 3 -> Text(
-                                    text = "Bereit: drei neue, bewertbare ${C1SkillDomain.fromId(task.skillId)?.labelDe}-Aufgaben.",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.tertiaryAccent
-                                )
-                            }
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = palette.heroSecondaryAccent)
                         }
-                        task.sourceResourceSummary?.takeIf { it.isNotBlank() }?.let { summary ->
+                        Spacer(Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("ADAPTIVER VORSCHLAG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.heroSecondaryAccent)
+                            Text(task.objectiveDe, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(
-                                text = summary,
+                                when {
+                                    isAdaptiveTaskPreparing -> "Aufgabe wird vorbereitet …"
+                                    adaptiveTaskPreparationError != null -> "Vorbereitung fehlgeschlagen — erneut versuchen"
+                                    else -> task.evidenceSummaryDe
+                                },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
+                                color = if (adaptiveTaskPreparationError != null) palette.warningRed else palette.textSecondary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
                             )
-                        }
-                        val resourceUrl = task.sourceResourceUrl
-                        val resourceTitle = task.sourceResourceTitle
-                        if (!resourceUrl.isNullOrBlank() && !resourceTitle.isNullOrBlank()) {
-                            TextButton(onClick = { uriHandler.openUri(resourceUrl) }) {
-                                Text(resourceTitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Spacer(Modifier.width(6.dp))
-                                androidx.compose.material3.Icon(
-                                    Icons.Rounded.OpenInNew,
-                                    contentDescription = "Quelle öffnen"
-                                )
-                            }
                         }
                     }
                 }
             }
 
             Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = palette.imprintStageBg,
+                border = BorderStroke(1.dp, palette.surfaceBorderRim.copy(alpha = 0.82f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("DAILY TIME SPENT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.heroSecondaryAccent)
+                            Text("Dein Lernrhythmus", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                        }
+                        Text("${controlState.streakDays} Tage Serie", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    }
+                    WeeklyActivityGraph(controlState.recentStudyDaysActive)
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
                 color = palette.cardSurface,
                 border = BorderStroke(1.dp, palette.borderStroke)
             ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        text = "Wie viel Zeit hast du?",
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = palette.textPrimary
-                    )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        SessionDurationOptions.forEach { minutes ->
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                    Text("Wie viel Zeit hast du heute?", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        SessionDurationOptions.take(4).forEach { minutes ->
                             val selected = selectedDuration == minutes
-                            val chipShape = when (palette.visualStyle) {
-                                VibeVisualStyle.WEISSACH_GALLERY -> RoundedCornerShape(8.dp)
-                                VibeVisualStyle.AFFALTERBACH_PERFORMANCE -> RoundedCornerShape(4.dp)
-                                VibeVisualStyle.EQ_AURORA -> CircleShape
-                                VibeVisualStyle.SIGNAL_IDUNA -> RoundedCornerShape(4.dp)
-                            }
                             Surface(
-                                modifier = Modifier
-                                    .clip(chipShape)
-                                    .clickable {
-                                        selectedDuration = minutes
-                                        onSelectDuration(minutes)
-                                    },
-                                shape = chipShape,
+                                modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable { selectedDuration = minutes; onSelectDuration(minutes) },
+                                shape = RoundedCornerShape(10.dp),
                                 color = if (selected) palette.primaryAccent else palette.elevatedSurface,
-                                border = BorderStroke(
-                                    1.dp,
-                                    if (selected) palette.primaryAccent else palette.borderStroke
-                                )
+                                border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
                             ) {
-                                Text(
-                                    text = "$minutes min",
-                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = if (selected) palette.imprintStageBg else palette.textPrimary,
-                                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 9.dp)
-                                )
+                                Text("$minutes m", modifier = Modifier.padding(vertical = 9.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary)
                             }
                         }
                     }
@@ -426,96 +273,54 @@ fun CoachHomeScreen(
 
             Button(
                 onClick = { onStartSession(selectedDuration) },
-                modifier = Modifier.fillMaxWidth().height(62.dp),
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                enabled = !isAdaptiveTaskPreparing
+                modifier = Modifier.fillMaxWidth().height(58.dp),
+                enabled = !isAdaptiveTaskPreparing,
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent))
             ) {
-                androidx.compose.material3.Icon(
-                    Icons.Rounded.PlayArrow,
-                    contentDescription = null
-                )
+                Icon(Icons.Rounded.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = if (isAdaptiveTaskPreparing) {
-                        "Aufgabe wird vorbereitet …"
-                    } else if (adaptiveTaskPreparationError != null) {
-                        "Erneut vorbereiten · $selectedDuration Min."
-                    } else {
-                        "Training starten · $selectedDuration Min."
-                    },
+                    if (isAdaptiveTaskPreparing) "Session wird vorbereitet …" else "${selectedModule} starten · $selectedDuration Min.",
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                 )
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                androidx.compose.material3.Icon(
-                    Icons.Rounded.AutoAwesome,
-                    contentDescription = null,
-                    tint = palette.secondaryAccent
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = "Der Controller wählt Inhalt und Reihenfolge anhand deiner Ergebnisse.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
-            }
+            Text(
+                if (hasScoredEvidence) "Der Coach nutzt deine bewerteten Antworten für den nächsten Schritt." else "Deine persönliche Baseline entsteht mit den ersten bewerteten Aufgaben.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
         }
     }
 }
 
 @Composable
-private fun MetricPill(
-    label: String,
-    value: String,
+private fun HomeLearningCardView(
+    card: HomeLearningCard,
+    score: Int?,
+    selected: Boolean,
     palette: com.example.ui.theme.VibePalette,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
-        color = palette.elevatedSurface
+        modifier = modifier.clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        color = if (selected) card.accent.copy(alpha = 0.16f) else palette.cardSurface,
+        border = BorderStroke(1.dp, if (selected) card.accent else palette.borderStroke)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(6.dp)
-                    .height(6.dp)
-                    .clip(CircleShape)
-                    .background(palette.primaryAccent)
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textSecondary
-                )
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Box(modifier = Modifier.size(38.dp).clip(CircleShape).background(card.accent.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                    ThemeIcon(card.icon, size = 21.dp, tint = card.accent)
+                }
+                Surface(shape = RoundedCornerShape(99.dp), color = card.accent.copy(alpha = 0.14f)) {
+                    Text(score?.let { "$it%" } ?: "NEW", modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = card.accent)
+                }
             }
+            Text(card.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(card.subtitle, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
-}
-
-private fun skillLabel(taskType: String): String = when (taskType) {
-    "QUIZ" -> "Sprachpräzision"
-    "SRS_RECALL" -> "Langzeitabruf"
-    "WRITING" -> "Schreiben"
-    "SITUATION_SPEAKING" -> "Sprechen im Kontext"
-    "SPONTANEOUS_SPEAKING" -> "Spontanes Sprechen"
-    "MEDIA_COMPREHENSION" -> "Hörverstehen"
-    else -> "Bewertete Leistung"
 }

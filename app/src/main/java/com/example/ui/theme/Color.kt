@@ -24,7 +24,7 @@ enum class AppVibeTheme(
         shortChip = "911",
         subtitle = "Weissach Chalk · Guards Red · Chrono Gold",
         badgeTag = "GT3",
-        isDark = false
+        isDark = true
     ),
     AMG_RED(
         id = "amg_red",
@@ -94,6 +94,8 @@ data class VibePalette(
     val textSecondary: Color,
     val heroTintTop: Color,
     val heroTintBottom: Color,
+    /** Secondary hero signal used for gradients, rails, and supporting metadata. */
+    val heroSecondaryAccent: Color = secondaryAccent,
     @DrawableRes val heroDrawableRes: Int,
     val ambientGlow: Color = primaryAccent.copy(alpha = if (isDark) 0.16f else 0.08f),
     val surfaceBorderRim: Color = if (isDark) Color.White.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.9f),
@@ -126,6 +128,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
         textSecondary = Color(0xFF9DA8B8),
         heroTintTop = Color(0x2811151E),
         heroTintBottom = Color(0xDD11151E),
+        heroSecondaryAccent = Color(0xFF3BA7FF),      // Electric blue telemetry line
         heroDrawableRes = R.drawable.img_vibe_porsche_911,
         ambientGlow = Color(0x16D80922),
         surfaceBorderRim = Color(0x18FFFFFF),
@@ -156,6 +159,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
         textSecondary = Color(0xFF9CA8BC),
         heroTintTop = Color(0x3307080C),
         heroTintBottom = Color(0xEA07080C),
+        heroSecondaryAccent = Color(0xFF3BA7FF),      // Electric blue performance line
         heroDrawableRes = R.drawable.img_vibe_amg_red,
         ambientGlow = Color(0x26FF2440),
         surfaceBorderRim = Color(0x18FFFFFF),
@@ -186,6 +190,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
         textSecondary = Color(0xFF94ACC7),
         heroTintTop = Color(0x30050A14),
         heroTintBottom = Color(0xEC050A14),
+        heroSecondaryAccent = Color(0xFF7DD3FC),      // Aurora sky-blue highlight
         heroDrawableRes = R.drawable.img_vibe_eq_cyan,
         ambientGlow = Color(0x2400E5D1),
         surfaceBorderRim = Color(0x18FFFFFF),
@@ -216,6 +221,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
         textSecondary = Color(0xFF9CA5B5),
         heroTintTop = Color(0x3007080B),
         heroTintBottom = Color(0xEE07080B),
+        heroSecondaryAccent = Color(0xFFFFE66B),      // Floodlight yellow highlight
         heroDrawableRes = R.drawable.img_bvb_yellow_pitch,
         ambientGlow = Color(0x22FFE000),
         surfaceBorderRim = Color(0x16FFFFFF),

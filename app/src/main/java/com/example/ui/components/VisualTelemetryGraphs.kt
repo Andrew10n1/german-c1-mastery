@@ -98,7 +98,7 @@ fun WeeklyActivityGraph(
             Text(
                 text = "${activeDays.count { it }}/7 Tage",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.secondaryAccent
+                color = palette.heroSecondaryAccent
             )
         }
 
@@ -120,7 +120,7 @@ fun WeeklyActivityGraph(
                     val barHeight = if (active) activeHeight else inactiveHeight
                     val left = index * slotWidth + (slotWidth - barWidth) / 2f
                     drawRoundRect(
-                        color = if (active) palette.secondaryAccent else palette.imprintStageSubtext.copy(alpha = 0.35f),
+                        color = if (active) palette.heroSecondaryAccent else palette.imprintStageSubtext.copy(alpha = 0.35f),
                         topLeft = Offset(left, size.height - barHeight),
                         size = Size(barWidth, barHeight),
                         cornerRadius = CornerRadius(barWidth / 2f, barWidth / 2f)

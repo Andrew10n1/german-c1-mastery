@@ -52,6 +52,7 @@ import com.example.data.local.GeneratedContentVersionEntity
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ErrorArchetype
 import com.example.ui.components.ThemeIcon
+import com.example.ui.components.WeeklyActivityGraph
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
@@ -123,6 +124,82 @@ fun LearningOutcomesScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = LocalVibePalette.current.textSecondary
         )
+
+        val scoredObservations = remember(observations) {
+            observations.filter { it.isValid && it.scorePercent != null }.sortedBy { it.createdAt }
+        }
+        val latestComparable = remember(scoredObservations) {
+            scoredObservations
+                .groupBy { it.taskType to it.itemVersion }
+                .values
+                .filter { it.size >= 2 }
+                .maxByOrNull { group -> group.maxOf { it.createdAt } }
+                ?.sortedBy { it.createdAt }
+        }
+        val latestScore = latestComparable?.lastOrNull()?.scorePercent
+        val previousScore = latestComparable?.dropLast(1)?.lastOrNull()?.scorePercent
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = LocalVibePalette.current.imprintStageBg,
+            border = BorderStroke(1.dp, LocalVibePalette.current.surfaceBorderRim.copy(alpha = 0.85f))
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            "EVIDENCE PULSE",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = LocalVibePalette.current.heroSecondaryAccent
+                        )
+                        Text(
+                            "Was sich gerade bewegt",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = LocalVibePalette.current.imprintStageText
+                        )
+                    }
+                    Text(
+                        latestScore?.let { "$it% zuletzt" } ?: "Noch offen",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = LocalVibePalette.current.primaryAccent
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    AnalyticsStat(
+                        label = "BEWERTET",
+                        value = scoredObservations.size.toString(),
+                        accent = LocalVibePalette.current.heroSecondaryAccent,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AnalyticsStat(
+                        label = "Ø SCORE",
+                        value = scoredObservations.mapNotNull { it.scorePercent }.average()
+                            .takeIf { !it.isNaN() }?.toInt()?.let { "$it%" } ?: "—",
+                        accent = LocalVibePalette.current.primaryAccent,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AnalyticsStat(
+                        label = "DELTA",
+                        value = if (latestScore != null && previousScore != null) {
+                            "${if (latestScore >= previousScore) "+" else ""}${latestScore - previousScore} pp"
+                        } else "—",
+                        accent = LocalVibePalette.current.tertiaryAccent,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                WeeklyActivityGraph(controlState.recentStudyDaysActive)
+            }
+        }
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
@@ -380,6 +457,29 @@ fun LearningOutcomesScreen(
             enabled = recordingId.isNotBlank() && promptId.isNotBlank() && raterId.isNotBlank()
         ) {
             Text("Benchmark speichern")
+        }
+    }
+}
+
+@Composable
+private fun AnalyticsStat(
+    label: String,
+    value: String,
+    accent: Color,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = palette.imprintStageSurface
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+            Text(value, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = accent)
         }
     }
 }
