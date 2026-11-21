@@ -1,0 +1,44 @@
+# Adaptive learning engine and controller
+
+## Responsibility
+
+Source paths below are relative to `app/src/main/java/com/example/`.
+
+`DiagnosticController` is the domain coordinator for learner state and learning decisions. It uses `C1CurriculumRepository` for bundled material and `DiagnosticDao` for persisted evidence and progress. `MainViewModel` owns the UI-facing lifecycle and exposes controller state to Compose; screens should not independently compute mastery or write learning evidence.
+
+The controller surface includes initialization, active quiz-pool selection, quiz answer recording, structured assessments, learning observations, SRS reviews, repository-unit progress, speaking/writing records, offline production responses, and daily-session adaptation. See `domain/engine/DiagnosticController.kt` for operation-specific rules.
+
+## Decision/evidence loop
+
+At a high level, the app:
+
+1. Loads curriculum and current persisted learner state.
+2. Selects or prepares practice based on current state and available curriculum.
+3. Presents a task in the session flow.
+4. Records the response and applicable evidence through the controller.
+5. Updates learner state and future practice after valid evidence is available.
+
+Decision events and the summarized `MasterControlState` are surfaced to the UI, including a recent-decision view in `ControllerCenterScreen`. Treat the explanation shown to the learner as a summary of the engine's recorded rationale, not as an independent assessment.
+
+## Important boundaries
+
+- Activity completion alone is not proof of mastery. Use the existing evidence rules and validated assessment paths.
+- AI feedback and locally calculated progress indicators are practice signals, not CEFR certification or a calibrated exam result.
+- Offline production responses are queued for later assessment; queued/unscored work must not be presented as a validated score.
+- AI-generated learning content must go through the project's content gates/version review flow before it is treated as approved static curriculum.
+- Keep cancellation and service errors visible to the caller. Do not silently substitute success-shaped results.
+
+## Main implementation files
+
+- `domain/engine/DiagnosticController.kt` — state coordination, recording, and adaptation.
+- `domain/engine/DiagnosticStateModels.kt` — controller state and decision-event models.
+- `domain/engine/LearningEvidenceRules.kt` — evidence validity policy.
+- `domain/engine/AdaptiveRemediationPlanner.kt` — remediation planning.
+- `domain/engine/ContentGate.kt` — generated-content gating.
+- `data/local/DiagnosticDao.kt` and `data/local/AppDatabase.kt` — persistence boundary.
+- `data/curriculum/C1CurriculumRepository.kt` — available static and generated curriculum records.
+- `ui/MainViewModel.kt` — UI-facing operations and state flows.
+
+## Validation
+
+When modifying a decision path, add or update focused tests for the changed evidence/selection behavior. Do not infer success from compilation alone; exercise valid, invalid, and deferred/offline evidence paths where relevant.

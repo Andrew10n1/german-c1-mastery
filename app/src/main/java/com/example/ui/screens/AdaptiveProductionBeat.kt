@@ -265,14 +265,12 @@ internal fun EmbeddedAdaptiveProductionBeat(
         }
     }
 
-}
-
 // ──────────────────────────────────────────────────────────────
 // Delayed Transfer Beat
 // ──────────────────────────────────────────────────────────────
 
 @Composable
-internal fun EmbeddedDelayedTransferBeat(
+fun EmbeddedDelayedTransferBeat(
     beat: DailySessionBeat,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     onEvaluate: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
@@ -492,4 +490,5 @@ internal fun EmbeddedDelayedTransferBeat(
             }
         }
     }
+}
 }

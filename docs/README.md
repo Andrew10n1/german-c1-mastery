@@ -1,0 +1,20 @@
+# Project documentation
+
+This folder is organized by the app's major product and engineering areas. Start here, then use the focused guide for the area you are changing.
+
+## Guides
+
+- [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
+- [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
+- [Content audit](content/content-audit.md) — detailed inventory, findings, and limitations of the learning material.
+- [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
+- [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
+- [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
+- [Learner data flow](data/data-flow.md) — local storage, external services, backup, and deletion behavior.
+- [Device QA checklist](qa/device-checklist.md) — manual device and accessibility checks; results remain pending until run.
+- [Theme regression matrix](qa/theme-regression-matrix.md) — per-theme visual checks; this is a test plan, not a validation report.
+- [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.
+
+## Maintenance
+
+Keep guides aligned with the implementation and label unverified behavior as unverified. When a change crosses a product area, update the relevant guide and this index. The content audit is an evidence-based snapshot and should be revisited when curriculum assets, loaders, or rendered learning flows change.
