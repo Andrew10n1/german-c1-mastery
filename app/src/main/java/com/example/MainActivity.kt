@@ -115,8 +115,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
-            val vibeTheme by rootViewModel.vibeTheme.collectAsStateWithLifecycle()
-            GermanC1Theme(vibeTheme = vibeTheme) {
+            GermanC1Theme {
                 GermanC1AppRoot(viewModel = rootViewModel)
             }
         }
@@ -128,7 +127,6 @@ fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel()
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
-    val vibeTheme by viewModel.vibeTheme.collectAsStateWithLifecycle()
     val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
@@ -209,18 +207,16 @@ fun GermanC1AppRoot(
             containerColor = palette.canvasBg
         ) { innerPadding ->
             OnboardingScreen(
-                initialTheme = vibeTheme,
                 initialTrack = if (state.isAutoRotateTrack) null else state.selectedContextTrack,
                 initialGoalMinutes = state.dailyGoalMinutes,
-                onPreviewTheme = { theme -> viewModel.selectVibeTheme(theme) },
-                onCompleteStartSession = { theme, track, mins ->
+                onCompleteStartSession = { track, mins ->
                     viewModel.prepareNewSession()
                     pendingAutoStartSession = true
-                    viewModel.completeOnboarding(theme, track, mins)
+                    viewModel.completeOnboarding(track, mins)
                 },
-                onCompleteExploreHub = { theme, track, mins ->
+                onCompleteExploreHub = { track, mins ->
                     pendingAutoStartSession = false
-                    viewModel.completeOnboarding(theme, track, mins)
+                    viewModel.completeOnboarding(track, mins)
                 },
                 onSkip = {
                     pendingAutoStartSession = false
@@ -445,7 +441,6 @@ fun GermanC1AppRoot(
                                 testTag = "profile_back_btn"
                             )
                             ProfileScreen(
-                                selectedTheme = vibeTheme,
                                 dailyGoalMinutes = state.dailyGoalMinutes,
                                 selectedTrack = state.selectedContextTrack,
                                 isAutoRotateTrack = state.isAutoRotateTrack,
@@ -455,7 +450,6 @@ fun GermanC1AppRoot(
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,
-                                onSelectTheme = viewModel::selectVibeTheme,
                                 onSelectGoal = viewModel::setDailyGoal,
                                 onSelectTrack = viewModel::selectContextTrack,
                                 onToggleInterest = viewModel::toggleContentInterest,

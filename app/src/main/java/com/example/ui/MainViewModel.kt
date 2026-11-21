@@ -18,7 +18,6 @@ import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
 import com.example.domain.engine.AdaptiveRemediationPlanner
-import com.example.ui.theme.AppVibeTheme
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
@@ -205,7 +204,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private val stintOffsetFlow = MutableStateFlow(0)
-    private val vibePrefs = application.getSharedPreferences("german_c1_vibe_prefs", Context.MODE_PRIVATE)
     private val contentPrefs = application.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
     private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
     private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
@@ -369,10 +367,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _postSessionAdaptation = MutableStateFlow<PostSessionAdaptationSummary?>(null)
     val postSessionAdaptation: StateFlow<PostSessionAdaptationSummary?> = _postSessionAdaptation.asStateFlow()
 
-    private val _vibeTheme = MutableStateFlow(
-        AppVibeTheme.fromId(vibePrefs.getString("selected_vibe_theme", AppVibeTheme.PORSCHE_911.id))
-    )
-    val vibeTheme: StateFlow<AppVibeTheme> = _vibeTheme.asStateFlow()
 
     private var activeAiDrills: List<C1QuizItem> = emptyList()
     private var lastAutoAiMutationMs: Long = 0L
@@ -656,11 +650,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         stintOffsetFlow.update { it + 1 }
     }
 
-    fun selectVibeTheme(theme: AppVibeTheme) {
-        _vibeTheme.value = theme
-        vibePrefs.edit().putString("selected_vibe_theme", theme.id).apply()
-    }
-
     fun toggleContentInterest(topic: String) {
         val updated = _contentInterests.value.toMutableSet().apply {
             if (!add(topic)) remove(topic)
@@ -752,12 +741,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun isResourceSaved(resource: GermanLearningResource): Boolean =
         _exploreState.value.savedResources.any { it.url == resource.url }
-
-    fun cycleVibeTheme() {
-        val all = AppVibeTheme.entries
-        val next = all[(all.indexOf(_vibeTheme.value) + 1) % all.size]
-        selectVibeTheme(next)
-    }
 
     fun getModuleById(id: String): VisualLessonModule? {
         return controlState.value?.orderedModules?.find { it.module.id == id }?.module
@@ -1303,11 +1286,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun completeOnboarding(
-        theme: AppVibeTheme,
         track: ContextTrack? = null,
         dailyGoalMinutes: Int
     ) {
-        selectVibeTheme(theme)
         onboardingPrefs.edit().putBoolean("onboarding_completed", true).apply()
         _onboardingCompleted.value = true
         viewModelScope.launch {

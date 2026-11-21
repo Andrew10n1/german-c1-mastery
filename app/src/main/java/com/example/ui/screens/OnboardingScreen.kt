@@ -55,30 +55,25 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.ContextTrack
 import com.example.ui.theme.AmbientVibeBackdrop
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.PulsingStatusDot
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
 import com.example.ui.theme.tactilePressScale
 
 @Composable
 fun OnboardingScreen(
-    initialTheme: AppVibeTheme,
     initialTrack: ContextTrack?,
     initialGoalMinutes: Int,
-    onPreviewTheme: (AppVibeTheme) -> Unit,
-    onCompleteStartSession: (AppVibeTheme, ContextTrack?, Int) -> Unit,
-    onCompleteExploreHub: (AppVibeTheme, ContextTrack?, Int) -> Unit,
+    onCompleteStartSession: (ContextTrack?, Int) -> Unit,
+    onCompleteExploreHub: (ContextTrack?, Int) -> Unit,
     onSkip: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
 
-    var selectedTheme by remember(initialTheme) { mutableStateOf(initialTheme) }
     var selectedGoalMinutes by remember(initialGoalMinutes) { mutableIntStateOf(initialGoalMinutes) }
 
     AmbientVibeBackdrop(modifier = modifier) {
@@ -170,72 +165,7 @@ fun OnboardingScreen(
                 )
             }
 
-            // 1. Cockpit Style Selection
-            LuxuryGlassSurface(
-                shape = RoundedCornerShape(22.dp),
-                elevation = 3.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        text = "1. WÄHLE DEIN STUDIO-THEME",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AppVibeTheme.entries.forEach { theme ->
-                            val isSelected = theme == selectedTheme
-                            val spec = paletteForVibe(theme)
-                            Surface(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .clickable {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        selectedTheme = theme
-                                        onPreviewTheme(theme)
-                                    }
-                                    .tactilePressScale(0.96f)
-                                    .testTag("onboarding_theme_${theme.id}"),
-                                shape = RoundedCornerShape(14.dp),
-                                color = if (isSelected) spec.primaryAccent else palette.elevatedSurface,
-                                border = BorderStroke(
-                                    width = if (isSelected) 1.5.dp else 1.dp,
-                                    color = if (isSelected) spec.primaryAccent else palette.borderStroke
-                                )
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(10.dp)
-                                            .clip(CircleShape)
-                                            .background(
-                                                if (isSelected) contentColorOnAccent(spec.primaryAccent) else spec.primaryAccent
-                                            )
-                                    )
-                                    Text(
-                                        text = theme.shortChip,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = if (isSelected) contentColorOnAccent(spec.primaryAccent) else palette.textPrimary
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 2. Controller Auto-Rotation Overview (No forced choice!)
+            // 1. Controller Auto-Rotation Overview (No forced choice!)
             LuxuryGlassSurface(
                 shape = RoundedCornerShape(22.dp),
                 elevation = 3.dp,
@@ -253,7 +183,7 @@ fun OnboardingScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "2. ALLTAGS- & BERUFSWELTEN",
+                            text = "1. ALLTAGS- & BERUFSWELTEN",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.secondaryAccent
                         )
@@ -308,7 +238,7 @@ fun OnboardingScreen(
                 }
             }
 
-            // 3. Daily Goal Selection
+            // 2. Daily Goal Selection
             LuxuryGlassSurface(
                 shape = RoundedCornerShape(22.dp),
                 elevation = 3.dp,
@@ -329,7 +259,7 @@ fun OnboardingScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "3. TÄGLICHES LERNZIEL",
+                            text = "2. TÄGLICHES LERNZIEL",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.tertiaryAccent
                         )
@@ -401,7 +331,7 @@ fun OnboardingScreen(
             Button(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    onCompleteStartSession(selectedTheme, initialTrack, selectedGoalMinutes)
+                    onCompleteStartSession(initialTrack, selectedGoalMinutes)
                 },
                 interactionSource = startInteraction,
                 colors = ButtonDefaults.buttonColors(
@@ -427,7 +357,7 @@ fun OnboardingScreen(
             OutlinedButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onCompleteExploreHub(selectedTheme, initialTrack, selectedGoalMinutes)
+                    onCompleteExploreHub(initialTrack, selectedGoalMinutes)
                 },
                 shape = RoundedCornerShape(16.dp),
                 border = BorderStroke(1.dp, palette.borderStroke),

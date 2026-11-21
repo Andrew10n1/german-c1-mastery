@@ -48,9 +48,9 @@ import com.example.domain.model.VisualDiagramType
 import com.example.ui.MainViewModel
 import com.example.ui.components.BranchQuality
 import com.example.ui.components.SampleWorkplaceScenarios
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
+import com.example.ui.theme.VibeVisualStyle
+import com.example.ui.theme.appVibePalette
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -638,45 +638,14 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `personalized vibe themes provide 4 distinct motorsport and bvb aesthetics with contrast and persistence`() {
-        val app = ApplicationProvider.getApplicationContext<Application>()
-        app.getSharedPreferences("german_c1_vibe_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+    fun `single signature design provides dark violet palette with contrast`() {
+        val palette = appVibePalette()
 
-        assertEquals(4, AppVibeTheme.entries.size)
-        assertTrue(paletteForVibe(AppVibeTheme.PORSCHE_911).isDark)
-        assertTrue(paletteForVibe(AppVibeTheme.AMG_RED).isDark)
-        assertTrue(paletteForVibe(AppVibeTheme.MERCEDES_EQ_CYAN).isDark)
-        assertTrue(paletteForVibe(AppVibeTheme.BVB_DORTMUND).isDark)
-
-        val palettes = AppVibeTheme.entries.map { paletteForVibe(it) }
-        assertEquals(4, palettes.map { it.primaryAccent }.toSet().size)
-        assertEquals(4, palettes.map { it.visualStyle }.toSet().size)
-        assertEquals(4, palettes.map { it.visualStyle.heroRadiusDp }.toSet().size)
-        assertEquals(4, palettes.map { it.heroDrawableRes }.toSet().size)
-        assertTrue(palettes.all { it.heroDrawableRes != 0 })
-
-        // Verify high-contrast foreground selection (dark ink on BVB Yellow / EQ Cyan; white on Porsche Red / AMG Red)
-        assertEquals(Color(0xFF090B0F), contentColorOnAccent(paletteForVibe(AppVibeTheme.BVB_DORTMUND).primaryAccent))
-        assertEquals(Color(0xFF090B0F), contentColorOnAccent(paletteForVibe(AppVibeTheme.MERCEDES_EQ_CYAN).primaryAccent))
-        assertEquals(Color.White, contentColorOnAccent(paletteForVibe(AppVibeTheme.PORSCHE_911).primaryAccent))
-        assertEquals(Color.White, contentColorOnAccent(paletteForVibe(AppVibeTheme.AMG_RED).primaryAccent))
-
-        // Verify fallback and ViewModel SharedPreferences persistence
-        assertEquals(AppVibeTheme.PORSCHE_911, AppVibeTheme.fromId("nonexistent"))
-        assertEquals(AppVibeTheme.BVB_DORTMUND, AppVibeTheme.fromId(AppVibeTheme.BVB_DORTMUND.id))
-
-        val vm1 = MainViewModel(app)
-        assertEquals(AppVibeTheme.PORSCHE_911, vm1.vibeTheme.value)
-
-        vm1.selectVibeTheme(AppVibeTheme.AMG_RED)
-        assertEquals(AppVibeTheme.AMG_RED, vm1.vibeTheme.value)
-
-        vm1.cycleVibeTheme()
-        assertEquals(AppVibeTheme.MERCEDES_EQ_CYAN, vm1.vibeTheme.value)
-
-        vm1.selectVibeTheme(AppVibeTheme.BVB_DORTMUND)
-        val vmRestored = MainViewModel(app)
-        assertEquals(AppVibeTheme.BVB_DORTMUND, vmRestored.vibeTheme.value)
+        assertTrue(palette.isDark)
+        assertEquals(Color(0xFF7C5CFF), palette.primaryAccent)
+        assertEquals(Color.White, contentColorOnAccent(palette.primaryAccent))
+        assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
+        assertTrue(palette.heroDrawableRes != 0)
     }
 
     @Test
@@ -1094,9 +1063,8 @@ class ExampleRobolectricTest {
         app.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         val vm = MainViewModel(app)
         assertFalse(vm.onboardingCompleted.value)
-        vm.completeOnboarding(AppVibeTheme.AMG_RED, null, 20)
+        vm.completeOnboarding(null, 20)
         assertTrue(vm.onboardingCompleted.value)
-        assertEquals(AppVibeTheme.AMG_RED, vm.vibeTheme.value)
     }
 
     @Test

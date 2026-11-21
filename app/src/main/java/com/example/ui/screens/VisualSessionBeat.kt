@@ -99,12 +99,10 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
 import com.example.ui.theme.tactilePressScale
 import kotlinx.coroutines.launch
 

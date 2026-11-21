@@ -50,7 +50,6 @@ import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.model.ContextTrack
-import com.example.ui.components.VibeSignatureMark
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsLinearProgress
@@ -62,11 +61,9 @@ import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,12 +81,11 @@ private val interestTopics = listOf(
 
 /**
  * Profil — settings rebuilt on the shared design system (com.example.ui.ds).
- * All behavior (Gemini key storage, theme/track/goal selection, data deletion)
+ * All behavior (Gemini key storage, track/goal selection, data deletion)
  * is unchanged; only the presentation moved to ds primitives.
  */
 @Composable
 fun ProfileScreen(
-    selectedTheme: AppVibeTheme,
     dailyGoalMinutes: Int,
     selectedTrack: ContextTrack,
     isAutoRotateTrack: Boolean,
@@ -99,7 +95,6 @@ fun ProfileScreen(
     learnerDataDeletionError: String?,
     pendingOfflineAssessmentCount: Int,
     offlineAssessmentQueueError: String?,
-    onSelectTheme: (AppVibeTheme) -> Unit,
     onSelectGoal: (Int) -> Unit,
     onSelectTrack: (ContextTrack?) -> Unit,
     onToggleInterest: (String) -> Unit,
@@ -331,27 +326,6 @@ fun ProfileScreen(
         }
 
         DsCard {
-            DsSectionHeader(title = "Dein Theme")
-            Text(
-                text = "Vier eigenständige Studios — mit eigener Lichtstimmung, Akzentfarbe und Cockpit-Charakter.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-            ) {
-                AppVibeTheme.entries.forEach { theme ->
-                    ThemePreviewCard(
-                        theme = theme,
-                        selected = theme == selectedTheme,
-                        onSelect = { onSelectTheme(theme) }
-                    )
-                }
-            }
-        }
-
-        DsCard {
             DsSectionHeader(title = "Deine Zeit")
             Text(
                 text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
@@ -482,109 +456,7 @@ fun ProfileScreen(
     }
 }
 
-@Composable
-private fun ThemePreviewCard(
-    theme: AppVibeTheme,
-    selected: Boolean,
-    onSelect: () -> Unit
-) {
-    val preview = paletteForVibe(theme)
-    Surface(
-        modifier = Modifier.width(220.dp).clickable(onClick = onSelect),
-        shape = RoundedCornerShape(preview.visualStyle.largeRadiusDp.dp),
-        color = preview.cardSurface,
-        border = BorderStroke(
-            width = if (selected) 2.dp else 1.dp,
-            color = if (selected) preview.primaryAccent else preview.borderStroke
-        )
-    ) {
-        Column {
-            Box(
-                modifier = Modifier.fillMaxWidth().height(126.dp),
-                contentAlignment = Alignment.TopEnd
-            ) {
-                Image(
-                    painter = painterResource(preview.heroDrawableRes),
-                    contentDescription = "${theme.displayName} Vorschau",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().height(126.dp)
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(126.dp)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, preview.imprintStageBg.copy(alpha = 0.88f))
-                            )
-                        )
-                )
-                VibeSignatureMark(
-                    theme = theme,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(10.dp)
-                        .width(70.dp)
-                        .height(50.dp),
-                    opacity = 0.9f
-                )
-                if (selected) {
-                    Box(
-                        modifier = Modifier
-                            .padding(9.dp)
-                            .size(25.dp)
-                            .clip(CircleShape)
-                            .background(preview.primaryAccent),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        androidx.compose.material3.Icon(
-                            Icons.Rounded.Check,
-                            contentDescription = "Ausgewählt",
-                            tint = contentColorOnAccent(preview.primaryAccent),
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
-                Row(
-                    modifier = Modifier.align(Alignment.BottomStart).padding(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    listOf(preview.primaryAccent, preview.secondaryAccent, preview.goldAccent).forEach { color ->
-                        Box(
-                            modifier = Modifier.size(8.dp).clip(CircleShape).background(color)
-                        )
-                    }
-                    Spacer(Modifier.width(2.dp))
-                    Text(
-                        text = theme.badgeTag,
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White
-                    )
-                }
-            }
-            Column(
-                modifier = Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(
-                    text = theme.displayName,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = preview.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = theme.subtitle,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = preview.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    }
-}
+
 
 @Composable
 private fun SelectablePill(

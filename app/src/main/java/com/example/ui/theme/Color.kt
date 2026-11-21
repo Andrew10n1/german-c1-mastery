@@ -5,81 +5,24 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.example.R
 import com.example.ui.icons.VibeIconSet
-import com.example.ui.icons.iconSetFor
-
-/**
- * User-selected personalized visual aesthetic across the entire app.
- */
-enum class AppVibeTheme(
-    val id: String,
-    val displayName: String,
-    val shortChip: String,
-    val subtitle: String,
-    val badgeTag: String,
-    val isDark: Boolean
-) {
-    PORSCHE_911(
-        id = "porsche_911",
-        displayName = "Porsche 911 GT3",
-        shortChip = "911",
-        subtitle = "Weissach Chalk · Guards Red · Chrono Gold",
-        badgeTag = "GT3",
-        isDark = true
-    ),
-    AMG_RED(
-        id = "amg_red",
-        displayName = "Mercedes-AMG Red",
-        shortChip = "AMG",
-        subtitle = "Affalterbach Carbon · Petronas Aero",
-        badgeTag = "AMG",
-        isDark = true
-    ),
-    MERCEDES_EQ_CYAN(
-        id = "mercedes_eq_cyan",
-        displayName = "Mercedes-EQ Cyan",
-        shortChip = "EQ",
-        subtitle = "Aero Midnight · Petronas Cyan",
-        badgeTag = "EQ",
-        isDark = true
-    ),
-    BVB_DORTMUND(
-        id = "bvb_dortmund",
-        displayName = "BVB 09 Dortmund",
-        shortChip = "BVB",
-        subtitle = "Schwarzgelb · Signal Iduna Pitch",
-        badgeTag = "09",
-        isDark = true
-    );
-
-    companion object {
-        fun fromId(id: String?): AppVibeTheme =
-            entries.firstOrNull { it.id == id } ?: PORSCHE_911
-    }
-}
+import com.example.ui.icons.appIconSet
 
 enum class VibeVisualStyle(
     val smallRadiusDp: Int,
     val mediumRadiusDp: Int,
     val largeRadiusDp: Int,
     val heroRadiusDp: Int,
-    /** Ambient glow alpha multiplier; personalities: EQ diffuse-strong, BVB loud, AMG hard-edged, Porsche restrained. */
+    /** Ambient glow alpha multiplier for the single signature style. */
     val glowAlphaScale: Float
 ) {
-    // Porsche 911: precision instrument — sharpest corners.
-    WEISSACH_GALLERY(3, 5, 8, 10, 0.75f),
-    // AMG: aggressive and angular.
-    AFFALTERBACH_PERFORMANCE(5, 9, 14, 16, 1.0f),
-    // EQ: glassy, airy, softest corners and strongest diffuse glow.
-    EQ_AURORA(18, 24, 32, 40, 1.5f),
-    // BVB: fan energy — chunky rounded cards, loud glow.
-    SIGNAL_IDUNA(14, 20, 28, 34, 1.25f)
+    /** The one app design: dark canvas, violet glow, clean rounded cards. */
+    SIGNATURE(14, 18, 24, 30, 1.2f)
 }
 
 @Immutable
 data class VibePalette(
-    val theme: AppVibeTheme,
-    val iconSet: VibeIconSet = iconSetFor(theme),
-    val visualStyle: VibeVisualStyle,
+    val iconSet: VibeIconSet = appIconSet(),
+    val visualStyle: VibeVisualStyle = VibeVisualStyle.SIGNATURE,
     val isDark: Boolean,
     val canvasBg: Color,
     val cardSurface: Color,
@@ -109,131 +52,38 @@ data class VibePalette(
     val errorColor: Color = warningRed
 )
 
-fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
-    AppVibeTheme.PORSCHE_911 -> VibePalette(
-        theme = theme,
-        iconSet = iconSetFor(theme),
-        visualStyle = VibeVisualStyle.WEISSACH_GALLERY,
-        isDark = true,
-        canvasBg = Color(0xFF090B10),           // Warm Weissach Gallery Chalk
-        cardSurface = Color(0xFF141821),        // Porcelain Gallery Surface
-        elevatedSurface = Color(0xFF202632),    // Warm Slate Container
-        imprintStageBg = Color(0xFF080A0F),     // Porsche Graphite Cockpit Stage
-        imprintStageSurface = Color(0xFF171D27),
-        imprintStageText = Color(0xFFF8FAFC),
-        imprintStageSubtext = Color(0xFF9EA9B9),
-        borderStroke = Color(0xFF303744),
-        primaryAccent = Color(0xFFC8102E),      // Porsche Guards Red
-        onPrimaryAccent = Color.White,
-        secondaryAccent = Color(0xFF087A72),    // Weissach Telemetry Teal
-        onSecondaryAccent = Color.White,
-        tertiaryAccent = Color(0xFF2E7D56),     // Track Sector Green
-        goldAccent = Color(0xFFB57A20),         // Sport Chrono Aurum Gold
-        warningRed = Color(0xFFC81E32),
-        textPrimary = Color(0xFFF4F6FA),
-        textSecondary = Color(0xFF9DA8B8),
-        heroTintTop = Color(0x2811151E),
-        heroTintBottom = Color(0xDD11151E),
-        heroSecondaryAccent = Color(0xFF3BA7FF),      // Electric blue telemetry line
-        heroDrawableRes = R.drawable.img_vibe_porsche_911,
-        ambientGlow = Color(0x16D80922),
-        surfaceBorderRim = Color(0x18FFFFFF),
-        dockSurface = Color(0xF2171D27)
-    )
-
-    AppVibeTheme.AMG_RED -> VibePalette(
-        theme = theme,
-        iconSet = iconSetFor(theme),
-        visualStyle = VibeVisualStyle.AFFALTERBACH_PERFORMANCE,
-        isDark = true,
-        canvasBg = Color(0xFF080A10),           // Affalterbach Deep Matte Carbon
-        cardSurface = Color(0xFF121620),        // Brushed Gunmetal
-        elevatedSurface = Color(0xFF1D2330),    // Alcantara Slate
-        imprintStageBg = Color(0xFF0B0D14),
-        imprintStageSurface = Color(0xFF151924),
-        imprintStageText = Color(0xFFF8FAFC),
-        imprintStageSubtext = Color(0xFFB4BFCE),
-        borderStroke = Color(0xFF2A3040),
-        primaryAccent = Color(0xFFFF2440),      // AMG Performance Crimson
-        onPrimaryAccent = Color.White,
-        secondaryAccent = Color(0xFF00D2BE),    // Petronas Aero Teal (high contrast on carbon)
-        onSecondaryAccent = Color(0xFF061314),
-        tertiaryAccent = Color(0xFF36B887),     // Telemetry Emerald
-        goldAccent = Color(0xFFEFA04A),         // Track Amber-Orange
-        warningRed = Color(0xFFFF4D61),
-        textPrimary = Color(0xFFF4F6FA),
-        textSecondary = Color(0xFF9CA8BC),
-        heroTintTop = Color(0x3307080C),
-        heroTintBottom = Color(0xEA07080C),
-        heroSecondaryAccent = Color(0xFF3BA7FF),      // Electric blue performance line
-        heroDrawableRes = R.drawable.img_vibe_amg_red,
-        ambientGlow = Color(0x26FF2440),
-        surfaceBorderRim = Color(0x18FFFFFF),
-        dockSurface = Color(0xF2121620)
-    )
-
-    AppVibeTheme.MERCEDES_EQ_CYAN -> VibePalette(
-        theme = theme,
-        iconSet = iconSetFor(theme),
-        visualStyle = VibeVisualStyle.EQ_AURORA,
-        isDark = true,
-        canvasBg = Color(0xFF070B16),           // Aero Midnight Indigo
-        cardSurface = Color(0xFF0F192A),        // EQ Cockpit Surface
-        elevatedSurface = Color(0xFF182842),    // Luminous Navy Slate
-        imprintStageBg = Color(0xFF07101C),
-        imprintStageSurface = Color(0xFF101D30),
-        imprintStageText = Color(0xFFF1F7FC),
-        imprintStageSubtext = Color(0xFFA7C0D8),
-        borderStroke = Color(0xFF253B58),
-        primaryAccent = Color(0xFF2DE6D3),      // Petronas Electric Cyan
-        onPrimaryAccent = Color(0xFF051318),
-        secondaryAccent = Color(0xFF64C8F6),    // High-Volt Sky Blue
-        onSecondaryAccent = Color(0xFF051318),
-        tertiaryAccent = Color(0xFF24B58A),     // Recuperation Green
-        goldAccent = Color(0xFFF2BB54),         // Amber Telemetry
-        warningRed = Color(0xFFFF4D67),
-        textPrimary = Color(0xFFF1F5FA),
-        textSecondary = Color(0xFF94ACC7),
-        heroTintTop = Color(0x30050A14),
-        heroTintBottom = Color(0xEC050A14),
-        heroSecondaryAccent = Color(0xFF7DD3FC),      // Aurora sky-blue highlight
-        heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-        ambientGlow = Color(0x2400E5D1),
-        surfaceBorderRim = Color(0x18FFFFFF),
-        dockSurface = Color(0xF20D182B)
-    )
-
-    AppVibeTheme.BVB_DORTMUND -> VibePalette(
-        theme = theme,
-        iconSet = iconSetFor(theme),
-        visualStyle = VibeVisualStyle.SIGNAL_IDUNA,
-        isDark = true,
-        canvasBg = Color(0xFF0A0B0F),           // Borussia Pitch Black
-        cardSurface = Color(0xFF14171F),        // Westfalen Anthracite
-        elevatedSurface = Color(0xFF1E2430),    // Tunnel Slate
-        imprintStageBg = Color(0xFF0A0C10),
-        imprintStageSurface = Color(0xFF161A22),
-        imprintStageText = Color(0xFFFAFAFA),
-        imprintStageSubtext = Color(0xFFB5BCC9),
-        borderStroke = Color(0xFF303644),
-        primaryAccent = Color(0xFFFFD52A),      // Signal Yellow 09
-        onPrimaryAccent = Color(0xFF090B0F),
-        secondaryAccent = Color(0xFFF3A51C),    // Floodlight Amber
-        onSecondaryAccent = Color(0xFF090B0F),
-        tertiaryAccent = Color(0xFF36B96E),     // Signal Iduna Turf Emerald
-        goldAccent = Color(0xFFFBBF24),         // Trophy Gold
-        warningRed = Color(0xFFFF3B54),
-        textPrimary = Color(0xFFF8F9FA),
-        textSecondary = Color(0xFF9CA5B5),
-        heroTintTop = Color(0x3007080B),
-        heroTintBottom = Color(0xEE07080B),
-        heroSecondaryAccent = Color(0xFFFFE66B),      // Floodlight yellow highlight
-        heroDrawableRes = R.drawable.img_bvb_yellow_pitch,
-        ambientGlow = Color(0x22FFE000),
-        surfaceBorderRim = Color(0x16FFFFFF),
-        dockSurface = Color(0xF213161E)
-    )
-}
+/**
+ * The single app design, derived from the reference style: dark canvas, violet
+ * glow accent, clean glassy cards, strong stat surfaces. There are no
+ * switchable themes; every screen consumes these tokens via LocalVibePalette.
+ */
+fun appVibePalette(): VibePalette = VibePalette(
+    isDark = true,
+    canvasBg = Color(0xFF0A0A12),           // Deep violet-black canvas
+    cardSurface = Color(0xFF15151F),        // Clean dark card
+    elevatedSurface = Color(0xFF1D1D2B),    // Elevated container
+    imprintStageBg = Color(0xFF0C0C15),     // Session stage
+    imprintStageSurface = Color(0xFF171724),
+    imprintStageText = Color(0xFFF6F7FB),
+    imprintStageSubtext = Color(0xFFA6ADC2),
+    borderStroke = Color(0xFF2A2A3E),
+    primaryAccent = Color(0xFF7C5CFF),      // Signature violet glow
+    onPrimaryAccent = Color.White,
+    secondaryAccent = Color(0xFFC65CFF),    // Fuchsia highlight
+    onSecondaryAccent = Color.White,
+    tertiaryAccent = Color(0xFF4E8DFF),     // Electric blue
+    goldAccent = Color(0xFFF2BB54),         // Warm highlight
+    warningRed = Color(0xFFFF4D67),
+    textPrimary = Color(0xFFF4F6FA),
+    textSecondary = Color(0xFF9CA3BC),
+    heroTintTop = Color(0x30101022),
+    heroTintBottom = Color(0xEC0A0A12),
+    heroSecondaryAccent = Color(0xFF9D8CFF),      // Soft violet highlight
+    heroDrawableRes = R.drawable.img_vibe_eq_cyan,
+    ambientGlow = Color(0x287C5CFF),
+    surfaceBorderRim = Color(0x18FFFFFF),
+    dockSurface = Color(0xF215151F)
+)
 
 // Legacy compatibility color tokens
 val ObsidianCanvas = Color(0xFF07080C)

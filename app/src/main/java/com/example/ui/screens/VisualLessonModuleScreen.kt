@@ -76,10 +76,8 @@ import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.ui.components.ImprintMentalModelCanvas
 import com.example.ui.components.VisualConceptInfographic
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -103,7 +101,6 @@ fun VisualLessonModuleScreen(
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
-    val themeSpec = paletteForVibe(AppVibeTheme.valueOf(module.pillar.name)) // Approximate theme mapping
     val pillarColor = com.example.ui.components.pillarAccentColor(module.pillar)
 
     var currentSlideIndex by remember { mutableIntStateOf(0) }

@@ -19,7 +19,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
-val LocalVibePalette = staticCompositionLocalOf { paletteForVibe(AppVibeTheme.PORSCHE_911) }
+val LocalVibePalette = staticCompositionLocalOf { appVibePalette() }
 
 val AppShapes = Shapes(
     small = RoundedCornerShape(12.dp),
@@ -47,10 +47,9 @@ private fun animateThemeColor(target: Color, label: String): Color {
 
 @Composable
 fun GermanC1Theme(
-    vibeTheme: AppVibeTheme = AppVibeTheme.PORSCHE_911,
     content: @Composable () -> Unit
 ) {
-    val target = paletteForVibe(vibeTheme)
+    val target = appVibePalette()
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -65,7 +64,6 @@ fun GermanC1Theme(
     }
 
     val animatedPalette = VibePalette(
-        theme = target.theme,
         visualStyle = target.visualStyle,
         isDark = target.isDark,
         canvasBg = animateThemeColor(target.canvasBg, "canvasBg"),
@@ -151,7 +149,7 @@ fun GermanC1Theme(
     CompositionLocalProvider(LocalVibePalette provides animatedPalette) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = typographyForVibe(target.visualStyle),
+            typography = Typography,
             shapes = shapesForVibe(target.visualStyle),
             content = content
         )

@@ -1,35 +1,26 @@
 # Themes, visuals, and motion
 
-## Theme system
+## Design system
 
 Source paths below are relative to `app/src/main/java/com/example/`.
 
-`GermanC1Theme` provides Material colors, typography, shapes, status/navigation bar contrast, and a `LocalVibePalette` for custom visual tokens. The selected theme is persisted by `MainViewModel` and applied at the app root.
+**The app has ONE design.** There are no switchable themes, no theme picker, no per-user theme persistence. The earlier four-way theme system (Porsche/AMG/EQ/BVB) was removed on explicit owner decision (2026-11-21).
 
-The four `AppVibeTheme` identities are:
+The single signature design, derived from the owner's reference screenshots:
 
-| Theme | Visual identity | Shape style | Personality |
-|---|---|---|---|
-| `PORSCHE_911` | Dark graphite, Guards Red, teal/telemetry accents | Weissach gallery | Precision instrument: sharp corners, tachometer rings, stopwatch numerals, telemetry grid |
-| `AMG_RED` | Dark carbon, performance crimson, Petronas teal | Affalterbach performance | Aggressive: carbon texture, angular cards, bold condensed type, hard-edged glow |
-| `MERCEDES_EQ_CYAN` | Midnight navy, electric cyan, sky-blue | EQ aurora | Future: soft diffuse glow, thin lines, glassy airy cards, light type |
-| `BVB_DORTMUND` | Pitch black, Signal Yellow, amber | Signal Iduna | Fan energy: chunky rounded cards, big loud type, playful |
+- Dark violet-black canvas (`#0A0A12`) with a soft radial violet glow behind content.
+- Signature violet accent (`#7C5CFF`) with fuchsia (`#C65CFF`) and electric blue (`#4E8DFF`) supporting accents.
+- Clean glassy cards, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one glowing primary CTA per screen.
+- Glanceable stat panels and mono telemetry numerals for timers/percentages.
+- Thin-line icon glyph set (`EqGlyphs`, served via `appIconSet()`).
 
-All four palettes currently declare a dark appearance. Colors, surfaces, accents, hero imagery, and corner radii are defined in `ui/theme/Color.kt`; `ui/theme/Theme.kt` animates palette transitions and provides the theme to Compose. Theme-specific icons are mapped in `ui/icons/VibeIconSet.kt`.
+`GermanC1Theme` provides Material colors, typography, shapes and a `LocalVibePalette` built from `appVibePalette()` in `ui/theme/Color.kt`. All tokens (colors, surfaces, radii, glow) live there; `ui/theme/Theme.kt` provides the theme to Compose. Typography is the single `Typography` in `ui/theme/Type.kt`.
 
-## Design-system contract (theme differentiation)
+## Contract for screens
 
-**Base style — shared by all four themes.** The reference is a dark, glowing, card-and-stats language: dark canvas with a radial accent glow, glassy cards, glanceable stat panels, one glowing primary CTA per screen. The base never changes between themes; personalities layer on top of it. A theme is NOT a recolor.
-
-**Differentiation tokens.** Each theme differentiates on five token groups, all flowing from `VibeVisualStyle` / `VibePalette` — never from per-theme `if` branches in screens:
-
-1. **Shape scale** (corner radii, wired via `shapesForVibe`). Radii must match the personality, not just differ: Porsche sharpest, AMG angular, BVB chunky-round, EQ softest.
-2. **Typography voice.** Per-theme font voice for display/labels/numerals (e.g. mono telemetry numerals for Porsche, heavier condensed weights for AMG, lighter airy weights for EQ, oversized black display for BVB), provided as a theme-driven typography, not a single shared `Typography`.
-3. **Icon glyph set.** Already per-theme via `iconSetFor(theme)`; all iconography must go through `ThemeIcon`.
-4. **Backdrop texture.** Per-theme canvas layer behind content (telemetry grid / carbon weave / aurora glow / pitch zones), theme-keyed rather than keyed to hardcoded colors.
-5. **Glow and elevation intensity.** Per-theme shadow/glow strength for hero cards and primary buttons (EQ diffuse-strong, BVB loud, AMG hard-edged, Porsche restrained).
-
-**Rules for screens.** Screens and ds primitives consume `MaterialTheme.shapes`, `ThemeIcon`, `LocalVibePalette` tokens and the ds primitives in `ui/ds/DesignSystem.kt`. Screens must not hardcode corner radii, fonts, theme colors or per-theme branches; a new theme must be declarable by adding tokens alone. Test proof lives in the [theme regression matrix](../qa/theme-regression-matrix.md): every screen, every theme, screenshots attached.
+- Consume `MaterialTheme.shapes`, `ThemeIcon`, `LocalVibePalette` tokens and the ds primitives in `ui/ds/DesignSystem.kt`.
+- Never hardcode hex colors, corner radii, fonts, or accent branches in screens; a token change in `Color.kt` must restyle the whole app.
+- Pillar accent colors (`pillarAccentColor`) remain a learning-content signal, not a theme; they tint session stages and progress markers only.
 
 ## Visual learning and session elements
 
@@ -41,10 +32,10 @@ Visual learning is implemented in reusable components and session beats, not onl
 - Telemetry and audio visualizers: `VisualTelemetryGraphs.kt`, `VoiceWaveformVisualizer.kt`.
 - Session integration: `ThemedSessionWrapper.kt`, `VisualSessionBeat.kt`, `DailyBeatVisualCards.kt`, and `SessionVisualBlueprintBeat.kt`.
 
-Use the shared palette and existing component patterns rather than hard-coding theme colors in screens. A visual metaphor should reinforce the learning objective and must not be the only way to understand a state or instruction.
+Use the shared palette and existing component patterns rather than hard-coding colors in screens. A visual metaphor should reinforce the learning objective and must not be the only way to understand a state or instruction.
 
 ## QA and accessibility
 
-The theme matrix is a pending manual test plan, not evidence that every screen has been visually checked. Run it across all four themes and record screenshots/device/build details. Also test text scaling, contrast, TalkBack order/labels, touch targets, and selected states that do not rely on color alone.
+The regression matrix is a pending manual test plan, not evidence that every screen has been visually checked. Run it across all screens and record screenshots/device/build details. Also test text scaling, contrast, TalkBack order/labels, touch targets, and selected states that do not rely on color alone.
 
-See [Theme regression matrix](../qa/theme-regression-matrix.md) and [Device QA checklist](../qa/device-checklist.md).
+See [Design regression matrix](../qa/theme-regression-matrix.md) and [Device QA checklist](../qa/device-checklist.md).
