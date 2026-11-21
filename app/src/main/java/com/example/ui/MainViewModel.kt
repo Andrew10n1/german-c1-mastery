@@ -128,7 +128,8 @@ sealed interface AdaptiveProductionEvalUiState {
 data class ExploreUiState(
     val isLoading: Boolean = false,
     val report: ResourceDiscoveryReport? = null,
-    val error: String? = null
+    val error: String? = null,
+    val savedResources: List<GermanLearningResource> = emptyList()
 )
 
 sealed interface AiOrchestrationUiState {
@@ -348,7 +349,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             report = ResourceDiscoveryReport(
                 resources = GermanLearningResourceDiscovery.curatedForExplore(),
                 feedFailures = emptyList()
-            )
+            ),
+            savedResources = emptyList()
         )
     )
     val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
@@ -712,7 +714,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (_exploreState.value.isLoading) return
         val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
             ?.let(C1SkillDomain::fromId)
-        _exploreState.update { it.copy(isLoading = true, error = null) }
+        val currentSaved = _exploreState.value.savedResources
+        _exploreState.update { it.copy(isLoading = true, error = null, savedResources = currentSaved) }
         viewModelScope.launch {
             try {
                 GermanLearningResourceDiscovery.discoverForExplore(
@@ -722,7 +725,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         _exploreState.value = ExploreUiState(
                             isLoading = false,
                             report = report,
-                            error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+                            error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · "),
+                            savedResources = currentSaved
                         )
                     },
                     onFailure = { error ->
@@ -736,6 +740,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+
+    fun toggleSaveResource(resource: GermanLearningResource) {
+        val current = _exploreState.value.savedResources.toMutableList()
+        if (resource.url in current.map { it.url }) {
+            current.removeAll { it.url == resource.url }
+        } else {
+            current.add(resource.copy(origin = com.example.data.resource.ResourceOrigin.CACHED_FEED))
+        }
+        _exploreState.update { it.copy(savedResources = current) }
+    }
+
+    fun isResourceSaved(resource: GermanLearningResource): Boolean =
+        _exploreState.value.savedResources.any { it.url == resource.url }
 
     fun cycleVibeTheme() {
         val all = AppVibeTheme.entries

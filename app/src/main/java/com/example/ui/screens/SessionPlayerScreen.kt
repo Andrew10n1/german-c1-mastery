@@ -1,21 +1,10 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,14 +20,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,9 +46,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.audio.rememberGeminiLiveVoiceController
-import com.example.audio.rememberHybridC1AudioController
-import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
@@ -75,7 +58,10 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
-import com.example.ui.theme.AmbientVibeBackdrop
+import com.example.audio.rememberGeminiLiveVoiceController
+import com.example.audio.rememberHybridC1AudioController
+import com.example.ui.screens.VisualLessonModuleScreen
+import com.example.ui.screens.VisualSessionBeat
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
@@ -88,6 +74,7 @@ import kotlinx.coroutines.launch
  * - Top minimal chrome: Close (X), animated continuous progress bar, step counter & active pillar badge.
  * - Seamless transition at the end into the 3-part Post-Session Report:
  *   1) Total Completion, 2) Diagnostic Findings, 3) Controller Decision.
+ * - Wrapped by ThemedSessionWrapper for theme-specific visual identity.
  */
 @Composable
 fun SessionPlayerScreen(
@@ -229,22 +216,25 @@ fun SessionPlayerScreen(
         label = "sessionLinearProgress"
     )
 
-    AmbientVibeBackdrop(modifier = modifier) {
+    // Wrap with theme-specific session wrapper
+    ThemedSessionWrapper(controlState = controlState, modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 620.dp)
         ) {
-            // MINIMAL BUSUU-STYLE TOP LESSON BAR
+            // MINIMAL BUSUU-STYLE TOP LESSON BAR (overlay on top of theme backdrop)
             LuxuryGlassSurface(
                 shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
                 elevation = 4.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(
@@ -428,136 +418,33 @@ fun SessionPlayerScreen(
                     )
                     OutlinedButton(onClick = { stopAudio(); onExitToHome() }) { Text("Zurück") }
                 } else {
-                    AnimatedContent(
-                        targetState = activeBeat.id,
-                        transitionSpec = {
-                            (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
-                                slideInHorizontally(
-                                    animationSpec = spring(dampingRatio = 0.84f, stiffness = Spring.StiffnessMediumLow)
-                                ) { fullWidth -> fullWidth / 4 } +
-                                scaleIn(initialScale = 0.97f, animationSpec = tween(300)))
-                                .togetherWith(
-                                    fadeOut(tween(200)) +
-                                        slideOutHorizontally(tween(220)) { fullWidth -> -fullWidth / 5 } +
-                                        scaleOut(targetScale = 0.97f, animationSpec = tween(200))
-                                )
+                    // VISUAL-FIRST SESSION BEAT - Imprint/Headway Style
+                    VisualSessionBeat(
+                        beat = activeBeat,
+                        controlState = controlState,
+                        adaptiveProductionEvalState = adaptiveProductionEvalState,
+                        situationEvalState = situationEvalState,
+                        spontaneousEvalState = spontaneousEvalState,
+                        postSessionAdaptation = postSessionAdaptation,
+                        onBeatCompleted = { beatId, beatType ->
+                            onBeatCompleted(beatId, beatType)
+                            advanceToNextSector()
                         },
-                        label = "focusedSessionBeat"
-                    ) { _ ->
-                        when (activeBeat.beatType) {
-                            DailyBeatType.ADAPTIVE_PRODUCTION -> {
-                                EmbeddedAdaptiveProductionBeat(
-                                    beat = activeBeat,
-                                    evalState = adaptiveProductionEvalState,
-                                    onEvaluate = onEvaluateAdaptiveProduction,
-                                    onResetEvaluation = onResetAdaptiveProductionEval,
-                                    onSpeakPhrase = { phrase -> speakGerman(phrase, 1.0f) },
-                                    onSectorDone = { advanceToNextSector() },
-                                    liveVoiceController = liveVoiceController
-                                )
-                            }
-                            DailyBeatType.ADAPTIVE_PROBE_BURST -> {
-                                EmbeddedAdaptiveProbeBeat(
-                                    beat = activeBeat,
-                                    onSubmitProbe = onSubmitQuizProbe,
-                                    onSectorDone = { advanceToNextSector() },
-                                    onSpeakPhrase = { phrase -> speakGerman(phrase, 1.0f) }
-                                )
-                            }
-                            DailyBeatType.BLIND_LISTENING_SCENE -> {
-                                val ex = activeBeat.personalizedExercise
-                                if (ex != null) {
-                                    val scenePlaying = audioController.isPlaying && audioController.activeKey == "dlg_${ex.id}"
-                                    val sceneLoading = audioController.isLoading && audioController.activeKey == "dlg_${ex.id}"
-                                    val adaptedFast = activeBeat.adaptation?.recommendedAudioRate?.coerceAtLeast(1.12f) ?: 1.15f
-                                    EmbeddedBlindListeningBeat(
-                                        ex = ex,
-                                        isPlayingAudio = scenePlaying,
-                                        isLoadingAudio = sceneLoading,
-                                        fastNaturalRate = fastNaturalRate,
-                                        engineBadge = audioController.engineBadge,
-                                        audioErrorMessage = audioController.errorMessage,
-                                        onPlayDialogue = {
-                                            val speed = if (fastNaturalRate) adaptedFast else 0.96f
-                                            audioController.playDialogueScene(ex, speed)
-                                        },
-                                        onToggleSpeed = {
-                                            fastNaturalRate = !fastNaturalRate
-                                            audioController.updateSpeed(if (fastNaturalRate) adaptedFast else 0.96f)
-                                        },
-                                        onSpeakLine = { line -> speakGerman(line, 1.0f) },
-                                        onSectorDone = {
-                                            onBeatCompleted(ex.id, "BLIND_LISTEN")
-                                            advanceToNextSector()
-                                        }
-                                    )
-                                }
-                            }
-                            DailyBeatType.SPONTANEOUS_SPEAKING -> {
-                                val ex = activeBeat.personalizedExercise
-                                if (ex != null) {
-                                    EmbeddedSpontaneousSpeakingBeat(
-                                        ex = ex,
-                                        evalState = spontaneousEvalState,
-                                        onEvaluate = { reply -> onEvaluateSpontaneous(ex, reply) },
-                                        onSpeakPhrase = { phrase -> speakGerman(phrase, 1.0f) },
-                                        onSectorDone = {
-                                            onBeatCompleted(ex.id, "TRANSFER")
-                                            advanceToNextSector()
-                                        },
-                                        liveVoiceController = liveVoiceController
-                                    )
-                                }
-                            }
-                            DailyBeatType.NATIVE_MEDIA_IMMERSION -> {
-                                val mission = activeBeat.mediaMission
-                                if (mission != null) {
-                                    EmbeddedNativeMediaImmersionBeat(
-                                        mission = mission,
-                                        audioController = audioController,
-                                        onSpeakPhrase = { phrase -> speakGerman(phrase, 1.0f) },
-                                        onCompleteMission = { quizOk ->
-                                            onRecordMediaMission(mission.id, quizOk)
-                                            advanceToNextSector()
-                                        }
-                                    )
-                                } else {
-                                    OutlinedButton(onClick = { advanceToNextSector() }) {
-                                        Text("Nächster Schritt →")
-                                    }
-                                }
-                            }
-                            DailyBeatType.SRS_VOCAB_BURST -> {
-                                EmbeddedSrsVocabBurstBeat(
-                                    beat = activeBeat,
-                                    onSpeakExpression = { expr -> speakGerman(expr, 0.98f) },
-                                    onRateCard = onRateSrsCard,
-                                    onSectorDone = { advanceToNextSector() }
-                                )
-                            }
-                            DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> {
-                                SessionVisualBlueprintBeat(
-                                    beat = activeBeat,
-                                    activeTrack = controlState.selectedContextTrack,
-                                    onSpeakPhrase = { phrase -> speakGerman(phrase, 0.98f) },
-                                    onRecordStep = onRecordRepoStep,
-                                    onSectorDone = { advanceToNextSector() },
-                                    onLessonPageChanged = { scrollScope.launch { scrollState.scrollTo(0) } }
-                                )
-                            }
-                            DailyBeatType.LIVE_TACTICAL_TRANSFER -> {
-                                EmbeddedLiveTransferBeat(
-                                    beat = activeBeat,
-                                    situationEvalState = situationEvalState,
-                                    onEvaluateMediation = onEvaluateSituationReply,
-                                    onSpeakCommand = { cmd -> speakGerman(cmd, 1.05f) },
-                                    onSectorDone = { advanceToNextSector() },
-                                    activeTrack = controlState.selectedContextTrack,
-                                    liveVoiceController = liveVoiceController
-                                )
-                            }
-                        }
-                    }
+                        onEvaluateSpontaneous = onEvaluateSpontaneous,
+                        onResetSpontaneousEval = onResetSpontaneousEval,
+                        onRateSrsCard = onRateSrsCard,
+                        onRecordRepoStep = onRecordRepoStep,
+                        onRecordMediaMission = onRecordMediaMission,
+                        onSubmitQuizProbe = onSubmitQuizProbe,
+                        onEvaluateSituationReply = onEvaluateSituationReply,
+                        onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
+                        onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
+                        onResetSituationEval = onResetSituationEval,
+                        onConcludeStint = onConcludeStint,
+                        onAdvanceStintCycle = onAdvanceStintCycle,
+                        onOpenEngineSettings = onOpenEngineSettings,
+                        onExitToHome = onExitToHome
+                    )
                 }
 
                 Spacer(Modifier.height(16.dp))

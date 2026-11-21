@@ -34,6 +34,20 @@ enum class PillarStatusTag(val label: String) {
     MASTERED("C1 Mastered")
 }
 
+data class CalibrationPoint(
+    val difficulty: Int,
+    val predictedSuccess: Float
+)
+
+data class CalibrationSweep(
+    val pillar: C1Pillar,
+    val points: List<CalibrationPoint>,
+    val estimatedTheta: Float,
+    val thetaUncertainty: Float,
+    val infoAtTheta: Float,
+    val needsCalibration: Boolean
+)
+
 data class PillarDiagnosticSnapshot(
     val pillar: C1Pillar,
     val mastery: Float,
@@ -48,7 +62,8 @@ data class PillarDiagnosticSnapshot(
     val accuracyPercent: Int,
     val visualSlidesCompleted: Int,
     val unresolvedMistakesCount: Int,
-    val aiSlidesAddedCount: Int
+    val aiSlidesAddedCount: Int,
+    val calibrationSweep: CalibrationSweep? = null
 )
 
 data class ErrorArchetypeSnapshot(
@@ -125,7 +140,8 @@ enum class DailyBeatType(val shortSectorLabel: String) {
     NATIVE_MEDIA_IMMERSION("Echt-Podcast"),
     SRS_VOCAB_BURST("Satzrahmen"),
     TEXTBOOK_VISUAL_BLUEPRINT("Satzbau"),
-    LIVE_TACTICAL_TRANSFER("Transfer")
+    LIVE_TACTICAL_TRANSFER("Transfer"),
+    DELAYED_TRANSFER("Transfer")
 }
 
 /**

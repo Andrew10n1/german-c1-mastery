@@ -99,6 +99,26 @@ data class SkillEvidenceSnapshot(
     val weakestDimensionScorePercent: Int? = null
 )
 
+enum class RemediationStepType(val id: String, val labelDe: String) {
+    DIAGNOSTIC_PROBE("DIAGNOSTIC_PROBE", "Diagnostischer Feinabgleich"),
+    CORE_THEORY("CORE_THEORY", "Kern-Theorie"),
+    VISUAL_APPLICATION("VISUAL_APPLICATION", "Visuelle Anwendung"),
+    SPEAKING_TRANSFER("SPEAKING_TRANSFER", "Sprech-Transfer"),
+    DELAYED_PROBE("DELAYED_PROBE", "Verzögerte Probe")
+}
+
+data class RemediationStep(
+    val stepNumber: Int,
+    val stepType: RemediationStepType,
+    val titleDe: String,
+    val descriptionDe: String,
+    val estimatedMinutes: Int,
+    val interventionType: AdaptiveInterventionType,
+    val scaffoldLevel: Int,
+    val successCriteriaDe: String,
+    val visualDiagramHint: String
+)
+
 data class AdaptiveRemediationPlan(
     val planId: String,
     val skill: C1SkillDomain,
@@ -114,7 +134,8 @@ data class AdaptiveRemediationPlan(
     val retryRuleDe: String,
     val delayedTransferTaskDe: String,
     val transferDelayHours: Int,
-    val interventionType: AdaptiveInterventionType = AdaptiveInterventionType.CONTRASTIVE_REPAIR
+    val interventionType: AdaptiveInterventionType = AdaptiveInterventionType.CONTRASTIVE_REPAIR,
+    val remediationSteps: List<RemediationStep> = emptyList()
 )
 
 data class AdaptiveProductionPrompt(
@@ -365,6 +386,34 @@ data class AiOrchestrationPlan(
     val newVisualSlide: VisualSlide,
     val newVocabCard: C1VocabCard,
     val newRemediationProbes: List<C1QuizItem>
+)
+
+enum class ContentDomain(
+    val id: String,
+    val labelDe: String,
+    val labelEn: String,
+    val goetheRelevance: Float // 0.0 to 1.0
+) {
+    POLITICS("politics", "Politik & Gesellschaft", "Politics & Society", 0.9f),
+    CULTURE("culture", "Kultur & Medien", "Culture & Media", 0.8f),
+    ENVIRONMENT("environment", "Umwelt & Nachhaltigkeit", "Environment & Sustainability", 0.85f),
+    SCIENCE("science", "Wissenschaft & Technik", "Science & Technology", 0.9f),
+    ECONOMY("economy", "Wirtschaft & Arbeit", "Economy & Work", 0.75f),
+    LAW("law", "Recht & Verwaltung", "Law & Administration", 0.8f),
+    HEALTH("health", "Gesundheit & Soziales", "Health & Social", 0.7f),
+    EDUCATION("education", "Bildung & Forschung", "Education & Research", 0.75f)
+}
+
+data class DomainSpecificContent(
+    val domain: ContentDomain,
+    val pillar: C1Pillar,
+    val visualSlide: VisualSlide,
+    val vocabCard: C1VocabCard,
+    val quizProbes: List<C1QuizItem>,
+    val contextTrack: String, // GENERAL, ENGINEERING, COACHING, SOCIAL
+    val difficultyTier: Int, // 1-4
+    val generatedAt: Long,
+    val qualityScore: Float // 0.0 to 1.0
 )
 
 data class AiMutationReport(

@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
@@ -53,15 +54,9 @@ import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.ui.screens.CoachHomeScreen
-import com.example.ui.screens.ControllerCenterScreen
 import com.example.ui.screens.OnboardingScreen
-import com.example.ui.screens.SessionPlayerScreen
-import com.example.ui.screens.LearningOutcomesScreen
-import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
-import com.example.ui.screens.SpeakHomeScreen
-import com.example.ui.screens.LessonLibraryScreen
-import com.example.ui.screens.RepoUnitStudioScreen
+import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
 import com.example.ui.theme.DockDestinationSpec
@@ -71,47 +66,29 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 const val ROUTE_HUB = "hub"
-const val ROUTE_EXPLORE = "explore"
-const val ROUTE_SPEAK = "speak"
-const val ROUTE_OUTCOMES = "outcomes"
 const val ROUTE_PROFILE = "profile"
-const val ROUTE_CONTROLLER = "controller"
-const val ROUTE_LIBRARY = "library"
-const val ROUTE_LIBRARY_UNIT = "library/unit/{unitId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
+const val ROUTE_ONBOARDING = "onboarding"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
-        label = "Lernen",
+        label = "Session",
         selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
-        testTag = "nav_hub"
+        testTag = "nav_session"
     ),
     DockDestinationSpec(
-        route = ROUTE_SPEAK,
-        label = "Sprechen",
-        selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
-        testTag = "nav_speak"
-    ),
-    DockDestinationSpec(
-        route = ROUTE_OUTCOMES,
-        label = "Fortschritt",
-        selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
-        testTag = "nav_outcomes"
+        route = ROUTE_PROFILE,
+        label = "Profil",
+        selectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
+        testTag = "nav_profile"
     )
 )
 
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
-    ROUTE_SPEAK,
-    ROUTE_OUTCOMES,
-    ROUTE_EXPLORE,
-    ROUTE_CONTROLLER,
-    ROUTE_LIBRARY,
-    ROUTE_LIBRARY_UNIT,
     ROUTE_PROFILE,
     ROUTE_SESSION
 )
@@ -163,10 +140,6 @@ fun GermanC1AppRoot(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
-        currentRoute == ROUTE_EXPLORE ||
-        currentRoute == ROUTE_CONTROLLER ||
-        currentRoute == ROUTE_LIBRARY ||
-        currentRoute == ROUTE_LIBRARY_UNIT ||
         currentRoute == ROUTE_PROFILE
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
@@ -357,91 +330,9 @@ fun GermanC1AppRoot(
                                     openSubScreen("session?startIndex=0")
                                 }
                             },
-                            onOpenController = { openSubScreen(ROUTE_CONTROLLER) },
-                            onOpenExplore = { openSubScreen(ROUTE_EXPLORE) },
+                            onOpenController = { /* Controller rationale now inline in directive */ },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
-                    }
-
-                    composable(ROUTE_CONTROLLER) {
-                        Column(modifier = Modifier.fillMaxSize()) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                TextButton(
-                                    onClick = { popOrGoHome() },
-                                    modifier = Modifier.testTag("controller_back_btn")
-                                ) { Text("← Zurück") }
-                                Text("Warum?", style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
-                            }
-                            ControllerCenterScreen(
-                                controlState = state,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-
-                    composable(ROUTE_EXPLORE) {
-                        Column(modifier = Modifier.fillMaxSize()) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                TextButton(
-                                    onClick = { popOrGoHome() },
-                                    modifier = Modifier.testTag("explore_back_btn")
-                                ) { Text("← Zurück") }
-                                TextButton(
-                                    onClick = { openSubScreen(ROUTE_LIBRARY) },
-                                    modifier = Modifier.testTag("open_library_from_explore_btn")
-                                ) { Text("Lernbibliothek") }
-                            }
-                            ExploreScreen(
-                                state = exploreUiState,
-                                interestTopics = contentInterests,
-                                onRefresh = viewModel::refreshExploreResources,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-
-                    composable(ROUTE_LIBRARY) {
-                        LessonLibraryScreen(
-                            units = viewModel.getAllRepoUnits(),
-                            onOpenUnit = { unit -> openSubScreen("library/unit/${unit.id}") },
-                            onBack = ::popOrGoHome
-                        )
-                    }
-
-                    composable(
-                        route = ROUTE_LIBRARY_UNIT,
-                        arguments = listOf(navArgument("unitId") { type = NavType.StringType })
-                    ) { entry ->
-                        val unit = entry.arguments?.getString("unitId")?.let(viewModel::getExactRepoUnitById)
-                        if (unit == null) {
-                            LessonLibraryScreen(
-                                units = viewModel.getAllRepoUnits(),
-                                onOpenUnit = { selected -> openSubScreen("library/unit/${selected.id}") },
-                                onBack = ::popOrGoHome
-                            )
-                        } else {
-                            LaunchedEffect(unit.id) { viewModel.resetSituationEval() }
-                            RepoUnitStudioScreen(
-                                unit = unit,
-                                activeContextTrack = state.selectedContextTrack,
-                                situationEvalState = situationEvalState,
-                                onSelectContextTrack = viewModel::selectContextTrack,
-                                onStepCompleted = viewModel::recordRepoUnitStep,
-                                onEvaluateSituationReply = { title, prompt, objective, reply, pillar ->
-                                    viewModel.evaluateSituationReply(title, prompt, objective, reply, pillar)
-                                },
-                                onResetSituationEval = viewModel::resetSituationEval,
-                                onBack = ::popOrGoHome
-                            )
-                        }
-                    }
-
-                    composable(ROUTE_SPEAK) {
-                        SpeakHomeScreen(controlState = state)
                     }
 
                     composable(
@@ -507,39 +398,13 @@ fun GermanC1AppRoot(
                             },
                             onOpenEngineSettings = {
                                 navController.popBackStack()
-                                openSubScreen(ROUTE_CONTROLLER)
+                                openSubScreen(ROUTE_PROFILE)
                             },
                             onExitToHome = {
                                 if (!navController.popBackStack(ROUTE_HUB, inclusive = false)) {
                                     navigateTop(ROUTE_HUB)
                                 }
                             }
-                        )
-                    }
-
-                    composable(ROUTE_OUTCOMES) {
-                        LearningOutcomesScreen(
-                            controlState = state,
-                            recordings = speakingRecordings,
-                            observations = learningObservations,
-                            generatedContentVersions = generatedContentVersions,
-                            recordingActionError = recordingActionError,
-                            generatedContentActionError = generatedContentActionError,
-                            onDeleteRecording = viewModel::deleteSpeakingRecording,
-                            onRejectGeneratedContentVersion = viewModel::rejectGeneratedContentVersion,
-                            onSaveBenchmark = { recordingId, transcript, promptId, raterId, fluency, pronunciation, interaction, notes ->
-                                viewModel.recordHumanSpeakingBenchmark(
-                                    recordingId = recordingId,
-                                    transcript = transcript,
-                                    promptId = promptId,
-                                    raterId = raterId,
-                                    fluency = fluency,
-                                    pronunciation = pronunciation,
-                                    interaction = interaction,
-                                    notes = notes
-                                )
-                            },
-                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
                     }
 

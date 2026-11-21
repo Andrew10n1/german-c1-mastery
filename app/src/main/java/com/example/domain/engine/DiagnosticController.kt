@@ -28,6 +28,7 @@ import com.example.data.local.ReadingMissionStepEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
 import com.example.data.local.RepoUnitProgressEntity
 import com.example.data.local.SrsCardStateEntity
+import com.example.domain.engine.ContentGate
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.AdaptiveInterventionType
@@ -189,7 +190,9 @@ class DiagnosticController(
         selectedAction: String,
         rationale: String,
         observationIds: List<String>,
-        createdAt: Long = System.currentTimeMillis()
+        createdAt: Long = System.currentTimeMillis(),
+        confidence: Float = 1.0f,
+        metadataJson: String = "{}"
     ) {
         require(decisionType.isNotBlank() && selectedAction.isNotBlank() && rationale.isNotBlank())
         dao.insertControllerDecisionRecord(
@@ -199,8 +202,10 @@ class DiagnosticController(
                 selectedAction = selectedAction,
                 rationale = rationale,
                 evidenceObservationIdsJson = org.json.JSONArray(observationIds).toString(),
-                controllerVersion = "adaptive-controller-v1",
-                createdAt = createdAt
+                controllerVersion = "adaptive-controller-v2-irt",
+                createdAt = createdAt,
+                confidence = confidence.coerceIn(0f, 1f),
+                metadataJson = metadataJson
             )
         )
     }
@@ -383,6 +388,20 @@ class DiagnosticController(
         val pillarMap = pillars.associateBy { it.pillarId }
 
         // Step 1: Kalman Temporal Projection + Bayesian Pareto 80/20 Marginal ROI per Pillar
+        data class CalibrationPoint(
+            val difficulty: Int,
+            val predictedSuccess: Float
+        )
+
+        data class CalibrationSweep(
+            val pillar: C1Pillar,
+            val points: List<CalibrationPoint>,
+            val estimatedTheta: Float,
+            val thetaUncertainty: Float,
+            val infoAtTheta: Float,
+            val needsCalibration: Boolean
+        )
+
         data class RawPillarCalc(
             val pillar: C1Pillar,
             val mastery: Float,
@@ -394,7 +413,8 @@ class DiagnosticController(
             val accuracy: Int,
             val slidesDone: Int,
             val unresolvedCount: Int,
-            val aiSlidesCount: Int
+            val aiSlidesCount: Int,
+            val calibrationSweep: CalibrationSweep
         )
 
         val rawCalcs = C1Pillar.entries.map { pillar ->
@@ -451,9 +471,29 @@ class DiagnosticController(
 
             val accuracy = if (attempts > 0) ((correct.toFloat() / attempts) * 100f).roundToInt() else mastery.roundToInt()
 
+            // 3-Point Calibration Sweep: Estimate ability at three difficulty points for IRT calibration
+            val calibrationPoints = listOf(
+                CalibrationPoint(1, PsychometricMathEngine.predictedSuccess(mastery, sigma, 1, false)),
+                CalibrationPoint(2, PsychometricMathEngine.predictedSuccess(mastery, sigma, 2, false)),
+                CalibrationPoint(3, PsychometricMathEngine.predictedSuccess(mastery, sigma, 3, false))
+            )
+            val calibrationSweep = CalibrationSweep(
+                pillar = pillar,
+                points = calibrationPoints,
+                estimatedTheta = PsychometricMathEngine.masteryToTheta(mastery),
+                thetaUncertainty = sigma / 22f,
+                infoAtTheta = PsychometricMathEngine.fisherInformation3Pl(
+                    PsychometricMathEngine.masteryToTheta(mastery),
+                    PsychometricMathEngine.difficultyToDiscrimination(tier, false),
+                    PsychometricMathEngine.difficultyToBeta(tier)
+                ),
+                needsCalibration = raw.sigma > 18.5f && raw.attempts < 5
+            )
+
             RawPillarCalc(
                 pillar, mastery, sigma, tier, roiRaw, urgency,
-                attempts, accuracy, slidesDone, unresolvedCount, aiSlidesCount
+                attempts, accuracy, slidesDone, unresolvedCount, aiSlidesCount,
+                calibrationSweep = calibrationSweep
             )
         }.sortedByDescending {
             if (strategyMode == ControllerStrategyMode.PARETO_80_20) it.roiRaw else it.urgency
@@ -486,7 +526,8 @@ class DiagnosticController(
                 accuracyPercent = raw.accuracy,
                 visualSlidesCompleted = raw.slidesDone,
                 unresolvedMistakesCount = raw.unresolvedCount,
-                aiSlidesAddedCount = raw.aiSlidesCount
+                aiSlidesAddedCount = raw.aiSlidesCount,
+                calibrationSweep = raw.calibrationSweep
             )
         }
 
@@ -1096,7 +1137,13 @@ class DiagnosticController(
                 "c1_relevant",
                 "plausible_distractors",
                 "explanation_quality",
-                "answer_index_consistency"
+                "answer_index_consistency",
+                "difficulty_suitability",
+                "c1_relevance_heuristic",
+                "duplicate_detection",
+                "basic_naturalness",
+                "educational_value",
+                "answer_validity_deterministic"
             )
             require(
                 qualityChecks.length() == requiredChecks.size &&
@@ -1155,6 +1202,8 @@ class DiagnosticController(
                 ),
                 gateResult = gateResult
             )
+            // Register in duplicate detector for future deduplication
+            ContentGate.registerApprovedQuiz(item)
         }
         return taggedItems
     }
@@ -1753,60 +1802,56 @@ class DiagnosticController(
         } else {
             "quiz-${skill?.id?.lowercase() ?: "general"}-v1"
         }
-        persistLearningObservation(
-            LearningObservationEntity(
-                observationId = "quiz_${item.id}_$now",
-                sessionId = null,
-                taskType = taskType,
-                itemVersion = assessmentVersion,
-                pillarId = item.pillar.id,
-                scorePercent = if (isCorrect) 100 else 0,
-                dimensionsJson = JSONObject(mapOf("correct" to isCorrect)).toString(),
-                rawEvidenceJson = JSONObject(
-                    mapOf(
-                        "selectedIndex" to selectedIndex,
-                        "correctIndex" to item.correctIndex,
-                        "responseTimeMs" to responseTimeMs,
-                        "difficulty" to item.difficulty,
-                        "aiGenerated" to item.isAiGenerated,
-                        "itemId" to item.id,
-                        "remediationTaskId" to item.remediationTaskId,
-                        "remediationStage" to item.remediationStage,
-                        "sourceResourceTitle" to item.sourceResourceTitle,
-                        "sourceResourceUrl" to item.sourceResourceUrl
-                    )
-                ).toString(),
-                evaluatorVersion = "psychometric-3pl-rt-v2",
-                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
-                isValid = true,
-                validityReason = null,
-                promptId = null,
-                recordingUri = null,
-                createdAt = now,
-                skillId = skill?.id
-            ),
-            pillar = item.pillar,
-            masteryUpdate = updatedPillar
-        )
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+                responseTimeMs = responseTimeMs,
+                automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f)
+            )
+            persistLearningObservation(
+                LearningObservationEntity(
+                    observationId = "quiz_${item.id}_$now",
+                    sessionId = null,
+                    taskType = taskType,
+                    itemVersion = assessmentVersion,
+                    pillarId = item.pillar.id,
+                    scorePercent = if (isCorrect) 100 else 0,
+                    dimensionsJson = JSONObject(mapOf(
+                        "correct" to isCorrect,
+                        "automaticity" to posterior.automaticity.name
+                    )).toString(),
+                    rawEvidenceJson = nonBinaryEvidence,
+                    evaluatorVersion = "psychometric-3pl-rt-v2",
+                    confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                    isValid = true,
+                    validityReason = null,
+                    promptId = null,
+                    recordingUri = null,
+                    createdAt = now,
+                    skillId = skill?.id
+                ),
+                pillar = item.pillar,
+                masteryUpdate = updatedPillar
+            )
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
         if (stage == ADAPTIVE_STAGE_TRANSFER && taskId != null) {
+            val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+                responseTimeMs = responseTimeMs,
+                automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f)
+            )
             recordLearningObservation(
                 observationId = "transfer_${taskId}_${item.id}_$now",
                 taskType = "DELAYED_TRANSFER",
                 itemVersion = assessmentVersion,
                 pillar = null,
                 scorePercent = if (isCorrect) 100 else 0,
-                dimensionsJson = JSONObject(mapOf("correct" to isCorrect)).toString(),
-                rawEvidenceJson = JSONObject(
-                    mapOf(
-                        "taskId" to taskId,
-                        "itemId" to item.id,
-                        "difficulty" to item.difficulty,
-                        "responseTimeMs" to responseTimeMs
-                    )
-                ).toString(),
+                dimensionsJson = JSONObject(mapOf(
+                    "correct" to isCorrect,
+                    "automaticity" to posterior.automaticity.name
+                )).toString(),
+                rawEvidenceJson = nonBinaryEvidence,
                 evaluatorVersion = "psychometric-3pl-rt-v2",
                 confidence = posterior.fisherInformation.coerceIn(0f, 1f),
                 isValid = true,
@@ -2067,7 +2112,25 @@ class DiagnosticController(
                 dao.upsertAllPrunedContent(prunedEntities)
             }
 
+            // Validate AI-generated content before persisting
             val slide = plan.newVisualSlide
+            val slideGate = ContentGate.evaluateSlide(
+                ContentGate.SlideCandidate(
+                    headline = slide.headline,
+                    subheadline = slide.subheadline,
+                    formulaBefore = slide.formulaBefore,
+                    formulaAfter = slide.formulaAfter,
+                    highlightRule = slide.highlightRule,
+                    keyInsight = slide.keyInsight,
+                    microExampleDe = slide.microExampleDe,
+                    microExampleGloss = slide.microExampleGloss,
+                    commonTrap = slide.commonTrap,
+                    pillar = slide.pillar
+                )
+            )
+            if (slideGate is ContentGate.SlideGateDecision.Fail) {
+                throw IllegalStateException("AI-generated slide failed content gate: ${slideGate.report.failures.joinToString(", ")}")
+            }
             dao.insertAiSlide(
                 AiGeneratedSlideEntity(
                     id = slide.id,
@@ -2087,6 +2150,23 @@ class DiagnosticController(
             )
 
             val vocab = plan.newVocabCard
+            val vocabGate = ContentGate.evaluateVocab(
+                ContentGate.VocabCandidate(
+                    id = vocab.id,
+                    expression = vocab.expression,
+                    grammarTag = vocab.grammarTag,
+                    register = vocab.register,
+                    meaningEn = vocab.meaningEn,
+                    exampleDe = vocab.exampleDe,
+                    trapWarning = vocab.trapWarning,
+                    visualHint = vocab.visualHint,
+                    pillar = vocab.pillar
+                ),
+                curriculum
+            )
+            if (vocabGate is ContentGate.VocabGateDecision.Fail) {
+                throw IllegalStateException("AI-generated vocab failed content gate: ${vocabGate.report.failures.joinToString(", ")}")
+            }
             dao.insertAiVocab(
                 AiGeneratedVocabEntity(
                     id = vocab.id,
@@ -2102,11 +2182,37 @@ class DiagnosticController(
                     createdAt = now
                 )
             )
+            ContentGate.registerApprovedVocab(vocab)
 
             val quizEntities = plan.newRemediationProbes.map { q ->
                 q.toAiGeneratedQuizEntity(now)
             }
             if (quizEntities.isNotEmpty()) {
+                // Validate each quiz item
+                plan.newRemediationProbes.forEachIndexed { index, q ->
+                    val candidate = ContentGate.ContentGateCandidate(
+                        id = q.id,
+                        promptDe = q.promptDe,
+                        contextSnippet = q.contextSnippet,
+                        options = q.options,
+                        correctIndex = q.correctIndex,
+                        difficulty = q.difficulty,
+                        explanationDe = q.explanationDe,
+                        explanationEn = q.explanationEn,
+                        trapNote = q.trapNote,
+                        archetype = q.archetype,
+                        pillar = q.pillar,
+                        visualDiagram = q.visualDiagram
+                    )
+                    // Note: AI-generated probes from orchestration don't have AI review, so they'll be NeedsReview
+                    // We accept them but log warnings
+                    val gate = ContentGate.evaluate(candidate, null, curriculum)
+                    if (gate is ContentGate.ContentGateDecision.Fail) {
+                        throw IllegalStateException("AI-generated quiz item $index failed content gate: ${gate.report.failures.joinToString(", ")}")
+                    }
+                    // Register approved quiz for duplicate detection
+                    ContentGate.registerApprovedQuiz(q)
+                }
                 dao.insertAllAiQuiz(quizEntities)
             }
 
@@ -2510,6 +2616,11 @@ class DiagnosticController(
         }
 
         val score = when (rating) { 1 -> 0; 2 -> 45; 3 -> 75; else -> 95 }
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+            responseTimeMs = null,
+            automaticityIndex = if (rating == 4) 0.9f else if (rating == 3) 0.7f else 0.4f,
+            confidenceRating = when (rating) { 1 -> 0.3f; 2 -> 0.5f; 3 -> 0.7f; else -> 0.9f }
+        )
         recordLearningObservation(
             observationId = "srs_${card.id}_$now",
             sessionId = null,
@@ -2524,16 +2635,7 @@ class DiagnosticController(
                     "assisted" to false
                 )
             ).toString(),
-            rawEvidenceJson = JSONObject(
-                mapOf(
-                    "retrievabilityBefore" to schedule.retrievabilityNow,
-                    "stabilityDays" to schedule.stabilityDays,
-                    "difficulty" to schedule.difficulty,
-                    "lapses" to schedule.lapses,
-                    "previousReviewAt" to prev?.lastReviewedAt,
-                    "recallGapMs" to prev?.lastReviewedAt?.let { now - it }
-                )
-            ).toString(),
+            rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "local-srs-v1",
             confidence = 0.65f,
             isValid = true,
@@ -2681,6 +2783,11 @@ class DiagnosticController(
     ) {
         ensureInitialized()
         val now = System.currentTimeMillis()
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+            automaticityIndex = feedback.confidence,
+            confidenceRating = feedback.confidence,
+            metacognitiveNote = "Situation: ${feedback.registerVerdict}"
+        )
         recordLearningObservation(
             observationId = "situation_${scenarioTitle.hashCode()}_$now",
             sessionId = null,
@@ -2689,15 +2796,7 @@ class DiagnosticController(
             pillar = pillar,
             scorePercent = feedback.scorePercent,
             dimensionsJson = JSONObject(feedback.dimensionScores).toString(),
-            rawEvidenceJson = JSONObject(
-                mapOf(
-                    "reply" to userReply,
-                    "registerVerdict" to feedback.registerVerdict,
-                    "strengths" to feedback.strengthsDe,
-                    "upgradedResponse" to feedback.upgradedResponseDe,
-                    "takeaway" to feedback.keyTakeawayDe
-                )
-            ).toString(),
+            rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "gemini-situation-v2",
             confidence = feedback.confidence,
             isValid = true,
@@ -2766,6 +2865,11 @@ class DiagnosticController(
     ) {
         recordPersonalizedBeat(exercise.id, "SPONTANEOUS_SPEAK")
         val now = System.currentTimeMillis()
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+            automaticityIndex = eval.confidence,
+            confidenceRating = eval.confidence,
+            metacognitiveNote = "Category: ${eval.primaryErrorCategory.labelDe}; Translation artifact: ${eval.detectedTranslationArtifactDe}"
+        )
         recordLearningObservation(
             observationId = "spontaneous_${exercise.id}_$now",
             sessionId = null,
@@ -2774,15 +2878,7 @@ class DiagnosticController(
             pillar = exercise.mappedPillar,
             scorePercent = eval.naturalnessPercent,
             dimensionsJson = JSONObject(eval.dimensionScores).toString(),
-            rawEvidenceJson = JSONObject(
-                mapOf(
-                    "reply" to userReply,
-                    "meaningCommunicated" to eval.meaningCommunicatedWell,
-                    "category" to eval.primaryErrorCategory.id,
-                    "translationArtifact" to eval.detectedTranslationArtifactDe,
-                    "alternatives" to eval.naturalAlternatives
-                )
-            ).toString(),
+            rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "gemini-speaking-v2",
             confidence = eval.confidence,
             isValid = true,
@@ -2832,6 +2928,10 @@ class DiagnosticController(
             )
         )
 
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+            automaticityIndex = if (quizCorrect) 0.8f else 0.4f,
+            confidenceRating = if (quizCorrect) 0.7f else 0.4f
+        )
         recordLearningObservation(
             observationId = "media_${missionId}_$now",
             sessionId = null,
@@ -2840,7 +2940,7 @@ class DiagnosticController(
             pillar = pillar,
             scorePercent = if (quizCorrect) 100 else 0,
             dimensionsJson = JSONObject(mapOf("quizCorrect" to quizCorrect)).toString(),
-            rawEvidenceJson = JSONObject(mapOf("missionId" to missionId)).toString(),
+            rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "media-quiz-v1",
             confidence = 0.5f,
             isValid = true,

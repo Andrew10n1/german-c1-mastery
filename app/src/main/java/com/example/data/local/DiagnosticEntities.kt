@@ -363,7 +363,9 @@ data class ControllerDecisionRecordEntity(
     val rationale: String,
     val evidenceObservationIdsJson: String,
     val controllerVersion: String,
-    val createdAt: Long
+    val createdAt: Long,
+    val confidence: Float = 1.0f,
+    val metadataJson: String = "{}"
 )
 
 @Entity(

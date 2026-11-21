@@ -7,6 +7,8 @@ import com.example.domain.model.AdaptiveInterventionType
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.SkillEvidenceSnapshot
+import com.example.domain.model.RemediationStep
+import com.example.domain.model.RemediationStepType
 import org.json.JSONException
 import org.json.JSONObject
 import kotlin.math.roundToInt
@@ -31,7 +33,108 @@ object AdaptiveRemediationPlanner {
             retryRuleDe = task.retryRuleDe,
             delayedTransferTaskDe = task.delayedTransferTaskDe,
             transferDelayHours = task.transferDelayHours,
-            interventionType = intervention
+            interventionType = intervention,
+            remediationSteps = buildRemediationSteps(skill, pillar, intervention, task.scaffoldingLevel)
+        )
+    }
+
+    private fun buildRemediationSteps(
+        skill: C1SkillDomain,
+        pillar: C1Pillar,
+        intervention: AdaptiveInterventionType,
+        scaffoldingLevel: Int
+    ): List<RemediationStep> {
+        return listOf(
+            RemediationStep(
+                stepNumber = 1,
+                stepType = RemediationStepType.DIAGNOSTIC_PROBE,
+                titleDe = "Diagnostischer Feinabgleich",
+                descriptionDe = "Präzise 3PL-IRT Sonde identifiziert den exakten Wissensbruchpunkt.",
+                estimatedMinutes = 3,
+                interventionType = intervention,
+                scaffoldLevel = scaffoldingLevel,
+                successCriteriaDe = "Mindestens 2 von 3 Items korrekt; Antwortzeit < 8s für L2+ Items.",
+                visualDiagramHint = when (pillar) {
+                    C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
+                    C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
+                    C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
+                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
+                    C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
+                }
+            ),
+            RemediationStep(
+                stepNumber = 2,
+                stepType = RemediationStepType.CORE_THEORY,
+                titleDe = "Kern-Theorie: Visuelle Konzept-Klärung",
+                descriptionDe = "Vorher→Nachher Diagramm mit Mikro-Beispiel & Falle – 80/20 Fokus auf das eine Muster.",
+                estimatedMinutes = 5,
+                interventionType = AdaptiveInterventionType.VISUAL_EXPLANATION,
+                scaffoldLevel = scaffoldingLevel,
+                successCriteriaDe = "Lerner erklärt das Muster in eigenen Worten; Checkpoint-Frage korrekt beantwortet.",
+                visualDiagramHint = when (pillar) {
+                    C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
+                    C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
+                    C1Pillar.SATZGEFUEGE -> "SENTENCE_BRACKET_ARCH"
+                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
+                    C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
+                }
+            ),
+            RemediationStep(
+                stepNumber = 3,
+                stepType = RemediationStepType.VISUAL_APPLICATION,
+                titleDe = "Visuelle Anwendung: Kontrast-Paare & Clause-Snap",
+                descriptionDe = "Minimalpaare nebeneinander; Lerner wählt & begründet; dann Clause-Snap Puzzle lösen.",
+                estimatedMinutes = 4,
+                interventionType = AdaptiveInterventionType.CONTRASTIVE_REPAIR,
+                scaffoldLevel = (scaffoldingLevel - 1).coerceAtLeast(0),
+                successCriteriaDe = "3 von 4 Kontrast-Paaren korrekt; Clause-Snap in < 60s gelöst.",
+                visualDiagramHint = when (pillar) {
+                    C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
+                    C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
+                    C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
+                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
+                    C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
+                }
+            ),
+            RemediationStep(
+                stepNumber = 4,
+                stepType = RemediationStepType.SPEAKING_TRANSFER,
+                titleDe = "Sprech-Transfer: Freie Produktion im Kontext",
+                descriptionDe = "Spontane Äußerung (30–60s) im Track-Kontext (AMG/911, BVB, Esslingen) – Zielform 1× natürlich einbauen.",
+                estimatedMinutes = 5,
+                interventionType = AdaptiveInterventionType.SPONTANEOUS_PRODUCTION,
+                scaffoldLevel = (scaffoldingLevel - 1).coerceAtLeast(0),
+                successCriteriaDe = "Zielform idiomatisch & registertreffend verwendet; keine Lehnübersetzung; Flüssigkeit ≥ 70%.",
+                visualDiagramHint = when (pillar) {
+                    C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
+                    C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
+                    C1Pillar.SATZGEFUEGE -> "SENTENCE_BRACKET_ARCH"
+                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
+                    C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
+                }
+            ),
+            RemediationStep(
+                stepNumber = 5,
+                stepType = RemediationStepType.DELAYED_PROBE,
+                titleDe = "Verzögerte Probe: 24h+ Retention & Transfer Check",
+                descriptionDe = "Nach ≥ 24h: Neues Item同类 (parallel item) ohne Hinweis – misst echtes Behalten & Transfer.",
+                estimatedMinutes = 2,
+                interventionType = AdaptiveInterventionType.DELAYED_TRANSFER,
+                scaffoldLevel = 0,
+                successCriteriaDe = "Korrekt & schnell (< 7s) ohne Hinweis; beweist konsolidiertes Wissen, nicht Kurzzeitgedächtnis.",
+                visualDiagramHint = when (pillar) {
+                    C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
+                    C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
+                    C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
+                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
+                    C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
+                }
+            )
         )
     }
 
@@ -204,7 +307,20 @@ object AdaptiveRemediationPlanner {
                 focus.skill == C1SkillDomain.READING || focus.skill == C1SkillDomain.LISTENING ->
                     AdaptiveInterventionType.AUTHENTIC_CONTEXT
                 else -> AdaptiveInterventionType.CONTRASTIVE_REPAIR
-            }
+            },
+            remediationSteps = buildRemediationSteps(
+                focus.skill,
+                targetPillar,
+                when {
+                    average < 55 -> AdaptiveInterventionType.VISUAL_EXPLANATION
+                    focus.skill == C1SkillDomain.SPEAKING || focus.skill == C1SkillDomain.WRITING ->
+                        AdaptiveInterventionType.SCAFFOLDED_RETRIEVAL
+                    focus.skill == C1SkillDomain.READING || focus.skill == C1SkillDomain.LISTENING ->
+                        AdaptiveInterventionType.AUTHENTIC_CONTEXT
+                    else -> AdaptiveInterventionType.CONTRASTIVE_REPAIR
+                },
+                scaffolding
+            )
         )
     }
 
@@ -227,7 +343,13 @@ object AdaptiveRemediationPlanner {
             retryRuleDe = "Bei unzureichender Evidenz wird kein Score gespeichert; der Controller erstellt später einen neuen Text.",
             delayedTransferTaskDe = "Nach mindestens 24 Stunden die Argumentation eines neuen Textes aus einem anderen Themenbereich erschließen.",
             transferDelayHours = 24,
-            interventionType = AdaptiveInterventionType.AUTHENTIC_CONTEXT
+            interventionType = AdaptiveInterventionType.AUTHENTIC_CONTEXT,
+            remediationSteps = buildRemediationSteps(
+                C1SkillDomain.READING,
+                C1Pillar.RHETORIK,
+                AdaptiveInterventionType.AUTHENTIC_CONTEXT,
+                0
+            )
         )
 
     private fun defaultPillar(skill: C1SkillDomain): C1Pillar = when (skill) {

@@ -204,6 +204,34 @@ object StintSequenceOptimizer {
             )
         }
 
+        // --- CANDIDATE H: Delayed Transfer (when adaptive task is in DELAYED_TRANSFER stage) ---
+        if (adaptiveTask != null && adaptiveTask.stage == "DELAYED_TRANSFER" && remediationPlan != null) {
+            val label = remediationPlan.skill.labelDe
+            // Transfer uses the same production prompts but with transfer-specific adaptation
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_transfer_${adaptiveTask.taskId}_${adaptiveTask.stage}_${adaptiveTask.cycleNumber}",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.DELAYED_TRANSFER,
+                    title = "Verzögerter Transfer · $label",
+                    controllerReason = "Transfer nach ${adaptiveTask.transferDelayHours}h · ${remediationPlan.delayedTransferTaskDe}",
+                    estimatedMinutes = 8,
+                    targetPillar = remediationPlan.targetPillar,
+                    evPerMinute = 900f, // High priority but slightly below active production
+                    adaptation = BeatAdaptationSpec(
+                        adaptationBadge = "NATIVE ${label.uppercase()} · VERZÖGERTE ÜBERTRAGUNG",
+                        modifiedConstraintDe = remediationPlan.delayedTransferTaskDe,
+                        scaffoldingLevel = remediationPlan.scaffoldingLevel,
+                        targetLatencySeconds = 10,
+                        recommendedAudioRate = 1.0f
+                    ),
+                    remediationPlan = remediationPlan,
+                    adaptiveTask = adaptiveTask,
+                    adaptiveProductionPrompts = adaptiveProductionPrompts
+                )
+            )
+        }
+
         // --- CANDIDATE B & C: Priority 1 Blind Listening (Gemini Studio Multi-Speaker) & Priority 2 Spontaneous Speaking ---
         if (prioritizedPersonalized.isNotEmpty()) {
             val rankedEx = prioritizedPersonalized[stintOffset % prioritizedPersonalized.size]
@@ -558,17 +586,20 @@ object StintSequenceOptimizer {
             DailyBeatType.ADAPTIVE_PROBE_BURST -> 0.90f
             DailyBeatType.ADAPTIVE_PRODUCTION -> 0.88f
             DailyBeatType.LIVE_TACTICAL_TRANSFER -> 0.88f
+            DailyBeatType.DELAYED_TRANSFER -> 1.05f
         }
         CognitiveLoadLevel.ELEVATED -> when (beatType) {
             DailyBeatType.BLIND_LISTENING_SCENE,
             DailyBeatType.NATIVE_MEDIA_IMMERSION,
-            DailyBeatType.SRS_VOCAB_BURST -> 1.06f
+            DailyBeatType.SRS_VOCAB_BURST,
+            DailyBeatType.DELAYED_TRANSFER -> 1.06f
             else -> 0.98f
         }
         CognitiveLoadLevel.FRESH -> when (beatType) {
             DailyBeatType.SPONTANEOUS_SPEAKING,
             DailyBeatType.LIVE_TACTICAL_TRANSFER,
-            DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> 1.08f
+            DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
+            DailyBeatType.DELAYED_TRANSFER -> 1.08f
             else -> 1.02f
         }
         CognitiveLoadLevel.OPTIMAL -> 1.0f
@@ -591,7 +622,8 @@ object StintSequenceOptimizer {
                 pool.firstOrNull {
                     it.beatType == DailyBeatType.BLIND_LISTENING_SCENE ||
                         it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION ||
-                        it.beatType == DailyBeatType.SRS_VOCAB_BURST
+                        it.beatType == DailyBeatType.SRS_VOCAB_BURST ||
+                        it.beatType == DailyBeatType.DELAYED_TRANSFER
                 }
             else -> pool.maxByOrNull { it.evPerMinute }
         }
