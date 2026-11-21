@@ -348,13 +348,26 @@ fun VisualLessonScreen(
                                         }
                                     }
                                 }
-                                if (checkpointAnswer != null) {
-                                    Text(
-                                        text = cp.feedback,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = EmeraldSage
-                                    )
-                                }
+                Text(
+                    text = persona.badgeDe,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (selected) palette.primaryAccent else palette.textPrimary
+                )
+                if (selected) {
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = palette.primaryAccent.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = "AKTIV",
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                    }
+                }
+            }
                             }
                         }
                     }
