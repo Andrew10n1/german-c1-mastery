@@ -78,7 +78,6 @@ import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.roadmapSlotForIndex
 import com.example.ui.components.visualIllustrationResFor
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.CobaltBright
 import com.example.ui.theme.CoralCrimson
 import com.example.ui.theme.DeepInk
 import com.example.ui.theme.contentColorOnAccent
