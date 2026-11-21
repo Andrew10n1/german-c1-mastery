@@ -19,16 +19,24 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
+import com.example.ui.components.ThemeIcon
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -36,10 +44,10 @@ import com.example.ui.theme.contentColorOnAccent
 fun CoachHomeScreen(
     controlState: MasterControlState,
     learningObservations: List<LearningObservationEntity>,
-    onSelectDuration: (Int) -> Unit,
     onStartSession: (Int) -> Unit,
     onOpenController: () -> Unit,
-    onOpenLibrary: () -> Unit,
+    onOpenExplore: () -> Unit = {},
+    onOpenProfile: () -> Unit = {},
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
     modifier: Modifier = Modifier
@@ -81,6 +89,14 @@ fun CoachHomeScreen(
                     Text("Hallo, Owner", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                     Text("Bereit für C1?", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                 }
+                IconButton(
+                    onClick = onOpenProfile,
+                    modifier = Modifier
+                        .testTag("open_profile_btn")
+                        .semantics { contentDescription = "Einstellungen öffnen" }
+                ) {
+                    ThemeIcon(icon = AppIcon.SETTINGS, tint = palette.primaryAccent)
+                }
             }
 
             Text(
@@ -114,6 +130,20 @@ fun CoachHomeScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )
+
+            TextButton(
+                onClick = onOpenController,
+                modifier = Modifier.testTag("open_why_btn")
+            ) {
+                Text("Warum?")
+            }
+
+            OutlinedButton(
+                onClick = onOpenExplore,
+                modifier = Modifier.fillMaxWidth().testTag("open_explore_btn")
+            ) {
+                Text("Entdecken")
+            }
 
             Button(
                 onClick = { onStartSession(controlState.directive.estimatedMinutes) },

@@ -14,10 +14,12 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,7 +34,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -68,7 +69,6 @@ import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
-import kotlinx.coroutines.delay
 
 const val ROUTE_HUB = "hub"
 const val ROUTE_EXPLORE = "explore"
@@ -80,43 +80,40 @@ const val ROUTE_LIBRARY = "library"
 const val ROUTE_LIBRARY_UNIT = "library/unit/{unitId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
-private fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
+internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
-        label = "Learn",
+        label = "Lernen",
         selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         testTag = "nav_hub"
     ),
     DockDestinationSpec(
-        route = ROUTE_EXPLORE,
-        label = "Explore",
-        selectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
-        testTag = "nav_explore"
-    ),
-    DockDestinationSpec(
         route = ROUTE_SPEAK,
-        label = "Speak",
+        label = "Sprechen",
         selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
         unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
         route = ROUTE_OUTCOMES,
-        label = "Progress",
+        label = "Fortschritt",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
         unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
-        testTag = "nav_progress"
+        testTag = "nav_outcomes"
     )
 )
 
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
-    ROUTE_EXPLORE,
     ROUTE_SPEAK,
     ROUTE_OUTCOMES,
-    ROUTE_PROFILE
+    ROUTE_EXPLORE,
+    ROUTE_CONTROLLER,
+    ROUTE_LIBRARY,
+    ROUTE_LIBRARY_UNIT,
+    ROUTE_PROFILE,
+    ROUTE_SESSION
 )
 
 class MainActivity : ComponentActivity() {
@@ -160,14 +157,17 @@ fun GermanC1AppRoot(
     val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
     val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
     val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
-    val aiOrchestrationState by viewModel.aiOrchestrationState.collectAsStateWithLifecycle()
-    val lastPruneCount by viewModel.lastPruneCount.collectAsStateWithLifecycle()
     var pendingAutoStartSession by remember { mutableStateOf(false) }
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val isFocusedSubScreen = currentRoute?.startsWith("session") == true || currentRoute == ROUTE_CONTROLLER || currentRoute == ROUTE_LIBRARY || currentRoute == ROUTE_LIBRARY_UNIT
+    val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
+        currentRoute == ROUTE_EXPLORE ||
+        currentRoute == ROUTE_CONTROLLER ||
+        currentRoute == ROUTE_LIBRARY ||
+        currentRoute == ROUTE_LIBRARY_UNIT ||
+        currentRoute == ROUTE_PROFILE
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -352,104 +352,56 @@ fun GermanC1AppRoot(
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
-                            onSelectDuration = { minutes -> viewModel.setDailyGoal(minutes) },
                             onStartSession = { minutes ->
                                 viewModel.startSessionWithDuration(minutes) {
                                     openSubScreen("session?startIndex=0")
                                 }
                             },
                             onOpenController = { openSubScreen(ROUTE_CONTROLLER) },
-                            onOpenLibrary = { openSubScreen(ROUTE_LIBRARY) }
+                            onOpenExplore = { openSubScreen(ROUTE_EXPLORE) },
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
                     }
 
-                    composable(ROUTE_CONTROLLER) { controllerEntry ->
-                        var launchPending by remember(controllerEntry) { mutableStateOf(false) }
-                        var launchRequestId by remember(controllerEntry) { mutableIntStateOf(0) }
-                        var launchTimedOut by remember(controllerEntry) { mutableStateOf(false) }
-
-                        LaunchedEffect(adaptiveTaskPreparationError) {
-                            if (adaptiveTaskPreparationError != null && launchPending) {
-                                launchPending = false
-                                launchRequestId++
-                            }
-                        }
-                        LaunchedEffect(launchPending) {
-                            if (launchPending) {
-                                // The ViewModel can return without invoking onReady on a preparation failure.
-                                delay(60_000L)
-                                launchPending = false
-                                launchRequestId++
-                                launchTimedOut = true
-                            }
-                        }
+                    composable(ROUTE_CONTROLLER) {
                         Column(modifier = Modifier.fillMaxSize()) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 TextButton(
                                     onClick = { popOrGoHome() },
                                     modifier = Modifier.testTag("controller_back_btn")
                                 ) { Text("← Zurück") }
-                                Text("Controller", style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+                                Text("Warum?", style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
                             }
                             ControllerCenterScreen(
                                 controlState = state,
-                                selectedVibeTheme = vibeTheme,
-                                aiOrchestrationState = aiOrchestrationState,
-                                lastPruneCount = lastPruneCount,
-                                onSelectVibeTheme = viewModel::selectVibeTheme,
-                                onSelectContextTrack = viewModel::selectContextTrack,
-                                onRunAiOptimizer = viewModel::runAiCurriculumOptimizer,
-                                onRunParetoPruneSweep = viewModel::runParetoPruneSweep,
-                                onRestorePrunedItem = viewModel::restorePrunedItem,
-                                // Legacy parameter name: this starts the configured session, not a separate repair mode.
-                                onLaunchMistakeRepair = {
-                                    if (!launchPending && !isPreparingAdaptiveTask) {
-                                        launchPending = true
-                                        launchTimedOut = false
-                                        launchRequestId++
-                                        val requestId = launchRequestId
-                                        viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
-                                            if (launchPending && launchRequestId == requestId) {
-                                                launchPending = false
-                                                // Ignore callbacks after leaving this controller visit.
-                                                if (navController.currentBackStackEntry == controllerEntry) {
-                                                    openSubScreen("session?startIndex=0")
-                                                }
-                                            }
-                                        }
-                                    }
-                                },
-                                isSessionPreparing = launchPending || isPreparingAdaptiveTask,
-                                sessionPreparationError = adaptiveTaskPreparationError ?: if (launchTimedOut) {
-                                    "Die Vorbereitung hat zu lange gedauert. Bitte später erneut versuchen."
-                                } else null,
-                                onSelectStrategy = viewModel::setStrategyMode,
-                                onUpdateDailyGoal = viewModel::setDailyGoal,
-                                onResetTelemetry = { viewModel.resetDiagnostics(reopenOnboarding = false) },
-                                onSetCommanderEnabled = viewModel::setCommanderEnabled,
-                                onPinFocusPillar = viewModel::pinFocusPillarInCommander,
-                                onToggleBeatType = viewModel::toggleBeatTypeInCommander,
-                                onSetAudioSpeed = viewModel::setCommanderAudioSpeed,
-                                onSetDifficultyOffset = viewModel::setCommanderDifficultyOffset,
-                                onResetCommanderAutopilot = viewModel::resetCommanderToAutopilot,
-                                resourceState = exploreUiState,
-                                onRefreshResources = viewModel::refreshExploreResources,
-                                onMoveSessionBeat = viewModel::moveSessionBeat,
-                                onRemoveSessionBeat = viewModel::removeSessionBeat,
-                                onAddSessionBeat = viewModel::addSessionBeat,
-                                onResetSessionQueue = viewModel::resetSessionQueue,
-                                onRegenerateSessionQueue = viewModel::regenerateSessionQueue,
                                 modifier = Modifier.weight(1f)
                             )
                         }
                     }
 
                     composable(ROUTE_EXPLORE) {
-                        ExploreScreen(
-                            state = exploreUiState,
-                            interestTopics = contentInterests,
-                            onRefresh = viewModel::refreshExploreResources
-                        )
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                TextButton(
+                                    onClick = { popOrGoHome() },
+                                    modifier = Modifier.testTag("explore_back_btn")
+                                ) { Text("← Zurück") }
+                                TextButton(
+                                    onClick = { openSubScreen(ROUTE_LIBRARY) },
+                                    modifier = Modifier.testTag("open_library_from_explore_btn")
+                                ) { Text("Lernbibliothek") }
+                            }
+                            ExploreScreen(
+                                state = exploreUiState,
+                                interestTopics = contentInterests,
+                                onRefresh = viewModel::refreshExploreResources,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
 
                     composable(ROUTE_LIBRARY) {
@@ -587,29 +539,36 @@ fun GermanC1AppRoot(
                                     notes = notes
                                 )
                             },
-                            onOpenProfile = { navigateTop(ROUTE_PROFILE) }
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
                     }
 
                     composable(ROUTE_PROFILE) {
-                        ProfileScreen(
-                            selectedTheme = vibeTheme,
-                            dailyGoalMinutes = state.dailyGoalMinutes,
-                            selectedTrack = state.selectedContextTrack,
-                            isAutoRotateTrack = state.isAutoRotateTrack,
-                            selectedInterests = contentInterests,
-                            learnerProfile = learnerProfile,
-                            learnerDataDeletionError = learnerDataDeletionError,
-                            pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
-                            offlineAssessmentQueueError = offlineAssessmentQueueError,
-                            onSelectTheme = viewModel::selectVibeTheme,
-                            onSelectGoal = viewModel::setDailyGoal,
-                            onSelectTrack = viewModel::selectContextTrack,
-                            onToggleInterest = viewModel::toggleContentInterest,
-                            onSaveLearnerProfile = viewModel::saveLearnerProfile,
-                            onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
-                            onDeleteAllLearnerData = viewModel::deleteAllLearnerData
-                        )
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            TextButton(
+                                onClick = { popOrGoHome() },
+                                modifier = Modifier.testTag("profile_back_btn")
+                            ) { Text("← Zurück") }
+                            ProfileScreen(
+                                selectedTheme = vibeTheme,
+                                dailyGoalMinutes = state.dailyGoalMinutes,
+                                selectedTrack = state.selectedContextTrack,
+                                isAutoRotateTrack = state.isAutoRotateTrack,
+                                selectedInterests = contentInterests,
+                                learnerProfile = learnerProfile,
+                                learnerDataDeletionError = learnerDataDeletionError,
+                                pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
+                                offlineAssessmentQueueError = offlineAssessmentQueueError,
+                                onSelectTheme = viewModel::selectVibeTheme,
+                                onSelectGoal = viewModel::setDailyGoal,
+                                onSelectTrack = viewModel::selectContextTrack,
+                                onToggleInterest = viewModel::toggleContentInterest,
+                                onSaveLearnerProfile = viewModel::saveLearnerProfile,
+                                onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
+                                onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
 
                 }

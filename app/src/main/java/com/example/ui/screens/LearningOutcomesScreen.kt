@@ -111,10 +111,10 @@ fun LearningOutcomesScreen(
             }
             IconButton(
                 onClick = onOpenProfile,
-                modifier = Modifier.semantics { contentDescription = "Profil öffnen" }
+                modifier = Modifier.semantics { contentDescription = "Einstellungen öffnen" }
             ) {
                 ThemeIcon(
-                    icon = AppIcon.PROFILE,
+                    icon = AppIcon.SETTINGS,
                     tint = LocalVibePalette.current.primaryAccent
                 )
             }

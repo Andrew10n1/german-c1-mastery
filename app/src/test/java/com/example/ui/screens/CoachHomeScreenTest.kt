@@ -38,10 +38,10 @@ class CoachHomeScreenTest {
                 CoachHomeScreen(
                     controlState = controlState,
                     learningObservations = emptyList(),
-                    onSelectDuration = {},
                     onStartSession = { startedMinutes.add(it) },
                     onOpenController = {},
-                    onOpenLibrary = {}
+                    onOpenExplore = {},
+                    onOpenProfile = {}
                 )
             }
         }
