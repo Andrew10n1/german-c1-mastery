@@ -47,6 +47,9 @@ jobs:
             -validity 2 \
             -dname "CN=Temporary CI Build"
 
+      - name: Fetch whisper.cpp sources
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
