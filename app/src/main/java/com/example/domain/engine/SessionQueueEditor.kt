@@ -12,8 +12,10 @@ object SessionQueueEditor {
         available: List<DailySessionBeat>,
         automatic: List<DailySessionBeat>
     ): List<DailySessionBeat> {
-        if (order == null) return automatic
-        val byType = available.associateBy { it.beatType }
+        // A type-only edit cannot represent a durable ordered lesson. Preserve the
+        // selected whole unit (or the explicit single-stage short mode) unchanged.
+        if (order == null || automatic.any { it.authenticLessonId != null }) return automatic
+        val byType = available.filter { it.authenticLessonId == null }.associateBy { it.beatType }
         val edited = order.distinct().mapNotNull(byType::get)
         return (edited.ifEmpty { automatic }).mapIndexed { index, beat ->
             beat.copy(sectorNumber = index + 1)

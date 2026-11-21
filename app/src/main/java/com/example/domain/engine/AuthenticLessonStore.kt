@@ -55,7 +55,7 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
             AuthenticLessonEntity(lessonId, mission.id, epochDay, fingerprint(learnerBrief),
                 mission.title, mission.externalUrl,
                 "Original repository tasks. External media provenance must be checked independently.",
-                "NOT_REQUESTED", null, "{}", now, now),
+                "NOT_REQUESTED", null, JSONObject().put("learnerBrief", learnerBrief).toString(), now, now),
             stages
         )
     }
@@ -74,7 +74,8 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         require(existing.resourceId == mission.id)
         if (dao.claimGeneration(lessonId, now()) != 1) return dao.get(lessonId)
         try {
-            val generated = generator.generate(mission, learnerBrief).getOrThrow()
+            val frozenBrief = JSONObject(existing.validatedPayloadJson).optString("learnerBrief", learnerBrief)
+            val generated = generator.generate(mission, frozenBrief).getOrThrow()
             val stages = dao.stages(lessonId)
             require(generated.keys == stages.map { it.ordinal.toString() }.toSet()) { "Generation must cover the exact ordered lesson stages" }
             val payloads = stages.associate { stage ->
