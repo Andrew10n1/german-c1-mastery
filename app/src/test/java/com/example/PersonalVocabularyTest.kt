@@ -59,7 +59,7 @@ class GermanWordTapTargetsTest {
     @Test fun germanWordsUseComposeOffsetsAndIgnorePunctuation() {
         val text = "Öl-Filter, größere Straße!"
         assertEquals(listOf("Öl-Filter", "größere", "Straße"), GermanWordTapTargets.inText(text).map { it.word })
-        assertNull(GermanWordTapTargets.at(text, 8))
+        assertNull(GermanWordTapTargets.at(text, 9))
         assertEquals("größere", GermanWordTapTargets.at(text, 11)!!.word)
         assertEquals(text, GermanWordTapTargets.sentenceAt(text, 11))
     }

@@ -11,9 +11,12 @@ import java.util.concurrent.TimeUnit
 /** Bounded public-source fetch, no cookies/credentials, no redirects to local/private network addresses. */
 internal object PublicLearningSourceFetch {
     private val client = OkHttpClient.Builder().followRedirects(false).followSslRedirects(false)
-        .dns { host -> InetAddress.getAllByName(host).toList().also { addresses ->
-            require(addresses.isNotEmpty() && addresses.all(::isPublicAddress)) { "Private network sources are not supported" }
-        } }
+        .dns(object : okhttp3.Dns {
+            override fun lookup(hostname: String): List<InetAddress> =
+                InetAddress.getAllByName(hostname).toList().also { addresses ->
+                    require(addresses.isNotEmpty() && addresses.all(::isPublicAddress)) { "Private network sources are not supported" }
+                }
+        })
         .connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
     suspend fun text(url: String, maxBytes: Int = 1_500_000): String = withContext(Dispatchers.IO) {
         var next = url
