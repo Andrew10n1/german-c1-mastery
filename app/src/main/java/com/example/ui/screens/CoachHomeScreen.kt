@@ -28,6 +28,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -70,6 +72,8 @@ fun CoachHomeScreen(
     learningObservations: List<LearningObservationEntity>,
     onSelectDuration: (Int) -> Unit,
     onStartSession: (Int) -> Unit,
+    onOpenController: () -> Unit,
+    onOpenLibrary: () -> Unit,
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
     modifier: Modifier = Modifier
@@ -171,6 +175,22 @@ fun CoachHomeScreen(
                         VibeSignatureMark(theme = palette.theme, modifier = Modifier.size(width = 92.dp, height = 66.dp), opacity = 0.90f)
                     }
                 }
+            }
+
+            OutlinedButton(
+                onClick = onOpenController,
+                modifier = Modifier.fillMaxWidth().testTag("open_controller_btn"),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text("Controller öffnen · Session bearbeiten")
+            }
+
+            OutlinedButton(
+                onClick = onOpenLibrary,
+                modifier = Modifier.fillMaxWidth().testTag("open_library_btn"),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text("Lernbibliothek öffnen · Visual Lessons")
             }
 
             Text(

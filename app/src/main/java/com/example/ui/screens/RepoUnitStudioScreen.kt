@@ -48,6 +48,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -91,7 +92,6 @@ fun RepoUnitStudioScreen(
     onStepCompleted: (String, String) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onResetSituationEval: () -> Unit,
-    onLaunchPillarDrill: (C1Pillar) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -521,16 +521,17 @@ fun RepoUnitStudioScreen(
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Button(
                                             onClick = {
-                                                onStepCompleted(unit.id, "SITUATION")
+                                                val submittedReply = userReply.trim()
+                                                if (submittedReply.isBlank()) return@Button
                                                 onEvaluateSituationReply(
                                                     "${unit.title} (${activeContextTrack.shortLabel})",
                                                     partnerPrompt,
                                                     turnGoal,
-                                                    userReply.ifBlank { unit.content.controlledModel },
+                                                    submittedReply,
                                                     unit.mappedPillar
                                                 )
                                             },
-                                            enabled = situationEvalState !is SituationEvalUiState.Loading,
+                                            enabled = userReply.isNotBlank() && situationEvalState !is SituationEvalUiState.Loading,
                                             colors = ButtonDefaults.buttonColors(
                                                 containerColor = palette.primaryAccent,
                                                 contentColor = contentColorOnAccent(palette.primaryAccent)
@@ -572,6 +573,9 @@ fun RepoUnitStudioScreen(
 
                                     when (situationEvalState) {
                                         is SituationEvalUiState.Success -> {
+                                            LaunchedEffect(situationEvalState) {
+                                                onStepCompleted(unit.id, "SITUATION")
+                                            }
                                             val fb = situationEvalState.feedback
                                             LuxuryGlassSurface(
                                                 shape = RoundedCornerShape(20.dp),
@@ -630,7 +634,7 @@ fun RepoUnitStudioScreen(
                                 studioTab++
                                 if (studioTab == 2) onStepCompleted(unit.id, "BOOK")
                             } else {
-                                onLaunchPillarDrill(unit.mappedPillar)
+                                onBack()
                             }
                         },
                         colors = ButtonDefaults.buttonColors(
@@ -645,8 +649,8 @@ fun RepoUnitStudioScreen(
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(
-                            if (studioTab < 3) "Weiter (${studioTab + 2}/4)" else "Adaptive Unit-Probe",
+                            Text(
+                            if (studioTab < 3) "Weiter (${studioTab + 2}/4)" else "Fertig",
                             fontWeight = FontWeight.Bold
                         )
                     }

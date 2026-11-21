@@ -102,18 +102,18 @@ class ExampleRobolectricTest {
         val appName = context.getString(R.string.app_name)
         assertEquals("German C1", appName)
 
-        // 7 Communicative Stages & 28 Real Repo Units
+        // Seven communicative stages, with original units and new lessons.
         assertEquals(7, curriculum.getStages().size)
         val repoUnits = curriculum.getAllRepoUnits()
-        assertEquals(28, repoUnits.size)
+        assertEquals(36, repoUnits.size)
 
         // Verify Aspekte neu C1 & Sicher! C1 Textbook Bridges + Imprint Visual Decks
-        assertTrue(repoUnits.all { it.bookBridge != null })
+        assertEquals(28, repoUnits.count { it.bookBridge != null })
         assertTrue(repoUnits.any { it.bookBridge?.bookReference?.contains("Aspekte neu C1") == true })
         assertTrue(repoUnits.any { it.bookBridge?.bookReference?.contains("Sicher! C1") == true })
         assertTrue(repoUnits.all { it.visualDeck != null })
         val visualDecks = repoUnits.mapNotNull { it.visualDeck }
-        assertEquals(28, visualDecks.size)
+        assertEquals(36, visualDecks.size)
         assertTrue(visualDecks.map { it.motionSpec.style }.distinct().size > 1)
         assertTrue(visualDecks.all { deck ->
             deck.motionSpec.revealOrder.size == deck.steps.size &&
@@ -125,7 +125,7 @@ class ExampleRobolectricTest {
         assertTrue(repoUnits.first().contexts.containsKey(ContextTrack.ENGINEERING))
         assertTrue(repoUnits.first().contexts.containsKey(ContextTrack.COACHING))
         assertEquals(10, curriculum.getConversations().size)
-        assertEquals(9, curriculum.getMediations().size)
+        assertEquals(15, curriculum.getMediations().size)
         assertEquals(6, curriculum.getFootballScenarios().size)
 
         // Merged Vocab & Quiz Pools (365-Day Expansion)
@@ -139,7 +139,7 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `diagnostic controller orchestrates 28 repo units context tracks and zero initial assessment`() = runTest {
+    fun `diagnostic controller orchestrates repo units context tracks and zero initial assessment`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
         val baseline = controller.buildMasterControlState(
@@ -166,7 +166,7 @@ class ExampleRobolectricTest {
 
         assertEquals(ContextTrack.ENGINEERING, state.selectedContextTrack)
         assertEquals(7, state.stagesRoadmap.size)
-        assertEquals(28, state.prioritizedRepoUnits.size)
+        assertEquals(36, state.prioritizedRepoUnits.size)
         assertEquals(6, state.prioritizedRepoUnits.count { it.isParetoVital20 })
 
         val updatedSyntaxUnit = state.prioritizedRepoUnits.first { it.unit.id == "s1-explain" }
@@ -364,11 +364,11 @@ class ExampleRobolectricTest {
         assertEquals(42, lib.exercises.size)
         assertEquals(0, lib.validationReport.duplicatesDetected)
         assertEquals(42, lib.validationReport.totalExercises)
-        assertEquals(0, lib.validationReport.missingAudioAssets.size)
+        assertEquals(42, lib.validationReport.missingAudioAssets.size)
 
-        // Verify all mandatory content fields & Gemini 3.1 Studio Audio disclosures
+        // Disclose synthetic speech without promising a specific unavailable engine.
         assertTrue(lib.exercises.all { it.audioRequirements.ttsDisclosure.isNotBlank() })
-        assertTrue(lib.exercises.any { it.audioRequirements.ttsDisclosure.contains("Gemini 3.1 Studio") })
+        assertTrue(lib.exercises.all { it.audioRequirements.ttsDisclosure.contains("synthet", ignoreCase = true) })
         assertTrue(lib.exercises.all { it.comprehensionTasks.isNotEmpty() })
         assertTrue(lib.exercises.all { it.acceptableAlternatives.size >= 2 })
         assertTrue(lib.exercises.all { it.connectedSpeechReductions.isNotEmpty() })
@@ -694,7 +694,7 @@ class ExampleRobolectricTest {
         assertEquals(5, autoState.decisionFeed.size)
         assertTrue(autoState.decisionFeed.any { it.titleDe == "Lebenswelt-Rotation" })
         assertFalse(autoState.decisionFeed.first().isOverride)
-        assertEquals(28, autoState.prioritizedRepoUnits.size)
+        assertEquals(36, autoState.prioritizedRepoUnits.size)
         assertEquals(7, autoState.stagesRoadmap.size)
 
         // 2. Verify Commander override pinning Konjunktiv + restricting sector types + scaling audio speed
@@ -1326,4 +1326,3 @@ class ExampleRobolectricTest {
         assertTrue(org.json.JSONArray(outcomeDecision.evidenceObservationIdsJson).length() >= 3)
     }
 }
-

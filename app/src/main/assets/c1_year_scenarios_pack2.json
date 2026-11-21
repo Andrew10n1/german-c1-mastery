@@ -16,7 +16,7 @@
         "deliveryStyle": "Präzises, schnelles Entwicklungs-Meeting mit kritischen Zwischenfragen",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Ingenieursstandard",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -94,7 +94,7 @@
         "deliveryStyle": "Angespannte Taskforce-Atmosphäre mit präzisem Nachbohren",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -172,7 +172,7 @@
         "deliveryStyle": "Ruhiges, prüfendes Abteilungsleiter-Gespräch auf Augenhöhe",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -250,7 +250,7 @@
         "deliveryStyle": "Emotionales Platzumfeld mit lautem Zwischenruf und defensiver Elternreaktion",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch am Sportplatz",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -329,7 +329,7 @@
         "deliveryStyle": "Leidenschaftliche, schnelle Trainerrunde mit Fachbegriffen und Gegenargumenten",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch / Süddeutsch gemischt",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -407,7 +407,7 @@
         "deliveryStyle": "Klare, formelle Prüfungssituation mit pointierter Rückfrage",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch (Prüfungskommission)",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -485,7 +485,7 @@
         "deliveryStyle": "Engagierter Dialog auf Augenhöhe mit Unterbrechungsimpuls",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -549,7 +549,7 @@
     },
     {
       "id": "yr_alltag_16",
-      "scenarioFamilyId": "fam_alltag_kasse",
+      "scenarioFamilyId": "fam_everyday_kasse_service",
       "title": "Wohnungsübergabe / Nebenkostenabrechnung in Esslingen: Sachlich Belegeinsicht verlangen",
       "skill": "COLLOCATIONS_PARTICLES",
       "subskill": "Formell-höfliche Reklamation ohne Eskalation im Mietverhältnis",
@@ -563,7 +563,7 @@
         "deliveryStyle": "Bürgerlich-freundlicher, aber bestimmter Vermieterton",
         "speakerCount": 2,
         "regionalVariety": "Schwäbisch-Standard",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [

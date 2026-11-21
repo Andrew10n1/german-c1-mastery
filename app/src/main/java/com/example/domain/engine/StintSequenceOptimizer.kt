@@ -21,7 +21,8 @@ import kotlin.math.roundToInt
 data class OptimizedStintPlan(
     val orderedBeats: List<DailySessionBeat>,
     val decisionHeadlineDe: String,
-    val modificationsCount: Int
+    val modificationsCount: Int,
+    val availableBeats: List<DailySessionBeat> = emptyList()
 )
 
 /**
@@ -538,7 +539,8 @@ object StintSequenceOptimizer {
         return OptimizedStintPlan(
             orderedBeats = ordered,
             decisionHeadlineDe = reasonDe,
-            modificationsCount = modCount
+            modificationsCount = modCount,
+            availableBeats = tunedCandidates
         )
     }
 
