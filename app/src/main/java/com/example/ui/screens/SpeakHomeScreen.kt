@@ -160,10 +160,10 @@ private fun CategoryTile(
             .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(18.dp),
-        color = palette.cardSurface,
+        color = if (selected) palette.imprintStageBg else palette.cardSurface,
         border = BorderStroke(
-            width = 1.dp,
-            color = if (selected) palette.primaryAccent else palette.borderStroke
+            width = if (selected) 1.5.dp else 1.dp,
+            color = if (selected) palette.primaryAccent.copy(alpha = 0.78f) else palette.borderStroke
         )
     ) {
         Column(
@@ -187,6 +187,19 @@ private fun CategoryTile(
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = if (selected) palette.primaryAccent else palette.textPrimary
                 )
+                if (selected) {
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = palette.primaryAccent.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = "AKTIV",
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                    }
+                }
             }
             Text(
                 text = persona.scenarioHookDe,
