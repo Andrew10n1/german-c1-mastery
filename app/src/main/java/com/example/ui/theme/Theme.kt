@@ -87,6 +87,7 @@ fun GermanC1Theme(
         textSecondary = animateThemeColor(target.textSecondary, "textSecondary"),
         heroTintTop = animateThemeColor(target.heroTintTop, "heroTintTop"),
         heroTintBottom = animateThemeColor(target.heroTintBottom, "heroTintBottom"),
+        heroSecondaryAccent = animateThemeColor(target.heroSecondaryAccent, "heroSecondaryAccent"),
         heroDrawableRes = target.heroDrawableRes,
         ambientGlow = animateThemeColor(target.ambientGlow, "ambientGlow"),
         surfaceBorderRim = animateThemeColor(target.surfaceBorderRim, "surfaceBorderRim"),
