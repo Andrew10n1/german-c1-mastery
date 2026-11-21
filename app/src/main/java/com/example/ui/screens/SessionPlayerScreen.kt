@@ -21,10 +21,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +61,7 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
+import com.example.ui.WritingEvalUiState
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.audio.rememberHybridC1AudioController
 import com.example.ui.screens.VisualLessonModuleScreen
@@ -83,6 +87,7 @@ fun SessionPlayerScreen(
     spontaneousEvalState: SpontaneousEvalUiState,
     situationEvalState: SituationEvalUiState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
+    writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
@@ -93,6 +98,8 @@ fun SessionPlayerScreen(
     onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
+    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
     onConcludeStint: (Int, Long, Int) -> Unit,
@@ -140,7 +147,7 @@ fun SessionPlayerScreen(
             audioController.stop()
             liveVoiceController.stopSession()
         }
-    }
+    )
 
     BackHandler {
         stopAudio()
@@ -170,7 +177,7 @@ fun SessionPlayerScreen(
                 completedBeats.size,
                 sessionStartedAtMs,
                 controlState.dailyGoalMinutes
-            )
+            }
         }
     }
 
@@ -260,7 +267,7 @@ fun SessionPlayerScreen(
                                 imageVector = Icons.Rounded.Close,
                                 contentDescription = "Session beenden",
                                 tint = palette.textPrimary
-                            )
+                            }
                         }
 
                         LinearProgressIndicator(
@@ -286,7 +293,9 @@ fun SessionPlayerScreen(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
+                        }
                     }
+                }
 
                     val activeBeat = pinnedBeat
                     if (!stintCompleted && activeBeat != null) {
@@ -423,6 +432,7 @@ fun SessionPlayerScreen(
                         beat = activeBeat,
                         controlState = controlState,
                         adaptiveProductionEvalState = adaptiveProductionEvalState,
+                        writingEvalState = writingEvalState,
                         situationEvalState = situationEvalState,
                         spontaneousEvalState = spontaneousEvalState,
                         postSessionAdaptation = postSessionAdaptation,
@@ -438,6 +448,8 @@ fun SessionPlayerScreen(
                         onSubmitQuizProbe = onSubmitQuizProbe,
                         onEvaluateSituationReply = onEvaluateSituationReply,
                         onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
+                        onEvaluateWriting = onEvaluateWriting,
+                        onSaveWritingSubmission = onSaveWritingSubmission,
                         onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
                         onResetSituationEval = onResetSituationEval,
                         onConcludeStint = onConcludeStint,
@@ -450,5 +462,5 @@ fun SessionPlayerScreen(
                 Spacer(Modifier.height(16.dp))
             }
         }
-    }
+    )
 }

@@ -26,7 +26,6 @@ add_library(whisper_jni SHARED
 
 target_include_directories(whisper_jni PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    "${CMAKE_CURRENT_SOURCE_DIR}/whisper.cpp/include"
 )
 
 target_link_libraries(whisper_jni PRIVATE

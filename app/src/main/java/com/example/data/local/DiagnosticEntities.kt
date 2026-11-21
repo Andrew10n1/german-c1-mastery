@@ -155,6 +155,19 @@ data class SpeakingRecordingEntity(
     val createdAt: Long
 )
 
+@Entity(tableName = "writing_submissions")
+data class WritingSubmissionEntity(
+    @PrimaryKey val submissionId: String,
+    val promptId: String,
+    val writingType: String,
+    val draftText: String,
+    val feedbackJson: String,
+    val rewrittenText: String?,
+    val scorePercent: Int,
+    val attemptNumber: Int,
+    val createdAt: Long
+)
+
 @Entity(tableName = "error_patterns")
 data class ErrorPatternEntity(
     @PrimaryKey val archetypeId: String,

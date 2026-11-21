@@ -123,6 +123,7 @@ fun GermanC1AppRoot(
     val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
+    val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
@@ -325,7 +326,6 @@ fun GermanC1AppRoot(
                     composable(ROUTE_PLAN) {
                         DailyPlanNavigatorScreen(
                             controlState = state,
-                            openSubScreen = { route -> openSubScreen(route) },
                             onStartSession = {
                                 openSubScreen("session?startIndex=0")
                             },
@@ -345,7 +345,6 @@ fun GermanC1AppRoot(
                                     openSubScreen("session?startIndex=0")
                                 }
                             },
-                            onOpenController = { /* Controller rationale now inline in directive */ },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
                     }
@@ -362,11 +361,11 @@ fun GermanC1AppRoot(
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
                         SessionPlayerScreen(
                             controlState = state,
-                            openSubScreen = { route -> openSubScreen(route) },
                             initialBeatIndex = startIndex,
                             spontaneousEvalState = spontaneousEvalState,
                             situationEvalState = situationEvalState,
                             adaptiveProductionEvalState = adaptiveProductionEval,
+                            writingEvalState = writingEvalState,
                             postSessionAdaptation = postSessionAdaptation,
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
@@ -398,6 +397,8 @@ fun GermanC1AppRoot(
                                 viewModel.evaluateSituationReply(title, prompt, obj, reply, pillar)
                             },
                             onEvaluateAdaptiveProduction = viewModel::evaluateAdaptiveProductionResponse,
+                            onEvaluateWriting = viewModel::evaluateWriting,
+                            onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {
                                 viewModel.resetSituationEval()

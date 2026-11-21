@@ -807,8 +807,8 @@ private fun ErrorDnaCard(controlState: MasterControlState) {
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
                         )
-                        archetype?.diagnosticTip?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        archetype?.let { found ->
+                            Text(found.labelDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
                     }
                 }

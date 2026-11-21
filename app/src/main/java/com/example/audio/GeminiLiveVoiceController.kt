@@ -27,9 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.example.ai.GeminiC1Service
-import com.example.data.curriculum.C1CurriculumRepository
-import com.example.data.local.AppDatabase
-import com.example.data.local.SpeakingRecordingEntity
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.model.C1SkillDomain
 import com.example.ai.GeminiApiClient
@@ -135,8 +132,7 @@ class GeminiLiveVoiceController(
 ) {
     private val diagnosticController by lazy {
         DiagnosticController(
-            dao = AppDatabase.getInstance(context).diagnosticDao(),
-            curriculum = C1CurriculumRepository(context),
+            context = context,
             geminiService = geminiService
         )
     }
@@ -497,17 +493,14 @@ class GeminiLiveVoiceController(
                 }
             }
             try {
-                AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
-                    SpeakingRecordingEntity(
-                        recordingId = recordingId,
-                        promptId = activePersona.id,
-                        taskType = "LIVE_ROLEPLAY",
-                        audioUri = savedRecordingUri,
-                        transcript = transcript,
-                        assessmentObservationId = null,
-                        evaluatorVersion = "pending-audio-evaluation",
-                        createdAt = System.currentTimeMillis()
-                    )
+                diagnosticController.recordSpeakingRecording(
+                    recordingId = recordingId,
+                    promptId = activePersona.id,
+                    taskType = "LIVE_ROLEPLAY",
+                    audioUri = savedRecordingUri,
+                    transcript = transcript,
+                    assessmentObservationId = null,
+                    evaluatorVersion = "pending-audio-evaluation"
                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Could not persist speaking transcript history", e)
@@ -586,17 +579,14 @@ class GeminiLiveVoiceController(
                                     recordingUri = savedRecordingUri,
                                     skillDomain = C1SkillDomain.SPEAKING
                                 )
-                                AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
-                                    SpeakingRecordingEntity(
-                                        recordingId = recordingId,
-                                        promptId = activePersona.id,
-                                        taskType = "LIVE_ROLEPLAY",
-                                        audioUri = savedRecordingUri,
-                                        transcript = transcript,
-                                        assessmentObservationId = observationId,
-                                        evaluatorVersion = "gemini-audio-phoneme-alignment-v1",
-                                        createdAt = System.currentTimeMillis()
-                                    )
+                                diagnosticController.recordSpeakingRecording(
+                                    recordingId = recordingId,
+                                    promptId = activePersona.id,
+                                    taskType = "LIVE_ROLEPLAY",
+                                    audioUri = savedRecordingUri,
+                                    transcript = transcript,
+                                    assessmentObservationId = observationId,
+                                    evaluatorVersion = "gemini-audio-phoneme-alignment-v1"
                                 )
                             }
                         }
@@ -626,17 +616,14 @@ class GeminiLiveVoiceController(
                             recordingUri = savedRecordingUri,
                             skillDomain = C1SkillDomain.SPEAKING
                         )
-                        AppDatabase.getInstance(context).diagnosticDao().upsertSpeakingRecording(
-                            SpeakingRecordingEntity(
-                                recordingId = recordingId,
-                                promptId = activePersona.id,
-                                taskType = "LIVE_ROLEPLAY",
-                                audioUri = savedRecordingUri,
-                                transcript = transcript,
-                                assessmentObservationId = observationId,
-                                evaluatorVersion = "evaluation-failed",
-                                createdAt = System.currentTimeMillis()
-                            )
+                        diagnosticController.recordSpeakingRecording(
+                            recordingId = recordingId,
+                            promptId = activePersona.id,
+                            taskType = "LIVE_ROLEPLAY",
+                            audioUri = savedRecordingUri,
+                            transcript = transcript,
+                            assessmentObservationId = observationId,
+                            evaluatorVersion = "evaluation-failed"
                         )
                         withContext(Dispatchers.Main) {
                             errorMessage = "Aussprachebewertung fehlgeschlagen: ${failure.localizedMessage ?: "unbekannter Fehler"}"

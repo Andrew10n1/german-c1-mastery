@@ -512,6 +512,16 @@ fun AnimatedVisualSceneHero(
                         drawLine(Color.White, Offset(cx, cy), Offset(nx, ny), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
                         drawCircle(AmberBright, radius = 6.dp.toPx(), center = Offset(cx, cy))
                     }
+
+                    else -> {
+                        drawCircle(color = AmberBright.copy(alpha = 0.22f), radius = 34.dp.toPx() * pulse, center = Offset(w * 0.5f, h * 0.5f))
+                        drawRoundRect(
+                            color = EmeraldSage,
+                            topLeft = Offset(w * 0.34f, h * 0.38f),
+                            size = Size(w * 0.32f, h * 0.24f),
+                            cornerRadius = CornerRadius(12.dp.toPx())
+                        )
+                    }
                 }
             }
 
@@ -565,6 +575,7 @@ private fun sceneBadgeTitle(type: VisualSceneType): String = when (type) {
     VisualSceneType.FUNINO_PITCH_SPLIT -> "FUNIÑO & PLATZ-SPLIT"
     VisualSceneType.PARTICLE_TONE_DIAL -> "PARTIKEL-TONWAAGE"
     VisualSceneType.MULTI_SPEAKER_TABLE -> "3ER-GESPRÄCHSRADAR"
+    else -> "FACHKONTEXT"
 }
 
 /**

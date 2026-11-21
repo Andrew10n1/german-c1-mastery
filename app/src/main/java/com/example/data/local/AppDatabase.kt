@@ -33,9 +33,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ContentGateResultEntity::class,
         ControllerDecisionRecordEntity::class,
         ReadingMissionStepEntity::class,
-        OfflineAssessmentQueueEntity::class
+        OfflineAssessmentQueueEntity::class,
+        WritingSubmissionEntity::class
     ],
-    version = 15,
+    version = 16,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -362,6 +363,24 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS writing_submissions (
+                        submissionId TEXT NOT NULL PRIMARY KEY,
+                        promptId TEXT NOT NULL,
+                        writingType TEXT NOT NULL,
+                        draftText TEXT NOT NULL,
+                        feedbackJson TEXT NOT NULL,
+                        rewrittenText TEXT,
+                        scorePercent INTEGER NOT NULL,
+                        attemptNumber INTEGER NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -374,7 +393,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_11_12,
             MIGRATION_12_13,
             MIGRATION_13_14,
-            MIGRATION_14_15
+            MIGRATION_14_15,
+            MIGRATION_15_16
         )
 
         fun getInstance(context: Context): AppDatabase {

@@ -3,6 +3,7 @@ package com.example.data.curriculum
 import android.content.Context
 import com.example.domain.model.AuditGapResolutionItem
 import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
@@ -10,7 +11,9 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.GoetheExamModuleAudit
 import com.example.domain.model.GoetheSpeakingScenario
+import com.example.domain.model.ScenarioFormat
 import com.example.domain.model.MediaImmersionMission
+import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.ScenarioFamily
 import com.example.domain.model.VisualDiagramType
@@ -25,6 +28,7 @@ data class LoadedYearExpansion(
     val rawAuditReport: YearReleaseAuditReport,
     val extraFamilies: List<ScenarioFamily>,
     val extraExercises: List<PersonalizedExercise>,
+    val readingPassages: List<C1ReadingPassage>,
     val mediaMissions: List<MediaImmersionMission>,
     val authenticListeningMissions: List<AuthenticListeningMission>,
     val goetheSpeakingScenarios: List<GoetheSpeakingScenario>,
@@ -50,13 +54,20 @@ object YearExpansionLoader {
             val missionsRoot = JSONObject(readAssetFile(context, "c1_year_authentic_missions.json"))
             val speakingRoot = JSONObject(readAssetFile(context, "c1_year_speaking_scenarios.json"))
             val writingRoot = JSONObject(readAssetFile(context, "c1_year_writing_prompts.json"))
+            val generalDomainRoot = JSONObject(readAssetFile(context, "c1_new_domain_scenarios.json"))
+            val readingRoot = JSONObject(readAssetFile(context, "c1_reading_passages.json"))
 
-            val extraFamilies = parseFamilies(auditRoot.optJSONArray("extraScenarioFamilies"))
+            val extraFamilies = (
+                parseFamilies(auditRoot.optJSONArray("extraScenarioFamilies")) +
+                    parseFamilies(generalDomainRoot.optJSONArray("newScenarioFamilies"))
+                ).distinctBy { it.id }
             val extraExercises = (
                 PersonalizedLibraryLoader.parseExercisesArray(pack1Root.optJSONArray("exercises")) +
                     PersonalizedLibraryLoader.parseExercisesArray(pack2Root.optJSONArray("exercises")) +
-                    PersonalizedLibraryLoader.parseExercisesArray(pack3Root.optJSONArray("exercises"))
+                    PersonalizedLibraryLoader.parseExercisesArray(pack3Root.optJSONArray("exercises")) +
+                    PersonalizedLibraryLoader.parseExercisesArray(generalDomainRoot.optJSONArray("newExercises"))
                 ).distinctBy { it.id }
+            val readingPassages = parseReadingPassages(readingRoot.optJSONArray("readingPassages"))
 
             val missions = (
                 parseMediaMissions(auditRoot.optJSONArray("mediaImmersionMissions")) +
@@ -78,6 +89,7 @@ object YearExpansionLoader {
                 rawAuditReport = parsedAudit,
                 extraFamilies = extraFamilies,
                 extraExercises = extraExercises,
+                readingPassages = readingPassages,
                 mediaMissions = missions,
                 authenticListeningMissions = authenticMissions,
                 goetheSpeakingScenarios = goetheSpeakingScenarios,
@@ -154,6 +166,35 @@ object YearExpansionLoader {
                 environment = f.optString("environment"),
                 visualTheme = VisualSceneType.fromRaw(f.optString("visualTheme")),
                 description = f.optString("description")
+            )
+        }
+    }
+
+    private fun parseReadingPassages(arr: JSONArray?): List<C1ReadingPassage> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val passage = arr.getJSONObject(i)
+            val taskArray = passage.optJSONArray("comprehensionTasks") ?: JSONArray()
+            val tasks = (0 until taskArray.length()).map { ti ->
+                val task = taskArray.getJSONObject(ti)
+                ReadingComprehensionTask(
+                    type = task.optString("type"),
+                    question = task.optString("question"),
+                    options = task.optJSONArray("options").toStringList(),
+                    correctIndex = task.optInt("correctIndex", 0),
+                    explanation = task.optString("explanation")
+                )
+            }
+            C1ReadingPassage(
+                id = passage.getString("id"),
+                domain = passage.optString("domain"),
+                textType = passage.optString("textType"),
+                cefrLevel = passage.optString("cefrLevel"),
+                wordCount = passage.optInt("wordCount", 0),
+                source = passage.optString("source"),
+                title = passage.optString("title"),
+                text = passage.optString("text"),
+                comprehensionTasks = tasks
             )
         }
     }
@@ -293,6 +334,10 @@ object YearExpansionLoader {
                 title = m.optString("title"),
                 sourceName = m.optString("sourceName"),
                 sourceType = m.optString("sourceType", "PODCAST"),
+                authenticityVerified = m.optBoolean("authenticityVerified", false),
+                speakerCount = m.optInt("speakerCount", 1),
+                voiceVariety = m.optString("voiceVariety", "Nicht unabhängig verifiziert"),
+                listeningConditions = m.optString("listeningConditions", "Natürlicher extern bereitgestellter Radiobeitrag"),
                 podcastFeedId = m.optString("podcastFeedId"),
                 externalUrl = m.optString("externalUrl"),
                 audioUrl = m.optString("audioUrl"),
@@ -345,6 +390,14 @@ object YearExpansionLoader {
         }
     }
 
+    private fun inferWritingType(topic: String, goethePart: String): String =
+        when {
+            topic.contains("Leserbrief", ignoreCase = true) || goethePart.contains("Leserbrief", ignoreCase = true) -> "FORMAL_LETTER"
+            topic.contains("E-Mail", ignoreCase = true) || topic.contains("Email", ignoreCase = true) -> "FORMAL_EMAIL"
+            topic.contains("Zusammenfassung", ignoreCase = true) || topic.contains("Mediation", ignoreCase = true) -> "MEDIATION_SUMMARY"
+            else -> "ARGUMENTATIVE_ESSAY"
+        }
+
     private fun parseWritingPrompts(arr: JSONArray?): List<WritingPromptSpec> {
         if (arr == null) return emptyList()
         return (0 until arr.length()).map { i ->
@@ -353,6 +406,7 @@ object YearExpansionLoader {
             WritingPromptSpec(
                 id = w.getString("id"),
                 goethePart = w.optString("goethePart"),
+                writingType = w.optString("writingType", inferWritingType(w.optString("topic"), w.optString("goethePart"))),
                 topic = w.optString("topic"),
                 promptDe = w.optString("promptDe"),
                 requiredRegister = w.optString("requiredRegister"),

@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -31,6 +32,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -51,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -61,6 +65,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,9 +100,9 @@ fun VisualStoryModule(
     visualMetaphor: VisualMetaphor,
     keyInsight: String,
     beforeAfter: BeforeAfterTransform? = null,
-    spectrumData: SpectrumVisualData? = nil,
-    matrixData: MatrixVisualData? = nil,
-    pipelineData: PipelineVisualData? = nil,
+    spectrumData: SpectrumVisualData? = null,
+    matrixData: MatrixVisualData? = null,
+    pipelineData: PipelineVisualData? = null,
     pillarColor: Color,
     onSceneComplete: () -> Unit,
     modifier: Modifier = Modifier
@@ -286,7 +291,7 @@ fun VisualStoryModule(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Icon(Icons.Rounded.ArrowForward, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(18.dp).rotate(180f))
+                        Icon(Icons.Rounded.ArrowForward, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(18.dp).graphicsLayer(rotationZ = 180f))
                         Text("Zurück", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                     }
                 }
@@ -663,7 +668,7 @@ private fun SpectrumVisual(
 
             // Background track
             drawLine(
-                brush = Brush.horizontalGradient(data.zoneColors),
+                brush = Brush.horizontalGradient(data.zones.map { it.color }),
                 start = Offset(leftX, trackY),
                 end = Offset(rightX, trackY),
                 strokeWidth = 8.dp.toPx(),
@@ -756,7 +761,7 @@ private fun SpectrumVisual(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("„${zone.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary)
+                                Text("„${zone.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary)
                             }
                         }
                     }
@@ -842,7 +847,7 @@ private fun MatrixVisual(
                     if (cell.example.isNotBlank()) {
                         Surface(shape = RoundedCornerShape(10.dp), color = palette.imprintStageSurface) {
                             Row(modifier = Modifier.padding(12.dp)) {
-                                Text("„${cell.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary)
+                                Text("„${cell.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary)
                             }
                         }
                     }
@@ -1260,4 +1265,5 @@ fun VisualSceneType.displayName: String = when (this) {
     WAVEFORM_RADAR -> "Sprach Radar"
     POWERTRAIN_SIGNAL_FLOW -> "Antriebsstrang"
     FUNINO_PITCH_SPLIT -> "FUNiño Platz"
+    else -> "Fachkontext"
 }

@@ -1,6 +1,10 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -227,7 +232,7 @@ private fun DynoGraphBackdrop(palette: com.example.ui.theme.VibePalette) {
                 path.lineTo(x, torqueY)
             }
         }
-        drawPath(path, color, style = androidx.compose.ui.graphics.DrawingStyle.Stroke(1.5.dp.toPx()))
+        drawPath(path, color, style = Stroke(1.5.dp.toPx()))
 
         // Power curve
         val powerPath = androidx.compose.ui.graphics.Path()
@@ -236,7 +241,7 @@ private fun DynoGraphBackdrop(palette: com.example.ui.theme.VibePalette) {
             val powerY = height * (0.35f - 0.15f * kotlin.math.cos(i * 0.8f))
             if (i == 0) powerPath.moveTo(x, powerY) else powerPath.lineTo(x, powerY)
         }
-        drawPath(powerPath, secondaryColor, style = androidx.compose.ui.graphics.DrawingStyle.Stroke(1.dp.toPx()))
+        drawPath(powerPath, secondaryColor, style = Stroke(1.dp.toPx()))
 
         // RPM grid lines
         for (i in 1..6) {
@@ -275,7 +280,7 @@ private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
             val colors = listOf(primaryColor, secondaryColor, accentColor)
-            drawPath(path, colors[layer], style = androidx.compose.ui.graphics.DrawingStyle.Stroke(1.2.dp.toPx()))
+            drawPath(path, colors[layer], style = Stroke(1.2.dp.toPx()))
         }
 
         // Particle nodes (energy packets)
@@ -298,7 +303,7 @@ private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
             width * 0.7f, height * 0.75f,
             width * 0.9f, height * 0.85f
         )
-        drawPath(regenPath, palette.tertiaryAccent.copy(alpha = 0.08f), style = androidx.compose.ui.graphics.DrawingStyle.Stroke(1.dp.toPx()))
+        drawPath(regenPath, palette.tertiaryAccent.copy(alpha = 0.08f), style = Stroke(1.dp.toPx()))
     }
 }
 
@@ -323,7 +328,7 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
             color = color,
             center = androidx.compose.ui.geometry.Offset(width / 2f, height / 2f),
             radius = (pitchWidth * 0.12f).coerceAtMost(60.dp.toPx()),
-            style = androidx.compose.ui.graphics.DrawingStyle.Stroke(1.dp.toPx())
+            style = Stroke(1.dp.toPx())
         )
 
         // Center line
@@ -349,7 +354,7 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
             lineTo(leftBoxX, boxY + boxHeight)
             close()
         }
-        drawPath(leftPath, color, style = androidx.compose.ui.graphics.DrawingStyle.Stroke(0.8.dp.toPx()))
+        drawPath(leftPath, color, style = Stroke(0.8.dp.toPx()))
 
         // Right penalty area
         val rightPath = androidx.compose.ui.graphics.Path().apply {
@@ -359,7 +364,7 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
             lineTo(rightBoxX, boxY + boxHeight)
             close()
         }
-        drawPath(rightPath, color, style = androidx.compose.ui.graphics.DrawingStyle.Stroke(0.8.dp.toPx()))
+        drawPath(rightPath, color, style = Stroke(0.8.dp.toPx()))
 
         // Goal lines
         drawLine(
@@ -391,26 +396,10 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
         for (i in zoneLabels.indices) {
             val x = marginX + pitchWidth * (i + 0.5f) / 4f
             val y = marginY + 20.dp.toPx()
-            drawText(
-                text = androidx.compose.ui.text.TextLayoutResult(
-                    layoutInput = androidx.compose.ui.text.TextLayoutInput(
-                        text = zoneLabels[i],
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Bold
-                        ),
-                        color = palette.primaryAccent.copy(alpha = 0.18f)
-                    ),
-                    size = androidx.compose.ui.geometry.Size(100.dp.toPx(), 16.dp.toPx()),
-                    multiParagraph = androidx.compose.ui.text.MultiParagraph(
-                        paragraphs = listOf(),
-                        size = androidx.compose.ui.geometry.Size(100.dp.toPx(), 16.dp.toPx()),
-                        baseline = 0
-                    ),
-                    layouts = listOf()
-                ),
-                topLeft = androidx.compose.ui.geometry.Offset(x - 50.dp.toPx(), y),
-                color = palette.primaryAccent.copy(alpha = 0.18f)
+            drawCircle(
+                color = palette.primaryAccent.copy(alpha = 0.18f),
+                radius = 3.dp.toPx(),
+                center = androidx.compose.ui.geometry.Offset(x, y)
             )
         }
     }
@@ -525,15 +514,30 @@ private fun ThemeLiveIndicator(
     theme: SessionTheme,
     palette: com.example.ui.theme.VibePalette
 ) {
-    val (icon, label, color) = when (theme) {
-        SessionTheme.PORSCHE_911 ->
-            ("🏁", "LIVE TELEMETRY", palette.heroSecondaryAccent)
-        SessionTheme.AMG_RED ->
-            ("⚡", "DYNO ACTIVE", palette.primaryAccent)
-        SessionTheme.MERCEDES_EQ_CYAN ->
-            ("⚡", "ENERGY FLOW", palette.primaryAccent)
-        SessionTheme.BVB_DORTMUND ->
-            ("🎯", "DRILL ACTIVE", palette.primaryAccent)
+    val icon: String
+    val label: String
+    val color: androidx.compose.ui.graphics.Color
+    when (theme) {
+        SessionTheme.PORSCHE_911 -> {
+            icon = "🏁"
+            label = "LIVE TELEMETRY"
+            color = palette.heroSecondaryAccent
+        }
+        SessionTheme.AMG_RED -> {
+            icon = "⚡"
+            label = "DYNO ACTIVE"
+            color = palette.primaryAccent
+        }
+        SessionTheme.MERCEDES_EQ_CYAN -> {
+            icon = "⚡"
+            label = "ENERGY FLOW"
+            color = palette.primaryAccent
+        }
+        SessionTheme.BVB_DORTMUND -> {
+            icon = "🎯"
+            label = "DRILL ACTIVE"
+            color = palette.primaryAccent
+        }
     }
 
     Surface(

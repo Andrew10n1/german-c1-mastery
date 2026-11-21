@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -14,6 +15,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,11 +65,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.curriculum.C1VisualModulesData
+import kotlinx.coroutines.launch
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
@@ -93,14 +96,11 @@ import kotlin.math.sin
  */
 @Composable
 fun VisualLessonModuleScreen(
-    moduleId: String,
+    module: VisualLessonModule,
     onComplete: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val module = C1VisualModulesData.modules.find { it.id == moduleId }
-        ?: return
-
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val themeSpec = paletteForVibe(AppVibeTheme.valueOf(module.pillar.name)) // Approximate theme mapping
@@ -196,7 +196,7 @@ fun VisualLessonModuleScreen(
                 pillarColor = pillarColor,
                 showInsight = showInsight,
                 onPrevious = { if (currentSlideIndex > 0) goToPreviousSlide() },
-                onNext = goToNextSlide,
+                onNext = { goToNextSlide() },
                 onInsightToggle = { showInsight = !showInsight }
             )
         }
@@ -262,8 +262,8 @@ private fun SessionAmbientBackdrop(
                             palette.canvasBg.copy(alpha = 0.15f),
                             palette.canvasBg.copy(alpha = 0.35f)
                         ),
-                        center = Offset(size.width / 2f, size.height * 0.3f),
-                        radius = size.maxDimension * 0.8f
+                        center = Offset(300f, 180f),
+                        radius = 600f
                     )
                 )
         )
@@ -509,7 +509,7 @@ private fun VisualSlideScene(
                             }
                             Text(
                                 text = "„${slide.microExampleDe}“",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontStyle = androidx.compose.ui.text.style.FontStyle.Italic),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
                                 color = palette.textPrimary
                             )
                             Text(

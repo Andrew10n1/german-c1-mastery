@@ -19,6 +19,7 @@ import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.VisualDiagramType
+import com.example.domain.model.AdaptiveProductionAssessment
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
@@ -213,6 +214,62 @@ class AdaptiveLearningLoopTest {
             .filter { it.promptId in prompts.map { prompt -> prompt.promptId } }
         assertEquals(3, persistedResults.size)
         assertTrue(persistedResults.all { it.evaluatorVersion.contains("gemini-3.8-flash") })
+
+        val transferTask = requireNotNull(dao.getAdaptiveLearningTask(task.taskId))
+        val transferAssessment = AdaptiveProductionAssessment(
+            scorePercent = 84,
+            dimensionScores = mapOf(
+                "grammar" to 84,
+                "lexicalRange" to 84,
+                "coherence" to 84,
+                "taskAchievement" to 84
+            ),
+            feedbackDe = "Die Antwort erfüllt die Aufgabe.",
+            nextStepDe = "Weiter variieren.",
+            confidence = 0.9f,
+            evaluatorVersion = "fixture-rubric-v1"
+        )
+        val earlyAssessmentError = runCatching {
+            controller.recordAdaptiveProductionAssessment(
+                task = transferTask,
+                prompt = prompts.first(),
+                response = "Eine fundierte Antwort.",
+                assessment = transferAssessment
+            )
+        }.exceptionOrNull()
+        assertTrue(earlyAssessmentError?.message?.contains("not due") == true)
+
+        val dueTransferTask = transferTask.copy(dueAt = System.currentTimeMillis() - 1)
+        dao.upsertAdaptiveLearningTask(dueTransferTask)
+        val repeatedContextError = runCatching {
+            controller.persistAdaptiveTaskProductionPrompts(dueTransferTask, prompts)
+        }.exceptionOrNull()
+        assertTrue(repeatedContextError?.message?.contains("new context and instruction") == true)
+
+        val transferPrompts = prompts.map { prompt ->
+            if (prompt.promptIndex == 2) {
+                prompt.copy(
+                    promptId = "${task.taskId}_DELAYED_TRANSFER_${dueTransferTask.cycleNumber}_2",
+                    titleDe = "Neue Transfer-Situation",
+                    contextDe = "Eine andere Organisation muss unter Zeitdruck Prioritäten setzen.",
+                    instructionDe = "Übertragen Sie die Argumentationsstrategie auf die neue Organisation und begründen Sie die Prioritäten."
+                )
+            } else {
+                prompt.copy(
+                    promptId = "${task.taskId}_DELAYED_TRANSFER_${dueTransferTask.cycleNumber}_${prompt.promptIndex}"
+                )
+            }
+        }
+        controller.persistAdaptiveTaskProductionPrompts(dueTransferTask, transferPrompts)
+        controller.recordAdaptiveProductionAssessment(
+            task = dueTransferTask,
+            prompt = transferPrompts.last(),
+            response = "Die Organisation sollte zunächst die dringendsten Aufgaben priorisieren.",
+            assessment = transferAssessment
+        )
+        val transferEvidence = dao.getValidObservationsForTask("DELAYED_TRANSFER")
+        assertEquals(1, transferEvidence.size)
+        assertEquals(C1SkillDomain.TRANSFER.id, transferEvidence.single().skillId)
     }
 
     @Test
@@ -648,9 +705,19 @@ class AdaptiveLearningLoopTest {
             it.archetypeId == template.archetype.id
         }
         assertEquals(2, diagnosis.observationCount)
+        val mistakenItemIds = mistakenItems.map { it.id }.toSet()
+        val quizObservations = observations.filter {
+            org.json.JSONObject(it.rawEvidenceJson).getString("itemId") in mistakenItemIds
+        }
+        assertEquals(2, quizObservations.size)
         assertTrue(diagnosis.evidenceObservationIds.all { id ->
-            observations.any { it.observationId == id }
+            quizObservations.any { it.observationId == id }
         })
+        val repairProbe = state.dailySessionQueue.first {
+            it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST
+        }
+        assertTrue(repairProbe.quizProbes.isNotEmpty())
+        assertEquals(template.archetype.id, repairProbe.quizProbes.first().archetype.id)
     }
 
     @Test
@@ -792,6 +859,136 @@ class AdaptiveLearningLoopTest {
             50,
             AdaptiveRemediationPlanner.summarize(dao.getRecentLearningObservations(200))
                 .first { it.skill == C1SkillDomain.GRAMMAR }
+                .assessmentCount
+        )
+    }
+
+    @Test
+    fun `low confidence results have less influence on the next diagnostic activity`() = runTest {
+        controller.ensureInitialized()
+        val now = System.currentTimeMillis()
+        fun writingObservation(id: String, score: Int, confidence: Float, createdAt: Long) =
+            LearningObservationEntity(
+                observationId = id,
+                sessionId = null,
+                taskType = "WRITING",
+                itemVersion = id,
+                pillarId = C1Pillar.RHETORIK.id,
+                scorePercent = score,
+                dimensionsJson = """{"coherence":$score}""",
+                rawEvidenceJson = "{}",
+                evaluatorVersion = "test",
+                confidence = confidence,
+                isValid = true,
+                validityReason = null,
+                promptId = id,
+                recordingUri = null,
+                createdAt = createdAt,
+                skillId = C1SkillDomain.WRITING.id
+            )
+
+        val observations = listOf(
+            writingObservation("reliable-writing", 100, 0.9f, now),
+            writingObservation("uncertain-writing", 0, 0.1f, now + 1)
+        )
+        val evidence = AdaptiveRemediationPlanner.summarize(observations)
+            .single { it.skill == C1SkillDomain.WRITING }
+        assertEquals(90, evidence.averageScorePercent ?: -1)
+        assertNull(AdaptiveRemediationPlanner.createPlan(listOf(evidence)))
+
+        val dao = db.diagnosticDao()
+        val state = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            learningObservations = observations
+        )
+        assertNull(state.remediationPlan)
+    }
+
+    @Test
+    fun `weak scored evidence changes the generated next activity`() = runTest {
+        controller.ensureInitialized()
+        val now = System.currentTimeMillis()
+        val observations = (0..1).map { index ->
+            LearningObservationEntity(
+                observationId = "weak-writing-$index",
+                sessionId = null,
+                taskType = "WRITING",
+                itemVersion = "writing-$index",
+                pillarId = C1Pillar.RHETORIK.id,
+                scorePercent = 45 + index * 5,
+                dimensionsJson = """{"coherence":45}""",
+                rawEvidenceJson = "{}",
+                evaluatorVersion = "test",
+                confidence = 0.9f,
+                isValid = true,
+                validityReason = null,
+                promptId = "writing-$index",
+                recordingUri = null,
+                createdAt = now + index,
+                skillId = C1SkillDomain.WRITING.id
+            )
+        }
+        val dao = db.diagnosticDao()
+        val state = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            learningObservations = observations
+        )
+
+        assertEquals(C1SkillDomain.WRITING, state.remediationPlan?.skill)
+        assertTrue(state.dailySessionQueue.any {
+            it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST &&
+                it.remediationPlan?.skill == C1SkillDomain.WRITING
+        })
+    }
+
+    @Test
+    fun `identical easy quiz templates cannot create repeated mastery evidence`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val template = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllQuizItems().first().copy(difficulty = 1, id = "easy-template-first")
+        controller.recordQuizAnswer(
+            item = template,
+            isCorrect = true,
+            responseTimeMs = 2_500L
+        )
+        val masteryAfterFirst = requireNotNull(
+            dao.getAllPillarMasteryOnce().first { it.pillarId == template.pillar.id }
+        )
+        assertTrue(masteryAfterFirst.masteryScore < 83f)
+        assertTrue(dao.getPrunedContentOnce().none { it.contentId == template.id })
+
+        controller.recordQuizAnswer(
+            item = template.copy(
+                id = "easy-template-duplicate",
+                options = template.options.reversed(),
+                correctIndex = template.options.lastIndex - template.correctIndex
+            ),
+            isCorrect = true,
+            responseTimeMs = 2_500L
+        )
+        val masteryAfterDuplicate = requireNotNull(
+            dao.getAllPillarMasteryOnce().first { it.pillarId == template.pillar.id }
+        )
+        assertEquals(masteryAfterFirst.masteryScore, masteryAfterDuplicate.masteryScore, 0.001f)
+        assertEquals(masteryAfterFirst.attemptsCount, masteryAfterDuplicate.attemptsCount)
+
+        val observations = dao.getRecentLearningObservations(200)
+            .filter { it.itemVersion.contains("#template=") }
+        assertEquals(2, observations.size)
+        assertEquals(
+            1,
+            AdaptiveRemediationPlanner.summarize(observations)
+                .single { it.assessmentCount == 1 }
                 .assessmentCount
         )
     }

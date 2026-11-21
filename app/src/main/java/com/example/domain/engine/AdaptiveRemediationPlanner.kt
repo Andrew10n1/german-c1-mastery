@@ -167,17 +167,42 @@ object AdaptiveRemediationPlanner {
             }
 
         return C1SkillDomain.entries.map { skill ->
-            val records = scored
+            val allRecords = scored
                 .filter { it.first == skill }
                 .map { it.second }
                 .sortedBy { it.createdAt }
+            val records = allRecords.distinctBy { observation ->
+                if (
+                    (observation.taskType.equals("QUIZ", ignoreCase = true) ||
+                        observation.taskType.equals("READING_COMPREHENSION", ignoreCase = true) ||
+                        observation.taskType.equals("DELAYED_TRANSFER", ignoreCase = true)) &&
+                    "#template=" in observation.itemVersion
+                ) {
+                    "${observation.taskType}:${observation.itemVersion}"
+                } else {
+                    observation.observationId
+                }
+            }
             val recent = records.takeLast(8)
-            val scores = recent.mapNotNull { it.scorePercent }
-            val recentChange = if (scores.size >= 4) {
-                val split = scores.size / 2
-                (scores.drop(split).average() - scores.take(split).average()).roundToInt()
-            } else if (scores.size >= 2) {
-                scores.last() - scores[scores.lastIndex - 1]
+            fun weightedScore(items: List<LearningObservationEntity>): Double? {
+                val scoredItems = items.mapNotNull { item ->
+                    item.scorePercent?.let { score -> score to item.confidence.coerceIn(0f, 1f) }
+                }
+                val totalWeight = scoredItems.sumOf { it.second.toDouble() }
+                return scoredItems.takeIf { totalWeight > 0.0 }?.let { weighted ->
+                    weighted.sumOf { (score, weight) -> score * weight.toDouble() } / totalWeight
+                }
+            }
+            val score = weightedScore(recent)
+            val recentChange = if (recent.size >= 4) {
+                val split = recent.size / 2
+                val earlier = weightedScore(recent.take(split))
+                val later = weightedScore(recent.drop(split))
+                if (earlier != null && later != null) (later - earlier).roundToInt() else null
+            } else if (recent.size >= 2) {
+                val previous = weightedScore(recent.dropLast(1))
+                val latest = weightedScore(recent.takeLast(1))
+                if (previous != null && latest != null) (latest - previous).roundToInt() else null
             } else {
                 null
             }
@@ -189,16 +214,27 @@ object AdaptiveRemediationPlanner {
                 ?.key
                 ?.let { id -> C1Pillar.entries.firstOrNull { it.id == id } }
             val weakestDimension = recent
-                .flatMap { parseDimensionScores(it.dimensionsJson).entries }
-                .groupBy { it.key }
-                .mapValues { (_, entries) -> entries.map { it.value }.average().roundToInt() }
+                .flatMap { observation ->
+                    parseDimensionScores(observation.dimensionsJson).map { (key, value) ->
+                        Triple(key, value, observation.confidence.coerceIn(0f, 1f))
+                    }
+                }
+                .groupBy { it.first }
+                .mapValues { (_, entries) ->
+                    val totalWeight = entries.sumOf { it.third.toDouble() }
+                    if (totalWeight > 0.0) {
+                        (entries.sumOf { it.second * it.third.toDouble() } / totalWeight).roundToInt()
+                    } else {
+                        entries.map { it.second }.average().roundToInt()
+                    }
+                }
                 .minByOrNull { it.value }
 
             SkillEvidenceSnapshot(
                 skill = skill,
                 assessmentCount = records.size,
-                averageScorePercent = scores.takeIf { it.isNotEmpty() }?.average()?.roundToInt(),
-                latestScorePercent = scores.lastOrNull(),
+                averageScorePercent = score?.roundToInt(),
+                latestScorePercent = recent.lastOrNull()?.scorePercent,
                 recentChangePoints = recentChange,
                 meanConfidence = recent.takeIf { it.isNotEmpty() }?.map { it.confidence }?.average()?.toFloat(),
                 lastObservedAt = recent.lastOrNull()?.createdAt,
@@ -219,7 +255,7 @@ object AdaptiveRemediationPlanner {
             .minWithOrNull(
                 compareBy<SkillEvidenceSnapshot> { it.averageScorePercent }
                     .thenByDescending { it.recentChangePoints ?: Int.MIN_VALUE }
-                    .thenBy { it.meanConfidence ?: 1f }
+                    .thenByDescending { it.meanConfidence ?: 0f }
             ) ?: return if (evidence.none { it.assessmentCount > 0 }) {
                 createReadingBaselinePlan()
             } else {

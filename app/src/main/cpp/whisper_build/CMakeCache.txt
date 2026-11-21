@@ -21,7 +21,7 @@ ANDROID_ABI:UNINITIALIZED=arm64-v8a
 ANDROID_PLATFORM:UNINITIALIZED=android-24
 
 //whisper: build shared libs
-BUILD_SHARED_LIBS:BOOL=ON
+BUILD_SHARED_LIBS:BOOL=OFF
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=C:/Users/Person/AppData/Local/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-addr2line.exe
@@ -307,8 +307,8 @@ CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 //Strip
 CMAKE_STRIP:FILEPATH=C:/Users/Person/AppData/Local/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe
 
-//The CMake toolchain file
-CMAKE_TOOLCHAIN_FILE:FILEPATH=C:/Users/Person/AppData/Local/Android/Sdk/ndk/28.2.13676358/build/cmake/android.toolchain.cmake
+//No help, variable specified on the command line.
+CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=C:/Users/Person/AppData/Local/Android/Sdk/ndk/28.2.13676358/build/cmake/android.toolchain.cmake
 
 //If this value is on, makefiles will be generated without the
 // .SILENT directive, and all commands will be echoed to the console
@@ -401,7 +401,7 @@ whisper.cpp_IS_TOP_LEVEL:STATIC=ON
 whisper.cpp_SOURCE_DIR:STATIC=D:/APP/german-c1-mastery/app/src/main/cpp/whisper.cpp
 
 //Dependencies for the target
-whisper_LIB_DEPENDS:STATIC=general;m;general;-pthread;general;dl;
+whisper_LIB_DEPENDS:STATIC=general;m;general;-pthread;
 
 
 ########################

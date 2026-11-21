@@ -172,7 +172,7 @@ object ScenarioFamilyGenerator {
                 verdict = "Verständlich, aber ohne nominalisierten Stil, ohne Konjunktiv-Disziplin, ohne Kollokationen"
             ),
             acceptableAlternatives = listOf(
-                com.example.domain.model.RegisterAlternative("C1-Ziel", mission.sampleSovereignReactionDe),
+                com.example.domain.model.RegisterAlternative("C1-Ziel", mission.speakingReactionPromptDe),
                 com.example.domain.model.RegisterAlternative("C1.1", "Die Kernthese lautet: … [nominalisiert]. Laut Quelle sei … [Konj. I]. Ich würde empfehlen … [Konj. II].")
             ),
             errorClassifications = listOf(
@@ -183,11 +183,7 @@ object ScenarioFamilyGenerator {
             correctionGuidance = "1. Transkript mit Audio abgleichen → 2. Konjunktiv I Stellen markieren → 3. 3 Kollokationen in eigenen Satz einbauen → 4. Mündlich nachsprechen (Shadowing) → 5. Schriftlich zusammenfassen (150 Wörter, C1-Strukturen)",
             transferTask = "Hören Sie eine andere Folge desselben Podcasts. Wenden Sie dieselbe Struktur an: 3 Kernaussagen – Quellen konjunktivisch – eigene Stellungnahme (Konj. II).",
             delayedRetrievalTarget = "Abruf-Anker: ‚Die Kernthese: [nominalisiert]. Laut [Quelle] sei [Konj. I]. Meine Position: [Konj. II].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage",
-            mappedPillar = pillars.firstOrNull() ?: C1Pillar.KONJUNKTIV,
-            subskill = "Detailverstehen & Quellenunterscheidung",
-            visualSceneType = template.visualTheme,
-            context = mission.contextTrack.id
+            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
         ))
 
         // Exercise 2: Implicit Meaning & Stance Detection (C1.2)
@@ -274,11 +270,7 @@ object ScenarioFamilyGenerator {
             correctionGuidance = "Transkript auf Hedging-Marker scannen (dürfte, könnte, lässt sich, deutet darauf hin). Jeden Marker in eigene Struktur übersetzen: ‚Evidenz: X. Schlussfolgerung: Y (Hedging).‘",
             transferTask = "Lesen Sie einen Fachartikel (SWR Wissen, DLF Forschung). Markieren Sie 5 Hedging-Stellen. Formulieren Sie diese in eigener C1-Sprache um.",
             delayedRetrievalTarget = "Abruf-Anker: ‚Evidenz: [X]. Hypothese: [Y, Hedging]. Konzession: [Zwar… Allerdings…].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage",
-            mappedPillar = pillars.getOrNull(1) ?: C1Pillar.RHETORIK,
-            subskill = "Hedging & Konzession erkennen",
-            visualSceneType = VisualSceneType.WAVEFORM_RADAR,
-            context = mission.contextTrack.id
+            reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage"
         ))
 
         return exercises
@@ -343,7 +335,7 @@ object ScenarioFamilyGenerator {
                 verdict = "Verständlich, aber B2: ‚ich finde/man sollte/weil/aber/ich denke‘ – keine C1-Strukturen"
             ),
             acceptableAlternatives = listOf(
-                com.example.domain.model.RegisterAlternative("C1-Ziel (Goethe T1)", mission.sampleSovereignReactionDe),
+                com.example.domain.model.RegisterAlternative("C1-Ziel (Goethe T1)", mission.speakingReactionPromptDe),
                 com.example.domain.model.RegisterAlternative("C1.1", "Angesichts [Thema] lässt sich [These] nicht von der Hand weisen. Zwar [Gegenargument], allerdings [Hauptargument]. Infolge [Ursache] [Folge]. Unter dem Strich überwiegt [Fazit].")
             ),
             errorClassifications = listOf(
@@ -355,11 +347,7 @@ object ScenarioFamilyGenerator {
             correctionGuidance = "1. Struktur-Skeleton auswendig: Angesichts → These → Arg1/2 → Zwar/Allerdings → Fazit. 2. 4 Kollokationen pro Thema vorbereiten (Anki). 3. Täglich 1 Thema: 3 Min sprechen → ASR → WritingDiagnostic → Upgraded Version shadowing. 4. Wöchentlich: Prüfer-Simulation mit Follow-ups.",
             transferTask = "Wenden Sie dieselbe Struktur auf ein neues Thema an (Tagesschau 100s vom Vortag). Keine Vorbereitung – cold start.",
             delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [X] lässt sich [Y] nicht von der Hand weisen. Zwar [Z] – allerdings [A]. Infolge [B] [C]. Unter dem Strich [D].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage",
-            mappedPillar = pillars.firstOrNull() ?: C1Pillar.RHETORIK,
-            subskill = "Goethe T1 Monolog aus Audio-Input",
-            visualSceneType = VisualSceneType.MULTI_SPEAKER_TABLE,
-            context = mission.contextTrack.id
+            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
         ))
 
         // Exercise 2: Goethe Writing T1 Transfer
@@ -417,7 +405,7 @@ object ScenarioFamilyGenerator {
                 verdict = "B2-Niveau: ‚meiner Meinung nach/weil/aber/ich finde‘ – keine C1-Strukturen, keine Kollokationen"
             ),
             acceptableAlternatives = listOf(
-                com.example.domain.model.RegisterAlternative("C1-Ziel (Goethe T1)", mission.sampleSovereignReactionDe.replace("Angesichts der über 300", "Angesichts der").replace("unter dem Strich überwiegt", "unter dem Strich überwiegt")),
+                com.example.domain.model.RegisterAlternative("C1-Ziel (Goethe T1)", mission.speakingReactionPromptDe),
                 com.example.domain.model.RegisterAlternative("C1.1", "Angesichts [Thema] lässt sich [These] nicht von der Hand weisen. Zwar [Gegenargument], allerdings [Hauptargument]. Infolge [Ursache] [Folge]. Rechnung zu tragen ist [Aspekt]. Unter dem Strich überwiegt [Fazit].")
             ),
             errorClassifications = listOf(
@@ -429,11 +417,7 @@ object ScenarioFamilyGenerator {
             correctionGuidance = "1. WritingDiagnostic auf eigenen Text laufen lassen → 2. Jede Transformation (Original→Optimiert) 3x nachschreiben → 3. Upgraded Version als Muster für nächstes Thema speichern → 4. Nächstes Thema cold-start schreiben → 5. Vergleichen: Welche Archetypes wiederholen sich?",
             transferTask = "Schreiben Sie zu einem Tagesschau-Thema vom Vortag einen Leserbrief (180 Wörter). Zeitlimit: 25 Min. Danach WritingDiagnostic.",
             delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [X] lässt sich [Y] nicht von der Hand weisen. Zwar [Z] – allerdings [A]. Infolge [B] [C]. Rechnung tragen [D]. Unter dem Strich [E].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage",
-            mappedPillar = pillars.getOrNull(1) ?: C1Pillar.NOMINALISIERUNG,
-            subskill = "Goethe T1 Schreiben aus Audio-Input",
-            visualSceneType = VisualSceneType.MULTI_SPEAKER_TABLE,
-            context = mission.contextTrack.id
+            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
         ))
 
         // Exercise 3: Goethe Speaking T2 Transfer (if context allows)
@@ -511,11 +495,7 @@ object ScenarioFamilyGenerator {
                 correctionGuidance = "Verhandlungs-Skeleton auswendig: Angesichts → Zwar/Allerdings → Wäre es denkbar → Unter der Voraussetzung → Nächster Schritt. Täglich 1 Verhandlung (5 Min) mit Partner/ASR. WritingDiagnostic auf Transkript.",
                 transferTask = "Nehmen Sie ein aktuelles Konflikt-Thema aus Ihrem Arbeitsalltag (Projektverzögerung, Ressourcenkonflikt, Terminverschiebung). Führen Sie dieselbe Verhandlung.",
                 delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [Fakten] [Anliegen]. Zwar [Gegenposition] – allerdings [Eigene Position]. Wäre [Kompromiss] denkbar? Unter der Voraussetzung, dass [Bedingung] [Zugeständnis].‘",
-                reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage",
-                mappedPillar = pillars.getOrNull(2) ?: C1Pillar.KONJUNKTIV,
-                subskill = "Goethe T2 Verhandlung aus Audio-Input",
-                visualSceneType = VisualSceneType.MULTI_SPEAKER_TABLE,
-                context = mission.contextTrack.id
+                reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage"
             ))
         }
 

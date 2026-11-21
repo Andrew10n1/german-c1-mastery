@@ -43,6 +43,19 @@ class LearningEvidenceRulesTest {
     }
 
     @Test
+    fun delayed_transfer_is_classified_separately_from_recognition() {
+        val richness = LearningEvidenceRules.classifyRich(
+            "DELAYED_TRANSFER",
+            isValid = true,
+            scorePercent = 85,
+            assisted = false
+        )
+
+        assertEquals(LearningEvidenceEventType.TRANSFER_DEMONSTRATION, richness.eventType)
+        assertTrue(richness.contributesToMastery)
+    }
+
+    @Test
     fun delayed_recall_requires_a_real_elapsed_48_hour_gap() {
         val lastReviewedAt = 1_000_000L
         assertFalse(

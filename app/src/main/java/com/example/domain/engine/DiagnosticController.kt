@@ -1,6 +1,8 @@
 package com.example.domain.engine
 
+import android.content.Context
 import com.example.ai.GeminiC1Service
+import com.example.data.local.AppDatabase
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AiGeneratedQuizEntity
 import com.example.data.local.AiGeneratedSlideEntity
@@ -12,6 +14,7 @@ import com.example.data.local.AssessmentResultEntity
 import com.example.data.local.SpeakingBenchmarkRatingEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.local.SpeakingRecordingEntity
+import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.ControllerConfigEntity
 import com.example.data.local.ContentGateResultEntity
 import com.example.data.local.ControllerDecisionRecordEntity
@@ -66,11 +69,29 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.pow
 import java.util.UUID
+import java.security.MessageDigest
+import java.util.Locale
 
 private const val ADAPTIVE_TASK_PENDING = "PENDING"
 private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
 private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
 private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
+
+private fun normalizePromptText(value: String): String =
+    value.lowercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
+
+private fun quizTemplateVersion(item: C1QuizItem, skill: C1SkillDomain?): String {
+    val canonical = listOf(
+        normalizePromptText(item.promptDe),
+        normalizePromptText(item.contextSnippet),
+        normalizePromptText(item.options[item.correctIndex]),
+        item.options.map(::normalizePromptText).sorted().joinToString("\n")
+    ).joinToString("\n---\n")
+    val fingerprint = MessageDigest.getInstance("SHA-256")
+        .digest(canonical.toByteArray(Charsets.UTF_8))
+        .joinToString("") { byte -> "%02x".format(byte) }
+    return "quiz-${skill?.id?.lowercase(Locale.ROOT) ?: "general"}-v1#template=$fingerprint"
+}
 
 private fun AiGeneratedQuizEntity.toVersionPayload(): String = JSONObject().apply {
     put("id", id)
@@ -183,7 +204,167 @@ class DiagnosticController(
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
 ) {
+    constructor(
+        context: Context,
+        geminiService: GeminiC1Service = GeminiC1Service(),
+        learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
+    ) : this(
+        dao = AppDatabase.getInstance(context.applicationContext).diagnosticDao(),
+        curriculum = C1CurriculumRepository(context.applicationContext),
+        geminiService = geminiService,
+        learnerProfileProvider = learnerProfileProvider
+    )
+
     private val currentProcessSessionId = UUID.randomUUID().toString()
+
+    fun getWritingPrompts() = curriculum.getWritingPrompts()
+
+    fun getAuthenticListeningMissions() = curriculum.getAuthenticListeningMissions()
+
+    fun getReadingPassages() = curriculum.getReadingPassages()
+
+    fun getModuleById(id: String) = curriculum.getModuleById(id)
+
+    fun getModuleForPillar(pillar: C1Pillar) = curriculum.getModuleForPillar(pillar)
+
+    fun getRepoUnitById(unitId: String) = curriculum.getRepoUnitById(unitId)
+
+    fun getAllRepoUnits() = curriculum.getAllRepoUnits()
+
+    fun observeSpeakingRecordings() = dao.observeSpeakingRecordings()
+
+    fun observeWritingSubmissions() = dao.observeWritingSubmissions()
+
+    fun observeLearningObservations() = dao.observeValidLearningObservations()
+
+    fun observeGeneratedContentVersions() = dao.observeGeneratedContentVersions()
+
+    fun observeAllPillarMastery() = dao.observeAllPillarMastery()
+
+    fun observeErrorPatterns() = dao.observeErrorPatterns()
+
+    fun observeSrsStates() = dao.observeSrsStates()
+
+    fun observeRecentLogs() = dao.observeRecentLogs()
+
+    fun observeControllerConfig() = dao.observeControllerConfig()
+
+    fun observeDailyActivity() = dao.observeDailyActivity()
+
+    fun observeMistakeLedger() = dao.observeMistakeLedger()
+
+    fun observePrunedContent() = dao.observePrunedContent()
+
+    fun observeAiSlides() = dao.observeAiSlides()
+
+    fun observeAiVocab() = dao.observeAiVocab()
+
+    fun observeAiQuiz() = dao.observeAiQuiz()
+
+    fun observeOfflineAssessmentQueue() = dao.observeOfflineAssessmentQueue()
+
+    fun observeRepoUnitProgress() = dao.observeRepoUnitProgress()
+
+    fun observeAdaptiveLearningTasks() = dao.observeAdaptiveLearningTasks()
+
+    fun observeAdaptiveTaskPrompts() = dao.observeAdaptiveTaskPrompts()
+
+    suspend fun getPendingAdaptiveTaskForSkill(skillId: String) =
+        dao.getPendingAdaptiveTaskForSkill(skillId)
+
+    suspend fun getAiQuizOnce() = dao.getAiQuizOnce()
+
+    suspend fun getAdaptiveTaskPrompts(taskId: String, stage: String, cycleNumber: Int) =
+        dao.getAdaptiveTaskPrompts(taskId, stage, cycleNumber)
+
+    suspend fun getAdaptiveTaskEvidence(taskId: String, stage: String, cycleNumber: Int) =
+        dao.getAdaptiveTaskEvidence(taskId, stage, cycleNumber)
+
+    suspend fun getSpeakingRecording(recordingId: String) =
+        dao.getSpeakingRecording(recordingId)
+
+    suspend fun deleteSpeakingRecording(recordingId: String) {
+        ensureInitialized()
+        val recording = dao.getSpeakingRecording(recordingId) ?: return
+        dao.deleteSpeakingRecording(recordingId)
+        recording.assessmentObservationId?.let { dao.deleteLearningObservation(it) }
+    }
+
+    suspend fun saveWritingSubmission(
+        promptId: String,
+        writingType: String,
+        draftText: String,
+        rewrittenText: String?,
+        result: WritingDiagnosticResult
+    ) {
+        ensureInitialized()
+        val existing = dao.getWritingSubmissionsForPrompt(promptId)
+        val previousRuleTags = existing.flatMap { submission ->
+            runCatching {
+                val json = JSONObject(submission.feedbackJson)
+                val array = json.optJSONArray("transformations") ?: org.json.JSONArray()
+                (0 until array.length()).mapNotNull { index ->
+                    array.optJSONObject(index)?.optString("ruleTag")?.takeIf { it.isNotBlank() }
+                }
+            }.getOrDefault(emptyList())
+        }
+        val previousArchetypes = existing.flatMap { submission ->
+            runCatching {
+                val json = JSONObject(submission.feedbackJson)
+                val array = json.optJSONArray("archetypes") ?: org.json.JSONArray()
+                (0 until array.length()).map { array.getString(it) }
+            }.getOrDefault(emptyList())
+        }
+        val currentRuleTags = result.transformations
+            .filter {
+                it.category == com.example.domain.model.WritingFeedbackCategory.ERROR ||
+                    it.category == com.example.domain.model.WritingFeedbackCategory.IMPROVEMENT
+            }
+            .map { it.ruleTag }
+        val currentArchetypes = result.detectedArchetypes.map { it.id }
+        val attemptNumber = existing.size + 1
+        val recurring = WritingAttemptLoop.summarize(
+            attemptNumber = attemptNumber,
+            rewrittenText = rewrittenText,
+            previousRuleTags = previousRuleTags,
+            previousArchetypes = previousArchetypes,
+            currentRuleTags = currentRuleTags,
+            currentArchetypes = currentArchetypes
+        )
+        val feedbackJson = JSONObject().apply {
+            put("scorePercent", result.c1Score)
+            put("estimatedLevel", result.estimatedLevel)
+            put("feedback", result.diagnosticFeedback)
+            put("dimensionScores", JSONObject(result.dimensionScores))
+            put("archetypes", org.json.JSONArray(result.detectedArchetypes.map { it.id }))
+            put("recurringRuleTags", org.json.JSONArray(recurring.recurringRuleTags))
+            put("recurringArchetypes", org.json.JSONArray(recurring.recurringArchetypes))
+            put("attemptNumber", recurring.attemptNumber)
+            put("rewriteSaved", recurring.rewriteSaved)
+            put("transformations", org.json.JSONArray(result.transformations.map {
+                JSONObject().apply {
+                    put("ruleTag", it.ruleTag)
+                    put("originalPhrase", it.originalPhrase)
+                    put("upgradedPhrase", it.upgradedPhrase)
+                    put("category", it.category.name)
+                }
+            }))
+        }.toString()
+        val now = System.currentTimeMillis()
+        dao.upsertWritingSubmission(
+            WritingSubmissionEntity(
+                submissionId = "writing_${promptId}_$now",
+                promptId = promptId,
+                writingType = writingType,
+                draftText = draftText,
+                feedbackJson = feedbackJson,
+                rewrittenText = rewrittenText,
+                scorePercent = result.c1Score,
+                attemptNumber = attemptNumber,
+                createdAt = now
+            )
+        )
+    }
 
     private suspend fun recordControllerDecision(
         decisionType: String,
@@ -388,20 +569,6 @@ class DiagnosticController(
         val pillarMap = pillars.associateBy { it.pillarId }
 
         // Step 1: Kalman Temporal Projection + Bayesian Pareto 80/20 Marginal ROI per Pillar
-        data class CalibrationPoint(
-            val difficulty: Int,
-            val predictedSuccess: Float
-        )
-
-        data class CalibrationSweep(
-            val pillar: C1Pillar,
-            val points: List<CalibrationPoint>,
-            val estimatedTheta: Float,
-            val thetaUncertainty: Float,
-            val infoAtTheta: Float,
-            val needsCalibration: Boolean
-        )
-
         data class RawPillarCalc(
             val pillar: C1Pillar,
             val mastery: Float,
@@ -487,7 +654,7 @@ class DiagnosticController(
                     PsychometricMathEngine.difficultyToDiscrimination(tier, false),
                     PsychometricMathEngine.difficultyToBeta(tier)
                 ),
-                needsCalibration = raw.sigma > 18.5f && raw.attempts < 5
+                needsCalibration = sigma > 18.5f && attempts < 5
             )
 
             RawPillarCalc(
@@ -854,7 +1021,10 @@ class DiagnosticController(
             commanderOverride = commanderOverride,
             remediationPlan = remediationPlan,
             adaptiveTask = activeAdaptiveTask,
-            adaptiveProductionPrompts = activeProductionPrompts
+            adaptiveProductionPrompts = activeProductionPrompts,
+            writingPrompts = curriculum.getWritingPrompts(),
+            readingPassages = curriculum.getReadingPassages(),
+            authenticListeningMissions = curriculum.getAuthenticListeningMissions()
         )
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(
@@ -1234,6 +1404,29 @@ class DiagnosticController(
                 latest.stage == task.stage &&
                 latest.cycleNumber == task.cycleNumber
         ) { "Adaptive task changed while production prompts were being generated." }
+        require(latest.dueAt <= System.currentTimeMillis()) {
+            "Adaptive task is not due yet."
+        }
+        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+            val priorRemediationPrompts = dao.getAdaptiveTaskPrompts(
+                task.taskId,
+                ADAPTIVE_STAGE_REMEDIATE,
+                task.cycleNumber - 1
+            )
+            require(priorRemediationPrompts.size == 3) {
+                "Delayed transfer requires the completed remediation prompts."
+            }
+            val finalPrompt = prompts.singleOrNull { it.promptIndex == 2 }
+                ?: error("Delayed transfer requires a final prompt.")
+            val finalContext = normalizePromptText(finalPrompt.contextDe)
+            val finalInstruction = normalizePromptText(finalPrompt.instructionDe)
+            require(priorRemediationPrompts.none {
+                normalizePromptText(it.contextDe) == finalContext ||
+                    normalizePromptText(it.instructionDe) == finalInstruction
+            }) {
+                "The delayed-transfer prompt must use a new context and instruction."
+            }
+        }
         val savedPrompts = prompts.map { prompt ->
                 require(prompt.skill.id == task.skillId && prompt.promptIndex in 0..2)
                 AdaptiveTaskPromptEntity(
@@ -1447,6 +1640,9 @@ class DiagnosticController(
                 latest.stage == task.stage &&
                 latest.cycleNumber == task.cycleNumber
         ) { "This adaptive task cycle is no longer active." }
+        require(latest.dueAt <= System.currentTimeMillis()) {
+            "Adaptive task is not due yet."
+        }
         val savedPrompts = dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
         val savedPrompt = savedPrompts.singleOrNull {
             it.promptId == prompt.promptId && it.promptIndex == prompt.promptIndex
@@ -1687,6 +1883,11 @@ class DiagnosticController(
             }
             return false
         }
+        val skill = C1SkillDomain.fromId(item.assessedSkillId)
+            ?: AdaptiveRemediationPlanner.skillFor("QUIZ", item.pillar.id)
+        val taskType = if (skill == C1SkillDomain.READING) "READING_COMPREHENSION" else "QUIZ"
+        val assessmentVersion = quizTemplateVersion(item, skill)
+        val isNewTemplate = dao.getComparableLearningObservations(taskType, assessmentVersion).isEmpty()
         val currentPillars = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
         val existing = currentPillars[item.pillar.id] ?: PillarMasteryEntity(
             item.pillar.id, 52f, 22f, 2, 0, 0, 0, 0, now
@@ -1758,6 +1959,7 @@ class DiagnosticController(
             )
         } else if (
             isCorrect &&
+            isNewTemplate &&
             posterior.automaticity == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
             item.difficulty <= 2 &&
             posterior.updatedMastery >= 78f &&
@@ -1794,44 +1996,43 @@ class DiagnosticController(
                 archetypeId = item.archetype.id
             )
         )
-        val skill = C1SkillDomain.fromId(item.assessedSkillId)
-            ?: AdaptiveRemediationPlanner.skillFor("QUIZ", item.pillar.id)
-        val taskType = if (skill == C1SkillDomain.READING) "READING_COMPREHENSION" else "QUIZ"
-        val assessmentVersion = if (skill == C1SkillDomain.READING) {
-            "reading-comprehension-c1-v1"
-        } else {
-            "quiz-${skill?.id?.lowercase() ?: "general"}-v1"
-        }
         val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
-                responseTimeMs = responseTimeMs,
-                automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
-                confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f)
+            responseTimeMs = responseTimeMs,
+            automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
+            confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f),
+            extraFields = mapOf(
+                "itemId" to item.id,
+                "archetypeId" to item.archetype.id,
+                "selectedIndex" to selectedIndex,
+                "isCorrect" to isCorrect
             )
-            persistLearningObservation(
-                LearningObservationEntity(
-                    observationId = "quiz_${item.id}_$now",
-                    sessionId = null,
-                    taskType = taskType,
-                    itemVersion = assessmentVersion,
-                    pillarId = item.pillar.id,
-                    scorePercent = if (isCorrect) 100 else 0,
-                    dimensionsJson = JSONObject(mapOf(
-                        "correct" to isCorrect,
-                        "automaticity" to posterior.automaticity.name
-                    )).toString(),
-                    rawEvidenceJson = nonBinaryEvidence,
-                    evaluatorVersion = "psychometric-3pl-rt-v2",
-                    confidence = posterior.fisherInformation.coerceIn(0f, 1f),
-                    isValid = true,
-                    validityReason = null,
-                    promptId = null,
-                    recordingUri = null,
-                    createdAt = now,
-                    skillId = skill?.id
-                ),
-                pillar = item.pillar,
-                masteryUpdate = updatedPillar
-            )
+        )
+        persistLearningObservation(
+            LearningObservationEntity(
+                observationId = "quiz_${item.id}_$now",
+                sessionId = null,
+                taskType = taskType,
+                itemVersion = assessmentVersion,
+                pillarId = item.pillar.id,
+                scorePercent = if (isCorrect) 100 else 0,
+                dimensionsJson = JSONObject(mapOf(
+                    "correct" to isCorrect,
+                    "automaticity" to posterior.automaticity.name,
+                    "repeatedTemplate" to !isNewTemplate
+                )).toString(),
+                rawEvidenceJson = nonBinaryEvidence,
+                evaluatorVersion = "psychometric-3pl-rt-v2",
+                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                isValid = true,
+                validityReason = null,
+                promptId = null,
+                recordingUri = null,
+                createdAt = now,
+                skillId = skill?.id
+            ),
+            pillar = item.pillar.takeIf { isNewTemplate },
+            masteryUpdate = updatedPillar.takeIf { isNewTemplate }
+        )
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
@@ -2190,7 +2391,7 @@ class DiagnosticController(
             if (quizEntities.isNotEmpty()) {
                 // Validate each quiz item
                 plan.newRemediationProbes.forEachIndexed { index, q ->
-                    val candidate = ContentGate.ContentGateCandidate(
+                    val candidate = ContentGateCandidate(
                         id = q.id,
                         promptDe = q.promptDe,
                         contextSnippet = q.contextSnippet,
@@ -2207,7 +2408,7 @@ class DiagnosticController(
                     // Note: AI-generated probes from orchestration don't have AI review, so they'll be NeedsReview
                     // We accept them but log warnings
                     val gate = ContentGate.evaluate(candidate, null, curriculum)
-                    if (gate is ContentGate.ContentGateDecision.Fail) {
+                    if (gate is ContentGateDecision.Fail) {
                         throw IllegalStateException("AI-generated quiz item $index failed content gate: ${gate.report.failures.joinToString(", ")}")
                     }
                     // Register approved quiz for duplicate detection

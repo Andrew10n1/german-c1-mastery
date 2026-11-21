@@ -37,6 +37,12 @@ class ErrorPatternEngineTest {
 
         val improved = repeated.map { it.copy(scorePercent = 85) }
         assertTrue(ErrorPatternEngine.diagnose(improved, listOf(mistake)).isEmpty())
+
+        val substringCollision = listOf(
+            PatternObservation("obs-10", 45, """{"itemId":"item-10"}""", isValid = true),
+            PatternObservation("obs-11", 52, """{"itemId":"item-10"}""", isValid = true)
+        )
+        assertTrue(ErrorPatternEngine.diagnose(substringCollision, listOf(mistake)).isEmpty())
     }
 
     @Test

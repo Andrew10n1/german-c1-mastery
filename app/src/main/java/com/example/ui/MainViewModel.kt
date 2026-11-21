@@ -6,13 +6,12 @@ import java.io.File
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ai.GeminiC1Service
-import com.example.data.curriculum.C1CurriculumRepository
-import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
 import com.example.data.local.SpeakingRecordingEntity
+import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanLearningResourceDiscovery
@@ -155,24 +154,24 @@ sealed interface SpontaneousEvalUiState {
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val database = AppDatabase.getInstance(application)
-    private val dao = database.diagnosticDao()
-    private val curriculum = C1CurriculumRepository(application)
     private val geminiService = GeminiC1Service(
         learnerProfileProvider = { currentLearnerProfile() }
     )
     val diagnosticController = DiagnosticController(
-        dao,
-        curriculum,
-        geminiService,
+        context = application,
+        geminiService = geminiService,
         learnerProfileProvider = { currentLearnerProfile() }
     )
-    val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = dao.observeSpeakingRecordings()
+    val writingPrompts = diagnosticController.getWritingPrompts()
+    val authenticListeningMissions = diagnosticController.getAuthenticListeningMissions()
+    val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val learningObservations: StateFlow<List<LearningObservationEntity>> = dao.observeValidLearningObservations()
+    val writingSubmissions: StateFlow<List<WritingSubmissionEntity>> = diagnosticController.observeWritingSubmissions()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val learningObservations: StateFlow<List<LearningObservationEntity>> = diagnosticController.observeLearningObservations()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val generatedContentVersions: StateFlow<List<GeneratedContentVersionEntity>> =
-        dao.observeGeneratedContentVersions()
+        diagnosticController.observeGeneratedContentVersions()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val _recordingActionError = MutableStateFlow<String?>(null)
     val recordingActionError: StateFlow<String?> = _recordingActionError.asStateFlow()
@@ -180,27 +179,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val generatedContentActionError: StateFlow<String?> = _generatedContentActionError.asStateFlow()
 
     private val coreTelemetryBaseFlow = combine(
-        dao.observeAllPillarMastery(),
-        dao.observeErrorPatterns(),
-        dao.observeSrsStates(),
-        dao.observeRecentLogs(),
-        dao.observeControllerConfig()
+        diagnosticController.observeAllPillarMastery(),
+        diagnosticController.observeErrorPatterns(),
+        diagnosticController.observeSrsStates(),
+        diagnosticController.observeRecentLogs(),
+        diagnosticController.observeControllerConfig()
     ) { pillars, errors, srs, logs, config ->
         CoreTelemetryBundle(pillars, errors, srs, logs, config)
     }
     private val coreTelemetryFlow = combine(
         coreTelemetryBaseFlow,
-        dao.observeDailyActivity()
+        diagnosticController.observeDailyActivity()
     ) { core, dailyActivity ->
         core.copy(dailyActivity = dailyActivity)
     }
 
     private val curriculumMutationFlow = combine(
-        dao.observeMistakeLedger(),
-        dao.observePrunedContent(),
-        dao.observeAiSlides(),
-        dao.observeAiVocab(),
-        dao.observeAiQuiz()
+        diagnosticController.observeMistakeLedger(),
+        diagnosticController.observePrunedContent(),
+        diagnosticController.observeAiSlides(),
+        diagnosticController.observeAiVocab(),
+        diagnosticController.observeAiQuiz()
     ) { mistakes, pruned, aiSlides, aiVocab, aiQuiz ->
         CurriculumMutationBundle(mistakes, pruned, aiSlides, aiVocab, aiQuiz)
     }
@@ -226,7 +225,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
     val learnerDataDeletionError: StateFlow<String?> = _learnerDataDeletionError.asStateFlow()
     val offlineAssessmentQueue: StateFlow<List<OfflineAssessmentQueueEntity>> =
-        dao.observeOfflineAssessmentQueue()
+        diagnosticController.observeOfflineAssessmentQueue()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val _offlineAssessmentQueueError = MutableStateFlow<String?>(null)
     val offlineAssessmentQueueError: StateFlow<String?> = _offlineAssessmentQueueError.asStateFlow()
@@ -234,7 +233,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val baseControlStateSources = combine(
         coreTelemetryFlow,
         curriculumMutationFlow,
-        dao.observeRepoUnitProgress()
+        diagnosticController.observeRepoUnitProgress()
     ) { core, mut, unitProgress ->
         Triple(core, mut, unitProgress)
     }
@@ -243,10 +242,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         baseControlStateSources,
         stintOffsetFlow,
         _commanderConfig,
-        dao.observeValidLearningObservations(),
+        diagnosticController.observeLearningObservations(),
         combine(
-            dao.observeAdaptiveLearningTasks(),
-            dao.observeAdaptiveTaskPrompts(),
+            diagnosticController.observeAdaptiveLearningTasks(),
+            diagnosticController.observeAdaptiveTaskPrompts(),
             flow {
                 while (true) {
                     emit(Unit)
@@ -390,7 +389,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val activeTask = state.activeAdaptiveTask
                 if (activeTask == null) {
                     if (creatingAdaptivePlanKey == plan.planId) return@collect
-                    if (dao.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
+                    if (diagnosticController.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
                     creatingAdaptivePlanKey = plan.planId
                     try {
                         val resource = discoverResource(plan)
@@ -416,7 +415,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         prepareAdaptiveProductionTask(state, activeTask, taskPlan)
                         return@collect
                     }
-                    val storedItems = dao.getAiQuizOnce().filter {
+                    val storedItems = diagnosticController.getAiQuizOnce().filter {
                         it.remediationTaskId == activeTask.taskId &&
                             it.remediationStage == activeTask.stage &&
                             it.remediationCycle == activeTask.cycleNumber
@@ -465,7 +464,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         task: AdaptiveLearningTaskEntity,
         plan: com.example.domain.model.AdaptiveRemediationPlan
     ) {
-        val saved = dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
+        val saved = diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
         if (saved.size == 3) {
             _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Ready(task.taskId)
             return
@@ -762,17 +761,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun getModuleById(id: String): VisualLessonModule? {
         return controlState.value?.orderedModules?.find { it.module.id == id }?.module
-            ?: curriculum.getModuleById(id)
+            ?: diagnosticController.getModuleById(id)
     }
 
     fun getRepoUnitById(unitId: String): RepoCurriculumUnit? {
-        return curriculum.getRepoUnitById(unitId)
-            ?: curriculum.getAllRepoUnits().firstOrNull()
+        return diagnosticController.getRepoUnitById(unitId)
+            ?: diagnosticController.getAllRepoUnits().firstOrNull()
     }
 
-    fun getExactRepoUnitById(unitId: String): RepoCurriculumUnit? = curriculum.getRepoUnitById(unitId)
+    fun getExactRepoUnitById(unitId: String): RepoCurriculumUnit? =
+        diagnosticController.getRepoUnitById(unitId)
 
-    fun getAllRepoUnits(): List<RepoCurriculumUnit> = curriculum.getAllRepoUnits()
+    fun getAllRepoUnits(): List<RepoCurriculumUnit> = diagnosticController.getAllRepoUnits()
 
     fun selectContextTrack(track: ContextTrack?) {
         viewModelScope.launch {
@@ -863,7 +863,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             _recordingActionError.value = null
             try {
-                val recording = dao.getSpeakingRecording(recordingId) ?: return@launch
+                val recording = diagnosticController.getSpeakingRecording(recordingId) ?: return@launch
                 recording.audioUri?.let { uri ->
                     val recordingsDirectory = File(getApplication<Application>().filesDir, "speaking-recordings")
                         .canonicalFile
@@ -876,8 +876,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         throw IllegalStateException("Could not delete the saved audio file.")
                     }
                 }
-                dao.deleteSpeakingRecording(recordingId)
-                recording.assessmentObservationId?.let { dao.deleteLearningObservation(it) }
+                diagnosticController.deleteSpeakingRecording(recordingId)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -960,7 +959,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val activePool = diagnosticController.getActiveQuizPool()
             val activeTask = state.activeAdaptiveTask
             val taskPool = activeTask?.let { task ->
-                val completedItemIds = dao.getAdaptiveTaskEvidence(
+                val completedItemIds = diagnosticController.getAdaptiveTaskEvidence(
                     task.taskId,
                     task.stage,
                     task.cycleNumber
@@ -1026,7 +1025,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         val enrichedModule = controlState.value?.orderedModules
             ?.firstOrNull { it.module.pillar == item.pillar }?.module
-            ?: curriculum.getModuleForPillar(item.pillar)
+            ?: diagnosticController.getModuleForPillar(item.pillar)
 
         val intervention = if (!isCorrect && newConsecutiveErrors >= 2) {
             enrichedModule.slides.lastOrNull { it.isAiSynthesized } ?: enrichedModule.slides.firstOrNull()
@@ -1177,11 +1176,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val task = currentState.activeAdaptiveTask
             val skill = C1SkillDomain.fromId(task?.skillId)
             if (task != null && (skill == C1SkillDomain.SPEAKING || skill == C1SkillDomain.WRITING)) {
-                if (dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
                     val plan = AdaptiveRemediationPlanner.toPlan(task)
                         ?: return@launch
                     prepareAdaptiveProductionTask(currentState, task, plan)
-                    if (dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                    if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
                         return@launch
                     }
                 }
@@ -1373,6 +1372,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         err.localizedMessage ?: "Failed to evaluate writing with Gemini."
                     )
                 }
+            )
+        }
+    }
+
+    fun saveWritingSubmission(
+        promptId: String,
+        writingType: String,
+        draftText: String,
+        rewrittenText: String?,
+        result: WritingDiagnosticResult
+    ) {
+        viewModelScope.launch {
+            diagnosticController.saveWritingSubmission(
+                promptId = promptId,
+                writingType = writingType,
+                draftText = draftText,
+                rewrittenText = rewrittenText,
+                result = result
             )
         }
     }

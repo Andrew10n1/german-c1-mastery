@@ -2,8 +2,10 @@ package com.example
 
 import com.example.domain.engine.C1AssessmentComparison
 import com.example.domain.engine.C1AssessmentRubric
+import com.example.domain.engine.C1ContrastModules
 import com.example.domain.engine.HumanC1RatingCsv
 import com.example.domain.engine.WritingFeedbackTaxonomy
+import com.example.domain.engine.WritingAttemptLoop
 import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import org.junit.Assert.assertEquals
@@ -12,6 +14,39 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class C1AssessmentRubricTest {
+    @Test
+    fun `writing loop identifies recurring tags and rewrite state`() {
+        val summary = WritingAttemptLoop.summarize(
+            attemptNumber = 2,
+            rewrittenText = "Überarbeitete Fassung",
+            previousRuleTags = listOf("Register", "Nebensatzstellung"),
+            previousArchetypes = listOf("GRAMMAR_UNDER_PRESSURE"),
+            currentRuleTags = listOf("Register", "Kohärenz"),
+            currentArchetypes = listOf("GRAMMAR_UNDER_PRESSURE", "NATURALNESS")
+        )
+        assertEquals(listOf("Register"), summary.recurringRuleTags)
+        assertEquals(listOf("GRAMMAR_UNDER_PRESSURE"), summary.recurringArchetypes)
+        assertEquals(2, summary.attemptNumber)
+        assertTrue(summary.rewriteSaved)
+    }
+    @Test
+    fun `complete speaking mediation and contrast registries are internally valid`() {
+        assertEquals(7, C1AssessmentRubric.speakingDimensions.size)
+        assertEquals(C1AssessmentRubric.speakingDimensions.size,
+            C1AssessmentRubric.speakingDescriptors.size)
+        assertEquals(5, C1AssessmentRubric.mediationDimensions.size)
+        assertEquals(C1AssessmentRubric.mediationDimensions.size,
+            C1AssessmentRubric.mediationDescriptors.size)
+        assertTrue(C1AssessmentRubric.validateSpeakingWeights(mapOf(
+            "Aussprache" to 0.2f,
+            "Wortschatz" to 0.2f,
+            "Grammatik" to 0.2f,
+            "Interaktion" to 0.2f,
+            "Kohärenz" to 0.2f
+        )))
+        assertTrue(C1AssessmentRubric.validateDomainCoverage(C1AssessmentRubric.generalDomainCoverage))
+        assertTrue(C1ContrastModules.validate())
+    }
     @Test
     fun `human rating loader and comparison report compute synthetic correlation and MAE`() {
         val header = "sample_id,rater_id,task_achievement,interaction,coherence,lexical_range,grammar,fluency,pronunciation,overall"

@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,12 +36,15 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,7 +74,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.curriculum.C1VisualModulesData
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
@@ -76,10 +81,13 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
+import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
+import com.example.ui.WritingEvalUiState
 import com.example.ui.components.VisualMemoryCard
+import com.example.ui.components.VisualConceptInfographic
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
@@ -105,6 +113,7 @@ fun VisualSessionBeat(
     beat: DailySessionBeat,
     controlState: MasterControlState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
+    writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     situationEvalState: SituationEvalUiState,
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
@@ -117,6 +126,8 @@ fun VisualSessionBeat(
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
+    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
     onConcludeStint: (Int, Long, Int) -> Unit,
@@ -158,27 +169,45 @@ fun VisualSessionBeat(
             ) {
                 when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
-                        renderVisualLessonBeat(beat, pillarColor, onBeatCompleted)
+                        val module = controlState.orderedModules
+                            .firstOrNull { it.module.pillar == beat.targetPillar }
+                            ?.module
+                        renderVisualLessonBeat(beat, module, pillarColor) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                     VisualBeatType.VISUAL_STORY -> {
-                        renderVisualStoryBeat(beat, pillarColor, onBeatCompleted)
+                        renderVisualStoryBeat(beat, pillarColor) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                     VisualBeatType.VISUAL_MEMORY -> {
-                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, onBeatCompleted)
+                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                     VisualBeatType.VISUAL_PRODUCTION -> {
                         renderVisualProductionBeat(beat, adaptiveProductionEvalState, pillarColor,
-                            onEvaluateAdaptiveProduction, onResetAdaptiveProductionEval, onBeatCompleted)
+                            onEvaluateAdaptiveProduction, onResetAdaptiveProductionEval, {
+                                onBeatCompleted(beat.id, beat.beatType.name)
+                            },
+                            writingEvalState, onEvaluateWriting, onSaveWritingSubmission)
                     }
                     VisualBeatType.VISUAL_SITUATION -> {
                         renderVisualSituationBeat(beat, situationEvalState, pillarColor,
-                            onEvaluateSituationReply, onResetSituationEval, onBeatCompleted)
+                            onEvaluateSituationReply, onResetSituationEval) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onBeatCompleted)
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                     VisualBeatType.VISUAL_TRANSFER -> {
-                        renderVisualTransferBeat(beat, pillarColor, onBeatCompleted)
+                        renderVisualTransferBeat(beat, pillarColor) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
                     }
                 }
             }
@@ -303,7 +332,7 @@ private fun VisualBeatTopBar(
                         )
                     }
                     Text(
-                        text = beat.beatType.displayName,
+                        text = beat.beatType.shortSectorLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
@@ -362,15 +391,89 @@ private fun VisualBeatBottomAction(
 @Composable
 private fun renderVisualLessonBeat(
     beat: DailySessionBeat,
+    module: VisualLessonModule?,
     pillarColor: Color,
     onComplete: () -> Unit
 ) {
-    val module = C1VisualModulesData.modules.find { it.pillar == beat.targetPillar }
-    if (module == null) return
+    val palette = LocalVibePalette.current
+    beat.readingPassage?.let { passage ->
+        var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
+        var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
+        var retrievalMode by remember(passage.id) { mutableStateOf(false) }
+        val task = passage.comprehensionTasks.getOrNull(taskIndex)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("LANGTEXT · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(passage.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    if (!retrievalMode) {
+                        Text(passage.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Button(
+                            onClick = { retrievalMode = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Lesen abgeschlossen · Abruffragen starten") }
+                    } else {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface
+                        ) {
+                            Text(
+                                "Der Langtext ist ausgeblendet. Beantworten Sie jede Frage zunächst aus dem Gedächtnis; öffnen Sie den Text nur zur Quelleprüfung.",
+                                modifier = Modifier.padding(12.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { retrievalMode = false },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Text zur Quelleprüfung erneut öffnen") }
+                    }
+                }
+            }
+            task?.let { currentTask ->
+                if (!retrievalMode) return@let
+                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = pillarColor)
+                        Text(currentTask.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        currentTask.options.forEachIndexed { index, option ->
+                            OutlinedButton(onClick = { selected = index }, modifier = Modifier.fillMaxWidth()) {
+                                Text(option, color = if (selected == index) pillarColor else palette.textPrimary)
+                            }
+                        }
+                        if (selected != null) {
+                            val correct = selected == currentTask.correctIndex
+                            Text(if (correct) "Richtig · ${currentTask.explanation}" else "Noch prüfen · ${currentTask.explanation}", color = if (correct) palette.tertiaryAccent else palette.warningRed)
+                        }
+                        if (selected != null) {
+                            Button(onClick = {
+                                if (taskIndex < passage.comprehensionTasks.lastIndex) {
+                                    taskIndex++
+                                    selected = null
+                                } else {
+                                    onComplete()
+                                }
+                            }) { Text(if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen") }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
+    val lessonModule = module ?: return
 
     // Navigate to full VisualLessonModuleScreen would be ideal
     // For embedded version, show first slide as preview
-    val slide = module.slides.firstOrNull()
+    val slide = lessonModule.slides.firstOrNull()
     slide?.let {
         VisualConceptInfographic(
             diagramType = it.diagramType,
@@ -396,13 +499,7 @@ private fun renderVisualStoryBeat(
     val palette = LocalVibePalette.current
 
     // Use the scene type from exercise or default
-    val sceneType = when (exercise.contextTrack) {
-        com.example.domain.model.ContextTrack.ENGINEERING -> com.example.ui.components.VisualSceneType.POWERTRAIN_SIGNAL_FLOW
-        com.example.domain.model.ContextTrack.COACHING -> com.example.ui.components.VisualSceneType.FUNINO_PITCH_SPLIT
-        com.example.domain.model.ContextTrack.SOCIAL -> com.example.ui.components.VisualSceneType.MULTI_SPEAKER_TABLE
-        com.example.domain.model.ContextTrack.DAILY_LIFE -> com.example.ui.components.VisualSceneType.RECEIPT_REGISTER_MORPH
-        else -> com.example.ui.components.VisualSceneType.RECEIPT_REGISTER_MORPH
-    }
+    val sceneType = exercise.visualSceneType
 
     // Determine metaphor type from pillar
     val metaphorType = when (beat.targetPillar) {
@@ -430,7 +527,7 @@ private fun renderVisualStoryBeat(
         sceneType = sceneType,
         title = exercise.situationDe ?: "Situation",
         visualMetaphor = metaphor,
-        keyInsight = exercise.learningObjectiveDe ?: "Kern-Lernziel dieser Situation",
+        keyInsight = exercise.learningObjective,
         pillarColor = pillarColor,
         onSceneComplete = onComplete
     )
@@ -445,11 +542,7 @@ private fun renderVisualMemoryBeat(
 ) {
     // For embedded version, show a sample card
     // Full version would navigate to SrsVisualTrainerScreen
-    val sampleCards = com.example.data.curriculum.C1VocabAndQuizData.vocabCards
-        .filter { it.pillar == beat.targetPillar }
-        .take(1)
-
-    sampleCards.forEach { card ->
+    beat.srsCards.firstOrNull { it.card.pillar == beat.targetPillar }?.card?.let { card ->
         VisualMemoryCard(
             card = card,
             pillarColor = pillarColor,
@@ -464,15 +557,133 @@ private fun renderVisualMemoryBeat(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun renderVisualProductionBeat(
     beat: DailySessionBeat,
     evalState: AdaptiveProductionEvalUiState,
     pillarColor: Color,
     onEvaluate: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
     onReset: () -> Unit,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
+    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
 ) {
     val palette = LocalVibePalette.current
+    beat.writingPrompt?.let { prompt ->
+        var draft by remember(prompt.id) { mutableStateOf("") }
+        var originalDraft by remember(prompt.id) { mutableStateOf("") }
+        var rewriteMode by remember(prompt.id) { mutableStateOf(false) }
+        var showModel by remember(prompt.id) { mutableStateOf(false) }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = palette.imprintStageBg,
+                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+            ) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("C1 SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(prompt.topic, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                }
+            }
+            OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                modifier = Modifier.fillMaxWidth().height(220.dp),
+                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Ihre unabhängige Fassung") }
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Button(onClick = {
+                    if (!rewriteMode) originalDraft = draft
+                    onEvaluateWriting(draft, prompt.topic)
+                }, modifier = Modifier.weight(1f), enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords) {
+                    Text(if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback")
+                }
+                OutlinedButton(onClick = { showModel = !showModel }, modifier = Modifier.weight(1f)) {
+                    Text(if (showModel) "Muster ausblenden" else "Muster prüfen")
+                }
+                if (!rewriteMode) {
+                    Button(onClick = {
+                        val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
+                        if (initialResult != null) {
+                            onSaveWritingSubmission(
+                                prompt.id,
+                                prompt.writingType,
+                                originalDraft.ifBlank { draft },
+                                null,
+                                initialResult
+                            )
+                            draft = ""
+                            rewriteMode = true
+                            showModel = false
+                        }
+                    }, modifier = Modifier.weight(1f)) {
+                        Text("Neu schreiben")
+                    }
+                } else {
+                    OutlinedButton(onClick = { rewriteMode = false }, modifier = Modifier.weight(1f)) {
+                        Text("Erste Fassung")
+                    }
+                }
+            }
+            when (writingEvalState) {
+                is WritingEvalUiState.Loading -> CircularProgressIndicator()
+                is WritingEvalUiState.Error -> Text(writingEvalState.message, color = palette.warningRed)
+                is WritingEvalUiState.Success -> {
+                    val result = writingEvalState.result
+                    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                            Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                            result.transformations.take(4).forEach {
+                                Text("${it.ruleTag}: ${it.originalPhrase} → ${it.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                            }
+                            Button(onClick = {
+                                if (rewriteMode) {
+                                    onSaveWritingSubmission(
+                                        prompt.id,
+                                        prompt.writingType,
+                                        originalDraft.ifBlank { draft },
+                                        draft,
+                                        result
+                                    )
+                                    onComplete()
+                                } else {
+                                    draft = result.upgradedText
+                                    rewriteMode = true
+                                    onSaveWritingSubmission(
+                                        prompt.id,
+                                        prompt.writingType,
+                                        originalDraft.ifBlank { draft },
+                                        result.upgradedText,
+                                        result
+                                    )
+                                }
+                            }) {
+                                Text(if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen")
+                            }
+                        }
+                    }
+                }
+                WritingEvalUiState.Idle -> Unit
+            }
+            if (showModel) {
+                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("MUSTER NACH ERSTER FASSUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                        Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                    }
+                }
+            }
+        }
+        return
+    }
 
     // Visual production prompt
     beat.personalizedExercise?.let { exercise ->
@@ -605,9 +816,9 @@ private fun renderVisualSituationBeat(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         VisualMediationBlock("QUELLTEXT", "Fachtext\nauf Deutsch", palette.secondaryAccent)
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = pillarColor, modifier = Modifier.size(24.dp).padding(horizontal = 4.dp))
+                        Text("→", style = MaterialTheme.typography.titleMedium, color = pillarColor)
                         VisualMediationBlock("FILTER", "Kernbotschaft\nextrahieren", pillarColor)
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = palette.tertiaryAccent, modifier = Modifier.size(24.dp).padding(horizontal = 4.dp))
+                        Text("→", style = MaterialTheme.typography.titleMedium, color = palette.tertiaryAccent)
                         VisualMediationBlock("ZIELTEXT", "Für Adressat\nformulieren", palette.tertiaryAccent)
                     }
                 }
@@ -617,7 +828,7 @@ private fun renderVisualSituationBeat(
 }
 
 @Composable
-private fun VisualMediationBlock(label: String, text: String, color: Color) {
+private fun RowScope.VisualMediationBlock(label: String, text: String, color: Color) {
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.weight(1f).height(80.dp),
@@ -645,6 +856,39 @@ private fun renderVisualMediaBeat(
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    beat.authenticListeningMission?.let { mission ->
+        var phase by remember(mission.id) { mutableIntStateOf(0) }
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
+                    Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("Blindhören", "Notizen", "Transkript").forEachIndexed { index, label ->
+                    OutlinedButton(onClick = { phase = index }) { Text(label) }
+                }
+            }
+            when (phase) {
+                0 -> Text("Hören Sie zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                1 -> Text("Zweitens hören Sie mit Notizen bei normaler Geschwindigkeit. Prüfen Sie Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                else -> {
+                    Text(mission.transcriptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    mission.comprehensionProbes.forEach { probe ->
+                        Text(probe.promptDe, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        probe.options.forEachIndexed { index, option ->
+                            Text("${if (index == probe.correctIndex) "✓" else "○"} $option", style = MaterialTheme.typography.bodySmall, color = if (index == probe.correctIndex) palette.tertiaryAccent else palette.textSecondary)
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
 
     beat.mediaMission?.let { mission ->
         Column(
@@ -684,7 +928,7 @@ private fun renderVisualMediaBeat(
                         }
                     }
 
-                    Text(mission.description, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
 
                     // Visual progress indicator
                     Row(
@@ -782,7 +1026,7 @@ private fun renderVisualTransferBeat(
                             Box(modifier = Modifier.width(24.dp).height(2.dp).background(palette.goldAccent.copy(alpha = 0.4f)))
                         }
                         Text(
-                            beat.personalizedExercise?.promptDe ?? "Wenden Sie das Gelernte in einem neuen Kontext an.",
+                            beat.personalizedExercise?.promptDe ?: "Wenden Sie das Gelernte in einem neuen Kontext an.",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                             color = palette.textPrimary
                         )
@@ -824,8 +1068,8 @@ private fun SessionAmbientBackdrop(
                 .background(
                     Brush.radialGradient(
                         colors = listOf(Color.Transparent, palette.canvasBg.copy(alpha = 0.15f), palette.canvasBg.copy(alpha = 0.35f)),
-                        center = Offset(size.width / 2f, size.height * 0.3f),
-                        radius = size.maxDimension * 0.8f
+                        center = Offset(300f, 180f),
+                        radius = 600f
                     )
                 )
         )

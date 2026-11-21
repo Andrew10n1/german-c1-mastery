@@ -64,10 +64,12 @@ class C1ContentExpansionIntegrityTest {
         }
         val files = listOf("c1_personalized_library.json") +
             (1..3).map { "c1_year_scenarios_pack$it.json" }
-        val exercises = files.flatMap { objects(asset(it).getJSONArray("exercises")) }
+        val exercises = files.flatMap { objects(asset(it).getJSONArray("exercises")) } +
+            objects(asset("c1_new_domain_scenarios.json").getJSONArray("newExercises"))
         assertUnique("scenario", exercises.map { it.getString("id") })
         val familyIds = (objects(asset(files.first()).getJSONArray("scenarioFamilies")) +
-            objects(asset("c1_year_media_audit.json").getJSONArray("extraScenarioFamilies")))
+            objects(asset("c1_year_media_audit.json").getJSONArray("extraScenarioFamilies")) +
+            objects(asset("c1_new_domain_scenarios.json").getJSONArray("newScenarioFamilies")))
             .map { it.getString("id") }
         assertUnique("family", familyIds)
         exercises.forEach { exercise ->
@@ -172,5 +174,94 @@ class C1ContentExpansionIntegrityTest {
         }.map { it.id }.toSet()
         assertFalse("Fixture should include scenarios without native recordings", missing.isEmpty())
         assertEquals(missing, lib.validationReport.missingAudioAssets.toSet())
+    }
+
+    @Test
+    fun generalDomainsAndReadingPassagesAreLoaded() {
+        val repo = C1CurriculumRepository(context)
+        val generalDomains = setOf(
+            "ACADEMIC_RESEARCH",
+            "LEGAL_ADMINISTRATIVE",
+            "BUSINESS_CORPORATE",
+            "MEDICAL_HEALTH",
+            "MEDIA_JOURNALISM",
+            "CULTURAL_LITERARY",
+            "POLITICS_SOCIETY",
+            "DIGITAL_ETHICS",
+            "SUSTAINABILITY",
+            "INTERCULTURAL_MOBILITY"
+        )
+        val families = repo.getAllFamilies()
+        assertEquals(
+            generalDomains,
+            families.map { it.environment }.filter { it in generalDomains }.toSet()
+        )
+
+        val passages = repo.getReadingPassages()
+        assertEquals(4, passages.size)
+        passages.forEach { passage ->
+            assertTrue(passage.id.isNotBlank())
+            assertTrue(passage.title.isNotBlank())
+            assertTrue(passage.text.length >= 700)
+            assertTrue(passage.comprehensionTasks.size >= 4)
+            passage.comprehensionTasks.forEach { task ->
+                assertTrue(task.options.size >= 3)
+                assertTrue(task.correctIndex in task.options.indices)
+                assertTrue(task.explanation.isNotBlank())
+            }
+        }
+        val policyMission = requireNotNull(repo.getReadingPassageById("rp_policy_04"))
+        assertTrue(policyMission.wordCount >= 700)
+        assertTrue(policyMission.comprehensionTasks.any { it.type == "RETRIEVAL" })
+        assertTrue(policyMission.comprehensionTasks.any { it.type == "DELAYED_RECALL" })
+    }
+
+    @Test
+    fun speakingMediationAndLearnerValidationContentIsComplete() {
+        val repo = C1CurriculumRepository(context)
+        val speaking = repo.getGoetheSpeakingScenarios()
+        assertEquals(10, speaking.size)
+        speaking.forEach { scenario ->
+            assertTrue("Blank speaking prompt ${scenario.id}", scenario.promptDe.isNotBlank())
+            assertTrue("Missing structure ${scenario.id}", scenario.expectedStructure.size >= 5)
+            assertTrue("Missing follow-up ${scenario.id}", scenario.followUpQuestions.size >= 3)
+            assertTrue("Missing model ${scenario.id}", scenario.modelResponse.isNotBlank())
+            assertEquals(1.0f, scenario.rubricWeights.values.sum(), 0.001f)
+        }
+        val mediator = repo.getMediations()
+        assertTrue("Mediation bank incomplete", mediator.size >= 15)
+        mediator.forEach { med ->
+            assertTrue("Blank source ${med.id}", med.sourceMaterial.isNotBlank())
+            assertTrue("Blank recipient ${med.id}", med.recipientContext.isNotBlank())
+            assertTrue("Missing pitfalls ${med.id}", med.criticalPitfallsToAvoid.isNotEmpty())
+            assertTrue("Missing reformulation ${med.id}", med.targetReformulationModel.isNotBlank())
+        }
+        val allFamilies = repo.getAllFamilies()
+        val domains = allFamilies.map { it.environment }.toSet()
+        assertTrue(domains.containsAll(setOf(
+            "ACADEMIC_RESEARCH", "LEGAL_ADMINISTRATIVE", "BUSINESS_CORPORATE",
+            "MEDICAL_HEALTH", "MEDIA_JOURNALISM", "CULTURAL_LITERARY",
+            "POLITICS_SOCIETY", "DIGITAL_ETHICS", "SUSTAINABILITY",
+            "INTERCULTURAL_MOBILITY"
+        )))
+    }
+
+    @Test
+    fun writingAndListeningWorkflowsAreLoaded() {
+        val repo = C1CurriculumRepository(context)
+        val writing = repo.getWritingPrompts()
+        assertTrue(writing.size >= 12)
+        assertTrue(writing.all { it.promptDe.isNotBlank() && it.modelResponse.isNotBlank() })
+        assertTrue(writing.map { it.writingType }.toSet().isNotEmpty())
+
+        val listening = repo.getAuthenticListeningMissions()
+        assertTrue(listening.isNotEmpty())
+        listening.forEach { mission ->
+            assertTrue(mission.externalUrl.isNotBlank())
+            assertTrue(mission.transcriptDe.isNotBlank())
+            assertTrue(mission.comprehensionProbes.isNotEmpty())
+            assertTrue(mission.voiceVariety.isNotBlank())
+            assertTrue(mission.listeningConditions.isNotBlank())
+        }
     }
 }

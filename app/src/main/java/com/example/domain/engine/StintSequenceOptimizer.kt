@@ -6,6 +6,9 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.AdaptiveProductionPrompt
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.CognitiveLoadLevel
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ContextTrack
@@ -54,7 +57,10 @@ object StintSequenceOptimizer {
         commanderOverride: CommanderOverrideConfig = CommanderOverrideConfig(),
         remediationPlan: AdaptiveRemediationPlan? = null,
         adaptiveTask: AdaptiveLearningTaskEntity? = null,
-        adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
+        adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
+        writingPrompts: List<WritingPromptSpec> = emptyList(),
+        readingPassages: List<C1ReadingPassage> = emptyList(),
+        authenticListeningMissions: List<AuthenticListeningMission> = emptyList()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -77,6 +83,7 @@ object StintSequenceOptimizer {
         if (activeQuizPool.isNotEmpty() && productionTask == null) {
             val mistakeSourceIds = unresolvedMistakes.map { it.sourceItemId }.toSet()
             val mistakeArchetypeIds = unresolvedMistakes.map { it.archetypeId }.toSet()
+            val mistakePillarIds = unresolvedMistakes.map { it.pillarId }.toSet()
 
             val taskProbes = adaptiveTask?.let { task ->
                 activeQuizPool.filter {
@@ -89,11 +96,18 @@ object StintSequenceOptimizer {
                 taskProbes.take(3)
             } else if (unresolvedMistakes.isNotEmpty()) {
                 val exactMatches = activeQuizPool.filter { it.id in mistakeSourceIds }
-                val siblingMatches = activeQuizPool.filter {
-                    it.id !in mistakeSourceIds &&
-                        (it.archetype.id in mistakeArchetypeIds || it.pillar.id == unresolvedMistakes.first().pillarId)
+                val archetypeMatches = activeQuizPool.filter {
+                    it.id !in mistakeSourceIds && it.archetype.id in mistakeArchetypeIds
                 }.sortedByDescending { if (it.isAiGenerated) 2 else 1 }
-                (exactMatches + siblingMatches + activeQuizPool.filter { it.pillar == topVital.pillar })
+                val pillarFallback = if (archetypeMatches.isEmpty()) {
+                    activeQuizPool.filter {
+                        it.id !in mistakeSourceIds &&
+                            it.pillar.id in mistakePillarIds
+                    }.sortedByDescending { if (it.isAiGenerated) 2 else 1 }
+                } else {
+                    emptyList()
+                }
+                (exactMatches + archetypeMatches + pillarFallback)
                     .distinctBy { it.id }
                     .take(3)
             } else if (remediationPlan != null) {
@@ -200,6 +214,62 @@ object StintSequenceOptimizer {
                     remediationPlan = remediationPlan,
                     adaptiveTask = productionTask,
                     adaptiveProductionPrompts = adaptiveProductionPrompts
+                )
+            )
+        }
+
+        if (writingPrompts.isNotEmpty()) {
+            val prompt = writingPrompts[(stintOffset + topVital.targetDifficultyTier) % writingPrompts.size]
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_writing_${prompt.id}_$stintOffset",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
+                    title = "Schreibzyklus: ${prompt.topic}",
+                    controllerReason = "C1-Struktur, Register und Wiederholung aus eigenen Fehlern steuern",
+                    estimatedMinutes = 12,
+                    targetPillar = C1Pillar.RHETORIK,
+                    evPerMinute = 22f,
+                    writingPrompt = prompt,
+                    adaptation = BeatAdaptationSpec(
+                        adaptationBadge = "SCHREIBEN · ${prompt.writingType.replace('_', ' ')}",
+                        modifiedConstraintDe = "Unabhängig entwerfen, bewerten lassen, Fehlerklasse wiederholen und neu schreiben.",
+                        scaffoldingLevel = 1
+                    )
+                )
+            )
+        }
+
+        if (readingPassages.isNotEmpty()) {
+            val passage = readingPassages[stintOffset % readingPassages.size]
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_reading_${passage.id}_$stintOffset",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
+                    title = "Leseverstehen: ${passage.title}",
+                    controllerReason = "Langtext mit Behauptung, Evidenz, Implikation und Textstruktur verarbeiten",
+                    estimatedMinutes = 10,
+                    targetPillar = C1Pillar.RHETORIK,
+                    evPerMinute = 20f,
+                    readingPassage = passage
+                )
+            )
+        }
+
+        if (authenticListeningMissions.isNotEmpty()) {
+            val mission = authenticListeningMissions[stintOffset % authenticListeningMissions.size]
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_auth_listening_${mission.id}_$stintOffset",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.NATIVE_MEDIA_IMMERSION,
+                    title = "Authentisches Hören: ${mission.title}",
+                    controllerReason = "Mehrfachhören, Notizen und Transkriptkontrolle in schwierigerem Echtkontext",
+                    estimatedMinutes = 8,
+                    targetPillar = mission.mappedPillar,
+                    evPerMinute = 21f,
+                    authenticListeningMission = mission
                 )
             )
         }

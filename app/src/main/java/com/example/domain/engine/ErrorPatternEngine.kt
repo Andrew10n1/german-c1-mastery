@@ -4,6 +4,7 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ErrorArchetype
+import org.json.JSONException
 import org.json.JSONObject
 
 data class PatternObservation(
@@ -68,7 +69,7 @@ object ErrorPatternEngine {
                         observation.scorePercent != null &&
                         observation.scorePercent < 70 &&
                         relatedMistakes.any { mistake ->
-                            observation.rawEvidenceJson.contains(mistake.sourceItemId)
+                        linkedToItem(observation, mistake.sourceItemId)
                         }
                 }.distinctBy { it.observationId }
                 val evidenceIds = relatedObservations.map { it.observationId }.sorted()
@@ -94,6 +95,13 @@ object ErrorPatternEngine {
                     .thenBy { it.archetypeId }
             )
     }
+
+    private fun linkedToItem(observation: PatternObservation, itemId: String): Boolean =
+        try {
+            JSONObject(observation.rawEvidenceJson).optString("itemId") == itemId
+        } catch (_: JSONException) {
+            false
+        }
 
     private fun generateContextInsights(
         archetypeId: String,
@@ -147,9 +155,9 @@ object ErrorPatternEngine {
                     ContextTrack.ENGINEERING ->
                         "Technische Partizipialattribute: 'der auf dem Prüfstand validierte Parameter', 'die aus der Simulation resultierende Abweichung'."
                     ContextTrack.COACHING ->
-                        'Handlungsbezogene Partizipien: "der den Ball führende Spieler", "die in den Halbraum einrückende Achter".'
+                        "Handlungsbezogene Partizipien: 'der den Ball führende Spieler', 'die in den Halbraum einrückende Achter'."
                     ContextTrack.SOCIAL ->
-                        'Alltägliche Partizipialkonstruktionen: "die gerade anrufende Kollegin", "der noch fehlende Unterlagen".'
+                        "Alltägliche Partizipialkonstruktionen: 'die gerade anrufende Kollegin', 'die noch fehlenden Unterlagen'."
                     ContextTrack.GENERAL ->
                         "Standard Partizip I/II Kongruenz in geschriebenen C1-Texten (Attributsatz-Ersatz)."
                 }

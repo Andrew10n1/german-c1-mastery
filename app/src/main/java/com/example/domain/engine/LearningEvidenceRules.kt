@@ -1,6 +1,7 @@
 package com.example.domain.engine
 
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 enum class LearningEvidenceEventType(val id: String) {
     EXPOSURE("EXPOSURE"),
@@ -65,10 +66,10 @@ data class NonBinaryEvidence(
         metacognitiveNote?.let { put("metacognitiveNote", it) }
     }.toString()
 
-    fun hasHesitationPattern(): Boolean = hesitationCount != null && hesitationCount! > 1
-    fun hasSelfCorrection(): Boolean = selfCorrectionCount != null && selfCorrectionCount! > 0
-    fun hasAutomaticitySignal(): Boolean = automaticityIndex != null && automaticityIndex! >= 0.8f
-    fun hasTranslationRisk(): Boolean = responseTimeMs != null && responseTimeMs! > 12500L && (automaticityIndex == null || automaticityIndex! < 0.6f)
+    fun hasHesitationPattern(): Boolean = hesitationCount != null && hesitationCount > 1
+    fun hasSelfCorrection(): Boolean = selfCorrectionCount != null && selfCorrectionCount > 0
+    fun hasAutomaticitySignal(): Boolean = automaticityIndex != null && automaticityIndex >= 0.8f
+    fun hasTranslationRisk(): Boolean = responseTimeMs != null && responseTimeMs > 12500L && (automaticityIndex == null || automaticityIndex < 0.6f)
     fun evidenceWeight(): Float {
         var weight = 1.0f
         if (hasAutomaticitySignal()) weight += 0.4f
@@ -109,6 +110,8 @@ object LearningEvidenceRules {
         taskType.equals("SELF_CORRECTION", ignoreCase = true) ->
             LearningEvidenceEventType.SELF_CORRECTION
         taskType.equals("TRANSFER_DEMONSTRATION", ignoreCase = true) ->
+            LearningEvidenceEventType.TRANSFER_DEMONSTRATION
+        taskType.equals("DELAYED_TRANSFER", ignoreCase = true) ->
             LearningEvidenceEventType.TRANSFER_DEMONSTRATION
         else -> {
             val nonBinary = NonBinaryEvidence.fromRawEvidence(rawEvidenceJson)

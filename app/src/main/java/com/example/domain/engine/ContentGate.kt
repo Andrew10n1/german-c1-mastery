@@ -477,25 +477,23 @@ object ContentGate {
         curriculum: C1CurriculumRepository? = null
     ): VocabGateDecision {
         curriculum?.let { DuplicateDetector.initialize(it) }
-
-        val checks = linkedMapOf<String, Boolean>(
-            "structure" to candidate.id.isNotBlank(),
-            "expression_not_empty" to candidate.expression.isNotBlank(),
-            "grammar_tag" to candidate.grammarTag.isNotBlank(),
-            "register" to candidate.register.isNotBlank(),
-            "meaning_en" to candidate.meaningEn.isNotBlank(),
-            "example_de" to candidate.exampleDe.isNotBlank(),
-            "trap_warning" to candidate.trapWarning.length >= MIN_TRAP_SPECIFICITY,
-            "visual_hint" to candidate.visualHint.isNotBlank(),
-            "c1_relevance" to C1PatternLexicon.hasC1Structure(candidate.exampleDe, candidate.pillar) ||
-                C1PatternLexicon.c1VocabDensity(candidate.exampleDe) >= MIN_C1_VOCAB_DENSITY,
-            "duplicate_detection" to !DuplicateDetector.isDuplicateVocab(candidate.expression, candidate.pillar),
-            "educational_value" to (
-                candidate.trapWarning.length >= MIN_TRAP_SPECIFICITY &&
-                    candidate.exampleDe.length >= 20 &&
-                    candidate.meaningEn.length >= 5
-            )
-        )
+        val c1Relevance = C1PatternLexicon.hasC1Structure(candidate.exampleDe, candidate.pillar) ||
+            C1PatternLexicon.c1VocabDensity(candidate.exampleDe) >= 0.01
+        val checks = linkedMapOf<String, Boolean>()
+        checks["structure"] = candidate.id.isNotBlank()
+        checks["expression_not_empty"] = candidate.expression.isNotBlank()
+        checks["grammar_tag"] = candidate.grammarTag.isNotBlank()
+        checks["register"] = candidate.register.isNotBlank()
+        checks["meaning_en"] = candidate.meaningEn.isNotBlank()
+        checks["example_de"] = candidate.exampleDe.isNotBlank()
+        checks["trap_warning"] = candidate.trapWarning.length >= MIN_TRAP_SPECIFICITY
+        checks["visual_hint"] = candidate.visualHint.isNotBlank()
+        checks["c1_relevance"] = c1Relevance
+        checks["duplicate_detection"] = !DuplicateDetector.isDuplicateVocab(candidate.expression, candidate.pillar)
+        checks["educational_value"] =
+            candidate.trapWarning.length >= MIN_TRAP_SPECIFICITY &&
+                candidate.exampleDe.length >= 20 &&
+                candidate.meaningEn.length >= 5
 
         val failures = checks.filterValues { !it }.keys.toList()
         val warnings = checks.entries
@@ -541,26 +539,24 @@ object ContentGate {
     }
 
     fun evaluateSlide(candidate: SlideCandidate): SlideGateDecision {
-        val checks = linkedMapOf<String, Boolean>(
-            "headline" to candidate.headline.isNotBlank(),
-            "subheadline" to candidate.subheadline.isNotBlank(),
-            "formula_before" to candidate.formulaBefore.isNotBlank(),
-            "formula_after" to candidate.formulaAfter.isNotBlank(),
-            "highlight_rule" to candidate.highlightRule.length >= 30,
-            "key_insight" to candidate.keyInsight.length >= 40,
-            "micro_example_de" to candidate.microExampleDe.isNotBlank(),
-            "micro_example_gloss" to candidate.microExampleGloss.isNotBlank(),
-            "common_trap" to candidate.commonTrap.length >= 30,
-            "before_after_different" to candidate.formulaBefore.trim() != candidate.formulaAfter.trim(),
-            "educational_value" to (
-                candidate.highlightRule.length >= 30 &&
-                    candidate.keyInsight.length >= 40 &&
-                    candidate.commonTrap.length >= 30
-            ),
-            "c1_relevance" to C1PatternLexicon.hasC1Structure(
-                "${candidate.formulaBefore} ${candidate.formulaAfter} ${candidate.microExampleDe}",
-                candidate.pillar
-            )
+        val checks = linkedMapOf<String, Boolean>()
+        checks["headline"] = candidate.headline.isNotBlank()
+        checks["subheadline"] = candidate.subheadline.isNotBlank()
+        checks["formula_before"] = candidate.formulaBefore.isNotBlank()
+        checks["formula_after"] = candidate.formulaAfter.isNotBlank()
+        checks["highlight_rule"] = candidate.highlightRule.length >= 30
+        checks["key_insight"] = candidate.keyInsight.length >= 40
+        checks["micro_example_de"] = candidate.microExampleDe.isNotBlank()
+        checks["micro_example_gloss"] = candidate.microExampleGloss.isNotBlank()
+        checks["common_trap"] = candidate.commonTrap.length >= 30
+        checks["before_after_different"] = candidate.formulaBefore.trim() != candidate.formulaAfter.trim()
+        checks["educational_value"] =
+            candidate.highlightRule.length >= 30 &&
+                candidate.keyInsight.length >= 40 &&
+                candidate.commonTrap.length >= 30
+        checks["c1_relevance"] = C1PatternLexicon.hasC1Structure(
+            "${candidate.formulaBefore} ${candidate.formulaAfter} ${candidate.microExampleDe}",
+            candidate.pillar
         )
 
         val failures = checks.filterValues { !it }.keys.toList()

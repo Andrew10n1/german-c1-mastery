@@ -106,6 +106,7 @@ fun visualIllustrationResFor(
                 R.drawable.img_visual_swabia_roundtable
             VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_amg_911_cockpit
             VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_bvb_yellow_pitch
+            else -> R.drawable.img_visual_kasse_alltag
         }
     }
     return when (track) {

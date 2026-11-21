@@ -54,6 +54,10 @@ data class AuthenticListeningMission(
     val title: String,
     val sourceName: String,
     val sourceType: String,
+    val authenticityVerified: Boolean = false,
+    val speakerCount: Int = 1,
+    val voiceVariety: String = "Nicht unabhängig verifiziert",
+    val listeningConditions: String = "Natürlicher extern bereitgestellter Radiobeitrag",
     val podcastFeedId: String,
     val externalUrl: String,
     val audioUrl: String,
@@ -99,9 +103,30 @@ data class GoetheSpeakingScenario(
     val difficulty: String
 )
 
+data class ReadingComprehensionTask(
+    val type: String,
+    val question: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val explanation: String
+)
+
+data class C1ReadingPassage(
+    val id: String,
+    val domain: String,
+    val textType: String,
+    val cefrLevel: String,
+    val wordCount: Int,
+    val source: String,
+    val title: String,
+    val text: String,
+    val comprehensionTasks: List<ReadingComprehensionTask>
+)
+
 data class WritingPromptSpec(
     val id: String,
     val goethePart: String,
+    val writingType: String = "FORMAL_STELLUNGNAHME",
     val topic: String,
     val promptDe: String,
     val requiredRegister: String,

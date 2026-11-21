@@ -6,6 +6,9 @@ import kotlin.math.sqrt
 
 object C1AssessmentRubric {
     const val VERSION = "c1-assessment-rubric-v1"
+    const val SPEAKING_VERSION = "c1-speaking-mediation-rubric-v2"
+    const val MEDIATION_VERSION = "c1-mediation-rubric-v2"
+    const val CONTRAST_VERSION = "c1-contrast-modules-v1"
     val dimensions = listOf(
         "task_achievement",
         "interaction",
@@ -15,10 +18,153 @@ object C1AssessmentRubric {
         "fluency",
         "pronunciation"
     )
+    val speakingDimensions = listOf(
+        "task_fulfilment",
+        "argumentation",
+        "interaction",
+        "coherence",
+        "lexical_range",
+        "grammatical_range",
+        "pronunciation_fluency"
+    )
+    val mediationDimensions = listOf(
+        "source_completeness",
+        "audience_adaptation",
+        "register",
+        "accuracy",
+        "coherence"
+    )
+    val bandDescriptors = mapOf(
+        "0-39" to "Does not establish independent C1 control; meaning or discourse is frequently incomplete.",
+        "40-59" to "Shows emerging C1 control, but key precision, interaction or organization remains unstable.",
+        "60-79" to "Performs effectively at C1 level with uneven precision or occasional register/control limitations.",
+        "80-100" to "Uses the range consistently, precisely and flexibly for the intended audience and task."
+    )
+    val speakingDescriptors = mapOf(
+        "task_fulfilment" to "Addresses the prompt, develops a clear position and includes relevant concessions and a well-supported conclusion.",
+        "argumentation" to "Balances claims, evidence and counterarguments; adjusts stance under follow-up pressure without evasion.",
+        "interaction" to "Negotiates turn-taking, clarifies misunderstandings and moves the exchange toward an explicit next step.",
+        "coherence" to "Structures long turns through clear signposting, cohesive reference and controlled paragraph/turn boundaries.",
+        "lexical_range" to "Uses precise, idiomatic and context-sensitive vocabulary rather than merely paraphrasing common words.",
+        "grammatical_range" to "Controls complex structures, modality, nominalization and reported speech with only infrequent slips.",
+        "pronunciation_fluency" to "Is consistently intelligible, uses connected speech naturally and sustains a coherent pace."
+    )
+    val mediationDescriptors = mapOf(
+        "source_completeness" to "Preserves the source meaning, conditions, limitations and essential next action without omissions.",
+        "audience_adaptation" to "Explains specialist or foreign-language content for the named recipient and anticipates practical concerns.",
+        "register" to "Uses an appropriate, consistent register and does not reproduce unexplained bureaucratic or technical wording.",
+        "accuracy" to "Avoids invented details, unsupported guarantees and false emphasis while marking uncertainty clearly.",
+        "coherence" to "Organizes the reformulation logically and separates main information, qualifiers and recommendations."
+    )
+    val generalDomainCoverage = setOf(
+        "ACADEMIC_RESEARCH",
+        "LEGAL_ADMINISTRATIVE",
+        "BUSINESS_CORPORATE",
+        "MEDICAL_HEALTH",
+        "MEDIA_JOURNALISM",
+        "CULTURAL_LITERARY",
+        "POLITICS_SOCIETY",
+        "DIGITAL_ETHICS",
+        "SUSTAINABILITY",
+        "INTERCULTURAL_MOBILITY"
+    )
+
+    fun validateSpeakingWeights(weights: Map<String, Float>): Boolean {
+        if (weights.keys != speakingWeightsNames) return false
+        val total = weights.values.sum()
+        return weights.values.all { it in 0.05f..0.4f } &&
+            kotlin.math.abs(total - 1.0f) <= 0.001f
+    }
+
+    fun validateDomainCoverage(domains: Collection<String>): Boolean =
+        domains.map { it.trim().uppercase() }.toSet().containsAll(generalDomainCoverage)
+
+    private val speakingWeightsNames = setOf(
+        "Aussprache",
+        "Wortschatz",
+        "Grammatik",
+        "Interaktion",
+        "Kohärenz"
+    )
+
     const val descriptors =
         "0-39: below independent B2 control; 40-59: emerging C1 control; " +
             "60-79: effective C1 performance with uneven precision; 80-100: consistently precise, " +
             "flexible and register-appropriate C1 performance. Score only the demonstrated dimension."
+}
+
+data class C1ContrastModule(
+    val id: String,
+    val titleDe: String,
+    val targetDomain: String,
+    val promptDe: String,
+    val contrastPair: Pair<String, String>,
+    val microCheckOptions: List<String>,
+    val correctIndex: Int,
+    val editorialNoteDe: String
+)
+
+object C1ContrastModules {
+    val modules = listOf(
+        C1ContrastModule("contrast-rechtsprechung-normen", "Recht: Grundsatz vs. Ausnahmeregel", "LEGAL_ADMINISTRATIVE",
+            "Ordnen Sie den Behördentext so ein, dass Regel und Ausnahme nicht vertauscht werden.",
+            "grundsätzlich zulässig" to "nur ausnahmsweise zulässig",
+            listOf("Die Regel ist die Ausnahme.", "Grundsatz und Ausnahme bleiben unterscheidbar.", "Ausnahmen werden garantiert.", "Die Behörde entscheidet nicht."), 1,
+            "Klären Sie Modalität und Frist; keine Zusicherung ohne Rechtsgrundlage."),
+        C1ContrastModule("contrast-evidence-causality", "Wissenschaft: Zusammenhang vs. Ursache", "ACADEMIC_RESEARCH",
+            "Unterscheiden Sie Korrelation, Kausalität und methodische Limitation.",
+            "mit X verbunden" to "durch X verursacht",
+            listOf("X verursacht Y.", "X und Y korrelieren nur.", "Y beweist X.", "Beide Begriffe sind gleich."), 1,
+            "Vermeiden Sie kausale Überdehnung bei Beobachtungsdaten."),
+        C1ContrastModule("contrast-risk-uncertainty", "Risiko: belegt vs. offen", "DIGITAL_ETHICS",
+            "Formulieren Sie eine Ethikposition ohne unbelegte Gewissheit.",
+            "ein dokumentiertes Risiko" to "ein noch nicht geprüftes Szenario",
+            listOf("Beides ist sicher.", "Beides ist spekulativ.", "Dokumentiertes Risiko und offene Prüfung bleiben getrennt.", "Das Risiko ist widerlegt."), 2,
+            "Nennen Sie Evidenzstatus und bestehende Unsicherheit."),
+        C1ContrastModule("contrast-measure-objective", "Nachhaltigkeit: Maßnahme vs. Ziel", "SUSTAINABILITY",
+            "Trennen Sie eine konkrete Maßnahme von einem langfristigen Ziel.",
+            "die Emission bis 2030 um 50 Prozent senken" to "eine klimaneutrale Kreislaufwirtschaft",
+            listOf("Ziel und Maßnahme sind identisch.", "Die Maßnahme ist nicht terminiert.", "Die Senkung ist die konkrete Zwischenleistung; das Ziel steht darüber.", "Der Bericht garantiert Klimaneutralität."), 2,
+            "Bewahren Sie Zahl, Zeitraum, Systemgrenze und Ziel."),
+        C1ContrastModule("contrast-observation-inference", "Medien: Beobachtung vs. Schlussfolgerung", "MEDIA_JOURNALISM",
+            "Kennzeichnen Sie, welche Aussage unmittelbar belegt und welche interpretiert ist.",
+            "die Daten zeigen einen Rückgang" to "die Daten belegen politisches Versagen",
+            listOf("Beide Aussagen sind beobachtet.", "Der Rückgang ist eine Beobachtung; politische Schuld ist eine Interpretation.", "Versagen ist gemessen.", "Es gibt keine Daten."), 1,
+            "Nennen Sie die Inferenz explizit und prüfen Sie Alternativerklärungen."),
+        C1ContrastModule("contrast-consent-suggestion", "Medizin: Zustimmung vs. Empfehlung", "MEDICAL_HEALTH",
+            "Erklären Sie eine Therapieempfehlung und die informierte Entscheidung getrennt.",
+            "die Ärztin empfiehlt die Therapie" to "die Patientin stimmt nach Aufklärung zu",
+            listOf("Empfehlung ersetzt Zustimmung.", "Zustimmung ersetzt Aufklärung.", "Empfehlung und informierte Zustimmung sind unterschiedliche Schritte.", "Die Therapie ist verpflichtend."), 2,
+            "Keine Ersatzentscheidung und keine unbegründete Entwarnung."),
+        C1ContrastModule("contrast-fact-opinion", "Kultur: Befund vs. Wertung", "CULTURAL_LITERARY",
+            "Trennen Sie den beschreibbaren Textbefund von einer interpretativen Wertung.",
+            "der Roman nutzt einen auktorialen Erzähler" to "der Erzähler macht den Roman übermächtig",
+            listOf("Beides ist objektiv.", "Der Befund ist beschreibbar; die Wertung begründet.", "Wertung ersetzt den Textbeleg.", "Beides ist eine Inhaltsangabe."), 1,
+            "Verbinden Sie Wertungen mit konkreten Textmerkmalen."),
+        C1ContrastModule("contrast-policy-scope", "Politik: Beschluss vs. Zuständigkeit", "POLITICS_SOCIETY",
+            "Verwechseln Sie keinen Beschlussvorschlag mit einer bereits rechtlich wirksamen Entscheidung.",
+            "der Ausschuss empfiehlt" to "die Verwaltung setzt um",
+            listOf("Empfehlung und Umsetzung sind identisch.", "Empfehlung bedarf weiterer Beschluss- oder Zuständigkeitswege.", "Umsetzung erfolgt vor dem Beschluss.", "Der Ausschuss erlässt Bundesrecht."), 1,
+            "Nennen Sie Zuständigkeit, Beschlussweg und Zeitbezug."),
+        C1ContrastModule("contrast-cost-saving", "Wirtschaft: Einsparung vs. Investition", "BUSINESS_CORPORATE",
+            "Vergleichen Sie laufende Kosten und einmalige Investition ohne Vermischung.",
+            "jährliche Betriebskosten sinken" to "Investitionssumme wird in Q2 gebunden",
+            listOf("Beides ist dieselbe Ausgabe.", "Betriebsersparnis und gebundene Investition werden getrennt.", "Keine Investition ist nötig.", "Die Einsparung ist garantiert."), 1,
+            "Zeigen Sie Zeithorizont, Unsicherheit und Total-Cost-of-Ownership."),
+        C1ContrastModule("contrast-adaptation-integration", "Mobilität: Anpassung vs. Assimilation", "INTERCULTURAL_MOBILITY",
+            "Beschreiben Sie Mehrfachzugehörigkeit ohne defizitäre Gleichsetzung.",
+            "sich situativ anpassen" to "die eigene Identität aufgeben",
+            listOf("Beides bedeutet dasselbe.", "Anpassung ist situationsbezogen; Aufgabe der Identität ist nicht notwendig.", "Integration verbietet Mehrsprachigkeit.", "Jedes Verhalten ist gleich."), 1,
+            "Vermeiden Sie Normativierung und seien Sie nicht essentialistisch.")
+    )
+
+    fun validate(): Boolean = modules.size == 10 &&
+        modules.map { it.id }.toSet().size == 10 &&
+        modules.all { it.microCheckOptions.size >= 3 &&
+            it.correctIndex in it.microCheckOptions.indices &&
+            it.contrastPair.first.isNotBlank() &&
+            it.contrastPair.second.isNotBlank() &&
+            it.editorialNoteDe.isNotBlank() }
 }
 
 object ReadingMissionPlan {
@@ -179,5 +325,35 @@ object WritingFeedbackTaxonomy {
         require(originalValidity != WritingOriginalValidity.UNCERTAIN || category != WritingFeedbackCategory.ERROR) {
             "Uncertain language cannot be labeled as an error."
         }
+    }
+}
+
+data class WritingRecurringErrorSummary(
+    val recurringRuleTags: List<String>,
+    val recurringArchetypes: List<String>,
+    val attemptNumber: Int,
+    val rewriteSaved: Boolean
+)
+
+object WritingAttemptLoop {
+    fun summarize(
+        attemptNumber: Int,
+        rewrittenText: String?,
+        previousRuleTags: Collection<String>,
+        previousArchetypes: Collection<String>,
+        currentRuleTags: Collection<String>,
+        currentArchetypes: Collection<String>
+    ): WritingRecurringErrorSummary {
+        require(attemptNumber >= 1)
+        val previousTags = previousRuleTags.map { it.trim() }.filter { it.isNotBlank() }.toSet()
+        val previousArchetypes = previousArchetypes.map { it.trim() }.filter { it.isNotBlank() }.toSet()
+        return WritingRecurringErrorSummary(
+            recurringRuleTags = currentRuleTags.map { it.trim() }.filter { it.isNotBlank() }
+                .distinct().filter { it in previousTags }.sorted(),
+            recurringArchetypes = currentArchetypes.map { it.trim() }.filter { it.isNotBlank() }
+                .distinct().filter { it in previousArchetypes }.sorted(),
+            attemptNumber = attemptNumber,
+            rewriteSaved = !rewrittenText.isNullOrBlank()
+        )
     }
 }

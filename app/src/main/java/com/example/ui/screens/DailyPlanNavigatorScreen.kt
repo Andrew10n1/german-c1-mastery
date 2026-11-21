@@ -656,9 +656,12 @@ private fun createMockControlState(): MasterControlState {
         stagesRoadmap = emptyList(),
         prioritizedRepoUnits = emptyList(),
         personalizedLibrary = com.example.domain.model.PersonalizedLibraryBundle(
+            contentAudit = com.example.domain.model.ContentAuditReport("", "", emptyList(), emptyList(), emptyList()),
+            validationReport = com.example.domain.model.BatchValidationReport(
+                "", 0, 0, emptyMap(), emptyMap(), emptyMap(), 0, emptyList(), emptyList(), ""
+            ),
+            scenarioFamilies = emptyList(),
             exercises = emptyList(),
-            generatedAt = System.currentTimeMillis(),
-            totalCount = 0
         ),
         prioritizedPersonalizedExercises = emptyList(),
         mediaMissions = emptyList(),
@@ -676,7 +679,7 @@ private fun createMockControlState(): MasterControlState {
             rationale = "Test",
             badgeText = "Test",
             roiBadgeText = "Test",
-            targetPillar = com.example.domain.model.C1Pillar.SATZKLAMMER,
+            targetPillar = com.example.domain.model.C1Pillar.SATZGEFUEGE,
             targetModuleId = null,
             estimatedMinutes = 15
         ),
@@ -722,7 +725,7 @@ private fun createMockControlState(): MasterControlState {
                 title = "NDR Info: KI in der Medizin",
                 controllerReason = "Echt-Audio & Leseverstehen (19 EV/m)",
                 estimatedMinutes = 5,
-                targetPillar = com.example.domain.model.C1Pillar.WORTSTELLUNG,
+                targetPillar = com.example.domain.model.C1Pillar.SATZGEFUEGE,
                 evPerMinute = 19f,
                 adaptation = com.example.domain.engine.BeatAdaptationSpec(
                     adaptationBadge = "ECHT-RUNDFUNK & PODCAST",

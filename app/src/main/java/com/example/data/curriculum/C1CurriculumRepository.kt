@@ -2,6 +2,7 @@ package com.example.data.curriculum
 
 import android.content.Context
 import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
@@ -95,6 +96,12 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getWritingPrompts(): List<WritingPromptSpec> =
         yearExpansion.writingPrompts
+
+    fun getReadingPassages(): List<C1ReadingPassage> =
+        yearExpansion.readingPassages
+
+    fun getReadingPassageById(id: String): C1ReadingPassage? =
+        yearExpansion.readingPassages.find { it.id == id }
 
     fun getWritingPromptById(id: String): WritingPromptSpec? =
         yearExpansion.writingPrompts.find { it.id == id }

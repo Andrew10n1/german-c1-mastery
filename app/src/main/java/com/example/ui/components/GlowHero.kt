@@ -31,6 +31,9 @@ fun GlowHero(
     subtitle: String,
     primaryLabel: String,
     onPrimary: () -> Unit,
+    secondaryLabel: String? = null,
+    onSecondary: (() -> Unit)? = null,
+    gradientColors: List<androidx.compose.ui.graphics.Color> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current

@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -63,6 +64,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +74,7 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.AmberGold
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.PI
 import kotlin.math.cos
@@ -306,7 +309,7 @@ fun VisualMemoryCard(
                                 Text(
                                     text = "„${card.exampleDe}“",
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontStyle = androidx.compose.ui.text.style.FontStyle.Italic,
+                                        fontStyle = FontStyle.Italic,
                                         fontWeight = FontWeight.Medium
                                     ),
                                     color = palette.textPrimary,
@@ -352,7 +355,7 @@ fun VisualMemoryCard(
                                     Icons.Rounded.VolumeUp, // Chevron substitute
                                     contentDescription = null,
                                     tint = palette.textSecondary,
-                                    modifier = Modifier.size(20.dp).rotate(if (showInsight) 180f else 0f)
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }

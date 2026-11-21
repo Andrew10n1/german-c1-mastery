@@ -45,6 +45,12 @@ The named grammar claims were corrected, and the six repeated diagnostic templat
 
 The new `C1ContentExpansionIntegrityTest` checks raw ID uniqueness, option/index structure, family references, expected answer texts, repository/quiz inclusion, decks, source passage retention and declared-audio reporting. The older content-count and audio expectations were updated for the expanded curriculum. Structural checks are not a substitute for a German-speaking editor or learner trials.
 
+## Speaking, mediation and contrast validation
+
+The assessment registry now defines separate C1 speaking dimensions (task fulfilment, argumentation, interaction, coherence, lexical range, grammatical range and pronunciation/fluency) and mediation dimensions (source completeness, audience adaptation, register, accuracy and coherence). It also retains four-band descriptors and validates that legacy five-part speaking weight maps total 1.0. Ten contrast modules cover evidence/causality, risk, observation/inference, policy scope, cost, consent, fact/opinion and intercultural adaptation.
+
+Editorial status: the data and rubrics receive structural and answer-key checks, but they still require independent German-language review. Learner status: prompts include model responses and explicit learner-facing task conditions, but comprehension with real learners remains unverified. Accessibility status: text, labels and scale behavior remain subject to TalkBack, 200% font, contrast and touch-target testing on a current phone and a smaller device. No device result is claimed here.
+
 The final Android compile succeeds. The full unit-test task reaches execution, but this ARM64 Linux sandbox cannot run Robolectric’s native runtime (`Linux (aarch64)`), so 50 Robolectric tests fail at environment setup; this is not evidence that the corresponding assertions failed. The queue editor remains intentionally temporary and in-memory.
 
 ## References

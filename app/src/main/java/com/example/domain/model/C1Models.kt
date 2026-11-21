@@ -67,4 +67,317 @@ enum class C1SkillDomain(val id: String, val labelDe: String) {
     WRITING("WRITING", "Schreiben"),
     GRAMMAR("GRAMMAR", "Grammatik"),
     VOCABULARY("VOCABULARY", "Wortschatz"),
+    PRAGMATICS("PRAGMATICS", "Pragmatik"),
+    TRANSFER("TRANSFER", "Transfer"),
+    RETENTION("RETENTION", "Verzögerter Abruf");
+
+    companion object {
+        fun fromId(raw: String?): C1SkillDomain? =
+            entries.find { it.id.equals(raw, ignoreCase = true) }
+    }
 }
+
+enum class CognitiveLoadLevel {
+    UNKNOWN,
+    FATIGUED,
+    ELEVATED,
+    FRESH,
+    OPTIMAL;
+
+    val label: String
+        get() = when (this) {
+            UNKNOWN -> "Unbekannt"
+            FATIGUED -> "Ermüdet"
+            ELEVATED -> "Erhöht"
+            FRESH -> "Frisch"
+            OPTIMAL -> "Optimal"
+        }
+}
+
+enum class ControllerStrategyMode(val id: String, val title: String, val remediationWeight: Float, val targetDifficultyBias: Float) {
+    PARETO_80_20("PARETO_80_20", "Pareto 80/20", 1.00f, 0f),
+    INTENSIVE_REPAIR("INTENSIVE_REPAIR", "Fehlerreparatur", 1.35f, -0.10f),
+    EXAM_SPRINT("EXAM_SPRINT", "Prüfungsspringt", 1.10f, 0.15f),
+    BALANCED_GROWTH("BALANCED_GROWTH", "Ausgewogen", 1.00f, 0.05f);
+
+    companion object {
+        fun fromId(raw: String?): ControllerStrategyMode =
+            entries.find { it.id.equals(raw, ignoreCase = true) } ?: PARETO_80_20
+    }
+}
+
+enum class ErrorArchetype(val id: String, val labelDe: String) {
+    CASE_GOVERNMENT("CASE_GOVERNMENT", "Kasus & Rektion"),
+    WORD_ORDER_KLAMMER("WORD_ORDER_KLAMMER", "Wortstellung & Satzklammer"),
+    REGISTER_COLLOCATION("REGISTER_COLLOCATION", "Register & Kollokation"),
+    MOOD_MODALITY("MOOD_MODALITY", "Modus & Modalität"),
+    PARTICIPLE_AGREEMENT("PARTICIPLE_AGREEMENT", "Partizip & Kongruenz")
+    ;
+
+    val shortCode: String
+        get() = id
+}
+
+enum class VisualDiagramType {
+    NOMINAL_TRANSFORM_FLOW,
+    KONJUNKTIV_SPECTRUM,
+    PARTICIPLE_UNPACK_TREE,
+    SENTENCE_BRACKET_ARCH,
+    COLLOCATION_NETWORK,
+    MODAL_PARTICLE_MATRIX,
+    ARGUMENT_PYRAMID,
+    TEKAMOLO_PIPELINE
+}
+
+enum class AdaptiveInterventionType(val labelDe: String) {
+    VISUAL_EXPLANATION("Visuelle Erklärung"),
+    CONTRASTIVE_REPAIR("Kontrastives Reparieren"),
+    SCAFFOLDED_RETRIEVAL("Gestützter Abruf"),
+    AUTHENTIC_CONTEXT("Authentischer Kontext"),
+    SPONTANEOUS_PRODUCTION("Spontane Produktion"),
+    DELAYED_TRANSFER("Verzögerter Transfer");
+
+    fun next(): AdaptiveInterventionType = when (this) {
+        VISUAL_EXPLANATION -> CONTRASTIVE_REPAIR
+        CONTRASTIVE_REPAIR -> SCAFFOLDED_RETRIEVAL
+        SCAFFOLDED_RETRIEVAL -> AUTHENTIC_CONTEXT
+        AUTHENTIC_CONTEXT -> SPONTANEOUS_PRODUCTION
+        SPONTANEOUS_PRODUCTION -> DELAYED_TRANSFER
+        DELAYED_TRANSFER -> CONTRASTIVE_REPAIR
+    }
+}
+
+enum class RemediationStepType {
+    DIAGNOSTIC_PROBE,
+    CORE_THEORY,
+    VISUAL_APPLICATION,
+    SPEAKING_TRANSFER,
+    DELAYED_PROBE
+}
+
+enum class WritingFeedbackCategory {
+    ERROR,
+    IMPROVEMENT,
+    STRENGTH
+}
+
+enum class WritingOriginalValidity {
+    VALID,
+    INCORRECT,
+    UNCERTAIN
+}
+
+enum class ContentDomain(val id: String, val labelDe: String, val labelEn: String) {
+    POLITICS("POLITICS", "Politik", "Politics"),
+    CULTURE("CULTURE", "Kultur", "Culture"),
+    ENVIRONMENT("ENVIRONMENT", "Umwelt", "Environment"),
+    SCIENCE("SCIENCE", "Wissenschaft", "Science"),
+    ECONOMY("ECONOMY", "Wirtschaft", "Economy"),
+    LAW("LAW", "Recht", "Law"),
+    HEALTH("HEALTH", "Gesundheit", "Health"),
+    EDUCATION("EDUCATION", "Bildung", "Education")
+}
+
+data class C1QuizItem(
+    val id: String,
+    val pillar: C1Pillar,
+    val difficulty: Int,
+    val archetype: ErrorArchetype,
+    val promptDe: String,
+    val contextSnippet: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val visualDiagram: VisualDiagramType,
+    val explanationDe: String,
+    val explanationEn: String,
+    val trapNote: String,
+    val isAiGenerated: Boolean = false,
+    val remediationTaskId: String? = null,
+    val remediationStage: String? = null,
+    val remediationCycle: Int? = null,
+    val assessedSkillId: String? = null,
+    val sourceResourceTitle: String? = null,
+    val sourceResourceUrl: String? = null,
+    val sourceResourceAccessNote: String? = null,
+    val generatedContentKey: String? = null,
+    val qualityGateChecksJson: String? = null,
+    val qualityGateEvaluatorVersion: String? = null
+)
+
+data class C1VocabCard(
+    val id: String,
+    val pillar: C1Pillar,
+    val expression: String,
+    val grammarTag: String,
+    val register: String,
+    val meaningEn: String,
+    val exampleDe: String,
+    val trapWarning: String,
+    val visualHint: String,
+    val diagramType: VisualDiagramType,
+    val isAiGenerated: Boolean = false
+)
+
+data class WritingTransformation(
+    val originalPhrase: String,
+    val upgradedPhrase: String,
+    val ruleTag: String,
+    val explanation: String,
+    val originalValidity: WritingOriginalValidity,
+    val category: WritingFeedbackCategory
+)
+
+data class WritingDiagnosticResult(
+    val estimatedLevel: String,
+    val c1Score: Int,
+    val upgradedText: String,
+    val diagnosticFeedback: String,
+    val detectedArchetypes: List<ErrorArchetype>,
+    val transformations: List<WritingTransformation>,
+    val dimensionScores: Map<String, Int>,
+    val confidence: Float,
+    val rubricVersion: String = "c1-assessment-rubric-v1"
+)
+
+data class SlideCheckpoint(
+    val prompt: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val feedback: String
+)
+
+data class VisualSlide(
+    val id: String,
+    val pillar: C1Pillar,
+    val slideIndex: Int,
+    val totalSlides: Int,
+    val headline: String,
+    val subheadline: String,
+    val diagramType: VisualDiagramType,
+    val formulaBefore: String,
+    val formulaAfter: String,
+    val highlightRule: String,
+    val keyInsight: String,
+    val microExampleDe: String,
+    val microExampleGloss: String,
+    val commonTrap: String,
+    val checkpoint: SlideCheckpoint? = null,
+    val isAiSynthesized: Boolean = false
+)
+
+data class VisualLessonModule(
+    val id: String,
+    val pillar: C1Pillar,
+    val title: String,
+    val germanSubtitle: String,
+    val estimatedMinutes: Int,
+    val keyVisualDiagram: VisualDiagramType,
+    val slides: List<VisualSlide>
+)
+
+data class AdaptiveProductionPrompt(
+    val promptId: String,
+    val promptIndex: Int,
+    val skill: C1SkillDomain,
+    val titleDe: String,
+    val contextDe: String,
+    val instructionDe: String,
+    val targetObjectiveDe: String,
+    val sourceResourceTitle: String? = null,
+    val sourceResourceUrl: String? = null,
+    val sourceResourceAccessNote: String? = null
+)
+
+data class AdaptiveProductionAssessment(
+    val scorePercent: Int,
+    val dimensionScores: Map<String, Int>,
+    val feedbackDe: String,
+    val nextStepDe: String,
+    val confidence: Float,
+    val evaluatorVersion: String
+)
+
+data class SkillEvidenceSnapshot(
+    val skill: C1SkillDomain,
+    val assessmentCount: Int,
+    val averageScorePercent: Int?,
+    val latestScorePercent: Int?,
+    val recentChangePoints: Int?,
+    val meanConfidence: Float?,
+    val lastObservedAt: Long?,
+    val primaryPillar: C1Pillar?,
+    val weakestDimension: String?,
+    val weakestDimensionScorePercent: Int?
+)
+
+data class RemediationStep(
+    val stepNumber: Int,
+    val stepType: RemediationStepType,
+    val titleDe: String,
+    val descriptionDe: String,
+    val estimatedMinutes: Int,
+    val interventionType: AdaptiveInterventionType,
+    val scaffoldLevel: Int,
+    val successCriteriaDe: String,
+    val visualDiagramHint: String
+)
+
+data class AdaptiveRemediationPlan(
+    val planId: String,
+    val skill: C1SkillDomain,
+    val targetPillar: C1Pillar,
+    val evidenceCount: Int,
+    val evidenceSummaryDe: String,
+    val objectiveDe: String,
+    val scaffoldingLevel: Int,
+    val taskConstraintDe: String,
+    val successCriteriaDe: String,
+    val minimumScorePercent: Int,
+    val maxAttempts: Int,
+    val retryRuleDe: String,
+    val delayedTransferTaskDe: String,
+    val transferDelayHours: Int,
+    val interventionType: AdaptiveInterventionType,
+    val remediationSteps: List<RemediationStep>
+)
+
+data class PillarDifficultyAdjustment(
+    val pillar: C1Pillar,
+    val newDifficultyTier: Int,
+    val roiReason: String
+)
+
+data class AiOrchestrationPlan(
+    val executiveSummary: String,
+    val paretoInsight: String,
+    val recommendedStrategy: ControllerStrategyMode,
+    val nextFocusPillar: C1Pillar,
+    val difficultyAdjustments: List<PillarDifficultyAdjustment>,
+    val pruneCandidateIds: List<String>,
+    val newVisualSlide: VisualSlide,
+    val newVocabCard: C1VocabCard,
+    val newRemediationProbes: List<C1QuizItem>
+)
+
+data class AiMutationReport(
+    val executiveSummary: String,
+    val paretoInsight: String,
+    val nextFocusPillar: C1Pillar,
+    val adjustedPillarsCount: Int,
+    val addedSlideHeadline: String,
+    val addedVocabExpression: String,
+    val addedProbesCount: Int,
+    val prunedItemsCount: Int
+)
+
+data class DomainSpecificContent(
+    val domain: ContentDomain,
+    val pillar: C1Pillar,
+    val visualSlide: VisualSlide,
+    val vocabCard: C1VocabCard,
+    val quizProbes: List<C1QuizItem>,
+    val contextTrack: String,
+    val difficultyTier: Int,
+    val generatedAt: Long,
+    val qualityScore: Float
+)

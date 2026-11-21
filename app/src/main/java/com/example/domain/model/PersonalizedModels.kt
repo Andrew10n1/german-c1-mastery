@@ -6,7 +6,17 @@ enum class VisualSceneType {
     POWERTRAIN_SIGNAL_FLOW,
     FUNINO_PITCH_SPLIT,
     PARTICLE_TONE_DIAL,
-    MULTI_SPEAKER_TABLE;
+    MULTI_SPEAKER_TABLE,
+    ACADEMIC_PODIUM,
+    ADMIN_DOCUMENT_FLOW,
+    STEERING_COMMITTEE,
+    CONSULTATION_ROOM,
+    PRESS_CLUB,
+    LITERATURHAUS,
+    TOWN_HALL,
+    ETHICS_BOARD,
+    TRANSFORMATION_WORKSHOP,
+    ONBOARDING_LOUNGE;
 
     companion object {
         fun fromRaw(raw: String?): VisualSceneType =
@@ -141,6 +151,21 @@ data class PersonalizedExercise(
     val delayedRetrievalTarget: String,
     val reviewSchedule: String
 ) {
+    val situationDe: String
+        get() = learningObjective
+
+    val promptDe: String
+        get() = speakingTask
+
+    val description: String
+        get() = learningObjective
+
+    val learningObjectiveDe: String
+        get() = learningObjective
+
+    val contextTrack: ContextTrack
+        get() = mappedContextTrack
+
     val mappedContextTrack: ContextTrack
         get() = when (context) {
             "AUTOMOTIVE_ENGINEERING" -> ContextTrack.ENGINEERING

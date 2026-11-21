@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -25,18 +26,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,6 +64,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -270,7 +278,7 @@ fun NominalTransformFlowDiagram(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Text("„${step.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary)
+                                    Text("„${step.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary)
                                 }
                             }
                         }
@@ -448,7 +456,7 @@ fun KonjunktivSpectrumDiagram(
                     ) {
                         Text(zone.label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = zone.color)
                         Text(zone.description, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, textAlign = TextAlign.Center)
-                        Text("„${zone.example}“", style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary, textAlign = TextAlign.Center)
+                        Text("„${zone.example}“", style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary, textAlign = TextAlign.Center)
                     }
                 }
             }
@@ -564,7 +572,7 @@ object KonjunktivZoneData {
             label = "INDIKATIV",
             description = "Fakt / Realität / Eigene Aussage",
             example = "Das Signal ist stabil.",
-            color = MaterialTheme.colorScheme.tertiary,
+            color = Color(0xFF2A9D8F),
             start = 0f,
             end = 0.33f,
             detailTitle = "Indikativ = Direkte Realität",
@@ -576,7 +584,7 @@ object KonjunktivZoneData {
             label = "KONJUNKTIV I",
             description = "Neutrale Distanz / Indirekte Rede / Referate",
             example = "Laut Zulieferer sei das Signal stabil.",
-            color = MaterialTheme.colorScheme.secondary,
+            color = Color(0xFF457B9D),
             start = 0.33f,
             end = 0.66f,
             detailTitle = "Konjunktiv I = Fremde Aussage markieren",
@@ -588,7 +596,7 @@ object KonjunktivZoneData {
             label = "KONJUNKTIV II",
             description = "Irrealis / Höflichkeit / Vermutung / Ersatzform",
             example = "Wäre hier nicht mehr Hysterese sinnvoll?",
-            color = MaterialTheme.colorScheme.primary,
+            color = Color(0xFF1D3557),
             start = 0.66f,
             end = 1f,
             detailTitle = "Konjunktiv II = Nicht-Faktisches / Höflichkeit",
@@ -774,7 +782,7 @@ fun ParticipleUnpackTreeDiagram(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text(step.example, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = step.color)
+                            Text(step.example, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = step.color)
                         }
                     }
 
@@ -913,7 +921,7 @@ fun SentenceBracketArchDiagram(
                             ) {
                                 Text(slot.label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = slot.color)
                                 Text(slot.description, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, textAlign = TextAlign.Center)
-                                Text("„${slot.example}“", style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
+                                Text("„${slot.example}“", style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
                             }
                         }
                     }
@@ -1038,7 +1046,7 @@ data class BracketSlotData(
 )
 
 @Composable
-private fun TeKamoloChip(code: String, question: String, example: String, color: Color) {
+private fun RowScope.TeKamoloChip(code: String, question: String, example: String, color: Color) {
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.weight(1f),
@@ -1053,7 +1061,7 @@ private fun TeKamoloChip(code: String, question: String, example: String, color:
         ) {
             Text(code, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color)
             Text(question, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-            Text(example, style = MaterialTheme.typography.labelSmall.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic), color = palette.textPrimary)
+            Text(example, style = MaterialTheme.typography.labelSmall.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.textPrimary)
         }
     }
 }
@@ -1143,7 +1151,7 @@ fun ModalParticleMatrixDiagram(
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("BEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = particle.color)
-                            Text("„${particle.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
+                            Text("„${particle.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
                             Text(particle.exampleGloss, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
                     }
@@ -1245,7 +1253,7 @@ object ModalParticleData {
             subtext = 0.75f,
             example = "Könnten Sie da bitte kurz mal drüberschauen?",
             exampleGloss = "Could you please take a quick look?",
-            color = MaterialTheme.colorScheme.tertiary
+            color = Color(0xFF2A9D8F)
         ),
         ModalParticle(
             particle = "wohl",
@@ -1257,7 +1265,7 @@ object ModalParticleData {
             subtext = 0.90f,
             example = "Da ist der Artikel wohl zweimal drübergegangen.",
             exampleGloss = "The item was probably scanned twice.",
-            color = MaterialTheme.colorScheme.secondary
+            color = Color(0xFF457B9D)
         ),
         ModalParticle(
             particle = "halt / eben",
@@ -1269,7 +1277,7 @@ object ModalParticleData {
             subtext = 0.84f,
             example = "Die Toleranz ist halt so eng spezifiziert.",
             exampleGloss = "The tolerance is just specified that tightly.",
-            color = MaterialTheme.colorScheme.tertiaryContainer
+            color = Color(0xFF81C7BF)
         ),
         ModalParticle(
             particle = "fei (schwäb.)",
@@ -1281,7 +1289,7 @@ object ModalParticleData {
             subtext = 0.94f,
             example = "Des isch heut fei glatt draußen, gell!",
             exampleGloss = "Watch out, it's really icy out there today!",
-            color = MaterialTheme.colorScheme.error
+            color = Color(0xFFB00020)
         )
     )
 }
@@ -1396,7 +1404,7 @@ fun ArgumentPyramidDiagram(
                             Text("STRUKTUR", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = layer.color)
                             Text(layer.template, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), color = palette.textPrimary)
                             Text("BEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = layer.color)
-                            Text("„${layer.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
+                            Text("„${layer.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
                         }
                     }
 
@@ -1462,28 +1470,28 @@ object ArgumentLayerData {
             template = "Aus der Grafik / den Daten geht hervor, dass …",
             example = "Aus der Messreihe geht hervor, dass die Abweichung nur kalt auftritt.",
             description = "Fundament: Objektive Daten, Messwerte, Fakten als Ausgangspunkt. Keine Meinung, harte Evidenz.",
-            color = MaterialTheme.colorScheme.primary
+            color = Color(0xFF1D3557)
         ),
         ArgumentLayer(
             label = "2 · KONZESSION",
             template = "Zwar lässt sich anführen, dass … / Einwände räumen ein: …",
             example = "Zwar stimmt die Simulation stationär, im Übergang kippt jedoch das Moment.",
             description = "Gegenargument anerkennen. Zeigt: Ich habe die Gegenposition verstanden. Baut Vertrauen und Glaubwürdigkeit auf.",
-            color = MaterialTheme.colorScheme.tertiaryContainer
+            color = Color(0xFF81C7BF)
         ),
         ArgumentLayer(
             label = "3 · REPLIK",
             template = "Dem ist jedoch entgegenzuhalten, dass … / Allerdings …",
             example = "Allerdings geht die Betriebssicherheit vor reiner Kostenoptimierung.",
             description = "Eigener Hauptpunkt nach der Konzession. Das ‚allerdings‘ leitet den gewichtigeren Punkt ein. Bleibt im Gedächtnis.",
-            color = MaterialTheme.colorScheme.secondary
+            color = Color(0xFF457B9D)
         ),
         ArgumentLayer(
             label = "4 · SYNTHESE",
             template = "Abwägend lässt sich festhalten: … / Zusammenfassend …",
             example = "Abwägend lässt sich festhalten: Sicherheit priorisieren, Kosten sekundär optimieren.",
             description = "Auflösung: Beide Seiten gewichten, klare Empfehlung geben. Zeigt Entscheidungsfähigkeit und Führungskompetenz.",
-            color = MaterialTheme.colorScheme.tertiary
+            color = Color(0xFF2A9D8F)
         )
     )
 }
@@ -1606,7 +1614,7 @@ fun CollocationNetworkDiagram(
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("BEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = coll.color)
-                            Text("„${coll.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.style.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
+                            Text("„${coll.example}“", style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontWeight = FontWeight.Medium), color = palette.textPrimary)
                             Text(coll.exampleGloss, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
                     }
@@ -1666,7 +1674,7 @@ object CollocationData {
             example = "Die neue Verordnung tritt am 1. Januar in Kraft.",
             exampleGloss = "The new regulation enters into force on Jan 1.",
             grammarNote = "in Kraft treten - untrennbar, Perfekt mit sein",
-            color = MaterialTheme.colorScheme.tertiary
+            color = Color(0xFF2A9D8F)
         ),
         Collocation(
             verb = "setzen",
@@ -1674,7 +1682,7 @@ object CollocationData {
             example = "Wir setzen alle Hebel in Kraft, um den Termin zu halten.",
             exampleGloss = "We pull all levers to meet the deadline.",
             grammarNote = "etwas in Kraft setzen - transitiv, Akkusativobjekt",
-            color = MaterialTheme.colorScheme.secondary
+            color = Color(0xFF457B9D)
         ),
         Collocation(
             verb = "kommen",
@@ -1682,7 +1690,7 @@ object CollocationData {
             example = "Das neue Verfahren kommt ab sofort in Kraft.",
             exampleGloss = "The new procedure takes effect immediately.",
             grammarNote = "in Kraft kommen - intransitiv, Perfekt mit sein",
-            color = MaterialTheme.colorScheme.primary
+            color = Color(0xFF1D3557)
         ),
         Collocation(
             verb = "geraten",
@@ -1690,7 +1698,7 @@ object CollocationData {
             example = "Das Projekt gerät durch die Lieferverzögerung in Kraft.",
             exampleGloss = "The project comes under pressure due to delivery delays.",
             grammarNote = "in Kraft geraten - reflexiv? Nein: geraten + in + Akk.",
-            color = MaterialTheme.colorScheme.error
+            color = Color(0xFFB00020)
         )
     )
 }
@@ -1700,6 +1708,7 @@ object CollocationData {
 // ============================================================
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun TekamoloPipelineDiagram(
     exampleSentence: String = "Wir haben heute im Labor aufgrund der Messung präzise kalibriert",
     pillarColor: Color,
@@ -1928,7 +1937,7 @@ object TekamoloStageData {
             description = "Zeitangaben: heute, gestern, jetzt, später, damals, anschließend",
             examples = listOf("heute / gestern / jetzt / später / damals / anschließend / zuvor"),
             exampleWords = "heute",
-            color = MaterialTheme.colorScheme.secondary
+            color = Color(0xFF457B9D)
         ),
         TekamoloStage(
             code = "KA",
@@ -1937,7 +1946,7 @@ object TekamoloStageData {
             description = "Grund/Angabe: deshalb, daher, deswegen, infolgedessen, mangels",
             examples = listOf("deshalb / daher / deswegen / infolgedessen / mangels"),
             exampleWords = "aufgrund der Messung",
-            color = MaterialTheme.colorScheme.error
+            color = Color(0xFFB00020)
         ),
         TekamoloStage(
             code = "MO",
@@ -1946,7 +1955,7 @@ object TekamoloStageData {
             description = "Art/Weise: schnell, sorgfältig, präzise, manuell, automatisch",
             examples = listOf("schnell / sorgfältig / präzise / manuell / automatisch / gerne"),
             exampleWords = "präzise",
-            color = MaterialTheme.colorScheme.tertiaryContainer
+            color = Color(0xFF81C7BF)
         ),
         TekamoloStage(
             code = "LO",
@@ -1955,7 +1964,7 @@ object TekamoloStageData {
             description = "Ort/Richtung: hier, dort, drinnen, draußen, im Labor, nach Hause",
             examples = listOf("hier / dort / im Labor / in der Halle / nach oben / hinein"),
             exampleWords = "im Labor",
-            color = MaterialTheme.colorScheme.tertiary
+            color = Color(0xFF2A9D8F)
         )
     )
 }

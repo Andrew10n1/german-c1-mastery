@@ -16,6 +16,9 @@ import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ConversationScenarioItem
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.FootballTacticalScenario
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.PersonalizedExercise
@@ -218,6 +221,9 @@ data class DailySessionBeat(
     val quizProbes: List<C1QuizItem> = emptyList(),
     val footballScenario: FootballTacticalScenario? = null,
     val mediationScenario: MediationScenarioItem? = null,
+    val writingPrompt: WritingPromptSpec? = null,
+    val readingPassage: C1ReadingPassage? = null,
+    val authenticListeningMission: AuthenticListeningMission? = null,
     val remediationPlan: AdaptiveRemediationPlan? = null,
     val adaptiveTask: AdaptiveLearningTaskEntity? = null,
     val adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()

@@ -165,6 +165,18 @@ interface DiagnosticDao {
     suspend fun deleteSpeakingRecording(recordingId: String)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertWritingSubmission(entity: WritingSubmissionEntity)
+
+    @Query("SELECT * FROM writing_submissions ORDER BY createdAt DESC")
+    fun observeWritingSubmissions(): Flow<List<WritingSubmissionEntity>>
+
+    @Query("SELECT * FROM writing_submissions WHERE promptId = :promptId ORDER BY attemptNumber ASC")
+    suspend fun getWritingSubmissionsForPrompt(promptId: String): List<WritingSubmissionEntity>
+
+    @Query("DELETE FROM writing_submissions")
+    suspend fun clearWritingSubmissions()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAssessmentResult(entity: AssessmentResultEntity)
 
     @Query("SELECT * FROM assessment_results ORDER BY createdAt DESC")
@@ -569,5 +581,6 @@ interface DiagnosticDao {
         clearControllerDecisionRecords()
         clearReadingMissionSteps()
         clearOfflineAssessmentQueue()
+        clearWritingSubmissions()
     }
 }
