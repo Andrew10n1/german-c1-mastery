@@ -68,7 +68,7 @@ object AuthenticLessonEngine {
     private fun tiebreak(id: String, seed: Long): Long {
         // Fibonacci hashing so adjacent seeds reshuffle the order instead of
         // shifting every candidate by the same small delta.
-        val mixed = (id.hashCode().toLong() * 0x9E3779B97F4A7C15L) xor
+        val mixed = (id.hashCode().toLong() * 0x9E3779B97F4A7C15uL.toLong()) xor
             (seed * 0x2545F4914F6CDD1DL)
         return if (mixed == Long.MIN_VALUE) 0L else kotlin.math.abs(mixed)
     }
