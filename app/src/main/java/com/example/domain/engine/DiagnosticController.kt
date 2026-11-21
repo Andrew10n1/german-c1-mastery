@@ -241,8 +241,16 @@ class DiagnosticController(
     suspend fun beginAuthenticLessonStage(lessonId: String, stageId: String): Boolean =
         lessonDao?.activateNext(lessonId, stageId) != null
 
+    private val lessonAssessmentMutex = kotlinx.coroutines.sync.Mutex()
+
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
+        lessonAssessmentMutex.lock()
+        return try { assessAuthenticLessonStageLocked(lessonId, stageId, response) }
+        finally { lessonAssessmentMutex.unlock() }
+    }
+
+    private suspend fun assessAuthenticLessonStageLocked(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
         val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
         val lesson = owner.get(lessonId) ?: return Result.failure(IllegalArgumentException("Unknown lesson"))
         val stage = owner.activateNext(lessonId, stageId)
@@ -570,12 +578,17 @@ class DiagnosticController(
                 val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
                 template.copy(
                     title = payload.optString("titleDe", template.title),
+                    adaptation = template.adaptation?.copy(
+                        modifiedConstraintDe = payload.getString("instructionDe"),
+                        adaptationBadge = if (lesson.generationState == "READY") "AI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
+                    ),
                     authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
                     authenticLessonStageOrdinal = stage.ordinal,
                     adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
                         stage.stageId, stage.ordinal, skill, payload.getString("titleDe"),
                         payload.getString("contextDe"), payload.getString("instructionDe"),
-                        payload.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl
+                        payload.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl,
+                        sourceResourceAccessNote = "Lernaufgabe: ${payload.optString("provenance")}. Externe Medienquelle separat prüfen."
                     ))
                 )
             }

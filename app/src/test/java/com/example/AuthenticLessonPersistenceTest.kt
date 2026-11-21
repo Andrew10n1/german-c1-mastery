@@ -99,4 +99,13 @@ class AuthenticLessonPersistenceTest {
         assertEquals("FAILED", dao.get(first.lessonId)!!.generationState)
         assertEquals(0, dao.claimGeneration(first.lessonId, 30L))
     }
+    @Test fun generationUsesFrozenLearnerBrief() = runBlocking {
+        val first = lesson()
+        var supplied = ""
+        store.generateOnce(first.lessonId, missions.first { it.id == first.resourceId }, "changed", AuthenticLessonGenerator { _, brief ->
+            supplied = brief
+            Result.failure(IllegalStateException("test failure"))
+        }) { 30L }
+        assertEquals("baseline", supplied)
+    }
 }
