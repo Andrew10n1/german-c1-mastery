@@ -7,7 +7,6 @@ import com.example.domain.engine.PersonaRemediationStrategy
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ErrorArchetype
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -70,7 +69,7 @@ class ErrorPatternEngineTest {
         assertEquals(4, diagnosis.personaRemediationStrategy.size)
         ContextTrack.entries.forEach { track ->
             val strategy = diagnosis.personaRemediationStrategy[track]
-            assertNotNull("Missing strategy for $track", strategy)
+                ?: error("Missing strategy for $track")
             assertEquals(track, strategy.contextTrack)
             assertTrue("Empty primary focus for $track", strategy.primaryFocus.isNotBlank())
             assertTrue("Empty intervention type for $track", strategy.interventionType.isNotBlank())
@@ -162,7 +161,7 @@ class ErrorPatternEngineTest {
         assertEquals(4, diagnosis.contextSpecificInsights.size)
         ContextTrack.entries.forEach { track ->
             val insight = diagnosis.contextSpecificInsights[track]
-            assertNotNull("Missing insight for $track", insight)
+                ?: error("Missing insight for $track")
             assertTrue("Empty insight for $track", insight.isNotBlank())
         }
     }
