@@ -14,6 +14,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,6 +90,15 @@ import com.example.ui.WritingEvalUiState
 import com.example.ui.components.VisualMemoryCard
 import com.example.ui.components.VisualConceptInfographic
 import com.example.ui.components.VisualStoryModule
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
@@ -249,6 +259,16 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
     else -> VisualBeatType.VISUAL_LESSON
 }
 
+/** Map a learning pillar to the nearest ds mood for accent-driven chrome. */
+private fun pillarMood(pillar: C1Pillar): DsMood = when (pillar) {
+    C1Pillar.NOMINALISIERUNG -> DsMood.PRIMARY
+    C1Pillar.KONJUNKTIV -> DsMood.SECONDARY
+    C1Pillar.SATZGEFUEGE -> DsMood.SUCCESS
+    C1Pillar.NOMEN_VERB -> DsMood.GOLD
+    C1Pillar.MODALPARTIKELN -> DsMood.DANGER
+    C1Pillar.RHETORIK -> DsMood.NEUTRAL
+}
+
 // ============================================================
 // Top Bar
 // ============================================================
@@ -280,21 +300,22 @@ private fun VisualBeatTopBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                IconButton(
-                    onClick = onClose,
-                    modifier = Modifier.size(44.dp).tactilePressScale()
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(onClick = onClose)
                 ) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Sitzung beenden", tint = palette.textPrimary)
+                    DsIconChip(
+                        icon = AppIcon.CHEVRON_LEFT,
+                        mood = DsMood.NEUTRAL,
+                        size = 44.dp
+                    )
                 }
 
-                LinearProgressIndicator(
-                    progress = { (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f) },
-                    color = pillarColor,
-                    trackColor = palette.elevatedSurface,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(99.dp))
+                DsLinearProgress(
+                    progress = (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
+                    mood = pillarMood(beat.targetPillar),
+                    modifier = Modifier.weight(1f)
                 )
 
                 Surface(
@@ -320,17 +341,10 @@ private fun VisualBeatTopBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = pillarColor.copy(alpha = 0.14f)
-                    ) {
-                        Text(
-                            text = beat.targetPillar.shortLabel,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = pillarColor,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                        )
-                    }
+                    DsPill(
+                        text = beat.targetPillar.shortLabel,
+                        mood = pillarMood(beat.targetPillar)
+                    )
                     Text(
                         text = beat.beatType.shortSectorLabel,
                         style = MaterialTheme.typography.labelSmall,
@@ -355,32 +369,16 @@ private fun VisualBeatBottomAction(
 ) {
     val palette = LocalVibePalette.current
 
-    Surface(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .height(64.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = palette.imprintStageSurface.copy(alpha = 0.95f),
-        border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
+            .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        androidx.compose.material3.Button(
+        DsGlowButton(
+            text = "Weiter zum nächsten Schritt",
             onClick = onContinue,
-            modifier = Modifier.fillMaxSize(),
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                containerColor = pillarColor,
-                contentColor = contentColorOnAccent(pillarColor)
-            ),
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Weiter zum nächsten Schritt", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
-            }
-        }
+            mood = pillarMood(beat.targetPillar)
+        )
     }
 }
 
@@ -412,10 +410,11 @@ private fun renderVisualLessonBeat(
                     Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (!retrievalMode) {
                         Text(passage.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        Button(
+                        DsGlowButton(
+                            text = "Lesen abgeschlossen · Abruffragen starten",
                             onClick = { retrievalMode = true },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Lesen abgeschlossen · Abruffragen starten") }
+                            mood = pillarMood(beat.targetPillar)
+                        )
                     } else {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
@@ -429,17 +428,16 @@ private fun renderVisualLessonBeat(
                                 color = palette.textSecondary
                             )
                         }
-                        OutlinedButton(
-                            onClick = { retrievalMode = false },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Text zur Quelleprüfung erneut öffnen") }
+                        DsGhostAction(
+                            text = "Text zur Quelleprüfung erneut öffnen",
+                            onClick = { retrievalMode = false }
+                        )
                     }
                 }
             }
             task?.let { currentTask ->
                 if (!retrievalMode) return@let
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DsCard {
                         Text("ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = pillarColor)
@@ -454,16 +452,19 @@ private fun renderVisualLessonBeat(
                             Text(if (correct) "Richtig · ${currentTask.explanation}" else "Noch prüfen · ${currentTask.explanation}", color = if (correct) palette.tertiaryAccent else palette.warningRed)
                         }
                         if (selected != null) {
-                            Button(onClick = {
-                                if (taskIndex < passage.comprehensionTasks.lastIndex) {
-                                    taskIndex++
-                                    selected = null
-                                } else {
-                                    onComplete()
-                                }
-                            }) { Text(if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen") }
+                            DsGlowButton(
+                                text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
+                                onClick = {
+                                    if (taskIndex < passage.comprehensionTasks.lastIndex) {
+                                        taskIndex++
+                                        selected = null
+                                    } else {
+                                        onComplete()
+                                    }
+                                },
+                                mood = pillarMood(beat.targetPillar)
+                            )
                         }
-                    }
                 }
             }
         }
@@ -599,37 +600,47 @@ private fun renderVisualProductionBeat(
                 label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Ihre unabhängige Fassung") }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Button(onClick = {
-                    if (!rewriteMode) originalDraft = draft
-                    onEvaluateWriting(draft, prompt.topic)
-                }, modifier = Modifier.weight(1f), enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords) {
-                    Text(if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback")
-                }
-                OutlinedButton(onClick = { showModel = !showModel }, modifier = Modifier.weight(1f)) {
-                    Text(if (showModel) "Muster ausblenden" else "Muster prüfen")
-                }
+                DsGlowButton(
+                    text = if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback",
+                    onClick = {
+                        if (!rewriteMode) originalDraft = draft
+                        onEvaluateWriting(draft, prompt.topic)
+                    },
+                    modifier = Modifier.weight(1f),
+                    mood = pillarMood(beat.targetPillar),
+                    enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords
+                )
+                DsGhostAction(
+                    text = if (showModel) "Muster ausblenden" else "Muster prüfen",
+                    onClick = { showModel = !showModel },
+                    modifier = Modifier.weight(1f)
+                )
                 if (!rewriteMode) {
-                    Button(onClick = {
-                        val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
-                        if (initialResult != null) {
-                            onSaveWritingSubmission(
-                                prompt.id,
-                                prompt.writingType,
-                                originalDraft.ifBlank { draft },
-                                null,
-                                initialResult
-                            )
-                            draft = ""
-                            rewriteMode = true
-                            showModel = false
-                        }
-                    }, modifier = Modifier.weight(1f)) {
-                        Text("Neu schreiben")
-                    }
+                    DsGhostAction(
+                        text = "Neu schreiben",
+                        onClick = {
+                            val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
+                            if (initialResult != null) {
+                                onSaveWritingSubmission(
+                                    prompt.id,
+                                    prompt.writingType,
+                                    originalDraft.ifBlank { draft },
+                                    null,
+                                    initialResult
+                                )
+                                draft = ""
+                                rewriteMode = true
+                                showModel = false
+                            }
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
                 } else {
-                    OutlinedButton(onClick = { rewriteMode = false }, modifier = Modifier.weight(1f)) {
-                        Text("Erste Fassung")
-                    }
+                    DsGhostAction(
+                        text = "Erste Fassung",
+                        onClick = { rewriteMode = false },
+                        modifier = Modifier.weight(1f)
+                    )
                 }
             }
             when (writingEvalState) {
@@ -637,48 +648,46 @@ private fun renderVisualProductionBeat(
                 is WritingEvalUiState.Error -> Text(writingEvalState.message, color = palette.warningRed)
                 is WritingEvalUiState.Success -> {
                     val result = writingEvalState.result
-                    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DsCard {
                             Text("STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             result.transformations.take(4).forEach {
                                 Text("${it.ruleTag}: ${it.originalPhrase} → ${it.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             }
-                            Button(onClick = {
-                                if (rewriteMode) {
-                                    onSaveWritingSubmission(
-                                        prompt.id,
-                                        prompt.writingType,
-                                        originalDraft.ifBlank { draft },
-                                        draft,
-                                        result
-                                    )
-                                    onComplete()
-                                } else {
-                                    draft = result.upgradedText
-                                    rewriteMode = true
-                                    onSaveWritingSubmission(
-                                        prompt.id,
-                                        prompt.writingType,
-                                        originalDraft.ifBlank { draft },
-                                        result.upgradedText,
-                                        result
-                                    )
-                                }
-                            }) {
-                                Text(if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen")
-                            }
-                        }
+                            DsGlowButton(
+                                text = if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen",
+                                onClick = {
+                                    if (rewriteMode) {
+                                        onSaveWritingSubmission(
+                                            prompt.id,
+                                            prompt.writingType,
+                                            originalDraft.ifBlank { draft },
+                                            draft,
+                                            result
+                                        )
+                                        onComplete()
+                                    } else {
+                                        draft = result.upgradedText
+                                        rewriteMode = true
+                                        onSaveWritingSubmission(
+                                            prompt.id,
+                                            prompt.writingType,
+                                            originalDraft.ifBlank { draft },
+                                            result.upgradedText,
+                                            result
+                                        )
+                                    }
+                                },
+                                mood = pillarMood(beat.targetPillar)
+                            )
                     }
                 }
                 WritingEvalUiState.Idle -> Unit
             }
             if (showModel) {
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DsCard {
                         Text("MUSTER NACH ERSTER FASSUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                    }
                 }
             }
         }
