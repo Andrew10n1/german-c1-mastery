@@ -25,7 +25,10 @@ data class PodcastEpisodeItem(
     val audioUrl: String,
     val pubDate: String,
     val durationLabel: String,
-    val summaryDe: String
+    val summaryDe: String,
+    val sourceUrl: String? = null,
+    val transcriptUrl: String? = null,
+    val transcriptMimeType: String? = null
 )
 
 object PodcastRssClient {
@@ -147,6 +150,9 @@ object PodcastRssClient {
         var duration = ""
         var description = ""
         var currentTag = ""
+        var sourceUrl = ""
+        var transcriptUrl: String? = null
+        var transcriptMimeType: String? = null
 
         var eventType = parser.eventType
         while (eventType != XmlPullParser.END_DOCUMENT) {
@@ -161,6 +167,16 @@ object PodcastRssClient {
                         pubDate = ""
                         duration = ""
                         description = ""
+                        sourceUrl = ""
+                        transcriptUrl = null
+                        transcriptMimeType = null
+                    } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
+                        val url = parser.getAttributeValue(null, "url").orEmpty()
+                        val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
+                        if (url.startsWith("https://") && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
+                            transcriptUrl = url
+                            transcriptMimeType = type
+                        }
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()
                         val encType = parser.getAttributeValue(null, "type").orEmpty()
@@ -169,12 +185,13 @@ object PodcastRssClient {
                         }
                     }
                 }
-                XmlPullParser.TEXT -> {
+                XmlPullParser.TEXT, XmlPullParser.CDSECT -> {
                     if (insideItem) {
                         val text = parser.text?.trim().orEmpty()
                         if (text.isNotEmpty()) {
                             when (currentTag) {
                                 "title" -> title += text
+                                "link" -> sourceUrl += text
                                 "pubdate" -> pubDate += text
                                 "itunes:duration", "duration" -> duration += text
                                 "description", "itunes:summary" -> if (description.length < 280) description += text
@@ -199,7 +216,10 @@ object PodcastRssClient {
                                 audioUrl = audioUrl.trim(),
                                 pubDate = pubDate.take(16).trim(),
                                 durationLabel = duration.ifBlank { "Live-MP3" },
-                                summaryDe = cleanDesc
+                                summaryDe = cleanDesc,
+                                sourceUrl = sourceUrl.trim().takeIf { it.startsWith("https://") },
+                                transcriptUrl = transcriptUrl,
+                                transcriptMimeType = transcriptMimeType
                             )
                         }
                     }
