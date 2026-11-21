@@ -1,0 +1,124 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.example.domain.engine.ControllerDirective
+import com.example.domain.engine.DirectiveActionType
+import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.ParetoSummary
+import com.example.domain.model.BatchValidationReport
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.CognitiveLoadLevel
+import com.example.domain.model.ContentAuditReport
+import com.example.domain.model.ContextTrack
+import com.example.domain.model.ControllerStrategyMode
+import com.example.domain.model.PersonalizedLibraryBundle
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class CoachHomeScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun showsWeiterWithoutFocusOrModuleChoicesAndStartsPlannedDuration() {
+        val controlState = controlState()
+        val startedMinutes = mutableListOf<Int>()
+
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    controlState = controlState,
+                    learningObservations = emptyList(),
+                    onSelectDuration = {},
+                    onStartSession = { startedMinutes.add(it) },
+                    onOpenController = {},
+                    onOpenLibrary = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText("Weiter").assertExists()
+        compose.onNodeWithText("Fokus", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Modul", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Weiter").performClick()
+        compose.runOnIdle { assertEquals(listOf(15), startedMinutes) }
+    }
+
+    private fun controlState() = MasterControlState(
+        overallC1Index = 0f,
+        cefrLevel = "",
+        functionalC1ReadinessPercent = 0,
+        examReadinessPercent = 0,
+        selectedContextTrack = ContextTrack.GENERAL,
+        strategyMode = ControllerStrategyMode.BALANCED,
+        cognitiveLoad = CognitiveLoadLevel.UNKNOWN,
+        calibrated = false,
+        paretoSummary = ParetoSummary(
+            vitalPillars = emptyList(),
+            vitalGainSharePercent = 0,
+            activeMistakesCount = 0,
+            resolvedMistakesCount = 0,
+            prunedItemsCount = 0,
+            minutesSavedByPruning = 0,
+            aiAddedContentCount = 0,
+            headlineSummary = ""
+        ),
+        pillarSnapshots = emptyList(),
+        stagesRoadmap = emptyList(),
+        prioritizedRepoUnits = emptyList(),
+        personalizedLibrary = PersonalizedLibraryBundle(
+            contentAudit = ContentAuditReport("", "", emptyList(), emptyList(), emptyList()),
+            validationReport = BatchValidationReport(
+                batchName = "",
+                totalExercises = 0,
+                scenarioFamiliesCount = 0,
+                skillsCovered = emptyMap(),
+                contextDistribution = emptyMap(),
+                difficultyDistribution = emptyMap(),
+                duplicatesDetected = 0,
+                qualityChecksCompleted = emptyList(),
+                missingAudioAssets = emptyList(),
+                integrationStatus = ""
+            ),
+            scenarioFamilies = emptyList(),
+            exercises = emptyList()
+        ),
+        prioritizedPersonalizedExercises = emptyList(),
+        conversations = emptyList(),
+        mediations = emptyList(),
+        footballScenarios = emptyList(),
+        errorStats = emptyList(),
+        dominantErrorArchetype = null,
+        unresolvedMistakes = emptyList(),
+        prunedItems = emptyList(),
+        directive = ControllerDirective(
+            actionType = DirectiveActionType.LAUNCH_TARGETED_DRILL,
+            headline = "Controller title",
+            rationale = "Controller reason.",
+            badgeText = "",
+            roiBadgeText = "",
+            targetPillar = C1Pillar.RHETORIK,
+            targetModuleId = null,
+            estimatedMinutes = 15
+        ),
+        orderedModules = emptyList(),
+        orderedSrsCards = emptyList(),
+        dueSrsCount = 0,
+        dailyGoalMinutes = 15,
+        minutesToday = 0,
+        streakDays = 0,
+        totalXp = 0,
+        aiDiagnosticBriefing = ""
+    )
+}
