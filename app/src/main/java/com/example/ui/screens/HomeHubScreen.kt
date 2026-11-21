@@ -511,10 +511,10 @@ fun HomeHubScreen(
                     }
 
                     visibleStages.forEach { stageGroup ->
-                        val stageAccent = stageAccentColor(stageGroup.stageIndex)
                         val cleanTitle = stageGroup.stageTitle.substringAfter(": ").ifBlank { stageGroup.stageTitle }
 
                         item(key = "stage_hdr_${stageGroup.stageIndex}") {
+                            val stageAccent = stageAccentColor(stageGroup.stageIndex)
                             RoadmapStageHeader(
                                 stageLabel = "Sektor ${stageGroup.stageIndex} · ${stageGroup.units.size} Units",
                                 title = cleanTitle,
@@ -532,6 +532,7 @@ fun HomeHubScreen(
                             count = stageGroup.units.size,
                             key = { idx -> "st_${stageGroup.stageIndex}_${stageGroup.units[idx].unit.id}" }
                         ) { idx ->
+                            val stageAccent = stageAccentColor(stageGroup.stageIndex)
                             val uItem = stageGroup.units[idx]
                             val globalOrder = unitGlobalOrderMap[uItem.unit.id] ?: (idx + 1)
                             val slot = roadmapSlotForIndex(globalOrder - 1)

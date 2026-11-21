@@ -1293,6 +1293,7 @@ internal fun StintCompletedCard(
                                 palette.imprintStageBg
                             )
                         )
+                    )
             ) {
                 Column(
                     modifier = Modifier
