@@ -60,7 +60,8 @@ object StintSequenceOptimizer {
         adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
         writingPrompts: List<WritingPromptSpec> = emptyList(),
         readingPassages: List<C1ReadingPassage> = emptyList(),
-        authenticListeningMissions: List<AuthenticListeningMission> = emptyList()
+        authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
+        weekdayFocusSkills: Set<C1SkillDomain> = emptySet()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -667,17 +668,22 @@ object StintSequenceOptimizer {
 
         // Adaptive weighting: beats serving pillars with unresolved mistakes or low mastery
         // earn a bounded bonus, so selection follows diagnosis instead of fixed EVPM alone.
+        // Weekly-rhythm focus skills earn a smaller bounded bonus on top.
         val adaptiveWeighted = tunedCandidates.map { beat ->
             val pillarMistakeCount = unresolvedMistakes.count { it.pillarId == beat.targetPillar.id }
             val masteryGap = 100f - (pillarMap[beat.targetPillar]?.mastery ?: 52f)
             val srsDueBoost = if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST) {
                 (orderedSrs.size.coerceAtMost(24)) * 0.25f
             } else 0f
+            val rhythmBoost = if (beat.primarySkill() in weekdayFocusSkills) {
+                WeeklyRhythm.FOCUS_EVPM_BONUS
+            } else 0f
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
                     (masteryGap.coerceAtLeast(0f) * 0.05f) +
-                    srsDueBoost
+                    srsDueBoost +
+                    rhythmBoost
             )
         }
 

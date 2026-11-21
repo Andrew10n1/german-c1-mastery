@@ -1024,7 +1024,8 @@ class DiagnosticController(
             adaptiveProductionPrompts = activeProductionPrompts,
             writingPrompts = curriculum.getWritingPrompts(),
             readingPassages = curriculum.getReadingPassages(),
-            authenticListeningMissions = curriculum.getAuthenticListeningMissions()
+            authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
+            weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay)
         )
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(
