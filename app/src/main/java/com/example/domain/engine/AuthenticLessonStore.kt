@@ -1,0 +1,103 @@
+package com.example.domain.engine
+
+import com.example.data.local.AuthenticLessonDao
+import com.example.data.local.AuthenticLessonEntity
+import com.example.data.local.AuthenticLessonStageEntity
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1SkillDomain
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.security.MessageDigest
+
+/** Generation implementations must return reviewed, source-grounded original tasks, never copied source text. */
+fun interface AuthenticLessonGenerator {
+    suspend fun generate(mission: AuthenticListeningMission, learnerBrief: String): Result<Map<String, String>>
+}
+
+/** Durable lesson/job ownership. Network generation is explicit, never a side effect of reading a queue. */
+class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
+    suspend fun ensureDay(
+        missions: List<AuthenticListeningMission>,
+        focusSkills: Set<C1SkillDomain>,
+        weakPillars: Set<C1Pillar>,
+        epochDay: Long,
+        learnerBrief: String,
+        now: Long
+    ): AuthenticLessonEntity? {
+        dao.forDay(epochDay)?.let { return it }
+        val plan = AuthenticLessonEngine.todaysLesson(missions, focusSkills, weakPillars, epochDay) ?: return null
+        val mission = missions.first { it.id == plan.missionId }
+        val lessonId = "lesson_${epochDay}_${fingerprint(mission.id).take(16)}"
+        val stages = plan.beats.mapIndexed { index, beat ->
+            val skill = beat.primarySkill()
+            val payload = JSONObject().apply {
+                put("titleDe", beat.title)
+                put("contextDe", mission.transcriptDe.ifBlank { mission.listeningMissionDe })
+                put("instructionDe", beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
+                put("objectiveDe", beat.controllerReason)
+                put("provenance", "ORIGINAL_REPOSITORY_TASK")
+            }.toString()
+            AuthenticLessonStageEntity(
+                stageId = "${lessonId}_stage_$index", lessonId = lessonId, ordinal = index,
+                skillId = skill.id, estimatedMinutes = beat.estimatedMinutes,
+                status = "PENDING", payloadJson = payload, evidenceObservationId = null, completedAt = null
+            )
+        }
+        return dao.ensureLesson(
+            AuthenticLessonEntity(lessonId, mission.id, epochDay, fingerprint(learnerBrief),
+                mission.title, mission.externalUrl,
+                "Original repository tasks. External media provenance must be checked independently.",
+                "NOT_REQUESTED", null, "{}", now, now),
+            stages
+        )
+    }
+
+    suspend fun nextStage(lessonId: String): AuthenticLessonStageEntity? =
+        dao.stages(lessonId).firstOrNull { it.status == "PENDING" }
+
+    suspend fun generateOnce(
+        lessonId: String,
+        mission: AuthenticListeningMission,
+        learnerBrief: String,
+        generator: AuthenticLessonGenerator,
+        now: () -> Long = System::currentTimeMillis
+    ): AuthenticLessonEntity? {
+        val existing = dao.get(lessonId) ?: return null
+        require(existing.resourceId == mission.id)
+        if (dao.claimGeneration(lessonId, now()) != 1) return dao.get(lessonId)
+        try {
+            val generated = generator.generate(mission, learnerBrief).getOrThrow()
+            val stages = dao.stages(lessonId)
+            require(generated.keys == stages.map { it.ordinal.toString() }.toSet()) { "Generation must cover the exact ordered lesson stages" }
+            val payloads = stages.associate { stage ->
+                val json = requireNotNull(generated[stage.ordinal.toString()])
+                val task = JSONObject(json)
+                listOf("titleDe", "contextDe", "instructionDe", "objectiveDe").forEach { key ->
+                    require(task.optString(key).isNotBlank()) { "Missing task field: $key" }
+                }
+                require(task.getString("contextDe").length <= 3000)
+                require(task.getString("instructionDe").length <= 1500)
+                task.put("provenance", "AI_GENERATED_REVIEWED_TASK")
+                stage.stageId to task.toString()
+            }
+            dao.publishGenerated(lessonId, JSONObject(payloads).toString(), payloads, now())
+        } catch (cancelled: CancellationException) {
+            withContext(NonCancellable) {
+                dao.finishGeneration(lessonId, "FAILED", "Assembly interrupted; original tasks retained", "{}", now())
+            }
+            throw cancelled
+        } catch (_: Exception) {
+            // Persist a terminal, non-sensitive reason. No retries on re-entry.
+            dao.finishGeneration(lessonId, "FAILED", "Assembly or validation failed; original tasks retained", "{}", now())
+        }
+        return dao.get(lessonId)
+    }
+
+    companion object {
+        fun fingerprint(text: String): String = MessageDigest.getInstance("SHA-256")
+            .digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    }
+}

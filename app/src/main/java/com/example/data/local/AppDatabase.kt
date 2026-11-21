@@ -34,13 +34,16 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ControllerDecisionRecordEntity::class,
         ReadingMissionStepEntity::class,
         OfflineAssessmentQueueEntity::class,
-        WritingSubmissionEntity::class
+        WritingSubmissionEntity::class,
+        AuthenticLessonEntity::class,
+        AuthenticLessonStageEntity::class
     ],
-    version = 16,
+    version = 17,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun diagnosticDao(): DiagnosticDao
+    abstract fun authenticLessonDao(): AuthenticLessonDao
 
     companion object {
         @Volatile
@@ -381,6 +384,38 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS authentic_lessons (
+                    lessonId TEXT NOT NULL PRIMARY KEY,
+                    resourceId TEXT NOT NULL,
+                    epochDay INTEGER NOT NULL,
+                    learnerFingerprint TEXT NOT NULL,
+                    sourceTitle TEXT NOT NULL,
+                    sourceUrl TEXT NOT NULL,
+                    provenance TEXT NOT NULL,
+                    generationState TEXT NOT NULL,
+                    generationError TEXT,
+                    validatedPayloadJson TEXT NOT NULL,
+                    createdAt INTEGER NOT NULL,
+                    updatedAt INTEGER NOT NULL
+                )""".trimIndent())
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_authentic_lessons_epochDay ON authentic_lessons(epochDay)")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS authentic_lesson_stages (
+                    stageId TEXT NOT NULL PRIMARY KEY,
+                    lessonId TEXT NOT NULL,
+                    ordinal INTEGER NOT NULL,
+                    skillId TEXT NOT NULL,
+                    estimatedMinutes INTEGER NOT NULL,
+                    status TEXT NOT NULL,
+                    payloadJson TEXT NOT NULL,
+                    evidenceObservationId TEXT,
+                    completedAt INTEGER
+                )""".trimIndent())
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_authentic_lesson_stages_lessonId_ordinal ON authentic_lesson_stages(lessonId, ordinal)")
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -394,7 +429,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_12_13,
             MIGRATION_13_14,
             MIGRATION_14_15,
-            MIGRATION_15_16
+            MIGRATION_15_16,
+            MIGRATION_16_17
         )
 
         fun getInstance(context: Context): AppDatabase {
