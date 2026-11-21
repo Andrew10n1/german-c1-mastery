@@ -264,6 +264,7 @@ internal fun EmbeddedAdaptiveProductionBeat(
             }
         }
     }
+
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -491,5 +492,4 @@ internal fun EmbeddedDelayedTransferBeat(
             }
         }
     }
-}
 }

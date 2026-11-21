@@ -1195,31 +1195,3 @@ fun InteractiveTacticalPitchCanvas(
     }
 }
 
-/**
- * Compact 5-Segment Visual Memory Stability Battery for SrsVisualTrainerScreen.
- */
-@Composable
-fun VisualMemoryBatteryBar(stabilityDays: Float, accent: Color, modifier: Modifier = Modifier) {
-    val filledSegments = when {
-        stabilityDays >= 21f -> 5
-        stabilityDays >= 12f -> 4
-        stabilityDays >= 6f -> 3
-        stabilityDays >= 2f -> 2
-        else -> 1
-    }
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp)
-    ) {
-        for (i in 1..5) {
-            Box(
-                modifier = Modifier
-                    .width(9.dp)
-                    .height(14.dp)
-                    .clip(RoundedCornerShape(3.dp))
-                    .background(if (i <= filledSegments) accent else accent.copy(alpha = 0.16f))
-            )
-        }
-    }
-}
