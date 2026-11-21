@@ -22,10 +22,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,13 +70,22 @@ fun ProfileScreen(
     selectedTrack: ContextTrack,
     isAutoRotateTrack: Boolean,
     selectedInterests: Set<String>,
+    learnerProfile: String,
+    learnerDataDeletionError: String?,
+    pendingOfflineAssessmentCount: Int,
+    offlineAssessmentQueueError: String?,
     onSelectTheme: (AppVibeTheme) -> Unit,
     onSelectGoal: (Int) -> Unit,
     onSelectTrack: (ContextTrack?) -> Unit,
     onToggleInterest: (String) -> Unit,
+    onSaveLearnerProfile: (String) -> Unit,
+    onRetryOfflineAssessments: () -> Unit,
+    onDeleteAllLearnerData: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    var learnerProfileDraft by remember(learnerProfile) { mutableStateOf(learnerProfile) }
+    var confirmDeleteData by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -96,6 +113,29 @@ fun ProfileScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )
+        }
+
+        SettingsSection(title = "OPTIONALER LERNKONTEXT", palette = palette) {
+            Text(
+                text = "Optional, bis zu 500 Zeichen. Dieser Text wird bei KI-Bewertungen an Gemini übermittelt. Standardmäßig werden keine persönlichen Angaben angenommen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            OutlinedTextField(
+                value = learnerProfileDraft,
+                onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 2,
+                maxLines = 4,
+                label = { Text("Lernkontext") }
+            )
+            Button(
+                onClick = { onSaveLearnerProfile(learnerProfileDraft) },
+                enabled = learnerProfileDraft != learnerProfile,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Lernkontext speichern")
+            }
         }
 
         SettingsSection(title = "DEIN THEME", palette = palette) {
@@ -162,6 +202,29 @@ fun ProfileScreen(
 
         }
 
+        SettingsSection(title = "AUSSTEHENDE KI-BEWERTUNGEN", palette = palette) {
+            Text(
+                text = if (pendingOfflineAssessmentCount == 0) {
+                    "Keine lokal gespeicherten Antworten warten auf eine Bewertung."
+                } else {
+                    "$pendingOfflineAssessmentCount Antwort(en) warten auf eine sichere KI-Bewertung. Sie beeinflussen deinen Lernstand erst nach erfolgreicher Bewertung."
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            offlineAssessmentQueueError?.let {
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
+            if (pendingOfflineAssessmentCount > 0) {
+                Button(
+                    onClick = onRetryOfflineAssessments,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Bewertungen erneut versuchen")
+                }
+            }
+        }
+
         SettingsSection(title = "DEINE INTERESSEN", palette = palette) {
             Text(
                 text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn. Du musst keine Inhalte selbst auswählen.",
@@ -180,6 +243,46 @@ fun ProfileScreen(
                         onClick = { onToggleInterest(topic) }
                     )
                 }
+
+                SettingsSection(title = "DATEN AUF DIESEM GERÄT", palette = palette) {
+                    Text(
+                        text = "Löscht Lernverlauf, Bewertungen, generierte Inhalte, Aufnahmen, Cache und gespeicherte Interessen von diesem Gerät. Die Aktion kann nicht rückgängig gemacht werden.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    learnerDataDeletionError?.let {
+                        Text(it, color = MaterialTheme.colorScheme.error)
+                    }
+                    Button(
+                        onClick = { confirmDeleteData = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Alle Lerndaten löschen")
+                    }
+                }
+            }
+
+            if (confirmDeleteData) {
+                AlertDialog(
+                    onDismissRequest = { confirmDeleteData = false },
+                    title = { Text("Alle Lerndaten löschen?") },
+                    text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                confirmDeleteData = false
+                                onDeleteAllLearnerData()
+                            }
+                        ) {
+                            Text("Löschen")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { confirmDeleteData = false }) {
+                            Text("Abbrechen")
+                        }
+                    }
+                )
             }
         }
     }

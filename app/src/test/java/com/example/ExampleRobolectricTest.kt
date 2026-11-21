@@ -625,6 +625,13 @@ class ExampleRobolectricTest {
         assertTrue(adaptation.strongestPillarLabel.isNotBlank())
         assertTrue(adaptation.automaticityVerdictDe.isNotBlank())
         assertTrue(adaptation.controllerDecisionHeadlineDe.isNotBlank())
+        assertTrue(adaptation.nextStintPreviewTitles.isNotEmpty())
+        val nextStintDecision = dao.getControllerDecisionRecords().single {
+            it.decisionType == "NEXT_STINT"
+        }
+        assertTrue(nextStintDecision.selectedAction.isNotBlank())
+        assertTrue(nextStintDecision.rationale.contains("bewertete Ergebnisse"))
+        assertTrue(org.json.JSONArray(nextStintDecision.evidenceObservationIdsJson).length() > 0)
     }
 
     @Test
@@ -868,8 +875,25 @@ class ExampleRobolectricTest {
             skillId = C1SkillDomain.WRITING.id,
             createdAt = 2L
         )
+        assertNull(
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(listOf(unscored, scored))
+            )
+        )
         val plan = requireNotNull(
-            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(unscored, scored)))
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        unscored,
+                        scored,
+                        scored.copy(
+                            observationId = "writing-assessment-2",
+                            itemVersion = "writing-v2",
+                            createdAt = 3L
+                        )
+                    )
+                )
+            )
         )
         assertEquals(C1SkillDomain.WRITING, plan.skill)
         assertEquals(C1Pillar.RHETORIK, plan.targetPillar)
@@ -1166,7 +1190,18 @@ class ExampleRobolectricTest {
             skillId = C1SkillDomain.WRITING.id
         )
         val plan = requireNotNull(
-            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(base)))
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        base,
+                        base.copy(
+                            observationId = "weak-writing-2",
+                            itemVersion = "prompt-v2",
+                            createdAt = base.createdAt + 1
+                        )
+                    )
+                )
+            )
         )
         val task = controller.createAdaptiveLearningTask(plan, null)
         val template = curriculum.getAllQuizItems().first()
@@ -1242,7 +1277,18 @@ class ExampleRobolectricTest {
             skillId = C1SkillDomain.WRITING.id
         )
         val plan = requireNotNull(
-            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(weakEvidence)))
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        weakEvidence,
+                        weakEvidence.copy(
+                            observationId = "weak-writing-retry-2",
+                            itemVersion = "prompt-v2",
+                            createdAt = weakEvidence.createdAt + 1
+                        )
+                    )
+                )
+            )
         )
         val task = controller.createAdaptiveLearningTask(plan, null)
         val template = curriculum.getAllQuizItems().first()
@@ -1273,6 +1319,11 @@ class ExampleRobolectricTest {
         assertEquals(2, retried.cycleNumber)
         assertEquals("AUTHENTIC_CONTEXT", retried.interventionType)
         assertEquals(0, retried.attemptedCount)
+        val outcomeDecision = db.diagnosticDao().getControllerDecisionRecords().last {
+            it.decisionType == "ADAPTIVE_OUTCOME"
+        }
+        assertTrue(outcomeDecision.selectedAction.startsWith("REMEDIATE:AUTHENTIC_CONTEXT"))
+        assertTrue(org.json.JSONArray(outcomeDecision.evidenceObservationIdsJson).length() >= 3)
     }
 }
 

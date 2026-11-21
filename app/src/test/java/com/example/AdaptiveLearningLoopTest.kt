@@ -7,6 +7,8 @@ import com.example.ai.AdaptiveGeminiJsonClient
 import com.example.ai.GeminiC1Service
 import com.example.data.local.AppDatabase
 import com.example.data.local.LearningObservationEntity
+import com.example.data.local.OfflineAssessmentQueueEntity
+import com.example.data.local.SrsCardStateEntity
 import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.GermanResourceFormat
 import com.example.domain.engine.AdaptiveRemediationPlanner
@@ -17,12 +19,16 @@ import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.VisualDiagramType
+import com.example.domain.model.WritingDiagnosticResult
+import com.example.domain.model.WritingFeedbackCategory
+import com.example.domain.model.WritingOriginalValidity
 import com.example.data.curriculum.C1CurriculumRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,7 +77,16 @@ class AdaptiveLearningLoopTest {
             skillId = C1SkillDomain.WRITING.id
         )
         val plan = AdaptiveRemediationPlanner.createPlan(
-            AdaptiveRemediationPlanner.summarize(listOf(observation))
+            AdaptiveRemediationPlanner.summarize(
+                listOf(
+                    observation,
+                    observation.copy(
+                        observationId = "human-writing-baseline-2",
+                        itemVersion = "human-benchmark-v2",
+                        createdAt = observation.createdAt + 1
+                    )
+                )
+            )
         )
         assertNotNull(plan)
         plan!!
@@ -101,6 +116,7 @@ class AdaptiveLearningLoopTest {
         val source = discovery.resources.single {
             it.title == "Bildungspolitik und soziale Teilhabe"
         }
+
         assertEquals(GermanResourceFormat.VISUAL_MAGAZINE, source.format)
         assertTrue(source.relatedSkills.contains(C1SkillDomain.WRITING))
         assertTrue(source.url.startsWith("https://www.zeit.de/"))
@@ -200,6 +216,119 @@ class AdaptiveLearningLoopTest {
     }
 
     @Test
+    fun `offline assessment queue preserves responses and tracks retry attempts`() = runTest {
+        val dao = db.diagnosticDao()
+        val queued = OfflineAssessmentQueueEntity(
+            queueId = "task:REPAIR:0:prompt-1",
+            taskId = "task",
+            stage = "REPAIR",
+            cycleNumber = 0,
+            promptId = "prompt-1",
+            response = "Eine lokal gespeicherte Antwort.",
+            createdAt = 1234L
+        )
+
+        dao.upsertOfflineAssessmentQueueItem(queued)
+
+        assertEquals(queued, dao.getOfflineAssessmentQueueItem(queued.queueId))
+        assertEquals(listOf(queued), dao.getOfflineAssessmentQueue())
+
+        dao.incrementOfflineAssessmentAttempt(queued.queueId)
+        assertEquals(1, dao.getOfflineAssessmentQueueItem(queued.queueId)?.attemptsCount)
+
+        dao.deleteOfflineAssessmentQueueItem(queued.queueId)
+        assertTrue(dao.getOfflineAssessmentQueue().isEmpty())
+    }
+
+    @Test
+    fun `offline production retry keeps incomplete assessments unscored and removes valid retry`() = runTest {
+        val now = System.currentTimeMillis()
+        val baseline = LearningObservationEntity(
+            observationId = "offline-writing-1",
+            sessionId = null,
+            taskType = "WRITING",
+            itemVersion = "baseline-1",
+            pillarId = C1Pillar.RHETORIK.id,
+            scorePercent = 40,
+            dimensionsJson = """{"grammar":40,"coherence":40}""",
+            rawEvidenceJson = """{"source":"test"}""",
+            evaluatorVersion = "fixture",
+            confidence = 0.9f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = now,
+            skillId = C1SkillDomain.WRITING.id
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        baseline,
+                        baseline.copy(
+                            observationId = "offline-writing-2",
+                            itemVersion = "baseline-2",
+                            createdAt = now + 1
+                        )
+                    )
+                )
+            )
+        )
+        val task = controller.createAdaptiveLearningTask(plan, resource = null)
+        val prompts = (0..2).map { index ->
+            com.example.domain.model.AdaptiveProductionPrompt(
+                promptId = "offline-prompt-$index",
+                promptIndex = index,
+                skill = C1SkillDomain.WRITING,
+                titleDe = "Schreibaufgabe $index",
+                contextDe = "Eine gesellschaftliche Debatte.",
+                instructionDe = "Begründe deine Position.",
+                targetObjectiveDe = "Eine klare Position formulieren."
+            )
+        }
+        controller.persistAdaptiveTaskProductionPrompts(task, prompts)
+        controller.enqueueOfflineProductionResponse(task, prompts.first(), "Eine begründete Antwort.")
+
+        var evaluatorResponse = """{"assessmentStatus":"insufficient_evidence"}"""
+        val retryController = DiagnosticController(
+            db.diagnosticDao(),
+            C1CurriculumRepository(ApplicationProvider.getApplicationContext()),
+            GeminiC1Service(AdaptiveGeminiJsonClient { evaluatorResponse })
+        )
+        val queueId = "${task.taskId}:${task.stage}:${task.cycleNumber}:${prompts.first().promptId}"
+        val failedRetry = retryController.retryOfflineProductionAssessment(queueId, "neutral")
+
+        assertTrue(failedRetry.isFailure)
+        assertEquals(1, db.diagnosticDao().getOfflineAssessmentQueueItem(queueId)?.attemptsCount)
+        assertTrue(db.diagnosticDao().getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber).isEmpty())
+        assertTrue(
+            db.diagnosticDao().getValidObservationsForTask("WRITING")
+                .none { it.promptId == prompts.first().promptId }
+        )
+
+        evaluatorResponse = """
+            {"assessmentStatus":"complete","scorePercent":84,
+             "dimensionScores":{"grammar":84,"lexicalRange":84,"coherence":84,"taskAchievement":84},
+             "assessmentConfidence":90,"feedbackDe":"Klar begründet.","nextStepDe":"Belege präzisieren."}
+        """.trimIndent()
+        val successfulRetry = retryController.retryOfflineProductionAssessment(queueId, "neutral")
+
+        assertTrue(successfulRetry.isSuccess)
+        assertNull(db.diagnosticDao().getOfflineAssessmentQueueItem(queueId))
+        assertEquals(
+            84,
+            db.diagnosticDao().getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber)
+                .single().scorePercent
+        )
+        assertEquals(
+            1,
+            db.diagnosticDao().getValidObservationsForTask("WRITING")
+                .count { it.promptId == prompts.first().promptId }
+        )
+    }
+
+    @Test
     fun `adaptive evaluation rejects missing scored dimensions`() = runTest {
         val observation = LearningObservationEntity(
             observationId = "writing-baseline",
@@ -220,7 +349,18 @@ class AdaptiveLearningLoopTest {
             skillId = C1SkillDomain.WRITING.id
         )
         val plan = requireNotNull(
-            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(observation)))
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        observation,
+                        observation.copy(
+                            observationId = "writing-baseline-2",
+                            itemVersion = "baseline-2",
+                            createdAt = observation.createdAt + 1
+                        )
+                    )
+                )
+            )
         )
         var responseJson =
             """{"assessmentStatus":"complete","scorePercent":90,"dimensionScores":{"grammar":90,"lexicalRange":88,"coherence":91},"assessmentConfidence":90,"feedbackDe":"Gut.","nextStepDe":"Weiterarbeiten."}"""
@@ -280,9 +420,24 @@ class AdaptiveLearningLoopTest {
             skillId = C1SkillDomain.READING.id
         )
         val plan = requireNotNull(
-            AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(listOf(baseline)))
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(
+                    listOf(
+                        baseline,
+                        baseline.copy(
+                            observationId = "reading-baseline-2",
+                            itemVersion = "reading-baseline-v2",
+                            createdAt = baseline.createdAt + 1
+                        )
+                    )
+                )
+            )
         )
         val task = controller.createAdaptiveLearningTask(plan, null)
+        val missionSteps = db.diagnosticDao().getReadingMissionSteps(task.taskId)
+        assertEquals(8, missionSteps.size)
+        assertEquals((1..8).toList(), missionSteps.map { it.stepNumber })
+        assertTrue(missionSteps.all { it.status == "PENDING" })
         val passage = """
             Kommunale Bibliotheken werden häufig als Orte des Zugangs zu Wissen beschrieben. Ihre
             Bedeutung erschöpft sich jedoch nicht darin, Bücher bereitzustellen. Wer keinen ruhigen
@@ -309,6 +464,16 @@ class AdaptiveLearningLoopTest {
             }.isFailure
         )
 
+        assertTrue(
+            runCatching {
+                controller.persistAdaptiveTaskDrills(
+                    task,
+                    firstItems.map { it.copy(qualityGateChecksJson = null) }
+                )
+            }.isFailure
+        )
+        assertTrue(db.diagnosticDao().getAiQuizOnce().none { it.remediationTaskId == task.taskId })
+
         val firstSaved = controller.persistAdaptiveTaskDrills(task, firstItems)
         val secondSaved = controller.persistAdaptiveTaskDrills(task, readingItems("reading-v2", passage))
         val contentKey = requireNotNull(firstSaved.first().generatedContentKey)
@@ -316,6 +481,11 @@ class AdaptiveLearningLoopTest {
         assertEquals(2, versions.size)
         assertEquals(listOf(2), versions.filter { it.isActive }.map { it.versionNumber })
         assertTrue(versions.all { it.modelVersion == "gemini-3.8-flash" })
+        val gateResults = db.diagnosticDao().getContentGateResults(contentKey)
+        assertEquals(listOf(1, 2), gateResults.map { it.versionNumber })
+        assertTrue(gateResults.all {
+            it.qualityStatus == "PASS" && it.evaluatorVersion == "gemini-3.8-flash-drill-review-v1"
+        })
 
         assertTrue(
             controller.rejectGeneratedContentVersion(
@@ -352,6 +522,162 @@ class AdaptiveLearningLoopTest {
         assertEquals(C1SkillDomain.READING, plan?.skill)
         assertEquals(0, plan?.evidenceCount)
         assertTrue(plan?.evidenceSummaryDe?.contains("keine bewertete Aufgabe") == true)
+    }
+
+    @Test
+    fun `isolated score does not trigger remediation but persistent weakness is decision logged`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val first = LearningObservationEntity(
+            observationId = "weak-grammar-1",
+            sessionId = null,
+            taskType = "WRITING",
+            itemVersion = "writing-task-1",
+            pillarId = C1Pillar.SATZGEFUEGE.id,
+            scorePercent = 54,
+            dimensionsJson = """{"grammar":54}""",
+            rawEvidenceJson = """{"task":"first"}""",
+            evaluatorVersion = "fixture-v1",
+            confidence = 0.9f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = 1L,
+            skillId = C1SkillDomain.GRAMMAR.id
+        )
+        val second = first.copy(
+            observationId = "weak-grammar-2",
+            itemVersion = "writing-task-2",
+            rawEvidenceJson = """{"task":"second"}""",
+            createdAt = 2L
+        )
+        assertNull(
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(listOf(first))
+            )
+        )
+        val plan = requireNotNull(
+            AdaptiveRemediationPlanner.createPlan(
+                AdaptiveRemediationPlanner.summarize(listOf(first, second))
+            )
+        )
+        assertEquals(C1SkillDomain.GRAMMAR, plan.skill)
+        dao.upsertLearningObservation(first)
+        dao.upsertLearningObservation(second)
+
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val decision = dao.getControllerDecisionRecords().single { it.decisionType == "ADAPTIVE_TASK" }
+        assertTrue(decision.selectedAction.contains(task.skillId))
+        assertTrue(decision.rationale.contains(plan.objectiveDe))
+        val evidenceIds = org.json.JSONArray(decision.evidenceObservationIdsJson)
+        assertEquals(2, evidenceIds.length())
+        assertTrue(
+            (0 until evidenceIds.length()).map(evidenceIds::getString)
+                .toSet().containsAll(setOf(first.observationId, second.observationId))
+        )
+    }
+
+    @Test
+    fun `writing assessment stores rubric version without turning a valid alternative into a mistake`() = runTest {
+        controller.ensureInitialized()
+        val transformation = com.example.domain.model.WritingTransformation(
+            originalPhrase = "Ich denke, das ist sinnvoll.",
+            upgradedPhrase = "Meines Erachtens ist dies sinnvoll.",
+            ruleTag = "Register",
+            explanation = "Die zweite Formulierung ist formeller.",
+            originalValidity = WritingOriginalValidity.VALID,
+            category = WritingFeedbackCategory.IMPROVEMENT
+        )
+        controller.recordWritingDiagnostic(
+            WritingDiagnosticResult(
+                estimatedLevel = "C1.1",
+                c1Score = 78,
+                upgradedText = "Meines Erachtens ist dies sinnvoll.",
+                diagnosticFeedback = "Die Aussage ist klar.",
+                detectedArchetypes = emptyList(),
+                transformations = listOf(transformation),
+                dimensionScores = mapOf(
+                    "grammar" to 78,
+                    "lexicalRange" to 76,
+                    "coherence" to 80,
+                    "taskAchievement" to 78
+                ),
+                confidence = 0.9f
+            )
+        )
+
+        val assessment = db.diagnosticDao().getRecentAssessmentResults(5).single()
+        assertEquals("c1-assessment-rubric-v1", assessment.rubricVersion)
+        assertTrue(assessment.structuredPayload.contains("rubricVersion"))
+        assertTrue(db.diagnosticDao().getMistakeLedgerOnce().isEmpty())
+        val evidence = db.diagnosticDao().getValidObservationsForTask("WRITING").single()
+        assertEquals("c1-assessment-rubric-v1", evidence.itemVersion)
+    }
+
+    @Test
+    fun `controller exposes pattern diagnoses linked to persisted observation ids`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val template = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllQuizItems().first()
+        val mistakenItems = listOf("pattern-item-1", "pattern-item-2").map { id ->
+            template.copy(id = id)
+        }
+        mistakenItems.forEach { item ->
+            controller.recordQuizAnswer(
+                item = item,
+                selectedIndex = (item.correctIndex + 1) % item.options.size,
+                isCorrect = false,
+                responseTimeMs = 5_000L
+            )
+        }
+        val observations = dao.getRecentLearningObservations(200)
+        val state = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce(),
+            mistakes = dao.getMistakeLedgerOnce(),
+            learningObservations = observations
+        )
+
+        val diagnosis = state.errorPatternDiagnoses.single {
+            it.archetypeId == template.archetype.id
+        }
+        assertEquals(2, diagnosis.observationCount)
+        assertTrue(diagnosis.evidenceObservationIds.all { id ->
+            observations.any { it.observationId == id }
+        })
+    }
+
+    @Test
+    fun `delete all learner data clears personal evidence and restores only neutral priors`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val item = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllQuizItems().first()
+        controller.recordQuizAnswer(
+            item = item,
+            selectedIndex = item.correctIndex,
+            isCorrect = true,
+            responseTimeMs = 3_000L
+        )
+        assertTrue(dao.getRecentLearningObservations(10).isNotEmpty())
+        assertTrue(dao.getMasteryEvents().isNotEmpty())
+        assertTrue(dao.getRecentLogsOnce().isNotEmpty())
+
+        controller.deleteAllLearnerData()
+
+        assertTrue(dao.getRecentLearningObservations(10).isEmpty())
+        assertTrue(dao.getMasteryEvents().isEmpty())
+        assertTrue(dao.getRecentLogsOnce().isEmpty())
+        assertTrue(dao.getControllerDecisionRecords().isEmpty())
+        assertTrue(dao.getAllPillarMasteryOnce().isNotEmpty())
+        assertEquals("pareto_80_20", dao.getControllerConfigOnce()?.strategyModeId)
     }
 
     @Test
@@ -394,6 +720,116 @@ class AdaptiveLearningLoopTest {
         assertEquals(1, state.recentStudyDaysActive.count { it })
     }
 
+    @Test
+    fun `exposure and assisted practice are audited without mastery while recognition updates it`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val initial = requireNotNull(
+            dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == C1Pillar.SATZGEFUEGE.id }
+        )
+        repeat(50) { index ->
+            controller.recordLearningObservation(
+                observationId = "exposure-$index",
+                taskType = "EXPOSURE",
+                itemVersion = "unit-$index",
+                pillar = C1Pillar.SATZGEFUEGE,
+                scorePercent = null,
+                dimensionsJson = "{}",
+                rawEvidenceJson = """{"event":"exposure"}""",
+                evaluatorVersion = "test",
+                confidence = 0f,
+                isValid = false,
+                validityReason = "Exposure is not scored.",
+                skillDomain = C1SkillDomain.GRAMMAR
+            )
+        }
+        repeat(50) { index ->
+            controller.recordLearningObservation(
+                observationId = "assisted-$index",
+                taskType = "QUIZ",
+                itemVersion = "quiz-$index",
+                pillar = C1Pillar.SATZGEFUEGE,
+                scorePercent = 100,
+                dimensionsJson = """{"assisted":true,"correct":true}""",
+                rawEvidenceJson = """{"event":"assisted-practice"}""",
+                evaluatorVersion = "test",
+                confidence = 0.9f,
+                isValid = true,
+                skillDomain = C1SkillDomain.GRAMMAR
+            )
+        }
+        val afterPractice = requireNotNull(
+            dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == C1Pillar.SATZGEFUEGE.id }
+        )
+        assertEquals(initial.masteryScore, afterPractice.masteryScore, 0.001f)
+        assertEquals(initial.confidenceSigma, afterPractice.confidenceSigma, 0.001f)
+
+        repeat(50) { index ->
+            controller.recordLearningObservation(
+                observationId = "recognition-$index",
+                taskType = "RECOGNITION",
+                itemVersion = "recognition-$index",
+                pillar = C1Pillar.SATZGEFUEGE,
+                scorePercent = 100,
+                dimensionsJson = """{"assisted":false,"correct":true}""",
+                rawEvidenceJson = """{"event":"independent-recognition"}""",
+                evaluatorVersion = "test",
+                confidence = 0.9f,
+                isValid = true,
+                skillDomain = C1SkillDomain.GRAMMAR
+            )
+        }
+
+        val afterRecognition = requireNotNull(
+            dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == C1Pillar.SATZGEFUEGE.id }
+        )
+        assertTrue(afterRecognition.masteryScore > initial.masteryScore)
+        assertTrue(afterRecognition.confidenceSigma < initial.confidenceSigma)
+        assertEquals(50, dao.countMasteryEvents("EXPOSURE"))
+        assertEquals(50, dao.countMasteryEvents("PRACTICE"))
+        assertEquals(50, dao.countMasteryEvents("RECOGNITION"))
+        assertEquals(
+            50,
+            AdaptiveRemediationPlanner.summarize(dao.getRecentLearningObservations(200))
+                .first { it.skill == C1SkillDomain.GRAMMAR }
+                .assessmentCount
+        )
+    }
+
+    @Test
+    fun `SRS emits retention evidence only when a recall follows a 48 hour gap`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val cards = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllVocabCards().take(2)
+        assertEquals(2, cards.size)
+        val now = System.currentTimeMillis()
+        cards.forEachIndexed { index, card ->
+            dao.upsertSrsState(
+                SrsCardStateEntity(
+                    cardId = card.id,
+                    stabilityDays = 5f,
+                    difficulty = 5f,
+                    repetitions = 3,
+                    lapses = 0,
+                    nextReviewAt = now,
+                    lastQuality = 3,
+                    lastReviewedAt = now - (if (index == 0) 47L else 49L) * 60L * 60L * 1000L
+                )
+            )
+            controller.recordSrsReview(card, quality = 3)
+        }
+
+        val regular = dao.getValidObservationsForTask("SRS_RECALL")
+        val delayed = dao.getValidObservationsForTask("DELAYED_RECALL")
+        assertEquals(1, regular.size)
+        assertEquals(C1SkillDomain.VOCABULARY.id, regular.single().skillId)
+        assertEquals(1, delayed.size)
+        assertEquals(C1SkillDomain.RETENTION.id, delayed.single().skillId)
+        assertEquals(1, dao.countMasteryEvents("DELAYED_RECALL"))
+    }
+
     private fun readingItems(prefix: String, passage: String): List<C1QuizItem> {
         val questions = listOf(
             "Welche Hauptfunktion der Bibliothek wird neben der Ausleihe hervorgehoben?",
@@ -415,7 +851,9 @@ class AdaptiveLearningLoopTest {
                 explanationEn = "The answer follows from the passage.",
                 trapNote = "",
                 isAiGenerated = true,
-                assessedSkillId = C1SkillDomain.READING.id
+                assessedSkillId = C1SkillDomain.READING.id,
+                qualityGateChecksJson = """{"structure":true,"required_fields":true,"exactly_four_options":true,"non_empty_options":true,"distinct_options":true,"correct_index_range":true,"difficulty_range":true,"length_limits":true,"grammar_correct":true,"idiomatic_german":true,"naturalness":true,"register_appropriate":true,"c1_relevant":true,"plausible_distractors":true,"explanation_quality":true,"answer_index_consistency":true}""",
+                qualityGateEvaluatorVersion = "gemini-3.8-flash-drill-review-v1"
             )
         }
     }

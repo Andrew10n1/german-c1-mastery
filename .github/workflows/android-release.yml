@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
 
+# Tests are gated by ci.yml; only push release tags from commits that passed CI.
 jobs:
   build-release:
     runs-on: ubuntu-latest
@@ -35,10 +36,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
-
-      - name: Create debug signing keystore for this build
-        run: |
-          keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname 'CN=Android Debug,O=Android,C=US'
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug

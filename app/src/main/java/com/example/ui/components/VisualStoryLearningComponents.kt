@@ -202,7 +202,7 @@ fun VisualSituationStoryboardBanner(
                             .clickable { showDetailText = !showDetailText },
                         shape = RoundedCornerShape(99.dp),
                         color = palette.imprintStageBg.copy(alpha = 0.78f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
+                        border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
@@ -212,13 +212,13 @@ fun VisualSituationStoryboardBanner(
                             Icon(
                                 Icons.Rounded.TextSnippet,
                                 contentDescription = "Szene lesen",
-                                tint = Color.White,
+                                tint = palette.textPrimary,
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
                                 text = if (showDetailText) "Kompakt" else "Kontext",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color.White
+                                color = palette.textPrimary
                             )
                         }
                     }
@@ -326,7 +326,7 @@ fun VisualSituationStoryboardBanner(
                             .clip(RoundedCornerShape(14.dp))
                             .clickable { onToggleSpeed() },
                         shape = RoundedCornerShape(14.dp),
-                        color = Color.White.copy(alpha = 0.10f),
+                        color = palette.elevatedSurface.copy(alpha = 0.10f),
                         border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.6f))
                     ) {
                         Box(
@@ -345,7 +345,7 @@ fun VisualSituationStoryboardBanner(
                 Text(
                     text = "ⓘ $ttsDisclosureShort",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = 0.65f),
+                    color = palette.textSecondary.copy(alpha = 0.65f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -353,12 +353,12 @@ fun VisualSituationStoryboardBanner(
                 AnimatedVisibility(visible = showDetailText) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = Color.White.copy(alpha = 0.08f)
+                        color = palette.elevatedSurface.copy(alpha = 0.08f)
                     ) {
                         Text(
                             text = fullSceneNote,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.9f),
+                            color = palette.textPrimary.copy(alpha = 0.9f),
                             modifier = Modifier.padding(10.dp)
                         )
                     }
@@ -658,7 +658,7 @@ fun InteractiveRegisterSpectrumDial(
                             Text(
                                 text = subtitle,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color.White.copy(alpha = 0.78f)
+                                color = palette.textSecondary.copy(alpha = 0.78f)
                             )
                         }
                     }
@@ -737,13 +737,13 @@ fun VisualChunkBlueprintBoard(
                                         onSpeakChunk(expressions[idx])
                                     },
                                 shape = CircleShape,
-                                color = if (selectedExprIdx == idx) palette.primaryAccent else Color.White.copy(alpha = 0.14f)
+                                color = if (selectedExprIdx == idx) palette.primaryAccent else palette.elevatedSurface.copy(alpha = 0.14f)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
                                         text = "${idx + 1}",
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = if (selectedExprIdx == idx) contentColorOnAccent(palette.primaryAccent) else Color.White
+                                        color = if (selectedExprIdx == idx) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary
                                     )
                                 }
                             }
@@ -778,7 +778,7 @@ fun VisualChunkBlueprintBoard(
                                 .clip(RoundedCornerShape(99.dp))
                                 .clickable { onSpeakChunk(col.substringBefore("(").trim()) },
                             shape = RoundedCornerShape(99.dp),
-                            color = Color.White.copy(alpha = 0.09f),
+                            color = palette.elevatedSurface.copy(alpha = 0.09f),
                             border = BorderStroke(1.dp, EmeraldSage.copy(alpha = 0.45f))
                         ) {
                             Row(
@@ -790,7 +790,7 @@ fun VisualChunkBlueprintBoard(
                                 Text(
                                     text = col,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.White
+                                    color = palette.textPrimary
                                 )
                             }
                         }
@@ -894,7 +894,7 @@ private fun BlueprintBlock(tag: String, text: String, accent: Color, modifier: M
             Text(
                 text = text,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = LocalVibePalette.current.textPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -1128,7 +1128,7 @@ fun InteractiveTacticalPitchCanvas(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        color = Color(0xFF0A2E1F),
+        color = Color(0xFF0A2E1F), // TOKEN-MISSING: tactical pitch card background
         border = BorderStroke(1.5.dp, palette.tertiaryAccent)
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1148,21 +1148,21 @@ fun InteractiveTacticalPitchCanvas(
                     color = palette.tertiaryAccent
                 )
             }
-            Text(title, style = MaterialTheme.typography.titleMedium, color = Color.White)
+            Text(title, style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
 
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(126.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFF0F3D2A))
+                    .background(Color(0xFF0F3D2A)) // TOKEN-MISSING: tactical pitch playing surface
             ) {
                 val w = size.width
                 val h = size.height
                 val lineStroke = Stroke(width = 2f)
-                drawRect(Color.White.copy(alpha = 0.22f), style = lineStroke)
-                drawLine(Color.White.copy(alpha = 0.22f), Offset(w * 0.5f, 0f), Offset(w * 0.5f, h), strokeWidth = 2f)
-                drawCircle(Color.White.copy(alpha = 0.22f), radius = h * 0.26f, center = Offset(w * 0.5f, h * 0.5f), style = lineStroke)
+                drawRect(palette.borderStroke.copy(alpha = 0.22f), style = lineStroke)
+                drawLine(palette.borderStroke.copy(alpha = 0.22f), Offset(w * 0.5f, 0f), Offset(w * 0.5f, h), strokeWidth = 2f)
+                drawCircle(palette.borderStroke.copy(alpha = 0.22f), radius = h * 0.26f, center = Offset(w * 0.5f, h * 0.5f), style = lineStroke)
                 drawRoundRect(
                     color = palette.primaryAccent.copy(alpha = 0.14f + 0.08f * pulse),
                     topLeft = Offset(w * 0.54f, h * 0.16f),
@@ -1186,7 +1186,7 @@ fun InteractiveTacticalPitchCanvas(
                 )
 
                 drawCircle(palette.secondaryAccent, radius = 11f, center = ballCarrier)
-                drawCircle(Color.White, radius = 5f, center = Offset(ballCarrier.x + 8f, ballCarrier.y - 4f))
+                drawCircle(palette.textPrimary, radius = 5f, center = Offset(ballCarrier.x + 8f, ballCarrier.y - 4f))
                 drawCircle(palette.tertiaryAccent, radius = 11f + 3f * pulse, center = halfSpaceRunner)
                 drawCircle(palette.warningRed, radius = 10f, center = presser)
             }

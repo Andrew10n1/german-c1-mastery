@@ -9,6 +9,35 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DiagnosticDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertMasteryEvent(event: MasteryEventEntity)
+
+    @Query("SELECT * FROM mastery_events ORDER BY occurredAt, eventId")
+    suspend fun getMasteryEvents(): List<MasteryEventEntity>
+
+    @Query("SELECT COUNT(*) FROM mastery_events WHERE eventType = :eventType")
+    suspend fun countMasteryEvents(eventType: String): Int
+
+    @Transaction
+    suspend fun persistEvidenceEvent(
+        observation: LearningObservationEntity,
+        event: MasteryEventEntity
+    ) {
+        upsertLearningObservation(observation)
+        insertMasteryEvent(event)
+    }
+
+    @Transaction
+    suspend fun persistMasteryUpdate(
+        observation: LearningObservationEntity,
+        event: MasteryEventEntity,
+        pillar: PillarMasteryEntity
+    ) {
+        upsertLearningObservation(observation)
+        insertMasteryEvent(event)
+        upsertPillarMastery(pillar)
+    }
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertDailyActivity(activity: DailyActivityEntity)
 
@@ -286,16 +315,54 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertGeneratedContentVersion(version: GeneratedContentVersionEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertContentGateResult(result: ContentGateResultEntity)
+
+    @Query("SELECT * FROM content_gate_results WHERE contentKey = :contentKey ORDER BY createdAt, resultId")
+    suspend fun getContentGateResults(contentKey: String): List<ContentGateResultEntity>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertControllerDecisionRecord(record: ControllerDecisionRecordEntity)
+
+    @Query("SELECT * FROM controller_decision_records ORDER BY createdAt, decisionId")
+    suspend fun getControllerDecisionRecords(): List<ControllerDecisionRecordEntity>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertReadingMissionSteps(steps: List<ReadingMissionStepEntity>)
+
+    @Query("SELECT * FROM reading_mission_steps WHERE taskId = :taskId ORDER BY stepNumber")
+    suspend fun getReadingMissionSteps(taskId: String): List<ReadingMissionStepEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertOfflineAssessmentQueueItem(item: OfflineAssessmentQueueEntity)
+
+    @Query("SELECT * FROM offline_assessment_queue ORDER BY createdAt, queueId")
+    suspend fun getOfflineAssessmentQueue(): List<OfflineAssessmentQueueEntity>
+
+    @Query("SELECT * FROM offline_assessment_queue ORDER BY createdAt, queueId")
+    fun observeOfflineAssessmentQueue(): Flow<List<OfflineAssessmentQueueEntity>>
+
+    @Query("SELECT * FROM offline_assessment_queue WHERE queueId = :queueId LIMIT 1")
+    suspend fun getOfflineAssessmentQueueItem(queueId: String): OfflineAssessmentQueueEntity?
+
+    @Query("UPDATE offline_assessment_queue SET attemptsCount = attemptsCount + 1 WHERE queueId = :queueId")
+    suspend fun incrementOfflineAssessmentAttempt(queueId: String)
+
+    @Query("DELETE FROM offline_assessment_queue WHERE queueId = :queueId")
+    suspend fun deleteOfflineAssessmentQueueItem(queueId: String)
+
     @Transaction
     suspend fun saveGeneratedQuizVersion(
         contentKey: String,
         quiz: AiGeneratedQuizEntity,
-        version: GeneratedContentVersionEntity
+        version: GeneratedContentVersionEntity,
+        gateResult: ContentGateResultEntity? = null
     ) {
         deactivateGeneratedContentVersions(contentKey)
         deleteAiQuizForContentKey(contentKey)
         insertAiQuiz(quiz)
         insertGeneratedContentVersion(version)
+        gateResult?.let { insertContentGateResult(it) }
     }
 
     @Transaction
@@ -432,4 +499,75 @@ interface DiagnosticDao {
 
     @Query("DELETE FROM ai_generated_quiz")
     suspend fun clearAiQuiz()
+
+    @Query("DELETE FROM pillar_mastery")
+    suspend fun clearPillarMastery()
+
+    @Query("DELETE FROM error_patterns")
+    suspend fun clearErrorPatterns()
+
+    @Query("DELETE FROM controller_config")
+    suspend fun clearControllerConfig()
+
+    @Query("DELETE FROM daily_activity")
+    suspend fun clearDailyActivity()
+
+    @Query("DELETE FROM learning_observations")
+    suspend fun clearLearningObservations()
+
+    @Query("DELETE FROM assessment_results")
+    suspend fun clearAssessmentResults()
+
+    @Query("DELETE FROM speaking_benchmark_ratings")
+    suspend fun clearSpeakingBenchmarkRatings()
+
+    @Query("DELETE FROM speaking_recordings")
+    suspend fun clearSpeakingRecordings()
+
+    @Query("DELETE FROM generated_content_versions")
+    suspend fun clearGeneratedContentVersions()
+
+    @Query("DELETE FROM mastery_events")
+    suspend fun clearMasteryEvents()
+
+    @Query("DELETE FROM content_gate_results")
+    suspend fun clearContentGateResults()
+
+    @Query("DELETE FROM controller_decision_records")
+    suspend fun clearControllerDecisionRecords()
+
+    @Query("DELETE FROM reading_mission_steps")
+    suspend fun clearReadingMissionSteps()
+
+    @Query("DELETE FROM offline_assessment_queue")
+    suspend fun clearOfflineAssessmentQueue()
+
+    @Transaction
+    suspend fun deleteAllLearnerData() {
+        clearPillarMastery()
+        clearErrorPatterns()
+        clearControllerConfig()
+        clearDailyActivity()
+        clearSessionLogs()
+        clearSrsStates()
+        clearMistakes()
+        clearPrunedContent()
+        clearAiSlides()
+        clearAiVocab()
+        clearAiQuiz()
+        clearRepoUnitProgress()
+        clearAssessmentResults()
+        clearSpeakingBenchmarkRatings()
+        clearSpeakingRecordings()
+        clearGeneratedContentVersions()
+        clearAllAdaptiveTaskPrompts()
+        clearAllAdaptiveTaskEvidence()
+        clearAdaptiveLearningTasks()
+        clearLearningObservations()
+        clearMasteryEvents()
+        clearContentGateResults()
+        clearControllerDecisionRecords()
+        clearReadingMissionSteps()
+        clearOfflineAssessmentQueue()
+    }
 }

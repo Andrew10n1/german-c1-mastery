@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,11 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.ExploreUiState
+import com.example.ui.components.GlowHero
 import com.example.ui.theme.LocalVibePalette
 
 private val formatFilters = listOf(
@@ -76,65 +73,35 @@ fun ExploreScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                text = "DIE WELT AUF DEUTSCH",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
-            )
-            Text(
-                text = "Entdecken",
-                style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Text(
-                text = "Ausgewählte Geschichten, die deinen Lernfokus mit echtem Deutsch verbinden.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-        }
-
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            color = palette.imprintStageBg
-        ) {
-            Row(
-                modifier = Modifier.padding(18.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(
-                            Brush.linearGradient(listOf(palette.primaryAccent, palette.secondaryAccent))
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                        tint = palette.onPrimaryAccent
-                    )
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        text = "Dein Interesse. Dein Niveau. Dein Deutsch.",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.imprintStageText
-                    )
-                    Text(
-                        text = "Der Controller priorisiert passende Quellen, wenn ein Lernziel davon profitiert.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.imprintStageSubtext
-                    )
+        val resources = state.report?.resources
+            ?.filter { selectedFormat == null || it.format == selectedFormat }
+            ?.sortedByDescending { resource ->
+                val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
+                    .lowercase()
+                    .split(Regex("[^\\p{L}\\p{M}]+"))
+                    .filter(String::isNotBlank)
+                interestTopics.sumOf { topic ->
+                    val topicTerms = topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
+                    topicTerms.count { target ->
+                        contentTerms.any { content -> content.startsWith(target) || target.startsWith(content) }
+                    }
                 }
             }
+            .orEmpty()
+        val featuredResource = resources.firstOrNull()
+
+        if (featuredResource != null) {
+            GlowHero(
+                title = featuredResource.title,
+                subtitle = featuredResource.sourceName,
+                primaryLabel = "Quelle öffnen",
+                onPrimary = { uriHandler.openUri(featuredResource.url) }
+            )
+        } else if (!state.isLoading) {
+            Text(
+                text = state.error ?: "Für diesen Filter gibt es gerade keine Empfehlungen.",
+                color = palette.textSecondary
+            )
         }
 
         Row(
@@ -193,33 +160,12 @@ fun ExploreScreen(
             )
         }
 
-        val resources = state.report?.resources
-            ?.filter { selectedFormat == null || it.format == selectedFormat }
-            ?.sortedByDescending { resource ->
-                val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
-                    .lowercase()
-                    .split(Regex("[^\\p{L}\\p{M}]+"))
-                    .filter(String::isNotBlank)
-                interestTopics.sumOf { topic ->
-                    val topicTerms = topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
-                    topicTerms.count { target ->
-                        contentTerms.any { content -> content.startsWith(target) || target.startsWith(content) }
-                    }
-                }
-            }
-            .orEmpty()
         if (state.isLoading && resources.isEmpty()) {
             CircularProgressIndicator(color = palette.primaryAccent)
-        } else if (resources.isEmpty()) {
-            Text(
-                text = state.error ?: "Für diesen Filter gibt es gerade keine Empfehlungen.",
-                color = palette.textSecondary
-            )
-        } else {
-            resources.forEachIndexed { index, resource ->
+        } else if (resources.isNotEmpty()) {
+            resources.forEach { resource ->
                 ResourceStoryCard(
                     resource = resource,
-                    featured = index == 0,
                     onOpen = { uriHandler.openUri(resource.url) }
                 )
             }
@@ -230,17 +176,16 @@ fun ExploreScreen(
 @Composable
 private fun ResourceStoryCard(
     resource: GermanLearningResource,
-    featured: Boolean,
     onOpen: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        shape = RoundedCornerShape(if (featured) 26.dp else 20.dp),
-        color = if (featured) palette.imprintStageBg else palette.cardSurface,
+        shape = RoundedCornerShape(20.dp),
+        color = palette.cardSurface,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            if (featured) palette.primaryAccent.copy(alpha = 0.35f) else palette.borderStroke
+            palette.borderStroke
         )
     ) {
         Column(
@@ -252,7 +197,7 @@ private fun ResourceStoryCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${resource.sourceName.uppercase()}  ·  ${resource.format.displayLabel()}",
+                    text = resource.sourceName,
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.primaryAccent
@@ -260,14 +205,18 @@ private fun ResourceStoryCard(
                 Icon(
                     Icons.Rounded.OpenInNew,
                     contentDescription = "Quelle öffnen",
-                    tint = if (featured) palette.imprintStageSubtext else palette.textSecondary
+                    tint = palette.textSecondary
                 )
             }
             Text(
+                text = resource.format.displayLabel(),
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+            Text(
                 text = resource.title,
-                style = if (featured) MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
-                else MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = if (featured) palette.imprintStageText else palette.textPrimary,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
@@ -275,15 +224,37 @@ private fun ResourceStoryCard(
                 Text(
                     text = resource.summaryDe,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (featured) palette.imprintStageSubtext else palette.textSecondary,
-                    maxLines = if (featured) 4 else 3,
+                    color = palette.textSecondary,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpen),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = resource.url,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.primaryAccent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Icon(
+                    Icons.Rounded.OpenInNew,
+                    contentDescription = "Quelle öffnen",
+                    tint = palette.primaryAccent,
+                    modifier = Modifier.size(14.dp)
                 )
             }
             Text(
                 text = resource.accessNoteDe,
                 style = MaterialTheme.typography.labelSmall,
-                color = if (featured) palette.goldAccent else palette.textSecondary
+                color = palette.textSecondary
             )
         }
     }

@@ -11,6 +11,7 @@ import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
+import com.example.data.local.OfflineAssessmentQueueEntity
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.resource.GermanLearningResource
@@ -29,6 +30,7 @@ import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ContextTrack
+import com.example.domain.model.LearnerProfileDefaults
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
@@ -152,8 +154,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val database = AppDatabase.getInstance(application)
     private val dao = database.diagnosticDao()
     private val curriculum = C1CurriculumRepository(application)
-    private val geminiService = GeminiC1Service()
-    val diagnosticController = DiagnosticController(dao, curriculum, geminiService)
+    private val geminiService = GeminiC1Service(
+        learnerProfileProvider = { currentLearnerProfile() }
+    )
+    val diagnosticController = DiagnosticController(
+        dao,
+        curriculum,
+        geminiService,
+        learnerProfileProvider = { currentLearnerProfile() }
+    )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = dao.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val learningObservations: StateFlow<List<LearningObservationEntity>> = dao.observeValidLearningObservations()
@@ -206,6 +215,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         contentPrefs.getStringSet("interest_topics", emptySet()).orEmpty().toSet()
     )
     val contentInterests: StateFlow<Set<String>> = _contentInterests.asStateFlow()
+    private val _learnerProfile = MutableStateFlow(currentLearnerProfile())
+    val learnerProfile: StateFlow<String> = _learnerProfile.asStateFlow()
+    private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
+    val learnerDataDeletionError: StateFlow<String?> = _learnerDataDeletionError.asStateFlow()
+    val offlineAssessmentQueue: StateFlow<List<OfflineAssessmentQueueEntity>> =
+        dao.observeOfflineAssessmentQueue()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val _offlineAssessmentQueueError = MutableStateFlow<String?>(null)
+    val offlineAssessmentQueueError: StateFlow<String?> = _offlineAssessmentQueueError.asStateFlow()
 
     private val baseControlStateSources = combine(
         coreTelemetryFlow,
@@ -573,6 +591,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _contentInterests.value = updated
         contentPrefs.edit().putStringSet("interest_topics", updated).apply()
     }
+
+    fun saveLearnerProfile(value: String) {
+        val normalized = LearnerProfileDefaults.normalize(value)
+        _learnerProfile.value = normalized
+        contentPrefs.edit().putString("learner_profile", normalized).apply()
+    }
+
+    fun deleteAllLearnerData() {
+        viewModelScope.launch {
+            try {
+                diagnosticController.deleteAllLearnerData()
+                listOf(
+                    File(getApplication<Application>().filesDir, "speaking-recordings"),
+                    File(getApplication<Application>().cacheDir, "gemini_studio_wav"),
+                    File(getApplication<Application>().cacheDir, "rss_feeds")
+                ).forEach { directory ->
+                    check(!directory.exists() || directory.deleteRecursively()) {
+                        "Could not delete ${directory.name}."
+                    }
+                }
+                contentPrefs.edit().clear().apply()
+                _contentInterests.value = emptySet()
+                _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
+                _learnerDataDeletionError.value = null
+                _offlineAssessmentQueueError.value = null
+            } catch (error: Exception) {
+                _learnerDataDeletionError.value =
+                    error.localizedMessage ?: "Learner data could not be fully deleted."
+            }
+        }
+    }
+
+    private fun currentLearnerProfile(): String = LearnerProfileDefaults.normalize(
+        contentPrefs.getString("learner_profile", LearnerProfileDefaults.NEUTRAL)
+    )
 
     fun refreshExploreResources() {
         val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
@@ -1084,12 +1137,53 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 },
                 onFailure = { error ->
-                    _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                        prompt.promptId,
-                        error.localizedMessage ?: "Die Antwort konnte nicht zuverlässig bewertet werden."
-                    )
+                    if (error is CancellationException) throw error
+                    try {
+                        diagnosticController.enqueueOfflineProductionResponse(
+                            task = task,
+                            prompt = prompt,
+                            response = response.trim()
+                        )
+                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                            prompt.promptId,
+                            "Lokal gespeichert. Du kannst die KI-Bewertung später im Profil erneut versuchen."
+                        )
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (queueError: Exception) {
+                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                            prompt.promptId,
+                            queueError.localizedMessage
+                                ?: error.localizedMessage
+                                ?: "Die Antwort konnte weder bewertet noch lokal gespeichert werden."
+                        )
+                    }
                 }
             )
+        }
+    }
+
+    fun retryOfflineAssessments() {
+        viewModelScope.launch {
+            _offlineAssessmentQueueError.value = null
+            try {
+                val briefing = controlState.value?.aiDiagnosticBriefing ?: LearnerProfileDefaults.NEUTRAL
+                val pending = diagnosticController.getOfflineAssessmentQueue()
+                val failures = mutableListOf<String>()
+                pending.forEach { item ->
+                    val result = diagnosticController.retryOfflineProductionAssessment(item.queueId, briefing)
+                    result.exceptionOrNull()?.let { error ->
+                        failures += error.localizedMessage ?: "Assessment ${item.promptId} failed."
+                    }
+                }
+                _offlineAssessmentQueueError.value = failures.takeIf { it.isNotEmpty() }
+                    ?.joinToString(" · ")
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _offlineAssessmentQueueError.value =
+                    error.localizedMessage ?: "Pending assessments could not be retried."
+            }
         }
     }
 

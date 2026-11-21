@@ -19,12 +19,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +55,8 @@ import com.example.ui.screens.LearningOutcomesScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SpeakHomeScreen
+import com.example.ui.icons.AppIcon
+import com.example.ui.icons.VibeIconSet
 import com.example.ui.theme.DockDestinationSpec
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
@@ -74,41 +70,34 @@ const val ROUTE_OUTCOMES = "outcomes"
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
-private val TopDestinations = listOf(
+private fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
         label = "Learn",
-        selectedIcon = Icons.Rounded.AutoAwesome,
-        unselectedIcon = Icons.Rounded.AutoAwesome,
+        selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         testTag = "nav_hub"
     ),
     DockDestinationSpec(
         route = ROUTE_EXPLORE,
         label = "Explore",
-        selectedIcon = Icons.Rounded.Explore,
-        unselectedIcon = Icons.Rounded.Explore,
+        selectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
         route = ROUTE_SPEAK,
         label = "Speak",
-        selectedIcon = Icons.Rounded.GraphicEq,
-        unselectedIcon = Icons.Rounded.GraphicEq,
+        selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
         route = ROUTE_OUTCOMES,
         label = "Progress",
-        selectedIcon = Icons.Rounded.Insights,
-        unselectedIcon = Icons.Rounded.Insights,
+        selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
         testTag = "nav_progress"
-    ),
-    DockDestinationSpec(
-        route = ROUTE_PROFILE,
-        label = "Profile",
-        selectedIcon = Icons.Rounded.Person,
-        unselectedIcon = Icons.Rounded.Person,
-        testTag = "nav_profile"
     )
 )
 
@@ -158,6 +147,10 @@ fun GermanC1AppRoot(
     val generatedContentActionError by viewModel.generatedContentActionError.collectAsStateWithLifecycle()
     val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
     val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+    val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
+    val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
+    val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
+    val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
     var pendingAutoStartSession by remember { mutableStateOf(false) }
 
     val navController = rememberNavController()
@@ -210,6 +203,9 @@ fun GermanC1AppRoot(
     }
 
     val palette = LocalVibePalette.current
+    val topDestinations = remember(palette.iconSet) {
+        topDestinationsFor(palette.iconSet)
+    }
     if (!onboardingCompleted) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
@@ -255,7 +251,7 @@ fun GermanC1AppRoot(
             bottomBar = {
                 if (!useNavigationRail && !isFocusedSubScreen) {
                     FloatingDockNavigationBar(
-                        destinations = TopDestinations,
+                        destinations = topDestinations,
                         currentRoute = currentRoute,
                         onSelect = { route -> navigateTop(route) }
                     )
@@ -273,7 +269,7 @@ fun GermanC1AppRoot(
                         modifier = Modifier.fillMaxHeight()
                     ) {
                         val selectedFg = contentColorOnAccent(palette.primaryAccent)
-                        TopDestinations.forEach { dest ->
+                        topDestinations.forEach { dest ->
                             val selected = currentRoute == dest.route
                             NavigationRailItem(
                                 selected = selected,
@@ -458,7 +454,8 @@ fun GermanC1AppRoot(
                                     interaction = interaction,
                                     notes = notes
                                 )
-                            }
+                            },
+                            onOpenProfile = { navigateTop(ROUTE_PROFILE) }
                         )
                     }
 
@@ -469,10 +466,17 @@ fun GermanC1AppRoot(
                             selectedTrack = state.selectedContextTrack,
                             isAutoRotateTrack = state.isAutoRotateTrack,
                             selectedInterests = contentInterests,
+                            learnerProfile = learnerProfile,
+                            learnerDataDeletionError = learnerDataDeletionError,
+                            pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
+                            offlineAssessmentQueueError = offlineAssessmentQueueError,
                             onSelectTheme = viewModel::selectVibeTheme,
                             onSelectGoal = viewModel::setDailyGoal,
                             onSelectTrack = viewModel::selectContextTrack,
-                            onToggleInterest = viewModel::toggleContentInterest
+                            onToggleInterest = viewModel::toggleContentInterest,
+                            onSaveLearnerProfile = viewModel::saveLearnerProfile,
+                            onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
+                            onDeleteAllLearnerData = viewModel::deleteAllLearnerData
                         )
                     }
 
