@@ -1,7 +1,11 @@
 package com.example.ui.screens
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
@@ -9,12 +13,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
@@ -120,7 +128,7 @@ fun TodayPlanSections(
         ?: directive.estimatedMinutes
 
     // Controller directive — the one focal decision of the day
-    DsHeroCard(mood = DsMood.PRIMARY) {
+    DsHeroCard(mood = DsMood.PRIMARY, topArt = R.drawable.hero_editorial_focus) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 DsPill(text = directive.badgeText, mood = DsMood.PRIMARY)
                 if (directive.roiBadgeText.isNotBlank()) {
@@ -240,7 +248,14 @@ private fun DailyBeatPlanCard(beat: DailySessionBeat) {
                 style = MonoTelemetryStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
                 color = palette.accentFor(mood)
             )
-            DsIconChip(icon = iconForBeatType(beat.beatType), mood = mood)
+            Image(
+                painter = painterResource(thumbForBeatType(beat.beatType)),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(52.dp)
+                    .clip(RoundedCornerShape(14.dp)),
+                contentScale = ContentScale.Crop
+            )
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
@@ -291,6 +306,19 @@ private fun iconForBeatType(type: DailyBeatType): AppIcon = when (type) {
     DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> AppIcon.GRAMMAR
     DailyBeatType.LIVE_TACTICAL_TRANSFER -> AppIcon.TACTICAL
     DailyBeatType.DELAYED_TRANSFER -> AppIcon.TRANSFER
+}
+
+@DrawableRes
+private fun thumbForBeatType(type: DailyBeatType): Int = when (type) {
+    DailyBeatType.ADAPTIVE_PROBE_BURST -> R.drawable.beat_quiz
+    DailyBeatType.ADAPTIVE_PRODUCTION -> R.drawable.beat_writing
+    DailyBeatType.BLIND_LISTENING_SCENE -> R.drawable.beat_listening
+    DailyBeatType.SPONTANEOUS_SPEAKING -> R.drawable.beat_speaking
+    DailyBeatType.NATIVE_MEDIA_IMMERSION -> R.drawable.beat_media
+    DailyBeatType.SRS_VOCAB_BURST -> R.drawable.beat_vocab
+    DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> R.drawable.beat_reading
+    DailyBeatType.LIVE_TACTICAL_TRANSFER -> R.drawable.beat_review
+    DailyBeatType.DELAYED_TRANSFER -> R.drawable.beat_review
 }
 
 private fun moodForBeatType(type: DailyBeatType): DsMood = when (type) {

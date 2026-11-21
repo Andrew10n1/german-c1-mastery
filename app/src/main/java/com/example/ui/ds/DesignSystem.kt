@@ -4,7 +4,9 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -44,6 +47,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -290,6 +294,8 @@ fun DsCard(
 fun DsHeroCard(
     modifier: Modifier = Modifier,
     mood: DsMood = DsMood.PRIMARY,
+    /** Optional editorial art band across the top of the card (120dp, cropped). */
+    @DrawableRes topArt: Int? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -325,10 +331,23 @@ fun DsHeroCard(
                     radius = 900f
                 )
             )
-            .padding(DsSpace.xl),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
-        content = content
-    )
+    ) {
+        if (topArt != null) {
+            Image(
+                painter = painterResource(topArt),
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp),
+                contentScale = ContentScale.Crop
+            )
+        }
+        Column(
+            modifier = Modifier.padding(DsSpace.xl),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md),
+            content = content
+        )
+    }
 }
 
 // ---------------------------------------------------------------------------
