@@ -133,6 +133,7 @@ fun GermanC1AppRoot(
     val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+    val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
@@ -377,6 +378,10 @@ fun GermanC1AppRoot(
                             adaptiveProductionEvalState = adaptiveProductionEval,
                             writingEvalState = writingEvalState,
                             authenticAssessmentState = authenticAssessmentState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
                             postSessionAdaptation = postSessionAdaptation,
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)

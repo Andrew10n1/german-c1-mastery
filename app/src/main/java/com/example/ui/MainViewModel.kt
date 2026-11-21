@@ -123,6 +123,18 @@ sealed interface AdaptiveProductionEvalUiState {
     data class Error(val promptId: String, val message: String) : AdaptiveProductionEvalUiState
 }
 
+sealed interface WordLookupUiState {
+    data object Idle : WordLookupUiState
+    data class Loading(val word: String, val sentence: String) : WordLookupUiState
+    data class Ready(
+        val word: String,
+        val sentence: String,
+        val meaning: com.example.domain.vocabulary.ContextualWordMeaning,
+        val saved: Boolean = false
+    ) : WordLookupUiState
+    data class Failed(val word: String, val message: String) : WordLookupUiState
+}
+
 sealed interface AuthenticAssessmentUiState {
     data object Idle : AuthenticAssessmentUiState
     data class Loading(val stageId: String) : AuthenticAssessmentUiState
@@ -346,6 +358,51 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
         diagnosticController.observeDailyActivity()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val personalVocabularyRepository =
+        com.example.domain.vocabulary.PersonalVocabularyRepository(application)
+
+    private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
+    val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
+
+    fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "") {
+        if (word.isBlank() || sentence.isBlank()) return
+        _wordLookupState.value = WordLookupUiState.Loading(word, sentence)
+        viewModelScope.launch {
+            val result = personalVocabularyRepository.lookup(word, sentence, sourceTitle)
+            _wordLookupState.value = result.fold(
+                onSuccess = { WordLookupUiState.Ready(word, sentence, it) },
+                onFailure = {
+                    WordLookupUiState.Failed(
+                        word,
+                        it.localizedMessage ?: "Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an."
+                    )
+                }
+            )
+        }
+    }
+
+    fun saveTappedWord() {
+        val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
+        if (current.saved) return
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.save(current.meaning)
+                _wordLookupState.value = current.copy(saved = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _wordLookupState.value = WordLookupUiState.Failed(
+                    current.word,
+                    error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                )
+            }
+        }
+    }
+
+    fun dismissWordLookup() {
+        _wordLookupState.value = WordLookupUiState.Idle
+    }
 
     private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)
     val authenticAssessmentState: StateFlow<AuthenticAssessmentUiState> = _authenticAssessmentState.asStateFlow()

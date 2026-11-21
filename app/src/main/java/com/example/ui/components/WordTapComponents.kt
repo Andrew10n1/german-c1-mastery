@@ -1,0 +1,190 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.ClickableText
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.domain.vocabulary.GermanWordTapTargets
+import com.example.ui.WordLookupUiState
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.LocalVibePalette
+
+/**
+ * Tap-a-word reading surface: serif body text where every German word is a
+ * lookup target (GermanWordTapTargets owns tokenization; offsets are UTF-16).
+ */
+@Composable
+fun TappableGermanText(
+    text: String,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier,
+    style: TextStyle = DsReadingBody,
+    color: Color = LocalVibePalette.current.textPrimary
+) {
+    ClickableText(
+        text = AnnotatedString(text),
+        style = style.copy(color = color),
+        modifier = modifier,
+        onClick = { offset ->
+            GermanWordTapTargets.at(text, offset)?.let { target ->
+                onWordTapped(target.word, GermanWordTapTargets.sentenceAt(text, offset))
+            }
+        }
+    )
+}
+
+/**
+ * Editorial bottom sheet for a tapped word: model-assisted contextual gloss,
+ * saved only via the explicit CTA (contract: never auto-save, never guess).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WordMeaningSheet(
+    state: WordLookupUiState,
+    onSave: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    if (state == WordLookupUiState.Idle) return
+    val palette = LocalVibePalette.current
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = palette.cardSurface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            when (state) {
+                is WordLookupUiState.Loading -> {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            color = palette.accentFor(DsMood.PRIMARY),
+                            strokeWidth = 2.dp
+                        )
+                        Text(
+                            text = "„${state.word}“ wird erklärt …",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+                is WordLookupUiState.Failed -> {
+                    Text(
+                        text = state.word,
+                        style = DsArticleTitle,
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = state.message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary
+                    )
+                }
+                is WordLookupUiState.Ready -> {
+                    val meaning = state.meaning
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Text(
+                            text = meaning.lemma,
+                            style = DsArticleTitle,
+                            color = palette.textPrimary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (meaning.registerDe.isNotBlank()) {
+                            DsPill(text = meaning.registerDe, mood = DsMood.NEUTRAL)
+                        }
+                    }
+                    Text(
+                        text = meaning.translation,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                    Text(
+                        text = meaning.meaningDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                    if (meaning.exampleDe.isNotBlank()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                            Text(
+                                text = "BEISPIEL",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Text(
+                                text = meaning.exampleDe,
+                                style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                                color = palette.textPrimary
+                            )
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Text(
+                            text = "AUS DEINEM TEXT",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textSecondary
+                        )
+                        Text(
+                            text = meaning.contextSentence,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        if (meaning.sourceTitle.isNotBlank()) {
+                            Text(
+                                text = meaning.sourceTitle,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                    }
+                    if (state.saved) {
+                        Text(
+                            text = "In deinem Wortschatz ✓",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.accentFor(DsMood.SUCCESS)
+                        )
+                    } else {
+                        DsGlowButton(
+                            text = "Zu meinem Wortschatz",
+                            onClick = onSave,
+                            icon = null,
+                            mood = DsMood.PRIMARY
+                        )
+                    }
+                }
+                WordLookupUiState.Idle -> Unit
+            }
+        }
+    }
+}

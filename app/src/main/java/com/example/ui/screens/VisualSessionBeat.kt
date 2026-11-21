@@ -86,6 +86,9 @@ import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
+import com.example.ui.WordLookupUiState
+import com.example.ui.components.TappableGermanText
+import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.components.VisualMemoryCard
@@ -127,6 +130,10 @@ fun VisualSessionBeat(
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
+    wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
+    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
     situationEvalState: SituationEvalUiState,
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
@@ -193,7 +200,7 @@ fun VisualSessionBeat(
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
                             ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -221,7 +228,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -251,6 +258,13 @@ fun VisualSessionBeat(
                     )
                 }
             }
+
+            // Tap-a-word gloss sheet (reader + transcript surfaces)
+            WordMeaningSheet(
+                state = wordLookupState,
+                onSave = onSaveTappedWord,
+                onDismiss = onDismissWordSheet
+            )
 
             // Bottom continue button — hidden for authentic lesson stages;
             // their completion belongs to the assessed response only.
@@ -427,6 +441,7 @@ private fun renderVisualLessonBeat(
     beat: DailySessionBeat,
     module: VisualLessonModule?,
     pillarColor: Color,
+    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -445,7 +460,12 @@ private fun renderVisualLessonBeat(
                     Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
                     Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (!retrievalMode) {
-                        Text(passage.text, style = DsReadingBody, color = palette.textPrimary)
+                        TappableGermanText(
+                            text = passage.text,
+                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title) },
+                            style = DsReadingBody,
+                            color = palette.textPrimary
+                        )
                         DsGlowButton(
                             text = "Lesen abgeschlossen · Abruffragen starten",
                             onClick = { retrievalMode = true },
@@ -1040,6 +1060,7 @@ private fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRecordMission: (String, Boolean) -> Unit,
+    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -1064,7 +1085,12 @@ private fun renderVisualMediaBeat(
                 0 -> Text("Hören Sie zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 1 -> Text("Zweitens hören Sie mit Notizen bei normaler Geschwindigkeit. Prüfen Sie Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
-                    Text(mission.transcriptDe, style = DsReadingBody, color = palette.textPrimary)
+                    TappableGermanText(
+                        text = mission.transcriptDe,
+                        onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title) },
+                        style = DsReadingBody,
+                        color = palette.textPrimary
+                    )
                     mission.comprehensionProbes.forEach { probe ->
                         Text(probe.promptDe, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                         probe.options.forEachIndexed { index, option ->

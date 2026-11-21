@@ -44,6 +44,7 @@ import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
+import com.example.ui.WordLookupUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.ds.DsCard
@@ -65,6 +66,10 @@ fun SessionPlayerScreen(
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
+    wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
+    onWordTapped: (String, String, String) -> Unit = { _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
@@ -235,6 +240,10 @@ fun SessionPlayerScreen(
                         adaptiveProductionEvalState = adaptiveProductionEvalState,
                         writingEvalState = writingEvalState,
                         authenticAssessmentState = authenticAssessmentState,
+                        wordLookupState = wordLookupState,
+                        onWordTapped = onWordTapped,
+                        onSaveTappedWord = onSaveTappedWord,
+                        onDismissWordSheet = onDismissWordSheet,
                         situationEvalState = situationEvalState,
                         spontaneousEvalState = spontaneousEvalState,
                         postSessionAdaptation = postSessionAdaptation,
