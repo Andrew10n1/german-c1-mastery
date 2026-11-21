@@ -4,60 +4,65 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.io.File
 import java.net.InetAddress
 import java.net.URI
 import java.util.concurrent.TimeUnit
 
-/** Bounded public-source fetch, no cookies/credentials, no redirects to local/private network addresses. */
+/** Bounded public-source fetch, no cookies/credentials, no redirects to private network addresses. */
 internal object PublicLearningSourceFetch {
+    private fun isPublicAddress(a: InetAddress): Boolean = !a.isAnyLocalAddress && !a.isLoopbackAddress &&
+        !a.isLinkLocalAddress && !a.isSiteLocalAddress && !a.isMulticastAddress &&
+        !(a.address.size == 16 && (a.address[0].toInt() and 0xfe) == 0xfc)
     private val client = OkHttpClient.Builder().followRedirects(false).followSslRedirects(false)
         .dns(object : okhttp3.Dns {
-            override fun lookup(hostname: String): List<InetAddress> =
-                InetAddress.getAllByName(hostname).toList().also { addresses ->
-                    require(addresses.isNotEmpty() && addresses.all(::isPublicAddress)) { "Private network sources are not supported" }
-                }
-        })
-        .connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
+            override fun lookup(hostname: String): List<InetAddress> = InetAddress.getAllByName(hostname).toList().also {
+                require(it.isNotEmpty() && it.all(::isPublicAddress)) { "Private network sources are not supported" }
+            }
+        }).connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
+
     suspend fun text(url: String, maxBytes: Int = 1_500_000): String = withContext(Dispatchers.IO) {
+        fetch(url, maxBytes.toLong()) { body ->
+            val out = java.io.ByteArrayOutputStream()
+            body.byteStream().use { input -> copyBounded(input, out, maxBytes.toLong(), Long.MAX_VALUE) }
+            out.toByteArray().toString(body.contentType()?.charset(Charsets.UTF_8) ?: Charsets.UTF_8)
+        }
+    }
+    suspend fun download(url: String, file: File, maxBytes: Long, deadlineMs: Long) = withContext(Dispatchers.IO) {
+        try {
+            fetch(url, maxBytes) { body -> file.outputStream().use { out ->
+                body.byteStream().use { copyBounded(it, out, maxBytes, deadlineMs) }
+            } }
+        } catch (error: Exception) { file.delete(); throw error }
+    }
+    private fun <T> fetch(url: String, maxBytes: Long, consume: (okhttp3.ResponseBody) -> T): T {
         var next = url
         repeat(4) {
             val uri = URI(next)
-            require(uri.scheme == "https" && uri.userInfo == null && uri.port in listOf(-1, 443)) { "Only public HTTPS source URLs are supported" }
-            val host = requireNotNull(uri.host)
-            require(InetAddress.getAllByName(host).all { address ->
-                !address.isAnyLocalAddress && !address.isLoopbackAddress && !address.isLinkLocalAddress &&
-                    !address.isSiteLocalAddress && !address.isMulticastAddress &&
-                    !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc)
-            }) { "Private network sources are not supported" }
+            require(uri.scheme == "https" && uri.userInfo == null && uri.port in listOf(-1, 443)) { "Only public HTTPS sources are supported" }
+            require(uri.host != null)
             client.newCall(Request.Builder().url(next).header("User-Agent", "GermanC1MasteryApp/2.0").build()).execute().use { response ->
-                if (response.code in 300..399) {
-                    next = uri.resolve(requireNotNull(response.header("Location"))).toString()
-                } else {
+                if (response.code in 300..399) next = uri.resolve(requireNotNull(response.header("Location"))).toString()
+                else {
                     require(response.isSuccessful) { "Source unavailable (HTTP ${response.code})" }
                     val body = requireNotNull(response.body)
                     require(body.contentLength() <= maxBytes) { "Source too large" }
-                    val bytes = body.byteStream().use { it.readBytesBounded(maxBytes) }
-                    val charset = body.contentType()?.charset(Charsets.UTF_8) ?: Charsets.UTF_8
-                    return@withContext bytes.toString(charset)
+                    return consume(body)
                 }
             }
         }
         error("Too many source redirects")
     }
-    private fun isPublicAddress(address: InetAddress): Boolean =
-        !address.isAnyLocalAddress && !address.isLoopbackAddress && !address.isLinkLocalAddress &&
-            !address.isSiteLocalAddress && !address.isMulticastAddress &&
-            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc)
-
-    private fun java.io.InputStream.readBytesBounded(limit: Int): ByteArray {
-        val out = java.io.ByteArrayOutputStream()
+    private fun copyBounded(input: java.io.InputStream, out: java.io.OutputStream, limit: Long, deadlineMs: Long) {
+        var total = 0L
         val buffer = ByteArray(8192)
         while (true) {
-            val count = read(buffer)
+            require(android.os.SystemClock.elapsedRealtime() < deadlineMs) { "Source processing deadline exceeded" }
+            val count = input.read(buffer)
             if (count < 0) break
-            require(out.size() + count <= limit) { "Source too large" }
+            total += count
+            require(total <= limit) { "Source too large" }
             out.write(buffer, 0, count)
         }
-        return out.toByteArray()
     }
 }

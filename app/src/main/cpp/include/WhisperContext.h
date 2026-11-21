@@ -22,7 +22,8 @@ public:
         const float* audioData,
         size_t length,
         const std::string& language = "",
-        bool translate = false
+        bool translate = false,
+        int timeoutMs = 300000
     );
 
     // Streaming transcription
@@ -66,7 +67,7 @@ private:
     size_t streamingOffsetSamples_ = 0;
 
     void setupDefaultParams();
-    std::string transcribeSamples(const float* audioData, size_t length, size_t offsetSamples);
+    std::string transcribeSamples(const float* audioData, size_t length, size_t offsetSamples, int timeoutMs = 300000);
     std::string resultToJson(const std::vector<Segment>& segments, const std::string& language, size_t offsetSamples);
 };
 

@@ -1,6 +1,8 @@
 #include "WhisperContext.h"
 
 #include <limits>
+#include <chrono>
+#include <algorithm>
 #include <sstream>
 
 namespace {
@@ -86,7 +88,8 @@ std::string WhisperContext::transcribe(
     const float* audioData,
     size_t length,
     const std::string& language,
-    bool translate
+    bool translate,
+    int timeoutMs
 ) {
     if (!ctx_) {
         return "{\"error\":\"Context not initialized\"}";
@@ -97,7 +100,7 @@ std::string WhisperContext::transcribe(
 
     wparams_.language = language.empty() ? nullptr : language.c_str();
     wparams_.translate = translate;
-    return transcribeSamples(audioData, length, 0);
+    return transcribeSamples(audioData, length, 0, timeoutMs);
 }
 
 std::string WhisperContext::transcribeStreaming(
@@ -156,13 +159,20 @@ std::string WhisperContext::transcribeStreaming(
 std::string WhisperContext::transcribeSamples(
     const float* audioData,
     size_t length,
-    size_t offsetSamples
+    size_t offsetSamples,
+    int timeoutMs
 ) {
     if (length > static_cast<size_t>(std::numeric_limits<int>::max())) {
         return "{\"error\":\"Audio window is too large\"}";
     }
-    if (whisper_full(ctx_, wparams_, audioData, static_cast<int>(length)) != 0) {
-        return "{\"error\":\"Inference failed\"}";
+    auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(std::clamp(timeoutMs, 1, 300000));
+    auto bounded = wparams_;
+    bounded.abort_callback_user_data = &deadline;
+    bounded.abort_callback = [](void* data) {
+        return std::chrono::steady_clock::now() >= *static_cast<std::chrono::steady_clock::time_point*>(data);
+    };
+    if (whisper_full(ctx_, bounded, audioData, static_cast<int>(length)) != 0) {
+        return "{\"error\":\"Inference failed or deadline exceeded\"}";
     }
 
     std::vector<Segment> segments;
