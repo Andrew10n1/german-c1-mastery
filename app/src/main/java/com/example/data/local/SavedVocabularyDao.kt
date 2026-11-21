@@ -54,13 +54,13 @@ interface SavedVocabularyDao {
     suspend fun schedule(state: SrsCardStateEntity)
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun observation(observation: LearningObservationEntity)
+    suspend fun insertObservation(observation: LearningObservationEntity)
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun event(event: MasteryEventEntity)
+    suspend fun insertEvent(event: MasteryEventEntity)
 
     @Transaction
     suspend fun commitReview(state: SrsCardStateEntity, observation: LearningObservationEntity, event: MasteryEventEntity) {
-        schedule(state); observation(observation); event(event)
+        schedule(state); insertObservation(observation); insertEvent(event)
     }
 }
