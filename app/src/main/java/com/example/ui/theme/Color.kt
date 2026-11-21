@@ -61,12 +61,18 @@ enum class VibeVisualStyle(
     val smallRadiusDp: Int,
     val mediumRadiusDp: Int,
     val largeRadiusDp: Int,
-    val heroRadiusDp: Int
+    val heroRadiusDp: Int,
+    /** Ambient glow alpha multiplier; personalities: EQ diffuse-strong, BVB loud, AMG hard-edged, Porsche restrained. */
+    val glowAlphaScale: Float
 ) {
-    WEISSACH_GALLERY(10, 16, 24, 30),
-    AFFALTERBACH_PERFORMANCE(7, 12, 18, 20),
-    EQ_AURORA(16, 22, 30, 34),
-    SIGNAL_IDUNA(6, 10, 16, 18)
+    // Porsche 911: precision instrument — sharpest corners.
+    WEISSACH_GALLERY(3, 5, 8, 10, 0.75f),
+    // AMG: aggressive and angular.
+    AFFALTERBACH_PERFORMANCE(5, 9, 14, 16, 1.0f),
+    // EQ: glassy, airy, softest corners and strongest diffuse glow.
+    EQ_AURORA(18, 24, 32, 40, 1.5f),
+    // BVB: fan energy — chunky rounded cards, loud glow.
+    SIGNAL_IDUNA(14, 20, 28, 34, 1.25f)
 }
 
 @Immutable

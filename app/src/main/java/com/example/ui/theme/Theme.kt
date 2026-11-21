@@ -151,7 +151,7 @@ fun GermanC1Theme(
     CompositionLocalProvider(LocalVibePalette provides animatedPalette) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = typographyForVibe(target.visualStyle),
             shapes = shapesForVibe(target.visualStyle),
             content = content
         )

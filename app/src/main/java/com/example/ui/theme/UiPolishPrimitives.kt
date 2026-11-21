@@ -52,7 +52,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -74,13 +76,16 @@ fun AmbientVibeBackdrop(
     content: @Composable BoxScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
-    val glow = accentColor?.copy(alpha = if (palette.isDark) 0.16f else 0.08f) ?: palette.ambientGlow
+    val glowScale = palette.visualStyle.glowAlphaScale
+    val glow = accentColor?.copy(alpha = (if (palette.isDark) 0.16f else 0.08f) * glowScale)
+        ?: palette.ambientGlow.copy(alpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f))
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(palette.canvasBg),
         contentAlignment = contentAlignment
     ) {
+        VibeBackdropTexture(palette)
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
@@ -111,6 +116,89 @@ fun AmbientVibeBackdrop(
             )
         }
         content()
+    }
+}
+
+/**
+ * Per-theme backdrop texture layered under the ambient glow. Keyed to
+ * [VibeVisualStyle] so each theme reads beyond color: Porsche telemetry grid,
+ * AMG dyno graph, EQ energy-flow aurora, BVB pitch zones.
+ */
+@Composable
+private fun VibeBackdropTexture(palette: VibePalette) {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        when (palette.visualStyle) {
+            VibeVisualStyle.WEISSACH_GALLERY -> {
+                val strokeWidth = 0.5.dp.toPx()
+                val lineColor = palette.heroSecondaryAccent.copy(alpha = 0.06f)
+                val gridSpacing = (w / 12).coerceAtLeast(40f)
+                for (i in 0..12) {
+                    val x = i * gridSpacing
+                    drawLine(color = lineColor, start = Offset(x, 0f), end = Offset(x, h), strokeWidth = strokeWidth)
+                }
+                for (i in 1..5) {
+                    val y = h * i / 6f
+                    drawLine(color = lineColor.copy(alpha = 0.04f), start = Offset(0f, y), end = Offset(w, y), strokeWidth = strokeWidth)
+                }
+            }
+            VibeVisualStyle.AFFALTERBACH_PERFORMANCE -> {
+                val path = Path()
+                val steps = 20
+                for (i in 0..steps) {
+                    val x = w * i / steps
+                    val torqueY = h * (0.7f - 0.3f * kotlin.math.sin(i * 0.6f + 0.5f))
+                    if (i == 0) path.moveTo(x, torqueY) else path.lineTo(x, torqueY)
+                }
+                drawPath(path, palette.primaryAccent.copy(alpha = 0.05f), style = Stroke(1.5.dp.toPx()))
+            }
+            VibeVisualStyle.EQ_AURORA -> {
+                val colors = listOf(
+                    palette.primaryAccent.copy(alpha = 0.06f),
+                    palette.secondaryAccent.copy(alpha = 0.04f),
+                    palette.heroSecondaryAccent.copy(alpha = 0.05f)
+                )
+                for (layer in 0..2) {
+                    val offset = layer * 80f
+                    val path = Path()
+                    val steps = 30
+                    for (i in 0..steps) {
+                        val x = w * i / steps
+                        val amplitude = 40f + layer * 15f
+                        val y = h * 0.5f + amplitude * kotlin.math.sin(i * 0.4f + offset * 0.01f)
+                        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                    }
+                    drawPath(path, colors[layer], style = Stroke(1.2.dp.toPx()))
+                }
+            }
+            VibeVisualStyle.SIGNAL_IDUNA -> {
+                val lineColor = palette.primaryAccent.copy(alpha = 0.04f)
+                val marginX = w * 0.08f
+                val marginY = h * 0.12f
+                val pitchWidth = w - 2 * marginX
+                drawCircle(
+                    color = lineColor,
+                    center = Offset(w / 2f, h / 2f),
+                    radius = (pitchWidth * 0.12f).coerceAtMost(60.dp.toPx()),
+                    style = Stroke(1.dp.toPx())
+                )
+                drawLine(color = lineColor, start = Offset(w / 2f, marginY), end = Offset(w / 2f, h - marginY), strokeWidth = 0.5.dp.toPx())
+                val boxWidth = pitchWidth * 0.18f
+                val boxHeight = (h - 2 * marginY) * 0.35f
+                val boxY = (h - boxHeight) / 2f
+                val leftPath = Path().apply {
+                    moveTo(marginX, boxY); lineTo(marginX + boxWidth, boxY)
+                    lineTo(marginX + boxWidth, boxY + boxHeight); lineTo(marginX, boxY + boxHeight); close()
+                }
+                drawPath(leftPath, lineColor, style = Stroke(0.8.dp.toPx()))
+                val rightPath = Path().apply {
+                    moveTo(w - marginX - boxWidth, boxY); lineTo(w - marginX, boxY)
+                    lineTo(w - marginX, boxY + boxHeight); lineTo(w - marginX - boxWidth, boxY + boxHeight); close()
+                }
+                drawPath(rightPath, lineColor, style = Stroke(0.8.dp.toPx()))
+            }
+        }
     }
 }
 
