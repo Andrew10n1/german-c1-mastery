@@ -1753,7 +1753,7 @@ class DiagnosticController(
         } else {
             "quiz-${skill?.id?.lowercase() ?: "general"}-v1"
         }
-        persistValidatedScoredObservation(
+        persistLearningObservation(
             LearningObservationEntity(
                 observationId = "quiz_${item.id}_$now",
                 sessionId = null,
@@ -2229,47 +2229,21 @@ class DiagnosticController(
             createdAt = System.currentTimeMillis(),
             skillId = (skillDomain ?: AdaptiveRemediationPlanner.skillFor(taskType, pillar?.id))?.id
         )
-        if (!isValid || scorePercent == null) {
-            val assisted = runCatching {
-                JSONObject(observation.dimensionsJson).optBoolean("assisted", false)
-            }.getOrDefault(false)
-            val eventType = LearningEvidenceRules.classify(
-                observation.taskType,
-                observation.isValid,
-                observation.scorePercent,
-                assisted
-            )
-            dao.persistEvidenceEvent(
-                observation,
-                MasteryEventEntity(
-                    eventId = "evidence:${observation.observationId}",
-                    eventType = eventType.id,
-                    observationId = observation.observationId,
-                    skillId = observation.skillId,
-                    pillarId = observation.pillarId,
-                    scorePercent = observation.scorePercent,
-                    assisted = assisted,
-                    masteryBefore = null,
-                    masteryAfter = null,
-                    sigmaBefore = null,
-                    sigmaAfter = null,
-                    occurredAt = observation.createdAt
-                )
-            )
-            return
-        }
-        persistValidatedScoredObservation(observation, pillar)
+        persistLearningObservation(observation, pillar)
     }
 
-    private suspend fun persistValidatedScoredObservation(
+    private suspend fun persistLearningObservation(
         observation: LearningObservationEntity,
         pillar: C1Pillar?,
         masteryUpdate: PillarMasteryEntity? = null
     ) {
-        require(observation.isValid && observation.scorePercent != null && observation.scorePercent in 0..100)
-        require(observation.confidence in 0f..1f)
-        JSONObject(observation.dimensionsJson)
-        val assisted = JSONObject(observation.dimensionsJson).optBoolean("assisted", false)
+        val assisted = if (observation.isValid && observation.scorePercent != null) {
+            JSONObject(observation.dimensionsJson).optBoolean("assisted", false)
+        } else {
+            runCatching {
+                JSONObject(observation.dimensionsJson).optBoolean("assisted", false)
+            }.getOrDefault(false)
+        }
         val eventType = LearningEvidenceRules.classify(
             observation.taskType,
             observation.isValid,
@@ -2297,6 +2271,8 @@ class DiagnosticController(
             return
         }
 
+        require(observation.isValid && observation.scorePercent != null && observation.scorePercent in 0..100)
+        require(observation.confidence in 0f..1f)
         val now = System.currentTimeMillis()
         val existing = dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == pillar.id } ?: return
         val update = masteryUpdate ?: run {
