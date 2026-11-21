@@ -37,7 +37,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35])
 class AdaptiveLearningLoopTest {
     private lateinit var db: AppDatabase
     private lateinit var controller: DiagnosticController
