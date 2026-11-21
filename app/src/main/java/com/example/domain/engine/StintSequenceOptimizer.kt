@@ -601,7 +601,23 @@ object StintSequenceOptimizer {
             commanderFiltered
         }
 
-        val topSelected = tunedCandidates
+        // Adaptive weighting: beats serving pillars with unresolved mistakes or low mastery
+        // earn a bounded bonus, so selection follows diagnosis instead of fixed EVPM alone.
+        val adaptiveWeighted = tunedCandidates.map { beat ->
+            val pillarMistakeCount = unresolvedMistakes.count { it.pillarId == beat.targetPillar.id }
+            val masteryGap = 100f - (pillarMap[beat.targetPillar]?.mastery ?: 52f)
+            val srsDueBoost = if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST) {
+                (orderedSrs.size.coerceAtMost(24)) * 0.25f
+            } else 0f
+            beat.copy(
+                evPerMinute = beat.evPerMinute +
+                    pillarMistakeCount * 4.0f +
+                    (masteryGap.coerceAtLeast(0f) * 0.05f) +
+                    srsDueBoost
+            )
+        }
+
+        val topSelected = adaptiveWeighted
             .sortedByDescending { it.evPerMinute }
             .take(targetSectorCount)
             .toMutableList()

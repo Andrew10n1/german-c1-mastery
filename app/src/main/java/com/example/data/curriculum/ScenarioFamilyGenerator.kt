@@ -10,6 +10,7 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.ScenarioFamily
 import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualSceneType
+import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -103,7 +104,8 @@ object ScenarioFamilyGenerator {
         template: DomainTemplate
     ): List<PersonalizedExercise> {
         val exercises = mutableListOf<PersonalizedExercise>()
-        val pillars = template.defaultPillars.shuffled()
+        // Deterministic per mission+family so generated content is stable across app starts.
+        val pillars = template.defaultPillars.shuffled(stableRandom(mission.id, family.id))
 
         // Exercise 1: Detailed Listening Comprehension (C1.1)
         exercises.add(PersonalizedExercise(
@@ -282,7 +284,8 @@ object ScenarioFamilyGenerator {
         template: DomainTemplate
     ): List<PersonalizedExercise> {
         val exercises = mutableListOf<PersonalizedExercise>()
-        val pillars = template.defaultPillars.shuffled()
+        // Deterministic per mission+family so generated content is stable across app starts.
+        val pillars = template.defaultPillars.shuffled(stableRandom(mission.id, family.id))
 
         // Exercise 1: Goethe Speaking T1 Transfer
         exercises.add(PersonalizedExercise(
@@ -534,6 +537,9 @@ object ScenarioFamilyGenerator {
     /**
      * Batch-generate families and exercises for all missions
      */
+    private fun stableRandom(vararg keys: String): Random =
+        Random(keys.joinToString("|").hashCode().toLong())
+
     fun generateAllFamiliesAndExercises(missions: List<AuthenticListeningMission>): Pair<List<ScenarioFamily>, List<PersonalizedExercise>> {
         val allFamilies = mutableListOf<ScenarioFamily>()
         val allExercises = mutableListOf<PersonalizedExercise>()

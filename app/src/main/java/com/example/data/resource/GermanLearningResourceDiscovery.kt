@@ -10,6 +10,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.ByteArrayOutputStream
@@ -65,7 +67,7 @@ internal data class ResourceFeed(
 )
 
 object GermanLearningResourceDiscovery {
-    private val feeds = listOf(
+    private val defaultFeeds = listOf(
         ResourceFeed(
             id = "quarks",
             name = "Quarks",
@@ -109,7 +111,7 @@ object GermanLearningResourceDiscovery {
         )
     )
 
-    private val curatedResources = listOf(
+    private val defaultCuratedResources = listOf(
         curated(
             "easy-german", "Easy German", "https://www.youtube.com/@EasyGerman",
             GermanResourceFormat.VIDEO,
@@ -173,7 +175,105 @@ object GermanLearningResourceDiscovery {
         )
     )
 
-    fun curatedForExplore(): List<GermanLearningResource> = curatedResources
+    fun curatedForExplore(): List<GermanLearningResource> = defaultCuratedResources
+
+    // Source definitions live in assets/c1_content_sources.json (plus externalListeningSources
+    // from c1_repo_bundle.json). The asset is parsed once and cached; any parse problem falls
+    // back to the built-in defaults so behavior never depends on the asset being present.
+    @Volatile
+    private var assetSources: Pair<List<ResourceFeed>, List<GermanLearningResource>>? = null
+
+    private fun sources(context: Context?): Pair<List<ResourceFeed>, List<GermanLearningResource>> {
+        if (context == null) return defaultFeeds to defaultCuratedResources
+        assetSources?.let { return it }
+        synchronized(this) {
+            assetSources?.let { return it }
+            val parsed = runCatching { parseSourcesAsset(context) }.getOrNull()
+            val resolved = parsed ?: (defaultFeeds to defaultCuratedResources)
+            assetSources = resolved
+            return resolved
+        }
+    }
+
+    internal fun parseSourcesAsset(context: Context): Pair<List<ResourceFeed>, List<GermanLearningResource>> {
+        val root = JSONObject(
+            context.assets.open("c1_content_sources.json").bufferedReader().use { it.readText() }
+        )
+        val feedsArr = root.getJSONArray("feeds")
+        val parsedFeeds = (0 until feedsArr.length()).map { i ->
+            val f = feedsArr.getJSONObject(i)
+            ResourceFeed(
+                id = f.getString("id"),
+                name = f.getString("name"),
+                feedUrl = f.getString("feedUrl"),
+                allowedHosts = f.getJSONArray("allowedHosts").toStringSet(),
+                format = GermanResourceFormat.valueOf(f.getString("format")),
+                relatedSkills = parseSkills(f.getJSONArray("relatedSkills")),
+                accessNoteDe = f.optString("accessNoteDe")
+            )
+        }
+        require(parsedFeeds.isNotEmpty()) { "content sources asset contains no feeds" }
+        parsedFeeds.forEach { feed ->
+            require(feed.feedUrl.startsWith("https://") && feed.allowedHosts.isNotEmpty()) {
+                "invalid feed definition ${feed.id}"
+            }
+        }
+        val curatedArr = root.optJSONArray("curatedResources") ?: JSONArray()
+        val parsedCurated = (0 until curatedArr.length()).map { i ->
+            val c = curatedArr.getJSONObject(i)
+            GermanLearningResource(
+                id = c.getString("id"),
+                title = c.getString("title"),
+                sourceName = c.getString("title"),
+                url = c.getString("url"),
+                format = GermanResourceFormat.valueOf(c.getString("format")),
+                summaryDe = c.optString("summaryDe"),
+                publishedAt = null,
+                relatedSkills = parseSkills(c.getJSONArray("relatedSkills")),
+                accessNoteDe = c.optString("accessNoteDe").ifBlank { "Kostenfreie Ressourcen verfügbar" }
+            )
+        }
+        return parsedFeeds to (parsedCurated + externalListeningResources(context))
+    }
+
+    // The repo bundle's externalListeningSources are content-source definitions too; they join
+    // the curated catalog so the controller can route learners to them with practice tasks.
+    private fun externalListeningResources(context: Context): List<GermanLearningResource> = runCatching {
+        val root = JSONObject(
+            context.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() }
+        )
+        val arr = root.optJSONArray("externalListeningSources") ?: return@runCatching emptyList()
+        (0 until arr.length()).map { i ->
+            val s = arr.getJSONObject(i)
+            val practice = s.optJSONArray("practiceTasks")?.let { tasks ->
+                (0 until tasks.length()).joinToString(" ") { t -> tasks.getString(t) }
+            }.orEmpty()
+            GermanLearningResource(
+                id = "extls_${s.getString("id")}",
+                title = s.getString("title"),
+                sourceName = s.getString("title"),
+                url = s.getString("url"),
+                format = GermanResourceFormat.PODCAST,
+                summaryDe = listOf(s.optString("focus"), practice).filter { it.isNotBlank() }.joinToString(" "),
+                publishedAt = null,
+                relatedSkills = setOf(
+                    C1SkillDomain.LISTENING,
+                    C1SkillDomain.READING,
+                    C1SkillDomain.PRAGMATICS
+                ),
+                accessNoteDe = s.optString("transcriptNote")
+                    .ifBlank { "Externes Angebot; Verfügbarkeit beim Anbieter prüfen." }
+            )
+        }
+    }.getOrDefault(emptyList())
+
+    private fun parseSkills(arr: JSONArray): Set<C1SkillDomain> =
+        (0 until arr.length())
+            .mapNotNull { i -> runCatching { C1SkillDomain.valueOf(arr.getString(i)) }.getOrNull() }
+            .toSet()
+
+    private fun JSONArray.toStringSet(): Set<String> =
+        (0 until length()).map { getString(it) }.toSet()
 
     suspend fun discoverForExplore(
         context: Context,
@@ -181,8 +281,9 @@ object GermanLearningResourceDiscovery {
         interestTopics: Set<String> = emptySet(),
         forceRefresh: Boolean = false
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
+        val (feedDefs, curatedDefs) = sources(context)
         val results = coroutineScope {
-            feeds.map { feed ->
+            feedDefs.map { feed ->
                 async { feed to fetchFeed(context, feed, forceRefresh) }
             }.awaitAll()
         }
@@ -192,7 +293,7 @@ object GermanLearningResourceDiscovery {
                     ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
         val liveResources = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
-        val catalog = (liveResources + curatedResources)
+        val catalog = (liveResources + curatedDefs)
             .distinctBy { it.url }
             .sortedByDescending { resource ->
                 val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
@@ -211,12 +312,13 @@ object GermanLearningResourceDiscovery {
         plan: AdaptiveRemediationPlan,
         interestTopics: Set<String> = emptySet()
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
+        val (feedDefs, curatedDefs) = sources(context)
         val results = coroutineScope {
-            feeds.map { feed ->
+            feedDefs.map { feed ->
                 async { feed to fetchFeed(context, feed) }
             }.awaitAll()
         }
-        buildPlanReport(results, plan, interestTopics)
+        buildPlanReport(results, plan, interestTopics, curatedDefs)
     }
 
     internal fun discoverFromMockFeedResponses(
@@ -224,7 +326,7 @@ object GermanLearningResourceDiscovery {
         feedXmlById: Map<String, String>,
         interestTopics: Set<String> = emptySet()
     ): Result<ResourceDiscoveryReport> {
-        val results = feeds.filter { it.id in feedXmlById }.map { feed ->
+        val results = defaultFeeds.filter { it.id in feedXmlById }.map { feed ->
             feed to runCatching {
                 val xml = requireNotNull(feedXmlById[feed.id])
                 parseFeed(xml, feed).also {
@@ -232,13 +334,14 @@ object GermanLearningResourceDiscovery {
                 }
             }
         }
-        return buildPlanReport(results, plan, interestTopics)
+        return buildPlanReport(results, plan, interestTopics, defaultCuratedResources)
     }
 
     private fun buildPlanReport(
         results: List<Pair<ResourceFeed, Result<List<GermanLearningResource>>>>,
         plan: AdaptiveRemediationPlan,
-        interestTopics: Set<String>
+        interestTopics: Set<String>,
+        curated: List<GermanLearningResource>
     ): Result<ResourceDiscoveryReport> {
         val failures = results.mapNotNull { (feed, result) ->
             result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
@@ -252,7 +355,7 @@ object GermanLearningResourceDiscovery {
             return Result.failure(IllegalStateException(reason))
         }
 
-        val selected = (articles + curatedResources)
+        val selected = (articles + curated)
             .distinctBy { it.url }
             .sortedByDescending { relevanceScore(it, plan) + interestScore(it, interestTopics) }
             .take(8)
@@ -260,7 +363,7 @@ object GermanLearningResourceDiscovery {
     }
 
     fun curatedFor(plan: AdaptiveRemediationPlan): List<GermanLearningResource> =
-        curatedResources
+        defaultCuratedResources
             .filter { plan.skill in it.relatedSkills }
             .sortedByDescending { relevanceScore(it, plan) }
             .take(5)

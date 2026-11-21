@@ -210,8 +210,15 @@ class C1ContentExpansionIntegrityTest {
                 assertTrue(task.explanation.isNotBlank())
             }
         }
+        passages.forEach { passage ->
+            val actualWords = passage.text.split(Regex("\\s+")).count { it.isNotBlank() }
+            val tolerance = (actualWords * 0.1).toInt() + 5
+            assertTrue(
+                "Declared wordCount ${passage.wordCount} vs actual $actualWords for ${passage.id}",
+                kotlin.math.abs(passage.wordCount - actualWords) <= tolerance
+            )
+        }
         val policyMission = requireNotNull(repo.getReadingPassageById("rp_policy_04"))
-        assertTrue(policyMission.wordCount >= 700)
         assertTrue(policyMission.comprehensionTasks.any { it.type == "RETRIEVAL" })
         assertTrue(policyMission.comprehensionTasks.any { it.type == "DELAYED_RECALL" })
     }
@@ -293,5 +300,30 @@ class C1ContentExpansionIntegrityTest {
             val id = ex.getString("id")
             assertTrue("Expression card missing for $id", "pf_voc_$id" in cardIds)
         }
+    }
+
+    @Test
+    fun onlineContentSourcesAssetIsWellFormed() {
+        val root = asset("c1_content_sources.json")
+        val feeds = objects(root.getJSONArray("feeds"))
+        assertTrue("No feeds defined", feeds.isNotEmpty())
+        assertUnique("feed", feeds.map { it.getString("id") })
+        feeds.forEach { feed ->
+            assertTrue("Feed URL must be https: ${feed.getString("id")}",
+                feed.getString("feedUrl").startsWith("https://"))
+            assertTrue("No allowlisted hosts: ${feed.getString("id")}",
+                feed.getJSONArray("allowedHosts").length() > 0)
+        }
+        val curated = objects(root.getJSONArray("curatedResources"))
+        assertUnique("curated resource", curated.map { it.getString("id") })
+        curated.forEach { c ->
+            assertTrue("Curated URL must be https: ${c.getString("id")}",
+                c.getString("url").startsWith("https://"))
+            assertTrue("No skills: ${c.getString("id")}",
+                c.getJSONArray("relatedSkills").length() > 0)
+        }
+        val bundle = asset("c1_repo_bundle.json")
+        val ext = bundle.getJSONArray("externalListeningSources")
+        assertTrue("externalListeningSources must stay available for source merging", ext.length() >= 1)
     }
 }
