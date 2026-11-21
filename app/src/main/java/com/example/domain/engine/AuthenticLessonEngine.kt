@@ -4,7 +4,6 @@ import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
-import kotlin.math.abs
 
 /**
  * Authentic Learning Session engine, Phase A.
@@ -17,9 +16,10 @@ import kotlin.math.abs
  * persistence and no network; Gemini-backed generation is Phase B.
  *
  * Selection scores weakness overlap first (a weak pillar's mission wins),
- * then the weekly-rhythm focus, and breaks ties with a day-seeded shuffle.
- * Recency is handled by deterministic replay: the missions the same selector
- * would have picked for the previous days are excluded today.
+ * then the weekly-rhythm focus. Inside the best-scoring tier it rotates
+ * deterministically: the tier order is reshuffled per week and the day's
+ * index walks through it, so consecutive days bring different missions
+ * without any persistence or network.
  */
 data class AuthenticLessonPlan(
     val missionId: String,
@@ -31,8 +31,6 @@ data class AuthenticLessonPlan(
 
 object AuthenticLessonEngine {
 
-    private const val RECENCY_DAYS = 7
-
     fun selectMission(
         missions: List<AuthenticListeningMission>,
         focusSkills: Set<C1SkillDomain>,
@@ -40,12 +38,16 @@ object AuthenticLessonEngine {
         epochDay: Long
     ): AuthenticListeningMission? {
         if (missions.isEmpty()) return null
-        val recent = recentlySelectedIds(missions, focusSkills, weakPillars, epochDay)
-        val pool = missions.filter { it.id !in recent }.ifEmpty { missions }
-        return pool.maxWithOrNull(
-            compareBy<AuthenticListeningMission> { score(it, focusSkills, weakPillars) }
-                .thenBy { tiebreak(it.id, epochDay) }
-        )
+        val best = missions.maxOf { score(it, focusSkills, weakPillars) }
+        val tier = missions.filter { score(it, focusSkills, weakPillars) == best }
+        if (tier.size == 1) return tier.first()
+        // Stable order within a week (reshuffled weekly), day index rotates
+        // through the tier: with the same learner state, consecutive days of
+        // one week always pick different missions.
+        val week = Math.floorDiv(epochDay, 7L)
+        val order = tier.sortedBy { tiebreak(it.id, week) }
+        val index = (Math.floorMod(epochDay, tier.size.toLong())).toInt()
+        return order[index]
     }
 
     private fun score(
@@ -63,27 +65,12 @@ object AuthenticLessonEngine {
         return s
     }
 
-    private fun tiebreak(id: String, epochDay: Long): Int =
-        abs((id.hashCode().toLong() xor (epochDay * 31)).toInt())
-
-    /**
-     * Ids this selector would have picked for the [RECENCY_DAYS] days before
-     * [epochDay] with the same inputs, so today's pick differs from them.
-     */
-    private fun recentlySelectedIds(
-        missions: List<AuthenticListeningMission>,
-        focusSkills: Set<C1SkillDomain>,
-        weakPillars: Set<C1Pillar>,
-        epochDay: Long
-    ): Set<String> {
-        if (missions.size <= RECENCY_DAYS + 1) return emptySet()
-        return (1..RECENCY_DAYS).mapNotNull { back ->
-            val day = epochDay - back
-            missions.maxWithOrNull(
-                compareBy<AuthenticListeningMission> { score(it, focusSkills, weakPillars) }
-                    .thenBy { tiebreak(it.id, day) }
-            )?.id
-        }.toSet()
+    private fun tiebreak(id: String, seed: Long): Long {
+        // Fibonacci hashing so adjacent seeds reshuffle the order instead of
+        // shifting every candidate by the same small delta.
+        val mixed = (id.hashCode().toLong() * 0x9E3779B97F4A7C15L) xor
+            (seed * 0x2545F4914F6CDD1DL)
+        return if (mixed == Long.MIN_VALUE) 0L else kotlin.math.abs(mixed)
     }
 
     fun assembleFromMission(

@@ -680,7 +680,15 @@ object StintSequenceOptimizer {
             val srsDueBoost = if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST) {
                 (orderedSrs.size.coerceAtMost(24)) * 0.25f
             } else 0f
-            val rhythmBoost = if (beat.primarySkill() in weekdayFocusSkills) {
+            // Rhythm emphasis only when no acute adaptive state is driving the
+            // session: weakness, translation risk and commander locks override
+            // the weekly schedule, so the boost stays out of their way.
+            val rhythmBoost = if (
+                beat.primarySkill() in weekdayFocusSkills &&
+                unresolvedMistakes.isEmpty() &&
+                !translationRiskDetected &&
+                !commanderOverride.commanderEnabled
+            ) {
                 WeeklyRhythm.FOCUS_EVPM_BONUS
             } else 0f
             beat.copy(
