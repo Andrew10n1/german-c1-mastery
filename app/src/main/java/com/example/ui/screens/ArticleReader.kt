@@ -1,16 +1,12 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,14 +17,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
+import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
@@ -49,6 +44,8 @@ import com.example.ui.theme.LocalVibePalette
 fun ArticleReaderOverlay(
     state: ArticleReaderUiState,
     wordLookupState: WordLookupUiState,
+    titleStyle: androidx.compose.ui.text.TextStyle = DsArticleTitle,
+    bodyStyle: androidx.compose.ui.text.TextStyle = DsReadingBody,
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
@@ -141,7 +138,7 @@ fun ArticleReaderOverlay(
                         }
                         Text(
                             text = article.title,
-                            style = DsArticleTitle,
+                            style = titleStyle,
                             color = palette.textPrimary
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -161,49 +158,27 @@ fun ArticleReaderOverlay(
                             TappableGermanText(
                                 text = lede,
                                 onWordTapped = tap,
-                                style = DsReadingBody.copy(
-                                    fontSize = DsReadingBody.fontSize * 1.15f,
-                                    lineHeight = DsReadingBody.lineHeight * 1.15f,
+                                style = bodyStyle.copy(
+                                    fontSize = bodyStyle.fontSize * 1.18f,
+                                    lineHeight = bodyStyle.lineHeight * 1.15f,
                                     fontWeight = FontWeight.Medium
                                 ),
                                 color = palette.textPrimary
                             )
                         }
-                        val rest = paragraphs.drop(1)
-                        rest.forEachIndexed { index, paragraph ->
-                            if (index > 0 && index % 3 == 0) {
-                                // Quiet section marker between paragraph groups
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.sm),
-                                    horizontalArrangement = Arrangement.Center,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .width(28.dp)
-                                            .height(1.dp)
-                                            .background(palette.borderStroke)
-                                    )
-                                    Text(
-                                        text = "◆",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
-                                        color = palette.textSecondary,
-                                        modifier = Modifier.padding(horizontal = DsSpace.sm)
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .width(28.dp)
-                                            .height(1.dp)
-                                            .background(palette.borderStroke)
-                                    )
-                                }
+                        // Every paragraph its own card: no viewport is a page of prose
+                        paragraphs.drop(1).forEach { paragraph ->
+                            DsCard {
+                                TappableGermanText(
+                                    text = paragraph,
+                                    onWordTapped = tap,
+                                    style = bodyStyle.copy(
+                                        fontSize = bodyStyle.fontSize * 1.06f,
+                                        lineHeight = bodyStyle.lineHeight * 1.1f
+                                    ),
+                                    color = palette.textPrimary
+                                )
                             }
-                            TappableGermanText(
-                                text = paragraph,
-                                onWordTapped = tap,
-                                style = DsReadingBody,
-                                color = palette.textPrimary
-                            )
                         }
                     }
                     ArticleReaderUiState.Idle -> Unit
