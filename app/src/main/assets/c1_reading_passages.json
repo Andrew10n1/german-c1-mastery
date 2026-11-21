@@ -342,20 +342,20 @@
    "textType": "THEATER_REVIEW",
    "cefrLevel": "C1",
    "wordCount": 184,
-   "source": "Adapted from: Feuilleton theater criticism (Süddeutsche Zeitung / nachtkritik style)",
+   "source": "Eigener fiktiver Lerntext. Keine Übernahme oder Bearbeitung einer veröffentlichten Quelle.",
    "title": "Große Geste, leere Mitte: 'Die Perser' am Stadttheater",
-   "text": "Man muss dem Regisseur eines lassen: Er scheut den Konflikt mit dem Publikum nicht. Schon bevor der erste Ton fällt, hat er den Zuschauerraum in ein Flüchtlingslager aus Pappwänden verwandelt, durch das die Besucher zu ihren Plätzen irren. Die Ankündigung ist Programm: Hier soll keiner ungeschoren davonkommen.\n\nDoch was als radikale Vergegenwärtigung von Aischylos' Tragödie beginnt, verliert sich zusehends in einer Folge effektvoller, letztlich beliebiger Bilder. Die Choreografien der Chorszenen, anfangs von bezwingender Präzision, nutzen sich ab, weil die Inszenierung ihnen keine dramaturgische Funktion zugesteht. Wo der Text von Hybris und Vergänglichkeit spricht, setzt die Regie auf laute Projektionen, die eher überdecken als freilegen.\n\nHerausragend allein die Darstellerin der Atossa, die mit bemerkenswerter ökonomischer Mimik den Zusammenbruch einer Weltordnung in wenige Gesichtszüge bannt. In ihrer Szene, und nur in ihr, erreicht der Abend die Dringlichkeit, die er über zweieinhalb Stunden verspricht.\n\nBleibt die Frage, wem diese Aufführung nutzt. Dem Stück, das aktueller kaum sein könnte, tut sie wenig. Dem Theater, das seine Mittel so aufwendig wie beliebig verschleudert, auch nicht. Applaus gab es dennoch - aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
+   "text": "Man muss dem Regisseur eines lassen: Er scheut den Konflikt mit dem Publikum nicht. Schon bevor der erste Ton fällt, hat er den Zuschauerraum in ein Flüchtlingslager aus Pappwänden verwandelt, durch das die Besucher zu ihren Plätzen irren. Die Ankündigung ist Programm: Hier soll keiner ungeschoren davonkommen.\n\nDoch was als radikale Vergegenwärtigung von Aischylos' Tragödie beginnt, verliert sich zusehends in einer Folge effektvoller, letztlich beliebiger Bilder. Die Choreografien der Chorszenen, anfangs von bezwingender Präzision, nutzen sich ab, weil die Inszenierung ihnen keine dramaturgische Funktion zugesteht. Wo der Text von Hybris und Vergänglichkeit spricht, setzt die Regie auf laute Projektionen, die eher überdecken als freilegen.\n\nHerausragend allein die Darstellerin der Atossa, die mit bemerkenswert ökonomischer Mimik den Zusammenbruch einer Weltordnung in wenige Gesichtszüge bannt. In ihrer Szene, und nur in ihr, erreicht der Abend die Dringlichkeit, die er über zweieinhalb Stunden verspricht.\n\nBleibt die Frage, wem diese Aufführung nutzt. Dem Stück, das aktueller kaum sein könnte, tut sie wenig. Dem Theater, das seine Mittel so aufwendig wie beliebig verschleudert, auch nicht. Applaus gab es dennoch - aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
    "comprehensionTasks": [
     {
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Welches Gesamturteil zieht die Rezensentin?",
      "options": [
-      "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
       "Die Inszenierung verspricht viel, verfällt aber in beliebige Effekthascherei; nur eine Szene überzeugt.",
+      "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
       "Die Inszenierung scheitert allein an der schwachen Besetzung der Hauptrolle.",
       "Die Inszenierung gilt als Meilenstein der klassischen Aischylos-Deutung."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanation": "Die Kritik konzediert den Mut des Ansatzes, moniert aber Beliebigkeit und Überdeckung; nur die Atossa-Szene wird ausdrücklich gelobt."
     },
     {
@@ -363,11 +363,11 @@
      "question": "Was kritisiert die Rezensentin an den Chorszenen?",
      "options": [
       "Die Chorszenen fehlen in dieser Aufführung vollständig.",
-      "Die Choreografien sind technisch fehlerhaft und unvorbereitet.",
       "Die präzisen Choreografien verschleißen sich, weil ihnen die Inszenierung keine dramaturgische Aufgabe gibt.",
+      "Die Choreografien sind technisch fehlerhaft und unvorbereitet.",
       "Die Chorszenen sind zu lang und werden deshalb gekürzt."
      ],
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanation": "Der Text nennt die Choreografien zunächst 'von bezwingender Präzision', bemängelt aber die fehlende dramaturgische Funktion."
     },
     {
@@ -376,7 +376,7 @@
      "options": [
       "Kein Zuschauer wird mit unordentlicher Frisur erscheinen.",
       "Keiner soll das Theater verlassen, bevor die Premiere endet.",
-      "Kein Zuschauer soll ungeschoren, also ungeschoren = unversehrt/unbelästigt, den Abend erleben: alle sollen betroffen gemacht werden.",
+      "Kein Zuschauer soll den Abend unbehelligt erleben: Alle sollen sich mit dem Thema auseinandersetzen.",
       "Keiner der Schauspieler wird bei der Kritik verschont."
      ],
      "correctIndex": 2,
@@ -387,23 +387,23 @@
      "question": "Was liegt dem Schlusssatz über den Applaus ('aus Erschöpfung ... mehr denn aus Überzeugung') zugrunde?",
      "options": [
       "Das Publikum feierte die Aufführung überschwänglich.",
-      "Der Applaus war höfliche Pflichterfüllung nach einem zähen Abend, nicht echte Begeisterung.",
       "Das Publikum war zu erschöpft, um zu klatschen.",
-      "Die Kritikerin verweigerte selbst den Applaus."
+      "Die Kritikerin verweigerte selbst den Applaus.",
+      "Der Applaus war höfliche Pflichterfüllung nach einem zähen Abend, nicht echte Begeisterung."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "explanation": "Die Antithese Erschöpfung/Überzeugung ironisiert den Applaus: Er ist Ausdruck von Ermüdung, nicht Zustimmung."
     },
     {
      "type": "TEXT_STRUCTURE",
      "question": "Wie ist die Rezension argumentativ aufgebaut?",
      "options": [
-      "Reihung von Zitaten ohne eigene Wertung",
       "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, abschließendes Gesamturteil in Frageform",
+      "Reihung von Zitaten ohne eigene Wertung",
       "Chronologischer Nachtrag des Premierenabends von Anfang bis Schlussapplaus",
       "Vergleich mit drei früheren Inszenierungen desselben Stücks"
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanation": "Der Aufbau folgt dem klassischen Rezensionsbogen: Konzession ('Man muss ... lassen'), Kritiksteigerung, Einzellob, Schlusswertung."
     },
     {
@@ -426,7 +426,7 @@
    "textType": "EXPERT_INTERVIEW",
    "cefrLevel": "C1",
    "wordCount": 242,
-   "source": "Adapted from: science journalism expert interviews (Spektrum / Deutschlandfunk Forschung aktuell style)",
+   "source": "Eigener fiktiver Lerntext. Keine Übernahme oder Bearbeitung einer veröffentlichten Quelle.",
    "title": "'Die Maschine versteht nicht, sie interpoliert' - Gespräch mit einer Sprachmodellforscherin",
    "text": "Frau Berger, große Sprachmodelle schreiben inzwischen Essays, die von Menschenhand kaum zu unterscheiden sind. Verstehen diese Systeme, was sie sagen?\n\nNein - und dieser Punkt wird öffentlich systematisch unterschätzt. Die Modelle lernen statistische Verteilungen über enorme Textkorpora und interpolieren daraus Antworten. Das kann erstaunlich kohärent wirken, ist aber keine Semantik im menschlichen Sinn. Woher die Stärke kommt, ist zugleich die Grenze: Was in den Trainingsdaten selten oder widersprüchlich belegt ist, wird im Zweifel glatt und falsch zugleich ausgegeben.\n\nSie sprechen von 'glatt und falsch' - meinen Sie die berüchtigten Halluzinationen?\n\nIch vermeide den Begriff, weil er vermenschlicht. Ein Modell halluziniert nicht; es hat kein Bild von der Welt, das es verkennen könnte. Es erzeugt plausible Fortsetzungen. Das Problem für die Anwendung ist weniger der Irrtum selbst als seine Unsichtbarkeit: Die Antwort kommt im selben selbstsicheren Duktus wie die zutreffende.\n\nWelche Konsequenz ziehen Sie für Schule und Hochschule?\n\nVerbote greifen zu kurz. Wir müssen Lesekompetenz neu fassen: Wer einen flüssigen Text liest, darf Flüssigkeit nicht länger als Evidenz für Wahrheit nehmen. Das ist anspruchsvoller als die frühere Frage, ob ein Text gut geschrieben ist. Übrigens ist das auch eine Chance: Der Umgang mit den Systemen zwingt zu einer Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist.\n\nUnd wo sehen Sie die Forschung in fünf Jahren?\n\nBei Modellen, die Unsicherheit sichtbar machen, statt sie zu verbergen - und hoffentlich bei einer Öffentlichkeit, die aufgehört hat, zwischen Wunder und Weltuntergang zu pendeln.",
    "comprehensionTasks": [
@@ -434,12 +434,12 @@
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Welche Kernthese vertritt die Forscherin?",
      "options": [
-      "Sprachmodelle verstehen Sprache inzwischen wie Menschen.",
       "Sprachmodelle erzeugen statistisch plausible Texte ohne Weltverständnis; ihre Fehler sind deshalb unsichtbar und gefährlich.",
+      "Sprachmodelle verstehen Sprache inzwischen wie Menschen.",
       "Sprachmodelle sollten an Schulen und Hochschulen verboten werden.",
       "Sprachmodelle sind ein vorübergehender Hype ohne praktische Bedeutung."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanation": "Die Forscherin bestreitet Verstehen ('sie interpoliert') und nennt die Unsichtbarkeit der Irrtümer das eigentliche Anwendungsproblem."
     },
     {
@@ -459,23 +459,23 @@
      "question": "Was meint 'im selben selbstsicheren Duktus'?",
      "options": [
       "In derselben technischen Programmiersprache",
-      "In demselben überzeugt klingenden Sprachstil",
       "Mit demselben wissenschaftlichen Literaturverzeichnis",
+      "In demselben überzeugt klingenden Sprachstil",
       "In derselben Betriebsanleitung"
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanation": "'Duktus' bezeichnet hier den charakteristischen Tonfall eines Textes: Falsches klingt ebenso selbstsicher wie Richtiges."
     },
     {
      "type": "IMPLICIT_MEANING",
      "question": "Was impliziert die Forscherin über bisherige wissenschaftliche Ausbildung?",
      "options": [
-      "Sie hat das Formulieren präziser Texte bisher zu wenig trainiert.",
       "Sie hat Sprachmodelle frühzeitig verboten.",
       "Sie hat Lesekompetenz bereits neu gefasst.",
-      "Sie hat keine Beziehung mehr zur Praxis."
+      "Sie hat keine Beziehung mehr zur Praxis.",
+      "Sie hat das Formulieren präziser Texte bisher zu wenig trainiert."
      ],
-     "correctIndex": 0,
+     "correctIndex": 3,
      "explanation": "'eine Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist' - indirekte Kritik am bisherigen Schreibtraining."
     },
     {
