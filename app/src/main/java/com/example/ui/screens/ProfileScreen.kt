@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
+import com.example.data.local.DailyActivityEntity
+import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsCard
@@ -91,6 +93,9 @@ fun ProfileScreen(
     isAutoRotateTrack: Boolean,
     selectedInterests: Set<String>,
     proficiencyProfile: ProficiencyProfileSnapshot,
+    streakDays: Int = 0,
+    dailyActivity: List<DailyActivityEntity> = emptyList(),
+    learningObservations: List<LearningObservationEntity> = emptyList(),
     learnerProfile: String,
     learnerDataDeletionError: String?,
     pendingOfflineAssessmentCount: Int,
@@ -243,6 +248,10 @@ fun ProfileScreen(
                 }
             }
         }
+
+        // Rhythm + evaluated trend (Owner's approved Du enrichment)
+        StreakCalendarCard(streakDays = streakDays, dailyActivity = dailyActivity)
+        ProficiencyTrendCard(learningObservations = learningObservations)
 
         DsCard {
             DsSectionHeader(title = "Optionaler Lernkontext")

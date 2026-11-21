@@ -343,6 +343,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
 
+    val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
+        diagnosticController.observeDailyActivity()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)
     val authenticAssessmentState: StateFlow<AuthenticAssessmentUiState> = _authenticAssessmentState.asStateFlow()
 

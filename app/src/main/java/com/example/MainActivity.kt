@@ -132,6 +132,7 @@ fun GermanC1AppRoot(
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
     val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
+    val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
@@ -451,6 +452,9 @@ fun GermanC1AppRoot(
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
                                 proficiencyProfile = remember(state) { state.toProficiencyProfile() },
+                                streakDays = state.streakDays,
+                                dailyActivity = dailyActivity,
+                                learningObservations = learningObservations,
                                 learnerProfile = learnerProfile,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
