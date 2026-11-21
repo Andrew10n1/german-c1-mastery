@@ -1282,13 +1282,25 @@ internal fun StintCompletedCard(
             color = palette.imprintStageBg,
             border = BorderStroke(1.5.dp, palette.tertiaryAccent.copy(alpha = 0.85f))
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                palette.secondaryAccent.copy(alpha = 0.12f),
+                                palette.primaryAccent.copy(alpha = 0.06f),
+                                palette.imprintStageBg
+                            )
+                        )
             ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                 Surface(
                     modifier = Modifier
                         .size(66.dp)
@@ -1330,6 +1342,7 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary,
                     textAlign = TextAlign.Center
                 )
+                }
             }
         }
 
