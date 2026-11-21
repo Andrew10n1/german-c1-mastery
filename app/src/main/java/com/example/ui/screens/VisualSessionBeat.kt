@@ -181,7 +181,14 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                when (visualBeatType) {
+                val isAuthenticStage = beat.authenticLessonStageId != null
+                if (isAuthenticStage) {
+                    // Persisted lesson stages render self-contained from their
+                    // prompts — never via mission/exercise-dependent renderers.
+                    beat.adaptiveProductionPrompts.forEach { prompt ->
+                        AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                    }
+                } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
@@ -233,9 +240,6 @@ fun VisualSessionBeat(
                         beat = beat,
                         assessmentState = authenticAssessmentState,
                         pillarColor = pillarColor,
-                        // Production beats already show the full practice card;
-                        // other stage types (e.g. listening) get it compact here.
-                        showPrompt = visualBeatType != VisualBeatType.VISUAL_PRODUCTION,
                         onSubmit = { response ->
                             onSubmitAuthenticStage(
                                 beat.authenticLessonId!!,
@@ -594,7 +598,6 @@ private fun AuthenticStageResponseCard(
     beat: DailySessionBeat,
     assessmentState: AuthenticAssessmentUiState,
     pillarColor: Color,
-    showPrompt: Boolean,
     onSubmit: (String) -> Unit,
     onAdvance: () -> Unit
 ) {
@@ -621,17 +624,6 @@ private fun AuthenticStageResponseCard(
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = pillarColor
             )
-            if (showPrompt) {
-                beat.adaptiveProductionPrompts.firstOrNull()?.let { prompt ->
-                    if (prompt.contextDe.isNotBlank()) {
-                        Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
-                    }
-                    Text(prompt.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    if (prompt.targetObjectiveDe.isNotBlank()) {
-                        Text("ZIEL · ${prompt.targetObjectiveDe}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    }
-                }
-            }
             when (stageState) {
                 is AuthenticAssessmentUiState.Success -> {
                     val assessment = stageState.assessment
