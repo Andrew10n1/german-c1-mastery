@@ -303,6 +303,31 @@ class C1ContentExpansionIntegrityTest {
     }
 
     @Test
+    fun visualDiagramBanksCoverEveryDiagramType() {
+        val year = asset("c1_year_chunks_probes.json")
+        val visCards = objects(year.getJSONArray("vocabCards")).filter { it.getString("id").startsWith("vis_") }
+        val visQuizzes = objects(year.getJSONArray("quizProbes")).filter { it.getString("id").startsWith("vis_") }
+        assertTrue("vis_ cards missing", visCards.size >= 8)
+        assertTrue("vis_ quizzes missing", visQuizzes.size >= 8)
+        val cardDiagrams = visCards.map { it.getString("diagramType") }.toSet()
+        val quizDiagrams = visQuizzes.map { it.getString("visualDiagram") }.toSet()
+        assertTrue("TEKAMOLO cards missing", "TEKAMOLO_PIPELINE" in cardDiagrams)
+        assertTrue("Participle cards missing", "PARTICIPLE_UNPACK_TREE" in cardDiagrams)
+        assertTrue("TEKAMOLO quizzes missing", "TEKAMOLO_PIPELINE" in quizDiagrams)
+        assertTrue("Participle quizzes missing", "PARTICIPLE_UNPACK_TREE" in quizDiagrams)
+        visQuizzes.forEach { q ->
+            assertTrue("Thin context in ${q.getString("id")}",
+                q.getString("contextSnippet").length >= 60)
+        }
+        val repo = C1CurriculumRepository(context)
+        val quizIds = repo.getAllQuizItems().map { it.id }.toSet()
+        val cardExprs = repo.getAllVocabCards().map { it.expression.trim().lowercase(Locale.ROOT) }.toSet()
+        assertTrue("vis_ quizzes not in adaptive pool", visQuizzes.all { it.getString("id") in quizIds })
+        assertTrue("vis_ cards not in vocab pool",
+            visCards.all { it.getString("expression").trim().lowercase(Locale.ROOT) in cardExprs })
+    }
+
+    @Test
     fun onlineContentSourcesAssetIsWellFormed() {
         val root = asset("c1_content_sources.json")
         val feeds = objects(root.getJSONArray("feeds"))
