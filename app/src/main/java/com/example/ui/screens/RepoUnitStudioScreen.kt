@@ -73,6 +73,9 @@ import com.example.ui.components.VisualComicDialogueStage
 import com.example.ui.components.VisualStoryMapFlow
 import com.example.ui.components.UnitVisualLearningExperience
 import com.example.ui.components.pillarAccentColor
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsSectionHeader
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
@@ -105,6 +108,8 @@ fun RepoUnitStudioScreen(
     var unitQuizChoice by remember(unit.id) { mutableStateOf<Int?>(null) }
     var roleplayTurn by remember(unit.id, activeContextTrack) { mutableIntStateOf(0) }
     var userReply by remember(unit.id, roleplayTurn, activeContextTrack) { mutableStateOf("") }
+    var showControlledModel by remember(unit.id) { mutableStateOf(false) }
+    var showWritingFeedback by remember(unit.id) { mutableStateOf(false) }
 
     val deck = unit.visualDeck
     val audioController = rememberHybridC1AudioController()
@@ -310,6 +315,69 @@ fun RepoUnitStudioScreen(
                                             }
                                             if (unitQuizChoice != null) {
                                                 Text(unit.content.explanation, style = MaterialTheme.typography.bodySmall, color = palette.tertiaryAccent)
+                                            }
+                                        }
+                                    }
+
+                                    // Parsed unit fields the studio never surfaced:
+                                    // grammar focus, controlled production, writing task + model feedback.
+                                    if (unit.content.grammar.isNotBlank()) {
+                                        DsCard {
+                                            DsSectionHeader(title = "Grammatik-Fokus")
+                                            Text(
+                                                text = unit.content.grammar,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = palette.textPrimary
+                                            )
+                                        }
+                                    }
+
+                                    if (unit.content.controlledPrompt.isNotBlank()) {
+                                        DsCard {
+                                            DsSectionHeader(title = "Kontrollierte Produktion")
+                                            Text(
+                                                text = unit.content.controlledPrompt,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = palette.textPrimary
+                                            )
+                                            if (unit.content.controlledModel.isNotBlank()) {
+                                                DsGhostAction(
+                                                    text = if (showControlledModel) "Modellantwort ausblenden" else "Modellantwort anzeigen",
+                                                    onClick = { showControlledModel = !showControlledModel },
+                                                    testTag = "toggle_controlled_model_btn"
+                                                )
+                                                if (showControlledModel) {
+                                                    Text(
+                                                        text = unit.content.controlledModel,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        color = palette.textSecondary
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    if (unit.content.writing.isNotBlank()) {
+                                        DsCard {
+                                            DsSectionHeader(title = "Schreibaufgabe")
+                                            Text(
+                                                text = unit.content.writing,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = palette.textPrimary
+                                            )
+                                            if (unit.content.feedback.isNotBlank()) {
+                                                DsGhostAction(
+                                                    text = if (showWritingFeedback) "Modellrückmeldung ausblenden" else "Modellrückmeldung anzeigen",
+                                                    onClick = { showWritingFeedback = !showWritingFeedback },
+                                                    testTag = "toggle_writing_feedback_btn"
+                                                )
+                                                if (showWritingFeedback) {
+                                                    Text(
+                                                        text = unit.content.feedback,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        color = palette.textSecondary
+                                                    )
+                                                }
                                             }
                                         }
                                     }
