@@ -53,7 +53,9 @@ data class GermanLearningResource(
     // reading) and how a session should use it. Sources are the learning
     // backbone with defined roles, not optional links.
     val roleDe: String? = null,
-    val sessionUseDe: String? = null
+    val sessionUseDe: String? = null,
+    val sourceTags: Set<String> = emptySet(),
+    val practiceTier: String? = null
 )
 
 data class ResourceDiscoveryReport(
@@ -70,7 +72,9 @@ internal data class ResourceFeed(
     val relatedSkills: Set<C1SkillDomain>,
     val accessNoteDe: String,
     val roleDe: String? = null,
-    val sessionUseDe: String? = null
+    val sessionUseDe: String? = null,
+    val sourceTags: Set<String> = emptySet(),
+    val practiceTier: String? = null
 )
 
 object GermanLearningResourceDiscovery {
@@ -218,7 +222,9 @@ object GermanLearningResourceDiscovery {
                 relatedSkills = parseSkills(f.getJSONArray("relatedSkills")),
                 accessNoteDe = f.optString("accessNoteDe"),
                 roleDe = f.optString("roleDe").ifBlank { null },
-                sessionUseDe = f.optString("sessionUseDe").ifBlank { null }
+                sessionUseDe = f.optString("sessionUseDe").ifBlank { null },
+                sourceTags = f.optJSONArray("sourceTags")?.toStringSet().orEmpty(),
+                practiceTier = f.optString("practiceTier").ifBlank { null }
             )
         }
         require(parsedFeeds.isNotEmpty()) { "content sources asset contains no feeds" }
@@ -241,7 +247,9 @@ object GermanLearningResourceDiscovery {
                 relatedSkills = parseSkills(c.getJSONArray("relatedSkills")),
                 accessNoteDe = c.optString("accessNoteDe").ifBlank { "Kostenfreie Ressourcen verfügbar" },
                 roleDe = c.optString("roleDe").ifBlank { null },
-                sessionUseDe = c.optString("sessionUseDe").ifBlank { null }
+                sessionUseDe = c.optString("sessionUseDe").ifBlank { null },
+                sourceTags = c.optJSONArray("sourceTags")?.toStringSet().orEmpty(),
+                practiceTier = c.optString("practiceTier").ifBlank { null }
             )
         }
         return parsedFeeds to (parsedCurated + externalListeningResources(context))
@@ -452,6 +460,10 @@ object GermanLearningResourceDiscovery {
                                 publishedAt = publishedAt.toString().trim().takeIf { it.isNotBlank() },
                                 relatedSkills = feed.relatedSkills,
                                 accessNoteDe = feed.accessNoteDe,
+                                roleDe = feed.roleDe,
+                                sessionUseDe = feed.sessionUseDe,
+                                sourceTags = feed.sourceTags,
+                                practiceTier = feed.practiceTier,
                                 sourceTextContextDe = decodeText(sourceText.toString())
                                     .take(MAX_SOURCE_CONTEXT_CHARS)
                                     .takeIf { it.isNotBlank() }

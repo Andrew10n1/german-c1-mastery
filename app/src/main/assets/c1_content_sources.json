@@ -1,6 +1,6 @@
 {
- "version": "1.0",
- "updated": "2026-11-21",
+ "version": "1.1",
+ "updated": "2026-11-22",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links.",
  "feeds": [
   {
@@ -77,6 +77,29 @@
    "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote",
    "roleDe": "Nachrichten & Lernmedien",
    "sessionUseDe": "Aktuelle Beiträge mit Sprachfokus nutzen, zentrale Aussagen identifizieren und den Wortschatz des Themas aktivieren."
+  },
+  {
+   "id": "deutschland3000-feed",
+   "name": "Deutschland3000 mit Eva Schulz",
+   "feedUrl": "https://www.ndr.de/n-joy/podcast/podcast4504.xml",
+   "allowedHosts": [
+    "ndr.de",
+    "www.ndr.de"
+   ],
+   "format": "PODCAST",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "ARD-Seite und offizieller NDR-RSS geprüft (22.11.2026). Lange Folgen; kein Transkript bestätigt. Themen und Tempo je nach Gast unterschiedlich.",
+   "roleDe": "Alltagsgespräche · Erzählen und Nachfragen",
+   "sessionUseDe": "Drei bis acht Minuten hören, Füllwörter und Selbstkorrekturen erkennen, die Geschichte nacherzählen und eine natürliche Anschlussfrage beantworten.",
+   "sourceTags": [
+    "GENERAL_COLLOQUIAL"
+   ],
+   "practiceTier": "CORE"
   }
  ],
  "curatedResources": [
@@ -225,6 +248,108 @@
    "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
    "roleDe": "Nachrichten in leichter Sprache",
    "sessionUseDe": "Als Brücke zu ungefilterten Nachrichten lesen und denselben Inhalt anschließend in Standardsprache wiedergeben."
+  },
+  {
+   "id": "swr-landesschau-bw",
+   "title": "SWR Landesschau Baden-Württemberg",
+   "url": "https://www.swr.de/video/sendungen-a-z/landesschau-bw/index.html",
+   "format": "VIDEO",
+   "summaryDe": "Lokale Interviews und Gespräche am Arbeitsplatz: natürliche Antworten, regionale Wörter und unterschiedliche Sprechweisen. Nicht jeder Beitrag ist schwäbisch.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Videoseite geprüft; kein RSS bestätigt. Untertitel, regionale Verfügbarkeit und Verweildauer pro Beitrag prüfen. Moderation ist oft standardsprachlicher als die Interviews.",
+   "roleDe": "Alltag im Südwesten · Gespräche vor Ort",
+   "sessionUseDe": "Kurze Interviewpassagen oder Gespräche vor Ort auswählen. Reduktionen und neue Verben im Zusammenhang verstehen, in Standardsprache wiedergeben und eine passende Rückfrage formulieren.",
+   "sourceTags": [
+    "GENERAL_COLLOQUIAL",
+    "REGIONAL_SWABIAN"
+   ],
+   "practiceTier": "CORE"
+  },
+  {
+   "id": "br-lohnt-sich-das",
+   "title": "BR · Lohnt sich das?",
+   "url": "https://www.youtube.com/@Lohntsichdas",
+   "format": "VIDEO",
+   "summaryDe": "Menschen sprechen über ihren Beruf, ihr Einkommen und ihr Leben. Sichtbare Handlungen stützen das Verstehen von Arbeitsverben; keine Mercedes-interne Fachsprache.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "YouTube-Kanal geprüft; kein Audio-RSS bestätigt. Mischung aus Reportage und spontanen Antworten. Untertitel pro Video prüfen, CC ist keine Genauigkeitsgarantie.",
+   "roleDe": "Arbeitsalltag · Menschen erklären ihren Beruf",
+   "sessionUseDe": "Eine Erklärung bei der Arbeit ansehen, Tätigkeitsverben und umgangssprachliche Wendungen unterscheiden und den Ablauf selbst erklären. Vorzugsweise technische Berufe auswählen.",
+   "sourceTags": [
+    "WORKPLACE_TECHNICAL",
+    "GENERAL_COLLOQUIAL"
+   ],
+   "practiceTier": "CORE"
+  },
+  {
+   "id": "deutschland3000",
+   "title": "Deutschland3000 mit Eva Schulz",
+   "url": "https://www.ardsounds.de/sendung/deutschland3000-mit-eva-schulz/urn:ard:show:c2c6cf0ba1f70fe4/",
+   "format": "PODCAST",
+   "summaryDe": "Persönliche Interviews mit natürlicher Gesprächsführung: Füllwörter, Selbstkorrekturen und Anschlussfragen. Überwiegend überregional, nicht schwäbisch.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "ARD-Seite und offizieller NDR-RSS geprüft (22.11.2026). Lange Folgen; kein Transkript bestätigt. Themen und Tempo je nach Gast unterschiedlich.",
+   "roleDe": "Alltagsgespräche · Erzählen und Nachfragen",
+   "sessionUseDe": "Drei bis acht Minuten hören, Füllwörter und Selbstkorrekturen erkennen, die Geschichte nacherzählen und eine natürliche Anschlussfrage beantworten.",
+   "sourceTags": [
+    "GENERAL_COLLOQUIAL"
+   ],
+   "practiceTier": "CORE"
+  },
+  {
+   "id": "gemischtes-hack",
+   "title": "Gemischtes Hack · Umgangssprache im Hard-Mode",
+   "url": "https://open.spotify.com/show/7BTOsF2boKmlYr76BelijW",
+   "format": "PODCAST",
+   "summaryDe": "Schnelle lockere Gespräche mit Reduktionen, Slang und kulturellen Anspielungen. Zum Verstehen trainieren, nicht den Ton ungeprüft in Besprechungen übernehmen.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Spotify-Seite geprüft; Videofassung laut Anbieter exklusiv bei Spotify. Apple-Audioeintrag vorhanden, kein direktes RSS bestätigt. Konto, Wiedergabe, Werbung und aktuelle Fenster pro Plattform prüfen. Teils derbe oder erwachsene Inhalte; nicht schwäbisch.",
+   "roleDe": "Hard-Mode · Slang, schnelle Pointen und Ironie",
+   "sessionUseDe": "Eine kurze Passage mehrfach hören. Verkürzte Formen und Pointen entschlüsseln, neutrales Deutsch danebenstellen und sagen, in welchem beruflichen Kontext die Wendung unpassend wäre.",
+   "sourceTags": [
+    "GENERAL_COLLOQUIAL"
+   ],
+   "practiceTier": "HARD_MODE"
+  },
+  {
+   "id": "swr4-mundarthoerspiel",
+   "title": "SWR4 Mundarthörspiel · Dialekt in kleinen Dosen",
+   "url": "https://www.ardsounds.de/sendung/swr4-mundarthoerspiel/urn:ard:show:9cf4324f4d5f1701/",
+   "format": "PODCAST",
+   "summaryDe": "Gesprochene Mundart in inszenierten Hörspielszenen. Nur ausdrücklich schwäbische Folgen auswählen; das Gesamtangebot enthält auch andere Dialekte.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "ARD-Seite geprüft; kein direktes RSS oder Transkript bestätigt. Lange, gespielte Szenen statt realer Kollegengespräche. Verfügbarkeit pro Folge prüfen; die Schwarzwald-Ranger-Unterreihe endet laut Episodenseite 2026.",
+   "roleDe": "Kleine Dosis · Schwäbisches Hörverstehen",
+   "sessionUseDe": "Eine kurze ausdrücklich schwäbische Szene auswählen, erst die Situation erschließen, dann wenige Wendungen in neutrales Deutsch übertragen. Verstehen vor Dialektnachahmung; nicht alle Südwest-Dialekte gleichsetzen.",
+   "sourceTags": [
+    "REGIONAL_SWABIAN"
+   ],
+   "practiceTier": "SMALL_DOSE_REGIONAL"
   }
  ]
 }
