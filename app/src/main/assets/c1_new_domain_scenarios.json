@@ -167,11 +167,11 @@
      "question": "Was ist der Kern von Prof. Webers Einwand?",
      "options": [
       "Die Messwerte sind falsch.",
-      "Drei Messläufe reichen nicht für eine statistische Signifikanzaussage (Validierung vs. Reproduzierbarkeit).",
       "Das thermische Modell ist generell unbrauchbar.",
+      "Drei Messläufe reichen nicht für eine statistische Signifikanzaussage (Validierung vs. Reproduzierbarkeit).",
       "Der Vortrag war zu lang."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Methodischer Einwand: n=3 → keine Signifikanzprüfung möglich, nur Reproduzierbarkeit"
      ]
@@ -180,12 +180,12 @@
      "type": "INTENTION",
      "question": "Warum ist ‚Den Einwand nehme ich absolut an‘ der beste Einstieg?",
      "options": [
-      "Weil man damit Zeit schindet.",
       "Weil es methodische Souveränität signalisiert: Limitation eingestehen, ohne die Gesamtarbeit abzuwerten.",
+      "Weil man damit Zeit schindet.",
       "Weil der Prüfer sonst durchfällt.",
       "Weil es höflicher ist als ‚Ich verstehe nicht‘."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Akademische Souveränität: Einwand validieren → eigene Position differenzieren"
      ]
@@ -195,11 +195,11 @@
      "question": "Was impliziert der Hinweis auf ‚47 historische Feldmessdatensätze‘?",
      "options": [
       "Die Promotion basiert nur auf alten Daten.",
-      "Die eigentliche statistische Validierung liegt woanders (größere Stichprobe, reale Streuung), die drei Läufe sind nur ein Baustein.",
+      "Der Prüfer soll die 47 Datensätze selbst prüfen.",
       "Die historischen Daten sind besser als die neuen Messungen.",
-      "Der Prüfer soll die 47 Datensätze selbst prüfen."
+      "Die eigentliche statistische Validierung liegt woanders (größere Stichprobe, reale Streuung), die drei Läufe sind nur ein Baustein."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Differenzierung: kleine Reproduzierbarkeitsstudie ≠ Hauptvalidierung"
      ]
@@ -316,23 +316,23 @@
      "question": "Welche Frist gilt für den Widerspruch?",
      "options": [
       "2 Wochen ab Bekanntgabe",
-      "1 Monat ab Bekanntgabe",
       "3 Monate ab Bescheiddatum",
+      "1 Monat ab Bekanntgabe",
       "Keine Frist, Widerspruch jederzeit möglich"
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": "§ 70 VwGO: 1 Monat nach Bekanntgabe"
     },
     {
      "type": "IMPLICIT_MEANING",
      "question": "Warum ist der Hinweis auf § 26 VwVfG (Ermittlungspflicht) strategisch klug?",
      "options": [
-      "Weil er die Behörde persönlich angreift.",
       "Weil er einen Verfahrensfehler rügt, der den Bescheid verfahrensfehlerhaft macht – unabhängig von der materiellen Rechtslage.",
+      "Weil er die Behörde persönlich angreift.",
       "Weil er die Bearbeitungszeit verkürzt.",
       "Weil er Gerichtsgebühren spart."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Verfahrensfehler = formeller Hebel, oft effektiver als materielle Rechtsdiskussion"
      ]
@@ -446,11 +446,11 @@
      "question": "Was ist der Unterschied zwischen Option A und B beim SOP-Risiko?",
      "options": [
       "Kein Unterschied, beide HIGH",
-      "A: HIGH (ungesicherter Serienanlauf), B: MEDIUM (SOP haltbar durch zusätzliche Maßnahmen)",
+      "Option A hat gar kein SOP-Risiko",
       "A: MEDIUM, B: LOW",
-      "Option A hat gar kein SOP-Risiko"
+      "A: HIGH (ungesicherter Serienanlauf), B: MEDIUM (SOP haltbar durch zusätzliche Maßnahmen)"
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": "Option B investiert 1,2 Mio. € in Risikominderung (zusätzliche Prüfstandwochen, A-Muster-Fahrten) → SOP-Risiko sinkt von HIGH auf MEDIUM"
     },
     {
@@ -470,11 +470,11 @@
      "question": "Warum fordert Herr Vogt ‚drei Optionen mit Zahlen, Risiken und Empfehlung‘ statt nur einer Lösung?",
      "options": [
       "Weil er die Entscheidung an das Team delegieren will.",
-      "Weil Managemententscheidungen Kompromisse zwischen Zielen (Termin, Budget, Risiko, Portfolio) erfordern – eine Option nimmt diese Abwägung vorweg.",
       "Weil er die Präsentation länger machen will.",
+      "Weil Managemententscheidungen Kompromisse zwischen Zielen (Termin, Budget, Risiko, Portfolio) erfordern – eine Option nimmt diese Abwägung vorweg.",
       "Weil er keine Ahnung hat."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": "Lenkungskreis entscheidet über Zielkonflikte – die Vorlage muss die Abwägung transparent machen, nicht vorwegnehmen"
     }
    ],
@@ -594,12 +594,12 @@
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Welche Therapieentscheidung trifft die Ärztin faktisch?",
      "options": [
-      "Sie rät dringend zu einer Operation, weil die Nervenwurzel komprimiert ist.",
       "Sie empfiehlt, vorerst ohne Operation weiterzubehandeln und den Befund nach sechs Wochen neu zu bewerten.",
+      "Sie rät dringend zu einer Operation, weil die Nervenwurzel komprimiert ist.",
       "Sie hält jede Behandlung für überflüssig, weil kein Befund vorliegt.",
       "Sie überlässt die Entscheidung vollständig der Patientin oder dem Patienten, ohne eine Empfehlung zu geben."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Konservative Stufe jetzt, Neubewertung nach Frist; OP nur bei Verschlechterung"
      ]
@@ -609,11 +609,11 @@
      "question": "Was signalisiert die Formulierung ‚zum jetzigen Zeitpunkt keine zwingende Indikation‘?",
      "options": [
       "Die Ärztin ist sich unsicher, ob überhaupt ein Befund vorliegt.",
-      "Die Entscheidung gegen die Operation gilt unter dem Vorbehalt des weiteren Verlaufs und ist revidierbar.",
+      "Die Indikation wird erst nach Zustimmung der Krankenkasse geprüft.",
       "Die Ärztin lehnt Operationen aus prinzipiellen Gründen ab.",
-      "Die Indikation wird erst nach Zustimmung der Krankenkasse geprüft."
+      "Die Entscheidung gegen die Operation gilt unter dem Vorbehalt des weiteren Verlaufs und ist revidierbar."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Absicherung = vorläufige, verlaufsabhängige Empfehlung, kein endgültiges Urteil"
      ]
@@ -750,11 +750,11 @@
      "question": "Welche rhetorische Strategie prägt den Satz ‚Entweder … oder wir verlieren Anschluss und Arbeitsplätze zugleich‘?",
      "options": [
       "Eine differenzierte Abwägung mehrerer Technologiepfade",
-      "Eine falsche Dichotomie, die Misch- und Zwischenoptionen ausblendet",
       "Einen empirischen Beleg aus Arbeitsmarktdaten",
+      "Eine falsche Dichotomie, die Misch- und Zwischenoptionen ausblendet",
       "Eine ironische Übertreibung, die der Autor selbst relativiert"
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Entweder-oder als Verkürzung: nur zwei Extremoptionen werden zugelassen"
      ]
@@ -763,12 +763,12 @@
      "type": "IMPLICIT_MEANING",
      "question": "Was bezweckt die Umdeutung von ‚Technologieoffenheit‘ in ‚Bremsmanöver‘?",
      "options": [
-      "Sie präzisiert den Fachbegriff für Laien.",
       "Sie unterstellt den Befürwortern offener Debatten verdeckte Eigeninteressen und macht damit Gegenargumente verdächtig.",
+      "Sie präzisiert den Fachbegriff für Laien.",
       "Sie beschreibt eine nachgewiesene Verzögerung in der Gesetzgebung.",
       "Sie soll die eigene Position als kompromissbereit erscheinen lassen."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Framing: dem Gegenüber werden Motive statt Argumenten zugeschrieben"
      ]
@@ -778,11 +778,11 @@
      "question": "Was ist die unausgesprochene Prämisse des Kommentars?",
      "options": [
       "Synthetische Kraftstoffe sind technisch unmöglich.",
-      "Nur der konsequente Umstieg auf eine einzige Technologie kann Anschluss und Arbeitsplätze sichern.",
+      "Die Leserinnen und Leser sind gegen die Industrie eingestellt.",
       "Die Klimaziele sind ohnehin unerreichbar.",
-      "Die Leserinnen und Leser sind gegen die Industrie eingestellt."
+      "Nur der konsequente Umstieg auf eine einzige Technologie kann Anschluss und Arbeitsplätze sichern."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Monotechnologie als einziger Rettungspfad wird vorausgesetzt, nicht belegt"
      ]
@@ -914,11 +914,11 @@
      "question": "Worauf zielt die Wendung ‚als hätten sie eine Nummer gezogen‘?",
      "options": [
       "Auf ein konkretes Erlebnis im Bürgeramt, das später im Roman erzählt wird.",
-      "Auf die Internalisierung des Wartens: Die Menschen haben die passive Rolle freiwillig angenommen und ordnen sich ihrem System.",
       "Auf das Glücksspiel, das das Leben in der Stadt bestimmt.",
+      "Auf die Internalisierung des Wartens: Die Menschen haben die passive Rolle freiwillig angenommen und ordnen sich ihrem System.",
       "Auf die bürokratische Kälte der Autorin selbst."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Die Nummer ziehen ist Teilnahme am System – freiwillig gewählte Passivität"
      ]
@@ -927,12 +927,12 @@
      "type": "IMPLICIT_MEANING",
      "question": "Warum ist es im Lesungsgespräch klug, die eigene Deutung abzusichern (‚ich lese das als …‘, ‚ließe sich deuten als …‘)?",
      "options": [
-      "Weil unsichere Formulierungen im Kulturbetrieb als besonders gebildet gelten.",
       "Weil die Absicherung die Deutung als eine begründbare Lesart unter mehreren ausweist und damit den Text offenhält, statt ihn auf eine Auslegung festzulegen.",
+      "Weil unsichere Formulierungen im Kulturbetrieb als besonders gebildet gelten.",
       "Weil die Autorin sonst beleidigt wäre.",
       "Weil die Moderatorin nur hypothetische Fragen zulässt."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Absicherung = intellektuelle Redlichkeit: Pluralität der Lesarten anerkennen"
      ]
@@ -1072,11 +1072,11 @@
      "question": "Was ist der eigentliche Konfliktkern des Forums?",
      "options": [
       "Ob Fernwärme technisch überhaupt funktioniert.",
-      "Wie Tempo und Pflichten der Wärmewende mit Kostenschutz und Selbstbestimmung der Betroffenen vereinbart werden können.",
+      "Ob weitere Gutachten finanziert werden.",
       "Ob die Stadtwerke privatisiert werden sollen.",
-      "Ob weitere Gutachten finanziert werden."
+      "Wie Tempo und Pflichten der Wärmewende mit Kostenschutz und Selbstbestimmung der Betroffenen vereinbart werden können."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Kern: legitime Ziele kollidieren – Klimadruck, Eigentum, soziale Verteilung"
      ]
@@ -1100,11 +1100,11 @@
      "question": "Welche konkrete Forderung erhebt der Mieterbund?",
      "options": [
       "Einen kompletten Verzicht auf Fernwärme in Altbauten",
-      "Eine gedeckelte Modernisierungsumlage, damit die Kosten nicht auf die Mieterschaft abgewälzt werden",
       "Sofortige Enteignung der Stadtwerke",
+      "Eine gedeckelte Modernisierungsumlage, damit die Kosten nicht auf die Mieterschaft abgewälzt werden",
       "Kostenlose Gutachten für alle Haushalte"
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Umlagedeckel = Verteilungsschutz, kein Wärmewende-Veto"
      ]
@@ -1226,12 +1226,12 @@
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Wohin verlagert die Entwicklungschefin die Verantwortung?",
      "options": [
-      "Auf den Algorithmus, der die Entscheidung ausführt",
-      "Auf die Programmierer, die den Code schreiben",
       "Auf die Instanzen, die das System freigeben",
+      "Auf die Programmierer, die den Code schreiben",
+      "Auf den Algorithmus, der die Entscheidung ausführt",
       "Auf die Versicherungen, die den Schaden regulieren"
      ],
-     "correctIndex": 2,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Verantwortung bleibt menschlich-institutionell: bei den Freigebenden"
      ]
@@ -1241,11 +1241,11 @@
      "question": "Warum beantwortet die statistische Argumentation die Frage des Publikumsgasts nicht?",
      "options": [
       "Weil Statistiken im Straßenverkehr grundsätzlich unbrauchbar sind.",
-      "Weil sie die Risikofrage (‚wie oft passiert es?‘) beantwortet, nicht die Zurechnungsfrage (‚wer steht dafür gerade?‘), nach der gefragt wurde.",
+      "Weil die Entwicklungschefin die Frage bewusst ignoriert hat.",
       "Weil der Publikumsgast keine Zahlen versteht.",
-      "Weil die Entwicklungschefin die Frage bewusst ignoriert hat."
+      "Weil sie die Risikofrage (‚wie oft passiert es?‘) beantwortet, nicht die Zurechnungsfrage (‚wer steht dafür gerade?‘), nach der gefragt wurde."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Ebenen verwechselt: Häufigkeit ersetzt keine Verantwortungsarchitektur"
      ]
@@ -1388,11 +1388,11 @@
      "question": "Warum setzt der Betriebsrat ‚geordneter Übergang‘ in Anführungszeichen?",
      "options": [
       "Weil er den Fachbegriff falsch findet.",
-      "Weil er damit eine beschönigende Formel markiert, die in der Vergangenheit Entlassungen ohne echte Mitbestimmung verdeckt hat.",
       "Weil er eine Übergangslösung grundsätzlich ablehnt.",
+      "Weil er damit eine beschönigende Formel markiert, die in der Vergangenheit Entlassungen ohne echte Mitbestimmung verdeckt hat.",
       "Weil er eine offizielle Begriffsklärung der Stadt zitiert."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Anführungszeichen als Distanzierung: Der Begriff verspricht Ordnung, die es bisher nicht gab"
      ]
@@ -1401,12 +1401,12 @@
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Welche drei Interessen müssen in einer Lösung gleichzeitig bedacht werden?",
      "options": [
-      "Gewinnmaximierung, Steueraufkommen und Grundstückspreise",
       "Mitgestaltung und Beschäftigungssicherung der Belegschaft, das Zeitfenster der Stadt und die Tarifgrenzen der Investorin",
+      "Gewinnmaximierung, Steueraufkommen und Grundstückspreise",
       "Image der Region, Wahlergebnisse und Fördermittel",
       "Produktionskosten, Energiepreise und Logistik"
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Beschäftigteninteresse + kommunales Zeitfenster + Investorengrenze"
      ]
@@ -1416,11 +1416,11 @@
      "question": "Welche Bedingung verknüpft die Wirtschaftsförderung mit den 300 neuen Arbeitsplätzen?",
      "options": [
       "Die Belegschaft muss vorher komplett umgelernt sein.",
-      "Innerhalb von sechs Monaten muss eine Ansiedlungszusage vorliegen.",
+      "Der Investor verlangt eine Lohnkostenzusage.",
       "Die Stadt muss die Transfergesellschaft finanzieren.",
-      "Der Investor verlangt eine Lohnkostenzusage."
+      "Innerhalb von sechs Monaten muss eine Ansiedlungszusage vorliegen."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "acceptableInterpretations": [
       "Ansiedlungszusage binnen sechs Monaten als Zeitfenster"
      ]
@@ -1557,11 +1557,11 @@
      "question": "Was ist der gemeinsame Kern der drei Regeln?",
      "options": [
       "Deutsche Arbeitskultur ist kälter und distanzierter als andere.",
-      "Implizite Erwartungen folgen einem System – Sachbezug, Grenzwahrung, Verbindlichkeit –, das man lernen und aktiv prüfen kann.",
       "Man sollte im ersten Jahr möglichst wenig auffallen.",
+      "Implizite Erwartungen folgen einem System – Sachbezug, Grenzwahrung, Verbindlichkeit –, das man lernen und aktiv prüfen kann.",
       "Vorgesetzte kommunizieren grundsätzlich unklar."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "acceptableInterpretations": [
       "Regeln sind dekodierbar und prüfbar, keine Willkür"
      ]
@@ -1570,12 +1570,12 @@
      "type": "VOCABULARY_IN_CONTEXT",
      "question": "Was bedeutet ‚Da müssen Sie dranbleiben‘ im Mund von Frau Berger konkret?",
      "options": [
-      "Sie wünscht regelmäßige Zwischenberichte zum Fortschritt.",
       "Sie erwartet, dass die Sache ohne Umwege bis zum Ergebnis verfolgt wird.",
+      "Sie wünscht regelmäßige Zwischenberichte zum Fortschritt.",
       "Sie will das Thema gemeinsam bearbeiten.",
       "Sie stellt die Dringlichkeit der Aufgabe infrage."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "acceptableInterpretations": [
       "Ergebniserwartung statt Prozessmeldungen"
      ]
