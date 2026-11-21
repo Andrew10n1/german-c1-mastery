@@ -19,7 +19,7 @@ class WhisperRecognizer(private val context: Context, private val installedModel
 
     companion object {
         private val nativeLock = Any()
-        private var nativeOwner: WhisperRecognizer? = null
+        @Volatile private var nativeOwner: WhisperRecognizer? = null
         private const val TAG = "WhisperRecognizer"
         private val nativeLoaded: Boolean = try {
             System.loadLibrary("whisper_jni")
@@ -50,6 +50,7 @@ class WhisperRecognizer(private val context: Context, private val installedModel
             return false
         }
         if (initialized) return true
+        if (nativeOwner != null && nativeOwner !== this) return false
 
         return withContext(Dispatchers.IO) {
             try {
@@ -117,6 +118,7 @@ class WhisperRecognizer(private val context: Context, private val installedModel
     }
 
     fun release() {
+        if (nativeOwner !== this) { initialized = false; return }
         synchronized(nativeLock) {
             if (nativeOwner === this) { nativeRelease(); nativeOwner = null }
             initialized = false
