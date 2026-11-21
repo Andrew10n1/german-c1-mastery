@@ -244,6 +244,7 @@ fun SessionPlayerScreen(
                         onWordTapped = onWordTapped,
                         onSaveTappedWord = onSaveTappedWord,
                         onDismissWordSheet = onDismissWordSheet,
+                        audioController = audioController,
                         situationEvalState = situationEvalState,
                         spontaneousEvalState = spontaneousEvalState,
                         postSessionAdaptation = postSessionAdaptation,

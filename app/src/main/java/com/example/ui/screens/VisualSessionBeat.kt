@@ -87,6 +87,8 @@ import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.WordLookupUiState
+import com.example.audio.HybridC1AudioController
+import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
@@ -134,6 +136,7 @@ fun VisualSessionBeat(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
+    audioController: HybridC1AudioController? = null,
     situationEvalState: SituationEvalUiState,
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
@@ -228,7 +231,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -1061,6 +1064,7 @@ private fun renderVisualMediaBeat(
     pillarColor: Color,
     onRecordMission: (String, Boolean) -> Unit,
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    audioController: HybridC1AudioController? = null,
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -1165,6 +1169,17 @@ private fun renderVisualMediaBeat(
                         }
                     }
                 }
+            }
+
+            // Podcast player with cue-synced tappable transcript (explicit
+            // ASR controls live inside the card; nothing auto-transcribes)
+            if (audioController != null) {
+                PodcastPlayerCard(
+                    mission = mission,
+                    audioController = audioController,
+                    onWordTapped = onWordTapped,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

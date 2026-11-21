@@ -60,6 +60,7 @@ class HybridC1AudioController(
     private var mediaPlayer: MediaPlayer? = null
     private var activeJob: Job? = null
     private var progressJob: Job? = null
+    private var pendingSeekMs: Int? = null
 
     private val cacheDir: File by lazy {
         File(context.cacheDir, "gemini_studio_wav").apply { mkdirs() }
@@ -171,6 +172,28 @@ class HybridC1AudioController(
                 mp.playbackParams = PlaybackParams().setSpeed(clamped)
             }
         }
+    }
+
+    /** Absolute seek, e.g. a tapped transcript cue. No-op without a prepared player. */
+    fun seekToMs(targetMs: Int) {
+        val mp = mediaPlayer ?: return
+        runCatching {
+            val dur = mp.duration.takeIf { it > 0 } ?: return
+            val target = targetMs.coerceIn(0, dur)
+            mp.seekTo(target)
+            positionMs = target
+        }
+    }
+
+    /** Start this episode and jump to a cue once the stream is prepared. */
+    fun playPodcastFrom(episode: PodcastEpisodeItem, startAtMs: Int, speed: Float = 1.0f) {
+        val key = "pod_${episode.audioUrl.hashCode()}"
+        if (activeKey == key && isPlaying) {
+            seekToMs(startAtMs)
+            return
+        }
+        pendingSeekMs = startAtMs
+        togglePodcastStream(episode, speed)
     }
 
     fun seekByMs(deltaMs: Int) {
@@ -332,6 +355,11 @@ class HybridC1AudioController(
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true
+                pendingSeekMs?.let { target ->
+                    runCatching { mp.seekTo(target.coerceIn(0, mp.duration)) }
+                    this@HybridC1AudioController.positionMs = target
+                }
+                pendingSeekMs = null
                 mp.start()
                 startProgressTicker()
             }
