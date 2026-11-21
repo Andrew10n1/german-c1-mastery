@@ -124,44 +124,51 @@ fun LearningOutcomesScreen(
             color = LocalVibePalette.current.textSecondary
         )
 
-        Row(
+        Surface(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            shape = RoundedCornerShape(22.dp),
+            color = LocalVibePalette.current.cardSurface,
+            border = BorderStroke(1.dp, LocalVibePalette.current.surfaceBorderRim.copy(alpha = 0.75f))
         ) {
-            ProgressRingMetric(
-                label = "Interne Funktions-C1-Schätzung",
-                value = controlState.functionalC1ReadinessPercent.takeIf {
-                    controlState.hasFunctionalReadinessEvidence
-                },
-                missingText = if (controlState.hasFunctionalReadinessEvidence) null
-                else "noch keine passende bewertete Evidenz",
-                icon = AppIcon.LEARN,
-                accent = LocalVibePalette.current.primaryAccent,
-                modifier = Modifier.weight(1f)
-            )
-            ProgressRingMetric(
-                label = "Interne Prüfungsbereitschafts-Schätzung",
-                value = controlState.examReadinessPercent.takeIf {
-                    controlState.hasExamReadinessEvidence
-                },
-                missingText = if (controlState.hasExamReadinessEvidence) null
-                else "noch keine passende bewertete Evidenz",
-                icon = AppIcon.MISSION,
-                accent = LocalVibePalette.current.secondaryAccent,
-                modifier = Modifier.weight(1f)
-            )
-            ProgressRingMetric(
-                label = "Antwortzeitindex",
-                value = controlState.precisionTelemetry.automaticityIndexPercent,
-                missingText = if (controlState.precisionTelemetry.automaticityIndexPercent == null) {
-                    "noch keine Daten"
-                } else {
-                    null
-                },
-                icon = AppIcon.SPEAK,
-                accent = LocalVibePalette.current.tertiaryAccent,
-                modifier = Modifier.weight(1f)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                ProgressRingMetric(
+                    label = "Interne Funktions-C1-Schätzung",
+                    value = controlState.functionalC1ReadinessPercent.takeIf {
+                        controlState.hasFunctionalReadinessEvidence
+                    },
+                    missingText = if (controlState.hasFunctionalReadinessEvidence) null
+                    else "noch keine passende bewertete Evidenz",
+                    icon = AppIcon.LEARN,
+                    accent = LocalVibePalette.current.primaryAccent,
+                    modifier = Modifier.weight(1f)
+                )
+                ProgressRingMetric(
+                    label = "Interne Prüfungsbereitschafts-Schätzung",
+                    value = controlState.examReadinessPercent.takeIf {
+                        controlState.hasExamReadinessEvidence
+                    },
+                    missingText = if (controlState.hasExamReadinessEvidence) null
+                    else "noch keine passende bewertete Evidenz",
+                    icon = AppIcon.MISSION,
+                    accent = LocalVibePalette.current.secondaryAccent,
+                    modifier = Modifier.weight(1f)
+                )
+                ProgressRingMetric(
+                    label = "Antwortzeitindex",
+                    value = controlState.precisionTelemetry.automaticityIndexPercent,
+                    missingText = if (controlState.precisionTelemetry.automaticityIndexPercent == null) {
+                        "noch keine Daten"
+                    } else {
+                        null
+                    },
+                    icon = AppIcon.SPEAK,
+                    accent = LocalVibePalette.current.tertiaryAccent,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
 
         activeSkillEvidence.chunked(2).forEach { pair ->
