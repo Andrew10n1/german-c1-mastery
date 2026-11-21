@@ -10,7 +10,7 @@ import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
-import com.example.data.local.SavedWordSenseEntity
+import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.LearningObservationEntity
@@ -384,7 +384,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
 
     /** Personal saved-word senses (separate from C1 grammar pillar cards; saving creates no mastery). */
-    val savedWords: StateFlow<List<SavedWordSenseEntity>> =
+    val savedWords: StateFlow<List<SavedWordReviewItem>> =
         personalVocabularyRepository.words
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

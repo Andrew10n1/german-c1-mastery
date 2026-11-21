@@ -96,10 +96,6 @@ private val interestTopics = listOf(
  * is unchanged; only the presentation moved to ds primitives.
  */
 @Composable
-/** Preview companion tone (warm sand) — promote to a palette token on Owner's approval (audit owns Color.kt). */
-private val DuWarmSand = Color(0xFFCDB684)
-
-@Composable
 private fun MiniRing(
     percent: Int,
     color: Color,
@@ -288,7 +284,7 @@ fun ProfileScreen(
                         ) {
                             MiniRing(
                                 percent = comp.averageScorePercent,
-                                color = DuWarmSand,
+                                color = palette.accentFor(DsMood.PRIMARY),
                                 size = 28.dp,
                                 strokeWidth = 3.dp
                             )
@@ -301,7 +297,7 @@ fun ProfileScreen(
                             Text(
                                 text = "Ø ${comp.averageScorePercent}%",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = DuWarmSand
+                                color = palette.accentFor(DsMood.PRIMARY)
                             )
                         }
                         Text(
