@@ -14,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35])
 class AppDatabaseMigrationTest {
     @Test
     fun `shipped version 3 migrates to current schema without dropping learner data`() {
