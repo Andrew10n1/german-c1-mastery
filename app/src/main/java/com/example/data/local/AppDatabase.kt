@@ -28,10 +28,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         LearningObservationEntity::class,
         SpeakingRecordingEntity::class,
         GeneratedContentVersionEntity::class,
-        DailyActivityEntity::class
+        DailyActivityEntity::class,
+        MasteryEventEntity::class,
+        ContentGateResultEntity::class,
+        ControllerDecisionRecordEntity::class,
+        ReadingMissionStepEntity::class,
+        OfflineAssessmentQueueEntity::class
     ],
-    version = 10,
-    exportSchema = false
+    version = 15,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun diagnosticDao(): DiagnosticDao
@@ -249,6 +254,114 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE srs_card_state ADD COLUMN lastReviewedAt INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS mastery_events (
+                        eventId TEXT NOT NULL PRIMARY KEY,
+                        eventType TEXT NOT NULL,
+                        observationId TEXT,
+                        skillId TEXT,
+                        pillarId TEXT,
+                        scorePercent INTEGER,
+                        assisted INTEGER NOT NULL,
+                        masteryBefore REAL,
+                        masteryAfter REAL,
+                        sigmaBefore REAL,
+                        sigmaAfter REAL,
+                        occurredAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_mastery_events_occurredAt ON mastery_events(occurredAt)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_mastery_events_eventType_occurredAt ON mastery_events(eventType, occurredAt)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_mastery_events_observationId ON mastery_events(observationId)")
+            }
+        }
+
+        private val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS content_gate_results (
+                        resultId TEXT NOT NULL PRIMARY KEY,
+                        contentKey TEXT NOT NULL,
+                        versionNumber INTEGER NOT NULL,
+                        qualityStatus TEXT NOT NULL,
+                        checksJson TEXT NOT NULL,
+                        evaluatorVersion TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_content_gate_results_contentKey_createdAt ON content_gate_results(contentKey, createdAt)"
+                )
+            }
+        }
+
+        private val MIGRATION_12_13 = object : Migration(12, 13) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS controller_decision_records (
+                        decisionId TEXT NOT NULL PRIMARY KEY,
+                        decisionType TEXT NOT NULL,
+                        selectedAction TEXT NOT NULL,
+                        rationale TEXT NOT NULL,
+                        evidenceObservationIdsJson TEXT NOT NULL,
+                        controllerVersion TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_controller_decision_records_decisionType_createdAt ON controller_decision_records(decisionType, createdAt)"
+                )
+            }
+        }
+
+        private val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE assessment_results ADD COLUMN rubricVersion TEXT NOT NULL DEFAULT 'legacy-unversioned'"
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS reading_mission_steps (
+                        taskId TEXT NOT NULL,
+                        stepNumber INTEGER NOT NULL,
+                        stepId TEXT NOT NULL,
+                        instruction TEXT NOT NULL,
+                        status TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL,
+                        PRIMARY KEY(taskId, stepNumber)
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS index_reading_mission_steps_taskId_stepNumber ON reading_mission_steps(taskId, stepNumber)"
+                )
+            }
+        }
+
+        private val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS offline_assessment_queue (
+                        queueId TEXT NOT NULL PRIMARY KEY,
+                        taskId TEXT NOT NULL,
+                        stage TEXT NOT NULL,
+                        cycleNumber INTEGER NOT NULL,
+                        promptId TEXT NOT NULL,
+                        response TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL,
+                        attemptsCount INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_offline_assessment_queue_createdAt ON offline_assessment_queue(createdAt)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_offline_assessment_queue_taskId_stage_cycleNumber ON offline_assessment_queue(taskId, stage, cycleNumber)"
+                )
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -256,7 +369,12 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_6_7,
             MIGRATION_7_8,
             MIGRATION_8_9,
-            MIGRATION_9_10
+            MIGRATION_9_10,
+            MIGRATION_10_11,
+            MIGRATION_11_12,
+            MIGRATION_12_13,
+            MIGRATION_13_14,
+            MIGRATION_14_15
         )
 
         fun getInstance(context: Context): AppDatabase {

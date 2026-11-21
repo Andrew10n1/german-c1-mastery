@@ -1,14 +1,10 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,12 +32,9 @@ import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -59,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -77,7 +69,10 @@ import com.example.domain.engine.MasterControlState
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.DailyProgressRing
 import com.example.ui.components.GarageVibeGallerySelector
+import com.example.ui.components.GlowHero
 import com.example.ui.components.ImprintStreakTrackerComponent
+import com.example.ui.components.ThemeIcon
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
@@ -135,6 +130,21 @@ fun DailySessionScreen(
         ((stepsDone.toFloat() / stepsTotal.toFloat()) * 100f).roundToInt().coerceIn(0, 100)
     }
     val topPillarSnap = controlState.pillarSnapshots.firstOrNull()
+    val activeMission = queue.firstOrNull()
+    val missionReason = activeMission?.controllerReason
+        ?.lineSequence()
+        ?.firstOrNull()
+        ?.trim()
+        ?.substringBefore(".")
+        ?.substringBefore("!")
+        ?.substringBefore("?")
+        ?.trim()
+        ?.let { reason ->
+            if (reason.length > 36) "${reason.take(35).trimEnd()}…" else reason
+        }
+        ?.takeIf { it.isNotBlank() }
+        ?: topPillarSnap?.let { "Fokus: ${it.pillar.shortLabel}" }
+        ?: "Dein nächster Schritt"
     val dailyGoalProgress = if (controlState.minutesToday <= 0) 0f else {
         (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes.coerceAtLeast(1).toFloat())
             .coerceIn(0.04f, 1f)
@@ -204,6 +214,45 @@ fun DailySessionScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            GlowHero(
+                title = activeMission?.title ?: "Dein C1-Tagesplan",
+                subtitle = missionReason,
+                primaryLabel = "Start",
+                onPrimary = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onStartSession(0)
+                },
+                modifier = Modifier.testTag("start_daily_session_btn")
+            )
+
+            controlState.pillarSnapshots.chunked(2).forEach { pair ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    pair.forEach { snapshot ->
+                        CategoryTile(
+                            title = snapshot.pillar.shortLabel,
+                            percent = snapshot.mastery.roundToInt().coerceIn(0, 100),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = palette.cardSurface,
+                border = BorderStroke(1.dp, palette.borderStroke)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
             // 1. EDITORIAL TOP STUDIO HEADER BAR
             Row(
                 modifier = Modifier
@@ -343,48 +392,20 @@ fun DailySessionScreen(
                 }
             }
 
-            // 2. FLAGSHIP HERO CLUSTER: Theme Backdrop + Context Track Chips + Goal Ring + Drive Modes
+            // 2. THEME & CONTEXT CONTROLS
             LuxuryGlassSurface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(26.dp),
-                backgroundColor = palette.imprintStageBg,
+                backgroundColor = palette.cardSurface,
                 borderColor = palette.primaryAccent.copy(alpha = 0.45f),
                 elevation = if (palette.isDark) 6.dp else 8.dp
             ) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    Crossfade(
-                        targetState = palette.heroDrawableRes,
-                        animationSpec = tween(520, easing = FastOutSlowInEasing),
-                        label = "homeHeroArt"
-                    ) { drawableId ->
-                        Image(
-                            painter = painterResource(id = drawableId),
-                            contentDescription = selectedVibeTheme.displayName,
-                            contentScale = ContentScale.Crop,
-                            alpha = 0.38f,
-                            modifier = Modifier.matchParentSize()
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(
-                                        palette.imprintStageBg.copy(alpha = 0.96f),
-                                        palette.imprintStageBg.copy(alpha = 0.72f),
-                                        palette.imprintStageBg.copy(alpha = 0.92f)
-                                    )
-                                )
-                            )
-                    )
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 18.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -406,11 +427,6 @@ fun DailySessionScreen(
                                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
                                     )
                                 }
-                                Text(
-                                    text = "Dein C1-Tagesplan",
-                                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.imprintStageText
-                                )
                                 if (topPillarSnap != null) {
                                     Text(
                                         text = "Fokus: ${topPillarSnap.pillar.shortLabel} · Tier L${topPillarSnap.targetDifficultyTier}/4",
@@ -464,7 +480,7 @@ fun DailySessionScreen(
                                     color = if (autoSelected) palette.primaryAccent else palette.imprintStageSurface.copy(alpha = 0.85f),
                                     border = BorderStroke(
                                         1.dp,
-                                        if (autoSelected) palette.primaryAccent else Color.White.copy(alpha = 0.14f)
+                                        if (autoSelected) palette.primaryAccent else palette.borderStroke.copy(alpha = 0.14f)
                                     )
                                 ) {
                                     Row(
@@ -504,7 +520,7 @@ fun DailySessionScreen(
                                             when {
                                                 isPinned -> palette.primaryAccent
                                                 isAutoActive -> palette.secondaryAccent.copy(alpha = 0.75f)
-                                                else -> Color.White.copy(alpha = 0.14f)
+                                                else -> palette.borderStroke.copy(alpha = 0.14f)
                                             }
                                         )
                                     ) {
@@ -532,7 +548,7 @@ fun DailySessionScreen(
                                 .testTag("compact_theme_toggle"),
                             shape = RoundedCornerShape(99.dp),
                             color = palette.imprintStageSurface.copy(alpha = 0.94f),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
+                            border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.12f))
                         ) {
                             Row(
                                 modifier = Modifier
@@ -553,6 +569,7 @@ fun DailySessionScreen(
                                             }
                                             .testTag("vibe_chip_${theme.id}"),
                                         shape = RoundedCornerShape(99.dp),
+                                        // TOKEN-MISSING: transparent theme-chip background
                                         color = if (isSelected) spec.primaryAccent else Color.Transparent
                                     ) {
                                         Row(
@@ -580,7 +597,6 @@ fun DailySessionScreen(
                                         }
                                     }
                                 }
-                            }
                         }
                     }
                 }
@@ -630,22 +646,6 @@ fun DailySessionScreen(
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.secondaryAccent,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                            )
-                        }
-                    }
-
-                    queue.firstOrNull()?.controllerReason?.let { reason ->
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = palette.elevatedSurface.copy(alpha = 0.55f)
-                        ) {
-                            Text(
-                                text = reason,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp)
                             )
                         }
                     }
@@ -735,32 +735,6 @@ fun DailySessionScreen(
                         }
                     }
 
-                    // Flagship Action Button
-                    val btnInteraction = remember { MutableInteractionSource() }
-                    Button(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onStartSession(0)
-                        },
-                        interactionSource = btnInteraction,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-                        shape = RoundedCornerShape(16.dp),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(54.dp)
-                            .tactilePressScale(interactionSource = btnInteraction)
-                            .testTag("start_daily_session_btn")
-                    ) {
-                        val fg = contentColorOnAccent(palette.primaryAccent)
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = fg)
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = "Session starten (~$totalSessionMinutes Min.)",
-                            color = fg,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                        )
-                    }
                 }
             }
 
@@ -1036,6 +1010,65 @@ fun DailySessionScreen(
             )
 
             Spacer(Modifier.height(14.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryTile(
+    title: String,
+    percent: Int,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ThemeIcon(
+                    icon = AppIcon.GRAMMAR,
+                    modifier = Modifier.size(18.dp),
+                    tint = palette.primaryAccent
+                )
+                Text(
+                    text = title,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = "$percent%",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textSecondary
+                )
+            }
+            LinearProgressIndicator(
+                progress = { (percent / 100f).coerceIn(0f, 1f) },
+                color = palette.primaryAccent,
+                trackColor = palette.elevatedSurface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .clip(RoundedCornerShape(99.dp))
+            )
         }
     }
 }

@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.example.R
+import com.example.ui.icons.VibeIconSet
+import com.example.ui.icons.iconSetFor
 
 /**
  * User-selected personalized visual aesthetic across the entire app.
@@ -70,6 +72,7 @@ enum class VibeVisualStyle(
 @Immutable
 data class VibePalette(
     val theme: AppVibeTheme,
+    val iconSet: VibeIconSet = iconSetFor(theme),
     val visualStyle: VibeVisualStyle,
     val isDark: Boolean,
     val canvasBg: Color,
@@ -101,6 +104,7 @@ data class VibePalette(
 fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
     AppVibeTheme.PORSCHE_911 -> VibePalette(
         theme = theme,
+        iconSet = iconSetFor(theme),
         visualStyle = VibeVisualStyle.WEISSACH_GALLERY,
         isDark = false,
         canvasBg = Color(0xFFF5F2EC),           // Warm Weissach Gallery Chalk
@@ -130,6 +134,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.AMG_RED -> VibePalette(
         theme = theme,
+        iconSet = iconSetFor(theme),
         visualStyle = VibeVisualStyle.AFFALTERBACH_PERFORMANCE,
         isDark = true,
         canvasBg = Color(0xFF080A10),           // Affalterbach Deep Matte Carbon
@@ -159,6 +164,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.MERCEDES_EQ_CYAN -> VibePalette(
         theme = theme,
+        iconSet = iconSetFor(theme),
         visualStyle = VibeVisualStyle.EQ_AURORA,
         isDark = true,
         canvasBg = Color(0xFF070B16),           // Aero Midnight Indigo
@@ -188,6 +194,7 @@ fun paletteForVibe(theme: AppVibeTheme): VibePalette = when (theme) {
 
     AppVibeTheme.BVB_DORTMUND -> VibePalette(
         theme = theme,
+        iconSet = iconSetFor(theme),
         visualStyle = VibeVisualStyle.SIGNAL_IDUNA,
         isDark = true,
         canvasBg = Color(0xFF0A0B0F),           // Borussia Pitch Black

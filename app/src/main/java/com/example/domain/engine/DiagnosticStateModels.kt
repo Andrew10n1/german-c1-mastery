@@ -249,6 +249,7 @@ data class MasterControlState(
     val remediationPlan: AdaptiveRemediationPlan? = null,
     val activeAdaptiveTask: AdaptiveLearningTaskEntity? = null,
     val activeAdaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
+    val errorPatternDiagnoses: List<ErrorPatternDiagnosis> = emptyList(),
     val recentStudyDaysActive: List<Boolean> = List(7) { false },
     val hasScoredSkillEvidence: Boolean = false,
     val hasFunctionalReadinessEvidence: Boolean = false,

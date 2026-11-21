@@ -59,7 +59,8 @@ enum class C1SkillDomain(val id: String, val labelDe: String) {
     GRAMMAR("GRAMMAR", "Grammatik"),
     VOCABULARY("VOCABULARY", "Wortschatz"),
     PRAGMATICS("PRAGMATICS", "Pragmatik"),
-    TRANSFER("TRANSFER", "Transfer");
+    TRANSFER("TRANSFER", "Transfer"),
+    RETENTION("RETENTION", "Behalten");
 
     companion object {
         fun fromId(raw: String?): C1SkillDomain? =
@@ -244,7 +245,9 @@ data class C1QuizItem(
     val sourceResourceTitle: String? = null,
     val sourceResourceUrl: String? = null,
     val generatedContentKey: String? = null,
-    val sourceResourceAccessNote: String? = null
+    val sourceResourceAccessNote: String? = null,
+    val qualityGateChecksJson: String? = null,
+    val qualityGateEvaluatorVersion: String? = null
 )
 
 data class C1VocabCard(
@@ -317,8 +320,22 @@ data class WritingTransformation(
     val originalPhrase: String,
     val upgradedPhrase: String,
     val ruleTag: String,
-    val explanation: String
+    val explanation: String,
+    val originalValidity: WritingOriginalValidity,
+    val category: WritingFeedbackCategory
 )
+
+enum class WritingOriginalValidity {
+    VALID,
+    INCORRECT,
+    UNCERTAIN
+}
+
+enum class WritingFeedbackCategory {
+    ERROR,
+    IMPROVEMENT,
+    STRENGTH
+}
 
 data class WritingDiagnosticResult(
     val estimatedLevel: String,
@@ -328,7 +345,8 @@ data class WritingDiagnosticResult(
     val detectedArchetypes: List<ErrorArchetype>,
     val transformations: List<WritingTransformation>,
     val dimensionScores: Map<String, Int> = emptyMap(),
-    val confidence: Float = 0f
+    val confidence: Float = 0f,
+    val rubricVersion: String = "c1-assessment-rubric-v1"
 )
 
 data class PillarDifficultyAdjustment(

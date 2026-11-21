@@ -31,7 +31,8 @@ data class AssessmentResultEntity(
     val structuredPayload: String,
     val modelVersion: String,
     val provenance: String,
-    val createdAt: Long
+    val createdAt: Long,
+    val rubricVersion: String = "legacy-unversioned"
 )
 
 @Entity(tableName = "speaking_benchmark_ratings")
@@ -170,7 +171,31 @@ data class SrsCardStateEntity(
     val repetitions: Int,
     val lapses: Int,
     val nextReviewAt: Long,
-    val lastQuality: Int
+    val lastQuality: Int,
+    @ColumnInfo(defaultValue = "0") val lastReviewedAt: Long = 0L
+)
+
+@Entity(
+    tableName = "mastery_events",
+    indices = [
+        Index(value = ["occurredAt"]),
+        Index(value = ["eventType", "occurredAt"]),
+        Index(value = ["observationId"])
+    ]
+)
+data class MasteryEventEntity(
+    @PrimaryKey val eventId: String,
+    val eventType: String,
+    val observationId: String?,
+    val skillId: String?,
+    val pillarId: String?,
+    val scorePercent: Int?,
+    val assisted: Boolean,
+    val masteryBefore: Float?,
+    val masteryAfter: Float?,
+    val sigmaBefore: Float?,
+    val sigmaAfter: Float?,
+    val occurredAt: Long
 )
 
 @Entity(tableName = "diagnostic_session_logs")
@@ -311,6 +336,66 @@ data class GeneratedContentVersionEntity(
     val qualityDetails: String,
     val isActive: Boolean,
     val createdAt: Long
+)
+
+@Entity(
+    tableName = "content_gate_results",
+    indices = [Index(value = ["contentKey", "createdAt"])]
+)
+data class ContentGateResultEntity(
+    @PrimaryKey val resultId: String,
+    val contentKey: String,
+    val versionNumber: Int,
+    val qualityStatus: String,
+    val checksJson: String,
+    val evaluatorVersion: String,
+    val createdAt: Long
+)
+
+@Entity(
+    tableName = "controller_decision_records",
+    indices = [Index(value = ["decisionType", "createdAt"])]
+)
+data class ControllerDecisionRecordEntity(
+    @PrimaryKey val decisionId: String,
+    val decisionType: String,
+    val selectedAction: String,
+    val rationale: String,
+    val evidenceObservationIdsJson: String,
+    val controllerVersion: String,
+    val createdAt: Long
+)
+
+@Entity(
+    tableName = "reading_mission_steps",
+    primaryKeys = ["taskId", "stepNumber"],
+    indices = [Index(value = ["taskId", "stepNumber"], unique = true)]
+)
+data class ReadingMissionStepEntity(
+    val taskId: String,
+    val stepNumber: Int,
+    val stepId: String,
+    val instruction: String,
+    val status: String,
+    val createdAt: Long
+)
+
+@Entity(
+    tableName = "offline_assessment_queue",
+    indices = [
+        Index(value = ["createdAt"]),
+        Index(value = ["taskId", "stage", "cycleNumber"])
+    ]
+)
+data class OfflineAssessmentQueueEntity(
+    @PrimaryKey val queueId: String,
+    val taskId: String,
+    val stage: String,
+    val cycleNumber: Int,
+    val promptId: String,
+    val response: String,
+    val createdAt: Long,
+    val attemptsCount: Int = 0
 )
 
 @Entity(tableName = "repo_unit_progress")

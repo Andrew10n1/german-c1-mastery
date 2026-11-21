@@ -44,6 +44,7 @@ object AdaptiveRemediationPlanner {
         "SRS_RECALL", "VOCABULARY_RECALL" -> C1SkillDomain.VOCABULARY
         "SITUATION_SPEAKING", "MEDIATION", "PRAGMATICS" -> C1SkillDomain.PRAGMATICS
         "TRANSFER", "SPEAKING_TRANSFER", "DELAYED_TRANSFER" -> C1SkillDomain.TRANSFER
+        "DELAYED_RECALL" -> C1SkillDomain.RETENTION
         "QUIZ" -> when (pillarId) {
             C1Pillar.NOMEN_VERB.id -> C1SkillDomain.VOCABULARY
             C1Pillar.MODALPARTIKELN.id -> C1SkillDomain.PRAGMATICS
@@ -54,7 +55,7 @@ object AdaptiveRemediationPlanner {
 
     fun summarize(observations: List<LearningObservationEntity>): List<SkillEvidenceSnapshot> {
         val scored = observations
-            .filter { it.isValid && it.scorePercent != null }
+            .filter { it.isValid && it.scorePercent != null && !isAssisted(it.dimensionsJson) }
             .mapNotNull { observation ->
                 val skill = C1SkillDomain.fromId(observation.skillId)
                     ?: skillFor(observation.taskType, observation.pillarId)
@@ -108,7 +109,7 @@ object AdaptiveRemediationPlanner {
     fun createPlan(evidence: List<SkillEvidenceSnapshot>): AdaptiveRemediationPlan? {
         val focus = evidence
             .filter {
-                it.assessmentCount > 0 &&
+                it.assessmentCount >= 2 &&
                     it.averageScorePercent != null &&
                     it.averageScorePercent < 82
             }
@@ -139,6 +140,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Bedeutung, Rektion und Register der schwächsten Kollokation im Kontext sicher abrufen."
             C1SkillDomain.PRAGMATICS -> "Intention, Register und Gesprächswirkung in einer kontextgebundenen Reaktion passend steuern."
             C1SkillDomain.TRANSFER -> "Die geübte Sprachhandlung in einen neuen, nicht eingeübten Kontext übertragen."
+            C1SkillDomain.RETENTION -> "Bekannte Kollokationen nach zeitlichem Abstand ohne Hinweis zuverlässig abrufen."
         }
         val dimensionTarget = focus.weakestDimension?.let { dimension ->
             "$dimension (${focus.weakestDimensionScorePercent}%)"
@@ -155,6 +157,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Vervollständige eine neue Kollokation und formuliere damit einen eigenen Satz im passenden Register."
             C1SkillDomain.PRAGMATICS -> "Reagiere auf einen Gegenimpuls; signalisiere zuerst Verständnis und formuliere dann eine passende Nuance."
             C1SkillDomain.TRANSFER -> "Bearbeite eine neue Situation mit veränderter Rolle und Zielsetzung, ohne die Übungsformulierung zu übernehmen."
+            C1SkillDomain.RETENTION -> "Rufe die Bedeutung und Rektion einer bekannten Kollokation ohne Karte oder Hinweis ab."
         }
         val targetedConstraint = if (dimensionTarget == null) constraint else {
             "$constraint Zielbereich: $dimensionTarget."
@@ -173,6 +176,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Nach mindestens 24 Stunden die Kollokation in einem neuen Registerkontext produktiv verwenden."
             C1SkillDomain.PRAGMATICS -> "Nach mindestens 24 Stunden auf einen neuen Gesprächsgegenstand mit derselben kommunikativen Funktion reagieren."
             C1SkillDomain.TRANSFER -> "Nach mindestens 24 Stunden die Sprachhandlung in einer neuen Rolle ohne Vorentlastung zeigen."
+            C1SkillDomain.RETENTION -> "Nach mindestens 48 Stunden dieselbe Kollokation in einem neuen Beispielsatz abrufen."
         }
         val change = focus.recentChangePoints?.let { " · letzte Veränderung ${if (it >= 0) "+" else ""}$it Punkte" }.orEmpty()
         return AdaptiveRemediationPlan(
@@ -235,6 +239,13 @@ object AdaptiveRemediationPlanner {
         C1SkillDomain.VOCABULARY -> C1Pillar.NOMEN_VERB
         C1SkillDomain.PRAGMATICS -> C1Pillar.MODALPARTIKELN
         C1SkillDomain.TRANSFER -> C1Pillar.RHETORIK
+        C1SkillDomain.RETENTION -> C1Pillar.NOMEN_VERB
+    }
+
+    private fun isAssisted(dimensionsJson: String): Boolean = try {
+        JSONObject(dimensionsJson).optBoolean("assisted", false)
+    } catch (_: JSONException) {
+        false
     }
 
     private fun parseDimensionScores(json: String): Map<String, Int> = try {

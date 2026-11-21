@@ -1,9 +1,11 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,6 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -31,15 +35,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.ErrorPatternEngine
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ErrorArchetype
+import com.example.ui.components.ThemeIcon
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 @Composable
@@ -55,6 +68,7 @@ fun LearningOutcomesScreen(
     onSaveBenchmark: (
         String, String, String, String, Int, Int, Int, String
     ) -> Unit,
+    onOpenProfile: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uriHandler = LocalUriHandler.current
@@ -66,6 +80,9 @@ fun LearningOutcomesScreen(
     var fluency by remember { mutableFloatStateOf(3f) }
     var pronunciation by remember { mutableFloatStateOf(3f) }
     var interaction by remember { mutableFloatStateOf(3f) }
+    val activeSkillEvidence = remember(controlState.skillEvidence) {
+        controlState.skillEvidence.filter { it.assessmentCount > 0 }
+    }
 
     Column(
         modifier = modifier
@@ -74,141 +91,256 @@ fun LearningOutcomesScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Lernwirkung & Benchmark", style = MaterialTheme.typography.headlineSmall)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Lernwirkung & Benchmark",
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.headlineSmall
+            )
+            IconButton(
+                onClick = onOpenProfile,
+                modifier = Modifier.semantics { contentDescription = "Profil öffnen" }
+            ) {
+                ThemeIcon(
+                    icon = AppIcon.PROFILE,
+                    tint = LocalVibePalette.current.primaryAccent
+                )
+            }
+        }
         Text("Diese Kennzahlen nutzen tatsächliche Antworten statt Aktivitätsabschluss.")
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ProgressRingMetric(
+                label = "Interne Funktions-C1-Schätzung",
+                value = controlState.functionalC1ReadinessPercent.takeIf {
+                    controlState.hasFunctionalReadinessEvidence
+                },
+                missingText = if (controlState.hasFunctionalReadinessEvidence) null
+                else "noch keine passende bewertete Evidenz",
+                icon = AppIcon.LEARN,
+                accent = LocalVibePalette.current.primaryAccent,
+                modifier = Modifier.weight(1f)
+            )
+            ProgressRingMetric(
+                label = "Interne Prüfungsbereitschafts-Schätzung",
+                value = controlState.examReadinessPercent.takeIf {
+                    controlState.hasExamReadinessEvidence
+                },
+                missingText = if (controlState.hasExamReadinessEvidence) null
+                else "noch keine passende bewertete Evidenz",
+                icon = AppIcon.MISSION,
+                accent = LocalVibePalette.current.secondaryAccent,
+                modifier = Modifier.weight(1f)
+            )
+            ProgressRingMetric(
+                label = "Antwortzeitindex",
+                value = controlState.precisionTelemetry.automaticityIndexPercent,
+                missingText = if (controlState.precisionTelemetry.automaticityIndexPercent == null) {
+                    "noch keine Daten"
+                } else {
+                    null
+                },
+                icon = AppIcon.SPEAK,
+                accent = LocalVibePalette.current.tertiaryAccent,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        activeSkillEvidence.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                pair.forEach { skillEvidence ->
+                    CategoryTile(
+                        skill = skillEvidence.skill,
+                        percent = skillEvidence.averageScorePercent,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
+            }
+        }
+
         MasteryConstellation(controlState)
         ErrorDnaCard(controlState)
-        if (controlState.hasFunctionalReadinessEvidence) {
-            Text("Interne Funktions-C1-Schätzung: ${controlState.functionalC1ReadinessPercent}%")
-        } else {
-            Text("Funktions-C1-Schätzung: noch keine passende bewertete Evidenz")
-        }
-        if (controlState.hasExamReadinessEvidence) {
-            Text("Interne Prüfungsbereitschafts-Schätzung: ${controlState.examReadinessPercent}%")
-        } else {
-            Text("Prüfungsbereitschaft: noch keine passende bewertete Evidenz")
-        }
-        if (controlState.hasScoredSkillEvidence) {
-            Text(
-                "Sprachband: ${controlState.cefrLevel}. Diese interne Schätzung ist keine CEFR-Zertifizierung.",
-                color = LocalVibePalette.current.textSecondary
-            )
-        } else {
-            Text("Sprachband: noch nicht eingestuft")
-        }
-        Text("Antwortzeitindex: ${controlState.precisionTelemetry.automaticityIndexPercent?.let { "$it%" } ?: "noch keine Daten"}")
-        Text("Median-Latenz: ${controlState.precisionTelemetry.medianResponseSeconds?.let { "${it}s" } ?: "noch keine Daten"}")
-
-        Text("Deine persönliche Baseline & Lernverläufe", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Der erste gültige Wert je Aufgabenformat ist dein persönlicher Ausgangspunkt; spätere Werte stammen aus neuen Aufgaben.",
-            style = MaterialTheme.typography.bodySmall,
-            color = LocalVibePalette.current.textSecondary
-        )
-        val comparableGroups = observations
-            .filter { it.isValid && it.scorePercent != null }
-            .groupBy { it.taskType to it.itemVersion }
-            .entries
-            .sortedByDescending { entry -> entry.value.minOfOrNull { it.createdAt } ?: Long.MAX_VALUE }
-            .take(6)
-        if (comparableGroups.isEmpty()) {
-            Text("Deine Baseline entsteht mit den ersten bewerteten Aufgaben.")
-        } else {
-            comparableGroups.forEach { (key, group) ->
-                val ordered = group.sortedBy { it.createdAt }
-                val firstScore = ordered.first().scorePercent ?: return@forEach
-                val latestScore = ordered.last().scorePercent ?: return@forEach
-                Text("${key.first} · ${key.second}", style = MaterialTheme.typography.labelLarge)
-                Text("Baseline: $firstScore%")
-                if (ordered.size == 1) {
-                    Text("Noch kein späterer Vergleich vorhanden.")
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = LocalVibePalette.current.cardSurface,
+            border = BorderStroke(1.dp, LocalVibePalette.current.borderStroke)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (controlState.hasScoredSkillEvidence) {
+                    Text(
+                        "Sprachband: ${controlState.cefrLevel}. Diese interne Schätzung ist keine CEFR-Zertifizierung.",
+                        color = LocalVibePalette.current.textSecondary
+                    )
                 } else {
-                    Text(
-                        "${ordered.size} gültige Bewertungen · zuletzt $latestScore% " +
-                            "(${if (latestScore >= firstScore) "+" else ""}${latestScore - firstScore} pp seit Baseline)"
-                    )
-                    ordered.groupBy { it.createdAt / 604_800_000L }
-                        .toSortedMap()
-                        .entries
-                        .toList()
-                        .takeLast(4)
-                        .forEach { (week, weekly) ->
-                            val average = weekly.mapNotNull { it.scorePercent }.average().toInt()
-                            val weekStart = java.util.Date(week * 604_800_000L)
-                            val weekLabel = java.text.SimpleDateFormat(
-                                "yyyy-MM-dd",
-                                java.util.Locale.getDefault()
-                            ).format(weekStart)
-                            Text("Woche ab $weekLabel: $average% (${weekly.size} Bewertungen)")
+                    Text("Sprachband: noch nicht eingestuft")
+                }
+                Text(
+                    "Median-Latenz: ${controlState.precisionTelemetry.medianResponseSeconds?.let { "${it}s" } ?: "noch keine Daten"}"
+                )
+
+                Text("Deine persönliche Baseline & Lernverläufe", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Der erste gültige Wert je Aufgabenformat ist dein persönlicher Ausgangspunkt; spätere Werte stammen aus neuen Aufgaben.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = LocalVibePalette.current.textSecondary
+                )
+                val comparableGroups = observations
+                    .filter { it.isValid && it.scorePercent != null }
+                    .groupBy { it.taskType to it.itemVersion }
+                    .entries
+                    .sortedByDescending { entry -> entry.value.minOfOrNull { it.createdAt } ?: Long.MAX_VALUE }
+                    .take(6)
+                if (comparableGroups.isEmpty()) {
+                    Text("Deine Baseline entsteht mit den ersten bewerteten Aufgaben.")
+                } else {
+                    comparableGroups.forEach { (key, group) ->
+                        val ordered = group.sortedBy { it.createdAt }
+                        val firstScore = ordered.first().scorePercent ?: return@forEach
+                        val latestScore = ordered.last().scorePercent ?: return@forEach
+                        Text("${key.first} · ${key.second}", style = MaterialTheme.typography.labelLarge)
+                        Text("Baseline: $firstScore%")
+                        if (ordered.size == 1) {
+                            Text("Noch kein späterer Vergleich vorhanden.")
+                        } else {
+                            Text(
+                                "${ordered.size} gültige Bewertungen · zuletzt $latestScore% " +
+                                    "(${if (latestScore >= firstScore) "+" else ""}${latestScore - firstScore} pp seit Baseline)"
+                            )
+                            ordered.groupBy { it.createdAt / 604_800_000L }
+                                .toSortedMap()
+                                .entries
+                                .toList()
+                                .takeLast(4)
+                                .forEach { (week, weekly) ->
+                                    val average = weekly.mapNotNull { it.scorePercent }.average().toInt()
+                                    val weekStart = java.util.Date(week * 604_800_000L)
+                                    val weekLabel = java.text.SimpleDateFormat(
+                                        "yyyy-MM-dd",
+                                        java.util.Locale.getDefault()
+                                    ).format(weekStart)
+                                    Text("Woche ab $weekLabel: $average% (${weekly.size} Bewertungen)")
+                                }
                         }
+                    }
                 }
             }
         }
 
-        Text("Generierte Inhalte & Qualität", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Geprüfte adaptive Inhalte werden versioniert. Fehler melden setzt eine frühere freigegebene Version zurück oder deaktiviert den Inhalt.",
-            style = MaterialTheme.typography.bodySmall,
-            color = LocalVibePalette.current.textSecondary
-        )
-        generatedContentActionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        val activeGeneratedContent = generatedContentVersions
-            .filter { it.isActive && it.qualityStatus == "APPROVED" }
-            .take(8)
-        if (activeGeneratedContent.isEmpty()) {
-            Text("Noch keine versionierten adaptiven Inhalte vorhanden.")
-        } else {
-            activeGeneratedContent.forEach { version ->
-                val hasFallback = generatedContentVersions.any {
-                    it.contentKey == version.contentKey &&
-                        it.versionId != version.versionId &&
-                        it.qualityStatus == "APPROVED"
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        "${version.contentType} · v${version.versionNumber} · ${version.modelVersion}",
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                    Text(
-                        "Prompt ${version.promptVersion} · ${version.qualityStatus}",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    version.sourceResourceTitle?.let { title ->
-                        version.sourceResourceUrl?.let { url ->
-                            TextButton(onClick = { uriHandler.openUri(url) }) {
-                                Text("Quelle: $title")
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = LocalVibePalette.current.cardSurface,
+            border = BorderStroke(1.dp, LocalVibePalette.current.borderStroke)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Generierte Inhalte & Qualität", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Geprüfte adaptive Inhalte werden versioniert. Fehler melden setzt eine frühere freigegebene Version zurück oder deaktiviert den Inhalt.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = LocalVibePalette.current.textSecondary
+                )
+                generatedContentActionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                val activeGeneratedContent = generatedContentVersions
+                    .filter { it.isActive && it.qualityStatus == "APPROVED" }
+                    .take(8)
+                if (activeGeneratedContent.isEmpty()) {
+                    Text("Noch keine versionierten adaptiven Inhalte vorhanden.")
+                } else {
+                    activeGeneratedContent.forEach { version ->
+                        val hasFallback = generatedContentVersions.any {
+                            it.contentKey == version.contentKey &&
+                                it.versionId != version.versionId &&
+                                it.qualityStatus == "APPROVED"
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                "${version.contentType} · v${version.versionNumber} · ${version.modelVersion}",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                            Text(
+                                "Prompt ${version.promptVersion} · ${version.qualityStatus}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            version.sourceResourceTitle?.let { title ->
+                                version.sourceResourceUrl?.let { url ->
+                                    TextButton(onClick = { uriHandler.openUri(url) }) {
+                                        Text("Quelle: $title")
+                                    }
+                                }
                             }
+                            TextButton(onClick = { onRejectGeneratedContentVersion(version.versionId) }) {
+                                Text(
+                                    if (hasFallback) "Fehler melden & vorherige Version wiederherstellen"
+                                    else "Fehler melden & Inhalt deaktivieren"
+                                )
+                            }
+                            HorizontalDivider()
                         }
                     }
-                    TextButton(onClick = { onRejectGeneratedContentVersion(version.versionId) }) {
-                        Text(
-                            if (hasFallback) "Fehler melden & vorherige Version wiederherstellen"
-                            else "Fehler melden & Inhalt deaktivieren"
-                        )
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = LocalVibePalette.current.cardSurface,
+            border = BorderStroke(1.dp, LocalVibePalette.current.borderStroke)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Sprechverlauf (${recordings.size})", style = MaterialTheme.typography.titleMedium)
+                recordingActionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                recordings.take(12).forEach { recording ->
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("${recording.promptId} · ${recording.createdAt}")
+                        Text(recording.transcript)
+                        Text(if (recording.audioUri == null) "Nur Transkript gespeichert" else "Audio lokal gespeichert")
+                        TextButton(onClick = { onDeleteRecording(recording.recordingId) }) {
+                            Text("Aufnahme und Bewertung löschen")
+                        }
+                        HorizontalDivider()
                     }
-                    HorizontalDivider()
                 }
             }
         }
 
-        Text("Sprechverlauf (${recordings.size})", style = MaterialTheme.typography.titleMedium)
-        recordingActionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        recordings.take(12).forEach { recording ->
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("${recording.promptId} · ${recording.createdAt}")
-                Text(recording.transcript)
-                Text(if (recording.audioUri == null) "Nur Transkript gespeichert" else "Audio lokal gespeichert")
-                TextButton(onClick = { onDeleteRecording(recording.recordingId) }) {
-                    Text("Aufnahme und Bewertung löschen")
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = LocalVibePalette.current.cardSurface,
+            border = BorderStroke(1.dp, LocalVibePalette.current.borderStroke)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Warum der Controller entscheidet", style = MaterialTheme.typography.titleMedium)
+                controlState.decisionFeed.take(6).forEach { decision ->
+                    Text("${decision.titleDe}: ${decision.detailDe}")
+                    Text("Evidenz: ${decision.metricBadge}")
                 }
-                HorizontalDivider()
             }
-        }
-
-        Text("Warum der Controller entscheidet", style = MaterialTheme.typography.titleMedium)
-        controlState.decisionFeed.take(6).forEach { decision ->
-            Text("${decision.titleDe}: ${decision.detailDe}")
-            Text("Evidenz: ${decision.metricBadge}")
         }
 
         Text("Menschlich geratetes Sprech-Benchmark", style = MaterialTheme.typography.titleMedium)
@@ -235,16 +367,147 @@ fun LearningOutcomesScreen(
 }
 
 @Composable
+private fun ProgressRingMetric(
+    label: String,
+    value: Int?,
+    missingText: String?,
+    icon: AppIcon,
+    accent: Color,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            modifier = Modifier.size(68.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(
+                progress = { value?.coerceIn(0, 100)?.div(100f) ?: 0f },
+                modifier = Modifier.fillMaxSize(),
+                color = accent,
+                trackColor = palette.elevatedSurface,
+                strokeWidth = 5.dp
+            )
+            Text(
+                text = value?.let { "$it%" } ?: "—",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = if (value == null) palette.textSecondary else palette.textPrimary
+            )
+        }
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ThemeIcon(
+                icon = icon,
+                modifier = Modifier.size(14.dp),
+                tint = accent
+            )
+            Text(
+                text = label,
+                modifier = Modifier.padding(start = 4.dp),
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textPrimary,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        missingText?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun CategoryTile(
+    skill: C1SkillDomain,
+    percent: Int?,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val icon = iconForSkill(skill)
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ThemeIcon(icon = icon, modifier = Modifier.size(18.dp), tint = palette.primaryAccent)
+                Text(
+                    text = skill.labelDe,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = percent?.let { "$it%" } ?: "—",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textSecondary
+                )
+            }
+            LinearProgressIndicator(
+                progress = { percent?.coerceIn(0, 100)?.div(100f) ?: 0f },
+                color = palette.primaryAccent,
+                trackColor = palette.elevatedSurface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .clip(RoundedCornerShape(99.dp))
+            )
+        }
+    }
+}
+
+private fun iconForSkill(skill: C1SkillDomain): AppIcon = when (skill) {
+    C1SkillDomain.LISTENING -> AppIcon.LISTENING
+    C1SkillDomain.READING -> AppIcon.READING
+    C1SkillDomain.SPEAKING -> AppIcon.SPEAK
+    C1SkillDomain.WRITING -> AppIcon.WRITING
+    C1SkillDomain.GRAMMAR -> AppIcon.GRAMMAR
+    C1SkillDomain.VOCABULARY -> AppIcon.VOCABULARY
+    C1SkillDomain.PRAGMATICS -> AppIcon.CONVERSATION
+    C1SkillDomain.TRANSFER -> AppIcon.MISSION
+    C1SkillDomain.RETENTION -> AppIcon.STREAK
+}
+
+@Composable
 private fun MasteryConstellation(controlState: MasterControlState) {
     val palette = LocalVibePalette.current
-    val bySkill = remember(controlState.skillEvidence) {
-        controlState.skillEvidence.associateBy { it.skill }
+    val evidence = remember(controlState.skillEvidence) {
+        controlState.skillEvidence.filter { it.assessmentCount > 0 }
     }
-    val skills = C1SkillDomain.entries
-    val connections = listOf(
-        0 to 1, 1 to 2, 2 to 3, 4 to 5, 5 to 6, 6 to 7,
-        0 to 4, 1 to 5, 2 to 6, 3 to 7, 0 to 5, 2 to 7
-    )
+    val skills = evidence.map { it.skill }
+    val skillIndices = skills.mapIndexed { index, skill -> skill.id to index }.toMap()
+    val hypotheses = ErrorPatternEngine.skillHypotheses.filter {
+        it.fromSkillId in skillIndices && it.toSkillId in skillIndices
+    }
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -262,47 +525,59 @@ private fun MasteryConstellation(controlState: MasterControlState) {
                 color = palette.textPrimary
             )
             Text(
-                "Farbe zeigt den letzten evidenzbasierten Stand; Grau bedeutet: noch nicht bewertet.",
+                "Jeder Knoten beruht auf bewerteter Datenbank-Evidenz. Verbindungen sind kuratierte Hypothesen, keine Kausalbelege.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
-            Box(
-                modifier = Modifier.fillMaxWidth().height(188.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val points = skills.indices.map { index ->
-                        androidx.compose.ui.geometry.Offset(
-                            x = size.width * ((index % 4) + 0.5f) / 4f,
-                            y = size.height * (if (index < 4) 0.25f else 0.75f)
-                        )
-                    }
-                    connections.forEach { (from, to) ->
-                        drawLine(
-                            color = palette.borderStroke.copy(alpha = 0.75f),
-                            start = points[from],
-                            end = points[to],
-                            strokeWidth = 1.5.dp.toPx()
-                        )
-                    }
-                }
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.SpaceBetween
+            if (skills.isEmpty()) {
+                Text("Noch keine bewertete Fähigkeit für die Konstellation.")
+            } else {
+                val rows = skills.chunked(4)
+                Box(
+                    modifier = Modifier.fillMaxWidth().height((rows.size * 96).dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    repeat(2) { row ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            repeat(4) { column ->
-                                val skill = skills[row * 4 + column]
-                                SkillConstellationNode(skill, bySkill[skill])
+                    Canvas(Modifier.fillMaxSize()) {
+                        val points = skills.indices.map { index ->
+                            val row = index / 4
+                            val column = index % 4
+                            androidx.compose.ui.geometry.Offset(
+                                x = size.width * (column + 0.5f) / rows[row].size,
+                                y = size.height * (row + 0.5f) / rows.size
+                            )
+                        }
+                        hypotheses.forEach { edge ->
+                            val from = skillIndices.getValue(edge.fromSkillId)
+                            val to = skillIndices.getValue(edge.toSkillId)
+                            drawLine(
+                                color = palette.borderStroke.copy(alpha = 0.75f),
+                                start = points[from],
+                                end = points[to],
+                                strokeWidth = 1.5.dp.toPx()
+                            )
+                        }
+                    }
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        rows.forEach { rowSkills ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                rowSkills.forEach { skill ->
+                                    SkillConstellationNode(
+                                        skill,
+                                        evidence.firstOrNull { it.skill == skill }
+                                    )
+                                }
                             }
                         }
                     }
                 }
+                hypotheses.forEach { edge -> Text(edge.label, style = MaterialTheme.typography.labelSmall) }
             }
         }
     }
@@ -369,13 +644,8 @@ private fun SkillConstellationNode(
 @Composable
 private fun ErrorDnaCard(controlState: MasterControlState) {
     val palette = LocalVibePalette.current
-    val recurringPatterns = remember(controlState.unresolvedMistakes) {
-        controlState.unresolvedMistakes
-            .groupBy { it.archetypeId }
-            .mapValues { (_, mistakes) -> mistakes.sumOf { it.occurrences } }
-            .toList()
-            .sortedByDescending { it.second }
-            .take(3)
+    val diagnoses = remember(controlState.errorPatternDiagnoses) {
+        controlState.errorPatternDiagnoses.take(3)
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -392,26 +662,36 @@ private fun ErrorDnaCard(controlState: MasterControlState) {
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary
             )
-            if (recurringPatterns.isEmpty()) {
+            if (diagnoses.isEmpty()) {
                 Text(
-                    "Noch kein wiederkehrendes Fehlermuster erkannt.",
+                    "Noch kein durch bewertete Antworten belegtes wiederkehrendes Fehlermuster.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
             } else {
-                recurringPatterns.forEach { (id, count) ->
-                    val archetype = ErrorArchetype.entries.firstOrNull { it.id == id }
+                diagnoses.forEach { diagnosis ->
+                    val archetype = ErrorArchetype.entries.firstOrNull {
+                        it.id == diagnosis.archetypeId
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = archetype?.labelDe ?: id,
+                            text = archetype?.labelDe ?: diagnosis.archetypeId,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = if (count > 1) palette.goldAccent else palette.textPrimary
+                            color = if (diagnosis.observationCount > 1) palette.goldAccent else palette.textPrimary
                         )
                         Text(
-                            text = "${count}× beobachtet · ${archetype?.diagnosticTip.orEmpty()}",
+                            text = diagnosis.statement,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )
+                        Text(
+                            text = "Evidenz-IDs: ${diagnosis.evidenceObservationIds.joinToString()}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                        archetype?.diagnosticTip?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
                     }
                 }
             }

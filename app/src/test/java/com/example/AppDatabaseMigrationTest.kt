@@ -19,7 +19,7 @@ class AppDatabaseMigrationTest {
     @Test
     fun `shipped version 3 migrates to current schema without dropping learner data`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val callback = object : SupportSQLiteOpenHelper.Callback(10) {
+        val callback = object : SupportSQLiteOpenHelper.Callback(15) {
             override fun onCreate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     """CREATE TABLE pillar_mastery (
@@ -38,8 +38,22 @@ class AppDatabaseMigrationTest {
                     )"""
                 )
                 db.execSQL("INSERT INTO ai_generated_quiz (id, pillarId) VALUES ('legacy-quiz', 'rhetorik')")
+                db.execSQL(
+                    """CREATE TABLE srs_card_state (
+                        cardId TEXT NOT NULL PRIMARY KEY,
+                        stabilityDays REAL NOT NULL,
+                        difficulty REAL NOT NULL,
+                        repetitions INTEGER NOT NULL,
+                        lapses INTEGER NOT NULL,
+                        nextReviewAt INTEGER NOT NULL,
+                        lastQuality INTEGER NOT NULL
+                    )"""
+                )
+                db.execSQL(
+                    "INSERT INTO srs_card_state VALUES ('legacy-card', 5.0, 4.0, 2, 0, 5000, 3)"
+                )
                 var version = 3
-                while (version < 10) {
+                while (version < 15) {
                     val migration = AppDatabase.migrations.single { it.startVersion == version }
                     migration.migrate(db)
                     version = migration.endVersion
@@ -73,8 +87,20 @@ class AppDatabaseMigrationTest {
             assertColumnExists(db, "ai_generated_quiz", "sourceResourceAccessNote")
             assertColumnExists(db, "adaptive_learning_tasks", "sourceResourceAccessNote")
             assertColumnExists(db, "adaptive_task_prompts", "sourceResourceAccessNote")
+            assertColumnExists(db, "srs_card_state", "lastReviewedAt")
             assertTableExists(db, "generated_content_versions")
             assertTableExists(db, "daily_activity")
+            assertTableExists(db, "mastery_events")
+            assertTableExists(db, "content_gate_results")
+            assertTableExists(db, "controller_decision_records")
+            assertTableExists(db, "reading_mission_steps")
+            assertTableExists(db, "offline_assessment_queue")
+            assertColumnExists(db, "assessment_results", "rubricVersion")
+            db.query("SELECT cardId, lastReviewedAt FROM srs_card_state WHERE cardId = 'legacy-card'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("legacy-card", cursor.getString(0))
+                assertEquals(0L, cursor.getLong(1))
+            }
         } finally {
             currentHelper.close()
         }
