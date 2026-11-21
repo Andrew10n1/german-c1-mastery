@@ -61,28 +61,56 @@ fun CoachHomeScreen(
     val dateLabel = remember {
         SimpleDateFormat("EEEE, d. MMMM", Locale.GERMAN).format(Date())
     }
+    val greeting = remember {
+        when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
+            in 5..10 -> "Guten Morgen."
+            in 11..17 -> "Guten Tag."
+            else -> "Guten Abend."
+        }
+    }
 
     DsScreen(modifier = modifier) {
-        DsScreenHeader(
-            kicker = dateLabel,
-            title = "Heute",
-            subtitle = "Willkommen zurück. Dein Coach hat ${queue.size} Sektoren · $totalMinutes Min für dich geplant.",
-            trailing = {
-                Box(
-                    modifier = Modifier
-                        .testTag("open_profile_btn")
-                        .semantics { contentDescription = "Einstellungen öffnen" }
-                        .clip(CircleShape)
-                        .clickable(onClick = onOpenProfile)
-                ) {
-                    DsIconChip(
-                        icon = AppIcon.SETTINGS,
-                        mood = DsMood.NEUTRAL,
-                        size = 44.dp
-                    )
-                }
+        // Editorial masthead: date kicker, big greeting, one quiet line.
+        // displaySmall resolves to the serif editorial face once the theme
+        // typography lands; no font is hardcoded here.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                Text(
+                    text = dateLabel.uppercase(Locale.GERMAN),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = greeting,
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Text(
+                    text = "Willkommen zurück. Dein Coach hat die heutige Session kuratiert · $totalMinutes Min.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
             }
-        )
+            Box(
+                modifier = Modifier
+                    .testTag("open_profile_btn")
+                    .semantics { contentDescription = "Einstellungen öffnen" }
+                    .clip(CircleShape)
+                    .clickable(onClick = onOpenProfile)
+            ) {
+                DsIconChip(
+                    icon = AppIcon.SETTINGS,
+                    mood = DsMood.NEUTRAL,
+                    size = 44.dp
+                )
+            }
+        }
 
         // Directive hero, daily goal, sector cards and the start CTA
         TodayPlanSections(
@@ -121,42 +149,24 @@ fun CoachHomeScreen(
             }
         }
 
-        // Cockpit stats
+        // Quiet stat row: two real signals, no metric grid competing with
+        // the featured session (editorial direction).
         DsSectionHeader(title = "Dein Stand")
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                DsStatTile(
-                    value = "${controlState.overallC1Index.toInt()}%",
-                    label = "C1 Index",
-                    mood = DsMood.PRIMARY,
-                    icon = AppIcon.PROGRESS,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = "${controlState.functionalC1ReadinessPercent}%",
-                    label = "Readiness",
-                    mood = DsMood.SECONDARY,
-                    icon = AppIcon.TACTICAL,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                DsStatTile(
-                    value = "${controlState.examReadinessPercent}%",
-                    label = "Exam",
-                    mood = DsMood.SUCCESS,
-                    icon = AppIcon.QUIZ,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = "${controlState.streakDays}",
-                    label = "Streak",
-                    mood = DsMood.GOLD,
-                    icon = AppIcon.STREAK,
-                    sublabel = "Tage in Folge",
-                    modifier = Modifier.weight(1f)
-                )
-            }
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+            DsStatTile(
+                value = "${controlState.overallC1Index.toInt()}%",
+                label = "C1 Index",
+                mood = DsMood.PRIMARY,
+                icon = AppIcon.PROGRESS,
+                modifier = Modifier.weight(1f)
+            )
+            DsStatTile(
+                value = "${controlState.functionalC1ReadinessPercent}%",
+                label = "Readiness",
+                mood = DsMood.SECONDARY,
+                icon = AppIcon.TACTICAL,
+                modifier = Modifier.weight(1f)
+            )
         }
 
         // Open mistakes the coach will prioritize

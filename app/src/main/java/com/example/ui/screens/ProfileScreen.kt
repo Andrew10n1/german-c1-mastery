@@ -124,9 +124,9 @@ fun ProfileScreen(
 
     DsScreen(modifier = modifier) {
         DsScreenHeader(
-            kicker = "Dein Studio",
-            title = "Du",
-            subtitle = "Dein echtes Niveau, dein Stil, dein Rhythmus."
+            kicker = "Dein Sprachprofil",
+            title = "Wo du gerade stehst.",
+            subtitle = "Dein echtes Niveau aus bewerteten Antworten — keine Punkte, keine Spielerei."
         )
 
         // Dein Niveau — evaluated proficiency only; never XP, minutes or completions
@@ -143,6 +143,37 @@ fun ProfileScreen(
                 )
             }
         } else {
+            // Competence dashboard: one real bar per evaluated skill
+            if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
+                DsCard {
+                    DsSectionHeader(title = "Sprachprofil")
+                    proficiencyProfile.demonstratedCompetencies
+                        .sortedByDescending { it.averageScorePercent }
+                        .take(5)
+                        .forEach { comp ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = comp.skill.labelDe,
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.textPrimary
+                                )
+                                Text(
+                                    text = "${comp.averageScorePercent}",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.accentFor(DsMood.PRIMARY)
+                                )
+                            }
+                            DsLinearProgress(
+                                progress = (comp.averageScorePercent / 100f).coerceIn(0f, 1f),
+                                mood = DsMood.PRIMARY
+                            )
+                        }
+                }
+            }
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
                 DsCard {
                     DsSectionHeader(title = "Das kannst du schon")
