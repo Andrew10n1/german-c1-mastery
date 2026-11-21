@@ -69,6 +69,11 @@ import com.example.ui.theme.tactilePressScale
  * colors, radii and icon sets while sharing layout, motion and depth rules.
  * Screens compose these primitives; they do not invent local styling.
  *
+ * Density principle (from first user review): glanceable over exhaustive.
+ * One focal hero per screen, 1-2 lines max per text block (truncate with
+ * ellipsis, never paragraphs), compact cards, tight vertical rhythm. Detail
+ * belongs behind taps, not on the first screen.
+ *
  * Reference implementation: DailyPlanNavigatorScreen (Tagesplan).
  */
 
@@ -87,9 +92,9 @@ object DsSpace {
     /** Standard horizontal screen padding. */
     val screenX = 18.dp
     /** Standard vertical rhythm between sections. */
-    val sectionGap = 28.dp
+    val sectionGap = 22.dp
     /** Gap between cards inside a section. */
-    val cardGap = 14.dp
+    val cardGap = 10.dp
 }
 
 /** Semantic accent roles. Resolve against the active vibe palette. */

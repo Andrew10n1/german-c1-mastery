@@ -106,7 +106,9 @@ fun DailyPlanNavigatorScreen(
             Text(
                 text = directive.rationale,
                 style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
+                color = palette.textSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -226,24 +228,18 @@ private fun DailyBeatPlanCard(beat: DailySessionBeat) {
                     text = beat.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = beat.controllerReason,
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                DsPill(text = "${beat.estimatedMinutes} Min", mood = DsMood.NEUTRAL, icon = AppIcon.TIMER)
-                DsPill(text = beat.targetPillar.shortLabel, mood = mood)
-            }
+            DsPill(text = "${beat.estimatedMinutes} Min", mood = DsMood.NEUTRAL, icon = AppIcon.TIMER)
         }
         beat.adaptation?.let { adaptation ->
             Row(
