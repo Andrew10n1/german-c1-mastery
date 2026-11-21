@@ -99,6 +99,19 @@ import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.VisualMediationFunnelCard
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.visualIllustrationResFor
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsHeroCard
+import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsProgressRing
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsStatTile
+import com.example.ui.ds.accentFor
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -1256,13 +1269,6 @@ internal fun StintCompletedCard(
     onOpenEngine: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    val inf = rememberInfiniteTransition(label = "trophyGlow")
-    val haloScale by inf.animateFloat(
-        initialValue = 0.94f,
-        targetValue = 1.07f,
-        animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
-        label = "halo"
-    )
 
     val effectiveTrajectory = if (hasScoredEvidence) {
         adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
@@ -1275,61 +1281,35 @@ internal fun StintCompletedCard(
         "Noch nicht eingestuft"
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // HERO CHECKMARK BANNER
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = palette.imprintStageBg,
-            border = BorderStroke(1.5.dp, palette.tertiaryAccent.copy(alpha = 0.85f))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        Brush.linearGradient(
-                            listOf(
-                                palette.secondaryAccent.copy(alpha = 0.12f),
-                                palette.primaryAccent.copy(alpha = 0.06f),
-                                palette.imprintStageBg
-                            )
-                        )
-                    )
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+        // HERO — session complete
+        DsHeroCard(mood = DsMood.SUCCESS) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                DsProgressRing(
+                    progress = 1f,
+                    size = 88.dp,
+                    mood = DsMood.SUCCESS
                 ) {
-                Surface(
-                    modifier = Modifier
-                        .size(66.dp)
-                        .scale(haloScale),
-                    shape = CircleShape,
-                    color = palette.tertiaryAccent.copy(alpha = 0.18f),
-                    border = BorderStroke(1.6.dp, palette.tertiaryAccent)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            Icons.Rounded.EmojiEvents,
-                            contentDescription = "Session abgeschlossen",
-                            tint = palette.tertiaryAccent,
-                            modifier = Modifier.size(34.dp)
-                        )
-                    }
+                    Text(
+                        text = "✓",
+                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.SUCCESS)
+                    )
                 }
-
                 Text(
                     text = "LERNSESSION ABGESCHLOSSEN · ${adaptationSummary?.elapsedDurationMinutes ?: 0} MIN.",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.tertiaryAccent,
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.SUCCESS),
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Dein nächster Lernschritt wurde vorbereitet.",
+                    text = "Stark. Dein Coach hat deinen nächsten Lernschritt vorbereitet.",
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = palette.imprintStageText,
+                    color = palette.textPrimary,
                     textAlign = TextAlign.Center
                 )
                 Text(
@@ -1343,439 +1323,296 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary,
                     textAlign = TextAlign.Center
                 )
-                }
             }
         }
 
         // Session performance and the longer-term readiness estimate are separate measures.
-        Surface(
-            shape = RoundedCornerShape(22.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.2.dp, palette.primaryAccent.copy(alpha = 0.45f)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("post_session_completion_card")
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+        DsCard(modifier = Modifier.testTag("post_session_completion_card")) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            Icons.Rounded.CheckCircle,
-                            contentDescription = null,
-                            tint = palette.tertiaryAccent,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Text(
-                            text = "SITZUNGSERGEBNISSE",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
-                        )
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(99.dp),
-                        color = palette.primaryAccent.copy(alpha = 0.14f)
-                    ) {
-                        Text(
-                            text = effectiveTrajectory?.let { "C1-Trajektorie · $effectiveCefr · $it%" }
-                                ?: "C1-Trajektorie · noch keine bewertete Sprach-Evidenz",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                        )
-                    }
-                }
-
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = "Langfristige Readiness-Schätzung",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = palette.textPrimary
-                        )
-                        Text(
-                            text = effectiveTrajectory?.let { "$it% · interne Schätzung, nicht aus Abschlüssen" }
-                                ?: "Noch nicht einschätzbar",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.tertiaryAccent
-                        )
-                    }
-                    effectiveTrajectory?.let { trajectory ->
-                        LinearProgressIndicator(
-                            progress = { (trajectory / 100f).coerceIn(0f, 1f) },
-                            color = palette.tertiaryAccent,
-                            trackColor = palette.elevatedSurface,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                        )
-                    }
-                }
-
                 Text(
-                    text = "Bewertete Leistung: ${adaptationSummary?.averageScorePercent?.let { "$it%" } ?: "nicht erhoben"}" +
-                        " · Vergleichbare Veränderung: ${adaptationSummary?.comparableScoreChangePoints?.let { "${if (it >= 0) "+" else ""}$it Punkte" } ?: "noch nicht verfügbar"}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
+                    text = "SITZUNGSERGEBNISSE",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
                 )
+                DsPill(
+                    text = effectiveTrajectory?.let { "C1-Trajektorie · $effectiveCefr · $it%" }
+                        ?: "Noch keine bewertete Sprach-Evidenz",
+                    mood = DsMood.PRIMARY
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    StintMetricPill(
-                        "Abruf",
-                        adaptationSummary?.let { summary ->
-                            summary.retentionAccuracyPercent?.let { "$it% · ${summary.retentionReviewCount}" }
-                        } ?: "not tested",
-                        palette.primaryAccent,
-                        Modifier.weight(1f)
-                    )
-                    StintMetricPill(
-                        "Transfer",
-                        adaptationSummary?.let { summary ->
-                            summary.transferAverageScorePercent?.let { "$it% · ${summary.transferAssessmentCount}" }
-                        } ?: "not tested",
-                        palette.secondaryAccent,
-                        Modifier.weight(1f)
-                    )
-                    StintMetricPill(
-                        "Zeit",
-                        adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
-                        palette.tertiaryAccent,
-                        Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-
-        // 2. WHAT THE DIAGNOSTIC FOUND ("WAS DIE DIAGNOSE ZEIGT")
-        Surface(
-            shape = RoundedCornerShape(22.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.45f)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("post_session_diagnostic_card")
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            Icons.Rounded.Psychology,
-                            contentDescription = null,
-                            tint = palette.secondaryAccent,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Text(
-                            text = "2. WAS DIE DIAGNOSE ZEIGT",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.secondaryAccent
-                        )
-                    }
-                    if (adaptationSummary != null) {
-                        Surface(shape = RoundedCornerShape(99.dp), color = palette.secondaryAccent.copy(alpha = 0.14f)) {
-                            Text(
-                                text = "${adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—"} · " +
-                                    (adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—"),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.secondaryAccent,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
-                    }
-                }
-
-                if (adaptationSummary != null) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        StintMetricPill(
-                            "Präzision",
-                            adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—",
-                            palette.tertiaryAccent,
-                            Modifier.weight(1f)
-                        )
-                        StintMetricPill(
-                            "Reaktion",
-                            adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—",
-                            if ((adaptationSummary.medianLatencySeconds ?: 0f) > 12.5f) palette.warningRed else palette.secondaryAccent,
-                            Modifier.weight(1f)
-                        )
-                        StintMetricPill(
-                            "Offene Fehler",
-                            "${adaptationSummary.unresolvedMistakesCount}",
-                            if (adaptationSummary.unresolvedMistakesCount > 0) palette.warningRed else palette.tertiaryAccent,
-                            Modifier.weight(1f)
-                        )
-                    }
-
-                    if (adaptationSummary.automaticityVerdictDe.isNotBlank()) {
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = palette.elevatedSurface.copy(alpha = 0.85f),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = adaptationSummary.automaticityVerdictDe,
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                color = palette.textPrimary,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
-                            )
-                        }
-                    }
-
-                    if (adaptationSummary.weakestPillarLabel.isNotBlank() || adaptationSummary.strongestPillarLabel.isNotBlank()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            if (adaptationSummary.weakestPillarLabel.isNotBlank()) {
-                                Surface(
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = palette.primaryAccent.copy(alpha = 0.1f),
-                                    border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.3f))
-                                ) {
-                                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text("Engpass / Fokus", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                                        Text(
-                                            adaptationSummary.weakestPillarLabel,
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = palette.primaryAccent,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-                                }
-                            }
-                            if (adaptationSummary.strongestPillarLabel.isNotBlank()) {
-                                Surface(
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = palette.tertiaryAccent.copy(alpha = 0.1f),
-                                    border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.3f))
-                                ) {
-                                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text("Stärkste Säule", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                                        Text(
-                                            adaptationSummary.strongestPillarLabel,
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = palette.tertiaryAccent,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = palette.secondaryAccent)
-                        Text(
-                            text = "Diagnose-Telemetrie wird ausgewertet...",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-            }
-        }
-
-        // 3. WHAT THE CONTROLLER DECIDED ("ENTSCHEIDUNG DES CONTROLLERS")
-        if (adaptationSummary != null) {
-            Surface(
-                shape = RoundedCornerShape(22.dp),
-                color = palette.cardSurface,
-                border = BorderStroke(1.3.dp, palette.goldAccent.copy(alpha = 0.65f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("post_session_adaptation_card")
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                Icons.Rounded.AutoAwesome,
-                                contentDescription = null,
-                                tint = palette.goldAccent,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = "3. ENTSCHEIDUNG DES CONTROLLERS",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.goldAccent
-                            )
-                        }
-                        Surface(
-                            shape = RoundedCornerShape(99.dp),
-                            color = palette.goldAccent.copy(alpha = 0.18f)
-                        ) {
-                            Text(
-                                text = if (adaptationSummary.strategyChanged) "NEUE STRATEGIE" else "AKTIV",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.goldAccent,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
-                    }
-
                     Text(
-                        text = adaptationSummary.controllerDecisionHeadlineDe.ifBlank {
-                            "Strategie: ${adaptationSummary.strategyModeAfter.title}" +
-                                if (adaptationSummary.strategyChanged) " (Angepasst)" else " (Aktiv)"
-                        },
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        text = "Langfristige Readiness-Schätzung",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
-
                     Text(
-                        text = adaptationSummary.primaryAdaptationReasonDe,
+                        text = effectiveTrajectory?.let { "$it% · interne Schätzung" }
+                            ?: "Noch nicht einschätzbar",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.SUCCESS)
+                    )
+                }
+                effectiveTrajectory?.let { trajectory ->
+                    DsLinearProgress(
+                        progress = (trajectory / 100f).coerceIn(0f, 1f),
+                        mood = DsMood.SUCCESS
+                    )
+                }
+            }
+
+            Text(
+                text = "Bewertete Leistung: ${adaptationSummary?.averageScorePercent?.let { "$it%" } ?: "nicht erhoben"}" +
+                    " · Vergleichbare Veränderung: ${adaptationSummary?.comparableScoreChangePoints?.let { "${if (it >= 0) "+" else ""}$it Punkte" } ?: "noch nicht verfügbar"}",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
+            ) {
+                DsStatTile(
+                    value = adaptationSummary?.retentionAccuracyPercent?.let { "$it%" } ?: "—",
+                    label = "Abruf",
+                    sublabel = adaptationSummary?.retentionReviewCount?.let { "$it Wdh." },
+                    mood = DsMood.PRIMARY,
+                    modifier = Modifier.weight(1f)
+                )
+                DsStatTile(
+                    value = adaptationSummary?.transferAverageScorePercent?.let { "$it%" } ?: "—",
+                    label = "Transfer",
+                    sublabel = adaptationSummary?.transferAssessmentCount?.let { "$it Bew." },
+                    mood = DsMood.SECONDARY,
+                    modifier = Modifier.weight(1f)
+                )
+                DsStatTile(
+                    value = adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
+                    label = "Zeit",
+                    mood = DsMood.SUCCESS,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
+        // WHAT THE DIAGNOSTIC FOUND
+        DsCard(modifier = Modifier.testTag("post_session_diagnostic_card")) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "WAS DIE DIAGNOSE ZEIGT",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.SECONDARY)
+                )
+                if (adaptationSummary != null) {
+                    DsPill(
+                        text = "${adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—"} · " +
+                            (adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—"),
+                        mood = DsMood.SECONDARY
+                    )
+                }
+            }
+
+            if (adaptationSummary != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
+                ) {
+                    DsStatTile(
+                        value = adaptationSummary.sessionAccuracyPercent?.let { "$it%" } ?: "—",
+                        label = "Präzision",
+                        mood = DsMood.SUCCESS,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsStatTile(
+                        value = adaptationSummary.medianLatencySeconds?.let { "${it}s" } ?: "—",
+                        label = "Reaktion",
+                        mood = if ((adaptationSummary.medianLatencySeconds ?: 0f) > 12.5f) DsMood.DANGER else DsMood.SECONDARY,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsStatTile(
+                        value = "${adaptationSummary.unresolvedMistakesCount}",
+                        label = "Offen",
+                        mood = if (adaptationSummary.unresolvedMistakesCount > 0) DsMood.DANGER else DsMood.SUCCESS,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                if (adaptationSummary.automaticityVerdictDe.isNotBlank()) {
+                    Text(
+                        text = adaptationSummary.automaticityVerdictDe,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                }
+
+                if (adaptationSummary.weakestPillarLabel.isNotBlank() || adaptationSummary.strongestPillarLabel.isNotBlank()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
+                    ) {
+                        if (adaptationSummary.weakestPillarLabel.isNotBlank()) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                            ) {
+                                Text(
+                                    text = "Engpass / Fokus",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                                Text(
+                                    text = adaptationSummary.weakestPillarLabel,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.accentFor(DsMood.PRIMARY),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        if (adaptationSummary.strongestPillarLabel.isNotBlank()) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                            ) {
+                                Text(
+                                    text = "Stärkste Säule",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                                Text(
+                                    text = adaptationSummary.strongestPillarLabel,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.accentFor(DsMood.SUCCESS),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = palette.accentFor(DsMood.SECONDARY)
+                    )
+                    Text(
+                        text = "Diagnose-Telemetrie wird ausgewertet...",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
+                }
+            }
+        }
 
-                    if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            adaptationSummary.adjustedPillarsSummary.forEach { tag ->
-                                Surface(shape = RoundedCornerShape(99.dp), color = palette.tertiaryAccent.copy(alpha = 0.14f)) {
-                                    Text(
-                                        text = tag,
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = palette.tertiaryAccent,
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                                    )
-                                }
-                            }
-                            if (adaptationSummary.prunedLowRoiCount > 0) {
-                                Surface(shape = RoundedCornerShape(99.dp), color = palette.secondaryAccent.copy(alpha = 0.14f)) {
-                                    Text(
-                                        text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = palette.secondaryAccent,
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                                    )
-                                }
-                            }
+        // WHAT THE CONTROLLER DECIDED
+        if (adaptationSummary != null) {
+            DsCard(modifier = Modifier.testTag("post_session_adaptation_card")) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "ENTSCHEIDUNG DES CONTROLLERS",
+                        style = DsKickerStyle,
+                        color = palette.accentFor(DsMood.GOLD)
+                    )
+                    DsPill(
+                        text = if (adaptationSummary.strategyChanged) "Neue Strategie" else "Aktiv",
+                        mood = DsMood.GOLD
+                    )
+                }
+
+                Text(
+                    text = adaptationSummary.controllerDecisionHeadlineDe.ifBlank {
+                        "Strategie: ${adaptationSummary.strategyModeAfter.title}" +
+                            if (adaptationSummary.strategyChanged) " (Angepasst)" else " (Aktiv)"
+                    },
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+
+                Text(
+                    text = adaptationSummary.primaryAdaptationReasonDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+
+                if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        adaptationSummary.adjustedPillarsSummary.forEach { tag ->
+                            DsPill(text = tag, mood = DsMood.SUCCESS)
+                        }
+                        if (adaptationSummary.prunedLowRoiCount > 0) {
+                            DsPill(
+                                text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
+                                mood = DsMood.SECONDARY
+                            )
                         }
                     }
+                }
 
-                    if (adaptationSummary.nextStintPreviewTitles.isNotEmpty()) {
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = palette.elevatedSurface.copy(alpha = 0.72f),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(11.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Text(
-                                    text = "NÄCHSTER FOKUS",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.secondaryAccent
-                                )
-                                adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
-                                    Text(
-                                        text = line,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textPrimary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
+                if (adaptationSummary.nextStintPreviewTitles.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Text(
+                            text = "NÄCHSTER FOKUS",
+                            style = DsKickerStyle,
+                            color = palette.accentFor(DsMood.SECONDARY)
+                        )
+                        adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
+                            Text(
+                                text = line,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textPrimary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
             }
         }
 
-        // ACTIONS: PRIMARY RETURN TO SIMPLIFIED HOME OR START NEXT SESSION
-        Button(
-            onClick = onBackToHome,
-            colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .testTag("finish_session_to_home_btn")
-        ) {
-            val fg = contentColorOnAccent(palette.primaryAccent)
-            Icon(Icons.Rounded.Home, contentDescription = null, tint = fg)
-            Spacer(Modifier.width(8.dp))
-            Text(
-                "Zurück zur Übersicht (Home)",
-                color = fg,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+        // ACTIONS
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            DsGlowButton(
+                text = "Zurück zur Übersicht",
+                onClick = onBackToHome,
+                icon = AppIcon.CHEVRON_LEFT,
+                testTag = "finish_session_to_home_btn"
             )
-        }
-
-        OutlinedButton(
-            onClick = onNextStint,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.7f)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("start_next_stint_btn")
-        ) {
-            Icon(Icons.Rounded.Refresh, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                "Nächste Session direkt starten →",
-                color = palette.secondaryAccent,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+            DsGlowButton(
+                text = "Nächste Session direkt starten",
+                onClick = onNextStint,
+                mood = DsMood.SECONDARY,
+                icon = AppIcon.PLAY,
+                testTag = "start_next_stint_btn"
             )
-        }
-
-        TextButton(
-            onClick = onOpenEngine,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(Icons.Rounded.Tune, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("Stint-Länge, Theme & Engine anpassen", color = palette.textSecondary)
+            DsGhostAction(
+                text = "Stint-Länge, Theme & Engine anpassen",
+                onClick = onOpenEngine
+            )
         }
     }
 }

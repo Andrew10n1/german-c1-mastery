@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,17 +18,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.Button
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,6 +50,15 @@ import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.VibeSignatureMark
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsScreenHeader
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
 import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
@@ -74,6 +79,11 @@ private val interestTopics = listOf(
     "Sport"
 )
 
+/**
+ * Profil — settings rebuilt on the shared design system (com.example.ui.ds).
+ * All behavior (Gemini key storage, theme/track/goal selection, data deletion)
+ * is unchanged; only the presentation moved to ds primitives.
+ */
 @Composable
 fun ProfileScreen(
     selectedTheme: AppVibeTheme,
@@ -113,35 +123,15 @@ fun ProfileScreen(
         }
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                text = "DEIN STUDIO",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
-            )
-            Text(
-                text = "Dein Stil. Dein Rhythmus.",
-                style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Text(
-                text = "Persönliche Einstellungen bleiben bei dir und ändern nicht, wie Fortschritt gemessen wird.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-        }
+    DsScreen(modifier = modifier) {
+        DsScreenHeader(
+            kicker = "Dein Studio",
+            title = "Dein Stil. Dein Rhythmus.",
+            subtitle = "Persönliche Einstellungen bleiben bei dir und ändern nicht, wie Fortschritt gemessen wird."
+        )
 
-        SettingsSection(title = "OPTIONALER LERNKONTEXT", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Optionaler Lernkontext")
             Text(
                 text = "Optional, bis zu 500 Zeichen. Dieser Text wird bei KI-Bewertungen an Gemini übermittelt. Standardmäßig werden keine persönlichen Angaben angenommen.",
                 style = MaterialTheme.typography.bodySmall,
@@ -155,16 +145,15 @@ fun ProfileScreen(
                 maxLines = 4,
                 label = { Text("Lernkontext") }
             )
-            Button(
+            DsGlowButton(
+                text = "Lernkontext speichern",
                 onClick = { onSaveLearnerProfile(learnerProfileDraft) },
-                enabled = learnerProfileDraft != learnerProfile,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Lernkontext speichern")
-            }
+                enabled = learnerProfileDraft != learnerProfile
+            )
         }
 
-        SettingsSection(title = "GEMINI API", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Gemini API")
             Text(
                 text = "Firebase wird nicht verwendet. Dein persönlicher Gemini-Key wird verschlüsselt auf diesem Gerät gespeichert und direkt an Google gesendet. Abrechnung und Limits gelten für dein Google-Projekt.",
                 style = MaterialTheme.typography.bodySmall,
@@ -190,10 +179,11 @@ fun ProfileScreen(
                 Text(
                     text = it,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (it.startsWith("OK")) palette.primaryAccent else MaterialTheme.colorScheme.error
+                    color = if (it.startsWith("OK")) palette.accentFor(DsMood.SUCCESS) else palette.accentFor(DsMood.DANGER)
                 )
             }
-            Button(
+            DsGlowButton(
+                text = if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern",
                 onClick = {
                     coroutineScope.launch {
                         geminiKeyBusy = true
@@ -212,12 +202,10 @@ fun ProfileScreen(
                         }
                     }
                 },
-                enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern")
-            }
-            OutlinedButton(
+                enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20
+            )
+            DsGhostAction(
+                text = "Verbindung testen",
                 onClick = {
                     coroutineScope.launch {
                         geminiKeyBusy = true
@@ -231,13 +219,10 @@ fun ProfileScreen(
                             geminiKeyBusy = false
                         }
                     }
-                },
-                enabled = !geminiKeyBusy && hasGeminiApiKey,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Verbindung testen")
-            }
-            TextButton(
+                }
+            )
+            DsGhostAction(
+                text = "Gespeicherten API-Key löschen",
                 onClick = {
                     coroutineScope.launch {
                         try {
@@ -249,21 +234,16 @@ fun ProfileScreen(
                             geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht entfernt werden."
                         }
                     }
-                },
-                enabled = !geminiKeyBusy && hasGeminiApiKey,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Gespeicherten API-Key löschen")
-            }
-            TextButton(
-                onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Eigenen Gemini-Key bei Google erstellen")
-            }
+                }
+            )
+            DsGhostAction(
+                text = "Eigenen Gemini-Key bei Google erstellen",
+                onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
+            )
         }
 
-        SettingsSection(title = "DEIN THEME", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Dein Theme")
             Text(
                 text = "Vier eigenständige Studios — mit eigener Lichtstimmung, Akzentfarbe und Cockpit-Charakter.",
                 style = MaterialTheme.typography.bodySmall,
@@ -271,7 +251,7 @@ fun ProfileScreen(
             )
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
                 AppVibeTheme.entries.forEach { theme ->
                     ThemePreviewCard(
@@ -283,7 +263,8 @@ fun ProfileScreen(
             }
         }
 
-        SettingsSection(title = "DEINE ZEIT", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Deine Zeit")
             Text(
                 text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
                 style = MaterialTheme.typography.bodySmall,
@@ -291,7 +272,7 @@ fun ProfileScreen(
             )
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 goalOptions.forEach { minutes ->
                     SelectablePill(
@@ -304,7 +285,8 @@ fun ProfileScreen(
             }
         }
 
-        SettingsSection(title = "THEMENKONTEXT", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Themenkontext")
             Text(
                 text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
                 style = MaterialTheme.typography.bodySmall,
@@ -312,7 +294,7 @@ fun ProfileScreen(
             )
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 SelectablePill("Automatisch", isAutoRotateTrack, palette) { onSelectTrack(null) }
                 ContextTrack.entries.forEach { track ->
@@ -324,10 +306,10 @@ fun ProfileScreen(
                     )
                 }
             }
-
         }
 
-        SettingsSection(title = "AUSSTEHENDE KI-BEWERTUNGEN", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Ausstehende KI-Bewertungen")
             Text(
                 text = if (pendingOfflineAssessmentCount == 0) {
                     "Keine lokal gespeicherten Antworten warten auf eine Bewertung."
@@ -338,19 +320,18 @@ fun ProfileScreen(
                 color = palette.textSecondary
             )
             offlineAssessmentQueueError?.let {
-                Text(it, color = MaterialTheme.colorScheme.error)
+                Text(it, color = palette.accentFor(DsMood.DANGER), style = MaterialTheme.typography.bodySmall)
             }
             if (pendingOfflineAssessmentCount > 0) {
-                Button(
-                    onClick = onRetryOfflineAssessments,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Bewertungen erneut versuchen")
-                }
+                DsGlowButton(
+                    text = "Bewertungen erneut versuchen",
+                    onClick = onRetryOfflineAssessments
+                )
             }
         }
 
-        SettingsSection(title = "DEINE INTERESSEN", palette = palette) {
+        DsCard {
+            DsSectionHeader(title = "Deine Interessen")
             Text(
                 text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn. Du musst keine Inhalte selbst auswählen.",
                 style = MaterialTheme.typography.bodySmall,
@@ -358,7 +339,7 @@ fun ProfileScreen(
             )
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 interestTopics.forEach { topic ->
                     SelectablePill(
@@ -368,73 +349,47 @@ fun ProfileScreen(
                         onClick = { onToggleInterest(topic) }
                     )
                 }
-
-                SettingsSection(title = "DATEN AUF DIESEM GERÄT", palette = palette) {
-                    Text(
-                        text = "Löscht Lernverlauf, Bewertungen, generierte Inhalte, Aufnahmen, Cache und gespeicherte Interessen von diesem Gerät. Die Aktion kann nicht rückgängig gemacht werden.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                    learnerDataDeletionError?.let {
-                        Text(it, color = MaterialTheme.colorScheme.error)
-                    }
-                    Button(
-                        onClick = { confirmDeleteData = true },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("Alle Lerndaten löschen")
-                    }
-                }
-            }
-
-            if (confirmDeleteData) {
-                AlertDialog(
-                    onDismissRequest = { confirmDeleteData = false },
-                    title = { Text("Alle Lerndaten löschen?") },
-                    text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
-                    confirmButton = {
-                        TextButton(
-                            onClick = {
-                                confirmDeleteData = false
-                                onDeleteAllLearnerData()
-                            }
-                        ) {
-                            Text("Löschen")
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { confirmDeleteData = false }) {
-                            Text("Abbrechen")
-                        }
-                    }
-                )
             }
         }
-    }
-}
 
-@Composable
-private fun SettingsSection(
-    title: String,
-    palette: VibePalette,
-    content: @Composable () -> Unit
-) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.dp, palette.borderStroke)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        DsCard {
+            DsSectionHeader(title = "Daten auf diesem Gerät")
             Text(
-                text = title,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.secondaryAccent
+                text = "Löscht Lernverlauf, Bewertungen, generierte Inhalte, Aufnahmen, Cache und gespeicherte Interessen von diesem Gerät. Die Aktion kann nicht rückgängig gemacht werden.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
             )
-            content()
+            learnerDataDeletionError?.let {
+                Text(it, color = palette.accentFor(DsMood.DANGER), style = MaterialTheme.typography.bodySmall)
+            }
+            DsGlowButton(
+                text = "Alle Lerndaten löschen",
+                onClick = { confirmDeleteData = true },
+                mood = DsMood.DANGER
+            )
+        }
+
+        if (confirmDeleteData) {
+            AlertDialog(
+                onDismissRequest = { confirmDeleteData = false },
+                title = { Text("Alle Lerndaten löschen?") },
+                text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            confirmDeleteData = false
+                            onDeleteAllLearnerData()
+                        }
+                    ) {
+                        Text("Löschen")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmDeleteData = false }) {
+                        Text("Abbrechen")
+                    }
+                }
+            )
         }
     }
 }

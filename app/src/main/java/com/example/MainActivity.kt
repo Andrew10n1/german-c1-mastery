@@ -31,7 +31,6 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +56,7 @@ import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.DailyPlanNavigatorScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.ProfileScreen
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
@@ -427,10 +427,11 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_PROFILE) {
                         Column(modifier = Modifier.fillMaxSize()) {
-                            TextButton(
+                            DsGhostAction(
+                                text = "Zurück",
                                 onClick = { popOrGoHome() },
-                                modifier = Modifier.testTag("profile_back_btn")
-                            ) { Text("← Zurück") }
+                                testTag = "profile_back_btn"
+                            )
                             ProfileScreen(
                                 selectedTheme = vibeTheme,
                                 dailyGoalMinutes = state.dailyGoalMinutes,
