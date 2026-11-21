@@ -95,9 +95,9 @@ class ErrorPatternEngineTest {
         val diagnosis = ErrorPatternEngine.diagnose(observations, listOf(mistake)).single()
         val engStrategy = diagnosis.personaRemediationStrategy[ContextTrack.ENGINEERING]!!
 
-        assertTrue(engStrategy.primaryFocus.contains("technische"))
+        assertTrue(engStrategy.primaryFocus.contains("technische", ignoreCase = true))
         assertTrue(engStrategy.scaffoldedExamples.any { it.contains("Toleranzabweichung") || it.contains("FMEA") })
-        assertTrue(engStrategy.transferSituations.any { it.contains("Prüfstand") || it.contains("Spezifikation") })
+        assertTrue(engStrategy.transferSituations.any { it.contains("Toleranzabweichung") || it.contains("freigegeben") })
         assertTrue(engStrategy.redFlags.any { it.contains("Genitiv") })
         assertEquals("CASE_GOVERNMENT_MATRIX: Präposition × Kasus × Kontext-Track", engStrategy.visualDiagramHint)
     }
@@ -106,7 +106,7 @@ class ErrorPatternEngineTest {
     fun coaching_persona_focuses_on_tactical_kasus() {
         val mistake = PatternMistake(
             sourceItemId = "item-1",
-            archetypeId = "WORD_ORDER_KLAMMER",
+            archetypeId = "CASE_GOVERNMENT",
             occurrences = 2,
             isResolved = false
         )

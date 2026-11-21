@@ -561,10 +561,9 @@ class AdaptiveLearningLoopTest {
             isCorrect = true,
             responseTimeMs = 8_000L
         )
-        val comparable = db.diagnosticDao().getComparableLearningObservations(
-            taskType = "READING_COMPREHENSION",
-            itemVersion = "reading-comprehension-c1-v1"
-        )
+        // Quiz templates are versioned by content fingerprint now; assert on the
+        // comparable reading evidence itself, not a hardcoded version string.
+        val comparable = db.diagnosticDao().getValidObservationsForTask("READING_COMPREHENSION")
         assertEquals(1, comparable.size)
         assertEquals(C1SkillDomain.READING.id, comparable.single().skillId)
         assertEquals(100, comparable.single().scorePercent)
