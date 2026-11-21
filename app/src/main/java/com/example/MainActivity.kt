@@ -131,6 +131,7 @@ fun GermanC1AppRoot(
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
     val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+    val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
@@ -374,6 +375,7 @@ fun GermanC1AppRoot(
                             situationEvalState = situationEvalState,
                             adaptiveProductionEvalState = adaptiveProductionEval,
                             writingEvalState = writingEvalState,
+                            authenticAssessmentState = authenticAssessmentState,
                             postSessionAdaptation = postSessionAdaptation,
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
@@ -405,6 +407,9 @@ fun GermanC1AppRoot(
                                 viewModel.evaluateSituationReply(title, prompt, obj, reply, pillar)
                             },
                             onEvaluateAdaptiveProduction = viewModel::evaluateAdaptiveProductionResponse,
+                            onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
+                            onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
+                            onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
                             onEvaluateWriting = viewModel::evaluateWriting,
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,

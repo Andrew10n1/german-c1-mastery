@@ -42,6 +42,7 @@ import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
@@ -63,6 +64,7 @@ fun SessionPlayerScreen(
     situationEvalState: SituationEvalUiState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
+    authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
@@ -73,6 +75,9 @@ fun SessionPlayerScreen(
     onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
+    onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
+    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onResetAuthenticAssessment: () -> Unit = {},
     onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
@@ -107,6 +112,17 @@ fun SessionPlayerScreen(
     BackHandler {
         stopAudio()
         onExitToHome()
+    }
+
+    // Authentic lesson stage begins when its beat becomes active (freeze +
+    // crash recovery); assessment state resets when the beat changes.
+    LaunchedEffect(pinnedBeat?.id) {
+        pinnedBeat?.let { beat ->
+            if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                onBeginAuthenticStage(beat.authenticLessonId!!, beat.authenticLessonStageId!!)
+            }
+            onResetAuthenticAssessment()
+        }
     }
 
     LaunchedEffect(stintCompleted) {
@@ -218,6 +234,7 @@ fun SessionPlayerScreen(
                         controlState = controlState,
                         adaptiveProductionEvalState = adaptiveProductionEvalState,
                         writingEvalState = writingEvalState,
+                        authenticAssessmentState = authenticAssessmentState,
                         situationEvalState = situationEvalState,
                         spontaneousEvalState = spontaneousEvalState,
                         postSessionAdaptation = postSessionAdaptation,
@@ -233,6 +250,7 @@ fun SessionPlayerScreen(
                         onSubmitQuizProbe = onSubmitQuizProbe,
                         onEvaluateSituationReply = onEvaluateSituationReply,
                         onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
+                        onSubmitAuthenticStage = onSubmitAuthenticStage,
                         onEvaluateWriting = onEvaluateWriting,
                         onSaveWritingSubmission = onSaveWritingSubmission,
                         onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,

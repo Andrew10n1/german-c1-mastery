@@ -123,6 +123,16 @@ sealed interface AdaptiveProductionEvalUiState {
     data class Error(val promptId: String, val message: String) : AdaptiveProductionEvalUiState
 }
 
+sealed interface AuthenticAssessmentUiState {
+    data object Idle : AuthenticAssessmentUiState
+    data class Loading(val stageId: String) : AuthenticAssessmentUiState
+    data class Success(
+        val stageId: String,
+        val assessment: com.example.domain.model.AdaptiveProductionAssessment
+    ) : AuthenticAssessmentUiState
+    data class Error(val stageId: String, val message: String) : AuthenticAssessmentUiState
+}
+
 data class ExploreUiState(
     val isLoading: Boolean = false,
     val report: ResourceDiscoveryReport? = null,
@@ -244,13 +254,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         combine(
             diagnosticController.observeAdaptiveLearningTasks(),
             diagnosticController.observeAdaptiveTaskPrompts(),
+            combine(
+                diagnosticController.authenticLessons,
+                diagnosticController.authenticLessonStages
+            ) { lessons, stages -> lessons to stages },
             flow {
                 while (true) {
                     emit(Unit)
                     delay(60_000L)
                 }
             }
-        ) { tasks, prompts, _ -> tasks to prompts }
+        ) { tasks, prompts, authentic, _ -> Triple(tasks, prompts, authentic) }
     ) { base, offset, cmdConfig, observations, adaptiveData ->
         ControlStateSources(
             base.first,
@@ -260,7 +274,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             cmdConfig,
             observations,
             adaptiveData.first,
-            adaptiveData.second
+            adaptiveData.second,
+            adaptiveData.third.first,
+            adaptiveData.third.second
         )
     }
 
@@ -291,7 +307,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             learningObservations = sources.learningObservations,
             adaptiveTasks = sources.adaptiveTasks,
             adaptiveTaskPrompts = sources.adaptiveTaskPrompts,
-            dailyActivity = core.dailyActivity
+            dailyActivity = core.dailyActivity,
+            authenticLessons = sources.authenticLessons,
+            authenticLessonStages = sources.authenticLessonStages
         ).let { state ->
             if (manualOrder == null) state else {
                 val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
@@ -324,6 +342,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
+
+    private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)
+    val authenticAssessmentState: StateFlow<AuthenticAssessmentUiState> = _authenticAssessmentState.asStateFlow()
+
+    fun beginAuthenticLessonStage(lessonId: String, stageId: String) {
+        viewModelScope.launch {
+            try {
+                diagnosticController.beginAuthenticLessonStage(lessonId, stageId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Stage begin is best-effort; assessment still records evidence.
+            }
+        }
+    }
+
+    fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String) {
+        viewModelScope.launch {
+            _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
+            val result = diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
+            _authenticAssessmentState.value = result.fold(
+                onSuccess = { AuthenticAssessmentUiState.Success(stageId, it) },
+                onFailure = {
+                    AuthenticAssessmentUiState.Error(
+                        stageId,
+                        it.localizedMessage ?: "Bewertung fehlgeschlagen. Bitte erneut versuchen."
+                    )
+                }
+            )
+        }
+    }
+
+    fun resetAuthenticAssessment() {
+        _authenticAssessmentState.value = AuthenticAssessmentUiState.Idle
+    }
 
     private val _tutorState = MutableStateFlow<TutorStreamUiState>(TutorStreamUiState.Idle)
     val tutorState: StateFlow<TutorStreamUiState> = _tutorState.asStateFlow()
@@ -376,6 +429,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             diagnosticController.ensureInitialized()
+        }
+        // Authentic lesson: prepare once after learner state is available,
+        // outside Compose. generate=true fires the durable once-per-day
+        // assembly job; the job claim keeps repeat calls cheap.
+        viewModelScope.launch {
+            val state = controlState.filterNotNull().first()
+            try {
+                diagnosticController.prepareAuthenticLesson(state, generate = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Fallback projection still renders deterministic beats.
+            }
         }
         viewModelScope.launch {
             controlState.filterNotNull().collect { state ->
@@ -1509,7 +1575,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val commanderConfig: CommanderOverrideConfig,
         val learningObservations: List<LearningObservationEntity>,
         val adaptiveTasks: List<AdaptiveLearningTaskEntity>,
-        val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>
+        val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>,
+        val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
+        val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>
     )
 
     private data class CurriculumMutationBundle(

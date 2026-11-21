@@ -231,7 +231,8 @@ fun SessionQueueEditorDeck(
     val palette = LocalVibePalette.current
     val queue = controlState.dailySessionQueue
     val present = queue.map { it.beatType }.toSet()
-    val alternatives = controlState.availableSessionBeats.filter { it.beatType !in present }
+    // Authentic lesson stages stay an ordered unit: no per-stage add/remove/move
+    val alternatives = controlState.availableSessionBeats.filter { it.beatType !in present && it.authenticLessonId == null }
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("session_queue_editor"),
         shape = RoundedCornerShape(22.dp),
@@ -255,14 +256,21 @@ fun SessionQueueEditorDeck(
             queue.forEachIndexed { index, beat ->
                 Column(Modifier.fillMaxWidth()) {
                     Text("${index + 1}. ${beat.beatType.shortSectorLabel}: ${beat.title}", color = palette.textPrimary, style = MaterialTheme.typography.bodyMedium)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("ca. ${beat.estimatedMinutes} Min.", modifier = Modifier.weight(1f), color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
-                        TextButton(onClick = { onMove(beat.beatType, -1) }, enabled = index > 0,
-                            modifier = Modifier.testTag("queue_up_${beat.beatType.name}")) { Text("↑") }
-                        TextButton(onClick = { onMove(beat.beatType, 1) }, enabled = index < queue.lastIndex,
-                            modifier = Modifier.testTag("queue_down_${beat.beatType.name}")) { Text("↓") }
-                        TextButton(onClick = { onRemove(beat.beatType) }, enabled = queue.size > 1,
-                            modifier = Modifier.testTag("queue_remove_${beat.beatType.name}")) { Text("Entfernen") }
+                    if (beat.authenticLessonId != null) {
+                        Text(
+                            "ca. ${beat.estimatedMinutes} Min. · Lektion: Reihenfolge und Auswahl fest",
+                            color = palette.textSecondary, style = MaterialTheme.typography.labelSmall
+                        )
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("ca. ${beat.estimatedMinutes} Min.", modifier = Modifier.weight(1f), color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
+                            TextButton(onClick = { onMove(beat.beatType, -1) }, enabled = index > 0,
+                                modifier = Modifier.testTag("queue_up_${beat.beatType.name}")) { Text("↑") }
+                            TextButton(onClick = { onMove(beat.beatType, 1) }, enabled = index < queue.lastIndex,
+                                modifier = Modifier.testTag("queue_down_${beat.beatType.name}")) { Text("↓") }
+                            TextButton(onClick = { onRemove(beat.beatType) }, enabled = queue.size > 1,
+                                modifier = Modifier.testTag("queue_remove_${beat.beatType.name}")) { Text("Entfernen") }
+                        }
                     }
                 }
             }

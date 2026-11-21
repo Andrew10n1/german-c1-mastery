@@ -84,6 +84,7 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
@@ -98,6 +99,7 @@ import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
@@ -124,10 +126,12 @@ fun VisualSessionBeat(
     controlState: MasterControlState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
+    authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
     situationEvalState: SituationEvalUiState,
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -220,14 +224,42 @@ fun VisualSessionBeat(
                         }
                     }
                 }
+
+                // Authentic lesson stage: response + assessed advancement.
+                // Advancement happens ONLY on assessment success — never via
+                // the generic continue below.
+                if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                    AuthenticStageResponseCard(
+                        beat = beat,
+                        assessmentState = authenticAssessmentState,
+                        pillarColor = pillarColor,
+                        // Production beats already show the full practice card;
+                        // other stage types (e.g. listening) get it compact here.
+                        showPrompt = visualBeatType != VisualBeatType.VISUAL_PRODUCTION,
+                        onSubmit = { response ->
+                            onSubmitAuthenticStage(
+                                beat.authenticLessonId!!,
+                                beat.authenticLessonStageId!!,
+                                response
+                            )
+                        },
+                        onAdvance = { onBeatCompleted(beat.id, beat.beatType.name) }
+                    )
+                }
             }
 
-            // Bottom continue button
-            VisualBeatBottomAction(
-                beat = beat,
-                pillarColor = pillarColor,
-                onContinue = { onBeatCompleted(beat.id, "VISUAL_COMPLETE") }
-            )
+            // Bottom continue button — hidden for authentic lesson stages;
+            // their completion belongs to the assessed response only.
+            val authenticStagePassed =
+                (authenticAssessmentState as? AuthenticAssessmentUiState.Success)
+                    ?.takeIf { it.stageId == beat.authenticLessonStageId } != null
+            if (beat.authenticLessonStageId == null || authenticStagePassed) {
+                VisualBeatBottomAction(
+                    beat = beat,
+                    pillarColor = pillarColor,
+                    onContinue = { onBeatCompleted(beat.id, "VISUAL_COMPLETE") }
+                )
+            }
         }
     }
 }
@@ -554,6 +586,103 @@ private fun renderVisualMemoryBeat(
             },
             onSpeak = { /* TTS */ }
         )
+    }
+}
+
+@Composable
+private fun AuthenticStageResponseCard(
+    beat: DailySessionBeat,
+    assessmentState: AuthenticAssessmentUiState,
+    pillarColor: Color,
+    showPrompt: Boolean,
+    onSubmit: (String) -> Unit,
+    onAdvance: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val stageId = beat.authenticLessonStageId ?: return
+    var response by remember(stageId) { mutableStateOf("") }
+    val stageState = when (assessmentState) {
+        is AuthenticAssessmentUiState.Loading -> assessmentState.takeIf { it.stageId == stageId }
+        is AuthenticAssessmentUiState.Success -> assessmentState.takeIf { it.stageId == stageId }
+        is AuthenticAssessmentUiState.Error -> assessmentState.takeIf { it.stageId == stageId }
+        AuthenticAssessmentUiState.Idle -> null
+    }
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                "DEINE ANTWORT",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = pillarColor
+            )
+            if (showPrompt) {
+                beat.adaptiveProductionPrompts.firstOrNull()?.let { prompt ->
+                    if (prompt.contextDe.isNotBlank()) {
+                        Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+                    }
+                    Text(prompt.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    if (prompt.targetObjectiveDe.isNotBlank()) {
+                        Text("ZIEL · ${prompt.targetObjectiveDe}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
+                }
+            }
+            when (stageState) {
+                is AuthenticAssessmentUiState.Success -> {
+                    val assessment = stageState.assessment
+                    Text(
+                        "BEWERTET · ${assessment.scorePercent}/100",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.SUCCESS)
+                    )
+                    Text(assessment.feedbackDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    if (assessment.nextStepDe.isNotBlank()) {
+                        Text(assessment.nextStepDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
+                    DsGlowButton(
+                        text = "Weiter",
+                        onClick = onAdvance,
+                        mood = DsMood.SUCCESS
+                    )
+                }
+                else -> {
+                    OutlinedTextField(
+                        value = response,
+                        onValueChange = { response = it },
+                        modifier = Modifier.fillMaxWidth().height(140.dp),
+                        label = { Text("Schreibe deine Antwort auf Deutsch") },
+                        enabled = stageState !is AuthenticAssessmentUiState.Loading
+                    )
+                    if (stageState is AuthenticAssessmentUiState.Loading) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            CircularProgressIndicator(modifier = Modifier.size(20.dp), color = pillarColor, strokeWidth = 2.dp)
+                            Text("Dein Coach bewertet …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                    if (stageState is AuthenticAssessmentUiState.Error) {
+                        Text(
+                            stageState.message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.accentFor(DsMood.DANGER)
+                        )
+                    }
+                    DsGlowButton(
+                        text = if (stageState is AuthenticAssessmentUiState.Error) "Erneut bewerten" else "Antwort bewerten",
+                        onClick = { onSubmit(response.trim()) },
+                        mood = pillarMood(beat.targetPillar),
+                        enabled = response.isNotBlank() && stageState !is AuthenticAssessmentUiState.Loading
+                    )
+                }
+            }
+        }
     }
 }
 
