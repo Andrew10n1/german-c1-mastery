@@ -63,10 +63,11 @@ enum class VibeVisualStyle(
     val largeRadiusDp: Int,
     val heroRadiusDp: Int
 ) {
-    WEISSACH_GALLERY(10, 16, 24, 30),
-    AFFALTERBACH_PERFORMANCE(7, 12, 18, 20),
-    EQ_AURORA(16, 22, 30, 34),
-    SIGNAL_IDUNA(6, 10, 16, 18)
+    // Personality radii: deliberately wide apart so shape alone signals the theme.
+    WEISSACH_GALLERY(6, 10, 16, 22),       // Porsche: near-sharp precision
+    AFFALTERBACH_PERFORMANCE(4, 8, 12, 16), // AMG: angular, hardest edges
+    EQ_AURORA(18, 26, 36, 40),             // EQ: glassy, airiest curves
+    SIGNAL_IDUNA(12, 18, 26, 32)           // BVB: chunky, friendly-loud
 }
 
 @Immutable

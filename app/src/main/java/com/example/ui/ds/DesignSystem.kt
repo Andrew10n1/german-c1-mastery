@@ -46,17 +46,23 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
+import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LuxuryGlassSurface
+import com.example.ui.theme.PlusJakartaSansFamily
 import com.example.ui.theme.MonoTelemetryStyle
+import com.example.ui.theme.SpaceGroteskFamily
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
@@ -68,6 +74,11 @@ import com.example.ui.theme.tactilePressScale
  * [MaterialTheme.shapes], so Porsche 911 / AMG / EQ / BVB keep their own
  * colors, radii and icon sets while sharing layout, motion and depth rules.
  * Screens compose these primitives; they do not invent local styling.
+ *
+ * Differentiation contract (from second user review): switching theme changes
+ * shape, type, iconography and canvas mood - never just palette. Personality
+ * tokens live in [DsPersonality]; review a screen by flipping themes, not by
+ * reading colors.
  *
  * Density principle (from first user review): glanceable over exhaustive.
  * One focal hero per screen, 1-2 lines max per text block (truncate with
@@ -119,16 +130,183 @@ fun dsAccentBrush(mood: DsMood = DsMood.PRIMARY): Brush {
     )
 }
 
+// ---------------------------------------------------------------------------
+// Per-theme personality (what makes a theme a different product, not a paint job)
+// ---------------------------------------------------------------------------
+
+/**
+ * Canvas decoration drawn behind every DsScreen. Subtle, monochromatic,
+ * derived from the active palette; the motif is the theme's fingerprint.
+ */
+enum class DsCanvasMotif { NONE, TACH_ARC, CARBON_WEAVE, GLOW_GRID, PITCH_STRIPE }
+
+/**
+ * Per-theme personality tokens: typography, canvas motif and glow strength.
+ * Colors, radii and icons already vary per theme via [VibePalette]; this is the
+ * remaining layer that made themes read as "same screen, different color".
+ * Contract: switching theme must change shape, type, iconography and canvas
+ * mood - never just palette.
+ */
+data class DsPersonality(
+    val displayFont: FontFamily,
+    val numericFont: FontFamily,
+    val labelFont: FontFamily,
+    val displayWeight: FontWeight,
+    val displayTracking: TextUnit,
+    val labelTracking: TextUnit,
+    val motif: DsCanvasMotif,
+    /** Ambient/hero glow strength, 0 = hard-edged (AMG), higher = airer (EQ). */
+    val glowStrength: Float
+)
+
+fun personalityForVibe(theme: AppVibeTheme): DsPersonality = when (theme) {
+    // Precision instrument: stopwatch numerals, tight tracked mono labels,
+    // tachometer arc on the canvas, restrained glow.
+    AppVibeTheme.PORSCHE_911 -> DsPersonality(
+        displayFont = SpaceGroteskFamily,
+        numericFont = JetBrainsMonoFamily,
+        labelFont = JetBrainsMonoFamily,
+        displayWeight = FontWeight.SemiBold,
+        displayTracking = (-0.5).sp,
+        labelTracking = 2.4.sp,
+        motif = DsCanvasMotif.TACH_ARC,
+        glowStrength = 0.10f
+    )
+    // Aggressive: heaviest type, tightest tracking, carbon weave, hard shadows.
+    AppVibeTheme.AMG_RED -> DsPersonality(
+        displayFont = SpaceGroteskFamily,
+        numericFont = JetBrainsMonoFamily,
+        labelFont = SpaceGroteskFamily,
+        displayWeight = FontWeight.Bold,
+        displayTracking = (-1.0).sp,
+        labelTracking = 2.8.sp,
+        motif = DsCanvasMotif.CARBON_WEAVE,
+        glowStrength = 0.05f
+    )
+    // Future: thin airy type, wide tracking, glassy glow, fine grid.
+    AppVibeTheme.MERCEDES_EQ_CYAN -> DsPersonality(
+        displayFont = PlusJakartaSansFamily,
+        numericFont = PlusJakartaSansFamily,
+        labelFont = PlusJakartaSansFamily,
+        displayWeight = FontWeight.Normal,
+        displayTracking = 0.4.sp,
+        labelTracking = 3.2.sp,
+        motif = DsCanvasMotif.GLOW_GRID,
+        glowStrength = 0.24f
+    )
+    // Fan energy: loud heavy type, pitch stripes, strong warm glow.
+    AppVibeTheme.BVB_DORTMUND -> DsPersonality(
+        displayFont = SpaceGroteskFamily,
+        numericFont = SpaceGroteskFamily,
+        labelFont = SpaceGroteskFamily,
+        displayWeight = FontWeight.Bold,
+        displayTracking = 0.sp,
+        labelTracking = 1.2.sp,
+        motif = DsCanvasMotif.PITCH_STRIPE,
+        glowStrength = 0.16f
+    )
+}
+
+/** Personality of the active theme. */
+@Composable
+fun dsPersonality(): DsPersonality = personalityForVibe(LocalVibePalette.current.theme)
+
 /** Small-caps kicker style used above titles and section headers. */
 val DsKickerStyle: TextStyle
-    @Composable get() = MaterialTheme.typography.labelSmall.copy(
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.6.sp
-    )
+    @Composable get() = dsPersonality().let { p ->
+        MaterialTheme.typography.labelSmall.copy(
+            fontFamily = p.labelFont,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = p.labelTracking
+        )
+    }
 
 // ---------------------------------------------------------------------------
 // Scaffolding
 // ---------------------------------------------------------------------------
+
+/** Draws the active theme's canvas motif behind screen content (see [DsCanvasMotif]). */
+@Composable
+private fun BoxScope.DsCanvasMotifLayer() {
+    val palette = LocalVibePalette.current
+    val personality = dsPersonality()
+    if (personality.motif == DsCanvasMotif.NONE) return
+    val motifColor = palette.accentFor(DsMood.PRIMARY)
+    Canvas(modifier = Modifier.matchParentSize()) {
+        val w = size.width
+        val h = size.height
+        when (personality.motif) {
+            DsCanvasMotif.TACH_ARC -> {
+                // Tachometer arc + tick marks sweeping the top edge.
+                val stroke = Stroke(width = 1.5.dp.toPx())
+                val base = motifColor.copy(alpha = 0.10f)
+                drawArc(
+                    color = base,
+                    startAngle = 180f,
+                    sweepAngle = 120f,
+                    useCenter = false,
+                    topLeft = Offset(w * 0.18f, -h * 0.10f),
+                    size = androidx.compose.ui.geometry.Size(w * 0.9f, h * 0.34f),
+                    style = stroke
+                )
+                for (i in 0..9) {
+                    val angle = Math.toRadians(180.0 + i * 12.0)
+                    val cx = w * 0.63f
+                    val cy = h * 0.07f
+                    val r1 = h * 0.155f
+                    val r2 = h * 0.175f
+                    drawLine(
+                        color = base,
+                        start = Offset((cx + r1 * kotlin.math.cos(angle)).toFloat(), (cy + r1 * kotlin.math.sin(angle)).toFloat()),
+                        end = Offset((cx + r2 * kotlin.math.cos(angle)).toFloat(), (cy + r2 * kotlin.math.sin(angle)).toFloat()),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                }
+            }
+            DsCanvasMotif.CARBON_WEAVE -> {
+                // Diagonal crosshatch, carbon-fiber weave.
+                val carbon = palette.textPrimary.copy(alpha = 0.045f)
+                val step = 22.dp.toPx()
+                var x = -h
+                while (x < w) {
+                    drawLine(carbon, Offset(x, 0f), Offset(x + h, h), strokeWidth = 1.dp.toPx())
+                    drawLine(carbon, Offset(x + h, 0f), Offset(x, h), strokeWidth = 1.dp.toPx())
+                    x += step
+                }
+            }
+            DsCanvasMotif.GLOW_GRID -> {
+                // Fine airy grid.
+                val grid = motifColor.copy(alpha = 0.06f)
+                val step = 56.dp.toPx()
+                var x = 0f
+                while (x < w) {
+                    drawLine(grid, Offset(x, 0f), Offset(x, h), strokeWidth = 0.5.dp.toPx())
+                    x += step
+                }
+                var y = 0f
+                while (y < h) {
+                    drawLine(grid, Offset(0f, y), Offset(w, y), strokeWidth = 0.5.dp.toPx())
+                    y += step
+                }
+            }
+            DsCanvasMotif.PITCH_STRIPE -> {
+                // Alternating vertical pitch stripes.
+                val stripe = motifColor.copy(alpha = 0.05f)
+                val stripeW = 72.dp.toPx()
+                var x = 0f
+                var i = 0
+                while (x < w) {
+                    if (i % 2 == 0) {
+                        drawRect(color = stripe, topLeft = Offset(x, 0f), size = androidx.compose.ui.geometry.Size(stripeW, h))
+                    }
+                    x += stripeW
+                    i++
+                }
+            }
+            DsCanvasMotif.NONE -> Unit
+        }
+    }
+}
 
 /**
  * Full-screen scaffold: ambient vibe glow backdrop + vertically scrolling,
@@ -141,6 +319,7 @@ fun DsScreen(
     content: @Composable ColumnScope.() -> Unit
 ) {
     AmbientVibeBackdrop(modifier = modifier) {
+        DsCanvasMotifLayer()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -183,9 +362,14 @@ fun DsScreenHeader(
                 style = DsKickerStyle,
                 color = palette.accentFor(DsMood.PRIMARY)
             )
+            val personality = dsPersonality()
             Text(
                 text = title,
-                style = MaterialTheme.typography.displaySmall,
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontFamily = personality.displayFont,
+                    fontWeight = personality.displayWeight,
+                    letterSpacing = personality.displayTracking
+                ),
                 color = palette.textPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -289,7 +473,7 @@ fun DsHeroCard(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val shape = MaterialTheme.shapes.extraLarge
-    val glowAlpha = if (palette.isDark) 0.30f else 0.18f
+    val glowAlpha = dsPersonality().glowStrength * if (palette.isDark) 1.25f else 0.75f
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -664,7 +848,7 @@ fun DsMonoValue(
 ) {
     Text(
         text = text,
-        style = MonoTelemetryStyle,
+        style = MonoTelemetryStyle.copy(fontFamily = dsPersonality().numericFont),
         color = color,
         modifier = modifier,
         maxLines = 1,
