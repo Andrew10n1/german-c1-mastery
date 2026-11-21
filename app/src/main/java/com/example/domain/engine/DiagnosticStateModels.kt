@@ -253,5 +253,8 @@ data class MasterControlState(
     val recentStudyDaysActive: List<Boolean> = List(7) { false },
     val hasScoredSkillEvidence: Boolean = false,
     val hasFunctionalReadinessEvidence: Boolean = false,
-    val hasExamReadinessEvidence: Boolean = false
+    val hasExamReadinessEvidence: Boolean = false,
+    // Current, playable candidates only; never hold a stale copy of generated content.
+    val availableSessionBeats: List<DailySessionBeat> = emptyList(),
+    val manualSessionQueueActive: Boolean = false
 )

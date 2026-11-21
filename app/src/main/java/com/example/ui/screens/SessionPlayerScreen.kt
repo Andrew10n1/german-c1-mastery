@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +80,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.tactilePressScale
+import kotlinx.coroutines.launch
 
 /**
  * Dedicated Busuu-Style Individual Full-Screen Session Player:
@@ -124,16 +126,12 @@ fun SessionPlayerScreen(
     val sessionStartedAtMs = remember(sessionKey) { System.currentTimeMillis() }
 
     val startBeat = queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
-    val completedBeats = remember(sessionKey) {
-        mutableStateListOf<DailySessionBeat>().apply {
-            val safeIdx = initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0))
-            if (safeIdx > 0 && queue.isNotEmpty()) {
-                addAll(queue.take(safeIdx))
-            }
-        }
-    }
+    // Starting at a later beat is a navigation choice, not evidence of completed work.
+    val completedBeats = remember(sessionKey) { mutableStateListOf<DailySessionBeat>() }
     var pinnedBeat by remember(sessionKey) { mutableStateOf<DailySessionBeat?>(startBeat) }
     var stintCompleted by remember(sessionKey) { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
+    val scrollScope = rememberCoroutineScope()
 
     val audioController = rememberHybridC1AudioController()
     val liveVoiceController = rememberGeminiLiveVoiceController()
@@ -172,6 +170,7 @@ fun SessionPlayerScreen(
     }
 
     LaunchedEffect(pinnedBeat?.id) {
+        scrollState.scrollTo(0)
         val recRate = pinnedBeat?.adaptation?.recommendedAudioRate
         if (recRate != null) {
             fastNaturalRate = recRate >= 1.08f
@@ -189,14 +188,7 @@ fun SessionPlayerScreen(
     }
 
     val targetTotalSectors = queue.size.coerceAtLeast(1)
-    val currentDisplayIndex = remember(completedBeats.size, pinnedBeat?.id, queue.size, stintCompleted) {
-        if (stintCompleted) {
-            targetTotalSectors
-        } else {
-            val found = queue.indexOfFirst { it.id == pinnedBeat?.id }
-            if (found >= 0) found else completedBeats.size.coerceAtMost(targetTotalSectors - 1)
-        }
-    }
+    val currentDisplayIndex = completedBeats.size.coerceAtMost(targetTotalSectors - 1)
 
     fun advanceToNextSector() {
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -229,7 +221,7 @@ fun SessionPlayerScreen(
     val rawProgress = if (stintCompleted) {
         1f
     } else {
-        ((completedBeats.size.toFloat() + 0.35f) / targetTotalSectors.toFloat()).coerceIn(0.08f, 0.96f)
+        (completedBeats.size.toFloat() / targetTotalSectors.toFloat()).coerceIn(0f, 1f)
     }
     val animatedProgress by animateFloatAsState(
         targetValue = rawProgress,
@@ -397,14 +389,14 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 val activeBeat = pinnedBeat
-                if (stintCompleted || queue.isEmpty() || activeBeat == null) {
+                if (stintCompleted) {
                     StintCompletedCard(
-                        completedCount = completedBeats.size.coerceAtLeast(queue.size),
+                        completedCount = completedBeats.size,
                         totalSectorsCount = targetTotalSectors,
                         overallIndexPercent = controlState.overallC1Index.toInt(),
                         cefrLevel = controlState.cefrLevel,
@@ -428,6 +420,13 @@ fun SessionPlayerScreen(
                             onOpenEngineSettings()
                         }
                     )
+                } else if (queue.isEmpty() || activeBeat == null) {
+                    Text(
+                        text = if (queue.isEmpty()) "Für diese Sitzung sind derzeit keine Aufgaben verfügbar." else "Die Sitzung wird vorbereitet …",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = palette.textPrimary
+                    )
+                    OutlinedButton(onClick = { stopAudio(); onExitToHome() }) { Text("Zurück") }
                 } else {
                     AnimatedContent(
                         targetState = activeBeat.id,
@@ -537,12 +536,13 @@ fun SessionPlayerScreen(
                                 )
                             }
                             DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> {
-                                EmbeddedTextbookBlueprintBeat(
+                                SessionVisualBlueprintBeat(
                                     beat = activeBeat,
                                     activeTrack = controlState.selectedContextTrack,
                                     onSpeakPhrase = { phrase -> speakGerman(phrase, 0.98f) },
                                     onRecordStep = onRecordRepoStep,
-                                    onSectorDone = { advanceToNextSector() }
+                                    onSectorDone = { advanceToNextSector() },
+                                    onLessonPageChanged = { scrollScope.launch { scrollState.scrollTo(0) } }
                                 )
                             }
                             DailyBeatType.LIVE_TACTICAL_TRANSFER -> {

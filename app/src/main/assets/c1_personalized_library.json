@@ -1,29 +1,21 @@
 {
   "contentAudit": {
-    "learnerSummary": "Arabic L1 · EN C2 · ES C1 · DE B2+ -> Functional C1 | M.Eng. Automotive Systems (HS Esslingen) · Powertrain Intern (Mercedes-Benz, ex-Hyundai Dubai) · F-Jugend Co-Trainer (SV 1845 Esslingen)",
-    "provisionalNote": "Prioritäten basieren auf realen Alltagssituationen (keine starren Testwerte). Funktionale C1-Reife und Goethe-C1-Prüfungsreife werden getrennt geführt.",
+    "learnerSummary": "Die Bibliothek enthält allgemeine, technische und fußballbezogene Übungsszenen; ein persönliches Profil wird daraus nicht vorausgesetzt.",
+    "provisionalNote": "Übungsergebnisse sind formative Hinweise und weder ein vollständiger C1-Nachweis noch ein Zertifikat.",
     "coveredWell": [
-      "Formale C1-Schriftsprache, Nominalstil & Satzklammer (28 Basis-Units + Aspekte neu / Sicher! Brücken)",
-      "Klassische Diskussions- & Debattenrollen (Podium, Gehaltsgespräch, Eigentümerversammlung)",
-      "Schriftliche Sprachmittlung / Mediation aus Behörden-, Rechts- und ESG-Texten",
-      "U13/U15 Großfeld-Taktikbegriffe (Halbraum, Kette schieben)"
+      "Vielfältige kurze Kommunikationssituationen mit Rückfragen und alternativen Formulierungen."
     ],
     "coveredSuperficially": [
-      "7 Dialog-Rohkonzepte (ownedDialogueBriefs: supermarket, supervisor, football-children, informal-regional) waren bisher nur leere Metadaten-Platzhalter ohne Dialoge oder Übungen",
-      "Gesprochene Reduktionen & Verschleifungen im schnellen Alltagsdeutsch (nur 1 Einzelprobe im Diagnosetest)",
-      "Schwäbisch-süddeutsche Alltagsfärbung im Raum Esslingen/Stuttgart vs. gesprochenes Standarddeutsch",
-      "Antriebsstrang-Applikation (ECU/TCU, Hybrid-Übergang, INCA-Messabweichung, ISO 26262) im spontanen Gespräch mit Betreuern"
+      "Die Szenarien sind stark auf Fahrzeugtechnik, Fußball und eine Region zugeschnitten.",
+      "Kurze Fragen und synthetische Stimmen ersetzen keine längeren authentischen Hör- und Produktionsaufgaben."
     ],
     "missingCriticalGaps": [
-      "Blind-First-Hörverstehen (erst hören & Intention deuten, Transkript erst danach aufdecken) mit 2–3 unterschiedlichen Sprecherpersönlichkeiten",
-      "Nicht-bestrafendes Situational-Upgrading für verständliche Sätze (z. B. ‚Das steht zweimal hier‘ -> natürliche Register-Alternativen)",
-      "Spontanes Sprechen OHNE vorher sichtbare Musterlösung inkl. unerwarteter Rückfragen & 11-Kategorien-Fehlerdiagnose",
-      "Zweigeteiltes Fußball-Register für SV 1845 Esslingen: kindgerechtes F-Jugend/FUNiño-Coaching (U8/U9) vs. analytisches Trainerteam-/Lizenzgespräch",
-      "Systematische Transfer-Aufgaben in unbekannte Situationen + verzögerte Abruf-Anker (Delayed Retrieval)"
+      "Unabhängig geprüfte authentische Audioaufnahmen und verlässliche Transkripte.",
+      "Mehr längere Texte und menschlich beurteilte Schreib- und Sprechleistungen in unbekannten Situationen."
     ]
   },
   "validationReport": {
-    "batchName": "Personalized Esslingen / MB / SV 1845 Mastery Library (Batch 1 + 2 Validated)",
+    "batchName": "Personalisierte Übungsbibliothek · Bestandsaufnahme",
     "totalExercises": 20,
     "scenarioFamiliesCount": 6,
     "skillsCovered": {
@@ -47,14 +39,8 @@
     },
     "duplicatesDetected": 0,
     "qualityChecksCompleted": [
-      "All 21 Personalized Exercise Format & 16 Content Principle fields verified non-empty",
-      "Zero ID or title collisions against existing 28 units, 10 conversations, 9 mediations, and 6 U15 scenarios",
-      "Blind-first listening architecture verified (transcript locked until comprehension & intention checks answered)",
-      "Spontaneous speaking verified model-hidden prior to learner submission",
-      "Regional German verified authentic (moderate Esslingen/Stuttgart Swabian vs. Standard Spoken German)",
-      "Dual-register Football Coaching verified (F-Jugend U8/U9 FUNiño child cues vs. Coach-to-Coach / DFB License)",
-      "Automotive Powertrain Engineering verified (ECU/TCU torque blending, INCA deviation, ISO 26262 FTTI, 8D CAN timeout)",
-      "Synthetic TTS explicitly labeled; zero synthetic clips claimed as native studio recordings"
+      "Strukturdaten und Antwortindizes bedürfen laufender automatisierter Prüfung.",
+      "Keine flächendeckende unabhängige sprachliche oder regionale Validierung nachgewiesen."
     ],
     "missingAudioAssets": [
       "pf_alltag_01",
@@ -78,7 +64,7 @@
       "pf_alltag_04",
       "pf_listen_04"
     ],
-    "integrationStatus": "INTEGRATED_VISUAL_ANIMATED_STUDIO_AND_DIAGNOSTIC_CONTROLLER"
+    "integrationStatus": "Übungen geladen; kein zertifizierter C1-Abschluss"
   },
   "errorTaxonomy11": [
     {

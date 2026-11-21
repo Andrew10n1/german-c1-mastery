@@ -16,6 +16,7 @@ import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanLearningResourceDiscovery
+import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
 import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.ui.theme.AppVibeTheme
@@ -23,6 +24,8 @@ import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.SessionQueueEditor
+import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -211,6 +214,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
     private val sessionDurationOverride = MutableStateFlow<Int?>(null)
+    // One-session edit, held in memory as types, not persisted exercise or prompt snapshots.
+    private val sessionQueueOrder = MutableStateFlow<List<DailyBeatType>?>(null)
     private val _contentInterests = MutableStateFlow(
         contentPrefs.getStringSet("interest_topics", emptySet()).orEmpty().toSet()
     )
@@ -263,8 +268,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val controlState: StateFlow<MasterControlState?> = combine(
         controlStateSources,
-        sessionDurationOverride
-    ) { sources, durationOverride ->
+        sessionDurationOverride,
+        sessionQueueOrder
+    ) { sources, durationOverride, manualOrder ->
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -288,7 +294,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             adaptiveTasks = sources.adaptiveTasks,
             adaptiveTaskPrompts = sources.adaptiveTaskPrompts,
             dailyActivity = core.dailyActivity
-        )
+        ).let { state ->
+            if (manualOrder == null) state else {
+                val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
+                state.copy(
+                    dailySessionQueue = queue,
+                    manualSessionQueueActive = true,
+                    precisionTelemetry = state.precisionTelemetry.copy(
+                        reorderedSectorsReason = "Manuelle Auswahl; nur aktuell verfügbare Schritte.",
+                        activeContentModificationsCount = queue.count { it.adaptation != null }
+                    ),
+                    decisionFeed = listOf(
+                        ControllerDecisionEvent(
+                            titleDe = "Session manuell bearbeitet",
+                            detailDe = "Reihenfolge und Auswahl gelten für die nächste Session; verfügbare Inhalte bleiben dynamisch.",
+                            metricBadge = "${queue.size} Schritte",
+                            isOverride = true
+                        )
+                    ) + state.decisionFeed.drop(1)
+                )
+            }
+        }
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -482,14 +508,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         plan: com.example.domain.model.AdaptiveRemediationPlan,
         task: AdaptiveLearningTaskEntity? = null
     ): GermanLearningResource? {
+        // An existing task's attribution is immutable. Never substitute a different source
+        // merely because the original article has disappeared from a current RSS feed.
+        if (task != null && task.sourceResourceUrl == null) return null
         val report = GermanLearningResourceDiscovery.discover(
             getApplication(),
             plan,
             _contentInterests.value
         ).getOrNull()
-        return report?.resources
-            ?.firstOrNull { it.url == task?.sourceResourceUrl }
-            ?: report?.resources?.firstOrNull { plan.skill in it.relatedSkills }
+        if (task != null) {
+            val url = task.sourceResourceUrl ?: return null
+            val matched = report?.resources?.firstOrNull { it.url == url }
+            return matched?.copy(
+                title = task.sourceResourceTitle ?: matched.title,
+                summaryDe = task.sourceResourceSummary ?: matched.summaryDe,
+                accessNoteDe = task.sourceResourceAccessNote ?: matched.accessNoteDe
+            ) ?: GermanLearningResource(
+                id = "saved_source_${url.hashCode()}",
+                title = task.sourceResourceTitle ?: url,
+                sourceName = runCatching { java.net.URI(url).host }.getOrNull() ?: "Gespeicherte Quelle",
+                url = url,
+                format = GermanResourceFormat.LEARNING_REFERENCE,
+                summaryDe = task.sourceResourceSummary.orEmpty(),
+                publishedAt = null,
+                relatedSkills = setOf(plan.skill),
+                accessNoteDe = task.sourceResourceAccessNote ?: "Zugänglichkeit nicht geprüft"
+            )
+        }
+        return report?.resources?.firstOrNull { plan.skill in it.relatedSkills }
             ?: GermanLearningResourceDiscovery.curatedFor(plan).firstOrNull()
     }
 
@@ -579,6 +625,36 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         persistCommanderConfig(CommanderOverrideConfig())
     }
 
+    private fun currentQueueTypes(): List<DailyBeatType> =
+        controlState.value?.dailySessionQueue?.map { it.beatType }?.distinct().orEmpty()
+
+    fun moveSessionBeat(type: DailyBeatType, direction: Int) {
+        val current = currentQueueTypes()
+        if (current.isNotEmpty()) sessionQueueOrder.value = SessionQueueEditor.move(current, type, direction)
+    }
+
+    fun removeSessionBeat(type: DailyBeatType) {
+        val current = currentQueueTypes()
+        if (current.size > 1 && type in current) sessionQueueOrder.value = SessionQueueEditor.remove(current, type)
+    }
+
+    fun addSessionBeat(type: DailyBeatType) {
+        val state = controlState.value ?: return
+        val current = state.dailySessionQueue.map { it.beatType }.distinct()
+        val available = state.availableSessionBeats.map { it.beatType }.toSet()
+        val next = SessionQueueEditor.add(current, type, available)
+        if (next != current) sessionQueueOrder.value = next
+    }
+
+    fun resetSessionQueue() {
+        sessionQueueOrder.value = null
+    }
+
+    fun regenerateSessionQueue() {
+        sessionQueueOrder.value = null
+        stintOffsetFlow.update { it + 1 }
+    }
+
     fun selectVibeTheme(theme: AppVibeTheme) {
         _vibeTheme.value = theme
         vibePrefs.edit().putString("selected_vibe_theme", theme.id).apply()
@@ -605,7 +681,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 listOf(
                     File(getApplication<Application>().filesDir, "speaking-recordings"),
                     File(getApplication<Application>().cacheDir, "gemini_studio_wav"),
-                    File(getApplication<Application>().cacheDir, "rss_feeds")
+                    File(getApplication<Application>().cacheDir, "rss_feeds"),
+                    File(getApplication<Application>().cacheDir, "learning_resource_feeds")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
@@ -614,6 +691,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 contentPrefs.edit().clear().apply()
                 _contentInterests.value = emptySet()
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
+                sessionQueueOrder.value = null
+                _exploreState.value = ExploreUiState(
+                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(), emptyList())
+                )
                 _learnerDataDeletionError.value = null
                 _offlineAssessmentQueueError.value = null
             } catch (error: Exception) {
@@ -628,27 +709,31 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
 
     fun refreshExploreResources() {
+        if (_exploreState.value.isLoading) return
         val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
             ?.let(C1SkillDomain::fromId)
+        _exploreState.update { it.copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            _exploreState.update { it.copy(isLoading = true, error = null) }
-            GermanLearningResourceDiscovery.discoverForExplore(
-                getApplication(), focusSkill, _contentInterests.value
-            ).fold(
-                onSuccess = { report ->
-                    _exploreState.value = ExploreUiState(
-                        isLoading = false,
-                        report = report,
-                        error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · ")
-                    )
-                },
-                onFailure = { error ->
-                    _exploreState.value = _exploreState.value.copy(
-                        isLoading = false,
-                        error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden."
-                    )
-                }
-            )
+            try {
+                GermanLearningResourceDiscovery.discoverForExplore(
+                    getApplication(), focusSkill, _contentInterests.value, forceRefresh = true
+                ).fold(
+                    onSuccess = { report ->
+                        _exploreState.value = ExploreUiState(
+                            isLoading = false,
+                            report = report,
+                            error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+                        )
+                    },
+                    onFailure = { error ->
+                        _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+                    }
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+            }
         }
     }
 
@@ -667,6 +752,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return curriculum.getRepoUnitById(unitId)
             ?: curriculum.getAllRepoUnits().firstOrNull()
     }
+
+    fun getExactRepoUnitById(unitId: String): RepoCurriculumUnit? = curriculum.getRepoUnitById(unitId)
+
+    fun getAllRepoUnits(): List<RepoCurriculumUnit> = curriculum.getAllRepoUnits()
 
     fun selectContextTrack(track: ContextTrack?) {
         viewModelScope.launch {
@@ -1000,19 +1089,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun runAiCurriculumOptimizer() {
         val state = controlState.value ?: return
+        if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return
+        _aiOrchestrationState.value = AiOrchestrationUiState.Running
         viewModelScope.launch {
-            _aiOrchestrationState.value = AiOrchestrationUiState.Running
-            val result = diagnosticController.orchestrateWithFirebaseAi(state)
-            result.fold(
-                onSuccess = { report ->
-                    _aiOrchestrationState.value = AiOrchestrationUiState.Success(report)
-                },
-                onFailure = { err ->
-                    _aiOrchestrationState.value = AiOrchestrationUiState.Error(
-                        err.localizedMessage ?: "Firebase AI curriculum optimization failed."
-                    )
-                }
-            )
+            try {
+                diagnosticController.orchestrateWithFirebaseAi(state).fold(
+                    onSuccess = { report -> _aiOrchestrationState.value = AiOrchestrationUiState.Success(report) },
+                    onFailure = { err ->
+                        _aiOrchestrationState.value = AiOrchestrationUiState.Error(
+                            err.localizedMessage ?: "Firebase AI curriculum optimization failed."
+                        )
+                    }
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _aiOrchestrationState.value = AiOrchestrationUiState.Error(
+                    error.localizedMessage ?: "KI-Inhalte konnten nicht gespeichert werden."
+                )
+            }
         }
     }
 
@@ -1214,6 +1309,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             diagnosticController.resetDiagnosticTelemetry()
             stintOffsetFlow.value = 0
+            sessionQueueOrder.value = null
             _postSessionAdaptation.value = null
             _aiOrchestrationState.value = AiOrchestrationUiState.Idle
             _situationEvalState.value = SituationEvalUiState.Idle
@@ -1377,6 +1473,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         resetSpontaneousEval()
         resetSituationEval()
         _postSessionAdaptation.value = null
+        sessionQueueOrder.value = null
         stintOffsetFlow.update { it + 1 }
     }
 

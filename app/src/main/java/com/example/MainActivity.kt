@@ -13,6 +13,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -27,9 +28,11 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,12 +52,15 @@ import com.example.ai.configureAppCheck
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.ui.screens.CoachHomeScreen
+import com.example.ui.screens.ControllerCenterScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.screens.LearningOutcomesScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SpeakHomeScreen
+import com.example.ui.screens.LessonLibraryScreen
+import com.example.ui.screens.RepoUnitStudioScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
 import com.example.ui.theme.DockDestinationSpec
@@ -62,12 +68,16 @@ import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
+import kotlinx.coroutines.delay
 
 const val ROUTE_HUB = "hub"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SPEAK = "speak"
 const val ROUTE_OUTCOMES = "outcomes"
 const val ROUTE_PROFILE = "profile"
+const val ROUTE_CONTROLLER = "controller"
+const val ROUTE_LIBRARY = "library"
+const val ROUTE_LIBRARY_UNIT = "library/unit/{unitId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
 private fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
@@ -151,12 +161,14 @@ fun GermanC1AppRoot(
     val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
     val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
     val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
+    val aiOrchestrationState by viewModel.aiOrchestrationState.collectAsStateWithLifecycle()
+    val lastPruneCount by viewModel.lastPruneCount.collectAsStateWithLifecycle()
     var pendingAutoStartSession by remember { mutableStateOf(false) }
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val isFocusedSubScreen = currentRoute?.startsWith("session") == true
+    val isFocusedSubScreen = currentRoute?.startsWith("session") == true || currentRoute == ROUTE_CONTROLLER || currentRoute == ROUTE_LIBRARY || currentRoute == ROUTE_LIBRARY_UNIT
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -346,8 +358,91 @@ fun GermanC1AppRoot(
                                 viewModel.startSessionWithDuration(minutes) {
                                     openSubScreen("session?startIndex=0")
                                 }
-                            }
+                            },
+                            onOpenController = { openSubScreen(ROUTE_CONTROLLER) },
+                            onOpenLibrary = { openSubScreen(ROUTE_LIBRARY) }
                         )
+                    }
+
+                    composable(ROUTE_CONTROLLER) { controllerEntry ->
+                        var launchPending by remember(controllerEntry) { mutableStateOf(false) }
+                        var launchRequestId by remember(controllerEntry) { mutableIntStateOf(0) }
+                        var launchTimedOut by remember(controllerEntry) { mutableStateOf(false) }
+
+                        LaunchedEffect(adaptiveTaskPreparationError) {
+                            if (adaptiveTaskPreparationError != null && launchPending) {
+                                launchPending = false
+                                launchRequestId++
+                            }
+                        }
+                        LaunchedEffect(launchPending) {
+                            if (launchPending) {
+                                // The ViewModel can return without invoking onReady on a preparation failure.
+                                delay(60_000L)
+                                launchPending = false
+                                launchRequestId++
+                                launchTimedOut = true
+                            }
+                        }
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(
+                                    onClick = { popOrGoHome() },
+                                    modifier = Modifier.testTag("controller_back_btn")
+                                ) { Text("← Zurück") }
+                                Text("Controller", style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+                            }
+                            ControllerCenterScreen(
+                                controlState = state,
+                                selectedVibeTheme = vibeTheme,
+                                aiOrchestrationState = aiOrchestrationState,
+                                lastPruneCount = lastPruneCount,
+                                onSelectVibeTheme = viewModel::selectVibeTheme,
+                                onSelectContextTrack = viewModel::selectContextTrack,
+                                onRunAiOptimizer = viewModel::runAiCurriculumOptimizer,
+                                onRunParetoPruneSweep = viewModel::runParetoPruneSweep,
+                                onRestorePrunedItem = viewModel::restorePrunedItem,
+                                // Legacy parameter name: this starts the configured session, not a separate repair mode.
+                                onLaunchMistakeRepair = {
+                                    if (!launchPending && !isPreparingAdaptiveTask) {
+                                        launchPending = true
+                                        launchTimedOut = false
+                                        launchRequestId++
+                                        val requestId = launchRequestId
+                                        viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
+                                            if (launchPending && launchRequestId == requestId) {
+                                                launchPending = false
+                                                // Ignore callbacks after leaving this controller visit.
+                                                if (navController.currentBackStackEntry == controllerEntry) {
+                                                    openSubScreen("session?startIndex=0")
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                isSessionPreparing = launchPending || isPreparingAdaptiveTask,
+                                sessionPreparationError = adaptiveTaskPreparationError ?: if (launchTimedOut) {
+                                    "Die Vorbereitung hat zu lange gedauert. Bitte später erneut versuchen."
+                                } else null,
+                                onSelectStrategy = viewModel::setStrategyMode,
+                                onUpdateDailyGoal = viewModel::setDailyGoal,
+                                onResetTelemetry = { viewModel.resetDiagnostics(reopenOnboarding = false) },
+                                onSetCommanderEnabled = viewModel::setCommanderEnabled,
+                                onPinFocusPillar = viewModel::pinFocusPillarInCommander,
+                                onToggleBeatType = viewModel::toggleBeatTypeInCommander,
+                                onSetAudioSpeed = viewModel::setCommanderAudioSpeed,
+                                onSetDifficultyOffset = viewModel::setCommanderDifficultyOffset,
+                                onResetCommanderAutopilot = viewModel::resetCommanderToAutopilot,
+                                resourceState = exploreUiState,
+                                onRefreshResources = viewModel::refreshExploreResources,
+                                onMoveSessionBeat = viewModel::moveSessionBeat,
+                                onRemoveSessionBeat = viewModel::removeSessionBeat,
+                                onAddSessionBeat = viewModel::addSessionBeat,
+                                onResetSessionQueue = viewModel::resetSessionQueue,
+                                onRegenerateSessionQueue = viewModel::regenerateSessionQueue,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
 
                     composable(ROUTE_EXPLORE) {
@@ -356,6 +451,42 @@ fun GermanC1AppRoot(
                             interestTopics = contentInterests,
                             onRefresh = viewModel::refreshExploreResources
                         )
+                    }
+
+                    composable(ROUTE_LIBRARY) {
+                        LessonLibraryScreen(
+                            units = viewModel.getAllRepoUnits(),
+                            onOpenUnit = { unit -> openSubScreen("library/unit/${unit.id}") },
+                            onBack = ::popOrGoHome
+                        )
+                    }
+
+                    composable(
+                        route = ROUTE_LIBRARY_UNIT,
+                        arguments = listOf(navArgument("unitId") { type = NavType.StringType })
+                    ) { entry ->
+                        val unit = entry.arguments?.getString("unitId")?.let(viewModel::getExactRepoUnitById)
+                        if (unit == null) {
+                            LessonLibraryScreen(
+                                units = viewModel.getAllRepoUnits(),
+                                onOpenUnit = { selected -> openSubScreen("library/unit/${selected.id}") },
+                                onBack = ::popOrGoHome
+                            )
+                        } else {
+                            LaunchedEffect(unit.id) { viewModel.resetSituationEval() }
+                            RepoUnitStudioScreen(
+                                unit = unit,
+                                activeContextTrack = state.selectedContextTrack,
+                                situationEvalState = situationEvalState,
+                                onSelectContextTrack = viewModel::selectContextTrack,
+                                onStepCompleted = viewModel::recordRepoUnitStep,
+                                onEvaluateSituationReply = { title, prompt, objective, reply, pillar ->
+                                    viewModel.evaluateSituationReply(title, prompt, objective, reply, pillar)
+                                },
+                                onResetSituationEval = viewModel::resetSituationEval,
+                                onBack = ::popOrGoHome
+                            )
+                        }
                     }
 
                     composable(ROUTE_SPEAK) {
@@ -425,10 +556,12 @@ fun GermanC1AppRoot(
                             },
                             onOpenEngineSettings = {
                                 navController.popBackStack()
-                                navigateTop(ROUTE_OUTCOMES)
+                                openSubScreen(ROUTE_CONTROLLER)
                             },
                             onExitToHome = {
-                                popOrGoHome()
+                                if (!navController.popBackStack(ROUTE_HUB, inclusive = false)) {
+                                    navigateTop(ROUTE_HUB)
+                                }
                             }
                         )
                     }

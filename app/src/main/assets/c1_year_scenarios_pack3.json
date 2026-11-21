@@ -16,7 +16,7 @@
         "deliveryStyle": "Prüfendes Hochschul-Kolloquium mit direktem Unterbrechen",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Akademisch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -94,7 +94,7 @@
         "deliveryStyle": "Spontanes Gespräch im fahrenden Erprobungsfahrzeug",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Ingenieursjargon",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -172,7 +172,7 @@
         "deliveryStyle": "Wind- und Platzdynamik, schnelle Abstimmung am Seitenrand",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch am Trainingsplatz",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -250,7 +250,7 @@
         "deliveryStyle": "Konstruktives, aber präzises Verbandsprüfer-Gespräch",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Standard (WFV Sportschule Ruit)",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -314,7 +314,7 @@
     },
     {
       "id": "yr_social_21",
-      "scenarioFamilyId": "fam_swabian_colleagues",
+      "scenarioFamilyId": "fam_swabian_colleagues_multi",
       "title": "Spontane Einladung zum Grillen am Neckar: Zu-/Absage mit Charme & Mitbringsel-Etikette",
       "skill": "SITUATIONAL_PRAGMATICS",
       "subskill": "Natürliche soziale Wärme im Freundes- und Kollegenkreis zeigen",
@@ -328,7 +328,7 @@
         "deliveryStyle": "Herzliches, schnelles Feierabend-Tempo",
         "speakerCount": 2,
         "regionalVariety": "Süddeutsch-Umgangssprache",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [
@@ -407,7 +407,7 @@
         "deliveryStyle": "Provokanter Einwurf mit Unterbrechung vor mehreren Zuhörern",
         "speakerCount": 2,
         "regionalVariety": "Standarddeutsch",
-        "ttsDisclosure": "Gemini 3.1 Studio Multi-Speaker Neural Audio",
+        "ttsDisclosure": "Synthetische Vorschau, sofern verfügbar; keine authentische Aufnahme.",
         "nativeAudioAsset": ""
       },
       "speakers": [

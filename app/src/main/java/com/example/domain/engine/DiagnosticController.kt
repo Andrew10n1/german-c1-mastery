@@ -932,6 +932,7 @@ class DiagnosticController(
             prunedItems = prunedItems,
             directive = directive,
             dailySessionQueue = stintPlan.orderedBeats,
+            availableSessionBeats = stintPlan.availableBeats,
             orderedModules = orderedModules,
             orderedSrsCards = orderedSrs,
             dueSrsCount = dueCount,
@@ -1985,8 +1986,15 @@ class DiagnosticController(
         val now = System.currentTimeMillis()
         val existingPruned = dao.getPrunedContentOnce().map { it.contentId }.toSet()
 
+        val eligiblePillars = currentState.pillarSnapshots.filter {
+            it.attemptsCount > 0 && it.mastery >= 79f && it.confidenceSigma <= 16f
+        }.map { it.pillar }.toSet()
+        val activeMistakeIds = currentState.unresolvedMistakes.map { it.sourceItemId }.toSet()
         val lowRoiCandidates = curriculum.getAllQuizItems()
-            .filter { it.difficulty <= 2 && it.id !in existingPruned }
+            .filter {
+                it.difficulty <= 2 && it.id !in existingPruned &&
+                    it.id !in activeMistakeIds && it.pillar in eligiblePillars
+            }
             .take(6)
 
         val pt = currentState.precisionTelemetry
@@ -2037,12 +2045,8 @@ class DiagnosticController(
 
             dao.getControllerConfigOnce()?.let { cfg ->
                 dao.upsertControllerConfig(
-                    updateDailyActivity(
-                        cfg.copy(strategyModeId = plan.recommendedStrategy.id),
-                        xpGain = 25,
-                        minutesGain = 1,
-                        calibrated = true
-                    )
+                    // Generating content is not practice or assessment evidence.
+                    cfg.copy(strategyModeId = plan.recommendedStrategy.id)
                 )
             }
 
