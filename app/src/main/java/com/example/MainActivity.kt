@@ -54,6 +54,7 @@ import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.ui.screens.CoachHomeScreen
+import com.example.ui.screens.DailyPlanNavigatorScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SessionPlayerScreen
@@ -67,6 +68,7 @@ import com.example.ui.theme.contentColorOnAccent
 
 const val ROUTE_HUB = "hub"
 const val ROUTE_PROFILE = "profile"
+const val ROUTE_PLAN = "plan"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 const val ROUTE_ONBOARDING = "onboarding"
 
@@ -88,6 +90,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 )
 
 private val TopLevelRouteSet = setOf(
+    ROUTE_PLAN,
     ROUTE_HUB,
     ROUTE_PROFILE,
     ROUTE_SESSION
@@ -319,9 +322,21 @@ fun GermanC1AppRoot(
                     },
                     modifier = Modifier.weight(1f)
                 ) {
+                    composable(ROUTE_PLAN) {
+                        DailyPlanNavigatorScreen(
+                            controlState = state,
+                            openSubScreen = { route -> openSubScreen(route) },
+                            onStartSession = {
+                                openSubScreen("session?startIndex=0")
+                            },
+                            onBackToCoach = { navigateTop(ROUTE_HUB) }
+                        )
+                    }
+
                     composable(ROUTE_HUB) {
                         CoachHomeScreen(
                             controlState = state,
+                            openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
@@ -347,6 +362,7 @@ fun GermanC1AppRoot(
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
                         SessionPlayerScreen(
                             controlState = state,
+                            openSubScreen = { route -> openSubScreen(route) },
                             initialBeatIndex = startIndex,
                             spontaneousEvalState = spontaneousEvalState,
                             situationEvalState = situationEvalState,

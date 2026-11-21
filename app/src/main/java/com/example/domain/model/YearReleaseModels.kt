@@ -49,6 +49,71 @@ data class MediaImmersionMission(
     val sampleSovereignReactionDe: String
 )
 
+data class AuthenticListeningMission(
+    val id: String,
+    val title: String,
+    val sourceName: String,
+    val sourceType: String,
+    val podcastFeedId: String,
+    val externalUrl: String,
+    val audioUrl: String,
+    val segmentStartSec: Int,
+    val segmentEndSec: Int,
+    val contextTrack: ContextTrack,
+    val mappedPillar: C1Pillar,
+    val difficulty: String,
+    val goetheExamPartTag: String,
+    val listeningMissionDe: String,
+    val keyCollocationsToCatch: List<String>,
+    val spokenFeaturesNoteDe: String,
+    val comprehensionProbes: List<C1QuizItem>,
+    val speakingReactionPromptDe: String,
+    val writingTransferPromptDe: String,
+    val transcriptDe: String,
+    val transcriptEn: String,
+    val publishedAt: Long
+)
+
+enum class ScenarioFormat(
+    val id: String,
+    val labelDe: String
+) {
+    WORKPLACE_BRANCHING("workplace_branching", "Arbeitsplatz-Simulation"),
+    GOETHE_SPEAKEN_T1("goethe_speaking_t1", "Goethe Sprechen Teil 1 (Monolog)"),
+    GOETHE_SPEAKEN_T2("goethe_speaking_t2", "Goethe Sprechen Teil 2 (Verhandlung)"),
+    GOETHE_SPEAKEN_T1_SIM("goethe_speaking_t1_sim", "Goethe Sprechen T1 Simulation (ASR)"),
+    GOETHE_SPEAKEN_T2_SIM("goethe_speaking_t2_sim", "Goethe Sprechen T2 Simulation (ASR)")
+}
+
+data class GoetheSpeakingScenario(
+    val id: String,
+    val format: ScenarioFormat,
+    val topic: String,
+    val promptDe: String,
+    val expectedStructure: List<String>,
+    val keyCollocations: List<String>,
+    val followUpQuestions: List<String>,
+    val rubricWeights: Map<String, Float>,
+    val modelResponse: String,
+    val contextTrack: ContextTrack,
+    val difficulty: String
+)
+
+data class WritingPromptSpec(
+    val id: String,
+    val goethePart: String,
+    val topic: String,
+    val promptDe: String,
+    val requiredRegister: String,
+    val minWords: Int,
+    val targetCollocations: List<String>,
+    val trapCollocations: List<String>,
+    val modelResponse: String,
+    val rubricVersion: String,
+    val contextTrack: ContextTrack,
+    val difficulty: String
+)
+
 data class PostSessionAdaptationSummary(
     val completedSectorsCount: Int,
     val sessionAccuracyPercent: Int?,

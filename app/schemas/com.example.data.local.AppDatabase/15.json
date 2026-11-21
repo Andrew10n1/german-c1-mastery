@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 15,
-    "identityHash": "a42ca421186a0264815c842f3087d451",
+    "identityHash": "e1f4b33c26d6e3832543359c7957d59f",
     "entities": [
       {
         "tableName": "pillar_mastery",
@@ -1781,7 +1781,7 @@
       },
       {
         "tableName": "controller_decision_records",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`decisionId` TEXT NOT NULL, `decisionType` TEXT NOT NULL, `selectedAction` TEXT NOT NULL, `rationale` TEXT NOT NULL, `evidenceObservationIdsJson` TEXT NOT NULL, `controllerVersion` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`decisionId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`decisionId` TEXT NOT NULL, `decisionType` TEXT NOT NULL, `selectedAction` TEXT NOT NULL, `rationale` TEXT NOT NULL, `evidenceObservationIdsJson` TEXT NOT NULL, `controllerVersion` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `confidence` REAL NOT NULL, `metadataJson` TEXT NOT NULL, PRIMARY KEY(`decisionId`))",
         "fields": [
           {
             "fieldPath": "decisionId",
@@ -1823,6 +1823,18 @@
             "fieldPath": "createdAt",
             "columnName": "createdAt",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metadataJson",
+            "columnName": "metadataJson",
+            "affinity": "TEXT",
             "notNull": true
           }
         ],
@@ -1991,7 +2003,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a42ca421186a0264815c842f3087d451')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e1f4b33c26d6e3832543359c7957d59f')"
     ]
   }
 }

@@ -27,7 +27,24 @@ fun iconSetFor(theme: AppVibeTheme): VibeIconSet = when (theme) {
             AppIcon.WRITING to PorscheGlyphs.writing,
             AppIcon.MISSION to PorscheGlyphs.mission,
             AppIcon.STREAK to PorscheGlyphs.streak,
-            AppIcon.SETTINGS to PorscheGlyphs.settings
+            AppIcon.SETTINGS to PorscheGlyphs.settings,
+            AppIcon.QUIZ to PorscheGlyphs.quiz,
+            AppIcon.WRITE to PorscheGlyphs.write,
+            AppIcon.LISTEN to PorscheGlyphs.listen,
+            AppIcon.SRS to PorscheGlyphs.srs,
+            AppIcon.REPO to PorscheGlyphs.repo,
+            AppIcon.TACTICAL to PorscheGlyphs.tactical,
+            AppIcon.TRANSFER to PorscheGlyphs.transfer,
+            AppIcon.PIN to PorscheGlyphs.pin,
+            AppIcon.SWAP_VERTICAL to PorscheGlyphs.swap_vertical,
+            AppIcon.CHEVRON_UP to PorscheGlyphs.chevron_up,
+            AppIcon.CHEVRON_DOWN to PorscheGlyphs.chevron_down,
+            AppIcon.CHEVRON_LEFT to PorscheGlyphs.chevron_left,
+            AppIcon.ADAPTATION to PorscheGlyphs.adaptation,
+            AppIcon.TIMER to PorscheGlyphs.timer,
+            AppIcon.SEARCH to PorscheGlyphs.search,
+            AppIcon.PLAY to PorscheGlyphs.play,
+            AppIcon.COMMANDER to PorscheGlyphs.commander
         )
     )
     AppVibeTheme.AMG_RED -> VibeIconSet(
@@ -45,7 +62,24 @@ fun iconSetFor(theme: AppVibeTheme): VibeIconSet = when (theme) {
             AppIcon.WRITING to AmgGlyphs.writing,
             AppIcon.MISSION to AmgGlyphs.mission,
             AppIcon.STREAK to AmgGlyphs.streak,
-            AppIcon.SETTINGS to AmgGlyphs.settings
+            AppIcon.SETTINGS to AmgGlyphs.settings,
+            AppIcon.QUIZ to AmgGlyphs.quiz,
+            AppIcon.WRITE to AmgGlyphs.write,
+            AppIcon.LISTEN to AmgGlyphs.listen,
+            AppIcon.SRS to AmgGlyphs.srs,
+            AppIcon.REPO to AmgGlyphs.repo,
+            AppIcon.TACTICAL to AmgGlyphs.tactical,
+            AppIcon.TRANSFER to AmgGlyphs.transfer,
+            AppIcon.PIN to AmgGlyphs.pin,
+            AppIcon.SWAP_VERTICAL to AmgGlyphs.swap_vertical,
+            AppIcon.CHEVRON_UP to AmgGlyphs.chevron_up,
+            AppIcon.CHEVRON_DOWN to AmgGlyphs.chevron_down,
+            AppIcon.CHEVRON_LEFT to AmgGlyphs.chevron_left,
+            AppIcon.ADAPTATION to AmgGlyphs.adaptation,
+            AppIcon.TIMER to AmgGlyphs.timer,
+            AppIcon.SEARCH to AmgGlyphs.search,
+            AppIcon.PLAY to AmgGlyphs.play,
+            AppIcon.COMMANDER to AmgGlyphs.commander
         )
     )
     AppVibeTheme.MERCEDES_EQ_CYAN -> VibeIconSet(
@@ -63,7 +97,24 @@ fun iconSetFor(theme: AppVibeTheme): VibeIconSet = when (theme) {
             AppIcon.WRITING to EqGlyphs.writing,
             AppIcon.MISSION to EqGlyphs.mission,
             AppIcon.STREAK to EqGlyphs.streak,
-            AppIcon.SETTINGS to EqGlyphs.settings
+            AppIcon.SETTINGS to EqGlyphs.settings,
+            AppIcon.QUIZ to EqGlyphs.quiz,
+            AppIcon.WRITE to EqGlyphs.write,
+            AppIcon.LISTEN to EqGlyphs.listen,
+            AppIcon.SRS to EqGlyphs.srs,
+            AppIcon.REPO to EqGlyphs.repo,
+            AppIcon.TACTICAL to EqGlyphs.tactical,
+            AppIcon.TRANSFER to EqGlyphs.transfer,
+            AppIcon.PIN to EqGlyphs.pin,
+            AppIcon.SWAP_VERTICAL to EqGlyphs.swap_vertical,
+            AppIcon.CHEVRON_UP to EqGlyphs.chevron_up,
+            AppIcon.CHEVRON_DOWN to EqGlyphs.chevron_down,
+            AppIcon.CHEVRON_LEFT to EqGlyphs.chevron_left,
+            AppIcon.ADAPTATION to EqGlyphs.adaptation,
+            AppIcon.TIMER to EqGlyphs.timer,
+            AppIcon.SEARCH to EqGlyphs.search,
+            AppIcon.PLAY to EqGlyphs.play,
+            AppIcon.COMMANDER to EqGlyphs.commander
         )
     )
     AppVibeTheme.BVB_DORTMUND -> VibeIconSet(
@@ -81,7 +132,24 @@ fun iconSetFor(theme: AppVibeTheme): VibeIconSet = when (theme) {
             AppIcon.WRITING to BvbGlyphs.writing,
             AppIcon.MISSION to BvbGlyphs.mission,
             AppIcon.STREAK to BvbGlyphs.streak,
-            AppIcon.SETTINGS to BvbGlyphs.settings
+            AppIcon.SETTINGS to BvbGlyphs.settings,
+            AppIcon.QUIZ to BvbGlyphs.quiz,
+            AppIcon.WRITE to BvbGlyphs.write,
+            AppIcon.LISTEN to BvbGlyphs.listen,
+            AppIcon.SRS to BvbGlyphs.srs,
+            AppIcon.REPO to BvbGlyphs.repo,
+            AppIcon.TACTICAL to BvbGlyphs.tactical,
+            AppIcon.TRANSFER to BvbGlyphs.transfer,
+            AppIcon.PIN to BvbGlyphs.pin,
+            AppIcon.SWAP_VERTICAL to BvbGlyphs.swap_vertical,
+            AppIcon.CHEVRON_UP to BvbGlyphs.chevron_up,
+            AppIcon.CHEVRON_DOWN to BvbGlyphs.chevron_down,
+            AppIcon.CHEVRON_LEFT to BvbGlyphs.chevron_left,
+            AppIcon.ADAPTATION to BvbGlyphs.adaptation,
+            AppIcon.TIMER to BvbGlyphs.timer,
+            AppIcon.SEARCH to BvbGlyphs.search,
+            AppIcon.PLAY to BvbGlyphs.play,
+            AppIcon.COMMANDER to BvbGlyphs.commander
         )
     )
 }

@@ -2,18 +2,21 @@ package com.example.data.curriculum
 
 import android.content.Context
 import com.example.domain.model.AuditGapResolutionItem
+import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.GoetheExamModuleAudit
+import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.ScenarioFamily
 import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualSceneType
 import com.example.domain.model.YearReleaseAuditReport
+import com.example.domain.model.WritingPromptSpec
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
@@ -23,6 +26,9 @@ data class LoadedYearExpansion(
     val extraFamilies: List<ScenarioFamily>,
     val extraExercises: List<PersonalizedExercise>,
     val mediaMissions: List<MediaImmersionMission>,
+    val authenticListeningMissions: List<AuthenticListeningMission>,
+    val goetheSpeakingScenarios: List<GoetheSpeakingScenario>,
+    val writingPrompts: List<WritingPromptSpec>,
     val extraVocabCards: List<C1VocabCard>,
     val extraQuizProbes: List<C1QuizItem>
 )
@@ -41,6 +47,9 @@ object YearExpansionLoader {
             val pack2Root = JSONObject(readAssetFile(context, "c1_year_scenarios_pack2.json"))
             val pack3Root = JSONObject(readAssetFile(context, "c1_year_scenarios_pack3.json"))
             val chunksRoot = JSONObject(readAssetFile(context, "c1_year_chunks_probes.json"))
+            val missionsRoot = JSONObject(readAssetFile(context, "c1_year_authentic_missions.json"))
+            val speakingRoot = JSONObject(readAssetFile(context, "c1_year_speaking_scenarios.json"))
+            val writingRoot = JSONObject(readAssetFile(context, "c1_year_writing_prompts.json"))
 
             val extraFamilies = parseFamilies(auditRoot.optJSONArray("extraScenarioFamilies"))
             val extraExercises = (
@@ -54,9 +63,14 @@ object YearExpansionLoader {
                     parseMediaMissions(pack2Root.optJSONArray("extraMediaMissions"))
                 ).distinctBy { it.id }
 
+            val authenticMissions = parseAuthenticMissions(missionsRoot.optJSONArray("authenticMissions"))
+            val goetheSpeakingScenarios = parseGoetheSpeakingScenarios(speakingRoot.optJSONArray("speakingScenarios"))
+            val writingPrompts = parseWritingPrompts(writingRoot.optJSONArray("writingPrompts"))
+
             val extraVocab = parseVocabCards(chunksRoot.optJSONArray("vocabCards"))
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
             val scenarioDerivedProbes = deriveIrtProbesFromScenarios(extraExercises)
+            val missionDerivedProbes = deriveIrtProbesFromAuthenticMissions(authenticMissions)
 
             val parsedAudit = parseAuditReport(auditRoot.getJSONObject("yearAuditReport"))
 
@@ -65,8 +79,11 @@ object YearExpansionLoader {
                 extraFamilies = extraFamilies,
                 extraExercises = extraExercises,
                 mediaMissions = missions,
+                authenticListeningMissions = authenticMissions,
+                goetheSpeakingScenarios = goetheSpeakingScenarios,
+                writingPrompts = writingPrompts,
                 extraVocabCards = extraVocab,
-                extraQuizProbes = (explicitProbes + scenarioDerivedProbes).distinctBy { it.id }
+                extraQuizProbes = (explicitProbes + scenarioDerivedProbes + missionDerivedProbes).distinctBy { it.id }
             )
             cached = bundle
             return bundle
@@ -253,6 +270,112 @@ object YearExpansionLoader {
                 trapNote = "Ziel-Anker: ${ex.delayedRetrievalTarget}"
             )
         }
+    }
+
+    private fun deriveIrtProbesFromAuthenticMissions(missions: List<AuthenticListeningMission>): List<C1QuizItem> {
+        return missions.flatMap { mission ->
+            mission.comprehensionProbes.map { probe ->
+                probe.copy(id = "miss_irt_${mission.id}_${probe.id}")
+            }
+        }
+    }
+
+    private fun parseAuthenticMissions(arr: JSONArray?): List<AuthenticListeningMission> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val m = arr.getJSONObject(i)
+            val pillar = C1Pillar.entries.find { it.name.equals(m.optString("mappedPillar"), ignoreCase = true) }
+                ?: C1Pillar.SATZGEFUEGE
+            val contextTrack = ContextTrack.fromId(m.optString("contextTrack"))
+            val probes = parseQuizProbes(m.optJSONArray("comprehensionProbes"))
+            AuthenticListeningMission(
+                id = m.getString("id"),
+                title = m.optString("title"),
+                sourceName = m.optString("sourceName"),
+                sourceType = m.optString("sourceType", "PODCAST"),
+                podcastFeedId = m.optString("podcastFeedId"),
+                externalUrl = m.optString("externalUrl"),
+                audioUrl = m.optString("audioUrl"),
+                segmentStartSec = m.optInt("segmentStartSec", 0),
+                segmentEndSec = m.optInt("segmentEndSec", 90),
+                contextTrack = contextTrack,
+                mappedPillar = pillar,
+                difficulty = m.optString("difficulty", "C1.1"),
+                goetheExamPartTag = m.optString("goetheExamPartTag"),
+                listeningMissionDe = m.optString("listeningMissionDe"),
+                keyCollocationsToCatch = m.optJSONArray("keyCollocationsToCatch").toStringList(),
+                spokenFeaturesNoteDe = m.optString("spokenFeaturesNoteDe"),
+                comprehensionProbes = probes,
+                speakingReactionPromptDe = m.optString("speakingReactionPromptDe"),
+                writingTransferPromptDe = m.optString("writingTransferPromptDe"),
+                transcriptDe = m.optString("transcriptDe"),
+                transcriptEn = m.optString("transcriptEn"),
+                publishedAt = m.optLong("publishedAt", System.currentTimeMillis())
+            )
+        }
+    }
+
+    private fun parseGoetheSpeakingScenarios(arr: JSONArray?): List<GoetheSpeakingScenario> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val s = arr.getJSONObject(i)
+            val format = ScenarioFormat.entries.find { it.id.equals(s.optString("format"), ignoreCase = true) }
+                ?: ScenarioFormat.GOETHE_SPEAKEN_T1
+            val contextTrack = ContextTrack.fromId(s.optString("contextTrack"))
+            val rubricWeights = s.optJSONObject("rubricWeights")?.toFloatMap() ?: mapOf(
+                "Aussprache" to 0.2f,
+                "Wortschatz" to 0.2f,
+                "Grammatik" to 0.2f,
+                "Interaktion" to 0.2f,
+                "Kohärenz" to 0.2f
+            )
+            GoetheSpeakingScenario(
+                id = s.getString("id"),
+                format = format,
+                topic = s.optString("topic"),
+                promptDe = s.optString("promptDe"),
+                expectedStructure = s.optJSONArray("expectedStructure").toStringList(),
+                keyCollocations = s.optJSONArray("keyCollocations").toStringList(),
+                followUpQuestions = s.optJSONArray("followUpQuestions").toStringList(),
+                rubricWeights = rubricWeights,
+                modelResponse = s.optString("modelResponse"),
+                contextTrack = contextTrack,
+                difficulty = s.optString("difficulty", "C1")
+            )
+        }
+    }
+
+    private fun parseWritingPrompts(arr: JSONArray?): List<WritingPromptSpec> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val w = arr.getJSONObject(i)
+            val contextTrack = ContextTrack.fromId(w.optString("contextTrack"))
+            WritingPromptSpec(
+                id = w.getString("id"),
+                goethePart = w.optString("goethePart"),
+                topic = w.optString("topic"),
+                promptDe = w.optString("promptDe"),
+                requiredRegister = w.optString("requiredRegister"),
+                minWords = w.optInt("minWords", 150),
+                targetCollocations = w.optJSONArray("targetCollocations").toStringList(),
+                trapCollocations = w.optJSONArray("trapCollocations").toStringList(),
+                modelResponse = w.optString("modelResponse"),
+                rubricVersion = w.optString("rubricVersion", "goethe-c1-schreiben-v1"),
+                contextTrack = contextTrack,
+                difficulty = w.optString("difficulty", "C1")
+            )
+        }
+    }
+
+    private fun JSONObject?.toFloatMap(): Map<String, Float> {
+        if (this == null) return emptyMap()
+        val out = mutableMapOf<String, Float>()
+        val keys = keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            out[k] = optDouble(k, 0.0).toFloat()
+        }
+        return out
     }
 
     private fun JSONArray?.toStringList(): List<String> {

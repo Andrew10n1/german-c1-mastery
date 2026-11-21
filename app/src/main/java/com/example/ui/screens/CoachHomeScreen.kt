@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import com.example.ROUTE_PLAN
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,7 @@ import com.example.ui.theme.contentColorOnAccent
 
 @Composable
 fun CoachHomeScreen(
+    openSubScreen: (String) -> Unit = {},
     controlState: MasterControlState,
     learningObservations: List<LearningObservationEntity>,
     onStartSession: (Int) -> Unit,
@@ -291,7 +293,7 @@ fun CoachHomeScreen(
 
             // Main start session button - controller decides, user confirms
             Button(
-                onClick = { onStartSession(directive.estimatedMinutes) },
+                onClick = { openSubScreen(ROUTE_PLAN) },
                 modifier = Modifier.fillMaxWidth().height(58.dp),
                 enabled = !isAdaptiveTaskPreparing,
                 shape = RoundedCornerShape(16.dp),

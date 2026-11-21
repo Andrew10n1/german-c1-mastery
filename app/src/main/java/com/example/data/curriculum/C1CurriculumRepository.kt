@@ -1,23 +1,31 @@
 package com.example.data.curriculum
 
 import android.content.Context
+import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ConversationScenarioItem
 import com.example.domain.model.FootballTacticalScenario
+import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.domain.model.RepoCurriculumUnit
+import com.example.domain.model.ScenarioFamily
 import com.example.domain.model.VisualLessonModule
+import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.YearReleaseAuditReport
 
 class C1CurriculumRepository(context: Context? = null) {
     private val bundle: LoadedRepoBundle = RepoBundleLoader.load(context)
     private val yearExpansion: LoadedYearExpansion = YearExpansionLoader.load(context)
     private val personalizedBundle: PersonalizedLibraryBundle = PersonalizedLibraryLoader.load(context)
+
+    // Generate families & exercises from authentic missions
+    private val generatedContent: Pair<List<ScenarioFamily>, List<PersonalizedExercise>> =
+        ScenarioFamilyGenerator.generateAllFamiliesAndExercises(yearExpansion.authenticListeningMissions)
 
     private val mergedVocab: List<C1VocabCard> = (
         yearExpansion.extraVocabCards +
@@ -32,12 +40,20 @@ class C1CurriculumRepository(context: Context? = null) {
             C1VocabAndQuizData.quizItems
         ).distinctBy { it.id }
 
+    private val allExercises: List<PersonalizedExercise> = (
+        personalizedBundle.exercises + generatedContent.second
+    ).distinctBy { it.id }
+
+    private val allFamilies: List<ScenarioFamily> = (
+        personalizedBundle.scenarioFamilies + generatedContent.first
+    ).distinctBy { it.id }
+
     private val auditReport: YearReleaseAuditReport = yearExpansion.rawAuditReport.copy(
-        totalMultiSpeakerScenarios = personalizedBundle.exercises.size,
+        totalMultiSpeakerScenarios = allExercises.size,
         totalContextualVocabChunks = mergedVocab.size,
         totalAdaptiveIrtProbes = mergedQuiz.size,
         totalTextbookUnits = bundle.units.size,
-        totalLiveMediaMissions = yearExpansion.mediaMissions.size
+        totalLiveMediaMissions = yearExpansion.mediaMissions.size + yearExpansion.authenticListeningMissions.size
     )
 
     fun getStages(): List<String> = bundle.stages
@@ -50,12 +66,38 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
     fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
-        personalizedBundle.exercises.find { it.id == id }
+        allExercises.find { it.id == id }
+
+    fun getAllGeneratedFamilies(): List<ScenarioFamily> = generatedContent.first
+
+    fun getAllGeneratedExercises(): List<PersonalizedExercise> = generatedContent.second
+
+    fun getAllFamilies(): List<ScenarioFamily> = allFamilies
+
+    fun getAllExercises(): List<PersonalizedExercise> = allExercises
 
     fun getMediaImmersionMissions(): List<MediaImmersionMission> = yearExpansion.mediaMissions
 
     fun getMediaImmersionMissionById(id: String): MediaImmersionMission? =
         yearExpansion.mediaMissions.find { it.id == id }
+
+    fun getAuthenticListeningMissions(): List<AuthenticListeningMission> =
+        yearExpansion.authenticListeningMissions
+
+    fun getAuthenticListeningMissionById(id: String): AuthenticListeningMission? =
+        yearExpansion.authenticListeningMissions.find { it.id == id }
+
+    fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
+        yearExpansion.goetheSpeakingScenarios
+
+    fun getGoetheSpeakingScenarioById(id: String): GoetheSpeakingScenario? =
+        yearExpansion.goetheSpeakingScenarios.find { it.id == id }
+
+    fun getWritingPrompts(): List<WritingPromptSpec> =
+        yearExpansion.writingPrompts
+
+    fun getWritingPromptById(id: String): WritingPromptSpec? =
+        yearExpansion.writingPrompts.find { it.id == id }
 
     fun getYearAuditReport(): YearReleaseAuditReport = auditReport
 

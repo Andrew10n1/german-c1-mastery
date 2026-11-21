@@ -1,0 +1,7 @@
+# ninja log v5
+1	425	8169795242716267	CMakeFiles/whisper.dir/ggml-alloc.c.o	2759f4b1d4d65c8b
+17	504	8169795243519037	CMakeFiles/whisper.dir/ggml-backend.c.o	2dd9cb11f4fee199
+22	975	8169795248167595	CMakeFiles/whisper.dir/ggml-quants.c.o	dcd6c0ac791ae252
+6	4514	8169795283309067	CMakeFiles/whisper.dir/ggml.c.o	6346d0f96b38983
+11	14132	8169795379044670	CMakeFiles/whisper.dir/whisper.cpp.o	b39218d5263cc28e
+14137	14253	8169795380857323	libwhisper.so	9ffc033842dc33b6

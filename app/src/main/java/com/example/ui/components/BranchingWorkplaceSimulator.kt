@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,48 @@ import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Engineering
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.MicOff
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Engineering
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.MicOff
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -40,22 +83,43 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import android.Manifest
+import android.content.ComponentName
+import android.content.Intent
+import android.content.ServiceConnection
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.IBinder
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.audio.StreamingAsrService
+import com.example.audio.TranscriptionResult
 import com.example.domain.model.ContextTrack
+import com.example.domain.model.GoetheSpeakingScenario
+import com.example.domain.model.GoetheSpeakingResult
+import com.example.domain.model.ScenarioFormat
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -63,6 +127,12 @@ enum class BranchQuality(val label: String, val score: Int) {
     INFORMAL_WEAK("Umgangssprachlich", 45),
     DEFENSIVE("Defensiv / Ausweichend", 60),
     EXECUTIVE_C1("C1 Exekutiv (Optimal)", 100)
+}
+
+enum class SimulationMode {
+    WORKPLACE_BRANCHING,
+    GOETHE_SPEAKING_T1,
+    GOETHE_SPEAKING_T2
 }
 
 data class RoleplayOption(
@@ -82,6 +152,15 @@ data class RoleplayScenarioSpec(
     val icon: ImageVector,
     val initialPromptDe: String,
     val options: List<RoleplayOption>
+)
+
+data class GoetheSpeakingResult(
+    val transcript: String,
+    val scorePercent: Int? = null,
+    val dimensionScores: Map<String, Int> = emptyMap(),
+    val feedbackDe: String = "",
+    val detectedArchetypes: List<String> = emptyList(),
+    val upgradedTranscript: String? = null
 )
 
 val SampleWorkplaceScenarios = listOf(
@@ -182,6 +261,454 @@ val SampleWorkplaceScenarios = listOf(
         )
     )
 )
+
+/**
+ * Goethe Speaking Simulator (T1 Monolog / T2 Verhandlung) with ASR integration
+ * Records user speech, runs on-device ASR (whisper.cpp), feeds transcript to WritingDiagnostic engine
+ */
+@Composable
+fun GoetheSpeakingSimulator(
+    scenario: GoetheSpeakingScenario,
+    onSpeakPhrase: (String) -> Unit,
+    onResult: (GoetheSpeakingResult) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var recording by remember { mutableStateOf(false) }
+    var transcript by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<GoetheSpeakingResult?>(null) }
+    var currentPhase by remember { mutableStateOf(0) } // 0=prompt, 1=recording, 2=result
+    val timerSeconds = remember { mutableIntStateOf(0) }
+    val context = LocalContext.current
+    var asrService by remember { mutableStateOf<StreamingAsrService?>(null) }
+    var recordingError by remember { mutableStateOf<String?>(null) }
+    var stopping by remember { mutableStateOf(false) }
+    val serviceConnection = remember(context) {
+        object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+                asrService = (binder as? StreamingAsrService.LocalBinder)?.service()
+            }
+
+            override fun onServiceDisconnected(name: ComponentName?) {
+                asrService = null
+            }
+        }
+    }
+    val startRecording = {
+        val service = asrService
+        if (service == null) {
+            recordingError = "Der Aufnahmedienst ist noch nicht verfügbar."
+        } else {
+            transcript = ""
+            result = null
+            recordingError = null
+            stopping = false
+            recording = true
+            currentPhase = 1
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(Intent(context, StreamingAsrService::class.java))
+            } else {
+                context.startService(Intent(context, StreamingAsrService::class.java))
+            }
+            service.startRecording(
+                onResult = { update ->
+                    if (update.text.isNotBlank()) {
+                        transcript = listOf(transcript, update.text.trim())
+                            .filter(String::isNotBlank)
+                            .joinToString(" ")
+                    }
+                },
+                onError = { recordingError = it },
+                onFinished = {
+                    recording = false
+                    stopping = false
+                    currentPhase = 2
+                    result = GoetheSpeakingResult(
+                        transcript = transcript,
+                        feedbackDe = if (transcript.isBlank()) "Es wurde keine Sprache erkannt." else ""
+                    )
+                }
+            )
+        }
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) startRecording()
+        else recordingError = "Mikrofonberechtigung wurde nicht erteilt."
+    }
+
+    DisposableEffect(context, serviceConnection) {
+        val bound = context.bindService(
+            Intent(context, StreamingAsrService::class.java),
+            serviceConnection,
+            android.content.Context.BIND_AUTO_CREATE
+        )
+        onDispose {
+            asrService?.stopRecording()
+            if (bound) context.unbindService(serviceConnection)
+        }
+    }
+
+    LaunchedEffect(currentPhase) {
+        if (currentPhase == 1) {
+            timerSeconds.intValue = 0
+            val maximumSeconds =
+                if (scenario.format == ScenarioFormat.GOETHE_SPEAKEN_T1) 3 * 60 else 5 * 60
+            while (timerSeconds.intValue < maximumSeconds && currentPhase == 1) {
+                delay(1000)
+                timerSeconds.intValue += 1
+            }
+            if (currentPhase == 1 && timerSeconds.intValue >= maximumSeconds) {
+                recording = false
+                stopping = true
+                asrService?.stopRecording()
+            }
+        }
+    }
+
+    // Phase 0: Show prompt and structure guidance
+    // Phase 1: Record (max 3 min for T1, 5 min for T2)
+    // Phase 2: Show ASR transcript, score, feedback, upgraded version
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("goethe_speaking_simulator"),
+        shape = RoundedCornerShape(22.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.2.dp, palette.primaryAccent.copy(alpha = 0.55f))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            // Header
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        shape = CircleShape,
+                        color = palette.primaryAccent.copy(alpha = 0.20f),
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                Icons.Rounded.Mic,
+                                contentDescription = null,
+                                tint = palette.primaryAccent,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                    Column {
+                        Text(
+                            text = "GOETHE-INSTITUT ${scenario.format.labelDe.uppercase()}",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                        Text(
+                            text = "${scenario.topic} · ${scenario.contextTrack.titleDe}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.imprintStageSubtext
+                        )
+                    }
+                }
+                if (currentPhase == 1) {
+                    Text(
+                        text = "${timerSeconds.value / 60}:${"%02d".format(timerSeconds.value % 60)}",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace),
+                        color = if (timerSeconds.value > 150) palette.warningRed else palette.primaryAccent
+                    )
+                }
+            }
+
+            // Prompt Card
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = palette.imprintStageSurface,
+                border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "AUFGABE",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.imprintStageSubtext
+                    )
+                    Text(
+                        text = scenario.promptDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.imprintStageText
+                    )
+                    if (currentPhase == 0) {
+                        Text(
+                            text = "ERWARTETE STRUKTUR:",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.imprintStageSubtext
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            scenario.expectedStructure.forEachIndexed { idx, step ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = palette.primaryAccent,
+                                        modifier = Modifier.size(16.dp)
+                                    ) {
+                                        Text(
+                                            text = "${idx + 1}",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
+                                            color = contentColorOnAccent(palette.primaryAccent),
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                    Text(
+                                        text = step,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.imprintStageText
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            text = "WICHTIGE KOLLOKATIONEN (nutzen Sie mind. 3):",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.imprintStageSubtext
+                        )
+                        Text(
+                            text = scenario.keyCollocations.joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
+                            color = palette.imprintStageText
+                        )
+                    }
+                }
+            }
+
+            when (currentPhase) {
+                0 -> {
+                    Button(
+                        onClick = {
+                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                                PackageManager.PERMISSION_GRANTED
+                            ) {
+                                startRecording()
+                            } else {
+                                permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                            }
+                        },
+                        enabled = asrService != null,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (asrService != null) palette.primaryAccent else palette.borderStroke.copy(alpha = 0.5f)
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(56.dp)
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Rounded.Mic, contentDescription = null, tint = contentColorOnAccent(palette.primaryAccent), modifier = Modifier.size(24.dp))
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = "AUFNAHME STARTEN (max. ${if (scenario.format == ScenarioFormat.GOETHE_SPEAKEN_T1) "3" else "5"} Min.)",
+                                color = contentColorOnAccent(palette.primaryAccent),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+                    }
+                    recordingError?.let {
+                        Text(it, color = palette.warningRed, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                1 -> {
+                    // Recording UI
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        AnimatedVisibility(visible = recording) {
+                            Box(
+                                modifier = Modifier.size(80.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                // Pulsing recording indicator
+                                val pulse by animateFloatAsState(
+                                    targetValue = 1f,
+                                    animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                                        animation = androidx.compose.animation.core.tween(1000, easing = FastOutSlowInEasing),
+                                        repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+                                    )
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(80.dp)
+                                        .background(
+                                            palette.warningRed.copy(alpha = 0.12f + 0.18f * pulse),
+                                            CircleShape
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(Icons.Rounded.Mic, contentDescription = null, tint = palette.warningRed, modifier = Modifier.size(40.dp))
+                                }
+                            }
+                        }
+                        Text(
+                            text = if (stopping) "AUSWERTUNG LÄUFT…" else "SPRECHEN SIE JETZT…",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.warningRed
+                        )
+                        if (transcript.isNotBlank()) {
+                            Text(
+                                text = transcript,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.imprintStageText
+                            )
+                        }
+                        recordingError?.let {
+                            Text(it, color = palette.warningRed, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Text(
+                            text = "Struktur beachten · Kollokationen einbauen · Ruhe bewahren",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.imprintStageSubtext
+                        )
+                        Button(
+                            onClick = {
+                                recording = false
+                                stopping = true
+                                asrService?.stopRecording()
+                            },
+                            enabled = !stopping,
+                            colors = ButtonDefaults.buttonColors(containerColor = palette.warningRed),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(56.dp)
+                        ) {
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(Icons.Rounded.Stop, contentDescription = null, tint = contentColorOnAccent(palette.warningRed), modifier = Modifier.size(24.dp))
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Text(
+                                    text = "AUFNAHME BEENDEN & AUSWERTEN",
+                                    color = contentColorOnAccent(palette.warningRed),
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                                )
+                            }
+                        }
+                    }
+                }
+                2 -> {
+                    // Result UI
+                    result?.let { res ->
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            res.scorePercent?.let { score ->
+                                Surface(
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = palette.tertiaryAccent.copy(alpha = 0.12f),
+                                    border = BorderStroke(1.2.dp, palette.tertiaryAccent)
+                                ) {
+                                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(
+                                            text = "GOETHE SPRECHEN – $score/100",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = palette.tertiaryAccent
+                                        )
+                                        res.dimensionScores.forEach { (dimension, dimensionScore) ->
+                                            Text(
+                                                text = "$dimension: $dimensionScore",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = palette.imprintStageText
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            if (res.feedbackDe.isNotBlank() || res.detectedArchetypes.isNotEmpty()) {
+                                Surface(
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = palette.imprintStageSurface,
+                                    border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
+                                ) {
+                                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(text = "RÜCKMELDUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+                                        if (res.feedbackDe.isNotBlank()) {
+                                            Text(text = res.feedbackDe, style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
+                                        }
+                                        if (res.detectedArchetypes.isNotEmpty()) {
+                                            Text(text = "Schwächen: ${res.detectedArchetypes.joinToString(", ")}", style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Transcript comparison
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = palette.imprintStageSurface,
+                                border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
+                            ) {
+                                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(text = "IHR TRANSKRIPT (ASR)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+                                    Text(
+                                        text = res.transcript.ifBlank { "Kein Transkript verfügbar." },
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.imprintStageText
+                                    )
+                                    res.upgradedTranscript?.let { upgraded ->
+                                        Text(text = "C1-OPTIMIERTE VERSION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
+                                        Text(text = upgraded, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = palette.imprintStageText)
+                                    }
+                                }
+                            }
+
+                            // Key collocations check
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = palette.imprintStageSurface,
+                                border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
+                            ) {
+                                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(text = "KOLLOKATIONS-CHECK", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        scenario.keyCollocations.forEach { coll ->
+                                            val used = res.transcript.contains(coll.replace("…", ""), ignoreCase = true)
+                                            Row(
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(text = coll, style = MaterialTheme.typography.bodySmall, color = if (used) palette.tertiaryAccent else palette.imprintStageText)
+                                                Icon(
+                                                    imageVector = if (used) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                                                    contentDescription = null,
+                                                    tint = if (used) palette.tertiaryAccent else palette.imprintStageSubtext,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Button(
+                                onClick = { onResult(res) },
+                                colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.fillMaxWidth().height(48.dp)
+                            ) {
+                                Text(text = "WEITER →", color = contentColorOnAccent(palette.primaryAccent), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 /**
  * Interactive Workplace Branching Roleplay Simulator:

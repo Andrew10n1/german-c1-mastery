@@ -1,0 +1,370 @@
+{
+  "speakingScenarios": [
+    {
+      "id": "goethe_t1_01",
+      "format": "goethe_speaking_t1",
+      "topic": "Tempolimit 130 auf Autobahnen",
+      "promptDe": "Sie haben sich entschieden, an einer Podiumsdiskussion zum Thema ‚Tempolimit 130 auf deutschen Autobahnen‘ teilzunehmen. Bereiten Sie einen kurzen Vortrag (ca. 3 Minuten) vor, in dem Sie Ihre Position darlegen. Gehen Sie dabei auf folgende Punkte ein:\n- Ihre grundsätzliche Haltung\n- Argumente für Ihre Position\n- Mögliche Gegenargumente und Ihre Entgegnung\n- Ein Fazit",
+      "expectedStructure": [
+        "Einleitung: Themenaufriß mit ‚Angesichts…‘",
+        "These: Klare Positionierung",
+        "Argumente Pro: mind. 2, nominalisiert",
+        "Konzession: ‚Zwar… allerdings‘",
+        "Gegenargument-Entgegnung",
+        "Fazit: ‚Unter dem Strich…‘"
+      ],
+      "keyCollocations": [
+        "Angesichts der Unfallstatistik…",
+        "zwar … allerdings …",
+        "infolge reduzierter Geschwindigkeitsdifferenzen…",
+        "ungeachtet entgegenstehender Bedenken…",
+        "unter dem Strich überwiegt…"
+      ],
+      "followUpQuestions": [
+        "Sie nennen die Unfallschwere. Wie wiegen Sie den Zeitverlust für Pendler dagegen auf?",
+        "Kritiker sagen: ‚Freie Fahrt für freie Bürger.‘ Wie reagieren Sie?",
+        "Wäre ein flexibles Tempolimit (bei Wetter/Verkehr) nicht der bessere Kompromiss?",
+        "Wie stehen Sie zu der Argumentation, dass die CO2-Einsparung vernachlässigbar sei?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der über 300 Verkehrstoten jährlich auf Autobahnen lässt sich ein generelles Tempolimit nicht von der Hand weisen. Zwar argumentieren Gegner mit der Reisefreiheit, allerdings überwiegt unter dem Strich der Schutz von Leib und Leben. Infolge reduzierter Geschwindigkeitsdifferenzen sinkt die Unfallschwere nachweislich. Ungeachtet entgegenstehender Bedenken zur Durchsetzbarkeit empfiehlt sich die Einführung. Unter dem Strich überwiegt der Sicherheitsgewinn.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t1_02",
+      "format": "goethe_speaking_t1",
+      "topic": "Homeoffice-Pflicht für Unternehmen",
+      "promptDe": "Bereiten Sie einen Vortrag (ca. 3 Minuten) zum Thema ‚Sollte Homeoffice gesetzlich verankert werden?‘ vor. Strukturieren Sie Ihren Beitrag nach dem Muster: Einleitung – These – Argumente – Konzession – Entgegnung – Fazit.",
+      "expectedStructure": [
+        "Einleitung: ‚Angesichts der post-pandemischen Arbeitswelt…‘",
+        "These: Pro/Kontra Homeoffice-Pflicht",
+        "Argumente: Work-Life-Balance, Produktivität, Klima",
+        "Konzession: ‚Zwar… allerdings‘ (Arbeitgeberautonomie, Teamkultur)",
+        "Entgegnung: Flexibilitätsklauseln, Kernzeiten",
+        "Fazit: ‚Unter dem Strich…‘"
+      ],
+      "keyCollocations": [
+        "Angesichts der gewandelten Arbeitsrealität…",
+        "Rechnung tragen den Bedürfnissen der Beschäftigten",
+        "zwar … allerdings …",
+        "in Einklang bringen mit betriebswirtschaftlichen Erfordernissen",
+        "unter dem Strich überwiegt der Nutzen"
+      ],
+      "followUpQuestions": [
+        "Was sagen Sie Arbeitgebern, die um ihre Unternehmenskultur fürchten?",
+        "Nicht alle Jobs sind homeoffice-tauglich. Wie lösen Sie die Gerechtigkeitsfrage?",
+        "Könnte eine Pflicht nicht zu Bürokratie führen?",
+        "Wie steht es um den Datenschutz im Homeoffice?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der gewandelten Arbeitsrealität lässt sich eine gesetzliche Homeoffice-Option nicht von der Hand weisen. Zwar berufen sich Kritiker auf die Arbeitgeberautonomie, allerdings zeigt die Erfahrung, dass freiwillige Regelungen oft nicht greifen. Eine Pflicht würde den Bedürfnissen der Beschäftigten Rechnung tragen und Produktivität sowie Klimabilanz in Einklang bringen. Ungeachtet berechtigter Bedenken bei Teamkultur und Datenschutz lassen sich diese durch Kernzeiten und IT-Standards adressieren. Unter dem Strich überwiegt der gesellschaftliche Nutzen.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t1_03",
+      "format": "goethe_speaking_t1",
+      "topic": "KI-Regulierung in der EU",
+      "promptDe": "Halten Sie einen Vortrag (ca. 3 Minuten) zum Thema ‚KI-Verordnung der EU: Innovationstreiber oder Innovationsbremse?‘. Nutzen Sie die Struktur: Angesichts-Einleitung – These – 2 Pro-Argumente – Konzession (Zwar/Allerdings) – Contra-Entgegnung – Fazit.",
+      "expectedStructure": [
+        "Einleitung: ‚Angesichts der rasanten KI-Entwicklung…‘",
+        "These: Pro Regulierung (Schutz) / Kontra (Innovation)",
+        "Argumente: Grundrechte, Vertrauen, Haftung vs. Wettbewerbsfähigkeit",
+        "Konzession: ‚Zwar… allerdings‘",
+        "Entgegnung: Sandboxes, Risikoklassen, Verhältnisgrundsatz",
+        "Fazit: ‚Infolge…‘ / ‚Unter dem Strich…‘"
+      ],
+      "keyCollocations": [
+        "Angesichts der systemischen Risiken…",
+        "Rechnung tragen den Grundrechten",
+        "zwar … allerdings …",
+        "infolge unverhältnismäßiger Bürokratie…",
+        "nicht von der Hand zu weisen"
+      ],
+      "followUpQuestions": [
+        "Wie verhindern Sie, dass die Verordnung kleine Startups erdrosselt?",
+        "Die USA und China regulieren weniger. Verliert Europa den Anschluss?",
+        "Was ist mit Open Source – wird das kriminalisiert?",
+        "Wie wollen Sie KI-generierte Desinformation effektiv bekämpfen?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der systemischen Risiken generativer KI lässt sich eine europäische Regulierung nicht von der Hand weisen. Zwar warnen Kritiker vor Innovationsbremsen, allerdings schafft Rechtssicherheit Vertrauen – die Voraussetzung für Akzeptanz. Infolge unverhältnismäßiger Bürokratie droht zwar Abwanderung, doch Sandboxes und der risikobasierte Ansatz federn das ab. Ungeachtet berechtigter Warnungen vor Überregulierung: Der Schutz der Grundrechte wiegt schwerer. Unter dem Strich ist die Verordnung ein notwendiger Rahmen.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t1_04",
+      "format": "goethe_speaking_t1",
+      "topic": "Vier-Tage-Woche bei vollem Lohnausgleich",
+      "promptDe": "Vortrag (3 Min.): ‚Vier-Tage-Woche – Modell der Zukunft oder ökonomischer Irrweg?‘. Struktur: Angesichts… – These – Argumente – Konzession – Entgegnung – Fazit.",
+      "expectedStructure": [
+        "Einleitung: ‚Angesichts des Fachkräftemangels…‘",
+        "These: Pro (Attraktivität, Gesundheit) / Kontra (Kosten, Umsetzbarkeit)",
+        "Argumente: Produktivitätsstudien, Gesundheit, Employer Branding",
+        "Konzession: ‚Zwar… allerdings‘ (Branchenunterschiede, Schichtbetrieb)",
+        "Entgegnung: Pilotprojekte, flexible Modelle, schrittweise Einführung",
+        "Fazit: ‚Unter dem Strich…‘"
+      ],
+      "keyCollocations": [
+        "Angesichts des demografischen Wandels…",
+        "den Ausschlag geben für die Attraktivität",
+        "zwar … allerdings …",
+        "in Kauf nehmen (Produktivitätseinbußen)",
+        "unter dem Strich überwiegt der Nutzen"
+      ],
+      "followUpQuestions": [
+        "Wie finanzieren kleine Handwerksbetriebe den Lohnausgleich?",
+        "Was ist mit Schichtarbeit und Pflege – dort geht 4-Tage-Woche nicht?",
+        "Könnte das Modell nicht die Ungleichheit zwischen Branchen verschärfen?",
+        "Was sagen Sie zu der These, dass nur Hochqualifizierte profitieren?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität. Zwar sind Branchenunterschiede und Schichtbetrieb nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte: Produktivität hält sich, Gesundheit gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation. Ungeachtet berechtigter Verteilungsfragen: Flexible Modelle (4-Tage-Wahl, 32h/40h) schaffen Lösungen. Unter dem Strich überwiegt der gesellschaftliche Gewinn.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t1_05",
+      "format": "goethe_speaking_t1",
+      "topic": "Organspende: Widerspruchslösung vs. Entscheidungslösung",
+      "promptDe": "Vortrag (3 Min.): ‚Sollte Deutschland die Widerspruchslösung bei der Organspende einführen?‘. Nutzen Sie die volle C1-Struktur mit nominalisierten Kausalketten und Konjunktiv II für ethische Abwägung.",
+      "expectedStructure": [
+        "Einleitung: ‚Angesichts der Wartelisten…‘",
+        "These: Pro Widerspruchslösung / Kontra (Autonomie)",
+        "Argumente: Rettungspotenzial, europäischer Standard, Entlastung Angehöriger",
+        "Konzession: ‚Zwar… allerdings‘ (Selbstbestimmung, Vertrauen)",
+        "Entgegnung: Informationspflicht, einfache Widerspruchsmöglichkeit, weiche Faktoren",
+        "Fazit: ‚Infolge… / Unter dem Strich…‘"
+      ],
+      "keyCollocations": [
+        "Angesichts der täglichen Todesfälle auf Wartelisten…",
+        "Rechnung tragen dem Selbstbestimmungsrecht",
+        "zwar … allerdings …",
+        "infolge mangelnder Spendebereitschaft…",
+        "nicht von der Hand zu weisen"
+      ],
+      "followUpQuestions": [
+        "Verletzt die Widerspruchslösung nicht die Menschenwürde?",
+        "Was ist mit Menschen, die nicht informiert sind – stillschweigende Zustimmung?",
+        "Wie stehen Sie zu der spanischen Erfolgsgeschichte – ist sie übertragbar?",
+        "Sollte man nicht lieber Aufklärung stärken statt das System zu ändern?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der täglichen Todesfälle auf Wartelisten lässt sich die Widerspruchslösung nicht von der Hand weisen. Zwar wiegt das Selbstbestimmungsrecht schwer, allerdings rettet das spanische Modell nachweislich Leben. Infolge mangelnder Spendebereitschaft sterben Menschen, die gerettet werden könnten. Ungeachtet ethischer Bedenken: Die weiche Widerspruchslösung (mit Angehörigenbefragung) wahrt die Autonomie. Unter dem Strich überwiegt der Schutz des Lebens.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t2_01",
+      "format": "goethe_speaking_t2",
+      "topic": "Büro-Schließung vs. Homeoffice-Option – Kompromiss aushandeln",
+      "promptDe": "Sie sind Teamleiter(in). Die Geschäftsführung will das Büro an zwei Tagen pro Woche verpflichtend besetzen lassen. Ihr Team möchte volle Homeoffice-Freiheit. Führen Sie das Gespräch mit der Geschäftsführung (Prüfer). Ziel: Ein für beide Seiten tragbarer Kompromiss. Nutzen Sie: ‚Angesichts…‘, ‚Wäre es denkbar…‘, ‚Zwar… allerdings‘, ‚Unter der Voraussetzung, dass…‘.",
+      "expectedStructure": [
+        "Einstieg: Anliegen benennen, Wertschätzung",
+        "Eigene Position: Team-Bedarf, Produktivitätsdaten",
+        "Konzession: Geschäftsführung-Sicht anerkennen",
+        "Kompromissvorschlag: Konkreter Vorschlag mit Bedingungen",
+        "Abschluss: Zusammenfassung, nächste Schritte"
+      ],
+      "keyCollocations": [
+        "Angesichts der aktuellen Produktivitätsdaten…",
+        "Wäre es denkbar, dass…",
+        "Zwar … allerdings …",
+        "Unter der Voraussetzung, dass…",
+        "in Einklang bringen mit…",
+        "Rechnung tragen den Bedürfnissen beider Seiten"
+      ],
+      "followUpQuestions": [
+        "Was machen Sie, wenn sich die Produktivität bei 3 Homeoffice-Tagen verschlechtert?",
+        "Wie kontrollieren Sie die Anwesenheit an den Bürotagen?",
+        "Was ist mit neuen Mitarbeitern – brauchen die nicht mehr Präsenz?",
+        "Können Sie garantieren, dass die Erreichbarkeit gewährleistet bleibt?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der aktuellen Produktivitätsdaten – unser Output ist im Hybridmodell stabil – bitte ich um Rechnung tragen der Team-Präferenz. Zwar verstehe ich den Wunsch nach Präsenzkultur, allerdings zeigt die Erfahrung: Zwang erzeugt Widerstand. Wäre es denkbar, ein Pilotmodell zu starten: 1 fester Bürotag (Dienstag) für Team-Sync, 4 freie Wahl, unter der Voraussetzung, dass die KPIs halten? Das brächte beide Seiten in Einklang. Lassen Sie uns in 3 Monaten evaluieren.",
+      "contextTrack": "ENGINEERING",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t2_02",
+      "format": "goethe_speaking_t2",
+      "topic": "Projektverzögerung: Mehr Budget vs. Scope-Reduktion",
+      "promptDe": "Sie sind Projektleiter(in). Das Projekt liegt 3 Monate hinter dem Plan. Der Sponsor (Prüfer) will entweder Budget um 20% erhöhen oder Scope um 30% kürzen. Sie schlagen einen dritten Weg vor. Verhandeln Sie. Nutzen Sie: ‚Infolge…‘, ‚zwecks…‘, ‚Wäre es eine Option…‘, ‚nicht von der Hand zu weisen‘.",
+      "expectedStructure": [
+        "Situation sachlich darlegen (Zahlen, Fakten)",
+        "Beide Optionen würdigen (Konzession)",
+        "Dritten Weg skizzieren (Priorisierung, Phasierung)",
+        "Risiken benennen, Mitigation anbieten",
+        "Entscheidung einfordern mit Zeitrahmen"
+      ],
+      "keyCollocations": [
+        "Infolge der Verzögerung im Arbeitspaket AP-4…",
+        "zwecks Einhaltung des Meilensteins M3…",
+        "Wäre es eine Option, den Scope zu phasieren…",
+        "nicht von der Hand zu weisen, dass…",
+        "Rechnung tragen dem Geschäftsrisiko"
+      ],
+      "followUpQuestions": [
+        "Warum sollte Phasierung schneller gehen als Scope-Cut?",
+        "Was ist, wenn der Kunde den phasierten Scope nicht akzeptiert?",
+        "Wie sichern Sie die Qualität bei parallel laufenden Phasen?",
+        "Wer trägt die Verantwortung, wenn Meilenstein M3 doch platzt?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Infolge der Verzögerung im AP-4 liegen wir 3 Monate zurück. Zwar ist der Scope-Cut schnell umsetzbar, allerdings gefährdet er den USP. Wäre es eine Option, den Scope in zwei Phasen zu splitten: Kernfunktionalität zum ursprünglichen Termin, Extended Features 6 Wochen später? Das währt das Geschäftsrisiko, hält das Team intakt. Nicht von der Hand zu weisen: Die parallele Entwicklung braucht 1 zusätzlichen Entwickler. Entscheiden Sie bis Freitag, damit wir den Sprint-Plan anpassen können.",
+      "contextTrack": "ENGINEERING",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t2_03",
+      "format": "goethe_speaking_t2",
+      "topic": "Taktikumstellung: Trainer will offensiver, Co-Trainer defensiver",
+      "promptDe": "Sie sind Co-Trainer. Der Cheftrainer (Prüfer) will im morgigen Spiel offensiver agieren (4-2-4). Sie sehen defensiven Bedarf (Gegner kontert stark). Führen Sie das Fachgespräch. Ziel: Gemeinsame taktische Linie. Nutzen Sie Fachterminologie (Halbraum, Restverteidigung, Provokationsregel, Konjunktiv II).",
+      "expectedStructure": [
+        "Fachliche Analyse: Gegner-Muster, eigenes Risiko",
+        "Konzession: Offensiv-Ansatz würdigen",
+        "Gegenvorschlag: 4-3-3 mit variablem Sechser, Provokationsregel",
+        "Kompromiss: Spielzustands-abhängige Umstellung",
+        "Abschluss: Klare Rollenverteilung für Matchday"
+      ],
+      "keyCollocations": [
+        "die Restverteidigung absichern vs. blind herausstechen",
+        "Übergangsspiel des Gegners antizipieren",
+        "zwar … allerdings …",
+        "Wäre es nicht sinnvoll, den Sechser als Anker zu definieren…",
+        "Provokationsregel: Tor zählt doppelt nach Seitenverlagerung"
+      ],
+      "followUpQuestions": [
+        "Was machen Sie, wenn wir zur Halbzeit 0:1 hinten liegen?",
+        "Wie rechtfertigen Sie die defensive Ausrichtung vor dem Vereinsvorstand?",
+        "Können Ihre Stürmer mit der reduzierten Unterstützung klarkommen?",
+        "Was ist Ihr Plan B, wenn der Gegner tief steht?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Der Gegner kontert über die Halbräume – ihre Restverteidigung ist anfällig. Zwar bringt das 4-2-4 Offensivpower, allerdings lädt es Konter ein. Wäre es nicht sinnvoll, im 4-3-3 zu starten mit dem Sechser als Anker, der die diagonalen Passwege zustellt? Provokationsregel: Tor zählt doppelt nach Seitenverlagerung über den Sechser. Führen wir, stellen wir auf 4-2-4 um. Das sichert uns beide Optionen. Klare Ansage für Matchday: Sechser hält den Raum, Achter schieben situativ mit.",
+      "contextTrack": "COACHING",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t2_04",
+      "format": "goethe_speaking_t2",
+      "topic": "Elternarbeit: Vater fordert mehr Spielzeit für Sohn (U12)",
+      "promptDe": "Sie sind Jugendtrainer. Ein Vater (Prüfer) fordert im Gespräch mehr Spielzeit für seinen Sohn, der 'besser als die anderen' sei. Sie vertreten das Prinzip: Entwicklung vor Ergebnis, gleiche Spielzeit. Führen Sie das Gespräch diplomatisch, aber bestimmt. Nutzen Sie: ‚Ich verstehe…‘, ‚Zwar… allerdings‘, ‚Unter der Voraussetzung‘, ‚Rechnung tragen‘.",
+      "expectedStructure": [
+        "Empathie: Engagement des Vaters würdigen",
+        "Prinzip darlegen: DFB-Leitlinien, Altersgerechtigkeit",
+        "Konkretes Beispiel: Situation des Kindes",
+        "Kompromiss: Entwicklungsgespräch, transparente Kriterien",
+        "Abschluss: Einladung zur Hospitation"
+      ],
+      "keyCollocations": [
+        "Rechnung tragen dem Entwicklungsgedanken",
+        "zwar … allerdings …",
+        "Unter der Voraussetzung, dass das Kind die Trainingsinhalte umsetzt…",
+        "in Einklang bringen mit den DFB-Richtlinien",
+        "nicht von der Hand zu weisen, dass…"
+      ],
+      "followUpQuestions": [
+        "Aber mein Sohn macht im Training immer die meisten Tore!",
+        "Andere Vereine handhaben das doch auch leistungsorientiert.",
+        "Was ist, wenn wir den Aufstieg verpassen, weil Sie 'entwickeln' statt zu gewinnen?",
+        "Können Sie mir schriftlich garantieren, dass mein Sohn nächstes Jahr in der Startelf steht?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Ich verstehe Ihr Engagement voll – das ist nicht selbstverständlich. Zwar ist die Torquote Ihres Sohnes beeindruckend, allerdings legt das DFB-Konzept für U12 fest: gleiche Spielzeit, Entwicklung vor Ergebnis. Nicht von der Hand zu weisen, dass frühe Spezialisierung langfristig schadet. Unter der Voraussetzung, dass er die Trainingsinhalte (Zweikampfführung, Raumeröffnung) konsequent umsetzt, bekommt er seine Minuten – wie alle. Lassen Sie uns in 4 Wochen ein Entwicklungsgespräch führen. Gerne lade ich Sie zur Hospitation ein.",
+      "contextTrack": "COACHING",
+      "difficulty": "C1"
+    },
+    {
+      "id": "goethe_t2_05",
+      "format": "goethe_speaking_t2",
+      "topic": "Mietpreisbremse: Vermieter will Modernisierungsumlage durchsetzen",
+      "promptDe": "Sie sind Mieter(in). Der Vermieter (Prüfer) kündigt eine Modernisierung an und will 8% Mietsteigerung durchsetzen. Sie prüfen: Ist die Modernisierung wirklich wertsteigernd? Führen Sie das Verhandlungsgespräch. Ziel: Faire Mietanpassung. Nutzen Sie: ‚Angesichts…‘, ‚zwecks…‘, ‚Rechnung tragen‘, Konjunktiv II.",
+      "expectedStructure": [
+        "Sachstand: Miethöhe, Modernisierungsmaßnahmen, Rechtlage",
+        "Konzession: Notwendigkeit mancher Maßnahmen anerkennen",
+        "Gegenposition: Nicht alle Maßnahmen sind wertsteigernd (§559 BGB)",
+        "Vorschlag: Gutachter, Staffelung, Härtefallregelung",
+        "Abschluss: Schriftliche Vereinbarung, Frist"
+      ],
+      "keyCollocations": [
+        "Angesichts der aktuellen Mietpreisbremse…",
+        "zwecks Prüfung der Wirtschaftlichkeit…",
+        "Rechnung tragen den Mieterinteressen",
+        "Wäre es denkbar, einen unabhängigen Gutachter zu beauftragen…",
+        "in Einklang bringen mit §559 BGB"
+      ],
+      "followUpQuestions": [
+        "Warum sollten Sie von der gesetzlich zulässigen Umlage abweichen?",
+        "Was ist, wenn der Gutachter die Modernisierung für wirtschaftlich erklärt?",
+        "Können Sie die Modernisierung ganz ablehnen?",
+        "Wie lange soll die Staffelung laufen?"
+      ],
+      "rubricWeights": {
+        "Aussprache": 0.2,
+        "Wortschatz": 0.2,
+        "Grammatik": 0.2,
+        "Interaktion": 0.2,
+        "Kohärenz": 0.2
+      },
+      "modelResponse": "Angesichts der Mietpreisbremse prüfe ich die Umlage genau. Zwar sind energetische Sanierungen notwendig, allerdings sind nicht alle Maßnahmen wertsteigernd im Sinne von §559 BGB. Wäre es denkbar, einen unabhängigen Gutachter zu beauftragen, zwecks Prüfung der Wirtschaftlichkeit? Das trägt den Interessen beider Seiten Rechnung und bringt die Anpassung in Einklang mit dem Gesetz. Bei Härtefall (Einkommensgrenze) bitte ich um Staffelung über 36 Monate. Schriftliche Vereinbarung bis Monatsende.",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1"
+    }
+  ]
+}
