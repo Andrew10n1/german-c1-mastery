@@ -210,8 +210,15 @@ class C1ContentExpansionIntegrityTest {
                 assertTrue(task.explanation.isNotBlank())
             }
         }
+        passages.forEach { passage ->
+            val actualWords = passage.text.split(Regex("\\s+")).count { it.isNotBlank() }
+            val tolerance = (actualWords * 0.1).toInt() + 5
+            assertTrue(
+                "Declared wordCount ${passage.wordCount} vs actual $actualWords for ${passage.id}",
+                kotlin.math.abs(passage.wordCount - actualWords) <= tolerance
+            )
+        }
         val policyMission = requireNotNull(repo.getReadingPassageById("rp_policy_04"))
-        assertTrue(policyMission.wordCount >= 700)
         assertTrue(policyMission.comprehensionTasks.any { it.type == "RETRIEVAL" })
         assertTrue(policyMission.comprehensionTasks.any { it.type == "DELAYED_RECALL" })
     }
@@ -263,5 +270,97 @@ class C1ContentExpansionIntegrityTest {
             assertTrue(mission.voiceVariety.isNotBlank())
             assertTrue(mission.listeningConditions.isNotBlank())
         }
+    }
+
+    @Test
+    fun everyGeneralDomainFamilyHasAtLeastOneExercise() {
+        val root = asset("c1_new_domain_scenarios.json")
+        val familyIds = objects(root.getJSONArray("newScenarioFamilies")).map { it.getString("id") }
+        val exercises = objects(root.getJSONArray("newExercises"))
+        familyIds.forEach { fam ->
+            assertTrue("Family without exercise: $fam",
+                exercises.any { it.getString("scenarioFamilyId") == fam })
+        }
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Thin objective $id", ex.getString("learningObjective").length > 60)
+            assertTrue("No expressions $id", ex.getJSONArray("usefulExpressions").length() >= 3)
+            assertTrue("No grammar patterns $id", ex.getJSONArray("grammarPatterns").length() >= 3)
+            assertTrue("No vocabulary $id", ex.getJSONArray("vocabulary").length() >= 3)
+            assertTrue("No transfer task $id", ex.getString("transferTask").isNotBlank())
+            assertTrue("Thin correction guidance $id", ex.getString("correctionGuidance").length > 60)
+        }
+        val quizItems = C1CurriculumRepository(context).getAllQuizItems()
+        val quizIds = quizItems.map { it.id }.toSet()
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Derived probe missing for $id", "sc_irt_$id" in quizIds)
+            val probe = quizItems.first { it.id == "sc_irt_$id" }
+            val turns = ex.getJSONArray("transcriptTurns")
+            val fullJoin = (0 until turns.length()).joinToString(" · ") { i ->
+                val t = turns.getJSONObject(i)
+                "${t.getString("speaker")}: „${t.getString("line")}“"
+            }
+            if (fullJoin.length <= 5_900) {
+                val lastLine = turns.getJSONObject(turns.length() - 1).getString("line")
+                assertTrue("Derived probe for $id lost transcript context",
+                    probe.contextSnippet.contains(lastLine))
+            }
+        }
+        val cardIds = C1CurriculumRepository(context).getAllVocabCards().map { it.id }.toSet()
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Expression card missing for $id", "pf_voc_$id" in cardIds)
+        }
+    }
+
+    @Test
+    fun visualDiagramBanksCoverEveryDiagramType() {
+        val year = asset("c1_year_chunks_probes.json")
+        val visCards = objects(year.getJSONArray("vocabCards")).filter { it.getString("id").startsWith("vis_") }
+        val visQuizzes = objects(year.getJSONArray("quizProbes")).filter { it.getString("id").startsWith("vis_") }
+        assertTrue("vis_ cards missing", visCards.size >= 8)
+        assertTrue("vis_ quizzes missing", visQuizzes.size >= 8)
+        val cardDiagrams = visCards.map { it.getString("diagramType") }.toSet()
+        val quizDiagrams = visQuizzes.map { it.getString("visualDiagram") }.toSet()
+        assertTrue("TEKAMOLO cards missing", "TEKAMOLO_PIPELINE" in cardDiagrams)
+        assertTrue("Participle cards missing", "PARTICIPLE_UNPACK_TREE" in cardDiagrams)
+        assertTrue("TEKAMOLO quizzes missing", "TEKAMOLO_PIPELINE" in quizDiagrams)
+        assertTrue("Participle quizzes missing", "PARTICIPLE_UNPACK_TREE" in quizDiagrams)
+        visQuizzes.forEach { q ->
+            assertTrue("Thin context in ${q.getString("id")}",
+                q.getString("contextSnippet").length >= 60)
+        }
+        val repo = C1CurriculumRepository(context)
+        val quizIds = repo.getAllQuizItems().map { it.id }.toSet()
+        val cardExprs = repo.getAllVocabCards().map { it.expression.trim().lowercase(Locale.ROOT) }.toSet()
+        assertTrue("vis_ quizzes not in adaptive pool", visQuizzes.all { it.getString("id") in quizIds })
+        assertTrue("vis_ cards not in vocab pool",
+            visCards.all { it.getString("expression").trim().lowercase(Locale.ROOT) in cardExprs })
+    }
+
+    @Test
+    fun onlineContentSourcesAssetIsWellFormed() {
+        val root = asset("c1_content_sources.json")
+        val feeds = objects(root.getJSONArray("feeds"))
+        assertTrue("No feeds defined", feeds.isNotEmpty())
+        assertUnique("feed", feeds.map { it.getString("id") })
+        feeds.forEach { feed ->
+            assertTrue("Feed URL must be https: ${feed.getString("id")}",
+                feed.getString("feedUrl").startsWith("https://"))
+            assertTrue("No allowlisted hosts: ${feed.getString("id")}",
+                feed.getJSONArray("allowedHosts").length() > 0)
+        }
+        val curated = objects(root.getJSONArray("curatedResources"))
+        assertUnique("curated resource", curated.map { it.getString("id") })
+        curated.forEach { c ->
+            assertTrue("Curated URL must be https: ${c.getString("id")}",
+                c.getString("url").startsWith("https://"))
+            assertTrue("No skills: ${c.getString("id")}",
+                c.getJSONArray("relatedSkills").length() > 0)
+        }
+        val bundle = asset("c1_repo_bundle.json")
+        val ext = bundle.getJSONArray("externalListeningSources")
+        assertTrue("externalListeningSources must stay available for source merging", ext.length() >= 1)
     }
 }

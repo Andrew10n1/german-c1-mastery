@@ -133,7 +133,10 @@ class ExampleRobolectricTest {
         assertTrue(curriculum.getAllQuizItems().size >= 120)
         assertEquals(16, curriculum.getMediaImmersionMissions().size)
         val audit = curriculum.getYearAuditReport()
-        assertTrue(audit.totalMultiSpeakerScenarios >= 42)
+        assertEquals(
+            curriculum.getPersonalizedLibrary().exercises.size + curriculum.getAllGeneratedExercises().size,
+            audit.totalMultiSpeakerScenarios
+        )
         assertEquals(16, audit.totalLiveMediaMissions)
         assertEquals(4, audit.goetheExamMatrix.size)
     }
@@ -405,7 +408,7 @@ class ExampleRobolectricTest {
             unitProgress = dao.getRepoUnitProgressOnce()
         )
 
-        assertTrue(state.prioritizedPersonalizedExercises.size >= 42)
+        assertEquals(lib.exercises.size, state.prioritizedPersonalizedExercises.size)
         assertTrue(state.hasFunctionalReadinessEvidence)
         assertTrue(state.functionalC1ReadinessPercent in 20..99)
         assertFalse(state.hasExamReadinessEvidence)

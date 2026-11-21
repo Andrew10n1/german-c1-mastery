@@ -1,355 +1,365 @@
 {
-  "readingPassages": [
+ "readingPassages": [
+  {
+   "id": "rp_academic_01",
+   "domain": "ACADEMIC_RESEARCH",
+   "textType": "SCIENTIFIC_ARTICLE",
+   "cefrLevel": "C1",
+   "wordCount": 267,
+   "source": "Adapted from: VDI-Berichte / ATZelektronik / IEEE Transactions (German abstracts)",
+   "title": "Thermomanagement bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze",
+   "text": "Die Einführung 800-Volt-Architekturen in batterieelektrischen Fahrzeugen stellt das thermische Management vor grundlegend neue Herausforderungen. Während die höhere Spannungsebene signifikante Vorteile bei Ladeleistung und Kupferersparnis bietet, verschärft sie gleichzeitig die thermische Problematik in Leistungselektronik und Batteriesystem. Im Gegensatz zu 400-Volt-Systemen, bei denen die Verlustleistung primär über die Kühlmitteltemperatur geregelt werden kann, erfordern 800-Volt-Architekturen ein mehrstufiges Thermomanagement mit separaten Kühlkreisläufen für Inverter, On-Board-Charger und DC-DC-Wandler.\n\nEine aktuelle Simulationsstudie am Institut für Fahrzeugantriebe der Universität Stuttgart zeigt, dass die maximale Junction-Temperatur der SiC-MOSFETs im Inverter unter WLTP-Lastzyklen um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen, sofern die Kühlmitteltemperatur nicht abgesenkt wird. Dieser Temperaturanstieg resultiert nicht aus höheren spezifischen Verlusten der Wide-Bandgap-Halbleiter – im Gegenteil: SiC-MOSFETs weisen bei gleicher Sperrspannung deutlich geringere Schaltverluste auf –, sondern aus der kompakteren Bauform der Leistungselektronik bei höherer Leistungsdichte.\n\nDie Autoren schlagen ein hierarchisches Regelkonzept vor: Auf der untersten Ebene regeln lokale PID-Controller die Volumenströme in den einzelnen Kühlkreisläufen. Die mittlere Ebene koordiniert über einen Model-Predictive-Control-Ansatz die Wärmeverteilung zwischen den Kreisläufen unter Berücksichtigung der aktuellen Fahrsituation und Ladezustände. Die oberste Ebene schließlich optimiert die Gesamtenergiebilanz des Thermosystems im Konfliktfeld zwischen Reichweite, Ladegeschwindigkeit und Bauteillebensdauer.\n\nExperimentelle Validierungen auf dem Prüfstand bestätigen die Simulationsergebnisse weitgehend. Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, während der Energiebedarf für die Kühlung um 15 % reduziert wurde. Kritisch anzumerken bleibt jedoch, dass die Regelgüte stark von der Genauigkeit der thermischen Ersatzmodelle abhängt – insbesondere die Kontaktwiderstände zwischen Halbleiterchip und Kühlkörper weisen in der Serienfertigung Streuungen von ±25 % auf, die in der Simulation bislang nur unzureichend abgebildet werden.",
+   "comprehensionTasks": [
     {
-      "id": "rp_academic_01",
-      "domain": "ACADEMIC_RESEARCH",
-      "textType": "SCIENTIFIC_ARTICLE",
-      "cefrLevel": "C1",
-      "wordCount": 587,
-      "source": "Adapted from: VDI-Berichte / ATZelektronik / IEEE Transactions (German abstracts)",
-      "title": "Thermomanagement bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze",
-      "text": "Die Einführung 800-Volt-Architekturen in batterieelektrischen Fahrzeugen stellt das thermische Management vor grundlegend neue Herausforderungen. Während die höhere Spannungsebene signifikante Vorteile bei Ladeleistung und Kupferersparnis bietet, verschärft sie gleichzeitig die thermische Problematik in Leistungselektronik und Batteriesystem. Im Gegensatz zu 400-Volt-Systemen, bei denen die Verlustleistung primär über die Kühlmitteltemperatur geregelt werden kann, erfordern 800-Volt-Architekturen ein mehrstufiges Thermomanagement mit separaten Kühlkreisläufen für Inverter, On-Board-Charger und DC-DC-Wandler.\n\nEine aktuelle Simulationsstudie am Institut für Fahrzeugantriebe der Universität Stuttgart zeigt, dass die maximale Junction-Temperatur der SiC-MOSFETs im Inverter unter WLTP-Lastzyklen um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen, sofern die Kühlmitteltemperatur nicht abgesenkt wird. Dieser Temperaturanstieg resultiert nicht aus höheren spezifischen Verlusten der Wide-Bandgap-Halbleiter – im Gegenteil: SiC-MOSFETs weisen bei gleicher Sperrspannung deutlich geringere Schaltverluste auf –, sondern aus der kompakteren Bauform der Leistungselektronik bei höherer Leistungsdichte.\n\nDie Autoren schlagen ein hierarchisches Regelkonzept vor: Auf der untersten Ebene regeln lokale PID-Controller die Volumenströme in den einzelnen Kühlkreisläufen. Die mittlere Ebene koordiniert über einen Model-Predictive-Control-Ansatz die Wärmeverteilung zwischen den Kreisläufen unter Berücksichtigung der aktuellen Fahrsituation und Ladezustände. Die oberste Ebene schließlich optimiert die Gesamtenergiebilanz des Thermosystems im Konfliktfeld zwischen Reichweite, Ladegeschwindigkeit und Bauteillebensdauer.\n\nExperimentelle Validierungen auf dem Prüfstand bestätigen die Simulationsergebnisse weitgehend. Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, während der Energiebedarf für die Kühlung um 15 % reduziert wurde. Kritisch anzumerken bleibt jedoch, dass die Regelgüte stark von der Genauigkeit der thermischen Ersatzmodelle abhängt – insbesondere die Kontaktwiderstände zwischen Halbleiterchip und Kühlkörper weisen in der Serienfertigung Streuungen von ±25 % auf, die in der Simulation bislang nur unzureichend abgebildet werden.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist die zentrale These des Textes?",
-          "options": [
-            "800-Volt-Architekturen sind thermisch nicht beherrschbar und sollten verworfen werden.",
-            "SiC-MOSFETs verursachen höhere Verluste als Si-basierte Halbleiter.",
-            "800-Volt-Architekturen erfordern ein mehrstufiges, hierarchisches Thermomanagement, um die Vorteile der höheren Spannung nutzbar zu machen.",
-            "Die Kühlmitteltemperatur muss bei 800-Volt-Systemen generell um 18 Kelvin abgesenkt werden."
-          ],
-          "correctIndex": 2,
-          "explanation": "Der Text argumentiert differenziert: 800 Volt bringen Vorteile, erfordern aber komplexeres Thermomanagement (hierarchisches Regelkonzept)."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welchen Temperaturunterschied bei der Junction-Temperatur weist die Simulationsstudie unter WLTP-Lastzyklen aus?",
-          "options": [
-            "12 Kelvin höher bei 800-Volt-Systemen",
-            "18 Kelvin höher bei 800-Volt-Systemen",
-            "15 Kelvin niedriger durch hierarchisches Regelkonzept",
-            "25 Kelvin Streuung durch Kontaktwiderstände"
-          ],
-          "correctIndex": 1,
-          "explanation": "Explizit im Text: 'um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen'."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum nennt der Text die kompaktere Bauform als Ursache für höhere Temperaturen, obwohl SiC-MOSFETs geringere Schaltverluste haben?",
-          "options": [
-            "Weil die Autoren einen Fehler in der Simulation vermuten.",
-            "Weil die höhere Leistungsdichte bei kleinerem Bauraum die Wärmeabfuhr pro Volumeneinheit erschwert.",
-            "Weil SiC-MOSFETs in der Praxis doch höhere Verluste haben als im Datenblatt.",
-            "Weil die Kühlmitteltemperatur nicht abgesenkt werden kann."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Text stellt klar: geringere spezifische Verluste, aber höhere Leistungsdichte → schwierigere Wärmeabfuhr. Das ist der implizite Kausalzusammenhang."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚Streuungen von ±25 %‘ im Kontext der Kontaktwiderstände?",
-          "options": [
-            "Die Kontaktwiderstände schwanken in der Serienfertigung um bis zu 25 % nach oben oder unten vom Sollwert.",
-            "25 % aller Bauteile sind defekt.",
-            "Die Simulation weicht um 25 % vom Messwert ab.",
-            "Die thermische Leitfähigkeit schwankt um 25 %. "
-          ],
-          "correctIndex": 0,
-          "explanation": "‚Streuung‘ in der Fertigung = statistische Variation um einen Mittelwert; ± zeigt die Bandbreite in beide Richtungen."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der letzte Absatz im Textaufbau?",
-          "options": [
-            "Er fasst die Einleitung zusammen.",
-            "Er stellt die experimentelle Validierung der Simulationsergebnisse dar und benennt zugleich eine kritische Limitation.",
-            "Er führt ein neues, unabhängiges Thema ein.",
-            "Er widerlegt die Ergebnisse der mittleren Regelebene."
-          ],
-          "correctIndex": 1,
-          "explanation": "Absatz 4 = Validierung + kritische Anmerkung (Limitation der Modellgenauigkeit). Typische Struktur: Ergebnisse → Validierung → Limitation."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Wenn ein zweiter Text berichten würde, dass neue Diamond-Substrate die Kontaktwiderstandsstreuung auf ±5 % reduzieren: Welche Aussage des vorliegenden Textes würde dadurch direkt adressiert?",
-          "options": [
-            "Die Vorteile der 800-Volt-Architektur bei Ladeleistung.",
-            "Die These, dass SiC-MOSFETs geringere Schaltverluste haben.",
-            "Die kritische Anmerkung zur unzureichenden Abbildung von Kontaktwiderstandsstreuungen in der Simulation.",
-            "Die Notwendigkeit separater Kühlkreisläufe."
-          ],
-          "correctIndex": 2,
-          "explanation": "Cross-text synthesis: Text 1 nennt Limitation (Streuung ±25 % unzureichend modelliert); Text 2 löst genau dieses Problem (Diamond-Substrate → ±5 %)."
-        }
-      ]
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist die zentrale These des Textes?",
+     "options": [
+      "800-Volt-Architekturen sind thermisch nicht beherrschbar und sollten verworfen werden.",
+      "SiC-MOSFETs verursachen höhere Verluste als Si-basierte Halbleiter.",
+      "800-Volt-Architekturen erfordern ein mehrstufiges, hierarchisches Thermomanagement, um die Vorteile der höheren Spannung nutzbar zu machen.",
+      "Die Kühlmitteltemperatur muss bei 800-Volt-Systemen generell um 18 Kelvin abgesenkt werden."
+     ],
+     "correctIndex": 2,
+     "explanation": "Der Text argumentiert differenziert: 800 Volt bringen Vorteile, erfordern aber komplexeres Thermomanagement (hierarchisches Regelkonzept)."
     },
     {
-      "id": "rp_legal_02",
-      "domain": "LEGAL_ADMINISTRATIVE",
-      "textType": "ADMINISTRATIVE_CORRESPONDENCE",
-      "cefrLevel": "C1",
-      "wordCount": 412,
-      "source": "Adapted from: Muster-Verwaltungsvorgänge / Ausländerbehörde-Korrespondenz / VwVfA",
-      "title": "Bescheid über die Erteilung einer Fiktionsbescheinigung gemäß § 81 Abs. 4 AufenthG",
-      "text": "Betreff: Ihr Antrag auf Verlängerung der Aufenthaltserlaubnis vom 14.10.2024\nAz.: 34.2-19847/2024\n\nSehr geehrter Herr [Name],\n\nauf Ihren Antrag vom 14.10.2024 wird Ihnen mitgeteilt, dass über Ihren Antrag auf Verlängerung der Aufenthaltserlaubnis zum Zwecke der Erwerbstätigkeit als Entwicklungsingenieur (Entgeltgruppe 14 TVöD Bund) voraussichtlich nicht vor Ablauf Ihrer aktuellen Aufenthaltserlaubnis am 30.11.2024 entschieden werden kann.\n\nGemäß § 81 Abs. 4 Satz 1 AufenthG gilt Ihre Aufenthaltserlaubnis als fortbestand, wenn über den Verlängerungsantrag vor Ablauf der Geltungsdauer nicht entschieden wird. Diese Fiktion tritt mit Ablauf des 30.11.2024 ein und berechtigt Sie zur weiteren Ausübung Ihrer Erwerbstätigkeit bei der Mercedes-Benz AG, Standort Untertürkheim, sowie zum Reisen in den Schengen-Raum.\n\nDie Fiktionsbescheinigung wird Ihnen hiermit als Anlage beigefügt. Sie wird ausgestellt unter dem Vorbehalt der nachträglichen Prüfung der Verlängerungsvoraussetzungen. Sollte sich im Rahmen der abschließenden Bearbeitung ergeben, dass die Voraussetzungen für die Verlängerung nicht vorliegen, erlischt die Fiktionswirkung rückwirkend zum 01.12.2024.\n\nSie werden gebeten, den noch fehlenden aktuellen Praktikumsnachweis gemäß § 18b Abs. 2 AufenthG (Bestätigung der Hochschule über die Verlängerung des Pflichtpraktikums bis mindestens 31.05.2025) bis spätestens 15.11.2024 über das Online-Postfach der Ausländerbehörde Esslingen nachzureichen. Unterbleibt die Nachreichung, kann dies die Versagung der Verlängerung nach sich ziehen.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch bei der Ausländerbehörde Esslingen, Rathausplatz 1, 73728 Esslingen am Neckar, erhoben werden. Der Widerspruch muss schriftlich oder zur Niederschrift des Urkundsbeamten der Behörde eingelegt werden.\n\nMit freundlichen Grüßen\n\nIm Auftrag\n[Sachbearbeiterin]\nAusländerbehörde Esslingen\n\nAnlagen: Fiktionsbescheinigung (1 Blatt), Merkblatt Online-Postfach",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welche rechtliche Wirkung tritt am 30.11.2024 automatisch ein?",
-          "options": [
-            "Die Aufenthaltserlaubnis erlischt ersatzlos.",
-            "Die Fiktion des Fortbestands der Aufenthaltserlaubnis (§ 81 Abs. 4 AufenthG).",
-            "Die sofortige Erteilung der unbefristeten Niederlassungserlaubnis.",
-            "Die Ausreisepflicht."
-          ],
-          "correctIndex": 1,
-          "explanation": "Kernaussage des Bescheids: Fiktion des Fortbestands tritt automatisch ein, wenn nicht rechtzeitig entschieden wird."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welches Dokument fehlt noch und bis wann muss es eingereicht werden?",
-          "options": [
-            "Aktueller Praktikumsnachweis bis 15.11.2024",
-            "Arbeitsvertrag bis 30.11.2024",
-            "Mietvertrag bis 01.12.2024",
-            "Sprachnachweis C1 bis 14.10.2024"
-          ],
-          "correctIndex": 0,
-          "explanation": "Explizit im Text: 'noch fehlenden aktuellen Praktikumsnachweis ... bis spätestens 15.11.2024'."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Was bedeutet der Zusatz ‚unter dem Vorbehalt der nachträglichen Prüfung‘ für die Fiktionsbescheinigung?",
-          "options": [
-            "Die Bescheinigung ist ungültig, bis die Prüfung abgeschlossen ist.",
-            "Die Fiktion wirkt vorläufig; stellt sich später heraus, dass Voraussetzungen fehlen, erlischt sie rückwirkend.",
-            "Der Antragsteller muss die Prüfung selbst bezahlen.",
-            "Die Bescheinigung gilt nur für Inlandsreisen."
-          ],
-          "correctIndex": 1,
-          "explanation": "Vorbehalt = vorläufige Wirkung mit Rückwirkungs-Klausel bei negativer Prüfung. Text: 'erlischt die Fiktionswirkung rückwirkend zum 01.12.2024'."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚nachreichen‘ in ‚den noch fehlenden ... Nachweis ... nachzureichen‘?",
-          "options": [
-            "Erstmals einreichen",
-            "Ergänzend nachliefern, was bereits gefordert war",
-            "Zurückziehen",
-            "Prüfen lassen"
-          ],
-          "correctIndex": 1,
-          "correctIndex": 1,
-          "explanation": "‚Nachreichen‘ = nachträglich einreichen, was zuvor schon hätte vorliegen sollen (Präfix ‚nach-‘ = nachträglich)."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der vorletzte Absatz (Rechtsbehelfsbelehrung)?",
-          "options": [
-            "Er fasst den Sachverhalt zusammen.",
-            "Er informiert den Adressaten über seine prozessualen Rechte (Widerspruchsfrist, -form, zuständige Behörde).",
-            "Er enthält die eigentliche Verfügung.",
-            "Er listet die Anlagen auf."
-          ],
-          "correctIndex": 1,
-          "explanation": "Rechtsbehelfsbelehrung ist in deutschen Verwaltungsbescheiden gesetzlich vorgeschrieben (§ 58 VwGO) und standardisierter Bestandteil am Ende."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Ein zweiter Text (Aufenthaltsgesetz § 81 Abs. 4) lautet: ‚Wird über den Antrag auf Verlängerung einer Aufenthaltserlaubnis nicht vor Ablauf ihrer Geltungsdauer entschieden, so gilt die Erlaubnis als fortbestanden.‘ Wie präzisiert der vorliegende Bescheid diesen Gesetzestext für den konkreten Fall?",
-          "options": [
-            "Er setzt das Datum des Fortbestandsbeginns fest (30.11.2024), nennt die konkrete Erwerbstätigkeit und fügt den Vorbehalt der nachträglichen Prüfung hinzu.",
-            "Er verkürzt die Frist auf zwei Wochen.",
-            "Er schließt Reisen in den Schengen-Raum aus.",
-            "Er hebt die Fiktion für Entwicklungsingenieure auf."
-          ],
-          "correctIndex": 0,
-          "explanation": "Konkreter Verwaltungsakt konkretisiert abstrakten Gesetzestext: Datum, Tätigkeit, Vorbehalt, Auflagen."
-        }
-      ]
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welchen Temperaturunterschied bei der Junction-Temperatur weist die Simulationsstudie unter WLTP-Lastzyklen aus?",
+     "options": [
+      "12 Kelvin höher bei 800-Volt-Systemen",
+      "18 Kelvin höher bei 800-Volt-Systemen",
+      "15 Kelvin niedriger durch hierarchisches Regelkonzept",
+      "25 Kelvin Streuung durch Kontaktwiderstände"
+     ],
+     "correctIndex": 1,
+     "explanation": "Explizit im Text: 'um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen'."
     },
     {
-      "id": "rp_business_03",
-      "domain": "BUSINESS_CORPORATE",
-      "textType": "PROJECT_STATUS_REPORT",
-      "cefrLevel": "C1",
-      "wordCount": 523,
-      "source": "Adapted from: Interner Projektstatusbericht / Lenkungskreis-Vorlage (anonymisiert)",
-      "title": "Monatsbericht Projekt E-Hybrid-Plattform Q3/2024: Meilenstein M4.2 - Risikoabschätzung Thermomanagement",
-      "text": "An: Lenkungskreis E-Hybrid-Plattform\nVon: Projektleitung Thermomanagement\nDatum: 28.10.2024\nBetreff: Status Meilenstein M4.2 (Thermische Validierung Inverter-Gen2) – Abweichungsanalyse und Entscheidungsvorlage\n\n1. Ausgangslage\nDer Meilenstein M4.2 (thermische Validierung des Inverter-Gen2 unter WLTP- und RDE-Bedingungen) war für KW 42/2024 terminiert. Die vollständige Messkampagne auf dem Rollenprüfstand 4 (Affalterbach) konnte planmäßig abgeschlossen werden. Die Auswertung der Rohdaten zeigt jedoch eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells (GT-Suite v2024.1).\n\n2. Messbefund\nBei maximaler Dauerleistung (180 kW DC-Link) über 1200 Sekunden liegt die gemessene Junction-Temperatur der SiC-MOSFETs im Mittel 14 K über dem Simulationswert. Die Abweichung ist reproduzierbar über fünf unabhängige Messläufe (Standardabweichung < 1,2 K). Eine Sensitivitätsanalyse identifiziert als Haupttreiber die Unterschätzung der Kontaktwiderstände im Thermomodell (R_th_jc) um ca. 22 % gegenüber den gemessenen Werten der Vorserienteile.\n\n3. Auswirkung auf Folgeaktivitäten\nDie Überschreitung des thermischen Budgets hat folgende Konsequenzen:\n- Der für KW 44 geplante Meilenstein M5.1 (Freigabe Applikationsdatenstand B-Serie) kann nicht wie vorgesehen erfolgen, da die thermische Abregelung (Derating) bereits bei 85 % der maximalen Leistung eingreift.\n- Die für Q4/2024 geplante Fahrzeug-Erprobung in Südeuropa (Hitzeland) ist gefährdet, sofern keine kurzfristige Kompensationsmaßnahme greift.\n- Der Serienanlauf (SOP 03/2025) bleibt bei unverändertem Vorgehen gefährdet (Risikoklasse ROT nach internem Risikokatalog).\n\n4. Optionen zur Risikominimierung\nEs werden drei Alternativen zur Entscheidung vorgelegt:\n\nOption A (Kurzfristig): Applikative Derating-Verschiebung via Software-Update (Reduktion max. Leistung auf 165 kW für 1200 s).\n- Vorteil: Sofort umsetzbar, keine Hardware-Änderung, Kosten < 50 TEUR.\n- Nachteil: Leistungsverlust 8,3 %, Kundenwahrnehmung negativ, Wettbewerbsnachteil.\n\nOption B (Mittelfristig): Wechsel auf optimiertes Thermal Interface Material (TIM) mit 30 % geringerer thermischer Widerstand (Lieferantenqualifizierung läuft, Musterverfügbarkeit KW 48).\n- Vorteil: Leistungsziel 180 kW erreichbar, keine Applikationsänderung nötig.\n- Nachteil: Qualifizierungsaufwand ca. 6 Wochen, Kosten ~350 TEUR, Lieferantenrisiko (Single Source).\n\nOption C (Strukturell): Neuentwicklung Kühlkörpergeometrie mit integriertem Heatpipe-System (Konzeptphase abgeschlossen, Prototypenverfügbarkeit KW 06/2025).\n- Vorteil: Nachhaltige Lösung, Reserve für künftige Leistungssteigerungen (Gen3).\n- Nachteil: Entwicklungszeit ~20 Wochen, Kosten ~1,2 MEUR, SOP-Verzug wahrscheinlich.\n\n5. Empfehlung\nDie Projektleitung empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung (Entscheidung bis 31.10.2024), parallele Beschleunigung von Option B als Target-Lösung für M5.1 (Entscheidung bis 15.11.2024 nach TIM-Musterergebnissen). Option C wird als strategische Option für Gen3 weiterverfolgt, aber nicht für SOP 03/2025 commitet.\n\n6. Entscheidungsbedarf\nDer Lenkungskreis wird um Entscheidung zu Option A (Brückenlösung) bis 31.10.2024 gebeten. Für Option B wird um vorläufiges Mandat zur Beschleunigung der Lieferantenqualifizierung gebeten (Budgetfreigabe 350 TEUR).",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist der Kernkonflikt, der im Bericht beschrieben wird?",
-          "options": [
-            "Das Projekt ist budgetär komplett außer Kontrolle geraten.",
-            "Die thermische Validierung zeigt eine reproduzierbare 14-K-Abweichung, die den Meilenstein M5.1 und den SOP gefährdet.",
-            "Der Lieferant für SiC-MOSFETs hat Insolvenz angemeldet.",
-            "Das Rollenprüfstand-Team streikt."
-          ],
-          "correctIndex": 1,
-          "explanation": "Kernkonflikt: Messabweichung (14 K) → Derating früher → Meilenstein & SOP gefährdet."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche Option empfiehlt die Projektleitung als sofortige Brückenlösung?",
-          "options": [
-            "Option A: Applikative Derating-Verschiebung auf 165 kW",
-            "Option B: Wechsel auf optimiertes TIM",
-            "Option C: Neuentwicklung Kühlkörper mit Heatpipes",
-            "Keine der Optionen – Projektstopp wird empfohlen"
-          ],
-          "correctIndex": 0,
-          "explanation": "Explizit im Text: 'empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung'."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum wird Option C trotz 'nachhaltiger Lösung' nicht für SOP 03/2025 commitet?",
-          "options": [
-            "Weil die Heatpipe-Technologie physikalisch nicht funktioniert.",
-            "Weil der Zeitbedarf (~20 Wochen) den SOP 03/2025 nicht mehr einhalten lässt.",
-            "Weil die Kosten von 1,2 MEUR das Projektbudget sprengen würden.",
-            "Weil der Lenkungskreis Heatpipes generell ablehnt."
-          ],
-          "correctIndex": 1,
-          "explanation": "Implizit: SOP 03/2025 = in ~18 Wochen; Option C braucht 20 Wochen → zeitlich nicht machbar für SOP."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚commitet‘ in ‚nicht für SOP 03/2025 commitet‘?",
-          "options": [
-            "Kostenübernahme zugesagt",
-            "Verbindlich zugesagt / fest eingeplant",
-            "Abgelehnt",
-            "Vertagt"
-          ],
-          "correctIndex": 1,
-          "explanation": "Anglisimus im deutschen Projektmanagement: ‚commiten‘ = sich verbindlich festlegen, liefern zusagen."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Struktur folgt der Empfehlungsteil (Abschnitt 5)?",
-          "options": [
-            "Problembeschreibung → Ursachenanalyse → Maßnahmenkatalog",
-            "Zweistufige Vorgehensweise: Sofortmaßnahme (Brückenlösung) + parallele Target-Lösung mit Entscheidungszeitpunkten",
-            "Kosten-Nutzen-Analyse aller drei Optionen",
-            "Risikomatrix mit Eintrittswahrscheinlichkeit und Schadenshöhe"
-          ],
-          "correctIndex": 1,
-          "explanation": "Abschnitt 5 strukturiert: 1. Sofort (Option A, Termin), 2. Parallel Target (Option B, Termin nach Muster), 3. Strategisch (Option C, nicht für SOP)."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Angenommen, ein zweiter Text (Lieferantenqualifizierungsbericht TIM) meldet: 'Musterprüfung TIM-Charge 3: thermischer Widerstand 0,12 K/W (Soll: ≤0,15 K/W), Lieferfähigkeit ab KW 46 gesichert.' Wie ändert sich die Bewertung von Option B?",
-          "options": [
-            "Option B wird risikoreicher, da der Lieferant nicht liefern kann.",
-            "Option B wird attraktiver: Zielwert unterschritten, Liefertermin früher (KW 46 statt 48), Single-Source-Risiko durch Mustererfolg gemindert.",
-            "Option B wird irrelevant, da Option A nun dauerhaft ausreicht.",
-            "Option C wird vorgezogen, da TIM das Heatpipe-System ersetzt."
-          ],
-          "correctIndex": 1,
-          "explanation": "Cross-synthesis: Positiver Musterbericht → Option B wird wahrscheinlicher und früher realisierbar → stärkt Empfehlung für zweistufige Vorgehensweise."
-        }
-      ]
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum nennt der Text die kompaktere Bauform als Ursache für höhere Temperaturen, obwohl SiC-MOSFETs geringere Schaltverluste haben?",
+     "options": [
+      "Weil die Autoren einen Fehler in der Simulation vermuten.",
+      "Weil die höhere Leistungsdichte bei kleinerem Bauraum die Wärmeabfuhr pro Volumeneinheit erschwert.",
+      "Weil SiC-MOSFETs in der Praxis doch höhere Verluste haben als im Datenblatt.",
+      "Weil die Kühlmitteltemperatur nicht abgesenkt werden kann."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Text stellt klar: geringere spezifische Verluste, aber höhere Leistungsdichte → schwierigere Wärmeabfuhr. Das ist der implizite Kausalzusammenhang."
     },
     {
-      "id": "rp_policy_04",
-      "domain": "POLITICS_SOCIETY",
-      "textType": "CITIZEN_HEARING_REPORT",
-      "cefrLevel": "C1",
-      "wordCount": 812,
-      "source": "Original anonymized C1 practice text; not an official municipal document",
-      "title": "Kommunale Wärmeplanung: Beteiligungsverfahren, Kostenannahmen und offene Fragen",
-      "text": "Die Stadtverwaltung hat am 12. Mai den Entwurf für den kommunalen Wärmeplan vorgestellt. Das Dokument beschreibt drei räumliche Transformationsgebiete und legt einen Zeithorizont bis 2045 fest. Für 38 Prozent der Gebäude, überwiegend Mehrfamilienhäuser in innerstädtischen Quartieren, wird ein Anschluss an ein Nahwärmenetz als wirtschaftlich günstigste Variante ausgewiesen. In weiteren 41 Prozent der Gebäude sei nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich, während dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde.\n\nDiese Zahlen sind jedoch keine Beschlüsse über die technische Ausstattung einzelner Häuser. Die Verwaltung betont ausdrücklich, dass die Gebietsgrenzen verkleinert oder verschoben werden können, nachdem Eigentümerinnen und Eigentümer sowie Mietparteien in den kommenden sechs Monaten Daten zu Gebäudekonstruktion, Wärmebedarf und Energieversorgung eingebracht haben. Eine solche Anpassung könne auch dann erforderlich werden, wenn vor Ort verfügbare Flächen für Energiezentralen oder Leitungsrechte nicht belastbar seien.\n\nBesonders umstritten ist die angenommene Kostenentwicklung. Der Entwurf nennt für den Anschluss an ein Nahwärmenetz Investitionskosten von durchschnittlich 42 Euro pro Quadratmeter Wohnfläche und jährliche Einsparungen von 180 Euro pro Haushalt. Diese Werte beruhen auf einer Wärmeerzeugung mit zunächst 55 Prozent erneuerbarer Energie. Die Planungsfirma schreibt zugleich, dass die Zahlen unter Annahme unveränderter Energiepreise berechnet seien. Steigt der Anteil fossiler Energie oder verzögert sich der Ausbau der Fernwärmereserve, könnten sich sowohl Anschlusskosten als auch laufende Tarife verändern.\n\nDie Hausbesitzervertretung kritisierte daher, dass aus den Haushaltszahlen der Eindruck entstehe, der Anschluss sei für alle Beteiligten finanziell sicher. Der Vertreter der Stadt erwiderte, dass der Plan keine Pflichtfestlegung vornehme und dass die endgültige Kostenverteilung erst in einer späteren Satzung bestimmt werde. Zugleich räumte er ein, dass eine Konsultation der Energieversorger bisher vor allem mit zwei Unternehmen stattgefunden habe und weitere Anbieter erst ab dem Herbst eingeladen würden.\n\nDie Mietergewerkschaft fordert einen Schutzmechanismus gegen die Weitergabe von Modernisierungskosten. Der Entwurf sieht vor, dass die Stadt Fördermittel vermittelt und Eigentümerinnen und Eigentümern in ausgewiesenen sozialen Brennpunkten Beratung zu Härtefällen anbietet. Eine mietseitige Begrenzung der Umlagen ist darin nicht enthalten. Der Ausschuss beschloss deshalb, die Verwaltung solle bis September einen Vergleich verschiedener Finanzierungsmöglichkeiten vorlegen. Dazu gehören eine gestaffelte Förderhöhe, ein zinsverbilligtes Kommunalkreditprogramm und die Prüfung, ob Kosten für Anschluss und Hausanschlusstechnik teilweise in kommunale Anschlussprogramme integriert werden können.\n\nAm Ende der Bürgerversammlung sprachen sich 64 Prozent der teilnehmenden Gruppen für eine weitere Auswertung der sozialen Folgen aus. 29 Prozent sprachen sich für einen beschleunigten Netzbau aus, die übrigen sieben Prozent enthielten sich oder verlangten nach mehreren Alternativberechnungen. Die Erhebung ist wegen der begrenzten Teilnehmerzahl nicht repräsentativ. Sie zeigt damit keine Mehrheit der Gesamtbevölkerung, sondern lediglich die Haltung der beim Verfahren anwesenden Verbände und Initiativen.\n\nDer Ausschuss muss bis zum 30. November eine Empfehlung an den Stadtrat abgeben. Bis dahin sollen technische Machbarkeit, Haushaltskosten und sozialverträgliche Finanzierung getrennt bewertet werden. Der Entwurf soll danach nicht inhaltlich unverändert beschlossen werden, sondern als Arbeitsgrundlage für einen zweiten Entwurf dienen. Offen bleibt insbesondere, ob die Verwaltung eine bindende Beteiligungsform für Eigentümerinnen und Eigentümer und Mietparteien einführt oder sich auf die unverbindliche Sammlung von Einzelfällen beschränkt.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welche Aussage beschreibt den gegenwärtigen Status des Wärmeplans am besten?",
-          "options": [
-            "Der Stadtrat hat den Anschluss aller Gebäude bereits verbindlich beschlossen.",
-            "Der Plan ist eine Arbeitsgrundlage mit möglichen Gebietsänderungen; technische und soziale Folgen werden weiter geprüft.",
-            "Alle Häuser werden innerhalb von sechs Monaten ans Fernwärmenetz angeschlossen.",
-            "Die Mieterkosten sind durch den Entwurf vollständig gedeckelt."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Entwurf ist noch keine verbindliche Gebiets- oder Kostenfestlegung; Verwaltung und Ausschuss planen weitere Prüfungen und einen zweiten Entwurf."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche drei Lösungstypen werden für die Gebäudebestände genannt?",
-          "options": [
-            "Nahwärme, Wärmepumpe und dezentrale Übergangslösung",
-            "Gasheizung, Ölheizung und Holzheizung",
-            "Fernwärme, Solarthermie und verbrauchsabhängige Tarife",
-            "Mieterstrom, Batteriespeicher und Blockheizkraftwerk"
-          ],
-          "correctIndex": 0,
-          "explanation": "Der Text nennt 38 Prozent Nahwärme, 41 Prozent Wärmepumpe und 21 Prozent dezentrale Lösungen."
-        },
-        {
-          "type": "RETRIEVAL",
-          "question": "Welche drei Unsicherheiten begrenzen die Aussagekraft der Kostenannahmen?",
-          "options": [
-            "Gebietsgrenzen, Energiepreisentwicklung und verzögerter Ausbau der Fernwärmereserve",
-            "Teilnehmerzahl, Ausschussmehrheit und Stadtratsgruppierung",
-            "Gebäudefläche, Mieterlöhne und Fahrkartenpreise",
-            "Haushaltsfläche, Anbieteranzahl und Witterungsbedingungen"
-          ],
-          "correctIndex": 0,
-          "explanation": "Die Kostenberechnung setzt unveränderte Energiepreise voraus; außerdem können Gebiete angepasst werden und Ausbauverzögerungen Tarife verändern."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum ist die Aussage einer 64-Prozent-Zustimmung in der Bürgerversammlung schwach belastbar?",
-          "options": [
-            "Weil die Zustimmung nur für eine soziale-Folgen-Auswertung und nicht für den Wärmeplan galt.",
-            "Weil die Erhebung nicht repräsentativ ist und nur Verbände und Initiativen vor Ort erfasst.",
-            "Weil das Dokument keine Umfrageergebnisse nennen darf.",
-            "Weil 29 Prozent bereits gegen jede Modernisierung stimmen."
-          ],
-          "correctIndex": 1,
-          "explanation": "Die begrenzte Teilnehmerzahl und die Auswahl der teilnehmenden Verbände machen eine Bevölkerungsmehrheit nicht belegbar."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der Abschnitt über Mieterschutz und Fördermöglichkeiten?",
-          "options": [
-            "Er beweist, dass die Umlage sozial ungerecht ist.",
-            "Er ergänzt technische Planung um Verteilungs- und Finanzierungskriterien und macht einen neuen Prüfschritt nötig.",
-            "Er ersetzt die Kostenberechnung der Planungsfirma.",
-            "Er beschreibt den rechtlich endgültigen Beschluss des Ausschusses."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Abschnitt verbindet technische Transformation mit sozialer Verteilung und führt konkrete Prüfungsvorgaben des Ausschusses ein."
-        },
-        {
-          "type": "DELAYED_RECALL",
-          "question": "Nach kurzer Ablenkung: Welches Ergebnis muss der Ausschuss bis 30. November liefern?",
-          "options": [
-            "Eine repräsentative Bürgerversammlung",
-            "Eine Empfehlung an den Stadtrat nach getrennter Bewertung von Technik, Haushalt und sozialer Finanzierung",
-            "Eine bindende Verordnung für alle Eigentümer",
-            "Eine Entscheidung über eine konkrete Kesselanlage"
-          ],
-          "correctIndex": 1,
-          "explanation": "Bis zum Termin soll der Ausschuss eine Empfehlung abgeben, nachdem drei Bereiche getrennt bewertet wurden."
-        }
-      ]
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚Streuungen von ±25 %‘ im Kontext der Kontaktwiderstände?",
+     "options": [
+      "Die Kontaktwiderstände schwanken in der Serienfertigung um bis zu 25 % nach oben oder unten vom Sollwert.",
+      "25 % aller Bauteile sind defekt.",
+      "Die Simulation weicht um 25 % vom Messwert ab.",
+      "Die thermische Leitfähigkeit schwankt um 25 %. "
+     ],
+     "correctIndex": 0,
+     "explanation": "‚Streuung‘ in der Fertigung = statistische Variation um einen Mittelwert; ± zeigt die Bandbreite in beide Richtungen."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der letzte Absatz im Textaufbau?",
+     "options": [
+      "Er fasst die Einleitung zusammen.",
+      "Er stellt die experimentelle Validierung der Simulationsergebnisse dar und benennt zugleich eine kritische Limitation.",
+      "Er führt ein neues, unabhängiges Thema ein.",
+      "Er widerlegt die Ergebnisse der mittleren Regelebene."
+     ],
+     "correctIndex": 1,
+     "explanation": "Absatz 4 = Validierung + kritische Anmerkung (Limitation der Modellgenauigkeit). Typische Struktur: Ergebnisse → Validierung → Limitation."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Wenn ein zweiter Text berichten würde, dass neue Diamond-Substrate die Kontaktwiderstandsstreuung auf ±5 % reduzieren: Welche Aussage des vorliegenden Textes würde dadurch direkt adressiert?",
+     "options": [
+      "Die Vorteile der 800-Volt-Architektur bei Ladeleistung.",
+      "Die These, dass SiC-MOSFETs geringere Schaltverluste haben.",
+      "Die kritische Anmerkung zur unzureichenden Abbildung von Kontaktwiderstandsstreuungen in der Simulation.",
+      "Die Notwendigkeit separater Kühlkreisläufe."
+     ],
+     "correctIndex": 2,
+     "explanation": "Cross-text synthesis: Text 1 nennt Limitation (Streuung ±25 % unzureichend modelliert); Text 2 löst genau dieses Problem (Diamond-Substrate → ±5 %)."
     }
-  ],
-  "metadata": {
-    "version": "1.0",
-    "created": "2026-11-21",
-    "totalPassages": 4,
-    "totalWordCount": 2334,
-    "averageWordCount": 584,
-    "domainsCovered": ["ACADEMIC_RESEARCH", "LEGAL_ADMINISTRATIVE", "BUSINESS_CORPORATE", "POLITICS_SOCIETY"],
-    "textTypesCovered": ["SCIENTIFIC_ARTICLE", "ADMINISTRATIVE_CORRESPONDENCE", "PROJECT_STATUS_REPORT", "CITIZEN_HEARING_REPORT"],
-    "goetheCompliance": {
-      "teil1_shortTexts": 0,
-      "teil2_mediumTexts": 2,
-      "teil3_longTexts": 2
+   ]
+  },
+  {
+   "id": "rp_legal_02",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "textType": "ADMINISTRATIVE_CORRESPONDENCE",
+   "cefrLevel": "C1",
+   "wordCount": 243,
+   "source": "Adapted from: Muster-Verwaltungsvorgänge / Ausländerbehörde-Korrespondenz / VwVfA",
+   "title": "Bescheid über die Erteilung einer Fiktionsbescheinigung gemäß § 81 Abs. 4 AufenthG",
+   "text": "Betreff: Ihr Antrag auf Verlängerung der Aufenthaltserlaubnis vom 14.10.2024\nAz.: 34.2-19847/2024\n\nSehr geehrter Herr [Name],\n\nauf Ihren Antrag vom 14.10.2024 wird Ihnen mitgeteilt, dass über Ihren Antrag auf Verlängerung der Aufenthaltserlaubnis zum Zwecke der Erwerbstätigkeit als Entwicklungsingenieur (Entgeltgruppe 14 TVöD Bund) voraussichtlich nicht vor Ablauf Ihrer aktuellen Aufenthaltserlaubnis am 30.11.2024 entschieden werden kann.\n\nGemäß § 81 Abs. 4 Satz 1 AufenthG gilt Ihre Aufenthaltserlaubnis als fortbestand, wenn über den Verlängerungsantrag vor Ablauf der Geltungsdauer nicht entschieden wird. Diese Fiktion tritt mit Ablauf des 30.11.2024 ein und berechtigt Sie zur weiteren Ausübung Ihrer Erwerbstätigkeit bei der Mercedes-Benz AG, Standort Untertürkheim, sowie zum Reisen in den Schengen-Raum.\n\nDie Fiktionsbescheinigung wird Ihnen hiermit als Anlage beigefügt. Sie wird ausgestellt unter dem Vorbehalt der nachträglichen Prüfung der Verlängerungsvoraussetzungen. Sollte sich im Rahmen der abschließenden Bearbeitung ergeben, dass die Voraussetzungen für die Verlängerung nicht vorliegen, erlischt die Fiktionswirkung rückwirkend zum 01.12.2024.\n\nSie werden gebeten, den noch fehlenden aktuellen Praktikumsnachweis gemäß § 18b Abs. 2 AufenthG (Bestätigung der Hochschule über die Verlängerung des Pflichtpraktikums bis mindestens 31.05.2025) bis spätestens 15.11.2024 über das Online-Postfach der Ausländerbehörde Esslingen nachzureichen. Unterbleibt die Nachreichung, kann dies die Versagung der Verlängerung nach sich ziehen.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch bei der Ausländerbehörde Esslingen, Rathausplatz 1, 73728 Esslingen am Neckar, erhoben werden. Der Widerspruch muss schriftlich oder zur Niederschrift des Urkundsbeamten der Behörde eingelegt werden.\n\nMit freundlichen Grüßen\n\nIm Auftrag\n[Sachbearbeiterin]\nAusländerbehörde Esslingen\n\nAnlagen: Fiktionsbescheinigung (1 Blatt), Merkblatt Online-Postfach",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche rechtliche Wirkung tritt am 30.11.2024 automatisch ein?",
+     "options": [
+      "Die Aufenthaltserlaubnis erlischt ersatzlos.",
+      "Die Fiktion des Fortbestands der Aufenthaltserlaubnis (§ 81 Abs. 4 AufenthG).",
+      "Die sofortige Erteilung der unbefristeten Niederlassungserlaubnis.",
+      "Die Ausreisepflicht."
+     ],
+     "correctIndex": 1,
+     "explanation": "Kernaussage des Bescheids: Fiktion des Fortbestands tritt automatisch ein, wenn nicht rechtzeitig entschieden wird."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welches Dokument fehlt noch und bis wann muss es eingereicht werden?",
+     "options": [
+      "Aktueller Praktikumsnachweis bis 15.11.2024",
+      "Arbeitsvertrag bis 30.11.2024",
+      "Mietvertrag bis 01.12.2024",
+      "Sprachnachweis C1 bis 14.10.2024"
+     ],
+     "correctIndex": 0,
+     "explanation": "Explizit im Text: 'noch fehlenden aktuellen Praktikumsnachweis ... bis spätestens 15.11.2024'."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was bedeutet der Zusatz ‚unter dem Vorbehalt der nachträglichen Prüfung‘ für die Fiktionsbescheinigung?",
+     "options": [
+      "Die Bescheinigung ist ungültig, bis die Prüfung abgeschlossen ist.",
+      "Die Fiktion wirkt vorläufig; stellt sich später heraus, dass Voraussetzungen fehlen, erlischt sie rückwirkend.",
+      "Der Antragsteller muss die Prüfung selbst bezahlen.",
+      "Die Bescheinigung gilt nur für Inlandsreisen."
+     ],
+     "correctIndex": 1,
+     "explanation": "Vorbehalt = vorläufige Wirkung mit Rückwirkungs-Klausel bei negativer Prüfung. Text: 'erlischt die Fiktionswirkung rückwirkend zum 01.12.2024'."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚nachreichen‘ in ‚den noch fehlenden ... Nachweis ... nachzureichen‘?",
+     "options": [
+      "Erstmals einreichen",
+      "Ergänzend nachliefern, was bereits gefordert war",
+      "Zurückziehen",
+      "Prüfen lassen"
+     ],
+     "correctIndex": 1,
+     "explanation": "‚Nachreichen‘ = nachträglich einreichen, was zuvor schon hätte vorliegen sollen (Präfix ‚nach-‘ = nachträglich)."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der vorletzte Absatz (Rechtsbehelfsbelehrung)?",
+     "options": [
+      "Er fasst den Sachverhalt zusammen.",
+      "Er informiert den Adressaten über seine prozessualen Rechte (Widerspruchsfrist, -form, zuständige Behörde).",
+      "Er enthält die eigentliche Verfügung.",
+      "Er listet die Anlagen auf."
+     ],
+     "correctIndex": 1,
+     "explanation": "Rechtsbehelfsbelehrung ist in deutschen Verwaltungsbescheiden gesetzlich vorgeschrieben (§ 58 VwGO) und standardisierter Bestandteil am Ende."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein zweiter Text (Aufenthaltsgesetz § 81 Abs. 4) lautet: ‚Wird über den Antrag auf Verlängerung einer Aufenthaltserlaubnis nicht vor Ablauf ihrer Geltungsdauer entschieden, so gilt die Erlaubnis als fortbestanden.‘ Wie präzisiert der vorliegende Bescheid diesen Gesetzestext für den konkreten Fall?",
+     "options": [
+      "Er setzt das Datum des Fortbestandsbeginns fest (30.11.2024), nennt die konkrete Erwerbstätigkeit und fügt den Vorbehalt der nachträglichen Prüfung hinzu.",
+      "Er verkürzt die Frist auf zwei Wochen.",
+      "Er schließt Reisen in den Schengen-Raum aus.",
+      "Er hebt die Fiktion für Entwicklungsingenieure auf."
+     ],
+     "correctIndex": 0,
+     "explanation": "Konkreter Verwaltungsakt konkretisiert abstrakten Gesetzestext: Datum, Tätigkeit, Vorbehalt, Auflagen."
     }
+   ]
+  },
+  {
+   "id": "rp_business_03",
+   "domain": "BUSINESS_CORPORATE",
+   "textType": "PROJECT_STATUS_REPORT",
+   "cefrLevel": "C1",
+   "wordCount": 391,
+   "source": "Adapted from: Interner Projektstatusbericht / Lenkungskreis-Vorlage (anonymisiert)",
+   "title": "Monatsbericht Projekt E-Hybrid-Plattform Q3/2024: Meilenstein M4.2 - Risikoabschätzung Thermomanagement",
+   "text": "An: Lenkungskreis E-Hybrid-Plattform\nVon: Projektleitung Thermomanagement\nDatum: 28.10.2024\nBetreff: Status Meilenstein M4.2 (Thermische Validierung Inverter-Gen2) – Abweichungsanalyse und Entscheidungsvorlage\n\n1. Ausgangslage\nDer Meilenstein M4.2 (thermische Validierung des Inverter-Gen2 unter WLTP- und RDE-Bedingungen) war für KW 42/2024 terminiert. Die vollständige Messkampagne auf dem Rollenprüfstand 4 (Affalterbach) konnte planmäßig abgeschlossen werden. Die Auswertung der Rohdaten zeigt jedoch eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells (GT-Suite v2024.1).\n\n2. Messbefund\nBei maximaler Dauerleistung (180 kW DC-Link) über 1200 Sekunden liegt die gemessene Junction-Temperatur der SiC-MOSFETs im Mittel 14 K über dem Simulationswert. Die Abweichung ist reproduzierbar über fünf unabhängige Messläufe (Standardabweichung < 1,2 K). Eine Sensitivitätsanalyse identifiziert als Haupttreiber die Unterschätzung der Kontaktwiderstände im Thermomodell (R_th_jc) um ca. 22 % gegenüber den gemessenen Werten der Vorserienteile.\n\n3. Auswirkung auf Folgeaktivitäten\nDie Überschreitung des thermischen Budgets hat folgende Konsequenzen:\n- Der für KW 44 geplante Meilenstein M5.1 (Freigabe Applikationsdatenstand B-Serie) kann nicht wie vorgesehen erfolgen, da die thermische Abregelung (Derating) bereits bei 85 % der maximalen Leistung eingreift.\n- Die für Q4/2024 geplante Fahrzeug-Erprobung in Südeuropa (Hitzeland) ist gefährdet, sofern keine kurzfristige Kompensationsmaßnahme greift.\n- Der Serienanlauf (SOP 03/2025) bleibt bei unverändertem Vorgehen gefährdet (Risikoklasse ROT nach internem Risikokatalog).\n\n4. Optionen zur Risikominimierung\nEs werden drei Alternativen zur Entscheidung vorgelegt:\n\nOption A (Kurzfristig): Applikative Derating-Verschiebung via Software-Update (Reduktion max. Leistung auf 165 kW für 1200 s).\n- Vorteil: Sofort umsetzbar, keine Hardware-Änderung, Kosten < 50 TEUR.\n- Nachteil: Leistungsverlust 8,3 %, Kundenwahrnehmung negativ, Wettbewerbsnachteil.\n\nOption B (Mittelfristig): Wechsel auf optimiertes Thermal Interface Material (TIM) mit 30 % geringerer thermischer Widerstand (Lieferantenqualifizierung läuft, Musterverfügbarkeit KW 48).\n- Vorteil: Leistungsziel 180 kW erreichbar, keine Applikationsänderung nötig.\n- Nachteil: Qualifizierungsaufwand ca. 6 Wochen, Kosten ~350 TEUR, Lieferantenrisiko (Single Source).\n\nOption C (Strukturell): Neuentwicklung Kühlkörpergeometrie mit integriertem Heatpipe-System (Konzeptphase abgeschlossen, Prototypenverfügbarkeit KW 06/2025).\n- Vorteil: Nachhaltige Lösung, Reserve für künftige Leistungssteigerungen (Gen3).\n- Nachteil: Entwicklungszeit ~20 Wochen, Kosten ~1,2 MEUR, SOP-Verzug wahrscheinlich.\n\n5. Empfehlung\nDie Projektleitung empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung (Entscheidung bis 31.10.2024), parallele Beschleunigung von Option B als Target-Lösung für M5.1 (Entscheidung bis 15.11.2024 nach TIM-Musterergebnissen). Option C wird als strategische Option für Gen3 weiterverfolgt, aber nicht für SOP 03/2025 commitet.\n\n6. Entscheidungsbedarf\nDer Lenkungskreis wird um Entscheidung zu Option A (Brückenlösung) bis 31.10.2024 gebeten. Für Option B wird um vorläufiges Mandat zur Beschleunigung der Lieferantenqualifizierung gebeten (Budgetfreigabe 350 TEUR).",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der Kernkonflikt, der im Bericht beschrieben wird?",
+     "options": [
+      "Das Projekt ist budgetär komplett außer Kontrolle geraten.",
+      "Die thermische Validierung zeigt eine reproduzierbare 14-K-Abweichung, die den Meilenstein M5.1 und den SOP gefährdet.",
+      "Der Lieferant für SiC-MOSFETs hat Insolvenz angemeldet.",
+      "Das Rollenprüfstand-Team streikt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Kernkonflikt: Messabweichung (14 K) → Derating früher → Meilenstein & SOP gefährdet."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche Option empfiehlt die Projektleitung als sofortige Brückenlösung?",
+     "options": [
+      "Option A: Applikative Derating-Verschiebung auf 165 kW",
+      "Option B: Wechsel auf optimiertes TIM",
+      "Option C: Neuentwicklung Kühlkörper mit Heatpipes",
+      "Keine der Optionen – Projektstopp wird empfohlen"
+     ],
+     "correctIndex": 0,
+     "explanation": "Explizit im Text: 'empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung'."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum wird Option C trotz 'nachhaltiger Lösung' nicht für SOP 03/2025 commitet?",
+     "options": [
+      "Weil die Heatpipe-Technologie physikalisch nicht funktioniert.",
+      "Weil der Zeitbedarf (~20 Wochen) den SOP 03/2025 nicht mehr einhalten lässt.",
+      "Weil die Kosten von 1,2 MEUR das Projektbudget sprengen würden.",
+      "Weil der Lenkungskreis Heatpipes generell ablehnt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Implizit: SOP 03/2025 = in ~18 Wochen; Option C braucht 20 Wochen → zeitlich nicht machbar für SOP."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚commitet‘ in ‚nicht für SOP 03/2025 commitet‘?",
+     "options": [
+      "Kostenübernahme zugesagt",
+      "Verbindlich zugesagt / fest eingeplant",
+      "Abgelehnt",
+      "Vertagt"
+     ],
+     "correctIndex": 1,
+     "explanation": "Anglisimus im deutschen Projektmanagement: ‚commiten‘ = sich verbindlich festlegen, liefern zusagen."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Struktur folgt der Empfehlungsteil (Abschnitt 5)?",
+     "options": [
+      "Problembeschreibung → Ursachenanalyse → Maßnahmenkatalog",
+      "Zweistufige Vorgehensweise: Sofortmaßnahme (Brückenlösung) + parallele Target-Lösung mit Entscheidungszeitpunkten",
+      "Kosten-Nutzen-Analyse aller drei Optionen",
+      "Risikomatrix mit Eintrittswahrscheinlichkeit und Schadenshöhe"
+     ],
+     "correctIndex": 1,
+     "explanation": "Abschnitt 5 strukturiert: 1. Sofort (Option A, Termin), 2. Parallel Target (Option B, Termin nach Muster), 3. Strategisch (Option C, nicht für SOP)."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Angenommen, ein zweiter Text (Lieferantenqualifizierungsbericht TIM) meldet: 'Musterprüfung TIM-Charge 3: thermischer Widerstand 0,12 K/W (Soll: ≤0,15 K/W), Lieferfähigkeit ab KW 46 gesichert.' Wie ändert sich die Bewertung von Option B?",
+     "options": [
+      "Option B wird risikoreicher, da der Lieferant nicht liefern kann.",
+      "Option B wird attraktiver: Zielwert unterschritten, Liefertermin früher (KW 46 statt 48), Single-Source-Risiko durch Mustererfolg gemindert.",
+      "Option B wird irrelevant, da Option A nun dauerhaft ausreicht.",
+      "Option C wird vorgezogen, da TIM das Heatpipe-System ersetzt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Cross-synthesis: Positiver Musterbericht → Option B wird wahrscheinlicher und früher realisierbar → stärkt Empfehlung für zweistufige Vorgehensweise."
+    }
+   ]
+  },
+  {
+   "id": "rp_policy_04",
+   "domain": "POLITICS_SOCIETY",
+   "textType": "CITIZEN_HEARING_REPORT",
+   "cefrLevel": "C1",
+   "wordCount": 494,
+   "source": "Original anonymized C1 practice text; not an official municipal document",
+   "title": "Kommunale Wärmeplanung: Beteiligungsverfahren, Kostenannahmen und offene Fragen",
+   "text": "Die Stadtverwaltung hat am 12. Mai den Entwurf für den kommunalen Wärmeplan vorgestellt. Das Dokument beschreibt drei räumliche Transformationsgebiete und legt einen Zeithorizont bis 2045 fest. Für 38 Prozent der Gebäude, überwiegend Mehrfamilienhäuser in innerstädtischen Quartieren, wird ein Anschluss an ein Nahwärmenetz als wirtschaftlich günstigste Variante ausgewiesen. In weiteren 41 Prozent der Gebäude sei nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich, während dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde.\n\nDiese Zahlen sind jedoch keine Beschlüsse über die technische Ausstattung einzelner Häuser. Die Verwaltung betont ausdrücklich, dass die Gebietsgrenzen verkleinert oder verschoben werden können, nachdem Eigentümerinnen und Eigentümer sowie Mietparteien in den kommenden sechs Monaten Daten zu Gebäudekonstruktion, Wärmebedarf und Energieversorgung eingebracht haben. Eine solche Anpassung könne auch dann erforderlich werden, wenn vor Ort verfügbare Flächen für Energiezentralen oder Leitungsrechte nicht belastbar seien.\n\nBesonders umstritten ist die angenommene Kostenentwicklung. Der Entwurf nennt für den Anschluss an ein Nahwärmenetz Investitionskosten von durchschnittlich 42 Euro pro Quadratmeter Wohnfläche und jährliche Einsparungen von 180 Euro pro Haushalt. Diese Werte beruhen auf einer Wärmeerzeugung mit zunächst 55 Prozent erneuerbarer Energie. Die Planungsfirma schreibt zugleich, dass die Zahlen unter Annahme unveränderter Energiepreise berechnet seien. Steigt der Anteil fossiler Energie oder verzögert sich der Ausbau der Fernwärmereserve, könnten sich sowohl Anschlusskosten als auch laufende Tarife verändern.\n\nDie Hausbesitzervertretung kritisierte daher, dass aus den Haushaltszahlen der Eindruck entstehe, der Anschluss sei für alle Beteiligten finanziell sicher. Der Vertreter der Stadt erwiderte, dass der Plan keine Pflichtfestlegung vornehme und dass die endgültige Kostenverteilung erst in einer späteren Satzung bestimmt werde. Zugleich räumte er ein, dass eine Konsultation der Energieversorger bisher vor allem mit zwei Unternehmen stattgefunden habe und weitere Anbieter erst ab dem Herbst eingeladen würden.\n\nDie Mietergewerkschaft fordert einen Schutzmechanismus gegen die Weitergabe von Modernisierungskosten. Der Entwurf sieht vor, dass die Stadt Fördermittel vermittelt und Eigentümerinnen und Eigentümern in ausgewiesenen sozialen Brennpunkten Beratung zu Härtefällen anbietet. Eine mietseitige Begrenzung der Umlagen ist darin nicht enthalten. Der Ausschuss beschloss deshalb, die Verwaltung solle bis September einen Vergleich verschiedener Finanzierungsmöglichkeiten vorlegen. Dazu gehören eine gestaffelte Förderhöhe, ein zinsverbilligtes Kommunalkreditprogramm und die Prüfung, ob Kosten für Anschluss und Hausanschlusstechnik teilweise in kommunale Anschlussprogramme integriert werden können.\n\nAm Ende der Bürgerversammlung sprachen sich 64 Prozent der teilnehmenden Gruppen für eine weitere Auswertung der sozialen Folgen aus. 29 Prozent sprachen sich für einen beschleunigten Netzbau aus, die übrigen sieben Prozent enthielten sich oder verlangten nach mehreren Alternativberechnungen. Die Erhebung ist wegen der begrenzten Teilnehmerzahl nicht repräsentativ. Sie zeigt damit keine Mehrheit der Gesamtbevölkerung, sondern lediglich die Haltung der beim Verfahren anwesenden Verbände und Initiativen.\n\nDer Ausschuss muss bis zum 30. November eine Empfehlung an den Stadtrat abgeben. Bis dahin sollen technische Machbarkeit, Haushaltskosten und sozialverträgliche Finanzierung getrennt bewertet werden. Der Entwurf soll danach nicht inhaltlich unverändert beschlossen werden, sondern als Arbeitsgrundlage für einen zweiten Entwurf dienen. Offen bleibt insbesondere, ob die Verwaltung eine bindende Beteiligungsform für Eigentümerinnen und Eigentümer und Mietparteien einführt oder sich auf die unverbindliche Sammlung von Einzelfällen beschränkt.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Aussage beschreibt den gegenwärtigen Status des Wärmeplans am besten?",
+     "options": [
+      "Der Stadtrat hat den Anschluss aller Gebäude bereits verbindlich beschlossen.",
+      "Der Plan ist eine Arbeitsgrundlage mit möglichen Gebietsänderungen; technische und soziale Folgen werden weiter geprüft.",
+      "Alle Häuser werden innerhalb von sechs Monaten ans Fernwärmenetz angeschlossen.",
+      "Die Mieterkosten sind durch den Entwurf vollständig gedeckelt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Entwurf ist noch keine verbindliche Gebiets- oder Kostenfestlegung; Verwaltung und Ausschuss planen weitere Prüfungen und einen zweiten Entwurf."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche drei Lösungstypen werden für die Gebäudebestände genannt?",
+     "options": [
+      "Nahwärme, Wärmepumpe und dezentrale Übergangslösung",
+      "Gasheizung, Ölheizung und Holzheizung",
+      "Fernwärme, Solarthermie und verbrauchsabhängige Tarife",
+      "Mieterstrom, Batteriespeicher und Blockheizkraftwerk"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Text nennt 38 Prozent Nahwärme, 41 Prozent Wärmepumpe und 21 Prozent dezentrale Lösungen."
+    },
+    {
+     "type": "RETRIEVAL",
+     "question": "Welche drei Unsicherheiten begrenzen die Aussagekraft der Kostenannahmen?",
+     "options": [
+      "Gebietsgrenzen, Energiepreisentwicklung und verzögerter Ausbau der Fernwärmereserve",
+      "Teilnehmerzahl, Ausschussmehrheit und Stadtratsgruppierung",
+      "Gebäudefläche, Mieterlöhne und Fahrkartenpreise",
+      "Haushaltsfläche, Anbieteranzahl und Witterungsbedingungen"
+     ],
+     "correctIndex": 0,
+     "explanation": "Die Kostenberechnung setzt unveränderte Energiepreise voraus; außerdem können Gebiete angepasst werden und Ausbauverzögerungen Tarife verändern."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum ist die Aussage einer 64-Prozent-Zustimmung in der Bürgerversammlung schwach belastbar?",
+     "options": [
+      "Weil die Zustimmung nur für eine soziale-Folgen-Auswertung und nicht für den Wärmeplan galt.",
+      "Weil die Erhebung nicht repräsentativ ist und nur Verbände und Initiativen vor Ort erfasst.",
+      "Weil das Dokument keine Umfrageergebnisse nennen darf.",
+      "Weil 29 Prozent bereits gegen jede Modernisierung stimmen."
+     ],
+     "correctIndex": 1,
+     "explanation": "Die begrenzte Teilnehmerzahl und die Auswahl der teilnehmenden Verbände machen eine Bevölkerungsmehrheit nicht belegbar."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der Abschnitt über Mieterschutz und Fördermöglichkeiten?",
+     "options": [
+      "Er beweist, dass die Umlage sozial ungerecht ist.",
+      "Er ergänzt technische Planung um Verteilungs- und Finanzierungskriterien und macht einen neuen Prüfschritt nötig.",
+      "Er ersetzt die Kostenberechnung der Planungsfirma.",
+      "Er beschreibt den rechtlich endgültigen Beschluss des Ausschusses."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Abschnitt verbindet technische Transformation mit sozialer Verteilung und führt konkrete Prüfungsvorgaben des Ausschusses ein."
+    },
+    {
+     "type": "DELAYED_RECALL",
+     "question": "Nach kurzer Ablenkung: Welches Ergebnis muss der Ausschuss bis 30. November liefern?",
+     "options": [
+      "Eine repräsentative Bürgerversammlung",
+      "Eine Empfehlung an den Stadtrat nach getrennter Bewertung von Technik, Haushalt und sozialer Finanzierung",
+      "Eine bindende Verordnung für alle Eigentümer",
+      "Eine Entscheidung über eine konkrete Kesselanlage"
+     ],
+     "correctIndex": 1,
+     "explanation": "Bis zum Termin soll der Ausschuss eine Empfehlung abgeben, nachdem drei Bereiche getrennt bewertet wurden."
+    }
+   ]
   }
+ ],
+ "metadata": {
+  "version": "1.0",
+  "created": "2026-11-21",
+  "totalPassages": 4,
+  "totalWordCount": 1395,
+  "averageWordCount": 348,
+  "domainsCovered": [
+   "ACADEMIC_RESEARCH",
+   "LEGAL_ADMINISTRATIVE",
+   "BUSINESS_CORPORATE",
+   "POLITICS_SOCIETY"
+  ],
+  "textTypesCovered": [
+   "SCIENTIFIC_ARTICLE",
+   "ADMINISTRATIVE_CORRESPONDENCE",
+   "PROJECT_STATUS_REPORT",
+   "CITIZEN_HEARING_REPORT"
+  ],
+  "goetheCompliance": {
+   "teil1_shortTexts": 0,
+   "teil2_mediumTexts": 2,
+   "teil3_longTexts": 0
+  },
+  "wordCountNote": "wordCount values are computed from the actual text field (whitespace-delimited tokens), corrected 2026-11-21; earlier values were estimates."
+ }
 }

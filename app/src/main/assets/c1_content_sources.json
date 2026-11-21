@@ -1,0 +1,135 @@
+{
+ "version": "1.0",
+ "updated": "2026-11-21",
+ "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time.",
+ "feeds": [
+  {
+   "id": "quarks",
+   "name": "Quarks",
+   "feedUrl": "https://www.quarks.de/feed/",
+   "allowedHosts": ["quarks.de", "www.quarks.de"],
+   "format": "VISUAL_MAGAZINE",
+   "relatedSkills": ["READING", "LISTENING", "VOCABULARY", "GRAMMAR"],
+   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge"
+  },
+  {
+   "id": "zdfheute",
+   "name": "ZDFheute",
+   "feedUrl": "https://www.zdf.de/rss/zdf/nachrichten",
+   "allowedHosts": ["zdf.de", "www.zdf.de", "zdfheute.de", "www.zdfheute.de"],
+   "format": "VIDEO",
+   "relatedSkills": ["LISTENING", "READING", "PRAGMATICS"],
+   "accessNoteDe": "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren"
+  },
+  {
+   "id": "zeit",
+   "name": "DIE ZEIT",
+   "feedUrl": "https://newsfeed.zeit.de/index",
+   "allowedHosts": ["zeit.de", "www.zeit.de"],
+   "format": "VISUAL_MAGAZINE",
+   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
+   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig"
+  },
+  {
+   "id": "dw",
+   "name": "Deutsche Welle",
+   "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
+   "allowedHosts": ["dw.com", "www.dw.com"],
+   "format": "ARTICLE",
+   "relatedSkills": ["READING", "LISTENING", "VOCABULARY"],
+   "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote"
+  }
+ ],
+ "curatedResources": [
+  {
+   "id": "easy-german",
+   "title": "Easy German",
+   "url": "https://www.youtube.com/@EasyGerman",
+   "format": "VIDEO",
+   "summaryDe": "Authentische Gespräche, regionale Varianten und alltagsnahe Pragmatik.",
+   "relatedSkills": ["LISTENING", "SPEAKING", "PRAGMATICS"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "arte",
+   "title": "ARTE",
+   "url": "https://www.arte.tv/de/",
+   "format": "VIDEO",
+   "summaryDe": "Dokumentationen zu Kultur, Gesellschaft, Wissenschaft und Kunst.",
+   "relatedSkills": ["LISTENING", "READING"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "zdf-terra-x",
+   "title": "ZDF / Terra X",
+   "url": "https://www.zdf.de/doku-wissen/terra-x-100",
+   "format": "VIDEO",
+   "summaryDe": "Visuelle Erklärungen zu Wissenschaft, Geschichte und Zusammenhängen.",
+   "relatedSkills": ["LISTENING", "VOCABULARY", "READING"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "zeit-magazin",
+   "title": "ZEITmagazin",
+   "url": "https://www.zeit.de/zeit-magazin/index",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Visueller Journalismus, Kultur und längere Lesestücke; teilweise kostenpflichtig.",
+   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
+   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig"
+  },
+  {
+   "id": "dlf",
+   "title": "Deutschlandfunk",
+   "url": "https://www.deutschlandfunk.de/",
+   "format": "PODCAST",
+   "summaryDe": "Interviews, Hintergrund und differenzierte Debatten auf anspruchsvollem Sprachniveau.",
+   "relatedSkills": ["LISTENING", "READING", "PRAGMATICS"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "dw-lernen",
+   "title": "DW Deutsch Lernen",
+   "url": "https://learngerman.dw.com/de/",
+   "format": "LEARNING_REFERENCE",
+   "summaryDe": "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
+   "relatedSkills": ["READING", "LISTENING", "VOCABULARY"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "grammis",
+   "title": "IDS grammis",
+   "url": "https://grammis.ids-mannheim.de/",
+   "format": "LEARNING_REFERENCE",
+   "summaryDe": "Wissenschaftlich fundierte Grammatikbeschreibungen des Deutschen.",
+   "relatedSkills": ["GRAMMAR", "WRITING"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "duden",
+   "title": "Duden",
+   "url": "https://www.duden.de/",
+   "format": "LEARNING_REFERENCE",
+   "summaryDe": "Rechtschreibung, Wortbedeutungen und Gebrauchshinweise.",
+   "relatedSkills": ["VOCABULARY", "WRITING"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "fluter",
+   "title": "fluter / bpb",
+   "url": "https://www.fluter.de/",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Kostenfreie junge Perspektiven auf Politik, Gesellschaft und Kultur.",
+   "relatedSkills": ["READING", "WRITING", "PRAGMATICS"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  },
+  {
+   "id": "nachrichtenleicht",
+   "title": "Nachrichtenleicht",
+   "url": "https://www.nachrichtenleicht.de/",
+   "format": "ARTICLE",
+   "summaryDe": "Nachrichten in vereinfachter Sprache als zusätzliche Hör-/Lese-Stütze.",
+   "relatedSkills": ["READING", "LISTENING"],
+   "accessNoteDe": "Kostenfreie Ressourcen verfügbar"
+  }
+ ]
+}

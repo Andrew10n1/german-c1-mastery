@@ -6,6 +6,7 @@ import com.example.data.local.SrsCardStateEntity
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1VocabCard
@@ -254,6 +255,7 @@ data class MasterControlState(
     val errorStats: List<ErrorArchetypeSnapshot>,
     val dominantErrorArchetype: ErrorArchetype?,
     val unresolvedMistakes: List<MistakeLedgerEntity>,
+    val resolvedMistakes: List<MistakeLedgerEntity> = emptyList(),
     val prunedItems: List<PrunedContentEntity>,
     val directive: ControllerDirective,
     val dailySessionQueue: List<DailySessionBeat> = emptyList(),
@@ -280,3 +282,145 @@ data class MasterControlState(
     val availableSessionBeats: List<DailySessionBeat> = emptyList(),
     val manualSessionQueueActive: Boolean = false
 )
+
+/**
+ * Exit-competency phrasing per skill: what "demonstrated" means for the
+ * profile/stats surface. Progress is valid scored evidence, never completion.
+ */
+fun C1SkillDomain.exitCompetencyLabelDe(): String = when (this) {
+    C1SkillDomain.LISTENING -> "Einem Podcast oder Radiobeitrag ohne mentales Übersetzen folgen"
+    C1SkillDomain.READING -> "Einen anspruchsvollen Artikel flüssig lesen und Implizites erschließen"
+    C1SkillDomain.SPEAKING -> "In einer ernsthaften Diskussion spontan bestehen"
+    C1SkillDomain.WRITING -> "Eine strukturierte Stellungnahme mit sauberer Registersteuerung schreiben"
+    C1SkillDomain.GRAMMAR -> "C1-Strukturen (Nominalisierung, Konjunktiv, Satzgefüge) sicher steuern"
+    C1SkillDomain.VOCABULARY -> "Kollokationen und feste Wendungen treffsicher einsetzen"
+    C1SkillDomain.PRAGMATICS -> "Ton, Register und Höflichkeitsstrategien situationsgerecht wählen"
+    C1SkillDomain.TRANSFER -> "Gelerntes verzögert und in neuen Kontexten anwenden"
+    C1SkillDomain.RETENTION -> "Inhalte nach Tagen noch zuverlässig abrufen"
+}
+
+data class DemonstratedCompetency(
+    val skill: C1SkillDomain,
+    val competencyLabelDe: String,
+    val averageScorePercent: Int,
+    val assessmentCount: Int,
+    val lastObservedAt: Long?
+)
+
+data class RetiredErrorPattern(
+    val archetypeId: String,
+    val pillarId: String,
+    val wrongExample: String,
+    val correctForm: String,
+    val occurrences: Int,
+    val remediationPasses: Int
+)
+
+data class MistakeExample(
+    val wrongChoice: String,
+    val correctForm: String,
+    val contextSnippet: String,
+    val occurrences: Int
+)
+
+data class PillarWeaknessEvidence(
+    val pillar: C1Pillar,
+    val mastery: Float,
+    val accuracyPercent: Int,
+    val targetDifficultyTier: Int,
+    val openMistakeExamples: List<MistakeExample>,
+    val evidenceSummaryDe: String
+)
+
+/**
+ * Proficiency-evidence projection of [MasterControlState] for the profile/stats
+ * surface: demonstrated competencies (valid scored evidence only), retired
+ * error patterns, and remaining weaknesses with their evidence. Practice
+ * activity (XP, minutes, completions) is deliberately excluded.
+ */
+data class ProficiencyProfileSnapshot(
+    val demonstratedCompetencies: List<DemonstratedCompetency>,
+    val retiredErrorPatterns: List<RetiredErrorPattern>,
+    val remainingWeaknesses: List<PillarWeaknessEvidence>,
+    val validScoredSkillCount: Int,
+    val generatedAt: Long
+)
+
+fun MasterControlState.toProficiencyProfile(
+    now: Long = System.currentTimeMillis()
+): ProficiencyProfileSnapshot {
+    val demonstrated = skillEvidence
+        .filter { it.assessmentCount >= 2 && (it.averageScorePercent ?: 0) >= 70 }
+        .sortedByDescending { it.averageScorePercent }
+        .map { ev ->
+            DemonstratedCompetency(
+                skill = ev.skill,
+                competencyLabelDe = ev.skill.exitCompetencyLabelDe(),
+                averageScorePercent = ev.averageScorePercent ?: 0,
+                assessmentCount = ev.assessmentCount,
+                lastObservedAt = ev.lastObservedAt
+            )
+        }
+
+    val retired = resolvedMistakes
+        .filter { it.remediationPasses >= 1 }
+        .sortedWith(compareBy({ it.pillarId }, { it.archetypeId }))
+        .map { m ->
+            RetiredErrorPattern(
+                archetypeId = m.archetypeId,
+                pillarId = m.pillarId,
+                wrongExample = m.wrongChoice,
+                correctForm = m.correctForm,
+                occurrences = m.occurrences,
+                remediationPasses = m.remediationPasses
+            )
+        }
+
+    val weaknesses = pillarSnapshots
+        .map { snap ->
+            val open = unresolvedMistakes.filter { it.pillarId == snap.pillar.id }
+            snap to open
+        }
+        .filter { (snap, open) -> snap.mastery < 72f || open.isNotEmpty() }
+        .sortedWith(
+            compareByDescending<Pair<PillarDiagnosticSnapshot, List<MistakeLedgerEntity>>> { (snap, _) -> 100f - snap.mastery }
+                .thenByDescending { (_, open) -> open.size }
+        )
+        .map { (snap, open) ->
+            PillarWeaknessEvidence(
+                pillar = snap.pillar,
+                mastery = snap.mastery,
+                accuracyPercent = snap.accuracyPercent,
+                targetDifficultyTier = snap.targetDifficultyTier,
+                openMistakeExamples = open.take(2).map { m ->
+                    MistakeExample(
+                        wrongChoice = m.wrongChoice,
+                        correctForm = m.correctForm,
+                        contextSnippet = m.contextSnippet,
+                        occurrences = m.occurrences
+                    )
+                },
+                evidenceSummaryDe = buildString {
+                    if (open.isNotEmpty()) {
+                        append(open.size)
+                        append(if (open.size == 1) " ungelöster Fehler" else " ungelöste Fehler")
+                    } else {
+                        append("Keine offenen Fehler")
+                    }
+                    append(" · Genauigkeit ")
+                    append(snap.accuracyPercent)
+                    append(" % · ")
+                    append(snap.attemptsCount)
+                    append(if (snap.attemptsCount == 1) " gültiger Beleg" else " gültige Belege")
+                }
+            )
+        }
+
+    return ProficiencyProfileSnapshot(
+        demonstratedCompetencies = demonstrated,
+        retiredErrorPatterns = retired,
+        remainingWeaknesses = weaknesses,
+        validScoredSkillCount = skillEvidence.count { it.assessmentCount > 0 },
+        generatedAt = now
+    )
+}

@@ -1,423 +1,1648 @@
 {
-  "newScenarioFamilies": [
-    {
-      "id": "fam_academic_research",
-      "title": "Promotionskolloquium & Akademische Streitkultur: Methodenkritik souverän parieren",
-      "priorityRank": 7,
-      "targetWeakness": "Academic Argumentation, Hedging, Nominalisierung, Konjunktiv I/II in Fachdiskurs",
-      "environment": "ACADEMIC_RESEARCH",
-      "visualTheme": "ACADEMIC_PODIUM",
-      "description": "Im Promotionskolloquium oder Fachreview unerwartete Methodenkritik professionell aufnehmen, eigene Limitationen benennen und den wissenschaftlichen Diskurs konstruktiv fortsetzen."
-    },
-    {
-      "id": "fam_legal_admin",
-      "title": "Behördendeutsch & Aufenthaltsrecht: Vom Antrag bis zum Widerspruch präzise navigieren",
-      "priorityRank": 8,
-      "targetWeakness": "Administrative Registerkontrolle, Rechtspräzision, Konjunktiv I in Behördenschreiben, Fristenmanagement",
-      "environment": "LEGAL_ADMINISTRATIVE",
-      "visualTheme": "ADMIN_DOCUMENT_FLOW",
-      "description": "Komplexe Verwaltungsvorgänge (Aufenthaltserlaubnis, Fiktionsbescheinigung, Widerspruch) sprachlich sicher steuern: Antragstellung, Nachforderung, Bescheidadressierung, Rechtsbehelfsbelehrung verstehen und formulieren."
-    },
-    {
-      "id": "fam_business_corporate",
-      "title": "Projektsteuerung & Stakeholder-Management: Budgetverhandlung, Change Requests & Eskalation",
-      "priorityRank": 9,
-      "targetWeakness": "Corporate Communication, Diplomatische Durchsetzungskraft, Entscheidungsvorlagen, Risikokommunikation",
-      "environment": "BUSINESS_CORPORATE",
-      "visualTheme": "STEERING_COMMITTEE",
-      "description": "Im Lenkungskreis und Projektalltag: Abweichungen transparent kommunizieren, Entscheidungsvorlagen mit Optionen strukturieren, Budgetverhandlungen führen und Eskalationen professionell managen."
-    },
-    {
-      "id": "fam_medical_health",
-      "title": "Arzt-Patient-Kommunikation & Medizinisches Aufklärungsgespräch: Diagnose verständlich vermitteln",
-      "priorityRank": 10,
-      "targetWeakness": "Empathische Klarheit, Registerwechsel Fachsprache ↔ Laienverständnis, Shared Decision Making, Modalpartikeln im Beratungsgespräch",
-      "environment": "MEDICAL_HEALTH",
-      "visualTheme": "CONSULTATION_ROOM",
-      "description": "Medizinische Befunde (z. B. Bandscheibenvorfall, Blutwerte, Screening-Ergebnisse) patientenverständlich erklären, Therapieoptionen mit Vor-/Nachteilen darstellen und informierte Einwilligung sprachlich sauber einholen."
-    },
-    {
-      "id": "fam_media_journalism",
-      "title": "Medienanalyse & Öffentliche Debatte: Leitartikel, Kommentare & Interviewführung kritisch durchdringen",
-      "priorityRank": 11,
-      "targetWeakness": "Argumentationsanalyse, Rhetorikerkennnung, Framing-Dekonstruktion, Journalistisches Fragen vs. PR-Antworten",
-      "environment": "MEDIA_JOURNALISM",
-      "visualTheme": "PRESS_CLUB",
-      "description": "Meinungsstücke (FAZ, ZEIT, SZ) zu Technik-Themen (Mobilitätswende, KI-Regulierung, Wasserstoff) auf Argumentationsstruktur, Framing und implizite Prämissen prüfen; selbst Pointen für Stellungnahmen formulieren."
-    },
-    {
-      "id": "fam_cultural_literary",
-      "title": "Kulturjournalismus & Literaturbetrieb: Zeitgenössischen Roman rezensieren & Kulturveranstaltung moderieren",
-      "priorityRank": 12,
-      "targetWeakness": "Literarische Analyse, Metaphernverständnis, Kulturelle Referenzen, Essayistischer Stil, Moderationstechniken",
-      "environment": "CULTURAL_LITERARY",
-      "visualTheme": "LITERATURHAUS",
-      "description": "Literaturhaus-Lesung begleiten: Autor*innen-Gespräch führen, Rezension mit These-Beleg-Struktur schreiben, kulturpolitische Debatten (Kanon, Diversität, Förderstrukturen) differenziert einordnen."
-    },
-    {
-      "id": "fam_politics_society",
-      "title": "Kommunalpolitik & Bürgerbeteiligung: Wärmeplanung, Mieten & Daseinsvorsorge verhandeln",
-      "priorityRank": 13,
-      "targetWeakness": "Zivilgesellschaftlicher Diskurs, Kompromissformulierung, Öffentliche Rede, Stakeholder-Mediation, Verwaltungsdeutsch verständlich übersetzen",
-      "environment": "POLITICS_SOCIETY",
-      "visualTheme": "TOWN_HALL",
-      "description": "Im Bürgerforum oder Ausschuss: Technische Vorlagen (Wärmeplan, Bebauungsplan) für Laien übersetzbar machen, Einwände strukturiert aufnehmen, Konsensformeln finden und Beschlusstexte mitgestalten."
-    },
-    {
-      "id": "fam_digital_ethics",
-      "title": "Tech-Ethik & KI-Governance: Algorithmische Entscheidungen in Fahrzeug & Behörde verantwortbar machen",
-      "priorityRank": 14,
-      "targetWeakness": "Ethische Argumentation, Technische Präzision, Modalverben der Verpflichtung/Option, Erklärbarkeit vs. Black Box, Regulatorische Rahmensetzung",
-      "environment": "DIGITAL_ETHICS",
-      "visualTheme": "ETHICS_BOARD",
-      "description": "In der Ethik-Kommission oder im KI-Audit: Autonome Fahrfunktionen, Scoring-Algorithmen, Predictive Maintenance auf Fairness, Transparenz und Haftung prüfen; Stellungnahmen für Regulierung formulieren."
-    },
-    {
-      "id": "fam_sustainability",
-      "title": "Transformationsmanagement: Werksschließung vs. Green-Tech-Standort – Interessen ausgleichen",
-      "priorityRank": 15,
-      "targetWeakness": "Zukunftsszenarien formulieren, Stakeholder-Interessen kartieren, Just-Transition-Argumente, Konjunktiv II für Alternativszenarien",
-      "environment": "SUSTAINABILITY",
-      "visualTheme": "TRANSFORMATION_WORKSHOP",
-      "description": "In der Transformationswerkstatt: Betriebsrat, Management, Kommune und Region an einen Tisch bringen. Sozialverträglichkeit, Qualifizierung, Neuansiedlung und Flächenrecycling sprachlich verbinden."
-    },
-    {
-      "id": "fam_intercultural_mobility",
-      "title": "Internationales Onboarding & Deutsche Arbeitskultur: Betriebsrat, Feierabendbier & Führung verstehen",
-      "priorityRank": 16,
-      "targetWeakness": "Kulturelle Navigation, Implizite Normen explizit machen, Humor & Ironie im Berufsalltag, Registerkontrolle bei hierarchieübergreifender Kommunikation",
-      "environment": "INTERCULTURAL_MOBILITY",
-      "visualTheme": "ONBOARDING_LOUNGE",
-      "description": "Neue internationale Kolleg*innen (Ingenieure, Wissenschaftler) in deutsche Arbeitsrealität einführen: Mitbestimmung, Du/Sie, Kritikkultur, informelle Netzwerke, Vereinbarkeit – und eigene kulturelle Brille reflektieren."
-    }
-  ],
-  "newExercises": [
-    {
-      "id": "yr_academic_01",
-      "scenarioFamilyId": "fam_academic_research",
-      "title": "Promotionskolloquium: Unerwartete Methodenkritik am Versuchsdesign parieren",
-      "skill": "ENGINEERING_COMMUNICATION",
-      "subskill": "Wissenschaftliche Kontroverse: Limitationen eingestehen, Alternative verteidigen, Diskurs fortsetzen",
-      "context": "ACADEMIC_RESEARCH",
-      "subRegister": "Akademisches Kolloquium / Defense (Promotion / Habilitation)",
-      "difficulty": "Goethe C1",
-      "visualSceneType": "ACADEMIC_PODIUM",
-      "learningObjective": "Auf einen scharfen Einwand zur Methodik (z. B. Stichprobengröße, Kontrollgruppe, Messgenauigkeit) ruhig reagieren: Limitation eingestehen, ohne die gesamte Arbeit infrage zu stellen, und den wissenschaftlichen Fortschrittsbeitrag herausarbeiten.",
-      "germanInput": "Nach Ihrem 30-minütigen Vortrag zur thermischen Modellvalidierung fragt Prof. Dr. Weber: ‚Herr Kollege, Ihre Validierung basiert auf drei Messläufen bei identischen Randbedingungen. Wie wollen Sie die statistische Signifikanz Ihrer Aussage ‚das Modell sagt die Junction-Temperatur innerhalb von ±2 K voraus‘ mit n=3 begründen?‘",
-      "audioRequirements": {
-        "deliveryStyle": "Scharfsinnige, aber faire Prüfungsfrage; fordernder Ton, aber respektvoll",
-        "speakerCount": 2,
-        "regionalVariety": "Standarddeutsch (akademisch)",
-        "ttsDisclosure": "Synthetische Vorschau",
-        "nativeAudioAsset": ""
-      },
-      "speakers": [
-        { "name": "Prof. Dr. Weber", "role": "Gutachter / Prüfungsvorsitz", "personality": "Methodisch streng, schätzt ehrliche Limitationen mehr als Ausflüchte", "variety": "Standarddeutsch" },
-        { "name": "Prof. Dr. Hartmann", "role": "Zweitgutachter", "personality": "Nickt, wartet auf Ihre Reaktion", "variety": "Standarddeutsch" }
-      ],
-      "transcriptTurns": [
-        { "speaker": "Prof. Dr. Weber", "line": "Drei Messläufe bei identischen Bedingungen – das ist eher eine Reproduzierbarkeitsprüfung als eine Validierung im statistischen Sinn. Wie rechtfertigen Sie das Signifikanzniveau?", "cue": "Direkter methodischer Einwand" },
-        { "speaker": "Prof. Dr. Hartmann", "line": "Vielleicht können Sie kurz darlegen, wie sich das auf Ihre Schlussfolgerungen zur Serienanwendbarkeit auswirkt.", "cue": "Brücke zu praktischer Relevanz" }
-      ],
-      "transcript": "Prof. Weber: Drei Messläufe bei identischen Bedingungen – das ist eher Reproduzierbarkeit als Validierung. Wie rechtfertigen Sie das Signifikanzniveau? Prof. Hartmann: Wie wirkt sich das auf die Serienanwendbarkeit aus?",
-      "connectedSpeechReductions": [
-        { "spoken": "eher eine Reproduzierbarkeitsprüfung als eine Validierung", "standard": "eher eine Prüfung der Reproduzierbarkeit als eine statistische Validierung", "note": "Kompakte akademische Gegenüberstellung" }
-      ],
-      "vocabulary": [
-        "die Limitation des Versuchsdesigns benennen",
-        "die statistische Power mit n=3 kritisch einordnen",
-        "den Beitrag zur Modellgüte trotz kleiner Stichprobe herausarbeiten",
-        "weiterführende Validierungsschritte konkretisieren"
-      ],
-      "usefulExpressions": [
-        "Den Einwand nehme ich absolut an – mit n=3 lässt sich keine klassische Signifikanzprüfung durchführen. Die drei Läufe dienen primär der Reproduzierbarkeitsdemonstration unter Referenzbedingungen.",
-        "Die eigentliche Validierung der Modellgüte erfolgt über den Vergleich mit den 47 historischen Feldmessdatensätzen aus der Flottenüberwachung, die im Anhang dokumentiert sind.",
-        "Für die Serienfreigabe schlagen wir vor, die Validierung im Rahmen der B-Serie auf 15 Messläufe mit variierten Randbedingungen zu erweitern."
-      ],
-      "grammarPatterns": [
-        "Konjunktiv II für methodische Alternativen: ‚Würde man die Stichprobe erweitern, ließe sich...‘",
-        "Nominalisierung für akademische Präzision: ‚die Limitation des Versuchsdesigns‘ statt ‚dass das Design limitiert ist‘",
-        "Konjunktiv I für fremde Positionen: ‚Der Einwand sei berechtigt, jedoch...‘"
-      ],
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist der Kern von Prof. Webers Einwand?",
-          "options": [
-            "Die Messwerte sind falsch.",
-            "Drei Messläufe reichen nicht für eine statistische Signifikanzaussage (Validierung vs. Reproduzierbarkeit).",
-            "Das thermische Modell ist generell unbrauchbar.",
-            "Der Vortrag war zu lang."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Methodischer Einwand: n=3 → keine Signifikanzprüfung möglich, nur Reproduzierbarkeit"]
-        },
-        {
-          "type": "INTENTION",
-          "question": "Warum ist ‚Den Einwand nehme ich absolut an‘ der beste Einstieg?",
-          "options": [
-            "Weil man damit Zeit schindet.",
-            "Weil es methodische Souveränität signalisiert: Limitation eingestehen, ohne die Gesamtarbeit abzuwerten.",
-            "Weil der Prüfer sonst durchfällt.",
-            "Weil es höflicher ist als ‚Ich verstehe nicht‘."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Akademische Souveränität: Einwand validieren → eigene Position differenzieren"]
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Was impliziert der Hinweis auf ‚47 historische Feldmessdatensätze‘?",
-          "options": [
-            "Die Promotion basiert nur auf alten Daten.",
-            "Die eigentliche statistische Validierung liegt woanders (größere Stichprobe, reale Streuung), die drei Läufe sind nur ein Baustein.",
-            "Die historischen Daten sind besser als die neuen Messungen.",
-            "Der Prüfer soll die 47 Datensätze selbst prüfen."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Differenzierung: kleine Reproduzierbarkeitsstudie ≠ Hauptvalidierung"]
-        }
-      ],
-      "speakingTask": "Reagieren Sie auf Prof. Webers Einwand in 3 Sätzen: 1. Einwand validieren, 2. Differenzierung (Reproduzierbarkeit vs. Validierung), 3. Konkreter nächster Validierungsschritt für Serie nennen.",
-      "interactionTask": "Prof. Weber fragt nach: ‚Und wie groß wäre die nötige Stichprobe für ein Signifikanzniveau von p<0,05 bei einer erwarteten Standardabweichung von 1,5 K?‘ Schätzen Sie grob und nennen Sie den praktischen Hinderungsgrund im Versuchsalltag.",
-      "expectedResponseCharacteristics": [
-        "Keine Defensive, sondern methodische Klarheit",
-        "Präzise Begriffsunterscheidung (Reproduzierbarkeit / Validierung / Signifikanz)",
-        "Konkreter, realistischer Vorschlag für nächste Schritte"
-      ],
-      "understandableBaseline": {
-        "userPhrase": "Sie haben recht, drei sind wenig. Aber wir haben noch mehr Daten. Für die Serie machen wir mehr Messungen.",
-        "verdict": "Inhaltlich richtig! Mit ‚Reproduzierbarkeit demonstriert, Validierung über Felddaten‘ und ‚Power-Analyse für n≈15‘ klingen Sie wie ein routinierter Wissenschaftler."
-      },
-      "acceptableAlternatives": [
-        { "register": "Souverän im Kolloquium (C1+)", "text": "Absolut berechtigt – n=3 erlaubt keine Signifikanzprüfung, das ist Reproduzierbarkeit unter Referenzbedingungen. Die statistische Validierung der Modellgüte stützt sich auf den Abgleich mit 47 Flotten-Datensätzen (Sdrepr ≈ 1,8 K). Für die B-Serie planen wir eine Power-basierte Validierung mit n=15 bei variierten Kühlmitteltemperaturen." },
-        { "register": "Prägnant & methodisch präzise", "text": "Der Einwand trifft den Kern: Drei Läufe zeigen Reproduzierbarkeit, keine Validierung. Die Signifikanz kommt aus dem Feldvergleich. Nächster Schritt: Validierungsplan B-Serie mit Power-Analyse für n≈15." }
-      ],
-      "errorClassifications": ["GRAMMAR_UNDER_PRESSURE", "VOCABULARY", "INTERACTION"],
-      "correctionGuidance": "Akademisches C1 = Begriffsschärfe (Reproduzierbarkeit ≠ Validierung ≠ Signifikanz) + Konjunktiv II für methodische Alternativen + konkrete nächste Schritte statt vager Besserungsgelübde.",
-      "transferTask": "Übertragen Sie die Struktur auf ein Mercedes-Teammeeting: Ein Kollege kritisiert, dass Ihre Einzelbauteil-Validierung keine Systemvalidierung ersetzt.",
-      "delayedRetrievalTarget": "Reproduzierbarkeit vs. Validierung unterscheiden / Power-Analyse für nächste Validierungsstufe",
-      "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"
-    },
-    {
-      "id": "yr_legal_02",
-      "scenarioFamilyId": "fam_legal_admin",
-      "title": "Widerspruch gegen Ablehnungsbescheid: Fristgerecht & inhaltlich präzise formulieren",
-      "skill": "SITUATIONAL_PRAGMATICS",
-      "subskill": "Behördenschreiben: Sachverhalt darstellen, Rechtsfehler benennen, Antrag stellen – im behördlichen Schriftregister",
-      "context": "LEGAL_ADMINISTRATIVE",
-      "subRegister": "Formeller Widerspruch (Schriftform) an Ausländerbehörde / Verwaltungsgericht",
-      "difficulty": "Goethe C1",
-      "visualSceneType": "ADMIN_DOCUMENT_FLOW",
-      "learningObjective": "Einen ablehnenden Bescheid (z. B. Niederlassungserlaubnis, Aufenthaltserlaubnis-Verlängerung) fristgerecht mit Widerspruch anfechten: Tatbestand zusammenfassen, Rechtsanwendung prüfen, Verfahrensfehler rügen, Antrag präzise formulieren.",
-      "germanInput": "Sie erhalten einen Ablehnungsbescheid für die Niederlassungserlaubnis: ‚Die Voraussetzungen des § 9 Abs. 2 Satz 1 Nr. 3 AufenthG (ausreichender Lebensunterhalt) liegen nicht vor, da das Arbeitsverhältnis befristet bis 31.12.2025 ist.‘ Ihr Arbeitsvertrag wird aber verlängert – die Zusage des Arbeitgebers liegt vor.",
-      "audioRequirements": {
-        "deliveryStyle": "Stilles Lesen des Bescheids → schriftliche Widerspruchsformulierung (kein Audio, aber Schreibaufgabe)",
-        "speakerCount": 1,
-        "regionalVariety": "Behördendeutsch (Bescheid) → Anwaltliches/Behördenschriftdeutsch (Widerspruch)",
-        "ttsDisclosure": "Kein Audio – Schreibübung",
-        "nativeAudioAsset": ""
-      },
-      "speakers": [
-        { "name": "Sachbearbeiterin Ausländerbehörde", "role": "Bescheiderstellerin", "personality": "Formell, wendet Gesetz schematisch an", "variety": "Behördendeutsch" }
-      ],
-      "transcriptTurns": [
-        { "speaker": "Bescheidtext", "line": "Die Voraussetzungen des § 9 Abs. 2 Satz 1 Nr. 3 AufenthG liegen nicht vor, da das Arbeitsverhältnis befristet bis 31.12.2025 ist. Ein Anspruch auf Erteilung der Niederlassungserlaubnis besteht nicht.", "cue": "Ablehnungsgrund: Befristung = kein ‚ausreichender Lebensunterhalt‘" }
-      ],
-      "transcript": "Bescheid: Voraussetzungen § 9 Abs. 2 S. 1 Nr. 3 AufenthG liegen nicht vor – Arbeitsverhältnis befristet bis 31.12.2025.",
-      "connectedSpeechReductions": [],
-      "vocabulary": [
-        "Widerspruch fristgerecht einlegen (1 Monat ab Bekanntgabe)",
-        "Tatbestand vollständig und richtig darstellen",
-        "Rechtsfehler: Verstoß gegen § 9 Abs. 2 S. 2 AufenthG (Befristung unschädlich bei konkreter Verlängerungszusage)",
-        "Verfahrensfehler: Fehlende Ermittlungspflicht (§ 26 VwVfG) – Zusage Arbeitgeber nicht berücksichtigt",
-        "Antrag: Aufhebung des Bescheids, Erteilung der Niederlassungserlaubnis, hilfsweise mündliche Verhandlung"
-      ],
-      "usefulExpressions": [
-        "Hiermit lege ich fristgerecht Widerspruch gegen den Bescheid vom [Datum], Az. [Nummer], ein.",
-        "Der Bescheid verkennt, dass § 9 Abs. 2 Satz 2 AufenthG eine Befristung dann unschädlich lässt, wenn die Verlängerung des Arbeitsverhältnisses gesichert ist – was durch die schriftliche Zusage der Mercedes-Benz AG vom [Datum] belegt wird.",
-        "Die Behörde hat ihre Ermittlungspflicht nach § 26 VwVfG verletzt, indem sie die vorgelegte Verlängerungszusage nicht gewürdigt hat.",
-        "Ich beantrage, den Bescheid aufzuheben und die Niederlassungserlaubnis zu erteilen, hilfsweise Termin zur mündlichen Verhandlung anzuberaumen."
-      ],
-      "grammarPatterns": [
-        "Konjunktiv I für Behördendarstellung: ‚Die Behörde gehe davon aus, dass...‘",
-        "Konjunktiv II für eigene Rechtsauffassung: ‚Würde man die Zusage würdigen, läge der Anspruch vor.‘",
-        "Nominalstil für Schriftförmlichkeit: ‚die Verletzung der Ermittlungspflicht‘ statt ‚die Behörde hat nicht ermittelt‘"
-      ],
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist der rechtliche Kernfehler im Bescheid?",
-          "options": [
-            "Die Behörde hat das falsche Gesetz angewendet.",
-            "§ 9 Abs. 2 S. 2 AufenthG wird nicht beachtet: Befristung ist unschädlich bei gesicherter Verlängerung.",
-            "Die Frist für den Bescheid war abgelaufen.",
-            "Der Antragsteller hat keinen Antrag gestellt."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Gesetzliche Ausnahme (Satz 2) ignoriert: Befristung ≠ Ausschluss, wenn Verlängerung gesichert"]
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche Frist gilt für den Widerspruch?",
-          "options": [
-            "2 Wochen ab Bekanntgabe",
-            "1 Monat ab Bekanntgabe",
-            "3 Monate ab Bescheiddatum",
-            "Keine Frist, Widerspruch jederzeit möglich"
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": "§ 70 VwGO: 1 Monat nach Bekanntgabe"
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum ist der Hinweis auf § 26 VwVfG (Ermittlungspflicht) strategisch klug?",
-          "options": [
-            "Weil er die Behörde persönlich angreift.",
-            "Weil er einen Verfahrensfehler rügt, der den Bescheid verfahrensfehlerhaft macht – unabhängig von der materiellen Rechtslage.",
-            "Weil er die Bearbeitungszeit verkürzt.",
-            "Weil er Gerichtsgebühren spart."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Verfahrensfehler = formeller Hebel, oft effektiver als materielle Rechtsdiskussion"]
-        }
-      ],
-      "speakingTask": "Formulieren Sie den Widerspruch als schriftliches Schreiben (ca. 200 Wörter): Sachverhalt, Rechtsfehler (Satz 2 + Ermittlungspflicht), Antrag. Nutzen Sie behördliches Schriftregister.",
-      "interactionTask": "Die Behörde lädt zum Widerspruchsbescheid-Gespräch ein. Bereiten Sie die mündliche Verhandlungsführung vor: 3 Kernargumente in gesprochenem C1-Register.",
-      "expectedResponseCharacteristics": [
-        "Struktur: Einlegung → Tatbestand → Rechtsprüfung (materiell + formell) → Antrag",
-        "Präzise Rechtsbegriffe (§ 9 AufenthG, § 26 VwVfG, § 70 VwGO)",
-        "Nominalstil, Konjunktiv I/II sauber getrennt"
-      ],
-      "understandableBaseline": {
-        "userPhrase": "Ich widerspreche. Mein Vertrag wird verlängert, die Zusage liegt vor. Bitte prüfen Sie nochmal.",
-        "verdict": "Verständlich, aber zu umgangssprachlich für Widerspruchsschrift. Mit ‚Verstoß gegen § 9 Abs. 2 S. 2‘ und ‚Verletzung der Ermittlungspflicht § 26 VwVfG‘ wird es rechtssicher."
-      },
-      "acceptableAlternatives": [
-        { "register": "Anwaltlicher Standard (C1 Schriftform)", "text": "Hiermit lege ich namens meines Mandanten fristgerecht Widerspruch gegen den o.g. Bescheid ein. Der Bescheid verkennt die Ausnahmevorschrift des § 9 Abs. 2 S. 2 AufenthG: Eine Befristung steht der Erteilung der Niederlassungserlaubnis nicht entgegen, wenn die Fortsetzung des Beschäftigungsverhältnisses gesichert ist. Dies ist durch die schriftliche Verlängerungszusage der Mercedes-Benz AG vom [Datum] belegt. Die Behörde hat zudem ihre Amtsermittlungspflicht nach § 26 VwVfG verletzt, indem sie die vorgelegte Zusage nicht gewürdigt hat. Antrag: Aufhebung des Bescheids und Erteilung der Niederlassungserlaubnis." },
-        { "register": "Selbstverfasst, aber präzise", "text": "Ich widerspreche fristgerecht. Der Bescheid übersieht § 9 Abs. 2 Satz 2 AufenthG: Mein Vertrag wird verlängert (Zusage liegt vor), damit ist die Befristung unschädlich. Zudem wurde die Zusage nicht geprüft (§ 26 VwVfG). Ich beantrage Aufhebung und Erteilung der NLE." }
-      ],
-      "errorClassifications": ["VOCABULARY", "REGISTER", "SENTENCE_FORMULATION"],
-      "correctionGuidance": "Behördenschriftdeutsch ≠ Amtsdeutsch: Klar, strukturiert, gesetzesbezogen. Wichtigste Bausteine: Frist (1 Monat § 70 VwGO), materielle Ausnahme (§ 9 Abs. 2 S. 2), formeller Hebel (§ 26 VwVfG), konkreter Antrag.",
-      "transferTask": "Formulieren Sie einen Widerspruch gegen eine fehlerhafte Nebenkostenabrechnung (Verteilerfehler) an den Vermieter – gleiche Struktur, anderes Gesetz (BGB § 556).",
-      "delayedRetrievalTarget": "Widerspruch fristgerecht (1 Monat § 70 VwGO) / § 9 Abs. 2 S. 2 AufenthG / Ermittlungspflicht § 26 VwVfG",
-      "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
-    },
-    {
-      "id": "yr_business_03",
-      "scenarioFamilyId": "fam_business_corporate",
-      "title": "Lenkungskreis: Budgeterhöhung & Terminverschiebung durch Change Request verteidigen",
-      "skill": "ENGINEERING_COMMUNICATION",
-      "subskill": "Entscheidungsvorlage strukturieren: Optionen quantifizieren, Risiken benennen, Empfehlung mit Auftrag verbinden",
-      "context": "BUSINESS_CORPORATE",
-      "subRegister": "Lenkungskreis-Präsentation / Steering Committee (Projektleitung → Management)",
-      "difficulty": "Goethe C1",
-      "visualSceneType": "STEERING_COMMITTEE",
-      "learningObjective": "Einen Change Request (Budget +15 %, Termin +8 Wochen) so aufbereiten, dass das Management entscheiden kann: Drei Optionen mit quantifizierten Konsequenzen, klare Empfehlung, nächster Schritt bei Zustimmung.",
-      "germanInput": "Projekt E-Hybrid-Plattform: Lieferant für SiC-Inverter meldet 6 Wochen Verzug bei B-Muster. Das zieht Terminverschiebung M5.1 (Applikationsfreigabe) und Mehraufwand Test/Validierung nach sich. Lenkungskreis tagt morgen – Sie präsentieren den Change Request.",
-      "audioRequirements": {
-        "deliveryStyle": "Präzise Management-Präsentation, 10 Min. Vortrag + 20 Min. Diskussion",
-        "speakerCount": 2,
-        "regionalVariety": "Standarddeutsch (Business)",
-        "ttsDisclosure": "Synthetische Vorschau",
-        "nativeAudioAsset": ""
-      },
-      "speakers": [
-        { "name": "Herr Vogt (VP Engineering)", "role": "Lenkungskreis-Vorsitz", "personality": "Entscheidungsorientiert, hasst Überraschungen, will Optionen mit Zahlen", "variety": "Standarddeutsch" },
-        { "name": "Frau Dr. Keller (CFO)", "role": "Finanzen", "personality": "Prüft Budgetauswirkung, Cashflow, Opportunitätskosten", "variety": "Standarddeutsch" }
-      ],
-      "transcriptTurns": [
-        { "speaker": "Herr Vogt", "line": "Wir haben 6 Wochen Lieferverzug beim SiC-Inverter-B-Muster. Was bedeutet das für M5.1, SOP und Budget? Legen Sie mir drei Optionen vor – mit Zahlen, Risiken und Ihrer Empfehlung.", "cue": "Klarer Auftrag: Change Request als Entscheidungsvorlage" },
-        { "speaker": "Frau Dr. Keller", "line": "Und bitte die Opportunitätskosten: Was können wir NICHT machen, wenn wir die 1,2 Mio. € hier reinstecken?", "cue": "CFO-Perspektive: Opportunitätskosten" }
-      ],
-      "transcript": "Vogt: 6 Wochen Verzug SiC-Inverter – Auswirkungen auf M5.1, SOP, Budget? Drei Optionen mit Zahlen, Risiken, Empfehlung. Keller: Opportunitätskosten der 1,2 Mio. €?",
-      "connectedSpeechReductions": [
-        { "spoken": "Was können wir NICHT machen", "standard": "Auf welche anderen Projekte müssen wir verzichten", "note": "Kompakte Opportunitätskosten-Frage" }
-      ],
-      "vocabulary": [
-        "Change Request (CR) mit Wirkungsanalyse",
-        "Kritischer Pfad & Pufferverbrauch",
-        "Mehraufwand quantifizieren (Personal, Prüfstand, Logistik)",
-        "Opportunitätskosten / Portfolio-Auswirkung",
-        "Entscheidungsreife herstellen: „Zur Entscheidung: Option B – Begründung...“"
-      ],
-      "usefulExpressions": [
-        "Ausgangslage: 6 Wochen Lieferverzug SiC-Inverter B-Muster → kritischer Pfad betroffen (M5.1 Applikationsfreigabe). Puffer im Zeitplan: 2 Wochen → Netto-Verzug 4 Wochen auf M5.1, 6 Wochen auf SOP.",
-        "Option A (Minimal): Nur Terminverschiebung M5.1 um 4 Wochen, SOP-Risiko durch Überlappung Validierung/Serie. Budget: +0 €. Risiko: HIGH (Serienanlauf ungesichert).",
-        "Option B (Empfohlen): Terminverschiebung M5.1 um 4 Wochen + vorgezogene Teillfahrten mit A-Muster + 2 zusätzliche Prüfstandwochen. Budget: +1,2 Mio. €. Risiko: MEDIUM (SOP 03/2025 haltbar). Opportunitätskosten: Verschiebung Projekt X-Validierung um 3 Wochen.",
-        "Option C (Maximal): Parallelisierung durch Zweitlieferant (Qualifizierung 12 Wochen). Budget: +3,5 Mio. €. Risiko: LOW. Opportunitätskosten: Blockiert Budget für gesamte Plattform-Phase 2."
-      ],
-      "grammarPatterns": [
-        "Entscheidungsvorlagen-Struktur: Ausgangslage → Optionen (Kosten/Termin/Risiko/Opportunität) → Empfehlung mit Begründung → Nächster Schritt bei Zustimmung",
-        "Konjunktiv II für Optionen: ‚Würde man Option B wählen, ergäbe sich...‘",
-        "Präpositionale Ketten für Präzision: ‚unter Berücksichtigung des Pufferverbrauchs von 2 Wochen‘"
-      ],
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist der Unterschied zwischen Option A und B beim SOP-Risiko?",
-          "options": [
-            "Kein Unterschied, beide HIGH",
-            "A: HIGH (ungesicherter Serienanlauf), B: MEDIUM (SOP haltbar durch zusätzliche Maßnahmen)",
-            "A: MEDIUM, B: LOW",
-            "Option A hat gar kein SOP-Risiko"
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": "Option B investiert 1,2 Mio. € in Risikominderung (zusätzliche Prüfstandwochen, A-Muster-Fahrten) → SOP-Risiko sinkt von HIGH auf MEDIUM"
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Was sind die Opportunitätskosten von Option B laut CFO-Frage?",
-          "options": [
-            "1,2 Mio. € Mehrausgabe",
-            "Verschiebung Projekt X-Validierung um 3 Wochen",
-            "6 Wochen Lieferverzug",
-            "Keine Opportunitätskosten"
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": "Opportunitätskosten = was man NICHT tun kann, weil Budget gebunden wird: Projekt X verzögert sich"
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum fordert Herr Vogt ‚drei Optionen mit Zahlen, Risiken und Empfehlung‘ statt nur einer Lösung?",
-          "options": [
-            "Weil er die Entscheidung an das Team delegieren will.",
-            "Weil Managemententscheidungen Kompromisse zwischen Zielen (Termin, Budget, Risiko, Portfolio) erfordern – eine Option nimmt diese Abwägung vorweg.",
-            "Weil er die Präsentation länger machen will.",
-            "Weil er keine Ahnung hat."
-          ],
-          "correctIndex": 1,
-          "acceptableInterpretations": "Lenkungskreis entscheidet über Zielkonflikte – die Vorlage muss die Abwägung transparent machen, nicht vorwegnehmen"
-        }
-      ],
-      "speakingTask": "Präsentieren Sie den Change Request in 4 Minuten strukturiert: 1. Ausgangslage (2 Sätze), 2. Drei Optionen (je 1 Satz: Kosten/Termin/Risiko/Opportunität), 3. Empfehlung mit Begründung, 4. Konkreter nächster Schritt bei Zustimmung.",
-      "interactionTask": "Frau Dr. Keller fragt: ‚Was passiert, wenn der Lieferant nochmal 3 Wochen nachschiebt? Haben Sie einen Plan B für Option B?‘ Antworten Sie mit Eskalationspfad und Trigger-Kriterien.",
-      "expectedResponseCharacteristics": [
-        "Klare Struktur (Ausgangslage → Optionen → Empfehlung → Nächster Schritt)",
-        "Quantifizierung überall (Wochen, Mio. €, Risikoklasse)",
-        "Opportunitätskosten explizit",
-        "Eskalationspfad mit messbaren Triggern"
-      ],
-      "understandableBaseline": {
-        "userPhrase": "Der Lieferant hat 6 Wochen Verspätung. Option A: nur Termin schieben, kein Geld, aber Risiko hoch. Option B: 1,2 Mio. extra, Risiko mittel, Projekt X verzögert sich. Option C: 3,5 Mio., Risiko niedrig. Ich empfehle B. Nächster Schritt: Freigabe Budget.",
-        "verdict": "Inhaltlich vollständig! Mit ‚Pufferverbrauch 2 Wochen → Netto-Verzug 4 Wochen‘, ‚Opportunitätskosten: Projekt X 3 Wochen‘ und ‚Eskalation bei >8 Wochen Gesamtverzug‘ wird es managementreif."
-      },
-      "acceptableAlternatives": [
-        { "register": "Management-reif (C1 Business)", "text": "Ausgangslage: 6 Wochen Verzug SiC-Inverter B-Muster, Puffer 2 Wochen → Netto 4 Wochen auf kritischem Pfad. Option A: Nur Terminverschiebung, 0 €, SOP-Risiko HIGH. Option B (Empfehlung): +4 Wochen M5.1, +1,2 Mio. € für vorgezogene A-Muster-Fahrten + 2 Prüfstandwochen, SOP-Risiko MEDIUM, Opportunitätskosten: Projekt X-Validierung -3 Wochen. Option C: Zweitlieferant, +3,5 Mio. €, SOP-Risiko LOW, blockiert Phase-2-Budget. Empfehlung B – bestes Risiko-Budget-Verhältnis. Bei Zustimmung: Budgetfreigabe 1,2 Mio. € bis Freitag, Lieferantengespräch Montag." },
-        { "register": "Prägnant für erfahrene Entscheider", "text": "6 Wochen Verzug, 2 Wochen Puffer → 4 Wochen Netto auf M5.1. Drei Optionen: A (0 €, HIGH Risk), B (1,2M, MED Risk, Project X -3W), C (3,5M, LOW Risk, blocks Phase 2). Recommend B. Decision needed: Budget release Fri, supplier call Mon." }
-      ],
-      "errorClassifications": ["VOCABULARY", "SENTENCE_FORMULATION", "REGISTER"],
-      "correctionGuidance": "Business C1 = Entscheidungsvorlage, nicht Statusbericht. Struktur: Ausgangslage → Optionenmatrix (Kosten/Termin/Risiko/Opportunität) → Empfehlung mit Begründung → Decision Request. Quantifizierung ist Pflicht, nicht Kür.",
-      "transferTask": "Erstellen Sie dieselbe Entscheidungsvorlage für einen Personalbedarf: 2 zusätzliche Testingenieure für 6 Monate – drei Optionen (intern umschichten, befristet einstellen, Dienstleister).",
-      "delayedRetrievalTarget": "Change Request mit Optionenmatrix / Opportunitätskosten benennen / Decision Request formulieren",
-      "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"
-    }
-  ],
-  "metadata": {
-    "version": "1.0",
-    "created": "2026-11-21",
-    "newFamilies": 10,
-    "newExercises": 3,
-    "domainsAdded": ["ACADEMIC_RESEARCH", "LEGAL_ADMINISTRATIVE", "BUSINESS_CORPORATE", "MEDICAL_HEALTH", "MEDIA_JOURNALISM", "CULTURAL_LITERARY", "POLITICS_SOCIETY", "DIGITAL_ETHICS", "SUSTAINABILITY", "INTERCULTURAL_MOBILITY"],
-    "estimatedTotalNewExercises": 23
+ "newScenarioFamilies": [
+  {
+   "id": "fam_academic_research",
+   "title": "Promotionskolloquium & Akademische Streitkultur: Methodenkritik souverän parieren",
+   "priorityRank": 7,
+   "targetWeakness": "Academic Argumentation, Hedging, Nominalisierung, Konjunktiv I/II in Fachdiskurs",
+   "environment": "ACADEMIC_RESEARCH",
+   "visualTheme": "ACADEMIC_PODIUM",
+   "description": "Im Promotionskolloquium oder Fachreview unerwartete Methodenkritik professionell aufnehmen, eigene Limitationen benennen und den wissenschaftlichen Diskurs konstruktiv fortsetzen."
+  },
+  {
+   "id": "fam_legal_admin",
+   "title": "Behördendeutsch & Aufenthaltsrecht: Vom Antrag bis zum Widerspruch präzise navigieren",
+   "priorityRank": 8,
+   "targetWeakness": "Administrative Registerkontrolle, Rechtspräzision, Konjunktiv I in Behördenschreiben, Fristenmanagement",
+   "environment": "LEGAL_ADMINISTRATIVE",
+   "visualTheme": "ADMIN_DOCUMENT_FLOW",
+   "description": "Komplexe Verwaltungsvorgänge (Aufenthaltserlaubnis, Fiktionsbescheinigung, Widerspruch) sprachlich sicher steuern: Antragstellung, Nachforderung, Bescheidadressierung, Rechtsbehelfsbelehrung verstehen und formulieren."
+  },
+  {
+   "id": "fam_business_corporate",
+   "title": "Projektsteuerung & Stakeholder-Management: Budgetverhandlung, Change Requests & Eskalation",
+   "priorityRank": 9,
+   "targetWeakness": "Corporate Communication, Diplomatische Durchsetzungskraft, Entscheidungsvorlagen, Risikokommunikation",
+   "environment": "BUSINESS_CORPORATE",
+   "visualTheme": "STEERING_COMMITTEE",
+   "description": "Im Lenkungskreis und Projektalltag: Abweichungen transparent kommunizieren, Entscheidungsvorlagen mit Optionen strukturieren, Budgetverhandlungen führen und Eskalationen professionell managen."
+  },
+  {
+   "id": "fam_medical_health",
+   "title": "Arzt-Patient-Kommunikation & Medizinisches Aufklärungsgespräch: Diagnose verständlich vermitteln",
+   "priorityRank": 10,
+   "targetWeakness": "Empathische Klarheit, Registerwechsel Fachsprache ↔ Laienverständnis, Shared Decision Making, Modalpartikeln im Beratungsgespräch",
+   "environment": "MEDICAL_HEALTH",
+   "visualTheme": "CONSULTATION_ROOM",
+   "description": "Medizinische Befunde (z. B. Bandscheibenvorfall, Blutwerte, Screening-Ergebnisse) patientenverständlich erklären, Therapieoptionen mit Vor-/Nachteilen darstellen und informierte Einwilligung sprachlich sauber einholen."
+  },
+  {
+   "id": "fam_media_journalism",
+   "title": "Medienanalyse & Öffentliche Debatte: Leitartikel, Kommentare & Interviewführung kritisch durchdringen",
+   "priorityRank": 11,
+   "targetWeakness": "Argumentationsanalyse, Rhetorikerkennnung, Framing-Dekonstruktion, Journalistisches Fragen vs. PR-Antworten",
+   "environment": "MEDIA_JOURNALISM",
+   "visualTheme": "PRESS_CLUB",
+   "description": "Meinungsstücke (FAZ, ZEIT, SZ) zu Technik-Themen (Mobilitätswende, KI-Regulierung, Wasserstoff) auf Argumentationsstruktur, Framing und implizite Prämissen prüfen; selbst Pointen für Stellungnahmen formulieren."
+  },
+  {
+   "id": "fam_cultural_literary",
+   "title": "Kulturjournalismus & Literaturbetrieb: Zeitgenössischen Roman rezensieren & Kulturveranstaltung moderieren",
+   "priorityRank": 12,
+   "targetWeakness": "Literarische Analyse, Metaphernverständnis, Kulturelle Referenzen, Essayistischer Stil, Moderationstechniken",
+   "environment": "CULTURAL_LITERARY",
+   "visualTheme": "LITERATURHAUS",
+   "description": "Literaturhaus-Lesung begleiten: Autor*innen-Gespräch führen, Rezension mit These-Beleg-Struktur schreiben, kulturpolitische Debatten (Kanon, Diversität, Förderstrukturen) differenziert einordnen."
+  },
+  {
+   "id": "fam_politics_society",
+   "title": "Kommunalpolitik & Bürgerbeteiligung: Wärmeplanung, Mieten & Daseinsvorsorge verhandeln",
+   "priorityRank": 13,
+   "targetWeakness": "Zivilgesellschaftlicher Diskurs, Kompromissformulierung, Öffentliche Rede, Stakeholder-Mediation, Verwaltungsdeutsch verständlich übersetzen",
+   "environment": "POLITICS_SOCIETY",
+   "visualTheme": "TOWN_HALL",
+   "description": "Im Bürgerforum oder Ausschuss: Technische Vorlagen (Wärmeplan, Bebauungsplan) für Laien übersetzbar machen, Einwände strukturiert aufnehmen, Konsensformeln finden und Beschlusstexte mitgestalten."
+  },
+  {
+   "id": "fam_digital_ethics",
+   "title": "Tech-Ethik & KI-Governance: Algorithmische Entscheidungen in Fahrzeug & Behörde verantwortbar machen",
+   "priorityRank": 14,
+   "targetWeakness": "Ethische Argumentation, Technische Präzision, Modalverben der Verpflichtung/Option, Erklärbarkeit vs. Black Box, Regulatorische Rahmensetzung",
+   "environment": "DIGITAL_ETHICS",
+   "visualTheme": "ETHICS_BOARD",
+   "description": "In der Ethik-Kommission oder im KI-Audit: Autonome Fahrfunktionen, Scoring-Algorithmen, Predictive Maintenance auf Fairness, Transparenz und Haftung prüfen; Stellungnahmen für Regulierung formulieren."
+  },
+  {
+   "id": "fam_sustainability",
+   "title": "Transformationsmanagement: Werksschließung vs. Green-Tech-Standort – Interessen ausgleichen",
+   "priorityRank": 15,
+   "targetWeakness": "Zukunftsszenarien formulieren, Stakeholder-Interessen kartieren, Just-Transition-Argumente, Konjunktiv II für Alternativszenarien",
+   "environment": "SUSTAINABILITY",
+   "visualTheme": "TRANSFORMATION_WORKSHOP",
+   "description": "In der Transformationswerkstatt: Betriebsrat, Management, Kommune und Region an einen Tisch bringen. Sozialverträglichkeit, Qualifizierung, Neuansiedlung und Flächenrecycling sprachlich verbinden."
+  },
+  {
+   "id": "fam_intercultural_mobility",
+   "title": "Internationales Onboarding & Deutsche Arbeitskultur: Betriebsrat, Feierabendbier & Führung verstehen",
+   "priorityRank": 16,
+   "targetWeakness": "Kulturelle Navigation, Implizite Normen explizit machen, Humor & Ironie im Berufsalltag, Registerkontrolle bei hierarchieübergreifender Kommunikation",
+   "environment": "INTERCULTURAL_MOBILITY",
+   "visualTheme": "ONBOARDING_LOUNGE",
+   "description": "Neue internationale Kolleg*innen (Ingenieure, Wissenschaftler) in deutsche Arbeitsrealität einführen: Mitbestimmung, Du/Sie, Kritikkultur, informelle Netzwerke, Vereinbarkeit – und eigene kulturelle Brille reflektieren."
   }
+ ],
+ "newExercises": [
+  {
+   "id": "yr_academic_01",
+   "scenarioFamilyId": "fam_academic_research",
+   "title": "Promotionskolloquium: Unerwartete Methodenkritik am Versuchsdesign parieren",
+   "skill": "ENGINEERING_COMMUNICATION",
+   "subskill": "Wissenschaftliche Kontroverse: Limitationen eingestehen, Alternative verteidigen, Diskurs fortsetzen",
+   "context": "ACADEMIC_RESEARCH",
+   "subRegister": "Akademisches Kolloquium / Defense (Promotion / Habilitation)",
+   "difficulty": "Goethe C1",
+   "visualSceneType": "ACADEMIC_PODIUM",
+   "learningObjective": "Auf einen scharfen Einwand zur Methodik (z. B. Stichprobengröße, Kontrollgruppe, Messgenauigkeit) ruhig reagieren: Limitation eingestehen, ohne die gesamte Arbeit infrage zu stellen, und den wissenschaftlichen Fortschrittsbeitrag herausarbeiten.",
+   "germanInput": "Nach Ihrem 30-minütigen Vortrag zur thermischen Modellvalidierung fragt Prof. Dr. Weber: ‚Herr Kollege, Ihre Validierung basiert auf drei Messläufen bei identischen Randbedingungen. Wie wollen Sie die statistische Signifikanz Ihrer Aussage ‚das Modell sagt die Junction-Temperatur innerhalb von ±2 K voraus‘ mit n=3 begründen?‘",
+   "audioRequirements": {
+    "deliveryStyle": "Scharfsinnige, aber faire Prüfungsfrage; fordernder Ton, aber respektvoll",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (akademisch)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Prof. Dr. Weber",
+     "role": "Gutachter / Prüfungsvorsitz",
+     "personality": "Methodisch streng, schätzt ehrliche Limitationen mehr als Ausflüchte",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Prof. Dr. Hartmann",
+     "role": "Zweitgutachter",
+     "personality": "Nickt, wartet auf Ihre Reaktion",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Prof. Dr. Weber",
+     "line": "Drei Messläufe bei identischen Bedingungen – das ist eher eine Reproduzierbarkeitsprüfung als eine Validierung im statistischen Sinn. Wie rechtfertigen Sie das Signifikanzniveau?",
+     "cue": "Direkter methodischer Einwand"
+    },
+    {
+     "speaker": "Prof. Dr. Hartmann",
+     "line": "Vielleicht können Sie kurz darlegen, wie sich das auf Ihre Schlussfolgerungen zur Serienanwendbarkeit auswirkt.",
+     "cue": "Brücke zu praktischer Relevanz"
+    }
+   ],
+   "transcript": "Prof. Weber: Drei Messläufe bei identischen Bedingungen – das ist eher Reproduzierbarkeit als Validierung. Wie rechtfertigen Sie das Signifikanzniveau? Prof. Hartmann: Wie wirkt sich das auf die Serienanwendbarkeit aus?",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "eher eine Reproduzierbarkeitsprüfung als eine Validierung",
+     "standard": "eher eine Prüfung der Reproduzierbarkeit als eine statistische Validierung",
+     "note": "Kompakte akademische Gegenüberstellung"
+    }
+   ],
+   "vocabulary": [
+    "die Limitation des Versuchsdesigns benennen",
+    "die statistische Power mit n=3 kritisch einordnen",
+    "den Beitrag zur Modellgüte trotz kleiner Stichprobe herausarbeiten",
+    "weiterführende Validierungsschritte konkretisieren"
+   ],
+   "usefulExpressions": [
+    "Den Einwand nehme ich absolut an – mit n=3 lässt sich keine klassische Signifikanzprüfung durchführen. Die drei Läufe dienen primär der Reproduzierbarkeitsdemonstration unter Referenzbedingungen.",
+    "Die eigentliche Validierung der Modellgüte erfolgt über den Vergleich mit den 47 historischen Feldmessdatensätzen aus der Flottenüberwachung, die im Anhang dokumentiert sind.",
+    "Für die Serienfreigabe schlagen wir vor, die Validierung im Rahmen der B-Serie auf 15 Messläufe mit variierten Randbedingungen zu erweitern."
+   ],
+   "grammarPatterns": [
+    "Konjunktiv II für methodische Alternativen: ‚Würde man die Stichprobe erweitern, ließe sich...‘",
+    "Nominalisierung für akademische Präzision: ‚die Limitation des Versuchsdesigns‘ statt ‚dass das Design limitiert ist‘",
+    "Konjunktiv I für fremde Positionen: ‚Der Einwand sei berechtigt, jedoch...‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der Kern von Prof. Webers Einwand?",
+     "options": [
+      "Die Messwerte sind falsch.",
+      "Das thermische Modell ist generell unbrauchbar.",
+      "Drei Messläufe reichen nicht für eine statistische Signifikanzaussage (Validierung vs. Reproduzierbarkeit).",
+      "Der Vortrag war zu lang."
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Methodischer Einwand: n=3 → keine Signifikanzprüfung möglich, nur Reproduzierbarkeit"
+     ]
+    },
+    {
+     "type": "INTENTION",
+     "question": "Warum ist ‚Den Einwand nehme ich absolut an‘ der beste Einstieg?",
+     "options": [
+      "Weil es methodische Souveränität signalisiert: Limitation eingestehen, ohne die Gesamtarbeit abzuwerten.",
+      "Weil man damit Zeit schindet.",
+      "Weil der Prüfer sonst durchfällt.",
+      "Weil es höflicher ist als ‚Ich verstehe nicht‘."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Akademische Souveränität: Einwand validieren → eigene Position differenzieren"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was impliziert der Hinweis auf ‚47 historische Feldmessdatensätze‘?",
+     "options": [
+      "Die Promotion basiert nur auf alten Daten.",
+      "Der Prüfer soll die 47 Datensätze selbst prüfen.",
+      "Die historischen Daten sind besser als die neuen Messungen.",
+      "Die eigentliche statistische Validierung liegt woanders (größere Stichprobe, reale Streuung), die drei Läufe sind nur ein Baustein."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Differenzierung: kleine Reproduzierbarkeitsstudie ≠ Hauptvalidierung"
+     ]
+    }
+   ],
+   "speakingTask": "Reagieren Sie auf Prof. Webers Einwand in 3 Sätzen: 1. Einwand validieren, 2. Differenzierung (Reproduzierbarkeit vs. Validierung), 3. Konkreter nächster Validierungsschritt für Serie nennen.",
+   "interactionTask": "Prof. Weber fragt nach: ‚Und wie groß wäre die nötige Stichprobe für ein Signifikanzniveau von p<0,05 bei einer erwarteten Standardabweichung von 1,5 K?‘ Schätzen Sie grob und nennen Sie den praktischen Hinderungsgrund im Versuchsalltag.",
+   "expectedResponseCharacteristics": [
+    "Keine Defensive, sondern methodische Klarheit",
+    "Präzise Begriffsunterscheidung (Reproduzierbarkeit / Validierung / Signifikanz)",
+    "Konkreter, realistischer Vorschlag für nächste Schritte"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Sie haben recht, drei sind wenig. Aber wir haben noch mehr Daten. Für die Serie machen wir mehr Messungen.",
+    "verdict": "Inhaltlich richtig! Mit ‚Reproduzierbarkeit demonstriert, Validierung über Felddaten‘ und ‚Power-Analyse für n≈15‘ klingen Sie wie ein routinierter Wissenschaftler."
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Souverän im Kolloquium (C1+)",
+     "text": "Absolut berechtigt – n=3 erlaubt keine Signifikanzprüfung, das ist Reproduzierbarkeit unter Referenzbedingungen. Die statistische Validierung der Modellgüte stützt sich auf den Abgleich mit 47 Flotten-Datensätzen (Sdrepr ≈ 1,8 K). Für die B-Serie planen wir eine Power-basierte Validierung mit n=15 bei variierten Kühlmitteltemperaturen."
+    },
+    {
+     "register": "Prägnant & methodisch präzise",
+     "text": "Der Einwand trifft den Kern: Drei Läufe zeigen Reproduzierbarkeit, keine Validierung. Die Signifikanz kommt aus dem Feldvergleich. Nächster Schritt: Validierungsplan B-Serie mit Power-Analyse für n≈15."
+    }
+   ],
+   "errorClassifications": [
+    "GRAMMAR_UNDER_PRESSURE",
+    "VOCABULARY",
+    "INTERACTION"
+   ],
+   "correctionGuidance": "Akademisches C1 = Begriffsschärfe (Reproduzierbarkeit ≠ Validierung ≠ Signifikanz) + Konjunktiv II für methodische Alternativen + konkrete nächste Schritte statt vager Besserungsgelübde.",
+   "transferTask": "Übertragen Sie die Struktur auf ein Mercedes-Teammeeting: Ein Kollege kritisiert, dass Ihre Einzelbauteil-Validierung keine Systemvalidierung ersetzt.",
+   "delayedRetrievalTarget": "Reproduzierbarkeit vs. Validierung unterscheiden / Power-Analyse für nächste Validierungsstufe",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"
+  },
+  {
+   "id": "yr_legal_02",
+   "scenarioFamilyId": "fam_legal_admin",
+   "title": "Widerspruch gegen Ablehnungsbescheid: Fristgerecht & inhaltlich präzise formulieren",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Behördenschreiben: Sachverhalt darstellen, Rechtsfehler benennen, Antrag stellen – im behördlichen Schriftregister",
+   "context": "LEGAL_ADMINISTRATIVE",
+   "subRegister": "Formeller Widerspruch (Schriftform) an Ausländerbehörde / Verwaltungsgericht",
+   "difficulty": "Goethe C1",
+   "visualSceneType": "ADMIN_DOCUMENT_FLOW",
+   "learningObjective": "Einen ablehnenden Bescheid (z. B. Niederlassungserlaubnis, Aufenthaltserlaubnis-Verlängerung) fristgerecht mit Widerspruch anfechten: Tatbestand zusammenfassen, Rechtsanwendung prüfen, Verfahrensfehler rügen, Antrag präzise formulieren.",
+   "germanInput": "Sie erhalten einen Ablehnungsbescheid für die Niederlassungserlaubnis: ‚Die Voraussetzungen des § 9 Abs. 2 Satz 1 Nr. 3 AufenthG (ausreichender Lebensunterhalt) liegen nicht vor, da das Arbeitsverhältnis befristet bis 31.12.2025 ist.‘ Ihr Arbeitsvertrag wird aber verlängert – die Zusage des Arbeitgebers liegt vor.",
+   "audioRequirements": {
+    "deliveryStyle": "Stilles Lesen des Bescheids → schriftliche Widerspruchsformulierung (kein Audio, aber Schreibaufgabe)",
+    "speakerCount": 1,
+    "regionalVariety": "Behördendeutsch (Bescheid) → Anwaltliches/Behördenschriftdeutsch (Widerspruch)",
+    "ttsDisclosure": "Synthetische Vorschau (Sprechanteile); Kern ist eine Schreibuebung",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Sachbearbeiterin Ausländerbehörde",
+     "role": "Bescheiderstellerin",
+     "personality": "Formell, wendet Gesetz schematisch an",
+     "variety": "Behördendeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Bescheidtext",
+     "line": "Die Voraussetzungen des § 9 Abs. 2 Satz 1 Nr. 3 AufenthG liegen nicht vor, da das Arbeitsverhältnis befristet bis 31.12.2025 ist. Ein Anspruch auf Erteilung der Niederlassungserlaubnis besteht nicht.",
+     "cue": "Ablehnungsgrund: Befristung = kein ‚ausreichender Lebensunterhalt‘"
+    }
+   ],
+   "transcript": "Bescheid: Voraussetzungen § 9 Abs. 2 S. 1 Nr. 3 AufenthG liegen nicht vor – Arbeitsverhältnis befristet bis 31.12.2025.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Ich leg' da Widerspruch gegen ein.",
+     "standard": "Ich lege da Widerspruch gegen ein.",
+     "note": "Apokope bei 'lege' im muendlichen Vorgespraech; das Schriftstueck selbst bleibt vollstaendig standarddeutsch."
+    }
+   ],
+   "vocabulary": [
+    "Widerspruch fristgerecht einlegen (1 Monat ab Bekanntgabe)",
+    "Tatbestand vollständig und richtig darstellen",
+    "Rechtsfehler: Verstoß gegen § 9 Abs. 2 S. 2 AufenthG (Befristung unschädlich bei konkreter Verlängerungszusage)",
+    "Verfahrensfehler: Fehlende Ermittlungspflicht (§ 26 VwVfG) – Zusage Arbeitgeber nicht berücksichtigt",
+    "Antrag: Aufhebung des Bescheids, Erteilung der Niederlassungserlaubnis, hilfsweise mündliche Verhandlung"
+   ],
+   "usefulExpressions": [
+    "Hiermit lege ich fristgerecht Widerspruch gegen den Bescheid vom [Datum], Az. [Nummer], ein.",
+    "Der Bescheid verkennt, dass § 9 Abs. 2 Satz 2 AufenthG eine Befristung dann unschädlich lässt, wenn die Verlängerung des Arbeitsverhältnisses gesichert ist – was durch die schriftliche Zusage der Mercedes-Benz AG vom [Datum] belegt wird.",
+    "Die Behörde hat ihre Ermittlungspflicht nach § 26 VwVfG verletzt, indem sie die vorgelegte Verlängerungszusage nicht gewürdigt hat.",
+    "Ich beantrage, den Bescheid aufzuheben und die Niederlassungserlaubnis zu erteilen, hilfsweise Termin zur mündlichen Verhandlung anzuberaumen."
+   ],
+   "grammarPatterns": [
+    "Konjunktiv I für Behördendarstellung: ‚Die Behörde gehe davon aus, dass...‘",
+    "Konjunktiv II für eigene Rechtsauffassung: ‚Würde man die Zusage würdigen, läge der Anspruch vor.‘",
+    "Nominalstil für Schriftförmlichkeit: ‚die Verletzung der Ermittlungspflicht‘ statt ‚die Behörde hat nicht ermittelt‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der rechtliche Kernfehler im Bescheid?",
+     "options": [
+      "Die Behörde hat das falsche Gesetz angewendet.",
+      "§ 9 Abs. 2 S. 2 AufenthG wird nicht beachtet: Befristung ist unschädlich bei gesicherter Verlängerung.",
+      "Die Frist für den Bescheid war abgelaufen.",
+      "Der Antragsteller hat keinen Antrag gestellt."
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "Gesetzliche Ausnahme (Satz 2) ignoriert: Befristung ≠ Ausschluss, wenn Verlängerung gesichert"
+     ]
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche Frist gilt für den Widerspruch?",
+     "options": [
+      "2 Wochen ab Bekanntgabe",
+      "3 Monate ab Bescheiddatum",
+      "1 Monat ab Bekanntgabe",
+      "Keine Frist, Widerspruch jederzeit möglich"
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": "§ 70 VwGO: 1 Monat nach Bekanntgabe"
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum ist der Hinweis auf § 26 VwVfG (Ermittlungspflicht) strategisch klug?",
+     "options": [
+      "Weil er einen Verfahrensfehler rügt, der den Bescheid verfahrensfehlerhaft macht – unabhängig von der materiellen Rechtslage.",
+      "Weil er die Behörde persönlich angreift.",
+      "Weil er die Bearbeitungszeit verkürzt.",
+      "Weil er Gerichtsgebühren spart."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Verfahrensfehler = formeller Hebel, oft effektiver als materielle Rechtsdiskussion"
+     ]
+    }
+   ],
+   "speakingTask": "Formulieren Sie den Widerspruch als schriftliches Schreiben (ca. 200 Wörter): Sachverhalt, Rechtsfehler (Satz 2 + Ermittlungspflicht), Antrag. Nutzen Sie behördliches Schriftregister.",
+   "interactionTask": "Die Behörde lädt zum Widerspruchsbescheid-Gespräch ein. Bereiten Sie die mündliche Verhandlungsführung vor: 3 Kernargumente in gesprochenem C1-Register.",
+   "expectedResponseCharacteristics": [
+    "Struktur: Einlegung → Tatbestand → Rechtsprüfung (materiell + formell) → Antrag",
+    "Präzise Rechtsbegriffe (§ 9 AufenthG, § 26 VwVfG, § 70 VwGO)",
+    "Nominalstil, Konjunktiv I/II sauber getrennt"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Ich widerspreche. Mein Vertrag wird verlängert, die Zusage liegt vor. Bitte prüfen Sie nochmal.",
+    "verdict": "Verständlich, aber zu umgangssprachlich für Widerspruchsschrift. Mit ‚Verstoß gegen § 9 Abs. 2 S. 2‘ und ‚Verletzung der Ermittlungspflicht § 26 VwVfG‘ wird es rechtssicher."
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Anwaltlicher Standard (C1 Schriftform)",
+     "text": "Hiermit lege ich namens meines Mandanten fristgerecht Widerspruch gegen den o.g. Bescheid ein. Der Bescheid verkennt die Ausnahmevorschrift des § 9 Abs. 2 S. 2 AufenthG: Eine Befristung steht der Erteilung der Niederlassungserlaubnis nicht entgegen, wenn die Fortsetzung des Beschäftigungsverhältnisses gesichert ist. Dies ist durch die schriftliche Verlängerungszusage der Mercedes-Benz AG vom [Datum] belegt. Die Behörde hat zudem ihre Amtsermittlungspflicht nach § 26 VwVfG verletzt, indem sie die vorgelegte Zusage nicht gewürdigt hat. Antrag: Aufhebung des Bescheids und Erteilung der Niederlassungserlaubnis."
+    },
+    {
+     "register": "Selbstverfasst, aber präzise",
+     "text": "Ich widerspreche fristgerecht. Der Bescheid übersieht § 9 Abs. 2 Satz 2 AufenthG: Mein Vertrag wird verlängert (Zusage liegt vor), damit ist die Befristung unschädlich. Zudem wurde die Zusage nicht geprüft (§ 26 VwVfG). Ich beantrage Aufhebung und Erteilung der NLE."
+    }
+   ],
+   "errorClassifications": [
+    "VOCABULARY",
+    "REGISTER",
+    "SENTENCE_FORMULATION"
+   ],
+   "correctionGuidance": "Behördenschriftdeutsch ≠ Amtsdeutsch: Klar, strukturiert, gesetzesbezogen. Wichtigste Bausteine: Frist (1 Monat § 70 VwGO), materielle Ausnahme (§ 9 Abs. 2 S. 2), formeller Hebel (§ 26 VwVfG), konkreter Antrag.",
+   "transferTask": "Formulieren Sie einen Widerspruch gegen eine fehlerhafte Nebenkostenabrechnung (Verteilerfehler) an den Vermieter – gleiche Struktur, anderes Gesetz (BGB § 556).",
+   "delayedRetrievalTarget": "Widerspruch fristgerecht (1 Monat § 70 VwGO) / § 9 Abs. 2 S. 2 AufenthG / Ermittlungspflicht § 26 VwVfG",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_business_03",
+   "scenarioFamilyId": "fam_business_corporate",
+   "title": "Lenkungskreis: Budgeterhöhung & Terminverschiebung durch Change Request verteidigen",
+   "skill": "ENGINEERING_COMMUNICATION",
+   "subskill": "Entscheidungsvorlage strukturieren: Optionen quantifizieren, Risiken benennen, Empfehlung mit Auftrag verbinden",
+   "context": "BUSINESS_CORPORATE",
+   "subRegister": "Lenkungskreis-Präsentation / Steering Committee (Projektleitung → Management)",
+   "difficulty": "Goethe C1",
+   "visualSceneType": "STEERING_COMMITTEE",
+   "learningObjective": "Einen Change Request (Budget +15 %, Termin +8 Wochen) so aufbereiten, dass das Management entscheiden kann: Drei Optionen mit quantifizierten Konsequenzen, klare Empfehlung, nächster Schritt bei Zustimmung.",
+   "germanInput": "Projekt E-Hybrid-Plattform: Lieferant für SiC-Inverter meldet 6 Wochen Verzug bei B-Muster. Das zieht Terminverschiebung M5.1 (Applikationsfreigabe) und Mehraufwand Test/Validierung nach sich. Lenkungskreis tagt morgen – Sie präsentieren den Change Request.",
+   "audioRequirements": {
+    "deliveryStyle": "Präzise Management-Präsentation, 10 Min. Vortrag + 20 Min. Diskussion",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (Business)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Herr Vogt (VP Engineering)",
+     "role": "Lenkungskreis-Vorsitz",
+     "personality": "Entscheidungsorientiert, hasst Überraschungen, will Optionen mit Zahlen",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Frau Dr. Keller (CFO)",
+     "role": "Finanzen",
+     "personality": "Prüft Budgetauswirkung, Cashflow, Opportunitätskosten",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Herr Vogt",
+     "line": "Wir haben 6 Wochen Lieferverzug beim SiC-Inverter-B-Muster. Was bedeutet das für M5.1, SOP und Budget? Legen Sie mir drei Optionen vor – mit Zahlen, Risiken und Ihrer Empfehlung.",
+     "cue": "Klarer Auftrag: Change Request als Entscheidungsvorlage"
+    },
+    {
+     "speaker": "Frau Dr. Keller",
+     "line": "Und bitte die Opportunitätskosten: Was können wir NICHT machen, wenn wir die 1,2 Mio. € hier reinstecken?",
+     "cue": "CFO-Perspektive: Opportunitätskosten"
+    }
+   ],
+   "transcript": "Vogt: 6 Wochen Verzug SiC-Inverter – Auswirkungen auf M5.1, SOP, Budget? Drei Optionen mit Zahlen, Risiken, Empfehlung. Keller: Opportunitätskosten der 1,2 Mio. €?",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Was können wir NICHT machen",
+     "standard": "Auf welche anderen Projekte müssen wir verzichten",
+     "note": "Kompakte Opportunitätskosten-Frage"
+    }
+   ],
+   "vocabulary": [
+    "Change Request (CR) mit Wirkungsanalyse",
+    "Kritischer Pfad & Pufferverbrauch",
+    "Mehraufwand quantifizieren (Personal, Prüfstand, Logistik)",
+    "Opportunitätskosten / Portfolio-Auswirkung",
+    "Entscheidungsreife herstellen: „Zur Entscheidung: Option B – Begründung...“"
+   ],
+   "usefulExpressions": [
+    "Ausgangslage: 6 Wochen Lieferverzug SiC-Inverter B-Muster → kritischer Pfad betroffen (M5.1 Applikationsfreigabe). Puffer im Zeitplan: 2 Wochen → Netto-Verzug 4 Wochen auf M5.1, 6 Wochen auf SOP.",
+    "Option A (Minimal): Nur Terminverschiebung M5.1 um 4 Wochen, SOP-Risiko durch Überlappung Validierung/Serie. Budget: +0 €. Risiko: HIGH (Serienanlauf ungesichert).",
+    "Option B (Empfohlen): Terminverschiebung M5.1 um 4 Wochen + vorgezogene Teillfahrten mit A-Muster + 2 zusätzliche Prüfstandwochen. Budget: +1,2 Mio. €. Risiko: MEDIUM (SOP 03/2025 haltbar). Opportunitätskosten: Verschiebung Projekt X-Validierung um 3 Wochen.",
+    "Option C (Maximal): Parallelisierung durch Zweitlieferant (Qualifizierung 12 Wochen). Budget: +3,5 Mio. €. Risiko: LOW. Opportunitätskosten: Blockiert Budget für gesamte Plattform-Phase 2."
+   ],
+   "grammarPatterns": [
+    "Entscheidungsvorlagen-Struktur: Ausgangslage → Optionen (Kosten/Termin/Risiko/Opportunität) → Empfehlung mit Begründung → Nächster Schritt bei Zustimmung",
+    "Konjunktiv II für Optionen: ‚Würde man Option B wählen, ergäbe sich...‘",
+    "Präpositionale Ketten für Präzision: ‚unter Berücksichtigung des Pufferverbrauchs von 2 Wochen‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der Unterschied zwischen Option A und B beim SOP-Risiko?",
+     "options": [
+      "Kein Unterschied, beide HIGH",
+      "Option A hat gar kein SOP-Risiko",
+      "A: MEDIUM, B: LOW",
+      "A: HIGH (ungesicherter Serienanlauf), B: MEDIUM (SOP haltbar durch zusätzliche Maßnahmen)"
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": "Option B investiert 1,2 Mio. € in Risikominderung (zusätzliche Prüfstandwochen, A-Muster-Fahrten) → SOP-Risiko sinkt von HIGH auf MEDIUM"
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Was sind die Opportunitätskosten von Option B laut CFO-Frage?",
+     "options": [
+      "1,2 Mio. € Mehrausgabe",
+      "Verschiebung Projekt X-Validierung um 3 Wochen",
+      "6 Wochen Lieferverzug",
+      "Keine Opportunitätskosten"
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": "Opportunitätskosten = was man NICHT tun kann, weil Budget gebunden wird: Projekt X verzögert sich"
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum fordert Herr Vogt ‚drei Optionen mit Zahlen, Risiken und Empfehlung‘ statt nur einer Lösung?",
+     "options": [
+      "Weil er die Entscheidung an das Team delegieren will.",
+      "Weil er die Präsentation länger machen will.",
+      "Weil Managemententscheidungen Kompromisse zwischen Zielen (Termin, Budget, Risiko, Portfolio) erfordern – eine Option nimmt diese Abwägung vorweg.",
+      "Weil er keine Ahnung hat."
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": "Lenkungskreis entscheidet über Zielkonflikte – die Vorlage muss die Abwägung transparent machen, nicht vorwegnehmen"
+    }
+   ],
+   "speakingTask": "Präsentieren Sie den Change Request in 4 Minuten strukturiert: 1. Ausgangslage (2 Sätze), 2. Drei Optionen (je 1 Satz: Kosten/Termin/Risiko/Opportunität), 3. Empfehlung mit Begründung, 4. Konkreter nächster Schritt bei Zustimmung.",
+   "interactionTask": "Frau Dr. Keller fragt: ‚Was passiert, wenn der Lieferant nochmal 3 Wochen nachschiebt? Haben Sie einen Plan B für Option B?‘ Antworten Sie mit Eskalationspfad und Trigger-Kriterien.",
+   "expectedResponseCharacteristics": [
+    "Klare Struktur (Ausgangslage → Optionen → Empfehlung → Nächster Schritt)",
+    "Quantifizierung überall (Wochen, Mio. €, Risikoklasse)",
+    "Opportunitätskosten explizit",
+    "Eskalationspfad mit messbaren Triggern"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Der Lieferant hat 6 Wochen Verspätung. Option A: nur Termin schieben, kein Geld, aber Risiko hoch. Option B: 1,2 Mio. extra, Risiko mittel, Projekt X verzögert sich. Option C: 3,5 Mio., Risiko niedrig. Ich empfehle B. Nächster Schritt: Freigabe Budget.",
+    "verdict": "Inhaltlich vollständig! Mit ‚Pufferverbrauch 2 Wochen → Netto-Verzug 4 Wochen‘, ‚Opportunitätskosten: Projekt X 3 Wochen‘ und ‚Eskalation bei >8 Wochen Gesamtverzug‘ wird es managementreif."
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Management-reif (C1 Business)",
+     "text": "Ausgangslage: 6 Wochen Verzug SiC-Inverter B-Muster, Puffer 2 Wochen → Netto 4 Wochen auf kritischem Pfad. Option A: Nur Terminverschiebung, 0 €, SOP-Risiko HIGH. Option B (Empfehlung): +4 Wochen M5.1, +1,2 Mio. € für vorgezogene A-Muster-Fahrten + 2 Prüfstandwochen, SOP-Risiko MEDIUM, Opportunitätskosten: Projekt X-Validierung -3 Wochen. Option C: Zweitlieferant, +3,5 Mio. €, SOP-Risiko LOW, blockiert Phase-2-Budget. Empfehlung B – bestes Risiko-Budget-Verhältnis. Bei Zustimmung: Budgetfreigabe 1,2 Mio. € bis Freitag, Lieferantengespräch Montag."
+    },
+    {
+     "register": "Prägnant für erfahrene Entscheider",
+     "text": "6 Wochen Verzug, 2 Wochen Puffer → 4 Wochen Netto auf M5.1. Drei Optionen: A (0 €, HIGH Risk), B (1,2M, MED Risk, Project X -3W), C (3,5M, LOW Risk, blocks Phase 2). Recommend B. Decision needed: Budget release Fri, supplier call Mon."
+    }
+   ],
+   "errorClassifications": [
+    "VOCABULARY",
+    "SENTENCE_FORMULATION",
+    "REGISTER"
+   ],
+   "correctionGuidance": "Business C1 = Entscheidungsvorlage, nicht Statusbericht. Struktur: Ausgangslage → Optionenmatrix (Kosten/Termin/Risiko/Opportunität) → Empfehlung mit Begründung → Decision Request. Quantifizierung ist Pflicht, nicht Kür.",
+   "transferTask": "Erstellen Sie dieselbe Entscheidungsvorlage für einen Personalbedarf: 2 zusätzliche Testingenieure für 6 Monate – drei Optionen (intern umschichten, befristet einstellen, Dienstleister).",
+   "delayedRetrievalTarget": "Change Request mit Optionenmatrix / Opportunitätskosten benennen / Decision Request formulieren",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"
+  },
+  {
+   "id": "yr_medical_04",
+   "scenarioFamilyId": "fam_medical_health",
+   "title": "Facharzttermin: Diagnose präzise nachfragen, Therapieoptionen abwägen, Entscheidung mittragen",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Arzt-Patient-Gespräch: Fachregister entschlüsseln, gezielt rückfragen, laienverständlich weitergeben",
+   "context": "MEDICAL_HEALTH",
+   "subRegister": "Facharztkonsultation (Orthopädie) mit Registerwechsel Fachsprache → Alltagssprache",
+   "difficulty": "C1.2",
+   "visualSceneType": "CONSULTATION_ROOM",
+   "learningObjective": "Eine differenzierte Diagnosemitteilung mit Absicherungen und Fachbegriffen verstehen, durch gezielte Nachfragen klären (Indikation, Prognose, Alternativen) und die Entscheidung später einer dritten Person sachlich richtig, aber laienverständlich vermitteln.",
+   "germanInput": "Die Orthopädin erklärt nach dem MRT: ‚Der Befund zeigt eine Protrusion bei L4/L5 ohne relevante Nervenwurzelkompression. Zum jetzigen Zeitpunkt sehe ich keine zwingende Indikation für einen operativen Eingriff. Ich würde zunächst konsequent konservativ weiterbehandeln – also Physiotherapie mit stabilisierendem Aufbautraining, und wir evaluieren in sechs Wochen neu. Sollten sich neurologische Ausfälle zeigen, müssten wir das Vorgehen noch einmal grundsätzlich überdenken.‘",
+   "audioRequirements": {
+    "deliveryStyle": "Ruhige, sachliche Befundbesprechung; gedrosseltes Tempo bei Fachbegriffen, natürliche Absicherungen",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (medizinisches Konsultationsregister)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Dr. med. Sabine Kroll",
+     "role": "Fachärztin für Orthopädie",
+     "personality": "Präzise, absichernd, formuliert Indikationen streng evidenzbasiert",
+     "variety": "Standarddeutsch (Fachsprache mit laienverständlichen Brücken)"
+    },
+    {
+     "name": "Patient/in",
+     "role": "Ratsuchende Person",
+     "personality": "Besorgt, aber kooperativ; will verstehen statt nur beruhigt zu werden",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Dr. Kroll",
+     "line": "Der Befund zeigt eine Protrusion bei L4/L5 ohne relevante Nervenwurzelkompression. Zum jetzigen Zeitpunkt sehe ich keine zwingende Indikation für einen operativen Eingriff.",
+     "cue": "Kernbefund + abgesicherte Therapieempfehlung"
+    },
+    {
+     "speaker": "Dr. Kroll",
+     "line": "Ich würde zunächst konsequent konservativ weiterbehandeln und wir evaluieren in sechs Wochen neu.",
+     "cue": "Stufenplan mit Re-Evaluationszeitpunkt"
+    },
+    {
+     "speaker": "Dr. Kroll",
+     "line": "Sollten sich neurologische Ausfälle zeigen, müssten wir das Vorgehen noch einmal grundsätzlich überdenken.",
+     "cue": "Bedingte Eskalation: Red Flags benannt"
+    }
+   ],
+   "transcript": "Dr. Kroll: Protrusion L4/L5 ohne Nervenwurzelkompression – aktuell keine OP-Indikation, konservativ weiterbehandeln, Re-Evaluation in sechs Wochen; bei neurologischen Ausfällen Neubewertung.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Ich hab' mir wohl den Rücken verhoben.",
+     "standard": "Ich habe mir wohl den Rücken verhoben.",
+     "note": "Schwa-Elision bei ‚habe‘ → ‚hab'‘; in der Anamnese verständlich, im schriftlichen Verlauf standarddeutsch."
+    }
+   ],
+   "vocabulary": [
+    "die Protrusion (Vorwölbung der Bandscheibe, noch ohne Durchbruch – Abgrenzung zum Prolaps)",
+    "die Nervenwurzelkompression (Druck auf die Nervenwurzel, kann Ausfälle erzeugen)",
+    "die Indikation (begründete medizinische Notwendigkeit einer Maßnahme)",
+    "konservativ behandeln (ohne Operation: Physio, Medikation, Training)",
+    "neurologische Ausfälle (Lähmungserscheinungen, Sensibilitätsstörungen als Warnsignale)",
+    "die Re-Evaluation / neu evaluieren (Befund nach Frist erneut beurteilen)"
+   ],
+   "usefulExpressions": [
+    "Zum jetzigen Zeitpunkt sehe ich keine zwingende Indikation für …",
+    "Ich würde zunächst konservativ weiterbehandeln und in sechs Wochen neu evaluieren.",
+    "Sollten sich neurologische Ausfälle zeigen, müssten wir das Vorgehen grundsätzlich überdenken.",
+    "Was genau müsste passieren, damit sich Ihre Empfehlung ändert?",
+    "Wie wahrscheinlich ist es, dass die konservative Behandlung allein ausreicht?"
+   ],
+   "grammarPatterns": [
+    "Abgesicherte Empfehlung mit Konjunktiv II: ‚Ich würde zunächst … weiterbehandeln‘ – Empfehlung, keine Verpflichtung",
+    "Bedingte Eskalation mit finitem Verb voran: ‚Sollten sich Ausfälle zeigen, müssten wir …‘ – formeller als ‚wenn‘",
+    "Nominalstil des Fachregisters: ‚Nervenwurzelkompression‘, ‚Re-Evaluation‘ – im Patientengespräch rückübersetzen",
+    "Zeitliche Absicherung: ‚zum jetzigen Zeitpunkt‘ – markiert Revisionsvorbehalt"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Therapieentscheidung trifft die Ärztin faktisch?",
+     "options": [
+      "Sie empfiehlt, vorerst ohne Operation weiterzubehandeln und den Befund nach sechs Wochen neu zu bewerten.",
+      "Sie rät dringend zu einer Operation, weil die Nervenwurzel komprimiert ist.",
+      "Sie hält jede Behandlung für überflüssig, weil kein Befund vorliegt.",
+      "Sie überlässt die Entscheidung vollständig der Patientin oder dem Patienten, ohne eine Empfehlung zu geben."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Konservative Stufe jetzt, Neubewertung nach Frist; OP nur bei Verschlechterung"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was signalisiert die Formulierung ‚zum jetzigen Zeitpunkt keine zwingende Indikation‘?",
+     "options": [
+      "Die Ärztin ist sich unsicher, ob überhaupt ein Befund vorliegt.",
+      "Die Indikation wird erst nach Zustimmung der Krankenkasse geprüft.",
+      "Die Ärztin lehnt Operationen aus prinzipiellen Gründen ab.",
+      "Die Entscheidung gegen die Operation gilt unter dem Vorbehalt des weiteren Verlaufs und ist revidierbar."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Absicherung = vorläufige, verlaufsabhängige Empfehlung, kein endgültiges Urteil"
+     ]
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚Indikation‘ in diesem Kontext?",
+     "options": [
+      "Ein Hinweis des Patienten auf seine Schmerzstelle",
+      "Die begründete medizinische Notwendigkeit einer bestimmten Maßnahme",
+      "Eine Standard-Überweisung an einen anderen Facharzt",
+      "Die schriftliche Einwilligung in einen Eingriff"
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "Indikation = fachlich begründeter Grund für eine Therapie oder Untersuchung"
+     ]
+    }
+   ],
+   "speakingTask": "Erklären Sie das Ergebnis des Termins einer nahestehenden Person in schlichtem Deutsch (60-90 Sekunden): was gefunden wurde, warum jetzt nicht operiert wird, was die Warnsignale sind – ohne Fachbegriffe unübersetzt zu übernehmen.",
+   "interactionTask": "Formulieren Sie drei gezielte Nachfragen an die Ärztin: eine zur Prognose der konservativen Behandlung, eine zur Bedeutung der Warnsignale im Alltag, eine zu Alternativen, falls die Physiotherapie nicht anschlägt.",
+   "expectedResponseCharacteristics": [
+    "Diagnose korrekt wiedergeben (Vorwölbung, kein Nervenschaden), ohne Dramatisierung oder Bagatellisierung",
+    "Vorbehalt der Absicherung mitnehmen (‚vorerst‘, ‚wenn nichts Schlimmeres passiert‘)",
+    "Im Laientext Fachbegriffe übersetzen statt wiederholen (Protrusion → ‚vorgewölbte Bandscheibe‘)",
+    "Nachfragen präzise und respektvoll, ohne die ärztliche Zuständigkeit anzuzweifeln"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Ich hab was mit der Bandscheibe, aber die Ärztin sagt, ich muss noch nicht operiert werden.",
+    "verdict": "Verständlich, aber ‚noch nicht‘ verzerrt die Lage: Es gibt aktuell keinen OP-Grund, nicht nur einen Aufschub. Präziser: ‚Die Bandscheibe wölbt sich vor, drückt aber nicht auf den Nerv – deshalb erstmal Training statt OP, und in sechs Wochen wird neu geschaut.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Sachlich-präzise Weitergabe (Partner/Familie)",
+     "text": "Das MRT zeigt eine vorgewölbte Bandscheibe im unteren Rücken, aber der Nerv ist nicht eingeengt. Deshalb rät die Ärztin im Moment von einer Operation ab: erstmal konsequent Physiotherapie und Aufbautraining, und in sechs Wochen wird neu beurteilt. Nur wenn Lähmungen oder Taubheitsgefühle dazukämen, müsste man alles neu überdenken."
+    },
+    {
+     "register": "Gezielte Nachfrage im Termin",
+     "text": "Sie sagten, aktuell gebe es keine zwingende Indikation. Was müsste sich konkret ändern – also welche Befunde oder Beschwerden –, damit eine Operation wieder auf den Tisch kommt? Und wie hoch schätzen Sie die Wahrscheinlichkeit ein, dass die konservative Behandlung allein ausreicht?"
+    }
+   ],
+   "errorClassifications": [
+    "INTERPRETATION",
+    "VOCABULARY",
+    "REGISTER"
+   ],
+   "correctionGuidance": "Medizinische Absicherungen sind Teil der Botschaft, kein Füllmaterial: ‚zum jetzigen Zeitpunkt‘, ‚zwingend‘, ‚sollten sich … zeigen‘ steuern, wie sicher die Empfehlung ist. Wer sie weglässt, macht aus einer vorläufigen Stufenentscheidung ein endgültiges Urteil. In der Laienweitergabe zählt: Befund übersetzen, Stufenplan nennen, Warnsignale konkret benennen.",
+   "transferTask": "Erklären Sie denselben Befund in zwei weiteren Registern: (1) kurze sachliche E-Mail an den Arbeitgeber zur befristeten Sport- und Hebefreigabe, (2) Bericht an eine besorgte ältere Verwandte, die ‚Bandscheibe‘ sofort mit ‚Operation‘ gleichsetzt.",
+   "delayedRetrievalTarget": "keine zwingende Indikation / konservativ weiterbehandeln / Re-Evaluation in sechs Wochen / neurologische Ausfälle als Eskalationsgrund",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_media_05",
+   "scenarioFamilyId": "fam_media_journalism",
+   "title": "Kommentar dekonstruieren: These, Framing und Gegenargumente zur Mobilitätswende",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Medienanalyse: rhetorische Strategien benennen, Meinung von Beleg trennen, souverän erwidern",
+   "context": "MEDIA_JOURNALISM",
+   "subRegister": "Kommentar / Meinungsbeitrag in überregionaler Zeitung + mündliche Diskussionsrunde",
+   "difficulty": "C1.2",
+   "visualSceneType": "PRESS_CLUB",
+   "learningObjective": "Einen meinungsstarken Kommentar nicht nur inhaltlich, sondern strategisch lesen: Kernthese, Framing-Techniken und unausgesprochene Prämissen erkennen, sie fachlich präzise benennen und in einer Diskussion eine begründete Gegenposition aufbauen, ohne in denselben rhetorischen Modus zu verfallen.",
+   "germanInput": "Auszug aus einem Kommentar: ‚Wer heute noch auf synthetische Kraftstoffe setzt, dem geht es nicht um Klimaschutz, sondern um das nackte Überleben einer veralteten Industrie. Entweder wir schaffen den konsequenten Umstieg auf den Stromer, oder wir verlieren Anschluss und Arbeitsplätze zugleich. Die Debatte um angebliche Technologieoffenheit ist in Wahrheit ein Bremsmanöver derjenigen, die vom Status quo profitieren.‘ Die Moderatorin in der Diskussionsrunde fragt Sie: ‚Überzeugt Sie diese Argumentation?‘",
+   "audioRequirements": {
+    "deliveryStyle": "Pointierter Kommentarton, dann ruhige Moderationsfrage; Wechsel von Schriftlichkeit zu Gesprächston",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (publizistisch)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Kommentarstimme",
+     "role": "Autor des Meinungsbeitrags",
+     "personality": "Zuspitzend, kämpferisch, arbeitet mit Zuschreibungen",
+     "variety": "Standarddeutsch (Kommentarregister)"
+    },
+    {
+     "name": "Moderatorin",
+     "role": "Leitung der Diskussionsrunde",
+     "personality": "Neutral-einladend, erwartet eine begründete Einordnung statt Applaus",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Kommentarstimme",
+     "line": "Wer heute noch auf synthetische Kraftstoffe setzt, dem geht es nicht um Klimaschutz, sondern um das nackte Überleben einer veralteten Industrie.",
+     "cue": "Generalverdacht: Motivzuschreibung statt Sachargument"
+    },
+    {
+     "speaker": "Kommentarstimme",
+     "line": "Entweder wir schaffen den konsequenten Umstieg auf den Stromer, oder wir verlieren Anschluss und Arbeitsplätze zugleich.",
+     "cue": "Falsche Dichotomie: nur zwei Optionen zugelassen"
+    },
+    {
+     "speaker": "Moderatorin",
+     "line": "Überzeugt Sie diese Argumentation?",
+     "cue": "Einladung zur begründeten Einordnung"
+    }
+   ],
+   "transcript": "Kommentar: E-Fuels-Befürworter handelten aus Industrie-Eigennutz; Entweder-oder zwischen Stromer-Umstieg und Verlust von Anschluss und Jobs; Technologieoffenheit als ‚Bremsmanöver‘ abqualifiziert. Moderatorin fragt nach Ihrer Einordnung.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Das is' doch kein Argument, das is' 'ne Zuschreibung.",
+     "standard": "Das ist doch kein Argument, das ist eine Zuschreibung.",
+     "note": "Verschleifungen in der hitzigen Debatte: ‚is'‘, ‚'ne‘; in der eigenen Stellungnahme Standarddeutsch halten."
+    }
+   ],
+   "vocabulary": [
+    "die falsche Dichotomie (nur zwei Optionen vortäuschen, Alternativen ausblenden)",
+    "die Motivzuschreibung (Absichten unterstellen statt Argumente zu prüfen)",
+    "das Framing (Deutungsrahmen: ‚Technologieoffenheit‘ wird zu ‚Bremsmanöver‘)",
+    "die Prämisse (unausgesprochene Voraussetzung eines Arguments)",
+    "eine These zuspitzen (bewusst übertreiben, um Widerstand zu provozieren)",
+    "der Ad-hominem-Zug (Angriff auf Absichten der Gegenseite statt auf deren Argument)"
+   ],
+   "usefulExpressions": [
+    "Die These ist pointiert, aber sie ersetzt die Prüfung durch eine Zuschreibung.",
+    "Das Entweder-oder blendet genau die Mischoptionen aus, über die man streiten müsste.",
+    "Ich würde zwischen der berechtigten Richtungsfrage und der rhetorischen Verkürzung unterscheiden.",
+    "Wer ‚Technologieoffenheit‘ grundsätzlich als Bremsmanöver abtut, macht jede Gegenfrage verdächtig.",
+    "Lassen Sie uns die Prämisse prüfen: Dass nur eine Technologie Anschluss sichert, ist eine Annahme, kein Befund."
+   ],
+   "grammarPatterns": [
+    "Einordnender Konjunktiv II: ‚Ich würde unterscheiden zwischen …‘ – Haltung ohne Verbissenheit",
+    "Konzessivstruktur für Fairness: ‚So pointiert die These ist, sie ersetzt …‘",
+    "Nominalisierung rhetorischer Analyse: ‚die Zuschreibung‘, ‚die Verkürzung‘, ‚die Ausblendung von Alternativen‘",
+    "Passiv-Alternative für Strategie-Benennung: ‚Alternativen werden ausgeblendet‘ statt ‚der Autor blendet aus‘ – sachlicher Ton"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche rhetorische Strategie prägt den Satz ‚Entweder … oder wir verlieren Anschluss und Arbeitsplätze zugleich‘?",
+     "options": [
+      "Eine differenzierte Abwägung mehrerer Technologiepfade",
+      "Einen empirischen Beleg aus Arbeitsmarktdaten",
+      "Eine falsche Dichotomie, die Misch- und Zwischenoptionen ausblendet",
+      "Eine ironische Übertreibung, die der Autor selbst relativiert"
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Entweder-oder als Verkürzung: nur zwei Extremoptionen werden zugelassen"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was bezweckt die Umdeutung von ‚Technologieoffenheit‘ in ‚Bremsmanöver‘?",
+     "options": [
+      "Sie unterstellt den Befürwortern offener Debatten verdeckte Eigeninteressen und macht damit Gegenargumente verdächtig.",
+      "Sie präzisiert den Fachbegriff für Laien.",
+      "Sie beschreibt eine nachgewiesene Verzögerung in der Gesetzgebung.",
+      "Sie soll die eigene Position als kompromissbereit erscheinen lassen."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Framing: dem Gegenüber werden Motive statt Argumenten zugeschrieben"
+     ]
+    },
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist die unausgesprochene Prämisse des Kommentars?",
+     "options": [
+      "Synthetische Kraftstoffe sind technisch unmöglich.",
+      "Die Leserinnen und Leser sind gegen die Industrie eingestellt.",
+      "Die Klimaziele sind ohnehin unerreichbar.",
+      "Nur der konsequente Umstieg auf eine einzige Technologie kann Anschluss und Arbeitsplätze sichern."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Monotechnologie als einziger Rettungspfad wird vorausgesetzt, nicht belegt"
+     ]
+    }
+   ],
+   "speakingTask": "Antworten Sie der Moderatorin in 60-90 Sekunden: Benennen Sie zuerst die zwei rhetorischen Strategien sachlich, prüfen Sie dann die Prämisse und skizzieren Sie Ihre eigene Position – ohne selbst zu zuzuspitzen oder Motive zu unterstellen.",
+   "interactionTask": "Ein Diskussionsteilnehmer wirft Ihnen vor: ‚Sie relativieren nur, weil Sie keine Position haben.‘ Erwidern Sie souverän: Verteidigen Sie die Analyse rhetorischer Strategien als Voraussetzung guter Positionen, nicht als deren Ersatz.",
+   "expectedResponseCharacteristics": [
+    "Strategien werden benannt (Dichotomie, Motivzuschreibung), nicht nur das Thema wiederholt",
+    "Eigene Position bleibt sachlich und begründet, auch bei Zuspitzung der Gegenseite",
+    "Fairness-Signal vor Kritik (Konzessivsatz), dann klare Grenzziehung",
+    "Unterschied zwischen ‚These prüfen‘ und ‚Person angreifen‘ bleibt gewahrt"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Der Kommentar übertreibt total und ist unfair zur Autoindustrie.",
+    "verdict": "Verständlich, aber dieselbe Liga wie der Kommentar: pauschale Zuschreibung statt Analyse. Stärker: ‚Der Kommentar ersetzt zwei Prüfungen durch Zuschreibungen: erstens eine falsche Alternative, zweitens eine Unterstellung von Motiven. Beides kann man benennen und dann sachlich prüfen.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Analytische Einordnung (Diskussionsrunde)",
+     "text": "Der Kommentar arbeitet mit zwei Techniken, die man trennen muss. Erstens stellt er eine falsche Alternative: Umstieg auf den Stromer oder Verlust von Anschluss und Jobs – Mischpfade kommen darin nicht vor. Zweitens deutet er Offenheit für mehrere Technologien als Bremsmanöver um; das unterstellt Motive und erspart ihm die Prüfung der Gegenargumente. Die Richtungsfrage – Dekarbonisierung schnell genug – ist berechtigt. Aber wer jede Gegenfrage als Interessenpolitik abtut, macht die Debatte ärmer, nicht klarer."
+    },
+    {
+     "register": "Kürzere, pointierte Erwiderung",
+     "text": "Ich prüfe lieber Argumente als Absichten. Das Entweder-oder im Kommentar blendet genau die Optionen aus, über die wir reden müssten – und die Unterstellung, alle anderen wollten nur bremsen, ersetzt keinen Beleg."
+    }
+   ],
+   "errorClassifications": [
+    "INTERPRETATION",
+    "SENTENCE_FORMULATION",
+    "NATURALNESS"
+   ],
+   "correctionGuidance": "Medienanalyse auf C1 heißt: Strategien benennen können (Dichotomie, Zuschreibung, Framing), Beleg und Meinung trennen und die eigene Antwort im sachlichen Register halten. Wer mit Gegenzuspitzung antwortet, bestätigt den Kommentar im Modus, selbst wenn er ihm inhaltlich widerspricht.",
+   "transferTask": "Analysieren Sie einen Kommentar aus einem Ihnen vertrauten Feld (z. B. KI-Regulierung oder Sportpolitik): Markieren Sie These, zwei rhetorische Strategien und die unausgesprochene Prämisse und formulieren Sie eine 5-Satz-Einordnung im selben sachlichen Register.",
+   "delayedRetrievalTarget": "falsche Dichotomie / Motivzuschreibung / Prämisse prüfen / Einordnung mit ‚Ich würde unterscheiden zwischen …‘",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_cultural_06",
+   "scenarioFamilyId": "fam_cultural_literary",
+   "title": "Lesungsgespräch: Metapher deuten, Wirkung benennen, eigene Lesart begründet vertreten",
+   "skill": "SPONTANEOUS_SPEAKING",
+   "subskill": "Literarisches Gespräch: Deutungshypothesen formulieren, Textbelege anführen, Pluralität der Lesarten aushalten",
+   "context": "CULTURAL_LITERARY",
+   "subRegister": "Publikumsgespräch nach einer Lesung (Literaturhaus)",
+   "difficulty": "C1.2",
+   "visualSceneType": "LITERATURHAUS",
+   "learningObjective": "Ein literarisches Textstück interpretierend erschließen: eine zentrale Metapher deuten, ihre Wirkung und Mehrdeutigkeit benennen und die eigene Lesart mit Textbelegen vertreten, ohne sie zur einzig richtigen Auslegung zu erklären.",
+   "germanInput": "Aus der Lesung: ‚Die Stadt, in der meine Erzählerin aufwächst, ist ein Wartezimmer: Alle sitzen da, als hätten sie eine Nummer gezogen, und warten, dass ihr Leben aufgerufen wird.‘ Die Moderatorin wendet sich ans Publikum: ‚Wie lesen Sie dieses Bild – was sagt es über die Erzählerin?‘",
+   "audioRequirements": {
+    "deliveryStyle": "Langsamer, betonter Lesungsvortrag des Zitats; danach offene, einladende Moderationsfrage",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (Literaturbetrieb)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Autorin",
+     "role": "liest aus ihrem Roman",
+     "personality": "Zurückhaltend, will eigene Deutungen nicht vorgeben",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Moderatorin",
+     "role": "Literaturhaus-Gesprächsführung",
+     "personality": "Fragt offen, honoriert textnahe Deutungen mehr als Allgemeinplätze",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Autorin (liest)",
+     "line": "Die Stadt, in der meine Erzählerin aufwächst, ist ein Wartezimmer: Alle sitzen da, als hätten sie eine Nummer gezogen, und warten, dass ihr Leben aufgerufen wird.",
+     "cue": "Zentrale Metapher des Romans"
+    },
+    {
+     "speaker": "Moderatorin",
+     "line": "Wie lesen Sie dieses Bild – was sagt es über die Erzählerin?",
+     "cue": "Offene Deutungsfrage ans Publikum"
+    }
+   ],
+   "transcript": "Romanzitat: Stadt als Wartezimmer, Menschen mit gezogener Nummer warten, dass ihr Leben aufgerufen wird. Moderatorin fragt nach Lesart und Aussage über die Erzählerin.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Für mich is' das vor allem 'n Bild von Stillstand.",
+     "standard": "Für mich ist das vor allem ein Bild von Stillstand.",
+     "note": "Gesprächsschnelligkeit (‚is'‘, ‚'n‘); die Deutung selbst darf trotzdem präzise formuliert sein."
+    }
+   ],
+   "vocabulary": [
+    "die Deutungshypothese (begründbare, aber revidierbare Interpretation)",
+    "die Metapher ebnet etwas ein (macht eine Lesart besonders naheliegend)",
+    "die Passivitätssemantik (warten, aufgerufen werden – das Leben geschieht anderen)",
+    "die Mehrdeutigkeit eines Bildes (beabsichtigte Offenheit für mehrere Lesarten)",
+    "textgestützt argumentieren (Deutung an konkreten Formulierungen festmachen)",
+    "die Erzählinstanz von der Autorin unterscheiden"
+   ],
+   "usefulExpressions": [
+    "Ich lese das Bild zunächst als …, obwohl es sicher mehrere Lesarten zulässt.",
+    "Entscheidend ist für mich die Passivität: Die Menschen warten nicht auf ein Ereignis, sondern darauf, dass ihr Leben beginnt.",
+    "Die Metapher ließe sich auch gegen den Strich lesen als …",
+    "Dafür spricht die Formulierung ‚als hätten sie eine Nummer gezogen‘ – sie deutet auf …",
+    "Ich würde die Erzählinstanz von der Autorin trennen: Das Bild sagt etwas über die Erzählerin, nicht über die Schreibende."
+   ],
+   "grammarPatterns": [
+    "Deutungsabsicherung mit Konjunktiv II: ‚ließe sich lesen als‘, ‚ließe sich deuten als‘",
+    "Irrealer Vergleich im Text: ‚als hätten sie eine Nummer gezogen‘ – Konjunktiv II der Fiktion innerhalb der Metapher",
+    "Textbeleg-Syntax: ‚Dafür spricht, dass …‘ / ‚Die Formulierung X deutet darauf hin, dass …‘",
+    "Essayistische Nominalisierungen: ‚die Passivitätssemantik‘, ‚die Verdinglichung des Wartens‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Deutung der Wartezimmer-Metapher trägt der Text am stärksten?",
+     "options": [
+      "Die Stadt ist ein Ort effizienter Verwaltung, in dem alles geordnet abläuft.",
+      "Die Erzählerin erlebt ihre Umgebung als Ort gelebter Passivität: Die Menschen warten, statt ihr Leben selbst in Gang zu setzen.",
+      "Die Stadt ist ein medizinisch geprägter Ort, weil die Erzählerin oft krank war.",
+      "Die Erzählerin lobt die Geduld und Gelassenheit ihrer Mitbürger."
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "Kern: aufgerufen werden statt selbst handeln – Warten als Lebensform"
+     ]
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Worauf zielt die Wendung ‚als hätten sie eine Nummer gezogen‘?",
+     "options": [
+      "Auf ein konkretes Erlebnis im Bürgeramt, das später im Roman erzählt wird.",
+      "Auf das Glücksspiel, das das Leben in der Stadt bestimmt.",
+      "Auf die Internalisierung des Wartens: Die Menschen haben die passive Rolle freiwillig angenommen und ordnen sich ihrem System.",
+      "Auf die bürokratische Kälte der Autorin selbst."
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Die Nummer ziehen ist Teilnahme am System – freiwillig gewählte Passivität"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum ist es im Lesungsgespräch klug, die eigene Deutung abzusichern (‚ich lese das als …‘, ‚ließe sich deuten als …‘)?",
+     "options": [
+      "Weil die Absicherung die Deutung als eine begründbare Lesart unter mehreren ausweist und damit den Text offenhält, statt ihn auf eine Auslegung festzulegen.",
+      "Weil unsichere Formulierungen im Kulturbetrieb als besonders gebildet gelten.",
+      "Weil die Autorin sonst beleidigt wäre.",
+      "Weil die Moderatorin nur hypothetische Fragen zulässt."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Absicherung = intellektuelle Redlichkeit: Pluralität der Lesarten anerkennen"
+     ]
+    }
+   ],
+   "speakingTask": "Geben Sie im Publikumsgespräch eine 90-sekündige Deutung: Lesart benennen, zwei Textbelege anführen, eine mögliche Gegenlesart anerkennen und erklären, warum Ihre Lesart sie für Sie überwiegt.",
+   "interactionTask": "Ein anderer Zuhörer widerspricht: ‚Das ist doch nur ein schönes Bild für Provinz, da steckt nicht mehr dahinter.‘ Reagieren Sie, ohne ihn zu belehren: Nehmen Sie die Lesart ernst und zeigen Sie, was sie übersieht.",
+   "expectedResponseCharacteristics": [
+    "Deutung mit Konjunktiv-II-Absicherung eingeführt, nicht als Faktum behauptet",
+    "Mindestens ein konkreter Textbeleg pro Lesart",
+    "Erzählinstanz und Autorin sauber getrennt",
+    "Widerspruch wird aufgegriffen und weitergeführt, nicht abgewürgt"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Die Metapher bedeutet, dass die Stadt langweilig ist und alle nur warten.",
+    "verdict": "Verständlich, aber ‚langweilig‘ verflacht das Bild: Es geht um eine Haltung zum eigenen Leben, nicht um Unterhaltungswert. Stärker: ‚Das Bild zeigt Menschen, die ihr Leben wie einen Behördengang behandeln – sie nehmen die passive Rolle an, statt aufzurufen, also selbst zu beginnen.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Textnahe Deutung (Publikumsgespräch)",
+     "text": "Ich lese das Wartezimmer als Bild einer internalisierten Passivität: Die Menschen warten nicht auf etwas Bestimmtes, sondern darauf, dass ihr Leben ihnen abgenommen wird – und die gezogene Nummer zeigt, dass sie dieses System selbst bedienen. Man könnte das Bild auch milder lesen, als Porträt kleinstädtischer Beharrlichkeit; aber die Wendung ‚dass ihr Leben aufgerufen wird‘ spricht für mich dagegen, weil sie das Leben selbst zum Verwaltungsakt macht."
+    },
+    {
+     "register": "Kurze, dialogische Lesart",
+     "text": "Für mich ist der Schlüssel das ‚Aufgerufenwerden‘: Niemand in dieser Stadt beginnt etwas, alle warten, dass das Leben sie drannimmt. Ob das Anklage oder Mitleid ist, finde ich bewusst offengelegt."
+    }
+   ],
+   "errorClassifications": [
+    "INTERPRETATION",
+    "VOCABULARY",
+    "REGISTER"
+   ],
+   "correctionGuidance": "Literarische Gespräche auf C1 leben von drei Tugenden: Deutung als Hypothese markieren (Konjunktiv II), jede Lesart an Formulierungen festmachen, die Mehrdeutigkeit als Stärke des Texts behandeln statt als Problem. ‚Langweilig‘, ‚traurig‘, ‚schön‘ sind Wertungen ohne Beleg – sie enden das Gespräch, statt es zu öffnen.",
+   "transferTask": "Wählen Sie eine Metapher aus einem Song, Film oder Roman, den Sie gut kennen: Formulieren Sie schriftlich (150 Wörter) Lesart, zwei Belege und eine anerkannte Gegenlesart im selben Deutungsregister.",
+   "delayedRetrievalTarget": "Deutungshypothese mit ‚ließe sich lesen als‘ / Textbeleg mit ‚dafür spricht die Formulierung‘ / Erzählinstanz ≠ Autorin / Passivitätssemantik des ‚Aufgerufenwerdens‘",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_politics_07",
+   "scenarioFamilyId": "fam_politics_society",
+   "title": "Bürgerforum Wärmeplanung: Positionen erfassen, Interessen klären, tragfähigen Kompromiss formulieren",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Kommunale Debatte: Interessen hinter Positionen hören, Verhandlungsmasse formulieren, Zustimmungsfähigkeit prüfen",
+   "context": "POLITICS_SOCIETY",
+   "subRegister": "Bürgerforum / kommunale öffentliche Versammlung mit Moderation",
+   "difficulty": "C1.2",
+   "visualSceneType": "TOWN_HALL",
+   "learningObjective": "In einer kontroversen kommunalen Debatte die Positionen verschiedener Akteure korrekt wiedergeben, die dahinterliegenden Interessen benennen und einen Kompromissvorschlag so formulieren, dass jede Seite ihren Kern wiederfindet – Voraussetzung für Zustimmung.",
+   "germanInput": "Im Bürgerforum zur kommunalen Wärmeplanung prallen vier Stellungnahmen aufeinander. Stadtwerke: ‚Der Fernwärmeausbau ist die einzige Lösung, die Klimaziele und Versorgungssicherheit zusammendenkt.‘ Hausbesitzerin: ‚Wenn der Anschluss faktisch verpflichtend wird, zahle ich für eine Entscheidung, die man über meinen Kopf hinweg trifft.‘ Mieterbund: ‚Ohne gedeckelte Modernisierungsumlage heizen am Ende die Ärmsten die Energiewende.‘ Umweltinitiative: ‚Jedes Jahr Verzögerung ist ein Jahr mehr fossile Wärme – wir brauchen Tempo, nicht weitere Gutachten.‘ Sie sollen als Moderation einen Vorschlag formulieren.",
+   "audioRequirements": {
+    "deliveryStyle": "Vier kurze, pointierte Stellungnahmen unterschiedlicher Sprecher; sachliche Moderationsanweisung",
+    "speakerCount": 4,
+    "regionalVariety": "Standarddeutsch (kommunaler Diskurs)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Stadtwerke-Sprecher",
+     "role": "Versorger",
+     "personality": "Technokratisch, denkt in Infrastruktur- und Klimazielen",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Hausbesitzerin",
+     "role": "Eigentümerseite",
+     "personality": "Fühlt sich übergangen, fürchtet Zwang und Kosten",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Mieterbund-Sprecherin",
+     "role": "Mieterseite",
+     "personality": "Sozial geschärft, misstraut Kostenweitergabe",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Umweltinitiative",
+     "role": "Zivilgesellschaft",
+     "personality": "Zeitdruck als Hauptargument, ungeduldig mit Verfahren",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Stadtwerke",
+     "line": "Der Fernwärmeausbau ist die einzige Lösung, die Klimaziele und Versorgungssicherheit zusammendenkt.",
+     "cue": "Infrastrukturposition: Einzelfall-Universalanspruch"
+    },
+    {
+     "speaker": "Hausbesitzerin",
+     "line": "Wenn der Anschluss faktisch verpflichtend wird, zahle ich für eine Entscheidung, die man über meinen Kopf hinweg trifft.",
+     "cue": "Kerninteresse: Selbstbestimmung und Kostenschutz"
+    },
+    {
+     "speaker": "Mieterbund",
+     "line": "Ohne gedeckelte Modernisierungsumlage heizen am Ende die Ärmsten die Energiewende.",
+     "cue": "Sozialinteresse: Verteilungsgerechtigkeit"
+    },
+    {
+     "speaker": "Umweltinitiative",
+     "line": "Jedes Jahr Verzögerung ist ein Jahr mehr fossile Wärme – wir brauchen Tempo, nicht weitere Gutachten.",
+     "cue": "Zeitinteresse: Klimadruck gegen Verfahrensdauer"
+    }
+   ],
+   "transcript": "Vier Positionen: Stadtwerke wollen verpflichtenden Fernwärmeausbau, Eigentümerin fürchtet Zwang und Kosten, Mieterbund fordert Umlagedeckel, Umweltinitiative fordert Tempo statt weiterer Gutachten.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Da wird doch ü' meinen Kopf hinweg entschieden!",
+     "standard": "Da wird doch über meinen Kopf hinweg entschieden!",
+     "note": "Emotionale Rede im Forum: Kontraktionen verstehen, in der eigenen Moderation ausformulieren."
+    }
+   ],
+   "vocabulary": [
+    "die kommunale Wärmeplanung (kommunales Verfahren zur Wärmewende)",
+    "der Anschluss- und Benutzungszwang (umstrittene Pflicht zum Fernwärmeanschluss)",
+    "die Modernisierungsumlage (umlagefähige Kosten auf Miete, gesetzlich begrenzbar)",
+    "die Versorgungssicherheit (verlässliche Wärmeversorgung als Infrastrukturziel)",
+    "die Verhandlungsmasse (Paket aus Zugeständnissen, das Zustimmung ermöglicht)",
+    "zustimmungsfähig (für alle Beteiligten vertretbar, nicht nur beschließbar)"
+   ],
+   "usefulExpressions": [
+    "Ich fasse die vier Positionen zunächst wertneutral zusammen, bevor ich einen Vorschlag mache.",
+    "Hinter der Position ‚kein Anschlusszwang‘ höre ich das Interesse an Selbstbestimmung und Kostenschutz.",
+    "Ein tragfähiger Vorschlag müsste drei Kerne gleichzeitig bedienen: Tempo, Kostenschutz und Wahlfreiheit, wo sie technisch vertretbar ist.",
+    "Im Gegenzug zu einem befristeten Ausnahmerecht für Bestandsgebäude könnten die Stadtwerke den verbindlichen Ausbaupfad zusagen.",
+    "Ich schlage vor, die Umlagefrage nicht dem Markt zu überlassen, sondern als Bedingung in die Satzung aufzunehmen."
+   ],
+   "grammarPatterns": [
+    "Interessen-Reframing mit Nominalisierung: ‚Hinter der Position X höre ich das Interesse an Y‘",
+    "Kompromiss-Syntax: ‚Im Gegenzug zu A könnte Seite B zusagen, …‘ – gekoppelte Zugeständnisse",
+    "Konditionale Verhandlungsform: ‚Ein Vorschlag müsste …, damit …‘ – Bedingung und Zweck verknüpft",
+    "Konzessiv + Einschränkung: ‚So verständlich das Tempoargument ist, es darf die Verteilungsfrage nicht ersetzen.‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der eigentliche Konfliktkern des Forums?",
+     "options": [
+      "Ob Fernwärme technisch überhaupt funktioniert.",
+      "Ob weitere Gutachten finanziert werden.",
+      "Ob die Stadtwerke privatisiert werden sollen.",
+      "Wie Tempo und Pflichten der Wärmewende mit Kostenschutz und Selbstbestimmung der Betroffenen vereinbart werden können."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Kern: legitime Ziele kollidieren – Klimadruck, Eigentum, soziale Verteilung"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Welches Interesse steckt hinter der Formulierung der Hausbesitzerin ‚über meinen Kopf hinweg‘?",
+     "options": [
+      "Sie will über die Wärmeplanung allein entscheiden.",
+      "Sie erlebt das Verfahren als Entzug von Selbstbestimmung und befürchtet, die Kosten einer fremd entschiedenen Pflicht zu tragen.",
+      "Sie lehnt Klimaschutz grundsätzlich ab.",
+      "Sie möchte das Forum verlassen."
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "Interessen hinter der Position: Autonomie + Kostenschutz, nicht Klimaschutz-Ablehnung"
+     ]
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche konkrete Forderung erhebt der Mieterbund?",
+     "options": [
+      "Einen kompletten Verzicht auf Fernwärme in Altbauten",
+      "Sofortige Enteignung der Stadtwerke",
+      "Eine gedeckelte Modernisierungsumlage, damit die Kosten nicht auf die Mieterschaft abgewälzt werden",
+      "Kostenlose Gutachten für alle Haushalte"
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Umlagedeckel = Verteilungsschutz, kein Wärmewende-Veto"
+     ]
+    }
+   ],
+   "speakingTask": "Formulieren Sie als Moderation einen Kompromissvorschlag (ca. 2 Minuten): Zuerst die vier Positionen in je einem Satz wertneutral wiedergeben, dann ein Paket aus drei gekoppelten Elementen vorschlagen und jede Seite benennen, die dabei etwas gewinnt und etwas gibt.",
+   "interactionTask": "Die Umweltinitiative unterbricht: ‚Das ist wieder nur Verzögerung durch Kompromiss!‘ Reagieren Sie: Nehmen Sie das Tempoargument ernst und zeigen Sie, warum Zustimmungsfähigkeit selbst ein Tempofaktor ist.",
+   "expectedResponseCharacteristics": [
+    "Positionen werden vor dem Vorschlag korrekt und wertneutral rekapituliert",
+    "Interessen werden hinter Positionen benannt, nicht Personen bewertet",
+    "Kompromiss als Paket mit Gegenzug-Logik, nicht als Mitte ohne Grund",
+    "Auch der Einwand wird als legitimer Teil der Debatte behandelt"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Alle haben irgendwie recht, wir sollten eine Mischung aus allem machen.",
+    "verdict": "Verständlich, aber substanzlos: ‚Mischung aus allem‘ ignoriert, dass sich Zwang und Wahlfreiheit direkt widersprechen. Stärker: ‚Ich schlage einen gestuften Pfad vor: verbindlicher Fernwärmeausbau im Neubau, befristete Wahlfreiheit im Bestand bei nachgewiesener Wärmepumpen-Alternative, Umlagedeckel als Satzungsbedingung.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Moderierender Kompromissvorschlag (Versammlung)",
+     "text": "Ich höre vier berechtigte Kerne: die Stadtwerke brauchen Planungssicherheit für den Ausbau, die Eigentümerseite will keine Pflicht ohne Kostenschutz, die Mieterseite verlangt Verteilungsgerechtigkeit, und die Initiative mahnt das Tempo an. Mein Vorschlag: Erstens verbindlicher Fernwärmeausbau, wo er wirtschaftlich ist, mit festem Zeitplan – das gibt Tempo und Planungssicherheit. Zweitens befristete Ausnahmen für Bestandsgebäude mit nachgewiesener klimaneutraler Alternativheizung – das schützt Selbstbestimmung. Drittens wird der Umlagedeckel als Bedingung in die Satzung geschrieben, nicht der Kulanz überlassen – das sichert die Verteilungsseite. Kein Element ist allein verhandelbar; das Paket steht und fällt zusammen."
+    },
+    {
+     "register": "Kurzfassung für das Protokoll",
+     "text": "Paket: verbindlicher Ausbaupfad mit Zeitplan + befristete Bestandsausnahmen bei Alternativheizung + Umlagedeckel als Satzungsbedingung. Zustimmung nur als Gesamtpaket."
+    }
+   ],
+   "errorClassifications": [
+    "SITUATIONAL_UNDERSTANDING",
+    "INTERACTION",
+    "SENTENCE_FORMULATION"
+   ],
+   "correctionGuidance": "Kommunale Konflikte sind selten Sachfragen allein: Positionen (‚kein Zwang‘) verbergen Interessen (Autonomie, Kosten). Wer den Konflikt als Frage ‚wer hat recht‘ behandelt, erzeugt Vetos; wer Interessen bündelt und Zugeständnisse koppelt (‚im Gegenzug‘), erzeugt Verhandlungsmasse. Die Wiedergabe der Gegenposition vor dem eigenen Vorschlag ist kein Höflichkeitsritual, sondern der Beweis, dass man verhandlungsfähig verstanden hat.",
+   "transferTask": "Übertragen Sie die Struktur auf einen Konflikt in Ihrem Umfeld (z. B. Homeoffice-Regelung im Team oder Tempo-30-Zone in Ihrer Straße): vier Stellungnahmen wertneutral rekapitulieren, Interessen benennen, ein Drei-Elemente-Paket mit Gegenzug formulieren.",
+   "delayedRetrievalTarget": "Interessen hinter Positionen / Gegenzug-Logik (‚Im Gegenzug zu …‘) / Umlagedeckel als Bedingung / Paket steht und fällt zusammen",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_digital_08",
+   "scenarioFamilyId": "fam_digital_ethics",
+   "title": "Ethik-Panel: Verantwortung bei automatisiertem Fahren — Dilemma präzise verhandeln",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Ethische Argumentation: Dilemmata benennen, Abwägungskriterien offenlegen, graduieren statt polarisieren",
+   "context": "DIGITAL_ETHICS",
+   "subRegister": "Öffentliches Expert:innen-Panel mit Publikumsfragen",
+   "difficulty": "C1.2",
+   "visualSceneType": "ETHICS_BOARD",
+   "learningObjective": "Ein ethisches Dilemma um automatisierte Fahrfunktionen strukturiert verhandeln: Rechtmäßigkeit und Legitimität unterscheiden, Abwägungskriterien explizit machen und eine graduierte Position vertreten, ohne in Schuld- oder Technikbegeisterungs-Schablonen zu verfallen.",
+   "germanInput": "Im Panel sagt eine Entwicklungschefin: ‚Unser System trifft in Millisekunden Entscheidungen, für die ein Mensch Sekunden bräuchte. Die Frage ist nicht, ob es Fehler macht, sondern ob seine Fehler statistisch seltener und besser verteilt sind als menschliche. Verantwortung kann man nicht auf einen Algorithmus abschieben – sie bleibt bei denen, die ihn freigeben.‘ Ein Publikumsgast fragt Sie: ‚Und wer geht ins Gefängnis, wenn so ein System einen Menschen tötet – der Programmierer?‘",
+   "audioRequirements": {
+    "deliveryStyle": "Ruhiges, dichtes Expert:innen-Statement; dann direkte, emotional geladene Publikumsfrage",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (Panel-Diskurs)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Entwicklungschefin",
+     "role": "Leitung Fahrfunktionen, Zulieferer",
+     "personality": "Analytisch, statistikaffin, scheut keine unbequeme Prämisse",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Publikumsgast",
+     "role": "kritischer Bürger",
+     "personality": "Emotional zugespitzt, will eine personale Verantwortung, keine Statistik",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Entwicklungschefin",
+     "line": "Die Frage ist nicht, ob das System Fehler macht, sondern ob seine Fehler statistisch seltener und besser verteilt sind als menschliche.",
+     "cue": "Utilitaristischer Reframing der Sicherheitsfrage"
+    },
+    {
+     "speaker": "Entwicklungschefin",
+     "line": "Verantwortung kann man nicht auf einen Algorithmus abschieben – sie bleibt bei denen, die ihn freigeben.",
+     "cue": "Verantwortungszuweisung an Freigabeinstanzen"
+    },
+    {
+     "speaker": "Publikumsgast",
+     "line": "Und wer geht ins Gefängnis, wenn so ein System einen Menschen tötet – der Programmierer?",
+     "cue": "Kategoriefrage: strafrechtliche Verantwortung personalisieren"
+    }
+   ],
+   "transcript": "Panel: Entwicklungschefin argumentiert statistisch (Fehler seltener und besser verteilt) und verweist Verantwortung an die Freigebenden; Publikumsgast verlangt eine personalisierbare, strafrechtliche Antwort.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Da kann doch keiner 'n Computer für verknacken.",
+     "standard": "Da kann doch keiner einen Computer für verknacken (umgangssprachlich für: inhaftieren).",
+     "note": "Der Publikumston rutscht ins Umgangssprachliche (‚verknacken‘, ‚'n‘); im Panel-Register: ‚strafrechtlich belangen‘."
+    }
+   ],
+   "vocabulary": [
+    "das Dilemma (Zwangslage zwischen zwei gleichermaßen belasteten Optionen)",
+    "die Verantwortungszuweisung (Festlegung, wer für Folgen einsteht)",
+    "rechtlich zulässig vs. gesellschaftlich legitim (Zwei-Ebenen-Unterscheidung)",
+    "die Freigabe (behördliche oder unternehmerische Zulassung eines Systems)",
+    "etwas auf jemanden abschieben (Verantwortung ungerechtfertigt übertragen)",
+    "die Restfehlerquote (akzeptierte verbleibende Fehlerwahrscheinlichkeit)"
+   ],
+   "usefulExpressions": [
+    "Ich würde zwei Fragen trennen: Was ist rechtlich zulässig, und was findet gesellschaftlich noch Legitimation?",
+    "Die statistische Argumentation beantwortet die Risikofrage, aber nicht die Zurechnungsfrage.",
+    "Verantwortung entsteht nicht im Unfallmoment, sondern an den Freigabepunkten davor.",
+    "Wer nur fragt ‚wer geht ins Gefängnis‘, verwechselt Strafe mit Verantwortungsarchitektur.",
+    "Eine vertretbare Position muss sagen, welche Restfehlerquote sie warum akzeptiert – Schweigen dazu ist auch eine Entscheidung."
+   ],
+   "grammarPatterns": [
+    "Deontische Modalverben differenziert: ‚darf‘ (Zulässigkeit), ‚sollte‘ (Legitimität), ‚muss‘ (Architektur-Pflicht)",
+    "Zwei-Ebenen-Syntax: ‚Ich würde X von Y trennen: erstens …, zweitens …‘",
+    "Konzessiv vor Korrektur: ‚So berechtigt die Risikobilanz ist, sie beantwortet die Zurechnungsfrage nicht.‘",
+    "Nominalstil für Abstrakta: ‚die Verantwortungszuweisung‘, ‚die Zurechnungsfrage‘, ‚die Freigabearchitektur‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Wohin verlagert die Entwicklungschefin die Verantwortung?",
+     "options": [
+      "Auf die Instanzen, die das System freigeben",
+      "Auf die Programmierer, die den Code schreiben",
+      "Auf den Algorithmus, der die Entscheidung ausführt",
+      "Auf die Versicherungen, die den Schaden regulieren"
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Verantwortung bleibt menschlich-institutionell: bei den Freigebenden"
+     ]
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum beantwortet die statistische Argumentation die Frage des Publikumsgasts nicht?",
+     "options": [
+      "Weil Statistiken im Straßenverkehr grundsätzlich unbrauchbar sind.",
+      "Weil die Entwicklungschefin die Frage bewusst ignoriert hat.",
+      "Weil der Publikumsgast keine Zahlen versteht.",
+      "Weil sie die Risikofrage (‚wie oft passiert es?‘) beantwortet, nicht die Zurechnungsfrage (‚wer steht dafür gerade?‘), nach der gefragt wurde."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Ebenen verwechselt: Häufigkeit ersetzt keine Verantwortungsarchitektur"
+     ]
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welches Kriterium nennt die Entwicklungschefin für den Vergleich von System- und Menschfehlern?",
+     "options": [
+      "Nur die absolute Zahl der Fehler",
+      "Häufigkeit und Verteilung der Fehler",
+      "Die Schwere einzelner Unfälle",
+      "Die Kosten der Schadensregulierung"
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "‚seltener und besser verteilt‘ = Frequenz plus Verteilungsgerechtigkeit"
+     ]
+    }
+   ],
+   "speakingTask": "Antworten Sie dem Publikumsgast in 90 Sekunden: Nehmen Sie die emotionale Berechtigung der Frage ernst, erklären Sie den Unterschied zwischen Strafe und Verantwortungsarchitektur und benennen Sie, wer Ihrer Position nach bei der Freigabe welche Prüfpflicht trägt.",
+   "interactionTask": "Die Entwicklungschefin hakt nach: ‚Akzeptieren Sie denn irgendeine Restfehlerquote größer null – ja oder nein?‘ Weichen Sie dem Entweder-oder nicht aus: Nennen Sie eine Bedingung, unter der eine Quote über null für Sie vertretbar ist, und eine, unter der sie es nicht ist.",
+   "expectedResponseCharacteristics": [
+    "Emotionale Ebene der Frage wird gewürdigt, bevor die Begriffsebene geklärt wird",
+    "Dilemma wird als solches benannt statt aufgelöst zu werden",
+    "Eigene Position legt Abwägungskriterien offen (welche Quote, warum, unter welchen Bedingungen)",
+    "Keine Ausflucht in ‚das muss die Politik entscheiden‘ ohne eigene Begründung"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Wenn das Auto einen Fehler macht, ist eben die Firma schuld, fertig.",
+    "verdict": "Verständlich, aber ‚die Firma‘ ist eine Abkürzung, die genau die Frage überspringt, um die es geht: welche Instanz mit welcher Prüfpflicht. Stärker: ‚Verantwortung würde ich an den Freigabepunkten verorten: Wer das System zulässt, ohne seine Restfehlerquote offenzulegen, trägt die Verantwortung – nicht das System selbst.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Differenzierte Panel-Antwort",
+     "text": "Ihre Frage verdient eine ehrliche Antwort: Auf ‚wer geht ins Gefängnis‘ lautet sie heute meist ‚niemand‘ – und genau das ist das Defizit, nicht die Technik. Ich würde Strafe und Verantwortung trennen: Strafbar macht sich, wer eine Prüfpflicht verletzt; aber Verantwortung beginnt früher, an den Freigabepunkten. Deshalb plädiere ich dafür, dass jede Freigabe eine benannte Restfehlerquote samt Begründung enthalten muss. Dann ist im Unfallmoment nicht mehr strittig, wer wofür eingestanden ist."
+    },
+    {
+     "register": "Kompakte Zuspitzung",
+     "text": "Die Gefängnisfrage zielt auf Strafe, aber das eigentliche Problem ist die Verantwortungslücke davor: Wer freigibt, muss vorher sagen, welche Fehlerquote er warum für vertretbar hält."
+    }
+   ],
+   "errorClassifications": [
+    "INTERPRETATION",
+    "REGISTER",
+    "SENTENCE_FORMULATION"
+   ],
+   "correctionGuidance": "Ethische C1-Argumentation scheitert meist an zwei Stellen: Ebenen werden vermischt (Risiko mit Zurechnung, Strafe mit Verantwortung) oder das Dilemma wird rhetorisch weggelöst (‚Technik rettet Leben‘ / ‚Computer gehören nicht ans Steuer‘). Die starke Position benennt das Dilemma, legt ihre Kriterien offen und graduiert: ‚vertretbar unter der Bedingung, dass …‘.",
+   "transferTask": "Übertragen Sie die Struktur auf ein zweites Dilemma (z. B. KI in der Bewerberauswahl oder Gesichtserkennung im öffentlichen Raum): Formulieren Sie schriftlich die zwei Ebenen (Zulässigkeit/Legitimität), Ihre Bedingung für Vertretbarkeit und die Instanz, der Sie die Prüfpflicht zuweisen.",
+   "delayedRetrievalTarget": "Risikofrage ≠ Zurechnungsfrage / Verantwortung an Freigabepunkten / ‚vertretbar unter der Bedingung, dass …‘ / Restfehlerquote offenlegen",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_sustainability_09",
+   "scenarioFamilyId": "fam_sustainability",
+   "title": "Transformationsdialog: Werksschließung abfedern — Szenarien, Zugeständnisse, Zeitachsen verhandeln",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Strukturwandel-Gespräch: Interessen bündeln, Szenarien mit Bedingungen formulieren, Übergänge gestalten",
+   "context": "SUSTAINABILITY",
+   "subRegister": "Runder Tisch Wirtschaftsförderung / Betriebsrat / Investor",
+   "difficulty": "C1.2",
+   "visualSceneType": "TRANSFORMATION_WORKSHOP",
+   "learningObjective": "Ein Strukturwandel-Gespräch um eine Werksschließung konstruktiv steuern: Beschäftigungs-, Standort- und Investitionsinteressen sauber auseinanderhalten, Zukunftsszenarien mit Bedingungen und Zeitachsen formulieren und einen Übergang skizzieren, der Verlierer nicht unsichtbar macht.",
+   "germanInput": "Am Runden Tisch: Der Betriebsrat des schließenden Zuliefererwerks sagt: ‚Vierzig Jahre haben hier Leute Verbrennerteile gebaut. Einen ‚geordneten Übergang‘ gibt es nur, wenn die Belegschaft ihn mitgestaltet – nicht, wenn man sie mit Transfergesellschaften abschiebt.‘ Die Wirtschaftsförderung: ‚Der Green-Tech-Investor bringt 300 Arbeitsplätze, aber er braucht in sechs Monaten eine Ansiedlungszusage.‘ Der Investor: ‚Wir übernehmen gern Fachkräfte, aber nicht tarifliche Altregelungen.‘",
+   "audioRequirements": {
+    "deliveryStyle": "Drei Stellungnahmen mit unterschiedlicher Dringlichkeit; gedämpfte, verhandelnde Atmosphäre",
+    "speakerCount": 3,
+    "regionalVariety": "Standarddeutsch (Wirtschafts- und Arbeitsweltregister)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Betriebsratsvorsitzende",
+     "role": "Interessenvertretung der Belegschaft",
+     "personality": "Erfahren, misstraut wohlklingende Übergangsversprechen",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Wirtschaftsförderer",
+     "role": "Stadt / Region",
+     "personality": "Vermittelnd, aber unter Ansiedlungsdruck",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Investorin",
+     "role": "Green-Tech-Unternehmen",
+     "personality": "Freundlich bestimmt, offen über die eigenen Grenzen",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Betriebsrat",
+     "line": "Einen ‚geordneten Übergang‘ gibt es nur, wenn die Belegschaft ihn mitgestaltet – nicht, wenn man sie mit Transfergesellschaften abschiebt.",
+     "cue": "Mitgestaltung als Bedingung, Transfergesellschaft kritisiert"
+    },
+    {
+     "speaker": "Wirtschaftsförderung",
+     "line": "Der Investor bringt 300 Arbeitsplätze, aber er braucht in sechs Monaten eine Ansiedlungszusage.",
+     "cue": "Zeitdruck + Chancenfenster benannt"
+    },
+    {
+     "speaker": "Investorin",
+     "line": "Wir übernehmen gern Fachkräfte, aber nicht tarifliche Altregelungen.",
+     "cue": "Kooperationsangebot mit klarer Grenze"
+    }
+   ],
+   "transcript": "Runder Tisch: Betriebsrat verlangt Mitgestaltung statt Abschieben in Transfergesellschaften, Stadt wirbt mit 300 Stellen und Sechs-Monats-Frist, Investorin übernimmt Fachkräfte, aber keine Alttarife.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Die Leut' wollen doch einfach nur wissen, wo's hingeht.",
+     "standard": "Die Leute wollen doch einfach nur wissen, wo es hingeht.",
+     "note": "Reduktionen im emotionalen Teil der Verhandlung (‚Leut'‘, ‚wo's‘) verstehen; im Protokoll ausformulieren."
+    }
+   ],
+   "vocabulary": [
+    "die Transfergesellschaft (befristete Auffangstruktur für Beschäftigte nach Entlassung)",
+    "die Ansiedlungszusage (verbindliche Standortentscheidung eines Investors)",
+    "tarifliche Altregelungen (Bestandsschutz-Tarifrechte, die Investoren oft ablehnen)",
+    "der geordnete Übergang (beschönigend umkämpfte Formel für Schließung mit Sozialplan)",
+    "ein Szenario mit Bedingungen versehen (Option nur unter Auflagen anbieten)",
+    "jemanden irgendwohin abschieben (ungewollt wegverlagern, ohne Mitbestimmung)"
+   ],
+   "usefulExpressions": [
+    "Ich schlage vor, die sechs Monate nicht als Ultimatum, sondern als Arbeitsfenster mit Zwischenschritten zu verhandeln.",
+    "Ein Szenario ließe sich so formulieren: Ansiedlung zugesagt, wenn bis Monat X ein Qualifizierungspfad für mindestens Y Beschäftigte steht.",
+    "Die Übergangsregelung darf kein Parkplatz sein, sondern braucht eine Ausgangstür: konkrete Vermittlungsziele mit Terminen.",
+    "Wo tarifliche Altregelungen nicht übernommen werden, muss benannt werden, was stattdessen gilt – Schweigen darüber erzeugt Misstrauen.",
+    "Wenn die Belegschaft den Übergang mitgestaltet, sinkt die Gefahr, dass das Vorhaben an der Akzeptanz scheitert."
+   ],
+   "grammarPatterns": [
+    "Szenario-Konditionale mit Konjunktiv II: ‚Ein Szenario ließe sich so formulieren: …, wenn …‘",
+    "Prognose mit Futur II-Absicherung: ‚Bis dahin werden die Qualifizierungspfade weitgehend etabliert sein – so der Plan.‘",
+    "Nominalisierung ökonomischer Prozesse: ‚die Ansiedlungszusage‘, ‚der Stellenabbau‘, ‚die Mitgestaltung‘",
+    "Konzessive Rahmung von Kompromissgrenzen: ‚So kooperationsbereit die Investorin ist, tarifliche Altregelungen schließt sie aus.‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum setzt der Betriebsrat ‚geordneter Übergang‘ in Anführungszeichen?",
+     "options": [
+      "Weil er den Fachbegriff falsch findet.",
+      "Weil er eine Übergangslösung grundsätzlich ablehnt.",
+      "Weil er damit eine beschönigende Formel markiert, die in der Vergangenheit Entlassungen ohne echte Mitbestimmung verdeckt hat.",
+      "Weil er eine offizielle Begriffsklärung der Stadt zitiert."
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Anführungszeichen als Distanzierung: Der Begriff verspricht Ordnung, die es bisher nicht gab"
+     ]
+    },
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche drei Interessen müssen in einer Lösung gleichzeitig bedacht werden?",
+     "options": [
+      "Mitgestaltung und Beschäftigungssicherung der Belegschaft, das Zeitfenster der Stadt und die Tarifgrenzen der Investorin",
+      "Gewinnmaximierung, Steueraufkommen und Grundstückspreise",
+      "Image der Region, Wahlergebnisse und Fördermittel",
+      "Produktionskosten, Energiepreise und Logistik"
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Beschäftigteninteresse + kommunales Zeitfenster + Investorengrenze"
+     ]
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche Bedingung verknüpft die Wirtschaftsförderung mit den 300 neuen Arbeitsplätzen?",
+     "options": [
+      "Die Belegschaft muss vorher komplett umgelernt sein.",
+      "Der Investor verlangt eine Lohnkostenzusage.",
+      "Die Stadt muss die Transfergesellschaft finanzieren.",
+      "Innerhalb von sechs Monaten muss eine Ansiedlungszusage vorliegen."
+     ],
+     "correctIndex": 3,
+     "acceptableInterpretations": [
+      "Ansiedlungszusage binnen sechs Monaten als Zeitfenster"
+     ]
+    }
+   ],
+   "speakingTask": "Entwerfen Sie als Vermittlerin oder Vermittler ein Verhandlungs-Szenario (ca. 2 Minuten): Ansiedlungszusage, Qualifizierungs- und Übernahmepfad für die Belegschaft und der Umgang mit den Altregelungen – jedes Element mit Bedingung und Zeitmarke.",
+   "interactionTask": "Der Betriebsrat sagt: ‚Sie reden wie ein Prospekt. Sagen Sie konkret, was nach den sechs Monaten mit den Beschäftigten über 55 passiert.‘ Antworten Sie ohne Schönfärberei: Benennen Sie, was Sie zusagen können, was Sie nicht zusagen können, und welche Absicherung Sie stattdessen anbieten.",
+   "expectedResponseCharacteristics": [
+    "Szenarien tragen Bedingungen und Zeitmarken statt allgemeiner Zuversicht",
+    "Die Grenzen der eigenen Zusagefähigkeit werden offengelegt",
+    "Verlierer des Übergangs werden benannt und abgesichert, nicht wegmoderiert",
+    "Sachlicher Verhandlungston bleibt auch unter Druck erhalten"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "Es werden schon neue Jobs kommen, die Region war schon immer stark.",
+    "verdict": "Verständlich, aber Zuversicht ohne Bedingung ist im Verhandlungskontext unglaubwürdig. Stärker: ‚Ich kann nicht versprechen, dass jeder seinen alten Platz behält. Ich kann zusagen: Ansiedlung mit Qualifizierungspfad für mindestens die Hälfte der Belegschaft bis Monat X – und für die übrigen eine Vermittlungszusage mit Terminliste statt einer allgemeinen Beruhigung.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Vermittelndes Szenario (Runder Tisch)",
+     "text": "Ich schlage ein Paket mit drei verbundenen Bedingungen vor. Erstens: Die Stadt erteilt die Ansiedlungszusage, sobald die Investorin einen Übernahme- und Qualifizierungspfad für mindestens 40 Prozent der aktuellen Belegschaft bis zum Standortstart verbindlich unterschreibt. Zweitens: Wo Altregelungen nicht fortgelten, wird ein Transitzuschuss über 24 Monate vereinbart – kein Ersatztarif, aber eine benannte Brücke. Drittens: Für Beschäftigte, für die der Pfad nicht greift, richten Stadt und Region eine Vermittlungsstelle mit monatlich berichteten Ergebnissen ein. Das macht den Übergang nicht schmerzlos, aber überprüfbar – und Überprüfbarkeit ist hier die Währung."
+    },
+    {
+     "register": "Offene Grenzen-Antwort auf Nachhaken",
+     "text": "Ehrlich: Eine Garantie, dass alle über 55 übernommen werden, kann ich nicht geben, und wer sie verspricht, täuscht. Was ich anbieten kann: einen finanzierten Umschulungstopf mit Altersfreigrenze, eine vorrangige Vermittlung bei den Zulieferern der Region und eine Zwischenbilanz nach drei Monaten, bei der Sie am Tisch sitzen."
+    }
+   ],
+   "errorClassifications": [
+    "SITUATIONAL_UNDERSTANDING",
+    "INTERACTION",
+    "NATURALNESS"
+   ],
+   "correctionGuidance": "In Transformationsgesprächen ist Glaubwürdigkeit die knappe Ressource: Bedingungslose Zuversicht (‚es werden schon Jobs kommen‘) zerstört sie, benannte Grenzen bauen sie auf. Die C1-Leistung liegt in der Szenario-Syntax – Option + Bedingung + Zeitmarke – und in der Fähigkeit, Verlierer des Übergangs explizit zu adressieren statt sie in Formeln wie ‚geordneter Übergang‘ verschwinden zu lassen.",
+   "transferTask": "Entwerfen Sie ein Szenario-Paket für einen anderen Strukturwandel (z. B. Schließung eines Einkaufszentrums oder Umstellung einer Druckerei auf Digital): drei Elemente mit je einer Bedingung und einer Zeitmarke, plus eine ehrliche Grenzziehung (‚das kann ich nicht zusagen, dafür biete ich …‘).",
+   "delayedRetrievalTarget": "Szenario = Option + Bedingung + Zeitmarke / Transfergesellschaft vs. Mitgestaltung / Grenzen der eigenen Zusage offenlegen / Überprüfbarkeit als Vertrauenswährung",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  },
+  {
+   "id": "yr_intercultural_10",
+   "scenarioFamilyId": "fam_intercultural_mobility",
+   "title": "Onboarding in Deutschland: Ungeschriebene Regeln entschlüsseln — Feedback, Feierabend, Verbindlichkeit",
+   "skill": "SITUATIONAL_PRAGMATICS",
+   "subskill": "Interkulturelle Arbeitswelt: implizite Erwartungen lesen, direktes Feedback einordnen, eigene Grenzen registertreu setzen",
+   "context": "INTERCULTURAL_MOBILITY",
+   "subRegister": "Mentoring-Gespräch im Unternehmen (internationales Onboarding)",
+   "difficulty": "C1.1",
+   "visualSceneType": "ONBOARDING_LOUNGE",
+   "learningObjective": "Ungeschriebene Regeln der deutschen Arbeitskultur (direktes Feedback, Feierabendkultur, Verbindlichkeit bei Zusagen) als System statt als Eigenheiten verstehen, Fehldeutungen vermeiden und angemessen darauf reagieren, ohne die eigene Identität aufzugeben.",
+   "germanInput": "Ihre Mentorin sagt im zweiten Onboarding-Gespräch: ‚Zwei Dinge, die niemand aufschreibt: Wenn Ihnen hier jemand im Meeting direkt sagt, dass ein Vorschlag nicht funktioniert, ist das keine Kritik an Ihnen, sondern eine Einladung, es besser zu machen. Und nehmen Sie den Feierabend ernst – wer dauernd um acht noch Mails schreibt, gilt nicht als besonders engagiert, sondern als schlecht organisiert. Ach ja: ‚Da müssen Sie dranbleiben‘ heißt bei Frau Berger: Sie erwartet ein Ergebnis, nicht drei Zwischenmeldungen.‘",
+   "audioRequirements": {
+    "deliveryStyle": "Freundliches, aber bestimmtes Mentoring; Tempo mittel, Betonung auf den Schlüsselregeln",
+    "speakerCount": 2,
+    "regionalVariety": "Standarddeutsch (Unternehmensregister, ungezwungen)",
+    "ttsDisclosure": "Synthetische Vorschau",
+    "nativeAudioAsset": ""
+   },
+   "speakers": [
+    {
+     "name": "Mentorin",
+     "role": "Erfahrene Kollegin, Onboarding-Patin",
+     "personality": "Herzlich-direkt, übersetzt implizite Regeln ohne Verurteilung",
+     "variety": "Standarddeutsch"
+    },
+    {
+     "name": "Neue/r Kollege/in",
+     "role": "Internationale Fachkraft im Onboarding",
+     "personality": "Aufmerksam, unsicher, ob Direktheit Ablehnung bedeutet",
+     "variety": "Standarddeutsch"
+    }
+   ],
+   "transcriptTurns": [
+    {
+     "speaker": "Mentorin",
+     "line": "Wenn Ihnen hier jemand im Meeting direkt sagt, dass ein Vorschlag nicht funktioniert, ist das keine Kritik an Ihnen, sondern eine Einladung, es besser zu machen.",
+     "cue": "Regel 1: Direktheit = Sachbezug, nicht Beziehungsverletzung"
+    },
+    {
+     "speaker": "Mentorin",
+     "line": "Wer dauernd um acht noch Mails schreibt, gilt nicht als besonders engagiert, sondern als schlecht organisiert.",
+     "cue": "Regel 2: Feierabendkultur dreht das Engagement-Signal um"
+    },
+    {
+     "speaker": "Mentorin",
+     "line": "‚Da müssen Sie dranbleiben‘ heißt bei Frau Berger: Sie erwartet ein Ergebnis, nicht drei Zwischenmeldungen.",
+     "cue": "Regel 3: Floskeln personenspezifisch entschlüsseln"
+    }
+   ],
+   "transcript": "Mentoring: Direktes Feedback als Sachkritik verstehen, Feierabend als Produktivitätsnorm, ‚dranbleiben‘ personenspezifisch als Ergebniserwartung entschlüsseln.",
+   "connectedSpeechReductions": [
+    {
+     "spoken": "Da müss'n Se dranbleiben.",
+     "standard": "Da müssen Sie dranbleiben.",
+     "note": "Typische Schnellsprech-Form (‚müss'n Se‘); die Floskel selbst bleibt gleich, nur die Erwartung dahinter ist entscheidend."
+    }
+   ],
+   "vocabulary": [
+    "die Feierabendkultur (klare Trennung von Arbeit und Privatzeit als Norm)",
+    "direktes Feedback (sachbezogene Kritik ohne Beziehungsverletzung)",
+    "die Verbindlichkeit (Zusagen gelten; ‚vielleicht‘ gilt oft als höfliches Nein)",
+    "dranbleiben / hartnäckig bleiben (eine Sache bis zum Ergebnis verfolgen)",
+    "unwritten rules / ungeschriebene Regeln (implizite Erwartungen ohne Belehrung)",
+    "etwas gilt als … (soziale Deutungskonvention: ‚gilt als schlecht organisiert‘)"
+   ],
+   "usefulExpressions": [
+    "Ich lese Ihre Kritik am Vorschlag als Einladung, ihn zu verbessern – nicht als Urteil über mich.",
+    "Danke für die Direktheit; was genau müsste ich ändern, damit es funktioniert?",
+    "Ich bleibe an dem Thema dran und melde mich mit einem Ergebnis, nicht mit Zwischenständen.",
+    "Gilt das ‚dranbleiben‘ hier als Ergebniserwartung oder als Bitte um regelmäßige Updates?",
+    "Ich habe gelernt, dass sichtbare Überstunden hier eher als Organisationsschwäche gelten – stimmt das auch in diesem Team?"
+   ],
+   "grammarPatterns": [
+    "Deutungsrahmen mit ‚gelten als‘: ‚Dauerpräsenz gilt als schlecht organisiert‘ – Konvention statt Fakt",
+    "Doppelte Negationskorrektur: ‚keine Kritik an Ihnen, sondern eine Einladung‘ – Sache vs. Person trennen",
+    "Nominalisierung impliziter Normen: ‚die Feierabendkultur‘, ‚die Ergebniserwartung‘, ‚die Verbindlichkeit von Zusagen‘",
+    "Prüffrage mit indirektem Fragesatz: ‚Gilt das ‚dranbleiben‘ hier als Ergebniserwartung oder als Bitte um Updates?‘"
+   ],
+   "comprehensionTasks": [
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum gilt dauerhaftes Mail-Schreiben um 20 Uhr laut Mentorin als schlechtes Signal?",
+     "options": [
+      "Weil die IT-Abteilung nach 18 Uhr keine Mails mehr zustellt.",
+      "Weil sichtbare Überstunden in dieser Kultur als mangelnde Arbeitsorganisation gelesen werden, nicht als Engagementbeweis.",
+      "Weil Abendmails grundsätzlich unhöflich sind.",
+      "Weil Überstunden nicht vergütet werden."
+     ],
+     "correctIndex": 1,
+     "acceptableInterpretations": [
+      "Engagement-Signal ist umgekehrt: Grenzwahrung = Professionalität"
+     ]
+    },
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der gemeinsame Kern der drei Regeln?",
+     "options": [
+      "Deutsche Arbeitskultur ist kälter und distanzierter als andere.",
+      "Man sollte im ersten Jahr möglichst wenig auffallen.",
+      "Implizite Erwartungen folgen einem System – Sachbezug, Grenzwahrung, Verbindlichkeit –, das man lernen und aktiv prüfen kann.",
+      "Vorgesetzte kommunizieren grundsätzlich unklar."
+     ],
+     "correctIndex": 2,
+     "acceptableInterpretations": [
+      "Regeln sind dekodierbar und prüfbar, keine Willkür"
+     ]
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚Da müssen Sie dranbleiben‘ im Mund von Frau Berger konkret?",
+     "options": [
+      "Sie erwartet, dass die Sache ohne Umwege bis zum Ergebnis verfolgt wird.",
+      "Sie wünscht regelmäßige Zwischenberichte zum Fortschritt.",
+      "Sie will das Thema gemeinsam bearbeiten.",
+      "Sie stellt die Dringlichkeit der Aufgabe infrage."
+     ],
+     "correctIndex": 0,
+     "acceptableInterpretations": [
+      "Ergebniserwartung statt Prozessmeldungen"
+     ]
+    }
+   ],
+   "speakingTask": "Rollenspiel: Ihr Teamlead kritisiert Ihren Vorschlag im Meeting direkt (‚So funktioniert das nicht‘). Antworten Sie in 45-60 Sekunden: Kritik als Sachbezug einordnen, eine konkrete Verbesserungsfrage stellen und einen klaren nächsten Schritt mit Ergebnisversprechen formulieren – ohne sich zu rechtfertigen oder zu entschuldigen.",
+   "interactionTask": "Ein Kollege aus derselben internationalen Kohorte klagt: ‚Hier ist jede Kritik ein Angriff, ich werde dauernd kleingemacht.‘ Helfen Sie ihm, die Situation interkulturell einzuordnen – ohne die Möglichkeit echter Fehler im Team von vornherein auszuschließen.",
+   "expectedResponseCharacteristics": [
+    "Kritik wird sachlich aufgenommen und in eine Verbesserungsfrage übersetzt",
+    "Keine übertriebene Rechtfertigung oder Entschuldigungskaskade",
+    "Unsichere Deutungen werden aktiv geprüft (‚Gilt das als …?‘), statt still fehlinterpretiert zu werden",
+    "Eigene Grenzen (z. B. Erreichbarkeit am Abend) werden registertreu und selbstverständlich gesetzt"
+   ],
+   "understandableBaseline": {
+    "userPhrase": "In Deutschland sind alle im Job sehr direkt und unfreundlich, das muss man aushalten.",
+    "verdict": "Verständlich, aber die Generalisierung blockiert das Lernen: Direktheit ist hier ein Sachbezugssystem, keine Unfreundlichkeit, und ‚aushalten‘ macht passiv. Stärker: ‚Direkte Sachkritik gilt hier als Arbeitsform, nicht als Beziehungssignal – ich kann sie prüfen (‚was müsste ich ändern?‘) statt sie zu ertragen.‘"
+   },
+   "acceptableAlternatives": [
+    {
+     "register": "Souveräne Reaktion im Meeting",
+     "text": "Verstanden – dann lassen Sie uns den Punkt konkret machen: Welcher Teil des Vorschlags scheitert zuerst, am Ablauf oder an den Kosten? Ich nehme das mit und komme bis Freitag mit einer überarbeiteten Fassung zurück, die genau das adressiert."
+    },
+    {
+     "register": "Einordnung gegenüber der Kollegin",
+     "text": "Ich hatte am Anfang dasselbe Gefühl. Was mir geholfen hat: Hier trennt man die Sache von der Person – ‚der Vorschlag funktioniert nicht‘ heißt nicht ‚du bist nicht gut‘. Ich frage inzwischen nach: ‚Was müsste ich ändern, damit es funktioniert?‘ Das nimmt den Ton raus und gibt mir etwas Konkretes. Wenn es trotzdem persönlich wird, ist das ein echtes Problem – aber ein anderes."
+    }
+   ],
+   "errorClassifications": [
+    "SITUATIONAL_UNDERSTANDING",
+    "INTERPRETATION",
+    "NATURALNESS"
+   ],
+   "correctionGuidance": "Interkulturelle Kompetenz auf C1 heißt: Deutungssysteme erkennen statt Eigenheiten zu sammeln. Drei Schritte: das Signal lesen (Direktheit als Sachbezug), die eigene Deutung aktiv prüfen (‚Gilt das hier als …?‘) und registertreu reagieren. Die Gefahr liegt in beiden Richtungen: Direktheit als Angriff zu lesen erzeugt Abwehr; sie als Freibrief für rüde Umgangsformen zu lesen, erzeugt Konflikte.",
+   "transferTask": "Sammeln Sie eine Woche lang drei echte Beobachtungen aus Ihrem Arbeits- oder Studienalltag, in denen implizite Erwartungen eine Rolle spielten: Notieren Sie je Signal, Ihre erste Deutung, eine Prüffrage (‚Gilt das hier als …?‘) und die bestätigte oder korrigierte Regel.",
+   "delayedRetrievalTarget": "Direktheit = Sachbezug, nicht Beziehungssignal / Feierabend als Professionalitätsnorm / ‚dranbleiben‘ aktiv als Ergebnis- oder Update-Erwartung prüfen / Deutung prüfen mit ‚Gilt das hier als …?‘",
+   "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
+  }
+ ],
+ "metadata": {
+  "version": "1.0",
+  "created": "2026-11-21",
+  "newFamilies": 10,
+  "newExercises": 10,
+  "domainsAdded": [
+   "ACADEMIC_RESEARCH",
+   "LEGAL_ADMINISTRATIVE",
+   "BUSINESS_CORPORATE",
+   "MEDICAL_HEALTH",
+   "MEDIA_JOURNALISM",
+   "CULTURAL_LITERARY",
+   "POLITICS_SOCIETY",
+   "DIGITAL_ETHICS",
+   "SUSTAINABILITY",
+   "INTERCULTURAL_MOBILITY"
+  ],
+  "estimatedTotalNewExercises": 23,
+  "exercisesByFamily": {
+   "fam_academic_research": 1,
+   "fam_legal_admin": 1,
+   "fam_business_corporate": 1,
+   "fam_medical_health": 1,
+   "fam_media_journalism": 1,
+   "fam_cultural_literary": 1,
+   "fam_politics_society": 1,
+   "fam_digital_ethics": 1,
+   "fam_sustainability": 1,
+   "fam_intercultural_mobility": 1
+  }
+ }
 }
