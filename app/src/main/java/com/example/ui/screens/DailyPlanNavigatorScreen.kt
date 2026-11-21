@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
@@ -31,6 +32,7 @@ import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.MonoTelemetryStyle
