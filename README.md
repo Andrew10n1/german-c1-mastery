@@ -4,36 +4,46 @@
 
 # German C1 Mastery
 
-An Android learning app for advanced German practice, with an evidence-driven controller that selects targeted remediation and revisits it with fresh assessments and delayed-transfer tasks.
+An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four distinct learning identities (Porsche 911 · AMG Red · Mercedes-EQ Cyan · BVB Dortmund).
 
-## Learning and assessment
+## What's new in v1.1.0
 
-- The controller uses scored evidence across grammar, vocabulary, reading, listening, speaking, writing, pragmatics, and transfer to plan skill-specific practice.
-- Activity completion is tracked separately from demonstrated mastery. Unscored work does not count as assessment evidence.
-- Reading remediation uses a new passage and scored comprehension questions. Speaking and writing remediation uses production prompts rather than only multiple-choice probes.
-- Assessment observations retain scores, dimensions, confidence, evaluator versions, and source context where available. Progress displays are personal estimates, not certified CEFR results.
-- Optional human-rated speaking benchmark records support personal comparison; external ratings and longitudinal learning effectiveness have not been established.
-- The bundled curriculum includes 36 visual-deck units, 15 mediation scenarios and an expanded bank with 72 new questions and 48 new phrase cards across all six pillars. The [content audit](docs/content-audit.md) documents what is loaded, what was improved, and the remaining gaps.
+### Controller-driven sessions (no more menu bloat)
+- Navigation reduced from **7 tabs → 2** — just **Session** and **Profil**
+- The diagnostic controller auto-selects your next lesson; you tap one button to start
+- Inline **"Warum?"** toggle shows the controller's rationale without leaving screen
+- Speaking is integrated as session beats, not a separate tab
+- Focus: goals set automatically, confirmed once in Profile
 
-## Adaptive content and resources
+### Visual-first learning experience
+- Every session wrapped in **theme-specific ambient visuals**: telemetry grid (Porsche), dyno curves (AMG), energy flow (EQ), pitch zones (BVB)
+- **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
+- **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
+- **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
 
-- The controller can discover and rank resources from curated RSS feeds, then use resource topics and summaries when generating original remediation content.
-- When a publisher includes full text in its RSS feed, that text may be passed transiently to Gemini as context. Source text is not stored in the app; generated tasks retain source attribution.
-- The app does not scrape around paywalls or download full article pages, video, or audio transcripts. Feeds that provide only excerpts remain excerpt-based.
-- Generated adaptive quizzes and speaking/writing prompts are versioned with model, prompt, source, and quality status. Approved prior versions can be restored after a bad version is rejected.
-- Open **Controller** from the home screen and choose **Steuerung** to refresh external resources or reorder, remove and add available beats in the next session. A refresh lists sources; it does not automatically turn an article into an exercise. Adaptive generation uses selected source context when available and still requires its existing quality checks. AI-generated content is not independently verified.
-- Queue edits are held in memory for the next session and are cleared after the session cycle, a diagnostic reset, or process restart. Regenerating the queue changes the selection/order of available material; it does not itself generate new exercises.
-- Open **Lernbibliothek** from Home to browse all loaded visual-deck units and open the existing lesson studio directly. The studio requires a real learner response before AI evaluation; its model answer is shown only as feedback and is never submitted as learner evidence.
+### State-of-the-art diagnostic engine
+- **3-point calibration sweep** aligned to Goethe/Telc exam structure (L1–L3)
+- **Bayesian mastery tracking** with learner confidence sigma
+- **Response-time automaticity classification** (FAST_CORRECT / MODERATE / LONG / RAPID_INCORRECT)
+- **5-step scaffolded remediation paths** per pillar: Diagnostic Probe → Core Theory → Visual Application → Speaking Transfer → Delayed Probe
+- **Persona-aware error strategies**: 5 error archetypes × 4 context tracks = 20 tailored interventions
+- **Non-binary evidence**: response time, hesitation markers, self-correction patterns fed into mastery calculation
+- **Dynamic AI content generation** across 8 C1 domains (Politics, Culture, Environment, Science, Economy, Law, Health, Education)
 
-## Data, audio, and experience
+## Architecture
 
-- Room migrations support the identified shipped database version 3 through the current schema version 10. The app persists assessment evidence, adaptive content versions, and daily app-activity history.
-- The weekly activity chart shows recorded app-activity days; it does not represent actual study minutes, mastery, or learning effectiveness.
-- Speaking features include PCM-based voice activity detection, speech-boundary timing where available, and grounded pronunciation evidence.
-- Textbook session beats include visual concept steps, contextual comparisons, formative recall and a sentence puzzle. These activities do not by themselves certify C1 mastery.
-- The app includes selectable Porsche, AMG, EQ, and BVB themes. The 42 personalized scenarios have no declared native recordings; synthetic speech is not a substitute for independently reviewed authentic listening practice.
+- **Navigation**: Single primary flow (Session) + settings (Profil)
+- **Theming**: 4 distinct visual identities, each with unique color palette, corner radii, icon glyphs, and session metaphors
+- **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
+- **Data**: Room persistence with migration from schema version 3 → 10
+- **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content
 
-Live Gemini/feed behavior, physical-device microphone and accessibility checks, and longitudinal learning outcomes still require validation outside the unit-test environment. On this ARM64 Linux sandbox, the full Robolectric suite compiles but cannot execute because Robolectric’s native runtime does not support Linux aarch64; run it on an x86_64 CI/device environment.
+## Learning & assessment
+
+- Evidence-driven controller selects targeted remediation across 6 pillars
+- Spaced retrieval (SRS) with custom power-law retrievability model
+- Delayed-transfer tasks verify retention at 24h+ intervals
+- Progress displays are personal estimates, not certified CEFR results
 
 ## Run locally
 
@@ -41,14 +51,46 @@ View the app in AI Studio: https://ai.studio/apps/266e85b4-361e-499a-b485-3f4345
 
 **Prerequisites:** [Android Studio](https://developer.android.com/studio)
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Launch the app, open **Profile → Gemini API**, create a personal Gemini API key at https://aistudio.google.com/app/apikey, and enter it there. The key is encrypted on the device and is not included in the APK or source tree.
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+1. Open Android Studio → **Open** → choose this project directory
+2. Launch, open **Profil → Gemini API**, create a key at https://aistudio.google.com/app/apikey
+3. Remove `signingConfig = signingConfigs.getByName("debugConfig")` from `app/build.gradle.kts`
+4. Run on emulator or device
+5. Tests: `:app:testDebugUnitTest`
 
-Run `:app:testDebugUnitTest` from Android Studio's Gradle tool window.
+Live Gemini requests go directly from the app to Gemini API using your own key. Firebase and App Check are not used. Users bear their own Google AI project quota.
 
-AI text, speech, audio evaluation, and Live requests go directly from the app to the Gemini API using the user's own key. Firebase, App Check, and a shared app credential are not used. Users are responsible for their Google AI project quota and billing.
+## Building releases
+
+A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed:
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The release job generates `app-debug.apk` and attaches it to the GitHub Release page.
+
+For production Play Store upload, sign with the upload keystore:
+
+```bash
+./gradlew bundleRelease \
+  -Pandroid.injected.signing.store.file=my-upload-key.jks \
+  -Pandroid.injected.signing.store.password=<STORE_PASSWORD> \
+  -Pandroid.injected.signing.key.alias=upload \
+  -Pandroid.injected.signing.key.password=<KEY_PASSWORD>
+```
+
+Outputs: `app/build/outputs/bundle/release/app-release.aab`
+
+## Content gaps (planned additions)
+
+The engine is ready; these content assets remain to add:
+- **P0** Mediation speaking module (Goethe T2 format)
+- **P0** Formal writing templates (Stellungnahme, Brief)
+- **P0** Long-form authentic reading texts (600–1000 words)
+- **P0** Goethe mock exam audio sets
+- **P1** Relativsatz visual module
+- **P1** Passiv/Partizipialkonstruktionen module
+- **P2** 500+ general C1 collocations across 10 Goethe domains
+
+See [docs/content-audit.md](docs/content-audit.md) for full details.

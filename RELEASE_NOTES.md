@@ -1,0 +1,75 @@
+# German C1 Mastery v1.1.0 — Release Notes
+
+## What's New
+
+### Navigation Restructured
+- Reduced from 7 navigation targets to 2 primary tabs: **Session** and **Profil**
+- Removed standalone Controller ("Warum?"), Explore, Speak, Outcomes, Library tabs
+- Speaking integrated as beats within sessions instead of separate tab
+- Profile is now the only settings destination (themes, goals, context tracks)
+
+### Controller-Driven Sessions
+- Controller auto-selects the best next session based on diagnostic state
+- One-tap "Session starten" button — no menu choices required
+- Inline "Warum?" toggle expands rationale without leaving screen
+- Quick status chips show C1 Index, Readiness, Exam score, Streak at a glance
+
+### Visual-First Learning Experience
+Each session now wrapped in theme-specific visual identity:
+
+| Theme | Session Metaphor | Visual Language |
+|-------|-----------------|-----------------|
+| Porsche 911 | Track Session | Telemetry grid, sector markers, lap timing |
+| AMG Red | Performance Run | Dyno curves, performance metrics |
+| Mercedes-EQ Cyan | Electric Sprint | Energy flow lines, regeneration indicators |
+| BVB Dortmund | Training Drill | Pitch zones, tactical formation view |
+
+New visual components:
+- `VisualLessonModuleScreen` — full-screen immersive lessons with animated diagrams
+- `VisualMemoryCard` — Imprint-style SRS cards with visual memory battery
+- `VisualStoryModule` — scene-based visual metaphors (transform flow, spectrum, matrix, pipeline)
+- `VisualGrammarDiagrams` — 8 interactive diagram types for grammar rules
+- `VisualSessionBeat` — unified beat renderer replacing disconnected individual screens
+
+### Engine Upgrades
+
+**Diagnostic Controller:**
+- 3-point calibration sweep (Goethe/Telc L1–L3 aligned)
+- Bayesian posterior mastery updates
+- Learner confidence sigma tracking
+- Response-time automaticity classification (FAST_CORRECT, MODERATE, LONG, RAPID_INCORRECT)
+
+**Adaptive Remediation Planner:**
+- 5-step scaffolded paths: Diagnostic Probe → Core Theory → Visual Application → Speaking Transfer → Delayed Probe
+- Per-step visual diagram hints mapped to pillar type
+
+**Gemini AI Content Generation:**
+- Dynamic domain-specific content for 8 domains: Politics, Culture, Environment, Science, Economy, Law, Health, Education
+- Context-track adaptation (Engineering, Coaching, Social, General)
+- Cache-aware retrieval with content gate validation
+
+**Error Pattern Engine:**
+- Persona-aware remediation strategies per archetype × context track
+- 5 error archetypes (Case Government, Word Order/Klammer, Register/Collocation, Mood/Modality, Participle Agreement) × 4 tracks = 20 tailored strategies
+
+**Learning Evidence Rules:**
+- Non-binary evidence: response time, hesitation markers, self-correction count/types, automaticity index
+- Dynamic evidence weight calculation
+- Translation risk detection from long RT + low automaticity
+
+## Version
+- **Version Code:** 3
+- **Version Name:** 1.1.0
+- **Application ID:** com.aistudio.germanc1.vxmqpl
+- **Min SDK:** 24
+- **Target SDK:** 36
+
+## Known Content Gaps (Planned)
+The engine pipeline is ready; content assets to add:
+1. Mediation speaking module (Goethe T2 format) — Critical P0
+2. Formal writing templates (Stellungnahme, Brief, E-Mail) — P0
+3. Long-form authentic reading texts (600–1000 words) — P0
+4. Goethe mock exam audio sets — P0
+5. Relativsatz visual module — P1
+6. Passiv/Partizipialkonstruktionen module — P1
+7. 500+ general C1 collocations across 10 domains — P2
