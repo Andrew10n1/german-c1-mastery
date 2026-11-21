@@ -238,6 +238,9 @@ class DiagnosticController(
         return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
     }
 
+    suspend fun beginAuthenticLessonStage(lessonId: String, stageId: String): Boolean =
+        lessonDao?.activateNext(lessonId, stageId) != null
+
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
         val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
@@ -245,6 +248,19 @@ class DiagnosticController(
         val stage = owner.activateNext(lessonId, stageId)
             ?: return Result.failure(IllegalStateException("Lesson is already complete"))
         if (stage.stageId != stageId) return Result.failure(IllegalStateException("Complete the preceding stage first"))
+        // Recover the narrow crash window after scored evidence committed but before
+        // the completion link did. A stable evidence ID prevents duplicate mastery.
+        val saved = owner.evidence("lesson-evidence:$stageId")
+        if (saved != null && saved.isValid && saved.promptId == stageId && saved.skillId == stage.skillId) {
+            val raw = JSONObject(saved.rawEvidenceJson)
+            val dims = JSONObject(saved.dimensionsJson)
+            val scores = dims.keys().asSequence().filter { dims.opt(it) is Number }
+                .associateWith { dims.getInt(it) }
+            if (owner.completeNext(lessonId, stageId, saved.observationId, System.currentTimeMillis())) {
+                return Result.success(AdaptiveProductionAssessment(requireNotNull(saved.scorePercent), scores,
+                    raw.optString("feedbackDe"), raw.optString("nextStepDe"), saved.confidence, saved.evaluatorVersion))
+            }
+        }
         val json = JSONObject(stage.payloadJson)
         val skill = C1SkillDomain.fromId(stage.skillId)
             ?: return Result.failure(IllegalStateException("Unknown stage skill"))
@@ -263,7 +279,8 @@ class DiagnosticController(
                 pillar = mission?.mappedPillar, scorePercent = result.scorePercent,
                 dimensionsJson = JSONObject(result.dimensionScores).toString(),
                 rawEvidenceJson = JSONObject().put("lessonId", lessonId).put("stageId", stageId)
-                    .put("response", response).put("feedbackDe", result.feedbackDe).toString(),
+                    .put("response", response).put("feedbackDe", result.feedbackDe)
+                    .put("nextStepDe", result.nextStepDe).toString(),
                 evaluatorVersion = result.evaluatorVersion, confidence = result.confidence,
                 isValid = true, promptId = stageId, skillDomain = skill
             )

@@ -82,4 +82,21 @@ class AuthenticLessonPersistenceTest {
         assertFalse(dao.completeNext(first.lessonId, stages[0].stageId, "missing", 20L))
         assertEquals(stages[0], store.nextStage(first.lessonId))
     }
+    @Test fun startedTaskCannotBeReplacedByLateGeneration() = runBlocking {
+        val first = lesson()
+        val stages = dao.stages(first.lessonId)
+        assertEquals(1, dao.claimGeneration(first.lessonId, 20L))
+        assertNotNull(dao.activateNext(first.lessonId, stages.first().stageId))
+        dao.publishGenerated(first.lessonId, "{}", stages.associate { it.stageId to "{}" }, 30L)
+        assertEquals("FAILED", dao.get(first.lessonId)!!.generationState)
+        assertEquals(stages.map { it.payloadJson }, dao.stages(first.lessonId).map { it.payloadJson })
+    }
+
+    @Test fun killedJobExpiresToFallbackWithoutRetry() = runBlocking {
+        val first = lesson()
+        dao.claimGeneration(first.lessonId, 20L)
+        dao.expireAbandonedGeneration(21L)
+        assertEquals("FAILED", dao.get(first.lessonId)!!.generationState)
+        assertEquals(0, dao.claimGeneration(first.lessonId, 30L))
+    }
 }
