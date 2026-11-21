@@ -1140,6 +1140,7 @@ class DiagnosticController(
             errorStats = errorSnapshots,
             dominantErrorArchetype = dominantError,
             unresolvedMistakes = unresolvedMistakes,
+            resolvedMistakes = mistakes.filter { it.isResolved },
             prunedItems = prunedItems,
             directive = directive,
             dailySessionQueue = stintPlan.orderedBeats,
