@@ -139,7 +139,10 @@ class ExampleRobolectricTest {
             curriculum.getPersonalizedLibrary().exercises.size + curriculum.getAllGeneratedExercises().size,
             audit.totalMultiSpeakerScenarios
         )
-        assertEquals(curriculum.getMediaImmersionMissions().size, audit.totalLiveMediaMissions)
+        assertEquals(
+            curriculum.getMediaImmersionMissions().size + curriculum.getAuthenticListeningMissions().size,
+            audit.totalLiveMediaMissions
+        )
         assertEquals(4, audit.goetheExamMatrix.size)
     }
 
