@@ -29,6 +29,35 @@ val JetBrainsMonoFamily = FontFamily(
 )
 
 /**
+ * Editorial serif (Playfair Display) reserved for article surfaces:
+ * the piece's headline and its reading body. App chrome stays sans.
+ */
+val PlayfairDisplayFamily = FontFamily(
+    Font(R.font.playfair_display, FontWeight.Normal),
+    Font(R.font.playfair_display, FontWeight.Medium),
+    Font(R.font.playfair_display, FontWeight.SemiBold),
+    Font(R.font.playfair_display, FontWeight.Bold)
+)
+
+/** Article headline on editorial surfaces (reading mode, magazine cards). */
+val DsArticleTitle = TextStyle(
+    fontFamily = PlayfairDisplayFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 24.sp,
+    lineHeight = 30.sp,
+    letterSpacing = (-0.1).sp
+)
+
+/** Long-form reading body - magazine grade: serif, generous line height. */
+val DsReadingBody = TextStyle(
+    fontFamily = PlayfairDisplayFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 17.sp,
+    lineHeight = 28.sp,
+    letterSpacing = 0.1.sp
+)
+
+/**
  * Tabular monospace text style dedicated strictly to live timers, percentages & code metrics.
  */
 val MonoTelemetryStyle = TextStyle(

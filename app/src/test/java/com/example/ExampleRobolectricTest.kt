@@ -638,12 +638,14 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `single signature design provides dark violet palette with contrast`() {
+    fun `single signature design provides dark editorial palette with contrast`() {
         val palette = appVibePalette()
 
         assertTrue(palette.isDark)
-        assertEquals(Color(0xFF7C5CFF), palette.primaryAccent)
-        assertEquals(Color.White, contentColorOnAccent(palette.primaryAccent))
+        assertEquals(Color(0xFF101214), palette.canvasBg)
+        assertEquals(Color(0xFFD5FF55), palette.primaryAccent)
+        assertEquals(Color(0xFF101214), contentColorOnAccent(palette.primaryAccent))
+        assertEquals(Color(0xFFF2F0E9), palette.textPrimary)
         assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
         assertTrue(palette.heroDrawableRes != 0)
     }

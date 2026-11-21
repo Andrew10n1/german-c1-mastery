@@ -62,7 +62,13 @@ import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
 
 /**
- * German C1 Mastery design system ("Nachtfahrt" direction).
+ * German C1 Mastery design system ("Editorial Intelligence" direction).
+ *
+ * One design for the whole app: a premium German learning magazine crossed
+ * with an intelligent coach. Obsidian canvas, graphite cards, editorial-white
+ * type, one acid-lime signal color used with restraint (DsMood.PRIMARY, hero,
+ * CTA only). Article surfaces read in Playfair serif (DsArticleTitle /
+ * DsReadingBody in ui/theme/Type.kt); app chrome stays sans.
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
  * [MaterialTheme.shapes], so Porsche 911 / AMG / EQ / BVB keep their own

@@ -53,36 +53,38 @@ data class VibePalette(
 )
 
 /**
- * The single app design, derived from the reference style: dark canvas, violet
- * glow accent, clean glassy cards, strong stat surfaces. There are no
- * switchable themes; every screen consumes these tokens via LocalVibePalette.
+ * The single app design ("Editorial Intelligence"): a premium German learning
+ * magazine meets an intelligent coach - obsidian canvas, graphite cards,
+ * editorial-white type and one acid-lime signal color used with restraint.
+ * There are no switchable themes; every screen consumes these tokens via
+ * LocalVibePalette.
  */
 fun appVibePalette(): VibePalette = VibePalette(
     isDark = true,
-    canvasBg = Color(0xFF0A0A12),           // Deep violet-black canvas
-    cardSurface = Color(0xFF15151F),        // Clean dark card
-    elevatedSurface = Color(0xFF1D1D2B),    // Elevated container
-    imprintStageBg = Color(0xFF0C0C15),     // Session stage
-    imprintStageSurface = Color(0xFF171724),
-    imprintStageText = Color(0xFFF6F7FB),
-    imprintStageSubtext = Color(0xFFA6ADC2),
-    borderStroke = Color(0xFF2A2A3E),
-    primaryAccent = Color(0xFF7C5CFF),      // Signature violet glow
-    onPrimaryAccent = Color.White,
-    secondaryAccent = Color(0xFFC65CFF),    // Fuchsia highlight
-    onSecondaryAccent = Color.White,
-    tertiaryAccent = Color(0xFF4E8DFF),     // Electric blue
-    goldAccent = Color(0xFFF2BB54),         // Warm highlight
-    warningRed = Color(0xFFFF4D67),
-    textPrimary = Color(0xFFF4F6FA),
-    textSecondary = Color(0xFF9CA3BC),
-    heroTintTop = Color(0x30101022),
-    heroTintBottom = Color(0xEC0A0A12),
-    heroSecondaryAccent = Color(0xFF9D8CFF),      // Soft violet highlight
+    canvasBg = Color(0xFF101214),           // Obsidian canvas
+    cardSurface = Color(0xFF1A1D20),        // Graphite card
+    elevatedSurface = Color(0xFF262A2E),    // Slate elevated container
+    imprintStageBg = Color(0xFF0C0E10),     // Session stage, near-black
+    imprintStageSurface = Color(0xFF171A1D),
+    imprintStageText = Color(0xFFF2F0E9),
+    imprintStageSubtext = Color(0xFF9BA1A5),
+    borderStroke = Color(0xFF2E3236),
+    primaryAccent = Color(0xFFD5FF55),      // Acid lime - the one signal color, used with restraint
+    onPrimaryAccent = Color(0xFF101214),    // Dark ink on lime
+    secondaryAccent = Color(0xFF9BA1A5),    // Silver supporting accent
+    onSecondaryAccent = Color(0xFF101214),
+    tertiaryAccent = Color(0xFF7FB069),     // Muted editorial green (success states)
+    goldAccent = Color(0xFFE8C872),         // Warm editorial gold (rare highlights)
+    warningRed = Color(0xFFFF5F5F),
+    textPrimary = Color(0xFFF2F0E9),        // Editorial white
+    textSecondary = Color(0xFF9BA1A5),      // Silver
+    heroTintTop = Color(0x30101214),
+    heroTintBottom = Color(0xEC101214),
+    heroSecondaryAccent = Color(0xFFE9FFB0),      // Pale lime highlight for gradients
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x287C5CFF),
-    surfaceBorderRim = Color(0x18FFFFFF),
-    dockSurface = Color(0xF215151F)
+    ambientGlow = Color(0x1AD5FF55),        // Lime glow, dialed low - restraint
+    surfaceBorderRim = Color(0x14FFFFFF),
+    dockSurface = Color(0xF21A1D20)
 )
 
 // Legacy compatibility color tokens
