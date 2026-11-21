@@ -46,6 +46,8 @@ class CoachHomeScreenTest {
             }
         }
 
+        compose.onNodeWithText("Willkommen").assertExists()
+        compose.onNodeWithText("Hallo, Owner").assertDoesNotExist()
         compose.onNodeWithText("Weiter").assertExists()
         compose.onNodeWithText("Fokus", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Modul", substring = true).assertDoesNotExist()

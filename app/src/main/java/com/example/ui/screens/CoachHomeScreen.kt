@@ -86,7 +86,7 @@ fun CoachHomeScreen(
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Hallo, Owner", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+                    Text("Willkommen", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                     Text("Bereit für C1?", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                 }
                 IconButton(
