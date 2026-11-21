@@ -20,18 +20,23 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
+import com.example.R
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import java.text.SimpleDateFormat
@@ -97,25 +102,95 @@ fun CoachHomeScreen(
                     color = palette.textSecondary
                 )
             }
-            Box(
-                modifier = Modifier
-                    .testTag("open_profile_btn")
-                    .semantics { contentDescription = "Einstellungen öffnen" }
-                    .clip(CircleShape)
-                    .clickable(onClick = onOpenProfile)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                DsIconChip(
-                    icon = AppIcon.SETTINGS,
-                    mood = DsMood.NEUTRAL,
-                    size = 44.dp
+                // Daily streak ring — same gold ring the Tagesplan carries
+                DsProgressRing(
+                    progress = (controlState.streakDays.coerceAtLeast(1) % 8) / 7f,
+                    size = DsSpace.xxxl * 2,
+                    strokeWidth = DsSpace.xs + 2.dp,
+                    mood = DsMood.GOLD
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "${controlState.streakDays}",
+                            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.goldAccent
+                        )
+                        Text(
+                            text = "Streak",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .testTag("open_profile_btn")
+                        .semantics { contentDescription = "Einstellungen öffnen" }
+                        .clip(CircleShape)
+                        .clickable(onClick = onOpenProfile)
+                ) {
+                    DsIconChip(
+                        icon = AppIcon.SETTINGS,
+                        mood = DsMood.NEUTRAL,
+                        size = 44.dp
+                    )
+                }
+            }
+        }
+
+        // Featured session — the one thing to do today. Sector list and
+        // Tagesziel live fully in the Tagesplan destination so home stays light.
+        val directive = controlState.directive
+        DsHeroCard(mood = DsMood.PRIMARY, topArt = R.drawable.hero_editorial_focus) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                DsPill(text = directive.badgeText, mood = DsMood.PRIMARY)
+                if (directive.roiBadgeText.isNotBlank()) {
+                    DsPill(text = directive.roiBadgeText, mood = DsMood.GOLD)
+                }
+            }
+            Text(
+                text = directive.headline,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+            ) {
+                DsIconChip(icon = directive.targetPillar.icon, mood = DsMood.PRIMARY)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Fokus heute",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        text = directive.targetPillar.titleDe,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                DsPill(
+                    text = "$totalMinutes Min",
+                    mood = DsMood.SECONDARY,
+                    icon = AppIcon.TIMER
                 )
             }
         }
 
-        // Directive hero, daily goal, sector cards and the start CTA
-        TodayPlanSections(
-            controlState = controlState,
-            onStartSession = { onStartSession(totalMinutes) }
+        DsGlowButton(
+            text = "Session beginnen · $totalMinutes Min",
+            onClick = { onStartSession(totalMinutes) },
+            icon = AppIcon.PLAY,
+            enabled = queue.isNotEmpty(),
+            testTag = "start_session_btn"
         )
 
         // Adaptive task preparation states

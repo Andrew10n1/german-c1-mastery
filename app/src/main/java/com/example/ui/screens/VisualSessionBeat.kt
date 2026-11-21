@@ -558,6 +558,39 @@ private fun renderVisualMemoryBeat(
 }
 
 @Composable
+private fun AdaptiveProductionPracticeCard(
+    prompt: com.example.domain.model.AdaptiveProductionPrompt,
+    pillarColor: Color
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = pillarColor
+            )
+            Text(prompt.titleDe, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+            if (prompt.contextDe.isNotBlank()) {
+                Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+            }
+            Text(prompt.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            if (prompt.targetObjectiveDe.isNotBlank()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 @OptIn(ExperimentalLayoutApi::class)
 private fun renderVisualProductionBeat(
     beat: DailySessionBeat,
@@ -780,6 +813,30 @@ private fun renderVisualProductionBeat(
                             }
                     }
                 }
+            }
+
+            // Pronunciation / adaptive production practice attached to this beat:
+            // extra practice block, the existing exercise stays visible.
+            beat.adaptiveProductionPrompts.forEach { prompt ->
+                AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+            }
+        }
+    }
+
+    // Standalone adaptive production prompts without an eval task (Phase A
+    // authentic beats, pronunciation payloads) — learner-visible, completed
+    // via the bottom continue action.
+    if (beat.writingPrompt == null && beat.personalizedExercise == null &&
+        beat.adaptiveProductionPrompts.isNotEmpty()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            beat.adaptiveProductionPrompts.forEach { prompt ->
+                AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
             }
         }
     }
