@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
+import com.example.ui.theme.AccentStyle
+import com.example.ui.theme.StyleCrest
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.ProficiencyProfileSnapshot
@@ -164,6 +167,8 @@ fun ProfileScreen(
     onSaveLearnerProfile: (String) -> Unit,
     onRetryOfflineAssessments: () -> Unit,
     onDeleteAllLearnerData: () -> Unit,
+    accentStyle: AccentStyle = AccentStyle.DEFAULT,
+    onSelectAccentStyle: (AccentStyle) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -189,7 +194,8 @@ fun ProfileScreen(
         DsScreenHeader(
             kicker = "Dein Sprachprofil",
             title = "Wo du gerade stehst.",
-            subtitle = "Dein echtes Niveau aus bewerteten Antworten."
+            subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
+            trailing = { StyleCrest(style = accentStyle) }
         )
 
         // Dein Niveau — evaluated proficiency only; never XP, minutes or completions
@@ -351,6 +357,23 @@ fun ProfileScreen(
             title = "Einstellungen",
             modifier = Modifier.padding(top = DsSpace.md)
         )
+
+        // Dein Stil: accent swap only — no background/font/gradient changes
+        DsCard {
+            DsSectionHeader(title = "Dein Stil")
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                AccentStyle.entries.forEach { style ->
+                    StylePill(
+                        style = style,
+                        selected = accentStyle == style,
+                        onClick = { onSelectAccentStyle(style) }
+                    )
+                }
+            }
+        }
 
         DsCard {
             DsSectionHeader(title = "Optionaler Lernkontext")
@@ -595,6 +618,42 @@ fun ProfileScreen(
 }
 
 
+
+@Composable
+private fun StylePill(
+    style: AccentStyle,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val dotColor = style.accent ?: palette.primaryAccent
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) palette.elevatedSurface else Color.Transparent)
+            .border(
+                width = 1.dp,
+                color = if (selected) dotColor else palette.borderStroke,
+                shape = RoundedCornerShape(50)
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(10.dp)
+                .clip(CircleShape)
+                .background(dotColor)
+        )
+        Text(
+            text = style.labelDe,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = if (selected) palette.textPrimary else palette.textSecondary
+        )
+    }
+}
 
 @Composable
 private fun SelectablePill(

@@ -42,6 +42,7 @@ import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -238,6 +239,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
     private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
     private val _commanderConfig = MutableStateFlow(loadCommanderConfig())
+
+    // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
+    private val _accentStyle = MutableStateFlow(AccentStyle.fromId(contentPrefs.getString("accent_style", null)))
+    val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
+
+    fun selectAccentStyle(style: AccentStyle) {
+        _accentStyle.value = style
+        contentPrefs.edit().putString("accent_style", style.id).apply()
+    }
     private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 

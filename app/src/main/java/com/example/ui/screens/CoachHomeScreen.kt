@@ -57,6 +57,7 @@ fun CoachHomeScreen(
     onOpenProfile: () -> Unit = {},
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
+    accentStyle: com.example.ui.theme.AccentStyle = com.example.ui.theme.AccentStyle.DEFAULT,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -86,11 +87,17 @@ fun CoachHomeScreen(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
-                Text(
-                    text = dateLabel.uppercase(Locale.GERMAN),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textSecondary
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    com.example.ui.theme.StyleCrest(style = accentStyle, size = 14.dp)
+                    Text(
+                        text = dateLabel.uppercase(Locale.GERMAN),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textSecondary
+                    )
+                }
                 Text(
                     text = greeting,
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),

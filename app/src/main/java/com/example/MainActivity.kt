@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -115,8 +116,16 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
+            // Dein Stil: accent swap only, applied over the base palette
+            val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
             GermanC1Theme {
-                GermanC1AppRoot(viewModel = rootViewModel)
+                val basePalette = LocalVibePalette.current
+                val styledPalette = remember(basePalette, accentStyle) {
+                    accentStyle.accent?.let { basePalette.copy(primaryAccent = it) } ?: basePalette
+                }
+                CompositionLocalProvider(LocalVibePalette provides styledPalette) {
+                    GermanC1AppRoot(viewModel = rootViewModel)
+                }
             }
         }
     }
@@ -127,6 +136,7 @@ fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel()
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
+    val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
     val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
@@ -340,6 +350,7 @@ fun GermanC1AppRoot(
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
+                            accentStyle = accentStyle,
                             onStartSession = { minutes ->
                                 viewModel.startSessionWithDuration(minutes) {
                                     openSubScreen("session?startIndex=0")
@@ -479,6 +490,8 @@ fun GermanC1AppRoot(
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
                                 onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
+                                accentStyle = accentStyle,
+                                onSelectAccentStyle = viewModel::selectAccentStyle,
                                 modifier = Modifier.weight(1f)
                             )
                         }
