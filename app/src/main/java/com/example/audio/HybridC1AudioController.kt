@@ -1,5 +1,3 @@
-@file:OptIn(com.google.firebase.ai.type.PublicPreviewAPI::class)
-
 package com.example.audio
 
 import android.content.Context
@@ -19,15 +17,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.example.domain.model.PersonalizedExercise
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.InlineDataPart
-import com.google.firebase.ai.type.MultiSpeakerVoiceConfig
-import com.google.firebase.ai.type.ResponseModality
-import com.google.firebase.ai.type.SpeakerVoiceConfig
-import com.google.firebase.ai.type.SpeechConfig
-import com.google.firebase.ai.type.Voice
-import com.google.firebase.ai.type.generationConfig
+import com.example.ai.GeminiApiClient
+import com.example.ai.GeminiSpeechTurn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +32,6 @@ import java.io.File
 import java.security.MessageDigest
 
 private const val TAG = "HybridC1Audio"
-private const val GEMINI_TTS_MODEL = "gemini-3.1-flash-tts-preview"
 
 @Stable
 class HybridC1AudioController(
@@ -56,7 +46,7 @@ class HybridC1AudioController(
         private set
     var activeKey by mutableStateOf<String?>(null)
         private set
-    var engineBadge by mutableStateOf("Gemini 3.1 Studio Audio")
+    var engineBadge by mutableStateOf("Gemini 3.8 Studio Audio")
         private set
     var playbackSpeed by mutableFloatStateOf(1.05f)
         private set
@@ -91,7 +81,7 @@ class HybridC1AudioController(
             isLoading = true
             isPodcastStream = false
             activeKey = key
-            engineBadge = "Gemini 3.1 Studio · Mehrsprecher"
+            engineBadge = "Gemini 3.8 Studio · Mehrsprecher"
             try {
                 val wavFile = getOrGenerateMultiSpeakerWav(exercise)
                 playLocalWavFile(wavFile, speed)
@@ -100,7 +90,7 @@ class HybridC1AudioController(
             } catch (e: Exception) {
                 Log.e(TAG, "Dialogue audio generation failed", e)
                 isPlaying = false
-                errorMessage = "Studio-Audio nicht erreichbar (${e.localizedMessage ?: "Netzwerk/AppCheck prüfen"}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
+                errorMessage = "Studio-Audio nicht erreichbar (${e.localizedMessage ?: "Netzwerk oder Gemini API-Key prüfen"}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
             } finally {
                 isLoading = false
             }
@@ -125,7 +115,7 @@ class HybridC1AudioController(
             isLoading = true
             isPodcastStream = false
             activeKey = key
-            engineBadge = "Gemini 3.1 Studio · Einzelstimme"
+            engineBadge = "Gemini 3.8 Studio · Einzelstimme"
             try {
                 val wavFile = getOrGenerateSingleVoiceWav(trimmed)
                 playLocalWavFile(wavFile, speed)
@@ -219,17 +209,19 @@ class HybridC1AudioController(
         val s1Name = speakerNames.getOrElse(0) { ex.speakers.getOrNull(0)?.name ?: "Sprecher 1" }
         val s2Name = speakerNames.getOrElse(1) { ex.speakers.getOrNull(1)?.name ?: "Sprecher 2" }
 
-        val scriptLines = if (ex.transcriptTurns.isNotEmpty()) {
-            ex.transcriptTurns.joinToString("\n") { turn ->
-                val tag = if (turn.speaker.trim() == s1Name) "S1" else "S2"
-                "$tag: ${turn.line.trim()}"
-            }
-        } else {
-            "S1: ${ex.transcript}"
-        }
-
         val varietyNote = ex.audioRequirements.regionalVariety.ifBlank { "natürliches gesprochenes Deutsch" }
         val styleNote = ex.audioRequirements.deliveryStyle.ifBlank { "authentisches Tempo, spontane Intonation" }
+        val turns = if (ex.transcriptTurns.isNotEmpty()) {
+            ex.transcriptTurns.map { turn ->
+                GeminiSpeechTurn(
+                    text = turn.line.trim(),
+                    speaker = if (turn.speaker.trim() == s1Name) "S1" else "S2"
+                )
+            }
+        } else {
+            listOf(GeminiSpeechTurn(text = ex.transcript, speaker = "S1"))
+        }
+        val scriptLines = turns.joinToString("\n") { "${it.speaker}: ${it.text}" }
         val cacheKey = sha256("multi_v2_${ex.id}_${scriptLines}")
         val cachedFile = File(cacheDir, "$cacheKey.wav")
         if (cachedFile.exists() && cachedFile.length() > 128L) {
@@ -239,41 +231,18 @@ class HybridC1AudioController(
         val voice1 = pickVoiceForSpeaker(s1Name, isFirst = true)
         val voice2 = pickVoiceForSpeaker(s2Name, isFirst = false)
 
-        val model = Firebase.ai.generativeModel(
-            modelName = GEMINI_TTS_MODEL,
-            generationConfig = generationConfig {
-                responseModalities = listOf(ResponseModality.AUDIO)
-                speechConfig = SpeechConfig(
-                    multiSpeakerVoiceConfig = MultiSpeakerVoiceConfig(
-                        speakerVoiceConfigs = listOf(
-                            SpeakerVoiceConfig(speaker = "S1", voice = Voice(voice1)),
-                            SpeakerVoiceConfig(speaker = "S2", voice = Voice(voice2))
-                        )
-                    ),
-                    languageCode = "de-DE"
-                )
-            }
-        )
-
-        val prompt = """
-            Sprich diesen deutschen Dialog maximal natürlich und authentisch ($varietyNote, $styleNote):
-            $scriptLines
-        """.trimIndent()
-
-        val response = withTimeout(60_000L) {
-            model.generateContent(prompt)
+        val audio = withTimeout(60_000L) {
+            GeminiApiClient.generateSpeech(
+                turns = turns.map { it.copy(style = "$varietyNote, $styleNote") },
+                voices = mapOf("S1" to voice1, "S2" to voice2)
+            )
         }
 
-        val audioPart = response.candidates.firstOrNull()?.content?.parts
-            ?.filterIsInstance<InlineDataPart>()
-            ?.firstOrNull()
-            ?: error("Gemini TTS lieferte keine Audiospur.")
-
-        val wavBytes = if (audioPart.mimeType.contains("wav", ignoreCase = true)) {
-            audioPart.inlineData
+        val wavBytes = if (audio.mimeType.contains("wav", ignoreCase = true)) {
+            audio.bytes
         } else {
-            val sr = WavPcmEncoder.extractSampleRateFromMime(audioPart.mimeType)
-            WavPcmEncoder.wrapPcm16MonoToWav(audioPart.inlineData, sampleRate = sr)
+            val sr = WavPcmEncoder.extractSampleRateFromMime(audio.mimeType)
+            WavPcmEncoder.wrapPcm16MonoToWav(audio.bytes, sampleRate = sr)
         }
 
         withContext(Dispatchers.IO) {
@@ -289,31 +258,22 @@ class HybridC1AudioController(
             return cachedFile
         }
 
-        val model = Firebase.ai.generativeModel(
-            modelName = GEMINI_TTS_MODEL,
-            generationConfig = generationConfig {
-                responseModalities = listOf(ResponseModality.AUDIO)
-                speechConfig = SpeechConfig(
-                    voice = Voice("Charon"),
-                    languageCode = "de-DE"
-                )
-            }
-        )
-
-        val response = withTimeout(45_000L) {
-            model.generateContent("Lies diesen deutschen Satz klar, idiomatisch und mit natürlicher Betonung vor:\n$phrase")
+        val audio = withTimeout(45_000L) {
+            GeminiApiClient.generateSpeech(
+                turns = listOf(
+                    GeminiSpeechTurn(
+                        text = "Lies diesen deutschen Satz klar, idiomatisch und mit natürlicher Betonung vor:\n$phrase"
+                    )
+                ),
+                voices = mapOf("single" to "Charon")
+            )
         }
 
-        val audioPart = response.candidates.firstOrNull()?.content?.parts
-            ?.filterIsInstance<InlineDataPart>()
-            ?.firstOrNull()
-            ?: error("Gemini TTS lieferte keine Audiospur.")
-
-        val wavBytes = if (audioPart.mimeType.contains("wav", ignoreCase = true)) {
-            audioPart.inlineData
+        val wavBytes = if (audio.mimeType.contains("wav", ignoreCase = true)) {
+            audio.bytes
         } else {
-            val sr = WavPcmEncoder.extractSampleRateFromMime(audioPart.mimeType)
-            WavPcmEncoder.wrapPcm16MonoToWav(audioPart.inlineData, sampleRate = sr)
+            val sr = WavPcmEncoder.extractSampleRateFromMime(audio.mimeType)
+            WavPcmEncoder.wrapPcm16MonoToWav(audio.bytes, sampleRate = sr)
         }
 
         withContext(Dispatchers.IO) {

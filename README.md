@@ -44,9 +44,11 @@ View the app in AI Studio: https://ai.studio/apps/266e85b4-361e-499a-b485-3f4345
 1. Open Android Studio
 2. Select **Open** and choose the directory containing this project
 3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+4. Launch the app, open **Profile → Gemini API**, create a personal Gemini API key at https://aistudio.google.com/app/apikey, and enter it there. The key is encrypted on the device and is not included in the APK or source tree.
 5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
 6. Run the app on an emulator or physical device
 7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
 
 Run `:app:testDebugUnitTest` from Android Studio's Gradle tool window.
+
+AI text, speech, audio evaluation, and Live requests go directly from the app to the Gemini API using the user's own key. Firebase, App Check, and a shared app credential are not used. Users are responsible for their Google AI project quota and billing.

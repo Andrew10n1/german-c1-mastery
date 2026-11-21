@@ -1093,11 +1093,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _aiOrchestrationState.value = AiOrchestrationUiState.Running
         viewModelScope.launch {
             try {
-                diagnosticController.orchestrateWithFirebaseAi(state).fold(
+                diagnosticController.orchestrateWithGemini(state).fold(
                     onSuccess = { report -> _aiOrchestrationState.value = AiOrchestrationUiState.Success(report) },
                     onFailure = { err ->
                         _aiOrchestrationState.value = AiOrchestrationUiState.Error(
-                            err.localizedMessage ?: "Firebase AI curriculum optimization failed."
+                            err.localizedMessage ?: "Gemini curriculum optimization failed."
                         )
                     }
                 )

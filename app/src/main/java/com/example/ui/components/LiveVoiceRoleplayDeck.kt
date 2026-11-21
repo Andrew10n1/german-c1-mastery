@@ -331,7 +331,7 @@ fun LiveVoiceRoleplayDeck(
                     }
                 }
 
-                // Error surfacing (transparent per Firebase AI Logic contract)
+                // Surface direct Gemini API errors to the learner.
                 liveController.errorMessage?.let { msg ->
                     Surface(
                         shape = RoundedCornerShape(12.dp),

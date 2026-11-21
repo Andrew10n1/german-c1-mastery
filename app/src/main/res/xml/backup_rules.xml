@@ -3,4 +3,5 @@
     <exclude domain="database" path="." />
     <exclude domain="file" path="speaking-recordings/" />
     <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
+    <exclude domain="sharedpref" path="gemini_credentials.xml" />
 </full-backup-content>

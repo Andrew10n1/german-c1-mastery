@@ -29,10 +29,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,9 +44,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import com.example.ai.GeminiApiClient
+import com.example.ai.GeminiApiKeyStore
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.VibeSignatureMark
 import com.example.ui.theme.AppVibeTheme
@@ -51,6 +59,9 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.paletteForVibe
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val goalOptions = listOf(10, 15, 20, 25, 30, 45)
 private val interestTopics = listOf(
@@ -86,6 +97,21 @@ fun ProfileScreen(
     val palette = LocalVibePalette.current
     var learnerProfileDraft by remember(learnerProfile) { mutableStateOf(learnerProfile) }
     var confirmDeleteData by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val coroutineScope = rememberCoroutineScope()
+    var geminiApiKeyDraft by remember { mutableStateOf("") }
+    var hasGeminiApiKey by remember { mutableStateOf(false) }
+    var geminiKeyBusy by remember { mutableStateOf(false) }
+    var geminiKeyMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(context) {
+        try {
+            hasGeminiApiKey = withContext(Dispatchers.IO) { GeminiApiKeyStore.hasApiKey() }
+        } catch (error: Exception) {
+            geminiKeyMessage = error.localizedMessage ?: "Der gespeicherte API-Key konnte nicht gelesen werden."
+        }
+    }
 
     Column(
         modifier = modifier
@@ -135,6 +161,105 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Lernkontext speichern")
+            }
+        }
+
+        SettingsSection(title = "GEMINI API", palette = palette) {
+            Text(
+                text = "Firebase wird nicht verwendet. Dein persönlicher Gemini-Key wird verschlüsselt auf diesem Gerät gespeichert und direkt an Google gesendet. Abrechnung und Limits gelten für dein Google-Projekt.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            OutlinedTextField(
+                value = geminiApiKeyDraft,
+                onValueChange = { geminiApiKeyDraft = it.trim() },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                label = { Text(if (hasGeminiApiKey) "Neuen API-Key eingeben" else "Gemini API-Key") },
+                enabled = !geminiKeyBusy
+            )
+            if (hasGeminiApiKey) {
+                Text(
+                    text = "Ein API-Key ist auf diesem Gerät gespeichert.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+            geminiKeyMessage?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (it.startsWith("OK")) palette.primaryAccent else MaterialTheme.colorScheme.error
+                )
+            }
+            Button(
+                onClick = {
+                    coroutineScope.launch {
+                        geminiKeyBusy = true
+                        geminiKeyMessage = null
+                        try {
+                            withContext(Dispatchers.IO) {
+                                GeminiApiKeyStore.saveApiKey(geminiApiKeyDraft)
+                            }
+                            hasGeminiApiKey = true
+                            geminiApiKeyDraft = ""
+                            geminiKeyMessage = "OK — API-Key sicher gespeichert."
+                        } catch (error: Exception) {
+                            geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht gespeichert werden."
+                        } finally {
+                            geminiKeyBusy = false
+                        }
+                    }
+                },
+                enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern")
+            }
+            OutlinedButton(
+                onClick = {
+                    coroutineScope.launch {
+                        geminiKeyBusy = true
+                        geminiKeyMessage = null
+                        try {
+                            GeminiApiClient.testConnection()
+                            geminiKeyMessage = "OK — Gemini API-Verbindung funktioniert."
+                        } catch (error: Exception) {
+                            geminiKeyMessage = error.localizedMessage ?: "Gemini API-Verbindung fehlgeschlagen."
+                        } finally {
+                            geminiKeyBusy = false
+                        }
+                    }
+                },
+                enabled = !geminiKeyBusy && hasGeminiApiKey,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Verbindung testen")
+            }
+            TextButton(
+                onClick = {
+                    coroutineScope.launch {
+                        try {
+                            withContext(Dispatchers.IO) { GeminiApiKeyStore.clearApiKey() }
+                            hasGeminiApiKey = false
+                            geminiApiKeyDraft = ""
+                            geminiKeyMessage = "OK — API-Key von diesem Gerät entfernt."
+                        } catch (error: Exception) {
+                            geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht entfernt werden."
+                        }
+                    }
+                },
+                enabled = !geminiKeyBusy && hasGeminiApiKey,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Gespeicherten API-Key löschen")
+            }
+            TextButton(
+                onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Eigenen Gemini-Key bei Google erstellen")
             }
         }
 

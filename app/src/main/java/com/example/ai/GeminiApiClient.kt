@@ -1,0 +1,400 @@
+package com.example.ai
+
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import okhttp3.HttpUrl
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
+import okio.BufferedSource
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+
+data class GeminiGeneratedAudio(
+    val bytes: ByteArray,
+    val mimeType: String
+)
+
+data class GeminiSpeechTurn(
+    val text: String,
+    val speaker: String? = null,
+    val style: String? = null
+)
+
+object GeminiApiClient {
+    const val TEXT_MODEL = "gemini-3.8-flash"
+    const val LIVE_MODEL = "gemini-3.8-live"
+    const val TTS_MODEL = "gemini-3.8-flash-tts"
+
+    private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
+    private val httpClient = OkHttpClient.Builder()
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(90, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
+        .build()
+
+    suspend fun generateJson(
+        prompt: String,
+        audio: ByteArray? = null,
+        model: String = TEXT_MODEL,
+        temperature: Double = 0.35
+    ): String = withContext(Dispatchers.IO) {
+        require(prompt.isNotBlank()) { "Gemini prompt cannot be blank." }
+        require(audio == null || audio.size <= 10 * 1024 * 1024) { "Audio input exceeds the 10 MB limit." }
+
+        val parts = JSONArray()
+        if (audio != null) {
+            parts.put(
+                JSONObject()
+                    .put("inlineData", JSONObject()
+                        .put("mimeType", "audio/wav")
+                        .put("data", android.util.Base64.encodeToString(audio, android.util.Base64.NO_WRAP)))
+            )
+        }
+        parts.put(
+            JSONObject().put(
+                "text",
+                "$prompt\n\nReturn exactly one valid JSON object. Include every requested field and no markdown or surrounding text."
+            )
+        )
+        val body = JSONObject()
+            .put("contents", JSONArray().put(JSONObject()
+                .put("role", "user")
+                .put("parts", parts)))
+            .put("generationConfig", JSONObject()
+                .put("responseMimeType", "application/json")
+                .put("temperature", temperature))
+
+        val url = HttpUrl.Builder()
+            .scheme("https")
+            .host("generativelanguage.googleapis.com")
+            .addPathSegments("v1beta/models")
+            .addPathSegment("$model:generateContent")
+            .build()
+        val request = Request.Builder()
+            .url(url)
+            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+            .post(body.toString().toRequestBody(jsonMediaType))
+            .build()
+        httpClient.newCall(request).execute().use { response ->
+            val responseBody = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw apiError(response.code, responseBody)
+            extractText(JSONObject(responseBody))
+                .takeIf(String::isNotBlank)
+                ?: throw IOException("Gemini returned an empty response.")
+        }
+    }
+
+    suspend fun generateText(prompt: String): String = withContext(Dispatchers.IO) {
+        val body = JSONObject()
+            .put("contents", JSONArray().put(JSONObject()
+                .put("role", "user")
+                .put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
+        val request = Request.Builder()
+            .url(modelUrl(TEXT_MODEL, "generateContent"))
+            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+            .post(body.toString().toRequestBody(jsonMediaType))
+            .build()
+        httpClient.newCall(request).execute().use { response ->
+            val responseBody = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw apiError(response.code, responseBody)
+            extractText(JSONObject(responseBody))
+                .takeIf(String::isNotBlank)
+                ?: throw IOException("Gemini returned an empty response.")
+        }
+    }
+
+    fun streamText(prompt: String, systemInstruction: String): Flow<String> = flow {
+        val contents = JSONArray().put(JSONObject()
+            .put("role", "user")
+            .put("parts", JSONArray().put(JSONObject().put("text", prompt))))
+        val body = JSONObject()
+            .put("systemInstruction", JSONObject()
+                .put("parts", JSONArray().put(JSONObject().put("text", systemInstruction))))
+            .put("contents", contents)
+        val url = modelUrl(TEXT_MODEL, "streamGenerateContent")
+            .newBuilder()
+            .addQueryParameter("alt", "sse")
+            .build()
+        val request = Request.Builder()
+            .url(url)
+            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+            .post(body.toString().toRequestBody(jsonMediaType))
+            .build()
+        httpClient.newCall(request).execute().use { response ->
+            val responseBody = response.body
+                ?: throw IOException("Gemini returned an empty streaming response.")
+            if (!response.isSuccessful) {
+                throw apiError(response.code, responseBody.string())
+            }
+            emitSseText(responseBody.source()) { chunk -> emit(chunk) }
+        }
+    }.flowOn(Dispatchers.IO)
+
+    suspend fun generateSpeech(
+        turns: List<GeminiSpeechTurn>,
+        voices: Map<String, String>
+    ): GeminiGeneratedAudio = withContext(Dispatchers.IO) {
+        require(turns.isNotEmpty() && turns.all { it.text.isNotBlank() }) {
+            "Speech generation requires at least one non-empty text turn."
+        }
+        val content = JSONArray()
+        turns.forEach { turn ->
+            val part = JSONObject().put("type", "text").put("text", turn.text)
+            if (turn.speaker != null || !turn.style.isNullOrBlank()) {
+                val annotation = JSONObject().put("type", "speech_metadata")
+                if (turn.speaker != null) annotation.put("speaker", turn.speaker)
+                if (!turn.style.isNullOrBlank()) annotation.put("style", turn.style)
+                part.put(
+                    "annotations",
+                    JSONArray().put(annotation)
+                )
+            }
+            content.put(part)
+        }
+        val speechConfig = if (voices.size > 1) {
+            JSONObject().put(
+                "speakers",
+                JSONArray().apply {
+                    voices.forEach { (speaker, voice) ->
+                        put(JSONObject().put("speaker", speaker).put("voice", voice))
+                    }
+                }
+            )
+        } else {
+            JSONArray().put(JSONObject().put("voice", voices.values.firstOrNull() ?: "Kore"))
+        }
+        val requestBody = JSONObject()
+            .put("model", TTS_MODEL)
+            .put("input", JSONArray().put(JSONObject()
+                .put("type", "user_input")
+                .put("content", content)))
+            .put("response_format", JSONObject().put("type", "audio"))
+            .put("generation_config", JSONObject().put("speech_config", speechConfig))
+
+        val request = Request.Builder()
+            .url("https://generativelanguage.googleapis.com/v1beta/interactions")
+            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+            .post(requestBody.toString().toRequestBody(jsonMediaType))
+            .build()
+        httpClient.newCall(request).execute().use { response ->
+            val responseText = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw apiError(response.code, responseText)
+            val root = JSONObject(responseText)
+            val audio = root.optJSONObject("output_audio")
+            val audioData = audio?.optString("data").orEmpty().takeIf(String::isNotBlank)
+            if (audioData != null) {
+                return@withContext GeminiGeneratedAudio(
+                    bytes = android.util.Base64.decode(audioData, android.util.Base64.DEFAULT),
+                    mimeType = audio?.optString("mime_type", "audio/pcm;rate=24000")
+                        ?: "audio/pcm;rate=24000"
+                )
+            }
+            val steps = root.optJSONArray("steps")
+            if (steps != null) {
+                for (i in 0 until steps.length()) {
+                    val parts = steps.optJSONObject(i)
+                        ?.optJSONArray("content")
+                        ?: continue
+                    for (j in 0 until parts.length()) {
+                        val part = parts.optJSONObject(j) ?: continue
+                        if (part.optString("type") == "audio") {
+                            val data = part.optString("data").takeIf(String::isNotBlank) ?: continue
+                            return@withContext GeminiGeneratedAudio(
+                                bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT),
+                                mimeType = part.optString("mime_type", "audio/pcm;rate=24000")
+                            )
+                        }
+                    }
+                }
+            }
+            throw IOException("Gemini TTS response did not contain audio.")
+        }
+    }
+
+    suspend fun testConnection(): String = generateText("Reply with only: OK")
+
+    suspend fun connectLive(
+        systemInstruction: String,
+        voiceName: String
+    ): GeminiLiveSession {
+        val url = HttpUrl.Builder()
+            .scheme("https")
+            .host("generativelanguage.googleapis.com")
+            .addPathSegments("ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent")
+            .addQueryParameter("key", GeminiApiKeyStore.requireApiKey())
+            .build()
+        val session = GeminiLiveSession()
+        val setupComplete = CompletableDeferred<Unit>()
+        val listener = object : WebSocketListener() {
+            override fun onOpen(webSocket: WebSocket, response: Response) {
+                session.attach(webSocket)
+                val setup = JSONObject().put("setup", JSONObject()
+                    .put("model", "models/$LIVE_MODEL")
+                    .put("responseModalities", JSONArray().put("AUDIO"))
+                    .put("generationConfig", JSONObject()
+                        .put("speechConfig", JSONObject()
+                            .put("voiceConfig", JSONObject()
+                                .put("prebuiltVoiceConfig", JSONObject().put("voiceName", voiceName)))))
+                    .put("systemInstruction", JSONObject()
+                        .put("parts", JSONArray().put(JSONObject().put("text", systemInstruction))))
+                    .put("inputAudioTranscription", JSONObject())
+                    .put("outputAudioTranscription", JSONObject()))
+                if (!webSocket.send(setup.toString())) {
+                    setupComplete.completeExceptionally(IOException("Could not send Gemini Live setup."))
+                    webSocket.cancel()
+                }
+            }
+
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                val message = try {
+                    JSONObject(text)
+                } catch (error: Exception) {
+                    session.fail(error)
+                    setupComplete.completeExceptionally(error)
+                    return
+                }
+                when {
+                    message.has("setupComplete") -> setupComplete.complete(Unit)
+                    message.has("error") -> {
+                        val error = apiError(400, message.optJSONObject("error")?.toString().orEmpty())
+                        setupComplete.completeExceptionally(error)
+                        session.fail(error)
+                    }
+                    else -> session.emit(message)
+                }
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                val error = IOException(
+                    response?.let { "Gemini Live connection failed (HTTP ${it.code})." }
+                        ?: "Gemini Live connection failed.",
+                    t
+                )
+                setupComplete.completeExceptionally(error)
+                session.fail(error)
+            }
+
+            override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                session.finish()
+            }
+        }
+        val request = Request.Builder().url(url).build()
+        httpClient.newWebSocket(request, listener)
+        return try {
+            withTimeout(25_000L) { setupComplete.await() }
+            session
+        } catch (error: Exception) {
+            session.close()
+            throw error
+        }
+    }
+
+    private fun modelUrl(model: String, method: String) = HttpUrl.Builder()
+        .scheme("https")
+        .host("generativelanguage.googleapis.com")
+        .addPathSegments("v1beta/models")
+        .addPathSegment("$model:$method")
+        .build()
+
+    private fun extractText(response: JSONObject): String {
+        val candidates = response.optJSONArray("candidates") ?: return ""
+        val chunks = mutableListOf<String>()
+        for (i in 0 until candidates.length()) {
+            val parts = candidates.optJSONObject(i)
+                ?.optJSONObject("content")
+                ?.optJSONArray("parts")
+                ?: continue
+            for (j in 0 until parts.length()) {
+                parts.optJSONObject(j)?.optString("text")?.takeIf(String::isNotBlank)?.let(chunks::add)
+            }
+        }
+        return chunks.joinToString("")
+    }
+
+    private suspend fun emitSseText(source: BufferedSource, emitChunk: suspend (String) -> Unit) {
+        while (!source.exhausted()) {
+            val line = source.readUtf8Line() ?: break
+            if (!line.startsWith("data:")) continue
+            val data = line.removePrefix("data:").trim()
+            if (data.isEmpty() || data == "[DONE]") continue
+            val chunk = extractText(JSONObject(data))
+            if (chunk.isNotEmpty()) emitChunk(chunk)
+        }
+    }
+
+    private fun apiError(statusCode: Int, responseBody: String): IOException {
+        val message = runCatching {
+            JSONObject(responseBody).optJSONObject("error")?.optString("message")
+        }.getOrNull()?.takeIf(String::isNotBlank)
+        return IOException(message ?: "Gemini request failed (HTTP $statusCode).")
+    }
+}
+
+class GeminiLiveSession internal constructor() {
+    private val incoming = Channel<JSONObject>(Channel.UNLIMITED)
+
+    @Volatile
+    private var socket: WebSocket? = null
+
+    internal fun attach(webSocket: WebSocket) {
+        socket = webSocket
+    }
+
+    internal fun emit(message: JSONObject) {
+        incoming.trySend(message)
+    }
+
+    internal fun fail(error: Throwable) {
+        incoming.close(error)
+    }
+
+    internal fun finish() {
+        incoming.close()
+    }
+
+    fun receive(): Flow<JSONObject> = incoming.consumeAsFlow()
+
+    fun send(text: String, turnComplete: Boolean = true) {
+        val message = JSONObject().put("clientContent", JSONObject()
+            .put("turns", JSONArray().put(JSONObject()
+                .put("role", "user")
+                .put("parts", JSONArray().put(JSONObject().put("text", text)))))
+            .put("turnComplete", turnComplete))
+        sendMessage(message)
+    }
+
+    fun sendAudioRealtime(pcm: ByteArray, mimeType: String) {
+        val message = JSONObject().put("realtimeInput", JSONObject()
+            .put("audio", JSONObject()
+                .put("data", android.util.Base64.encodeToString(pcm, android.util.Base64.NO_WRAP))
+                .put("mimeType", mimeType)))
+        sendMessage(message)
+    }
+
+    fun close() {
+        socket?.close(1000, "Session closed")
+        socket = null
+        incoming.close()
+    }
+
+    private fun sendMessage(message: JSONObject) {
+        val activeSocket = socket ?: throw IllegalStateException("Gemini Live session is not connected.")
+        if (!activeSocket.send(message.toString())) {
+            throw IOException("Gemini Live could not queue a message.")
+        }
+    }
+}

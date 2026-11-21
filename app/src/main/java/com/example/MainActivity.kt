@@ -48,7 +48,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.ai.configureAppCheck
+import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.ui.screens.CoachHomeScreen
@@ -123,8 +123,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Mandatory Step 1: Configure App Check with launch intent before UI or ViewModels
-        configureAppCheck(this, intent)
+        GeminiApiKeyStore.initialize(this)
 
         enableEdgeToEdge()
 

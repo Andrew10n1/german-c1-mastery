@@ -174,7 +174,7 @@ typealias AdaptiveDiagnosticController = DiagnosticController
  * - Kalman-Bayesian 3PL + Response-Time IRT (detects automaticity vs. mental translation)
  * - Custom power-law SRS retention & desirable-difficulty scheduling
  * - Expected-Value-Per-Minute (EVPM) Dynamic Knapsack & Cognitive-Ergonomic Reordering
- * - Real-Time On-the-Fly Content Adaptation + Closed-Loop Firebase AI Curriculum Mutation
+ * - Real-Time On-the-Fly Content Adaptation + Closed-Loop Gemini Curriculum Mutation
  */
 class DiagnosticController(
     private val dao: DiagnosticDao,
@@ -1977,11 +1977,11 @@ class DiagnosticController(
     }
 
     /**
-     * Full Closed-Loop Firebase AI Curriculum Orchestration:
+     * Full Closed-Loop Gemini AI Curriculum Orchestration:
      * Feeds Bayesian IRT posteriors, RT-IRT automaticity, custom SRS retention, and personal AMG/911/BVB context
      * to recalibrate difficulty tiers, prune low-ROI items, and synthesize tailored visual & quiz content.
      */
-    suspend fun orchestrateWithFirebaseAi(currentState: MasterControlState): Result<AiMutationReport> {
+    suspend fun orchestrateWithGemini(currentState: MasterControlState): Result<AiMutationReport> {
         ensureInitialized()
         val now = System.currentTimeMillis()
         val existingPruned = dao.getPrunedContentOnce().map { it.contentId }.toSet()

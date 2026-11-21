@@ -28,45 +28,27 @@ import com.example.domain.model.WritingTransformation
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.domain.engine.C1AssessmentRubric
 import com.example.domain.engine.WritingFeedbackTaxonomy
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.Schema
-import com.google.firebase.ai.type.content
-import com.google.firebase.ai.type.generationConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 import java.util.UUID
 
 private const val TAG = "GeminiC1Service"
-private const val MODEL_NAME = "gemini-3.8-flash"
+private const val MODEL_NAME = GeminiApiClient.TEXT_MODEL
 
 fun interface AdaptiveGeminiJsonClient {
     suspend fun generate(prompt: String): String
 }
 
-private class FirebaseAdaptiveGeminiJsonClient : AdaptiveGeminiJsonClient {
-    private val model by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                temperature = 0.35f
-            }
-        )
-    }
-
-    override suspend fun generate(prompt: String): String =
-        model.generateContent(content { text(prompt) }).text
-            ?: throw IllegalStateException("Gemini returned an empty adaptive response.")
+private class DirectGeminiJsonClient : AdaptiveGeminiJsonClient {
+    override suspend fun generate(prompt: String): String = GeminiApiClient.generateJson(prompt)
 }
 
 class GeminiC1Service(
-    private val adaptiveJsonClient: AdaptiveGeminiJsonClient = FirebaseAdaptiveGeminiJsonClient(),
+    private val adaptiveJsonClient: AdaptiveGeminiJsonClient = DirectGeminiJsonClient(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
 ) {
     val modelVersion: String
@@ -102,227 +84,6 @@ class GeminiC1Service(
     }
 
 
-    private val drillSchema = Schema.obj(
-        properties = mapOf(
-            "items" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "promptDe" to Schema.string(description = "German C1 task prompt"),
-                        "contextSnippet" to Schema.string(
-                            description = "For reading: shared original German passage; otherwise a sentence or short context."
-                        ),
-                        "options" to Schema.array(
-                            items = Schema.string(),
-                            description = "Exactly 4 distinct German options"
-                        ),
-                        "correctIndex" to Schema.integer(description = "0-based index of the single correct option"),
-                        "difficulty" to Schema.integer(description = "Difficulty from 1 to 4"),
-                        "explanationDe" to Schema.string(description = "Concise German grammar explanation"),
-                        "explanationEn" to Schema.string(description = "Clear English pedagogical takeaway"),
-                        "trapNote" to Schema.string(description = "Common B2 fossilized mistake to avoid")
-                    )
-                ),
-                description = "List of 3 diagnostic C1 quiz items"
-            )
-        )
-    )
-
-    private val drillReviewSchema = Schema.obj(
-        properties = mapOf(
-            "reviews" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "index" to Schema.integer(description = "Candidate item index"),
-                        "grammarCorrect" to Schema.boolean(description = "Whether the independently selected best answer is grammatical"),
-                        "idiomaticGerman" to Schema.boolean(description = "Whether the independently selected best answer is idiomatic German"),
-                        "c1Relevant" to Schema.boolean(description = "Whether the task tests relevant C1 language use"),
-                        "plausibleDistractors" to Schema.boolean(description = "Whether all distractors are plausible but clearly incorrect"),
-                        "answerSupportedByPassage" to Schema.boolean(
-                            description = "For reading items, the selected answer is supported by the passage."
-                        ),
-                        "defensibleAnswerCount" to Schema.integer(description = "Number of defensible answers, must be exactly 1"),
-                        "bestAnswerIndex" to Schema.integer(description = "Blindly selected uniquely defensible answer index"),
-                        "issues" to Schema.array(items = Schema.string())
-                    )
-                ),
-                description = "Independent blind reviews, one for each submitted item"
-            )
-        )
-    )
-
-    private val writingSchema = Schema.obj(
-        properties = mapOf(
-            "estimatedLevel" to Schema.string(description = "CEFR estimate like B2.2, C1.1, C1.2, or C1+"),
-            "c1Score" to Schema.integer(description = "Numeric C1 quality score from 30 to 100"),
-            "dimensionScores" to Schema.obj(
-                properties = mapOf(
-                    "grammar" to Schema.integer(description = "Grammar accuracy 0..100"),
-                    "lexicalRange" to Schema.integer(description = "Lexical range and precision 0..100"),
-                    "coherence" to Schema.integer(description = "Coherence and cohesion 0..100"),
-                    "taskAchievement" to Schema.integer(description = "Task achievement 0..100")
-                )
-            ),
-            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100; lower when evidence is ambiguous"),
-            "upgradedText" to Schema.string(description = "Rewritten text in authentic C1 Bildungssprache"),
-            "diagnosticFeedback" to Schema.string(description = "Actionable coaching note tailored to the learner profile"),
-            "detectedArchetypes" to Schema.array(
-                items = Schema.enumeration(
-                    values = ErrorArchetype.entries.map { it.id },
-                    description = "Detected error archetype IDs"
-                ),
-                description = "Error patterns detected in the user draft"
-            ),
-            "transformations" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "originalPhrase" to Schema.string(description = "Phrase from user draft"),
-                        "upgradedPhrase" to Schema.string(description = "Upgraded C1 equivalent"),
-                        "ruleTag" to Schema.string(description = "Short tag like Nominalstil, NVV, Konjunktiv I"),
-                        "explanation" to Schema.string(description = "Why this upgrade elevates register/precision"),
-                        "originalValidity" to Schema.enumeration(
-                            values = WritingOriginalValidity.entries.map { it.name },
-                            description = "Whether the original phrase is valid, objectively incorrect, or uncertain"
-                        ),
-                        "category" to Schema.enumeration(
-                            values = WritingFeedbackCategory.entries.map { it.name },
-                            description = "ERROR only for an objectively incorrect original; otherwise IMPROVEMENT or STRENGTH"
-                        )
-                    )
-                ),
-                description = "Up to 4 visual before-to-after transformations"
-            )
-        )
-    )
-
-    private val orchestrationSchema = Schema.obj(
-        properties = mapOf(
-            "executiveSummary" to Schema.string(
-                description = "Concise 2-sentence executive decision explaining what the DiagnosticController is adapting and why"
-            ),
-            "paretoInsight" to Schema.string(
-                description = "80/20 Pareto ROI insight explaining which 20% focus unlocks 80% of C1 exam score gains"
-            ),
-            "recommendedStrategyId" to Schema.enumeration(
-                values = ControllerStrategyMode.entries.map { it.id },
-                description = "Optimal strategy mode ID"
-            ),
-            "nextFocusPillarId" to Schema.enumeration(
-                values = C1Pillar.entries.map { it.id },
-                description = "Highest-ROI pillar ID to trigger next"
-            ),
-            "difficultyAdjustments" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "pillarId" to Schema.enumeration(values = C1Pillar.entries.map { it.id }),
-                        "newDifficultyTier" to Schema.integer(description = "Calibrated tier 1..4"),
-                        "roiReason" to Schema.string(description = "Why this difficulty maximizes ROI")
-                    )
-                ),
-                description = "Difficulty calibrations for 2 to 6 pillars"
-            ),
-            "pruneCandidateIds" to Schema.array(
-                items = Schema.string(description = "Item ID from the provided lowRoiCandidates list to prune"),
-                description = "IDs of low-ROI or over-mastered content to remove from active rotation"
-            ),
-            "newVisualSlide" to Schema.obj(
-                properties = mapOf(
-                    "headline" to Schema.string(description = "Punchy German C1 visual concept headline"),
-                    "subheadline" to Schema.string(description = "Crisp German/English subtitle"),
-                    "formulaBefore" to Schema.string(description = "B2 or error-prone German phrase"),
-                    "formulaAfter" to Schema.string(description = "Upgraded C1 German structure"),
-                    "highlightRule" to Schema.string(description = "Compact visual grammar formula"),
-                    "keyInsight" to Schema.string(description = "1-sentence high-ROI visual takeaway"),
-                    "microExampleDe" to Schema.string(description = "Authentic C1 example sentence in German"),
-                    "microExampleGloss" to Schema.string(description = "English translation of microExampleDe"),
-                    "commonTrap" to Schema.string(description = "Specific B2->C1 Stolperstein trap to avoid")
-                )
-            ),
-            "newVocabCard" to Schema.obj(
-                properties = mapOf(
-                    "expression" to Schema.string(description = "High-ROI C1 Nomen-Verb-Verbindung, preposition, or connector"),
-                    "grammarTag" to Schema.string(description = "Case/syntax tag e.g. Funktionsverb + Akk."),
-                    "register" to Schema.string(description = "e.g. Bildungssprache / Goethe C1"),
-                    "meaningEn" to Schema.string(description = "Precise English meaning"),
-                    "exampleDe" to Schema.string(description = "Authentic German C1 sentence"),
-                    "trapWarning" to Schema.string(description = "Case or collocation mistake to avoid"),
-                    "visualHint" to Schema.string(description = "Mental visual image cue")
-                )
-            ),
-            "newRemediationProbes" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "promptDe" to Schema.string(description = "German C1 task prompt"),
-                        "contextSnippet" to Schema.string(description = "German sentence with ___ blank or clause"),
-                        "options" to Schema.array(items = Schema.string(), description = "Exactly 4 options"),
-                        "correctIndex" to Schema.integer(description = "0-based correct index"),
-                        "difficulty" to Schema.integer(description = "Difficulty 2..4"),
-                        "explanationDe" to Schema.string(description = "German explanation"),
-                        "explanationEn" to Schema.string(description = "English explanation"),
-                        "trapNote" to Schema.string(description = "Trap note")
-                    )
-                ),
-                description = "2 surgical C1 probes fixing the user's active mistakes & weak pillar"
-            )
-        )
-    )
-
-    private val drillModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = drillSchema
-                temperature = 0.45f
-            }
-        )
-    }
-
-    private val drillReviewModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = drillReviewSchema
-                temperature = 0f
-            }
-        )
-    }
-
-    private val writingModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = writingSchema
-                temperature = 0.35f
-            }
-        )
-    }
-
-    private val orchestratorModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = orchestrationSchema
-                temperature = 0.35f
-            }
-        )
-    }
-
-    private val tutorModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            systemInstruction = content {
-                text(
-                    "You are an elite German C1 (Goethe-Zertifikat C1 / TestDaF) visual & diagnostic coach applying the 80/20 Pareto rule. " +
-                        "Always respond clearly with high-ROI micro-insights, visual Before -> After transformations, " +
-                        "and exact grammatical explanations tailored to the learner's diagnostic briefing. Keep responses concise and scannable. Do not omit any required score dimension."
-                )
-            }
-        )
-    }
-
     suspend fun orchestrateCurriculumWithAi(
         telemetryPayload: String,
         fallbackFocusPillar: C1Pillar,
@@ -336,15 +97,21 @@ class GeminiC1Service(
                 2. Decisively calibrate difficulty tiers (1=B2+ Bridge, 2=C1.1 Core, 3=C1.2 Exam, 4=C1+ Sovereign Mastery) per pillar.
                 3. Prune IDs from 'LowRoiMasteredCandidates' that yield low Fisher Information so the learner never wastes time on mastered material.
                 4. Synthesize 1 vivid Before->After VisualSlide, 1 contextual C1VocabCard, and 2 surgical minimal-pair C1QuizItem remediation probes tailored directly to the active Context Track (Mercedes-AMG / Porsche 911 Powertrain, BVB 09 / SV 1845 Football Coaching, or Esslingen Everyday Spoken German) and exact logged errors.
+                Return JSON with executiveSummary, paretoInsight, recommendedStrategyId, nextFocusPillarId,
+                difficultyAdjustments (2-6 objects with pillarId, newDifficultyTier, roiReason),
+                pruneCandidateIds, newVisualSlide (headline, subheadline, formulaBefore, formulaAfter,
+                highlightRule, keyInsight, microExampleDe, microExampleGloss, commonTrap),
+                newVocabCard (expression, grammarTag, register, meaningEn, exampleDe, trapWarning, visualHint),
+                and exactly two newRemediationProbes (promptDe, contextSnippet, options, correctIndex,
+                difficulty, explanationDe, explanationEn, trapNote).
 
                 LIVE PSYCHOMETRIC TELEMETRY:
                 $telemetryPayload
             """.trimIndent()
 
-            val response = withTimeout(60_000L) {
-                orchestratorModel.generateContent(prompt)
-            }
-            val rawJson = response.text ?: return Result.failure(
+            val rawJson = withTimeout(60_000L) {
+                adaptiveJsonClient.generate(prompt)
+            }.takeIf(String::isNotBlank) ?: return Result.failure(
                 IllegalStateException("Gemini returned an empty orchestration plan.")
             )
             val root = JSONObject(rawJson)
@@ -539,14 +306,13 @@ class GeminiC1Service(
                 Each item MUST have:
                 $answerQualityInstruction
                 - concise German & English explanations and a trapNote.
+                Return {"items":[{"promptDe":"...","contextSnippet":"...","options":["...","...","...","..."],"correctIndex":0,"difficulty":1,"explanationDe":"...","explanationEn":"...","trapNote":"..."}]} with exactly three items.
                 Do not fabricate learner errors or scores absent from the diagnostic evidence.
             """.trimIndent()
 
-            val response = withTimeout(60_000L) {
-                drillModel.generateContent(prompt)
-            }
-
-            val rawJson = response.text ?: return Result.failure(
+            val rawJson = withTimeout(60_000L) {
+                adaptiveJsonClient.generate(prompt)
+            }.takeIf(String::isNotBlank) ?: return Result.failure(
                 IllegalStateException("Gemini returned an empty drill response.")
             )
             val root = JSONObject(rawJson)
@@ -835,10 +601,9 @@ class GeminiC1Service(
             Candidate items:
             $candidatePayload
         """.trimIndent()
-        val response = withTimeout(45_000L) { drillReviewModel.generateContent(reviewPrompt) }
-        val root = JSONObject(
-            response.text ?: throw IllegalStateException("Independent drill reviewer returned an empty response.")
-        )
+        val rawReview = withTimeout(45_000L) { adaptiveJsonClient.generate(reviewPrompt) }
+        val root = JSONObject(rawReview.takeIf(String::isNotBlank)
+            ?: throw IllegalStateException("Independent drill reviewer returned an empty response."))
         val reviews = root.getJSONArray("reviews")
         if (reviews.length() != items.size) {
             throw IllegalStateException("Independent drill reviewer returned an incomplete review set.")
@@ -948,12 +713,15 @@ class GeminiC1Service(
                 4. Identify any error archetypes present from the allowed enum IDs.
                 For each transformation report originalValidity (VALID, INCORRECT, UNCERTAIN) and category
                 (ERROR, IMPROVEMENT, STRENGTH). Never label a grammatical and meaning-preserving alternative as ERROR.
+                Return JSON with estimatedLevel, c1Score, dimensionScores (grammar, lexicalRange, coherence,
+                taskAchievement), assessmentConfidence, upgradedText, diagnosticFeedback,
+                detectedArchetypes, and transformations (originalPhrase, upgradedPhrase, ruleTag,
+                explanation, originalValidity, category).
             """.trimIndent()
 
-            val response = withTimeout(60_000L) {
-                writingModel.generateContent(prompt)
-            }
-            val rawJson = response.text ?: return Result.failure(
+            val rawJson = withTimeout(60_000L) {
+                adaptiveJsonClient.generate(prompt)
+            }.takeIf(String::isNotBlank) ?: return Result.failure(
                 IllegalStateException("Gemini returned an empty writing evaluation.")
             )
             val json = JSONObject(rawJson)
@@ -1034,43 +802,14 @@ class GeminiC1Service(
 
             Answer using visual Before -> After German examples, pinpoint high-ROI C1 patterns (80/20 rule), and give 1 mini check question at the end.
         """.trimIndent()
-        return tutorModel.generateContentStream(prompt)
-            .map { chunk -> chunk.text.orEmpty() }
-            .catch { throwable ->
-                if (throwable is CancellationException) throw throwable
-                Log.e(TAG, "Streaming tutor error", throwable)
-                throw throwable
-            }
-    }
-
-    private val situationSchema = Schema.obj(
-        properties = mapOf(
-            "scorePercent" to Schema.integer(description = "C1 pragmatic & register score from 35 to 100"),
-            "dimensionScores" to Schema.obj(
-                properties = mapOf(
-                    "grammar" to Schema.integer(description = "Grammar accuracy 0..100"),
-                    "fluency" to Schema.integer(description = "Fluency and response construction 0..100"),
-                    "register" to Schema.integer(description = "Register fit and pragmatics 0..100"),
-                    "goalAchievement" to Schema.integer(description = "Communicative goal achievement 0..100")
-                )
-            ),
-            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100"),
-            "registerVerdict" to Schema.string(description = "Short German verdict on tone, register, and interruption handling"),
-            "strengthsDe" to Schema.string(description = "What worked well in the learner response"),
-            "upgradedResponseDe" to Schema.string(description = "Native sovereign C1 model response for this exact situation"),
-            "keyTakeawayDe" to Schema.string(description = "One concrete 80/20 C1 Redemittel or pragmatic takeaway")
-        )
-    )
-
-    private val situationModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = situationSchema
-                temperature = 0.4f
-            }
-        )
+        return GeminiApiClient.streamText(
+            prompt = prompt,
+            systemInstruction = "You are an elite German C1 (Goethe-Zertifikat C1 / TestDaF) visual & diagnostic coach applying the 80/20 Pareto rule. Always respond clearly with high-ROI micro-insights, visual Before -> After transformations, and exact grammatical explanations tailored to the learner's diagnostic briefing. Keep responses concise and scannable. Do not omit any required score dimension."
+        ).catch { throwable ->
+            if (throwable is CancellationException) throw throwable
+            Log.e(TAG, "Streaming tutor error", throwable)
+            throw throwable
+        }
     }
 
     suspend fun evaluateSituationTurn(
@@ -1091,9 +830,11 @@ class GeminiC1Service(
                     Antwort des Lernenden: "$userReply"
 
                     Bewerte Pragmatik, Registertreffsicherheit, Souveränität (auch bei Unterbrechung/Gegenwind) und liefere eine idiomatische C1-Musterformulierung.
+                    Return JSON with scorePercent, dimensionScores (grammar, fluency, register,
+                    goalAchievement), assessmentConfidence, registerVerdict, strengthsDe,
+                    upgradedResponseDe, and keyTakeawayDe.
                 """.trimIndent()
-                val response = situationModel.generateContent(content { text(prompt) })
-                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty situation assessment."))
+                val obj = JSONObject(adaptiveJsonClient.generate(prompt))
                 val dimensions = obj.getJSONObject("dimensionScores")
                 val dimensionScores = mapOf(
                     "grammar" to requiredScore(dimensions, "grammar"),
@@ -1130,57 +871,6 @@ class GeminiC1Service(
         }
     }
 
-    private val spontaneousSchema = Schema.obj(
-        properties = mapOf(
-            "meaningCommunicatedWell" to Schema.boolean(description = "True if the learner's German was understandable and addressed the communicative goal"),
-            "meaningFeedbackDe" to Schema.string(description = "Constructive German assessment of communicative meaning without marking understandable sentences as completely wrong"),
-            "naturalnessPercent" to Schema.integer(description = "Idiomatic C1 naturalness & situational fit from 40 to 100"),
-            "dimensionScores" to Schema.obj(
-                properties = mapOf(
-                    "grammar" to Schema.integer(description = "Grammar under speaking pressure 0..100"),
-                    "fluency" to Schema.integer(description = "Speech fluency 0..100"),
-                    "lexicalRange" to Schema.integer(description = "Spoken lexical range 0..100"),
-                    "coherence" to Schema.integer(description = "Coherence and interaction 0..100")
-                )
-            ),
-            "assessmentConfidence" to Schema.integer(description = "Evaluator confidence 0..100"),
-            "primaryErrorCategory" to Schema.enumeration(
-                values = listOf(
-                    "LISTENING_RECOGNITION",
-                    "CONNECTED_SPEECH_DECODING",
-                    "VOCABULARY",
-                    "INTERPRETATION",
-                    "SITUATIONAL_UNDERSTANDING",
-                    "ACTIVE_RETRIEVAL",
-                    "SENTENCE_FORMULATION",
-                    "GRAMMAR_UNDER_PRESSURE",
-                    "NATURALNESS",
-                    "REGISTER",
-                    "INTERACTION"
-                ),
-                description = "Exact primary personalization category to target next"
-            ),
-            "detectedTranslationArtifactDe" to Schema.string(description = "Specific note on any literal translation from English/Arabic or unnatural stiffness, or praise if none"),
-            "registerAnalysisDe" to Schema.string(description = "Register analysis (Everyday / Swabian-Standard / Automotive Engineering / F-Jugend Kid vs. Coach)"),
-            "naturalAlternatives" to Schema.array(
-                items = Schema.string(description = "Natural idiomatic German C1 formulation for this exact moment")
-            ),
-            "targetedRepetitionPromptDe" to Schema.string(description = "1-sentence immediate active repetition drill fixing the exact weak spot"),
-            "liveTransferChallengeDe" to Schema.string(description = "A brand-new unfamiliar transfer situation testing the same underlying communicative skill")
-        )
-    )
-
-    private val spontaneousModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = spontaneousSchema
-                temperature = 0.45f
-            }
-        )
-    }
-
     suspend fun evaluateSpontaneousCounterpart(
         exerciseTitle: String,
         subRegister: String,
@@ -1204,9 +894,12 @@ class GeminiC1Service(
                     2. Classify the primary opportunity into the exact 11-category enum.
                     3. Flag any literal English/Arabic calque if present.
                     4. Provide 2-3 natural German alternatives, 1 targeted repetition cue, and 1 fresh unfamiliar transfer situation.
+                    Return JSON with meaningCommunicatedWell, meaningFeedbackDe, naturalnessPercent,
+                    dimensionScores (grammar, fluency, lexicalRange, coherence), assessmentConfidence,
+                    primaryErrorCategory, detectedTranslationArtifactDe, registerAnalysisDe,
+                    naturalAlternatives, targetedRepetitionPromptDe, and liveTransferChallengeDe.
                 """.trimIndent()
-                val response = spontaneousModel.generateContent(content { text(prompt) })
-                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty speaking assessment."))
+                val obj = JSONObject(adaptiveJsonClient.generate(prompt))
                 val dimensions = obj.getJSONObject("dimensionScores")
                 val dimensionScores = mapOf(
                     "grammar" to requiredScore(dimensions, "grammar"),
@@ -1256,51 +949,6 @@ class GeminiC1Service(
         }
     }
 
-    private val pronunciationSchema = Schema.obj(
-        properties = mapOf(
-            "overallPronunciationPercent" to Schema.integer(description = "Overall German C1 articulation & phoneme clarity 0..100"),
-            "flaggedWords" to Schema.array(
-                items = Schema.string(description = "Specific German word(s) with audible phoneme weakness"),
-                description = "Up to 4 German words needing phoneme refinement"
-            ),
-            "ichAchScore" to Schema.integer(description = "Ich-Laut [ç] vs Ach-Laut [x] vs sch [ʃ] precision 0..100"),
-            "umlautScore" to Schema.integer(description = "Rounded front vowels ü/ö precision 0..100"),
-            "rLautScore" to Schema.integer(description = "Uvular R [ʁ] & vocalic -er [ɐ] precision 0..100"),
-            "clustersScore" to Schema.integer(description = "Initial sp-/st- [ʃp/ʃt] & final devoicing precision 0..100"),
-            "stressScore" to Schema.integer(description = "C1 word stress & reduced prefix schwa [ə] 0..100"),
-            "assessmentConfidence" to Schema.integer(description = "Audio evaluator confidence 0..100"),
-            "phonemeAlignments" to Schema.array(
-                items = Schema.obj(
-                    properties = mapOf(
-                        "word" to Schema.string(description = "Exact word from the spoken transcript"),
-                        "phoneme" to Schema.string(description = "Target German phoneme being assessed"),
-                        "expectedIpa" to Schema.string(description = "Expected IPA for this target segment"),
-                        "observedSound" to Schema.string(description = "Audibly perceived realization, described as IPA or a concrete sound"),
-                        "observation" to Schema.string(description = "Specific acoustic observation supporting the score"),
-                        "startMs" to Schema.integer(description = "Estimated segment start relative to audio start"),
-                        "endMs" to Schema.integer(description = "Estimated segment end relative to audio start"),
-                        "scorePercent" to Schema.integer(description = "Acoustic phoneme realization score 0..100"),
-                        "confidence" to Schema.integer(description = "Alignment confidence 0..100"),
-                        "errorLabel" to Schema.string(description = "Specific observed substitution, or empty when no error")
-                    )
-                ),
-                description = "Model-estimated timed word/phoneme segments based on the supplied audio"
-            ),
-            "actionableTipDe" to Schema.string(description = "1 concise German mouth/tongue articulation tip addressing the exact audible phoneme")
-        )
-    )
-
-    private val pronunciationModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = MODEL_NAME,
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = pronunciationSchema
-                temperature = 0.25f
-            }
-        )
-    }
-
     suspend fun evaluateGermanPronunciationAudio(
         wavBytes: ByteArray,
         spokenTranscript: String,
@@ -1322,14 +970,9 @@ class GeminiC1Service(
                         appendLine("Target reference phrase: \"$targetReference\"")
                     }
                     appendLine("Return all five category scores, nonempty model-estimated timed phoneme segments based on the supplied audio, confidence, concrete flagged words, and ONE crisp German mouth-position coaching tip. Do not infer pronunciation from transcript alone.")
+                    appendLine("Return JSON with overallPronunciationPercent, flaggedWords, ichAchScore, umlautScore, rLautScore, clustersScore, stressScore, assessmentConfidence, phonemeAlignments (word, phoneme, expectedIpa, observedSound, observation, startMs, endMs, scorePercent, confidence, errorLabel), and actionableTipDe.")
                 }
-                val response = pronunciationModel.generateContent(
-                    content {
-                        inlineData(wavBytes, "audio/wav")
-                        text(prompt)
-                    }
-                )
-                val obj = JSONObject(response.text ?: throw IllegalStateException("AI returned an empty pronunciation evaluation."))
+                val obj = JSONObject(GeminiApiClient.generateJson(prompt, audio = wavBytes))
                 val flaggedArr = obj.getJSONArray("flaggedWords")
                 if (flaggedArr.length() > 4) throw IllegalStateException("Pronunciation response flagged too many words.")
                 val flagged = (0 until flaggedArr.length()).map { requiredStringFromArray(flaggedArr, it) }

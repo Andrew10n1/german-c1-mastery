@@ -9,11 +9,12 @@
 
 ## AI and external services
 
-- Writing, spontaneous-speaking, and adaptive production responses are sent to Firebase AI/Gemini when the corresponding evaluation is run.
+- AI text, speech, pronunciation-audio, and Live requests are sent directly to the Gemini API when the corresponding feature is used.
+- Each user supplies a personal Gemini API key in Profile. It is encrypted with Android Keystore and stored only on that device; the project does not bundle a shared provider key or Firebase configuration.
 - The optional learner context is user-editable, capped at 500 characters, and is included in AI prompts as untrusted descriptive data. It is not required for scoring.
 - Resource discovery requests public feeds and may send feed summaries/context with a generation request; source URLs and access notes are stored with generated content.
-- App Check is configured by `AppCheckInitializer`. `GeminiC1Service` uses Firebase AI configuration; the application source does not directly reference a `BuildConfig` Gemini API-key field or log a Gemini key. Confirm the deployed Firebase configuration and restrictions before release.
+- The Gemini API key is sent to Google's Gemini API over HTTPS (or the authenticated Gemini Live WebSocket). Google account quota, billing, and data processing terms apply to the user's API key and Google AI project.
 
 ## Backup behavior
 
-`allowBackup` remains `true` in `AndroidManifest.xml` because changing it requires an explicit product decision. The backup and data-extraction rules exclude Room databases, speaking recordings, and the preferences file containing learner profile/interests. Android cache directories are not included in app-data backup.
+`allowBackup` remains `true` in `AndroidManifest.xml` because changing it requires an explicit product decision. The backup and data-extraction rules exclude Room databases, speaking recordings, learner preferences, and the encrypted Gemini key store. Android cache directories are not included in app-data backup.

@@ -456,7 +456,7 @@ fun ControllerCenterScreen(
                 }
             }
 
-            // Live Firebase AI Orchestration Feedback
+            // Live Gemini AI orchestration feedback
             when (aiOrchestrationState) {
                 is AiOrchestrationUiState.Error -> {
                     Surface(
