@@ -79,7 +79,7 @@ import com.example.ui.components.roadmapSlotForIndex
 import com.example.ui.components.visualIllustrationResFor
 import com.example.ui.theme.AmberGold
 import com.example.ui.theme.AmgPetronasTeal
-import com.example.ui.theme.BvbSignalYellow
+import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.CobaltBright
 import com.example.ui.theme.CoralCrimson
 import com.example.ui.theme.DeepInk
@@ -110,6 +110,8 @@ fun HomeHubScreen(
     onOpenAiStudio: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val palette = LocalVibePalette.current
+    val cockpitAccent = palette.primaryAccent
     val pareto = controlState.paretoSummary
     val activeTrack = controlState.selectedContextTrack
     val stages = controlState.stagesRoadmap
@@ -159,12 +161,12 @@ fun HomeHubScreen(
                                     modifier = Modifier
                                         .size(8.dp)
                                         .clip(CircleShape)
-                                        .background(BvbSignalYellow)
+                                        .background(cockpitAccent)
                                 )
                                 Text(
-                                    text = "STUTTGART · BVB 09 EDITION",
+                                    text = "ADAPTIVE C1 TRAINING · STUTTGART",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = BvbSignalYellow
+                                    color = cockpitAccent
                                 )
                             }
                             Text(
@@ -180,8 +182,8 @@ fun HomeHubScreen(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(99.dp),
-                                color = BvbSignalYellow.copy(alpha = 0.14f),
-                                border = BorderStroke(1.dp, BvbSignalYellow.copy(alpha = 0.45f))
+                                color = cockpitAccent.copy(alpha = 0.14f),
+                                border = BorderStroke(1.dp, cockpitAccent.copy(alpha = 0.45f))
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -191,13 +193,13 @@ fun HomeHubScreen(
                                     Icon(
                                         Icons.Rounded.LocalFireDepartment,
                                         contentDescription = "Streak",
-                                        tint = BvbSignalYellow,
+                                        tint = cockpitAccent,
                                         modifier = Modifier.size(15.dp)
                                     )
                                     Text(
                                         "${controlState.streakDays}d",
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = BvbSignalYellow
+                                        color = cockpitAccent
                                     )
                                 }
                             }
@@ -242,10 +244,10 @@ fun HomeHubScreen(
                                     .clip(RoundedCornerShape(99.dp))
                                     .clickable { onSelectContextTrack(track) },
                                 shape = RoundedCornerShape(99.dp),
-                                color = if (selected) BvbSignalYellow else MaterialTheme.colorScheme.surface,
+                                color = if (selected) cockpitAccent else MaterialTheme.colorScheme.surface,
                                 border = BorderStroke(
                                     1.dp,
-                                    if (selected) BvbSignalYellow else MaterialTheme.colorScheme.outline
+                                    if (selected) cockpitAccent else MaterialTheme.colorScheme.outline
                                 )
                             ) {
                                 Box(
@@ -255,7 +257,7 @@ fun HomeHubScreen(
                                     Text(
                                         text = modeTag,
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = if (selected) DeepInk else MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = if (selected) palette.onPrimaryAccent else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -314,7 +316,7 @@ fun HomeHubScreen(
                                 .filter { it.exercise.scenarioFamilyId == fam.id }
                             val famEx = famExercises.firstOrNull()
                             val accent = when (idx % 3) {
-                                0 -> BvbSignalYellow
+                                0 -> cockpitAccent
                                 1 -> AmgPetronasTeal
                                 else -> EmeraldSage
                             }
@@ -380,7 +382,7 @@ fun HomeHubScreen(
                                                             .size(7.dp)
                                                             .clip(CircleShape)
                                                             .background(
-                                                                if (done) BvbSignalYellow else Color.White.copy(alpha = 0.30f)
+                                                                if (done) cockpitAccent else Color.White.copy(alpha = 0.30f)
                                                             )
                                                     )
                                                 }
@@ -449,7 +451,7 @@ fun HomeHubScreen(
                         FilterChipPill(
                             label = "★ Vital 20% (6)",
                             selected = stageFilter == -1,
-                            accent = BvbSignalYellow,
+                            accent = cockpitAccent,
                             onClick = { stageFilter = -1 }
                         )
                         stages.forEach { st ->
@@ -470,7 +472,7 @@ fun HomeHubScreen(
                             stageLabel = "Qualifying Fast-Track · Vital 20%",
                             title = "Ihre 6 höchsten C1-Hebel-Units",
                             subtitle = "Maximaler Ertrag aus allen 28 Aspekte neu & Sicher! Units",
-                            accent = BvbSignalYellow,
+                            accent = cockpitAccent,
                             masteryBadge = "80% ROI"
                         )
                     }
@@ -497,7 +499,7 @@ fun HomeHubScreen(
                                 RoadmapSCurveConnector(
                                     fromSlot = slot,
                                     toSlot = roadmapSlotForIndex(idx + 1),
-                                    fromColor = BvbSignalYellow,
+                                    fromColor = cockpitAccent,
                                     toColor = AmgPetronasTeal,
                                     isHighlighted = true
                                 )
@@ -560,7 +562,7 @@ fun HomeHubScreen(
                                 RoadmapSCurveConnector(
                                     fromSlot = slot,
                                     toSlot = nextSlot,
-                                    fromColor = if (uItem.isParetoVital20) BvbSignalYellow else pillarAccentColor(uItem.unit.mappedPillar),
+                                    fromColor = if (uItem.isParetoVital20) cockpitAccent else pillarAccentColor(uItem.unit.mappedPillar),
                                     toColor = stageAccent,
                                     isHighlighted = uItem.isParetoVital20 || uItem.completedStepsCount > 0
                                 )
@@ -576,7 +578,7 @@ fun HomeHubScreen(
                                         title = "Blind-Hören & Spontan-Cockpit",
                                         subtitle = "Echte Reduktionen hören & spontan reagieren, bevor Alternativen erscheinen.",
                                         ctaLabel = "Start",
-                                        accent = BvbSignalYellow,
+                                        accent = cockpitAccent,
                                         icon = Icons.Rounded.AutoAwesome,
                                         onClick = { onOpenPersonalizedLab(topExId) },
                                         testTag = "roadmap_personalized_lab_gate"
@@ -584,7 +586,7 @@ fun HomeHubScreen(
                                     RoadmapSCurveConnector(
                                         fromSlot = NodeHorizontalSlot.CENTER,
                                         toSlot = roadmapSlotForIndex(1),
-                                        fromColor = BvbSignalYellow,
+                                        fromColor = cockpitAccent,
                                         toColor = AmgPetronasTeal,
                                         isHighlighted = true
                                     )
@@ -635,7 +637,7 @@ fun HomeHubScreen(
                                         fromSlot = NodeHorizontalSlot.CENTER,
                                         toSlot = roadmapSlotForIndex(20),
                                         fromColor = EmeraldSage,
-                                        toColor = BvbSignalYellow,
+                                        toColor = cockpitAccent,
                                         isHighlighted = controlState.calibrated
                                     )
                                 }
@@ -650,7 +652,7 @@ fun HomeHubScreen(
                         title = "AI Stil-Upgrade & Sokratischer Coach",
                         subtitle = "Verwandelt Entwürfe in präzises C1-Deutsch & baut maßgeschneiderte KI-Drills.",
                         ctaLabel = "AI Lab",
-                        accent = BvbSignalYellow,
+                        accent = cockpitAccent,
                         isDarkHero = true,
                         icon = Icons.Rounded.WorkspacePremium,
                         onClick = onOpenAiStudio,
@@ -675,7 +677,7 @@ fun HomeHubScreen(
                             FilterChipPill(
                                 label = label,
                                 selected = bookFilter == key,
-                                accent = BvbSignalYellow,
+                                accent = cockpitAccent,
                                 onClick = { bookFilter = key }
                             )
                         }
@@ -744,7 +746,7 @@ private fun SportChronoStintPod(
             .testTag("dual_readiness_split_card"),
         shape = RoundedCornerShape(24.dp),
         color = DeepInk,
-        border = BorderStroke(1.2.dp, BvbSignalYellow.copy(alpha = 0.48f))
+        border = BorderStroke(1.2.dp, cockpitAccent.copy(alpha = 0.48f))
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
@@ -837,7 +839,7 @@ private fun SportChronoStintPod(
                             // Inner BVB 09 / 911 Signal Yellow Arc = Live Functional C1 RPM
                             val innerSize = Size(size.width - innerPad * 2, size.height - innerPad * 2)
                             drawArc(
-                                color = BvbSignalYellow.copy(alpha = 0.16f),
+                                color = cockpitAccent.copy(alpha = 0.16f),
                                 startAngle = 150f,
                                 sweepAngle = 240f,
                                 useCenter = false,
@@ -846,7 +848,7 @@ private fun SportChronoStintPod(
                                 style = Stroke(width = 6.5.dp.toPx(), cap = StrokeCap.Round)
                             )
                             drawArc(
-                                color = BvbSignalYellow,
+                                color = cockpitAccent,
                                 startAngle = 150f,
                                 sweepAngle = 240f * animFunc,
                                 useCenter = false,
@@ -865,7 +867,7 @@ private fun SportChronoStintPod(
                             Text(
                                 text = if (hasFunctionalEvidence) "$functionalPercent%" else "—",
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                color = BvbSignalYellow
+                                color = cockpitAccent
                             )
                             Text(
                                 text = if (hasExamEvidence) "PRÜF $examPercent%" else "Keine Prüf-Evidenz",
@@ -886,12 +888,12 @@ private fun SportChronoStintPod(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = BvbSignalYellow.copy(alpha = 0.20f)
+                                color = cockpitAccent.copy(alpha = 0.20f)
                             ) {
                                 Text(
                                     text = "NÄCHSTER STINT",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = BvbSignalYellow,
+                                    color = cockpitAccent,
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                 )
                             }
@@ -927,7 +929,7 @@ private fun SportChronoStintPod(
                     Button(
                         onClick = onExecuteDirective,
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = BvbSignalYellow),
+                        colors = ButtonDefaults.buttonColors(containerColor = cockpitAccent),
                         modifier = Modifier
                             .weight(1.4f)
                             .height(48.dp)
@@ -994,13 +996,13 @@ private fun SportChronoStintPod(
 }
 
 private fun stageAccentColor(stageIndex: Int): Color = when (stageIndex) {
-    0 -> BvbSignalYellow
+    0 -> cockpitAccent
     1 -> AmgPetronasTeal
     2 -> PorscheRedline
     3 -> EmeraldSage
     4 -> AmgPetronasTeal
     5 -> AmberGold
-    else -> BvbSignalYellow
+    else -> cockpitAccent
 }
 
 private fun stageSubtitleDe(stageIndex: Int, track: ContextTrack): String = when (stageIndex) {
