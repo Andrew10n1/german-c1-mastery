@@ -36,14 +36,16 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         OfflineAssessmentQueueEntity::class,
         WritingSubmissionEntity::class,
         AuthenticLessonEntity::class,
-        AuthenticLessonStageEntity::class
+        AuthenticLessonStageEntity::class,
+        SavedWordSenseEntity::class
     ],
-    version = 17,
+    version = 18,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun diagnosticDao(): DiagnosticDao
     abstract fun authenticLessonDao(): AuthenticLessonDao
+    abstract fun savedVocabularyDao(): SavedVocabularyDao
 
     companion object {
         @Volatile
@@ -416,6 +418,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_17_18 = object : Migration(17, 18) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS saved_word_senses (
+                    id TEXT NOT NULL PRIMARY KEY, senseKey TEXT NOT NULL, word TEXT NOT NULL,
+                    lemma TEXT NOT NULL, meaningDe TEXT NOT NULL, translation TEXT NOT NULL,
+                    targetLanguage TEXT NOT NULL, registerDe TEXT NOT NULL, exampleDe TEXT NOT NULL,
+                    contextSentence TEXT NOT NULL, sourceTitle TEXT NOT NULL, sourceUrl TEXT,
+                    provenance TEXT NOT NULL, createdAt INTEGER NOT NULL
+                )""".trimIndent())
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_saved_word_senses_senseKey ON saved_word_senses(senseKey)")
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -430,7 +445,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_13_14,
             MIGRATION_14_15,
             MIGRATION_15_16,
-            MIGRATION_16_17
+            MIGRATION_16_17,
+            MIGRATION_17_18
         )
 
         fun getInstance(context: Context): AppDatabase {
