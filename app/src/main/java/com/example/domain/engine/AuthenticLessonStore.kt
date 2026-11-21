@@ -27,16 +27,21 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         learnerBrief: String,
         now: Long
     ): AuthenticLessonEntity? {
+        // Two bounded 60-second requests cannot legitimately outlive this margin.
+        // A killed process leaves a terminal fallback, never an automatic retry.
+        dao.expireAbandonedGeneration(now - 5 * 60_000L)
         dao.forDay(epochDay)?.let { return it }
         val plan = AuthenticLessonEngine.todaysLesson(missions, focusSkills, weakPillars, epochDay) ?: return null
         val mission = missions.first { it.id == plan.missionId }
-        val lessonId = "lesson_${epochDay}_${fingerprint(mission.id).take(16)}"
+        val lessonId = lessonKey(epochDay, mission.id)
         val stages = plan.beats.mapIndexed { index, beat ->
             val skill = beat.primarySkill()
             val payload = JSONObject().apply {
                 put("titleDe", beat.title)
-                put("contextDe", mission.transcriptDe.ifBlank { mission.listeningMissionDe })
-                put("instructionDe", beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
+                put("contextDe", beat.adaptiveProductionPrompts.firstOrNull()?.contextDe
+                    ?: mission.transcriptDe.ifBlank { mission.listeningMissionDe })
+                put("instructionDe", beat.adaptiveProductionPrompts.firstOrNull()?.instructionDe
+                    ?: beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
                 put("objectiveDe", beat.controllerReason)
                 put("provenance", "ORIGINAL_REPOSITORY_TASK")
             }.toString()
@@ -56,7 +61,7 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
     }
 
     suspend fun nextStage(lessonId: String): AuthenticLessonStageEntity? =
-        dao.stages(lessonId).firstOrNull { it.status == "PENDING" }
+        dao.stages(lessonId).firstOrNull { it.status != "COMPLETED" }
 
     suspend fun generateOnce(
         lessonId: String,
@@ -97,6 +102,9 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
     }
 
     companion object {
+        fun lessonKey(epochDay: Long, resourceId: String): String =
+            "lesson_${epochDay}_${fingerprint(resourceId).take(16)}"
+
         fun fingerprint(text: String): String = MessageDigest.getInstance("SHA-256")
             .digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
     }

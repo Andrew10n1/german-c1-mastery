@@ -728,7 +728,15 @@ object StintSequenceOptimizer {
             )
         }
 
-        val topSelected = adaptiveWeighted
+        val lessonCandidates = adaptiveWeighted.filter { it.authenticLessonId != null }
+        val ordinaryCandidates = adaptiveWeighted.filter { it.authenticLessonId == null }
+        val lessonUnit = AuthenticLessonQueuePolicy.select(
+            ordinaryCandidates, lessonCandidates, dailyGoalMinutes, targetSectorCount,
+            acuteOverride = unresolvedMistakes.isNotEmpty() || translationRiskDetected ||
+                commanderOverride.commanderEnabled || remediationPlan != null ||
+                cognitiveLoad == CognitiveLoadLevel.FATIGUED
+        )
+        val topSelected = ordinaryCandidates
             .sortedByDescending { it.evPerMinute }
             .take(targetSectorCount)
             .toMutableList()
@@ -745,17 +753,18 @@ object StintSequenceOptimizer {
         }
 
         // --- STEP 3: Cognitive-Ergonomic Interleaving & Urgency Ordering ---
-        val ordered = reorderForCognitiveErgonomics(
+        val ordered = (lessonUnit ?: reorderForCognitiveErgonomics(
             selected = topSelected,
             cognitiveLoad = cognitiveLoad,
             hasUrgentMistakes = unresolvedMistakes.isNotEmpty()
-        ).mapIndexed { idx, beat ->
+        )).mapIndexed { idx, beat ->
             beat.copy(sectorNumber = idx + 1)
         }
 
         val modCount = ordered.count { it.adaptation != null }
         val topBeat = ordered.firstOrNull()
         val reasonDe = when {
+            lessonUnit != null -> "Zusammenhängende Lektion · ${lessonUnit.size} geordnete Schritte · später fortsetzbar"
             commanderOverride.commanderEnabled && activePinnedPillar != null ->
                 "Commander Lock aktiv: ${activePinnedPillar.shortLabel} priorisiert (${topBeat?.evPerMinute?.roundToInt() ?: 25} EV/m)"
             commanderOverride.commanderEnabled ->

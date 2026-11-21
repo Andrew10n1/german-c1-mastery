@@ -202,7 +202,8 @@ class DiagnosticController(
     private val dao: DiagnosticDao,
     private val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
-    private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
+    private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
+    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null
 ) {
     constructor(
         context: Context,
@@ -212,8 +213,68 @@ class DiagnosticController(
         dao = AppDatabase.getInstance(context.applicationContext).diagnosticDao(),
         curriculum = C1CurriculumRepository(context.applicationContext),
         geminiService = geminiService,
-        learnerProfileProvider = learnerProfileProvider
+        learnerProfileProvider = learnerProfileProvider,
+        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao()
     )
+
+    val authenticLessons = lessonDao?.observeLessons()
+        ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonEntity>())
+    val authenticLessonStages = lessonDao?.observeStages()
+        ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonStageEntity>())
+
+    /** Called by the app state owner, not by synchronous queue projection. */
+    suspend fun prepareAuthenticLesson(state: MasterControlState, generate: Boolean = false): com.example.data.local.AuthenticLessonEntity? {
+        val owner = lessonDao ?: return null
+        val store = AuthenticLessonStore(owner)
+        val day = java.time.LocalDate.now().toEpochDay()
+        val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
+            .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
+        val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
+            WeeklyRhythm.focusSkillsForEpochDay(day),
+            state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
+            day, brief, System.currentTimeMillis()) ?: return null
+        if (!generate) return lesson
+        val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId } ?: return lesson
+        return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
+    }
+
+    /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
+    suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
+        val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
+        val lesson = owner.get(lessonId) ?: return Result.failure(IllegalArgumentException("Unknown lesson"))
+        val stage = owner.activateNext(lessonId, stageId)
+            ?: return Result.failure(IllegalStateException("Lesson is already complete"))
+        if (stage.stageId != stageId) return Result.failure(IllegalStateException("Complete the preceding stage first"))
+        val json = JSONObject(stage.payloadJson)
+        val skill = C1SkillDomain.fromId(stage.skillId)
+            ?: return Result.failure(IllegalStateException("Unknown stage skill"))
+        val prompt = AdaptiveProductionPrompt(stage.stageId, stage.ordinal, skill,
+            json.getString("titleDe"), json.getString("contextDe"), json.getString("instructionDe"),
+            json.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl)
+        val assessed = geminiService.evaluateProductionPrompt(prompt, response, "Original lesson-stage assessment; do not infer pronunciation from text.")
+        if (assessed.isFailure) return assessed
+        return try {
+            val result = assessed.getOrThrow()
+            val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
+            val observationId = "lesson-evidence:$stageId"
+            recordLearningObservation(
+                observationId = observationId, taskType = "AUTHENTIC_LESSON_STAGE",
+                itemVersion = "lesson-v1#${AuthenticLessonStore.fingerprint(stage.payloadJson)}",
+                pillar = mission?.mappedPillar, scorePercent = result.scorePercent,
+                dimensionsJson = JSONObject(result.dimensionScores).toString(),
+                rawEvidenceJson = JSONObject().put("lessonId", lessonId).put("stageId", stageId)
+                    .put("response", response).put("feedbackDe", result.feedbackDe).toString(),
+                evaluatorVersion = result.evaluatorVersion, confidence = result.confidence,
+                isValid = true, promptId = stageId, skillDomain = skill
+            )
+            check(owner.completeNext(lessonId, stageId, observationId, System.currentTimeMillis()))
+            Result.success(result)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+    }
 
     private val currentProcessSessionId = UUID.randomUUID().toString()
 
@@ -474,6 +535,35 @@ class DiagnosticController(
         sourceResourceAccessNote = sourceResourceAccessNote
     )
 
+    private fun projectAuthenticLesson(
+        lesson: com.example.data.local.AuthenticLessonEntity?,
+        stages: List<com.example.data.local.AuthenticLessonStageEntity>,
+        weakPillars: Set<C1Pillar>, day: Long
+    ): List<DailySessionBeat> {
+        if (lesson == null) return AuthenticLessonEngine.todaysLesson(
+            curriculum.getAuthenticListeningMissions(), WeeklyRhythm.focusSkillsForEpochDay(day), weakPillars, day
+        )?.beats.orEmpty()
+        val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
+            ?: return emptyList()
+        val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay).beats
+        return stages.filter { it.lessonId == lesson.lessonId && it.status != "COMPLETED" }
+            .sortedBy { it.ordinal }.mapNotNull { stage ->
+                val template = templates.getOrNull(stage.ordinal) ?: return@mapNotNull null
+                val payload = runCatching { JSONObject(stage.payloadJson) }.getOrNull() ?: return@mapNotNull null
+                val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
+                template.copy(
+                    title = payload.optString("titleDe", template.title),
+                    authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
+                    authenticLessonStageOrdinal = stage.ordinal,
+                    adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
+                        stage.stageId, stage.ordinal, skill, payload.getString("titleDe"),
+                        payload.getString("contextDe"), payload.getString("instructionDe"),
+                        payload.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl
+                    ))
+                )
+            }
+    }
+
     fun buildMasterControlState(
         pillars: List<PillarMasteryEntity>,
         errorPatterns: List<ErrorPatternEntity>,
@@ -491,7 +581,9 @@ class DiagnosticController(
         learningObservations: List<LearningObservationEntity> = emptyList(),
         adaptiveTasks: List<AdaptiveLearningTaskEntity> = emptyList(),
         adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity> = emptyList(),
-        dailyActivity: List<DailyActivityEntity> = emptyList()
+        dailyActivity: List<DailyActivityEntity> = emptyList(),
+        authenticLessons: List<com.example.data.local.AuthenticLessonEntity> = emptyList(),
+        authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1027,12 +1119,10 @@ class DiagnosticController(
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             speakingPrompts = curriculum.getSpeakingPrompts(),
-            authenticLessonBeats = AuthenticLessonEngine.todaysLesson(
-                missions = curriculum.getAuthenticListeningMissions(),
-                focusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
-                weakPillars = snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
-                epochDay = todayEpochDay
-            )?.beats.orEmpty()
+            authenticLessonBeats = projectAuthenticLesson(
+                authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
+                snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay
+            )
         )
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(
@@ -3638,7 +3728,7 @@ class DiagnosticController(
         )
     }
 
-    private fun currentEpochDay(): Long = System.currentTimeMillis() / 86_400_000L
+    private fun currentEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
 
     companion object {
         const val CONTEXT_TRACK_AUTO = "AUTO"

@@ -8,6 +8,12 @@ import androidx.room.Transaction
 
 @Dao
 interface AuthenticLessonDao {
+    @Query("SELECT * FROM authentic_lessons ORDER BY epochDay DESC")
+    fun observeLessons(): kotlinx.coroutines.flow.Flow<List<AuthenticLessonEntity>>
+
+    @Query("SELECT * FROM authentic_lesson_stages ORDER BY lessonId, ordinal")
+    fun observeStages(): kotlinx.coroutines.flow.Flow<List<AuthenticLessonStageEntity>>
+
     @Query("SELECT * FROM authentic_lessons WHERE epochDay = :epochDay LIMIT 1")
     suspend fun forDay(epochDay: Long): AuthenticLessonEntity?
 
@@ -28,6 +34,9 @@ interface AuthenticLessonDao {
         if (insertLesson(lesson) != -1L) insertStages(stages)
         return requireNotNull(forDay(lesson.epochDay))
     }
+
+    @Query("UPDATE authentic_lessons SET generationState = 'FAILED', generationError = 'Assembly interrupted; original tasks retained' WHERE generationState = 'RUNNING' AND updatedAt < :before")
+    suspend fun expireAbandonedGeneration(before: Long): Int
 
     // A compare-and-set claim is durable across recomposition, processes and callers.
     @Query("UPDATE authentic_lessons SET generationState = 'RUNNING', updatedAt = :now WHERE lessonId = :lessonId AND generationState = 'NOT_REQUESTED'")
@@ -53,16 +62,27 @@ interface AuthenticLessonDao {
         finishGeneration(lessonId, "READY", null, payload, now)
     }
 
+    @Query("UPDATE authentic_lesson_stages SET status = 'ACTIVE' WHERE stageId = :stageId AND status = 'PENDING'")
+    suspend fun activate(stageId: String)
+
+    @Transaction
+    suspend fun activateNext(lessonId: String, stageId: String): AuthenticLessonStageEntity? {
+        val next = stages(lessonId).firstOrNull { it.status != "COMPLETED" } ?: return null
+        if (next.stageId != stageId) return null
+        activate(stageId)
+        return next.copy(status = "ACTIVE")
+    }
+
     @Query("SELECT * FROM learning_observations WHERE observationId = :observationId LIMIT 1")
     suspend fun evidence(observationId: String): LearningObservationEntity?
 
-    @Query("UPDATE authentic_lesson_stages SET status = 'COMPLETED', evidenceObservationId = :observationId, completedAt = :now WHERE stageId = :stageId AND status = 'PENDING'")
+    @Query("UPDATE authentic_lesson_stages SET status = 'COMPLETED', evidenceObservationId = :observationId, completedAt = :now WHERE stageId = :stageId AND status IN ('PENDING', 'ACTIVE')")
     suspend fun markCompleted(stageId: String, observationId: String, now: Long): Int
 
     @Transaction
     suspend fun completeNext(lessonId: String, stageId: String, observationId: String, now: Long): Boolean {
         val ordered = stages(lessonId)
-        val next = ordered.firstOrNull { it.status == "PENDING" } ?: return false
+        val next = ordered.firstOrNull { it.status != "COMPLETED" } ?: return false
         if (next.stageId != stageId) return false
         val observed = evidence(observationId) ?: return false
         // Only stage-owned, valid scored evidence can complete a stage.

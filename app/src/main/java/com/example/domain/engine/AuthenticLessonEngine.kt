@@ -182,7 +182,11 @@ object AuthenticLessonEngine {
             epochDay = epochDay,
             title = mission.title,
             sourceName = mission.sourceName,
-            beats = listOf(listeningBeat, productionBeat, precisionBeat)
+            beats = listOf(listeningBeat, productionBeat, precisionBeat).mapIndexed { index, beat ->
+                val key = AuthenticLessonStore.lessonKey(epochDay, mission.id)
+                beat.copy(authenticLessonId = key, authenticLessonStageId = "${key}_stage_$index",
+                    authenticLessonStageOrdinal = index)
+            }
         )
     }
 

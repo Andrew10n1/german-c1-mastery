@@ -227,7 +227,10 @@ data class DailySessionBeat(
     val authenticListeningMission: AuthenticListeningMission? = null,
     val remediationPlan: AdaptiveRemediationPlan? = null,
     val adaptiveTask: AdaptiveLearningTaskEntity? = null,
-    val adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList()
+    val adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
+    val authenticLessonId: String? = null,
+    val authenticLessonStageId: String? = null,
+    val authenticLessonStageOrdinal: Int? = null
 )
 
 data class MasterControlState(
