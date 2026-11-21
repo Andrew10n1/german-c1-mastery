@@ -20,3 +20,8 @@ debug.keystore
 # Signing keystores must never be committed
 *.jks
 *.keystore
+
+# IDE and fetched/build-time native dependencies
+/.idea/
+/app/src/main/cpp/whisper.cpp/
+/app/src/main/cpp/whisper_build/
