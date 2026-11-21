@@ -1025,7 +1025,13 @@ class DiagnosticController(
             writingPrompts = curriculum.getWritingPrompts(),
             readingPassages = curriculum.getReadingPassages(),
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
-            weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay)
+            weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
+            authenticLessonBeats = AuthenticLessonEngine.todaysLesson(
+                missions = curriculum.getAuthenticListeningMissions(),
+                focusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
+                weakPillars = snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
+                epochDay = todayEpochDay
+            )?.beats.orEmpty()
         )
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(

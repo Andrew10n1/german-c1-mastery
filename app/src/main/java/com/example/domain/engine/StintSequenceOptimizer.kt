@@ -61,7 +61,8 @@ object StintSequenceOptimizer {
         writingPrompts: List<WritingPromptSpec> = emptyList(),
         readingPassages: List<C1ReadingPassage> = emptyList(),
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
-        weekdayFocusSkills: Set<C1SkillDomain> = emptySet()
+        weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
+        authenticLessonBeats: List<DailySessionBeat> = emptyList()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -630,6 +631,10 @@ object StintSequenceOptimizer {
                 )
             )
         }
+
+        // Authentic lesson of the day: assembled beats enter the same
+        // selection pool; weakness and rhythm weighting applies to them too.
+        candidates.addAll(authenticLessonBeats)
 
         // --- STEP 2: Commander Filter + Decisive EVPM Selection ---
         val commanderFiltered = if (commanderOverride.commanderEnabled && commanderOverride.enabledBeatTypes.isNotEmpty()) {
