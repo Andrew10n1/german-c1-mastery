@@ -2,19 +2,48 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Surface
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsHeroCard
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMonoValue
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsProgressRing
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsScreenHeader
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
+import com.example.ui.icons.AppIcon
+import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.MonoTelemetryStyle
+import com.example.ui.theme.PulsingStatusDot
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
+/**
+ * Tagesplan — the daily plan the controller has built for the learner.
+ * Reference implementation of the design system (com.example.ui.ds):
+ * sibling screens reuse the same primitives instead of local styling.
+ */
 @Composable
 fun DailyPlanNavigatorScreen(
     controlState: MasterControlState,
@@ -22,21 +51,237 @@ fun DailyPlanNavigatorScreen(
     onBackToCoach: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text("Tagesplan")
-        Text(controlState.directive.headline)
-        controlState.dailySessionQueue.forEachIndexed { index, beat ->
-            Surface(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("${index + 1}. ${beat.title}")
-                    Text(beat.controllerReason)
+    val palette = LocalVibePalette.current
+    val directive = controlState.directive
+    val queue = controlState.dailySessionQueue
+    val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
+        ?: directive.estimatedMinutes
+    val dateLabel = remember {
+        SimpleDateFormat("EEEE, d. MMMM", Locale.GERMAN).format(Date())
+    }
+
+    DsScreen(modifier = modifier) {
+        DsScreenHeader(
+            kicker = "Heute · $dateLabel",
+            title = "Tagesplan",
+            subtitle = "Dein Coach hat ${queue.size} Sektoren · $totalMinutes Min für dich geplant",
+            trailing = {
+                DsProgressRing(
+                    progress = (controlState.streakDays.coerceAtLeast(1) % 8) / 7f,
+                    size = DsSpace.xxxl * 2,
+                    strokeWidth = DsSpace.xs + 2.dp,
+                    mood = DsMood.GOLD
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "${controlState.streakDays}",
+                            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.goldAccent
+                        )
+                        Text(
+                            text = "Streak",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+        )
+
+        // Controller directive — the one focal decision of the day
+        DsHeroCard(mood = DsMood.PRIMARY) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                DsPill(text = directive.badgeText, mood = DsMood.PRIMARY)
+                if (directive.roiBadgeText.isNotBlank()) {
+                    DsPill(text = directive.roiBadgeText, mood = DsMood.GOLD)
+                }
+            }
+            Text(
+                text = directive.headline,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Text(
+                text = directive.rationale,
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+            ) {
+                DsIconChip(icon = directive.targetPillar.icon, mood = DsMood.PRIMARY)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Fokus heute",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        text = directive.targetPillar.titleDe,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                DsPill(
+                    text = "${directive.estimatedMinutes} Min",
+                    mood = DsMood.SECONDARY,
+                    icon = AppIcon.TIMER
+                )
+            }
+        }
+
+        // Daily goal progress
+        DsCard {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "TAGESZIEL",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                DsMonoValue(
+                    text = "${controlState.minutesToday} / ${controlState.dailyGoalMinutes} Min",
+                    color = palette.textPrimary
+                )
+            }
+            DsLinearProgress(
+                progress = if (controlState.dailyGoalMinutes > 0)
+                    controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes
+                else 0f,
+                mood = DsMood.SUCCESS
+            )
+        }
+
+        // Session queue
+        DsSectionHeader(
+            title = "Deine Sektoren",
+            trailing = {
+                DsPill(text = "${queue.size}", mood = DsMood.NEUTRAL)
+            }
+        )
+
+        if (queue.isEmpty()) {
+            DsCard {
+                Text(
+                    text = "Der Coach stellt deinen Plan gerade zusammen.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+                queue.forEach { beat ->
+                    DailyBeatPlanCard(beat = beat)
                 }
             }
         }
-        Button(onClick = onStartSession, modifier = Modifier.fillMaxWidth()) { Text("Sitzung starten") }
-        Button(onClick = onBackToCoach, modifier = Modifier.fillMaxWidth()) { Text("Zurück") }
+
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            DsGlowButton(
+                text = "Sitzung starten · $totalMinutes Min",
+                onClick = onStartSession,
+                icon = AppIcon.PLAY,
+                enabled = queue.isNotEmpty(),
+                testTag = "start_session_btn"
+            )
+            DsGhostAction(
+                text = "Zurück zum Coach",
+                onClick = onBackToCoach,
+                testTag = "back_to_coach_btn"
+            )
+        }
     }
+}
+
+@Composable
+private fun DailyBeatPlanCard(beat: DailySessionBeat) {
+    val palette = LocalVibePalette.current
+    val mood = moodForBeatType(beat.beatType)
+    DsCard(modifier = Modifier.testTag("plan_beat_${beat.sectorNumber}")) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            Text(
+                text = "%02d".format(beat.sectorNumber),
+                style = MonoTelemetryStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+                color = palette.accentFor(mood)
+            )
+            DsIconChip(icon = iconForBeatType(beat.beatType), mood = mood)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                Text(
+                    text = beat.title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = beat.controllerReason,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                DsPill(text = "${beat.estimatedMinutes} Min", mood = DsMood.NEUTRAL, icon = AppIcon.TIMER)
+                DsPill(text = beat.targetPillar.shortLabel, mood = mood)
+            }
+        }
+        beat.adaptation?.let { adaptation ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                PulsingStatusDot(color = palette.accentFor(DsMood.SECONDARY))
+                Text(
+                    text = "Live angepasst: ${adaptation.adaptationBadge}",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.accentFor(DsMood.SECONDARY),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+private fun iconForBeatType(type: DailyBeatType): AppIcon = when (type) {
+    DailyBeatType.ADAPTIVE_PROBE_BURST -> AppIcon.QUIZ
+    DailyBeatType.ADAPTIVE_PRODUCTION -> AppIcon.WRITE
+    DailyBeatType.BLIND_LISTENING_SCENE -> AppIcon.LISTEN
+    DailyBeatType.SPONTANEOUS_SPEAKING -> AppIcon.SPEAK
+    DailyBeatType.NATIVE_MEDIA_IMMERSION -> AppIcon.LISTENING
+    DailyBeatType.SRS_VOCAB_BURST -> AppIcon.SRS
+    DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> AppIcon.GRAMMAR
+    DailyBeatType.LIVE_TACTICAL_TRANSFER -> AppIcon.TACTICAL
+    DailyBeatType.DELAYED_TRANSFER -> AppIcon.TRANSFER
+}
+
+private fun moodForBeatType(type: DailyBeatType): DsMood = when (type) {
+    DailyBeatType.ADAPTIVE_PROBE_BURST -> DsMood.PRIMARY
+    DailyBeatType.ADAPTIVE_PRODUCTION -> DsMood.SECONDARY
+    DailyBeatType.BLIND_LISTENING_SCENE -> DsMood.SECONDARY
+    DailyBeatType.SPONTANEOUS_SPEAKING -> DsMood.GOLD
+    DailyBeatType.NATIVE_MEDIA_IMMERSION -> DsMood.SECONDARY
+    DailyBeatType.SRS_VOCAB_BURST -> DsMood.SUCCESS
+    DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> DsMood.PRIMARY
+    DailyBeatType.LIVE_TACTICAL_TRANSFER -> DsMood.GOLD
+    DailyBeatType.DELAYED_TRANSFER -> DsMood.GOLD
 }
