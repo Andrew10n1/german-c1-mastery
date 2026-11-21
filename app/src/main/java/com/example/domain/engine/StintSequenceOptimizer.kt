@@ -503,6 +503,70 @@ object StintSequenceOptimizer {
                     repoUnit = pickedUnit
                 )
             )
+
+            // --- CANDIDATE F2: Controlled precision/reformulation challenge ---
+            // Surfaces the unit's parsed-but-unused controlledPrompt/controlledModel
+            // fields as a production beat: free production, compare with the model,
+            // reformulate. Weakness weighting happens in the shared adaptive pass.
+            val controlledTask = pickedUnit.unit.content.controlledPrompt
+            if (controlledTask.isNotBlank()) {
+                val precisionEvpm = (
+                    13.2f +
+                        (if (pickedUnit.isParetoVital20) 3.4f else 0.8f) +
+                        ((4 - pickedUnit.completedStepsCount) * 1.1f) +
+                        (uSnap.roiScore * 0.09f)
+                    ) * cognitiveFitMultiplier(DailyBeatType.ADAPTIVE_PRODUCTION, cognitiveLoad)
+                val precisionPrompts = mutableListOf(
+                    AdaptiveProductionPrompt(
+                        promptId = "uprec_${pickedUnit.unit.id}_$stintOffset",
+                        promptIndex = 0,
+                        skill = C1SkillDomain.SPEAKING,
+                        titleDe = "Präzisions-Check: ${pickedUnit.unit.title}",
+                        contextDe = pickedUnit.unit.contexts[selectedTrack]?.takeIf { it.isNotBlank() }
+                            ?: pickedUnit.unit.contexts[ContextTrack.GENERAL].orEmpty(),
+                        instructionDe = controlledTask,
+                        targetObjectiveDe = pickedUnit.unit.content.controlledModel
+                            .ifBlank { pickedUnit.unit.content.grammar },
+                        sourceResourceTitle = pickedUnit.unit.bookBridge?.shortBookBadge
+                    )
+                )
+                val unitWriting = pickedUnit.unit.content.writing
+                if (unitWriting.isNotBlank()) {
+                    precisionPrompts.add(
+                        AdaptiveProductionPrompt(
+                            promptId = "uwrit_${pickedUnit.unit.id}_$stintOffset",
+                            promptIndex = 1,
+                            skill = C1SkillDomain.WRITING,
+                            titleDe = "Kurzschreiben: ${pickedUnit.unit.title}",
+                            contextDe = precisionPrompts.first().contextDe,
+                            instructionDe = unitWriting,
+                            targetObjectiveDe = pickedUnit.unit.content.grammar,
+                            sourceResourceTitle = pickedUnit.unit.bookBridge?.shortBookBadge
+                        )
+                    )
+                }
+                candidates.add(
+                    DailySessionBeat(
+                        id = "beat_precision_${pickedUnit.unit.id}_$stintOffset",
+                        sectorNumber = 6,
+                        beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
+                        title = "Präzisions-Check: ${pickedUnit.unit.title}",
+                        controllerReason = "$bookBadge (${precisionEvpm.roundToInt()} EV/m) · kontrollierte Reformulierung",
+                        estimatedMinutes = 4,
+                        targetPillar = pickedUnit.unit.mappedPillar,
+                        evPerMinute = precisionEvpm,
+                        adaptation = BeatAdaptationSpec(
+                            adaptationBadge = "AUTO-MOD: PRÄZISION + REFORMULIERUNG",
+                            modifiedConstraintDe = "Produzieren Sie zuerst frei, vergleichen Sie dann mit dem Muster und reformulieren Sie Ihre Antwort in einem Zug fehlerfrei.",
+                            targetLatencySeconds = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 12 else 8,
+                            recommendedAudioRate = 1.0f,
+                            scaffoldingLevel = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 2 else 1
+                        ),
+                        repoUnit = pickedUnit,
+                        adaptiveProductionPrompts = precisionPrompts
+                    )
+                )
+            }
         }
 
         // --- CANDIDATE G: Live Tactical Pitch or Mediation Transfer ---
