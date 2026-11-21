@@ -96,11 +96,18 @@ fun LearningOutcomesScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                "Lernwirkung & Benchmark",
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.headlineSmall
-            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    "PROGRESS INTELLIGENCE",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = LocalVibePalette.current.primaryAccent
+                )
+                Text(
+                    "Lernwirkung & Benchmark",
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = LocalVibePalette.current.textPrimary
+                )
+            }
             IconButton(
                 onClick = onOpenProfile,
                 modifier = Modifier.semantics { contentDescription = "Profil öffnen" }
@@ -111,7 +118,11 @@ fun LearningOutcomesScreen(
                 )
             }
         }
-        Text("Diese Kennzahlen nutzen tatsächliche Antworten statt Aktivitätsabschluss.")
+        Text(
+            "Kompetenz aus echten Antworten, Abruf und bewerteter Evidenz. Aktivitätsabschluss allein zählt nicht.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalVibePalette.current.textSecondary
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
