@@ -1,39 +1,22 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Article
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,21 +26,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlin.math.ceil
-import kotlin.math.ceil
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
 import com.example.ui.ExploreUiState
-import com.example.ui.components.GlowHero
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsHeroCard
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsScreenHeader
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
+import com.example.ui.icons.AppIcon
+import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.contentColorOnAccent
+import com.example.ui.theme.VibePalette
 
 private val formatFilters = listOf(
     null to "Alle",
@@ -68,6 +60,10 @@ private val formatFilters = listOf(
     GermanResourceFormat.LEARNING_REFERENCE to "Lernwissen"
 )
 
+/**
+ * Entdecken — curated authentic German media, rebuilt on the shared design
+ * system (com.example.ui.ds). Filtering/sorting logic unchanged.
+ */
 @Composable
 fun ExploreScreen(
     state: ExploreUiState,
@@ -107,587 +103,247 @@ fun ExploreScreen(
 
     val featuredResource = resources.firstOrNull()
 
-    androidx.compose.foundation.lazy.LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        state = lazyListState,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
-        // ── Header Section ──
-        item {
-            ExploreHeader(
-                palette = palette,
-                resourceCount = resources.size,
-                onRefresh = onRefresh,
-                isLoading = state.isLoading,
-                error = state.error,
-                selectedFormat = selectedFormat,
-                onFormatChange = { selectedFormat = it },
-                showSavedOnly = showSavedOnly,
-                onSavedToggle = { showSavedOnly = it }
-            )
-        }
-
-        // ── Featured Hero Article ──
-        if (featuredResource != null) {
-            item {
-                FeaturedHeroCard(
-                    resource = featuredResource,
-                    palette = palette,
-                    onOpen = { uriHandler.openUri(featuredResource.url) },
-                    onSave = { onToggleSave(featuredResource) }
-                )
-            }
-        }
-
-        // ── Editor's Pick Section ──
-        val editorsPicks = resources.drop(1).take(3)
-        if (editorsPicks.isNotEmpty()) {
-            item {
-                SectionHeader(
-                    title = "Redaktionstipp",
-                    subtitle = "Handverlesen für dein C1-Niveau",
-                    icon = { Icon(Icons.Filled.Article, contentDescription = null, tint = palette.primaryAccent) },
-                    palette = palette
-                )
-            }
-            editorsPicks.forEach { resource ->
-                item {
-                    EditorialStoryCard(
-                        resource = resource,
-                        palette = palette,
-                        onOpen = { uriHandler.openUri(resource.url) },
-                        onGenerateExercise = { onGenerateExercise(resource) },
-                        isCompact = false
-                    )
-                }
-            }
-        }
-
-        // ── Your Interests Section ──
-        val interestResources = resources.drop(4).filter { resource ->
-            interestTopics.any { topic ->
-                val contentTerms = "${resource.title} ${resource.summaryDe}".lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
-                topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
-            }
-        }.take(4)
-        if (interestResources.isNotEmpty()) {
-            item {
-                SectionHeader(
-                    title = "Deine Interessen",
-                    subtitle = "Basierend auf deinen Themenpräferenzen",
-                    icon = { Icon(Icons.Filled.Bookmark, contentDescription = null, tint = palette.primaryAccent) },
-                    palette = palette
-                )
-            }
-            interestResources.forEach { resource ->
-                item {
-                    EditorialStoryCard(
-                        resource = resource,
-                        palette = palette,
-                        onOpen = { uriHandler.openUri(resource.url) },
-                        onGenerateExercise = { onGenerateExercise(resource) },
-                        isCompact = true
-                    )
-                }
-            }
-        }
-
-        // ── Live Feed Section ──
-        val liveResources = resources.drop(4).filter { it !in interestResources }.filter { it.origin == ResourceOrigin.LIVE_FEED }
-        if (liveResources.isNotEmpty()) {
-            item {
-                SectionHeader(
-                    title = "Live Radar",
-                    subtitle = "Frisch aus den Feeds · ${liveResources.size} Signale",
-                    icon = { Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = palette.primaryAccent) },
-                    palette = palette
-                )
-            }
-            liveResources.take(6).forEach { resource ->
-                item {
-                    CompactFeedCard(
-                        resource = resource,
-                        palette = palette,
-                        onOpen = { uriHandler.openUri(resource.url) }
-                    )
-                }
-            }
-        }
-
-        // ── Cached / Offline Section ──
-        val cachedResources = resources.filter { it.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED) }
-        if (cachedResources.isNotEmpty() && !showSavedOnly) {
-            item {
-                SectionHeader(
-                    title = "Offline verfügbar",
-                    subtitle = "Zuletzt geladen · ${cachedResources.size} Ressourcen",
-                    icon = { Icon(Icons.Filled.Download, contentDescription = null, tint = palette.goldAccent) },
-                    palette = palette
-                )
-            }
-            cachedResources.take(4).forEach { resource ->
-                item {
-                    CompactFeedCard(
-                        resource = resource,
-                        palette = palette,
-                        onOpen = { uriHandler.openUri(resource.url) },
-                        showOfflineBadge = true
-                    )
-                }
-            }
-        }
-
-        // ── Empty / Error States ──
-        if (resources.isEmpty() && !state.isLoading) {
-            item {
-                EmptyExploreState(
-                    palette = palette,
-                    message = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
-                    onRefresh = onRefresh
-                )
-            }
-        }
-
-        // ── Loading ──
-        if (state.isLoading && resources.isEmpty()) {
-            item {
-                Box(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator(color = palette.primaryAccent)
-                }
-            }
-        }
-    }
-}
-
-// ──────────────────────────────────────────────────────────────
-// Components
-// ──────────────────────────────────────────────────────────────
-
-@Composable
-private fun ExploreHeader(
-    palette: com.example.ui.theme.VibePalette,
-    resourceCount: Int,
-    onRefresh: () -> Unit,
-    isLoading: Boolean,
-    error: String?,
-    selectedFormat: GermanResourceFormat?,
-    onFormatChange: (GermanResourceFormat?) -> Unit,
-    showSavedOnly: Boolean,
-    onSavedToggle: (Boolean) -> Unit
-) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        color = palette.imprintStageBg,
-        border = androidx.compose.foundation.BorderStroke(1.dp, palette.surfaceBorderRim.copy(alpha = 0.65f))
-    ) {
-        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = "C1 CONTENT INTELLIGENCE",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.heroSecondaryAccent
-                    )
-                    Text(
-                        text = "Entdecke echtes Deutsch",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.imprintStageText
-                    )
-                    Text(
-                        text = "Artikel, Podcasts, Videos · Nach Interessen kuratiert",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.imprintStageSubtext
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Saved toggle
-                    Surface(
-                        modifier = Modifier.clickable { onSavedToggle(!showSavedOnly) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                            .clip(RoundedCornerShape(12.dp)),
-                        shape = RoundedCornerShape(12.dp),
-                        color = if (showSavedOnly) palette.primaryAccent else palette.cardSurface,
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.dp, if (showSavedOnly) palette.primaryAccent else palette.borderStroke
-                        )
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(
-                                Icons.Filled.Download,
-                                contentDescription = null,
-                                tint = if (showSavedOnly) contentColorOnAccent(palette.primaryAccent) else palette.heroSecondaryAccent,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = if (showSavedOnly) "Gespeichert" else "Offline",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = if (showSavedOnly) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary
-                            )
-                        }
-                    }
-                    // Refresh
-                    androidx.compose.material3.IconButton(
-                        onClick = onRefresh,
-                        enabled = !isLoading,
-                        modifier = Modifier.padding(4.dp)
-                    ) {
-                        if (isLoading) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = palette.primaryAccent)
-                        } else {
-                            Icon(Icons.Rounded.Refresh, contentDescription = "Aktualisieren", tint = palette.primaryAccent)
-                        }
-                    }
-                }
-            }
-
-            // Format filter chips
-            androidx.compose.foundation.lazy.LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)
-            ) {
-                formatFilters.forEach { (format, label) ->
-                    item {
-                        val selected = selectedFormat == format
-                        Surface(
-                            modifier = Modifier
-                                .clickable { onFormatChange(format) }
-                                .clip(RoundedCornerShape(99.dp))
-                                .padding(vertical = 4.dp),
-                            shape = RoundedCornerShape(99.dp),
-                            color = if (selected) palette.heroSecondaryAccent else palette.cardSurface,
-                            border = androidx.compose.foundation.BorderStroke(
-                                1.dp,
-                                if (selected) palette.heroSecondaryAccent else palette.borderStroke
-                            )
-                        ) {
-                            Text(
-                                text = label,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = if (selected) palette.imprintStageBg else palette.textPrimary
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Live indicator
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .clip(RoundedCornerShape(99.dp))
-                        .background(palette.primaryAccent)
-                )
-                Text(
-                    text = "LIVE · $resourceCount RESSOURCEN",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.heroSecondaryAccent
-                )
-                if (error != null) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "⚠ ${error.take(120)}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.goldAccent
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FeaturedHeroCard(
-    resource: GermanLearningResource,
-    palette: com.example.ui.theme.VibePalette,
-    onOpen: () -> Unit,
-    onSave: () -> Unit
-) {
-    val formatIcon = when (resource.format) {
-        GermanResourceFormat.ARTICLE -> Icons.Filled.Article
-        GermanResourceFormat.VISUAL_MAGAZINE -> Icons.Filled.PhotoLibrary
-        GermanResourceFormat.VIDEO -> Icons.Filled.VideoLibrary
-        GermanResourceFormat.PODCAST -> Icons.Filled.Headphones
-        else -> Icons.Filled.Article
-    }
-
-    GlowHero(
-        title = resource.title,
-        subtitle = "${resource.sourceName} · ${resource.format.displayLabel()}",
-        primaryLabel = "Lesen",
-        onPrimary = onOpen,
-        secondaryLabel = "Offline speichern",
-        onSecondary = onSave,
-        gradientColors = listOf(palette.primaryAccent, palette.heroSecondaryAccent, palette.tertiaryAccent)
-    )
-}
-
-@Composable
-private fun SectionHeader(
-    title: String,
-    subtitle: String,
-    icon: @Composable () -> Unit,
-    palette: com.example.ui.theme.VibePalette
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Surface(
-            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)),
-            shape = RoundedCornerShape(12.dp),
-            color = palette.primaryAccent.copy(alpha = 0.15f)
+    AmbientVibeBackdrop(modifier = modifier) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            state = lazyListState,
+            contentPadding = PaddingValues(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
         ) {
-            Box(
-                modifier = Modifier.size(36.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                icon()
-            }
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = title.uppercase(),
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-        }
-    }
-}
-
-@Composable
-private fun EditorialStoryCard(
-    resource: GermanLearningResource,
-    palette: com.example.ui.theme.VibePalette,
-    onOpen: () -> Unit,
-    onGenerateExercise: () -> Unit,
-    isCompact: Boolean
-) {
-    val formatIcon = when (resource.format) {
-        GermanResourceFormat.ARTICLE -> Icons.Filled.Article
-        GermanResourceFormat.VISUAL_MAGAZINE -> Icons.Filled.PhotoLibrary
-        GermanResourceFormat.VIDEO -> Icons.Filled.VideoLibrary
-        GermanResourceFormat.PODCAST -> Icons.Filled.Headphones
-        else -> Icons.Filled.Article
-    }
-    val formatColor = when (resource.format) {
-        GermanResourceFormat.ARTICLE -> palette.primaryAccent
-        GermanResourceFormat.VISUAL_MAGAZINE -> palette.secondaryAccent
-        GermanResourceFormat.VIDEO -> palette.tertiaryAccent
-        GermanResourceFormat.PODCAST -> palette.goldAccent
-        else -> palette.heroSecondaryAccent
-    }
-    val readingTime = estimateReadingTime(resource.summaryDe)
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onOpen),
-        shape = RoundedCornerShape(22.dp),
-        color = palette.cardSurface,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp, palette.surfaceBorderRim.copy(alpha = 0.8f)
-        )
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            // Format accent bar
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-                    .background(Brush.horizontalGradient(listOf(formatColor, palette.heroSecondaryAccent, palette.tertiaryAccent)))
-                    .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-            )
-
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                // Header row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Surface(
-                            modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)),
-                            shape = RoundedCornerShape(8.dp),
-                            color = formatColor.copy(alpha = 0.15f)
-                        ) {
+            // Header + filters
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                    DsScreenHeader(
+                        kicker = "Entdecken",
+                        title = "Echtes Deutsch",
+                        subtitle = "Artikel, Podcasts, Videos — nach Interessen kuratiert",
+                        trailing = {
                             Box(
-                                modifier = Modifier.size(28.dp),
-                                contentAlignment = Alignment.Center
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .clickable(enabled = !state.isLoading, onClick = onRefresh)
                             ) {
-                                Icon(formatIcon, contentDescription = null, tint = formatColor, modifier = Modifier.size(16.dp))
-                            }
-                        }
-                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                            Text(
-                                text = resource.sourceName.uppercase(),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = formatColor,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = resource.format.displayLabel(),
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                color = palette.textSecondary
-                            )
-                        }
-                    }
-                    // Origin badge
-                    if (resource.origin != ResourceOrigin.CURATED) {
-                        Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = when (resource.origin) {
-                                ResourceOrigin.LIVE_FEED -> palette.tertiaryAccent.copy(alpha = 0.15f)
-                                ResourceOrigin.CACHED_FEED -> palette.goldAccent.copy(alpha = 0.15f)
-                                ResourceOrigin.STALE_FEED -> palette.warningRed.copy(alpha = 0.15f)
-                                else -> palette.cardSurface
-                            }
-                        ) {
-                            Text(
-                                text = when (resource.origin) {
-                                    ResourceOrigin.LIVE_FEED -> "LIVE"
-                                    ResourceOrigin.CACHED_FEED -> "CACHED"
-                                    ResourceOrigin.STALE_FEED -> "STALE"
-                                    else -> ""
-                                },
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 9.sp),
-                                color = when (resource.origin) {
-                                    ResourceOrigin.LIVE_FEED -> palette.tertiaryAccent
-                                    ResourceOrigin.CACHED_FEED -> palette.goldAccent
-                                    ResourceOrigin.STALE_FEED -> palette.warningRed
-                                    else -> palette.textSecondary
-                                }
-                            )
-                        }
-                    }
-                }
-
-                // Title
-                Text(
-                    text = resource.title,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary,
-                    maxLines = if (isCompact) 2 else 3,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                // Summary
-                if (resource.summaryDe.isNotBlank()) {
-                    Text(
-                        text = resource.summaryDe,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        maxLines = if (isCompact) 2 else 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                // Skills badges
-                if (resource.relatedSkills.isNotEmpty()) {
-                    androidx.compose.foundation.lazy.LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        resource.relatedSkills.take(4).forEach { skill ->
-                            item {
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = palette.primaryAccent.copy(alpha = 0.1f)
-                                ) {
-                                    Text(
-                                        text = skill.labelDe,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
-                                        color = palette.primaryAccent
+                                if (state.isLoading) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(24.dp).padding(2.dp),
+                                        strokeWidth = 2.dp,
+                                        color = palette.accentFor(DsMood.PRIMARY)
+                                    )
+                                } else {
+                                    DsIconChip(
+                                        icon = AppIcon.SWAP_VERTICAL,
+                                        mood = DsMood.NEUTRAL,
+                                        size = 44.dp
                                     )
                                 }
                             }
                         }
+                    )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        formatFilters.forEach { (format, label) ->
+                            item {
+                                ExploreFilterPill(
+                                    label = label,
+                                    selected = selectedFormat == format,
+                                    palette = palette,
+                                    onClick = { selectedFormat = format }
+                                )
+                            }
+                        }
+                        item {
+                            ExploreFilterPill(
+                                label = "Gespeichert",
+                                selected = showSavedOnly,
+                                palette = palette,
+                                onClick = { showSavedOnly = !showSavedOnly }
+                            )
+                        }
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        DsPill(
+                            text = "${resources.size} Ressourcen",
+                            mood = DsMood.PRIMARY,
+                            icon = AppIcon.SEARCH
+                        )
+                        state.error?.let {
+                            Text(
+                                text = it.take(120),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.accentFor(DsMood.DANGER),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
+            }
 
-                androidx.compose.material3.HorizontalDivider(color = palette.surfaceBorderRim.copy(alpha = 0.5f))
-
-                // Footer
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(
-                            Icons.Filled.PlayArrow,
-                            contentDescription = null,
-                            tint = palette.textSecondary,
-                            modifier = Modifier.size(14.dp)
-                        )
+            // Featured
+            if (featuredResource != null) {
+                item {
+                    DsHeroCard(mood = DsMood.PRIMARY) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            DsPill(text = "Top-Thema", mood = DsMood.GOLD)
+                            DsPill(
+                                text = "${featuredResource.sourceName} · ${featuredResource.format.displayLabel()}",
+                                mood = DsMood.NEUTRAL
+                            )
+                        }
                         Text(
-                            text = "$readingTime min Lesen",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
+                            text = featuredResource.title,
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
                         )
-                        if (resource.publishedAt != null) {
+                        if (featuredResource.summaryDe.isNotBlank()) {
                             Text(
-                                text = "· ${resource.publishedAt}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary
+                                text = featuredResource.summaryDe,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
+                        DsGlowButton(
+                            text = "Lesen",
+                            onClick = { uriHandler.openUri(featuredResource.url) },
+                            icon = AppIcon.READING
+                        )
+                        DsGhostAction(
+                            text = if (isSaved(featuredResource)) "Gespeichert ✓" else "Offline speichern",
+                            onClick = { onToggleSave(featuredResource) }
+                        )
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        // Save/Unsave button
-                        androidx.compose.material3.IconButton(
-                            onClick = onGenerateExercise, // Reusing this for save toggle for now
-                            modifier = Modifier.padding(4.dp)
+                }
+            }
+
+            // Editor's picks
+            val editorsPicks = resources.drop(1).take(3)
+            if (editorsPicks.isNotEmpty()) {
+                item {
+                    DsSectionHeader(
+                        title = "Redaktionstipp",
+                        trailing = { DsPill(text = "${editorsPicks.size}", mood = DsMood.NEUTRAL) }
+                    )
+                }
+                editorsPicks.forEach { resource ->
+                    item {
+                        ExploreStoryCard(
+                            resource = resource,
+                            palette = palette,
+                            saved = isSaved(resource),
+                            onOpen = { uriHandler.openUri(resource.url) },
+                            onToggleSave = { onToggleSave(resource) },
+                            isCompact = false
+                        )
+                    }
+                }
+            }
+
+            // Interest matches
+            val interestResources = resources.drop(4).filter { resource ->
+                interestTopics.any { topic ->
+                    val contentTerms = "${resource.title} ${resource.summaryDe}".lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
+                    topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
+                }
+            }.take(4)
+            if (interestResources.isNotEmpty()) {
+                item { DsSectionHeader(title = "Deine Interessen") }
+                interestResources.forEach { resource ->
+                    item {
+                        ExploreStoryCard(
+                            resource = resource,
+                            palette = palette,
+                            saved = isSaved(resource),
+                            onOpen = { uriHandler.openUri(resource.url) },
+                            onToggleSave = { onToggleSave(resource) },
+                            isCompact = true
+                        )
+                    }
+                }
+            }
+
+            // Live feed
+            val liveResources = resources.drop(4).filter { it !in interestResources }.filter { it.origin == ResourceOrigin.LIVE_FEED }
+            if (liveResources.isNotEmpty()) {
+                item {
+                    DsSectionHeader(
+                        title = "Live Radar",
+                        trailing = { DsPill(text = "${liveResources.size} Signale", mood = DsMood.SECONDARY) }
+                    )
+                }
+                liveResources.take(6).forEach { resource ->
+                    item {
+                        ExploreFeedCard(
+                            resource = resource,
+                            palette = palette,
+                            onOpen = { uriHandler.openUri(resource.url) }
+                        )
+                    }
+                }
+            }
+
+            // Cached / offline
+            val cachedResources = resources.filter { it.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED) }
+            if (cachedResources.isNotEmpty() && !showSavedOnly) {
+                item {
+                    DsSectionHeader(
+                        title = "Offline verfügbar",
+                        trailing = { DsPill(text = "${cachedResources.size}", mood = DsMood.GOLD) }
+                    )
+                }
+                cachedResources.take(4).forEach { resource ->
+                    item {
+                        ExploreFeedCard(
+                            resource = resource,
+                            palette = palette,
+                            onOpen = { uriHandler.openUri(resource.url) },
+                            showOfflineBadge = true
+                        )
+                    }
+                }
+            }
+
+            // Empty / error
+            if (resources.isEmpty() && !state.isLoading) {
+                item {
+                    DsCard {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
-                            Icon(
-                                if (resource.origin == ResourceOrigin.CACHED_FEED || resource.origin == ResourceOrigin.STALE_FEED)
-                                    Icons.Filled.Bookmark
-                                else
-                                    Icons.Filled.Bookmark,
-                                contentDescription = "Speichern für offline",
-                                tint = palette.heroSecondaryAccent
+                            Text(
+                                text = "Nichts gefunden",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                textAlign = TextAlign.Center,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
-                        // Generate exercise button
-                        androidx.compose.material3.IconButton(
-                            onClick = onGenerateExercise,
-                            modifier = Modifier.padding(4.dp)
-                        ) {
-                            Icon(Icons.Filled.Article, contentDescription = "Übung generieren", tint = palette.heroSecondaryAccent)
-                        }
-                        // Open external
-                        androidx.compose.material3.IconButton(
-                            onClick = onOpen,
-                            modifier = Modifier.padding(4.dp)
-                        ) {
-                            Icon(Icons.Rounded.OpenInNew, contentDescription = "Quelle öffnen", tint = palette.heroSecondaryAccent)
-                        }
+                        DsGlowButton(text = "Erneut laden", onClick = onRefresh)
+                    }
+                }
+            }
+
+            // Loading
+            if (state.isLoading && resources.isEmpty()) {
+                item {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator(color = palette.accentFor(DsMood.PRIMARY))
                     }
                 }
             }
@@ -696,86 +352,146 @@ private fun EditorialStoryCard(
 }
 
 @Composable
-private fun CompactFeedCard(
+private fun ExploreFilterPill(
+    label: String,
+    selected: Boolean,
+    palette: VibePalette,
+    onClick: () -> Unit
+) {
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    androidx.compose.material3.Surface(
+        modifier = Modifier
+            .clip(CircleShape)
+            .clickable(onClick = onClick),
+        shape = CircleShape,
+        color = if (selected) accent else palette.elevatedSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) accent else palette.borderStroke)
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun ExploreStoryCard(
     resource: GermanLearningResource,
-    palette: com.example.ui.theme.VibePalette,
+    palette: VibePalette,
+    saved: Boolean,
+    onOpen: () -> Unit,
+    onToggleSave: () -> Unit,
+    isCompact: Boolean
+) {
+    val mood = moodForFormat(resource.format)
+    DsCard(onClick = onOpen) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 32.dp)
+            Text(
+                text = "${resource.sourceName} · ${resource.format.displayLabel()}",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.accentFor(mood),
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            OriginBadge(resource = resource, palette = palette)
+        }
+        Text(
+            text = resource.title,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            maxLines = if (isCompact) 2 else 3,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (resource.summaryDe.isNotBlank()) {
+            Text(
+                text = resource.summaryDe,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                maxLines = if (isCompact) 2 else 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        if (resource.relatedSkills.isNotEmpty()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                resource.relatedSkills.take(3).forEach { skill ->
+                    DsPill(text = skill.labelDe, mood = DsMood.PRIMARY)
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "${estimateReadingTime(resource.summaryDe)} min Lesen" +
+                    (resource.publishedAt?.let { " · $it" } ?: ""),
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .clickable(onClick = onToggleSave)
+            ) {
+                DsIconChip(
+                    icon = AppIcon.PIN,
+                    mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
+                    size = 32.dp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExploreFeedCard(
+    resource: GermanLearningResource,
+    palette: VibePalette,
     onOpen: () -> Unit,
     showOfflineBadge: Boolean = false
 ) {
-    val formatIcon = when (resource.format) {
-        GermanResourceFormat.ARTICLE -> Icons.Filled.Article
-        GermanResourceFormat.VISUAL_MAGAZINE -> Icons.Filled.PhotoLibrary
-        GermanResourceFormat.VIDEO -> Icons.Filled.VideoLibrary
-        GermanResourceFormat.PODCAST -> Icons.Filled.Headphones
-        else -> Icons.Filled.Article
-    }
-    val formatColor = when (resource.format) {
-        GermanResourceFormat.ARTICLE -> palette.primaryAccent
-        GermanResourceFormat.VISUAL_MAGAZINE -> palette.secondaryAccent
-        GermanResourceFormat.VIDEO -> palette.tertiaryAccent
-        GermanResourceFormat.PODCAST -> palette.goldAccent
-        else -> palette.heroSecondaryAccent
-    }
-    val readingTime = estimateReadingTime(resource.summaryDe)
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onOpen),
-        shape = RoundedCornerShape(18.dp),
-        color = palette.cardSurface,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp, palette.surfaceBorderRim.copy(alpha = 0.7f)
-        )
-    ) {
+    val mood = moodForFormat(resource.format)
+    DsCard(onClick = onOpen, contentPadding = DsSpace.md) {
         Row(
-            modifier = Modifier.padding(14.dp).fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
-            // Format indicator
-            Box(
-                modifier = Modifier
-                    .width(4.dp)
-                    .fillMaxHeight()
-                    .background(formatColor)
-                    .clip(RoundedCornerShape(2.dp))
-            )
-
+            DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 32.dp)
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(formatIcon, contentDescription = null, tint = formatColor, modifier = Modifier.size(16.dp))
-                        Text(
-                            text = resource.sourceName.uppercase(),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = formatColor
-                        )
-                    }
+                    Text(
+                        text = resource.sourceName.uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(mood),
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                     if (showOfflineBadge || resource.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED)) {
-                        Surface(
-                            shape = RoundedCornerShape(4.dp),
-                            color = palette.goldAccent.copy(alpha = 0.15f)
-                        ) {
-                            Text(
-                                text = "OFFLINE",
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 8.sp),
-                                color = palette.goldAccent
-                            )
-                        }
+                        DsPill(text = "Offline", mood = DsMood.GOLD)
                     }
                 }
-
                 Text(
                     text = resource.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
@@ -783,75 +499,43 @@ private fun CompactFeedCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "$readingTime min · ${resource.format.displayLabel()}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                    if (resource.accessNoteDe.isNotBlank()) {
-                        Text(
-                            text = "· ${resource.accessNoteDe.take(40)}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+                Text(
+                    text = "${estimateReadingTime(resource.summaryDe)} min · ${resource.format.displayLabel()}" +
+                        if (resource.accessNoteDe.isNotBlank()) " · ${resource.accessNoteDe.take(40)}" else "",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
-
-            Icon(
-                Icons.Rounded.OpenInNew,
-                contentDescription = "Öffnen",
-                tint = palette.textSecondary,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }
 
 @Composable
-private fun EmptyExploreState(
-    palette: com.example.ui.theme.VibePalette,
-    message: String,
-    onRefresh: () -> Unit
-) {
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
-        shape = RoundedCornerShape(24.dp),
-        color = palette.imprintStageBg,
-        border = androidx.compose.foundation.BorderStroke(1.dp, palette.surfaceBorderRim.copy(alpha = 0.5f))
-    ) {
-        Column(
-            modifier = Modifier.padding(32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(Icons.Filled.Article, contentDescription = null, tint = palette.textSecondary.copy(alpha = 0.5f), modifier = Modifier.size(48.dp))
-            Text(
-                text = "Nichts gefunden",
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            androidx.compose.material3.Button(onClick = onRefresh) {
-                Text("Erneut laden", style = MaterialTheme.typography.labelLarge)
-            }
-        }
+private fun OriginBadge(resource: GermanLearningResource, palette: VibePalette) {
+    when (resource.origin) {
+        ResourceOrigin.LIVE_FEED -> DsPill(text = "Live", mood = DsMood.SUCCESS)
+        ResourceOrigin.CACHED_FEED -> DsPill(text = "Cache", mood = DsMood.GOLD)
+        ResourceOrigin.STALE_FEED -> DsPill(text = "Stale", mood = DsMood.DANGER)
+        else -> Unit
     }
+}
+
+private fun iconForFormat(format: GermanResourceFormat): AppIcon = when (format) {
+    GermanResourceFormat.ARTICLE -> AppIcon.READING
+    GermanResourceFormat.VISUAL_MAGAZINE -> AppIcon.EXPLORE
+    GermanResourceFormat.VIDEO -> AppIcon.PLAY
+    GermanResourceFormat.PODCAST -> AppIcon.LISTENING
+    else -> AppIcon.READING
+}
+
+private fun moodForFormat(format: GermanResourceFormat): DsMood = when (format) {
+    GermanResourceFormat.ARTICLE -> DsMood.PRIMARY
+    GermanResourceFormat.VISUAL_MAGAZINE -> DsMood.SECONDARY
+    GermanResourceFormat.VIDEO -> DsMood.SUCCESS
+    GermanResourceFormat.PODCAST -> DsMood.GOLD
+    else -> DsMood.NEUTRAL
 }
 
 private fun estimateReadingTime(text: String): Int {
