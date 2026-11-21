@@ -264,4 +264,34 @@ class C1ContentExpansionIntegrityTest {
             assertTrue(mission.listeningConditions.isNotBlank())
         }
     }
+
+    @Test
+    fun everyGeneralDomainFamilyHasAtLeastOneExercise() {
+        val root = asset("c1_new_domain_scenarios.json")
+        val familyIds = objects(root.getJSONArray("newScenarioFamilies")).map { it.getString("id") }
+        val exercises = objects(root.getJSONArray("newExercises"))
+        familyIds.forEach { fam ->
+            assertTrue("Family without exercise: $fam",
+                exercises.any { it.getString("scenarioFamilyId") == fam })
+        }
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Thin objective $id", ex.getString("learningObjective").length > 60)
+            assertTrue("No expressions $id", ex.getJSONArray("usefulExpressions").length() >= 3)
+            assertTrue("No grammar patterns $id", ex.getJSONArray("grammarPatterns").length() >= 3)
+            assertTrue("No vocabulary $id", ex.getJSONArray("vocabulary").length() >= 3)
+            assertTrue("No transfer task $id", ex.getString("transferTask").isNotBlank())
+            assertTrue("Thin correction guidance $id", ex.getString("correctionGuidance").length > 60)
+        }
+        val quizIds = C1CurriculumRepository(context).getAllQuizItems().map { it.id }.toSet()
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Derived probe missing for $id", "sc_irt_$id" in quizIds)
+        }
+        val cardIds = C1CurriculumRepository(context).getAllVocabCards().map { it.id }.toSet()
+        exercises.forEach { ex ->
+            val id = ex.getString("id")
+            assertTrue("Expression card missing for $id", "pf_voc_$id" in cardIds)
+        }
+    }
 }
