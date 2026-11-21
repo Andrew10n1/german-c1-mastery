@@ -53,7 +53,7 @@ import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.ui.screens.CoachHomeScreen
-import com.example.ui.screens.DailyPlanNavigatorScreen
+import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsGhostAction
@@ -69,29 +69,37 @@ import com.example.ui.theme.contentColorOnAccent
 const val ROUTE_HUB = "hub"
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
+const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 const val ROUTE_ONBOARDING = "onboarding"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
-        label = "Session",
+        label = "Heute",
         selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         testTag = "nav_session"
     ),
     DockDestinationSpec(
+        route = ROUTE_EXPLORE,
+        label = "Entdecken",
+        selectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        testTag = "nav_explore"
+    ),
+    DockDestinationSpec(
         route = ROUTE_PROFILE,
-        label = "Profil",
-        selectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
+        label = "Du",
+        selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
         testTag = "nav_profile"
     )
 )
 
 private val TopLevelRouteSet = setOf(
-    ROUTE_PLAN,
     ROUTE_HUB,
+    ROUTE_EXPLORE,
     ROUTE_PROFILE,
     ROUTE_SESSION
 )
@@ -323,16 +331,6 @@ fun GermanC1AppRoot(
                     },
                     modifier = Modifier.weight(1f)
                 ) {
-                    composable(ROUTE_PLAN) {
-                        DailyPlanNavigatorScreen(
-                            controlState = state,
-                            onStartSession = {
-                                openSubScreen("session?startIndex=0")
-                            },
-                            onBackToCoach = { navigateTop(ROUTE_HUB) }
-                        )
-                    }
-
                     composable(ROUTE_HUB) {
                         CoachHomeScreen(
                             controlState = state,
@@ -346,6 +344,19 @@ fun GermanC1AppRoot(
                                 }
                             },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
+                        )
+                    }
+
+                    composable(ROUTE_EXPLORE) {
+                        ExploreScreen(
+                            state = exploreUiState,
+                            interestTopics = contentInterests,
+                            onRefresh = viewModel::refreshExploreResources,
+                            onToggleSave = viewModel::toggleSaveResource,
+                            isSaved = viewModel::isResourceSaved,
+                            // No generate-from-resource backend exists yet; the screen
+                            // already reuses this callback as its save toggle.
+                            onGenerateExercise = viewModel::toggleSaveResource
                         )
                     }
 
