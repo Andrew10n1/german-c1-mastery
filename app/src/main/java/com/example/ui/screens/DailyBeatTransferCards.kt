@@ -105,6 +105,7 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
@@ -1282,129 +1283,44 @@ internal fun StintCompletedCard(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        // HERO — session complete
+        // Compact hero — glanceable, no paragraphs
         DsHeroCard(mood = DsMood.SUCCESS) {
-            Column(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
             ) {
                 DsProgressRing(
                     progress = 1f,
-                    size = 88.dp,
+                    size = 64.dp,
                     mood = DsMood.SUCCESS
                 ) {
                     Text(
                         text = "✓",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = palette.accentFor(DsMood.SUCCESS)
                     )
                 }
-                Text(
-                    text = "LERNSESSION ABGESCHLOSSEN · ${adaptationSummary?.elapsedDurationMinutes ?: 0} MIN.",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.SUCCESS),
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = "Stark. Dein Coach hat deinen nächsten Lernschritt vorbereitet.",
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary,
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = if ((adaptationSummary?.scoredAssessmentCount ?: 0) > 0) {
-                        "${adaptationSummary?.scoredAssessmentCount} gültige bewertete Ergebnisse · " +
-                            "${completedCount}/${totalSectorsCount.coerceAtLeast(completedCount)} Trainingsschritte"
-                    } else {
-                        "Keine bewerteten Ergebnisse in dieser Sitzung; daher wurde kein Lernzuwachs gutgeschrieben."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
-
-        // Session performance and the longer-term readiness estimate are separate measures.
-        DsCard(modifier = Modifier.testTag("post_session_completion_card")) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "SITZUNGSERGEBNISSE",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY)
-                )
-                DsPill(
-                    text = effectiveTrajectory?.let { "C1-Trajektorie · $effectiveCefr · $it%" }
-                        ?: "Noch keine bewertete Sprach-Evidenz",
-                    mood = DsMood.PRIMARY
-                )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     Text(
-                        text = "Langfristige Readiness-Schätzung",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        text = "Session geschafft",
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = palette.textPrimary
                     )
                     Text(
-                        text = effectiveTrajectory?.let { "$it% · interne Schätzung" }
-                            ?: "Noch nicht einschätzbar",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.SUCCESS)
+                        text = "${adaptationSummary?.elapsedDurationMinutes ?: 0} Min · $completedCount/${totalSectorsCount.coerceAtLeast(completedCount)} Sektoren" +
+                            if ((adaptationSummary?.scoredAssessmentCount ?: 0) > 0)
+                                " · ${adaptationSummary?.scoredAssessmentCount} bewertet"
+                            else
+                                " · nichts bewertet",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
                     )
                 }
-                effectiveTrajectory?.let { trajectory ->
-                    DsLinearProgress(
-                        progress = (trajectory / 100f).coerceIn(0f, 1f),
-                        mood = DsMood.SUCCESS
-                    )
-                }
-            }
-
-            Text(
-                text = "Bewertete Leistung: ${adaptationSummary?.averageScorePercent?.let { "$it%" } ?: "nicht erhoben"}" +
-                    " · Vergleichbare Veränderung: ${adaptationSummary?.comparableScoreChangePoints?.let { "${if (it >= 0) "+" else ""}$it Punkte" } ?: "noch nicht verfügbar"}",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
-            ) {
-                DsStatTile(
-                    value = adaptationSummary?.retentionAccuracyPercent?.let { "$it%" } ?: "—",
-                    label = "Abruf",
-                    sublabel = adaptationSummary?.retentionReviewCount?.let { "$it Wdh." },
-                    mood = DsMood.PRIMARY,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = adaptationSummary?.transferAverageScorePercent?.let { "$it%" } ?: "—",
-                    label = "Transfer",
-                    sublabel = adaptationSummary?.transferAssessmentCount?.let { "$it Bew." },
-                    mood = DsMood.SECONDARY,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
-                    label = "Zeit",
-                    mood = DsMood.SUCCESS,
-                    modifier = Modifier.weight(1f)
-                )
             }
         }
 
-        // WHAT THE DIAGNOSTIC FOUND
+        // 1. WHAT THE COACH OBSERVED — centerpiece, right after the hero
         DsCard(modifier = Modifier.testTag("post_session_diagnostic_card")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1412,7 +1328,7 @@ internal fun StintCompletedCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "WAS DIE DIAGNOSE ZEIGT",
+                    text = "DEIN COACH HAT BEOBACHTET",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.SECONDARY)
                 )
@@ -1426,6 +1342,14 @@ internal fun StintCompletedCard(
             }
 
             if (adaptationSummary != null) {
+                if (adaptationSummary.automaticityVerdictDe.isNotBlank()) {
+                    Text(
+                        text = adaptationSummary.automaticityVerdictDe,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
@@ -1447,14 +1371,6 @@ internal fun StintCompletedCard(
                         label = "Offen",
                         mood = if (adaptationSummary.unresolvedMistakesCount > 0) DsMood.DANGER else DsMood.SUCCESS,
                         modifier = Modifier.weight(1f)
-                    )
-                }
-
-                if (adaptationSummary.automaticityVerdictDe.isNotBlank()) {
-                    Text(
-                        text = adaptationSummary.automaticityVerdictDe,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = palette.textPrimary
                     )
                 }
 
@@ -1514,7 +1430,7 @@ internal fun StintCompletedCard(
                         color = palette.accentFor(DsMood.SECONDARY)
                     )
                     Text(
-                        text = "Diagnose-Telemetrie wird ausgewertet...",
+                        text = "Dein Coach wertet die Session aus...",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -1522,7 +1438,7 @@ internal fun StintCompletedCard(
             }
         }
 
-        // WHAT THE CONTROLLER DECIDED
+        // 2. WHAT THE COACH DECIDED
         if (adaptationSummary != null) {
             DsCard(modifier = Modifier.testTag("post_session_adaptation_card")) {
                 Row(
@@ -1531,7 +1447,7 @@ internal fun StintCompletedCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "ENTSCHEIDUNG DES CONTROLLERS",
+                        text = "ENTSCHEIDUNG DEINES COACHS",
                         style = DsKickerStyle,
                         color = palette.accentFor(DsMood.GOLD)
                     )
@@ -1544,53 +1460,108 @@ internal fun StintCompletedCard(
                 Text(
                     text = adaptationSummary.controllerDecisionHeadlineDe.ifBlank {
                         "Strategie: ${adaptationSummary.strategyModeAfter.title}" +
-                            if (adaptationSummary.strategyChanged) " (Angepasst)" else " (Aktiv)"
+                            if (adaptationSummary.strategyChanged) " (angepasst)" else " (bleibt)"
                     },
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
                 )
 
-                Text(
-                    text = adaptationSummary.primaryAdaptationReasonDe,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                if (adaptationSummary.primaryAdaptationReasonDe.isNotBlank()) {
+                    Text(
+                        text = adaptationSummary.primaryAdaptationReasonDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
 
-                if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                    ) {
-                        adaptationSummary.adjustedPillarsSummary.forEach { tag ->
-                            DsPill(text = tag, mood = DsMood.SUCCESS)
-                        }
-                        if (adaptationSummary.prunedLowRoiCount > 0) {
-                            DsPill(
-                                text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
-                                mood = DsMood.SECONDARY
-                            )
+            // 3. WHAT CHANGES NEXT TIME
+            if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() ||
+                adaptationSummary.prunedLowRoiCount > 0 ||
+                adaptationSummary.nextStintPreviewTitles.isNotEmpty()
+            ) {
+                DsCard {
+                    Text(
+                        text = "DAS ÄNDERT SICH NÄCHSTES MAL",
+                        style = DsKickerStyle,
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                    if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            adaptationSummary.adjustedPillarsSummary.forEach { tag ->
+                                DsPill(text = tag, mood = DsMood.SUCCESS)
+                            }
+                            if (adaptationSummary.prunedLowRoiCount > 0) {
+                                DsPill(
+                                    text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
+                                    mood = DsMood.SECONDARY
+                                )
+                            }
                         }
                     }
-                }
-
-                if (adaptationSummary.nextStintPreviewTitles.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
                         Text(
-                            text = "NÄCHSTER FOKUS",
-                            style = DsKickerStyle,
-                            color = palette.accentFor(DsMood.SECONDARY)
+                            text = "Nächster Fokus: $line",
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                            color = palette.textPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
-                        adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
-                            Text(
-                                text = line,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textPrimary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
                     }
                 }
+            }
+        }
+
+        // Long-term trajectory + session numbers, compact
+        DsCard(modifier = Modifier.testTag("post_session_completion_card")) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "C1-TRAJEKTORIE",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                DsMonoValue(
+                    text = effectiveTrajectory?.let { "$effectiveCefr · $it%" } ?: "noch nicht eingestuft",
+                    color = palette.textPrimary
+                )
+            }
+            effectiveTrajectory?.let { trajectory ->
+                DsLinearProgress(
+                    progress = (trajectory / 100f).coerceIn(0f, 1f),
+                    mood = DsMood.SUCCESS
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
+            ) {
+                DsStatTile(
+                    value = adaptationSummary?.retentionAccuracyPercent?.let { "$it%" } ?: "—",
+                    label = "Abruf",
+                    sublabel = adaptationSummary?.retentionReviewCount?.let { "$it Wdh." },
+                    mood = DsMood.PRIMARY,
+                    modifier = Modifier.weight(1f)
+                )
+                DsStatTile(
+                    value = adaptationSummary?.transferAverageScorePercent?.let { "$it%" } ?: "—",
+                    label = "Transfer",
+                    sublabel = adaptationSummary?.transferAssessmentCount?.let { "$it Bew." },
+                    mood = DsMood.SECONDARY,
+                    modifier = Modifier.weight(1f)
+                )
+                DsStatTile(
+                    value = adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
+                    label = "Zeit",
+                    mood = DsMood.SUCCESS,
+                    modifier = Modifier.weight(1f)
+                )
             }
         }
 

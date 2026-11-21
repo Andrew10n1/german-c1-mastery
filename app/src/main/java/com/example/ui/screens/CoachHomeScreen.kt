@@ -75,7 +75,7 @@ fun CoachHomeScreen(
         DsScreenHeader(
             kicker = "Heute · $dateLabel",
             title = "Dein Coach",
-            subtitle = "Dein Plan für heute steht. Ein Klick, dann geht es los.",
+            subtitle = "Willkommen zurück. Dein Plan für heute steht.",
             trailing = {
                 Box(
                     modifier = Modifier
