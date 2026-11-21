@@ -35,6 +35,8 @@ class AuthenticLessonPersistenceTest {
         assertEquals(first, second)
         assertEquals(3, dao.stages(first.lessonId).size)
         assertEquals(listOf(0, 1, 2), dao.stages(first.lessonId).map { it.ordinal })
+        assertEquals("READING", dao.stages(first.lessonId).first().skillId.uppercase())
+        assertTrue(dao.stages(first.lessonId).first().payloadJson.contains("keine verifizierte"))
     }
 
     @Test fun failureIsTerminalAndKeepsFallbackPayload() = runBlocking {

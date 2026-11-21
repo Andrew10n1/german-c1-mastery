@@ -578,6 +578,9 @@ class DiagnosticController(
                 val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
                 template.copy(
                     title = payload.optString("titleDe", template.title),
+                    controllerReason = "Geordnete Lernaufgabe auf Basis eines Repository-Übungskontexts · keine verifizierte Medienabschrift",
+                    authenticListeningMission = null,
+                    quizProbes = emptyList(),
                     adaptation = template.adaptation?.copy(
                         modifiedConstraintDe = payload.getString("instructionDe"),
                         adaptationBadge = if (lesson.generationState == "READY") "AI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
