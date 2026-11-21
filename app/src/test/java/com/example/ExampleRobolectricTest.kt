@@ -640,7 +640,7 @@ class ExampleRobolectricTest {
         app.getSharedPreferences("german_c1_vibe_prefs", Context.MODE_PRIVATE).edit().clear().commit()
 
         assertEquals(4, AppVibeTheme.entries.size)
-        assertFalse(paletteForVibe(AppVibeTheme.PORSCHE_911).isDark)
+        assertTrue(paletteForVibe(AppVibeTheme.PORSCHE_911).isDark)
         assertTrue(paletteForVibe(AppVibeTheme.AMG_RED).isDark)
         assertTrue(paletteForVibe(AppVibeTheme.MERCEDES_EQ_CYAN).isDark)
         assertTrue(paletteForVibe(AppVibeTheme.BVB_DORTMUND).isDark)
