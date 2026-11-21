@@ -131,7 +131,7 @@ fun ProfileScreen(
         DsScreenHeader(
             kicker = "Dein Sprachprofil",
             title = "Wo du gerade stehst.",
-            subtitle = "Dein echtes Niveau aus bewerteten Antworten — keine Punkte, keine Spielerei."
+            subtitle = "Dein echtes Niveau aus bewerteten Antworten."
         )
 
         // Dein Niveau — evaluated proficiency only; never XP, minutes or completions
@@ -142,7 +142,7 @@ fun ProfileScreen(
             DsCard {
                 DsSectionHeader(title = "Dein Niveau")
                 Text(
-                    text = "Noch keine belastbaren Ergebnisse. Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
+                    text = "Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -182,6 +182,7 @@ fun ProfileScreen(
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
                 DsCard {
                     DsSectionHeader(title = "Das kannst du schon")
+                    // Label wraps instead of clipping; evidence as quiet caption
                     proficiencyProfile.demonstratedCompetencies.take(4).forEach { comp ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -194,11 +195,18 @@ fun ProfileScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.weight(1f)
                             )
-                            DsPill(
-                                text = "Ø ${comp.averageScorePercent}% · ${comp.assessmentCount} Belege",
-                                mood = DsMood.SUCCESS
+                            Text(
+                                text = "Ø ${comp.averageScorePercent}%",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.accentFor(DsMood.SUCCESS)
                             )
                         }
+                        Text(
+                            text = "${comp.assessmentCount} Belege",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textSecondary
+                        )
+                        Spacer(Modifier.height(DsSpace.sm))
                     }
                 }
             }
@@ -228,19 +236,7 @@ fun ProfileScreen(
                         Text(
                             text = weakness.evidenceSummaryDe,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-            }
-            if (proficiencyProfile.retiredErrorPatterns.isNotEmpty()) {
-                DsCard {
-                    DsSectionHeader(title = "Überwundene Stolpersteine")
-                    proficiencyProfile.retiredErrorPatterns.take(3).forEach { retired ->
-                        Text(
-                            text = "„${retired.wrongExample}“ → „${retired.correctForm}“",
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                            color = palette.textPrimary,
+                            color = palette.textSecondary,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -253,10 +249,16 @@ fun ProfileScreen(
         StreakCalendarCard(streakDays = streakDays, dailyActivity = dailyActivity)
         ProficiencyTrendCard(learningObservations = learningObservations)
 
+        // Einstellungen: everything below configures, nothing here is an insight
+        DsSectionHeader(
+            title = "Einstellungen",
+            modifier = Modifier.padding(top = DsSpace.md)
+        )
+
         DsCard {
             DsSectionHeader(title = "Optionaler Lernkontext")
             Text(
-                text = "Optional, bis zu 500 Zeichen. Dieser Text wird bei KI-Bewertungen an Gemini übermittelt. Standardmäßig werden keine persönlichen Angaben angenommen.",
+                text = "Bis zu 500 Zeichen, wird bei KI-Bewertungen an Gemini übermittelt.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -410,25 +412,24 @@ fun ProfileScreen(
             }
         }
 
-        DsCard {
-            DsSectionHeader(title = "Ausstehende KI-Bewertungen")
-            Text(
-                text = if (pendingOfflineAssessmentCount == 0) {
-                    "Keine lokal gespeicherten Antworten warten auf eine Bewertung."
-                } else {
-                    "$pendingOfflineAssessmentCount Antwort(en) warten auf eine sichere KI-Bewertung. Sie beeinflussen deinen Lernstand erst nach erfolgreicher Bewertung."
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
-            offlineAssessmentQueueError?.let {
-                Text(it, color = palette.accentFor(DsMood.DANGER), style = MaterialTheme.typography.bodySmall)
-            }
-            if (pendingOfflineAssessmentCount > 0) {
-                DsGlowButton(
-                    text = "Bewertungen erneut versuchen",
-                    onClick = onRetryOfflineAssessments
+        // Plumbing state: only visible when something is actually waiting
+        if (pendingOfflineAssessmentCount > 0 || offlineAssessmentQueueError != null) {
+            DsCard {
+                DsSectionHeader(title = "Ausstehende KI-Bewertungen")
+                Text(
+                    text = "$pendingOfflineAssessmentCount Antwort(en) warten auf eine sichere KI-Bewertung. Sie beeinflussen deinen Lernstand erst nach erfolgreicher Bewertung.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
                 )
+                offlineAssessmentQueueError?.let {
+                    Text(it, color = palette.accentFor(DsMood.DANGER), style = MaterialTheme.typography.bodySmall)
+                }
+                if (pendingOfflineAssessmentCount > 0) {
+                    DsGlowButton(
+                        text = "Bewertungen erneut versuchen",
+                        onClick = onRetryOfflineAssessments
+                    )
+                }
             }
         }
 
