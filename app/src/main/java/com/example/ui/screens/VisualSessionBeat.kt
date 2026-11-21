@@ -99,6 +99,8 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
@@ -404,10 +406,10 @@ private fun renderVisualLessonBeat(
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("LANGTEXT · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(passage.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
                     Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (!retrievalMode) {
-                        Text(passage.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Text(passage.text, style = DsReadingBody, color = palette.textPrimary)
                         DsGlowButton(
                             text = "Lesen abgeschlossen · Abruffragen starten",
                             onClick = { retrievalMode = true },
@@ -884,7 +886,7 @@ private fun renderVisualMediaBeat(
                 0 -> Text("Hören Sie zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 1 -> Text("Zweitens hören Sie mit Notizen bei normaler Geschwindigkeit. Prüfen Sie Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
-                    Text(mission.transcriptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(mission.transcriptDe, style = DsReadingBody, color = palette.textPrimary)
                     mission.comprehensionProbes.forEach { probe ->
                         Text(probe.promptDe, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                         probe.options.forEachIndexed { index, option ->

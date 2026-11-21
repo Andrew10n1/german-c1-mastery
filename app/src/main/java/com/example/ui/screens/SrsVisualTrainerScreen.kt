@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1VocabCard
@@ -51,6 +52,7 @@ import com.example.ui.components.VisualConceptInfographic
 import com.example.ui.components.VisualMemoryBatteryBar
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.theme.AmberGold
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.CobaltBright
 import com.example.ui.theme.CoralCrimson
 import com.example.ui.theme.EmeraldSage
@@ -339,7 +341,7 @@ fun SrsVisualTrainerScreen(
                                         Spacer(Modifier.height(4.dp))
                                         Text(
                                             text = "„${card.exampleDe}“",
-                                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                                            style = DsReadingBody,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                     }

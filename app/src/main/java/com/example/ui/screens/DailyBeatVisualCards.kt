@@ -81,6 +81,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
@@ -97,6 +98,7 @@ import com.example.ui.components.VisualMemoryBatteryBar
 import com.example.ui.components.VisualSituationStoryboardBanner
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.visualIllustrationResFor
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -1331,7 +1333,7 @@ internal fun EmbeddedSrsVocabBurstBeat(
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = palette.secondaryAccent
                                 )
-                                Text("„${card.exampleDe}“", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
+                                Text("„${card.exampleDe}“", style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.imprintStageText)
                             }
                         }
                     }

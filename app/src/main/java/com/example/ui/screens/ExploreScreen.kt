@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
@@ -48,6 +49,8 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 
@@ -194,7 +197,7 @@ fun ExploreScreen(
                         }
                         Text(
                             text = featuredResource.title,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            style = DsArticleTitle,
                             color = palette.textPrimary,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis
@@ -202,7 +205,7 @@ fun ExploreScreen(
                         if (featuredResource.summaryDe.isNotBlank()) {
                             Text(
                                 text = featuredResource.summaryDe,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp),
                                 color = palette.textSecondary,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
@@ -407,7 +410,7 @@ private fun ExploreStoryCard(
         }
         Text(
             text = resource.title,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
             color = palette.textPrimary,
             maxLines = if (isCompact) 2 else 3,
             overflow = TextOverflow.Ellipsis
@@ -415,7 +418,7 @@ private fun ExploreStoryCard(
         if (resource.summaryDe.isNotBlank()) {
             Text(
                 text = resource.summaryDe,
-                style = MaterialTheme.typography.bodySmall,
+                style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 20.sp),
                 color = palette.textSecondary,
                 maxLines = if (isCompact) 2 else 3,
                 overflow = TextOverflow.Ellipsis
