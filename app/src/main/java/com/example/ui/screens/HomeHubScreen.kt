@@ -729,6 +729,9 @@ private fun SportChronoStintPod(
     onOpenSituations: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val palette = LocalVibePalette.current
+    val secondaryAccent = palette.secondaryAccent
+    val onAccent = palette.onPrimaryAccent
     val animFunc by animateFloatAsState(
         targetValue = if (hasFunctionalEvidence) (functionalPercent / 100f).coerceIn(0.06f, 1f) else 0f,
         animationSpec = tween(750, easing = FastOutSlowInEasing),
@@ -818,7 +821,7 @@ private fun SportChronoStintPod(
                             // Outer AMG Petronas Cyan Ring = Goethe Exam Readiness
                             val outerSize = Size(size.width - outerPad * 2, size.height - outerPad * 2)
                             drawArc(
-                                color = AmgPetronasTeal.copy(alpha = 0.16f),
+                                color = secondaryAccent.copy(alpha = 0.16f),
                                 startAngle = 150f,
                                 sweepAngle = 240f,
                                 useCenter = false,
@@ -827,7 +830,7 @@ private fun SportChronoStintPod(
                                 style = Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round)
                             )
                             drawArc(
-                                color = AmgPetronasTeal,
+                                color = secondaryAccent,
                                 startAngle = 150f,
                                 sweepAngle = 240f * animExam,
                                 useCenter = false,
@@ -862,7 +865,7 @@ private fun SportChronoStintPod(
                             Text(
                                 text = if (hasScoredEvidence) cefrLevel else "Noch nicht bewertet",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = AmgPetronasTeal
+                                color = secondaryAccent
                             )
                             Text(
                                 text = if (hasFunctionalEvidence) "$functionalPercent%" else "—",
@@ -900,7 +903,7 @@ private fun SportChronoStintPod(
                             Text(
                                 text = directive.roiBadgeText,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = AmgPetronasTeal
+                                color = secondaryAccent
                             )
                         }
                         Text(
@@ -935,17 +938,17 @@ private fun SportChronoStintPod(
                             .height(48.dp)
                             .testTag("execute_directive_button")
                     ) {
-                        Icon(Icons.Rounded.Bolt, contentDescription = null, tint = DeepInk, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Bolt, contentDescription = null, tint = onAccent, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = "Start Stint (${directive.estimatedMinutes}m)",
-                            color = DeepInk,
+                            color = onAccent,
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Spacer(Modifier.weight(1f))
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = DeepInk)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = onAccent)
                     }
 
                     Surface(
@@ -954,16 +957,16 @@ private fun SportChronoStintPod(
                             .clip(RoundedCornerShape(14.dp))
                             .clickable { onOpenVisualLab() },
                         shape = RoundedCornerShape(14.dp),
-                        color = AmgPetronasTeal.copy(alpha = 0.16f),
-                        border = BorderStroke(1.dp, AmgPetronasTeal.copy(alpha = 0.6f))
+                        color = secondaryAccent.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, secondaryAccent.copy(alpha = 0.6f))
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 11.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            Icon(Icons.Rounded.AutoAwesome, contentDescription = "Visual Lab", tint = AmgPetronasTeal, modifier = Modifier.size(16.dp))
-                            Text("Labor", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = AmgPetronasTeal)
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = "Visual Lab", tint = secondaryAccent, modifier = Modifier.size(16.dp))
+                            Text("Labor", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = secondaryAccent)
                         }
                     }
 
