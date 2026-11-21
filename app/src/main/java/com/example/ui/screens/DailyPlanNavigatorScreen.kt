@@ -53,17 +53,29 @@ fun DailyPlanNavigatorScreen(
     onBackToCoach: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    DsScreen(modifier = modifier) {
+        TodayPlanHeader(controlState)
+        TodayPlanSections(controlState = controlState, onStartSession = onStartSession)
+        DsGhostAction(
+            text = "Zurück zum Coach",
+            onClick = onBackToCoach,
+            testTag = "back_to_coach_btn"
+        )
+    }
+}
+
+/** Tagesplan header: date kicker, title, plan summary and the gold streak ring. */
+@Composable
+fun TodayPlanHeader(controlState: MasterControlState) {
     val palette = LocalVibePalette.current
-    val directive = controlState.directive
     val queue = controlState.dailySessionQueue
     val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
-        ?: directive.estimatedMinutes
+        ?: controlState.directive.estimatedMinutes
     val dateLabel = remember {
         SimpleDateFormat("EEEE, d. MMMM", Locale.GERMAN).format(Date())
     }
 
-    DsScreen(modifier = modifier) {
-        DsScreenHeader(
+    DsScreenHeader(
             kicker = "Heute · $dateLabel",
             title = "Tagesplan",
             subtitle = "Dein Coach hat ${queue.size} Sektoren · $totalMinutes Min für dich geplant",
@@ -88,10 +100,27 @@ fun DailyPlanNavigatorScreen(
                     }
                 }
             }
-        )
+    )
+}
 
-        // Controller directive — the one focal decision of the day
-        DsHeroCard(mood = DsMood.PRIMARY) {
+/**
+ * The plan itself: controller directive hero, daily-goal progress, sector
+ * list and the session CTA. Shared between the standalone Tagesplan screen
+ * and the merged Heute destination — host it inside any DsScreen column.
+ */
+@Composable
+fun TodayPlanSections(
+    controlState: MasterControlState,
+    onStartSession: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val directive = controlState.directive
+    val queue = controlState.dailySessionQueue
+    val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
+        ?: directive.estimatedMinutes
+
+    // Controller directive — the one focal decision of the day
+    DsHeroCard(mood = DsMood.PRIMARY) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 DsPill(text = directive.badgeText, mood = DsMood.PRIMARY)
                 if (directive.roiBadgeText.isNotBlank()) {
@@ -187,21 +216,13 @@ fun DailyPlanNavigatorScreen(
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            DsGlowButton(
-                text = "Sitzung starten · $totalMinutes Min",
-                onClick = onStartSession,
-                icon = AppIcon.PLAY,
-                enabled = queue.isNotEmpty(),
-                testTag = "start_session_btn"
-            )
-            DsGhostAction(
-                text = "Zurück zum Coach",
-                onClick = onBackToCoach,
-                testTag = "back_to_coach_btn"
-            )
-        }
-    }
+    DsGlowButton(
+        text = "Sitzung starten · $totalMinutes Min",
+        onClick = onStartSession,
+        icon = AppIcon.PLAY,
+        enabled = queue.isNotEmpty(),
+        testTag = "start_session_btn"
+    )
 }
 
 @Composable
