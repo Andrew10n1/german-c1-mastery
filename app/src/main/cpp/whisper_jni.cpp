@@ -66,7 +66,8 @@ Java_com_example_audio_WhisperRecognizer_nativeTranscribe(
     jobject,
     jfloatArray audioData,
     jstring language,
-    jboolean translate
+    jboolean translate,
+    jint timeoutMs
 ) {
     if (!g_whisperContext) {
         return newString(env, "{\"error\":\"Whisper not initialized\"}");
@@ -83,7 +84,8 @@ Java_com_example_audio_WhisperRecognizer_nativeTranscribe(
         samples,
         static_cast<size_t>(length),
         languageCode,
-        translate == JNI_TRUE
+        translate == JNI_TRUE,
+        timeoutMs
     );
     env->ReleaseFloatArrayElements(audioData, samples, JNI_ABORT);
     return newString(env, result);

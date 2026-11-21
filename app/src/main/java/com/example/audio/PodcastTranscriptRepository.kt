@@ -7,7 +7,8 @@ import org.json.JSONObject
 /** Published text, not an automatic ASR claim. Timing comes only from supplied captions. */
 data class PublishedTranscriptCue(val text: String, val startMs: Long? = null, val endMs: Long? = null)
 data class PublishedTranscript(val sourceUrl: String, val cues: List<PublishedTranscriptCue>,
-    val provenance: String = "PUBLISHER_SUPPLIED_UNVERIFIED_TRANSCRIPT") {
+    val provenance: String = "PUBLISHER_SUPPLIED_UNVERIFIED_TRANSCRIPT",
+    val noticeDe: String = "Vom Anbieter veröffentlicht; nicht unabhängig geprüft.") {
     val text: String get() = cues.joinToString("\n") { it.text }
 }
 

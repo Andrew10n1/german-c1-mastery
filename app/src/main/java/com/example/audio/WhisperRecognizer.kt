@@ -11,13 +11,15 @@ import java.io.FileOutputStream
 import java.io.IOException
 import kotlin.runCatching
 
-class WhisperRecognizer(private val context: Context) {
+class WhisperRecognizer(private val context: Context, private val installedModel: File? = null) {
 
     @Volatile
     private var initialized = false
     private val modelName = "whisper-tiny.bin"
 
     companion object {
+        private val nativeLock = Any()
+        private var nativeOwner: WhisperRecognizer? = null
         private const val TAG = "WhisperRecognizer"
         private val nativeLoaded: Boolean = try {
             System.loadLibrary("whisper_jni")
@@ -29,7 +31,7 @@ class WhisperRecognizer(private val context: Context) {
     }
 
     private external fun nativeInitialize(modelPath: String, useGpu: Boolean): Boolean
-    private external fun nativeTranscribe(audioData: FloatArray, language: String?, translate: Boolean): String
+    private external fun nativeTranscribe(audioData: FloatArray, language: String?, translate: Boolean, timeoutMs: Int): String
     private external fun nativeTranscribeStreaming(audioChunk: FloatArray, isLast: Boolean): String
     private external fun nativeResetStreaming()
     private external fun nativeGetModelInfo(): String
@@ -51,21 +53,22 @@ class WhisperRecognizer(private val context: Context) {
 
         return withContext(Dispatchers.IO) {
             try {
-                val modelFile = copyModelFromAssets()
-                if (!nativeInitialize(modelFile.absolutePath, useGpu)) {
-                    Log.e(TAG, "Whisper failed to load model at ${modelFile.absolutePath}")
-                    return@withContext false
+                val modelFile = installedModel ?: copyModelFromAssets()
+                synchronized(nativeLock) {
+                    if (nativeOwner != null && nativeOwner !== this@WhisperRecognizer) return@synchronized false
+                    if (initialized && nativeOwner === this@WhisperRecognizer) return@synchronized true
+                    if (!nativeInitialize(modelFile.absolutePath, useGpu)) return@synchronized false
+                    nativeOwner = this@WhisperRecognizer
+                    initialized = true
+                    nativeSetParams(
+                        nThreads = 4,
+                        temperature = 0.0f,
+                        temperatureInc = 0.2f,
+                        maxTokens = 0,
+                        noTimestamps = false
+                    )
+                    true
                 }
-
-                initialized = true
-                nativeSetParams(
-                    nThreads = 4,
-                    temperature = 0.0f,
-                    temperatureInc = 0.2f,
-                    maxTokens = 0,
-                    noTimestamps = false
-                )
-                true
             } catch (error: Exception) {
                 Log.e(TAG, "Whisper initialization failed", error)
                 false
@@ -76,11 +79,12 @@ class WhisperRecognizer(private val context: Context) {
     suspend fun transcribe(
         audioData: FloatArray,
         language: String = "de",
-        translate: Boolean = false
+        translate: Boolean = false,
+        timeoutMs: Int = 300_000
     ): TranscriptionResult {
         if (!initialized) return TranscriptionResult(error = "Whisper is not initialized")
         return withContext(Dispatchers.IO) {
-            runCatching { parseResult(nativeTranscribe(audioData, language, translate)) }
+            runCatching { parseResult(synchronized(nativeLock) { check(nativeOwner === this@WhisperRecognizer); nativeTranscribe(audioData, language, translate, timeoutMs.coerceIn(1, 300_000)) }) }
                 .getOrElse { error ->
                     Log.e(TAG, "Transcription failed", error)
                     TranscriptionResult(error = error.message ?: "Transcription failed")
@@ -91,7 +95,7 @@ class WhisperRecognizer(private val context: Context) {
     suspend fun transcribeStreaming(audioChunk: FloatArray, isLast: Boolean): TranscriptionResult {
         if (!initialized) return TranscriptionResult(error = "Whisper is not initialized")
         return withContext(Dispatchers.IO) {
-            runCatching { parseResult(nativeTranscribeStreaming(audioChunk, isLast)) }
+            runCatching { parseResult(synchronized(nativeLock) { check(nativeOwner === this@WhisperRecognizer); nativeTranscribeStreaming(audioChunk, isLast) }) }
                 .getOrElse { error ->
                     Log.e(TAG, "Streaming transcription failed", error)
                     TranscriptionResult(error = error.message ?: "Streaming transcription failed")
@@ -100,21 +104,21 @@ class WhisperRecognizer(private val context: Context) {
     }
 
     fun resetStreaming() {
-        if (initialized) nativeResetStreaming()
+        if (initialized) synchronized(nativeLock) { if (nativeOwner === this) nativeResetStreaming() }
     }
 
     suspend fun getModelInfo(): String? {
         if (!initialized) return null
         return withContext(Dispatchers.IO) {
-            runCatching { nativeGetModelInfo() }
+            runCatching { synchronized(nativeLock) { check(nativeOwner === this@WhisperRecognizer); nativeGetModelInfo() } }
                 .onFailure { Log.e(TAG, "Failed to read model information", it) }
                 .getOrNull()
         }
     }
 
     fun release() {
-        if (initialized) {
-            nativeRelease()
+        synchronized(nativeLock) {
+            if (nativeOwner === this) { nativeRelease(); nativeOwner = null }
             initialized = false
         }
     }
