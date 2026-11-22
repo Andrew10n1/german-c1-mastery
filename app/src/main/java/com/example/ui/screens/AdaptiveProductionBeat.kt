@@ -114,7 +114,7 @@ internal fun EmbeddedAdaptiveProductionBeat(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "${if (task.stage == "DELAYED_TRANSFER") "VERZÖGERTER TRANSFER" else "EVIDENZBASIERTE ${prompt.skill.labelDe.uppercase()}-PRAXIS"} · ${promptIndex + 1}/3",
+                    text = "${if (task.stage == "DELAYED_TRANSFER" || task.stage == "WEEKLY_TRANSFER") "VERZÖGERTER TRANSFER" else "EVIDENZBASIERTE ${prompt.skill.labelDe.uppercase()}-PRAXIS"} · ${promptIndex + 1}/3",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.secondaryAccent
                 )
@@ -145,7 +145,7 @@ internal fun EmbeddedAdaptiveProductionBeat(
                 )
                 val sourceTitle = prompt.sourceResourceTitle
                 val sourceUrl = prompt.sourceResourceUrl
-                if (!sourceTitle.isNullOrBlank() && !sourceUrl.isNullOrBlank() && task.stage != "DELAYED_TRANSFER") {
+                if (!sourceTitle.isNullOrBlank() && !sourceUrl.isNullOrBlank() && task.stage != "DELAYED_TRANSFER" && task.stage != "WEEKLY_TRANSFER") {
                     Text(
                         text = buildString {
                             append("Themenimpuls aus einer externen Quelle; die Aufgabe nutzt Metadaten, nicht den Volltext.")

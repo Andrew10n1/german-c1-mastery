@@ -76,6 +76,8 @@ private const val ADAPTIVE_TASK_PENDING = "PENDING"
 private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
 private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
 private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
+private const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
+private const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
 
 private fun normalizePromptText(value: String): String =
     value.lowercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
@@ -334,6 +336,75 @@ class DiagnosticController(
     private val currentProcessSessionId = UUID.randomUUID().toString()
 
     fun getWritingPrompts() = curriculum.getWritingPrompts()
+
+    // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
+    // rounds, the loop computes deltas and verdicts, and every round is
+    // recorded as a valid learning observation so revision work feeds skill
+    // mastery honestly. MAX_ROUNDS_REACHED is an honest non-pass, not a fail.
+    private val writingRevisionLoop = WritingRevisionLoop()
+
+    /** Round 1 of a writing revision loop: assess the first draft. */
+    suspend fun submitWritingDraft(
+        prompt: AdaptiveProductionPrompt,
+        draft: String
+    ): Result<WritingRevisionStep> {
+        val assessed = geminiService.evaluateProductionPrompt(prompt, draft, learnerProfileProvider())
+        if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
+        val step = writingRevisionLoop.firstRound(draft, assessed.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    /**
+     * Round N: re-assess the revised draft against the previous round. An
+     * unchanged resubmission is refused before any evaluator call is spent.
+     */
+    suspend fun submitWritingRevision(
+        prompt: AdaptiveProductionPrompt,
+        previousRound: WritingRevisionRound,
+        revisedDraft: String
+    ): Result<WritingRevisionStep> {
+        if (writingRevisionLoop.isUnchanged(previousRound.draft, revisedDraft)) {
+            return Result.failure(IllegalStateException("The revision is unchanged from the previous draft."))
+        }
+        val evaluated = geminiService.evaluateWritingRevision(
+            prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
+        )
+        if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
+        val step = writingRevisionLoop.revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    private suspend fun recordWritingRevisionRound(
+        prompt: AdaptiveProductionPrompt,
+        step: WritingRevisionStep
+    ) {
+        val assessment = step.round.assessment
+        recordLearningObservation(
+            observationId = "writing-revision:${prompt.promptId}:round-${step.round.roundNumber}",
+            taskType = "WRITING_REVISION_ROUND",
+            itemVersion = "writing-revision-v1",
+            pillar = null,
+            scorePercent = assessment.scorePercent,
+            dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
+            rawEvidenceJson = JSONObject()
+                .put("promptId", prompt.promptId)
+                .put("roundNumber", step.round.roundNumber)
+                .put("outcome", step.outcome.name)
+                .put("dimensionDeltas", JSONObject(step.round.dimensionDeltas))
+                .put("overallDelta", step.round.overallDelta ?: JSONObject.NULL)
+                .put("addressedPreviousFeedback", step.round.addressedPreviousFeedback ?: JSONObject.NULL)
+                .put("focusDimensions", org.json.JSONArray(step.focusDimensions))
+                .put("feedbackDe", assessment.feedbackDe)
+                .put("nextStepDe", assessment.nextStepDe).toString(),
+            evaluatorVersion = assessment.evaluatorVersion,
+            confidence = assessment.confidence,
+            isValid = true,
+            promptId = prompt.promptId,
+            skillDomain = prompt.skill
+        )
+    }
 
     fun getAuthenticListeningMissions() = curriculum.getAuthenticListeningMissions()
 
@@ -931,7 +1002,13 @@ class DiagnosticController(
             val freqBoost = if (st == null) {
                 vocabularyRanker?.introductionBoost(card.expression) ?: 0f
             } else 0f
-            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost
+            // Module 1 is Critical priority: typed collocation cards enter
+            // slightly before other new cards of the same frequency. Total
+            // new-card boost stays below any due card's urgency (48f).
+            val collocationBoost = if (st == null &&
+                card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+            ) 2f else 0f
+            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost + collocationBoost
 
             val tag = when {
                 card.isAiGenerated -> "AI Custom ROI"
@@ -1600,10 +1677,15 @@ class DiagnosticController(
         require(latest.dueAt <= System.currentTimeMillis()) {
             "Adaptive task is not due yet."
         }
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        val priorTransferStage = when (task.stage) {
+            ADAPTIVE_STAGE_TRANSFER -> ADAPTIVE_STAGE_REMEDIATE
+            ADAPTIVE_STAGE_WEEKLY_TRANSFER -> ADAPTIVE_STAGE_TRANSFER
+            else -> null
+        }
+        if (priorTransferStage != null) {
             val priorRemediationPrompts = dao.getAdaptiveTaskPrompts(
                 task.taskId,
-                ADAPTIVE_STAGE_REMEDIATE,
+                priorTransferStage,
                 task.cycleNumber - 1
             )
             require(priorRemediationPrompts.size == 3) {
@@ -1896,11 +1978,12 @@ class DiagnosticController(
             provenance = "AI rubric assessment of the learner-submitted adaptive production response.",
             rubricVersion = C1AssessmentRubric.VERSION
         )
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        if (task.stage == ADAPTIVE_STAGE_TRANSFER || task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) {
+            val weeklyTransfer = task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER
             recordLearningObservation(
                 observationId = "transfer_${prompt.promptId}_$now",
-                taskType = "DELAYED_TRANSFER",
-                itemVersion = "${prompt.skill.id.lowercase()}-delayed-transfer-rubric-v1",
+                taskType = if (weeklyTransfer) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
+                itemVersion = "${prompt.skill.id.lowercase()}-${if (weeklyTransfer) "weekly" else "delayed"}-transfer-rubric-v1",
                 pillar = null,
                 scorePercent = assessment.scorePercent,
                 dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
@@ -2230,7 +2313,7 @@ class DiagnosticController(
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
-        if (stage == ADAPTIVE_STAGE_TRANSFER && taskId != null) {
+        if ((stage == ADAPTIVE_STAGE_TRANSFER || stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) && taskId != null) {
             val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
                 responseTimeMs = responseTimeMs,
                 automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
@@ -2238,7 +2321,7 @@ class DiagnosticController(
             )
             recordLearningObservation(
                 observationId = "transfer_${taskId}_${item.id}_$now",
-                taskType = "DELAYED_TRANSFER",
+                taskType = if (stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
                 itemVersion = assessmentVersion,
                 pillar = null,
                 scorePercent = if (isCorrect) 100 else 0,
@@ -2315,6 +2398,7 @@ class DiagnosticController(
             ?: AdaptiveInterventionType.CONTRASTIVE_REPAIR
         val failedAttempts = task.attemptedCount + 1
         val switchIntervention = stage == ADAPTIVE_STAGE_TRANSFER ||
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER ||
             failedAttempts >= task.maxAttempts.coerceAtLeast(1)
         val nextTask = when {
             stage == ADAPTIVE_STAGE_REMEDIATE && score >= task.minimumScorePercent -> task.copy(
@@ -2327,6 +2411,17 @@ class DiagnosticController(
                 updatedAt = now
             )
             stage == ADAPTIVE_STAGE_TRANSFER && score >= task.minimumScorePercent -> task.copy(
+                // Spaced retrieval across days and weeks (doc 1 §9 P1): a passed
+                // 24h transfer earns a second, week-delayed transfer probe before
+                // the task completes, so retention is measured at both horizons.
+                stage = ADAPTIVE_STAGE_WEEKLY_TRANSFER,
+                cycleNumber = cycle + 1,
+                attemptedCount = 0,
+                correctCount = 0,
+                dueAt = now + WEEKLY_TRANSFER_DELAY_HOURS * 60L * 60L * 1000L,
+                updatedAt = now
+            )
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER && score >= task.minimumScorePercent -> task.copy(
                 attemptedCount = evidence.size,
                 correctCount = correctCount,
                 status = ADAPTIVE_TASK_COMPLETED,

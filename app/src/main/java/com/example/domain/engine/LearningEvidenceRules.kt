@@ -113,6 +113,8 @@ object LearningEvidenceRules {
             LearningEvidenceEventType.TRANSFER_DEMONSTRATION
         taskType.equals("DELAYED_TRANSFER", ignoreCase = true) ->
             LearningEvidenceEventType.TRANSFER_DEMONSTRATION
+        taskType.equals("WEEKLY_TRANSFER", ignoreCase = true) ->
+            LearningEvidenceEventType.TRANSFER_DEMONSTRATION
         else -> {
             val nonBinary = NonBinaryEvidence.fromRawEvidence(rawEvidenceJson)
             if (nonBinary.hasAutomaticitySignal() && scorePercent != null && scorePercent >= 85) {
