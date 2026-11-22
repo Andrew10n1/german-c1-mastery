@@ -5790,6 +5790,27 @@
      "avoidPhrase": "Mehr Homeoffice führt zu weniger Krankheitstagen, das zeigen die Zahlen.",
      "c1Phrase": "Die Zahlen zeigen einen Zusammenhang zwischen Homeoffice-Anteil und Krankheitstagen; ob der Anteil die Ursache ist oder andere Faktoren beides beeinflussen, lässt sich daraus nicht ablesen.",
      "grammarHint": "Korrelation vs. Kausalität: „Zusammenhang“, „lässt sich daraus nicht ablesen“."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Vereinsabend, Debatte ums Sommerfest",
+     "avoidLabel": "Zusammenhang als Ursache verkaufen",
+     "avoidPhrase": "Mehr Leute kamen, weil das Essen besser war, ganz klar.",
+     "c1Phrase": "Es kamen mehr Gäste als im Vorjahr; ob das am Essen lag oder am früheren Termin, lässt sich daraus nicht ablesen.",
+     "grammarHint": "Korrelation vs. Kausalität: „lässt sich daraus nicht ablesen“ trennt Befund von Deutung."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Prüfstand, Auswertung der Messreihe",
+     "avoidLabel": "Zusammenhang als Ursache verkaufen",
+     "avoidPhrase": "Der neue Antrieb verbraucht weniger, das beweisen die Messwerte.",
+     "c1Phrase": "Die Messwerte zeigen einen Zusammenhang zwischen Antrieb und Verbrauch; ob der Antrieb die Ursache ist oder die geänderten Versuchsbedingungen, lässt sich daraus nicht ablesen.",
+     "grammarHint": "Korrelation vs. Kausalität: „Zusammenhang“, „ob ... lässt sich daraus nicht ablesen“."
+    },
+    "COACHING": {
+     "sceneLabel": "Videoanalyse nach dem Spiel",
+     "avoidLabel": "Zusammenhang als Ursache verkaufen",
+     "avoidPhrase": "Seit Keller spielt, gewinnen wir, das ist bewiesen.",
+     "c1Phrase": "Seit Kellers erstem Startelf-Einsatz gewinnen wir öfter; ob das an ihm liegt oder am schwächeren Spielplan, lässt sich daraus nicht ablesen.",
+     "grammarHint": "Korrelation vs. Kausalität: der Zeitpunkt allein beweist keine Ursache."
     }
    },
    "microCheck": {
@@ -5907,6 +5928,27 @@
      "avoidPhrase": "Der Markt wächst zweistellig und wir müssen sofort investieren.",
      "c1Phrase": "Das Gutachten prognostiziert ein zweistelliges Wachstum; diese Einschätzung teile ich nur teilweise, da die Stichprobe auf zwei Regionen beschränkt ist.",
      "grammarHint": "Indirekte Rede mit Konjunktiv I + getrennte eigene Stellungnahme."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Kaffeeküche, Bericht aus der Betriebsratssitzung",
+     "avoidLabel": "Gerücht als Fakt wiedergeben",
+     "avoidPhrase": "Der Chef hat gesagt, alle kriegen mehr Geld.",
+     "c1Phrase": "Im Betriebsrat hieß es, eine Gehaltsrunde sei fürs Frühjahr geplant; ob das für alle Bereiche gilt, blieb offen.",
+     "grammarHint": "Indirekte Rede mit Konjunktiv I („sei geplant“) markiert Fremdaussage; „hieß es“ nennt die Quelle ohne Namen."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "System-Review, Bericht des Zulieferers",
+     "avoidLabel": "Fremdaussage ohne Quelle",
+     "avoidPhrase": "Der Zulieferer sagt, das Bauteil ist okay.",
+     "c1Phrase": "Der Zulieferer erklärt, das Bauteil erfülle die Spezifikation; eine unabhängige Messung steht allerdings noch aus.",
+     "grammarHint": "Konjunktiv I („erfülle“) ordnet die Aussage dem Zulieferer zu; „steht aus“ markiert die offene Prüfung."
+    },
+    "COACHING": {
+     "sceneLabel": "Pressekonferenz nach dem Derby",
+     "avoidLabel": "Meinung als Zitat verkaufen",
+     "avoidPhrase": "Der Trainer sagt, der Schiri war schuld.",
+     "c1Phrase": "Der Cheftrainer sagte, die Elfmeter-Entscheidung sei strittig gewesen; die zwei Punkte führe er trotzdem auf die eigene Chancenverwertung zurück.",
+     "grammarHint": "Konjunktiv I („sei gewesen“, „führe ... zurück“) trennt die Aussagen des Trainers sauber von deiner Wiedergabe."
     }
    },
    "microCheck": {
@@ -6024,6 +6066,27 @@
      "avoidPhrase": "Man hat die Angebote verglichen und dann hat man sich entschieden.",
      "c1Phrase": "Zunächst wurden drei Angebote eingeholt und gegenübergestellt; anschließend musste das Budget neu bewertet werden, bevor die Zusage erteilt werden durfte.",
      "grammarHint": "Vorgangspassiv mit Modalverben: „musste bewertet werden“, „durfte erteilt werden“."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Verein, Arbeitsdienst planen",
+     "avoidLabel": "Vages „man“",
+     "avoidPhrase": "Man muss die Halle putzen und dann aufbauen.",
+     "c1Phrase": "Die Halle muss bis Freitag geputzt werden; danach kann das Fest aufgebaut werden.",
+     "grammarHint": "Passiv mit Modalverb: „muss geputzt werden“, „kann aufgebaut werden“ — klar, ohne „man“."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Laboranweisung am Prüfstand",
+     "avoidLabel": "Vages „man“",
+     "avoidPhrase": "Man soll den Sensor vorher prüfen, dann geht's los.",
+     "c1Phrase": "Vor jedem Messlauf muss der Sensor kalibriert werden; erst danach darf die Last gesteigert werden.",
+     "grammarHint": "Passiv mit Modalverb plus Reihenfolge: „muss kalibriert werden“, „darf gesteigert werden“."
+    },
+    "COACHING": {
+     "sceneLabel": "Trainingsansage vor der Einheit",
+     "avoidLabel": "Vages „man“",
+     "avoidPhrase": "Man muss sich erst aufwärmen, sonst gibt's Verletzungen.",
+     "c1Phrase": "Zuerst wird zehn Minuten aufgewärmt; danach kann die Spielform angegangen werden.",
+     "grammarHint": "Passiv als klare Ansage: „wird aufgewärmt“, „kann angegangen werden“ — verbindlich ohne „man“."
     }
    },
    "microCheck": {
@@ -6141,6 +6204,27 @@
      "avoidPhrase": "Nein, das stimmt einfach nicht, lass mich ausreden.",
      "c1Phrase": "Sie haben recht, dass die Einführung Ressourcen bindet; genau deshalb plädiere ich für eine Pilotphase in einem Team statt eines sofortigen Rollouts.",
      "grammarHint": "Konzession mit „Sie haben recht, dass …; genau deshalb …“"
+    },
+    "SOCIAL": {
+     "sceneLabel": "Vereinssitzung, Debatte um die Beitragserhöhung",
+     "avoidLabel": "Einseitige Ablehnung",
+     "avoidPhrase": "Die Erhöhung ist schlecht, Punkt.",
+     "c1Phrase": "Zwar ist die Beitragserhöhung für viele Familien spürbar; ohne sie kann der Verein die Hallenmiete jedoch nicht mehr tragen.",
+     "grammarHint": "Konzession: „Zwar ...; ... jedoch ...“ räumt den Gegenpunkt ein und führt zum eigenen Argument."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Review, Zielkonflikt Leistung gegen Verbrauch",
+     "avoidLabel": "Einseitige Zustimmung",
+     "avoidPhrase": "Mehr Leistung ist immer besser.",
+     "c1Phrase": "Zwar spricht im Marketing einiges für die höhere Leistung; allerdings verschlechtert sie den Verbrauch im Alltagszyklus deutlich.",
+     "grammarHint": "Konzession: „Zwar spricht einiges für ...; allerdings ...“ wägt beide Ziele gegeneinander ab."
+    },
+    "COACHING": {
+     "sceneLabel": "Trainerbesprechung, riskantes Pressing",
+     "avoidLabel": "Einseitige Taktiktreue",
+     "avoidPhrase": "Hohes Pressing ist immer richtig.",
+     "c1Phrase": "Zwar erlaufen wir mit hohem Pressing mehr Bälle; allerdings öffnen wir dahinter Räume, die der Gegner im Derby zweimal bestraft hat.",
+     "grammarHint": "Konzession: „Zwar ...; allerdings ...“ verbindet den Vorteil mit seinem Preis."
     }
    },
    "microCheck": {
@@ -6258,6 +6342,27 @@
      "avoidPhrase": "Keine Ahnung, was der Absatz will, viel zu kompliziert.",
      "c1Phrase": "Die Klausel bedeutet: Wer die Kündigungsfrist verpasst, verlängert den Vertrag automatisch um ein Jahr; der lange Attributsatz dazwischen beschreibt nur die zulässigen Ausnahmen.",
      "grammarHint": "Partizipialattribute auflösen: Kern des Satzes zuerst, Attribute danach."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Vereinsaushang, Satzungsänderung",
+     "avoidLabel": "Aufgelöster Relativsatz",
+     "avoidPhrase": "die Änderung, die der Vorstand in der letzten Sitzung beschlossen hat",
+     "c1Phrase": "die vom Vorstand in der letzten Sitzung beschlossene Änderung der Beitragsordnung",
+     "grammarHint": "Erweitertes Partizipialattribut: „die vom Vorstand ... beschlossene Änderung“ — kompakt und amtlich."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Prüfbericht lesen",
+     "avoidLabel": "Aufgelöster Relativsatz",
+     "avoidPhrase": "die Messung, die wir unter identischen Bedingungen dreimal wiederholt haben",
+     "c1Phrase": "die unter identischen Versuchsbedingungen dreimal wiederholte Messung",
+     "grammarHint": "Erweitertes Partizipialattribut: „die unter identischen Bedingungen dreimal wiederholte Messung“."
+    },
+    "COACHING": {
+     "sceneLabel": "Spielbericht in der Lokalzeitung",
+     "avoidLabel": "Aufgelöster Relativsatz",
+     "avoidPhrase": "das Foul, das in der Nachspielzeit umstritten war",
+     "c1Phrase": "das in der Nachspielzeit umstrittene Foul im Strafraum",
+     "grammarHint": "Erweitertes Partizipialattribut: „das in der Nachspielzeit umstrittene Foul“ — typisch für Spielberichte."
     }
    },
    "microCheck": {
@@ -6375,6 +6480,27 @@
      "avoidPhrase": "Der Arzt sagt, das wird schon wieder, kein Stress.",
      "c1Phrase": "Die Praxis sagt, du sollst den Termin am Freitag wahrnehmen und vorher keine Überstunden machen; eine Einschätzung ohne Untersuchung wollten sie am Telefon nicht abgeben.",
      "grammarHint": "Mittlung ohne falsches Versprechen: „sollst“, „wollten nicht abgeben“."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Vereinschat, Arztempfehlung weitergeben",
+     "avoidLabel": "Roh übersetzter Fachtext",
+     "avoidPhrase": "Die Ärztin sagt, relative Immobilisation für drei Tage.",
+     "c1Phrase": "Die Ärztin sagt, du sollst den Arm drei Tage ruhigstellen und bei Schmerzen wiederkommen; Training ist erst nächste Woche wieder dran.",
+     "grammarHint": "Adressatengerecht: Fachwort (Immobilisation) wird zu Alltagssprache (ruhigstellen), der Rat bleibt vollständig."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Werkstatt, Befund für die Kundin übersetzen",
+     "avoidLabel": "Roh übernommener Befund",
+     "avoidPhrase": "Messabweichung durch Sensorik, Antrieb unauffällig.",
+     "c1Phrase": "Der Befund sagt: Die Abweichung kommt vom Sensor, nicht vom Antrieb; nach dem Tausch kann das Fahrzeug wieder normal fahren.",
+     "grammarHint": "Adressatengerecht: der Fachbefund wird in einen klaren Satz mit Konsequenz übersetzt."
+    },
+    "COACHING": {
+     "sceneLabel": "Elterngespräch nach dem Training",
+     "avoidLabel": "Roh weitergegebene Anweisung",
+     "avoidPhrase": "Der Arzt sagt, zwei Wochen Belastungspause, dann Re-Einstieg.",
+     "c1Phrase": "Der Arzt sagt, Ihr Sohn soll zwei Wochen pausieren und dann langsam wieder einsteigen; ein vorzeitiger Einsatz riskiert einen Rückfall.",
+     "grammarHint": "Adressatengerecht: Eltern hören die Dauer, den Ablauf und das Risiko — verständlich und vollständig."
     }
    },
    "microCheck": {
@@ -6492,6 +6618,27 @@
      "avoidPhrase": "Ich habe die Daten geprüft. Ich habe dann die Folien gemacht. Ich habe dann alles verschickt.",
      "c1Phrase": "Nach der Prüfung der Daten erstellte ich die Folien, auf deren Grundlage der Bericht verschickt wurde; dabei zeigte sich, dass ein Anhang fehlte.",
      "grammarHint": "Textzusammenhang durch Relativsätze und Adverbien statt „ich … ich … ich“."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Protokoll der Jahreshauptversammlung",
+     "avoidLabel": "Missverständliches Pronomen",
+     "avoidPhrase": "Nachdem die Kassiererin den Bericht vorgelesen hatte, dankte der Vorstand ihr.",
+     "c1Phrase": "Nach dem Bericht der Kassiererin dankte ihr der Vorstand; anschließend stellte er den Haushaltsplan für das neue Jahr vor.",
+     "grammarHint": "Kohäsion: das Subjekt des zweiten Satzes („er“ = der Vorstand) bleibt eindeutig, weil die Kassiererin im ersten Satz nicht mehr als Subjekt steht."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Fehlerprotokoll im Review",
+     "avoidLabel": "Missverständliches Pronomen",
+     "avoidPhrase": "Nachdem der Sensor das Signal verloren hatte, ersetzten wir ihn durch einen neuen, und es war wieder da.",
+     "c1Phrase": "Nachdem der Sensor das Signal verloren hatte, ersetzten wir ihn; der neue Sensor zeigte jedoch dieselbe Abweichung.",
+     "grammarHint": "Kohäsion: „der neue Sensor“ statt „er/es“ macht den Bezug eindeutig; „jedoch“ markiert die überraschende Wendung."
+    },
+    "COACHING": {
+     "sceneLabel": "Spielbericht, zweiter Entwurf",
+     "avoidLabel": "Missverständliches Pronomen",
+     "avoidPhrase": "Nachdem der Stürmer den Verteidiger umdribbelt hatte, foulte er ihn.",
+     "c1Phrase": "Nachdem der Stürmer den Verteidiger umdribbelt hatte, foulte dieser ihn knapp außerhalb des Strafraums.",
+     "grammarHint": "Kohäsion: „dieser“ bezieht sich auf den zuletzt genannten (den Verteidiger) — so wird klar, wer gefoult hat."
     }
    },
    "microCheck": {
@@ -6609,6 +6756,27 @@
      "avoidPhrase": "Die Marge ist um 4 Prozent gestiegen, also von 12 auf 16.",
      "c1Phrase": "Die Marge stieg von 12 auf 16 Prozent; das sind 4 Prozentpunkte beziehungsweise ein Zuwachs von einem Drittel gegenüber dem Vorjahr.",
      "grammarHint": "Prozentpunkte für absolute Differenz, Prozent für relative Veränderung."
+    },
+    "SOCIAL": {
+     "sceneLabel": "Vereinsversammlung, Mitgliederzahlen",
+     "avoidLabel": "Ungenaue Prozentangabe",
+     "avoidPhrase": "Wir haben zehn Prozent mehr Mitglieder, super Entwicklung.",
+     "c1Phrase": "Die Mitgliederzahl stieg von 200 auf 210, also um fünf Prozent; die Jugendabteilung wuchs dagegen um zwanzig Prozent.",
+     "grammarHint": "Prozent vs. Prozentpunkte: absolute Zahl plus Prozentwert machen die Angabe prüfbar."
+    },
+    "ENGINEERING": {
+     "sceneLabel": "Management-Summary der Messreihe",
+     "avoidLabel": "Ungenaue Prozentangabe",
+     "avoidPhrase": "Der Verbrauch sank deutlich.",
+     "c1Phrase": "Der Verbrauch sank von 5,0 auf 4,8 Liter; das sind vier Prozent beziehungsweise 0,2 Liter weniger auf hundert Kilometer.",
+     "grammarHint": "Prozent und absolute Differenz gemeinsam nennen: „vier Prozent beziehungsweise 0,2 Liter“."
+    },
+    "COACHING": {
+     "sceneLabel": "Saisonbilanz im Trainerzimmer",
+     "avoidLabel": "Ungenaue Prozentangabe",
+     "avoidPhrase": "Wir haben viel mehr gewonnen als letztes Jahr.",
+     "c1Phrase": "Die Siegquote stieg von 40 auf 60 Prozent, also um zwanzig Prozentpunkte; gleichzeitig halbierte sich die Zahl der Gegentore.",
+     "grammarHint": "Prozentpunkte für die Differenz zweier Prozentwerte: von 40 auf 60 Prozent sind zwanzig Prozentpunkte, nicht zwanzig Prozent."
     }
    },
    "microCheck": {
@@ -7099,6 +7267,19 @@
     "Wähle eine Folge zum E-Antrieb und notiere fünf Fachbegriffe mit ihrer Bedeutung.",
     "Fasse die Position der Gäste in drei Sätzen zusammen und markiere, was Hypothese und was Ergebnis ist.",
     "Sprich deine eigene Einschätzung zur Folge: Zustimmung, Einschränkung, Gegenargument."
+   ]
+  },
+  {
+   "id": "rasenfunk-schlusskonferenz",
+   "title": "Rasenfunk · Schlusskonferenz (Bundesliga Männer)",
+   "url": "https://rasenfunk.de/",
+   "formats": "Spieltagsbesprechung der Bundesliga: Analysen, Debatten und Einordnungen im Gespräch",
+   "focus": "Fußball-Deutsch: taktische Argumente folgen, Meinungen und Vergleiche nachvollziehen, Spiele spontan besprechen.",
+   "transcriptNote": "Keine vollständigen Transkripte bekannt; Folgen direkt beim Anbieter hören. Feed (geprüft 22.11.2026): schlusskonferenz.podigee.io.",
+   "practiceTasks": [
+    "Wähle eine Folge und skizziere die taktische These eines Gasts in zwei Sätzen: Was behauptet er, womit begründet er es?",
+    "Vergleiche zwei Einschätzungen zur selben Mannschaft: Wo stimmen die Gäste überein, wo widersprechen sie sich?",
+    "Sprich nach dem Hören deine eigene Spieltagseinordnung: Überraschung, Enttäuschung und dein strittigster Moment."
    ]
   }
  ],
@@ -7610,6 +7791,126 @@
    "domain": "ENGINEERING",
    "isActivelyMastered": false,
    "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-spielanalyse",
+   "expression": "die Spielanalyse",
+   "type": "NOUN_COACHING",
+   "meaningDe": "die strukturierte Auswertung eines Spiels nach seinen entscheidenden Phasen",
+   "naturalExample": "In der Spielanalyse wurde deutlich, dass beide Tore nach Ballverlusten im eigenen Aufbau fielen.",
+   "informalOrClunkyEquivalent": "das Nachgespräch",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-staffelung",
+   "expression": "die Staffelung",
+   "type": "NOUN_COACHING",
+   "meaningDe": "die Abstände der Mannschaftsteile zueinander, die zusammenhalten oder auseinanderziehen können",
+   "naturalExample": "Weil die Staffelung zu weit auseinanderzog, kam das Pressing immer eine Sekunde zu spät.",
+   "informalOrClunkyEquivalent": "die Aufstellung (ungenaue Verkürzung)",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-fuenferkette",
+   "expression": "die Fünferkette",
+   "type": "NOUN_COACHING",
+   "meaningDe": "eine Abwehrreihe aus fünf Spielern, die den eigenen Strafraum sehr eng absichert",
+   "naturalExample": "Gegen die Fünferkette des Gegners führte kaum ein Weg durch die Mitte.",
+   "informalOrClunkyEquivalent": "hinten sehr viele Verteidiger",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-strittig",
+   "expression": "strittig",
+   "type": "ADJ_COACHING",
+   "meaningDe": "umstritten; über eine Entscheidung lässt sich begründet streiten",
+   "naturalExample": "Der Elfmeter war strittig, weil der Kontakt zwar da, aber sehr leicht war.",
+   "informalOrClunkyEquivalent": "scheiße gepfiffen (vulgär und undifferenziert)",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-startelf",
+   "expression": "die Startelf",
+   "type": "NOUN_COACHING",
+   "meaningDe": "die elf Spieler, die von Beginn an auf dem Platz stehen",
+   "naturalExample": "Für die Startelf spricht Kellers Präsenz im Strafraum, für die Bank Öztürks Läufe in die Tiefe.",
+   "informalOrClunkyEquivalent": "die erste Mannschaft (missverständlich)",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-nachspielzeit",
+   "expression": "die Nachspielzeit",
+   "type": "NOUN_COACHING",
+   "meaningDe": "die Minuten, die der Schiedsrichter an die reguläre Spielzeit anhängt",
+   "naturalExample": "Der Ausgleich fiel in der dritten Minute der Nachspielzeit.",
+   "informalOrClunkyEquivalent": "die Überzeit (falsch; das ist die Verlängerung)",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-remis",
+   "expression": "das Remis",
+   "type": "NOUN_COACHING",
+   "meaningDe": "das Unentschieden; beide Mannschaften beenden das Spiel mit gleich vielen Toren",
+   "naturalExample": "Das 2:2-Remis fühlte sich nach der Führung wie eine Niederlage an.",
+   "informalOrClunkyEquivalent": "ein Gleichstand (sportlich unscharf)",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-taktiktafel",
+   "expression": "die Taktiktafel",
+   "type": "NOUN_COACHING",
+   "meaningDe": "die Tafel mit magnetischen Figuren, auf der Laufwege und Stellungen gezeigt werden",
+   "naturalExample": "Mark legte die Taktiktafel auf die Bank und verschob die Sechser fünf Meter nach vorn.",
+   "informalOrClunkyEquivalent": "das Whiteboard",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-spielverlauf",
+   "expression": "der Spielverlauf",
+   "type": "NOUN_COACHING",
+   "meaningDe": "der gesamte Ablauf des Spiels mit seinen Wendepunkten, nicht nur das Ergebnis",
+   "naturalExample": "Dem Spielverlauf nach war das Remis für uns eher ein gewonnener Punkt.",
+   "informalOrClunkyEquivalent": "wie das Spiel so war",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach-vocab-umschalten",
+   "expression": "das Umschalten",
+   "type": "NOUN_COACHING",
+   "meaningDe": "der sofortige Wechsel von Verteidigung auf Angriff (oder umgekehrt) nach Ballgewinn oder -verlust",
+   "naturalExample": "Beim Umschalten nach dem Ballgewinn waren wir heute eine halbe Sekunde zu langsam.",
+   "informalOrClunkyEquivalent": "schnell nach vorne rennen",
+   "domain": "COACHING",
+   "isActivelyMastered": false,
+   "requiredInContext": "COACHING",
    "isAiGenerated": true
   }
  ],
@@ -10477,6 +10778,226 @@
     "instructionDe": "Fass den Abschluss zusammen: quantifiziertes Ergebnis, dokumentierte Validierung, ehrliche Grenze, Folgeschritt.",
     "targetSentenceDe": "Das Ergebnis: Die Belastungsspitze sinkt um acht Grad und bleibt in allen Läufen unter dem Grenzwert; validiert ist das am Prüfstand unter dokumentierten Bedingungen. Für die Serie empfehle ich eine Stichprobenprüfung der ersten fünfzig Einheiten, weil der Prüfstand die Fertigungsstreuung nur teilweise abbildet."
    }
+  },
+  {
+   "id": "coach_halbzeit_analyse",
+   "contextTrack": "COACHING",
+   "institutionBadge": "SV 1845 · U19",
+   "interlocutorName": "Mark Steiner",
+   "interlocutorRole": "Cheftrainer der U19",
+   "initialPromptDe": "„Sag mir deine Analyse: Warum kommen wir im Pressing zu spät, und was ändern wir zur zweiten Hälfte?“",
+   "options": [
+    {
+     "id": "coach_hz_opt_1",
+     "textDe": "„Die laufen halt schneller als wir. Zweite Hälfte wird schon.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„‚Wird schon‘ ist keine Halbzeitansprache. Ich brauche Ursache und Maßnahme.“",
+     "technicalRationaleDe": "Eine Analyse ohne Befund und Anpassung ist im Trainergespräch wertlos: erst benennen, warum etwas nicht funktioniert, dann sagen, was du änderst."
+    },
+    {
+     "id": "coach_hz_opt_2",
+     "textDe": "„Der Schiri hat uns zweimal zurückgepfiffen, sonst stünden wir besser da.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Der Schiri ändert unsere Staffelung nicht. Was machen WIR anders?“",
+     "technicalRationaleDe": "Schuld nach außen zu schieben entlastet kurzfristig, beantwortet aber die taktische Frage nicht. Bleib bei dem, was dein Team kontrolliert."
+    },
+    {
+     "id": "coach_hz_opt_3",
+     "textDe": "„Wir stoßen im Pressing zu spät nach, weil die Staffelung zwischen Abwehr und Mittelfeld zu weit auseinanderzieht; ich würde die Sechser um fünf Meter aufrücken lassen und die Außen früher in den Halbraum schicken, damit wir Ballverluste höher erlaufen.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Staffelung schließen, Außen in den Halbraum: Genau das stellen wir um. Sag es der Mannschaft so.“",
+     "technicalRationaleDe": "Befund (zu spätes Nachstoßen), Ursache (auseinanderziehende Staffelung) und zwei konkrete Anpassungen mit Begründung: das ist C1-Spielanalyse statt Bauchgefühl."
+    }
+   ],
+   "arcBeat": 1,
+   "arcBeatTitleDe": "Die Halbzeit in der Kabine",
+   "sceneTitleDe": "Kabine, Halbzeit",
+   "sceneSettingDe": "Es steht 0:1. Die Spieler sind draußen, Mark legt die Taktiktafel auf die Bank und sieht dich an.",
+   "dialogueLines": [
+    {
+     "speakerName": "Mark",
+     "textDe": "Null zu eins zur Pause. Wir laufen ins Pressing und kommen trotzdem jedes Mal zu spät.",
+     "tappableWords": [
+      {
+       "word": "das Pressing",
+       "meaningDe": "das frühe, gemeinsame Angelaufen des Gegners, sobald er den Ball hat"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Die Räume zwischen den Ketten sind zu groß, deshalb verpufft der erste Druck.",
+     "tappableWords": [
+      {
+       "word": "die Kette",
+       "meaningDe": "eine komplette Spielerreihe, zum Beispiel die Viererkette in der Abwehr"
+      },
+      {
+       "word": "verpuffen",
+       "meaningDe": "wirkungslos verlaufen, ohne dass etwas dabei herauskommt"
+      }
+     ]
+    },
+    {
+     "speakerName": "Mark",
+     "textDe": "Genau. Und was heißt das konkret für die zweite Hälfte?",
+     "tappableWords": [
+      {
+       "word": "konkret",
+       "meaningDe": "genau und umsetzbar, nicht nur allgemein"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Gib Mark deine Halbzeitanalyse: benenne die Ursache und schlage zwei konkrete Anpassungen vor.",
+    "targetSentenceDe": "Wir stoßen im Pressing zu spät nach, weil die Staffelung zwischen Abwehr und Mittelfeld zu weit auseinanderzieht; ich würde die Sechser um fünf Meter aufrücken lassen und die Außen früher in den Halbraum schicken, damit wir Ballverluste höher erlaufen."
+   },
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach_personal_vergleich",
+   "contextTrack": "COACHING",
+   "institutionBadge": "SV 1845 · U19",
+   "interlocutorName": "Mark Steiner",
+   "interlocutorRole": "Cheftrainer der U19",
+   "initialPromptDe": "„Keller oder Öztürk von Beginn an — wen nimmst du, und warum genau der?“",
+   "options": [
+    {
+     "id": "coach_pv_opt_1",
+     "textDe": "„Keller ist besser, fertig. Der macht das schon.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„‚Besser‘ reicht mir nicht. Wogegen spielen wir, und was braucht das für einen Stürmertyp?“",
+     "technicalRationaleDe": "Eine Nominierung ohne spielbezogene Begründung ist Geschmack, keine Analyse: der Gegner und sein System bestimmen, welches Profil passt."
+    },
+    {
+     "id": "coach_pv_opt_2",
+     "textDe": "„Öztürk hat zuletzt gezeigt, dass er es kann, aber frag zur Sicherheit lieber noch die Älteren in der Kabine.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Die Kabine nominiert bei mir keine Startelf. Deine Einschätzung, bitte.“",
+     "technicalRationaleDe": "Die Entscheidung abzugeben, ohne sie zu begründen, schützt dich vor Kritik, löst aber deine Aufgabe als Co-Trainer nicht: eine klare Empfehlung mit Begründung abgeben."
+    },
+    {
+     "id": "coach_pv_opt_3",
+     "textDe": "„Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt und Bälle mit dem Rücken zum Tor festmacht; Öztürk hebe ich mir für die letzten zwanzig Minuten auf, wenn das Spiel auseinandergeht und seine Läufe in die Tiefe zählen.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Keller von Beginn an, Öztürk als Joker gegen müde Beine. So machen wir es.“",
+     "technicalRationaleDe": "Du vergleichst beide Spieler an einem Kriterium (Gegnersystem), begründest die Wahl und denkst die zweite Option gleich mit: vergleichen, abwägen, entscheiden."
+    }
+   ],
+   "arcBeat": 2,
+   "arcBeatTitleDe": "Die Startelf-Frage",
+   "sceneTitleDe": "Trainingsplatz, vor dem Derby",
+   "sceneSettingDe": "Drei Tage vor dem Derby. Mark muss zwischen zwei Stürmern für die Startelf entscheiden und will deine Einschätzung.",
+   "dialogueLines": [
+    {
+     "speakerName": "Mark",
+     "textDe": "Keller oder Öztürk ins Derby. Ich will deine Meinung, kein ‚beide sind gut‘.",
+     "tappableWords": [
+      {
+       "word": "das Derby",
+       "meaningDe": "das Spiel gegen den Rivalen aus derselben Stadt oder Region"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Das hängt davon ab, wie tief der Gegner steht.",
+     "tappableWords": [
+      {
+       "word": "tief stehen",
+       "meaningDe": "sich weit hinten, nahe am eigenen Tor, verteidigen"
+      }
+     ]
+    },
+    {
+     "speakerName": "Mark",
+     "textDe": "Tief. Fünferkette, die lassen uns kommen.",
+     "tappableWords": [
+      {
+       "word": "die Fünferkette",
+       "meaningDe": "eine Abwehrreihe aus fünf Spielern"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Vergleiche Keller und Öztürk: begründe deine Wahl mit dem Spielsystem des Gegners und plane die zweite Option mit.",
+    "targetSentenceDe": "Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt und Bälle mit dem Rücken zum Tor festmacht; Öztürk hebe ich mir für die letzten zwanzig Minuten auf, wenn das Spiel auseinandergeht und seine Läufe in die Tiefe zählen."
+   },
+   "isAiGenerated": true
+  },
+  {
+   "id": "coach_nachspiel_debatte",
+   "contextTrack": "COACHING",
+   "institutionBadge": "SV 1845 · U19",
+   "interlocutorName": "Mark Steiner",
+   "interlocutorRole": "Cheftrainer der U19",
+   "initialPromptDe": "„Der Elfmeter in der 93. Minute — und das Spiel insgesamt. Wie ordnest du das ein?“",
+   "options": [
+    {
+     "id": "coach_nb_opt_1",
+     "textDe": "„Der Schiri hat uns das Spiel gekostet, Punkt. Mehr gibt es nicht zu sagen.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„Das ist Stammtisch, keine Analyse. In der Kabine reden wir über unser Spiel.“",
+     "technicalRationaleDe": "Dem Schiedsrichter die alleinige Schuld zu geben, ist emotional verständlich, aber analytisch leer: du bewertest weder die Entscheidung differenziert noch die eigene Leistung."
+    },
+    {
+     "id": "coach_nb_opt_2",
+     "textDe": "„Zum Elfmeter will ich mich lieber nicht äußern, dafür bin ich nicht zuständig.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Ich frage dich, weil deine Einschätzung zählt. Also?“",
+     "technicalRationaleDe": "Sich herauszuhalten vermeidet Widerspruch, aber genau das spontane Einordnen strittiger Szenen ist eine Kernkompetenz auf C1: Einschätzung geben, begründen, einordnen."
+    },
+    {
+     "id": "coach_nb_opt_3",
+     "textDe": "„Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; das Remis haben wir trotzdem selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind und die Ballverluste im Aufbau nicht gestoppt haben.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Differenziert und selbstkritisch. Genau so nehmen wir das mit in die Woche.“",
+     "technicalRationaleDe": "Du bewertest die strittige Szene sachlich (Kontakt vorhanden, aber leicht) und trennst sie von der eigenen Verantwortung für den Spielverlauf: Meinung, Differenzierung, Gesamteinordnung."
+    }
+   ],
+   "arcBeat": 3,
+   "arcBeatTitleDe": "Die Debatte nach dem Abpfiff",
+   "sceneTitleDe": "Kabine nach dem Schlusspfiff",
+   "sceneSettingDe": "2:2 im Derby. In der Nachspielzeit gab es einen strittigen Elfmeter gegen euch. Mark will deine spontane Einschätzung des ganzen Spiels.",
+   "dialogueLines": [
+    {
+     "speakerName": "Mark",
+     "textDe": "Zwei zu zwei, und dann dieser Elfmeter in der Nachspielzeit. Sag was dazu.",
+     "tappableWords": [
+      {
+       "word": "die Nachspielzeit",
+       "meaningDe": "die angehängten Minuten nach der regulären Spielzeit"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Der Kontakt war da, aber sehr leicht. Strittig, würde ich sagen.",
+     "tappableWords": [
+      {
+       "word": "strittig",
+       "meaningDe": "umstritten; darüber lässt sich begründet streiten"
+      }
+     ]
+    },
+    {
+     "speakerName": "Mark",
+     "textDe": "Okay. Und unabhängig vom Pfiff: Wie war unser Spiel?",
+     "tappableWords": [
+      {
+       "word": "der Pfiff",
+       "meaningDe": "die Entscheidung des Schiedsrichters, umgangssprachlich"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Diskutiere das Spiel spontan: ordne den Elfmeter differenziert ein und bewerte die eigene Leistung über den Spielverlauf.",
+    "targetSentenceDe": "Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; das Remis haben wir trotzdem selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind und die Ballverluste im Aufbau nicht gestoppt haben."
+   },
+   "isAiGenerated": true
   }
  ],
  "trackStoryArcs": [
@@ -10542,6 +11063,28 @@
     {
      "scenarioId": "eng_abschluss_ergebnis",
      "beatTitleDe": "Das validierte Ergebnis"
+    }
+   ],
+   "isAiGenerated": true
+  },
+  {
+   "contextTrack": "COACHING",
+   "protagonistRoleDe": "Du, Co-Trainer der U19 des SV 1845",
+   "recurringCharacterDe": "Mark Steiner, Cheftrainer der U19",
+   "arcTitleDe": "Drei Spieltage, eine Saisonwende",
+   "arcSummaryDe": "Über drei Spieltage wächst du in deine Rolle als Co-Trainer hinein: In der Halbzeit lieferst du Mark deine erste taktische Analyse, vor dem Derby vergleichst du zwei Stürmer für die Startelf, und nach dem strittigen 2:2 ordnest du das Spiel spontan und differenziert ein. Am Ende zählt deine Einschätzung im Trainerzimmer.",
+   "beats": [
+    {
+     "scenarioId": "coach_halbzeit_analyse",
+     "beatTitleDe": "Die Halbzeit in der Kabine"
+    },
+    {
+     "scenarioId": "coach_personal_vergleich",
+     "beatTitleDe": "Die Startelf-Frage"
+    },
+    {
+     "scenarioId": "coach_nachspiel_debatte",
+     "beatTitleDe": "Die Debatte nach dem Abpfiff"
     }
    ],
    "isAiGenerated": true

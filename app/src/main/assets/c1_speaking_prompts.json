@@ -422,6 +422,75 @@
     }
    ],
    "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-elfmeter",
+   "title": "Meinung sagen: Den strittigen Elfmeter einordnen",
+   "targetSentence": "Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; ich hätte ihn nicht gegeben.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Mark fragt dich nach dem Derby spontan nach deiner Meinung zum Elfmeter in der Nachspielzeit.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "strittig",
+     "ipa": "[ˈʃtʁɪtɪç]",
+     "focusArea": "sch-Laut [ʃ] vor tr",
+     "tipDe": "Am Anfang wie 'sch-trittig' sprechen, das st wird zu scht."
+    },
+    {
+     "word": "vorhanden",
+     "ipa": "[ˈfoːɐ̯ˌhandn̩]",
+     "focusArea": "Langes o am Wortanfang",
+     "tipDe": "Das o lang ziehen: 'vooor-handen', das End-e fast weglassen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-spielervergleich",
+   "title": "Spieler vergleichen: Startelf gegen Fünferkette",
+   "targetSentence": "Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Du begründest vor dem Derby, warum Keller statt Öztürk in die Startelf soll.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Fünferkette",
+     "ipa": "[ˈfʏnfɐˌkɛtə]",
+     "focusArea": "Kurzes ü im Kompositum",
+     "tipDe": "Das ü kurz und rund: 'Fünf-fer-ket-te', alle vier Silben gleichmäßig."
+    },
+    {
+     "word": "Strafraum",
+     "ipa": "[ˈʃtʁaːfˌʁaʊ̯m]",
+     "focusArea": "au-Laut [aʊ̯] am Wortende",
+     "tipDe": "Von a nach u gleiten: 'Straf-rauum', nicht 'au' wie zwei getrennte Laute sprechen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-spielanalyse",
+   "title": "Spiel spontan besprechen: Remis nach Führung einordnen",
+   "targetSentence": "Dem Spielverlauf nach war das Remis selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Nach dem 2:2 ordnest du das ganze Spiel ein, nicht nur den strittigen Elfmeter.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Spielverlauf",
+     "ipa": "[ˈʃpiːlfɛɐ̯ˌlaʊ̯f]",
+     "focusArea": "Langes ie [iː] am Anfang",
+     "tipDe": "Das ie lang und hell: 'Schpiiiel-verlauf', dann das au sauber gleiten lassen."
+    },
+    {
+     "word": "abgerutscht",
+     "ipa": "[ˈapˌɡəʁʊʃt]",
+     "focusArea": "schlussverhärtetes b [p]",
+     "tipDe": "Das b am Silbenende wie ein p sprechen: 'ap-geruscht'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
   }
  ],
  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."
