@@ -931,7 +931,13 @@ class DiagnosticController(
             val freqBoost = if (st == null) {
                 vocabularyRanker?.introductionBoost(card.expression) ?: 0f
             } else 0f
-            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost
+            // Module 1 is Critical priority: typed collocation cards enter
+            // slightly before other new cards of the same frequency. Total
+            // new-card boost stays below any due card's urgency (48f).
+            val collocationBoost = if (st == null &&
+                card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+            ) 2f else 0f
+            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost + collocationBoost
 
             val tag = when {
                 card.isAiGenerated -> "AI Custom ROI"
