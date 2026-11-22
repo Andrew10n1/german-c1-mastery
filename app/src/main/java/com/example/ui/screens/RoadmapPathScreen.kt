@@ -90,6 +90,13 @@ fun RoadmapPathScreen(
             title = "Dein Lernweg",
             subtitle = "Kapitel für Kapitel Richtung C1."
         )
+        if (unitImageUrls.isNotEmpty()) {
+            Text(
+                text = "Lektions- und Kapitelbilder sind KI-generierte Illustrationen.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+        }
 
         if (stages.isEmpty()) {
             DsCard {
@@ -152,6 +159,11 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
                     .height(120.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .offset(x = drift.dp)
+            )
+            Text(
+                text = "Illustration: KI-generiert",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
             )
         }
         Text(

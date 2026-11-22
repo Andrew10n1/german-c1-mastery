@@ -82,6 +82,22 @@ fun voiceForVoiceKey(voiceKey: String): String? = when (voiceKey) {
     else -> null
 }
 
+/**
+ * Canonical character art from the batch-1 art pass (KI-generiert). A mapped
+ * portrait replaces the colored-initial chip so one character always looks
+ * the same across scenes. char_uni_dr_klein is intentionally absent: her
+ * canonical sheet is being redone, so she keeps the initial chip until the
+ * approved portrait lands.
+ */
+fun characterImageResFor(speakerId: String): Int? = when (speakerId) {
+    "char_uni_frau_berger" -> com.example.R.drawable.char_frau_berger
+    "char_wp_frau_dr_sommer" -> com.example.R.drawable.char_frau_dr_sommer
+    "char_eng_dr_weber" -> com.example.R.drawable.char_dr_weber
+    "char_coach_mark_steiner" -> com.example.R.drawable.char_mark_steiner
+    "char_learner" -> com.example.R.drawable.char_learner
+    else -> null
+}
+
 private val CHARACTER_COLOR_POOL = listOf(0xFFD5FF55, 0xFF7FB8C9, 0xFFC9A0DC, 0xFFE0B084, 0xFF9BC9A8, 0xFFD9A0A0)
 
 /** Deterministic avatar color per character; real art replaces this later. */
@@ -171,13 +187,23 @@ private fun StorySpeakerChip(name: String, speakerId: String?) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
-        Surface(shape = CircleShape, color = chipColor, modifier = Modifier.size(22.dp)) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(
-                    name.take(1).uppercase(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.cardSurface
-                )
+        val portrait = speakerId?.let { characterImageResFor(it) }
+        if (portrait != null) {
+            AsyncImage(
+                model = portrait,
+                contentDescription = name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(22.dp).clip(CircleShape)
+            )
+        } else {
+            Surface(shape = CircleShape, color = chipColor, modifier = Modifier.size(22.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        name.take(1).uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.cardSurface
+                    )
+                }
             }
         }
         Text(

@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -478,13 +479,29 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_ROADMAP) {
+                        val artPkg = LocalContext.current.packageName
+                        fun artUri(name: String) = "android.resource://$artPkg/drawable/$name"
                         RoadmapPathScreen(
                             controlState = state,
                             onStartCurrentUnit = {
                                 viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
                                     openSubScreen("session?startIndex=0")
                                 }
-                            }
+                            },
+                            unitImageUrls = mapOf(
+                                "s0-profile" to artUri("unit_s0_profile"),
+                                "s0-diagnose" to artUri("unit_s0_diagnose"),
+                                "s0-repair" to artUri("unit_s0_repair"),
+                                "s0-retrieve" to artUri("unit_s0_retrieve"),
+                                "s1-explain" to artUri("unit_s1_explain"),
+                                "s1-justify" to artUri("unit_s1_justify"),
+                                "s1-uncertainty" to artUri("unit_s1_uncertainty"),
+                                "s1-feedback" to artUri("unit_s1_feedback")
+                            ),
+                            stageImageUrls = mapOf(
+                                0 to artUri("chapter_stage0"),
+                                1 to artUri("chapter_stage1")
+                            )
                         )
                     }
 
