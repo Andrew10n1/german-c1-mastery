@@ -67,6 +67,20 @@ class VocabularyFrequencyRankerTest {
     }
 
     @Test
+    fun `introduction boost orders new cards by frequency and never exceeds its cap`() {
+        val common = ranker.introductionBoost("ich gehen")
+        val rare = ranker.introductionBoost("ausführlich erläutern")
+        val unknown = ranker.introductionBoost("Fingerspitzengefühl")
+        assertTrue(common > rare)
+        assertTrue(common <= 8f)
+        assertEquals(0f, unknown)
+        // A new card (base urgency 38f) with the maximum boost must stay
+        // below the urgency of any due card (>= 48f): frequency orders new
+        // introduction, it never displaces retrievability scheduling.
+        assertTrue(38f + common < 48f)
+    }
+
+    @Test
     fun `hyphenated compounds stay one token`() {
         val r = VocabularyFrequencyRanker(mapOf("kennenlernen" to 800, "kennen" to 200))
         assertEquals(800, r.rankOfExpression("kennenlernen"))

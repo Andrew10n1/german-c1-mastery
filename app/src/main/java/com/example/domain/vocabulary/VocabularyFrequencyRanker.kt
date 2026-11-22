@@ -43,7 +43,21 @@ class VocabularyFrequencyRanker(
         compareBy({ rankOfExpression(expression(it)) }, { id(it) })
     )
 
+    /**
+     * Small priority boost for NEW-card introduction only (rank 1 -> +8,
+     * unknown -> 0). Sized so any due card (urgency >= 48) still outranks a
+     * new card (base urgency 38): due cards always schedule by
+     * retrievability, frequency only orders what enters next.
+     */
+    fun introductionBoost(expression: String): Float {
+        val rank = rankOfExpression(expression)
+        if (rank == Int.MAX_VALUE) return 0f
+        return (MAX_RANK - rank).coerceIn(0, MAX_RANK) / MAX_RANK.toFloat() * MAX_BOOST
+    }
+
     companion object {
+        private const val MAX_RANK = 10_000
+        private const val MAX_BOOST = 8f
         private val TOKEN = Regex("[\\p{L}\\p{M}]+(?:[-'’][\\p{L}\\p{M}]+)*")
 
         fun fromAssetJson(json: String): VocabularyFrequencyRanker {

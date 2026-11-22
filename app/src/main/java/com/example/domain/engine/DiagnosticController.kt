@@ -204,7 +204,8 @@ class DiagnosticController(
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
     private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
-    private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() }
+    private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
+    private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null
 ) {
     constructor(
         context: Context,
@@ -218,7 +219,15 @@ class DiagnosticController(
         lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
         articleResourcesProvider = {
             com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
-        }
+        },
+        // Frequency backbone for new-card introduction order (steal #6).
+        // If the asset is missing the queue silently keeps its old order -
+        // an honest degradation, never a crash.
+        vocabularyRanker = runCatching {
+            context.applicationContext.assets.open("de_frequency_ranks.json")
+                .bufferedReader().use { it.readText() }
+        }.map { com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(it) }
+            .getOrNull()
     )
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -890,7 +899,12 @@ class DiagnosticController(
             val pillarRoi = snap?.roiScore ?: 20f
             val aiBoost = if (card.isAiGenerated) 24f else 0f
             val vitalBoost = if (snap?.isParetoVital20 == true) 22f else 0f
-            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            // Frequency backbone: only NEW cards (st == null) get the boost,
+            // so due cards keep outranking introduction candidates.
+            val freqBoost = if (st == null) {
+                vocabularyRanker?.introductionBoost(card.expression) ?: 0f
+            } else 0f
+            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost
 
             val tag = when {
                 card.isAiGenerated -> "AI Custom ROI"
