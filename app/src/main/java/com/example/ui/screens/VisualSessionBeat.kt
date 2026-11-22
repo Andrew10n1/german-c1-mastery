@@ -196,8 +196,15 @@ fun VisualSessionBeat(
                 if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
-                    beat.adaptiveProductionPrompts.forEach { prompt ->
-                        AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        beat.adaptiveProductionPrompts.forEach { prompt ->
+                            AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                        }
                     }
                 } else if (!beatHasRenderableContent(
                         beat,
