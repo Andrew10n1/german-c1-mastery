@@ -313,7 +313,7 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
     DailyBeatType.BLIND_LISTENING_SCENE -> VisualBeatType.VISUAL_STORY
     DailyBeatType.SRS_VOCAB_BURST -> VisualBeatType.VISUAL_MEMORY
     DailyBeatType.ADAPTIVE_PRODUCTION -> VisualBeatType.VISUAL_PRODUCTION
-    DailyBeatType.DELAYED_TRANSFER -> VisualBeatType.VISUAL_PRODUCTION
+    DailyBeatType.DELAYED_TRANSFER -> VisualBeatType.VISUAL_TRANSFER
     DailyBeatType.LIVE_TACTICAL_TRANSFER -> VisualBeatType.VISUAL_SITUATION
     DailyBeatType.NATIVE_MEDIA_IMMERSION -> VisualBeatType.VISUAL_MEDIA
     DailyBeatType.ADAPTIVE_PROBE_BURST -> VisualBeatType.VISUAL_LESSON

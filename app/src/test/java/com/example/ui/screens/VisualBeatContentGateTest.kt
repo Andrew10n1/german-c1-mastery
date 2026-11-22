@@ -60,9 +60,9 @@ class VisualBeatContentGateTest {
     }
 
     @Test
-    fun `delayed transfer maps to production and needs payloads`() {
-        // DELAYED_TRANSFER resolves to VISUAL_PRODUCTION, so without any
-        // production payload it is not renderable either.
-        assertFalse(beatHasRenderableContent(emptyBeat(DailyBeatType.DELAYED_TRANSFER), moduleAvailable = false))
+    fun `delayed transfer always renders its recall scaffold`() {
+        // DELAYED_TRANSFER resolves to VISUAL_TRANSFER, whose renderer needs
+        // no payload (aligned with the 2.0 lane's mapping fix).
+        assertTrue(beatHasRenderableContent(emptyBeat(DailyBeatType.DELAYED_TRANSFER), moduleAvailable = false))
     }
 }
