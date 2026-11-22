@@ -17,7 +17,7 @@ class RegeneratedBanksIntegrityTest {
 
     @Test fun speakingBankRetainsPhoneticGuidance() {
         val prompts = repo().getSpeakingPrompts()
-        assertEquals(12, prompts.size)
+        assertTrue("Speaking bank should keep its 12 core prompts plus track prompts", prompts.size >= 12)
         assertEquals(prompts.size, prompts.map { it.id }.toSet().size)
         prompts.forEach { p ->
             assertTrue(p.targetSentence.isNotBlank())
