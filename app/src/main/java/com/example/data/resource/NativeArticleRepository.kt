@@ -9,7 +9,9 @@ import org.json.JSONObject
 data class NativeArticle(
     val title: String, val text: String, val sourceUrl: String,
     val provenance: String = "PUBLIC_PAGE_EXTRACTED_TEXT",
-    val noticeDe: String = "Aus dem öffentlich gelieferten Artikeltext extrahiert. Bilder, Tabellen oder interaktive Elemente können fehlen."
+    val noticeDe: String = "Aus dem öffentlich gelieferten Artikeltext extrahiert. Bilder, Tabellen oder interaktive Elemente können fehlen.",
+    /** The publisher's own lead image, declared in the page's article metadata. Never an invented visual. */
+    val imageUrl: String? = null
 )
 
 object NativeArticleRepository {
@@ -34,7 +36,8 @@ object NativeArticleRepository {
         val structuredBody = structured.firstOrNull { it.optString("articleBody").length >= 200 }
         if (structuredBody != null) return NativeArticle(
             structuredBody.optString("headline").ifBlank { fallbackTitle }.take(250),
-            cleanText(structuredBody.getString("articleBody")).take(80_000), sourceUrl)
+            cleanText(structuredBody.getString("articleBody")).take(80_000), sourceUrl,
+            imageUrl = structuredImageUrl(structuredBody) ?: metaImageUrl(html))
         val article = Regex("<article\\b[^>]*>(.*?)</article>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
             .find(html)?.groupValues?.get(1)
             ?: error("Kein vollständig lesbarer Artikeltext erkannt. Bitte die Originalseite öffnen.")
@@ -49,7 +52,40 @@ object NativeArticleRepository {
         }
         val title = Regex("<h1\\b[^>]*>(.*?)</h1>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
             .find(safe)?.groupValues?.get(1)?.let(::cleanText)?.takeIf { it.isNotBlank() } ?: fallbackTitle
-        return NativeArticle(title.take(250), text.take(80_000), sourceUrl)
+        return NativeArticle(title.take(250), text.take(80_000), sourceUrl, imageUrl = metaImageUrl(html))
+    }
+
+    /** ld+json image: string, object with url, or array of either. Absolute https only, bounded. */
+    internal fun structuredImageUrl(article: JSONObject): String? {
+        val image = article.opt("image") ?: return null
+        val candidates = when (image) {
+            is JSONArray -> (0 until image.length()).map { image.opt(it) }
+            else -> listOf(image)
+        }
+        return candidates.mapNotNull {
+            when (it) {
+                is String -> it
+                is JSONObject -> it.optString("url", null)
+                else -> null
+            }
+        }.firstOrNull { validImageUrl(it) != null }?.let { validImageUrl(it) }
+    }
+
+    /** og:image / twitter:image meta tag from the raw page. Absolute https only, bounded. */
+    internal fun metaImageUrl(html: String): String? {
+        val meta = Regex("<meta\\b[^>]*(?:property|name)\\s*=\\s*[\"'](?:og:image|twitter:image)[\"'][^>]*>",
+            RegexOption.IGNORE_CASE).find(html)?.value ?: return null
+        val content = Regex("content\\s*=\\s*[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE)
+            .find(meta)?.groupValues?.get(1) ?: return null
+        return validImageUrl(content.trim())
+    }
+
+    private fun validImageUrl(raw: String?): String? {
+        val url = raw?.takeIf { it.length <= 1000 } ?: return null
+        if (!url.startsWith("https://", ignoreCase = true)) return null
+        val host = Regex("^https://([^/]+)").find(url)?.groupValues?.get(1)?.lowercase() ?: return null
+        if (host.isBlank() || host == "localhost" || host.endsWith(".local")) return null
+        return url
     }
     private fun articleObjects(value: Any?): List<JSONObject> = when (value) {
         is JSONArray -> (0 until value.length()).flatMap { articleObjects(value.opt(it)) }

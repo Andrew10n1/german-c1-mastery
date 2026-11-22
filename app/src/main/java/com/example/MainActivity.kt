@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -142,6 +143,7 @@ fun GermanC1AppRoot(
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
     val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
     val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
@@ -355,6 +357,7 @@ fun GermanC1AppRoot(
                         )
                     ) { backStack ->
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
+                        Box(modifier = Modifier.fillMaxSize()) {
                         SessionPlayerScreen(
                             controlState = state,
                             initialBeatIndex = startIndex,
@@ -425,8 +428,20 @@ fun GermanC1AppRoot(
                                 if (!navController.popBackStack(ROUTE_HUB, inclusive = false)) {
                                     navigateTop(ROUTE_HUB)
                                 }
-                            }
+                            },
+                            onOpenLessonArticle = viewModel::openLessonArticle
                         )
+                        // Native article reader overlay for lesson-anchored reading beats
+                        com.example.ui.screens.ArticleReaderOverlay(
+                            state = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = viewModel::dismissArticleReader,
+                            onOpenOriginal = { url -> uriHandler.openUri(url) }
+                        )
+                        }
                     }
 
                     composable(ROUTE_PROFILE) {

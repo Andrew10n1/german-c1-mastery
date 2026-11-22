@@ -161,6 +161,24 @@ fun ArticleReaderOverlay(
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
                         )
+                        // Visual anchor: the publisher's own lead image, credited
+                        // and linked to the original. Never an invented visual.
+                        article.imageUrl?.let { imageUrl ->
+                            DsCard {
+                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                    coil.compose.AsyncImage(
+                                        model = imageUrl,
+                                        contentDescription = "Titelbild des Originalartikels: ${article.title}",
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    Text(
+                                        text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                            }
+                        }
                         val tap: (String, String) -> Unit = { word, sentence ->
                             onWordTapped(word, sentence, article.title, article.sourceUrl)
                         }

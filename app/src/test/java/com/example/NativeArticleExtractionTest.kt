@@ -30,4 +30,23 @@ class NativeArticleExtractionTest {
             NativeArticleRepository.parse("<html><main><p>Bitte anmelden.</p></main></html>", "https://example.org", "Titel")
         }
     }
+    @Test fun structuredArticleCarriesPublisherImage() {
+        val html = """<script type="application/ld+json">{"@type":"NewsArticle","headline":"Titel","image":{"url":"https://cdn.example.org/lead.jpg"},"articleBody":"$body"}</script>"""
+        val result = NativeArticleRepository.parse(html, "https://example.org/a", "Titel")
+        assertEquals("https://cdn.example.org/lead.jpg", result.imageUrl)
+    }
+    @Test fun htmlArticleFallsBackToOgImage() {
+        val html = "<html><head><meta property=\"og:image\" content=\"https://img.example.org/og.jpg\"></head><article><h1>T</h1><p>$body</p></article></html>"
+        val result = NativeArticleRepository.parse(html, "https://example.org/a", "T")
+        assertEquals("https://img.example.org/og.jpg", result.imageUrl)
+    }
+    @Test fun nonHttpsOrLocalImageUrlsAreRejected() {
+        assertEquals(null, NativeArticleRepository.metaImageUrl("<meta property='og:image' content='http://example.org/x.jpg'>"))
+        assertEquals(null, NativeArticleRepository.metaImageUrl("<meta property='og:image' content='https://localhost/x.jpg'>"))
+        assertEquals(null, NativeArticleRepository.metaImageUrl("<meta name='twitter:image' content='notaurl'>"))
+    }
+    @Test fun articleWithoutImageMetadataHasNoImage() {
+        val html = "<html><article><h1>T</h1><p>$body</p></article></html>"
+        assertEquals(null, NativeArticleRepository.parse(html, "https://example.org/a", "T").imageUrl)
+    }
 }

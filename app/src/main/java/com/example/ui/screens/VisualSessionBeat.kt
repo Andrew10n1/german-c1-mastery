@@ -161,6 +161,7 @@ fun VisualSessionBeat(
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
+    onOpenLessonArticle: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -211,7 +212,11 @@ fun VisualSessionBeat(
                                 pillar = beat.targetPillar,
                                 pillarColor = pillarColor,
                                 anchorImageUrl = beat.anchorImageUrl,
-                                anchorImageCreditDe = beat.anchorImageCreditDe
+                                anchorImageCreditDe = beat.anchorImageCreditDe,
+                                badge = beat.adaptation?.adaptationBadge,
+                                onOpenArticle = prompt.sourceResourceId?.let { id ->
+                                    { onOpenLessonArticle(id) }
+                                }
                             )
                         }
                     }
@@ -832,14 +837,33 @@ private fun AuthenticStageResponseCard(
 }
 
 @Composable
+private fun articlePracticeIcon(skill: com.example.domain.model.C1SkillDomain): AppIcon = when (skill) {
+    com.example.domain.model.C1SkillDomain.LISTENING -> AppIcon.LISTENING
+    com.example.domain.model.C1SkillDomain.READING -> AppIcon.READING
+    com.example.domain.model.C1SkillDomain.SPEAKING -> AppIcon.SPEAK
+    com.example.domain.model.C1SkillDomain.WRITING -> AppIcon.WRITING
+    com.example.domain.model.C1SkillDomain.VOCABULARY -> AppIcon.VOCABULARY
+    com.example.domain.model.C1SkillDomain.GRAMMAR -> AppIcon.GRAMMAR
+    else -> AppIcon.QUIZ
+}
+
+@Composable
 private fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
     pillar: C1Pillar,
     pillarColor: Color,
     anchorImageUrl: String? = null,
-    anchorImageCreditDe: String? = null
+    anchorImageCreditDe: String? = null,
+    badge: String? = null,
+    onOpenArticle: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
+    // Visual-first (Imprint directive): a cover band carries the anchor, one
+    // idea per card. Provenance notes (public-page text, missing images) stay
+    // one tap away behind the Kontext toggle — accessible, never deleted.
+    var contextExpanded by androidx.compose.runtime.remember(prompt.promptId) {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -848,7 +872,8 @@ private fun AdaptiveProductionPracticeCard(
     ) {
         Column {
             // Anchor-article image as a 16:9 hero; absent without a credited
-            // image — the typographic card below is the honest fallback.
+            // image the pattern's own teaching graphic leads (never a
+            // substitute photo, never an icon band).
             TopicImageWithCredit(
                 imageUrl = anchorImageUrl,
                 creditDe = anchorImageCreditDe,
@@ -857,8 +882,6 @@ private fun AdaptiveProductionPracticeCard(
             )
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (anchorImageUrl == null || anchorImageCreditDe == null) {
-                // Honest fallback: no substitute photo — the pattern's own
-                // teaching graphic (lime linework, follows Dein Stil accent).
                 val (diagram, before, after) = practiceDiagramFor(pillar)
                 VisualConceptInfographic(
                     diagramType = diagram,
@@ -868,20 +891,36 @@ private fun AdaptiveProductionPracticeCard(
                 )
             }
             Text(
-                "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
+                (badge ?: "ÜBUNG") + " · ${prompt.skill.labelDe.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = pillarColor
             )
             Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = palette.imprintStageText)
+            Text(prompt.instructionDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
             if (prompt.contextDe.isNotBlank()) {
-                Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+                Row(
+                    modifier = Modifier.clickable { contextExpanded = !contextExpanded },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (contextExpanded) "Kontext ausblenden" else "Kontext & Quellenhinweis",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor
+                    )
+                }
+                if (contextExpanded) {
+                    Text(prompt.contextDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
             }
-            Text(prompt.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             if (prompt.targetObjectiveDe.isNotBlank()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 }
+            }
+            if (onOpenArticle != null) {
+                DsGhostAction(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
             }
             }
         }

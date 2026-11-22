@@ -1,5 +1,5 @@
 {
- "version": "1.2",
+ "version": "1.4",
  "updated": "2026-11-22",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links.",
  "feeds": [
@@ -472,6 +472,244 @@
    "preferOriginal": true,
    "licenceUrl": "https://www.br.de/service/nutzungsbedingungen-rss-feeds-100.html",
    "companionUrl": "https://www.br.de/radio/bayern2/service/manuskripte/radiowissen/index.html"
+  },
+  {
+   "id": "uba-infografiken",
+   "title": "Umweltbundesamt · Infografiken",
+   "url": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Schaubilder zu Produktlebenszyklen, Emissionen, Klima und Umwelt. Prozesse und Ursache-Wirkungs-Beziehungen anhand einer Grafik erklären.",
+   "relatedSkills": [
+    "READING",
+    "SPEAKING",
+    "WRITING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Originalgrafiken beim UBA öffnen. Für die Grafiken dieser Downloadsammlung erlaubt das UBA freie Verwendung unter Quellenangabe; keine pauschale Lizenz für alle UBA-Bilder. Datum und Datenstand je Grafik prüfen.",
+   "roleDe": "Visuelle Erklärung · Umwelt und Technik",
+   "sessionUseDe": "Eine Grafik auswählen, Systemgrenze und Einheit benennen, zwei Phasen vergleichen und eine Ursache-Wirkungs-Erklärung formulieren. Quellen- und Datenstand im Original mitlesen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "INFOGRAPHIC",
+    "DATA_LITERACY",
+    "WORKPLACE_TECHNICAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
+   "companionUrl": "https://www.umweltbundesamt.de/datenschutz-haftung-urheberrecht"
+  },
+  {
+   "id": "bundesbank-infografiken",
+   "title": "Bundesbank · Geld in Grafiken",
+   "url": "https://www.bundesbank.de/de/service/schule-und-bildung/unterrichtsmaterialien/grafiken-fuer-den-unterricht/infografiken-614180",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Infografiken aus Geld und Geldpolitik und ergänzende Animationsfilme. Wirtschaftsbegriffe an Abläufen und Diagrammen verstehen; fachlicher Inhalt ist nicht automatisch sprachliches C1.",
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Originalgrafiken und Erklärfilme beim Anbieter öffnen. Bild-/Videorechte gesondert prüfen: Downloadangebote bedeuten keine pauschale Nachnutzung. Quelle Deutsche Bundesbank und ggf. Urheber nennen, soweit Nutzung erlaubt ist. Keine allgemeine Untertitelgarantie.",
+   "roleDe": "Grafiken erklären · Wirtschaftsdeutsch",
+   "sessionUseDe": "Eine Infografik mit dem passenden Erklärfilm vergleichen. Einen Geld- oder Zahlungsprozess in eigenen Worten erklären und eine präzise Frage zu einer Annahme formulieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "INFOGRAPHIC",
+    "DATA_LITERACY",
+    "VISUAL_PROCESS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-fuer-den-allgemeinen-gebrauch-der-website-763554",
+   "companionUrl": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/erklaerfilme-614042"
+  },
+  {
+   "id": "dlr-magazin",
+   "title": "DLRmagazin · Forschung sichtbar",
+   "url": "https://www.dlr.de/de/medien/publikationen/magazine",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Reich illustriertes Forschungsmagazin zu Luft- und Raumfahrt, Energie, Verkehr, Robotik und Digitalisierung. Deutsche Ausgabe wählen; Bilder stützen das technische Lesen.",
+   "relatedSkills": [
+    "READING",
+    "SPEAKING",
+    "WRITING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Originalausgabe beim DLR lesen. Rechte pro Text und Abbildung prüfen: gemischte Nachweise, teils alle Rechte vorbehalten. Ein CC-Hinweis an einem Bild lizenziert nicht das ganze Magazin. Keine eigene Bildkopie oder neue Transkriptzusage.",
+   "roleDe": "Beruf und Fachdeutsch · visuelle Forschung",
+   "sessionUseDe": "Eine technische Abbildung samt Text auswählen. Bauteile und Funktion beschreiben, ein Verfahren mit einer Alternative vergleichen und eine kurze sachliche Zusammenfassung schreiben.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "WORKPLACE_TECHNICAL",
+    "ILLUSTRATED_READING",
+    "VISUAL_PROCESS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180",
+   "companionUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180"
+  },
+  {
+   "id": "dhm-lemo",
+   "title": "LeMO · Geschichte in Bildern",
+   "url": "https://www.dhm.de/lemo/",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Deutsche Geschichte über Zeitstrahl, Fotografien, Objekte, Dokumente und Zeitzeugen. Bild und historische Darstellung gegeneinander lesen, nicht nur Jahreszahlen lernen.",
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "SPEAKING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Originalobjekte mit Bildnachweisen ansehen. LeMO-Texte: nichtkommerzielle Nutzung mit Quellenverweis, zusätzliche CC-Hinweise pro Beitrag. DHM-Bildnutzung genehmigungspflichtig; keine pauschale freie Bildlizenz. Untertitel pro Medienobjekt prüfen.",
+   "roleDe": "Kultur und Immersion · historische Perspektiven",
+   "sessionUseDe": "Ein Foto oder Objekt und den Begleittext auswählen. Erst Beobachtung und Deutung trennen, dann die historische Perspektive erklären und eine offene Frage zur Quelle formulieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "CULTURE_IMMERSION",
+    "ILLUSTRATED_READING",
+    "PHOTO_DOCUMENTS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.dhm.de/lemo/projekt",
+   "companionUrl": "https://www.dhm.de/anfragen-zur-nutzung-von-bildmaterial/"
+  },
+  {
+   "id": "scinexx-wissen",
+   "title": "scinexx · Wissenschaft erklärt",
+   "url": "https://www.scinexx.de/",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Wissenschaftsnachrichten und Dossiers aus Naturwissenschaft, Technik, Energie und Umwelt mit Abbildungen. Anspruchsvollen Sachtext mit der Originaldarstellung verbinden.",
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "SPEAKING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Originalseite mit Abbildungen öffnen. Keine offene Gesamt-Lizenz oder Nachdruckerlaubnis bestätigt; Bildnachweise und Rechte pro Beitrag beachten. Kein geprüfter Audio-RSS oder universelles Transkriptangebot für diese Karte.",
+   "roleDe": "Lesen und Sprachgefühl · Wissenschaftssprache",
+   "sessionUseDe": "Ein Dossier mit Abbildung lesen. Befund, mögliche Erklärung und Unsicherheit unterscheiden, typische Wissenschaftsformulierungen sammeln und einen knappen eigenen Absatz dazu schreiben.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "ILLUSTRATED_READING",
+    "WORKPLACE_TECHNICAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.scinexx.de/impressum/",
+   "companionUrl": "https://www.scinexx.de/ueber-uns/"
+  },
+  {
+   "id": "srf-einstein",
+   "title": "SRF · Einstein",
+   "url": "https://www.srf.ch/sendungen/einstein/einstein-sendungsportraet",
+   "format": "VIDEO",
+   "summaryDe": "Muttersprachliches Deutsch: Wissensreportagen mit Experimenten und sichtbaren Abläufen. Schweizer Standarddeutsch und je nach Passage Schweizerdeutsch; kein Ersatz für gezieltes Schwäbischtraining.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Beim Anbieter ansehen; regionale Rechte und UT pro Folge prüfen. SRF ermöglicht UT bei entsprechend ausgestrahlten Sendungen, keine Zusage für jede Folge. SRG nur privat/nichtkommerziell; offizielle Player unverändert und werbefrei. Keine Untertitelkopie. Lange Folgen überschreiten die 10-Minuten-Ganzfolgen-ASR.",
+   "roleDe": "Hören und Immersion · visuelle Wissenschaft",
+   "sessionUseDe": "Eine kurze Originalpassage ansehen. Das sichtbare Experiment erst beschreiben, dann seine Erklärung nacherzählen. Schweizer Varianten nur als solche notieren; Untertitel im Anbieterplayer prüfen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "CULTURE_IMMERSION",
+    "VISUAL_PROCESS",
+    "SWISS_GERMAN_VARIANTS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.srgssr.ch/de/nutzungsbedingungen",
+   "companionUrl": "https://www.srf.ch/barrierefreiheit-sendungen-mit-untertiteln"
+  },
+  {
+   "id": "bva-klar-schreiben",
+   "title": "BVA · Klar und bürgernah schreiben",
+   "url": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.html",
+   "format": "LEARNING_REFERENCE",
+   "summaryDe": "Muttersprachliches Deutsch: Schreibwerkstatt anhand von Vorher-nachher-Tabellen: verständliche Wörter, klare Sätze und adressatengerechter Ton. Verwaltungsstil ist ein Register, kein allgemeines C1-Ideal.",
+   "relatedSkills": [
+    "WRITING",
+    "READING",
+    "GRAMMAR",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Original-PDF ansehen. Ältere 4. Auflage von 2002, laut BVA keine Neuauflage; keine aktuelle Rechtsauskunft. Alle Rechte vorbehalten, Vervielfältigung und Verbreitung mit Herausgebergenehmigung und Quelle. Kein Audio oder Transkript behauptet.",
+   "roleDe": "Schreiben und Verfeinern · Klarheit statt Amtsdeutsch",
+   "sessionUseDe": "Ein Vorher-nachher-Beispiel im Original vergleichen. Einen eigenen beruflichen Absatz klarer schreiben, ohne Inhalt oder Höflichkeit zu verlieren, und die Änderungen begründen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "WRITING_REFERENCE",
+    "BEFORE_AFTER"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.pdf?__blob=publicationFile&v=6",
+   "companionUrl": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.pdf?__blob=publicationFile&v=6"
+  },
+  {
+   "sourceTags": [
+    "LEARNER_ADAPTED",
+    "PROVIDER_ORIGINAL",
+    "ILLUSTRATED_LEARNING"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://unternehmen.zeit-sprachen.de/impressum",
+   "id": "deutsch-perfekt-lesen",
+   "title": "Deutsch perfekt · Lesen",
+   "url": "https://www.deutsch-perfekt.com/deutsch-lesen",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Illustrierte Reportagen, Alltag und Kultur mit Worterklärungen. Lerntexte in drei Stufen; für C1 eher Schwer wählen.",
+   "relatedSkills": [
+    "READING",
+    "VOCABULARY",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Ausgewählte Webtexte und Gratis-Angebote neben kostenpflichtigem Magazin und Digital-Abo; Zugang je Beitrag prüfen, Gratis-Downloads können eine Anmeldung verlangen. Speziell für Lernende geschrieben, keine ungefilterte muttersprachliche Presse. Bilder und Texte urheberrechtlich geschützt; nur das Original öffnen, nichts übernehmen.",
+   "roleDe": "Visuelle Lernlektüre · Reportage und Wortschatz",
+   "sessionUseDe": "Ein Bild als Einstieg beschreiben, einen schweren Text mit Worterklärungen lesen und die Kernaussage in eigenen Worten zusammenfassen. Danach die Perspektive kurz schriftlich wechseln.",
+   "companionUrl": "https://www.deutsch-perfekt.com/deutsch-hoeren"
+  },
+  {
+   "sourceTags": [
+    "LEARNER_ADAPTED",
+    "PROVIDER_ORIGINAL",
+    "ILLUSTRATED_LEARNING"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://unternehmen.zeit-sprachen.de/impressum",
+   "id": "deutsch-perfekt-hoeren",
+   "title": "Deutsch perfekt · Hören",
+   "url": "https://www.deutsch-perfekt.com/deutsch-hoeren",
+   "format": "PODCAST",
+   "summaryDe": "Bebilderte Hörartikel und Dialoge mit Mitlesetext auf der Verlagsseite. Von Muttersprachlern gesprochen, für Lernende aufbereitet.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Ausgewählte Web-Hörtexte und Gratis-Angebote neben kostenpflichtigem Audiotrainer und Digital-Abo; Zugang je Beitrag prüfen, Gratis-Downloads können eine Anmeldung verlangen. Der Anbieter stellt bei seinen Hörtexten Audio und Mitlesetext bereit; kein universelles zeitcodiertes Transkript und keine native App-Integration zugesagt. Audio, Bilder und Texte bleiben im Originalplayer, keine Übernahme- oder offene Lizenz.",
+   "roleDe": "Hören mit Bild und Mitlesetext · Lernbrücke",
+   "sessionUseDe": "Erst das Bild beschreiben und einen kurzen Abschnitt ohne Text hören. Danach auf der Verlagsseite mitlesen, zwei natürliche Wendungen nachsprechen und die Szene selbst nacherzählen.",
+   "companionUrl": "https://www.deutsch-perfekt.com/deutsch-lesen"
   }
  ]
 }

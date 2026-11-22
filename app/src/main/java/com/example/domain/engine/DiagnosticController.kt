@@ -203,7 +203,9 @@ class DiagnosticController(
     private val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
-    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null
+    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
+    private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
+    private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null
 ) {
     constructor(
         context: Context,
@@ -214,7 +216,21 @@ class DiagnosticController(
         curriculum = C1CurriculumRepository(context.applicationContext),
         geminiService = geminiService,
         learnerProfileProvider = learnerProfileProvider,
-        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao()
+        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
+        articleResourcesProvider = {
+            com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
+        },
+        // Frequency backbone for new-card introduction order (steal #6).
+        // If the asset is missing the queue silently keeps its old order -
+        // an honest degradation, never a crash.
+        vocabularyRanker = try {
+            com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(
+                context.applicationContext.assets.open("de_frequency_ranks.json")
+                    .bufferedReader().use { it.readText() }
+            )
+        } catch (e: Exception) {
+            null
+        }
     )
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -229,6 +245,20 @@ class DiagnosticController(
         val day = currentEpochDay()
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
+        // Article-track days have no persisted mission lesson: the deterministic
+        // article plan owns the queue projection, and generation stays mission-only.
+        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+            val todaysArticle = AuthenticArticleLessonEngine.selectArticle(
+                enrichedArticleResources(), WeeklyRhythm.focusSkillsForEpochDay(day), day
+            )
+            if (todaysArticle != null) {
+                // Warm the imagery write-back cache so the synchronous queue
+                // projection can render the publisher's own hero image with
+                // credit. Failures leave the honest icon-band fallback.
+                com.example.data.resource.ArticleImageEnricher.warm(listOf(todaysArticle))
+                return null
+            }
+        }
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
@@ -560,14 +590,40 @@ class DiagnosticController(
         sourceResourceAccessNote = sourceResourceAccessNote
     )
 
+    /**
+     * Curated article resources with the harvested topic image written back
+     * from ArticleImageEnricher's cache (publisher og:image + publisher-name
+     * credit). Resources without a cached image pass through unchanged and
+     * keep the honest icon-band fallback.
+     */
+    private fun enrichedArticleResources(): List<com.example.data.resource.GermanLearningResource> =
+        articleResourcesProvider().map { resource ->
+            if (resource.imageUrl != null) return@map resource
+            val cached = com.example.data.resource.ArticleImageEnricher.cachedImageUrl(resource.id)
+                ?: return@map resource
+            resource.copy(
+                imageUrl = cached,
+                imageCreditDe = resource.imageCreditDe ?: resource.sourceName
+            )
+        }
+
     private fun projectAuthenticLesson(
         lesson: com.example.data.local.AuthenticLessonEntity?,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
         weakPillars: Set<C1Pillar>, day: Long
     ): List<DailySessionBeat> {
-        if (lesson == null) return AuthenticLessonEngine.todaysLesson(
-            curriculum.getAuthenticListeningMissions(), WeeklyRhythm.focusSkillsForEpochDay(day), weakPillars, day
-        )?.beats.orEmpty()
+        if (lesson == null) {
+            val focus = WeeklyRhythm.focusSkillsForEpochDay(day)
+            if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+                AuthenticArticleLessonEngine.todaysLesson(
+                    enrichedArticleResources(), curriculum.getAuthenticListeningMissions(),
+                    focus, weakPillars, day
+                )?.let { return it.beats }
+            }
+            return AuthenticLessonEngine.todaysLesson(
+                curriculum.getAuthenticListeningMissions(), focus, weakPillars, day
+            )?.beats.orEmpty()
+        }
         val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
             ?: return emptyList()
         val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay).beats
@@ -870,7 +926,12 @@ class DiagnosticController(
             val pillarRoi = snap?.roiScore ?: 20f
             val aiBoost = if (card.isAiGenerated) 24f else 0f
             val vitalBoost = if (snap?.isParetoVital20 == true) 22f else 0f
-            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            // Frequency backbone: only NEW cards (st == null) get the boost,
+            // so due cards keep outranking introduction candidates.
+            val freqBoost = if (st == null) {
+                vocabularyRanker?.introductionBoost(card.expression) ?: 0f
+            } else 0f
+            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost + freqBoost
 
             val tag = when {
                 card.isAiGenerated -> "AI Custom ROI"
