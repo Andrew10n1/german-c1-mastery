@@ -62,7 +62,7 @@ object PodcastRssClient {
             id = "tagesschau_100s",
             name = "ARD Tagesschau in 100 Sekunden",
             categoryDe = "Schnelles Nachrichten-Deutsch (100 Sek.)",
-            rssUrl = "https://www.tagesschau.de/multimedia/audio/ondemand100~podcast.xml",
+            rssUrl = "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
             websiteUrl = "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden"
         ),
         PodcastFeedSpec(
@@ -92,14 +92,16 @@ object PodcastRssClient {
     )
 
     fun feedForId(feedId: String): PodcastFeedSpec =
-        feeds.find { it.id.equals(feedId, ignoreCase = true) } ?: feeds.first()
+        requireNotNull(feeds.find { it.id.equals(feedId, ignoreCase = true) }) {
+            "Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt."
+        }
 
     suspend fun fetchEpisodes(
         context: Context,
         feedId: String,
         forceRefresh: Boolean = false
     ): Result<List<PodcastEpisodeItem>> = withContext(Dispatchers.IO) {
-        val feed = feedForId(feedId)
+        val feed = runCatching { feedForId(feedId) }.getOrElse { return@withContext Result.failure(it) }
         val cacheDir = File(context.cacheDir, "rss_feeds").apply { mkdirs() }
         val cacheFile = File(cacheDir, "${feed.id}.xml")
         val maxAgeMs = 6L * 3_600_000L
@@ -138,7 +140,22 @@ object PodcastRssClient {
                         }, feed)
                     }
                 }
-                val xml = conn.inputStream.bufferedReader().use { it.readText() }
+                // Stop after eight playable items, not after downloading a multi-megabyte archive.
+                // A bounded reader rejects oversized/malformed prefixes without unbounded allocation.
+                val xml = conn.inputStream.bufferedReader().use { reader ->
+                    val result = StringBuilder()
+                    val buffer = CharArray(8192)
+                    var itemCount = 0
+                    while (itemCount < 8) {
+                        val n = reader.read(buffer)
+                        if (n < 0) break
+                        result.append(buffer, 0, n)
+                        require(result.length <= 2_000_000) { "Podcast-Feed überschreitet das Größenlimit" }
+                        itemCount = Regex("</item>", RegexOption.IGNORE_CASE).findAll(result).count()
+                    }
+                    // parseRssReader stops at item eight; closing channel tags are not required.
+                    result.toString()
+                }
                 val episodes = parseRssXml(xml, feed)
                 if (episodes.isNotEmpty()) {
                     cacheFile.writeText(xml)

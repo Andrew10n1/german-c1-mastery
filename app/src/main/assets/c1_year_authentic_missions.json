@@ -2,7 +2,7 @@
   "authenticMissions": [
     {
       "id": "auth_tagesschau_01",
-      "title": "Tagesschau 100 Sekunden: Ampel-Koalition bricht auseinander",
+      "title": "Tagesschau in 100 Sekunden: aktuelle Folge",
       "sourceName": "ARD Tagesschau",
       "sourceType": "PODCAST",
       "authenticityVerified": false,
@@ -11,14 +11,14 @@
       "listeningConditions": "Hohe Informationsdichte, klare Ausstrahlungsdeutsch und einzelne Nachrichtenfloskeln",
       "podcastFeedId": "tagesschau_100s",
       "externalUrl": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden",
-      "audioUrl": "https://www.tagesschau.de/export/video-podcast/webxl/tagesschau_in_100_sekunden/",
+      "audioUrl": "",
       "segmentStartSec": 0,
       "segmentEndSec": 100,
       "contextTrack": "GENERAL",
       "mappedPillar": "KONJUNKTIV",
       "difficulty": "C1.1",
       "goetheExamPartTag": "Goethe C1 Hören Teil 1",
-      "listeningMissionDe": "Hören Sie die 100-Sekunden-Zusammenfassung. Notieren Sie drei Meldungen und die jeweilige Quellenangabe (Konjunktiv I).",
+      "listeningMissionDe": "Hör die im Player angezeigte aktuelle Folge zunächst ohne Transkript. Notiere drei Meldungen, ihre Quellen und erkennbare Unsicherheiten. Prüfe anschließend nur am Transkript dieser Folge, was tatsächlich gesagt wurde.",
       "keyCollocationsToCatch": [
         "wie es aus Regierungskreisen hieß",
         "ein Sprecher teilte mit, es gebe",
@@ -66,15 +66,16 @@
           "trapNote": "‚Wegen + Dativ‘ ist umgangssprachlich; ‚wegen dem‘ vermeiden."
         }
       ],
-      "speakingReactionPromptDe": "Fassen Sie in 2–3 gesprochenen Sätzen zusammen, welches politische Thema heute die Schlagzeilen dominiert und warum.",
-      "writingTransferPromptDe": "Verfassen Sie einen knappen Leserbrief (ca. 150 Wörter) zu einer der gehörten Meldungen. Nutzen Sie Konjunktiv I für Quellenangaben und eine konzessive Klammer (zwar/allerdings).",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Guten Abend. Die Ampel-Koalition ist Geschichte. Bundeskanzler Scholz hat Finanzminister Lindner entlassen. Wie es aus Regierungskreisen hieß, sei das Vertrauen endgültig zerstört. Ein Sprecher teilte mit, es gebe keine Basis mehr für gemeinsame Arbeit. Kritiker warfen der FDP vor, man habe die Stabilität des Landes leichtfertig aufs Spiel gesetzt. Die Union fordert sofortige Neuwahlen. Der Bundespräsident werde in den kommenden Tagen über den weiteren Weg entscheiden. Auch international sorgt das Ende der Koalition für Aufmerksamkeit. Wie aus Brüssel verlautete, beobachte man die Lage genau. Das Wetter: Im Norden regnerisch, im Süden freundlicher.",
       "transcriptEn": "Good evening. The traffic-light coalition is history. Chancellor Scholz has dismissed Finance Minister Lindner. According to government circles, trust has been destroyed. A spokesman said there is no basis left for joint work. Critics accused the FDP of recklessly jeopardizing the country's stability. The CDU/CSU demands immediate new elections. The Federal President will decide on the next steps in the coming days. Internationally, the coalition's end is also drawing attention. As reported from Brussels, the situation is being monitored closely. Weather: rainy in the north, brighter in the south.",
-      "publishedAt": 1731326400000
+      "publishedAt": 0,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_swr_wissen_02",
-      "title": "SWR Wissen: Wie KI die medizinische Diagnostik verändert",
+      "title": "SWR2 Wissen: aktuelle Folge",
       "sourceName": "SWR2 Wissen",
       "sourceType": "PODCAST",
       "authenticityVerified": false,
@@ -138,22 +139,23 @@
           "trapNote": "Kein Konjunktiv hier, aber Modalkonstruktion (‚lässt sich... bestätigen‘) erfüllt dieselbe Distanzierungsfunktion."
         }
       ],
-      "speakingReactionPromptDe": "Erklären Sie in 2–3 Sätzen einem technisch interessierten Laien, wie KI die Radiologie verändert. Nutzen Sie eine nominale Kausalkette (infolge/angesichts) und ein Hedging.",
-      "writingTransferPromptDe": "Verfassen Sie ein kurzes Fach-Statement (ca. 180 Wörter) zum Thema ‚KI in der Diagnostik: Chance oder Risiko?‘. Struktur: These – Evidenz (nominalisiert) – offene Fragen (Hedging) – Fazit.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Moderator: Künstliche Intelligenz soll die Medizin revolutionieren. In der Radiologie werden bereits heute Algorithmen eingesetzt, die Auffälligkeiten in CT-Aufnahmen markieren. Doch wie verlässlich sind diese Systeme wirklich? Dr. Melanie Hoffmann forscht an der Uni Heidelberg zur Validierung von KI in der Diagnostik. O-Ton Hoffmann: ‚Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass KI-gestützte Systeme die Sensitivität bei Lungenknoten erhöhen können. Abschließend bestätigen lässt sich dies jedoch erst nach prospektiven Zulassungsstudien. Infolge unzureichender Trainingsdaten bei seltenen Erkrankungen sehen wir derzeit noch signifikante Limitationen.‘ Moderator: Also Chancen und Risiken dicht beieinander. Die Zulassungsbehörden fordern nun strengere Validierungsstandards. Angesichts der hohen Erwartungen an die Technologie sei ein vorschneller flächendeckender Einsatz riskant, so die einhellige Meinung der Experten.",
       "transcriptEn": "Moderator: AI is supposed to revolutionize medicine. In radiology, algorithms already flag anomalies in CT scans. But how reliable are these systems? Dr. Melanie Hoffmann researches AI validation in diagnostics at Heidelberg University. Soundbite Hoffmann: 'Based on current evidence, much suggests AI-assisted systems can increase sensitivity for pulmonary nodules. Conclusive confirmation, however, awaits prospective approval studies. Due to insufficient training data for rare diseases, we currently see significant limitations.' Moderator: So opportunities and risks close together. Regulatory authorities now demand stricter validation standards. Given the high expectations, premature widespread deployment is risky, experts agree.",
-      "publishedAt": 1731240000000
+      "publishedAt": 1731240000000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_dlf_nova_03",
-      "title": "DLF Nova: Klimaneutral bis 2045 – realistisch oder Illusion?",
-      "sourceName": "Deutschlandfunk Nova",
+      "title": "Der Tag: aktuelle Folge",
+      "sourceName": "Deutschlandfunk · Der Tag",
       "sourceType": "PODCAST",
       "authenticityVerified": false,
       "speakerCount": 2,
       "voiceVariety": "Moderatorin und wechselnde Stimmen",
       "listeningConditions": "Klares Politikdeutsch mit schnellen Argumentationswechseln",
-      "podcastFeedId": "dlf_nova",
+      "podcastFeedId": "dlf_der_tag",
       "externalUrl": "https://www.deutschlandfunknova.de/",
       "audioUrl": "https://www.deutschlandfunknova.de/podcasts/",
       "segmentStartSec": 60,
@@ -210,15 +212,16 @@
           "trapNote": "Englisch verleitet zu Subjekt-Start (‚die Mieten steigen‘). Verb muss vorrücken."
         }
       ],
-      "speakingReactionPromptDe": "Nennen Sie ein Pro- und ein Contra-Argument zum Tempolimit 130. Nutzen Sie ‚Einerseits … andererseits‘ und eine Je-Desto-Konstruktion.",
-      "writingTransferPromptDe": "Verfassen Sie einen Diskussionsbeitrag (ca. 200 Wörter): ‚Tempolimit 130 auf Autobahnen – Vernunft oder Verbotsideologie?‘. Pflicht: Angesichts-Einleitung, Zwar/Allerdings, Je-Desto, nominalisierte Kausalkette, Konjunktiv I bei Quellen.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Moderator: Klimaneutral bis 2045 – das steht im Grundgesetz. Aber der Weg dorthin ist umstritten. Einerseits argumentiert das Umweltbundesamt, dass ohne Tempolimit die Verkehrsziele verfehlt werden. Andererseits verweist der ADAC auf die geringe CO2-Einsparung von unter einem Prozent. So nachvollziehbar der Wunsch nach schneller Fahrt auch sein mag, belegen sämtliche Studien doch eindeutig, dass Geschwindigkeitsbegrenzungen die Unfallschwere signifikant senken. Je früher wir die Emissionen im Verkehr senken, desto geringer bleibt der Anpassungsbedarf in anderen Sektoren. Inwiefern ein generelles Tempolimit politisch durchsetzbar ist, bleibt offen. Aus einer Ablehnung allein lässt sich nicht ohne Weiteres schließen, dass die Klimaziele anders erreichbar wären.",
       "transcriptEn": "Moderator: Climate-neutral by 2045 is in the Basic Law. But the path is controversial. On one hand, the Environment Agency argues traffic targets will be missed without a speed limit. On the other, ADAC cites CO2 savings under one percent. As understandable as the desire for fast driving may be, all studies clearly show speed limits significantly reduce accident severity. The earlier we cut transport emissions, the less adjustment other sectors need. Whether a general speed limit is politically feasible remains open. From a rejection alone one cannot simply conclude the climate targets would be achievable otherwise.",
-      "publishedAt": 1731153600000
+      "publishedAt": 1731153600000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_rasenfunk_04",
-      "title": "Rasenfunk: BVB-Pressing unter Sahin – Analyse der Halbraum-Verdichtung",
+      "title": "Rasenfunk Schlusskonferenz: aktuelle Folge",
       "sourceName": "Rasenfunk Schlusskonferenz",
       "sourceType": "PODCAST",
       "podcastFeedId": "rasenfunk",
@@ -278,15 +281,16 @@
           "trapNote": "Umgangssprache (‚dichter machen‘) kostet in der Analyse Glaubwürdigkeit."
         }
       ],
-      "speakingReactionPromptDe": "Beschreiben Sie in 2 Sätzen für Trainerkollegen, woran Sie sehen, ob ein Anlaufen sauber ausgelöst wurde. Nutzen Sie ‚Halbraum‘, ‚Zugriff‘, ‚kompakt‘.",
-      "writingTransferPromptDe": "Verfassen Sie eine taktische Kurzanalyse (ca. 150 Wörter) zum Pressingverhalten Ihres Teams. Struktur: Auslösemechanismus – Halbraum-Verdichtung – Umschaltmoment – Korrekturbedarf.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Host:komm mal zum BVB. Sahin lässt höher anlaufen als Terzic. Wie wirkt sich das auf die Halbräume aus? Experte: Genau da liegt der Knackpunkt. Wenn die Achter mit nach vorne schieben, klafft hinter ihnen ein Loch. Die Bayern haben das eiskalt ausgenutzt – ein Pass in den Sechserraum, und die erste Pressinglinie wurde mit einem einzigen Pass ins Leere geschickt. Host: Also falsche Entscheidung? Experte: Nicht unbedingt. Das Anlaufen an sich war gut getimt. Aber die Absicherung im Sechserraum hat gefehlt. Zur Stabilisierung der Defensive böte sich eine stufenweise Verdichtung der Halbräume an – also dass der Sechser nicht nur vor der Kette steht, sondern aktiv die diagonalen Passwege in den Halbraum zustellt. Host: Und im Gegenpressing? Experte: Da sieht man die Handschrift. Sofort nach Ballverlust die Dreiecke bilden, Zugriff auf den Ballführenden bekommen, das Zentrum kompakt schließen. Das klappt unter Sahin schon deutlich besser als in der Vorsaison.",
       "transcriptEn": "Host: Let's talk BVB. Sahin presses higher than Terzic. Effect on half-spaces? Expert: That's the crux. When both #8s push up, a hole opens behind them. Bayern exploited it ruthlessly – one pass into the #6 zone, and the first pressing line was bypassed with a single pass. Host: Wrong decision? Expert: Not necessarily. The pressing trigger was well-timed. But the #6 cover was missing. For defensive stabilization, a gradual compaction of half-spaces would work – i.e., the #6 doesn't just sit in front of the back line but actively blocks diagonal passing lanes into the half-space. Host: And counter-pressing? Expert: There you see the handwriting. Immediately after losing the ball, form triangles, get access to the ball-carrier, close the center compactly. That's working significantly better under Sahin than last season.",
-      "publishedAt": 1731067200000
+      "publishedAt": 1731067200000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_ams_moove_05",
-      "title": "AMoove Podcast: E-Fuels vs. BEV – Was trägt der Antriebsstrang der Zukunft?",
+      "title": "auto motor und sport · Moove: aktuelle Folge",
       "sourceName": "auto motor und sport · Moove",
       "sourceType": "PODCAST",
       "podcastFeedId": "ams_moove",
@@ -346,16 +350,17 @@
           "trapNote": "Direkte Kritik (‚ist falsch‘) wirkt konfrontativ. Imperativ (‚muss‘) schließt Diskussion."
         }
       ],
-      "speakingReactionPromptDe": "Fassen Sie in 2–3 gesprochenen Sätzen zusammen, welcher Antriebsmix (BEV vs. Performance-Hybrid vs. E-Fuels) aus Ihrer Sicht im nächsten Jahrzehnt trägt. Nutzen Sie ‚zwecks‘, ‚in Einklang bringen‘, Konjunktiv II.",
-      "writingTransferPromptDe": "Verfassen Sie ein kurzes Positionspapier (ca. 180 Wörter) für den Lenkungskreis: ‚Technologieentscheidung Antriebsstrang 2030+.‘ Pflicht: NVV (Rechnung tragen, in Einklang bringen, auf den Prüfstand stellen), Nominalstil, Konjunktiv II für Empfehlungen.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Host: Moove heute mit dem großen Antriebsstrang-Vergleich. BEV, Hybrid, E-Fuels – was setzt sich durch? Redakteur Müller: Bei reinen E-Plattformen sehen wir im Flottenschnitt zweifellos den Ton angeben. Aber: Die Entwicklungskosten für 800-Volt-Architekturen sind enorm. Wir sollten den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das Konzept in Serie geht. Host: Und Performance-Hybride? Redakteur Müller: Die behalten im Sportwagensegment vorerst ihre Daseinsberechtigung – vorausgesetzt, Komplexität und Mehrgewicht bleiben beherrschbar. Wäre es nicht sinnvoll, die Plattformstrategie so zu gestalten, dass beide Antriebsarten vom selben Baukasten profitieren? Host: Guter Punkt. E-Fuels? Redakteur Müller: Für Bestandsflotte und Nischenmärkte unverzichtbar. Aber für Neuprojekte wirtschaftlich kaum tragfähig. Die Akzeptanz beim Kunden findet das Thema erst, wenn die Preisparität da ist.",
       "transcriptEn": "Host: Moove today with the big drivetrain comparison. BEV, hybrid, e-fuels – what wins? Editor Müller: Pure EV platforms undoubtedly set the tone for fleet average. But: 800V architecture development costs are enormous. We should urgently put the cost increase to the test before the concept goes into series. Host: Performance hybrids? Editor Müller: They retain their right to exist in sports cars – provided complexity and added weight remain manageable. Wouldn't it make sense to design the platform strategy so both drivetrains benefit from the same toolkit? Host: Good point. E-fuels? Editor Müller: Indispensable for existing fleet and niches. But for new projects hardly economically viable. Customer acceptance only comes with price parity.",
-      "publishedAt": 1730980800000
+      "publishedAt": 1730980800000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_bloch_06",
-      "title": "Bloch erklärt: Porsche 911 T-Hybrid – E-Turbo schließt das Turboloch",
-      "sourceName": "YouTube · auto motor und sport (Bloch erklärt)",
+      "title": "Moove: aktuelle Folge, Argumente prüfen",
+      "sourceName": "auto motor und sport · Moove",
       "sourceType": "YOUTUBE_DOCUMENTARY",
       "podcastFeedId": "ams_moove",
       "externalUrl": "https://www.youtube.com/results?search_query=Bloch+erkl%C3%A4rt+Porsche+911+T-Hybrid",
@@ -414,16 +419,17 @@
           "trapNote": "Umgangssprache (‚Turboloch weg‘) verliert die physikalische Genauigkeit."
         }
       ],
-      "speakingReactionPromptDe": "Erklären Sie einem technisch interessierten Freund in 2–3 klaren deutschen Sätzen, wie ein E-Turbolader das Turboloch beim 911 schließt. Nutzen Sie ‚Dadurch, dass…‘ und ‚sofort‘.",
-      "writingTransferPromptDe": "Verfassen Sie eine technische Kurzerklärung (ca. 150 Wörter) für den Entwicklungsbericht: ‚Funktionsweise E-Turbo am 911 T-Hybrid.‘ Pflicht: Dadass-Konstruktion, Partizipialattribute, NVV (Ansprechverhalten schärfen, Kraftfluss gewährleisten).",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Bloch: Der neue 911 T-Hybrid – das T steht für Turbo, nicht für Plug-in. Was Porsche da gebaut hat, ist genial einfach. Ein klassischer Abgasturbo wartet auf Abgasmasse. Der E-Turbo nicht. Eine kleine E-Maschine sitzt direkt auf der Laderwelle. Dadurch, dass diese E-Maschine das Verdichterrad schon ab Leerlaufdrehzahl vorbeschleunigt, liegt sofort Ladedruck an. Kein Turboloch mehr. Das Ansprechverhalten wird spürbar geschärft. Im Teillastbereich arbeitet der Motor effizienter, weil der Abgasturbo nicht mehr so groß dimensioniert sein muss. Der Schwerpunkt wird gezielt abgesenkt durch die Batterie im Vorderwagen. Kraftfluss ohne Zugkraftunterbrechung – das ist der Satz, den man sich merken muss.",
       "transcriptEn": "Bloch: The new 911 T-Hybrid – T stands for Turbo, not plug-in. What Porsche built is ingeniously simple. A classic turbo waits for exhaust mass. The e-turbo doesn't. A small e-machine sits directly on the charger shaft. Thereby, this e-machine pre-spins the compressor wheel from idle speed, so boost is available immediately. No more turbo lag. Response is noticeably sharpened. In part-load, the engine works more efficiently because the exhaust turbo doesn't need to be as large. The center of gravity is lowered via the front-axle battery. Torque flow without traction interruption – that's the sentence to remember.",
-      "publishedAt": 1730894400000
+      "publishedAt": 1730894400000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_manuthiele_07",
-      "title": "Manu Thiele: Trainer-Rhetorik – Dreiecksbildung und Anschlussbewegung",
-      "sourceName": "YouTube · Manu Thiele / DFB-Akademie",
+      "title": "Rasenfunk: aktuelle Folge, Gesprächsführung analysieren",
+      "sourceName": "Rasenfunk · Schlusskonferenz",
       "sourceType": "YOUTUBE_DOCUMENTARY",
       "podcastFeedId": "rasenfunk",
       "externalUrl": "https://www.youtube.com/results?search_query=Manu+Thiele+Borussia+Dortmund+Taktik+DFB",
@@ -482,19 +488,20 @@
           "trapNote": "Fachbegriffe (Vororientierung, Halbraum) gehören ins Trainerteam, nicht zu 8-Jährigen."
         }
       ],
-      "speakingReactionPromptDe": "Nennen Sie ein Spielprinzip (z. B. Dreiecksbildung), einmal für Trainerkollegen (C1-Fachsprache) und einmal als F-Jugend-Ruf (<6 Wörter).",
-      "writingTransferPromptDe": "Verfassen Sie eine Trainingsnotiz (ca. 120 Wörter) für den Co-Trainer: ‚Schwerpunkt Dreiecksbildung im Aufbau.‘ Pflicht: Fachbegriffe (Halbraum, Anspielbarkeit, Provokationsregel), Konjunktiv II für Varianten, Modalpartikeln für Tonfall.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Thiele: Was mir an der Dortmunder Spielidee gefällt: Die Dreiecksbildung ist kein Zufall. Die Achter schieben nicht einfach mit, sie schaffen bewusst Anspielbarkeit zwischen den Linien. Eben diese Anschlussbewegung – ja im Grunde ist das der Unterschied zu vielen anderen Teams. Host: Und wo hapert's? Thiele: Bloß im Übergang nach Ballverlust fehlen uns halt manchmal die sauberen Dreiecke, um den Gegner unter Druck zu setzen. Da muss der Sechser schneller klatschen, der Achter muss tiefer anbieten. An Ihrer Stelle würde ich im Training Provokationsregeln setzen: Tor zählt doppelt nach Seitenverlagerung über den Sechser. Das zwingt die Jungs fast automatisch in die richtigen Räume.",
       "transcriptEn": "Thiele: What I like about Dortmund's game idea: Triangle-building isn't accidental. The #8s don't just push up, they deliberately create playability between the lines. This connection movement – yes, basically that's the difference to many teams. Host: Where's the problem? Thiele: Only in transition after losing the ball we sometimes miss those clean triangles to put the opponent under pressure. The #6 needs to lay off faster, the #8 needs to offer deeper. In your position I'd set provocation rules in training: Goal counts double after switching play via the #6. That forces the lads almost automatically into the right spaces.",
-      "publishedAt": 1730808000000
+      "publishedAt": 1730808000000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_arte_08",
-      "title": "ARTE Doku: Mobilität der Zukunft – Wasserstoff, Batterie, oder beides?",
-      "sourceName": "ARTEde Dokus",
+      "title": "Radiowissen: aktuelle Folge, Wissen vermitteln",
+      "sourceName": "BR · Radiowissen",
       "sourceType": "YOUTUBE_DOCUMENTARY",
-      "podcastFeedId": "arte_doku",
-      "externalUrl": "https://www.youtube.com/results?search_query=ARTEde+Doku+Wasserstoff+Mobilität",
+      "podcastFeedId": "br_radiowissen",
+      "externalUrl": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
       "audioUrl": "https://www.youtube.com/watch?v=example_arte_h2",
       "segmentStartSec": 300,
       "segmentEndSec": 390,
@@ -550,27 +557,28 @@
           "trapNote": "Wegen + Dativ vermeiden. Infolge + Genitiv wäre auch möglich (‚Infolge streng kontrollierter Validierung…‘)."
         }
       ],
-      "speakingReactionPromptDe": "Formulieren Sie 2 kontroverse Pro-Contra-Sätze zum Thema ‚Wasserstoff vs. Batterie im Pkw‘ mit ‚Einerseits … andererseits‘ und Konjunktiv II.",
-      "writingTransferPromptDe": "Verfassen Sie einen Leserbrief (ca. 180 Wörter) zum ARTE-Beitrag: ‚Wasserstoff im Auto – Brückentechnologie oder Sackgasse?‘. Pflicht: Angesichts-Einleitung, Zwar/Allerdings, nominalisierte Kausalketten, Konjunktiv I bei Experten-Zitaten.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Moderator: Wasserstoff oder Batterie – der Streit spaltet die Autoindustrie. Zwar steht außer Frage, dass Brennstoffzellenfahrzeuge lokal emissionsfrei fahren. Dennoch bleibt die Gesamteffizienz vom Well-to-Wheel deutlich hinter der Batterie zurück. Einerseits ließe sich durch Wasserstoff die schnelle Betankung und große Reichweite realisieren, die Batterien noch nicht flächendeckend bieten. Andererseits zweifle ich daran, dass die nötige grüne Wasserstoff-Infrastruktur bis 2030 in der Breite verfügbar sein wird. Angesichts der knappen erneuerbaren Energien stellt sich die Frage der Priorisierung: Sollen wir grünen Wasserstoff in Pkw verbrennen oder in der Stahlindustrie einsetzen, wo er unersetzlich ist? Ungeachtet der technologischen Offenheit, die die Politik betont, deuten die Zahlen derzeit auf Batterie als dominierenden Pfad hin.",
       "transcriptEn": "Moderator: Hydrogen or battery – the dispute splits the auto industry. While it's undisputed that FCEVs drive locally emission-free, well-to-wheel efficiency lags significantly behind batteries. On one hand, hydrogen enables fast refueling and long range not yet widely available with batteries. On the other, I doubt the necessary green hydrogen infrastructure will be broadly available by 2030. Given scarce renewable energy, prioritization arises: burn green H2 in cars or use it in steel where it's irreplaceable? Notwithstanding the technological openness politics emphasizes, figures currently point to battery as dominant path.",
-      "publishedAt": 1730721600000
+      "publishedAt": 1730721600000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_tagesschau_09",
-      "title": "Tagesschau 100s: Bundeshaushalt 2025 – Schuldenbremse und Sondervermögen",
+      "title": "Tagesschau in 100 Sekunden: aktuelle Folge",
       "sourceName": "ARD Tagesschau",
       "sourceType": "PODCAST",
       "podcastFeedId": "tagesschau_100s",
       "externalUrl": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden",
-      "audioUrl": "https://www.tagesschau.de/export/video-podcast/webxl/tagesschau_in_100_sekunden/",
+      "audioUrl": "",
       "segmentStartSec": 0,
       "segmentEndSec": 100,
       "contextTrack": "GENERAL",
       "mappedPillar": "KONJUNKTIV",
       "difficulty": "C1.1",
       "goetheExamPartTag": "Goethe C1 Hören Teil 1",
-      "listeningMissionDe": "Notieren Sie 3 Meldungen mit Quellenangabe (Konjunktiv I). Achten Sie auf Partizipialattribute im Vorfeld.",
+      "listeningMissionDe": "Hör die im Player angezeigte aktuelle Folge zunächst ohne Transkript. Notiere drei Meldungen, ihre Quellen und erkennbare Unsicherheiten. Prüfe anschließend nur am Transkript dieser Folge, was tatsächlich gesagt wurde.",
       "keyCollocationsToCatch": [
         "wie es aus Regierungskreisen hieß",
         "ein Sprecher teilte mit, es gebe",
@@ -618,15 +626,16 @@
           "trapNote": "Partizip I (‚beschließende‘) wäre aktiv – falsch hier."
         }
       ],
-      "speakingReactionPromptDe": "Fassen Sie in 2 Sätzen die Haushaltsmeldung zusammen. Nutzen Sie Konjunktiv I für die Minister-Aussage und eine nominale Kausalkette (infolge/angesichts).",
-      "writingTransferPromptDe": "Verfassen Sie eine Kurzmeldung (ca. 120 Wörter) für den internen Newsletter: ‚Haushalt 2025 – Auswirkungen auf unser Ressort.‘ Pflicht: Konjunktiv I, nominalisiert, präzise Zahlen.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Guten Abend. Der Bundestag hat den Haushalt 2025 beschlossen. Die vom Parlament beschlossene Haushaltssperre für das Klimasondervermögen tritt morgen in Kraft. Laut Finanzminister Lindner sei die Schuldenbremse einzuhalten, sofern das Sondervermögen nicht angerührt werde. Wie es aus Koalitionskreisen hieß, gebe es jedoch Spielraum für Neuverschuldung im Rahmen der Ausnahmeregeln. Kritiker warfen der Regierung vor, man habe die Konsolidierung versäumt. Die Opposition fordert einen sofortigen Stopp aller Förderprogramme. Infolge der Haushaltssperre werden mehrere Bauvorhaben verzögert. Das Wetter: Im Osten sonnig, im Westen bewölkt.",
       "transcriptEn": "Good evening. The Bundestag passed the 2025 budget. The budget freeze for the climate special fund passed by parliament takes effect tomorrow. According to Finance Minister Lindner, the debt brake is to be observed, provided the special fund is not touched. According to coalition circles, however, there is room for new borrowing under exception rules. Critics accused the government of neglecting consolidation. The opposition demands an immediate stop to all funding programs. As a consequence of the budget freeze, several construction projects will be delayed. Weather: sunny in the east, cloudy in the west.",
-      "publishedAt": 1730635200000
+      "publishedAt": 0,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     },
     {
       "id": "auth_swr_wissen_10",
-      "title": "SWR Wissen: Quantencomputer – Durchbruch oder Hype?",
+      "title": "SWR2 Wissen: aktuelle Folge",
       "sourceName": "SWR2 Wissen",
       "sourceType": "PODCAST",
       "podcastFeedId": "swr_wissen",
@@ -686,11 +695,12 @@
           "trapNote": "Nicht mit deontischem ‚dürfen‘ (Erlaubnis) verwechseln."
         }
       ],
-      "speakingReactionPromptDe": "Erklären Sie in 2 Sätzen einem Laien, warum Quantencomputer noch nicht alltagstauglich sind. Nutzen Sie ein Gerundivum (zu + Partizip I) und epistemisches ‚dürfte‘.",
-      "writingTransferPromptDe": "Verfassen Sie ein Fach-Statement (ca. 160 Wörter): ‚Quantencomputing 2025 – Stand und Perspektiven.‘ Pflicht: 2 Gerundivien, 2 epistemische Modalkonstruktionen (dürfte/könnte/lässt sich), nominalisierte Kausalketten, Konjunktiv I bei Expertenmeinungen.",
+      "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
+      "writingTransferPromptDe": "Schreib einen Kommentar von 250–300 Wörtern zur tatsächlich gehörten Folge: Hauptthese, Beleg, begründeter Einwand und abgewogenes Fazit. Kennzeichne fremde Aussagen und trenne sie von deiner Wertung. Erfinde keine Zitate.",
       "transcriptDe": "Moderator: Quantencomputer – der heilige Gral der Informatik oder ewige Baustelle? Dr. Stefan Filipp forscht an der Uni Stuttgart zu supraleitenden Qubits. O-Ton Filipp: ‚Die zwingend einzuhaltenden Kohärenzzeiten betragen derzeit nur Mikrosekunden. Um fehlerkorrigiert rechnen zu können, müssten wir Millisekunden erreichen. Das ist ein Faktor tausend. Angesichts der aktuellen Fortschritte bei der Fehlerkorrektur dürfte ein erster logischer Qubit in den nächsten zwei Jahren demonstrierbar sein. Für einen universellen Quantencomputer mit tausenden logischen Qubits jedoch sind noch fundamentale Durchbrüche nötig. Die Skalierbarkeit der Hardware stellt dabei die zu lösende zentrale Herausforderung dar.‘ Moderator: Also Durchbruch in Sicht, aber mit Vorbehalt.",
       "transcriptEn": "Moderator: Quantum computers – holy grail or eternal construction site? Dr. Stefan Filipp researches superconducting qubits at Stuttgart University. Soundbite Filipp: 'The strictly-to-be-maintained coherence times currently only reach microseconds. For error-corrected computing we'd need milliseconds – a factor of 1000. Given current progress in error correction, a first logical qubit might be demonstrable in two years. For a universal quantum computer with thousands of logical qubits, however, fundamental breakthroughs are still needed. Hardware scalability represents the central challenge to be solved.' Moderator: So breakthrough in sight, but with reservation.",
-      "publishedAt": 1730548800000
+      "publishedAt": 1730548800000,
+      "practiceTextProvenance": "KI-generiert; fiktiver Übungskontext, kein veröffentlichtes Transkript"
     }
   ]
 }

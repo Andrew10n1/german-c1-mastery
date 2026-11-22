@@ -1387,12 +1387,26 @@ private fun renderVisualMediaBeat(
                     }
                 }
             }
-            when (phase) {
+            if (audioController != null && mission.podcastFeedId.isNotBlank()) {
+                PodcastPlayerCard(
+                    mission = com.example.domain.model.asLiveMediaMission(mission),
+                    audioController = audioController,
+                    onWordTapped = onWordTapped,
+                    showTranscript = phase == 2
+                )
+                Text(
+                    "Die Folge, ihr Titel und ihr Transkript werden gemeinsam aus dem Feed geladen. " +
+                        "Die alten KI-Übungstexte und Musterfragen sind keine Belege für diese Folge. " +
+                        "Notiere die Hauptaussage, zwei Belege und einen offenen Punkt. Eine Selbstkontrolle ist kein bewerteter Hörtest.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            } else when (phase) {
                 0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
                     TappableGermanText(
-                        text = mission.transcriptDe,
+                        text = "KI-generierter Übungskontext, kein Transkript der aktuellen Folge.\n\n${mission.transcriptDe}",
                         onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
                         style = DsReadingBody,
                         color = palette.textPrimary

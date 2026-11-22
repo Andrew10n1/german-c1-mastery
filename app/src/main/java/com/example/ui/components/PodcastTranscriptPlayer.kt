@@ -74,7 +74,8 @@ fun PodcastPlayerCard(
     mission: MediaImmersionMission,
     audioController: HybridC1AudioController,
     onWordTapped: (String, String, String, String?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showTranscript: Boolean = true
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -107,7 +108,8 @@ fun PodcastPlayerCard(
 
     var transcriptState by remember(episode?.audioUrl) { mutableStateOf<TranscriptUi>(TranscriptUi.Loading) }
     var reloadTick by remember { mutableIntStateOf(0) }
-    LaunchedEffect(episode?.audioUrl, reloadTick) {
+    LaunchedEffect(episode?.audioUrl, reloadTick, showTranscript) {
+        if (!showTranscript) return@LaunchedEffect
         val ep = episode ?: return@LaunchedEffect
         transcriptState = TranscriptUi.Loading
         transcriptState = asr.loadAvailable(ep).fold(
@@ -227,6 +229,8 @@ fun PodcastPlayerCard(
                 }
             }
         }
+
+        if (!showTranscript) return@Column
 
         // Transcript
         DsCard {
