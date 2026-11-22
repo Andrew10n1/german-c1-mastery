@@ -41,6 +41,7 @@ import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.components.dimensionLabelDe
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.theme.LocalVibePalette
 
@@ -222,7 +223,7 @@ internal fun EmbeddedAdaptiveProductionBeat(
                         Text("Nächster Schritt: ${result.nextStepDe}", color = palette.textSecondary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             result.dimensionScores.forEach { (dimension, score) ->
-                                Text("${dimension}: $score", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                                Text("${dimensionLabelDe(dimension)}: $score", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                             }
                         }
                     }
@@ -448,7 +449,7 @@ fun EmbeddedDelayedTransferBeat(
                         Text("Nächster Schritt: ${result.nextStepDe}", color = palette.textSecondary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             result.dimensionScores.forEach { (dimension, score) ->
-                                Text("${dimension}: $score", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                                Text("${dimensionLabelDe(dimension)}: $score", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                             }
                         }
                     }

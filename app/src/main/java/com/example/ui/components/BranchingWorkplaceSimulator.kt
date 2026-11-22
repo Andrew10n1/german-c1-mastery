@@ -581,7 +581,7 @@ fun GoetheSpeakingSimulator(
                                         )
                                         res.dimensionScores.forEach { (dimension, dimensionScore) ->
                                             Text(
-                                                text = "$dimension: $dimensionScore",
+                                                text = "${dimensionLabelDe(dimension)}: $dimensionScore",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = palette.imprintStageText
                                             )

@@ -71,6 +71,19 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
+/** German display labels for assessment dimension ids; unknown ids pass through. */
+fun dimensionLabelDe(id: String): String = when (id) {
+    "grammar" -> "Grammatik"
+    "lexicalRange" -> "Wortschatzbreite"
+    "coherence" -> "Kohärenz"
+    "taskAchievement" -> "Aufgabenerfüllung"
+    "fluency" -> "Flüssigkeit"
+    "register" -> "Register"
+    "goalAchievement" -> "Zielerreichung"
+    "naturalness" -> "Natürlichkeit"
+    else -> id
+}
+
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
     C1Pillar.NOMINALISIERUNG -> CobaltBright
     C1Pillar.KONJUNKTIV -> PlumIndigo

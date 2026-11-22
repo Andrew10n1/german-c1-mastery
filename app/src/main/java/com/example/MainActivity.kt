@@ -55,6 +55,7 @@ import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.toProficiencyProfile
+import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
@@ -72,6 +73,7 @@ const val ROUTE_HUB = "hub"
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
+const val ROUTE_SPEAK = "speak"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
@@ -90,6 +92,13 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
+        route = ROUTE_SPEAK,
+        label = "Sprechen",
+        selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        testTag = "nav_speak"
+    ),
+    DockDestinationSpec(
         route = ROUTE_PROFILE,
         label = "Du",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
@@ -101,6 +110,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
     ROUTE_EXPLORE,
+    ROUTE_SPEAK,
     ROUTE_PROFILE,
     ROUTE_SESSION
 )
@@ -140,6 +150,7 @@ fun GermanC1AppRoot(
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
     val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+    val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
     val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
@@ -345,6 +356,18 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup
                         )
+                    }
+
+                    composable(ROUTE_SPEAK) {
+                        controlState?.let { state ->
+                            SpeakHomeScreen(
+                                controlState = state,
+                                naturalnessState = naturalnessCoachState,
+                                onCoachNaturalness = viewModel::coachNaturalness,
+                                onSaveCorrection = viewModel::saveNaturalnessCorrection,
+                                onResetCoach = viewModel::resetNaturalnessCoach
+                            )
+                        }
                     }
 
                     composable(

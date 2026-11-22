@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,7 +31,22 @@ import androidx.compose.ui.unit.dp
 import com.example.audio.LiveRoleplayPersona
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.domain.engine.MasterControlState
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.sp
+import com.example.domain.engine.RegisterOption
+import com.example.domain.engine.RepairDrillFactory
+import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.GlowHero
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
@@ -39,6 +56,10 @@ import kotlinx.coroutines.launch
 @Composable
 fun SpeakHomeScreen(
     controlState: MasterControlState,
+    naturalnessState: NaturalnessCoachUiState,
+    onCoachNaturalness: (String, String) -> Unit,
+    onSaveCorrection: (RegisterOption) -> Unit,
+    onResetCoach: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -128,6 +149,15 @@ fun SpeakHomeScreen(
             }
         }
 
+        RepairDrillCard()
+
+        NaturalnessCoachCard(
+            state = naturalnessState,
+            onCoach = onCoachNaturalness,
+            onSave = onSaveCorrection,
+            onReset = onResetCoach
+        )
+
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
@@ -212,6 +242,146 @@ private fun CategoryTile(
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )
+        }
+    }
+}
+
+
+@Composable
+private fun RepairDrillCard() {
+    val palette = LocalVibePalette.current
+    // One curated drill per day, deterministic rotation — no AI generation.
+    val drill = remember { RepairDrillFactory.todaysDrill(System.currentTimeMillis() / 86_400_000L) }
+    DsCard(modifier = Modifier.testTag("speak_repair_drill")) {
+        DsSectionHeader(title = "Reparatur-Drill des Tages")
+        Text(
+            drill.titleDe,
+            style = DsArticleTitle.copy(fontSize = 20.sp, lineHeight = 26.sp),
+            color = palette.imprintStageText
+        )
+        Text(drill.contextDe, style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 22.sp), color = palette.textPrimary)
+        Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        if (drill.targetObjectiveDe.isNotBlank()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text(drill.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            }
+        }
+        Text(
+            "Kuratiertes Training, kein KI-Inhalt. Sag deine Antwort laut — das Live-Gespräch unten ist dein Übungsraum.",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary
+        )
+    }
+}
+
+@Composable
+private fun NaturalnessCoachCard(
+    state: NaturalnessCoachUiState,
+    onCoach: (String, String) -> Unit,
+    onSave: (RegisterOption) -> Unit,
+    onReset: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    var utterance by remember { mutableStateOf("") }
+    var contextDe by remember { mutableStateOf("") }
+    var selected by remember { mutableStateOf<Int?>(null) }
+    DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
+        DsSectionHeader(title = "Natürlichkeits-Coach")
+        Text(
+            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach prüft, ob dein Satz so klingt, wie ein deutscher Sprecher ihn formulieren würde — und zeigt natürlichere Varianten in drei Registern.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+        when (state) {
+            is NaturalnessCoachUiState.Success -> {
+                val guidance = state.guidance
+                val unnatural = guidance.unnaturalFormDe?.takeIf { it.isNotBlank() }
+                Text(
+                    if (unnatural != null) "Verständlich, aber unnatürlich: „$unnatural“" else "Klingt bereits natürlich — hier sind Register-Varianten.",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (unnatural != null) palette.primaryAccent else palette.tertiaryAccent
+                )
+                Text(guidance.whyDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                guidance.options.forEachIndexed { index, option ->
+                    val chosen = selected == index
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
+                        border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable { selected = index }
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                            Text(option.textDe, style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 22.sp), color = palette.textPrimary)
+                        }
+                    }
+                }
+                if (guidance.reusePromptDe.isNotBlank()) {
+                    Text("Wende es wieder an:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                if (state.saved) {
+                    Text(
+                        "Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = palette.tertiaryAccent
+                    )
+                } else {
+                    DsGlowButton(
+                        text = "Zum Wiederholen speichern",
+                        onClick = { selected?.let { onSave(guidance.options[it]) } },
+                        enabled = selected != null
+                    )
+                }
+                DsGhostAction(
+                    text = "Neuer Satz",
+                    onClick = {
+                        onReset()
+                        utterance = ""
+                        contextDe = ""
+                        selected = null
+                    }
+                )
+            }
+            NaturalnessCoachUiState.Loading -> {
+                // Skeleton rows, no spinner.
+                listOf(14, 64, 14).forEach { h ->
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = palette.elevatedSurface,
+                        modifier = Modifier.fillMaxWidth().height(h.dp)
+                    ) {}
+                }
+            }
+            else -> {
+                OutlinedTextField(
+                    value = utterance,
+                    onValueChange = { utterance = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 2,
+                    maxLines = 4,
+                    label = { Text("Dein Satz auf Deutsch") }
+                )
+                OutlinedTextField(
+                    value = contextDe,
+                    onValueChange = { contextDe = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text("Situation (optional)") }
+                )
+                if (state is NaturalnessCoachUiState.Error) {
+                    Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                }
+                DsGlowButton(
+                    text = "Coach fragen",
+                    onClick = { selected = null; onCoach(utterance, contextDe) },
+                    enabled = utterance.isNotBlank()
+                )
+            }
         }
     }
 }

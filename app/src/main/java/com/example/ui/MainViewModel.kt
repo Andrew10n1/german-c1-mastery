@@ -94,6 +94,18 @@ sealed interface WritingEvalUiState {
     data class Error(val message: String) : WritingEvalUiState
 }
 
+sealed interface NaturalnessCoachUiState {
+    data object Idle : NaturalnessCoachUiState
+    data object Loading : NaturalnessCoachUiState
+    data class Success(
+        val guidance: com.example.domain.engine.NaturalnessGuidance,
+        val utterance: String,
+        val contextDe: String,
+        val saved: Boolean = false
+    ) : NaturalnessCoachUiState
+    data class Error(val message: String) : NaturalnessCoachUiState
+}
+
 sealed interface TutorStreamUiState {
     data object Idle : TutorStreamUiState
     data object Loading : TutorStreamUiState
@@ -372,6 +384,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
+
+    private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
+    val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
 
     val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
         diagnosticController.observeDailyActivity()
@@ -1559,6 +1574,57 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             )
         }
+    }
+
+    fun coachNaturalness(utterance: String, contextDe: String) {
+        val state = controlState.value ?: return
+        if (utterance.isBlank()) {
+            _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
+            return
+        }
+        viewModelScope.launch {
+            _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
+            val result = geminiService.coachNaturalness(
+                utterance = utterance.trim(),
+                contextDe = contextDe.trim(),
+                diagnosticBriefing = state.aiDiagnosticBriefing
+            )
+            result.fold(
+                onSuccess = { guidance ->
+                    _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
+                        guidance = guidance,
+                        utterance = utterance.trim(),
+                        contextDe = contextDe.trim()
+                    )
+                },
+                onFailure = { err ->
+                    _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
+                        err.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                    )
+                }
+            )
+        }
+    }
+
+    fun saveNaturalnessCorrection(chosen: com.example.domain.engine.RegisterOption) {
+        val current = _naturalnessCoachState.value as? NaturalnessCoachUiState.Success ?: return
+        if (current.saved) return
+        viewModelScope.launch {
+            runCatching {
+                personalVocabularyRepository.saveCorrectiveExpression(
+                    guidance = current.guidance,
+                    chosen = chosen,
+                    originalUtterance = current.utterance,
+                    situationDe = current.contextDe
+                )
+            }.onSuccess {
+                _naturalnessCoachState.value = current.copy(saved = true)
+            }
+        }
+    }
+
+    fun resetNaturalnessCoach() {
+        _naturalnessCoachState.value = NaturalnessCoachUiState.Idle
     }
 
     fun saveWritingSubmission(
