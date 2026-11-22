@@ -635,8 +635,12 @@ class ExampleRobolectricTest {
             mistakes = dao.getMistakeLedgerOnce(),
             unitProgress = dao.getRepoUnitProgressOnce()
         )
+        // Assert against availableSessionBeats, not the 5-slot dailySessionQueue: when a
+        // remediation plan is active, the guaranteed remediation slot displaces the media
+        // beat from the queue by design (evidence: debug run 5d1f36a). The mission's
+        // guarantee is that media becomes playable, not that it outranks remediation.
         assertTrue(
-            state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
+            state25.availableSessionBeats.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
         )
 
         val adaptation = controller.concludeDailyStintAndAdapt(
