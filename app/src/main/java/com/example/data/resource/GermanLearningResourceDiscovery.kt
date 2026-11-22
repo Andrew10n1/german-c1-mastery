@@ -336,7 +336,8 @@ object GermanLearningResourceDiscovery {
         interestTopics: Set<String> = emptySet()
     ): List<GermanLearningResource> {
         val providerCards = curated.filter {
-            it.preferOriginal && "NATIVE_GERMAN" in it.sourceTags && (skillFocus == null || skillFocus in it.relatedSkills)
+            it.preferOriginal && ("NATIVE_GERMAN" in it.sourceTags || "LEARNER_ADAPTED" in it.sourceTags) &&
+                (skillFocus == null || skillFocus in it.relatedSkills)
         }
         val ranked = (live + curated).distinctBy { it.url }.sortedByDescending { resource ->
             val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0

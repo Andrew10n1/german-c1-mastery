@@ -62,4 +62,26 @@ class VisualSourceSecondBatchTest {
         assertTrue(load.isFailure)
         assertTrue(load.exceptionOrNull()!!.message!!.contains("Grafiken"))
     }
+    @Test fun deutschPerfektKeepsReadingAndListeningSeparateAndHonestlyGraded() {
+        val all = GermanLearningResourceDiscovery.curatedForExplore(context)
+        val reading = all.single { it.id == "deutsch-perfekt-lesen" }
+        val listening = all.single { it.id == "deutsch-perfekt-hoeren" }
+        assertEquals(GermanResourceFormat.VISUAL_MAGAZINE, reading.format)
+        assertEquals(GermanResourceFormat.PODCAST, listening.format)
+        listOf(reading, listening).forEach {
+            assertTrue(it.preferOriginal)
+            assertTrue("LEARNER_ADAPTED" in it.sourceTags)
+            assertFalse("NATIVE_GERMAN" in it.sourceTags)
+            assertTrue(it.accessNoteDe.contains("kostenpflichtig"))
+            assertTrue(it.accessNoteDe.contains("Anmeldung"))
+            assertTrue(it.licenceUrl!!.contains("impressum"))
+            assertTrue(it.companionUrl!!.startsWith("https://www.deutsch-perfekt.com/"))
+        }
+        assertTrue(listening.accessNoteDe.contains("keine native App-Integration"))
+        val sample = all.first()
+        val live = (1..60).map { sample.copy(id = "dp-live-$it", url = "https://example.org/dp-$it") }
+        val shown = GermanLearningResourceDiscovery.selectExploreCatalog(live, all).map { it.id }
+        assertTrue(shown.containsAll(listOf(reading.id, listening.id)))
+    }
+
 }
