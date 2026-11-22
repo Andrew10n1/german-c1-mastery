@@ -1133,6 +1133,35 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Pilot puzzle: first failed check is scoreable mistake evidence (Satzklammer ordering). */
+    fun recordPilotPuzzleFirstWrong(unitId: String, pillarId: String, submittedOrder: String, targetOrder: String, syntaxRule: String) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotPuzzleFirstWrong(unitId, pillarId, submittedOrder, targetOrder, syntaxRule)
+        }
+    }
+
+    /** Pilot puzzle: a clean solve counts as a remediation pass against any open puzzle mistake. */
+    fun recordPilotPuzzleSolved(unitId: String) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotPuzzleSolved(unitId)
+        }
+    }
+
+    /** Pilot recall micro-check: first selection is scoreable; retries after the explanation are not. */
+    fun recordPilotRecallFirstChoice(
+        unitId: String,
+        pillarId: String,
+        prompt: String,
+        chosenText: String,
+        correctText: String,
+        explanation: String,
+        isCorrect: Boolean
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosenText, correctText, explanation, isCorrect)
+        }
+    }
+
     /** Persists the highest reached stage of a unit's staged pilot flow (survives restart). */
     fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
         viewModelScope.launch {

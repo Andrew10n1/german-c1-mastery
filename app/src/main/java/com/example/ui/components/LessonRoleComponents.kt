@@ -95,12 +95,14 @@ fun ConceptVisual(
 fun SentenceBuilder(
     puzzle: ClauseSnapPuzzle,
     onSolved: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onFirstWrongCheck: ((submittedOrder: List<String>) -> Unit)? = null
 ) {
     InteractiveClauseSnapCard(
         puzzle = puzzle,
         onSolved = onSolved,
-        modifier = modifier
+        modifier = modifier,
+        onFirstWrongCheck = onFirstWrongCheck
     )
 }
 

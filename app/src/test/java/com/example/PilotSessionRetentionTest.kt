@@ -18,7 +18,9 @@ import kotlinx.coroutines.test.runTest
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
+import com.example.domain.model.ErrorArchetype
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -79,6 +81,123 @@ class PilotSessionRetentionTest {
             "fresh install must offer beats to pick from",
             freshState.availableSessionBeats.isNotEmpty()
         )
+    }
+
+
+    /** Backdates a mistake's lastSeenAt so day-boundary remediation rules can be exercised. */
+    private suspend fun backdateMistake(key: String, days: Long) {
+        val existing = db.diagnosticDao().getMistakeByKey(key)!!
+        db.diagnosticDao().upsertMistake(existing.copy(lastSeenAt = existing.lastSeenAt - days * 86_400_000L))
+    }
+
+    @Test
+    fun `pilot puzzle first wrong check writes mistake ledger entry`() = runTest {
+        controller.recordPilotPuzzleFirstWrong(
+            unitId = "s4-argument",
+            pillarId = "argumentation",
+            submittedOrder = "Können die Einwände auch überwiegen,",
+            targetOrder = "Auch wenn die Einwände überwiegen können,",
+            syntaxRule = "Konzessivsatz voran"
+        )
+
+        val mistake = db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")
+        assertNotNull("first wrong puzzle check must enter the mistake ledger", mistake)
+        mistake!!
+        assertEquals("s4-argument", mistake.sourceItemId)
+        assertEquals("argumentation", mistake.pillarId)
+        assertEquals(ErrorArchetype.WORD_ORDER_KLAMMER.id, mistake.archetypeId)
+        assertEquals("Können die Einwände auch überwiegen,", mistake.wrongChoice)
+        assertEquals("Auch wenn die Einwände überwiegen können,", mistake.correctForm)
+        assertEquals(1, mistake.occurrences)
+        assertFalse(mistake.isResolved)
+    }
+
+    @Test
+    fun `pilot puzzle same-day solve after revealed answer never erases the wrong evidence`() = runTest {
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        // Same-day solve: feedback showed the target order, so this is copying, not retrieval.
+        controller.recordPilotPuzzleSolved("s4-argument")
+
+        val mistake = db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!
+        assertEquals("same-day solve must not count as a pass", 0, mistake.remediationPasses)
+        assertFalse(mistake.isResolved)
+        assertEquals("wrong evidence must survive", "wrong", mistake.wrongChoice)
+    }
+
+    @Test
+    fun `pilot puzzle later-day clean solve is a remediation pass and resolves single-occurrence mistake`() = runTest {
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        backdateMistake("pilot_puzzle_s4-argument", 2)
+        controller.recordPilotPuzzleSolved("s4-argument")
+
+        val mistake = db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!
+        assertEquals(1, mistake.remediationPasses)
+        assertTrue("one later-day clean solve resolves a single-occurrence mistake", mistake.isResolved)
+    }
+
+    @Test
+    fun `pilot puzzle recurring mistake needs two later-day clean solves and same-day repeats do not inflate occurrences`() = runTest {
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        // Same-day repeat: no fresh evidence, occurrences stay 1.
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        assertEquals(1, db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.occurrences)
+
+        // Wrong again on a later day: occurrences 2.
+        backdateMistake("pilot_puzzle_s4-argument", 2)
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        assertEquals(2, db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.occurrences)
+
+        // One later-day solve: recurring mistakes demand two clean passes.
+        backdateMistake("pilot_puzzle_s4-argument", 2)
+        controller.recordPilotPuzzleSolved("s4-argument")
+        assertFalse(db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.isResolved)
+
+        backdateMistake("pilot_puzzle_s4-argument", 2)
+        controller.recordPilotPuzzleSolved("s4-argument")
+        assertTrue(db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.isResolved)
+    }
+
+    @Test
+    fun `pilot recall wrong first choice writes mistake with actual chosen and correct text`() = runTest {
+        controller.recordPilotRecallFirstChoice(
+            unitId = "s4-argument",
+            pillarId = "argumentation",
+            prompt = "Wozu dient ein konzessiver Absatz?",
+            chosenText = "Er ersetzt die Begruendung",
+            correctText = "Er begrenzt nachvollziehbar, was daraus folgt",
+            explanation = "Konzession begrenzt, ersetzt aber nicht",
+            isCorrect = false
+        )
+
+        val mistake = db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument")
+        assertNotNull("wrong first recall choice must enter the mistake ledger", mistake)
+        mistake!!
+        assertEquals("Er ersetzt die Begruendung", mistake.wrongChoice)
+        assertEquals("Er begrenzt nachvollziehbar, was daraus folgt", mistake.correctForm)
+        assertEquals("Wozu dient ein konzessiver Absatz?", mistake.contextSnippet)
+        assertEquals(1, mistake.occurrences)
+        assertFalse(mistake.isResolved)
+    }
+
+    @Test
+    fun `pilot recall same-day correct after explanation is not evidence, later-day correct resolves`() = runTest {
+        // No open mistake: a correct first choice must not create ledger noise.
+        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "c", "c", "e", true)
+        assertNull(db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument"))
+
+        // Open mistake from today: same-day correct (explanation was shown) is not a pass.
+        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "wrong", "right", "e", false)
+        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "right", "right", "e", true)
+        var mistake = db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument")!!
+        assertEquals(0, mistake.remediationPasses)
+        assertFalse(mistake.isResolved)
+
+        // Correct first choice on a later day: genuine retrieval, counts as a pass.
+        backdateMistake("pilot_recall_s4-argument", 2)
+        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "right", "right", "e", true)
+        mistake = db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument")!!
+        assertEquals(1, mistake.remediationPasses)
+        assertTrue(mistake.isResolved)
     }
 
     @Test

@@ -3631,6 +3631,120 @@ class DiagnosticController(
         }
     }
 
+    /**
+     * Pilot grammar mistake wiring (closes the pilot GAP: puzzle checks recorded nothing).
+     * First failed Satzklammer check only - the UI gates retries after the target order
+     * is shown, so repeated flailing never inflates occurrences. A later clean solve is a
+     * remediation pass with the same auto-pruning rule as quiz mistakes.
+     */
+    suspend fun recordPilotPuzzleFirstWrong(
+        unitId: String,
+        pillarId: String,
+        submittedOrder: String,
+        targetOrder: String,
+        syntaxRule: String
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_puzzle_$unitId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        // Same-day repeats add no fresh evidence (the wrong-check feedback already
+        // revealed the target order); only a first wrong on a new day raises occurrences.
+        if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+        dao.upsertMistake(
+            MistakeLedgerEntity(
+                mistakeKey = mistakeKey,
+                sourceItemId = unitId,
+                pillarId = pillarId,
+                archetypeId = ErrorArchetype.WORD_ORDER_KLAMMER.id,
+                contextSnippet = "Satzklammer Snap-Puzzle",
+                wrongChoice = submittedOrder,
+                correctForm = targetOrder,
+                explanationDe = syntaxRule,
+                occurrences = (existing?.occurrences ?: 0) + 1,
+                remediationPasses = 0,
+                isResolved = false,
+                lastSeenAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    /**
+     * Clean puzzle solve: remediation pass ONLY when the solve lands on a later day than
+     * the last recorded wrong attempt. A same-day solve after the feedback revealed the
+     * target order is copying, not retrieval, and must never erase evidence.
+     */
+    suspend fun recordPilotPuzzleSolved(unitId: String) {
+        ensureInitialized()
+        val existing = dao.getMistakeByKey("pilot_puzzle_$unitId") ?: return
+        if (existing.isResolved) return
+        if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+        val passes = existing.remediationPasses + 1
+        val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+        dao.upsertMistake(
+            existing.copy(
+                remediationPasses = passes,
+                isResolved = passes >= requiredPasses,
+                lastSeenAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    /**
+     * Pilot recall micro-check: the first selection is scoreable evidence (locked after
+     * selection in the UI). Wrong first choice enters the ledger; a correct first choice
+     * is a remediation pass. The free-text recall stage (self-reveal) is intentionally
+     * NOT wired: passive self-assessment of free prose is not honest scoring evidence.
+     */
+    suspend fun recordPilotRecallFirstChoice(
+        unitId: String,
+        pillarId: String,
+        prompt: String,
+        chosenText: String,
+        correctText: String,
+        explanation: String,
+        isCorrect: Boolean
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_recall_$unitId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        val now = System.currentTimeMillis()
+        if (!isCorrect) {
+            // Same-day repeats add no fresh evidence.
+            if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            dao.upsertMistake(
+                MistakeLedgerEntity(
+                    mistakeKey = mistakeKey,
+                    sourceItemId = unitId,
+                    pillarId = pillarId,
+                    // Recall checks test unit-specific argumentation/rhetoric patterns, not
+                    // one fixed grammar archetype; the pillar id carries the remediation axis.
+                    // Unknown-to-enum ids are tolerated (ErrorArchetype lookup is nullable).
+                    archetypeId = "PILOT_RECALL_CHECK",
+                    contextSnippet = prompt,
+                    wrongChoice = chosenText,
+                    correctForm = correctText,
+                    explanationDe = explanation,
+                    occurrences = (existing?.occurrences ?: 0) + 1,
+                    remediationPasses = 0,
+                    isResolved = false,
+                    lastSeenAt = now
+                )
+            )
+        } else if (existing != null && !existing.isResolved) {
+            // Same-day correct after seeing the explanation is not retrieval evidence.
+            if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            val passes = existing.remediationPasses + 1
+            val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+            dao.upsertMistake(
+                existing.copy(
+                    remediationPasses = passes,
+                    isResolved = passes >= requiredPasses,
+                    lastSeenAt = now
+                )
+            )
+        }
+    }
+
     suspend fun recordPersonalizedBeat(
         exerciseId: String,
         beatType: String
@@ -4245,6 +4359,10 @@ class DiagnosticController(
     }
 
     private fun currentEpochDay(): Long = epochDayProvider()
+
+    /** Epoch day for a millisecond timestamp, same local-time convention as the provider. */
+    private fun epochDayOf(timestampMs: Long): Long =
+        (timestampMs + java.util.TimeZone.getDefault().getOffset(timestampMs)) / 86_400_000L
 
     companion object {
         const val CONTEXT_TRACK_AUTO = "AUTO"

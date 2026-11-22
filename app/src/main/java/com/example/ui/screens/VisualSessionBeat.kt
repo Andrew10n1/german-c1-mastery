@@ -165,6 +165,9 @@ fun VisualSessionBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
+    onPilotPuzzleSolved: (String) -> Unit = {},
+    onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -256,7 +259,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -566,6 +569,9 @@ internal fun renderVisualLessonBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
+    onPilotPuzzleSolved: (String) -> Unit = {},
+    onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -597,10 +603,40 @@ internal fun renderVisualLessonBeat(
                     onSpeakLine = { line -> audioController?.speakPhrase(line) },
                     onVisualStoryCompleted = { onRecordRepoStep(unit.id, "VISUAL") },
                     onRecallCompleted = {},
+                    onRecallFirstChoice = { selectedIndex, isCorrect ->
+                        unit?.id?.let { unitId ->
+                            val check = unitDeck.microCheck
+                            onPilotRecallFirstChoice(
+                                unitId,
+                                beat.targetPillar.id,
+                                check.prompt,
+                                check.options.getOrElse(selectedIndex) { "Unbekannte Option" },
+                                check.options.getOrElse(check.correctIndex) { "" },
+                                check.explanation,
+                                isCorrect
+                            )
+                        }
+                    },
                     onProceedToPractice = { showPuzzle = true }
                 )
             } else {
-                SentenceBuilder(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true; onRecordRepoStep(unit.id, "PUZZLE") })
+                SentenceBuilder(
+                    puzzle = unitDeck.clausePuzzle,
+                    onSolved = {
+                        puzzleSolved = true
+                        onRecordRepoStep(unit.id, "PUZZLE")
+                        onPilotPuzzleSolved(unit.id)
+                    },
+                    onFirstWrongCheck = { submitted ->
+                        onPilotPuzzleFirstWrong(
+                            unit.id,
+                            beat.targetPillar.id,
+                            submitted.joinToString(" "),
+                            unitDeck.clausePuzzle.targetOrder.joinToString(" "),
+                            unitDeck.clausePuzzle.syntaxRule
+                        )
+                    }
+                )
                 DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }

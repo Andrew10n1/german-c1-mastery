@@ -185,11 +185,15 @@ internal fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
 fun InteractiveClauseSnapCard(
     puzzle: ClauseSnapPuzzle,
     onSolved: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onFirstWrongCheck: ((submittedOrder: List<String>) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val selectedIndices = remember(puzzle) { mutableStateListOf<Int>() }
     var checked by remember(puzzle) { mutableStateOf(false) }
+    // First failed check is the only mistake evidence; later retries after seeing
+    // the target order are not fresh evidence.
+    var firstWrongReported by remember(puzzle) { mutableStateOf(false) }
     val displayIndices = remember(puzzle) { stableNonSolvedTileIndices(puzzle) }
 
     val builtPhrase = selectedIndices.mapNotNull { puzzle.tiles.getOrNull(it) }
@@ -322,6 +326,9 @@ fun InteractiveClauseSnapCard(
                         checked = true
                         if (builtPhrase == puzzle.targetOrder) {
                             onSolved()
+                        } else if (!firstWrongReported) {
+                            firstWrongReported = true
+                            onFirstWrongCheck?.invoke(builtPhrase)
                         }
                     },
                     enabled = selectedIndices.size == puzzle.tiles.size,

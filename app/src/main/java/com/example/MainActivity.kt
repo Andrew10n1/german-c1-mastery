@@ -403,6 +403,15 @@ fun GermanC1AppRoot(
                             onPilotMediaQuizResult = { unitId, mediaKind, firstChoice, total ->
                                 viewModel.recordPilotMediaQuizResult(unitId, mediaKind, firstChoice, total)
                             },
+                            onPilotPuzzleFirstWrong = { unitId, pillarId, submitted, target, rule ->
+                                viewModel.recordPilotPuzzleFirstWrong(unitId, pillarId, submitted, target, rule)
+                            },
+                            onPilotPuzzleSolved = { unitId ->
+                                viewModel.recordPilotPuzzleSolved(unitId)
+                            },
+                            onPilotRecallFirstChoice = { unitId, pillarId, prompt, chosen, correct, explanation, isCorrect ->
+                                viewModel.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosen, correct, explanation, isCorrect)
+                            },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },

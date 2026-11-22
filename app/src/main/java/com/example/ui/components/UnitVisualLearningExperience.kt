@@ -47,6 +47,9 @@ fun UnitVisualLearningExperience(
     onVisualStoryCompleted: () -> Unit,
     onRecallCompleted: () -> Unit,
     onProceedToPractice: (() -> Unit)? = null,
+    // Scoreable first-attempt evidence: fires exactly once on the learner's first
+    // recall selection, correct or not. Retries after the explanation are not evidence.
+    onRecallFirstChoice: ((selectedIndex: Int, isCorrect: Boolean) -> Unit)? = null,
     onPageChanged: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -187,6 +190,7 @@ fun UnitVisualLearningExperience(
                             onSelect = { index ->
                                 if (recallChoice == -1) {
                                     recallChoice = index
+                                    onRecallFirstChoice?.invoke(index, index == check.correctIndex)
                                     if (index == check.correctIndex && !recallRecorded) {
                                         recallRecorded = true
                                         onRecallCompleted()
