@@ -201,6 +201,8 @@ fun VisualSessionBeat(
                         AdaptiveProductionPracticeCard(
                             prompt = prompt,
                             pillarColor = pillarColor,
+                            badge = beat.adaptation?.adaptationBadge,
+                            mood = pillarMood(beat.targetPillar),
                             onOpenArticle = prompt.sourceResourceId?.let { id ->
                                 { onOpenLessonArticle(id) }
                             }
@@ -824,12 +826,31 @@ private fun AuthenticStageResponseCard(
 }
 
 @Composable
+private fun articlePracticeIcon(skill: com.example.domain.model.C1SkillDomain): AppIcon = when (skill) {
+    com.example.domain.model.C1SkillDomain.LISTENING -> AppIcon.LISTENING
+    com.example.domain.model.C1SkillDomain.READING -> AppIcon.READING
+    com.example.domain.model.C1SkillDomain.SPEAKING -> AppIcon.SPEAK
+    com.example.domain.model.C1SkillDomain.WRITING -> AppIcon.WRITING
+    com.example.domain.model.C1SkillDomain.VOCABULARY -> AppIcon.VOCABULARY
+    com.example.domain.model.C1SkillDomain.GRAMMAR -> AppIcon.GRAMMAR
+    else -> AppIcon.QUIZ
+}
+
+@Composable
 private fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
     pillarColor: Color,
+    badge: String? = null,
+    mood: DsMood = DsMood.PRIMARY,
     onOpenArticle: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
+    // Visual-first (Imprint directive): a cover band carries the anchor, one
+    // idea per card. Provenance notes (public-page text, missing images) stay
+    // one tap away behind the Kontext toggle — accessible, never deleted.
+    var contextExpanded by androidx.compose.runtime.remember(prompt.promptId) {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -837,16 +858,43 @@ private fun AdaptiveProductionPracticeCard(
         border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(88.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(pillarColor.copy(alpha = 0.30f), palette.canvasBg)
+                        )
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                DsIconChip(icon = articlePracticeIcon(prompt.skill), mood = mood, size = 56.dp)
+            }
             Text(
-                "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
+                (badge ?: "ÜBUNG") + " · ${prompt.skill.labelDe.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = pillarColor
             )
             Text(prompt.titleDe, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+            Text(prompt.instructionDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
             if (prompt.contextDe.isNotBlank()) {
-                Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+                Row(
+                    modifier = Modifier.clickable { contextExpanded = !contextExpanded },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (contextExpanded) "Kontext ausblenden" else "Kontext & Quellenhinweis",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor
+                    )
+                }
+                if (contextExpanded) {
+                    Text(prompt.contextDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
             }
-            Text(prompt.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             if (prompt.targetObjectiveDe.isNotBlank()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
