@@ -431,7 +431,9 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         shot("pilot_07_reading")
         revealAndClick(compose.onNodeWithTag("pilot_gloss_0"))
-        compose.onNodeWithTag("pilot_gloss_explanation_0").assertExists()
+        // The gloss chip is a clickable Surface that merges its descendants, so the
+        // explanation text only exists in the unmerged semantics tree.
+        compose.onNodeWithTag("pilot_gloss_explanation_0", useUnmergedTree = true).assertExists()
         shot("pilot_07_reading_gloss")
         revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
         passage.comprehensionTasks.forEachIndexed { index, task ->
