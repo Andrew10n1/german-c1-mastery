@@ -76,6 +76,8 @@ private const val ADAPTIVE_TASK_PENDING = "PENDING"
 private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
 private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
 private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
+private const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
+private const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
 
 private fun normalizePromptText(value: String): String =
     value.lowercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
@@ -1971,11 +1973,12 @@ class DiagnosticController(
             provenance = "AI rubric assessment of the learner-submitted adaptive production response.",
             rubricVersion = C1AssessmentRubric.VERSION
         )
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        if (task.stage == ADAPTIVE_STAGE_TRANSFER || task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) {
+            val weeklyTransfer = task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER
             recordLearningObservation(
                 observationId = "transfer_${prompt.promptId}_$now",
-                taskType = "DELAYED_TRANSFER",
-                itemVersion = "${prompt.skill.id.lowercase()}-delayed-transfer-rubric-v1",
+                taskType = if (weeklyTransfer) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
+                itemVersion = "${prompt.skill.id.lowercase()}-${if (weeklyTransfer) "weekly" else "delayed"}-transfer-rubric-v1",
                 pillar = null,
                 scorePercent = assessment.scorePercent,
                 dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
@@ -2305,7 +2308,7 @@ class DiagnosticController(
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
-        if (stage == ADAPTIVE_STAGE_TRANSFER && taskId != null) {
+        if ((stage == ADAPTIVE_STAGE_TRANSFER || stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) && taskId != null) {
             val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
                 responseTimeMs = responseTimeMs,
                 automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
@@ -2313,7 +2316,7 @@ class DiagnosticController(
             )
             recordLearningObservation(
                 observationId = "transfer_${taskId}_${item.id}_$now",
-                taskType = "DELAYED_TRANSFER",
+                taskType = if (stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
                 itemVersion = assessmentVersion,
                 pillar = null,
                 scorePercent = if (isCorrect) 100 else 0,
@@ -2390,6 +2393,7 @@ class DiagnosticController(
             ?: AdaptiveInterventionType.CONTRASTIVE_REPAIR
         val failedAttempts = task.attemptedCount + 1
         val switchIntervention = stage == ADAPTIVE_STAGE_TRANSFER ||
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER ||
             failedAttempts >= task.maxAttempts.coerceAtLeast(1)
         val nextTask = when {
             stage == ADAPTIVE_STAGE_REMEDIATE && score >= task.minimumScorePercent -> task.copy(
@@ -2402,6 +2406,17 @@ class DiagnosticController(
                 updatedAt = now
             )
             stage == ADAPTIVE_STAGE_TRANSFER && score >= task.minimumScorePercent -> task.copy(
+                // Spaced retrieval across days and weeks (doc 1 §9 P1): a passed
+                // 24h transfer earns a second, week-delayed transfer probe before
+                // the task completes, so retention is measured at both horizons.
+                stage = ADAPTIVE_STAGE_WEEKLY_TRANSFER,
+                cycleNumber = cycle + 1,
+                attemptedCount = 0,
+                correctCount = 0,
+                dueAt = now + WEEKLY_TRANSFER_DELAY_HOURS * 60L * 60L * 1000L,
+                updatedAt = now
+            )
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER && score >= task.minimumScorePercent -> task.copy(
                 attemptedCount = evidence.size,
                 correctCount = correctCount,
                 status = ADAPTIVE_TASK_COMPLETED,

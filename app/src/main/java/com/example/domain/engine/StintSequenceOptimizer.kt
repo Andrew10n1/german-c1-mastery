@@ -171,7 +171,7 @@ object StintSequenceOptimizer {
                     beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
                     title = if (unresolvedMistakes.isNotEmpty()) {
                         "Präzisions-Reparatur: ${unresolvedMistakes.size} aktive Fehler"
-                    } else if (adaptiveTask?.stage == "DELAYED_TRANSFER") {
+                    } else if (adaptiveTask?.stage == "DELAYED_TRANSFER" || adaptiveTask?.stage == "WEEKLY_TRANSFER") {
                         "Verzögerter Transfer · ${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}"
                     } else if (adaptiveTask != null) {
                         "${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}: ${remediationPlan?.interventionType?.labelDe ?: "gezielte Reparatur"}"
@@ -205,7 +205,7 @@ object StintSequenceOptimizer {
                     id = "beat_production_${productionTask.taskId}_${productionTask.stage}_${productionTask.cycleNumber}",
                     sectorNumber = 0,
                     beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
-                    title = "$label · ${if (productionTask.stage == "DELAYED_TRANSFER") "Transfer" else "gezielte Praxis"}",
+                    title = "$label · ${if (productionTask.stage == "DELAYED_TRANSFER" || productionTask.stage == "WEEKLY_TRANSFER") "Transfer" else "gezielte Praxis"}",
                     controllerReason = "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}",
                     estimatedMinutes = 8,
                     targetPillar = remediationPlan.targetPillar,
@@ -278,8 +278,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        // --- CANDIDATE H: Delayed Transfer (when adaptive task is in DELAYED_TRANSFER stage) ---
-        if (adaptiveTask != null && adaptiveTask.stage == "DELAYED_TRANSFER" && remediationPlan != null) {
+        // --- CANDIDATE H: Delayed Transfer (when adaptive task is in a transfer stage) ---
+        if (adaptiveTask != null && (adaptiveTask.stage == "DELAYED_TRANSFER" || adaptiveTask.stage == "WEEKLY_TRANSFER") && remediationPlan != null) {
             val label = remediationPlan.skill.labelDe
             // Transfer uses the same production prompts but with transfer-specific adaptation
             candidates.add(
@@ -288,7 +288,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 0,
                     beatType = DailyBeatType.DELAYED_TRANSFER,
                     title = "Verzögerter Transfer · $label",
-                    controllerReason = "Transfer nach ${adaptiveTask.transferDelayHours}h · ${remediationPlan.delayedTransferTaskDe}",
+                    controllerReason = "Transfer nach ${if (adaptiveTask.stage == "WEEKLY_TRANSFER") 168 else adaptiveTask.transferDelayHours}h · ${remediationPlan.delayedTransferTaskDe}",
                     estimatedMinutes = 8,
                     targetPillar = remediationPlan.targetPillar,
                     evPerMinute = 900f, // High priority but slightly below active production
