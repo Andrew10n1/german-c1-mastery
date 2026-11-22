@@ -163,42 +163,9 @@ fun SessionPlayerScreen(
         modifier = modifier,
         content = {
         Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-            // Session chrome: exit affordance + live sector progress (design system)
-            val progress = if (queue.isEmpty()) 0f else
-                completedBeats.size.toFloat().coerceIn(0f, queue.size.toFloat()) / queue.size.toFloat()
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .testTag("session_close_btn")
-                        .semantics { contentDescription = "Session beenden" }
-                        .clip(CircleShape)
-                        .clickable {
-                            stopAudio()
-                            onExitToHome()
-                        }
-                ) {
-                    DsIconChip(
-                        icon = AppIcon.CHEVRON_LEFT,
-                        mood = DsMood.NEUTRAL,
-                        size = 40.dp
-                    )
-                }
-                DsLinearProgress(
-                    progress = progress,
-                    mood = DsMood.PRIMARY,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("session_progress_bar")
-                )
-                DsMonoValue(
-                    text = "${completedBeats.size}/${queue.size}",
-                    color = palette.textSecondary
-                )
-            }
+            // Chrome lives in the wrapper header + VisualBeatTopBar (which now
+            // carries session_close_btn / session_progress_bar). A third row
+            // here stacked three progress bars on device.
 
             Column(
                 modifier = Modifier
