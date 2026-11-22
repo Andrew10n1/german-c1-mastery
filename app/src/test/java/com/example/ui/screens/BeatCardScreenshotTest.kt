@@ -42,6 +42,9 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import androidx.room.Room
 import com.example.data.local.AppDatabase
+import com.example.data.local.ControllerConfigEntity
+import com.example.data.local.RepoUnitProgressEntity
+
 import com.example.domain.engine.DiagnosticController
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
@@ -935,6 +938,81 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             }
             compose.onNodeWithText(glosses[expectedIndex].explanationDe).assertExists()
         }
+    }
+
+    @Test fun returningUserSessionPlayerRendersBeatContent() = runTest {
+        // Returning-user variant of the empty-session reproduction: config and
+        // progress exist (the user has used the app before) -> the real player
+        // must still render beat content on the Heute -> session route.
+        val freshDb = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        freshDb.diagnosticDao().upsertControllerConfig(
+            ControllerConfigEntity(
+                strategyModeId = "PARETO_80_20",
+                dailyGoalMinutes = 30,
+                minutesToday = 12,
+                streakDays = 3,
+                totalXp = 450,
+                lastActiveEpochDay = java.time.LocalDate.now().toEpochDay() - 1,
+                diagnosticCalibrated = true
+            )
+        )
+        freshDb.diagnosticDao().upsertRepoUnitProgress(
+            RepoUnitProgressEntity(
+                unitId = "s4-argument",
+                masteryScore = 0.4f,
+                visualDone = true,
+                puzzleDone = false,
+                bookDone = false,
+                situationDone = false,
+                lastPracticedAt = System.currentTimeMillis() - 86_400_000L
+            )
+        )
+        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context))
+        val state = freshController.buildMasterControlState(
+            pillars = freshDb.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = freshDb.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = freshDb.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = freshDb.diagnosticDao().getRecentLogsOnce(),
+            configEntity = freshDb.diagnosticDao().getControllerConfigOnce(),
+            mistakes = freshDb.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = freshDb.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = freshDb.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = freshDb.savedVocabularyDao().getAllOnce()
+        )
+        assertTrue("returning-user queue must not be empty", state.dailySessionQueue.isNotEmpty())
+
+        compose.setContent {
+            GermanC1Theme {
+                SessionPlayerScreen(
+                    controlState = state,
+                    spontaneousEvalState = SpontaneousEvalUiState.Idle,
+                    situationEvalState = SituationEvalUiState.Idle,
+                    adaptiveProductionEvalState = AdaptiveProductionEvalUiState.Idle,
+                    onBeatCompleted = { _, _ -> },
+                    onEvaluateSpontaneous = { _, _ -> },
+                    onResetSpontaneousEval = {},
+                    onRateSrsCard = { _, _ -> },
+                    onRecordRepoStep = { _, _ -> },
+                    onRecordMediaMission = { _, _ -> },
+                    onSubmitQuizProbe = { _, _, _, _ -> },
+                    onEvaluateSituationReply = { _, _, _, _, _ -> },
+                    onEvaluateAdaptiveProduction = { _, _, _ -> },
+                    onResetAdaptiveProductionEval = {},
+                    onResetSituationEval = {},
+                    onConcludeStint = { _, _, _ -> },
+                    onAdvanceStintCycle = {},
+                    onOpenEngineSettings = {},
+                    onExitToHome = {}
+                )
+            }
+        }
+        repeat(3) { settle() }
+        compose.onNodeWithText("keine Aufgaben", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Die Sitzung wird vorbereitet", substring = true).assertDoesNotExist()
+        shot("heute_returning_session_player")
+        freshDb.close()
     }
 
     @Test fun freshInstallSessionPlayerRendersBeatContent() = runTest {
