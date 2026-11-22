@@ -104,6 +104,7 @@ import com.example.ui.ds.DsCard
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.UnitVisualLearningExperience
 import com.example.ui.components.InteractiveClauseSnapCard
+import com.example.ui.components.ImprintMentalModelCanvas
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -705,6 +706,19 @@ internal fun renderVisualLessonBeat(
                     Column(Modifier.fillMaxWidth().testTag("pilot_recall_summary"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("MUSTERLÖSUNG ZUM ABGLEICH", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        deck.steps.lastOrNull()?.let { finalStep ->
+                            androidx.compose.foundation.layout.Box(modifier = Modifier.testTag("pilot_recall_visual_summary")) {
+                                ImprintMentalModelCanvas(
+                                    diagramType = deck.diagramType,
+                                    modelTitle = deck.modelTitle,
+                                    visualHook = deck.visualHook,
+                                    nodes = finalStep.nodes,
+                                    highlightIndex = -1,
+                                    motionSpec = deck.motionSpec,
+                                    accent = pillarColor
+                                )
+                            }
+                        }
                         deck.recallPoints.ifEmpty { deck.steps.map { it.title } }.forEach { point ->
                             Text("• $point", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         }

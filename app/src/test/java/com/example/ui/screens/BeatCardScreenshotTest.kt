@@ -446,9 +446,10 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         compose.onNodeWithTag("pilot_recall_input").performTextInput("These mit Geltungsbedingung, drei Belege mit Quelle, staerkster Einwand, bedingtes Urteil mit sofern.")
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
+        compose.onNodeWithTag("pilot_recall_visual_summary").assertExists()
         compose.onNodeWithText("Bedingtes Urteil · Einschränkung mit „sofern“").assertExists()
         compose.onNodeWithText("Einheit abschließen").assertIsEnabled()
-        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+        compose.runOnIdle { scroll.dispatchRawDelta(1600f) }
         repeat(2) { settle() }
         shot("pilot_08_recall")
         tapText("Einheit abschließen")
@@ -635,6 +636,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("pilot_recall_input").performTextInput("Vier Saeulen: These, Belege, Einwand, bedingtes Urteil.")
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
+        compose.onNodeWithTag("pilot_recall_visual_summary").assertExists()
         shot("pilot_08_recall")
         tapText("Einheit abschließen")
         assertEquals(1, result.completed)
