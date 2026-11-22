@@ -203,7 +203,8 @@ class DiagnosticController(
     private val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
-    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null
+    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
+    private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() }
 ) {
     constructor(
         context: Context,
@@ -214,7 +215,10 @@ class DiagnosticController(
         curriculum = C1CurriculumRepository(context.applicationContext),
         geminiService = geminiService,
         learnerProfileProvider = learnerProfileProvider,
-        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao()
+        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
+        articleResourcesProvider = {
+            com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
+        }
     )
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -229,6 +233,13 @@ class DiagnosticController(
         val day = currentEpochDay()
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
+        // Article-track days have no persisted mission lesson: the deterministic
+        // article plan owns the queue projection, and generation stays mission-only.
+        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day) &&
+            AuthenticArticleLessonEngine.selectArticle(
+                articleResourcesProvider(), WeeklyRhythm.focusSkillsForEpochDay(day), day
+            ) != null
+        ) return null
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
@@ -565,9 +576,18 @@ class DiagnosticController(
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
         weakPillars: Set<C1Pillar>, day: Long
     ): List<DailySessionBeat> {
-        if (lesson == null) return AuthenticLessonEngine.todaysLesson(
-            curriculum.getAuthenticListeningMissions(), WeeklyRhythm.focusSkillsForEpochDay(day), weakPillars, day
-        )?.beats.orEmpty()
+        if (lesson == null) {
+            val focus = WeeklyRhythm.focusSkillsForEpochDay(day)
+            if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+                AuthenticArticleLessonEngine.todaysLesson(
+                    articleResourcesProvider(), curriculum.getAuthenticListeningMissions(),
+                    focus, weakPillars, day
+                )?.let { return it.beats }
+            }
+            return AuthenticLessonEngine.todaysLesson(
+                curriculum.getAuthenticListeningMissions(), focus, weakPillars, day
+            )?.beats.orEmpty()
+        }
         val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
             ?: return emptyList()
         val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay).beats
