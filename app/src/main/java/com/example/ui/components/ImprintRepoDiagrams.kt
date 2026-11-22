@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoFixHigh
+import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Refresh
@@ -164,6 +165,18 @@ fun ImprintMentalModelCanvas(
     }
 }
 
+internal fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
+    val indices = puzzle.tiles.indices.toList()
+    if (puzzle.tiles.size <= 1 || puzzle.tiles != puzzle.targetOrder) return indices
+    val candidate = indices.shuffled(java.util.Random(puzzle.instruction.hashCode().toLong()))
+    if (candidate.map { puzzle.tiles[it] } != puzzle.targetOrder) return candidate
+    for (shift in 1 until indices.size) {
+        val rotated = indices.drop(shift) + indices.take(shift)
+        if (rotated.map { puzzle.tiles[it] } != puzzle.targetOrder) return rotated
+    }
+    return indices
+}
+
 /**
  * Interactive Clause Snap Puzzle from visualLessonDecks.ts.
  */
@@ -175,8 +188,9 @@ fun InteractiveClauseSnapCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val selectedIndices = remember(puzzle.instruction) { mutableStateListOf<Int>() }
-    var checked by remember(puzzle.instruction) { mutableStateOf(false) }
+    val selectedIndices = remember(puzzle) { mutableStateListOf<Int>() }
+    var checked by remember(puzzle) { mutableStateOf(false) }
+    val displayIndices = remember(puzzle) { stableNonSolvedTileIndices(puzzle) }
 
     val builtPhrase = selectedIndices.mapNotNull { puzzle.tiles.getOrNull(it) }
     val isSolved = checked && builtPhrase == puzzle.targetOrder
@@ -257,7 +271,8 @@ fun InteractiveClauseSnapCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                puzzle.tiles.forEachIndexed { idx, tile ->
+                displayIndices.forEach { idx ->
+                    val tile = puzzle.tiles[idx]
                     val used = idx in selectedIndices
                     Surface(
                         modifier = Modifier
@@ -322,7 +337,7 @@ fun InteractiveClauseSnapCard(
             }
 
             if (checked) {
-                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.goldAccent
+                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = feedbackAccent.copy(alpha = 0.12f)
@@ -336,10 +351,12 @@ fun InteractiveClauseSnapCard(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                Icons.Rounded.CheckCircle,
-                                contentDescription = null,
+                                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                                contentDescription = if (isSolved) "Richtige Lösung" else "Falsche Reihenfolge",
                                 tint = feedbackAccent,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
                             )
                             Text(
                                 text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
