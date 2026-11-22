@@ -496,11 +496,44 @@ fun GermanC1AppRoot(
                                 "s1-explain" to artUri("unit_s1_explain"),
                                 "s1-justify" to artUri("unit_s1_justify"),
                                 "s1-uncertainty" to artUri("unit_s1_uncertainty"),
-                                "s1-feedback" to artUri("unit_s1_feedback")
+                                "s1-feedback" to artUri("unit_s1_feedback"),
+                                "s2-data" to artUri("unit_s2_data"),
+                                "s2-summarise" to artUri("unit_s2_summarise"),
+                                "s2-mediate" to artUri("unit_s2_mediate"),
+                                "s2-register" to artUri("unit_s2_register"),
+                                "s3-negotiate" to artUri("unit_s3_negotiate"),
+                                "s3-disagree" to artUri("unit_s3_disagree"),
+                                "s3-deescalate" to artUri("unit_s3_deescalate"),
+                                "s3-agree" to artUri("unit_s3_agree"),
+                                "s4-challenge" to artUri("unit_s4_challenge"),
+                                "s4-argument" to artUri("unit_s4_argument"),
+                                "s4-present" to artUri("unit_s4_present"),
+                                "s4-ethics" to artUri("unit_s4_ethics"),
+                                "s5-nuance" to artUri("unit_s5_nuance"),
+                                "s5-revise" to artUri("unit_s5_revise"),
+                                "s5-spontaneous" to artUri("unit_s5_spontaneous"),
+                                "s5-facilitate" to artUri("unit_s5_facilitate"),
+                                "s6-general" to artUri("unit_s6_general"),
+                                "s6-specialist" to artUri("unit_s6_specialist"),
+                                "s6-retention" to artUri("unit_s6_retention"),
+                                "s6-checkpoint" to artUri("unit_s6_checkpoint"),
+                                "c1x-explain-passive" to artUri("unit_c1x_explain_passive"),
+                                "c1x-explain-participles" to artUri("unit_c1x_explain_participles"),
+                                "c1x-data-evidence" to artUri("unit_c1x_data_evidence"),
+                                "c1x-data-percent" to artUri("unit_c1x_data_percent"),
+                                "c1x-summarise-attribution" to artUri("unit_c1x_summarise_attribution"),
+                                "c1x-argument-concession" to artUri("unit_c1x_argument_concession"),
+                                "c1x-revise-cohesion" to artUri("unit_c1x_revise_cohesion"),
+                                "c1x-mediate-health" to artUri("unit_c1x_mediate_health")
                             ),
                             stageImageUrls = mapOf(
                                 0 to artUri("chapter_stage0"),
-                                1 to artUri("chapter_stage1")
+                                1 to artUri("chapter_stage1"),
+                                2 to artUri("chapter_stage2"),
+                                3 to artUri("chapter_stage3"),
+                                4 to artUri("chapter_stage4"),
+                                5 to artUri("chapter_stage5"),
+                                6 to artUri("chapter_stage6")
                             )
                         )
                     }

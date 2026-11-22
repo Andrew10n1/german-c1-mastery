@@ -92,6 +92,7 @@ fun voiceForVoiceKey(voiceKey: String): String? = when (voiceKey) {
  */
 fun characterImageResFor(speakerId: String): Int? = when (speakerId) {
     "char_uni_frau_berger" -> com.example.R.drawable.char_frau_berger
+    "char_uni_dr_klein" -> com.example.R.drawable.char_dr_klein
     "char_wp_frau_dr_sommer" -> com.example.R.drawable.char_frau_dr_sommer
     "char_eng_dr_weber" -> com.example.R.drawable.char_dr_weber
     "char_coach_mark_steiner" -> com.example.R.drawable.char_mark_steiner
