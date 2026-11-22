@@ -86,6 +86,7 @@ import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.engine.PilotSessionRetention
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
+import com.example.domain.vocabulary.ReadingHighlights
 import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
@@ -831,15 +832,24 @@ internal fun renderVisualLessonBeat(
                     Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
                     Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (!retrievalMode || showText) {
+                        val glosses = unit?.content?.readingGlosses.orEmpty()
+                        // Inline key-term highlighting: the passage's curated gloss words are
+                        // marked inside the text; tapping one also opens its curated annotation
+                        // below. Every word keeps the existing lookup sheet; nothing is removed.
                         TappableGermanText(
                             text = passage.text,
-                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title, null) },
+                            onWordTapped = { word, sentence ->
+                                val glossIndex = ReadingHighlights.termIndex(word, glosses.map { it.word })
+                                if (glossIndex >= 0) openGloss = glossIndex
+                                onWordTapped(word, sentence, passage.title, null)
+                            },
                             style = DsReadingBody,
-                            color = palette.textPrimary
+                            color = palette.textPrimary,
+                            highlightedWords = glosses.map { it.word },
+                            modifier = Modifier.testTag("pilot_reading_text")
                         )
-                        val glosses = unit?.content?.readingGlosses.orEmpty()
                         if (glosses.isNotEmpty()) {
-                            Text("MARKANTE WÖRTER IM TEXT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                            Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             glosses.forEachIndexed { glossIndex, gloss ->
                                 val glossOpen = openGloss == glossIndex
                                 Surface(

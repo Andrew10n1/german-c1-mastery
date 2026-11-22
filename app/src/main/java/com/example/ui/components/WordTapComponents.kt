@@ -32,11 +32,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.domain.vocabulary.GermanWordTapTargets
+import com.example.domain.vocabulary.ReadingHighlights
 import com.example.ui.WordLookupUiState
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
@@ -50,6 +55,9 @@ import com.example.ui.theme.LocalVibePalette
 /**
  * Tap-a-word reading surface: serif body text where every German word is a
  * lookup target (GermanWordTapTargets owns tokenization; offsets are UTF-16).
+ * [highlightedWords] marks the passage's curated key terms inline (single lime
+ * accent, underlined as tappable); highlighting is additive only — the text,
+ * offsets and tap/long-press behavior are unchanged, highlighted or not.
  */
 @Composable
 fun TappableGermanText(
@@ -57,13 +65,29 @@ fun TappableGermanText(
     onWordTapped: (word: String, sentence: String) -> Unit,
     modifier: Modifier = Modifier,
     style: TextStyle = DsReadingBody,
-    color: Color = LocalVibePalette.current.textPrimary
+    color: Color = LocalVibePalette.current.textPrimary,
+    highlightedWords: List<String> = emptyList()
 ) {
     // Tap = single word; long-press = auto-extended collocation (governing
     // phrase around the tapped token, per GermanWordTapTargets.phraseAround).
+    val highlightAccent = LocalVibePalette.current.primaryAccent
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val body = remember(text, highlightedWords, highlightAccent) {
+        if (highlightedWords.isEmpty()) AnnotatedString(text) else buildAnnotatedString {
+            append(text)
+            ReadingHighlights.spans(text, highlightedWords).forEach { span ->
+                addStyle(
+                    SpanStyle(
+                        background = highlightAccent.copy(alpha = 0.18f),
+                        textDecoration = TextDecoration.Underline
+                    ),
+                    span.start, span.endExclusive
+                )
+            }
+        }
+    }
     Text(
-        text = text,
+        text = body,
         style = style.copy(color = color),
         onTextLayout = { layoutResult = it },
         modifier = modifier.pointerInput(text) {

@@ -429,6 +429,9 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         tapText("Weiter zum Text")
         // Stage 4: reading with retrieval questions.
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
+        // Inline key-term highlighting surface renders (span math: ReadingHighlightsTest;
+        // visual lime marking is inspected on the pilot_07_reading shot).
+        compose.onNodeWithTag("pilot_reading_text").assertExists()
         shot("pilot_07_reading")
         revealAndClick(compose.onNodeWithTag("pilot_gloss_0"))
         // The gloss chip is a clickable Surface that merges its descendants, so the
@@ -669,6 +672,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         tapText("Weiter zum Text")
         val passage = unit.asReadingPassage()
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
+        compose.onNodeWithTag("pilot_reading_text").assertExists()
         shot("pilot_07_reading")
     }
 
