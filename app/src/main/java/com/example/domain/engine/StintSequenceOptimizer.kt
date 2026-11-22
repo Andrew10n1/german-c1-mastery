@@ -405,7 +405,7 @@ object StintSequenceOptimizer {
                     evPerMinute = mediaEvpm,
                     adaptation = BeatAdaptationSpec(
                         adaptationBadge = "ECHT-RUNDFUNK & PODCAST",
-                        modifiedConstraintDe = "100% echtes Muttersprachler-Audio: Streamen Sie die aktuelle Folge direkt ohne Transkript und achten Sie auf die 4 Ziel-Kollokationen.",
+                        modifiedConstraintDe = "100% echtes Muttersprachler-Audio: Streame die aktuelle Folge direkt ohne Transkript und achte auf die 4 Ziel-Kollokationen.",
                         targetLatencySeconds = 8,
                         recommendedAudioRate = 1.0f,
                         scaffoldingLevel = 1
@@ -440,9 +440,9 @@ object StintSequenceOptimizer {
                     "AUTO-MOD: AKTIV-SATZRAHMEN"
                 },
                 modifiedConstraintDe = if (translationRiskDetected) {
-                    "Direkt-Abruf (<5s): Bilden Sie sofort 1 eigenen Satz für ${selectedTrack.shortLabel} laut, bevor Sie die Karte umdrehen."
+                    "Direkt-Abruf (<5s): Bilde sofort 1 eigenen Satz für ${selectedTrack.shortLabel} laut, bevor du die Karte umdrehst."
                 } else {
-                    "Satzrahmen statt Einzelwort: Achten Sie beim Umdrehen exakt auf Kasus-Regierung und Funktionsverb."
+                    "Satzrahmen statt Einzelwort: Achte beim Umdrehen exakt auf Kasus-Regierung und Funktionsverb."
                 },
                 targetLatencySeconds = 5,
                 recommendedAudioRate = 1.0f,
@@ -480,14 +480,14 @@ object StintSequenceOptimizer {
 
             val unitAdaptation = BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: ${selectedTrack.shortLabel.uppercase()}-TRANSFER",
-                modifiedConstraintDe = "Struktur-Modifikation: Übertragen Sie das Vorher→Nachher-Muster mental auf ${
+                modifiedConstraintDe = "Struktur-Modifikation: Übertrage das Vorher→Nachher-Muster mental auf ${
                     when (selectedTrack) {
                         ContextTrack.ENGINEERING -> "ein technisches AMG/911-Abstimmungsmeeting"
                         ContextTrack.COACHING -> "eine präzise BVB/F-Jugend-Spielanalyse"
                         ContextTrack.SOCIAL -> "eine spontane Diskussion im Freundeskreis in Esslingen"
                         ContextTrack.GENERAL -> "eine souveräne C1-Alltagsverhandlung"
                     }
-                } und lösen Sie danach den Satzklammer-Snap fehlerfrei.",
+                } und löse danach den Satzklammer-Snap fehlerfrei.",
                 targetLatencySeconds = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 12 else 8,
                 recommendedAudioRate = 0.98f,
                 scaffoldingLevel = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 2 else 1
@@ -561,7 +561,7 @@ object StintSequenceOptimizer {
                         evPerMinute = precisionEvpm,
                         adaptation = BeatAdaptationSpec(
                             adaptationBadge = "AUTO-MOD: PRÄZISION + REFORMULIERUNG",
-                            modifiedConstraintDe = "Produzieren Sie zuerst frei, vergleichen Sie dann mit dem Muster und reformulieren Sie Ihre Antwort in einem Zug fehlerfrei.",
+                            modifiedConstraintDe = "Produziere zuerst frei, vergleiche dann mit dem Muster und reformuliere deine Antwort in einem Zug fehlerfrei.",
                             targetLatencySeconds = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 12 else 8,
                             recommendedAudioRate = 1.0f,
                             scaffoldingLevel = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 2 else 1
@@ -624,7 +624,7 @@ object StintSequenceOptimizer {
                     evPerMinute = medEvpm,
                     adaptation = BeatAdaptationSpec(
                         adaptationBadge = "AUTO-MOD: KONJUNKTIV-DISTANZ",
-                        modifiedConstraintDe = "Präzisions-Filter: Komprimieren Sie die 3 Kernfakten ohne wörtliches Nachsprechen und nutzen Sie mindestens 1 indirekte Redewendung oder Nominalphrase.",
+                        modifiedConstraintDe = "Präzisions-Filter: Komprimiere die 3 Kernfakten ohne wörtliches Nachsprechen und nutze mindestens 1 indirekte Redewendung oder Nominalphrase.",
                         targetLatencySeconds = 9,
                         recommendedAudioRate = 1.0f,
                         scaffoldingLevel = 1
@@ -649,7 +649,7 @@ object StintSequenceOptimizer {
                     prompt.phoneticFocusWords.joinToString("\n") { word ->
                         "${word.word} [${word.ipa}]: ${word.tipDe}"
                     },
-                instructionDe = "Sprechen Sie den Zielsatz, nehmen Sie sich auf und reagieren Sie danach frei auf die Situation.",
+                instructionDe = "Sprich den Zielsatz, nimm dich auf und reagiere danach frei auf die Situation.",
                 targetObjectiveDe = "Verständliche Aussprache und situationsgerechtes Register.",
                 sourceResourceTitle = "Eigene fiktive Ausspracheübung"
             )
@@ -941,7 +941,7 @@ object StintSequenceOptimizer {
             )
             else -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 1.05× STUDIO-DIALOG",
-                modifiedConstraintDe = "Blind-First Fokus: Achten Sie gezielt auf verschliffene Endungen ($reductionCount Kurzformen) vor dem Öffnen der Sprechblasen.",
+                modifiedConstraintDe = "Blind-First Fokus: Achte gezielt auf verschliffene Endungen ($reductionCount Kurzformen) vor dem Öffnen der Sprechblasen.",
                 targetLatencySeconds = 8,
                 recommendedAudioRate = 1.05f,
                 scaffoldingLevel = 1
