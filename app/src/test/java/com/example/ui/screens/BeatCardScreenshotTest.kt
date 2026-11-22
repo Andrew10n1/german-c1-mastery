@@ -146,7 +146,7 @@ class BeatCardScreenshotTest {
                 tapText(context.c1Phrase.take(30))
             }
             tapTag("visual_to_recall")
-            tapText(deck.microCheck.options[deck.microCheck.correctIndex].take(30))
+            tapTag("visual_recall_${deck.microCheck.correctIndex}")
             tapTag("visual_to_puzzle")
             tapText("Weiter zum Wortschatz")
         }
@@ -302,7 +302,7 @@ class BeatCardScreenshotTest {
         val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.first()
         tapText(context.c1Phrase.take(30))
         tapTag("visual_to_recall")
-        tapText(deck.microCheck.options[deck.microCheck.correctIndex].take(30))
+        tapTag("visual_recall_${deck.microCheck.correctIndex}")
         shot("pilot_02_deck_recall")
         tapTag("visual_to_puzzle")
         shot("pilot_03_puzzle")
