@@ -26,6 +26,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Create ephemeral CI debug keystore (runner-only, never committed)
+        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
+        # standard androiddebugkey credentials). Supply that file on the runner only;
+        # no real signing credential is created, changed, or uploaded.
+        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
