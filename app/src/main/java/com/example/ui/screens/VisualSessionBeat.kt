@@ -1109,7 +1109,7 @@ private fun renderVisualProductionBeat(
                         }
                         Column {
                             Text("FREIE PRODUKTION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                            Text(exercise.situationDe ?: "Sprechen Sie über...", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                            Text(exercise.situationDe ?: "Sprich frei über...", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                         }
                     }
 
@@ -1131,7 +1131,7 @@ private fun renderVisualProductionBeat(
                                 Box(modifier = Modifier.width(24.dp).height(2.dp).background(pillarColor.copy(alpha = 0.4f)))
                             }
                             Text(
-                                text = exercise.promptDe ?: "Formulieren Sie einen C1-Satz zu dieser Situation.",
+                                text = exercise.promptDe ?: "Formuliere einen C1-Satz zu dieser Situation.",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = palette.textPrimary
                             )
@@ -1530,7 +1530,7 @@ private fun renderVisualTransferBeat(
                 }
 
                 Text(
-                    "Rufen Sie die Struktur aus der letzten Sitzung ab – ohne Vorlage.",
+                    "Ruf die Struktur aus der letzten Sitzung ab – ohne Vorlage.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = palette.textPrimary
                 )
@@ -1553,7 +1553,7 @@ private fun renderVisualTransferBeat(
                             Box(modifier = Modifier.width(24.dp).height(2.dp).background(palette.goldAccent.copy(alpha = 0.4f)))
                         }
                         Text(
-                            beat.personalizedExercise?.promptDe ?: "Wenden Sie das Gelernte in einem neuen Kontext an.",
+                            beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                             color = palette.textPrimary
                         )
