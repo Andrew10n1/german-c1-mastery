@@ -45,7 +45,8 @@ data class ContentGateCandidate(
     val trapNote: String,
     val archetype: ErrorArchetype? = null,
     val pillar: C1Pillar? = null,
-    val visualDiagram: VisualDiagramType? = null
+    val visualDiagram: VisualDiagramType? = null,
+    val assessedSkillId: String? = null
 )
 
 data class ContentGateModelReview(
@@ -281,7 +282,7 @@ object ContentGate {
             "difficulty_range" to (candidate.difficulty in 1..4),
             "length_limits" to (
                 candidate.promptDe.length <= PROMPT_MAX_LENGTH &&
-                    candidate.contextSnippet.length <= CONTEXT_MAX_LENGTH &&
+                    candidate.contextSnippet.length <= (if (candidate.assessedSkillId == "READING") 12_000 else CONTEXT_MAX_LENGTH) &&
                     candidate.options.all { it.length <= OPTION_MAX_LENGTH } &&
                     candidate.explanationDe.length <= EXPLANATION_MAX_LENGTH &&
                     candidate.explanationEn.length <= EXPLANATION_MAX_LENGTH &&

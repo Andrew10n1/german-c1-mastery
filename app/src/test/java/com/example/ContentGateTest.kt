@@ -23,6 +23,16 @@ class ContentGateTest {
     }
 
     @Test
+    fun onlyAssessedReadingGetsTheLongPassageContextLimit() {
+        val base = candidate().copy(contextSnippet = "a".repeat(7_000))
+        assertFalse(ContentGate.evaluate(base, null).report.checks.getValue("length_limits"))
+        assertTrue(ContentGate.evaluate(base.copy(assessedSkillId = "READING"), null).report.checks.getValue("length_limits"))
+        assertFalse(ContentGate.evaluate(base.copy(assessedSkillId = "GRAMMAR"), null).report.checks.getValue("length_limits"))
+        assertFalse(ContentGate.evaluate(base.copy(assessedSkillId = "READING", contextSnippet = "a".repeat(12_001)), null).report.checks.getValue("length_limits"))
+        assertFalse(ContentGate.evaluate(base.copy(assessedSkillId = "READING", promptDe = "a".repeat(1_001)), null).report.checks.getValue("length_limits"))
+    }
+
+    @Test
     fun deterministic_defect_cases_are_rejected() {
         val valid = candidate()
         val defects = listOf(

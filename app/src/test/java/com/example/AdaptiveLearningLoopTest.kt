@@ -655,7 +655,10 @@ class AdaptiveLearningLoopTest {
             verbinden und ihre Angebote an den konkreten Bedürfnissen der Bevölkerung auszurichten.
             Eine rein technische Modernisierung reicht dafür ebenso wenig aus wie die bloße Bewahrung
             gewohnter Strukturen. Entscheidend ist, ob die Einrichtung Teilhabe tatsächlich erleichtert.
-        """.trimIndent()
+        """.trimIndent().let { text ->
+            // Test-only repeated fixture: exercises length validation, not linguistic/content quality.
+            List(6) { text }.joinToString("\n\n")
+        }
         val firstItems = readingItems("reading-v1", passage)
         val readingGemini = GeminiC1Service(AdaptiveGeminiJsonClient { error("No network call expected.") })
         readingGemini.validateSharedReadingPassage(firstItems)

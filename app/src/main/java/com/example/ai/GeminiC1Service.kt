@@ -210,7 +210,9 @@ class GeminiC1Service(
                     difficulty = requiredInteger(obj, "difficulty", 2, 4),
                     archetype = dominantArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
                     promptDe = requiredString(obj, "promptDe"),
-                    contextSnippet = requiredString(obj, "contextSnippet"),
+                    contextSnippet = if (remediationPlan?.skill == C1SkillDomain.READING && root.has("readingPassage")) {
+                        requiredString(root, "readingPassage")
+                    } else requiredString(obj, "contextSnippet"),
                     options = opts,
                     correctIndex = requiredInteger(obj, "correctIndex", 0, 3),
                     visualDiagram = diagramForPillar(focusPillar),
@@ -287,8 +289,10 @@ class GeminiC1Service(
             val taskInstructions = if (remediationPlan?.skill == C1SkillDomain.READING) {
                 """
                 This is a scored reading-comprehension intervention, not a grammar cloze.
-                Write one original German C1 passage of 100-180 words in contextSnippet and repeat
-                that exact passage in all three items. Do not copy or closely paraphrase the cited source.
+                Write one original German C1 passage of 600-900 words in a top-level readingPassage field.
+                Use developed argumentation, complex syntax, precise references and natural idiomatic German.
+                Keep that passage out of the individual item objects to avoid repeating a long text.
+                It must be original and explicitly KI-generiert, not a purported copy of the cited article. Do not copy or closely paraphrase the cited source.
                 Write three distinct questions: main claim, argument/evidence relationship, and a
                 defensible inference. Each item must be answerable from that passage alone, with one
                 defensible answer and distractors contradicted or unsupported by the passage.
@@ -313,6 +317,9 @@ class GeminiC1Service(
                 $answerQualityInstruction
                 - concise German & English explanations and a trapNote.
                 Return {"items":[{"promptDe":"...","contextSnippet":"...","options":["...","...","...","..."],"correctIndex":0,"difficulty":1,"explanationDe":"...","explanationEn":"...","trapNote":"..."}]} with exactly three items.
+                For reading tasks additionally return the single shared readingPassage field and omit contextSnippet from each item.
+                Use comparable option lengths. Do not make the correct answer consistently longer, more detailed or more cautious.
+                Distribute correct answer positions; avoid position-based shortcuts.
                 Do not fabricate learner errors or scores absent from the diagnostic evidence.
             """.trimIndent()
 
@@ -375,8 +382,8 @@ class GeminiC1Service(
         require(passages.size == 1) { "All reading questions must use the same passage." }
         val passage = passages.single()
         val wordCount = passage.split(Regex("\\s+")).count { it.isNotBlank() }
-        require(wordCount in 80..220 && passage.length <= 2_000) {
-            "The reading passage must contain 80-220 words."
+        require(wordCount in 600..900 && passage.length <= 12_000) {
+            "The reading passage must contain 600-900 words, not an RSS teaser."
         }
         require(items.map { it.promptDe.trim() }.distinct().size == items.size) {
             "Reading questions must assess distinct comprehension targets."
@@ -791,7 +798,8 @@ class GeminiC1Service(
                         trapNote = item.trapNote,
                         archetype = item.archetype,
                         pillar = item.pillar,
-                        visualDiagram = item.visualDiagram
+                        visualDiagram = item.visualDiagram,
+                        assessedSkillId = skill?.id
                     ),
                     modelReview,
                     C1CurriculumRepository(null) // For duplicate detection against static curriculum
