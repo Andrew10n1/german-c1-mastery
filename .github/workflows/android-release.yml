@@ -40,17 +40,26 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Create temporary debug signing key
+      - name: Prepare signing key
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
         run: |
-          keytool -genkeypair -noprompt \
-            -keystore "$GITHUB_WORKSPACE/debug.keystore" \
-            -storepass android \
-            -keypass android \
-            -alias androiddebugkey \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
+          if [ -n "$STABLE_KEYSTORE_B64" ]; then
+            # Stable key: every release is signed identically, so updates install over each other.
+            echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+          else
+            echo "::warning::No ANDROID_STABLE_KEYSTORE_B64 secret; using a throwaway key. Updates will need an uninstall."
+            keytool -genkeypair -noprompt \
+              -keystore "$GITHUB_WORKSPACE/debug.keystore" \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android | grep -i "sha-256\|androiddebugkey"
 
       - name: Build APK
         run: gradle --no-daemon assemblePersonal
@@ -67,5 +76,5 @@ jobs:
             Installable Android APK (R8-optimised, arm64) for German C1 Mastery.
 
             Build: GitHub Actions / Android Gradle
-            Signing: CI-generated debug key. This build is installable; updates signed by a different CI run may require uninstalling the previous version first.
+            Signing: stable project key (kept as a repository secret), so future releases update over this one. The first install over an older build signed with a different key needs an uninstall, which erases local app data.
           files: app/build/outputs/apk/personal/app-personal.apk
