@@ -796,6 +796,59 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         assertEquals(passage.id, result.recorded?.first)
     }
 
+    @Test fun pilotPuzzleNonSolvedOrderStableAndWrongIcon() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val deck = unit.visualDeck!!
+        val puzzle = deck.clausePuzzle
+        val result = Result()
+        renderPilot(0, result)
+        repeat(deck.steps.size) { tapTag("visual_next_idea") }
+        val context = deck.contextTransforms[unit.subjectTrack ?: com.example.domain.model.ContextTrack.GENERAL]
+            ?: deck.contextTransforms.values.first()
+        tapText(context.c1Phrase.take(30))
+        tapTag("visual_to_recall")
+        tapTag("visual_recall_${deck.microCheck.correctIndex}")
+        tapTag("visual_to_puzzle")
+
+        fun poolTilesInVisualOrder(): List<String> =
+            puzzle.tiles.indices
+                .map { idx -> compose.onNodeWithTag("puzzle_tile_$idx").fetchSemanticsNode() }
+                .sortedWith(compareBy({ kotlin.math.round(it.boundsInRoot.top / 4f) }, { it.boundsInRoot.left }))
+                .map { node ->
+                    node.config[SemanticsProperties.Text].joinToString("") { it.text }
+                }
+
+        val initialVisualOrder = poolTilesInVisualOrder()
+        assertEquals(puzzle.tiles, initialVisualOrder)
+        assertTrue("Initial pool order must not be the solved target order", initialVisualOrder != puzzle.targetOrder)
+
+        // Tap a tile (triggers recomposition), then reset (triggers another recomposition),
+        // and prove the tile pool order remained completely stable.
+        tapTag("puzzle_tile_0")
+        assertEquals(initialVisualOrder, poolTilesInVisualOrder())
+        tapText("Reset")
+        assertEquals(initialVisualOrder, poolTilesInVisualOrder())
+
+        // Wrong submission shows wrong-answer icon (not check-circle).
+        val wrongTiles = listOf(puzzle.targetOrder.last()) + puzzle.targetOrder.dropLast(1)
+        wrongTiles.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
+        tapText("Prüfen")
+        compose.onNodeWithText("Ziel-Reihenfolge:", substring = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_wrong", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_solved", useUnmergedTree = true).assertDoesNotExist()
+        shot("pilot_03_puzzle_wrong")
+
+        // Correct submission switches to solved icon.
+        tapText("Reset")
+        puzzle.targetOrder.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
+        tapText("Prüfen")
+        compose.onNodeWithText("Perfekte C1-Satzklammer!", substring = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_solved", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_wrong", useUnmergedTree = true).assertDoesNotExist()
+        shot("pilot_03_puzzle_solved")
+    }
+
+
     @Test fun pilotHighlightedWordTapOpensCuratedGloss() {
         // #11 pilot interaction: in the REAL reading beat, tapping a highlighted
         // key term must open its exact curated annotation below AND forward the exact
