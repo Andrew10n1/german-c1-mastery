@@ -117,7 +117,8 @@ object AuthenticArticleLessonEngine {
         article: GermanLearningResource,
         mission: AuthenticListeningMission?,
         weakPillars: Set<C1Pillar>,
-        epochDay: Long
+        epochDay: Long,
+        busyDay: Boolean = false
     ): ArticleLessonPlan {
         val lessonKey = "artlesson_${epochDay}_${AuthenticLessonStore.fingerprint(article.id).take(16)}"
         val pillar = mission?.mappedPillar ?: weakPillars.firstOrNull() ?: C1Pillar.RHETORIK
@@ -224,7 +225,7 @@ object AuthenticArticleLessonEngine {
                 beatType = DailyBeatType.NATIVE_MEDIA_IMMERSION,
                 title = "Hören: ${m.title}",
                 controllerReason = "Hörvertiefung aus ${m.sourceName} · eigenständiger Beitrag, kein Begleitmaterial zum Artikel",
-                estimatedMinutes = 8,
+                estimatedMinutes = if (busyDay) 7 else 8,
                 targetPillar = pillar,
                 evPerMinute = 18f,
                 adaptation = BeatAdaptationSpec(
@@ -265,7 +266,7 @@ object AuthenticArticleLessonEngine {
             beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
             title = "Produzieren: Position zu ${article.title}",
             reason = "Spontane Stellungnahme zum Gelesenen · ohne Vorbereitung",
-            minutes = 10,
+            minutes = if (busyDay) 8 else 10,
             evpm = 17f,
             badge = "AUTHENTIC LESSON · PRODUZIEREN",
             constraintDe = "Antworten Sie ohne Vorbereitung und beziehen Sie klar Position.",
@@ -317,13 +318,25 @@ object AuthenticArticleLessonEngine {
             )
         )
 
+        // Busy-day mode (doc: "the minimum should be 20 minutes, not zero;
+        // preserve speaking, listening and vocabulary retrieval first"):
+        // drop the visual-discovery and full-reading beats and compress the
+        // remaining three to a 20-minute session. Honestly labeled Kurztag.
+        val beats = if (busyDay) {
+            listOfNotNull(listen, produce, refine).map {
+                it.copy(controllerReason = "Kurztag-Version (20 Minuten) · ${it.controllerReason}")
+            }
+        } else {
+            listOfNotNull(discover, understand, listen, produce, refine)
+        }
+
         return ArticleLessonPlan(
             articleResourceId = article.id,
             pairedMissionId = mission?.id,
             epochDay = epochDay,
             title = article.title,
             sourceName = article.sourceName,
-            beats = listOfNotNull(discover, understand, listen, produce, refine)
+            beats = beats
         )
     }
 
@@ -332,13 +345,14 @@ object AuthenticArticleLessonEngine {
         missions: List<AuthenticListeningMission>,
         focusSkills: Set<C1SkillDomain>,
         weakPillars: Set<C1Pillar>,
-        epochDay: Long
+        epochDay: Long,
+        busyDay: Boolean = false
     ): ArticleLessonPlan? {
         // Sunday stays the review/adaptive day: no new authentic lesson.
         if (WeeklyRhythm.weekdayIndex(epochDay) == 6) return null
         val article = selectArticle(resources, focusSkills, epochDay) ?: return null
         val mission = selectPairedMission(missions, article, focusSkills, weakPillars, epochDay)
-        return assemble(article, mission, weakPillars, epochDay)
+        return assemble(article, mission, weakPillars, epochDay, busyDay)
     }
 
     /**

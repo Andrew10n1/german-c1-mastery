@@ -248,6 +248,24 @@ class AuthenticArticleLessonEngineTest {
     }
 
     @Test
+    fun `busy day compresses the lesson to a 20 minute listening-speaking-retrieval core`() {
+        val plan = AuthenticArticleLessonEngine.assemble(
+            articles.first(), missions.first(), emptySet(), 20780L, busyDay = true
+        )
+        // Doc: busy days preserve listening, speaking and vocabulary retrieval
+        // first - the visual-discovery and full-reading beats drop out.
+        assertEquals(3, plan.beats.size)
+        assertTrue(plan.beats.none { it.beatType == DailyBeatType.SPONTANEOUS_SPEAKING && it.authenticLessonStageOrdinal == 0 })
+        assertTrue(plan.beats.sumOf { it.estimatedMinutes } <= 20)
+        assertTrue(plan.beats.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION })
+        plan.beats.forEach {
+            assertTrue(it.controllerReason.startsWith("Kurztag-Version"))
+        }
+        // Stage ordinals stay stable so renderer and store keys do not shift.
+        assertEquals(listOf(2, 3, 4), plan.beats.map { it.authenticLessonStageOrdinal })
+    }
+
+    @Test
     fun `source role without trailing punctuation renders as a terminated sentence`() {
         // Fixture roleDe is "Rolle <id>" with no period; the context line must
         // not concatenate with the following sentence on screen.
