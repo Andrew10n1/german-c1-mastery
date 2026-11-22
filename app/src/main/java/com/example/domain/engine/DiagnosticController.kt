@@ -335,6 +335,75 @@ class DiagnosticController(
 
     fun getWritingPrompts() = curriculum.getWritingPrompts()
 
+    // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
+    // rounds, the loop computes deltas and verdicts, and every round is
+    // recorded as a valid learning observation so revision work feeds skill
+    // mastery honestly. MAX_ROUNDS_REACHED is an honest non-pass, not a fail.
+    private val writingRevisionLoop = WritingRevisionLoop()
+
+    /** Round 1 of a writing revision loop: assess the first draft. */
+    suspend fun submitWritingDraft(
+        prompt: AdaptiveProductionPrompt,
+        draft: String
+    ): Result<WritingRevisionStep> {
+        val assessed = geminiService.evaluateProductionPrompt(prompt, draft, learnerProfileProvider())
+        if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
+        val step = writingRevisionLoop.firstRound(draft, assessed.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    /**
+     * Round N: re-assess the revised draft against the previous round. An
+     * unchanged resubmission is refused before any evaluator call is spent.
+     */
+    suspend fun submitWritingRevision(
+        prompt: AdaptiveProductionPrompt,
+        previousRound: WritingRevisionRound,
+        revisedDraft: String
+    ): Result<WritingRevisionStep> {
+        if (writingRevisionLoop.isUnchanged(previousRound.draft, revisedDraft)) {
+            return Result.failure(IllegalStateException("The revision is unchanged from the previous draft."))
+        }
+        val evaluated = geminiService.evaluateWritingRevision(
+            prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
+        )
+        if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
+        val step = writingRevisionLoop.revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    private suspend fun recordWritingRevisionRound(
+        prompt: AdaptiveProductionPrompt,
+        step: WritingRevisionStep
+    ) {
+        val assessment = step.round.assessment
+        recordLearningObservation(
+            observationId = "writing-revision:${prompt.promptId}:round-${step.round.roundNumber}",
+            taskType = "WRITING_REVISION_ROUND",
+            itemVersion = "writing-revision-v1",
+            pillar = null,
+            scorePercent = assessment.scorePercent,
+            dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
+            rawEvidenceJson = JSONObject()
+                .put("promptId", prompt.promptId)
+                .put("roundNumber", step.round.roundNumber)
+                .put("outcome", step.outcome.name)
+                .put("dimensionDeltas", JSONObject(step.round.dimensionDeltas))
+                .put("overallDelta", step.round.overallDelta ?: JSONObject.NULL)
+                .put("addressedPreviousFeedback", step.round.addressedPreviousFeedback ?: JSONObject.NULL)
+                .put("focusDimensions", org.json.JSONArray(step.focusDimensions))
+                .put("feedbackDe", assessment.feedbackDe)
+                .put("nextStepDe", assessment.nextStepDe).toString(),
+            evaluatorVersion = assessment.evaluatorVersion,
+            confidence = assessment.confidence,
+            isValid = true,
+            promptId = prompt.promptId,
+            skillDomain = prompt.skill
+        )
+    }
+
     fun getAuthenticListeningMissions() = curriculum.getAuthenticListeningMissions()
 
     fun getReadingPassages() = curriculum.getReadingPassages()
