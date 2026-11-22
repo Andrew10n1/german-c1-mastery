@@ -223,11 +223,14 @@ class DiagnosticController(
         // Frequency backbone for new-card introduction order (steal #6).
         // If the asset is missing the queue silently keeps its old order -
         // an honest degradation, never a crash.
-        vocabularyRanker = runCatching {
-            context.applicationContext.assets.open("de_frequency_ranks.json")
-                .bufferedReader().use { it.readText() }
-        }.map { com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(it) }
-            .getOrNull()
+        vocabularyRanker = try {
+            com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(
+                context.applicationContext.assets.open("de_frequency_ranks.json")
+                    .bufferedReader().use { it.readText() }
+            )
+        } catch (e: Exception) {
+            null
+        }
     )
 
     val authenticLessons = lessonDao?.observeLessons()
