@@ -14,6 +14,7 @@ import com.example.domain.model.EmbeddedMicroCheck
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.FootballTacticalScenario
 import com.example.domain.model.ListeningEpisodeInfo
+import com.example.domain.model.UnitVideoInfo
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
