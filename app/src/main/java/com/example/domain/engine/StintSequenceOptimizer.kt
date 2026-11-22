@@ -902,9 +902,9 @@ object StintSequenceOptimizer {
         }
         val note = when {
             mistakesCount > 0 ->
-                "Controller hat Ihre letzten Fehlgriffe als Kontrast-Impulse geladen. Entscheiden Sie präzise nach Struktur-Signalwort."
+                "Controller hat deine letzten Fehlgriffe als Kontrast-Impulse geladen. Entscheide präzise nach Struktur-Signalwort."
             translationRisk ->
-                "Zielzeit <${targetSec}s pro Impuls: Erkennen Sie das deutsche Strukturmuster direkt, ohne innerlich ins Englische zu übersetzen."
+                "Zielzeit <${targetSec}s pro Impuls: Erkenne das deutsche Strukturmuster direkt, ohne innerlich ins Englische zu übersetzen."
             cognitiveLoad == CognitiveLoadLevel.FATIGUED ->
                 "Schwierigkeit um 1 Stufe stabilisiert für saubere Trefferquote trotz hoher kognitiver Last."
             else ->
@@ -927,14 +927,14 @@ object StintSequenceOptimizer {
         return when {
             cognitiveLoad == CognitiveLoadLevel.FATIGUED || pillarMastery < 52f -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 0.94× → 1.05× STUDIO-AUDIO",
-                modifiedConstraintDe = "Gemini Mehrsprecher-Audio: Hören Sie zuerst klar strukturiert auf Sprecherabsicht, danach im echten Umgangstempo ($reductionCount Reduktionen).",
+                modifiedConstraintDe = "Gemini Mehrsprecher-Audio: Höre zuerst klar strukturiert auf Sprecherabsicht, danach im echten Umgangstempo ($reductionCount Reduktionen).",
                 targetLatencySeconds = 10,
                 recommendedAudioRate = 0.94f,
                 scaffoldingLevel = 2
             )
             pillarMastery >= 72f -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 1.15× BLIND-SCHNELLSPRECH",
-                modifiedConstraintDe = "C1+ Echtzeit-Modus: Transkript gesperrt bei erhöhtem Sprechtempo — filtern Sie Subtext und Modalpartikeln beim ersten Hören.",
+                modifiedConstraintDe = "C1+ Echtzeit-Modus: Transkript gesperrt bei erhöhtem Sprechtempo — filtere Subtext und Modalpartikeln beim ersten Hören.",
                 targetLatencySeconds = 6,
                 recommendedAudioRate = 1.15f,
                 scaffoldingLevel = 0
@@ -963,7 +963,7 @@ object StintSequenceOptimizer {
         }
         val grammarConstraint = when {
             translationRisk ->
-                "Sofort-Einstieg ohne Übersetzen: Beginnen Sie mit einem natürlichen Gesprächsanker (z. B. „Ich schätze mal …“ / „Unterm Strich …“) + $trackFlavor."
+                "Sofort-Einstieg ohne Übersetzen: Beginne mit einem natürlichen Gesprächsanker (z. B. „Ich schätze mal …“ / „Unterm Strich …“) + $trackFlavor."
             dominantError == ErrorArchetype.WORD_ORDER_KLAMMER ->
                 "Live-Vorgabe (Satzklammer): Nutzen Sie 1 konzessive Struktur („Zwar …, allerdings …“) mit stabiler Verb-Endstellung ($trackFlavor)."
             dominantError == ErrorArchetype.CASE_GOVERNMENT ->
