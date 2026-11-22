@@ -24,7 +24,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -58,6 +70,15 @@ fun RoadmapPathScreen(
     stageImageUrls: Map<Int, String> = emptyMap()
 ) {
     val palette = LocalVibePalette.current
+    val motionEnabled = rememberEditorialMotionEnabled()
+    // Draw-on reveal: the whole path draws itself in on first composition.
+    var revealTarget by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) { revealTarget = 1f }
+    val pathReveal by animateFloatAsState(
+        targetValue = revealTarget,
+        animationSpec = tween(durationMillis = 900),
+        label = "roadmap_path_reveal"
+    )
     val stages = controlState.stagesRoadmap.sortedBy { it.stageIndex }
     val orderedUnits = stages.flatMap { it.units }
     val currentUnitId = orderedUnits.firstOrNull { it.completedStepsCount < UNIT_STEPS_TOTAL }?.unit?.id
@@ -82,7 +103,7 @@ fun RoadmapPathScreen(
 
         var runningIndex = -1
         stages.forEach { stage ->
-            StageHeaderCard(stage, imageUrl = stageImageUrls[stage.stageIndex])
+            StageHeaderCard(stage, imageUrl = stageImageUrls[stage.stageIndex], motionEnabled = motionEnabled)
             stage.units.forEachIndexed { unitIndex, item ->
                 runningIndex += 1
                 val state = when {
@@ -96,10 +117,11 @@ fun RoadmapPathScreen(
                     state = state,
                     nodeOnRight = unitIndex % 2 == 0,
                     imageUrl = unitImageUrls[item.unit.id],
+                    motionEnabled = motionEnabled,
                     onStart = if (state == RoadmapNodeState.CURRENT) onStartCurrentUnit else null
                 )
                 if (unitIndex < stage.units.lastIndex) {
-                    DottedConnector(tiltRight = unitIndex % 2 == 0)
+                    DottedConnector(tiltRight = unitIndex % 2 == 0, reveal = if (motionEnabled) pathReveal else 1f)
                 }
             }
         }
@@ -107,8 +129,18 @@ fun RoadmapPathScreen(
 }
 
 @Composable
-private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null) {
+private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, motionEnabled: Boolean = true) {
     val palette = LocalVibePalette.current
+    // Slow editorial drift keeps the strip alive without reading as game-y.
+    val drift = if (motionEnabled) {
+        val transition = rememberInfiniteTransition(label = "stage_strip_drift")
+        transition.animateFloat(
+            initialValue = -6f,
+            targetValue = 6f,
+            animationSpec = infiniteRepeatable(tween(9000), RepeatMode.Reverse),
+            label = "stage_strip_drift_x"
+        ).value
+    } else 0f
     DsCard {
         if (imageUrl != null) {
             AsyncImage(
@@ -119,6 +151,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null) 
                     .fillMaxWidth()
                     .height(120.dp)
                     .clip(RoundedCornerShape(16.dp))
+                    .offset(x = drift.dp)
             )
         }
         Text(
@@ -159,13 +192,14 @@ private fun RoadmapNodeRow(
     state: RoadmapNodeState,
     nodeOnRight: Boolean,
     imageUrl: String? = null,
+    motionEnabled: Boolean = true,
     onStart: (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
     val pillarColor = pillarAccentColor(item.unit.mappedPillar)
 
     val node: @Composable () -> Unit = {
-        RoadmapNodeCircle(item = item, state = state, pillarColor = pillarColor, imageUrl = imageUrl, onStart = onStart)
+        RoadmapNodeCircle(item = item, state = state, pillarColor = pillarColor, imageUrl = imageUrl, motionEnabled = motionEnabled, onStart = onStart)
     }
     val label: @Composable () -> Unit = {
         Column(
@@ -229,8 +263,19 @@ private fun RoadmapNodeCircle(
     state: RoadmapNodeState,
     pillarColor: androidx.compose.ui.graphics.Color,
     imageUrl: String? = null,
+    motionEnabled: Boolean = true,
     onStart: (() -> Unit)?
 ) {
+    // Subtle pulse on the current node's lime ring.
+    val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT) {
+        val transition = rememberInfiniteTransition(label = "node_pulse")
+        transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.08f,
+            animationSpec = infiniteRepeatable(tween(1400), RepeatMode.Reverse),
+            label = "node_pulse_scale"
+        ).value
+    } else 1f
     val palette = LocalVibePalette.current
     val bg = when (state) {
         RoadmapNodeState.DONE -> pillarColor
@@ -248,7 +293,7 @@ private fun RoadmapNodeCircle(
             color = bg,
             border = borderColor?.let { androidx.compose.foundation.BorderStroke(2.5.dp, it) },
             modifier = Modifier
-                .size(64.dp)
+                .size((64 * pulse).dp)
                 .testTag("roadmap_node_${item.unit.id}")
                 .then(if (onStart != null) Modifier.clickable(onClick = onStart) else Modifier)
         ) {
@@ -317,7 +362,7 @@ private fun RoadmapNodeCircle(
 }
 
 @Composable
-private fun DottedConnector(tiltRight: Boolean) {
+private fun DottedConnector(tiltRight: Boolean, reveal: Float = 1f) {
     val palette = LocalVibePalette.current
     Canvas(
         modifier = Modifier
@@ -330,10 +375,26 @@ private fun DottedConnector(tiltRight: Boolean) {
         drawLine(
             color = palette.textSecondary.copy(alpha = 0.35f),
             start = Offset(startX, 0f),
-            end = Offset(endX, size.height),
+            end = Offset(startX + (endX - startX) * reveal, size.height * reveal),
             strokeWidth = 3.dp.toPx(),
             cap = StrokeCap.Round,
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 14f), 0f)
         )
+    }
+}
+
+
+/** True unless the device has animations disabled (animator duration scale 0). */
+@Composable
+private fun rememberEditorialMotionEnabled(): Boolean {
+    val context = LocalContext.current
+    return remember {
+        runCatching {
+            android.provider.Settings.Global.getFloat(
+                context.contentResolver,
+                android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f
+            ) > 0f
+        }.getOrDefault(true)
     }
 }
