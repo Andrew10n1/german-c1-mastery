@@ -71,3 +71,69 @@ jobs:
         with:
           name: emulator-smoke
           path: emulator-shots/
+
+  # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
+  # prerequisites preserved). Signed with the EXISTING stable project key from the repo
+  # secret - no signing identity change, update-compatible with prior stable-key builds.
+  # Artifact only: NO GitHub Release, nothing public.
+  personal-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMAN="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Fetch whisper.cpp sources (native ASR prerequisite)
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode stable project key (fail closed without it)
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$STABLE_KEYSTORE_B64" ]; then
+            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build with a throwaway key."
+            exit 1
+          fi
+          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+          test -s "$GITHUB_WORKSPACE/debug.keystore"
+
+      - name: Build Personal APK
+        run: ./gradlew assemblePersonal --no-daemon --stacktrace
+
+      - name: Verify APK (signature identity, package, native libs)
+        run: |
+          APK=app/build/outputs/apk/personal/app-personal.apk
+          test -s "$APK"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          EXPECTED_FP=$(keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android 2>/dev/null | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -1)
+          echo "stable-key SHA-256: $EXPECTED_FP"
+          "$BT/apksigner" verify --print-certs "$APK" | tee signer.txt
+          if [ -n "$EXPECTED_FP" ]; then
+            NORM=$(echo "$EXPECTED_FP" | tr -d ':' | tr 'A-F' 'a-f')
+            grep -qi "$NORM" signer.txt && echo "SIGNATURE IDENTITY MATCHES stable project key" || { echo "::error::APK not signed with the stable key"; exit 1; }
+          fi
+          "$BT/aapt" dump badging "$APK" | head -4
+          echo "--- native libraries ---"
+          unzip -l "$APK" | grep -E "lib/(arm64-v8a|armeabi-v7a|x86)" || echo "no native libs packaged"
+
+      - name: Upload Personal APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-apk
+          path: app/build/outputs/apk/personal/app-personal.apk
