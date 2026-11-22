@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# JNI: whisper.cpp bridge. Native symbols are bound by class + method name.
+-keep class com.example.audio.WhisperRecognizer { native <methods>; }
+-keepclasseswithmembernames class * { native <methods>; }
+# Room (generated impls are referenced reflectively by name)
+-keep class * extends androidx.room.RoomDatabase
+-dontwarn kotlinx.coroutines.debug.**

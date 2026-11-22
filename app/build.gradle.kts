@@ -23,7 +23,12 @@ android {
 
     // NDK configuration for whisper.cpp
     ndk {
-      abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+      // Personal build: arm64 only (every current phone). Pass -PallAbis=true for emulators / 32-bit.
+      if (project.hasProperty("allAbis")) {
+        abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+      } else {
+        abiFilters.add("arm64-v8a")
+      }
     }
   }
 
@@ -48,11 +53,18 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")
+    }
+    // Installable, R8-optimised build signed with the debug key (no upload keystore needed).
+    create("personal") {
+      initWith(getByName("release"))
+      signingConfig = signingConfigs.getByName("debugConfig")
+      matchingFallbacks += listOf("release")
     }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in

@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
@@ -321,8 +322,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
+    // Room re-emits on any table write and several tables change together after one answer.
+    // Collapse those bursts so buildMasterControlState,
+    // a heavy function, runs once per burst instead of once per table.
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    private val debouncedControlStateSources = controlStateSources
+        .debounce(120L)
+
     val controlState: StateFlow<MasterControlState?> = combine(
-        controlStateSources,
+        debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder
     ) { sources, durationOverride, manualOrder ->
@@ -580,6 +588,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var creatingAdaptivePlanKey: String? = null
 
     init {
+        viewModelScope.launch(Dispatchers.IO) {
+            diagnosticController.warmUpCurriculum()
+        }
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
         }

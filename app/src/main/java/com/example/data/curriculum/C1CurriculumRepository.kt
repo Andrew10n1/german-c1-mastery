@@ -69,6 +69,19 @@ class C1CurriculumRepository(context: Context? = null) {
         )
     }
 
+    /**
+     * Parse the three asset bundles in parallel and build the merged pools, off the main thread,
+     * so the first screen never waits on JSON parsing. Safe to call repeatedly (lazy is synchronized).
+     */
+    fun warmUp() {
+        val loaders: List<() -> Any> = listOf({ bundle }, { yearExpansion }, { personalizedBundle })
+        val threads = loaders.map { load -> Thread { runCatching { load() } }.apply { isDaemon = true; start() } }
+        threads.forEach { it.join() }
+        mergedQuiz
+        mergedVocab
+        allExercisesCache
+    }
+
     fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
 
     fun getAssessmentTasks(): List<C1AssessmentTask> = yearExpansion.assessmentTasks

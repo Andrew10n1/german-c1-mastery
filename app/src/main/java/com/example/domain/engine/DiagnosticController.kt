@@ -659,6 +659,9 @@ class DiagnosticController(
         )
     }
 
+    /** Preload bundled curriculum off the main thread (parallel parse). */
+    fun warmUpCurriculum() = curriculum.warmUp()
+
     suspend fun ensureInitialized() {
         val existingPillars = dao.getAllPillarMasteryOnce()
         val now = System.currentTimeMillis()

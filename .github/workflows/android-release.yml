@@ -53,10 +53,10 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build APK
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assemblePersonal
 
       - name: Verify APK exists
-        run: test -s app/build/outputs/apk/debug/app-debug.apk
+        run: test -s app/build/outputs/apk/personal/app-personal.apk
 
       - name: Create GitHub Release and attach APK
         uses: softprops/action-gh-release@v2
@@ -64,8 +64,8 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: German C1 Mastery ${{ github.ref_name }}
           body: |
-            Installable Android debug APK for German C1 Mastery.
+            Installable Android APK (R8-optimised, arm64) for German C1 Mastery.
 
             Build: GitHub Actions / Android Gradle
             Signing: CI-generated debug key. This build is installable; updates signed by a different CI run may require uninstalling the previous version first.
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/personal/app-personal.apk
