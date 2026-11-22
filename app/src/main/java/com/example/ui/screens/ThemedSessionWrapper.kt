@@ -323,11 +323,14 @@ private fun SessionFooter(
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
-            Text(
-                text = "FOKUS: ${controlState.cognitiveLoad.label}",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = palette.textSecondary
-            )
+            // UNKNOWN load means "no telemetry yet" — never show "Unbekannt".
+            if (controlState.cognitiveLoad != com.example.domain.model.CognitiveLoadLevel.UNKNOWN) {
+                Text(
+                    text = "FOKUS: ${controlState.cognitiveLoad.label}",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                    color = palette.textSecondary
+                )
+            }
             Text(
                 text = "Strategie: ${controlState.strategyMode.title}",
                 style = MaterialTheme.typography.labelSmall,

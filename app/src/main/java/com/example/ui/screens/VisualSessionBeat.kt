@@ -61,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -205,6 +206,14 @@ fun VisualSessionBeat(
                             }
                         )
                     }
+                } else if (!beatHasRenderableContent(
+                        beat,
+                        moduleAvailable = controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
+                    )
+                ) {
+                    // Fresh install / cold start: the queue holds beats whose
+                    // payloads are not loaded yet. Honest state, never blank.
+                    VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor)
                 } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
                         val module = controlState.orderedModules
@@ -319,6 +328,73 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
     else -> VisualBeatType.VISUAL_LESSON
 }
 
+/**
+ * Content gate: does this beat have anything renderable? Fresh installs and
+ * cold starts can queue beats whose payloads are not loaded yet; without this
+ * gate the session renders chrome over a blank body. A beat that fails the
+ * gate gets an honest unavailable state, never empty space.
+ */
+internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: Boolean): Boolean =
+    when (resolveVisualBeatType(beat)) {
+        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || moduleAvailable
+        VisualBeatType.VISUAL_STORY -> beat.personalizedExercise != null
+        VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
+        VisualBeatType.VISUAL_PRODUCTION ->
+            beat.writingPrompt != null || beat.personalizedExercise != null ||
+                beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_SITUATION ->
+            beat.personalizedExercise != null || beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
+        VisualBeatType.VISUAL_TRANSFER -> true
+    }
+
+private fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
+    VisualBeatType.VISUAL_LESSON -> AppIcon.READING
+    VisualBeatType.VISUAL_STORY -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEMORY -> AppIcon.SRS
+    VisualBeatType.VISUAL_PRODUCTION -> AppIcon.WRITING
+    VisualBeatType.VISUAL_SITUATION -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEDIA -> AppIcon.LISTENING
+    VisualBeatType.VISUAL_TRANSFER -> AppIcon.TRANSFER
+}
+
+@Composable
+private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+    ) {
+        Column(
+            modifier = Modifier.padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            DsIconChip(
+                icon = iconForEmptyBeat(beat),
+                mood = pillarMood(beat.targetPillar),
+                size = 56.dp
+            )
+            Text(
+                text = "Dieser Schritt ist noch nicht bereit",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar. Tippe auf Weiter — deine Session läuft normal weiter.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
 /** Map a learning pillar to the nearest ds mood for accent-driven chrome. */
 private fun pillarMood(pillar: C1Pillar): DsMood = when (pillar) {
     C1Pillar.NOMINALISIERUNG -> DsMood.PRIMARY
@@ -362,6 +438,7 @@ private fun VisualBeatTopBar(
             ) {
                 Box(
                     modifier = Modifier
+                        .testTag("session_close_btn")
                         .clip(RoundedCornerShape(12.dp))
                         .clickable(onClick = onClose)
                 ) {
@@ -375,7 +452,7 @@ private fun VisualBeatTopBar(
                 DsLinearProgress(
                     progress = (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
                     mood = pillarMood(beat.targetPillar),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f).testTag("session_progress_bar")
                 )
 
                 Surface(
@@ -488,14 +565,14 @@ private fun renderVisualLessonBeat(
                             color = palette.cardSurface
                         ) {
                             Text(
-                                "Der Langtext ist ausgeblendet. Beantworten Sie jede Frage zunächst aus dem Gedächtnis; öffnen Sie den Text nur zur Quelleprüfung.",
+                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
                                 modifier = Modifier.padding(12.dp),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
                             )
                         }
                         DsGhostAction(
-                            text = "Text zur Quelleprüfung erneut öffnen",
+                            text = "Text zum Nachprüfen öffnen",
                             onClick = { retrievalMode = false }
                         )
                     }
@@ -607,16 +684,54 @@ private fun renderVisualMemoryBeat(
     onRateCard: (C1VocabCard, Int) -> Unit,
     onComplete: () -> Unit
 ) {
-    // For embedded version, show a sample card
-    // Full version would navigate to SrsVisualTrainerScreen
-    beat.srsCards.firstOrNull { it.card.pillar == beat.targetPillar }?.card?.let { card ->
+    // Imprint-style mini-deck: every queued card for this pillar, one card
+    // on stage at a time with deck progress — not a single sample card.
+    val deck = remember(beat.id) {
+        beat.srsCards.filter { it.card.pillar == beat.targetPillar }
+            .ifEmpty { beat.srsCards }
+    }
+    if (deck.isEmpty()) return
+    val palette = LocalVibePalette.current
+    var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
+    val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                deck.indices.take(12).forEach { i ->
+                    Box(
+                        modifier = Modifier
+                            .size(if (i == cardIndex) 9.dp else 6.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(
+                                if (i <= cardIndex) pillarColor
+                                else palette.textSecondary.copy(alpha = 0.25f)
+                            )
+                    )
+                }
+            }
+            Text(
+                text = "${cardIndex + 1}/${deck.size}",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum"
+                ),
+                color = palette.textSecondary
+            )
+        }
         VisualMemoryCard(
-            card = card,
+            card = entry.card,
             pillarColor = pillarColor,
-            stabilityDays = 5f, // Sample
+            stabilityDays = entry.state?.stabilityDays ?: 0f,
             onRate = { rating ->
-                onRateCard(card, rating)
-                onComplete()
+                onRateCard(entry.card, rating)
+                if (cardIndex >= deck.lastIndex) onComplete() else cardIndex++
             },
             onSpeak = { /* TTS */ }
         )
