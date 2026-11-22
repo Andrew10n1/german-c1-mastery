@@ -137,6 +137,36 @@ class PersonalVocabularyRepository(
         dao.insert(entity)
         return requireNotNull(dao.forSense(key))
     }
+    /**
+     * Corrective -> retest wiring for the naturalness coach (doc 1 §10): the
+     * learner's understandable-but-unnatural utterance is saved as a practice
+     * card whose FRONT is their own formulation and whose BACK is the chosen
+     * natural reformulation; the example carries the coach's new-scenario
+     * reuse prompt so a due card asks for production, not recognition. The
+     * existing SRS review schedule resurfaces it days later. Provenance is
+     * honestly labeled AI coaching, never a native-speaker or dictionary claim.
+     */
+    suspend fun saveCorrectiveExpression(
+        guidance: com.example.domain.engine.NaturalnessGuidance,
+        chosen: com.example.domain.engine.RegisterOption,
+        originalUtterance: String,
+        situationDe: String
+    ): SavedWordSenseEntity = save(
+        ContextualWordMeaning(
+            word = chosen.textDe,
+            lemma = chosen.textDe,
+            meaningDe = guidance.whyDe,
+            translation = originalUtterance,
+            targetLanguage = "Ihre ursprüngliche Formulierung",
+            registerDe = chosen.labelDe,
+            exampleDe = guidance.reusePromptDe,
+            contextSentence = situationDe,
+            sourceTitle = "Natürlichkeits-Coaching (KI)",
+            sourceUrl = null,
+            provenance = com.example.domain.engine.NaturalnessGuidance.PROVENANCE
+        )
+    )
+
     suspend fun remove(id: String) = dao.delete(id)
 
     /** Self-rating schedules practice only. Never turns self-reported recall into grammar mastery. */

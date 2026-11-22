@@ -91,6 +91,32 @@ object C1AssessmentRubric {
         "0-39: below independent B2 control; 40-59: emerging C1 control; " +
             "60-79: effective C1 performance with uneven precision; 80-100: consistently precise, " +
             "flexible and register-appropriate C1 performance. Score only the demonstrated dimension."
+
+    /**
+     * The natural-German quality dimension (doc 1 §9): grammar can be perfect
+     * while the sentence still does not sound like German. Scores idiomatic
+     * collocations, register fit, natural sentence rhythm and conversational
+     * logic - "verständlich, aber unnatürlich" scores low here even when
+     * grammar scores high.
+     */
+    const val NATURALNESS_DESCRIPTOR =
+        "naturalness: idiomatic collocations, register fit, natural rhythm and " +
+            "conversational logic - penalize understandable-but-translated phrasing " +
+            "even when grammar is correct."
+
+    /**
+     * Required production-assessment dimensions per skill. Speaking and
+     * writing production are scored on naturalness as well; recognition
+     * skills keep the original four.
+     */
+    fun productionDimensionsFor(skill: com.example.domain.model.C1SkillDomain): List<String> =
+        when (skill) {
+            com.example.domain.model.C1SkillDomain.SPEAKING ->
+                listOf("grammar", "lexicalRange", "coherence", "communication", "naturalness")
+            com.example.domain.model.C1SkillDomain.WRITING ->
+                listOf("grammar", "lexicalRange", "coherence", "taskAchievement", "naturalness")
+            else -> listOf("grammar", "lexicalRange", "coherence", "taskAchievement")
+        }
 }
 
 data class C1ContrastModule(
