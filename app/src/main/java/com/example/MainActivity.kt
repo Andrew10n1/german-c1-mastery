@@ -77,6 +77,7 @@ const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SPEAK = "speak"
 const val ROUTE_ROADMAP = "roadmap"
+const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
@@ -476,6 +477,20 @@ fun GermanC1AppRoot(
                             onOpenOriginal = { url -> uriHandler.openUri(url) }
                         )
                         }
+                    }
+
+                    composable(
+                        route = ROUTE_STORY,
+                        arguments = listOf(navArgument("scenarioId") { type = NavType.StringType })
+                    ) { backStack ->
+                        com.example.ui.screens.StoryRoute(
+                            scenarioId = backStack.arguments?.getString("scenarioId").orEmpty(),
+                            wordLookupState = wordLookupState,
+                            onWordTapped = { word, sentence -> viewModel.lookupTappedWord(word, sentence) },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = { popOrGoHome() }
+                        )
                     }
 
                     composable(ROUTE_ROADMAP) {
