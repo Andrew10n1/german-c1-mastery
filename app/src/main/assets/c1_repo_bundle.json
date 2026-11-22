@@ -7087,6 +7087,19 @@
     "Identifizieren Sie zwei ungenannte Prämissen, auf denen das Argument eines Gastes aufbaut.",
     "Formen Sie eine kontroverse Position mündlich neutral für Außenstehende um (Mediation)."
    ]
+  },
+  {
+   "id": "ams-moove",
+   "title": "auto motor und sport · Moove (New Mobility Podcast)",
+   "url": "https://www.auto-motor-und-sport.de/podcast/",
+   "formats": "Interviews und Gespräche zu Mobilität, E-Antrieb und Fahrzeugtechnik",
+   "focus": "Technisches Zuhören: Engineering-Begriffe, Mobilitätsdebatten und fachliche Einschätzungen.",
+   "transcriptNote": "Keine vollständigen Transkripte bekannt; Folgen direkt beim Anbieter hören.",
+   "practiceTasks": [
+    "Wähle eine Folge zum E-Antrieb und notiere fünf Fachbegriffe mit ihrer Bedeutung.",
+    "Fasse die Position der Gäste in drei Sätzen zusammen und markiere, was Hypothese und was Ergebnis ist.",
+    "Sprich deine eigene Einschätzung zur Folge: Zustimmung, Einschränkung, Gegenargument."
+   ]
   }
  ],
  "ownedDialogueBriefs": [
@@ -7477,6 +7490,126 @@
    "domain": "WORKPLACE",
    "isActivelyMastered": false,
    "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-antrieb",
+   "expression": "der Antrieb",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "die Gesamtheit der Komponenten, die das Fahrzeug bewegen",
+   "naturalExample": "Beim E-Fahrzeug übernimmt der Elektromotor den Antrieb der Hinterachse.",
+   "informalOrClunkyEquivalent": "der Motor (ungenaue Verkürzung)",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-energiemanagement",
+   "expression": "das Energiemanagement",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "die Steuerung der Energieflüsse zwischen Batterie, Motor und Nebenverbrauchern",
+   "naturalExample": "Das Energiemanagement entscheidet, wann die Batterie rekuperiert und wann sie entlädt.",
+   "informalOrClunkyEquivalent": "die Batteriesteuerung",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-verbrauch",
+   "expression": "der Verbrauch",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "die pro Strecke benötigte Energiemenge",
+   "naturalExample": "Der Verbrauch steigt bei hoher Geschwindigkeit überproportional an.",
+   "informalOrClunkyEquivalent": "was er säuft (umgangssprachlich)",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-wirkungsgrad",
+   "expression": "der Wirkungsgrad",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "das Verhältnis von nutzbarer zu zugeführter Energie",
+   "naturalExample": "Der Wirkungsgrad des Antriebsstrangs liegt bei über neunzig Prozent.",
+   "informalOrClunkyEquivalent": "wie viel hinten rauskommt",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-messabweichung",
+   "expression": "die Messabweichung",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "die Differenz zwischen gemessenem und wahrem Wert",
+   "naturalExample": "Die Messabweichung des Sensors lag unter einem halben Grad.",
+   "informalOrClunkyEquivalent": "der Messfehler (unscharf)",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-versuchsbedingungen",
+   "expression": "die Versuchsbedingungen",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "die Rahmenbedingungen, unter denen ein Versuch durchgeführt wird",
+   "naturalExample": "Die Versuchsbedingungen müssen dokumentiert werden, sonst ist das Ergebnis nicht reproduzierbar.",
+   "informalOrClunkyEquivalent": "die Umstände beim Test",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-ergebnis",
+   "expression": "das Ergebnis",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "der dokumentierte Ausgang einer Messung oder Untersuchung",
+   "naturalExample": "Das Ergebnis der Dauerlaufmessung bestätigte die Annahme.",
+   "informalOrClunkyEquivalent": "was rauskam",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-ursache",
+   "expression": "die Ursache",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "der auslösende Grund eines beobachteten Effekts",
+   "naturalExample": "Die Ursache für die thermische Belastungsspitze liegt im Kühlkreislauf.",
+   "informalOrClunkyEquivalent": "der Grund",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-hypothese",
+   "expression": "die Hypothese",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "eine begründete, noch zu prüfende Annahme",
+   "naturalExample": "Unsere Hypothese war, dass die Abweichung von der Temperatur abhängt.",
+   "informalOrClunkyEquivalent": "die Vermutung (schwächer)",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
+   "isAiGenerated": true
+  },
+  {
+   "id": "eng-vocab-validierung",
+   "expression": "die Validierung",
+   "type": "NOUN_ENGINEERING",
+   "meaningDe": "der Nachweis, dass ein Modell oder Verfahren misst, was es messen soll",
+   "naturalExample": "Die Validierung des Simulationsmodells erfolgte am Prüfstand.",
+   "informalOrClunkyEquivalent": "die Überprüfung (ungenau)",
+   "domain": "ENGINEERING",
+   "isActivelyMastered": false,
+   "requiredInContext": "ENGINEERING",
    "isAiGenerated": true
   }
  ],
@@ -9752,7 +9885,45 @@
     }
    ],
    "arcBeat": 1,
-   "arcBeatTitleDe": "Die versäumte Frist"
+   "arcBeatTitleDe": "Die versäumte Frist",
+   "sceneTitleDe": "Zimmer 214, Prüfungsamt",
+   "sceneSettingDe": "Flur des Prüfungsamts, kurz vor deinem Termin. Auf dem Aushang: ‚Anmeldefrist Modulprüfung: vergangener Freitag'.",
+   "dialogueLines": [
+    {
+     "speakerName": "Frau Berger",
+     "textDe": "Nehmen Sie Platz. Sie sind wegen der Modulprüfung hier, richtig?",
+     "tappableWords": [
+      {
+       "word": "Modulprüfung",
+       "meaningDe": "die Prüfung, die ein ganzes Modul abschließt"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Ja. Ich habe gesehen, dass die Anmeldefrist schon vorbei ist.",
+     "tappableWords": [
+      {
+       "word": "Anmeldefrist",
+       "meaningDe": "der letzte Tag, an dem eine Anmeldung noch angenommen wird"
+      }
+     ]
+    },
+    {
+     "speakerName": "Frau Berger",
+     "textDe": "Die Frist war Freitag. Heute ist Dienstag.",
+     "tappableWords": [
+      {
+       "word": "Frist",
+       "meaningDe": "der feste Zeitraum, bis zu dem etwas erledigt sein muss"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Antworte Frau Berger sachlich: nenne den triftigen Grund, die Bescheinigung und dein konkretes Anliegen.",
+    "targetSentenceDe": "Aufgrund eines Krankenhausaufenthalts in der Anmeldephase war es mir nicht möglich, die Frist einzuhalten. Die Bescheinigung reiche ich umgehend nach; ich bitte Sie um eine nachträgliche Anmeldung."
+   }
   },
   {
    "id": "uni_sprechstunde_thema",
@@ -9785,7 +9956,45 @@
     }
    ],
    "arcBeat": 2,
-   "arcBeatTitleDe": "Das zu große Thema"
+   "arcBeatTitleDe": "Das zu große Thema",
+   "sceneTitleDe": "Sprechstunde bei Dr. Klein",
+   "sceneSettingDe": "Büro im dritten Stock. Auf dem Tisch liegt dein Exposé, drei Themenfelder sind markiert.",
+   "dialogueLines": [
+    {
+     "speakerName": "Dr. Klein",
+     "textDe": "Ich habe Ihr Exposé gelesen. Sie wollen sehr viel auf einmal.",
+     "tappableWords": [
+      {
+       "word": "Exposé",
+       "meaningDe": "der kurze schriftliche Plan einer wissenschaftlichen Arbeit"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Ich dachte, die Themen gehören alle zur Fragestellung.",
+     "tappableWords": [
+      {
+       "word": "Fragestellung",
+       "meaningDe": "die konkrete Frage, die deine Arbeit beantworten soll"
+      }
+     ]
+    },
+    {
+     "speakerName": "Dr. Klein",
+     "textDe": "Für fünfzehn Seiten ist das zu breit. Eine Arbeit braucht eine klare Leitfrage.",
+     "tappableWords": [
+      {
+       "word": "Leitfrage",
+       "meaningDe": "die zentrale Frage, an der sich der ganze Text orientiert"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Grenze dein Thema ein: Sage, was du streichst, was bleibt und warum.",
+    "targetSentenceDe": "Ich konzentriere mich auf den Versuchsaufbau und lasse die Wirtschaftlichkeitsbetrachtung weg; die Theorie fasse ich als Grundlage in einem kurzen Kapitel zusammen, das als Referenz dient."
+   }
   },
   {
    "id": "uni_pruefungsamt_bescheid",
@@ -9818,7 +10027,45 @@
      "counterpartReactionDe": "„Genau so. Dann sehen wir uns hoffentlich erst wieder, wenn alles läuft.“",
      "technicalRationaleDe": "Konkrete Prävention mit Zeitpunkt und Mechanismus (‚am Semesterbeginn', ‚zwei Wochen vorher'): So beantwortest du eine Meta-Frage verbindlich."
     }
-   ]
+   ],
+   "sceneTitleDe": "Zimmer 214, der zweite Besuch",
+   "sceneSettingDe": "Zwei Wochen später. Frau Berger hat deine Krankmeldung geprüft; der Bescheid liegt ausgedruckt vor ihr.",
+   "dialogueLines": [
+    {
+     "speakerName": "Frau Berger",
+     "textDe": "Ihre Bescheinigung ist vollständig. Ich konnte Sie nachträglich anmelden.",
+     "tappableWords": [
+      {
+       "word": "nachträglich anmelden",
+       "meaningDe": "nach Ablauf der Frist offiziell doch noch anmelden"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Vielen Dank. Dann kann ich die Prüfung also doch noch schreiben.",
+     "tappableWords": [
+      {
+       "word": "Bescheid",
+       "meaningDe": "die offizielle schriftliche Entscheidung eines Amtes"
+      }
+     ]
+    },
+    {
+     "speakerName": "Frau Berger",
+     "textDe": "Genau. Aber lassen Sie mich ehrlich sein: Ein zweites Mal gibt es diese Kulanz nicht.",
+     "tappableWords": [
+      {
+       "word": "Kulanz",
+       "meaningDe": "freiwillige Entgegenkommen, auf das es keinen Anspruch gibt"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Beantworte ihre Meta-Frage: Erkläre verbindlich, wie du die nächste Frist sicher einhältst.",
+    "targetSentenceDe": "Indem ich mir die Fristen am Semesterbeginn in den Kalender eintrage und mir zwei Wochen vorher einen Vorlauf setze; außerdem habe ich die Portal-Erinnerungen aktiviert. Beim nächsten Mal reiche ich die Anmeldung in der ersten Woche ein."
+   }
   },
   {
    "id": "wp_projekt_problem",
@@ -9851,7 +10098,40 @@
      "counterpartReactionDe": "„Genau so: klare Lage, zwei konkrete Schritte. Machen Sie das so und halten Sie mich auf dem Laufenden.“",
      "technicalRationaleDe": "Lage in einem Satz + zwei Maßnahmen mit Zeitziel (‚heute', ‚parallel'): So meldest du ein Problem auf C1-Niveau."
     }
-   ]
+   ],
+   "sceneTitleDe": "Projektbüro, Montagmorgen",
+   "sceneSettingDe": "Dein erster Monat im Team. Im Ticket-System blinkt seit drei Tagen dieselbe Anfrage an den Lieferanten, ohne Antwort.",
+   "dialogueLines": [
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Guten Morgen. Setzen Sie sich, wir haben zehn Minuten.",
+     "tappableWords": []
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Es geht um die Schnittstellen-Dokumentation. Der Lieferant hat noch nicht geliefert.",
+     "tappableWords": [
+      {
+       "word": "Schnittstelle",
+       "meaningDe": "der definierte Übergabepunkt zwischen zwei Systemen"
+      }
+     ]
+    },
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Seit wann warten wir darauf, und was blockiert das konkret?",
+     "tappableWords": [
+      {
+       "word": "blockieren",
+       "meaningDe": "verhindern, dass ein Arbeitsschritt weitergeht"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Melde das Problem wie ein Profi: klare Lage in einem Satz, dann zwei konkrete Maßnahmen mit Zeitziel.",
+    "targetSentenceDe": "Die Doku fehlt seit drei Tagen; ohne sie blockiert die Implementierung. Ich schlage vor, dass ich den Lieferanten heute schriftlich in Verzug setze und parallel mit den vorliegenden Spezifikationen die Rahmenstruktur vorbereite, damit wir nach Eintreffen direkt weiterarbeiten können."
+   }
   },
   {
    "id": "wp_projekt_praesentation",
@@ -9884,7 +10164,40 @@
      "counterpartReactionDe": "„Klare Struktur, klare Erwartung an uns. Bitte, legen Sie los.“",
      "technicalRationaleDe": "Dreiergliederung (‚zunächst, anschließend, schließlich') + angekündigter Entscheidungsbedarf: So eröffnest du eine berufliche Präsentation."
     }
-   ]
+   ],
+   "sceneTitleDe": "Das Team-Weekly",
+   "sceneSettingDe": "Zwei Wochen später. Der große Besprechungsraum, zwölf Stühle, dein erster eigener Slot auf der Agenda.",
+   "dialogueLines": [
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Nächster Punkt: Projektstand. Heute zum ersten Mal von Ihnen.",
+     "tappableWords": [
+      {
+       "word": "Projektstand",
+       "meaningDe": "der aktuelle Fortschritt eines Projekts"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Danke. Ich habe den Stand in drei Punkte gegliedert.",
+     "tappableWords": [
+      {
+       "word": "gliedern",
+       "meaningDe": "in klare Abschnitte einteilen"
+      }
+     ]
+    },
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Gut. Zehn Minuten haben Sie. Das Team hört zu.",
+     "tappableWords": []
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Eröffne deine Präsentation: kündige die Struktur an und sage, wofür du heute Entscheidungen brauchst.",
+    "targetSentenceDe": "Ich gliedere den Stand in drei Punkte: Zunächst, was wir seit dem letzten Weekly geschafft haben, anschließend, wo wir im Plan liegen, und schließlich die zwei Risiken, für die ich heute Ihre Entscheidung brauche."
+   }
   },
   {
    "id": "wp_projekt_deadline",
@@ -9917,7 +10230,253 @@
      "counterpartReactionDe": "„Genau so verhandelt man: Teillieferung statt Verzicht. Klären Sie das heute.“",
      "technicalRationaleDe": "Teillieferung mit Begründung (‚so bekommt der Kunde …, ohne dass …') ist die professionelle Antwort auf Termindruck."
     }
-   ]
+   ],
+   "sceneTitleDe": "Quartalsende, der Anruf",
+   "sceneSettingDe": "Ende deines dritten Monats. Der Kunde hat gerade angerufen: Er will den Bericht eine Woche früher.",
+   "dialogueLines": [
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Der Kunde hat die Deadline vorgezogen. Eine Woche früher.",
+     "tappableWords": [
+      {
+       "word": "Deadline vorziehen",
+       "meaningDe": "einen Abgabetermin auf ein früheres Datum legen"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Das Team ist schon jetzt ausgelastet. Komplett früher wird schwierig.",
+     "tappableWords": [
+      {
+       "word": "ausgelastet",
+       "meaningDe": "mit Arbeit voll belegt, ohne freie Kapazität"
+      }
+     ]
+    },
+    {
+     "speakerName": "Frau Dr. Sommer",
+     "textDe": "Absagen will ich nicht. Was schlagen Sie stattdessen vor?",
+     "tappableWords": []
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Verhandle die Deadline: schlage eine Teillieferung vor und begründe, warum der Kunde damit gewinnt.",
+    "targetSentenceDe": "Ich schlage vor, wir liefern den Hauptbericht eine Woche früher und schieben den Anhang mit den Detaildaten auf den ursprünglichen Termin; so bekommt der Kunde die Entscheidungsgrundlage rechtzeitig, ohne dass die Qualität leidet. Das stimme ich heute mit ihm ab."
+   }
+  },
+  {
+   "id": "eng_pruefstand_belastung",
+   "contextTrack": "ENGINEERING",
+   "arcBeat": 1,
+   "arcBeatTitleDe": "Die Belastungsspitze",
+   "institutionBadge": "Prüfstand · E-Antrieb & Leistungselektronik",
+   "interlocutorName": "Dr. Weber",
+   "interlocutorRole": "Leiter E-Antrieb & Leistungselektronik",
+   "initialPromptDe": "„Der Prüfstand zeigt unter Volllast eine thermische Belastungsspitze. Bevor wir irgendwas entscheiden: Wie ist die Datenlage, und unter welchen Versuchsbedingungen ist das aufgetreten?“",
+   "options": [
+    {
+     "id": "eng_b_opt_1",
+     "textDe": "„Ist halt zu heiß geworden, kann an allem möglichen liegen.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„‚Alles mögliche‘ ist keine Datenlage. Versuchsbedingungen, Messabweichung, Wiederholbarkeit: her damit.“",
+     "technicalRationaleDe": "Am Prüfstand zählen dokumentierte Bedingungen und Messabweichung, nicht ein allgemeiner Eindruck."
+    },
+    {
+     "id": "eng_b_opt_2",
+     "textDe": "„Der Sensor misst bestimmt falsch, die Anlage ist doch schon wieder nicht kalibriert.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Möglich, aber eine Behauptung. Welche Messabweichung zeigt der Referenzsensor?“",
+     "technicalRationaleDe": "Die Messtechnik pauschal anzuzweifeln ist eine Ausflucht. Prüfe zuerst die Messabweichung gegen die Referenz."
+    },
+    {
+     "id": "eng_b_opt_3",
+     "textDe": "„Die Spitze trat bei 92 Grad unter Volllast auf, reproduzierbar in drei von vier Läufen; die Messabweichung gegenüber dem Referenzsensor liegt unter einem halben Grad. Die Versuchsbedingungen sind dokumentiert: Raumtemperatur 23 Grad, konstanter Lastzyklus. Meine Hypothese ist ein Engpass im Kühlkreislauf.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Sauber dokumentiert und eine prüfbare Hypothese. Genau so legen wir das dem Review vor.“",
+     "technicalRationaleDe": "Messwert + Reproduzierbarkeit + Messabweichung + dokumentierte Bedingungen + Hypothese: die komplette C1-Lagedarstellung."
+    }
+   ],
+   "sceneTitleDe": "Prüfstand 3, Volllast",
+   "sceneSettingDe": "Der Rollenprüfstand dröhnt. Auf dem Monitor steigt die Temperaturkurve über 90 Grad, ein Alarm leuchtet gelb.",
+   "dialogueLines": [
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Da ist sie wieder, die Belastungsspitze. Schon der dritte Lauf heute.",
+     "tappableWords": [
+      {
+       "word": "Belastungsspitze",
+       "meaningDe": "ein kurzer, starker Anstieg der Belastung über den Normalwert"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Unter Volllast, bei 92 Grad. Der Referenzsensor zeigt denselben Verlauf.",
+     "tappableWords": [
+      {
+       "word": "Referenzsensor",
+       "meaningDe": "der zweite, unabhängige Sensor zum Gegenprüfen der Messung"
+      }
+     ]
+    },
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Gut. Bevor wir irgendetwas entscheiden, brauche ich die saubere Datenlage.",
+     "tappableWords": [
+      {
+       "word": "Datenlage",
+       "meaningDe": "die Gesamtheit der vorliegenden Messdaten und ihrer Qualität"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Stell die Lage vollständig dar: Messwert, Reproduzierbarkeit, Messabweichung, Versuchsbedingungen, Hypothese.",
+    "targetSentenceDe": "Die Spitze trat bei 92 Grad unter Volllast auf, reproduzierbar in drei von vier Läufen; die Messabweichung gegenüber dem Referenzsensor liegt unter einem halben Grad. Die Versuchsbedingungen sind dokumentiert: Raumtemperatur 23 Grad, konstanter Lastzyklus. Meine Hypothese ist ein Engpass im Kühlkreislauf."
+   }
+  },
+  {
+   "id": "eng_review_hypothese",
+   "contextTrack": "ENGINEERING",
+   "arcBeat": 2,
+   "arcBeatTitleDe": "Die Hypothese im Review",
+   "institutionBadge": "Reviewraum · System-Review",
+   "interlocutorName": "Dr. Weber",
+   "interlocutorRole": "Leiter E-Antrieb & Leistungselektronik",
+   "initialPromptDe": "„Ihre Hypothese ist der Engpass im Kühlkreislauf. Was spricht dafür, und welche alternative Ursache haben Sie ausgeschlossen?“",
+   "options": [
+    {
+     "id": "eng_h_opt_1",
+     "textDe": "„Das passt einfach am besten zusammen, das merkt man doch.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„Im Review zählt die Begründung, nicht das Gefühl. Welche Messreihe stützt die Hypothese?“",
+     "technicalRationaleDe": "Eine Hypothese verteidigst du mit Messreihen und ausgeschlossenen Alternativen, nicht mit Plausibilität."
+    },
+    {
+     "id": "eng_h_opt_2",
+     "textDe": "„Wenn die Hypothese falsch ist, war es eben der Zulieferer, die spezifizieren immer zu optimistisch.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Schuldzuweisungen ersetzen keine Ursachenanalyse. Was haben Sie ausgeschlossen?“",
+     "technicalRationaleDe": "Verantwortung abwälzen, bevor die Ursache geklärt ist, schwächt jede Hypothese."
+    },
+    {
+     "id": "eng_h_opt_3",
+     "textDe": "„Dafür spricht, dass die Spitze mit der Durchflussrate korreliert und bei erhöhter Kühlleistung um sechs Grad sinkt. Ausgeschlossen habe ich eine fehlerhafte Sensorik, weil zwei unabhängige Sensoren denselben Verlauf zeigen; die verbleibende Ursache ist der Engpass im Kühlkreislauf.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Korrelation geprüft, Alternative ausgeschlossen, Ursache benannt. Das trage ich so in den Lenkungskreis.“",
+     "technicalRationaleDe": "Beleg + ausgeschlossene Alternative + benannte Ursache: So wird aus einer Hypothese eine tragfähige Analyse."
+    }
+   ],
+   "sceneTitleDe": "System-Review, die Gegenfrage",
+   "sceneSettingDe": "Zwei Tage später im Reviewraum. An der Wand hängt dein Diagramm: Temperatur gegen Durchflussrate.",
+   "dialogueLines": [
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Ihr Diagramm zeigt eine klare Korrelation. Beeindruckend auf den ersten Blick.",
+     "tappableWords": [
+      {
+       "word": "Korrelation",
+       "meaningDe": "ein statistischer Zusammenhang, der noch keine Ursache beweist"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Die Spitze sinkt um sechs Grad, sobald die Kühlleistung steigt.",
+     "tappableWords": [
+      {
+       "word": "Kühlleistung",
+       "meaningDe": "die Wärmemenge, die das Kühlsystem pro Zeit abführen kann"
+      }
+     ]
+    },
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Aber Korrelation ist noch keine Ursache. Überzeugen Sie mich.",
+     "tappableWords": [
+      {
+       "word": "Ursache",
+       "meaningDe": "der auslösende Grund eines beobachteten Effekts"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Verteidige deine Hypothese: Beleg nennen, eine Alternative ausschließen, die verbleibende Ursache benennen.",
+    "targetSentenceDe": "Dafür spricht, dass die Spitze mit der Durchflussrate korreliert und bei erhöhter Kühlleistung um sechs Grad sinkt. Ausgeschlossen habe ich eine fehlerhafte Sensorik, weil zwei unabhängige Sensoren denselben Verlauf zeigen; die verbleibende Ursache ist der Engpass im Kühlkreislauf."
+   }
+  },
+  {
+   "id": "eng_abschluss_ergebnis",
+   "contextTrack": "ENGINEERING",
+   "arcBeat": 3,
+   "arcBeatTitleDe": "Das validierte Ergebnis",
+   "institutionBadge": "Reviewraum · Lessons Learned",
+   "interlocutorName": "Dr. Weber",
+   "interlocutorRole": "Leiter E-Antrieb & Leistungselektronik",
+   "initialPromptDe": "„Der Umbau des Kühlkreislaufs ist validiert. Wie fassen Sie Ergebnis und Folgen für die Serie zusammen?“",
+   "options": [
+    {
+     "id": "eng_e_opt_1",
+     "textDe": "„Läuft jetzt wieder, Problem gelöst, können wir abhaken.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„‚Abhaken‘ reicht der Serie nicht. Ergebnis, Validierung, Übertragung: in dieser Reihenfolge.“",
+     "technicalRationaleDe": "Ein Lessons-Learned braucht dokumentiertes Ergebnis, Validierungsnachweis und Übertragbarkeit auf die Serie."
+    },
+    {
+     "id": "eng_e_opt_2",
+     "textDe": "„Die Validierung war ja nur ein Prüfstandslauf, ob das in der Serie hält, weiß keiner.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Dann benennen Sie die Grenze der Validierung und sagen, welche Serienprüfung fehlt, statt pauschal zu zweifeln.“",
+     "technicalRationaleDe": "Validierungsgrenzen ehrlich benennen ist stark; pauschaler Zweifel ohne Folgeschritt ist schwach."
+    },
+    {
+     "id": "eng_e_opt_3",
+     "textDe": "„Das Ergebnis: Die Belastungsspitze sinkt um acht Grad und bleibt in allen Läufen unter dem Grenzwert; validiert ist das am Prüfstand unter dokumentierten Bedingungen. Für die Serie empfehle ich eine Stichprobenprüfung der ersten fünfzig Einheiten, weil der Prüfstand die Fertigungsstreuung nur teilweise abbildet.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Ergebnis quantifiziert, Validierung dokumentiert, Serienrisiko ehrlich adressiert. So geht der Abschlussbericht raus.“",
+     "technicalRationaleDe": "Quantifiziertes Ergebnis + dokumentierte Validierung + ehrliche Grenze + konkreter Folgeschritt: C1-Abschlussbericht."
+    }
+   ],
+   "sceneTitleDe": "Lessons Learned, der Abschluss",
+   "sceneSettingDe": "Vier Wochen später. Der umgebaute Kühlkreislauf hat alle Prüfstandsläufe bestanden; der Abschlussbericht liegt auf dem Tisch.",
+   "dialogueLines": [
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Acht Grad unter dem alten Wert. Die Spitze ist weg, in jedem Lauf.",
+     "tappableWords": [
+      {
+       "word": "Grenzwert",
+       "meaningDe": "der festgelegte Wert, der nicht überschritten werden darf"
+      }
+     ]
+    },
+    {
+     "speakerName": "Du",
+     "textDe": "Validiert am Prüfstand, unter dokumentierten Bedingungen.",
+     "tappableWords": [
+      {
+       "word": "validieren",
+       "meaningDe": "nachweisen, dass ein Verfahren misst, was es messen soll"
+      }
+     ]
+    },
+    {
+     "speakerName": "Dr. Weber",
+     "textDe": "Und die Serie? Der Prüfstand ist nicht die Fertigung.",
+     "tappableWords": [
+      {
+       "word": "Fertigungsstreuung",
+       "meaningDe": "die natürliche Schwankung zwischen einzelnen produzierten Teilen"
+      }
+     ]
+    }
+   ],
+   "speakingStep": {
+    "instructionDe": "Fass den Abschluss zusammen: quantifiziertes Ergebnis, dokumentierte Validierung, ehrliche Grenze, Folgeschritt.",
+    "targetSentenceDe": "Das Ergebnis: Die Belastungsspitze sinkt um acht Grad und bleibt in allen Läufen unter dem Grenzwert; validiert ist das am Prüfstand unter dokumentierten Bedingungen. Für die Serie empfehle ich eine Stichprobenprüfung der ersten fünfzig Einheiten, weil der Prüfstand die Fertigungsstreuung nur teilweise abbildet."
+   }
   }
  ],
  "trackStoryArcs": [
@@ -9961,6 +10520,28 @@
     {
      "scenarioId": "wp_projekt_deadline",
      "beatTitleDe": "Die verhandelte Deadline"
+    }
+   ],
+   "isAiGenerated": true
+  },
+  {
+   "contextTrack": "ENGINEERING",
+   "protagonistRoleDe": "Du, Ingenieurin oder Ingenieur im E-Antrieb-Team",
+   "recurringCharacterDe": "Dr. Weber, Leiter E-Antrieb & Leistungselektronik",
+   "arcTitleDe": "Die Belastungsspitze",
+   "arcSummaryDe": "Eine thermische Belastungsspitze am Prüfstand zieht dich durch einen kompletten Ingenieurszyklus: Du stellst die Datenlage mit dokumentierten Versuchsbedingungen dar, verteidigst deine Hypothese im Review gegen Dr. Webers Gegenfragen und schließt mit einem validierten Ergebnis samt ehrlicher Grenzen für die Serie ab.",
+   "beats": [
+    {
+     "scenarioId": "eng_pruefstand_belastung",
+     "beatTitleDe": "Die Belastungsspitze"
+    },
+    {
+     "scenarioId": "eng_review_hypothese",
+     "beatTitleDe": "Die Hypothese im Review"
+    },
+    {
+     "scenarioId": "eng_abschluss_ergebnis",
+     "beatTitleDe": "Das validierte Ergebnis"
     }
    ],
    "isAiGenerated": true

@@ -353,6 +353,75 @@
     }
    ],
    "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-messabweichung",
+   "title": "Messabweichung erklären: Hypothese vor Befund",
+   "targetSentence": "Die Abweichung korreliert mit der Durchflussrate; das spricht dafür, dass ein Sensorfehler und nicht der Antrieb die Ursache ist.",
+   "category": "Befund & Hypothese",
+   "contextBrief": "ENGINEERING-Track: Dr. Weber fragt im System-Review nach deiner Hypothese zur Messabweichung am Prüfstand.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "korreliert",
+     "ipa": "[kɔʁeˈliːɐ̯t]",
+     "focusArea": "Betonung auf der dritten Silbe",
+     "tipDe": "Das 'liert' lang und betont sprechen: kor-re-LIERT, nicht am Anfang drücken."
+    },
+    {
+     "word": "Durchflussrate",
+     "ipa": "[ˈdʊʁçˌflʊsˌʁaːtə]",
+     "focusArea": "ch-Laut [ç] nach u",
+     "tipDe": "Weiches ch wie in 'ich', auch nach dem dunklen u nicht hart werden lassen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-validierung",
+   "title": "Versuchsbedingungen verteidigen: Validierung erklären",
+   "targetSentence": "Wir haben die Messung unter identischen Versuchsbedingungen dreimal wiederholt, sodass die Validierung der Hypothese abgesichert ist.",
+   "category": "Befund & Hypothese",
+   "contextBrief": "ENGINEERING-Track: Du erklärst Dr. Weber, warum deine Messreihe die Hypothese zur Belastungsspitze trägt.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Versuchsbedingungen",
+     "ipa": "[fɛɐ̯ˈzuːksbəˌdɪŋʊŋən]",
+     "focusArea": "Langes Kompositum ohne Pause",
+     "tipDe": "In zwei Bögen sprechen: Ver-SUCHS-be-DIN-gun-gen, das Wort nicht zerreißen."
+    },
+    {
+     "word": "identischen",
+     "ipa": "[iˈdɛntɪʃən]",
+     "focusArea": "Betonung auf 'den'",
+     "tipDe": "i-DEN-tischen: die zweite Silbe trägt, das erste i ganz kurz."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-ergebnis",
+   "title": "Ergebnis präsentieren: Wirkungsgrad und Ausblick",
+   "targetSentence": "Der Wirkungsgrad steigt um zwei Prozentpunkte, und die Belastungsspitze bleibt auch im Dauerbetrieb unter dem Grenzwert.",
+   "category": "Ergebnis & Ausblick",
+   "contextBrief": "ENGINEERING-Track: Im Abschluss-Meeting fasst du das Ergebnis der Prüfstandsreihe für Dr. Weber zusammen.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Wirkungsgrad",
+     "ipa": "[ˈvɪʁkʊŋsˌɡʁaːt]",
+     "focusArea": "Übergang s-g im Kompositum",
+     "tipDe": "Das s leicht an das g binden: Wir-kungs-grad, sauberes langes a am Ende."
+    },
+    {
+     "word": "Prozentpunkte",
+     "ipa": "[pʁoˈtsɛntˌpʊŋktə]",
+     "focusArea": "ts-Laut [ts] am Silbenanfang",
+     "tipDe": "Das z wie in 'Zeit' sprechen: Pro-TZENT-punk-te, nicht wie ein englisches s."
+    }
+   ],
+   "audioPromptSpeed": 1.0
   }
  ],
  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."

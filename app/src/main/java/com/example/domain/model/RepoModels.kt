@@ -277,10 +277,32 @@ data class TrackRoleplayOption(
     val technicalRationaleDe: String
 )
 
+/** A word in a scene dialogue line the learner can tap for its meaning. */
+data class TappableWord(
+    val word: String,
+    val meaningDe: String
+)
+
+/** One line of the scene dialogue, spoken by a named character. */
+data class TrackDialogueLine(
+    val speakerName: String,
+    val textDe: String,
+    val tappableWords: List<TappableWord> = emptyList()
+)
+
+/** The speaking step closing a scene: what to say, and the target sentence. */
+data class TrackSpeakingStep(
+    val instructionDe: String,
+    val targetSentenceDe: String
+)
+
 /**
  * Coaching-track branching roleplay (doc 1 §9 P1). Authored content, marked
  * as such; in-scenario dialogue keeps its natural register while the
- * rationale copy addresses the learner as "du".
+ * rationale copy addresses the learner as "du". Scene-player fields
+ * (sceneTitleDe/sceneSettingDe/dialogueLines/speakingStep) carry the
+ * Fluedy-style presentation: scene-by-scene, dialogue-driven, named
+ * characters, per-scene speaking target.
  */
 data class TrackRoleplayScenario(
     val id: String,
@@ -292,7 +314,11 @@ data class TrackRoleplayScenario(
     val options: List<TrackRoleplayOption>,
     /** Position in the track's continuing story arc; 0 = standalone. */
     val arcBeat: Int = 0,
-    val arcBeatTitleDe: String = ""
+    val arcBeatTitleDe: String = "",
+    val sceneTitleDe: String = "",
+    val sceneSettingDe: String = "",
+    val dialogueLines: List<TrackDialogueLine> = emptyList(),
+    val speakingStep: TrackSpeakingStep? = null
 )
 
 /**
