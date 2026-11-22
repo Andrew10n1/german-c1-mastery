@@ -1153,6 +1153,72 @@ private fun renderVisualSituationBeat(
 }
 
 @Composable
+private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
+    val palette = LocalVibePalette.current
+    var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
+    val revealed = selected != null
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.35f))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = probe.promptDe,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            probe.options.forEachIndexed { index, option ->
+                val isCorrect = index == probe.correctIndex
+                val isPicked = index == selected
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(enabled = !revealed) { selected = index },
+                    shape = RoundedCornerShape(12.dp),
+                    color = when {
+                        revealed && isCorrect -> palette.tertiaryAccent.copy(alpha = 0.12f)
+                        revealed && isPicked -> palette.warningRed.copy(alpha = 0.10f)
+                        else -> palette.cardSurface
+                    },
+                    border = BorderStroke(
+                        1.dp,
+                        when {
+                            revealed && isCorrect -> palette.tertiaryAccent
+                            revealed && isPicked -> palette.warningRed
+                            else -> palette.borderStroke
+                        }
+                    )
+                ) {
+                    Text(
+                        text = when {
+                            revealed && isCorrect -> "✓ $option"
+                            revealed && isPicked -> "✗ $option"
+                            else -> option
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                }
+            }
+            if (revealed && probe.explanationDe.isNotBlank()) {
+                Text(
+                    text = probe.explanationDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun RowScope.VisualMediationBlock(label: String, text: String, color: Color) {
     val palette = LocalVibePalette.current
     Surface(
@@ -1211,10 +1277,7 @@ private fun renderVisualMediaBeat(
                         color = palette.textPrimary
                     )
                     mission.comprehensionProbes.forEach { probe ->
-                        Text(probe.promptDe, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        probe.options.forEachIndexed { index, option ->
-                            Text("${if (index == probe.correctIndex) "✓" else "○"} $option", style = MaterialTheme.typography.bodySmall, color = if (index == probe.correctIndex) palette.tertiaryAccent else palette.textSecondary)
-                        }
+                        MediaProbeCard(probe = probe, pillarColor = pillarColor)
                     }
                 }
             }
