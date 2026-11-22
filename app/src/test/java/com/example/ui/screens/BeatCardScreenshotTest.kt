@@ -16,7 +16,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
@@ -61,12 +60,14 @@ abstract class BeatShotTestBase {
         // test never reports idle and captureToImage times out. Step time by hand.
         compose.mainClock.autoAdvance = false
         val main = Thread.currentThread()
+        // Diagnostics only. Enforcement is the Gradle per-test timeout in
+        // app/build.gradle.kts: a stuck test fails and the run continues, instead
+        // of a JVM halt erasing every later test's evidence (run 45046532827).
         Thread {
-            try { Thread.sleep(420_000) } catch (e: InterruptedException) { return@Thread }
-            System.err.println("WATCHDOG main stack:")
-            main.stackTrace.take(60).forEach { System.err.println("  at $it") }
+            try { Thread.sleep(300_000) } catch (e: InterruptedException) { return@Thread }
+            System.err.println("WATCHDUMP main stack (diagnostic only, no halt):")
+            main.stackTrace.take(80).forEach { System.err.println("  at $it") }
             System.err.flush()
-            Runtime.getRuntime().halt(3)
         }.apply { isDaemon = true; start() }
     }
 
@@ -122,12 +123,34 @@ abstract class BeatShotTestBase {
 
 
     // Off-screen nodes inside the scrollable host silently swallow injected touches, and
-    // performScrollTo proved hang-prone in the native-graphics screenshots run (watchdog after
-    // 400+s in a coroutine dispatch trampoline). Reveal deterministically instead: the host is a
-    // plain verticalScroll Column, so every child is composed and has bounds; scroll by the exact
-    // overlap delta, then click.
+    // performScrollTo hung in a waitForIdle trampoline (run 45046532827: watchdog stack in
+    // fetchSemanticsNode -> RobolectricIdlingStrategy). Reveal deterministically instead: the
+    // host is a plain verticalScroll Column, so every child is composed and has bounds; scroll
+    // by the exact center delta with a synchronous raw dispatch, then click. A node that keeps
+    // degenerate (zero-size) bounds is a layout defect, not a scroll problem: dump the tree and
+    // fail fast instead of masking it behind retries or a hanging fallback.
     protected var hostScroll: androidx.compose.foundation.ScrollState? = null
     protected var hostScope: CoroutineScope? = null
+
+    private fun semanticsTag(node: androidx.compose.ui.semantics.SemanticsNode): String =
+        try { node.config[androidx.compose.ui.semantics.SemanticsProperties.TestTag] } catch (e: IllegalStateException) { "-" }
+
+    private fun dumpSemanticsTree(focus: androidx.compose.ui.semantics.SemanticsNode) {
+        var root = focus
+        while (root.parent != null) root = root.parent!!
+        val sb = StringBuilder()
+        fun walk(node: androidx.compose.ui.semantics.SemanticsNode, depth: Int) {
+            if (depth > 20) return
+            repeat(depth) { sb.append("  ") }
+            sb.append("tag=${semanticsTag(node)} bounds=${node.boundsInRoot} placed=${node.layoutInfo.isPlaced} size=${node.layoutInfo.width}x${node.layoutInfo.height}")
+            if (node == focus) sb.append("   <-- TARGET")
+            sb.append('\n')
+            node.children.forEach { walk(it, depth + 1) }
+        }
+        walk(root, 0)
+        System.err.println("REVEAL-TREE:\n$sb")
+        System.err.flush()
+    }
 
     protected fun revealAndClick(interaction: androidx.compose.ui.test.SemanticsNodeInteraction) {
         val scrollerNode = compose.onNodeWithTag("scroller").fetchSemanticsNode()
@@ -135,35 +158,54 @@ abstract class BeatShotTestBase {
         // Scroll until the target's CENTER lies inside the viewport, re-fetching
         // bounds every pass. Clicking a node whose center is outside the window
         // is swallowed by Robolectric, or worse lands on a neighbor control.
-        var revealed = false
         var pass = 0
-        while (!revealed && pass < 4) {
+        var degeneratePasses = 0
+        while (pass < 8) {
             pass++
             val view = scrollerNode.boundsInRoot
-            val box = interaction.fetchSemanticsNode().boundsInRoot
+            val node = interaction.fetchSemanticsNode()
+            val box = node.boundsInRoot
             val boxCenter = (box.top + box.bottom) / 2f
-            System.err.println("REVEAL pass=$pass value=${scroll?.value} max=${scroll?.maxValue} boxCenter=$boxCenter view=${view.top}..${view.bottom}")
-            if (boxCenter > view.top && boxCenter < view.bottom) {
-                revealed = true
-            } else if (pass <= 2 && scroll != null) {
-                val viewCenter = (view.top + view.bottom) / 2f
-                val target = (scroll.value + boxCenter - viewCenter).toInt().coerceIn(0, scroll.maxValue)
-                compose.runOnIdle { hostScope?.launch { scroll.scrollTo(target) } }
-                repeat(2) { settle() }
-            } else {
-                // Official semantics path: verticalScroll exposes ScrollBy, and
-                // performScrollTo uses it. Bounded to two passes per target.
-                try {
-                    interaction.performScrollTo()
-                } catch (t: Throwable) {
-                    System.err.println("REVEAL performScrollTo threw: $t")
+            System.err.println("REVEAL pass=$pass value=${scroll?.value} max=${scroll?.maxValue} box=$box center=$boxCenter placed=${node.layoutInfo.isPlaced} view=${view.top}..${view.bottom}")
+            System.err.flush()
+            if (box.width <= 0f || box.height <= 0f) {
+                // Degenerate rect: the node is in the semantics tree but not placed or
+                // zero-sized. Settling can fix a mid-layout read; if it persists it is a
+                // real layout defect and the test must say so loudly, tree included.
+                degeneratePasses++
+                System.err.println("REVEAL-DEGENERATE pass=$pass size=${node.layoutInfo.width}x${node.layoutInfo.height} placed=${node.layoutInfo.isPlaced} window=${node.boundsInWindow} config=${node.config}")
+                System.err.flush()
+                if (degeneratePasses >= 4) {
+                    dumpSemanticsTree(node)
+                    throw AssertionError("revealAndClick: target kept degenerate bounds across $degeneratePasses passes; see REVEAL-TREE dump")
                 }
                 repeat(2) { settle() }
+                continue
             }
+            if (boxCenter > view.top && boxCenter < view.bottom) {
+                interaction.performClick()
+                repeat(2) { settle() }
+                return
+            }
+            if (scroll == null) break
+            val viewCenter = (view.top + view.bottom) / 2f
+            val delta = boxCenter - viewCenter
+            val before = scroll.value
+            // Synchronous, no coroutine, no animation: safe under the frozen test clock
+            // where launched scrollTo and animated performScrollTo stall.
+            compose.runOnIdle { scroll.dispatchRawDelta(delta) }
+            val applied = scroll.value - before
+            System.err.println("REVEAL pass=$pass scroll delta=$delta applied=$applied value=${scroll.value}")
+            System.err.flush()
+            if (applied == 0) {
+                // Target outside the viewport yet the scroller cannot move toward it:
+                // genuine host/layout problem, not a retryable race.
+                dumpSemanticsTree(node)
+                throw AssertionError("revealAndClick: target outside viewport yet scroller at limit (value=${scroll.value} max=${scroll.maxValue}); see REVEAL-TREE dump")
+            }
+            repeat(2) { settle() }
         }
-        check(revealed) { "revealAndClick: target never became visible in the scroller viewport" }
-        interaction.performClick()
-        repeat(2) { settle() }
+        throw AssertionError("revealAndClick: target never became visible after $pass passes")
     }
 
     protected fun tapText(text: String) = revealAndClick(compose.onNodeWithText(text, substring = true))
@@ -239,34 +281,29 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         while (scroll.value < scroll.maxValue && step < 3) {
             step++
             val target = minOf(scroll.maxValue, scroll.value + stride)
-            compose.runOnIdle { scope.launch { scroll.scrollTo(target) } }
+            compose.runOnIdle { scroll.dispatchRawDelta((target - scroll.value).toFloat()) }
             settle()
             shot("${tag}_scroll_%02d".format(step))
         }
         // Retrieval
-        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
-        settle()
-        compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }
+        revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         settle()
         shot("${tag}_10_retrieval_q1")
         // Reopen the text, then go back to retrieval.
-        compose.onNodeWithText("Text zum Nachprüfen öffnen").performScrollTo().performClick()
-        settle()
+        revealAndClick(compose.onNodeWithText("Text zum Nachprüfen öffnen"))
         shot("${tag}_11_reopened_text")
         if (stopAfterReopen) return
-        compose.runOnIdle { scope.launch { scroll.scrollTo(scroll.maxValue) } }
+        compose.runOnIdle { scroll.dispatchRawDelta((scroll.maxValue - scroll.value).toFloat()) }
         settle()
         compose.onNodeWithText("Text wieder ausblenden").performClick()
         settle()
         // Answer every question (first option each time).
         passage.comprehensionTasks.forEachIndexed { index, task ->
-            compose.onAllNodesWithText(task.options.first())[0].performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onAllNodesWithText(task.options.first())[0])
             shot("${tag}_2${index}_answered_q${index + 1}")
             val last = index == passage.comprehensionTasks.lastIndex
-            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
-                .performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage"))
         }
         assertEquals(1, result.completed)
         assertEquals(passage.id, result.recorded?.first)
@@ -383,7 +420,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         }
         // Stage 5: recall summary, then completion.
         compose.onNodeWithTag("pilot_recall_step").assertExists()
-        compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         compose.onNodeWithTag("pilot_recall_step").assertExists()
         shot("pilot_08_recall")
@@ -530,7 +567,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             val last = index == passage.comprehensionTasks.lastIndex
             revealAndClick(compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage"))
         }
-        compose.runOnIdle { hostScope?.launch { scroll.scrollTo(0) } }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         compose.onNodeWithTag("pilot_recall_step").assertExists()
         shot("pilot_08_recall")

@@ -99,6 +99,13 @@ ksp {
   arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// A stuck unit test (e.g. a Robolectric idle-loop) must fail THAT test and let the
+// rest of the run produce evidence, not freeze the worker until the job times out.
+// The in-test watchdog only dumps the stack for diagnosis; this enforces.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+  timeout = java.time.Duration.ofMinutes(5)
+}
+
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {

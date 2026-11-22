@@ -12,7 +12,7 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -48,10 +48,21 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      - name: Run beat card screenshot tests
+      # Pilot stage evidence runs FIRST and in its own Gradle execution, so a hang or
+      # failure in the legacy walks below can never suppress the pilot frames again
+      # (run 45046532827 lost every pilot-stage result to a legacy-walk JVM halt).
+      - name: Run pilot stage screenshot tests
+        id: pilot
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.screens.BeatPilotStageShotTest' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatPilotStageShotTest' -i
+
+      - name: Run legacy beat card screenshot tests
+        id: legacy
+        if: always()
+        env:
+          BEAT_SCREENSHOTS: "1"
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
 
       - name: Upload beat card screenshots
         if: always()
@@ -69,3 +80,12 @@ jobs:
           name: screenshot-test-results
           path: app/build/test-results/testDebugUnitTest/
           if-no-files-found: warn
+
+      # Both legs ran under if: always(), so the job outcome is decided here.
+      - name: Enforce test outcomes
+        if: always()
+        run: |
+          echo "pilot=${{ steps.pilot.outcome }} legacy=${{ steps.legacy.outcome }}"
+          if [ "${{ steps.pilot.outcome }}" != "success" ] || [ "${{ steps.legacy.outcome }}" != "success" ]; then
+            exit 1
+          fi
