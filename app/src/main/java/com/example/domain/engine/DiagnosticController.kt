@@ -337,6 +337,37 @@ class DiagnosticController(
 
     fun getWritingPrompts() = curriculum.getWritingPrompts()
 
+    // Topic-interest engine (doc 1 §9 P2): declared topics stay primary;
+    // engagement with tagged sources adds a gentle, capped observed boost.
+    private val topicInterestEngine = TopicInterestEngine()
+
+    /**
+     * The learner's topic-interest profile: declared topics at full weight
+     * plus observed completions on tagged source resources. Observations
+     * without a resolvable source tie are skipped, never guessed.
+     */
+    suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
+        ensureInitialized()
+        val resources = articleResourcesProvider()
+        val byUrl = resources.associateBy { it.url }
+        val byTitle = resources.associateBy { it.title }
+        val completions = mutableMapOf<String, Int>()
+        dao.getRecentLearningObservations(500)
+            .filter { it.isValid && it.scorePercent != null }
+            .forEach { observation ->
+                val raw = runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
+                    ?: return@forEach
+                val url = raw.optString("sourceUrl").ifBlank { null }
+                val title = raw.optString("sourceTitle").ifBlank { null }
+                val resource = url?.let(byUrl::get) ?: title?.let(byTitle::get) ?: return@forEach
+                resource.sourceTags.forEach { tag -> completions.merge(tag, 1, Int::plus) }
+            }
+        return topicInterestEngine.buildProfile(
+            declaredTopics = declaredTopics,
+            engagements = completions.map { (topic, count) -> TopicEngagement(topic, count) }
+        )
+    }
+
     // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
     // rounds, the loop computes deltas and verdicts, and every round is
     // recorded as a valid learning observation so revision work feeds skill
