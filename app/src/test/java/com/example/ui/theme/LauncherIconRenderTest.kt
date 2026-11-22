@@ -26,14 +26,14 @@ import java.io.FileOutputStream
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "xxxhdpi")
 class LauncherIconRenderTest {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
 
     @Test fun renderAllLauncherIcons() {
         assumeTrue(System.getenv("BEAT_SCREENSHOTS") != null)
         val names = listOf("ic_launcher", "ic_launcher_theme_porsche_911", "ic_launcher_theme_amg_eq", "ic_launcher_theme_bvb09")
-        val size = 432
+        val size = 288 // 72dp visible window at 4x, so 108dp layer = 432px and dp insets scale correctly
         val sheet = Bitmap.createBitmap(size * names.size + 20 * (names.size + 1), size * 2 + 60, Bitmap.Config.ARGB_8888)
         val sc = Canvas(sheet)
         sc.drawColor(0xFF2A2A2A.toInt())
