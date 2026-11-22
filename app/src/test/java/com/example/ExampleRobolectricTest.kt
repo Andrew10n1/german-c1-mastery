@@ -581,7 +581,7 @@ class ExampleRobolectricTest {
         // WeeklyRhythm weights the session queue by weekday (Sunday = retention/vocab,
         // Saturday = immersion/listening). Pin the engine clock to a Saturday so the
         // media-immersion queue assertion below is deterministic on any CI day.
-        DiagnosticController.epochDayProvider = { java.time.LocalDate.of(2026, 11, 21).toEpochDay() } // a Saturday
+        DiagnosticController.epochDayProvider = { 20778L } // 2026-11-21, a Saturday
 
         // 1. WavPcmEncoder RIFF/WAVE header verification
         val pcm = byteArrayOf(10, 20, 30, 40, 50, 60)

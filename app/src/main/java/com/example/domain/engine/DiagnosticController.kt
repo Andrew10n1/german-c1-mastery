@@ -3771,7 +3771,12 @@ class DiagnosticController(
          * Production keeps the default system clock; unit tests may pin this to a
          * fixed date so weekday-dependent queue assertions stay deterministic.
          */
-        internal var epochDayProvider: () -> Long = { java.time.LocalDate.now().toEpochDay() }
+        internal var epochDayProvider: () -> Long = {
+            // java.time is API 26+ and the app has no desugaring (minSdk 24), so
+            // compute the local epoch day from the system clock instead.
+            val nowMs = System.currentTimeMillis()
+            (nowMs + java.util.TimeZone.getDefault().getOffset(nowMs)) / 86_400_000L
+        }
         val AUTO_ROTATION_ORDER = listOf(
             ContextTrack.GENERAL,
             ContextTrack.ENGINEERING,
