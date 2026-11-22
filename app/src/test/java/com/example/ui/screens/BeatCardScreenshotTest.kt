@@ -212,24 +212,29 @@ class BeatCardScreenshotTest {
             }
         }
         settle()
-        fun toBottom() { compose.runOnIdle { scope.launch { scroll.scrollTo(scroll.maxValue) } }; settle() }
-        fun toTop() { compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }; settle() }
+        var n = 0
+        fun frame(name: String) { shot("deck_%02d_%s".format(n++, name)) }
+        fun next() { compose.onNodeWithTag("visual_deck_next").performClick(); repeat(2) { settle() } }
         compose.onNodeWithTag("visual_lesson_deck").assertExists()
-        shot("deck_00_card1_top")
+        frame("sehen")
+        next(); frame("verdichten_before")
+        next(); frame("verdichten_after")
+        next(); frame("beispiel")
+        next(); frame("falle_hidden")
+        next(); frame("falle_shown")
+        next(); frame("check")
         compose.onNodeWithText(module.slides.first().checkpoint!!.options.first()).performClick()
-        settle()
-        toBottom()
-        shot("deck_01_card1_answered_bottom")
-        compose.onNodeWithTag("visual_deck_next").performClick()
-        repeat(4) { settle() }
-        toTop()
-        shot("deck_02_card2_top")
-        toBottom()
-        shot("deck_03_card2_bottom")
+        repeat(2) { settle() }
+        frame("check_answered")
+        next(); frame("card2_sehen")
+        next(); frame("card2_verdichten_before")
+        next(); frame("card2_verdichten_after")
+        next(); frame("card2_beispiel")
+        next(); frame("card2_falle_hidden")
+        next(); frame("card2_falle_shown")
         compose.onNodeWithTag("visual_deck_finish").performClick()
-        settle()
-        toTop()
-        shot("deck_04_after_deck_reading")
+        repeat(2) { settle() }
+        frame("after_deck_reading")
     }
 
     @Test fun readingS6Retention() = longPassageTest("unit_reading_s6-retention", "read_s6_retention", 800)
