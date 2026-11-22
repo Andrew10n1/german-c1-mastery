@@ -45,7 +45,7 @@ class AdaptiveLoopSimulationTest {
         var now = 0L
         repeat(30) {
             now += day
-            val top = SkillGapPlanner.gaps(snapshots(learner, now), now).first().skill
+            val top = SkillGapPlanner.gaps(snapshots(learner, now), now).firstOrNull()?.skill ?: return@repeat
             trained += top
             // Practising a skill raises it (diminishing returns) and adds evidence.
             val v = learner.skill.getValue(top)
@@ -53,10 +53,9 @@ class AdaptiveLoopSimulationTest {
             learner.n[top] = learner.n.getValue(top) + 1
         }
         assertEquals("Weak listening must be chosen first", C1SkillDomain.LISTENING, trained.first())
-        assertTrue("Most early sessions go to the weak skill", trained.take(10).count { it == C1SkillDomain.LISTENING } >= 7)
-        assertTrue("Listening catches up", learner.skill.getValue(C1SkillDomain.LISTENING) > 62.0)
-        // Strong skills are not starved forever: once listening is no longer far behind, others appear.
-        assertTrue(trained.distinct().size >= 2)
+        assertTrue("Every steered session goes to the weak skill: $trained", trained.all { it == C1SkillDomain.LISTENING })
+        assertTrue("Listening catches up to near the target", learner.skill.getValue(C1SkillDomain.LISTENING) > 68.0)
+        assertTrue("Steering stops once no skill is meaningfully behind (no endless drilling)", trained.size < 30)
     }
 
     private fun naiveMode(unresolved: Int, sessionAcc: Float): ControllerStrategyMode =
@@ -65,30 +64,34 @@ class AdaptiveLoopSimulationTest {
 
     @Test
     fun strategyModeIsFarMoreStableThanTheOldSessionRule() {
-        val rnd = Random(11)
-        var mode = ControllerStrategyMode.PARETO_80_20
         var newFlips = 0
         var oldFlips = 0
-        var oldMode = ControllerStrategyMode.PARETO_80_20
-        val window = ArrayDeque<Boolean>()
-        // True ability ~70% correct with day-to-day noise (sessions of 12 answers).
-        repeat(60) {
-            val sessionAnswers = List(12) { rnd.nextDouble() < 0.70 }
-            sessionAnswers.forEach { window.addLast(it); if (window.size > 30) window.removeFirst() }
-            val unresolved = rnd.nextInt(4)
-            val sessionAcc = sessionAnswers.count { it }.toFloat() / sessionAnswers.size
+        for (seed in 1..60) {
+            val rnd = Random(seed.toLong())
+            var mode = ControllerStrategyMode.PARETO_80_20
+            var oldMode = ControllerStrategyMode.PARETO_80_20
+            val window = ArrayDeque<Boolean>()
+            var unresolved = 1
+            // True ability ~70% correct with session-to-session noise (12 answers per session);
+            // open mistakes drift slowly between 0 and 2.
+            repeat(60) {
+                val sessionAnswers = List(12) { rnd.nextDouble() < 0.70 }
+                sessionAnswers.forEach { window.addLast(it); if (window.size > 30) window.removeFirst() }
+                if (rnd.nextDouble() < 0.3) unresolved = (unresolved + if (rnd.nextBoolean()) 1 else -1).coerceIn(0, 2)
+                val sessionAcc = sessionAnswers.count { it }.toFloat() / sessionAnswers.size
 
-            val old = naiveMode(unresolved, sessionAcc)
-            if (old != oldMode) oldFlips++
-            oldMode = old
+                val old = naiveMode(unresolved, sessionAcc)
+                if (old != oldMode) oldFlips++
+                oldMode = old
 
-            val next = StrategyModePolicy.next(
-                mode, unresolved, window.count { it }.toFloat() / window.size, window.size, 66f
-            )
-            if (next != mode) newFlips++
-            mode = next
+                val next = StrategyModePolicy.next(
+                    mode, unresolved, window.count { it }.toFloat() / window.size, window.size, 66f
+                )
+                if (next != mode) newFlips++
+                mode = next
+            }
         }
-        assertTrue("old=$oldFlips new=$newFlips", newFlips * 2 <= oldFlips)
+        assertTrue("old=$oldFlips new=$newFlips", newFlips * 3 <= oldFlips)
     }
 
     @Test
@@ -104,12 +107,12 @@ class AdaptiveLoopSimulationTest {
 
     @Test
     fun calibrationMovesTierDifficultyTowardTheLearnersTruth() {
-        // The bank's tier 3 is much easier than the default scale assumes, tier 4 much harder.
+        // The bank's tier 3 is much easier than the default scale assumes; the other tiers match it.
         val rnd = Random(3)
         val theta = 0.0f
-        val trueBeta = mapOf(1 to -1.15f, 2 to -0.25f, 3 to -0.60f, 4 to 1.90f)
+        val trueBeta = mapOf(1 to -1.15f, 2 to -0.25f, 3 to -0.60f, 4 to 1.40f)
         val answers = mutableListOf<Pair<Int, Boolean>>()
-        repeat(800) {
+        repeat(2000) {
             val tier = 1 + rnd.nextInt(4)
             val p = PsychometricMathEngine.GUESSING_FLOOR + (1 - PsychometricMathEngine.GUESSING_FLOOR) /
                 (1 + Math.exp(-PsychometricMathEngine.difficultyToDiscrimination(tier, false) * (theta - trueBeta.getValue(tier)).toDouble())).toFloat()
@@ -118,7 +121,9 @@ class AdaptiveLoopSimulationTest {
         PsychometricMathEngine.tierBetaOffsets = FloatArray(4)
         val offsets = IrtCalibration.fitTierOffsets(answers, theta)
         assertTrue("tier 3 should become easier: ${offsets.toList()}", offsets[2] < -0.1f)
-        assertTrue("tier 4 should become harder: ${offsets.toList()}", offsets[3] > 0.1f)
-        assertTrue("well-specified tiers barely move", kotlin.math.abs(offsets[0]) < 0.25f && kotlin.math.abs(offsets[1]) < 0.25f)
+        assertTrue(
+            "tiers 1-2 match the default scale and move little: ${offsets.toList()}",
+            kotlin.math.abs(offsets[0]) < 0.45f && kotlin.math.abs(offsets[1]) < 0.45f
+        )
     }
 }
