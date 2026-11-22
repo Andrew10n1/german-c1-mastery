@@ -5305,6 +5305,12 @@
         "Beleg · Beobachtung offen von Messwerten trennen",
         "Einwand · stärksten Gegenwind selbst einladen",
         "Bedingtes Urteil · Einschränkung mit „sofern“"
+      ],
+      "summaryNodes": [
+        "These",
+        "Beleg",
+        "Einwand",
+        "Bedingtes Urteil"
       ]
     },
     "s4-present": {

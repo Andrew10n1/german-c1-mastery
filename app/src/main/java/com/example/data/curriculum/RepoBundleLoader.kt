@@ -228,7 +228,8 @@ object RepoBundleLoader {
                         revealOrder = revealOrderIndices,
                         highlightSequence = highlightIndices
                     ),
-                    recallPoints = d.optJSONArray("recallPoints").toStringList()
+                    recallPoints = d.optJSONArray("recallPoints").toStringList(),
+                    summaryNodes = d.optJSONArray("summaryNodes").toStringList()
                 )
             }
         }

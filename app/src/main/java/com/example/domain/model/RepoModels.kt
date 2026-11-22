@@ -188,7 +188,11 @@ data class UnitVisualDeck(
     val motionSpec: UnitVisualMotionSpec,
     // Explicit pillar lines for the unaided-recall summary; steps may group two
     // pillars into one visual beat, so recall must not derive from steps alone.
-    val recallPoints: List<String> = emptyList()
+    val recallPoints: List<String> = emptyList(),
+    // Nodes for the recall summary diagram: the deck-wide pillars the modelTitle
+    // names, in their architectural relationship. Empty falls back to the final
+    // teaching step's nodes, which fit decks whose last step IS the whole model.
+    val summaryNodes: List<String> = emptyList()
 )
 
 data class BookBridgeInfo(

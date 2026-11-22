@@ -746,7 +746,7 @@ internal fun renderVisualLessonBeat(
                                     diagramType = deck.diagramType,
                                     modelTitle = deck.modelTitle,
                                     visualHook = deck.visualHook,
-                                    nodes = finalStep.nodes,
+                                    nodes = deck.summaryNodes.ifEmpty { finalStep.nodes },
                                     highlightIndex = -1,
                                     motionSpec = deck.motionSpec,
                                     accent = pillarColor
