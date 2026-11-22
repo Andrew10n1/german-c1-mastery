@@ -94,17 +94,6 @@ sealed interface WritingEvalUiState {
     data class Error(val message: String) : WritingEvalUiState
 }
 
-sealed interface WeeklyDashboardUiState {
-    data object Idle : WeeklyDashboardUiState
-    data object Loading : WeeklyDashboardUiState
-    data class Ready(
-        val report: com.example.domain.engine.WeeklyProgressReport,
-        val structure: com.example.domain.engine.ExerciseStructureReport,
-        val profile: com.example.domain.engine.C1DifficultyProfile
-    ) : WeeklyDashboardUiState
-    data class Error(val message: String) : WeeklyDashboardUiState
-}
-
 sealed interface NaturalnessCoachUiState {
     data object Idle : NaturalnessCoachUiState
     data object Loading : NaturalnessCoachUiState
@@ -398,32 +387,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
-
-    private val _weeklyDashboard = MutableStateFlow<WeeklyDashboardUiState>(WeeklyDashboardUiState.Idle)
-    val weeklyDashboard: StateFlow<WeeklyDashboardUiState> = _weeklyDashboard.asStateFlow()
-
-    fun refreshWeeklyDashboard() {
-        if (_weeklyDashboard.value is WeeklyDashboardUiState.Loading) return
-        viewModelScope.launch {
-            _weeklyDashboard.value = WeeklyDashboardUiState.Loading
-            runCatching {
-                Triple(
-                    diagnosticController.weeklyProgressReport(),
-                    diagnosticController.recentExerciseStructureReport(),
-                    diagnosticController.currentDifficultyProfile()
-                )
-            }.fold(
-                onSuccess = { (report, structure, profile) ->
-                    _weeklyDashboard.value = WeeklyDashboardUiState.Ready(report, structure, profile)
-                },
-                onFailure = {
-                    _weeklyDashboard.value = WeeklyDashboardUiState.Error(
-                        it.localizedMessage ?: "Der Wochenbericht lässt sich gerade nicht laden."
-                    )
-                }
-            )
-        }
-    }
 
     val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
         diagnosticController.observeDailyActivity()

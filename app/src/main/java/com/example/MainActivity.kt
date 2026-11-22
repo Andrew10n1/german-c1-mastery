@@ -151,7 +151,6 @@ fun GermanC1AppRoot(
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
     val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
     val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
-    val weeklyDashboardState by viewModel.weeklyDashboard.collectAsStateWithLifecycle()
     val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
     val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
     val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
@@ -325,8 +324,6 @@ fun GermanC1AppRoot(
                     composable(ROUTE_HUB) {
                         CoachHomeScreen(
                             controlState = state,
-                            weeklyDashboard = weeklyDashboardState,
-                            onRefreshWeeklyDashboard = viewModel::refreshWeeklyDashboard,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
