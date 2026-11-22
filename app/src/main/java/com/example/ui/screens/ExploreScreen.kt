@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,12 +9,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -340,11 +344,17 @@ fun ExploreScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
-                            Text(
-                                text = "Nichts gefunden",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
+                            DsIconChip(
+                            icon = AppIcon.SEARCH,
+                            mood = DsMood.NEUTRAL,
+                            size = 56.dp
+                        )
+                        Text(
+                            text = "Nichts gefunden",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            textAlign = TextAlign.Center
+                        )
                             Text(
                                 text = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
                                 style = MaterialTheme.typography.bodySmall,
@@ -359,16 +369,9 @@ fun ExploreScreen(
                 }
             }
 
-            // Loading
+            // Visual-first loading: skeleton cards, not a bare spinner
             if (state.isLoading && resources.isEmpty()) {
-                item {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(color = palette.accentFor(DsMood.PRIMARY))
-                    }
-                }
+                items(3) { ExploreSkeletonCard() }
             }
         }
     }
@@ -422,7 +425,26 @@ private fun ExploreStoryCard(
     isCompact: Boolean
 ) {
     val mood = moodForFormat(resource.format)
+    val accent = palette.accentFor(mood)
     DsCard(onClick = onOpen) {
+        if (!isCompact) {
+            // Format cover art: a mood-tinted visual band so cards read as
+            // media, not text blocks (visual-first directive).
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(72.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(accent.copy(alpha = 0.30f), palette.canvasBg)
+                        )
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 48.dp)
+            }
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -451,7 +473,7 @@ private fun ExploreStoryCard(
                 text = resource.summaryDe,
                 style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 20.sp),
                 color = palette.textSecondary,
-                maxLines = if (isCompact) 2 else 3,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -468,7 +490,7 @@ private fun ExploreStoryCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "${estimateReadingTime(resource.summaryDe)} min Lesen" +
+                text = "${estimateReadingTime(resource.summaryDe)} min" +
                     (resource.publishedAt?.let { " · $it" } ?: ""),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
@@ -487,6 +509,34 @@ private fun ExploreStoryCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ExploreSkeletonCard() {
+    val palette = LocalVibePalette.current
+    DsCard {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(72.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(palette.elevatedSurface)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .height(16.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(palette.elevatedSurface)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.45f)
+                .height(12.dp)
+                .clip(RoundedCornerShape(6.dp))
+                .background(palette.elevatedSurface)
+        )
     }
 }
 
