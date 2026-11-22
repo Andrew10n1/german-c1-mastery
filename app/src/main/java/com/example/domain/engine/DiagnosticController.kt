@@ -247,11 +247,18 @@ class DiagnosticController(
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
         // Article-track days have no persisted mission lesson: the deterministic
         // article plan owns the queue projection, and generation stays mission-only.
-        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day) &&
-            AuthenticArticleLessonEngine.selectArticle(
-                articleResourcesProvider(), WeeklyRhythm.focusSkillsForEpochDay(day), day
-            ) != null
-        ) return null
+        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+            val todaysArticle = AuthenticArticleLessonEngine.selectArticle(
+                enrichedArticleResources(), WeeklyRhythm.focusSkillsForEpochDay(day), day
+            )
+            if (todaysArticle != null) {
+                // Warm the imagery write-back cache so the synchronous queue
+                // projection can render the publisher's own hero image with
+                // credit. Failures leave the honest icon-band fallback.
+                com.example.data.resource.ArticleImageEnricher.warm(listOf(todaysArticle))
+                return null
+            }
+        }
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
@@ -583,6 +590,23 @@ class DiagnosticController(
         sourceResourceAccessNote = sourceResourceAccessNote
     )
 
+    /**
+     * Curated article resources with the harvested topic image written back
+     * from ArticleImageEnricher's cache (publisher og:image + publisher-name
+     * credit). Resources without a cached image pass through unchanged and
+     * keep the honest icon-band fallback.
+     */
+    private fun enrichedArticleResources(): List<com.example.data.resource.GermanLearningResource> =
+        articleResourcesProvider().map { resource ->
+            if (resource.imageUrl != null) return@map resource
+            val cached = com.example.data.resource.ArticleImageEnricher.cachedImageUrl(resource.id)
+                ?: return@map resource
+            resource.copy(
+                imageUrl = cached,
+                imageCreditDe = resource.imageCreditDe ?: resource.sourceName
+            )
+        }
+
     private fun projectAuthenticLesson(
         lesson: com.example.data.local.AuthenticLessonEntity?,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
@@ -592,7 +616,7 @@ class DiagnosticController(
             val focus = WeeklyRhythm.focusSkillsForEpochDay(day)
             if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
                 AuthenticArticleLessonEngine.todaysLesson(
-                    articleResourcesProvider(), curriculum.getAuthenticListeningMissions(),
+                    enrichedArticleResources(), curriculum.getAuthenticListeningMissions(),
                     focus, weakPillars, day
                 )?.let { return it.beats }
             }
