@@ -52,6 +52,35 @@ class PilotSessionRetentionTest {
         db.close()
     }
 
+
+    @Test
+    fun `fresh install Heute session queue is never empty`() = runTest {
+        // Real entry-path regression guard for Owner's "sessions empty" report:
+        // a brand-new install (no config, no evidence, no progress) must still get a
+        // non-empty daily session queue, or the Heute start button stays disabled and
+        // the player would show only the empty-tasks card.
+        val freshState = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = db.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = db.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+
+        assertTrue(
+            "fresh install must produce a non-empty Heute session queue",
+            freshState.dailySessionQueue.isNotEmpty()
+        )
+        assertTrue(
+            "fresh install must offer beats to pick from",
+            freshState.availableSessionBeats.isNotEmpty()
+        )
+    }
+
     @Test
     fun `section checkpoints persist and resume stage survives a fresh controller`() = runTest {
         controller.recordPilotSectionCheckpoint("unit_a", 1)
