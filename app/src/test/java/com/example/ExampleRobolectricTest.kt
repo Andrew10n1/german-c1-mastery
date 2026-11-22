@@ -86,6 +86,7 @@ class ExampleRobolectricTest {
 
     @After
     fun tearDown() {
+        DiagnosticController.epochDayProvider = { java.time.LocalDate.now().toEpochDay() }
         db.close()
     }
 
@@ -577,6 +578,11 @@ class ExampleRobolectricTest {
 
     @Test
     fun `wav pcm encoder podcast rss parser and post session active adaptation work reliably`() = runTest {
+        // WeeklyRhythm weights the session queue by weekday (Sunday = retention/vocab,
+        // Saturday = immersion/listening). Pin the engine clock to a Saturday so the
+        // media-immersion queue assertion below is deterministic on any CI day.
+        DiagnosticController.epochDayProvider = { java.time.LocalDate.of(2026, 11, 21).toEpochDay() } // a Saturday
+
         // 1. WavPcmEncoder RIFF/WAVE header verification
         val pcm = byteArrayOf(10, 20, 30, 40, 50, 60)
         val wav = WavPcmEncoder.wrapPcm16MonoToWav(pcm, sampleRate = 24_000)

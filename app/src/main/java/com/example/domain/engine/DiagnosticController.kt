@@ -226,7 +226,7 @@ class DiagnosticController(
     suspend fun prepareAuthenticLesson(state: MasterControlState, generate: Boolean = false): com.example.data.local.AuthenticLessonEntity? {
         val owner = lessonDao ?: return null
         val store = AuthenticLessonStore(owner)
-        val day = java.time.LocalDate.now().toEpochDay()
+        val day = currentEpochDay()
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
@@ -3761,10 +3761,17 @@ class DiagnosticController(
         )
     }
 
-    private fun currentEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
+    private fun currentEpochDay(): Long = epochDayProvider()
 
     companion object {
         const val CONTEXT_TRACK_AUTO = "AUTO"
+
+        /**
+         * Test infrastructure seam: source of "today" for weekly-rhythm weighting.
+         * Production keeps the default system clock; unit tests may pin this to a
+         * fixed date so weekday-dependent queue assertions stay deterministic.
+         */
+        internal var epochDayProvider: () -> Long = { java.time.LocalDate.now().toEpochDay() }
         val AUTO_ROTATION_ORDER = listOf(
             ContextTrack.GENERAL,
             ContextTrack.ENGINEERING,
