@@ -94,7 +94,7 @@ class PilotSessionRetentionTest {
     fun `pilot puzzle first wrong check writes mistake ledger entry`() = runTest {
         controller.recordPilotPuzzleFirstWrong(
             unitId = "s4-argument",
-            pillarId = "argumentation",
+            pillarId = "rhetorik",
             submittedOrder = "Können die Einwände auch überwiegen,",
             targetOrder = "Auch wenn die Einwände überwiegen können,",
             syntaxRule = "Konzessivsatz voran"
@@ -104,7 +104,7 @@ class PilotSessionRetentionTest {
         assertNotNull("first wrong puzzle check must enter the mistake ledger", mistake)
         mistake!!
         assertEquals("s4-argument", mistake.sourceItemId)
-        assertEquals("argumentation", mistake.pillarId)
+        assertEquals("rhetorik", mistake.pillarId)
         assertEquals(ErrorArchetype.WORD_ORDER_KLAMMER.id, mistake.archetypeId)
         assertEquals("Können die Einwände auch überwiegen,", mistake.wrongChoice)
         assertEquals("Auch wenn die Einwände überwiegen können,", mistake.correctForm)
@@ -114,7 +114,7 @@ class PilotSessionRetentionTest {
 
     @Test
     fun `pilot puzzle same-day solve after revealed answer never erases the wrong evidence`() = runTest {
-        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
         // Same-day solve: feedback showed the target order, so this is copying, not retrieval.
         controller.recordPilotPuzzleSolved("s4-argument")
 
@@ -126,7 +126,7 @@ class PilotSessionRetentionTest {
 
     @Test
     fun `pilot puzzle later-day clean solve is a remediation pass and resolves single-occurrence mistake`() = runTest {
-        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
         backdateMistake("pilot_puzzle_s4-argument", 2)
         controller.recordPilotPuzzleSolved("s4-argument")
 
@@ -137,14 +137,14 @@ class PilotSessionRetentionTest {
 
     @Test
     fun `pilot puzzle recurring mistake needs two later-day clean solves and same-day repeats do not inflate occurrences`() = runTest {
-        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
         // Same-day repeat: no fresh evidence, occurrences stay 1.
-        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
         assertEquals(1, db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.occurrences)
 
         // Wrong again on a later day: occurrences 2.
         backdateMistake("pilot_puzzle_s4-argument", 2)
-        controller.recordPilotPuzzleFirstWrong("s4-argument", "argumentation", "wrong", "right", "rule")
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
         assertEquals(2, db.diagnosticDao().getMistakeByKey("pilot_puzzle_s4-argument")!!.occurrences)
 
         // One later-day solve: recurring mistakes demand two clean passes.
@@ -161,7 +161,7 @@ class PilotSessionRetentionTest {
     fun `pilot recall wrong first choice writes mistake with actual chosen and correct text`() = runTest {
         controller.recordPilotRecallFirstChoice(
             unitId = "s4-argument",
-            pillarId = "argumentation",
+            pillarId = "rhetorik",
             prompt = "Wozu dient ein konzessiver Absatz?",
             chosenText = "Er ersetzt die Begruendung",
             correctText = "Er begrenzt nachvollziehbar, was daraus folgt",
@@ -182,19 +182,19 @@ class PilotSessionRetentionTest {
     @Test
     fun `pilot recall same-day correct after explanation is not evidence, later-day correct resolves`() = runTest {
         // No open mistake: a correct first choice must not create ledger noise.
-        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "c", "c", "e", true)
+        controller.recordPilotRecallFirstChoice("s4-argument", "rhetorik", "p", "c", "c", "e", true)
         assertNull(db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument"))
 
         // Open mistake from today: same-day correct (explanation was shown) is not a pass.
-        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "wrong", "right", "e", false)
-        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "right", "right", "e", true)
+        controller.recordPilotRecallFirstChoice("s4-argument", "rhetorik", "p", "wrong", "right", "e", false)
+        controller.recordPilotRecallFirstChoice("s4-argument", "rhetorik", "p", "right", "right", "e", true)
         var mistake = db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument")!!
         assertEquals(0, mistake.remediationPasses)
         assertFalse(mistake.isResolved)
 
         // Correct first choice on a later day: genuine retrieval, counts as a pass.
         backdateMistake("pilot_recall_s4-argument", 2)
-        controller.recordPilotRecallFirstChoice("s4-argument", "argumentation", "p", "right", "right", "e", true)
+        controller.recordPilotRecallFirstChoice("s4-argument", "rhetorik", "p", "right", "right", "e", true)
         mistake = db.diagnosticDao().getMistakeByKey("pilot_recall_s4-argument")!!
         assertEquals(1, mistake.remediationPasses)
         assertTrue(mistake.isResolved)
@@ -205,7 +205,7 @@ class PilotSessionRetentionTest {
         controller.recordPilotContextFirstChoice(
             unitId = "s4-argument",
             trackId = "GENERAL",
-            pillarId = "argumentation",
+            pillarId = "rhetorik",
             chosenText = "Das ist halt so.",
             correctText = "Dies laesst sich nicht bestreiten.",
             sceneLabel = "These einfuehren",
@@ -223,17 +223,61 @@ class PilotSessionRetentionTest {
         assertFalse(mistake.isResolved)
 
         // Same-day correct pick after the feedback: not evidence.
-        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "argumentation",
+        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "rhetorik",
             "Dies laesst sich nicht bestreiten.", "Dies laesst sich nicht bestreiten.", "These einfuehren", "hint", true)
         assertEquals(0, db.diagnosticDao().getMistakeByKey("pilot_context_s4-argument_GENERAL")!!.remediationPasses)
 
         // Later-day correct pick: genuine retrieval, resolves.
         backdateMistake("pilot_context_s4-argument_GENERAL", 2)
-        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "argumentation",
+        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "rhetorik",
             "Dies laesst sich nicht bestreiten.", "Dies laesst sich nicht bestreiten.", "These einfuehren", "hint", true)
         val resolved = db.diagnosticDao().getMistakeByKey("pilot_context_s4-argument_GENERAL")!!
         assertEquals(1, resolved.remediationPasses)
         assertTrue(resolved.isResolved)
+    }
+
+    @Test
+    fun `pilot grammar mistake feeds future review planning`() = runTest {
+        controller.recordPilotPuzzleFirstWrong("s4-argument", "rhetorik", "wrong", "right", "rule")
+
+        val state = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = db.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = db.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+
+        assertTrue(
+            "pilot puzzle mistake must be unresolved in the master state",
+            state.unresolvedMistakes.any { it.mistakeKey == "pilot_puzzle_s4-argument" }
+        )
+        val snap = state.pillarSnapshots.first { it.pillar.id == "rhetorik" }
+        assertTrue(
+            "the mistake must surface on its pillar for future review planning",
+            snap.unresolvedMistakesCount >= 1
+        )
+
+        // And after a later-day clean solve resolves it, the pillar is clean again.
+        backdateMistake("pilot_puzzle_s4-argument", 2)
+        controller.recordPilotPuzzleSolved("s4-argument")
+        val resolvedState = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = db.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = db.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+        assertTrue(resolvedState.unresolvedMistakes.none { it.mistakeKey == "pilot_puzzle_s4-argument" })
+        assertEquals(0, resolvedState.pillarSnapshots.first { it.pillar.id == "rhetorik" }.unresolvedMistakesCount)
     }
 
     @Test
