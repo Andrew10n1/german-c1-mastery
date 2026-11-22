@@ -9,15 +9,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
@@ -55,7 +53,7 @@ import java.io.FileOutputStream
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class BeatCardScreenshotTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val repo by lazy { C1CurriculumRepository(context) }
@@ -75,7 +73,16 @@ class BeatCardScreenshotTest {
     private fun shot(name: String) {
         settle()
         val dir = File("build/screenshots").apply { mkdirs() }
-        val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+        // captureToImage waits for a frame that never comes under Robolectric with
+        // infinite animations; draw the decor view straight into a bitmap instead.
+        val view = compose.activity.window.decorView
+        lateinit var bmp: android.graphics.Bitmap
+        compose.runOnIdle {
+            bmp = android.graphics.Bitmap.createBitmap(
+                view.width.coerceAtLeast(1), view.height.coerceAtLeast(1), android.graphics.Bitmap.Config.ARGB_8888
+            )
+            view.draw(android.graphics.Canvas(bmp))
+        }
         FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
