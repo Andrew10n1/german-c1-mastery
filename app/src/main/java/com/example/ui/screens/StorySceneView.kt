@@ -1,0 +1,300 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import com.example.ui.ds.DsSpace
+import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.SpectralReadingFamily
+
+/**
+ * Scene-player groundwork (navigation model pending Owner's verdict):
+ * content model + full-bleed scene rendering + tappable words + speak step.
+ * The pager/shell that hosts these scenes is decided separately.
+ */
+
+data class StoryLine(
+    val speakerName: String?,
+    val text: String
+)
+
+data class StoryWordVerdict(
+    val word: String,
+    val pronouncedOk: Boolean
+)
+
+sealed interface StoryScene {
+    val id: String
+    val imageUrl: String?
+
+    /** Narration or dialogue scene: auto-playing audio, tappable words. */
+    data class Narration(
+        override val id: String,
+        override val imageUrl: String?,
+        val lines: List<StoryLine>
+    ) : StoryScene
+
+    /** Speaking scene: repeat the target sentence, then a verdict sheet. */
+    data class SpeakPrompt(
+        override val id: String,
+        override val imageUrl: String?,
+        val targetSentence: String,
+        val verdict: List<StoryWordVerdict>?,
+        val verdictSummaryDe: String?
+    ) : StoryScene
+}
+
+/** Every word underlined and tappable, serif reading type. */
+@Composable
+fun TappableStoryText(
+    text: String,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val words = text.split(" ")
+    Column(modifier = modifier) {
+        androidx.compose.foundation.text.ClickableText(
+            text = buildAnnotatedString {
+                words.forEachIndexed { index, word ->
+                    withStyle(
+                        SpanStyle(
+                            fontFamily = SpectralReadingFamily,
+                            textDecoration = TextDecoration.Underline
+                        )
+                    ) { append(word) }
+                    if (index < words.lastIndex) append(" ")
+                }
+            },
+            style = MaterialTheme.typography.titleLarge.copy(
+                color = palette.textPrimary,
+                lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.15f
+            ),
+            onClick = { offset ->
+                var cursor = 0
+                words.forEach { word ->
+                    val end = cursor + word.length
+                    if (offset in cursor..end) {
+                        onWordTapped(word.trim(',', '.', '!', '?', ';', ':', '"', '„', '“'), text)
+                        return@forEach
+                    }
+                    cursor = end + 1
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun StorySpeakerChip(name: String) {
+    val palette = LocalVibePalette.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+    ) {
+        Surface(shape = CircleShape, color = palette.primaryAccent, modifier = Modifier.size(22.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    name.take(1).uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.cardSurface
+                )
+            }
+        }
+        Text(
+            name,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
+        )
+    }
+}
+
+/**
+ * One full-bleed scene: edge-to-edge image, dark scrim at the bottom,
+ * dialogue stacked chat-style with tappable words, pause/play control.
+ */
+@Composable
+fun FullBleedSceneView(
+    scene: StoryScene.Narration,
+    isAudioPlaying: Boolean,
+    onToggleAudio: () -> Unit,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Box(modifier = modifier.fillMaxSize().testTag("story_scene_${scene.id}")) {
+        if (scene.imageUrl != null) {
+            AsyncImage(
+                model = scene.imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Box(modifier = Modifier.fillMaxSize().background(palette.cardSurface))
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.45f to Color.Transparent,
+                        1f to palette.background.copy(alpha = 0.92f)
+                    )
+                )
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = DsSpace.md)
+                .padding(bottom = DsSpace.md)
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = palette.primaryAccent,
+                onClick = onToggleAudio,
+                modifier = Modifier.size(44.dp).testTag("story_audio_toggle")
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (isAudioPlaying) "Pause" else "Abspielen",
+                        tint = palette.cardSurface,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            Text(
+                text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textSecondary
+            )
+        }
+        Column(
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = DsSpace.md)
+                .padding(bottom = 72.dp)
+        ) {
+            scene.lines.forEach { line ->
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    line.speakerName?.let { StorySpeakerChip(it) }
+                    TappableStoryText(text = line.text, onWordTapped = onWordTapped)
+                }
+            }
+        }
+    }
+}
+
+/** Speaking scene: target sentence, listen-again, honest AI verdict sheet content. */
+@Composable
+fun SpeakSceneContent(
+    scene: StoryScene.SpeakPrompt,
+    isAudioPlaying: Boolean,
+    onListenAgain: () -> Unit,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Column(
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        modifier = modifier.fillMaxWidth().padding(DsSpace.md)
+    ) {
+        Text(
+            "Sprich den Satz nach.",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
+        )
+        TappableStoryText(text = scene.targetSentence, onWordTapped = onWordTapped)
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = palette.elevatedSurface,
+            onClick = onListenAgain
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+            ) {
+                Icon(
+                    if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    tint = palette.primaryAccent,
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(
+                    "Nochmal anhören",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+            }
+        }
+        scene.verdict?.let { words ->
+            scene.verdictSummaryDe?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                words.forEach { verdict ->
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.12f),
+                        border = androidx.compose.foundation.BorderStroke(
+                            1.dp,
+                            (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.5f)
+                        )
+                    ) {
+                        Text(
+                            verdict.word,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                }
+            }
+            Text(
+                "KI-Einschätzung, kein Muttersprachler-Urteil.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+        }
+    }
+}
