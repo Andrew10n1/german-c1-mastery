@@ -77,25 +77,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/**
- * Visual Grammar Diagrams - Imprint/Headway Style
- *
- * Interactive, animated visual diagrams for each C1 grammar pillar.
- * Designed as primary learning content - not supplementary illustrations.
- * Minimal text, maximum visual metaphor.
- */
-
-// ============================================================
-// 1. NOMINAL TRANSFORM FLOW - Verbale → Nominalstil
-// ============================================================
-
-@Composable
-fun NominalTransformFlowDiagram(
-    before: String,
-    after: String,
-    transformationType: NominalTransformType = NominalTransformType.KAUSAL,
-    pillarColor: Color,
-    onStepComplete: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -606,17 +587,6 @@ object KonjunktivZoneData {
         )
     )
 }
-
-// ============================================================
-// 3. PARTICIPLE UNPACK TREE - Article → Participle → Noun
-// ============================================================
-
-@Composable
-fun ParticipleUnpackTreeDiagram(
-    before: String,
-    after: String,
-    pillarColor: Color,
-    onStepComplete: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
