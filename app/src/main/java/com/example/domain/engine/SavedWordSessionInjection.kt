@@ -46,4 +46,19 @@ object SavedWordSessionInjection {
 
     fun practiceCards(words: List<SavedWordSenseEntity>): List<C1VocabCard> =
         words.map(::practiceCard)
+
+    /**
+     * Neutral taxonomy bucket for pillar-carrying writes of learner-saved cards
+     * (mistake ledger, pruned content). Matches no C1Pillar id, so per-pillar ROI,
+     * urgency and repair aggregation never attribute saved-word practice to an
+     * unrelated curriculum pillar, while global repair counts and the retirement
+     * signal stay intact. All pillar-id lookups in the codebase use firstOrNull.
+     */
+    const val PERSONAL_VOCABULARY_PILLAR_ID = "personal_vocabulary"
+
+    /**
+     * Queue cards of saved words carry the saved-word id, assigned in
+     * PersonalVocabularyRepository.save() as "saved-word:<fingerprint>".
+     */
+    fun isSavedWordCardId(cardId: String): Boolean = cardId.startsWith("saved-word:")
 }

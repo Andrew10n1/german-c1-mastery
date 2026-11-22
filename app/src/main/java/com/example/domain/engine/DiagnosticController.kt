@@ -3182,6 +3182,14 @@ class DiagnosticController(
         val delayedRecall = LearningEvidenceRules.isDelayedRecall(prev?.lastReviewedAt, now)
         val schedule = PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
 
+        // Saved personal vocabulary shares the SRS schedule but must not wear the
+        // placeholder pillar's taxonomy (acceptance fix): pillar-carrying writes use
+        // neutral attribution, vocabulary skill evidence stays real.
+        val savedWordCard = SavedWordSessionInjection.isSavedWordCardId(card.id)
+        val attributionPillar = if (savedWordCard) null else card.pillar
+        val attributionPillarId =
+            if (savedWordCard) SavedWordSessionInjection.PERSONAL_VOCABULARY_PILLAR_ID else card.pillar.id
+
         dao.upsertSrsState(
             SrsCardStateEntity(
                 cardId = card.id,
@@ -3203,7 +3211,7 @@ class DiagnosticController(
                 MistakeLedgerEntity(
                     mistakeKey = vocabMistakeKey,
                     sourceItemId = card.id,
-                    pillarId = card.pillar.id,
+                    pillarId = attributionPillarId,
                     archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
                     contextSnippet = "SRS lapse (${card.grammarTag})",
                     wrongChoice = card.meaningEn,
@@ -3230,7 +3238,7 @@ class DiagnosticController(
                 PrunedContentEntity(
                     contentId = card.id,
                     contentType = "VOCAB",
-                    pillarId = card.pillar.id,
+                    pillarId = attributionPillarId,
                     titleLabel = card.expression,
                     reason = "Auto-pruned (local SRS): effortless recall with ${schedule.stabilityDays.roundToInt()}d stability.",
                     minutesSaved = 2,
@@ -3250,14 +3258,15 @@ class DiagnosticController(
             sessionId = null,
             taskType = if (delayedRecall) "DELAYED_RECALL" else "SRS_RECALL",
             itemVersion = card.id,
-            pillar = card.pillar,
+            pillar = attributionPillar,
             scorePercent = score,
             dimensionsJson = JSONObject(
-                mapOf(
-                    "recallQuality" to rating,
-                    "delayedRecall" to delayedRecall,
-                    "assisted" to false
-                )
+                buildMap {
+                    put("recallQuality", rating)
+                    put("delayedRecall", delayedRecall)
+                    put("assisted", false)
+                    if (savedWordCard) put("personalVocabulary", true)
+                }
             ).toString(),
             rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "local-srs-v1",

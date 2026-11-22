@@ -160,4 +160,72 @@ class SavedWordSessionInjectionTest {
         )
         assertTrue(state.orderedSrsCards.none { it.card.id.startsWith("saved-word:") })
     }
+
+    @Test
+    fun `saved-word review keeps shared scheduling but stays out of pillar metrics`() = runTest {
+        val word = savedWord()
+        db.savedVocabularyDao().insert(word)
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+        val masteryBefore = db.diagnosticDao().getAllPillarMasteryOnce()
+            .map { it.pillarId to it.masteryScore }.sortedBy { it.first }
+
+        val card = SavedWordSessionInjection.practiceCard(word)
+        controller.recordSrsReview(card, 1) // a lapse is the worst case for attribution
+
+        // Shared SRS scheduling stays intact under the saved-word id.
+        val schedule = db.diagnosticDao().getSrsState(word.id)
+        assertNotNull(schedule)
+        assertEquals(1, schedule!!.repetitions)
+
+        // The lapse stays a repair signal, but in the neutral taxonomy bucket.
+        val mistake = db.diagnosticDao().getMistakeByKey("vocab_${word.id}")
+        assertNotNull(mistake)
+        assertEquals(SavedWordSessionInjection.PERSONAL_VOCABULARY_PILLAR_ID, mistake!!.pillarId)
+
+        // No pillar mastery moved: persistLearningObservation's pillar == null lane
+        // records evidence without a mastery update.
+        val masteryAfter = db.diagnosticDao().getAllPillarMasteryOnce()
+            .map { it.pillarId to it.masteryScore }.sortedBy { it.first }
+        assertEquals(masteryBefore, masteryAfter)
+
+        // Real vocabulary evidence is preserved: valid scored observation, VOCABULARY
+        // skill, null pillar, explicit provenance marker.
+        val observation = db.diagnosticDao().getValidObservationsForTask("SRS_RECALL").single()
+        assertNull(observation.pillarId)
+        assertEquals("VOCABULARY", observation.skillId)
+        assertTrue(observation.dimensionsJson.contains("personalVocabulary"))
+
+        // Per-pillar aggregation sees nothing: NOMEN_VERB keeps zero unresolved mistakes,
+        // so its ROI/urgency cannot be inflated, while the global repair list keeps the lapse.
+        val controlState = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+        assertEquals(
+            0,
+            controlState.pillarSnapshots.first { it.pillar == C1Pillar.NOMEN_VERB }.unresolvedMistakesCount
+        )
+        assertTrue(controlState.unresolvedMistakes.any { it.sourceItemId == word.id })
+    }
+
+    @Test
+    fun `curriculum cards keep their pillar attribution`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+        val card = C1CurriculumRepository(ApplicationProvider.getApplicationContext<Context>())
+            .getAllVocabCards().first()
+        controller.recordSrsReview(card, 1)
+
+        val mistake = db.diagnosticDao().getMistakeByKey("vocab_${card.id}")
+        assertNotNull(mistake)
+        assertEquals(card.pillar.id, mistake!!.pillarId)
+
+        val observation = db.diagnosticDao().getValidObservationsForTask("SRS_RECALL").single()
+        assertEquals(card.pillar.id, observation.pillarId)
+        assertTrue(!observation.dimensionsJson.contains("personalVocabulary"))
+    }
 }
