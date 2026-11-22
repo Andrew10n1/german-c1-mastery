@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gesture.scrollBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -124,16 +125,34 @@ class BeatCardScreenshotTest {
         var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
     }
 
-    // Off-screen nodes inside the scrollable host silently swallow injected touches,
-    // so always scroll the target into view before clicking.
-    private fun tapText(text: String) {
-        compose.onNodeWithText(text, substring = true).performScrollTo().performClick()
+    // Off-screen nodes inside the scrollable host silently swallow injected touches, and
+    // performScrollTo proved hang-prone in the native-graphics screenshots run (watchdog after
+    // 400+s in a coroutine dispatch trampoline). Reveal deterministically instead: the host is a
+    // plain verticalScroll Column, so every child is composed and has bounds; scroll by the exact
+    // overlap delta, then click.
+    private var hostScroll: androidx.compose.foundation.ScrollState? = null
+    private var hostScope: CoroutineScope? = null
+
+    private fun revealAndClick(interaction: androidx.compose.ui.test.SemanticsNodeInteraction) {
+        val scrollerNode = compose.onNodeWithTag("scroller").fetchSemanticsNode()
+        val target = interaction.fetchSemanticsNode()
+        val view = scrollerNode.boundsInRoot
+        val box = target.boundsInRoot
+        val delta = when {
+            box.top < view.top -> box.top - view.top
+            box.bottom > view.bottom -> box.bottom - view.bottom
+            else -> 0f
+        }
+        if (delta != 0f) {
+            compose.runOnIdle { hostScope?.launch { hostScroll?.scrollBy(delta) } }
+            repeat(2) { settle() }
+        }
+        interaction.performClick()
         repeat(2) { settle() }
     }
-    private fun tapTag(tag: String) {
-        compose.onNodeWithTag(tag).performScrollTo().performClick()
-        repeat(2) { settle() }
-    }
+
+    private fun tapText(text: String) = revealAndClick(compose.onNodeWithText(text, substring = true))
+    private fun tapTag(tag: String) = revealAndClick(compose.onNodeWithTag(tag))
 
     // Walks the pilot stages (deck, vocab, listening, video) until the reading stage is shown.
     private fun walkPilotStagesToReading(unit: com.example.domain.model.RepoCurriculumUnit) {
@@ -162,6 +181,7 @@ class BeatCardScreenshotTest {
         val result = Result()
         val scroll = androidx.compose.foundation.ScrollState(0)
         lateinit var scope: CoroutineScope
+        hostScroll = scroll
         compose.setContent {
             GermanC1Theme {
                 scope = rememberCoroutineScope()
@@ -176,6 +196,7 @@ class BeatCardScreenshotTest {
                 }
             }
         }
+        compose.runOnIdle { hostScope = scope }
         settle()
         beat.repoUnit?.let { walkPilotStagesToReading(it.unit) }
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
@@ -293,6 +314,8 @@ class BeatCardScreenshotTest {
                 }
             }
         }
+        hostScroll = scroll
+        compose.runOnIdle { hostScope = scope }
         settle()
         // Stage 0: the unit's own visual deck.
         compose.onNodeWithTag("unit_visual_deck").assertExists()
