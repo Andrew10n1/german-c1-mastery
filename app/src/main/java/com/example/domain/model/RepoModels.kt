@@ -181,7 +181,18 @@ data class ListeningEpisodeInfo(
     val unitId: String,
     val title: String,
     val url: String,
-    val task: String
+    val task: String,
+    // metadata_only: only title/page verified; reviewed_transcript: spoken content reviewed by us.
+    val review: String = "metadata_only"
+)
+
+data class UnitVideoInfo(
+    val unitId: String,
+    val title: String,
+    val url: String,
+    val task: String,
+    val keyTerms: List<String> = emptyList(),
+    val review: String = "metadata_only"
 )
 
 data class RepoUnitContent(
@@ -217,7 +228,8 @@ data class RepoCurriculumUnit(
     val content: RepoUnitContent,
     val visualDeck: UnitVisualDeck?,
     val bookBridge: BookBridgeInfo?,
-    val listeningEpisode: ListeningEpisodeInfo?
+    val listeningEpisode: ListeningEpisodeInfo?,
+    val video: UnitVideoInfo? = null
 )
 
 data class ConversationTurnItem(

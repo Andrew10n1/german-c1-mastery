@@ -112,7 +112,24 @@ object RepoBundleLoader {
                 unitId = unitId,
                 title = obj.optString("title"),
                 url = obj.optString("url"),
-                task = obj.optString("task")
+                task = obj.optString("task"),
+                review = obj.optString("review", "metadata_only")
+            )
+        }
+
+        // 2b. Topic-matched videos (only curated where a verified same-subject video exists)
+        val videosByUnit = mutableMapOf<String, UnitVideoInfo>()
+        val vidArr = root.optJSONArray("lessonVideos") ?: JSONArray()
+        for (i in 0 until vidArr.length()) {
+            val obj = vidArr.getJSONObject(i)
+            val unitId = obj.getString("unitId")
+            videosByUnit[unitId] = UnitVideoInfo(
+                unitId = unitId,
+                title = obj.optString("title"),
+                url = obj.optString("url"),
+                task = obj.optString("task"),
+                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
+                review = obj.optString("review", "metadata_only")
             )
         }
 
@@ -255,6 +272,7 @@ object RepoBundleLoader {
             val deck = visualDecksByUnit[id]
             val bookBridge = bookBridgesByUnit[id]
             val episode = episodesByUnit[id]
+            val video = videosByUnit[id]
 
             val unit = RepoCurriculumUnit(
                 id = id,
@@ -268,7 +286,8 @@ object RepoBundleLoader {
                 content = content,
                 visualDeck = deck,
                 bookBridge = bookBridge,
-                listeningEpisode = episode
+                listeningEpisode = episode,
+                video = video
             )
             units.add(unit)
 

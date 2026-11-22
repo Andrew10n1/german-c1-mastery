@@ -237,6 +237,82 @@ class BeatCardScreenshotTest {
         frame("after_deck_reading")
     }
 
+    @Test fun pilotUnitSessionS4Argument() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val deck = unit.visualDeck!!
+        val passage = unit.asReadingPassage()
+        val result = Result()
+        val scroll = androidx.compose.foundation.ScrollState(0)
+        lateinit var scope: CoroutineScope
+        compose.setContent {
+            GermanC1Theme {
+                scope = rememberCoroutineScope()
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).testTag("scroller")) {
+                        renderVisualLessonBeat(
+                            beat = beat(null, "s4-argument"), module = null,
+                            pillarColor = LocalVibePalette.current.primaryAccent,
+                            onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
+                            onComplete = { result.completed++ }
+                        )
+                    }
+                }
+            }
+        }
+        settle()
+        // Stage 0: the unit's own visual deck.
+        compose.onNodeWithTag("unit_visual_deck").assertExists()
+        shot("pilot_00_deck_idea1")
+        repeat(deck.steps.size) { compose.onNodeWithTag("visual_next_idea").performClick(); repeat(2) { settle() } }
+        shot("pilot_01_deck_context")
+        val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.first()
+        compose.onNodeWithText(context.c1Phrase.take(30), substring = true).performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithTag("visual_to_recall").performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithText(deck.microCheck.options[deck.microCheck.correctIndex].take(30), substring = true).performClick()
+        repeat(2) { settle() }
+        shot("pilot_02_deck_recall")
+        compose.onNodeWithTag("visual_to_puzzle").performClick()
+        repeat(2) { settle() }
+        shot("pilot_03_puzzle")
+        compose.onNodeWithText("Weiter zum Wortschatz").performClick()
+        repeat(2) { settle() }
+        // Stage 1: vocabulary from the lesson and the verified video.
+        compose.onNodeWithTag("pilot_vocab_step").assertExists()
+        shot("pilot_04_vocab")
+        compose.onNodeWithText("Weiter zum Hören").performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        shot("pilot_05_listening")
+        compose.onNodeWithText("Weiter zum Video").performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_video_step").assertExists()
+        shot("pilot_06_video")
+        compose.onNodeWithText("Weiter zum Text").performClick()
+        repeat(2) { settle() }
+        // Stage 4: reading with retrieval questions.
+        compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
+        shot("pilot_07_reading")
+        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
+        settle()
+        passage.comprehensionTasks.forEachIndexed { index, task ->
+            compose.onAllNodesWithText(task.options[task.correctIndex])[0].performScrollTo().performClick()
+            settle()
+            val last = index == passage.comprehensionTasks.lastIndex
+            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
+                .performScrollTo().performClick()
+            settle()
+        }
+        // Stage 5: recall summary, then completion.
+        compose.onNodeWithTag("pilot_recall_step").assertExists()
+        shot("pilot_08_recall")
+        compose.onNodeWithText("Einheit abschließen").performClick()
+        repeat(2) { settle() }
+        assertEquals(1, result.completed)
+        assertEquals(passage.id, result.recorded?.first)
+    }
+
     @Test fun readingS6Retention() = longPassageTest("unit_reading_s6-retention", "read_s6_retention", 800)
 
     @Test fun readingC1xReviseCohesion() = longPassageTest("unit_reading_c1x-revise-cohesion", "read_c1x_cohesion", 800)

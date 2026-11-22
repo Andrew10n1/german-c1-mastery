@@ -550,13 +550,15 @@ internal fun renderVisualLessonBeat(
     val palette = LocalVibePalette.current
     val unit = beat.repoUnit?.unit
     val unitDeck = unit?.visualDeck
-    var unitDeckDone by remember(beat.id) { mutableStateOf(false) }
+    // Pilot session engine: one unit, one subject, staged flow
+    // 0 visual deck+puzzle -> 1 vocab -> 2 listening -> 3 video -> 4 reading -> 5 recall.
+    var pilotStage by remember(beat.id) { mutableIntStateOf(if (unit?.visualDeck != null) 0 else 1) }
     var showPuzzle by remember(beat.id) { mutableStateOf(false) }
     var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
-    var readingDone by remember(beat.id) { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    fun hostOf(url: String) = url.substringAfter("://").substringBefore('/')
     // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
-    if (unitDeck != null && !unitDeckDone) {
+    if (unitDeck != null && pilotStage == 0) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
@@ -570,25 +572,99 @@ internal fun renderVisualLessonBeat(
                 )
             } else {
                 InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true })
-                DsGlowButton(text = "Weiter zum Text", onClick = { unitDeckDone = true }, mood = pillarMood(beat.targetPillar))
+                DsGlowButton(text = "Weiter zum Wortschatz", onClick = { pilotStage = 1 }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
         }
         return
     }
-    if (readingDone && unit != null) {
-        val episode = unit.listeningEpisode
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    if (unit != null && pilotStage == 1) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             DsCard {
-                Text("HÖREN · PASSEND ZU „${unit.title}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                unit.content.expressions.forEach { expr ->
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(1.dp, palette.borderStroke),
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(expr.substringBefore(" – ")) }
+                    ) {
+                        Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                    }
+                }
+                val videoTerms = unit.video?.keyTerms.orEmpty()
+                if (videoTerms.isNotEmpty()) {
+                    Text("AUS DEM VIDEO (SCHRITT 4)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    videoTerms.forEach { term ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface,
+                            border = BorderStroke(1.dp, palette.borderStroke),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                        ) {
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                        }
+                    }
+                }
+            }
+            DsGlowButton(text = "Weiter zum Hören", onClick = { pilotStage = 2 }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 2) {
+        val episode = unit.listeningEpisode
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    Text("Externer Link zum Anbieter (${episode.url.substringAfter("://").substringBefore('/')}). Kein eingebettetes Audio; Inhalt nicht in der App geprüft.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                    DsGhostAction(text = "Beitrag öffnen", onClick = { uriHandler.openUri(episode.url) })
+                    Text(
+                        "Externer Link (${hostOf(episode.url)}), kein eingebettetes Audio. " + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht der Inhalt." else "Inhalt von uns geprüft.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGhostAction(text = "Folge öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
+            }
+            DsGlowButton(text = "Weiter zum Video", onClick = { pilotStage = 3 }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 3) {
+        val video = unit.video
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                if (video != null) {
+                    Text(video.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text("Aufgabe: ${video.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(
+                        "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGhostAction(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
+                } else {
+                    Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                }
+            }
+            DsGlowButton(text = "Weiter zum Text", onClick = { pilotStage = 4 }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 5) {
+        val deck = unit.visualDeck
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                if (deck != null) {
+                    Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    deck.steps.forEach { step ->
+                        Text("• ${step.title}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    }
+                }
+                Text("Deck die Kernideen und die Redemittel aus dem Gedächtnis ab, bevor du weiterlernst.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             DsGlowButton(text = "Einheit abschließen", onClick = onComplete, mood = pillarMood(beat.targetPillar))
         }
@@ -637,7 +713,7 @@ internal fun renderVisualLessonBeat(
                                         selected = null
                                     } else {
                                         onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
-                                        if (unit != null) readingDone = true else onComplete()
+                                        if (unit != null) pilotStage = 5 else onComplete()
                                     }
                                 },
                                 mood = pillarMood(beat.targetPillar)
