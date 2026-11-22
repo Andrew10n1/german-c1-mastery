@@ -131,22 +131,29 @@ abstract class BeatShotTestBase {
 
     protected fun revealAndClick(interaction: androidx.compose.ui.test.SemanticsNodeInteraction) {
         val scrollerNode = compose.onNodeWithTag("scroller").fetchSemanticsNode()
-        val target = interaction.fetchSemanticsNode()
-        val view = scrollerNode.boundsInRoot
-        val box = target.boundsInRoot
-        val delta = when {
-            box.top < view.top -> box.top - view.top
-            box.bottom > view.bottom -> box.bottom - view.bottom
-            else -> 0f
-        }
-        if (delta != 0f) {
-            compose.runOnIdle {
-                val scroll = hostScroll ?: return@runOnIdle
-                val target = (scroll.value + delta).toInt().coerceIn(0, scroll.maxValue)
-                hostScope?.launch { scroll.scrollTo(target) }
+        val scroll = hostScroll
+        // Scroll until the target's CENTER lies inside the viewport, re-fetching
+        // bounds every pass. Clicking a node whose center is outside the window
+        // is swallowed by Robolectric, or worse lands on a neighbor control.
+        var revealed = false
+        var pass = 0
+        while (!revealed && pass < 6) {
+            pass++
+            val view = scrollerNode.boundsInRoot
+            val box = interaction.fetchSemanticsNode().boundsInRoot
+            val boxCenter = (box.top + box.bottom) / 2f
+            if (boxCenter > view.top && boxCenter < view.bottom) {
+                revealed = true
+            } else if (scroll != null) {
+                val viewCenter = (view.top + view.bottom) / 2f
+                val target = (scroll.value + boxCenter - viewCenter).toInt().coerceIn(0, scroll.maxValue)
+                compose.runOnIdle { hostScope?.launch { scroll.scrollTo(target) } }
+                repeat(2) { settle() }
+            } else {
+                break
             }
-            repeat(2) { settle() }
         }
+        check(revealed) { "revealAndClick: target never became visible in the scroller viewport" }
         interaction.performClick()
         repeat(2) { settle() }
     }
@@ -360,15 +367,11 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         // Stage 4: reading with retrieval questions.
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         shot("pilot_07_reading")
-        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
-        settle()
+        revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
         passage.comprehensionTasks.forEachIndexed { index, task ->
-            compose.onAllNodesWithText(task.options[task.correctIndex])[0].performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onAllNodesWithText(task.options[task.correctIndex])[0])
             val last = index == passage.comprehensionTasks.lastIndex
-            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
-                .performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage"))
         }
         // Stage 5: recall summary, then completion.
         compose.onNodeWithTag("pilot_recall_step").assertExists()
@@ -482,7 +485,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             ?: deck.contextTransforms.values.first()
         tapText(context.c1Phrase.take(30))
         tapTag("visual_to_recall")
-        tapTag("visual_recall_${'$'}{deck.microCheck.correctIndex}")
+        tapTag("visual_recall_${deck.microCheck.correctIndex}")
         shot("pilot_02_deck_recall")
         tapTag("visual_to_puzzle")
         shot("pilot_03_puzzle")
@@ -504,7 +507,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         shot("pilot_06_video")
         tapText("Weiter zum Text")
         val passage = unit.asReadingPassage()
-        compose.onNodeWithText("LESEN · ${'$'}{passage.wordCount} WÖRTER", substring = true).assertExists()
+        compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         shot("pilot_07_reading")
     }
 
@@ -513,15 +516,11 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         val passage = unit.asReadingPassage()
         val result = Result()
         val scroll = renderPilot(4, result)
-        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
-        settle()
+        revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
         passage.comprehensionTasks.forEachIndexed { index, task ->
-            compose.onAllNodesWithText(task.options[task.correctIndex])[0].performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onAllNodesWithText(task.options[task.correctIndex])[0])
             val last = index == passage.comprehensionTasks.lastIndex
-            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
-                .performScrollTo().performClick()
-            settle()
+            revealAndClick(compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage"))
         }
         compose.runOnIdle { hostScope?.launch { scroll.scrollTo(0) } }
         repeat(2) { settle() }
