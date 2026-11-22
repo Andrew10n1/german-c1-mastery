@@ -195,10 +195,13 @@ class BeatCardScreenshotTest {
         val module = com.example.data.curriculum.C1VisualModulesData.modules.first()
         val passage = repo.getReadingPassageById("unit_reading_s0-profile")!!
         val result = Result()
+        val scroll = androidx.compose.foundation.ScrollState(0)
+        lateinit var scope: CoroutineScope
         compose.setContent {
             GermanC1Theme {
+                scope = rememberCoroutineScope()
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
-                    Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                         renderVisualLessonBeat(
                             beat = beat(passage, null), module = module,
                             pillarColor = LocalVibePalette.current.primaryAccent,
@@ -209,17 +212,24 @@ class BeatCardScreenshotTest {
             }
         }
         settle()
+        fun toBottom() { compose.runOnIdle { scope.launch { scroll.scrollTo(scroll.maxValue) } }; settle() }
+        fun toTop() { compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }; settle() }
         compose.onNodeWithTag("visual_lesson_deck").assertExists()
-        shot("deck_00_card1")
+        shot("deck_00_card1_top")
         compose.onNodeWithText(module.slides.first().checkpoint!!.options.first()).performClick()
         settle()
-        shot("deck_01_card1_answered")
+        toBottom()
+        shot("deck_01_card1_answered_bottom")
         compose.onNodeWithTag("visual_deck_next").performClick()
-        settle(); settle()
-        shot("deck_02_card2")
+        repeat(4) { settle() }
+        toTop()
+        shot("deck_02_card2_top")
+        toBottom()
+        shot("deck_03_card2_bottom")
         compose.onNodeWithTag("visual_deck_finish").performClick()
         settle()
-        shot("deck_03_reading_after_deck")
+        toTop()
+        shot("deck_04_after_deck_reading")
     }
 
     @Test fun readingS6Retention() = longPassageTest("unit_reading_s6-retention", "read_s6_retention", 800)
