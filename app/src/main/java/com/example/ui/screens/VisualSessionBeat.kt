@@ -535,7 +535,7 @@ private fun VisualBeatBottomAction(
 // ============================================================
 
 @Composable
-private fun renderVisualLessonBeat(
+internal fun renderVisualLessonBeat(
     beat: DailySessionBeat,
     module: VisualLessonModule?,
     pillarColor: Color,
@@ -1351,7 +1351,7 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
 }
 
 @Composable
-private fun renderVisualMediaBeat(
+internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRecordMission: (String, Boolean) -> Unit,

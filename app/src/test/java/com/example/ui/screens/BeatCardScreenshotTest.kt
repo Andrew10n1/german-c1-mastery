@@ -1,0 +1,207 @@
+package com.example.ui.screens
+
+import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onRoot
+import androidx.test.core.app.ApplicationProvider
+import com.example.audio.HybridC1AudioController
+import com.example.data.curriculum.C1CurriculumRepository
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.PrioritizedRepoUnit
+import com.example.domain.model.asReadingPassage
+import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * Render proof for the long-reading card and the live-listening card: real
+ * Compose output (Robolectric native graphics), real repository passages.
+ * PNGs land in app/build/screenshots and are uploaded by CI as the
+ * "beat-card-screenshots" artifact. Layout evidence only: no audio, no
+ * device scroll physics.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class BeatCardScreenshotTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val context: Context get() = ApplicationProvider.getApplicationContext()
+    private val repo by lazy { C1CurriculumRepository(context) }
+
+    private fun shot(name: String) {
+        val dir = File("build/screenshots").apply { mkdirs() }
+        val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+        FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun beat(passage: C1ReadingPassage?, unitId: String?): DailySessionBeat {
+        val unit = unitId?.let { repo.getRepoUnitById(it) }
+        return DailySessionBeat(
+            id = "shot_${passage?.id ?: unitId}",
+            sectorNumber = 1,
+            beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
+            title = "Lesen",
+            controllerReason = "Screenshot",
+            estimatedMinutes = 8,
+            targetPillar = C1Pillar.entries.first(),
+            readingPassage = passage,
+            repoUnit = unit?.let {
+                PrioritizedRepoUnit(
+                    unit = it, masteryPercent = 0, roiScore = 0f, isParetoVital20 = false,
+                    targetDifficultyTier = 1, visualDone = false, puzzleDone = false,
+                    bookDone = false, situationDone = false, completedStepsCount = 0,
+                    statusBadge = ""
+                )
+            }
+        )
+    }
+
+    private class Result {
+        var completed = 0
+        var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
+    }
+
+    private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat) {
+        val result = Result()
+        val scroll = androidx.compose.foundation.ScrollState(0)
+        lateinit var scope: CoroutineScope
+        compose.setContent {
+            GermanC1Theme {
+                scope = rememberCoroutineScope()
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).testTag("scroller")) {
+                        renderVisualLessonBeat(
+                            beat = beat, module = null, pillarColor = LocalVibePalette.current.primaryAccent,
+                            onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
+                            onComplete = { result.completed++ }
+                        )
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
+        // Scroll through the passage, one viewport at a time.
+        var step = 0
+        shot("${tag}_00_top")
+        while (scroll.value < scroll.maxValue && step < 12) {
+            step++
+            val target = minOf(scroll.maxValue, scroll.value + 1800)
+            compose.runOnIdle { scope.launch { scroll.scrollTo(target) } }
+            compose.waitForIdle()
+            shot("${tag}_scroll_%02d".format(step))
+        }
+        // Retrieval
+        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }
+        compose.waitForIdle()
+        shot("${tag}_10_retrieval_q1")
+        // Reopen the text, then go back to retrieval.
+        compose.onNodeWithText("Text zum Nachprüfen öffnen").performScrollTo().performClick()
+        compose.waitForIdle()
+        shot("${tag}_11_reopened_text")
+        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
+        compose.waitForIdle()
+        // Answer every question (first option each time).
+        passage.comprehensionTasks.forEachIndexed { index, task ->
+            compose.onAllNodesWithText(task.options.first())[0].performScrollTo().performClick()
+            compose.waitForIdle()
+            shot("${tag}_2${index}_answered_q${index + 1}")
+            val last = index == passage.comprehensionTasks.lastIndex
+            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
+                .performScrollTo().performClick()
+            compose.waitForIdle()
+        }
+        assertEquals(1, result.completed)
+        assertEquals(passage.id, result.recorded?.first)
+        assertEquals(passage.comprehensionTasks.size, result.recorded?.third)
+    }
+
+    private fun longPassageTest(id: String, tag: String, minWords: Int) {
+        val passage = repo.getReadingPassageById(id)!!
+        assertTrue("${passage.id} has ${passage.wordCount} words", passage.wordCount >= minWords)
+        runReadingFlow(tag, passage, beat(passage, null))
+    }
+
+    @Test fun readingS6Retention() = longPassageTest("unit_reading_s6-retention", "read_s6_retention", 800)
+
+    @Test fun readingC1xReviseCohesion() = longPassageTest("unit_reading_c1x-revise-cohesion", "read_c1x_cohesion", 800)
+
+    @Test fun readingS0ProfileFourQuestions() {
+        val passage = repo.getReadingPassageById("unit_reading_s0-profile")!!
+        assertEquals(4, passage.comprehensionTasks.size)
+        runReadingFlow("read_s0_profile", passage, beat(passage, null))
+    }
+
+    @Test fun readingUnitFallbackWithoutPassage() {
+        val unit = repo.getRepoUnitById("s6-retention")!!
+        val expected = unit.asReadingPassage()
+        assertEquals(repo.getReadingPassageById("unit_reading_s6-retention"), expected)
+        runReadingFlow("read_fallback_s6", expected, beat(null, "s6-retention"))
+    }
+
+    @Test fun listeningCardOnlineAndOffline() {
+        val mission = repo.getAuthenticListeningMissions().first { it.podcastFeedId.isNotBlank() }
+        val audio = HybridC1AudioController(context, CoroutineScope(kotlinx.coroutines.Dispatchers.Main))
+        val beat = DailySessionBeat(
+            id = "shot_listen", sectorNumber = 1, beatType = DailyBeatType.NATIVE_MEDIA_IMMERSION,
+            title = "Hören", controllerReason = "Screenshot", estimatedMinutes = 8,
+            targetPillar = C1Pillar.entries.first(), authenticListeningMission = mission
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        renderVisualMediaBeat(
+                            beat = beat, pillarColor = LocalVibePalette.current.primaryAccent,
+                            onRecordMission = { _, _ -> }, audioController = audio, onComplete = {}
+                        )
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        shot("listen_00_initial")
+        // Feed fetch runs on IO against the real network of the CI runner; give it time.
+        Thread.sleep(6000)
+        compose.waitForIdle()
+        shot("listen_01_after_feed_attempt")
+        compose.onAllNodesWithText("Transkript")[0].performClick()
+        compose.waitForIdle()
+        Thread.sleep(3000)
+        compose.waitForIdle()
+        shot("listen_02_transcript_tab")
+    }
+}

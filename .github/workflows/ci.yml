@@ -68,4 +68,12 @@ jobs:
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
           if-no-files-found: warn
+
+      - name: Upload beat card screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beat-card-screenshots
+          path: app/build/screenshots/
+          if-no-files-found: warn
           retention-days: 14
