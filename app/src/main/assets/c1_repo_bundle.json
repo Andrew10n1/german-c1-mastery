@@ -24,7 +24,8 @@
     "SOCIAL": "Beim schwäbischen Vereinsabend Anrede und gewünschte Direktheit erfragen",
     "ENGINEERING": "Sprachliche Aufgaben im EV-Fahrdynamikreview erfassen",
     "COACHING": "Sprachziele für U13-Trainingsansagen und Elterngespräche festlegen",
-    "UNIVERSITY": "Sprachziele für Seminarbeiträge, Amtstermine und WG-Ansagen festlegen"
+    "UNIVERSITY": "Sprachziele für Seminarbeiträge, Amtstermine und WG-Ansagen festlegen",
+    "WORKPLACE": "Sprachziele für Meetings, Mails und Kundentermine festlegen"
    },
    "content": {
     "reading": "Dilara Yıldız arbeitet als Fahrdynamik-Ingenieurin und trainiert nebenbei eine U13. Zu Beginn eines Sprachkurses schreibt sie nicht: „Ich möchte besser Deutsch sprechen.“ Ein solches Ziel lässt sich nicht überprüfen. Stattdessen sammelt sie vier Situationen aus den kommenden drei Monaten: das Fahrdynamikreview am Freitag, die Trainingsansage vor der U13, das Elterngespräch nach dem Turnier und einen Termin im Bürgeramt. Für jede Situation notiert sie, wer zuhört, was erreicht sein soll und woran sie den Erfolg erkennt. Im Review will sie fünf Minuten ohne Manuskript erklären, warum eine Messung nur eingeschränkt aussagekräftig ist; ihr Kollege Jan soll anschließend wiedergeben können, was offen geblieben ist. Für die Trainingsansage legt sie fest, dass die Jugendspieler die Übung nach höchstens zwei Erklärungen selbst zeigen können. Für den Vereinsabend plant sie zunächst nur, zu fragen, ob man sich duzt und wie direkt Kritik geäußert werden darf. Außerdem hält sie fest, was sie vorerst nicht übt: regionale Redeweisen will sie verstehen lernen, aber noch nicht selbst verwenden. Nach vier Wochen vergleicht sie ihre eigene Einschätzung mit dem Urteil ihrer Kursleiterin und ändert ihr Profil, wenn die Kriterien nicht passen.",
@@ -73,7 +74,8 @@
     "SOCIAL": "Eine Einladung mit 'Komm halt vorbei' nach Ton und Beziehung deuten",
     "ENGINEERING": "Einen Hybrid-TCU-Fehlerbericht verstehen und erläutern",
     "COACHING": "Eine U15-Taktikansage verstehen und eine Elternfrage zur Spielzeit paraphrasieren",
-    "UNIVERSITY": "In der Sprechstunde heraushören, ob Verstehen oder Formulieren das Problem ist"
+    "UNIVERSITY": "In der Sprechstunde heraushören, ob Verstehen oder Formulieren das Problem ist",
+    "WORKPLACE": "Nach dem ersten Kundentermin klären, ob Verstehen oder Formulieren hakt"
    },
    "content": {
     "reading": "Marek hört im Deutschkurs einen vierminütigen Radiobeitrag (Übungstext) über den Ausbau von Radwegen in einer Mittelstadt und fasst ihn anschließend schriftlich zusammen. Seine Kursleiterin wertet beides getrennt aus. Zum Verstehen: Die Hauptaussage – der Ausbau erfolge schrittweise und werde von Anwohnern teils kritisiert – hat er richtig erfasst. Zwei Zahlen hat er allerdings vertauscht, und die ironische Bemerkung des Moderators am Ende ist ihm entgangen. Zur Produktion: Seine Zusammenfassung ist gut verständlich, enthält aber dreimal einen Nebensatz, in dem das konjugierte Verb nicht am Ende steht. Außerdem beginnt sie mit Nebensächlichem; die Kernaussage folgt erst im fünften Satz. In seiner Selbsteinschätzung schreibt Marek: „Alles gut, ich habe fast alles verstanden.“ Seine Kollegin Ines, die den Text unabhängig liest, sagt, sie habe die Zusammenfassung ohne Mühe verstanden, die Kernaussage aber erst spät gefunden. Die Kursleiterin zieht daraus den Schluss: Verstehen und Produzieren sind unterschiedlich weit entwickelt, und Mareks Selbsteinschätzung deckt sich nur teilweise mit den Fremdurteilen. Als Übungsziel für zwei Wochen legt man fest: Die Kernaussage steht in den ersten zwei Sätzen, danach folgen höchstens drei Details, und die Verbstellung im Nebensatz wird vor der Abgabe gezielt kontrolliert.",
@@ -122,7 +124,8 @@
     "SOCIAL": "'Passt scho' im schwäbischen Gespräch nicht als sichere Zusage werten, sondern freundlich nachfragen",
     "ENGINEERING": "Eine ECU/TCU-Drehmomentanforderung rückversichern",
     "COACHING": "Eine U11-Passübung von einem Jugendspieler in eigenen Worten wiedergeben lassen",
-    "UNIVERSITY": "Nachfragen, wenn die Dozentin eine Anforderung unklar formuliert"
+    "UNIVERSITY": "Nachfragen, wenn die Dozentin eine Anforderung unklar formuliert",
+    "WORKPLACE": "Im Meeting nachfragen, wenn eine Vorgabe unklar bleibt"
    },
    "content": {
     "reading": "In einem Hybrid-Projekt schreibt Paul an seine Kollegin Selin: „Die TCU soll beim Hochschalten das Moment ein bisschen zurücknehmen.“ Selin könnte einfach „Alles klar“ antworten. Stattdessen fragt sie gezielt: „Meinst du das Motormoment an der ECU-Schnittstelle oder das Moment am Getriebeeingang? Und ist ‚ein bisschen‘ ein fester Wert in Newtonmetern oder ein Anteil des Fahrerwunschmoments?“ Erst diese präzise Frage macht das Missverständnis sichtbar: Paul meinte einen Momenteingriff, den die TCU während des Schaltvorgangs anfordert, damit die ECU das Motormoment kurzzeitig absenkt. Selin fasst zusammen: „Habe ich richtig verstanden, dass die TCU beim Hochschalten eine Momentenreduzierung anfordert, die ECU sie umsetzt und das tatsächlich gestellte Moment zurückmeldet?“ Paul bestätigt den Ablauf und repariert seine eigene Aussage: „Ich hatte ‚zurücknehmen‘ unscharf benutzt. Genauer gesagt: Die ECU soll das Moment für die Dauer des Eingriffs absenken; die Größe steht in der Schnittstellenspezifikation.“ Beide halten fest, dass diese Klärung nur die Anforderung beschreibt und keinen Test oder keine Freigabe ersetzt. Der Gewinn liegt in der Gesprächstechnik: Die Frage nennt Alternativen, die Zusammenfassung macht das eigene Verständnis prüfbar, und die Korrektur stellt klar, was gemeint war.",
@@ -171,7 +174,8 @@
     "SOCIAL": "'Könntest du mal …?' freundlich ohne drängenden Ton neu einsetzen",
     "ENGINEERING": "Den Ablauf einer EV-FMEA ohne Vorlage erläutern",
     "COACHING": "Eine U13-Aufwärmübung ohne Vorlage erklären und einen früheren Ansagefehler korrigieren",
-    "UNIVERSITY": "Fachbegriffe aus dem Gedächtnis abrufen statt im Skript nachzuschlagen"
+    "UNIVERSITY": "Fachbegriffe aus dem Gedächtnis abrufen statt im Skript nachzuschlagen",
+    "WORKPLACE": "Fachbegriffe im Gespräch abrufen statt im Glossar nachzuschlagen"
    },
    "content": {
     "reading": "Selim trainiert eine U13 und möchte seine Ansagen verbessern. Bisher hat er die Übungsbeschreibung vor jedem Training mehrmals gelesen und markiert; trotzdem blieb er auf dem Platz oft stecken. Nun arbeitet er anders: Er klappt die Beschreibung des Rondos – eines Positionsspiels, bei dem mehrere Spieler im Kreis den Ball gegen ein bis zwei Spieler in der Mitte halten – zu, nimmt ein leeres Blatt und schreibt auf, was er behalten hat: Aufbau, Regeln, Coachingpunkte und Abbruchregel. Erst danach vergleicht er seine Version mit der Vorlage und markiert, was gefehlt hat oder falsch war. Diese Lücken sind sein Übungsmaterial. Zusätzlich führt er ein Fehlerprotokoll. Zwei Fehler tauchen wiederholt auf: Erstens stellt er das Verb im dass-Satz falsch: „Ich habe gesagt, dass ihr müsst den Abstand halten.“ Zweitens verwechselt er den Artikel: „die Rondo“ statt „das Rondo“. Beide Fehler bearbeitet er nach einem Tag, nach drei Tagen und nach einer Woche, indem er neue Sätze ohne Vorlage bildet. Zum Schluss prüft er, ob sich der Fehler im freien Sprechen vor der Gruppe noch einmal einschleicht, denn nur dort zeigt sich, ob die Korrektur wirklich verfügbar ist. Wiederlesen erzeugt schnell ein Gefühl von Vertrautheit; ob man etwas selbst hervorbringen kann, zeigt es nicht.",
@@ -220,7 +224,8 @@
     "SOCIAL": "Mitgliederzahlen verstehen, ohne 'bloß ein paar' mit einer genauen Anzahl gleichzusetzen",
     "ENGINEERING": "Einen EV-Bericht zu Querbeschleunigung und Messunsicherheit verstehen",
     "COACHING": "Einen U15-Spielbericht mit Passquoten lesen und Grenzen der Aussage erkennen",
-    "UNIVERSITY": "Die Statistik der Semesterzahlen im Fakultätsrat richtig lesen"
+    "UNIVERSITY": "Die Statistik der Semesterzahlen im Fakultätsrat richtig lesen",
+    "WORKPLACE": "Die Verkaufszahlen in der Geschäftsleitungsrunde richtig lesen"
    },
    "content": {
     "reading": "Passquote steigt – das Training wirkt? Ein Beispiel aus der Jugendförderung\n\n(Erfundener Übungstext: Verein, Liga und Zahlen sind fiktiv.)\n\nDer SV Rotbachtal hat seine U15 in der vergangenen Hinrunde systematisch beobachten lassen, und die Zahlen scheinen eindeutig: Von der vierten bis zur sechsten Runde lag die Passquote im Spielaufbau bei 84 Prozent, in den drei Spielen davor bei 79 Prozent. Der Jugendleiter führt den Anstieg auf das im Oktober eingeführte Rondo-Training zurück und kündigt an, das Konzept auf alle Altersklassen auszuweiten.\n\nBei genauerem Hinsehen relativiert sich das Bild. Erstens beruht die Quote auf nur sechs Spielen; schon ein einzelnes Spiel gegen einen außergewöhnlich schwachen oder starken Gegner kann den Mittelwert merklich verschieben. Zweitens wurden die Pässe von zwei ehrenamtlichen Betreuern per Video von Hand erfasst; wie weit ihre Zählungen übereinstimmen, wurde nicht dokumentiert, und ein Passversuch im Gewühl lässt sich nicht immer eindeutig als angekommen werten. Drittens trafen die Rotbachtaler in den letzten drei Spielen auf Mannschaften der unteren Tabellenhälfte, die deutlich seltener früh pressten. Wer weniger unter Druck steht, spielt vermutlich genauere Pässe – unabhängig vom Training. Hinzu kommt, dass ein Teil der Mannschaft in diesen Wochen erstmals mit Viererkette statt mit Dreierkette spielte; auch das verändert, wo und unter welchem Druck der Ball gespielt wird und wie lange die Mannschaft im Ballbesitz bleibt.\n\nAus den Daten folgt daher lediglich, dass die Quote in diesem Zeitraum höher lag. Dass das Rondo-Training dafür ursächlich war, ist möglich, aber nicht belegt. Besser prüfen ließe sich die Hypothese durch einen vorab geplanten Vergleich mit einer möglichst ähnlichen Mannschaft ohne Rondo-Training oder durch wiederholte Messungen vor und nach der Einführung, bei denen Gegnerstärke, Spielort und Erfassungsmethode berücksichtigt werden. Auch dann müsste die Unsicherheit benannt werden; ein einfacher Saisonvergleich beweist für sich allein keine Ursache. Zudem sagt eine hohe Passquote nichts darüber aus, ob die Pässe nach vorn führten: Wer überwiegend quer spielt, kann hohe Quoten erzielen, ohne Torchancen vorzubereiten. Der Jugendleiter kann die Maßnahme als Hypothese fortführen, sollte sie aber nicht als bewiesene Lösung darstellen.",
@@ -270,7 +275,8 @@
     "SOCIAL": "Eine Zuschreibung hinter 'Der ist halt so' als Deutung statt Tatsache erkennen",
     "ENGINEERING": "Annahmen einer Hybrid-Root-Cause-Analyse von Messbefunden unterscheiden",
     "COACHING": "In einem U15-Taktikbericht Beobachtungen zu Pressingfehlern von Spielerzuschreibungen trennen",
-    "UNIVERSITY": "Die These einer Kommilitonin im Kolloquium kritisch prüfen"
+    "UNIVERSITY": "Die These einer Kommilitonin im Kolloquium kritisch prüfen",
+    "WORKPLACE": "Die Annahmen eines Kollegen im Projektreview kritisch prüfen"
    },
    "content": {
     "reading": "Taktikbericht U15, TSV Lindenau gegen SG Hohenbach (erfundener Übungstext; Vereine und Spiel sind fiktiv)\n\nBeobachtung: In der zweiten Halbzeit kassierte die Mannschaft zwei Gegentore nach Ballverlusten im Mittelfeld. In beiden Szenen presste der Sechser den ballführenden Gegner allein an, während die Viererkette tief stehen blieb. Zwischen Abwehr und Mittelfeld entstand ein großer Raum, in dem die gegnerischen Achter über die Halbräume angespielt werden konnten. Nach dem Ballverlust wurde das Umschaltspiel des Gegners jeweils innerhalb weniger Sekunden gefährlich; ein Gegenpressing fand nicht statt. In der Halbzeitpause war die Pressinghöhe angehoben worden; ob die Anweisung bei allen Spielern der Viererkette angekommen war, wurde nicht abgefragt. Die erste Halbzeit endete torlos und wurde nicht per Video ausgewertet; die zweite Halbzeit liegt als Aufnahme vor.\n\nEinschätzung des Trainerteams: Das Pressing scheiterte am Sechser. Er ist offenbar nicht bereit, im Kollektiv zu arbeiten, und läuft nach der Pause einfach los, weil er eben so ist. Da die Mannschaft in der ersten Halbzeit gut verteidigt hat, kann es an der Grundordnung nicht liegen. Der Spieler sollte daher im nächsten Spiel auf der Bank beginnen, damit er den Ernst der Lage begreift. Der Fall zeigt außerdem, dass das Konzept des hohen Pressings in dieser Altersgruppe grundsätzlich funktioniert, wenn sich alle daran halten.\n\nHinweis zur Quellenlage: Grundlage sind die Videoaufnahme der zweiten Halbzeit und die Erinnerung des Co-Trainers. Laufwege wurden nicht vermessen; die Abstände zwischen den Mannschaftsteilen sind geschätzt.",
@@ -320,7 +326,8 @@
     "SOCIAL": "Schwäbisches 'net schlecht' und 'passt scho' im Kontext verstehen; keine pauschale Lob- oder Zusageregel annehmen",
     "ENGINEERING": "'Möglich', 'plausibel' und 'nachgewiesen' in einer Automotive-Safety-Bewertung unterscheiden",
     "COACHING": "Indirekte Elternkritik an U11-Trainingsbelastung verstehen und offene Punkte erkennen",
-    "UNIVERSITY": "Im Seminargespräch feine Bedeutungsunterschiede zwischen Modalpartikeln hören"
+    "UNIVERSITY": "Im Seminargespräch feine Bedeutungsunterschiede zwischen Modalpartikeln hören",
+    "WORKPLACE": "Im Gespräch mit der Teamleitung feine Bedeutungsunterschiede zwischen Modalpartikeln hören"
    },
    "content": {
     "reading": "Zwischen den Zeilen: Wie man Abstufungen liest\n\nWer in eine neue Region zieht, versteht die Wörter oft schneller als die Gewichte, die man ihnen gibt. Eine Journalistin aus Norddeutschland, die seit einem Jahr im Raum Stuttgart lebt, erzählt, ihr Vermieter habe ihre Renovierung mit „Net schlecht“ kommentiert. Sie sei zunächst gekränkt gewesen. Erst später stellte sich heraus, dass er sich anerkennend geäußert hatte. Ob „net schlecht“ jedoch stets so gemeint ist, lässt sich nicht pauschal sagen: Betonung, Mimik, der folgende Satz und die Beziehung der Beteiligten entscheiden, und ein gedehntes „net schlecht … aber“ signalisiert durchaus Zurückhaltung. Ähnliches gilt für „Des passt scho“, das man in Süddeutschland und auch im Schwäbischen hört. Es kann beruhigen („Keine Sorge“), eine Bitte annehmen („In Ordnung“) oder ein Angebot höflich abwehren („Danke, nicht nötig“). Wer Verbindlichkeit braucht, fragt freundlich nach: „Heißt das, dass Sie am Freitag kommen?“\n\nAuch Partikeln und Endungen tragen Bedeutung. Mit „Das war ein schöner Abend, gell?“ sucht die Sprecherin typischerweise Rückversicherung und Einbezug; die Äußerung ist keine offene Informationsfrage. Das Diminutiv „-le“ („Häusle“, „ein Viertele“) muss nichts Kleines meinen; es kann Zuneigung, Bescheidenheit oder Ironie ausdrücken. Wenn jemand sagt „Mir sind schon da“ (in diesem Beispiel standarddeutsch: Wir sind schon da) oder fragt „Wo schaffsch du?“ (neutral standardsprachlich: Wo arbeitest du?), ist das schlicht Alltagssprache und kein Zeichen mangelnder Bildung. Und „Hock di na“ (Setz dich hin) ist häufig eine Einladung statt eines scharfen Befehls; es bleibt eine Aufforderungsform, deren Wirkung auch von Ton und Beziehung abhängt.\n\nWichtig ist dreierlei. Erstens sind diese Formen regional und nicht überall im deutschen Sprachraum üblich; auch in Baden-Württemberg unterscheiden sie sich nach Alter, Ort und Situation. Zweitens gibt es keine feste Übersetzungsregel von „net schlecht“ zu „gut“. Drittens genügt es für Lernende, solche Formen zu verstehen; wer sie nachahmt, um dazuzugehören, kann unbeabsichtigt spöttisch wirken. Ähnlich indirekt äußern sich manche Eltern im Jugendfußball: „Der Max ist abends halt ziemlich platt“ kann eine bloße Information sein – oder die vorsichtige Frage, ob die Trainingsbelastung zu hoch ist. Dann hilft eine offene Rückfrage: „Wie erleben Sie die Abende nach dem Training, und was würden Sie sich wünschen?“",
@@ -371,7 +378,8 @@
     "SOCIAL": "Einen Förderantrag sachlich begründen statt 'Das braucht man eben' zu behaupten",
     "ENGINEERING": "Eine EV-Rekuperationsstrategie mit Fahrdynamikdaten und Safety-Grenzen begründen",
     "COACHING": "Ein U13-Trainingskonzept mit Kleinfeldspielen und gestuften Aufgaben schriftlich begründen",
-    "UNIVERSITY": "Im Proseminar eine eigene Position zur Prüfungsreform aufbauen"
+    "UNIVERSITY": "Im Proseminar eine eigene Position zur Prüfungsreform aufbauen",
+    "WORKPLACE": "In der Abteilungsrunde eine Position zum Prozesswechsel aufbauen"
    },
    "content": {
     "reading": "Stellungnahme zum U13-Training (fiktives Beispiel, SV Lindenau)\n\nDie U13 des SV Lindenau sollte im Training überwiegend in Kleinfeldspielen statt in langen Übungsreihen arbeiten. Diese These stützt sich auf drei Überlegungen.\n\nErstens erhöhen kleine Spielformen die Zahl der Ballkontakte und Entscheidungssituationen je Kind, weil weniger Personen um denselben Ball konkurrieren. In den sechs Einheiten, die das Trainerteam im Herbst protokolliert hat (fiktive Beobachtung, keine Messreihe), standen Kinder in der Linienübung zeitweise in der Warteschlange, während im 4-gegen-4 alle ständig beteiligt waren. Zweitens verlangt das Kleinfeld Wahrnehmung: Wer sich nicht freiläuft oder die Position des Gegners nicht liest, verliert den Ball, und die Folge erlebt das Kind unmittelbar. Drittens lässt sich der Schwierigkeitsgrad durch Zusatzregeln stufenweise steigern, etwa durch ein Zwei-Kontakt-Limit oder eine Überzahl beim Spielaufbau gegen den ersten Pressingdruck.\n\nDem lässt sich entgegenhalten, dass Kleinfeldspiele ohne Anleitung zu Zufallsfußball verkommen können; technisch schwächere Kinder erhielten dann kaum Hilfe. Dieser Einwand ist ernst zu nehmen, trifft aber nur zu, wenn das Spiel unstrukturiert bleibt. Gerade deshalb sollte jede Einheit mit einem klaren Schwerpunkt beginnen und gezielte Unterbrechungen enthalten. Ein Rondo oder eine kurze Technikreihe bleibt als Einstieg sinnvoll; sie darf jedoch nicht den Hauptteil dominieren.\n\nOffen ist, ob sich der Vorteil bei sehr großen Gruppen halten lässt. Dafür wären mehr Felder und mehr Betreuungspersonen nötig. Insgesamt spricht daher mehr für das Kleinfeld als dagegen, sofern Struktur und Betreuung stimmen. Die Entscheidung sollte nach einer Saisonhälfte anhand der Beobachtungsbögen überprüft werden.",
@@ -420,7 +428,8 @@
     "SOCIAL": "Ein Vorhaben verständlich vorstellen; regionale Wörter bei Bedarf in Standardsprache erklären",
     "ENGINEERING": "Ein EV-Sicherheitskonzept mit FMEA-Bezug für fachfremde Beteiligte präsentieren",
     "COACHING": "U12-Spielern und Eltern das Trainingsziel Freilaufen mit konkreten Spielszenen erläutern",
-    "UNIVERSITY": "Das eigene Projekt vor dem Seminar präsentieren"
+    "UNIVERSITY": "Das eigene Projekt vor dem Seminar präsentieren",
+    "WORKPLACE": "Das eigene Projekt vor der Geschäftsleitung präsentieren"
    },
    "content": {
     "reading": "Präsentationsmanuskript (fiktives Projekt Aurora, Information für einen Beirat ohne Technikhintergrund)\n\nGuten Morgen. In den nächsten zehn Minuten möchte ich drei Fragen beantworten: Was soll das Sicherheitskonzept leisten? Woran erkennen wir, dass es das tut? Und was wissen wir heute noch nicht?\n\nZur ersten Frage: Ein Elektroauto setzt die Stellung des Fahrpedals in ein Antriebsmoment um. Die entscheidende Gefährdung besteht darin, dass das Fahrzeug stärker beschleunigt, als die Fahrerin es wünscht. Die Norm ISO 26262 zur funktionalen Sicherheit verlangt, solche Gefährdungen zu bewerten und in Stufen von ASIL A bis ASIL D einzuordnen; D ist die höchste Stufe. Unser Konzept sieht deshalb eine zweite, unabhängige Überwachung vor. Sie vergleicht das angeforderte mit dem tatsächlich abgegebenen Moment und leitet bei einer unzulässigen Abweichung einen definierten sicheren Zustand ein.\n\nDazu ein Bild: Stellen Sie sich einen Rechnungsprüfer vor, der jede Überweisung gegenrechnet. Das Bild hilft, hat aber eine Grenze: Der Prüfer arbeitet nachträglich, unsere Überwachung muss dagegen sehr schnell reagieren, je nach Konzept im Millisekundenbereich.\n\nZur zweiten Frage: Die FMEA, also die systematische Analyse möglicher Fehlerarten und ihrer Folgen, hat für die Überwachungsfunktion die kritischen Fehlermöglichkeiten benannt. Jede ist einer Gegenmaßnahme und einem Test zugeordnet. Für Ihre Entscheidung genügt eine Aussage: Die Zuordnung ist vollständig dokumentiert; der Wirksamkeitsnachweis ist bislang für zwei von fünf Fehlermöglichkeiten erbracht (fiktive Angabe).\n\nZur dritten Frage: Offen sind noch die Fahrzeugtests bei niedriger Reibung und bei extremen Temperaturen. Bis dahin gilt: Das Konzept ist vollständig beschrieben, aber noch nicht vollständig nachgewiesen. Daraus lässt sich keine Serienfreigabe ableiten.\n\nIch fasse zusammen: Ziel, Nachweisstand, offene Punkte. Gern beantworte ich jetzt Ihre Fragen.",
@@ -469,7 +478,8 @@
     "SOCIAL": "Eine Einladung inklusiv überarbeiten und ein drängendes 'Du kommst doch' durch eine offene Frage ersetzen",
     "ENGINEERING": "Eine Automotive-Dokumentation zur ECU/TCU-Schnittstelle präzisieren",
     "COACHING": "Eine U13-Trainingsanleitung zu Passdreieck und Rollenwechsel für neue Co-Trainer überarbeiten",
-    "UNIVERSITY": "Die E-Mail an die Studiendekanin stilistisch aufpolieren"
+    "UNIVERSITY": "Die E-Mail an die Studiendekanin stilistisch aufpolieren",
+    "WORKPLACE": "Die E-Mail an den Geschäftsführer stilistisch aufpolieren"
    },
    "content": {
     "reading": "Redaktionsbeispiel (fiktive Schnittstellendokumentation, Projekt Aurora; alle Namen und Werte erfunden)\n\nEntwurf: „Es ist festzustellen, dass es bei der Übertragung der Momentanforderung manchmal zu Verzögerungen kommt, die dann dazu führen können, dass diese von ihr nicht rechtzeitig verarbeitet wird, was ein Rucken bewirken kann. Das sollte man beachten.“\n\nDieser Satz ist grammatisch korrekt und trotzdem schwer zu gebrauchen. Wer ist „diese“, wer ist „ihr“, was ist „das“? Was heißt „manchmal“? Überarbeitung: „Die TCU sendet die Momentanforderung MomAnf_TCU (fiktiver Signalname) zyklisch alle 10 ms an die ECU. Trifft die Nachricht mehr als 30 ms nach der vorherigen ein, verwirft die ECU den Wert und hält das zuletzt gültige Moment. Beim Wechsel vom elektrischen zum kombinierten Antrieb kann das als Rucken spürbar werden. Die Zeitgrenze von 30 ms ist ein Entwurfswert und am Fahrzeug noch nicht validiert.“\n\nVier Eingriffe lassen sich benennen. Erstens wurden unklare Pronomen durch konkrete Substantive ersetzt, damit jede Referenz eindeutig ist. Zweitens wurden Leerformeln („Es ist festzustellen, dass“, „manchmal“) durch eine Bedingung und einen Wert ersetzt, sodass der Satz überprüfbar wird. Drittens wurde der Schachtelsatz in einzelne Sätze mit je einem Gedanken zerlegt; die Folge Ursache, Reaktion, Wirkung ist jetzt chronologisch. Viertens wurde die Einschränkung ausdrücklich gemacht, damit niemand den Entwurfswert für einen verifizierten Wert hält.\n\nBeachten Sie die Grenze der Redaktion: Wer redigiert, verbessert die Form, nicht den Fachinhalt. Wenn unklar ist, ob die ECU den Wert verwirft oder nur markiert, wird diese Frage als Randnotiz an den Autor zurückgegeben, statt sie zu erraten. Eine gute Überarbeitung beginnt außerdem mit der Frage, wer liest: Ein neuer Testingenieur braucht die Zahlen, ein Projektleiter vor allem die Konsequenz.",
@@ -518,7 +528,8 @@
     "SOCIAL": "Eine sensible Nachricht mit oder ohne 'mal' formulieren; Du und Sie nicht aus regionaler Nähe ableiten",
     "ENGINEERING": "Einen ECU/TCU-Schnittstellenfehler intern und gegenüber einem Automotive-Zulieferer melden",
     "COACHING": "Eine Trainingsabsage für U11-Spieler und deren Eltern unterschiedlich formulieren",
-    "UNIVERSITY": "Dieselbe Bitte an die Mitbewohnerin und an das Prüfungsamt formulieren"
+    "UNIVERSITY": "Dieselbe Bitte an die Mitbewohnerin und an das Prüfungsamt formulieren",
+    "WORKPLACE": "Dieselbe Bitte an die Teamkollegin und an die Geschäftsführung formulieren"
    },
    "content": {
     "reading": "Zwei Botschaften, je zwei Register (alle Namen und Versionsnummern fiktiv)\n\nA, formell, E-Mail an die Eltern: „Sehr geehrte Eltern, leider muss das Training der U11 am kommenden Donnerstag ausfallen, da der Platz aufgrund der Witterung gesperrt wurde. Wir bitten Sie, Ihre Kinder an diesem Tag nicht zum Sportplatz zu schicken. Ein Ersatztermin wird Ihnen bis Freitag mitgeteilt. Für Rückfragen stehen wir Ihnen gern zur Verfügung. Mit freundlichen Grüßen, das Trainerteam“\n\nB, informell, Gruppenchat der Kinder: „Hi Leute, Donnerstag fällt das Training aus, der Platz ist dicht, da steht alles unter Wasser. Bleibt also zu Hause und jongliert mal ein bisschen im Flur. Den Ersatztermin sag ich euch bis Freitag. Bis bald, euer Coach“\n\nC, informell, internes Ticket: „Moin Kai, seit dem neuen Stand verwirft die ECU ab und zu die Momentanforderung der TCU, die Logs hängen am Ticket. Kannst du mal nach den Zykluszeiten schauen? Ich vermute erst mal nichts, will nur wissen, ob es am Timing liegt.“\n\nD, formell, Meldung an den Zulieferer: „Sehr geehrter Herr Albrecht, bei der Erprobung des Softwarestands 2.4 haben wir festgestellt, dass die ECU in mehreren Messfahrten die Momentanforderung der TCU verworfen hat. Die Aufzeichnungen sind dem Ticket beigefügt. Wir bitten Sie, die Zykluszeit der betreffenden Nachricht zu prüfen und uns bis Mittwoch eine Ersteinschätzung zukommen zu lassen. Ob ein Fehler in Ihrer Software vorliegt, ist derzeit offen.“\n\nWas bleibt gleich? Anliegen, Grund, Bitte und Frist sind in beiden Fassungen vorhanden. Was ändert sich? Anrede (Sie/Du), Satzbau (Nebensätze und Nominalstil gegenüber kurzen Hauptsätzen), Höflichkeitsform (Wir bitten Sie gegenüber Imperativ mit mal), Wortwahl (Platz gesperrt gegenüber Platz ist dicht) und Medium. Ein Register ist nicht richtiger als das andere; es ist angemessen oder unangemessen für Beziehung und Zweck.",
@@ -567,7 +578,8 @@
     "SOCIAL": "Haushaltsaufgaben verhandeln, ohne mit 'Das machst du doch' Zustimmung zu unterstellen",
     "ENGINEERING": "Prüfumfang für eine Hybrid-TCU-Änderung unter Safety-Vorgaben aushandeln",
     "COACHING": "Trainingszeiten und Platzhälften zwischen U13 und U15 aushandeln",
-    "UNIVERSITY": "Mit der Vermietung über Kaution und Übergabeprotokoll verhandeln"
+    "UNIVERSITY": "Mit der Vermietung über Kaution und Übergabeprotokoll verhandeln",
+    "WORKPLACE": "Mit der Projektleitung über Deadline und Umfang verhandeln"
    },
    "content": {
     "reading": "Fallbeispiel (fiktiv): Platzverteilung beim SV Lindenau\n\nIm November wird es gegen fünf Uhr dunkel, und das Flutlicht beleuchtet nur eine Platzhälfte. Donnerstags wollen U13 und U15 gleichzeitig trainieren. Die U13-Trainerin Fatma Kaya fordert: „Wir brauchen die beleuchtete Hälfte von 17 bis 18.30 Uhr.“ Der U15-Trainer Dirk Roth hält dagegen: „Wir müssen die beleuchtete Hälfte haben, sonst können wir nicht ordentlich arbeiten.“ Beide nennen eine Position, und beide Positionen schließen sich scheinbar aus.\n\nErst die Nachfrage „Wozu brauchst du das genau?“ legt die Interessen offen. Frau Kaya braucht Licht aus Sicherheitsgründen und Platz für drei Felder im Format 4-gegen-4, die quer nebeneinander passen. Herr Roth braucht Länge: Seine Spieler üben den Spielaufbau gegen Gegenpressing mit Viererkette und Besetzung der Halbräume, und das ist auf zu kleiner Fläche nicht realistisch. Außerdem möchte er, dass das Training nicht erst nach 19 Uhr endet, weil manche Jugendliche mit dem Bus fahren.\n\nAus diesen Interessen entwickeln beide gemeinsam vier Optionen: (1) Zeitscheiben auf der beleuchteten Hälfte, erst U13, dann U15; (2) zusätzliche mobile Leuchten auf der zweiten Hälfte, finanziert vom Verein; (3) wöchentlicher Wechsel der Hälften; (4) die U15 weicht alle zwei Wochen in die Halle aus. Sie bewerten die Optionen nach vier Kriterien: Sicherheit, Entwicklungsziel, Verlässlichkeit für die Eltern und Kosten. Option 2 scheidet vorerst aus, weil kein Budget vorliegt. Vereinbart werden eine Kombination aus Option 1 und Option 4 sowie eine Probephase von vier Wochen. Danach sprechen beide erneut, wobei sich Frau Kaya und Herr Roth gegenseitig zusichern, Beschwerden der Eltern zunächst gemeinsam zu klären. Das Beispiel zeigt: Ein Kompromiss entsteht nicht durch Nachgeben um jeden Preis, sondern durch genaues Fragen.",
@@ -616,7 +628,8 @@
     "SOCIAL": "Einer Gruppenentscheidung mit 'Da bin ich noch nicht ganz überzeugt' respektvoll widersprechen",
     "ENGINEERING": "Einer unbelegten Root-Cause-Zuordnung zum EV-Inverter widersprechen",
     "COACHING": "Einem Elternwunsch nach fester U12-Stammaufstellung mit Entwicklungszielen widersprechen",
-    "UNIVERSITY": "Im Seminar differenziert widersprechen, ohne die Diskussion abzuwürgen"
+    "UNIVERSITY": "Im Seminar differenziert widersprechen, ohne die Diskussion abzuwürgen",
+    "WORKPLACE": "In der Führungsrunde differenziert widersprechen, ohne die Runde abzuwürgen"
    },
    "content": {
     "reading": "Gesprächsbeispiel (fiktiv): Widerspruch im Elterngespräch, SG Lindenau U12\n\nNach dem Spiel bittet Frau Weidner die Trainerin Anja Krüger um ein Gespräch. Ihr Sohn Ben solle in der U12 fest in der Startelf spielen, sonst verliere er die Freude am Fußball. Frau Krüger hört zuerst zu und fasst zusammen: „Wenn ich Sie richtig verstehe, wünschen Sie sich für Ben Verlässlichkeit und das Gefühl, dazuzugehören.“ Erst danach widerspricht sie, und zwar in drei Schritten.\n\nErstens würdigt sie das Anliegen: „Dass Ben mit Begeisterung spielt, sieht man jedes Training.“ Zweitens benennt sie deutlich, wo sie anderer Meinung ist: „Eine feste Stammaufstellung halte ich in dieser Altersstufe nicht für sinnvoll.“ Drittens begründet sie mit dem Entwicklungskonzept der Mannschaft: „Bei uns sollen alle Kinder mehrere Positionen kennenlernen, etwa Außenverteidiger in der Viererkette, defensives Mittelfeld im Spielaufbau und Offensivrolle im Gegenpressing. Wer früh festgelegt wird, erlebt weniger Spielsituationen.“ Sie lässt es dabei nicht bei einem Nein: Ben erhält ein Entwicklungsgespräch, und die Einsatzzeiten werden für alle Eltern transparent nach Kriterien wie Trainingsbeteiligung und Positionswechseln geplant.\n\nAls Frau Weidner einwendet, andere Vereine machten das anders, bleibt die Trainerin sachlich: „Das kann sein; deren Konzepte kenne ich nicht im Einzelnen. Für unsere Mannschaft gilt das, was ich erläutert habe, und ich überprüfe es nach der Hinrunde.“\n\nAuffällig ist, was fehlt: Die Trainerin sagt nicht „Das sehen Sie falsch“, sie vertagt nicht mit „Mal sehen“, und sie macht Ben nicht zum Beispiel. Ein gelungener Widerspruch hat fünf Bestandteile: Anliegen anerkennen, die Position des Gegenübers korrekt wiedergeben, die eigene Position klar benennen, Gründe nennen und eine Alternative sowie einen Überprüfungstermin anbieten. Klarheit ist keine Härte; sie ist die Voraussetzung dafür, dass der andere weiß, woran er ist.",
@@ -665,7 +678,8 @@
     "SOCIAL": "Bei 'Jetzt hör halt zu' den Ton ansprechen und zum Anliegen zurückführen",
     "ENGINEERING": "Ein Automotive-Zulieferergespräch über ungeklärte ECU-Ausfälle beruhigen",
     "COACHING": "Ein aufgebrachtes Elterngespräch über U14-Spielzeit ruhig und vertraulich führen",
-    "UNIVERSITY": "Einen eskalierenden WG-Streit ums Putzen entschärfen"
+    "UNIVERSITY": "Einen eskalierenden WG-Streit ums Putzen entschärfen",
+    "WORKPLACE": "Einen eskalierenden Streit zwischen zwei Teammitgliedern entschärfen"
    },
    "content": {
     "reading": "Konflikte eskalieren selten wegen eines einzelnen Satzes, sondern weil sich beide Seiten nicht gehört fühlen. Wer deeskalieren will, muss deshalb zwei Ebenen trennen: das Gefühl und die Behauptung. Ein Gefühl lässt sich anerkennen („Ich merke, dass Sie verärgert sind“), ohne dass man der Behauptung zustimmt („Mein Sohn wird systematisch benachteiligt“). Genau diese Unterscheidung fällt im Alltag schwer, weil Anerkennung schnell als Schuldeingeständnis missverstanden wird – von beiden Seiten.\n\nEin erfundenes Beispiel aus dem Jugendfußball: Nach dem Heimspiel der U14 steht Herr Keller aufgebracht vor dem Trainer. Sein Sohn Ben habe in drei Spielen hintereinander nur zehn Minuten gespielt; das sei eine Frechheit und Absicht. Der Trainer könnte jetzt kontern, Ben zeige im Training halt zu wenig Einsatz. Damit würde er jedoch eine Deutung als Tatsache darstellen und den Streit vor den Augen der Mannschaft verschärfen. Stattdessen schlägt er ein Gespräch für den nächsten Tag vor, an einem ruhigen Ort und unter vier Augen. Dort beginnt er mit dem Anliegen: „Sie wünschen sich mehr Spielzeit für Ben und sind enttäuscht. Das kann ich nachvollziehen.“ Erst danach erläutert er, welche Kriterien im Team gelten, etwa die Rotation, die Trainingsbeteiligung und die Aufgaben in der Viererkette beim Spielaufbau, und was Ben konkret tun kann, um häufiger eingesetzt zu werden. Von „immer“ und „nie“ spricht er nicht.\n\nFür solche Gespräche haben sich vier Schritte bewährt: erstens Tempo und Lautstärke senken, zweitens das Gefühl benennen, drittens den Vorwurf in ein überprüfbares Anliegen übersetzen, viertens eine nächste Handlung mit Termin vereinbaren. Wichtig ist auch die Grenze: Wird jemand beleidigend, darf man das Gespräch unterbrechen und einen neuen Termin anbieten. Das ist keine Schwäche, sondern Selbstschutz. Und wenn ein Vorwurf teilweise berechtigt ist, sollte man das offen eingestehen, statt aus Prestigegründen alles abzuwehren. Ein klares „Da haben wir Sie nicht rechtzeitig informiert“ wirkt oft stärker als jede Rechtfertigung, kostet aber nichts, was nicht ohnehin schon sichtbar wäre.",
@@ -714,7 +728,8 @@
     "SOCIAL": "Ein schwäbisches 'Schauen wir mal' nicht als Terminbestätigung behandeln und freundlich konkretisieren",
     "ENGINEERING": "Verantwortung und Nachweise für einen TCU-Prüfplan festhalten",
     "COACHING": "Mit U11-Eltern Abholort, Aufsicht und Rückmeldung nach dem Fußballtraining vereinbaren",
-    "UNIVERSITY": "Die Absprache zur Gruppenarbeit verbindlich festhalten"
+    "UNIVERSITY": "Die Absprache zur Gruppenarbeit verbindlich festhalten",
+    "WORKPLACE": "Die Aufgabenverteilung im Projekt verbindlich festhalten"
    },
    "content": {
     "reading": "Elternabend der U11, Donnerstagabend, kurz vor Saisonbeginn. Die Trainerin Sabine Maurer, eine erfundene Figur, hat ein Problem, das vielen Vereinen vertraut ist: Nach dem Training warten manche Kinder allein am Parkplatz, weil unklar ist, wer sie abholt und wo. Auf ihre Frage, ob alle Eltern ihr Kind künftig am Kabineneingang abholen könnten, antworten mehrere Mütter und Väter freundlich: „Ja, passt scho“, „Schauen wir mal“ oder „Machen wir“. Frau Maurer weiß aus Erfahrung, dass diese Antworten Wohlwollen ausdrücken, aber noch keine Vereinbarung sind. Deshalb fragt sie nach, ohne misstrauisch zu klingen: „Danke für die Bereitschaft. Damit ich es richtig notieren kann: Wer holt Mia und Elias dienstags ab, und wo genau?“\n\nAus dem Gespräch entsteht eine Vereinbarung mit vier Bestandteilen. Erstens die Verantwortung: Jede Familie nennt eine namentlich benannte Person, die abholt, und eine Vertretung. Zweitens Ort und Zeit: Abholung bis 18.45 Uhr am Kabineneingang, nicht am Parkplatz. Drittens die Aufsicht: Das Trainerteam beaufsichtigt die Kinder bis 18.45 Uhr; wer sich verspätet, schreibt spätestens um 18.30 Uhr eine Nachricht in die Gruppe. Viertens das Erfolgskriterium: Nach vier Wochen schaut das Trainerteam gemeinsam mit zwei Elternvertretern, ob kein Kind mehr unbeaufsichtigt wartete und ob die Nachrichtenregel funktioniert hat. Falls nicht, wird die Regelung angepasst.\n\nAm nächsten Morgen schickt Frau Maurer die Vereinbarung schriftlich in die Gruppe und bittet um Rückmeldung: „Bitte antwortet mit ‚Gelesen und einverstanden‘ oder nennt mir eure Einwände bis Sonntag.“ Das ist keine Förmelei, sondern verhindert, dass jede Familie sich etwas anderes gemerkt hat. Wichtig ist außerdem, was die Vereinbarung nicht regelt: Sie ersetzt keine vereinsinternen Regeln zur Aufsicht und keine Notfallnummer. Für Ausnahmen, etwa bei Krankheit der abholenden Person, gilt die benannte Vertretung oder der Anruf bei der Trainerin. Gute Vereinbarungen sind kurz, überprüfbar und lassen Platz für begründete Ausnahmen. Sie machen aus einem guten Willen eine gemeinsame Handlungsgrundlage.",
@@ -762,7 +777,8 @@
     "SOCIAL": "Im freien Gespräch 'eben' und 'halt' nach Funktion und Ton einordnen und respektvoll reagieren",
     "ENGINEERING": "Auf eine unerwartete Frage zur ECU/TCU-Drehmomentkoordination im Automotive-Review reagieren",
     "COACHING": "Auf eine unerwartete Elternfrage zur U13-Taktik reagieren, ohne Spieler öffentlich zu kritisieren",
-    "UNIVERSITY": "Im Seminar spontan auf einen fremden Standpunkt reagieren"
+    "UNIVERSITY": "Im Seminar spontan auf einen fremden Standpunkt reagieren",
+    "WORKPLACE": "Im Meeting spontan auf einen fremden Vorschlag reagieren"
    },
    "content": {
     "reading": "Wer in einer Besprechung oder an der Seitenlinie unerwartet angesprochen wird, merkt schnell: Fachwissen allein reicht nicht. Entscheidend ist, wie man in den ersten Sekunden reagiert. Erfahrene Sprecher versuchen nicht, sofort die perfekte Antwort zu liefern. Sie sichern sich zuerst Denkzeit, etwa mit einer Rückfrage („Meinen Sie den Moment des Schaltvorgangs oder das Anfahren?“) oder einer kurzen Einordnung („Das ist eine berechtigte Frage, die ich in zwei Schritten beantworten möchte“). Das ist kein Ausweichen, solange danach tatsächlich eine Antwort folgt.\n\nHilfreich ist ein einfaches Grundgerüst: erst die Kernaussage, dann ein Grund, dann ein Beispiel, am Ende eine Rückfrage. Ein erfundenes Beispiel aus einem Hybrid-Review: Ein Kollege aus einer anderen Abteilung fragt unvermittelt, warum die TCU ihre Drehmomentanforderung nicht einfach direkt an den Antrieb weitergebe. Die Ingenieurin hält keinen Vortrag, sondern sagt: „Kurz gesagt: weil die ECU die Anforderungen koordiniert und gegen Bauteilgrenzen prüft. Der Grund ist, dass mehrere Funktionen gleichzeitig Drehmoment anfordern können. Ein Beispiel wäre ein Schaltvorgang bei hoher Last. Reicht das als Einordnung, oder soll ich tiefer gehen?“\n\nEbenso wichtig ist die Reparatur. Wer merkt, dass er sich missverständlich ausgedrückt hat, sollte das offen sagen: „Das war ungenau – genauer gesagt …“. Hörer nehmen eine Korrektur selten als Schwäche wahr, sondern als Zeichen, dass jemand mitdenkt.\n\nIm Jugendfußball zeigt sich dasselbe, nur emotionaler. Eine Mutter fragt am Spielfeldrand der U13, warum ihr Sohn in der Viererkette zu weit herausgerückt sei und so das Gegentor möglich wurde. Die Versuchung ist groß, den Jungen zu benennen. Besser ist: „Gute Frage. Wir hatten heute im Spielaufbau und beim Pressing Abstimmungsprobleme; das betraf die ganze Kette, nicht eine einzelne Person. Das üben wir diese Woche im Kleinfeldspiel.“ So bleibt das Gespräch sachlich, und niemand wird vor anderen bloßgestellt.\n\nSchließlich lohnt ein Blick auf kleine Wörter. „Das ist eben so“ klingt nach einer Selbstverständlichkeit, „Das ist halt so“ eher nach Resignation; in vielen Situationen sind beide fast austauschbar, doch der Ton entscheidet. Wer sie hört, sollte nicht sofort gekränkt reagieren, sondern nachfragen: „Was meinst du damit konkret?“",
@@ -813,7 +829,8 @@
     "SOCIAL": "Eine Vereinsdiskussion trotz 'Das ist doch klar' neutral protokollieren",
     "ENGINEERING": "EV-Fahrdynamikmessungen und FMEA-Befunde für die Projektleitung verdichten",
     "COACHING": "U15-Spielbeobachtungen und Spielerfragen für das nächste Fußballtraining bündeln",
-    "UNIVERSITY": "Den Kern einer zweistündigen Vorlesung in fünf Sätzen verdichten"
+    "UNIVERSITY": "Den Kern einer zweistündigen Vorlesung in fünf Sätzen verdichten",
+    "WORKPLACE": "Den Kern einer einstündigen Projektbesprechung in fünf Sätzen protokollieren"
    },
    "content": {
     "reading": "Aufgabe: Die Projektleitung entscheidet morgen über das Winterprogramm eines Elektro-Prototyps und möchte beide Berichte in einer kurzen Zusammenfassung lesen. Alle Daten sind fiktiv.\n\nQuelle A – Fahrdynamikbericht (Auszug): Verglichen wurden die Rekuperationsstufen 2 und 3. In fünf Bremsmanövern auf nasser Fahrbahn lieferte Stufe 3 in vier Manövern mehr zurückgewonnene Energie; die Testfahrer bewerteten sie als komfortabler. Auf Fahrbahn mit niedriger Haftung wurde nur ein Manöver gefahren: Das Fahrzeugheck drehte leicht ein, die Stabilitätsregelung (ESC) griff korrigierend ein. Der Reibwert wurde geschätzt, nicht gemessen. Für Stufe 2 liegen auf niedriger Haftung keine Streckenversuche vor.\n\nQuelle B – FMEA-Befund der Funktionalen Sicherheit (Auszug): Bewertet wurde der Fehlerfall „Rekuperationsmoment bleibt trotz Radschlupf zu hoch“. Mögliche Auswirkung ist eine Instabilität des Fahrzeughecks. Als Maßnahme begrenzt die ESC-Anforderung das Rekuperationsmoment. Die Wirksamkeit wurde in der Simulation für trockene und nasse Fahrbahn bestätigt; ein Nachweis für niedrige Haftung am Fahrzeug fehlt. Der Auszug nennt eine weiterhin hohe Handlungspriorität, enthält aber keine Einzelbewertungen für S, O und D; ihre Herleitung lässt sich aus diesem Ausschnitt nicht prüfen. Empfehlung: Stufe 3 nicht für Winterfahrten freigeben, bevor dieser Nachweis vorliegt.\n\nHinweis zur Methode: Eine gute Zusammenfassung ist keine Kürzung nach Zufall. Sie nennt zuerst, was beide Quellen gemeinsam stützen, dann, worin sie sich unterscheiden, und behält die Bedingungen bei, die eine Aussage begrenzen („nur auf nasser Fahrbahn“, „in der Simulation“, „geschätzt“). Wer diese Einschränkungen streicht, macht aus einem Teilbefund eine Freigabeempfehlung. Zugleich muss der Text für Leser ohne Detailkenntnis verständlich bleiben: Begriffe wie ESC oder Handlungspriorität werden bei Bedarf in einem Halbsatz erklärt, Zahlen nur genannt, wenn sie die Aussage tragen. Ob die Quellen sich widersprechen oder lediglich Verschiedenes betrachten, sollte die Zusammenfassung ausdrücklich sagen, statt die Spannung zu glätten.",
@@ -862,7 +879,8 @@
     "SOCIAL": "Zwischen Nachbarn vermitteln und bei regionalen Wendungen die gemeinte Aussage rückversichern",
     "ENGINEERING": "Zwischen ECU-Drehmomentregelung und TCU-Schaltstrategie im Hybrid-Team vermitteln",
     "COACHING": "Zwischen U14-Spielern, Eltern und Trainerteam über Einsatzzeiten vermitteln",
-    "UNIVERSITY": "Einer Kommilitonin die Kritik der Dozentin verständlich weitergeben"
+    "UNIVERSITY": "Einer Kommilitonin die Kritik der Dozentin verständlich weitergeben",
+    "WORKPLACE": "Einer Kollegin die harte Kundenkritik verdaulich weitergeben"
    },
    "content": {
     "reading": "Mediation heißt hier nicht, eine Seite zu übersetzen oder zu überreden, sondern zwei Positionen so wiederzugeben, dass beide sich richtig verstanden fühlen, und Gemeinsames sichtbar zu machen. Das folgende Beispiel ist fiktiv. Im Hybrid-Team streiten die Getriebe- und die Motorsteuerungsentwicklung über den Drehmomenteingriff beim Hochschalten.\n\nPosition A – Frau Lindner, TCU (Getriebesteuerung): „Beim Hochschalten muss das Antriebsmoment kurz und schnell zurückgenommen werden, sonst dauert die Schaltung zu lange. In den Messfahrten erreichen wir die Zielschaltzeit nicht, weil die ECU den Momentgradienten stark begrenzt. Testfahrer nennen die Schaltungen zäh. Wir brauchen einen steileren Gradienten.“\n\nPosition B – Herr Mertens, ECU (Antriebssteuerung): „Die Begrenzung schützt Bauteile und Komfort. Ein sehr steiler Momenteingriff regt Schwingungen im Triebstrang an, die als Ruckeln spürbar werden. Außerdem überwacht die Safety-Funktion Abweichungen beim Drehmoment; ein steilerer Gradient müsste dagegen erst abgesichert werden. Ohne Nachweis ändern wir ihn nicht.“\n\nEine gute Vermittlung beginnt nicht mit einem Urteil. Sie hält zuerst fest, worin beide übereinstimmen: Beide wollen eine kurze und zugleich ruckfreie Schaltung, und beide wollen keine Bauteilbelastung oder Safety-Verletzung riskieren. Der Unterschied liegt in der Gewichtung: Die TCU-Seite stellt die Schaltzeit in den Vordergrund, die ECU-Seite die Schwingungsanregung und die Absicherung. Offen ist, wie stark ein steilerer Gradient Schaltzeit und Längsruck tatsächlich verändert, denn dazu fehlt bisher eine gemeinsame Messreihe. Ein möglicher Vorschlag: drei Gradientenstufen im selben Fahrzeug, dieselbe Messkette, zwei gemeinsame Kennwerte (Schaltzeit und Längsruck) und vor jeder Änderung von Serienparametern die Absicherung durch die Safety-Überwachung. Die Vermittlerin entscheidet nicht, wer recht hat, sondern was als Nächstes gemessen wird.",
@@ -910,7 +928,8 @@
     "SOCIAL": "Teilhabe und Aufwand diskutieren, ohne 'Das war schon immer so' als Begründung zu übernehmen",
     "ENGINEERING": "Safety-Nachweise und Lieferdruck bei einer EV-Steuergerätefreigabe abwägen",
     "COACHING": "U15-Leistungsziele, faire Spielzeit und Schutz persönlicher Spielerdaten abwägen",
-    "UNIVERSITY": "Im Ethikseminar ein Dilemma der KI-gestützten Bewertung erörtern"
+    "UNIVERSITY": "Im Ethikseminar ein Dilemma der KI-gestützten Bewertung erörtern",
+    "WORKPLACE": "Im Management-Meeting ein Dilemma der Leistungsmessung erörtern"
    },
    "content": {
     "reading": "Nach der Hinrunde steht im Jugendfußballverein eine Grundsatzfrage an. Die U15 spielt in einer leistungsorientierten Liga, und das Trainerteam möchte künftig mit Trainingsdaten arbeiten: Mit Brustgurten ließen sich Belastung und Laufwege erfassen, und eine Videoanalyse könnte zeigen, ob die Viererkette beim Gegenpressing und im Umschaltspiel zu weit auseinanderrückt. Der Sportliche Leiter erhofft sich davon eine gezieltere Trainingssteuerung und eine nachvollziehbarere Grundlage für Gespräche über Spielzeit.\n\nEinerseits ist dieses Interesse legitim, denn Entscheidungen über Einsatzzeiten wirken weniger willkürlich, wenn sie sich belegen lassen. Andererseits handelt es sich um personenbezogene Daten Minderjähriger. Gesundheitsnahe Werte wie die Herzfrequenz verdienen besondere Vorsicht. Zudem können Daten unbeabsichtigt Druck erzeugen: Wer im Vergleich schlechter aussieht, fühlt sich womöglich bloßgestellt, obwohl die Zahlen nur einen Ausschnitt des Spiels zeigen. Hinzu kommt, dass einzelne Eltern möglichst viel Spielzeit für ihr Kind wünschen, weil ein Wechsel in ein Leistungszentrum denkbar sei.\n\nDer Vorstand will deshalb keine Pauschalentscheidung treffen. Als Diskussionsvorschlag gilt: Zuerst wird geprüft, welche Daten für einen klaren Trainingszweck wirklich nötig sind und ob sich das Ziel mit weniger personenbezogenen Daten erreichen lässt. Denkbare Schutzmaßnahmen wären verständliche Informationen für Spieler und Eltern, eine möglichst geringe Datenerhebung, begrenzter Zugriff und eine festgelegte Löschfrist. Ob und auf welcher Rechtsgrundlage überhaupt Daten erhoben werden dürfen, wie mit gesundheitsbezogenen Werten umzugehen ist und welche Beteiligung oder Wahlmöglichkeiten nötig sind, muss vorab fachkundig geprüft werden. Eine Zustimmung allein macht die Verarbeitung nicht automatisch rechtmäßig. Auch darf eine Ablehnung zusätzlicher Trainingsmessungen nicht ohne sachlichen Grund zu Nachteilen bei der Aufstellung führen. Die rechtliche Prüfung dieses Vorschlags steht noch aus.\n\nFür faire Spielzeit soll unabhängig von der Datenlage ein eigener Grundsatz gelten: Alle Spieler des Kaders erhalten in der Hinrunde regelmäßig Einsatzzeiten, und Abweichungen werden begründet und besprochen. Ob dieser Kompromiss genügt, ist offen. Er löst den Zielkonflikt nicht vollständig auf, macht ihn aber bearbeitbar und überprüfbar: Nach einer Probephase von drei Monaten entscheidet die Mitgliederversammlung erneut, und zwar auf der Grundlage der Rückmeldungen von Spielern, Eltern und Trainerteam.",
@@ -959,7 +978,8 @@
     "SOCIAL": "Eine schwäbische Vereinssitzung moderieren, regionale Wendungen bei Bedarf erklären und niemanden zum Dialekt drängen",
     "ENGINEERING": "Ein interdisziplinäres EV-FMEA-Review mit ECU-, TCU- und Safety-Team moderieren",
     "COACHING": "Ein U15-Saisongespräch mit Jugendspielern, Eltern und Trainerteam moderieren",
-    "UNIVERSITY": "Die Sitzung des Fachschaftsrats moderieren"
+    "UNIVERSITY": "Die Sitzung des Fachschaftsrats moderieren",
+    "WORKPLACE": "Die Retrospektive des Projektteams moderieren"
    },
    "content": {
     "reading": "Moderationsleitfaden für das EV-FMEA-Review\n\nDas Review führt Fachleute aus drei Bereichen zusammen: Das ECU-Team verantwortet die Drehmomentbereitstellung, das TCU-Team die Schaltstrategie, und das Safety-Team prüft, ob Fehlermöglichkeiten mit den Sicherheitszielen nach ISO 26262 vereinbar sind. Alle drei verwenden dieselben Wörter unterschiedlich. Eine „Drehmomentanforderung“ kann für die TCU ein Eingriffswunsch während des Schaltvorgangs sein, für die ECU ein Signal mit Prioritätslogik und für das Safety-Team eine Schnittstelle, deren Ausfall oder Verzögerung bewertet werden muss. Die Moderation lässt deshalb zu Beginn zentrale Begriffe klären und nennt das Ziel des Termins: Es werden Fehlermöglichkeiten bewertet, keine Schuldigen gesucht.\n\nPro Fehlermöglichkeit werden Bedeutung (S, Severity), Auftreten (O, Occurrence) und Entdeckung (D, Detection) besprochen. Nach dem FMEA-Handbuch von AIAG und VDA ergibt sich daraus eine Aktionspriorität (hoch, mittel, niedrig) und nicht mehr allein die früher übliche Risikoprioritätszahl, das Produkt aus S, O und D. Das ist mehr als eine Formalie: Ein einfaches Produkt kann sehr unterschiedliche Konstellationen gleich bewerten, sodass bei hoher Bedeutung eine Rückfrage nötig bleibt, auch wenn Auftreten und Entdeckung günstig erscheinen.\n\nModerierende schlagen keine Bewertungen vor, sondern fragen nach Annahmen: Worauf stützt sich die Einschätzung zum Auftreten? Welche Prüfung würde den Fehler wirklich entdecken? Leise Stimmen werden gezielt einbezogen, etwa durch die Frage an Personen, die bisher nichts gesagt haben, ob sie aus ihrer Sicht ein Risiko sehen. Zwischendurch fasst die Moderation zusammen: Was ist entschieden, was bleibt offen, wer klärt was bis wann? Uneinigkeit wird dokumentiert und nicht übertüncht. Bei hoher Aktionspriorität müssen Maßnahmen festgelegt oder eine nachvollziehbare Begründung dokumentiert werden. Über Freigaben entscheidet nicht das Review allein, sondern der dafür vorgesehene Prozess.",
@@ -1008,7 +1028,8 @@
     "SOCIAL": "Eine unbekannte Gruppensituation klären und unklare umgangssprachliche Zusagen rückversichern",
     "ENGINEERING": "Ein unbekanntes EV-Mobilitätsthema für Laien vermitteln, ohne Fachwissen mit Sprachleistung gleichzusetzen",
     "COACHING": "Eine unbekannte allgemeine Elternfrage zum U11-Vereinsalltag verständlich beantworten",
-    "UNIVERSITY": "Unvorbereitet im Auslandsamt-Beratungsgespräch bestehen"
+    "UNIVERSITY": "Unvorbereitet im Auslandsamt-Beratungsgespräch bestehen",
+    "WORKPLACE": "Unvorbereitet im Bewerbungsgespräch bestehen"
    },
    "content": {
     "reading": "Übungsvariante – echte ungesehene Aufgaben stehen im Prüfungsmodus. Dieses Set zeigt nur den Aufgabentyp; ein erfolgreiches Bearbeiten hier ist kein Nachweis unabhängiger Beherrschung.\n\nLaden im Mehrfamilienhaus\n\nWer in einer Wohnung lebt, hat oft keinen eigenen Stellplatz mit Steckdose. Genau dort stellt sich beim Umstieg auf ein Elektrofahrzeug die Frage, wie Ladepunkte in Tiefgaragen und auf Hofflächen organisiert werden sollen. Für Mieter regelt § 554 Absatz 1 BGB, dass sie vom Vermieter grundsätzlich die Erlaubnis für bauliche Veränderungen zum Laden elektrisch betriebener Fahrzeuge verlangen können; der Anspruch entfällt, wenn die Maßnahme dem Vermieter auch unter Würdigung der Mieterinteressen nicht zumutbar ist. Wohnungseigentümer können nach § 20 Absatz 2 Nummer 2 WEG angemessene bauliche Veränderungen zum Laden verlangen; über die Durchführung muss im Rahmen ordnungsmäßiger Verwaltung beschlossen werden. Daraus folgt weder eine sofortige Installationsfreigabe noch eine pauschale Kostenregel. Technische Ausführung, Zuständigkeiten und Kosten sind im Einzelfall zu klären. Der Text ist eine Sprachübung, keine Rechtsberatung.\n\nTechnisch ist weniger die einzelne Wallbox das Problem als die Summe: Der Hausanschluss kann nur eine begrenzte elektrische Leistung liefern, und diese Leistung wird auch für Aufzug, Beleuchtung und Haushalte gebraucht. Ein Lastmanagement verteilt die verfügbare Leistung auf die gleichzeitig ladenden Fahrzeuge. Das hat eine Folge, die man vorher ansprechen sollte: Laden mehrere Fahrzeuge zugleich, dauert der einzelne Ladevorgang länger. Über Nacht ist das oft unproblematisch, für Menschen mit wechselnden Schichten kann es lästig sein. Ob ein Netzausbau nötig ist, hängt von Anschluss, Gebäude und Zahl der Ladepunkte ab; pauschale Antworten gibt es nicht.\n\nStreit entsteht deshalb häufig nicht über die Technik, sondern über Gerechtigkeit: Sollen frühe Interessenten Vorrang haben? Zahlen alle mit, obwohl nur einige laden? Eine Lösung, die allein auf Freiwilligkeit beruht, kann schwer planbar sein; eine zentrale Pflichtlösung wiederum belastet Menschen, die kein Elektrofahrzeug planen.\n\nAufgaben (Übungsvariante): 1) Markieren Sie, was der Text als sicher, als vom Einzelfall abhängig und als offen darstellt. 2) Erklären Sie einer Nachbarin in drei Sätzen, warum ein Lastmanagement nötig sein kann. 3) Fassen Sie die beiden Gerechtigkeitsfragen neutral zusammen.",
@@ -1057,7 +1078,8 @@
     "SOCIAL": "Ein unbekanntes Ehrenamtsprojekt abstimmen und Zustimmung nicht aus Höflichkeitsfloskeln ableiten",
     "ENGINEERING": "Ein unbekanntes Automotive-Review zu Hybrid-Fahrdynamik, ECU/TCU und FMEA durchführen",
     "COACHING": "Eine unbekannte U15-Taktikaufgabe erklären und ein anschließendes Elterngespräch führen",
-    "UNIVERSITY": "Im Fachgespräch mit der Professur den eigenen Ansatz verteidigen"
+    "UNIVERSITY": "Im Fachgespräch mit der Professur den eigenen Ansatz verteidigen",
+    "WORKPLACE": "Im Fachgespräch die eigene Methodenwahl verteidigen"
    },
    "content": {
     "reading": "Übungsvariante – echte ungesehene Aufgaben stehen im Prüfungsmodus. Der folgende Auszug ist ein fiktives Beispiel für den Aufgabentyp; er enthält keine realen Messwerte und kein reales Projekt.\n\nReview-Unterlage (fiktiv): Lastwechselreaktion im Hybridbetrieb\n\nBeobachtung: Bei einem Prototyp mit Hybridantrieb wurde auf niedrig haftender Fahrbahn beim abrupten Gaswegnehmen in der Kurve eine stärkere Gierbewegung beschrieben als beim Vergleichsfahrzeug. In dieser Situation kann das rekuperative Bremsmoment der E-Maschine an der angetriebenen Achse ansteigen. Die ECU koordiniert die Momentenanforderungen von Fahrer, Fahrdynamikregelung und Getriebe; die TCU fordert beim Zurückschalten zusätzlich einen Momenteneingriff an. Die Messung stammt aus einem Testlauf mit zwei Softwareständen, und es fuhren zwei verschiedene Personen.\n\nBewertung im FMEA-Entwurf: Die Fehlermöglichkeit „Rekuperationsmoment wird bei geringer Haftung nicht rechtzeitig begrenzt“ wurde vom Safety-Team mit hoher Bedeutung (S) bewertet, weil eine Instabilität des Fahrzeugs möglich ist. Auftreten (O) und Entdeckung (D) sind noch nicht begründet; für die Entdeckung liegt bisher nur ein Simulationsergebnis vor. Eine formale Aktionspriorität ist deshalb noch nicht bestimmt: Im AIAG/VDA-Verfahren richtet sie sich nach der Kombination aus S, O und D. Für die weitere Bewertung wurde lediglich eine vorläufige interne Dringlichkeit markiert; die Maßnahmen stehen aus. Eine ASIL-Einstufung nach ISO 26262 ergibt sich aus der Gefahren- und Risikoanalyse, also aus Schadensschwere (Severity), Auftretenshäufigkeit der Betriebssituation (Exposure) und Beherrschbarkeit (Controllability); sie wird in dieser Unterlage weder behauptet noch ersetzt.\n\nOffene Punkte: Ob die Gierbewegung vom Rekuperationsmoment, vom Schaltvorgang oder von Fahrer und Messaufbau abhängt, ist nicht entschieden. Gefordert wird ein Vergleich beider Softwarestände mit demselben Fahrer oder einem reproduzierbaren Fahrmanöver im Rahmen des genehmigten Prüfplans.\n\nAufgaben (Übungsvariante): 1) Trennen Sie Befund, Vermutung und Entscheidung. 2) Formulieren Sie je eine Rückfrage an die ECU- und die TCU-Verantwortlichen. 3) Erläutern Sie einer Laiin in vier Sätzen, warum die vorläufige interne Dringlichkeit weder eine formale Aktionspriorität noch eine Freigabe oder Sperre des Fahrzeugs ist.",
@@ -1106,7 +1128,8 @@
     "SOCIAL": "Ein neues Konfliktgespräch führen und Modalpartikeln ohne auswendig gelernte Schablonen einsetzen",
     "ENGINEERING": "Eine neue EV-Root-Cause-Hypothese nach einer Pause verständlich und vorsichtig erläutern",
     "COACHING": "Nach einer Pause eine neue U12-Fußballübung anleiten und einer Spielerin konkretes Feedback geben",
-    "UNIVERSITY": "Nach Semesterferien im Einstiegsgespräch zeigen, was sitzen geblieben ist"
+    "UNIVERSITY": "Nach Semesterferien im Einstiegsgespräch zeigen, was sitzen geblieben ist",
+    "WORKPLACE": "Nach dem Urlaub im ersten Meeting zeigen, was sitzen geblieben ist"
    },
    "content": {
     "reading": "Übungsvariante – echte ungesehene Aufgaben stehen im Prüfungsmodus. Diese Einheit sollte erst nach einer Pause von mindestens sieben Tagen und ohne Vorlage bearbeitet werden.\n\nVerfügbarkeit nach der Pause\n\nNach vier Wochen ohne Deutschübung wirkt vieles, was gut gelernt schien, plötzlich zäh. Das ist kein Zeichen von Unfähigkeit, sondern eine gewöhnliche Erfahrung: Wiedererkennen und Abrufen sind zwei verschiedene Leistungen. Einen Satz in einem Text als richtig zu erkennen ist leichter, als ihn in einer neuen Situation selbst zu bilden. Eine Prüfung nach einer Pause zeigt deshalb nicht, was einmal verstanden wurde, sondern was ohne Vorlage verfügbar ist. Lernforschung deutet darauf hin, dass aktives Abrufen das spätere Behalten besser stützt als erneutes Lesen; als Garantie für den Einzelfall darf man das aber nicht verstehen.\n\nEin Beispiel: Tarek, Entwicklungsingenieur, beobachtet bei einem EV-Prototyp nach einem Softwareupdate eine geringere Ladeleistung bei Kälte. Nach einer Lernpause soll er dem Team auf Deutsch erklären, was er weiß. Unter Druck greift er auf eine Schablone zurück: „Es könnte sein, dass die Software schuld ist.“ Der Satz klingt vorsichtig, vermischt aber Beobachtung und Hypothese und nennt keine Prüfung. Besser wäre: „Beobachtet wurde eine geringere Ladeleistung bei Kälte. Möglich ist, dass geänderte Temperaturgrenzen im Batteriemanagement eine Rolle spielen; ebenso kann die Temperaturmessung abweichen. Um das zu prüfen, vergleichen wir beide Softwarestände bei gleicher Batterietemperatur.“\n\nFür die Selbstkontrolle gelten drei Fragen: Habe ich es in eigenen Worten ohne Vorlage gesagt? Habe ich es in einem neuen Zusammenhang getan? Tauchen frühere Fehler wieder auf, und sind sie in meiner Fehlerliste dokumentiert? Wiederkehrende Fehler sind kein Misserfolg, sondern der nützlichste Hinweis für die nächste Übung. Ein menschliches Urteil bleibt trotzdem nötig, weil man eigene Fehler leicht überhört.",
@@ -1155,7 +1178,8 @@
     "SOCIAL": "Die Wirkung von Direktheit und Dialektverständnis anhand konkreter Gesprächsstellen auswerten",
     "ENGINEERING": "Ein fiktives Beispielprofil zum Automotive-Safety-Review auswerten",
     "COACHING": "Ein fiktives Beispielprofil zur U13-Trainingsansage und zum Elterngespräch auswerten",
-    "UNIVERSITY": "Das eigene Lernprofil mit der Sprachberatung auswerten"
+    "UNIVERSITY": "Das eigene Lernprofil mit der Sprachberatung auswerten",
+    "WORKPLACE": "Das eigene Lernprofil mit der Sprachtrainerin auswerten"
    },
    "content": {
     "reading": "Der folgende Beispielbericht ist vollständig fiktiv: keine echte Person, keine echten Daten, kein Zertifikat und keine Einstufung nach einem Referenzrahmen. Die Aufgabe trainiert, konkrete Belege und Aussagegrenzen zu lesen; sie bewertet nicht Ihre eigenen Sprachleistungen.\n\nFremdurteil zum unabhängigen Gespräch (Automotive-Safety-Review, ca. 12 Minuten, ohne Vorlage). Beobachterin: M. Berger (fiktiv).\nSkala im Beispielbericht: 0 nicht erkennbar, 1 nur punktuell, 2 teilweise tragfähig, 3 überwiegend verlässlich, 4 durchgehend sicher. Jeder Wert beschreibt diese Aufgabe, nicht die ganze Person.\n\nGenauigkeit 3: Kasus und Wortstellung meist korrekt; wiederkehrend 'aufgrund' mit Dativ statt Genitiv.\nFlüssigkeit 3: Tempo gleichmäßig, kurze Suchpausen bei Fachbegriffen.\nSpektrum 2: Häufige Wiederholung von „wichtig“ und „machen“ statt präziser Verben und Adjektive.\nNatürlichkeit 2: Schriftsprachliche Nebensatzketten im Gespräch; Modalpartikeln und knappe Reaktionen fehlen.\nKohärenz 3: Gedankengang nachvollziehbar, Verknüpfungen teils mechanisch.\nInteraktion 3: Reagiert auf Einwürfe, lässt andere meist ausreden.\nPragmatik 2: Bei „Des passt scho“ (Minute 7) keine Rückversicherung, ob eine Zusage gemeint war; „Das stimmt nicht“ (Minute 9) ohne Abschwächung wirkte schroff.\nRegister 3: Angemessen formell, einmal zu umgangssprachlich gegenüber der Leitung.\nVerstehen 4: Auch indirekte Hinweise und Dialektfärbung inhaltlich erfasst.\nMediation 2: In der Zusammenfassung für die Laiin fiel die Einschränkung „noch nicht nachgewiesen“ weg.\n\nHinweis der Beobachterin: Dies ist eine Stichprobe. Aus einem Wert lässt sich nur ableiten, was in dieser Aufgabe sichtbar war. Priorisieren Sie wenige Dimensionen mit konkreten Belegstellen und planen Sie passende Übungen, statt daraus ein Gesamturteil abzuleiten.\n\nAufgaben (Übungsvariante): 1) Ordnen Sie jeder Dimension Wert und Belegstelle zu. 2) Wählen Sie zwei Prioritäten und begründen Sie die Auswahl. 3) Formulieren Sie für eine Priorität Ziel, Übung, Nachweis und Termin.",
@@ -1203,7 +1227,8 @@
     "SOCIAL": "Einen Ablauf mit 'Schau mal' erläutern; im schwäbischen Verein bei unbekannten Wörtern höflich nachfragen",
     "ENGINEERING": "Die Prüfschritte einer ECU/TCU-Drehmoment-Schnittstelle am Hybrid-Prüfstand erklären",
     "COACHING": "Eine U13-Passübung mit Freilaufen und Rollenwechsel anleiten",
-    "UNIVERSITY": "Dem WG-Mitbewohner das Müllsystem der Uni-Wohnanlage erklären"
+    "UNIVERSITY": "Dem WG-Mitbewohner das Müllsystem der Uni-Wohnanlage erklären",
+    "WORKPLACE": "Der neuen Kollegin den Genehmigungsworkflow erklären"
    },
    "content": {
     "reading": "Heute übt unsere U13 das Freilaufen nach einem Pass. Je drei Jugendspieler bilden an drei Hütchen ein Dreieck. Zunächst passt die Person mit Ball zur nächsten Station. Anschließend läuft sie zum freien Hütchen, damit wieder eine Anspielmöglichkeit entsteht. Mit „Freilaufen“ ist hier gemeint, sich ohne Ball so anzubieten, dass ein Pass möglich wird; gemeint ist nicht, möglichst schnell irgendwohin zu rennen. Erst wenn die nächste Person Blickkontakt aufnimmt, wird weitergespielt. Misslingt die Annahme, stoppen die drei kurz und beginnen ruhig neu; niemand scheidet aus. Nach zwei Minuten wechselt die Passrichtung. Vor dem Start lässt die Trainerin einen Spieler den Ablauf zeigen und eine andere Spielerin den Neustart erklären. Die Gruppe übt zunächst ohne Gegnerdruck.",
@@ -1250,7 +1275,8 @@
     "SOCIAL": "Im schwäbischen Verein einen Budgetvorschlag mit 'Das wäre doch …' machen, ohne Zustimmung vorauszusetzen",
     "ENGINEERING": "Eine EV-Rekuperationsabstimmung anhand von Fahrdynamik und Safety-Nachweisen begründen",
     "COACHING": "Für U13-Spieler kleine Spielformen statt langer Warteschlangen begründet empfehlen",
-    "UNIVERSITY": "Beim Studierendenwerk begründen, warum man den Wohnheimplatz behalten will"
+    "UNIVERSITY": "Beim Studierendenwerk begründen, warum man den Wohnheimplatz behalten will",
+    "WORKPLACE": "Gegenüber der Projektleitung begründen, warum du mehr Zeit brauchst"
    },
    "content": {
     "reading": "Unser Jugendfußballverein kann entweder einen eigenen Kleinbus für Auswärtsspiele kaufen oder Fahrzeuge nach Bedarf mieten. Für einen Kauf spricht, dass der Bus jederzeit verfügbar wäre. Allerdings haben wir im vergangenen Jahr nur zwölf Fahrten organisiert. Versicherung, Wartung und Stellplatz würden auch in Monaten ohne Fahrt anfallen. Deshalb empfiehlt der Vorstand vorerst die Miete. Ausschlaggebend sind nicht allein die Anschaffungskosten, sondern die Gesamtkosten bei geringer Nutzung. Gegen die Miete spricht das Risiko, kurzfristig kein passendes Fahrzeug zu finden. Wir schlagen daher vor, Termine früh zu buchen und nach sechs Monaten erneut zu prüfen. Sollten wir künftig jede Woche fahren, müsste die Entscheidung neu bewertet werden. Die Empfehlung gilt also unter einer überprüfbaren Annahme.",
@@ -1297,7 +1323,8 @@
     "SOCIAL": "Eine ausgebliebene Antwort mit 'Vielleicht war einfach viel los' offenlassen; schwäbisches Understatement nicht als sichere Zustimmung deuten",
     "ENGINEERING": "Die Root Cause eines Hybrid-Schaltruckens zwischen ECU und TCU eingrenzen",
     "COACHING": "Bei zwei U14-Trainingsabsenzen Spieler und Eltern offen nach organisatorischen Gründen fragen",
-    "UNIVERSITY": "Im Kolloquium Unsicherheit über ein Messergebnis präzise markieren"
+    "UNIVERSITY": "Im Kolloquium Unsicherheit über ein Messergebnis präzise markieren",
+    "WORKPLACE": "Im Statusmeeting Unsicherheit über eine Schätzung präzise markieren"
    },
    "content": {
     "reading": "Bei zwei Hybrid-Prototypen wurde nach einem Softwarewechsel ein Rucken beim Übergang vom elektrischen zum kombinierten Antrieb beobachtet. Fest steht bisher nur, dass in diesen Versuchen die von der ECU, dem Motorsteuergerät, gemeldete Drehmomentgröße später als die Anforderung der TCU, des Getriebesteuergeräts, im Messprotokoll erscheint. Ob die Software den Effekt verursacht, ist offen: Gleichzeitig wurde die Messkonfiguration geändert. Möglicherweise stimmen die Zeitstempel der Aufzeichnung nicht überein. Denkbar ist auch eine tatsächliche Verzögerung in der Drehmomentkoordination. Das Team prüft zunächst die Messkette und vergleicht anschließend freigegebene Konfigurationen am Prüfstand nach Prüfplan. Bis zur Klärung bleibt die Freigabe für weitere Fahrzeugversuche ausgesetzt. Das ist eine vorsorgliche Entscheidung, kein Nachweis einer bestimmten Fehlerursache. Die FMEA wird auf betroffene Fehlermöglichkeiten geprüft.",
@@ -1345,7 +1372,8 @@
     "SOCIAL": "Im schwäbischen Ehrenamt 'Nicht schlecht' nicht als eindeutiges Urteil behandeln, sondern konkrete Rückmeldung erfragen",
     "ENGINEERING": "Fehlende Annahmen in einer EV-FMEA-Übergabe konstruktiv ansprechen",
     "COACHING": "Einem U12-Spieler Rückmeldung zu Schulterblick und Passentscheidung geben",
-    "UNIVERSITY": "In der Lerngruppe Feedback zum Referat eines Kommilitonen geben"
+    "UNIVERSITY": "In der Lerngruppe Feedback zum Referat eines Kommilitonen geben",
+    "WORKPLACE": "Der Kollegin Feedback zu ihrer Präsentation geben"
    },
    "content": {
     "reading": "Nach einer gemeinsamen Präsentation zur EV-FMEA, einer Analyse möglicher Fehler und ihrer Auswirkungen im Elektrofahrzeug, bittet Mara ihren Kollegen um ein kurzes Gespräch: „Passt es gerade für eine Rückmeldung zur Übergabe? Als du nach meiner Einleitung direkt zu den Ergebnissen gewechselt bist, blieb die Folie mit den Annahmen aus. Zwei Zuhörer fragten später nach unserer Datengrundlage. Für mich war dadurch schwer erkennbar, ob wir die Aussagekraft der Ergebnisse ausreichend eingegrenzt hatten. Mir ist wichtig, dass wir beim nächsten Mal erst die Annahmen nennen. Wie hast du die Situation erlebt?“ Ihr Kollege erklärt, er habe wegen eines verspäteten Beginns kürzen wollen. Beide vereinbaren ein sichtbares Zeitsignal und legen fest, welche Folie selbst bei Zeitdruck nicht entfällt. Die Rückmeldung beschreibt Verhalten, nicht den Charakter des Kollegen.",
@@ -1390,7 +1418,8 @@
     "SOCIAL": "Evidenz und vorsichtige Schlussfolgerungen",
     "ENGINEERING": "Evidenz und vorsichtige Schlussfolgerungen",
     "COACHING": "Evidenz und vorsichtige Schlussfolgerungen",
-    "UNIVERSITY": "In der Seminararbeit Korrelation und Kausalität sauber trennen"
+    "UNIVERSITY": "In der Seminararbeit Korrelation und Kausalität sauber trennen",
+    "WORKPLACE": "Im Report Korrelation und Kausalität sauber trennen"
    },
    "content": {
     "reading": "In einer fiktiven Stadt wurden während eines Probejahres zwei Bibliotheken auch sonntags geöffnet. Dort stieg die Zahl der Besuche um 15 Prozent gegenüber dem Vorjahr. Zugleich führte die Stadt kostenlose Familienausweise ein und erneuerte die Räume. Eine dritte Bibliothek blieb sonntags geschlossen; für sie liegen in diesem Beispiel keine vergleichbaren Besuchszahlen vor.\n\nDer Anstieg ist eine Beobachtung, die Ursachen sind dagegen offen. Die verlängerten Öffnungszeiten könnten eine Rolle gespielt haben; der neue Ausweis, die Räume oder andere Veränderungen könnten ebenfalls beigetragen haben. Ohne passende Vergleichsdaten lässt sich ihr jeweiliger Anteil nicht bestimmen. „Die Sonntagsöffnung führte zu 15 Prozent mehr Besuchen“ geht also über die Angaben hinaus. „Die Besuche stiegen während des Probejahres; ein ursächlicher Anteil der Öffnung ist nicht geklärt“ trennt Ergebnis und Deutung.\n\nÜbung: Formulieren Sie eine nächste Untersuchungsfrage. Muster: „Wie entwickelten sich die Besuche in vergleichbaren Bibliotheken ohne Sonntagsöffnung, wenn die übrigen Änderungen berücksichtigt werden?“ Auch ein Vergleich allein schließt nicht jede andere Erklärung aus.",
@@ -1436,7 +1465,8 @@
     "SOCIAL": "Berichten und Quellenzuordnung",
     "ENGINEERING": "Berichten und Quellenzuordnung",
     "COACHING": "Berichten und Quellenzuordnung",
-    "UNIVERSITY": "Die Position einer Quelle in der Hausarbeit als Fremdposition kennzeichnen"
+    "UNIVERSITY": "Die Position einer Quelle in der Hausarbeit als Fremdposition kennzeichnen",
+    "WORKPLACE": "Die Einschätzung eines Gutachtens als Fremdposition kennzeichnen"
    },
    "content": {
     "reading": "In einem fiktiven Interview sagt eine Schulleiterin: „Unsere Schule benötigt mehr Räume. Die Lehrkräfte haben schon einen Antrag gestellt.“ Eine Zeitung berichtet: „Die Schulleiterin erklärt, die Schule benötige mehr Räume. Die Lehrkräfte hätten bereits einen Antrag gestellt.“ „Benötige“ markiert die indirekte Rede; bei „hätten“ ist der Konjunktiv II eine mögliche Ersatzform, weil Konjunktiv I „haben“ hier wie der Indikativ aussieht.\n\nDer Modus ordnet die Aussage einer Quelle zu; er beweist weder, dass die Aussage falsch, noch dass sie richtig ist. Wer eine eigene überprüfte Feststellung ergänzen will, muss sie erkennbar abgrenzen: „Der Antrag ging laut Eingangsbestätigung am Montag ein.“ Im Gespräch kann auch der Indikativ in indirekter Rede vorkommen; in einem Bericht ist die ausdrückliche Markierung oft hilfreich.\n\nÜbung: Geben Sie „Wir sind mit dem Termin nicht einverstanden“ als Äußerung der Elternvertretung wieder. Muster: „Die Elternvertretung erklärte, sie sei mit dem Termin nicht einverstanden.“ Nicht hinzufügen, dass der Termin tatsächlich ungeeignet sei.",
@@ -1482,7 +1512,8 @@
     "SOCIAL": "Passiv und modale Bedeutung",
     "ENGINEERING": "Passiv und modale Bedeutung",
     "COACHING": "Passiv und modale Bedeutung",
-    "UNIVERSITY": "Im Praktikumsbericht den Versuchsablauf im Passiv schildern"
+    "UNIVERSITY": "Im Praktikumsbericht den Versuchsablauf im Passiv schildern",
+    "WORKPLACE": "Im Protokoll den Entscheidungsprozess im Passiv schildern"
    },
    "content": {
     "reading": "Eine fiktive Bibliothek verschickt diesen Hinweis: „Der Ausweis lässt sich online verlängern. Der Antrag ist bis Freitag einzureichen.“ Der erste Satz sagt, dass die Verlängerung online möglich ist; er zwingt niemanden, diesen Weg zu wählen. Der zweite formuliert eine Pflicht oder Anforderung: Der Antrag muss bis Freitag eingereicht werden.\n\nVergleichen Sie: „Die Unterlagen können online eingereicht werden“ nennt eine Möglichkeit; „Die Unterlagen müssen online eingereicht werden“ nennt eine Verpflichtung. „Die Unterlagen sind einzureichen“ lässt offen, wer handelt. Ist die Zuständigkeit wichtig, ist eine aktive Fassung genauer: „Bitte reichen Sie die Unterlagen bis Freitag ein.“ Bei „sein + zu + Infinitiv“ ergibt sich die modale Lesart aus dem Kontext; sie kann Notwendigkeit oder Möglichkeit ausdrücken.\n\nÜbung: Erklären Sie jemandem, was „Der Termin lässt sich verschieben“ bedeutet. Muster: „Eine Verschiebung ist möglich.“ Es bedeutet nicht, dass der Termin verschoben werden muss.",
@@ -1528,7 +1559,8 @@
     "SOCIAL": "Konzession und argumentative Kohärenz",
     "ENGINEERING": "Konzession und argumentative Kohärenz",
     "COACHING": "Konzession und argumentative Kohärenz",
-    "UNIVERSITY": "Im Seminarsstreit einen Einwand ernst nehmen und trotzdem die Linie halten"
+    "UNIVERSITY": "Im Seminarsstreit einen Einwand ernst nehmen und trotzdem die Linie halten",
+    "WORKPLACE": "In der Strategierunde einen Einwand ernst nehmen und die Linie halten"
    },
    "content": {
     "reading": "Eine fiktive Kommune prüft, ob ein leerstehendes Gebäude zur Begegnungsstätte werden soll. Eine Gruppe begrüßt den zusätzlichen Raum, eine andere verweist auf die laufenden Betriebskosten. Eine tragfähige Stellungnahme nennt den Einwand, bevor sie ihn abwägt: „Zwar könnte das Haus Begegnungen erleichtern; allerdings sind die jährlichen Kosten noch nicht gedeckt.“ Das Wort „zwar“ signalisiert ein eingeräumtes Argument, „allerdings“ leitet die Einschränkung im Hauptsatz ein.\n\n„Obwohl das Haus Begegnungen erleichtern könnte, sind die Kosten offen“ verwendet einen Nebensatz mit Verb am Ende. „Das Haus könnte Begegnungen erleichtern. Trotzdem sind die Kosten offen“ verbindet zwei Hauptsätze; nach „trotzdem“ steht das finite Verb an zweiter Stelle. „Trotz der offenen Kosten“ ist eine Präpositionalgruppe, kein vollständiger Nebensatz. Alle drei Varianten benötigen einen inhaltlich nachvollziehbaren Gegensatz.\n\nÜbung: Antworten Sie auf „Die Kosten sind hoch, also darf es das Haus nicht geben“. Muster: „Die Kosten müssen wir ernst nehmen. Ob ein Verzicht nötig ist, hängt aber auch davon ab, welche Finanzierungsmöglichkeiten geprüft wurden.“ Die Antwort erfindet keine gesicherte Finanzierung.",
@@ -1574,7 +1606,8 @@
     "SOCIAL": "Komplexe Nominalgruppen lesen",
     "ENGINEERING": "Komplexe Nominalgruppen lesen",
     "COACHING": "Komplexe Nominalgruppen lesen",
-    "UNIVERSITY": "Eine verschachtelte Satzung der Prüfungsordnung in Klartext übersetzen"
+    "UNIVERSITY": "Eine verschachtelte Satzung der Prüfungsordnung in Klartext übersetzen",
+    "WORKPLACE": "Eine verschachtelte Vertragsklausel in Klartext übersetzen"
    },
    "content": {
     "reading": "In einem fiktiven Bericht steht: „Die von der Arbeitsgruppe im Frühjahr vorgeschlagenen Änderungen wurden vorerst zurückgestellt.“ Suchen Sie zuerst das Nomen: „Änderungen“. Die Gruppe davor beantwortet, welche Änderungen gemeint sind. Entpackt lautet der Satz: „Die Änderungen, die die Arbeitsgruppe im Frühjahr vorgeschlagen hatte, wurden vorerst zurückgestellt.“\n\nVergleichen Sie „die wartenden Gäste“ und „die eingeladenen Gäste“: Im ersten Beispiel warten die Gäste selbst; im zweiten sind sie diejenigen, die eingeladen wurden. Aber Partizip II ist nicht immer passiv. „Der bereits angekommene Zug“ bezeichnet einen Zug, der angekommen ist. Ob ein Attribut möglich ist und was es bedeutet, hängt vom Verb ab. Lange Attribute können in einem Bericht Platz sparen, erschweren aber das schnelle Verstehen.\n\nÜbung: Formulieren Sie „die gestern eingetroffene Lieferung“ als Relativsatz. Muster: „die Lieferung, die gestern eingetroffen ist“. Die Lieferung wurde nicht „eingetroffen“; sie ist selbst eingetroffen.",
@@ -1620,7 +1653,8 @@
     "SOCIAL": "Adressatengerecht vermitteln",
     "ENGINEERING": "Adressatengerecht vermitteln",
     "COACHING": "Adressatengerecht vermitteln",
-    "UNIVERSITY": "Für die erkältete Mitbewohnerin beim Arzt anrufen und ihr die Auskunft weitergeben"
+    "UNIVERSITY": "Für die erkältete Mitbewohnerin beim Arzt anrufen und ihr die Auskunft weitergeben",
+    "WORKPLACE": "Für die erkrankte Kollegin den Arzttermin koordinieren und ihr die Infos weitergeben"
    },
    "content": {
     "reading": "Eine fiktive Praxis schreibt: „Bei Verhinderung bitten wir um möglichst frühzeitige Absage. Ob ein Ersatztermin kurzfristig möglich ist, hängt von freien Kapazitäten ab.“ Ihre Nachbarin möchte wissen, was sie tun soll, wenn sie ihren Termin nicht wahrnehmen kann. Eine Vermittlung lautet: „Sag der Praxis möglichst früh Bescheid, falls du nicht kommen kannst. Ein Ersatztermin ist vielleicht kurzfristig möglich, aber das hängt davon ab, ob etwas frei ist. Frag am besten direkt nach.“\n\nDiese Fassung überträgt die zwei relevanten Punkte in verständliche Sprache und bewahrt die Einschränkung. „Du bekommst sofort einen neuen Termin“ wäre eine Zusicherung, die im Ausgangstext nicht steht. Ebenso wenig nennt der Text eine Gebühr oder eine bestimmte Absagefrist. „Möglichst früh“ bedeutet nicht automatisch „spätestens 24 Stunden vorher“.\n\nÜbung: Die Nachbarin kann nicht telefonieren. Formulieren Sie eine passende Rückfrage. Muster: „Kann ich den Termin auch per E-Mail absagen, und wie erfahre ich, ob ein neuer Termin frei ist?“ Der Kommunikationsweg wird erfragt, nicht behauptet.",
@@ -1666,7 +1700,8 @@
     "SOCIAL": "Kohäsion und missverständliche Pronomen",
     "ENGINEERING": "Kohäsion und missverständliche Pronomen",
     "COACHING": "Kohäsion und missverständliche Pronomen",
-    "UNIVERSITY": "Den eigenen Seminaraufsatz stilistisch glätten"
+    "UNIVERSITY": "Den eigenen Seminaraufsatz stilistisch glätten",
+    "WORKPLACE": "Den eigenen Statusbericht stilistisch glätten"
    },
    "content": {
     "reading": "Ein fiktiver Veranstaltungsbericht enthält den Satz: „Die Leiterin sprach mit der Referentin, nachdem sie ihren Vortrag beendet hatte.“ Wer hat den Vortrag beendet? Grammatisch kann „sie“ auf beide Personen weisen. Der Zusammenhang könnte die Frage klären, muss es aber nicht. Wenn die Referentin gemeint ist, schafft die Wiederholung des Nomens Klarheit: „Nachdem die Referentin ihren Vortrag beendet hatte, sprach die Leiterin mit ihr.“ Wiederholung ist hier kein Stilfehler, sondern eine Hilfe für Leserinnen und Leser.\n\nAuch Konnektoren setzen Beziehungen voraus. „Die Veranstaltung war gut besucht. Deshalb wurden mehr Stühle benötigt“ stellt eine Ursache-Folge-Beziehung her. „Die Veranstaltung war gut besucht. Dennoch blieben einige Plätze leer“ bezeichnet einen Gegensatz, der plausibel ist, wenn die Kapazität groß war. Ein elegantes Verbindungswort ersetzt keine nachvollziehbare Beziehung.\n\nÜbung: Schreiben Sie den ersten Satz um, falls die Leiterin ihren eigenen Vortrag beendet hat. Muster: „Nachdem die Leiterin ihren Vortrag beendet hatte, sprach sie mit der Referentin.“ Prüfen Sie, ob „ihren“ im konkreten Zusammenhang eindeutig ist.",
@@ -1712,7 +1747,8 @@
     "SOCIAL": "Zahlen in einem Bericht einordnen",
     "ENGINEERING": "Zahlen in einem Bericht einordnen",
     "COACHING": "Zahlen in einem Bericht einordnen",
-    "UNIVERSITY": "Im Fakultätsrat zwischen Prozent und Prozentpunkten unterscheiden"
+    "UNIVERSITY": "Im Fakultätsrat zwischen Prozent und Prozentpunkten unterscheiden",
+    "WORKPLACE": "In der Budgetrunde zwischen Prozent und Prozentpunkten unterscheiden"
    },
    "content": {
     "reading": "In einem fiktiven Kurs steigt der Anteil bestandener Aufgaben von 40 Prozent auf 50 Prozent. Die Differenz beträgt zehn Prozentpunkte: 50 minus 40. Relativ zum Ausgangswert entspricht das einer Steigerung um 25 Prozent: zehn geteilt durch 40. Beide Aussagen beschreiben dieselbe Veränderung, aber sie benutzen unterschiedliche Bezugsgrößen. „Um zehn Prozent gestiegen“ wäre hier ungenau und als relative Steigerung falsch.\n\nFür eine faire Interpretation fehlt noch mehr: Wie viele Aufgaben wurden bearbeitet? War der zweite Test vergleichbar schwierig? Waren die Teilnehmenden dieselben? Aus den beiden Anteilen allein folgt weder eine Ursache noch ein langfristiger Trend. Bei kleinen Gruppen kann schon eine einzelne Person den Anteil deutlich verändern.\n\nÜbung: Ein Anteil sinkt von 30 auf 27 Prozent. Muster: Er sinkt um drei Prozentpunkte; relativ zum Ausgangswert von 30 Prozent beträgt der Rückgang zehn Prozent. Die Angabe „um drei Prozent“ wäre für die Punktdifferenz missverständlich.",
@@ -1821,6 +1857,13 @@
      "avoidPhrase": "Ich will einfach besser Deutsch können.",
      "c1Phrase": "Bis zum Zwischenkolloquium möchte ich im Seminar einen dreißigminütigen Vortrag ohne Manuskript halten und dabei zwei Rückfragen sicher beantworten.",
      "grammarHint": "Ziel + Zeitpunkt + überprüfbares Kriterium in einem Satz mit „bis“ und Nebensatz."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Onboarding-Gespräch mit der Teamleitung",
+     "avoidLabel": "Unkonkret bleiben",
+     "avoidPhrase": "Ich will im Job einfach flüssiger werden.",
+     "c1Phrase": "Bis zum Ende des Quartals möchte ich die wöchentliche Teambesprechung einmal allein moderieren und die Protokolle ohne Nachkorrektur versenden.",
+     "grammarHint": "Ziel + Frist + überprüfbares Kriterium: „bis“, Nebensatz, messbares Ergebnis."
     }
    },
    "microCheck": {
@@ -1955,6 +1998,13 @@
      "avoidPhrase": "Sorry, mein Deutsch ist halt nicht so gut.",
      "c1Phrase": "Ich habe gemerkt, dass ich den Kern Ihrer Anmerkung verstehe, aber die präzise Umformulierung im Nominalstil fällt mir noch schwer; genau daran arbeite ich gerade.",
      "grammarHint": "Differenzierte Selbstdiagnose mit „zwar … aber“-Struktur statt Pauschalentschuldigung."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Nachbesprechung mit der Mentorin",
+     "avoidLabel": "Alles pauschal entschuldigen",
+     "avoidPhrase": "Sorry, beruflich ist mein Deutsch einfach noch nicht gut genug.",
+     "c1Phrase": "Die fachlichen Fragen des Kunden habe ich vollständig verstanden; wo ich noch Sicherheit brauche, ist die knappe, verbindliche Zusage am Ende des Termins.",
+     "grammarHint": "Differenzierte Selbstdiagnose: was sitzt, was nicht, mit „;“-Gegensatz."
     }
    },
    "microCheck": {
@@ -2089,6 +2139,13 @@
      "avoidPhrase": "Okay, wird schon passen.",
      "c1Phrase": "Nur damit ich Sie richtig verstehe: Mit ‚eigenständige Fragestellung‘ meinen Sie, dass ich die These selbst eingrenze und nicht nur die Literaturvorgabe referiere?",
      "grammarHint": "Verständnissicherung mit indirekter Rede: „Nur damit ich …: Meinen Sie, dass …?“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Teambesprechung, neues Projekt",
+     "avoidLabel": "Nicken und raten",
+     "avoidPhrase": "Alles klar, mache ich schon.",
+     "c1Phrase": "Damit ich die Prioritäten richtig setze: Mit ‚zeitnah‘ meinen Sie den Bericht bis Freitag oder die komplette Analyse bis Monatsende?",
+     "grammarHint": "Verständnissicherung mit Alternativfrage statt blinder Zusage."
     }
    },
    "microCheck": {
@@ -2223,6 +2280,13 @@
      "avoidPhrase": "Moment, ich guck kurz im Skript nach.",
      "c1Phrase": "Der Begriff liegt mir auf der Zunge: Es geht um die Validierung, also die Überprüfung, ob das Modell misst, was es messen soll.",
      "grammarHint": "Umschreibung als Abrufstrategie: „also die Überprüfung, ob …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Kaffeeküche, Fachsimpelei",
+     "avoidLabel": "Mitten im Satz googeln",
+     "avoidPhrase": "Moment, ich such das Wort kurz im Handy.",
+     "c1Phrase": "Der Begriff fällt mir gleich ein: gemeint ist die Skalierbarkeit, also die Frage, ob der Prozess mit dem Auftragsvolumen mitwächst.",
+     "grammarHint": "Umschreibung als Abrufstrategie: „also die Frage, ob …“"
     }
    },
    "microCheck": {
@@ -2357,6 +2421,13 @@
      "avoidPhrase": "Also hier kommt das rein und da das, oder so ähnlich.",
      "c1Phrase": "Zuerst trennst du Wertstoffe vom Restmüll; anschließend kommt Altpapier in die blaue Tonne, damit die Abfuhr die Behälter nicht stehen lässt.",
      "grammarHint": "Sequenzmarker „zuerst … anschließend … damit“ für klare Abläufe."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Großraumbüro, Bildschirm mit Ticketsystem",
+     "avoidLabel": "Strukturlos drauflos",
+     "avoidPhrase": "Also hier klickst du, dann geht das irgendwo hin, und dann wartest du.",
+     "c1Phrase": "Zuerst legst du den Antrag im System an; anschließend geht er zur Fachprüfung, und erst nach deren Freigabe löst du die Bestellung aus, damit die Budgetverantwortung jederzeit nachvollziehbar bleibt.",
+     "grammarHint": "Sequenzmarker „zuerst … anschließend … erst nach … damit“."
     }
    },
    "microCheck": {
@@ -2490,6 +2561,13 @@
      "avoidLabel": "Betteln ohne Argument",
      "avoidPhrase": "Bitte, ich brauch das Zimmer wirklich.",
      "c1Phrase": "Ich möchte die Verlängerung beantragen, weil mein Laborpraktikum im kommenden Semester tägliche Anwesenheit erfordert und eine längere Pendelei die Belastung deutlich erhöhen würde.",
+     "grammarHint": "Begründungskette mit „weil“ + Konsequenz im Konjunktiv."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Projektbesprechung, Termindruck",
+     "avoidLabel": "Betteln ohne Argument",
+     "avoidPhrase": "Bitte, ich schaff das sonst echt nicht.",
+     "c1Phrase": "Ich bitte um eine Verlängerung um drei Arbeitstage, weil die Schnittstellen-Dokumentation des Lieferanten verspätet kam und ohne sie jede Implementierung auf Annahmen beruhen würde.",
      "grammarHint": "Begründungskette mit „weil“ + Konsequenz im Konjunktiv."
     }
    },
@@ -2625,6 +2703,13 @@
      "avoidPhrase": "Das Ergebnis stimmt auf jeden Fall.",
      "c1Phrase": "Der Mittelwert ist belastbar; bei der Standardabweichung bin ich mir unsicher, weil zwei Ausreißer die Streuung deutlich erhöhen könnten.",
      "grammarHint": "Abgestufte Sicherheit: „ist belastbar“ vs. „könnten erhöhen“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Weekly, Projektboard",
+     "avoidLabel": "Unsicherheit kaschieren",
+     "avoidPhrase": "Der Termin ist zu hundert Prozent sicher.",
+     "c1Phrase": "Die Entwicklungszeit halte ich für belastbar; bei der Testphase bin ich unsicher, weil die Verfügbarkeit der Testumgebung außerhalb unseres Einflussbereichs liegt.",
+     "grammarHint": "Abgestufte Sicherheit: „halte ich für belastbar“ vs. „bin ich unsicher, weil …“"
     }
    },
    "microCheck": {
@@ -2758,6 +2843,13 @@
      "avoidLabel": "Lob ohne Substanz",
      "avoidPhrase": "War gut, mach einfach weiter so.",
      "c1Phrase": "Deine Gliederung war stringent; wenn du die Kernaussage des zweiten Kapitels früher nennst, können die Zuhörenden dem Argumentationsgang leichter folgen.",
+     "grammarHint": "Stärke benennen + konkreter Verbesserungsvorschlag mit „wenn …, können“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Nach der Kundenpräsentation im Flur",
+     "avoidLabel": "Lob ohne Substanz",
+     "avoidPhrase": "War super, einfach weiter so.",
+     "c1Phrase": "Deine Argumentation im zweiten Teil war überzeugend; wenn du die Zahlen früher einordnest, können auch die nicht-technischen Entscheider folgen.",
      "grammarHint": "Stärke benennen + konkreter Verbesserungsvorschlag mit „wenn …, können“."
     }
    },
@@ -2893,6 +2985,13 @@
      "avoidPhrase": "Die Quote ist einfach zu hoch.",
      "c1Phrase": "Die Abbrecherquote liegt bei 18 Prozent; aussagekräftig wird sie erst im Vergleich zum Bundesdurchschnitt und unter Berücksichtigung der Fachwechsler.",
      "grammarHint": "Zahlen relativieren: „im Vergleich zu“, „unter Berücksichtigung von“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Quartalsmeeting, Dashboard an der Wand",
+     "avoidLabel": "Zahl ohne Kontext",
+     "avoidPhrase": "Der Umsatz ist einfach eingebrochen.",
+     "c1Phrase": "Der Umsatz ist um zwölf Prozent gesunken; aussagekräftig wird das erst im Vergleich zum Vorquartal und unter Berücksichtigung des weggefallenen Großkunden.",
+     "grammarHint": "Zahlen relativieren: „im Vergleich zu“, „unter Berücksichtigung von“."
     }
    },
    "microCheck": {
@@ -3026,6 +3125,13 @@
      "avoidLabel": "Zustimmen aus Höflichkeit",
      "avoidPhrase": "Interessante These, klingt alles schlüssig.",
      "c1Phrase": "Ihre These setzt voraus, dass die Stichprobe repräsentativ ist; genau das würde ich hinterfragen, weil nur freiwillige Teilnehmende befragt wurden.",
+     "grammarHint": "Voraussetzung benennen + gezielte Kritik mit „genau das würde ich hinterfragen“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Projektreview, Risikoliste",
+     "avoidLabel": "Zustimmen aus Höflichkeit",
+     "avoidPhrase": "Solide Planung, klingt alles stimmig.",
+     "c1Phrase": "Die Planung setzt voraus, dass der Lieferant die Termine einhält; genau das würde ich hinterfragen, weil er im letzten Quartal zweimal verspätet geliefert hat.",
      "grammarHint": "Voraussetzung benennen + gezielte Kritik mit „genau das würde ich hinterfragen“."
     }
    },
@@ -3161,6 +3267,13 @@
      "avoidPhrase": "Das ist doch egal, ob du sagst ‚ja‘ oder ‚halt‘.",
      "c1Phrase": "‚Das ist ja richtig‘ klingt wie eine Selbstverständlichkeit, ‚das ist halt richtig‘ wie Resignation; wer den Unterschied hört, versteht die Haltung hinter dem Satz.",
      "grammarHint": "Modalpartikel als Haltungssignal: ‚ja‘ vs. ‚halt‘ vs. ‚doch‘ im Vergleich."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Kaffeeküche nach dem Review",
+     "avoidLabel": "Alles als dasselbe hören",
+     "avoidPhrase": "Das ist doch egal, ob sie sagt ‚ja‘ oder ‚halt‘.",
+     "c1Phrase": "‚Das ist ja ein guter Entwurf‘ klingt anerkennend, ‚das ist halt ein Entwurf‘ wie Abwertung; wer den Unterschied hört, versteht die Haltung hinter dem Satz.",
+     "grammarHint": "Modalpartikel als Haltungssignal: ‚ja‘ vs. ‚halt‘ vs. ‚doch‘ im Vergleich."
     }
    },
    "microCheck": {
@@ -3294,6 +3407,13 @@
      "avoidLabel": "Behauptung ohne Aufbau",
      "avoidPhrase": "Mündliche Prüfungen sind einfach fairer, Punkt.",
      "c1Phrase": "Ich vertrete die Position, dass mündliche Prüfungen die bessere Leistungsmessung erlauben, weil sie Transfer statt Auswendiglernen prüfen; zugleich räume ich ein, dass sie subjektiver bewertet werden.",
+     "grammarHint": "Thesis + Begründung + eingeräumter Einwand in einem Argumentationsbogen."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Abteilungsmeeting, kontroverser Vorschlag",
+     "avoidLabel": "Behauptung ohne Aufbau",
+     "avoidPhrase": "Der neue Prozess ist einfach besser, Punkt.",
+     "c1Phrase": "Ich vertrete die Position, dass der neue Prozess die Fehlerquote senkt, weil er die Prüfschritte verschränkt; zugleich räume ich ein, dass die Einarbeitung zunächst Zeit kostet.",
      "grammarHint": "Thesis + Begründung + eingeräumter Einwand in einem Argumentationsbogen."
     }
    },
@@ -3429,6 +3549,13 @@
      "avoidPhrase": "Hier steht, was ich gemacht habe, das könnt ihr selbst lesen.",
      "c1Phrase": "Ich gliedere den Vortrag in drei Teile: Zunächst die Fragestellung, anschließend die Methode und schließlich die Ergebnisse, über die ich gern mit Ihnen diskutiere.",
      "grammarHint": "Anmoderation mit Dreiergliederung: „zunächst … anschließend … schließlich“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Besprechungsraum, Beamer",
+     "avoidLabel": "Folien ablesen",
+     "avoidPhrase": "Hier steht alles, das können Sie selbst lesen.",
+     "c1Phrase": "Ich gliedere den Vortrag in drei Teile: Zunächst der Ausgangspunkt, anschließend die Umsetzung und schließlich das Ergebnis, über das ich gern mit Ihnen spreche.",
+     "grammarHint": "Anmoderation mit Dreiergliederung: „zunächst … anschließend … schließlich“."
     }
    },
    "microCheck": {
@@ -3562,6 +3689,13 @@
      "avoidLabel": "Umgangston stehen lassen",
      "avoidPhrase": "Hi, ich brauch unbedingt noch die Zulassung, bitte schnell antworten.",
      "c1Phrase": "Sehr geehrte Frau Dekanin, ich wende mich an Sie, weil meine Zulassung zur Abschlussarbeit noch aussteht; über eine kurze Rückmeldung zum aktuellen Stand wäre ich Ihnen sehr dankbar.",
+     "grammarHint": "Formeller Briefstil: Anrede, Anliegen im Nebensatz, höfliche Schlussformel."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Schreibtisch, Entwurf offen",
+     "avoidLabel": "Umgangston stehen lassen",
+     "avoidPhrase": "Hi, ich brauch unbedingt noch die Freigabe, bitte schnell antworten.",
+     "c1Phrase": "Sehr geehrter Herr Geschäftsführer, ich wende mich an Sie, weil die Freigabe für das Budget noch aussteht; über eine kurze Rückmeldung zum aktuellen Stand wäre ich Ihnen sehr dankbar.",
      "grammarHint": "Formeller Briefstil: Anrede, Anliegen im Nebensatz, höfliche Schlussformel."
     }
    },
@@ -3697,6 +3831,13 @@
      "avoidPhrase": "Kannst du mir das irgendwie schnell durchgeben?",
      "c1Phrase": "An dich: Schick mir die Bescheinigung bitte noch heute. An das Amt: Ich wäre Ihnen dankbar, wenn Sie mir die Bescheinigung zeitnah zukommen ließen.",
      "grammarHint": "Registerwechsel: direkter Imperativ intern, Konjunktiv-II-Bitte extern."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Chat vs. offizielle Mail",
+     "avoidLabel": "Ein Register für alles",
+     "avoidPhrase": "Kannst du mir das schnell rüberschieben?",
+     "c1Phrase": "An dich: Schick mir den Entwurf bitte noch heute. An die Geschäftsführung: Ich wäre Ihnen dankbar, wenn Sie uns den Entwurf bis zum Wochenende zur Verfügung stellen könnten.",
+     "grammarHint": "Registerwechsel: direkte Bitte intern, Konjunktiv-II-Bitte extern."
     }
    },
    "microCheck": {
@@ -3830,6 +3971,13 @@
      "avoidLabel": "Ausweichen statt verhandeln",
      "avoidPhrase": "Also, ich weiß nicht, vielleicht kann man das irgendwie anders machen?",
      "c1Phrase": "Ich schlage vor, die Kaution in zwei Raten zu zahlen und dafür das Übergabeprotokoll gemeinsam zu unterschreiben.",
+     "grammarHint": "Vorschlag mit Gegenleistung: „Ich schlage vor, … und dafür …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Projektbüro, Terminplan an der Wand",
+     "avoidLabel": "Ausweichen statt verhandeln",
+     "avoidPhrase": "Also, ich weiß nicht, vielleicht geht das irgendwie?",
+     "c1Phrase": "Ich schlage vor, den Umfang um den zweiten Bericht zu reduzieren und dafür den Kerntext bis Freitag zu liefern.",
      "grammarHint": "Vorschlag mit Gegenleistung: „Ich schlage vor, … und dafür …“"
     }
    },
@@ -3965,6 +4113,13 @@
      "avoidPhrase": "Das ist komplett falsch, fertig.",
      "c1Phrase": "Ihr Punkt zur Finanzierung ist nachvollziehbar; in einem Punkt widerspreche ich dennoch: Die Datenlage rechtfertigt die Schlussfolgerung meines Erachtens nicht.",
      "grammarHint": "Anerkennung + begrenzter Widerspruch: „in einem Punkt …, meines Erachtens“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Strategiemeeting, kontroverse These",
+     "avoidLabel": "Hart abblocken",
+     "avoidPhrase": "Das ist komplett falsch, fertig.",
+     "c1Phrase": "Ihr Punkt zur Kostenlage ist nachvollziehbar; in einem Punkt widerspreche ich dennoch: Die Marktdaten rechtfertigen die Preiserhöhung meines Erachtens nicht.",
+     "grammarHint": "Anerkennung + begrenzter Widerspruch: „in einem Punkt …, meines Erachtens“."
     }
    },
    "microCheck": {
@@ -4099,6 +4254,13 @@
      "avoidPhrase": "Du bist halt einfach chaotisch, das wissen alle.",
      "c1Phrase": "Ich merke, dass uns beiden viel daran liegt, dass es hier fair zugeht; lass uns den Plan gemeinsam anschauen und klären, was realistisch ist.",
      "grammarHint": "Gemeinsames Ziel betonen + Einladung statt Vorwurf: „uns beiden“, „lass uns“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Projektraum, angespannte Stimmung",
+     "avoidLabel": "Öl ins Feuer",
+     "avoidPhrase": "Du bist halt einfach unzuverlässig, das wissen alle.",
+     "c1Phrase": "Ich merke, dass euch beiden viel am Projekterfolg liegt; lass uns gemeinsam klären, welche Absprache gebrochen wurde und wie wir sie verbindlich erneuern.",
+     "grammarHint": "Gemeinsames Ziel betonen + Einladung statt Vorwurf: „euch beiden“, „lass uns“."
     }
    },
    "microCheck": {
@@ -4232,6 +4394,13 @@
      "avoidLabel": "Vage verabreden",
      "avoidPhrase": "Dann macht halt jeder irgendwas, wird schon klappen.",
      "c1Phrase": "Wir vereinbaren: Du übernimmst die Literaturrecherche bis Freitag, ich die Auswertung bis Montag, und wir sprechen uns Dienstag vor der Abgabe noch einmal ab.",
+     "grammarHint": "Verbindlichkeit: Verteilung + Frist + Kontrolltermin in einem Satz."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Kick-off, Aufgabenboard",
+     "avoidLabel": "Vage verabreden",
+     "avoidPhrase": "Dann macht halt jeder irgendwas, wird schon klappen.",
+     "c1Phrase": "Wir vereinbaren: Du übernimmst die Kundenabstimmung bis Mittwoch, ich die technische Doku bis Freitag, und wir gleichen die Stände am Montag morgen ab.",
      "grammarHint": "Verbindlichkeit: Verteilung + Frist + Kontrolltermin in einem Satz."
     }
    },
@@ -4367,6 +4536,13 @@
      "avoidPhrase": "Dazu fällt mir was ganz anderes ein.",
      "c1Phrase": "Ich greife Ihren Punkt zur Chancengerechtigkeit auf: Wenn man ihn ernst nimmt, müsste man konsequenterweise auch die Auswahlkriterien der Masterplätze neu verhandeln.",
      "grammarHint": "Anknüpfen statt abschweifen: „Ich greife Ihren Punkt auf: … müsste man …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Teambesprechung, Wortmeldung",
+     "avoidLabel": "Thema wechseln",
+     "avoidPhrase": "Dazu fällt mir was ganz anderes ein.",
+     "c1Phrase": "Ich greife Ihren Punkt zur Kostensenkung auf: Wenn man ihn ernst nimmt, müsste man konsequenterweise auch die Reisekostenrichtlinie neu verhandeln.",
+     "grammarHint": "Anknüpfen statt abschweifen: „Ich greife Ihren Punkt auf: … müsste man …“"
     }
    },
    "microCheck": {
@@ -4501,6 +4677,13 @@
      "avoidPhrase": "Also erst hat er das gesagt, und dann das andere, und dann noch …",
      "c1Phrase": "Die Vorlesung lief auf einen Kern hinaus: Die Modellgüte hängt weniger von der Stichprobengröße ab als von der Messqualität; alles Weitere waren Belege dafür.",
      "grammarHint": "Verdichtung mit „lief auf einen Kern hinaus: …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Nach dem Meeting am eigenen Platz",
+     "avoidLabel": "Alles mitschreiben",
+     "avoidPhrase": "Also erst hat der eine das gesagt, dann die andere das, und dann noch …",
+     "c1Phrase": "Die Besprechung lief auf drei Beschlüsse hinaus: Die Deadline rückt um eine Woche, die Tests laufen parallel, und die Kommunikation mit dem Kunden übernimmt die Projektleitung.",
+     "grammarHint": "Verdichtung mit „lief auf … hinaus:“ + Aufzählung der Beschlüsse."
     }
    },
    "microCheck": {
@@ -4634,6 +4817,13 @@
      "avoidLabel": "Wörtlich übertragen",
      "avoidPhrase": "Sie hat gesagt, dein Exposé ist unstrukturiert und muss komplett neu.",
      "c1Phrase": "Sie fand die Argumentation im Exposé noch nicht klar genug; konkret meint sie, dass Fragestellung und Aufbau stärker aufeinander bezogen sein sollten.",
+     "grammarHint": "Sprachmittlung: Kritik sachlich abfedern, ohne den Inhalt zu verwässern."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Interner Rückruf nach dem Kundentermin",
+     "avoidLabel": "Wörtlich übertragen",
+     "avoidPhrase": "Der Kunde hat gesagt, dein Konzept ist unausgereift und muss komplett neu.",
+     "c1Phrase": "Der Kunde sieht beim Konzept noch Klärungsbedarf; konkret wünscht er sich eine klarere Begründung der Kosten und eine schärfere Zeitplanung.",
      "grammarHint": "Sprachmittlung: Kritik sachlich abfedern, ohne den Inhalt zu verwässern."
     }
    },
@@ -4769,6 +4959,13 @@
      "avoidPhrase": "KI-Bewertung ist einfach unfair, mehr gibt es nicht zu sagen.",
      "c1Phrase": "Einerseits verspricht die KI-Bewertung konsistentere Kriterien, andererseits bleibt intransparent, wie sie zu ihrem Urteil kommt; genau in diesem Spannungsfeld liegt das eigentliche Dilemma.",
      "grammarHint": "Dialektische Struktur: „einerseits … andererseits … Spannungsfeld“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Runde der Führungskräfte",
+     "avoidLabel": "Schwarz-weiß malen",
+     "avoidPhrase": "Leistungskennzahlen sind einfach unfair, mehr gibt es nicht zu sagen.",
+     "c1Phrase": "Einerseits versprechen Kennzahlen vergleichbare Bewertungen, andererseits bleibt unsichtbar, was nicht in Zahlen passt; genau in diesem Spannungsfeld liegt das eigentliche Dilemma.",
+     "grammarHint": "Dialektische Struktur: „einerseits … andererseits … Spannungsfeld“."
     }
    },
    "microCheck": {
@@ -4903,6 +5100,13 @@
      "avoidPhrase": "Okay, redet einfach alle, wir finden schon zusammen.",
      "c1Phrase": "Ich schlage vor, die beiden Anträge getrennt zu behandeln: Zuerst hören wir je eine Stellungnahme pro Antrag, danach öffne ich die allgemeine Aussprache.",
      "grammarHint": "Moderationsformeln: „Ich schlage vor, … zu behandeln“, „ich öffne die Aussprache“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Retro-Raum, Klebezettel",
+     "avoidLabel": "Alle durcheinander reden lassen",
+     "avoidPhrase": "Okay, sagt einfach alle, was ihr denkt.",
+     "c1Phrase": "Ich schlage vor, die beiden Themen getrennt zu behandeln: Zuerst sammeln wir Beobachtungen ohne Wertung, danach leiten wir konkrete Maßnahmen ab.",
+     "grammarHint": "Moderationsformeln: „Ich schlage vor, … zu behandeln“, „wir leiten Maßnahmen ab“."
     }
    },
    "microCheck": {
@@ -5036,6 +5240,13 @@
      "avoidLabel": "Ausweichen bei Nachfrage",
      "avoidPhrase": "Das weiß ich jetzt nicht so genau, sorry.",
      "c1Phrase": "Die genauen Fristen für das Partnerprogramm habe ich nicht parat; was ich sagen kann, ist, dass die Bewerbung zwei Gutachten erfordert, und gern reiche ich die Details schriftlich nach.",
+     "grammarHint": "Ehrliche Wissensgrenze + Angebot der schriftlichen Nachlieferung."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Meetingraum beim potenziellen Arbeitgeber",
+     "avoidLabel": "Ausweichen bei Nachfrage",
+     "avoidPhrase": "Das weiß ich jetzt nicht so genau, sorry.",
+     "c1Phrase": "Die genauen Kennzahlen meines letzten Projekts habe ich nicht parat; was ich sagen kann, ist, dass wir die Fehlerquote halbiert haben, und gern reiche ich die Details schriftlich nach.",
      "grammarHint": "Ehrliche Wissensgrenze + Angebot der schriftlichen Nachlieferung."
     }
    },
@@ -5171,6 +5382,13 @@
      "avoidPhrase": "Ja, dann ist mein Ansatz wahrscheinlich einfach falsch.",
      "c1Phrase": "Ihre Frage trifft den schwächsten Punkt meines Designs; ich halte den Ansatz dennoch für tragfähig, weil die Messabweichung unter zwei Prozent blieb, würde die Kalibrierung aber als Limitation aufnehmen.",
      "grammarHint": "Verteidigen mit Zugeständnis: „dennoch für tragfähig halten, weil …, würde aber …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Technisches Review, kritische Fragen",
+     "avoidLabel": "Einknicken bei Gegenfrage",
+     "avoidPhrase": "Ja, dann war meine Entscheidung wahrscheinlich einfach falsch.",
+     "c1Phrase": "Ihre Frage trifft den schwächsten Punkt meines Ansatzes; ich halte die Methodenwahl dennoch für tragfähig, weil die Fehlerquote unter zwei Prozent blieb, würde die Dokumentation aber als Limitation aufnehmen.",
+     "grammarHint": "Verteidigen mit Zugeständnis: „dennoch für tragfähig halten, weil …, würde aber …“"
     }
    },
    "microCheck": {
@@ -5304,6 +5522,13 @@
      "avoidLabel": "Alles neu erklären lassen",
      "avoidPhrase": "Kannst du nochmal alles von Anfang an erklären?",
      "c1Phrase": "Aus dem letzten Semester ist mir vor allem die Unterscheidung zwischen Validität und Reliabilität geblieben; die kann ich an einem Beispiel aus meinem Praktikum zeigen.",
+     "grammarHint": "Aktiver Abruf mit eigenem Beleg: „ist mir geblieben; die kann ich zeigen“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Erste Teambesprechung nach drei Wochen",
+     "avoidLabel": "Alles neu erklären lassen",
+     "avoidPhrase": "Kann mir nochmal jemand alles von vorne erklären?",
+     "c1Phrase": "Aus dem Projekt ist mir vor allem die Unterscheidung zwischen Akzeptanz- und Systemtest geblieben; die kann ich an einem Beispiel aus unserem Release zeigen.",
      "grammarHint": "Aktiver Abruf mit eigenem Beleg: „ist mir geblieben; die kann ich zeigen“."
     }
    },
@@ -5439,6 +5664,13 @@
      "avoidPhrase": "Ich bin eigentlich in allem gleich gut.",
      "c1Phrase": "Meine Auswertung zeigt: Beim freien Sprechen liege ich stabil auf C1, bei der Nominalstilsicherheit in E-Mails sehe ich dagegen noch Übungsbedarf; genau dafür plane ich die nächsten vier Wochen.",
      "grammarHint": "Ehrliche Stärken-Schwächen-Bilanz + konkreter Folgeplan."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Beratungsgespräch, Auswertungsbogen",
+     "avoidLabel": "Sich selbst über- oder unterschätzen",
+     "avoidPhrase": "Ich bin eigentlich in allem gleich gut.",
+     "c1Phrase": "Meine Auswertung zeigt: In Meetings bin ich stabil auf C1, bei formellen E-Mails sehe ich dagegen noch Übungsbedarf im Nominalstil; genau dafür plane ich die nächsten vier Wochen.",
+     "grammarHint": "Ehrliche Stärken-Schwächen-Bilanz + konkreter Folgeplan."
     }
    },
    "microCheck": {
@@ -5551,6 +5783,13 @@
      "avoidPhrase": "Mehr Bibliotheksnutzung führt zu besseren Noten, das ist bewiesen.",
      "c1Phrase": "Die Daten zeigen einen Zusammenhang zwischen Bibliotheksnutzung und Noten; ob die Nutzung die Ursache ist oder beispielsweise allgemeine Lernbereitschaft beides beeinflusst, lässt sich daraus nicht ablesen.",
      "grammarHint": "Korrelation vs. Kausalität: „Zusammenhang“, „lässt sich daraus nicht ablesen“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Review des Quartalsberichts",
+     "avoidLabel": "Zusammenhang als Ursache verkaufen",
+     "avoidPhrase": "Mehr Homeoffice führt zu weniger Krankheitstagen, das zeigen die Zahlen.",
+     "c1Phrase": "Die Zahlen zeigen einen Zusammenhang zwischen Homeoffice-Anteil und Krankheitstagen; ob der Anteil die Ursache ist oder andere Faktoren beides beeinflussen, lässt sich daraus nicht ablesen.",
+     "grammarHint": "Korrelation vs. Kausalität: „Zusammenhang“, „lässt sich daraus nicht ablesen“."
     }
    },
    "microCheck": {
@@ -5661,6 +5900,13 @@
      "avoidPhrase": "Die Arbeitsbedingungen sind prekär und das System gehört abgeschafft.",
      "c1Phrase": "Müller argumentiert, die Arbeitsbedingungen seien prekär; diese Bewertung teile ich nur teilweise, da ihre Stichprobe auf einen Betrieb beschränkt ist.",
      "grammarHint": "Indirekte Rede mit Konjunktiv I + klar getrennte eigene Stellungnahme."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Fachabteilung, Berichtsentwurf",
+     "avoidLabel": "Quelle und eigene Meinung vermischen",
+     "avoidPhrase": "Der Markt wächst zweistellig und wir müssen sofort investieren.",
+     "c1Phrase": "Das Gutachten prognostiziert ein zweistelliges Wachstum; diese Einschätzung teile ich nur teilweise, da die Stichprobe auf zwei Regionen beschränkt ist.",
+     "grammarHint": "Indirekte Rede mit Konjunktiv I + getrennte eigene Stellungnahme."
     }
    },
    "microCheck": {
@@ -5771,6 +6017,13 @@
      "avoidPhrase": "Man mischt die Lösung und dann misst man den Wert.",
      "c1Phrase": "Zunächst wurde die Lösung auf 40 Grad erhitzt; anschließend musste der pH-Wert dreimal gemessen werden, bevor das Protokoll unterschrieben werden durfte.",
      "grammarHint": "Vorgangspassiv mit Modalverben: „musste gemessen werden“, „durfte unterschrieben werden“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Protokoll der Lenkungskreis-Sitzung",
+     "avoidLabel": "Aktiv mit man überall",
+     "avoidPhrase": "Man hat die Angebote verglichen und dann hat man sich entschieden.",
+     "c1Phrase": "Zunächst wurden drei Angebote eingeholt und gegenübergestellt; anschließend musste das Budget neu bewertet werden, bevor die Zusage erteilt werden durfte.",
+     "grammarHint": "Vorgangspassiv mit Modalverben: „musste bewertet werden“, „durfte erteilt werden“."
     }
    },
    "microCheck": {
@@ -5880,6 +6133,13 @@
      "avoidLabel": "Einwand übergehen",
      "avoidPhrase": "Nein, das stimmt einfach nicht, hör mir mal zu.",
      "c1Phrase": "Sie haben recht, dass Gebühren die Zugangsgerechtigkeit verschlechtern können; genau deshalb plädiere ich für ein rückzahlbares Darlehensmodell statt einer pauschalen Ablehnung.",
+     "grammarHint": "Konzession mit „Sie haben recht, dass …; genau deshalb …“"
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Strategieworkshop, Whiteboard",
+     "avoidLabel": "Einwand übergehen",
+     "avoidPhrase": "Nein, das stimmt einfach nicht, lass mich ausreden.",
+     "c1Phrase": "Sie haben recht, dass die Einführung Ressourcen bindet; genau deshalb plädiere ich für eine Pilotphase in einem Team statt eines sofortigen Rollouts.",
      "grammarHint": "Konzession mit „Sie haben recht, dass …; genau deshalb …“"
     }
    },
@@ -5991,6 +6251,13 @@
      "avoidPhrase": "Keine Ahnung, was der Satz will, der ist zu kompliziert.",
      "c1Phrase": "Der Satz bedeutet: Wer die Frist verpasst, kann nur mit triftigem Grund nachträglich zugelassen werden; der lange Attributsatz dazwischen beschreibt nur, welche Gründe gelten.",
      "grammarHint": "Partizipialattribute auflösen: Kern des Satzes zuerst, Attribute danach."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Vertragsreview mit der Rechtsabteilung",
+     "avoidLabel": "Aufgeben beim ersten Schachtelsatz",
+     "avoidPhrase": "Keine Ahnung, was der Absatz will, viel zu kompliziert.",
+     "c1Phrase": "Die Klausel bedeutet: Wer die Kündigungsfrist verpasst, verlängert den Vertrag automatisch um ein Jahr; der lange Attributsatz dazwischen beschreibt nur die zulässigen Ausnahmen.",
+     "grammarHint": "Partizipialattribute auflösen: Kern des Satzes zuerst, Attribute danach."
     }
    },
    "microCheck": {
@@ -6101,6 +6368,13 @@
      "avoidPhrase": "Der Arzt sagt, das wird schon wieder, kein Stress.",
      "c1Phrase": "Die Praxis sagt, du sollst zwei Tage Bettruhe halten und bei Fieber über 38,5 wiederkommen; eine Ferndiagnose wollten sie am Telefon ausdrücklich nicht stellen.",
      "grammarHint": "Mittlung ohne falsches Versprechen: „sollst“, „wollten ausdrücklich nicht“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Büro, Telefon am Ohr",
+     "avoidLabel": "Diagnose versprechen",
+     "avoidPhrase": "Der Arzt sagt, das wird schon wieder, kein Stress.",
+     "c1Phrase": "Die Praxis sagt, du sollst den Termin am Freitag wahrnehmen und vorher keine Überstunden machen; eine Einschätzung ohne Untersuchung wollten sie am Telefon nicht abgeben.",
+     "grammarHint": "Mittlung ohne falsches Versprechen: „sollst“, „wollten nicht abgeben“."
     }
    },
    "microCheck": {
@@ -6211,6 +6485,13 @@
      "avoidPhrase": "Ich habe die Quellen gelesen. Ich habe dann eine Gliederung gemacht. Ich habe dann geschrieben.",
      "c1Phrase": "Nach der Lektüre der Quellen erstellte ich eine Gliederung, auf deren Grundlage der Text entstand; dabei zeigte sich, dass ein Kapitel gestrichen werden musste.",
      "grammarHint": "Textzusammenhang durch Relativsätze und Adverbien statt „ich … ich … ich“."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Schreibtisch, zweiter Entwurf der Mail",
+     "avoidLabel": "Satzanfänge eintönig",
+     "avoidPhrase": "Ich habe die Daten geprüft. Ich habe dann die Folien gemacht. Ich habe dann alles verschickt.",
+     "c1Phrase": "Nach der Prüfung der Daten erstellte ich die Folien, auf deren Grundlage der Bericht verschickt wurde; dabei zeigte sich, dass ein Anhang fehlte.",
+     "grammarHint": "Textzusammenhang durch Relativsätze und Adverbien statt „ich … ich … ich“."
     }
    },
    "microCheck": {
@@ -6320,6 +6601,13 @@
      "avoidLabel": "Prozent für alles",
      "avoidPhrase": "Die Zustimmung ist um 10 Prozent gestiegen, also von 40 auf 50.",
      "c1Phrase": "Die Zustimmung stieg von 40 auf 50 Prozent; das sind 10 Prozentpunkte beziehungsweise ein Zuwachs von 25 Prozent gegenüber dem Vorjahr.",
+     "grammarHint": "Prozentpunkte für absolute Differenz, Prozent für relative Veränderung."
+    },
+    "WORKPLACE": {
+     "sceneLabel": "Budgetmeeting, Folie mit Margen",
+     "avoidLabel": "Prozent für alles",
+     "avoidPhrase": "Die Marge ist um 4 Prozent gestiegen, also von 12 auf 16.",
+     "c1Phrase": "Die Marge stieg von 12 auf 16 Prozent; das sind 4 Prozentpunkte beziehungsweise ein Zuwachs von einem Drittel gegenüber dem Vorjahr.",
      "grammarHint": "Prozentpunkte für absolute Differenz, Prozent für relative Veränderung."
     }
    },
@@ -7117,6 +7405,78 @@
    "domain": "UNIVERSITY",
    "isActivelyMastered": false,
    "requiredInContext": "UNIVERSITY",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-aufgabe-uebertragen",
+   "expression": "jemandem eine Aufgabe übertragen",
+   "type": "PHRASE_MEETING",
+   "meaningDe": "eine Aufgabe offiziell an eine Person delegieren",
+   "naturalExample": "Die Projektleitung hat mir die Kundenabstimmung übertragen.",
+   "informalOrClunkyEquivalent": "jemandem eine Aufgabe geben",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-absprache",
+   "expression": "eine Absprache treffen und einhalten",
+   "type": "PHRASE_TEAM",
+   "meaningDe": "sich verbindlich verständigen und sich daran halten",
+   "naturalExample": "Wir haben eine Absprache getroffen: Wer später kommt, aktualisiert das Protokoll.",
+   "informalOrClunkyEquivalent": "etwas ausmachen",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-rueckmeldung",
+   "expression": "eine Rückmeldung geben",
+   "type": "PHRASE_FEEDBACK",
+   "meaningDe": "eine strukturierte Rückantwort zu einer Arbeit oder Anfrage liefern",
+   "naturalExample": "Kannst du mir bis Freitag eine Rückmeldung zum Entwurf geben?",
+   "informalOrClunkyEquivalent": "Bescheid sagen",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-frist-verlaengern",
+   "expression": "eine Frist verlängern",
+   "type": "PHRASE_DEADLINE",
+   "meaningDe": "einen Abgabetermin offiziell nach hinten verschieben",
+   "naturalExample": "Wenn die Daten verspätet kommen, müssen wir die Frist verlängern.",
+   "informalOrClunkyEquivalent": "mehr Zeit bekommen",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-anberaumen",
+   "expression": "einen Termin anberaumen",
+   "type": "PHRASE_MEETING",
+   "meaningDe": "einen Termin offiziell festlegen",
+   "naturalExample": "Die Geschäftsführung hat für Montag eine Sondersitzung anberaumt.",
+   "informalOrClunkyEquivalent": "ein Meeting machen",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
+   "isAiGenerated": true
+  },
+  {
+   "id": "wp-vocab-stellungnahme",
+   "expression": "eine Stellungnahme abgeben",
+   "type": "PHRASE_FORMAL",
+   "meaningDe": "eine begründete, offizielle Position zu einem Vorgang formulieren",
+   "naturalExample": "Bis Mittwoch soll jede Abteilung eine Stellungnahme zum Entwurf abgeben.",
+   "informalOrClunkyEquivalent": "seine Meinung sagen",
+   "domain": "WORKPLACE",
+   "isActivelyMastered": false,
+   "requiredInContext": "WORKPLACE",
    "isAiGenerated": true
   }
  ],
@@ -9459,6 +9819,105 @@
      "technicalRationaleDe": "Konkrete Prävention mit Zeitpunkt und Mechanismus (‚am Semesterbeginn', ‚zwei Wochen vorher'): So beantwortest du eine Meta-Frage verbindlich."
     }
    ]
+  },
+  {
+   "id": "wp_projekt_problem",
+   "contextTrack": "WORKPLACE",
+   "arcBeat": 1,
+   "arcBeatTitleDe": "Das gemeldete Problem",
+   "institutionBadge": "Projektbüro · Maschinenbauer, Region Stuttgart",
+   "interlocutorName": "Frau Dr. Sommer",
+   "interlocutorRole": "Projektleiterin, deine direkte Vorgesetzte",
+   "initialPromptDe": "„Der Lieferant hat die Schnittstellen-Dokumentation noch nicht geschickt und die Deadline rückt näher. Wie schätzen Sie die Lage ein, und was schlagen Sie vor?“",
+   "options": [
+    {
+     "id": "wp_p_opt_1",
+     "textDe": "„Ja, doof gelaufen. Wird schon noch kommen, die Doku.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„‚Wird schon‘ ist keine Einschätzung. Ich brauche eine klare Lage und eine Option.“",
+     "technicalRationaleDe": "Ein Problem melden heißt: Lage präzise beschreiben und mindestens eine Handlungsoption anbieten, nicht beschwichtigen."
+    },
+    {
+     "id": "wp_p_opt_2",
+     "textDe": "„Der Lieferant ist mal wieder zu spät, darauf können wir uns ja nie verlassen.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Das hilft dem Projekt nicht. Was machen wir konkret bis Freitag?“",
+     "technicalRationaleDe": "Vorwürfe nach außen lösen kein Problem. Bleib bei der eigenen Handlungsfähigkeit."
+    },
+    {
+     "id": "wp_p_opt_3",
+     "textDe": "„Die Doku fehlt seit drei Tagen; ohne sie blockiert die Implementierung. Ich schlage vor, dass ich den Lieferanten heute schriftlich in Verzug setze und parallel mit den vorliegenden Spezifikationen die Rahmenstruktur vorbereite, damit wir nach Eintreffen direkt weiterarbeiten können.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Genau so: klare Lage, zwei konkrete Schritte. Machen Sie das so und halten Sie mich auf dem Laufenden.“",
+     "technicalRationaleDe": "Lage in einem Satz + zwei Maßnahmen mit Zeitziel (‚heute', ‚parallel'): So meldest du ein Problem auf C1-Niveau."
+    }
+   ]
+  },
+  {
+   "id": "wp_projekt_praesentation",
+   "contextTrack": "WORKPLACE",
+   "arcBeat": 2,
+   "arcBeatTitleDe": "Die erste Präsentation",
+   "institutionBadge": "Besprechungsraum · Team-Weekly",
+   "interlocutorName": "Frau Dr. Sommer",
+   "interlocutorRole": "Projektleiterin, deine direkte Vorgesetzte",
+   "initialPromptDe": "„Sie stellen heute zum ersten Mal Ihren Projektstand vor. Fangen Sie an, und halten Sie es in zehn Minuten.“",
+   "options": [
+    {
+     "id": "wp_pr_opt_1",
+     "textDe": "„Also, hier sind meine Folien, da steht eigentlich alles drauf.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„Die Folien lese ich selbst. Erzählen Sie mir, was der Stand bedeutet.“",
+     "technicalRationaleDe": "Präsentieren ist einordnen, nicht vorlesen. Führe mit einer Kernaussage ein."
+    },
+    {
+     "id": "wp_pr_opt_2",
+     "textDe": "„Normalerweise macht das ja der Kollege, der ist krank, ich bin da reingerutscht.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Sie stehen hier, nicht der Kollege. Legen Sie los.“",
+     "technicalRationaleDe": "Rechtfertigungen vorweg schwächen den Auftritt. Steig mit der Struktur ein."
+    },
+    {
+     "id": "wp_pr_opt_3",
+     "textDe": "„Ich gliedere den Stand in drei Punkte: Zunächst, was wir seit dem letzten Weekly geschafft haben, anschließend, wo wir im Plan liegen, und schließlich die zwei Risiken, für die ich heute Ihre Entscheidung brauche.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Klare Struktur, klare Erwartung an uns. Bitte, legen Sie los.“",
+     "technicalRationaleDe": "Dreiergliederung (‚zunächst, anschließend, schließlich') + angekündigter Entscheidungsbedarf: So eröffnest du eine berufliche Präsentation."
+    }
+   ]
+  },
+  {
+   "id": "wp_projekt_deadline",
+   "contextTrack": "WORKPLACE",
+   "arcBeat": 3,
+   "arcBeatTitleDe": "Die verhandelte Deadline",
+   "institutionBadge": "Projektbüro · Quartalsende",
+   "interlocutorName": "Frau Dr. Sommer",
+   "interlocutorRole": "Projektleiterin, deine direkte Vorgesetzte",
+   "initialPromptDe": "„Der Kunde will den Bericht eine Woche früher. Das Team ist ausgelastet. Wie gehen Sie damit um?“",
+   "options": [
+    {
+     "id": "wp_d_opt_1",
+     "textDe": "„Dann machen wir halt Überstunden, was soll's.“",
+     "quality": "INFORMAL_WEAK",
+     "counterpartReactionDe": "„Überstunden sind keine Strategie. Was schlagen Sie dem Kunden vor?“",
+     "technicalRationaleDe": "Eine Deadline verhandelt man mit Optionen, nicht mit Selbstausbeutung."
+    },
+    {
+     "id": "wp_d_opt_2",
+     "textDe": "„Das ist doch wieder typisch, erst wollen sie später, jetzt früher, die wissen selbst nicht, was sie wollen.“",
+     "quality": "DEFENSIVE",
+     "counterpartReactionDe": "„Der Kunde bleibt der Kunde. Was bieten wir ihm an?“",
+     "technicalRationaleDe": "Kritik am Kunden entlastet dich nicht. Bleib lösungsorientiert."
+    },
+    {
+     "id": "wp_d_opt_3",
+     "textDe": "„Ich schlage vor, wir liefern den Hauptbericht eine Woche früher und schieben den Anhang mit den Detaildaten auf den ursprünglichen Termin; so bekommt der Kunde die Entscheidungsgrundlage rechtzeitig, ohne dass die Qualität leidet. Das stimme ich heute mit ihm ab.“",
+     "quality": "EXECUTIVE_C1",
+     "counterpartReactionDe": "„Genau so verhandelt man: Teillieferung statt Verzicht. Klären Sie das heute.“",
+     "technicalRationaleDe": "Teillieferung mit Begründung (‚so bekommt der Kunde …, ohne dass …') ist die professionelle Antwort auf Termindruck."
+    }
+   ]
   }
  ],
  "trackStoryArcs": [
@@ -9480,6 +9939,28 @@
     {
      "scenarioId": "uni_pruefungsamt_bescheid",
      "beatTitleDe": "Der Bescheid und der Ausblick"
+    }
+   ],
+   "isAiGenerated": true
+  },
+  {
+   "contextTrack": "WORKPLACE",
+   "protagonistRoleDe": "Du, neu im Projektteam eines Maschinenbauers in der Region Stuttgart",
+   "recurringCharacterDe": "Frau Dr. Sommer, Projektleiterin",
+   "arcTitleDe": "Die ersten hundert Tage",
+   "arcSummaryDe": "Über deine ersten Monate im Team begleitet dich Frau Dr. Sommer durch echte Berufssituationen: Du meldest ein blockierendes Problem statt es auszusitzen, präsentierst zum ersten Mal deinen Projektstand und verhandelst am Quartalsende eine verschärfte Deadline, ohne die Qualität zu opfern.",
+   "beats": [
+    {
+     "scenarioId": "wp_projekt_problem",
+     "beatTitleDe": "Das gemeldete Problem"
+    },
+    {
+     "scenarioId": "wp_projekt_praesentation",
+     "beatTitleDe": "Die erste Präsentation"
+    },
+    {
+     "scenarioId": "wp_projekt_deadline",
+     "beatTitleDe": "Die verhandelte Deadline"
     }
    ],
    "isAiGenerated": true

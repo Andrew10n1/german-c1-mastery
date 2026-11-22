@@ -284,6 +284,75 @@
     }
    ],
    "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-problem",
+   "title": "Problemmeldung: Die verspätete Lieferantendoku",
+   "targetSentence": "Die Dokumentation fehlt seit drei Tagen; ich schlage vor, den Lieferanten heute in Verzug zu setzen und parallel die Rahmenstruktur vorzubereiten.",
+   "category": "Problemmeldung & Status",
+   "contextBrief": "WORKPLACE-Track: Du meldest der Projektleitung ein blockierendes Problem mit Lage und zwei Handlungsoptionen.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Schnittstelle",
+     "ipa": "[ˈʃnɪtˌʃtɛlə]",
+     "focusArea": "Doppeltes sch [ʃ] in einem Wort",
+     "tipDe": "Beide sch-Laute rund und lang ziehen, nicht zu 'schnitstele' verschlucken."
+    },
+    {
+     "word": "in Verzug setzen",
+     "ipa": "[ɪn fɛɐ̯ˈtsuːk ˈzɛtsn̩]",
+     "focusArea": "Feste Wendung mit betontem 'Verzug'",
+     "tipDe": "Die Betonung liegt auf 'Verzug'; das u lang ziehen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-deadline",
+   "title": "Deadline verhandeln: Teillieferung statt Verzicht",
+   "targetSentence": "Wir liefern den Hauptbericht eine Woche früher und schieben den Anhang auf den ursprünglichen Termin, ohne dass die Qualität leidet.",
+   "category": "Verhandlung & Amt",
+   "contextBrief": "WORKPLACE-Track: Der Kunde verschärft die Deadline; du verhandelst eine Teillieferung mit Begründung.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "ursprünglichen",
+     "ipa": "[ˈuːɐ̯ˌʃpʁʏŋlɪçən]",
+     "focusArea": "sch-Laut [ʃ] nach r",
+     "tipDe": "Nach dem r das sch anschließen: 'ur-schprüng-lichen', ruhig einzeln aufbauen."
+    },
+    {
+     "word": "Teillieferung",
+     "ipa": "[ˈtaɪ̯lˌliːfəʁʊŋ]",
+     "focusArea": "Langes ie [iː] im Kompositum",
+     "tipDe": "Das ie lang und hell sprechen, nicht zu 'Lieferung' verkürzen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-feedback",
+   "title": "Feedbackgespräch: Stärke benennen, Vorschlag machen",
+   "targetSentence": "Deine Argumentation war überzeugend; wenn du die Zahlen früher einordnest, können auch die nicht-technischen Entscheider folgen.",
+   "category": "Feedback & Würdigung",
+   "contextBrief": "WORKPLACE-Track: Du gibst einer Kollegin nach ihrer Präsentation strukturiertes Feedback.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "überzeugend",
+     "ipa": "[yːbɐˈtsoɪ̯ɡənt]",
+     "focusArea": "eu-Laut [ɔɪ̯] in Wortmitte",
+     "tipDe": "Von o nach i gleiten lassen, wie in 'heute'."
+    },
+    {
+     "word": "einordnest",
+     "ipa": "[ˈaɪ̯nˌʔɔɐ̯dnəst]",
+     "focusArea": "Vokalischer Einsatz (Knacklaut) nach n",
+     "tipDe": "Zwischen 'ein' und 'ordnest' kurz die Stimme absetzen, nicht durchziehen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
   }
  ],
  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."

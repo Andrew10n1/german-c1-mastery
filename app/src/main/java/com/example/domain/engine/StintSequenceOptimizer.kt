@@ -486,6 +486,7 @@ object StintSequenceOptimizer {
                         ContextTrack.COACHING -> "eine präzise BVB/F-Jugend-Spielanalyse"
                         ContextTrack.SOCIAL -> "eine spontane Diskussion im Freundeskreis in Esslingen"
                         ContextTrack.UNIVERSITY -> "ein Beratungsgespräch am Prüfungsamt oder in der Sprechstunde"
+                        ContextTrack.WORKPLACE -> "eine Deadline-Verhandlung mit der Projektleitung"
                         ContextTrack.GENERAL -> "eine souveräne C1-Alltagsverhandlung"
                     }
                 } und löse danach den Satzklammer-Snap fehlerfrei.",
@@ -961,6 +962,7 @@ object StintSequenceOptimizer {
             ContextTrack.COACHING -> "BVB / SV 1845 Trainer-Klarheit"
             ContextTrack.SOCIAL -> "natürlicher Esslinger Umgangston"
             ContextTrack.UNIVERSITY -> "klares akademisches C1 (Seminar, Amt, WG)"
+            ContextTrack.WORKPLACE -> "präzises Berufs-C1 (Meeting, Mail, Verhandlung)"
             ContextTrack.GENERAL -> "souveränes Alltags-C1"
         }
         val grammarConstraint = when {

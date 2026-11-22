@@ -49,6 +49,14 @@ enum class ContextTrack(
         subtitleDe = "Seminardiskussion, Prüfungsamt, WG & Konflikte",
         // Placeholder artwork until the screens lane ships a teaching visual.
         artworkRes = R.drawable.ctx_hero_studio
+    ),
+    WORKPLACE(
+        id = "WORKPLACE",
+        shortLabel = "Beruf & Projekte",
+        titleDe = "Beruf, Meetings & Verhandlung",
+        subtitleDe = "Präsentationen, Problemmeldungen, Deadlines & Feedback",
+        // Placeholder artwork until the screens lane ships a teaching visual.
+        artworkRes = R.drawable.ctx_hero_studio
     );
 
     companion object {

@@ -958,6 +958,10 @@ class DiagnosticController(
                     C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.SATZGEFUEGE -> 1.18f
                     else -> 1.0f
                 }
+                ContextTrack.WORKPLACE -> when (pillar) {
+                    C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.RHETORIK -> 1.18f
+                    else -> 1.0f
+                }
                 ContextTrack.GENERAL -> 1.0f
             }
 

@@ -504,6 +504,7 @@ fun RepoUnitStudioScreen(
                                         ContextTrack.COACHING -> "Jugendleiter / Spielervater (U15)"
                                         ContextTrack.SOCIAL -> "Vorstand beim schwäbischen Vereinsabend"
                                         ContextTrack.UNIVERSITY -> "Sachbearbeitung im Prüfungsamt / Dozentin in der Sprechstunde"
+                                        ContextTrack.WORKPLACE -> "Projektleiterin (Weekly, Deadline, Feedback)"
                                         ContextTrack.GENERAL -> "Gesprächspartner / Behördenleitung"
                                     }
                                     val turns = listOf(
