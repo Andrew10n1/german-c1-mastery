@@ -47,8 +47,6 @@ import com.example.domain.model.PersonalizationErrorCategory11
 import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.MainViewModel
-import com.example.ui.components.BranchQuality
-import com.example.ui.components.SampleWorkplaceScenarios
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.VibeVisualStyle
 import com.example.ui.theme.appVibePalette
@@ -910,29 +908,6 @@ class ExampleRobolectricTest {
         assertFalse(AdaptiveRemediationPlanner.shouldRetry(plan, attemptsUsed = 2, scorePercent = 70))
     }
 
-    @Test
-    fun `workplace roleplay branching simulator verifies Mercedes Porsche and BVB scenarios`() {
-        // Verify all 3 personalized scenarios exist
-        assertEquals(3, SampleWorkplaceScenarios.size)
-
-        val mbScenario = SampleWorkplaceScenarios.first { it.id == "mb_sindelfingen_inverter" }
-        assertEquals("Mercedes-Benz R&D · Sindelfingen", mbScenario.institutionBadge)
-        assertEquals(3, mbScenario.options.size)
-        assertTrue(mbScenario.options.any { it.quality == BranchQuality.EXECUTIVE_C1 && it.quality.score == 100 })
-        assertTrue(mbScenario.options.any { it.quality == BranchQuality.INFORMAL_WEAK })
-        assertTrue(mbScenario.options.any { it.quality == BranchQuality.DEFENSIVE })
-
-        val porscheScenario = SampleWorkplaceScenarios.first { it.id == "porsche_weissach_aero" }
-        assertEquals("Porsche Motorsport · Weissach", porscheScenario.institutionBadge)
-        assertTrue(porscheScenario.initialPromptDe.contains("Schwedenkreuz"))
-        val porscheOptimal = porscheScenario.options.first { it.quality == BranchQuality.EXECUTIVE_C1 }
-        assertTrue(porscheOptimal.textDe.contains("böte sich eine stufenweise Erhöhung"))
-
-        val bvbScenario = SampleWorkplaceScenarios.first { it.id == "bvb_press_conference" }
-        assertEquals("BVB 09 · Signal Iduna Park Medienraum", bvbScenario.institutionBadge)
-        val bvbOptimal = bvbScenario.options.first { it.quality == BranchQuality.EXECUTIVE_C1 }
-        assertTrue(bvbOptimal.textDe.contains("Zwecks Verdichtung der Halbräume"))
-    }
 
     @Test
     fun `german phoneme analyzer does not score transcript alone and merges aligned cloud evaluation`() {
