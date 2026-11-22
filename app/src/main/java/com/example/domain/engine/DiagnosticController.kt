@@ -1135,16 +1135,19 @@ class DiagnosticController(
             val collocationBoost = if (st == null &&
                 card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
             ) 2f else 0f
-            // Due reviews always outrank introductions. A new card's total boost
-            // (base 38f + frequency <= 8f + collocation 2f) stays at or below any due
-            // card's urgency floor (48f), so pillar ROI, vital and AI boosts may only
-            // reorder cards that already carry a schedule. Adding pillarRoi to new
-            // cards let high-ROI-pillar introductions leapfrog due reviews of a
-            // lower-ROI pillar (caught by SavedWordSessionInjectionTest).
-            val priority = if (st == null) {
-                38f + freqBoost + collocationBoost
-            } else {
-                srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            // Due reviews outrank introductions STRUCTURALLY, not by numeric
+            // coincidence: tier 1 is every scheduled card due now, tier 2 the new
+            // introductions (base 38 + frequency <= 8 + collocation 2), tier 3 the
+            // scheduled cards not yet due. Pillar ROI, vital and AI boosts reorder
+            // only within a tier. A pure numeric cap was not enough: adding pillarRoi
+            // to new cards let high-ROI-pillar introductions leapfrog due reviews of
+            // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
+            // exact-48 tie would have kept a new card ahead by list order.
+            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
+            val priority = when {
+                scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+                st == null -> 38f + freqBoost + collocationBoost
+                else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
             }
 
             val tag = when {

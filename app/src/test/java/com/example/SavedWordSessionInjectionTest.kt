@@ -288,4 +288,23 @@ class SavedWordSessionInjectionTest {
         assertTrue(beat.srsCards.any { it.card.id == genuine.id })
         assertTrue(beat.offersCurriculumModule)
     }
+
+    @Test
+    fun `due scheduled cards always rank above every new introduction`() = runTest {
+        // Structural invariant, not a numeric coincidence: a scheduled card due NOW
+        // (weakest due case: retrievability at the 90 percent edge, no lapses) must
+        // precede every unseen introduction, however strong its frequency boost.
+        // A max-boost introduction ties a forgetting-edge review at exactly 48 when
+        // the invariant is only a numeric cap; the tiered comparator removes that.
+        val word = savedWord(id = "saved-word:due-order", word = "Reihenfolge").copy(senseKey = "due-order")
+        val past = System.currentTimeMillis() - 86_400_000L
+        db.savedVocabularyDao().insert(word)
+        db.savedVocabularyDao().schedule(SrsCardStateEntity(word.id, 2f, 4f, 1, 0, past, 3, past))
+
+        val ordered = buildStateForModuleOffer().orderedSrsCards
+        val dueIndex = ordered.indexOfFirst { it.card.id == word.id }
+        val firstNewIndex = ordered.indexOfFirst { it.state == null }
+        assertTrue(dueIndex >= 0)
+        assertTrue("due card must precede all introductions", firstNewIndex == -1 || dueIndex < firstNewIndex)
+    }
 }
