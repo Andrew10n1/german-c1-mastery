@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
@@ -103,7 +105,7 @@ ksp {
 // rest of the run produce evidence, not freeze the worker until the job times out.
 // The in-test watchdog only dumps the stack for diagnosis; this enforces.
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
-  timeout = java.time.Duration.ofMinutes(5)
+  timeout = Duration.ofMinutes(5)
 }
 
 // Some unused dependencies are commented out below instead of being removed.
