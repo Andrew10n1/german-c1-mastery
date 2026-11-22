@@ -230,7 +230,12 @@ data class DailySessionBeat(
     val adaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),
     val authenticLessonId: String? = null,
     val authenticLessonStageId: String? = null,
-    val authenticLessonStageOrdinal: Int? = null
+    val authenticLessonStageOrdinal: Int? = null,
+    // Topic image for the beat's visual card, carried from the anchor
+    // resource's own image; never stock, never off-topic. Renders only with
+    // its credit line; the icon band is the honest fallback.
+    val anchorImageUrl: String? = null,
+    val anchorImageCreditDe: String? = null
 )
 
 data class MasterControlState(

@@ -115,6 +115,8 @@ import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.aspectRatio
+import com.example.ui.components.TopicImageWithCredit
 
 /**
  * Visual-First Session Beat - Imprint/Headway Style
@@ -203,7 +205,12 @@ fun VisualSessionBeat(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         beat.adaptiveProductionPrompts.forEach { prompt ->
-                            AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                            AdaptiveProductionPracticeCard(
+                                prompt = prompt,
+                                pillarColor = pillarColor,
+                                anchorImageUrl = beat.anchorImageUrl,
+                                anchorImageCreditDe = beat.anchorImageCreditDe
+                            )
                         }
                     }
                 } else if (!beatHasRenderableContent(
@@ -826,7 +833,9 @@ private fun AuthenticStageResponseCard(
 @Composable
 private fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
-    pillarColor: Color
+    pillarColor: Color,
+    anchorImageUrl: String? = null,
+    anchorImageCreditDe: String? = null
 ) {
     val palette = LocalVibePalette.current
     Surface(
@@ -836,6 +845,14 @@ private fun AdaptiveProductionPracticeCard(
         border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Topic image of the anchor article (88dp band); absent without a
+            // credited image — the plain stage card is the honest fallback.
+            TopicImageWithCredit(
+                imageUrl = anchorImageUrl,
+                creditDe = anchorImageCreditDe,
+                creditUrl = null,
+                imageModifier = Modifier.height(88.dp)
+            )
             Text(
                 "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -1084,7 +1101,12 @@ private fun renderVisualProductionBeat(
             // Pronunciation / adaptive production practice attached to this beat:
             // extra practice block, the existing exercise stays visible.
             beat.adaptiveProductionPrompts.forEach { prompt ->
-                AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                AdaptiveProductionPracticeCard(
+                    prompt = prompt,
+                    pillarColor = pillarColor,
+                    anchorImageUrl = beat.anchorImageUrl,
+                    anchorImageCreditDe = beat.anchorImageCreditDe
+                )
             }
         }
     }
@@ -1102,7 +1124,12 @@ private fun renderVisualProductionBeat(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             beat.adaptiveProductionPrompts.forEach { prompt ->
-                AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                AdaptiveProductionPracticeCard(
+                    prompt = prompt,
+                    pillarColor = pillarColor,
+                    anchorImageUrl = beat.anchorImageUrl,
+                    anchorImageCreditDe = beat.anchorImageCreditDe
+                )
             }
         }
     }
@@ -1259,6 +1286,14 @@ private fun renderVisualMediaBeat(
     beat.authenticListeningMission?.let { mission ->
         var phase by remember(mission.id) { mutableIntStateOf(0) }
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Anchor article's topic image as the mission header (16:9); only
+            // when the engine carried a credited image, never a substitute.
+            TopicImageWithCredit(
+                imageUrl = beat.anchorImageUrl,
+                creditDe = beat.anchorImageCreditDe,
+                creditUrl = null,
+                imageModifier = Modifier.aspectRatio(16f / 9f)
+            )
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -1274,8 +1309,8 @@ private fun renderVisualMediaBeat(
                 }
             }
             when (phase) {
-                0 -> Text("Hören Sie zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                1 -> Text("Zweitens hören Sie mit Notizen bei normaler Geschwindigkeit. Prüfen Sie Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
                     TappableGermanText(
                         text = mission.transcriptDe,

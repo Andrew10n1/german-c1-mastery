@@ -57,6 +57,7 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
+import com.example.ui.components.TopicImageWithCredit
 
 private val formatFilters = listOf(
     null to "Alle",
@@ -428,21 +429,28 @@ private fun ExploreStoryCard(
     val accent = palette.accentFor(mood)
     DsCard(onClick = onOpen) {
         if (!isCompact) {
-            // Format cover art: a mood-tinted visual band so cards read as
-            // media, not text blocks (visual-first directive).
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(72.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(accent.copy(alpha = 0.30f), palette.canvasBg)
-                        )
-                    ),
-                contentAlignment = Alignment.Center
+            // Topic image when the source provides one (with mandatory credit);
+            // otherwise the mood-tinted icon band stays the honest fallback.
+            TopicImageWithCredit(
+                imageUrl = resource.imageUrl,
+                creditDe = resource.imageCreditDe,
+                creditUrl = resource.url,
+                imageModifier = Modifier.height(72.dp)
             ) {
-                DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 48.dp)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(72.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(accent.copy(alpha = 0.30f), palette.canvasBg)
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 48.dp)
+                }
             }
         }
         Row(

@@ -128,7 +128,7 @@ sealed interface AdaptiveProductionEvalUiState {
 sealed interface ArticleReaderUiState {
     data object Idle : ArticleReaderUiState
     data class Loading(val resource: GermanLearningResource) : ArticleReaderUiState
-    data class Ready(val article: com.example.data.resource.NativeArticle) : ArticleReaderUiState
+    data class Ready(val article: com.example.data.resource.NativeArticle, val resource: GermanLearningResource) : ArticleReaderUiState
     data class Failed(val message: String, val resource: GermanLearningResource) : ArticleReaderUiState
 }
 
@@ -420,7 +420,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val result = com.example.data.resource.NativeArticleRepository.load(resource)
             _articleReaderState.value = result.fold(
-                onSuccess = { ArticleReaderUiState.Ready(it) },
+                onSuccess = { ArticleReaderUiState.Ready(it, resource) },
                 onFailure = {
                     ArticleReaderUiState.Failed(
                         it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",

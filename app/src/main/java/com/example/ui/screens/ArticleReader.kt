@@ -33,6 +33,9 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import com.example.ui.components.TopicImageWithCredit
 
 /**
  * Native article reader (magazine mode): serif body, every word tappable for
@@ -136,6 +139,14 @@ fun ArticleReaderOverlay(
                             val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
                             maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
                         }
+                        // Topic hero from the source itself, with its credit;
+                        // absent without one — the text leads, as before.
+                        TopicImageWithCredit(
+                            imageUrl = state.resource.imageUrl,
+                            creditDe = state.resource.imageCreditDe,
+                            creditUrl = state.resource.url,
+                            imageModifier = Modifier.aspectRatio(16f / 9f)
+                        )
                         Text(
                             text = article.title,
                             style = titleStyle,
