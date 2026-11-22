@@ -124,11 +124,12 @@ abstract class BeatShotTestBase {
 
     // Off-screen nodes inside the scrollable host silently swallow injected touches, and
     // performScrollTo hung in a waitForIdle trampoline (run 45046532827: watchdog stack in
-    // fetchSemanticsNode -> RobolectricIdlingStrategy). Reveal deterministically instead: the
-    // host is a plain verticalScroll Column, so every child is composed and has bounds; scroll
-    // by the exact center delta with a synchronous raw dispatch, then click. A node that keeps
-    // degenerate (zero-size) bounds is a layout defect, not a scroll problem: dump the tree and
-    // fail fast instead of masking it behind retries or a hanging fallback.
+    // fetchSemanticsNode -> RobolectricIdlingStrategy). Reveal deterministically instead.
+    // Key subtlety (run 45049229975 tree dumps): verticalScroll clips its content, and a
+    // fully clipped-out child reports a ZERO boundsInRoot even though it is placed with a
+    // real size - that is Compose semantics clipping, not a layout defect. The unclipped
+    // position lives in touchBoundsInRoot, so scroll math runs on touch bounds and only a
+    // node that is zero there too is treated as genuinely degenerate.
     protected var hostScroll: androidx.compose.foundation.ScrollState? = null
     protected var hostScope: CoroutineScope? = null
 
@@ -142,7 +143,7 @@ abstract class BeatShotTestBase {
         fun walk(node: androidx.compose.ui.semantics.SemanticsNode, depth: Int) {
             if (depth > 20) return
             repeat(depth) { sb.append("  ") }
-            sb.append("tag=${semanticsTag(node)} bounds=${node.boundsInRoot} placed=${node.layoutInfo.isPlaced} size=${node.layoutInfo.width}x${node.layoutInfo.height}")
+            sb.append("tag=${semanticsTag(node)} bounds=${node.boundsInRoot} touch=${node.touchBoundsInRoot} placed=${node.layoutInfo.isPlaced} size=${node.layoutInfo.width}x${node.layoutInfo.height}")
             if (node == focus) sb.append("   <-- TARGET")
             sb.append('\n')
             node.children.forEach { walk(it, depth + 1) }
@@ -160,18 +161,24 @@ abstract class BeatShotTestBase {
         // is swallowed by Robolectric, or worse lands on a neighbor control.
         var pass = 0
         var degeneratePasses = 0
-        while (pass < 8) {
+        while (pass < 10) {
             pass++
             val view = scrollerNode.boundsInRoot
             val node = interaction.fetchSemanticsNode()
             val box = node.boundsInRoot
+            val touch = node.touchBoundsInRoot
             val boxCenter = (box.top + box.bottom) / 2f
-            System.err.println("REVEAL pass=$pass value=${scroll?.value} max=${scroll?.maxValue} box=$box center=$boxCenter placed=${node.layoutInfo.isPlaced} view=${view.top}..${view.bottom}")
+            System.err.println("REVEAL pass=$pass value=${scroll?.value} max=${scroll?.maxValue} box=$box touch=$touch center=$boxCenter placed=${node.layoutInfo.isPlaced} view=${view.top}..${view.bottom}")
             System.err.flush()
-            if (box.width <= 0f || box.height <= 0f) {
-                // Degenerate rect: the node is in the semantics tree but not placed or
-                // zero-sized. Settling can fix a mid-layout read; if it persists it is a
-                // real layout defect and the test must say so loudly, tree included.
+            if (box.width > 0f && box.height > 0f && boxCenter > view.top && boxCenter < view.bottom) {
+                interaction.performClick()
+                repeat(2) { settle() }
+                return
+            }
+            if (touch.width <= 0f || touch.height <= 0f) {
+                // Zero even in unclipped touch bounds: genuinely unplaced or zero-sized.
+                // Settling can fix a mid-layout read; if it persists it is a real layout
+                // defect and the test must say so loudly, tree included.
                 degeneratePasses++
                 System.err.println("REVEAL-DEGENERATE pass=$pass size=${node.layoutInfo.width}x${node.layoutInfo.height} placed=${node.layoutInfo.isPlaced} window=${node.boundsInWindow} config=${node.config}")
                 System.err.flush()
@@ -182,14 +189,10 @@ abstract class BeatShotTestBase {
                 repeat(2) { settle() }
                 continue
             }
-            if (boxCenter > view.top && boxCenter < view.bottom) {
-                interaction.performClick()
-                repeat(2) { settle() }
-                return
-            }
             if (scroll == null) break
             val viewCenter = (view.top + view.bottom) / 2f
-            val delta = boxCenter - viewCenter
+            val touchCenter = (touch.top + touch.bottom) / 2f
+            val delta = touchCenter - viewCenter
             val before = scroll.value
             // Synchronous, no coroutine, no animation: safe under the frozen test clock
             // where launched scrollTo and animated performScrollTo stall.
@@ -205,6 +208,7 @@ abstract class BeatShotTestBase {
             }
             repeat(2) { settle() }
         }
+        dumpSemanticsTree(interaction.fetchSemanticsNode())
         throw AssertionError("revealAndClick: target never became visible after $pass passes")
     }
 
