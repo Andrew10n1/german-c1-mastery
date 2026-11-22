@@ -47,17 +47,17 @@ class C1CurriculumRepository(context: Context? = null) {
         ).distinctBy { it.id }
     }
 
-    private val allExercises: List<PersonalizedExercise> by lazy {
+    private val allExercisesCache: List<PersonalizedExercise> by lazy {
         (personalizedBundle.exercises + generatedContent.second).distinctBy { it.id }
     }
 
-    private val allFamilies: List<ScenarioFamily> by lazy {
+    private val allFamiliesCache: List<ScenarioFamily> by lazy {
         (personalizedBundle.scenarioFamilies + generatedContent.first).distinctBy { it.id }
     }
 
     private val auditReport: YearReleaseAuditReport by lazy {
         yearExpansion.rawAuditReport.copy(
-            totalMultiSpeakerScenarios = allExercises.size,
+            totalMultiSpeakerScenarios = allExercisesCache.size,
             totalContextualVocabChunks = mergedVocab.size,
             totalAdaptiveIrtProbes = mergedQuiz.size,
             totalTextbookUnits = bundle.units.size,
@@ -82,15 +82,15 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
     fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
-        allExercises.find { it.id == id }
+        allExercisesCache.find { it.id == id }
 
     fun getAllGeneratedFamilies(): List<ScenarioFamily> = generatedContent.first
 
     fun getAllGeneratedExercises(): List<PersonalizedExercise> = generatedContent.second
 
-    fun getAllFamilies(): List<ScenarioFamily> = allFamilies
+    fun getAllFamilies(): List<ScenarioFamily> = allFamiliesCache
 
-    fun getAllExercises(): List<PersonalizedExercise> = allExercises
+    fun getAllExercises(): List<PersonalizedExercise> = allExercisesCache
 
     fun getMediaImmersionMissions(): List<MediaImmersionMission> = yearExpansion.mediaMissions
 
