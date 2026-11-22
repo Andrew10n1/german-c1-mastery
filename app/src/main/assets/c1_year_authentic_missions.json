@@ -32,38 +32,38 @@
           "pillar": "KONJUNKTIV",
           "difficulty": 2,
           "archetype": "MOOD_MODALITY",
-          "promptDe": "Wie kennzeichnet die Tagesschau, dass eine Zahl noch nicht unabhängig bestätigt wurde?",
-          "contextSnippet": "Nach Angaben des Ministeriums sei die Zahl der Betroffenen deutlich niedriger ausgefallen.",
+          "promptDe": "Welche Variante gibt die Ministeriumsangabe mit ausdrücklich markiertem Konjunktiv I wieder?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nEin fiktives Ministerium meldet eine niedrigere Zahl. Gesucht ist die Wiedergabe mit unveränderter Quelle und Konjunktiv I.",
           "options": [
-            "Sie sagten, es hat passiert.",
+            "Nach Angaben des Ministeriums ist die Zahl der Betroffenen deutlich niedriger ausgefallen.",
+            "Die Zahl der Betroffenen sei deutlich niedriger ausgefallen, heißt es in unbestätigten Gerüchten.",
             "Nach Angaben des Ministeriums sei die Zahl der Betroffenen deutlich niedriger ausgefallen.",
-            "Es wurde vielleicht nicht wahr gesagt.",
-            "Laut dem Chef ist es bestimmt so."
+            "Wie das Ministerium bestätigte, ist die Zahl der Betroffenen deutlich niedriger ausgefallen."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "visualDiagram": "KONJUNKTIV_SPECTRUM",
-          "explanationDe": "‚Nach Angaben + Genitiv‘ kombiniert mit Konjunktiv I (‚sei ausgefallen‘) ist der goldene Nachrichtenstandard.",
-          "explanationEn": "Konjunktiv I marks reported speech without endorsing it as fact.",
-          "trapNote": "Indikativ (‚ist‘) würde die fremde Behauptung als eigenen Fakt übernehmen."
+          "explanationDe": "„Sei ausgefallen“ ist Konjunktiv I. Die Quelle bleibt das Ministerium; die Variante mit Gerüchten verändert die Quellenlage.",
+          "explanationEn": "„Sei ausgefallen“ ist Konjunktiv I. Die Quelle bleibt das Ministerium; die Variante mit Gerüchten verändert die Quellenlage.",
+          "trapNote": "Auch ein Satz im Indikativ kann mit Quellenangabe eine fremde Aussage wiedergeben. Der Konjunktiv allein sagt nicht, ob die Zahl unabhängig geprüft wurde."
         },
         {
           "id": "auth_tagesschau_01_q2",
           "pillar": "NOMINALISIERUNG",
           "difficulty": 3,
           "archetype": "CASE_GOVERNMENT",
-          "promptDe": "Welche nominale Struktur fasst den Grund für das Koalitionsende präzise zusammen?",
-          "contextSnippet": "Wegen Streit über den Haushalt zerbrach die Koalition.",
+          "promptDe": "Welche Variante gibt die Begründung mit einer Genitivgruppe nach „infolge“ ohne Zusatzinformation wieder?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nWeil es Streit über den Haushalt gab, zerbrach die Koalition.",
           "options": [
-            "Infolge von Haushaltsstreitigkeiten zerbrach die Koalition.",
             "Infolge der Haushaltsstreitigkeiten zerbrach die Koalition.",
-            "Wegen dem Haushaltsstreit zerbrach die Koalition.",
+            "Infolge von anhaltenden Haushaltsstreitigkeiten zerbrach die Koalition.",
+            "Wegen dem anhaltenden Haushaltsstreit zerbrach die Koalition.",
             "Aufgrund dass man sich über den Haushalt stritt, zerbrach die Koalition."
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
-          "explanationDe": "‚Infolge + Genitiv‘ verlangt starken Genitiv (‚der Haushaltsstreitigkeiten‘).",
-          "explanationEn": "Infolge governs genitive case.",
-          "trapNote": "‚Wegen + Dativ‘ ist umgangssprachlich; ‚wegen dem‘ vermeiden."
+          "explanationDe": "Nach „infolge“ steht hier die Genitivgruppe „der Haushaltsstreitigkeiten“. Der Ausgangssatz nennt keine Jahreszeit und keine Dauer.",
+          "explanationEn": "Nach „infolge“ steht hier die Genitivgruppe „der Haushaltsstreitigkeiten“. Der Ausgangssatz nennt keine Jahreszeit und keine Dauer.",
+          "trapNote": "„Infolge von“ mit Dativ ist ebenfalls möglich, erfüllt aber nicht die hier verlangte Genitivkonstruktion. „Wegen“ mit Dativ kommt besonders in gesprochener Sprache vor."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -105,19 +105,19 @@
           "pillar": "NOMINALISIERUNG",
           "difficulty": 3,
           "archetype": "CASE_GOVERNMENT",
-          "promptDe": "Welche Formulierung verdichtet den Kausalzusammenhang im Fachstil korrekt?",
-          "contextSnippet": "Weil die Validierung streng kontrolliert wurde, traten keine Feldfehler auf.",
+          "promptDe": "Welche schriftsprachliche Nominalfassung mit „dank“ gibt den Grund korrekt wieder?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nWeil die Prüfung sorgfältig durchgeführt worden war, traten beim anschließenden Versuch keine Fehler auf.",
           "options": [
-            "Wegen strengen Kontrollieren kam kein Fehler.",
-            "Dank der streng kontrollierten Validierung traten im Feld keinerlei Fehler auf.",
-            "Infolge dem Kontrollieren blieben Fehler weg.",
-            "Durch dass man streng prüfte, war es fehlerfrei."
+            "Dank die sorgfältige Durchführung der Prüfung traten beim anschließenden Versuch keine Fehler auf.",
+            "Dank der sorgfältige Durchführung der Prüfung traten beim anschließenden Versuch keine Fehler auf.",
+            "Dank den sorgfältigen Durchführung der Prüfung traten beim anschließenden Versuch keine Fehler auf.",
+            "Dank der sorgfältigen Durchführung der Prüfung traten beim anschließenden Versuch keine Fehler auf."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
-          "explanationDe": "‚Dank + Genitiv‘ mit Partizipialattribut (‚streng kontrollierten‘) komprimiert sauber auf C1-Standard.",
-          "explanationEn": "Dank + genitive with participial attribute compresses the causal clause.",
-          "trapNote": "‚Wegen + Dativ‘ vermeiden; ‚infolge‘ verlangt Genitiv."
+          "explanationDe": "Die nominale Fassung lautet „der sorgfältigen Durchführung der Prüfung“. „Durchführung“ ist feminin; Artikel und Adjektiv müssen dazu passen.",
+          "explanationEn": "Die nominale Fassung lautet „der sorgfältigen Durchführung der Prüfung“. „Durchführung“ ist feminin; Artikel und Adjektiv müssen dazu passen.",
+          "trapNote": "Geprüft wird hier die Form der Nominalgruppe. Nicht jede andere kausale Präposition wäre grundsätzlich falsch."
         },
         {
           "id": "auth_swr_wissen_02_q2",
@@ -125,18 +125,18 @@
           "difficulty": 3,
           "archetype": "MOOD_MODALITY",
           "promptDe": "Wie markiert der Experte eine Hypothese als noch nicht abschließend bewiesen?",
-          "contextSnippet": "Die Ergebnisse deuten darauf hin, dass das Verfahren sicherer ist, aber abschließend bestätigen lässt sich dies erst nach der Zulassungsstudie.",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nDie vorliegenden Ergebnisse sind ein Hinweis auf höhere Sicherheit. Ein weiterer, noch ausstehender Untersuchungsschritt soll diese Vermutung prüfen.",
           "options": [
-            "Die Ergebnisse beweisen, dass das Verfahren sicherer ist.",
-            "Es steht fest, dass das Verfahren sicherer ist.",
-            "Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass..., abschließend bestätigen lässt sich dies jedoch erst nach...",
-            "Das Verfahren ist sicherer, Punkt."
+            "Die Ergebnisse belegen nach Ansicht der beteiligten Fachleute bereits jetzt eindeutig, dass das Verfahren sicherer ist.",
+            "Vieles deutet auf höhere Sicherheit hin; ob sich das bestätigt, muss die Zulassungsstudie zeigen.",
+            "Das Verfahren gilt unter Experten inzwischen als nachweislich sicherer, darüber herrscht nach den Studien Einigkeit.",
+            "An der höheren Sicherheit des Verfahrens besteht unter den Forschenden nach den vorliegenden Studiendaten kein Zweifel mehr."
           ],
-          "correctIndex": 2,
+          "correctIndex": 1,
           "visualDiagram": "KONJUNKTIV_SPECTRUM",
-          "explanationDe": "Epistemisches Hedging: Indiz benennen + Nachweis abgrenzen. Schützt vor voreiligen Festlegungen.",
-          "explanationEn": "Hedging: state evidence + delimit proof. Standard in scientific discourse.",
-          "trapNote": "Kein Konjunktiv hier, aber Modalkonstruktion (‚lässt sich... bestätigen‘) erfüllt dieselbe Distanzierungsfunktion."
+          "explanationDe": "Die Formulierung unterscheidet einen Hinweis von einer noch offenen Bestätigung. Eine künftige Studie garantiert nicht, dass die Vermutung bewiesen wird.",
+          "explanationEn": "Die Formulierung unterscheidet einen Hinweis von einer noch offenen Bestätigung. Eine künftige Studie garantiert nicht, dass die Vermutung bewiesen wird.",
+          "trapNote": "Nicht nur Konjunktivformen können Unsicherheit ausdrücken. Auch „deutet darauf hin“ und eine benannte offene Prüfung begrenzen eine Aussage."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -178,19 +178,19 @@
           "pillar": "RHETORIK",
           "difficulty": 3,
           "archetype": "REGISTER_COLLOCATION",
-          "promptDe": "Welche Einleitung passt perfekt in einen Goethe-C1-Diskussionsbeitrag (Schreiben Teil 1)?",
-          "contextSnippet": "Angesichts wachsender Mobilitätsbedürfnisse bei gleichzeitiger Klimaverantwortung stellt sich dringlicher denn je die Frage, wie bezahlbare und zugleich emissionsarme Infrastruktur gelingen kann.",
+          "promptDe": "Welche Einleitung entwickelt eine konkrete Fragestellung statt einer Floskel oder unbelegten Zahl?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nThema eines fiktiven Kommentars: bezahlbare Mobilität unter Klimaschutzbedingungen.",
           "options": [
-            "Heute möchte ich schreiben über ein wichtiges Thema für alle.",
             "Angesichts wachsender Mobilitätsbedürfnisse bei gleichzeitiger Klimaverantwortung stellt sich dringlicher denn je die Frage, wie bezahlbare und zugleich emissionsarme Infrastruktur gelingen kann.",
-            "Viele Leute mögen Autos, aber Züge sind besser.",
-            "In diesem Text geht es um meine Meinung."
+            "In der heutigen Zeit, in der sich alles so schnell verändert und viele Menschen viele Meinungen haben, möchte ich im Folgenden über das wichtige Thema Mobilität schreiben.",
+            "Mobilität betrifft uns alle, und schon seit der Antike sind die Menschen von Ort zu Ort gereist, deshalb ist es wichtig, dass wir uns heute mit den Vor- und Nachteilen von Tempolimits beschäftigen.",
+            "Laut einer Statistik des Bundesamts fahren über 60 Prozent der Deutschen regelmäßig Auto; das zeigt, dass das Thema Verkehr für einen Diskussionsbeitrag geeignet ist."
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "visualDiagram": "ARGUMENT_PYRAMID",
-          "explanationDe": "Problemaufriss mit ‚Angesichts…‘ + präziser Kernfrage zeigt ab Satz 1 sicheres C1-Niveau.",
-          "explanationEn": "Angesichts + genitive + precise question = C1 opening standard.",
-          "trapNote": "Keine Floskeln (‚wichtiges Thema‘, ‚meine Meinung‘). Sofort inhaltlich einsteigen."
+          "explanationDe": "Die Einleitung benennt einen konkreten Zielkonflikt und eine dazu passende Frage. Die anderen Fassungen bleiben allgemein, wechseln das Thema oder führen eine unbelegte Zahl ein.",
+          "explanationEn": "Die Einleitung benennt einen konkreten Zielkonflikt und eine dazu passende Frage. Die anderen Fassungen bleiben allgemein, wechseln das Thema oder führen eine unbelegte Zahl ein.",
+          "trapNote": "Eine einzelne Satzstruktur oder ein Wort wie „angesichts“ weist für sich genommen kein C1-Niveau nach."
         },
         {
           "id": "auth_dlf_nova_03_q2",
@@ -198,18 +198,18 @@
           "difficulty": 3,
           "archetype": "WORD_ORDER_KLAMMER",
           "promptDe": "Welche Satzfortführung ist nach vorangestelltem Konzessivsatz syntaktisch einwandfrei?",
-          "contextSnippet": "So nachvollziehbar der Wunsch nach bezahlbarem Wohnen emotional auch sein mag,",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nSo nachvollziehbar der Wunsch nach bezahlbarem Wohnen emotional auch sein mag,",
           "options": [
-            "die Mieten steigen trotzdem weiter.",
-            "belegen sämtliche Studien doch eindeutig, dass deregulierte Märkte die Preise treiben.",
-            "weil die Mieten zu hoch sind.",
-            "und deshalb brauchen wir mehr Sozialwohnungen."
+            "die Mieten in den Großstädten trotzdem weiter steigen, wie aktuelle Zahlen zeigen.",
+            "weil die Mieten in vielen Städten schlicht zu hoch geworden sind in letzter Zeit.",
+            "bleibt in diesem fiktiven Projekt die Frage nach der Finanzierung weiterhin offen.",
+            "und deshalb brauchen wir dringend mehr Sozialwohnungen in den Ballungsräumen des Landes."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "visualDiagram": "SENTENCE_BRACKET_ARCH",
-          "explanationDe": "Nach ‚So + Adjektiv … auch sein mag‘ steht der Hauptsatz mit finitem Verb an Position 1 (‚belegen‘).",
-          "explanationEn": "Concessive 'So...auch sein mag' occupies Vorfeld → verb-first in main clause.",
-          "trapNote": "Englisch verleitet zu Subjekt-Start (‚die Mieten steigen‘). Verb muss vorrücken."
+          "explanationDe": "Der vorangestellte Nebensatz besetzt das Vorfeld des Satzgefüges. Danach folgt das finite Verb des Hauptsatzes vor dessen Subjekt: „bleibt ... die Frage“.",
+          "explanationEn": "Der vorangestellte Nebensatz besetzt das Vorfeld des Satzgefüges. Danach folgt das finite Verb des Hauptsatzes vor dessen Subjekt: „bleibt ... die Frage“.",
+          "trapNote": "Hier wird Verbstellung geprüft, nicht die Wahrheit einer Behauptung über sämtliche Wohnungsmarktstudien."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -248,37 +248,37 @@
           "difficulty": 2,
           "archetype": "WORD_ORDER_KLAMMER",
           "promptDe": "Was bedeutet ‚Die erste Pressinglinie wurde mit einem einzigen Pass ins Leere geschickt‘?",
-          "contextSnippet": "Beim 1:2 gegen Bayern wurde die erste Pressinglinie mit einem einzigen Pass ins Leere geschickt.",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nBeim 1:2 gegen Bayern wurde die erste Pressinglinie mit einem einzigen Pass ins Leere geschickt.",
           "options": [
-            "Der Torwart hat den Ball ins Aus geschossen.",
-            "Die vordersten Angreifer wurden vertikal überspielt, sodass sie hinter dem Ball stehen und keinen Druck mehr ausüben.",
-            "Der Schiedsrichter hat Abseits gepfiffen.",
-            "Das Spiel wurde abgebrochen."
+            "Der Torwart hat den Ball weit ins Aus geschossen, um den Bayern-Angreifern Zeit zu nehmen.",
+            "Der Pass umgeht die vorderste Pressinglinie, sodass sie dort keinen Druck auf den Ballführenden ausüben kann.",
+            "Der Schiedsrichter pfiff Abseits, weil die Stürmer beim Pass in die Tiefe zu früh gestartet waren.",
+            "Das Spiel musste wegen eines Platzsturms der Fans in der zweiten Halbzeit vorzeitig unterbrochen werden."
           ],
           "correctIndex": 1,
           "visualDiagram": "TEKAMOLO_PIPELINE",
-          "explanationDe": "‚Ins Leere laufen/geschickt werden‘ beschreibt exakt das Überspieltwerden beim Anlaufen.",
-          "explanationEn": "Being played into empty space = pressing line bypassed vertically.",
-          "trapNote": "Nicht wörtlich nehmen (‚ins Leere‘ = nicht ins Tor, sondern an den Pressingspielern vorbei)."
+          "explanationDe": "Das Bild bezeichnet hier das Überspielen einer anlaufenden Pressinglinie. Es legt nicht fest, ob der Pass genau vertikal oder diagonal gespielt wurde.",
+          "explanationEn": "Das Bild bezeichnet hier das Überspielen einer anlaufenden Pressinglinie. Es legt nicht fest, ob der Pass genau vertikal oder diagonal gespielt wurde.",
+          "trapNote": "Aus einer Redewendung keine zusätzlichen Details zum Spielverlauf oder zur Passrichtung ableiten."
         },
         {
           "id": "auth_rasenfunk_04_q2",
           "pillar": "NOMEN_VERB",
           "difficulty": 3,
           "archetype": "REGISTER_COLLOCATION",
-          "promptDe": "Welche Formulierung klingt in einer taktischen Analyse am idiomatischsten?",
-          "contextSnippet": "Zur Stabilisierung der Defensive böte sich eine stufenweise Verdichtung der Halbräume an.",
+          "promptDe": "Welche Variante verbindet einen Vorschlag im Konjunktiv II mit dem Fachbegriff „Verdichtung der Halbräume“?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nEin fiktives Trainerteam sucht einen vorsichtig formulierten Vorschlag zur schrittweisen Verdichtung der Halbräume.",
           "options": [
-            "Wir müssen halt hinten dichter machen.",
-            "Zur Stabilisierung der Defensive böte sich eine stufenweise Verdichtung der Halbräume an.",
-            "Die Abwehr soll besser stehen.",
-            "Man muss die Räume enger machen."
+            "Hinten muss die Mannschaft einfach früher dichter machen, damit nichts mehr durchgeht.",
+            "Die Defensive sollte insgesamt stabiler stehen, damit gegnerische Angriffe seltener gefährlich werden.",
+            "Man muss die Räume zwischen den Linien enger machen, damit der Gegner keine Pässe spielen kann.",
+            "Zur Stabilisierung der Defensive böte sich eine stufenweise Verdichtung der Halbräume an."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "visualDiagram": "COLLOCATION_NETWORK",
-          "explanationDe": "Konjunktiv II (‚böte sich an‘) + Fachbegriffe (‚Verdichtung der Halbräume‘) = Trainerebene.",
-          "explanationEn": "Konjunktiv II + technical terminology = coaching register.",
-          "trapNote": "Umgangssprache (‚dichter machen‘) kostet in der Analyse Glaubwürdigkeit."
+          "explanationDe": "„Böte sich ... an“ ist Konjunktiv II und formuliert eine Möglichkeit. Die nominale Fachgruppe nennt die beabsichtigte Maßnahme.",
+          "explanationEn": "„Böte sich ... an“ ist Konjunktiv II und formuliert eine Möglichkeit. Die nominale Fachgruppe nennt die beabsichtigte Maßnahme.",
+          "trapNote": "Auch schlichtes, verständliches Deutsch kann in einer Analyse professionell und idiomatisch sein. Geprüft wird hier eine bestimmte sprachliche Form, kein höherer Status."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -318,38 +318,38 @@
           "pillar": "NOMEN_VERB",
           "difficulty": 2,
           "archetype": "REGISTER_COLLOCATION",
-          "promptDe": "Welche Formulierung klingt in einer Entwicklungsrunde bei Mercedes-Benz am idiomatischsten?",
-          "contextSnippet": "Wir sollten den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das Konzept in Serie geht.",
+          "promptDe": "Welche Variante verwendet „auf den Prüfstand stellen“ und „in Serie gehen“ als passende Kollokationen?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nEin Entwicklungsteam will den Kostenanstieg prüfen, bevor das Konzept in die Serienproduktion gelangt.",
           "options": [
-            "Wir müssen das Problem ernst gucken.",
+            "Wir müssen uns die Kostenseite wirklich ernsthaft angucken, bevor wir weitermachen können.",
+            "Das Konzept geht trotz hoher Entwicklungskosten in Serie, weil der Markt die neue Plattform einfach verlangt.",
             "Wir sollten den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das Konzept in Serie geht.",
-            "Das Konzept macht Serie, obwohl der Preis hoch geht.",
-            "Wir stellen Prüfung auf die Serie."
+            "Die Prüfung der Kosten sollte auf die Serie gestellt werden, bevor der Preis steigt."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "visualDiagram": "COLLOCATION_NETWORK",
-          "explanationDe": "Feste Kombination ‚etwas auf den Prüfstand stellen‘ + ‚in Serie gehen‘ sitzt im Automotive-Umfeld.",
-          "explanationEn": "Fixed collocations: 'auf den Prüfstand stellen', 'in Serie gehen'.",
-          "trapNote": "‚Ernst gucken‘, ‚Prüfung auf die Serie stellen‘ sind Lehnübersetzungen/Fehlbildungen."
+          "explanationDe": "„Etwas auf den Prüfstand stellen“ bedeutet hier kritisch prüfen. „In Serie gehen“ bezeichnet den Übergang zur Serienproduktion.",
+          "explanationEn": "„Etwas auf den Prüfstand stellen“ bedeutet hier kritisch prüfen. „In Serie gehen“ bezeichnet den Übergang zur Serienproduktion.",
+          "trapNote": "Auch „Wir müssen die Kosten prüfen“ wäre professionell. Es wird keine angeblich verbindliche Sprechweise eines bestimmten Unternehmens geprüft."
         },
         {
           "id": "auth_ams_moove_05_q2",
           "pillar": "KONJUNKTIV",
           "difficulty": 3,
           "archetype": "MOOD_MODALITY",
-          "promptDe": "Wie formulieren Sie eine diplomatische Gegenposition im Engineering-Review?",
-          "contextSnippet": "Wäre es nicht sinnvoll, die Rampe bei tiefen Temperaturen sanfter zu bedaten?",
+          "promptDe": "Welche Variante eröffnet eine gemeinsame Prüfung als Frage im Konjunktiv II?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nIm fiktiven Review ist noch offen, ob eine sanftere Rampenbedatung bei tiefen Temperaturen helfen würde.",
           "options": [
-            "Die Rampe ist falsch bedatet.",
             "Wäre es nicht sinnvoll, die Rampe bei tiefen Temperaturen sanfter zu bedaten?",
-            "Man sollte die Rampe anders bedaten.",
-            "Die Rampe muss anders bedatet werden."
+            "Die Rampe ist falsch bedatet und muss bei tiefen Temperaturen komplett neu ausgelegt werden.",
+            "Man sollte die Rampe anders bedaten, weil die tiefen Temperaturen ein echtes Problem sind.",
+            "Die Rampe muss bei tiefen Temperaturen anders bedatet werden, sonst funktioniert das System nicht."
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "visualDiagram": "KONJUNKTIV_SPECTRUM",
-          "explanationDe": "‚Wäre es nicht sinnvoll…‘ hinterfragt eine Annahme respektvoll, öffnet Raum für gemeinsame Korrektur.",
-          "explanationEn": "Konjunktiv II diplomatic challenge: respects colleague, opens collaborative space.",
-          "trapNote": "Direkte Kritik (‚ist falsch‘) wirkt konfrontativ. Imperativ (‚muss‘) schließt Diskussion."
+          "explanationDe": "„Wäre es nicht sinnvoll ...?“ eröffnet die vorgeschlagene Änderung als prüfbare Frage, statt ihre Notwendigkeit bereits vorauszusetzen.",
+          "explanationEn": "„Wäre es nicht sinnvoll ...?“ eröffnet die vorgeschlagene Änderung als prüfbare Frage, statt ihre Notwendigkeit bereits vorauszusetzen.",
+          "trapNote": "„Muss“ ist ein Modalverb, kein Imperativ. Eine direkte Formulierung kann je nach Situation ebenfalls angemessen sein."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -365,7 +365,7 @@
       "id": "auth_bloch_06",
       "title": "Moove: aktuelle Folge, Argumente prüfen",
       "sourceName": "auto motor und sport · Moove",
-      "sourceType": "YOUTUBE_DOCUMENTARY",
+      "sourceType": "PODCAST",
       "podcastFeedId": "ams_moove",
       "externalUrl": "https://www.youtube.com/results?search_query=Bloch+erkl%C3%A4rt+Porsche+911+T-Hybrid",
       "audioUrl": "",
@@ -389,38 +389,38 @@
           "pillar": "SATZGEFUEGE",
           "difficulty": 2,
           "archetype": "WORD_ORDER_KLAMMER",
-          "promptDe": "Was macht Blochs Erklärstil auch für Master-Präsentationen so stark?",
-          "contextSnippet": "Er koppelt das präzise Fachwort sofort an einen anschaulichen Vergleich und ein klares Ursache-Wirkungs-Prinzip (‚Dadurch, dass…‘).",
+          "promptDe": "Was macht die Erklärstrategie im fiktiven Beispiel für fachfremde Zuhörende zugänglich?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nEr koppelt das präzise Fachwort sofort an einen anschaulichen Vergleich und ein klares Ursache-Wirkungs-Prinzip (‚Dadurch, dass…‘).",
           "options": [
-            "Möglichst viele verschachtelte Passivsätze ohne Beispiel.",
-            "Er koppelt das präzise Fachwort sofort an einen anschaulichen Vergleich und ein klares Ursache-Wirkungs-Prinzip (‚Dadurch, dass…‘).",
-            "Er spricht ausschließlich auf Englisch.",
-            "Er vermeidet jede Zahl."
+            "Möglichst viele verschachtelte Passivkonstruktionen, die ganz ohne anschauliche Beispiele auskommen.",
+            "Er koppelt das Fachwort sofort an ein anschauliches Bild und ein klares Ursache-Wirkungs-Prinzip.",
+            "Er verzichtet komplett auf Zahlen und spricht ausschließlich in englischen Fachbegriffen.",
+            "Er spricht so schnell und monoton, dass das Publikum gar keine Zeit zum Mitdenken und Einhaken hat."
           ],
           "correctIndex": 1,
           "visualDiagram": "SENTENCE_BRACKET_ARCH",
-          "explanationDe": "Die Brücke ‚Fachbegriff -> anschauliche Konsequenz‘ unterscheidet souveräne Ingenieure von Foliensprechern.",
-          "explanationEn": "Bridge: technical term → vivid consequence = senior engineer communication.",
-          "trapNote": "Passivketten ohne Bild = Zuhörer verliert den Faden."
+          "explanationDe": "Das Beispiel verbindet einen Fachbegriff unmittelbar mit einer anschaulichen Erklärung. Das ist eine mögliche Strategie für verständliche Fachkommunikation.",
+          "explanationEn": "Das Beispiel verbindet einen Fachbegriff unmittelbar mit einer anschaulichen Erklärung. Das ist eine mögliche Strategie für verständliche Fachkommunikation.",
+          "trapNote": "Die Aufgabe beurteilt das gezeigte Beispiel, nicht den ungeprüften Stil einer realen Person oder das Sprachniveau aller Ingenieure."
         },
         {
           "id": "auth_bloch_06_q2",
           "pillar": "NOMEN_VERB",
           "difficulty": 3,
           "archetype": "REGISTER_COLLOCATION",
-          "promptDe": "Welche Kollokation beschreibt den E-Turbo-Vorteil präzise?",
-          "contextSnippet": "Dadurch, dass eine kleine E-Maschine direkt auf der Laderwelle das Verdichterrad schon ab Leerlaufdrehzahl vorbeschleunigt, liegt sofort Ladedruck an.",
+          "promptDe": "Welche Fassung bewahrt die Ursache-Wirkungs-Beziehung des beschriebenen Versuchs?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nIm fiktiven Versuch beschleunigt eine E-Maschine das Verdichterrad vor. Der gemessene Ladedruck baut sich dadurch früher auf als im Vergleichslauf.",
           "options": [
-            "Der Turbo dreht schneller.",
-            "Die E-Maschine beschleunigt das Verdichterrad vor – dadurch liegt sofort Ladedruck an.",
-            "Man hat mehr Druck früher.",
-            "Das Turboloch ist weg."
+            "Der Turbolader dreht einfach schneller als ein klassischer Abgasturbolader von früher.",
+            "Man hat dadurch schon bei niedrigen Drehzahlen mehr Druck im Ansaugsystem als früher üblich.",
+            "Das bekannte Turboloch ist weg, weil der Lader elektrisch unterstützt wird.",
+            "Die E-Maschine beschleunigt das Verdichterrad vor; dadurch baut sich der Ladedruck im Versuch früher auf."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "visualDiagram": "COLLOCATION_NETWORK",
-          "explanationDe": "‚Vorbeschleunigen‘ + ‚dadurch liegt an‘ = präzise technische Kausalkette.",
-          "explanationEn": "Pre-spin + thereby immediate boost = precise causal chain.",
-          "trapNote": "Umgangssprache (‚Turboloch weg‘) verliert die physikalische Genauigkeit."
+          "explanationDe": "Die Fassung nennt die im Beispiel beschriebene Maßnahme und den Vergleichsbefund. Sie behauptet nicht, dass bei jedem E-Turbo unter allen Bedingungen sofort Ladedruck entsteht.",
+          "explanationEn": "Die Fassung nennt die im Beispiel beschriebene Maßnahme und den Vergleichsbefund. Sie behauptet nicht, dass bei jedem E-Turbo unter allen Bedingungen sofort Ladedruck entsteht.",
+          "trapNote": "Beobachtung im beschriebenen Versuch und allgemeine technische Garantie sind nicht dasselbe."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -436,7 +436,7 @@
       "id": "auth_manuthiele_07",
       "title": "Rasenfunk: aktuelle Folge, Gesprächsführung analysieren",
       "sourceName": "Rasenfunk · Schlusskonferenz",
-      "sourceType": "YOUTUBE_DOCUMENTARY",
+      "sourceType": "PODCAST",
       "podcastFeedId": "rasenfunk",
       "externalUrl": "https://www.youtube.com/results?search_query=Manu+Thiele+Borussia+Dortmund+Taktik+DFB",
       "audioUrl": "",
@@ -460,19 +460,19 @@
           "pillar": "MODALPARTIKELN",
           "difficulty": 2,
           "archetype": "MOOD_MODALITY",
-          "promptDe": "Wie drücken Sie differenzierte Kritik nach einem schwachen Spieltag auf Trainer-Niveau aus?",
-          "contextSnippet": "Gegen den Ball hat mir die Kompaktheit eigentlich gefallen, bloß im Übergangsspiel fehlten uns halt die sauberen Dreiecke im Halbraum.",
+          "promptDe": "Welche Rückmeldung nennt eine konkrete Stärke und eine konkrete Schwäche statt einer pauschalen Zuschreibung?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nGegen den Ball hat mir die Kompaktheit eigentlich gefallen, bloß im Übergangsspiel fehlten uns halt die sauberen Dreiecke im Halbraum.",
           "options": [
-            "Die Spieler wollten einfach nicht rennen.",
-            "Gegen den Ball hat mir die Kompaktheit eigentlich gefallen, bloß im Übergangsspiel fehlten uns halt die sauberen Dreiecke im Halbraum.",
-            "Das System war total schlecht gemacht.",
-            "Ohne Tore verliert man halt."
+            "Gegen den Ball hat mir die Kompaktheit eigentlich gefallen, bloß fehlten uns im Übergang die sauberen Dreiecke.",
+            "Die Spieler wollten heute einfach nicht rennen, und so eine Einstellung sieht man dann über neunzig Minuten.",
+            "Das System war von Anfang an total schlecht eingestellt, und da kann man während des Spiels nicht viel dran ändern.",
+            "Ohne Tore verliert man halt, und wir haben heute nun mal keine Tore geschossen in der Offensive."
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "visualDiagram": "MODAL_PARTICLE_MATRIX",
-          "explanationDe": "‚Eigentlich‘ (Anerkennung) + ‚bloß … halt‘ (präziser Hebel) = ausgebildeter Lizenztrainer.",
-          "explanationEn": "Eigentlich (concession) + bloß/halt (precise lever) = licensed coach register.",
-          "trapNote": "Pause-Füller (‚halt‘) ≠ inhaltlos. Hier: Fokus auf das fehlende Element."
+          "explanationDe": "Die Rückmeldung unterscheidet Kompaktheit gegen den Ball und Probleme im Übergangsspiel. Sie beschreibt konkrete Aspekte statt pauschal Absicht oder Einsatzbereitschaft zu bewerten.",
+          "explanationEn": "Die Rückmeldung unterscheidet Kompaktheit gegen den Ball und Probleme im Übergangsspiel. Sie beschreibt konkrete Aspekte statt pauschal Absicht oder Einsatzbereitschaft zu bewerten.",
+          "trapNote": "„Eigentlich“, „bloß“ und „halt“ machen eine Aussage nicht automatisch fachlich präzise und weisen keine Trainerqualifikation nach."
         },
         {
           "id": "auth_manuthiele_07_q2",
@@ -480,18 +480,18 @@
           "difficulty": 3,
           "archetype": "REGISTER_COLLOCATION",
           "promptDe": "Welche Formulierung eignet sich für F-Jugend-Kinder (U8) statt abstrakter Taktik?",
-          "contextSnippet": "Schau kurz hoch – welches von den zwei Toren ist ganz frei?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nSchau kurz hoch – welches von den zwei Toren ist ganz frei?",
           "options": [
-            "Optimiert eure Vororientierung im ballfernen Halbraum!",
+            "Optimiert eure Vororientierung im ballfernen Halbraum, damit wir die Räume besser nutzen!",
+            "Unterlasst das Dribbling in die Pressingfalle des Gegners, das bringt uns nur Ballverluste!",
             "Schau kurz hoch – welches von den zwei Toren ist ganz frei?",
-            "Unterlasst das Dribbling in die Pressingfalle!",
-            "Verlagert unverzüglich die Spielachse!"
+            "Verlagert unverzüglich die Spielachse, sobald der Gegner auf einer Seite verdichtet!"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "visualDiagram": "ARGUMENT_PYRAMID",
-          "explanationDe": "Kurz, konkret, Wahrnehmungsfrage statt Kommando. Echte C1-Kompetenz = Registerwechsel.",
-          "explanationEn": "Short, concrete, perception question. True C1 = register control.",
-          "trapNote": "Fachbegriffe (Vororientierung, Halbraum) gehören ins Trainerteam, nicht zu 8-Jährigen."
+          "explanationDe": "Die Frage ist kurz, konkret und auf Wahrnehmung ausgerichtet. Die passende Sprache hängt vom Vorwissen der angesprochenen Kinder ab.",
+          "explanationEn": "Die Frage ist kurz, konkret und auf Wahrnehmung ausgerichtet. Die passende Sprache hängt vom Vorwissen der angesprochenen Kinder ab.",
+          "trapNote": "Fachbegriffe sind Kindern gegenüber nicht grundsätzlich verboten; sie müssen verständlich sein. Eine einzelne passende Ansage zertifiziert kein C1-Niveau."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -507,7 +507,7 @@
       "id": "auth_arte_08",
       "title": "Radiowissen: aktuelle Folge, Wissen vermitteln",
       "sourceName": "BR · Radiowissen",
-      "sourceType": "YOUTUBE_DOCUMENTARY",
+      "sourceType": "PODCAST",
       "podcastFeedId": "br_radiowissen",
       "externalUrl": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
       "audioUrl": "",
@@ -531,38 +531,38 @@
           "pillar": "RHETORIK",
           "difficulty": 3,
           "archetype": "REGISTER_COLLOCATION",
-          "promptDe": "Welche Formulierung balanciert Pro und Contra im C1-Diskurs am elegantesten?",
-          "contextSnippet": "Einerseits ließe sich durch ein generelles Tempolimit der Verkehrsfluss auf überlasteten Abschnitten spürbar verstetigen; andererseits zweifle ich daran, dass pauschale Verbote ohne besseren Schienenausbau die eigentlichen Engpässe beheben.",
+          "promptDe": "Welche Variante stellt Vorteil und Einwand ausdrücklich gegenüber?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nFiktive Debatte: Ein mögliches Tempolimit könnte den Verkehrsfluss verbessern; zugleich bleibt offen, ob es die zentralen Engpässe löst.",
           "options": [
-            "Tempolimit ist gut, weil weniger Unfälle.",
-            "Einerseits ließe sich durch ein generelles Tempolimit der Verkehrsfluss auf überlasteten Abschnitten spürbar verstetigen; andererseits zweifle ich daran, dass pauschale Verbote ohne besseren Schienenausbau die eigentlichen Engpässe beheben.",
-            "Ich bin gegen Tempolimit, weil Freiheit.",
-            "Man sollte vielleicht Tempolimit machen."
+            "Ein Tempolimit ist aus meiner Sicht klar richtig, weil es deutlich weniger Unfälle gibt und die Straßen dadurch für alle Verkehrsteilnehmer sicherer werden.",
+            "Ich lehne ein Tempolimit ab, weil die Freiheit auf der Autobahn für mich einfach wichtiger ist als jede Statistik über Unfallschwere.",
+            "Man sollte vielleicht über ein Tempolimit nachdenken, aber insgesamt ist das Thema aus meiner Sicht wirklich schwierig zu beurteilen.",
+            "Einerseits ließe sich der Verkehrsfluss durch ein Tempolimit verstetigen; andererseits zweifle ich daran, dass pauschale Verbote die eigentlichen Engpässe beheben."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "visualDiagram": "ARGUMENT_PYRAMID",
-          "explanationDe": "‚Einerseits… andererseits‘ + Konjunktiv II (‚ließe sich‘, ‚zweifle ich an‘) + nominalisierte Argumente = C1-Spitze.",
-          "explanationEn": "Einerseits/andererseits + Konjunktiv II + nominalized arguments = C1 peak.",
-          "trapNote": "Einseitige Aussagen (‚gut weil‘, ‚gegen weil‘) sind B2-Niveau."
+          "explanationDe": "„Einerseits ... andererseits“ markiert die Gegenüberstellung. „Ließe sich“ ist Konjunktiv II; „zweifle ich“ steht im Indikativ Präsens.",
+          "explanationEn": "„Einerseits ... andererseits“ markiert die Gegenüberstellung. „Ließe sich“ ist Konjunktiv II; „zweifle ich“ steht im Indikativ Präsens.",
+          "trapNote": "Eine einseitige Aussage ist nicht automatisch B2. Entscheidend sind Aufgabe, Begründung und Genauigkeit, nicht ein einzelnes Signalwort."
         },
         {
           "id": "auth_arte_08_q2",
           "pillar": "NOMINALISIERUNG",
           "difficulty": 4,
           "archetype": "CASE_GOVERNMENT",
-          "promptDe": "Nominalisieren Sie: ‚Weil die Validierung streng kontrolliert wurde, traten keine Feldfehler auf.‘",
-          "contextSnippet": "Dank der streng kontrollierten Validierung traten im Feld keinerlei Fehler auf.",
+          "promptDe": "Welche Nominalfassung bewahrt das Zugeständnis des Ausgangssatzes?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nObwohl die Politik technologische Offenheit betont, deuten die Zahlen im fiktiven Text eher auf Batterieantriebe hin.",
           "options": [
-            "Wegen strengen Kontrollieren kam kein Fehler.",
-            "Dank der streng kontrollierten Validierung traten im Feld keinerlei Fehler auf.",
-            "Infolge dem Kontrollieren blieben Fehler weg.",
-            "Durch dass man streng prüfte, war es fehlerfrei."
+            "Wegen der politisch betonten Technologieoffenheit deuten die Zahlen eher auf Batterieantriebe hin.",
+            "Trotz der politisch betonten Technologieoffenheit deuten die Zahlen eher auf Batterieantriebe hin.",
+            "Mangels politisch betonter Technologieoffenheit deuten die Zahlen eher auf Batterieantriebe hin.",
+            "Zwecks politisch betonter Technologieoffenheit deuten die Zahlen eher auf Batterieantriebe hin."
           ],
           "correctIndex": 1,
           "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
-          "explanationDe": "‚Dank + Genitiv‘ mit Partizipialattribut komprimiert Nebensätze sauber auf C1-Standard.",
-          "explanationEn": "Dank + genitive with participial attribute = C1 compression.",
-          "trapNote": "Wegen + Dativ vermeiden. Infolge + Genitiv wäre auch möglich (‚Infolge streng kontrollierter Validierung…‘)."
+          "explanationDe": "„Obwohl“ wird hier durch die konzessive Genitivgruppe „trotz der ... Technologieoffenheit“ wiedergegeben. Die anderen Präpositionen verändern die Beziehung zu Ursache, fehlender Voraussetzung oder Zweck.",
+          "explanationEn": "„Obwohl“ wird hier durch die konzessive Genitivgruppe „trotz der ... Technologieoffenheit“ wiedergegeben. Die anderen Präpositionen verändern die Beziehung zu Ursache, fehlender Voraussetzung oder Zweck.",
+          "trapNote": "Nicht nur die Kasusform, sondern auch die Bedeutung der Präposition muss erhalten bleiben."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -602,19 +602,19 @@
           "pillar": "KONJUNKTIV",
           "difficulty": 2,
           "archetype": "MOOD_MODALITY",
-          "promptDe": "Welche Form markiert die Aussage des Finanzministers als indirekte Rede?",
-          "contextSnippet": "Laut Finanzminister Lindner sei die Schuldenbremse einzuhalten, sofern das Sondervermögen nicht angerührt werde.",
+          "promptDe": "Welche Fassung verwendet Konjunktiv I für Aussage und Bedingung?",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nFiktive Redewiedergabe: Ein Finanzminister verlangt, die Schuldenbremse einzuhalten, sofern ein Sondervermögen nicht genutzt wird.",
           "options": [
-            "Laut Finanzminister Lindner ist die Schuldenbremse einzuhalten...",
-            "Laut Finanzminister Lindner sei die Schuldenbremse einzuhalten, sofern das Sondervermögen nicht angerührt werde.",
-            "Laut Finanzminister Lindner wäre die Schuldenbremse einzuhalten...",
-            "Finanzminister Lindner sagt, die Schuldenbremse ist einzuhalten..."
+            "Laut dem Finanzminister ist die Schuldenbremse einzuhalten, sofern das Sondervermögen nicht angerührt wird.",
+            "Laut dem Finanzminister wäre die Schuldenbremse einzuhalten, sofern das Sondervermögen nicht angerührt würde.",
+            "Laut dem Finanzminister sei die Schuldenbremse einzuhalten, sofern das Sondervermögen dafür nicht angerührt werde.",
+            "Der Finanzminister sagt, die Schuldenbremse ist einzuhalten, wenn das Sondervermögen nicht angerührt wird."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "visualDiagram": "KONJUNKTIV_SPECTRUM",
-          "explanationDe": "Konjunktiv I (‚sei‘, ‚werde‘) markiert neutrale Quellenangabe. ‚Sofern‘ + Konjunktiv I für Bedingung.",
-          "explanationEn": "Konjunktiv I marks neutral attribution. 'Sofern' + Konjunktiv I for condition.",
-          "trapNote": "Indikativ (‚ist‘) übernimmt fremde Behauptung als eigenen Fakt. Konjunktiv II (‚wäre‘) drückt Zweifel aus, nicht neutrale Wiedergabe."
+          "explanationDe": "Die Formen „sei“ und „werde“ sind hier Konjunktiv I. Sie markieren die wiedergegebene Aussage samt Bedingung.",
+          "explanationEn": "Die Formen „sei“ und „werde“ sind hier Konjunktiv I. Sie markieren die wiedergegebene Aussage samt Bedingung.",
+          "trapNote": "Auch Indikativ mit Quelle kann eine fremde Aussage wiedergeben. Konjunktiv II drückt nicht automatisch Zweifel aus. Hier wird ausdrücklich Konjunktiv I verlangt."
         },
         {
           "id": "auth_tagesschau_09_q2",
@@ -622,18 +622,18 @@
           "difficulty": 3,
           "archetype": "PARTICIPLE_AGREEMENT",
           "promptDe": "Lösen Sie das Partizipialattribut auf: ‚Die vom Bundestag beschlossene Haushaltssperre…‘",
-          "contextSnippet": "Die vom Bundestag beschlossene Haushaltssperre tritt morgen in Kraft.",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nDie vom Bundestag beschlossene Haushaltssperre tritt morgen in Kraft.",
           "options": [
             "Die Haushaltssperre, die der Bundestag beschlossen hat, tritt morgen in Kraft.",
-            "Die Haushaltssperre, die der Bundestag beschließt, tritt morgen in Kraft.",
+            "Die Haushaltssperre, die der Bundestag gerade beschließt, tritt morgen in Kraft.",
             "Die Haushaltssperre, die vom Bundestag beschlossen wird, tritt morgen in Kraft.",
             "Der Bundestag beschließt die Haushaltssperre, die morgen in Kraft tritt."
           ],
           "correctIndex": 0,
           "visualDiagram": "PARTICIPLE_UNPACK_TREE",
-          "explanationDe": "Partizip II (‚beschlossene‘) = passiv/abgeschlossen. Auflösung: Relativsatz mit Perfekt-Passiv.",
-          "explanationEn": "Partizip II = passive/completed. Unpack: relative clause with perfect passive.",
-          "trapNote": "Partizip I (‚beschließende‘) wäre aktiv – falsch hier."
+          "explanationDe": "Die Auflösung nennt den Handelnden im aktiven Relativsatz im Perfekt: „die der Bundestag beschlossen hat“. Das Partizipialattribut beschreibt hier die beschlossene Haushaltssperre.",
+          "explanationEn": "Die Auflösung nennt den Handelnden im aktiven Relativsatz im Perfekt: „die der Bundestag beschlossen hat“. Das Partizipialattribut beschreibt hier die beschlossene Haushaltssperre.",
+          "trapNote": "Die gegebene Auflösung ist Aktiv, nicht Perfekt-Passiv. Ein anderes Partizip II, etwa „eingetroffen“, kann ein abgeschlossenes aktives Geschehen bezeichnen."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",
@@ -674,18 +674,18 @@
           "difficulty": 3,
           "archetype": "PARTICIPLE_AGREEMENT",
           "promptDe": "Lösen Sie das Gerundivum auf: ‚Die zwingend einzuhaltenden Kohärenzzeiten…‘",
-          "contextSnippet": "Die zwingend einzuhaltenden Kohärenzzeiten betragen derzeit nur Mikrosekunden.",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nDie zwingend einzuhaltenden Kohärenzzeiten betragen derzeit nur Mikrosekunden.",
           "options": [
-            "Die Kohärenzzeiten, die bereits eingehalten wurden.",
-            "Die Kohärenzzeiten, die zwingend eingehalten werden müssen.",
-            "Die Kohärenzzeiten, die das System aktiv einhält.",
-            "Die Kohärenzzeiten, auf die verzichtet werden kann."
+            "Die Kohärenzzeiten, die von dem System bereits eingehalten wurden.",
+            "Die Kohärenzzeiten, die das System von sich aus aktiv einhält.",
+            "Die Kohärenzzeiten, auf die man im Experiment verzichten kann.",
+            "Die Kohärenzzeiten, die zwingend eingehalten werden müssen."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "visualDiagram": "PARTICIPLE_UNPACK_TREE",
-          "explanationDe": "‚zu + Partizip I‘ (einzuhaltende) = passive Notwendigkeit/Möglichkeit (‚muss/kann … werden‘).",
-          "explanationEn": "Gerundivum (zu + Partizip I) = passive modality (must/can be done).",
-          "trapNote": "Nicht mit aktivem Präsens oder Perfekt verwechseln!"
+          "explanationDe": "Das Gerundivum ist „zu + Partizip I“. Im vorliegenden Kontext verlangt „zwingend“ die Notwendigkeitslesart: „die eingehalten werden müssen“.",
+          "explanationEn": "Das Gerundivum ist „zu + Partizip I“. Im vorliegenden Kontext verlangt „zwingend“ die Notwendigkeitslesart: „die eingehalten werden müssen“.",
+          "trapNote": "Ohne Kontext können Gerundivkonstruktionen verschiedene modale Lesarten haben. Hier entscheidet die ausdrückliche Einschränkung „zwingend“."
         },
         {
           "id": "auth_swr_wissen_10_q2",
@@ -693,18 +693,18 @@
           "difficulty": 3,
           "archetype": "MOOD_MODALITY",
           "promptDe": "Was drückt ‚dürfte‘ in: ‚Der Durchbruch dürfte noch 5 Jahre dauern‘ aus?",
-          "contextSnippet": "Experten sagen, der Durchbruch dürfte noch 5 Jahre dauern.",
+          "contextSnippet": "KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge.\n\nFiktiver Beispielsatz einer Fachperson: „Der Durchbruch dürfte noch fünf Jahre dauern.“",
           "options": [
-            "Der Durchbruch hat die Erlaubnis, in 5 Jahren zu kommen.",
-            "Der Durchbruch muss nach Vorschrift in 5 Jahren kommen.",
-            "Die Experten halten einen Durchbruch in ca. 5 Jahren für wahrscheinlich, sind aber nicht sicher.",
-            "Die Experten wissen sicher, dass der Durchbruch in 5 Jahren kommt."
+            "Der Durchbruch hat die Erlaubnis der zuständigen Behörde, in etwa fünf Jahren zu kommen.",
+            "Die Experten halten den Durchbruch in etwa fünf Jahren für wahrscheinlich, nicht für sicher.",
+            "Der Durchbruch muss nach den geltenden Vorschriften spätestens in fünf Jahren erreicht werden.",
+            "Die Experten wissen mit absoluter Sicherheit, dass der Durchbruch in genau fünf Jahren kommt."
           ],
-          "correctIndex": 2,
+          "correctIndex": 1,
           "visualDiagram": "KONJUNKTIV_SPECTRUM",
-          "explanationDe": "Epistemisches ‚dürfte‘ = vorsichtige Einschätzung, keine Erlaubnis, keine Gewissheit.",
-          "explanationEn": "Epistemic 'dürfte' = cautious estimate, not permission, not certainty.",
-          "trapNote": "Nicht mit deontischem ‚dürfen‘ (Erlaubnis) verwechseln."
+          "explanationDe": "„Dürfte“ markiert hier eine vorsichtige Wahrscheinlichkeitseinschätzung, keine Erlaubnis und keinen sicheren Termin.",
+          "explanationEn": "„Dürfte“ markiert hier eine vorsichtige Wahrscheinlichkeitseinschätzung, keine Erlaubnis und keinen sicheren Termin.",
+          "trapNote": "Der Beispielsatz ist keine aktuelle Prognose zu einer realen Technologie."
         }
       ],
       "speakingReactionPromptDe": "Fasse die tatsächlich gehörte Folge in zwei Minuten zusammen. Trenne die Hauptaussage, zwei konkrete Belege und deine eigene Einschätzung. Benenne ausdrücklich, was du nicht sicher verstanden hast.",

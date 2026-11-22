@@ -11,7 +11,7 @@
       "difficulty": "C1.2",
       "visualSceneType": "POWERTRAIN_SIGNAL_FLOW",
       "learningObjective": "Vor Professor und Kommilitonen erklären, warum das 1D-Simulationsmodell beim Kaltstart 12 % neben dem Rollenprüfstand liegt.",
-      "germanInput": "Im Antriebslabor der Hochschule Esslingen hakt der Professor mitten in Ihrer Folie ein, warum Messung und GT-Power/Simulink-Modell im Warmlauf auseinanderlaufen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm Antriebslabor der Hochschule Esslingen hakt der Professor mitten in Ihrer Folie ein, warum Messung und GT-Power/Simulink-Modell im Warmlauf auseinanderlaufen. Im fiktiven Versuchsprotokoll ist der Nullpunkt durch eine Referenzprüfung kontrolliert. Ab Sekunde 90 nähern sich beide Kurven auf etwa ein Prozent an. Als noch zu prüfende Erklärung nennt das Team vereinfachte Kaltreibungsannahmen; nicht alle Messfehler sind damit ausgeschlossen.",
       "audioRequirements": {
         "deliveryStyle": "Prüfendes Hochschul-Kolloquium mit direktem Unterbrechen",
         "speakerCount": 2,
@@ -20,16 +20,38 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Prof. Dr. Hartmann", "role": "Laborleiter Verbrennungs- & Hybridtechnik", "personality": "Scharfsinnig, allergisch gegen Ausreden", "variety": "Süddeutsch-Standard" },
-        { "name": "Kommilitone Niklas", "role": "Masterstudent", "personality": "Wirft Messfehler-Verdacht ein", "variety": "Standarddeutsch" }
+        {
+          "name": "Prof. Dr. Hartmann",
+          "role": "Laborleiter Verbrennungs- & Hybridtechnik",
+          "personality": "Scharfsinnig, allergisch gegen Ausreden",
+          "variety": "Süddeutsch-Standard"
+        },
+        {
+          "name": "Kommilitone Niklas",
+          "role": "Masterstudent",
+          "personality": "Wirft Messfehler-Verdacht ein",
+          "variety": "Standarddeutsch"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Prof. Dr. Hartmann", "line": "Moment mal, stoppen Sie kurz auf Folie sieben: Zwischen Sekunde zwanzig und achtzig klaffen Simulation und Prüfstand um satte zwölf Prozent auseinander — wie erklären Sie sich diesen Offset?", "cue": "Direkte Unterbrechung mitten im Vortrag" },
-        { "speaker": "Kommilitone Niklas", "line": "War da vielleicht einfach der Drehmomentmessflansch beim Kaltstart noch nicht sauber genullt?", "cue": "Nebenspur durch Kommilitonen" }
+        {
+          "speaker": "Prof. Dr. Hartmann",
+          "line": "Moment mal, stoppen Sie kurz auf Folie sieben: Zwischen Sekunde zwanzig und achtzig klaffen Simulation und Prüfstand um satte zwölf Prozent auseinander — wie erklären Sie sich diesen Offset?",
+          "cue": "Direkte Unterbrechung mitten im Vortrag"
+        },
+        {
+          "speaker": "Kommilitone Niklas",
+          "line": "War da vielleicht einfach der Drehmomentmessflansch beim Kaltstart noch nicht sauber genullt?",
+          "cue": "Nebenspur durch Kommilitonen"
+        }
       ],
       "transcript": "Prof. Hartmann: Zwischen Sekunde 20 und 80 klaffen Simulation und Prüfstand um 12 Prozent auseinander — wie erklären Sie diesen Offset? Niklas: War der Messflansch noch nicht sauber genullt?",
       "connectedSpeechReductions": [
-        { "spoken": "klaffen ... um satte zwölf Prozent auseinander", "standard": "weichen um volle zwölf Prozent voneinander ab", "note": "Anschauliches akademisches Verb 'auseinanderklaffen'" }
+        {
+          "spoken": "klaffen ... um satte zwölf Prozent auseinander",
+          "standard": "weichen um volle zwölf Prozent voneinander ab",
+          "note": "Anschauliches akademisches Verb 'auseinanderklaffen'"
+        }
       ],
       "vocabulary": [
         "auf vereinfachende Modellannahmen zurückzuführen sein",
@@ -38,27 +60,29 @@
         "das Kennfeld im Warmlauf nachkalibrieren"
       ],
       "usefulExpressions": [
-        "Einen Nullpunktdrift am Messflansch konnten wir über die Referenzmessung ausschließen — die Abweichung geht vielmehr darauf zurück, dass unser Basismodell die erhöhte Getriebereibung unterhalb von zwanzig Grad Öltemperatur noch stationär annähert.",
-        "Sobald das Öl ab Sekunde neunzig auf Betriebstemperatur kommt, decken sich beide Kurven wieder bis auf ein Prozent."
+        "Die Referenzprüfung spricht gegen einen Nullpunktfehler; andere Fehlerquellen sind gesondert zu prüfen.",
+        "Die vereinfachte Kaltreibung ist eine mögliche Erklärung, die wir im nächsten Modellvergleich untersuchen."
       ],
       "grammarPatterns": [
-        "Fehlerspur ausschließen + wahre Ursache benennen: [Hypothese A] konnten wir ausschließen — die Abweichung ist vielmehr darauf zurückzuführen, dass [Ursache B]."
+        "Befund und Hypothese trennen: [Prüfbefund] spricht gegen [Hypothese A]; [Hypothese B] bleibt zu untersuchen."
       ],
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Was demonstriert im Ingenieurs-Kolloquium höchste fachliche und sprachliche Reife?",
+          "question": "Welche Antwort trennt die gegebenen Befunde am klarsten von einer noch zu prüfenden Erklärung?",
           "options": [
-            "Sofort der Vermutung des Messfehlers zuzustimmen, ohne es geprüft zu haben.",
-            "Den Messfehler begründet auszuschließen, die physikalische Modellgrenze präzise zu benennen und auf die Konvergenz im warmen Zustand zu verweisen.",
-            "Die Folie schnell weiterzuklicken.",
-            "Zu sagen, dass Simulationen nie stimmen."
+            "Der Vermutung des Messfehlers sofort und völlig ungeprüft zuzustimmen.",
+            "Nullpunktprüfung nennen, eine Modellhypothese erläutern und weitere Tests ableiten.",
+            "Die Folie schnell weiterzuklicken und das unangenehme Thema einfach zu überspringen.",
+            "Zu behaupten, dass Simulationsmodelle in der Praxis ohnehin nie stimmen."
           ],
           "correctIndex": 1,
-          "acceptableInterpretations": ["Messdrift ausschließen + Kaltreibungs-Modellgrenze benennen + Konvergenz ab 90s zeigen"]
+          "acceptableInterpretations": [
+            "Das Protokoll nennt eine Referenzprüfung und die spätere Annäherung der Kurven. Die Kaltreibung bleibt eine Hypothese; andere Messfehler sind nicht pauschal ausgeschlossen."
+          ]
         }
       ],
-      "speakingTask": "Parieren Sie beide Einwürfe ruhig und strukturiert: Schließen Sie den Nullpunktfehler aus und führen Sie den Offset auf die vereinfachte Kaltreibungs-Modellierung zurück.",
+      "speakingTask": "Nenne den gegebenen Prüfungsbefund, kennzeichne die Modellannahme als Hypothese und schlage den nächsten Prüfschritt vor.",
       "interactionTask": "Prof. Hartmann nickt: ‚Und welchen nächsten Schritt leiten Sie daraus für Ihre Masterarbeit ab?‘ Antworten Sie in einem präzisen Zielsatz.",
       "expectedResponseCharacteristics": [
         "Verwendung von ‚zurückzuführen sein auf‘ oder ‚zurückgehen auf‘",
@@ -66,14 +90,19 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Der Sensor war richtig kalibriert. Der Unterschied kommt, weil unser Modell kaltes Getriebeöl noch zu einfach rechnet.",
-        "verdict": "Inhaltlich auf den Punkt! Mit ‚auf vereinfachte Reibungsannahmen im Warmlauf zurückgehen‘ klingen Sie wie ein Doktorand."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Souverän im Kolloquium (C1+)", "text": "Den Messflansch haben wir vorab geprüft, einen Nullpunktdrift können wir also ausschließen. Der Offset geht vielmehr darauf zurück, dass unser 1D-Modell die temperaturabhängigen Schleppverluste im kalten Getriebeöl bislang unterschätzt — ab achtzig Sekunden liegen Simulation und Messung ja wieder nahezu deckungsgleich übereinander." },
-        { "register": "Prägnant & fokussiert", "text": "Messtechnisch ist das Signal sauber; die Lücke entsteht durch die vereinfachte Kaltreibungs-Kennlinie im Modell, die wir im nächsten Schritt temperaturabhängig nachschärfen." }
+        {
+          "register": "Sachlich im Kolloquium",
+          "text": "Die Referenzprüfung spricht gegen einen Nullpunktfehler am Messflansch. Die vereinfachte Kaltreibung könnte einen Teil des Offsets erklären; diese Annahme müssen wir gesondert prüfen. Dass sich die Kurven ab Sekunde 90 annähern, ist ein weiterer Befund, aber noch kein allgemeiner Ausschluss anderer Ursachen."
+        }
       ],
-      "errorClassifications": ["INTERACTION", "SENTENCE_FORMULATION"],
-      "correctionGuidance": "‚Auf X zurückgehen / auf X zurückzuführen sein‘ + ‚nahezu deckungsgleich liegen‘ sind Goldwert für jede technische Präsentation in Deutschland.",
+      "errorClassifications": [
+        "INTERACTION",
+        "SENTENCE_FORMULATION"
+      ],
+      "correctionGuidance": "Bewerte die Trennung von Messbefund und Hypothese. Eine plausible Modellgeschichte ist kein Nachweis der Ursache.",
       "transferTask": "Wenden Sie dieselbe Struktur im Mercedes-Teammeeting bei einer Abweichung zwischen WLTP-Rolle und RDE-Straßenfahrt an.",
       "delayedRetrievalTarget": "auf vereinfachte Modellannahmen zurückzuführen sein / nahezu deckungsgleich liegen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 15d"
@@ -88,8 +117,8 @@
       "subRegister": "Erprobungsfahrt auf der Teststrecke (Beifahrersitz-Dialog)",
       "difficulty": "C1.1",
       "visualSceneType": "POWERTRAIN_SIGNAL_FLOW",
-      "learningObjective": "Während der realen Messfahrt im Auto spontan beschreiben, was sich unharmonisch anfühlt, und direkt den passenden Kalibrierparameter benennen.",
-      "germanInput": "Auf der Erprobungsrunde bremst Ihr Betreuer scharf vor der Kehre an; die Rückschaltung 4→3 im Doppelkupplungsgetriebe fühlt sich ruppig an.",
+      "learningObjective": "Subjektives Fahrgefühl präzise wiedergeben, eine technische Vermutung als solche kennzeichnen und eine Messprüfung anregen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAuf der Erprobungsrunde bremst Ihr Betreuer scharf vor der Kehre an; die Rückschaltung 4→3 im Doppelkupplungsgetriebe fühlt sich ruppig an.",
       "audioRequirements": {
         "deliveryStyle": "Spontanes Gespräch im fahrenden Erprobungsfahrzeug",
         "speakerCount": 2,
@@ -98,16 +127,38 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Bernd (Fahrversuch)", "role": "Erfahrener Erprobungsfahrer", "personality": "Fühlt jede Millisekunde im Sitz", "variety": "Schwäbisch" },
-        { "name": "Lisa (TCU-Applikation)", "role": "Getriebeapplikateurin", "personality": "Schaut hinten aufs INCA/ETAS-Laptop", "variety": "Standarddeutsch" }
+        {
+          "name": "Bernd (Fahrversuch)",
+          "role": "Erfahrener Erprobungsfahrer",
+          "personality": "Fühlt jede Millisekunde im Sitz",
+          "variety": "Schwäbisch"
+        },
+        {
+          "name": "Lisa (TCU-Applikation)",
+          "role": "Getriebeapplikateurin",
+          "personality": "Schaut hinten aufs INCA/ETAS-Laptop",
+          "variety": "Standarddeutsch"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Bernd (Fahrversuch)", "line": "Hoi, habt ihr des grad g'merkt beim Anbremsen in den Dritten runter? Da haut's dir kurz richtig 'nen Schlag ins Kreuz!", "cue": "Subjektiver Fahreindruck auf Schwäbisch" },
-        { "speaker": "Lisa (TCU-Applikation)", "line": "Ich seh den Peak im Schleppmoment-Trace — du hast den Zwischengas-Stoß gestern bedatet, was würdest du für den nächsten Lauf anpassen?", "cue": "Sofortige Kalibrierfrage im rollenden Auto" }
+        {
+          "speaker": "Bernd (Fahrversuch)",
+          "line": "Hoi, habt ihr des grad g'merkt beim Anbremsen in den Dritten runter? Da haut's dir kurz richtig 'nen Schlag ins Kreuz!",
+          "cue": "Subjektiver Fahreindruck auf Schwäbisch"
+        },
+        {
+          "speaker": "Lisa (TCU-Applikation)",
+          "line": "Ich seh den Peak im Schleppmoment-Trace — du hast den Zwischengas-Stoß gestern bedatet, was würdest du für den nächsten Lauf anpassen?",
+          "cue": "Sofortige Kalibrierfrage im rollenden Auto"
+        }
       ],
       "transcript": "Bernd: Habt ihr des g'merkt beim Anbremsen in den Dritten runter? Da haut's dir kurz 'nen Schlag ins Kreuz! Lisa: Du hast den Zwischengas-Stoß bedatet — was würdest du für den nächsten Lauf anpassen?",
       "connectedSpeechReductions": [
-        { "spoken": "haut's dir kurz 'nen Schlag ins Kreuz", "standard": "entsteht ein deutlicher Längsruck im Antriebsstrang", "note": "Typischer Erprobungsjargon für Schaltstoß" }
+        {
+          "spoken": "haut's dir kurz 'nen Schlag ins Kreuz",
+          "standard": "entsteht ein deutlicher Längsruck im Antriebsstrang",
+          "note": "Typischer Erprobungsjargon für Schaltstoß"
+        }
       ],
       "vocabulary": [
         "die öffnende und schließende Kupplung sauber überschneiden",
@@ -116,42 +167,49 @@
         "im nächsten Durchlauf sanfter einblenden"
       ],
       "usefulExpressions": [
-        "Ja, den Ruck hat man deutlich gespürt — der Zwischengasstoß kam bei der hohen Verzögerung geschätzt fünfzig Millisekunden zu spät, dadurch war die Drehzahldifferenz beim Schließen noch zu groß.",
-        "Lass uns für die nächste Runde die Vorsteuerung beim Anbremsen etwas früher auslösen und den Kupplungsaufbau minimal flacher einblenden."
+        "Den Ruck habe ich ebenfalls gespürt; aus dem Eindruck allein kann ich die Ursache noch nicht festlegen.",
+        "Lass uns den zeitlichen Verlauf der relevanten Signale prüfen, bevor wir eine Änderung vorschlagen."
       ],
       "grammarPatterns": [
-        "Ursache-Wirkungs-Kurzform im Auto: [Symptom bestätigen] — [Ursache] kam zu spät, dadurch [physikalische Folge]. Lass uns [Parameter anpassen]."
+        "Beobachtung und Vermutung trennen: [Symptom] war spürbar. Eine mögliche Erklärung wäre [Hypothese]; dafür müssten wir [Messung] prüfen."
       ],
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Welche Übersetzungsleistung vollziehen Sie hier zwischen Bernd (Fahrer) und Lisa (INCA-Laptop)?",
+          "question": "Welche sprachliche Leistung verbindet Bernds Eindruck mit der technischen Klärung durch Lisa?",
           "options": [
-            "Sie bitten Bernd, langsamer zu fahren.",
-            "Sie übersetzen Bernds subjektiven Fahreindruck (‚Schlag ins Kreuz‘) unmittelbar in die physikalische Ursache (Rest-Drehzahldifferenz) und eine konkrete Kennfeld-Änderung.",
-            "Sie schalten das Getriebe auf Manuell um.",
-            "Sie brechen die Messfahrt ab."
+            "Das Fahrgefühl präzise beschreiben und eine überprüfbare technische Hypothese formulieren.",
+            "Das Getriebe für den nächsten Messlauf auf manuellen Betrieb umschalten.",
+            "Bernd bitten, vor der Kehre künftig deutlich früher und viel langsamer zu fahren.",
+            "Die komplette Messfahrt aus Sicherheitsgründen an dieser Stelle abbrechen."
           ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Subjektiven Ruck in Drehzahldifferenz & Kupplungs-/Zwischengas-Timing übersetzen"]
+          "correctIndex": 0,
+          "acceptableInterpretations": [
+            "Der Ruck ist die Beobachtung. Eine konkrete Ursache oder Kalibrieränderung lässt sich aus dem kurzen Dialog allein nicht nachweisen."
+          ]
         }
       ],
-      "speakingTask": "Bestätigen Sie Bernds Eindruck in einem natürlichen Satz und geben Sie Lisa sofort die konkrete Parameter-Anpassung für die nächste Runde durch.",
-      "interactionTask": "Nach dem Flash läuft die Schaltung butterweich; Bernd ruft: ‚Sauber, des isch ein Unterschied wie Tag und Nacht!‘ Reagieren Sie kurz kollegial.",
+      "speakingTask": "Bestätige den beobachteten Ruck. Formuliere eine mögliche Ursache vorsichtig und frage nach den Messdaten, statt einen beliebigen Kalibrierwert vorzugeben.",
+      "interactionTask": "Nach der Datensichtung soll eine Änderung diskutiert werden. Formuliere einen Vorschlag unter dem Vorbehalt des freigegebenen Prüf- und Sicherheitsverfahrens.",
       "expectedResponseCharacteristics": [
-        "Flüssige Verknüpfung von Fahrgefühl und Applikationssprache",
-        "Kein Zögern im Live-Fahrversuch"
+        "Fahrgefühl von gesicherter Ursache unterscheiden",
+        "Keine erfundenen Millisekunden oder garantierte Abhilfe"
       ],
       "understandableBaseline": {
         "userPhrase": "Ja, man hat den Ruck gespürt. Das Zwischengas war etwas zu spät, wir geben es in der nächsten Runde früher.",
-        "verdict": "Sofort arbeitsfähig im Versuchsfahrzeug! Mit ‚Drehzahldifferenz abbauen‘ und ‚flacher einblenden‘ treffen Sie den Originalton aus Affalterbach/Weissach."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Authentischer Fahrversuchs-Dialog", "text": "Deutlich gespürt, ja! Bei dem steilen Bremsgradienten kam der Zwischengasstoß einen Tick zu spät, sodass die Kupplung noch gegen Differenzdrehzahl geschlossen hat — lass uns den Trigger früher setzen und das Moment weicher einblenden." },
-        { "register": "Knapp für den schnellen Re-Flash", "text": "Genau, da hat die Synchronisation beim Runterschalten nicht ganz gereicht. Zieh die Zwischengas-Anforderung bitte dreißig Millisekunden vor, dann fahren wir die Kehre direkt noch mal." }
+        {
+          "register": "Sachlich im Versuchsgespräch",
+          "text": "Den Ruck habe ich auch gespürt. Ob die Drehzahlanpassung oder der Kupplungsverlauf dazu beigetragen hat, würde ich zuerst anhand der synchronisierten Signale prüfen. Eine Änderung sollten wir erst nach der Auswertung und nach dem vorgesehenen Prüfverfahren festlegen."
+        }
       ],
-      "errorClassifications": ["ACTIVE_RETRIEVAL", "VOCABULARY"],
-      "correctionGuidance": "Verben wie ‚einblenden‘, ‚ausblenden‘, ‚vorziehen‘ und ‚bedaten‘ sind im deutschen Applikationsalltag tausendmal natürlicher als Lehrbuchverben.",
+      "errorClassifications": [
+        "ACTIVE_RETRIEVAL",
+        "VOCABULARY"
+      ],
+      "correctionGuidance": "Präzision bedeutet hier, Beobachtung und Hypothese zu unterscheiden. Weder ein souveräner Ton noch eine erfundene Parameterzahl ersetzt die Diagnose oder eine Freigabe.",
       "transferTask": "Beschreiben Sie nach demselben Muster ein kurzes Turboloch beim Herausbeschleunigen aus einer Haarnadelkurve.",
       "delayedRetrievalTarget": "das Moment weicher einblenden / gegen Differenzdrehzahl schließen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 5d -> 13d"
@@ -167,7 +225,7 @@
       "difficulty": "B2+ -> C1",
       "visualSceneType": "FUNINO_PITCH_SPLIT",
       "learningObjective": "Wenn eine Passübung wegen Standzeiten im kalten Regen kippt, blitzschnell mit dem Co-Trainer umstellen und die Kinder in 2 klaren Sätzen aktivieren.",
-      "germanInput": "Dienstagabend beim SV 1845 Esslingen: Es schüttet plötzlich, vier Kinder stehen frierend in der Schlange an den Hütchen, während der Haupttrainer noch Bälle holt.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDienstagabend beim SV 1845 Esslingen: Es schüttet plötzlich, vier Kinder stehen frierend in der Schlange an den Hütchen, während der Haupttrainer noch Bälle holt.",
       "audioRequirements": {
         "deliveryStyle": "Wind- und Platzdynamik, schnelle Abstimmung am Seitenrand",
         "speakerCount": 2,
@@ -176,16 +234,38 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Trainer Markus", "role": "Haupttrainer F-Jugend", "personality": "Dankbar für Eigeninitiative", "variety": "Schwäbisch-Standard" },
-        { "name": "Tim (8 Jahre)", "role": "F-Jugend-Spieler", "personality": "Friert, will kicken statt warten", "variety": "Süddeutsch" }
+        {
+          "name": "Trainer Markus",
+          "role": "Haupttrainer F-Jugend",
+          "personality": "Dankbar für Eigeninitiative",
+          "variety": "Schwäbisch-Standard"
+        },
+        {
+          "name": "Tim (8 Jahre)",
+          "role": "F-Jugend-Spieler",
+          "personality": "Friert, will kicken statt warten",
+          "variety": "Süddeutsch"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Tim (8 Jahre)", "line": "Trainer, mir isch voll kalt, wann bin ich endlich wieder dran?!", "cue": "Ehrliches Signal: Zu viel Standzeit!" },
-        { "speaker": "Trainer Markus", "line": "Recht hat er — bei dem Sauwetter frieren uns die Kids in der Passform ein. Stell du grad um, ich steck sofort die Hütchen um!", "cue": "Sofortige Führungsübergabe an Sie" }
+        {
+          "speaker": "Tim (8 Jahre)",
+          "line": "Trainer, mir isch voll kalt, wann bin ich endlich wieder dran?!",
+          "cue": "Ehrliches Signal: Zu viel Standzeit!"
+        },
+        {
+          "speaker": "Trainer Markus",
+          "line": "Recht hat er — bei dem Sauwetter frieren uns die Kids in der Passform ein. Stell du grad um, ich steck sofort die Hütchen um!",
+          "cue": "Sofortige Führungsübergabe an Sie"
+        }
       ],
       "transcript": "Tim: Trainer, mir isch voll kalt, wann bin ich wieder dran? Markus: Bei dem Sauwetter frieren uns die Kids in der Passform ein — stell du grad um!",
       "connectedSpeechReductions": [
-        { "spoken": "stell du grad um", "standard": "organisiere du die Übung bitte spontan um", "note": "Kurzes Vertrauenssignal auf dem Platz" }
+        {
+          "spoken": "stell du grad um",
+          "standard": "organisiere du die Übung bitte spontan um",
+          "note": "Kurzes Vertrauenssignal auf dem Platz"
+        }
       ],
       "vocabulary": [
         "Standzeiten komplett streichen",
@@ -205,13 +285,15 @@
           "type": "SITUATIONAL_UNDERSTANDING",
           "question": "Worauf kommt es bei der Kinderansprache im strömenden Regen sprachlich an?",
           "options": [
-            "Eine dreiminütige taktische Erklärung im Stehen abhalten.",
-            "Maximal 15 Sekunden Sprechzeit, glasklare Team-/Feldzuweisung und sofortiger Bewegungsimpuls.",
-            "Das Training kommentarlos abbrechen.",
-            "Komplexe Nominalisierungen verwenden."
+            "Eine ausführliche, dreiminütige taktische Erklärung im strömenden Regen abhalten.",
+            "Das Training kommentarlos abbrechen und alle Kinder sofort nach Hause schicken.",
+            "Fünfzehn Sekunden Sprechzeit, klare Teamzuweisung, sofortiger Bewegungsimpuls für alle.",
+            "Besonders komplexe Nominalisierungen und Fachbegriffe für die Ansprache verwenden."
           ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Kurze Kommandos unter 15 Sekunden + sofortige Spielbewegung für alle"]
+          "correctIndex": 2,
+          "acceptableInterpretations": [
+            "Kurze Kommandos unter 15 Sekunden + sofortige Spielbewegung für alle"
+          ]
         }
       ],
       "speakingTask": "Geben Sie erst Markus in 1 Satz den methodischen Plan (Standzeiten weg → paralleles 3v3) und rufen Sie dann in 2 kurzen Sätzen die Kinder ins Spiel.",
@@ -222,13 +304,22 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Markus, wir machen lieber zwei kleine Spiele ohne Warten. Jungs, kein Warten mehr, drei gegen drei auf beide Felder, sofort starten!",
-        "verdict": "Sofort wirksam auf dem Platz! Mit ‚Standzeiten auflösen‘ (zu Markus) und ‚Auf mein Signal rollt sofort der nächste Ball!‘ (zu den Kids) sitzt der Doppel-Register-Switch perfekt."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Perfekter Doppel-Switch (Trainer + Kids)", "text": "Markus, lass uns die Standzeiten sofort rausnehmen und parallel Drei-gegen-Drei spielen. — Jungs, alle zu mir: Kein Anstehen mehr! Gelb gegen Blau hier, Rot gegen Grün drüben, und jedes mutige Dribbling durchs Tor zählt doppelt — Feuer frei!" },
-        { "register": "Knapp & energiegeladen", "text": "Markus, steck kurz das zweite Minifeld auf, damit alle gleichzeitig in Aktion sind. — Auf geht's Jungs, jeder schnappt sich seinen Partner, sofort Drei-gegen-Drei ohne Pause!" }
+        {
+          "register": "Perfekter Doppel-Switch (Trainer + Kids)",
+          "text": "Markus, lass uns die Standzeiten sofort rausnehmen und parallel Drei-gegen-Drei spielen. — Jungs, alle zu mir: Kein Anstehen mehr! Gelb gegen Blau hier, Rot gegen Grün drüben, und jedes mutige Dribbling durchs Tor zählt doppelt — Feuer frei!"
+        },
+        {
+          "register": "Knapp & energiegeladen",
+          "text": "Markus, steck kurz das zweite Minifeld auf, damit alle gleichzeitig in Aktion sind. — Auf geht's Jungs, jeder schnappt sich seinen Partner, sofort Drei-gegen-Drei ohne Pause!"
+        }
       ],
-      "errorClassifications": ["REGISTER", "ACTIVE_RETRIEVAL"],
+      "errorClassifications": [
+        "REGISTER",
+        "ACTIVE_RETRIEVAL"
+      ],
       "correctionGuidance": "DFB-Ausbilder achten bei Lehrproben extrem auf ‚Netto-Bewegungszeit‘ und ‚Sprechökonomie‘: Kurz, positiv, handlungsauslösend!",
       "transferTask": "Formulieren Sie eine 20-sekündige Trinkpausen-Frage, mit der die Kinder selbst entdecken, warum das breite Auffächern mehr Tore bringt.",
       "delayedRetrievalTarget": "Standzeiten komplett rausnehmen / auf mein Signal kommt sofort der nächste Ball",
@@ -245,7 +336,7 @@
       "difficulty": "Goethe C1",
       "visualSceneType": "FUNINO_PITCH_SPLIT",
       "learningObjective": "Nach einer eigenen Lehrprobe Stärken und einen konkreten Optimierungspunkt (Feldgröße / Provokationsregel) souverän selbst benennen, bevor der Prüfer kritisiert.",
-      "germanInput": "Auf der Sportschule Ruit (nahe Esslingen) fragt der WFV-Ausbilder nach Ihrer 20-minütigen Lehrprobe: ‚Wie schätzen Sie Ihre Einheit im Rückblick selbst ein?‘",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAuf der Sportschule Ruit (nahe Esslingen) fragt der WFV-Ausbilder nach Ihrer 20-minütigen Lehrprobe: ‚Wie schätzen Sie Ihre Einheit im Rückblick selbst ein?‘",
       "audioRequirements": {
         "deliveryStyle": "Konstruktives, aber präzises Verbandsprüfer-Gespräch",
         "speakerCount": 2,
@@ -254,16 +345,38 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Ausbilder Krauß (WFV)", "role": "DFB-/WFV-Lehrreferent", "personality": "Schätzt ehrliche Selbstreflexion und klare Methodik", "variety": "Schwäbisch-Standard" },
-        { "name": "Mitkandidatin Sarah", "role": "Trainerkollegin im Lehrgang", "personality": "Ergänzt Beobachtung zur Feldbreite", "variety": "Standarddeutsch" }
+        {
+          "name": "Ausbilder Krauß (WFV)",
+          "role": "DFB-/WFV-Lehrreferent",
+          "personality": "Schätzt ehrliche Selbstreflexion und klare Methodik",
+          "variety": "Schwäbisch-Standard"
+        },
+        {
+          "name": "Mitkandidatin Sarah",
+          "role": "Trainerkollegin im Lehrgang",
+          "personality": "Ergänzt Beobachtung zur Feldbreite",
+          "variety": "Standarddeutsch"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Ausbilder Krauß (WFV)", "line": "So, durchschnaufen! Ihr Schwerpunkt war ‚Flügelwechsel nach Ballgewinn‘ — nehmen Sie uns mal kurz mit: Was ist aufgegangen, und wo würden Sie beim zweiten Mal nachsteuern?", "cue": "Klassische Reflexionsfrage jeder Trainerlizenz-Prüfung" },
-        { "speaker": "Mitkandidatin Sarah", "line": "In den ersten fünf Minuten fand ich das Zentrum extrem eng, da kam fast kein Verlagerungspass durch.", "cue": "Konkreter Beobachtungspunkt aus der Gruppe" }
+        {
+          "speaker": "Ausbilder Krauß (WFV)",
+          "line": "So, durchschnaufen! Ihr Schwerpunkt war ‚Flügelwechsel nach Ballgewinn‘ — nehmen Sie uns mal kurz mit: Was ist aufgegangen, und wo würden Sie beim zweiten Mal nachsteuern?",
+          "cue": "Klassische Reflexionsfrage jeder Trainerlizenz-Prüfung"
+        },
+        {
+          "speaker": "Mitkandidatin Sarah",
+          "line": "In den ersten fünf Minuten fand ich das Zentrum extrem eng, da kam fast kein Verlagerungspass durch.",
+          "cue": "Konkreter Beobachtungspunkt aus der Gruppe"
+        }
       ],
       "transcript": "Ausbilder Krauß: Ihr Schwerpunkt war Flügelwechsel nach Ballgewinn — was ist aufgegangen, und wo würden Sie nachsteuern? Sarah: In den ersten fünf Minuten war das Zentrum extrem eng.",
       "connectedSpeechReductions": [
-        { "spoken": "nehmen Sie uns mal kurz mit", "standard": "erläutern Sie uns bitte Ihren Gedankengang", "note": "Moderne deutsche Moderations- & Coachingsprache" }
+        {
+          "spoken": "nehmen Sie uns mal kurz mit",
+          "standard": "erläutern Sie uns bitte Ihren Gedankengang",
+          "note": "Moderne deutsche Moderations- & Coachingsprache"
+        }
       ],
       "vocabulary": [
         "der rote Faden vom Aufwärmen bis zur Spielform war stimmig",
@@ -281,15 +394,17 @@
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Was überzeugt Lizenz-Ausbilder beim WFV/DFB im Reflexionsgespräch am meisten?",
+          "question": "Welche Reflexion verbindet in diesem Übungsgespräch Beobachtung und möglichen nächsten Schritt?",
           "options": [
-            "Alles als perfekt darzustellen und Fehler auf die Spieler zu schieben.",
-            "Sich komplett kleinzumachen.",
-            "Gelungenes kurz zu benennen, den Knackpunkt (Feldmaße / Provokationsregel) präzise zu diagnostizieren und sofort die methodische Stellschraube zu liefern.",
-            "Über Bundesliga-Schiedsrichter zu reden."
+            "Ausführlich und abseits des eigentlichen Themas über Bundesliga-Schiedsrichter diskutieren.",
+            "Alles als perfekt darzustellen und etwaige Fehler konsequent den Spielern zuzuschieben.",
+            "Sich vor dem Ausbilder komplett kleinmachen und für alles entschuldigen.",
+            "Gelungenes benennen, den Knackpunkt diagnostizieren, die methodische Stellschraube liefern."
           ],
-          "correctIndex": 2,
-          "acceptableInterpretations": ["Eigene Beobachtungsschärfe zeigen + konkrete methodische Stellschraube (Feldbreite/Regel) benennen"]
+          "correctIndex": 3,
+          "acceptableInterpretations": [
+            "Eine konkrete Beobachtung und ein begründeter nächster Schritt sind nachvollziehbarer als pauschales Lob oder Schuldzuweisung. Die Szene behauptet keine offizielle WFV-/DFB-Bewertung."
+          ]
         }
       ],
       "speakingTask": "Reflektieren Sie Ihre Einheit in 3 klaren Sätzen: Positiver roter Faden, ehrliche Analyse der anfangs zu geringen Feldbreite und konkrete Anpassung fürs nächste Mal.",
@@ -300,13 +415,22 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Die Motivation war gut, aber Sarah hat recht: Das Feld war am Anfang zu schmal. Nächstes Mal mache ich es direkt breiter für mehr Flügelwechsel.",
-        "verdict": "Ehrlich und methodisch klar! Mit ‚roter Faden‘, ‚über die Feldbreite steuern‘ und ‚Anreize setzen‘ bestehen Sie jedes WFV-Reflexionsgespräch mit Bravour."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Souverän auf der Sportschule Ruit (C1)", "text": "Von der Aktivierung und dem roten Faden her bin ich zufrieden, zumal wir im Schlussteil viele echte Verlagerungen gesehen haben. Sarah hat aber völlig recht: In den ersten fünf Minuten hatte ich das Feld zu schmal bemessen — beim nächsten Mal würde ich die Außenzonen sofort breiter stecken, damit sich der Flügelwechsel für die Spieler räumlich auch lohnt." },
-        { "register": "Prägnant & selbstbewusst", "text": "Die Spielidee kam bei den Jungs gut an, allerdings hat die enge Startgeometrie anfangs zu viele Ballverluste provoziert. Nachdem wir die Hütchen nach außen versetzt hatten, lief der Ball deutlich sauberer in den freien Halbraum." }
+        {
+          "register": "Souverän auf der Sportschule Ruit (C1)",
+          "text": "Von der Aktivierung und dem roten Faden her bin ich zufrieden, zumal wir im Schlussteil viele echte Verlagerungen gesehen haben. Sarah hat aber völlig recht: In den ersten fünf Minuten hatte ich das Feld zu schmal bemessen — beim nächsten Mal würde ich die Außenzonen sofort breiter stecken, damit sich der Flügelwechsel für die Spieler räumlich auch lohnt."
+        },
+        {
+          "register": "Prägnant & selbstbewusst",
+          "text": "Die Spielidee kam bei den Jungs gut an, allerdings hat die enge Startgeometrie anfangs zu viele Ballverluste provoziert. Nachdem wir die Hütchen nach außen versetzt hatten, lief der Ball deutlich sauberer in den freien Halbraum."
+        }
       ],
-      "errorClassifications": ["GRAMMAR_UNDER_PRESSURE", "VOCABULARY"],
+      "errorClassifications": [
+        "GRAMMAR_UNDER_PRESSURE",
+        "VOCABULARY"
+      ],
       "correctionGuidance": "Das Verb ‚nachsteuern‘ (im laufenden Prozess gezielt korrigieren) funktioniert sowohl im Fußball-Coaching als auch in Mercedes-Projekten erstklassig!",
       "transferTask": "Übertragen Sie dieselbe Reflexionsstruktur auf ein Vorstellungs- oder Feedbackgespräch nach Ihrem Praktikum.",
       "delayedRetrievalTarget": "rechtzeitig über die Rahmenbedingungen nachsteuern / der rote Faden war stimmig",
@@ -323,7 +447,7 @@
       "difficulty": "B2+ -> C1",
       "visualSceneType": "PARTICLE_TONE_DIAL",
       "learningObjective": "Auf eine spontane Einladung natürlich, herzlich und idiomatisch reagieren (inklusive Zeitfenster oder Mitbringsel-Angebot), statt steif wie in einer E-Mail zu klingen.",
-      "germanInput": "Freitagnachmittag am Werkstor: Zwei Kollegen laden Sie spontan für Samstagabend zum Grillen in den Esslinger Weinbergen ein, Sie haben aber bis 18:30 Uhr noch ein Jugendturnier.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nFreitagnachmittag am Werkstor: Zwei Kollegen laden Sie spontan für Samstagabend zum Grillen in den Esslinger Weinbergen ein, Sie haben aber bis 18:30 Uhr noch ein Jugendturnier.",
       "audioRequirements": {
         "deliveryStyle": "Herzliches, schnelles Feierabend-Tempo",
         "speakerCount": 2,
@@ -332,17 +456,43 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Lukas", "role": "Praktikanten-Kollege", "personality": "Offen, gesellig", "variety": "Süddeutsch" },
-        { "name": "Hannah", "role": "Werkstudentin Fahrwerk", "personality": "Organisiert den Abend", "variety": "Standarddeutsch" }
+        {
+          "name": "Lukas",
+          "role": "Praktikanten-Kollege",
+          "personality": "Offen, gesellig",
+          "variety": "Süddeutsch"
+        },
+        {
+          "name": "Hannah",
+          "role": "Werkstudentin Fahrwerk",
+          "personality": "Organisiert den Abend",
+          "variety": "Standarddeutsch"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Lukas", "line": "Du, wir schmeißen morgen ab fünf oben auf'm Stückle in Esslingen den Grill an — hast Bock rumzukommen?", "cue": "Schwäbisches Wort 'Stückle' (= Gartengrundstück am Hang)" },
-        { "speaker": "Hannah", "line": "Komm voll gern vorbei! Sag einfach Bescheid, ob's bei dir zeitlich reinpasst und was du auf'n Rost legst.", "cue": "Offene, herzliche Einladung" }
+        {
+          "speaker": "Lukas",
+          "line": "Du, wir schmeißen morgen ab fünf oben auf'm Stückle in Esslingen den Grill an — hast Bock rumzukommen?",
+          "cue": "Schwäbisches Wort 'Stückle' (= Gartengrundstück am Hang)"
+        },
+        {
+          "speaker": "Hannah",
+          "line": "Komm voll gern vorbei! Sag einfach Bescheid, ob's bei dir zeitlich reinpasst und was du auf'n Rost legst.",
+          "cue": "Offene, herzliche Einladung"
+        }
       ],
       "transcript": "Lukas: Wir schmeißen morgen ab fünf oben auf'm Stückle in Esslingen den Grill an — hast Bock rumzukommen? Hannah: Sag einfach Bescheid, ob's zeitlich reinpasst!",
       "connectedSpeechReductions": [
-        { "spoken": "oben auf'm Stückle", "standard": "oben auf dem Gartengrundstück / Weinberggrundstück", "note": "Kultwort in Stuttgart/Esslingen: 'das Stückle'" },
-        { "spoken": "hast Bock rumzukommen", "standard": "hast du Lust vorbeizukommen", "note": "Alltägliche Einladungsformel unter Gleichaltrigen" }
+        {
+          "spoken": "oben auf'm Stückle",
+          "standard": "oben auf dem Gartengrundstück / Weinberggrundstück",
+          "note": "Kultwort in Stuttgart/Esslingen: 'das Stückle'"
+        },
+        {
+          "spoken": "hast Bock rumzukommen",
+          "standard": "hast du Lust vorbeizukommen",
+          "note": "Alltägliche Einladungsformel unter Gleichaltrigen"
+        }
       ],
       "vocabulary": [
         "voll gern dabei sein",
@@ -360,15 +510,17 @@
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Was ist im Raum Stuttgart/Esslingen mit ‚oben auf'm Stückle‘ gemeint?",
+          "question": "Was meint Lukas in diesem Dialog mit „oben auf dem Stückle“?",
           "options": [
-            "Ein Konferenzraum im 5. Stock.",
-            "Ein privates Freizeit- oder Obstbaumgrundstück am Hang / in den Weinbergen, auf dem man im Sommer grillt.",
-            "Ein Parkhaus in der Innenstadt.",
-            "Ein Theaterstück."
+            "Ein Konferenzraum im fünften Stock des neuen Werksgebäudes am Stadtrand.",
+            "Ein Theaterstück im Kleinen Haus am Rand der Altstadt.",
+            "Ein privates Garten- oder Obstgrundstück am Hang, auf dem man grillt.",
+            "Ein Parkhaus mitten in der Esslinger Innenstadt am Rathausplatz."
           ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Privates Gartengrundstück / Wiesengrundstück am Hang rund um Esslingen/Stuttgart"]
+          "correctIndex": 2,
+          "acceptableInterpretations": [
+            "Der Kontext beschreibt ein Garten- oder Obstgrundstück in den Weinbergen. Das Wort bezeichnet nicht grundsätzlich nur Hanggrundstücke."
+          ]
         }
       ],
       "speakingTask": "Nehmen Sie die Einladung herzlich an, kündigen Sie an, dass Sie wegen des Jugendturniers gegen 19:30 Uhr nachkommen, und bieten Sie aktiv etwas fürs Buffet an.",
@@ -379,15 +531,24 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Vielen Dank für die Einladung, ich komme sehr gerne um 19:30 Uhr nach meinem Fußballturnier und bringe Salat mit.",
-        "verdict": "Freundlich und klar — für Gleichaltrige fast einen Tick zu formell. Mit ‚Mega gern! Ich komm direkt nach dem Turnier nach‘ klingt es sofort nach echtem Freundeskreis."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Authentisch unter jungen Kollegen", "text": "Mega cool, da bin ich voll gern dabei! Ich hab bis halb sieben noch Turnier mit meinen Kids beim SV 1845, komm aber direkt danach hoch — soll ich noch frisches Brot und Hummus für alle mitbringen?" },
-        { "register": "Herzlich & unkompliziert", "text": "Klingt richtig gut, danke euch! Gegen halb acht schaff ich's locker nach dem Fußballplatz. Sagt kurz, was noch fehlt, damit ich nicht mit leeren Händen aufkreuze!" }
+        {
+          "register": "Authentisch unter jungen Kollegen",
+          "text": "Mega cool, da bin ich voll gern dabei! Ich hab bis halb sieben noch Turnier mit meinen Kids beim SV 1845, komm aber direkt danach hoch — soll ich noch frisches Brot und Hummus für alle mitbringen?"
+        },
+        {
+          "register": "Herzlich & unkompliziert",
+          "text": "Klingt richtig gut, danke euch! Gegen halb acht schaff ich's locker nach dem Fußballplatz. Sagt kurz, was noch fehlt, damit ich nicht mit leeren Händen aufkreuze!"
+        }
       ],
-      "errorClassifications": ["REGISTER", "NATURALNESS"],
+      "errorClassifications": [
+        "REGISTER",
+        "NATURALNESS"
+      ],
       "correctionGuidance": "Im privaten C1 geht es nicht um komplizierte Grammatik, sondern um den richtigen Wärmegrad: ‚nachkommen‘, ‚für die Runde mitbringen‘ und ‚nicht mit leeren Händen aufkreuzen‘.",
-      "transferTask": "Lehnen Sie an einem anderen Wochenende eine Einladung wegen Prüfungsphase so herzlich ab, dass Sie beim nächsten Mal garantiert wieder gefragt werden (‚Diesmal bin ich leider raus, aber nächstes Wochenende geht die erste Runde auf mich!‘).",
+      "transferTask": "Lehne eine Einladung wegen einer Prüfungsphase freundlich ab und zeige, falls es zutrifft, Interesse an einem anderen Termin. Eine erneute Einladung lässt sich durch keine Formulierung garantieren.",
       "delayedRetrievalTarget": "etwas später nachkommen / für die Runde mitbringen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 1d -> 4d -> 12d"
     },
@@ -402,7 +563,7 @@
       "difficulty": "Goethe C1",
       "visualSceneType": "MULTI_SPEAKER_TABLE",
       "learningObjective": "Wenn Ihnen jemand das Wort abschneidet oder Ihre Ingenieursarbeit pauschal angreift, ruhig das Rederecht sichern und differenziert argumentieren.",
-      "germanInput": "Auf einer Geburtstagsfeier in Stuttgart fällt Ihnen ein Gast ins Wort: ‚Wer heute noch an Sportmotoren arbeitet, ignoriert doch komplett den Klimawandel!‘",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAuf einer Geburtstagsfeier in Stuttgart fällt Ihnen ein Gast ins Wort: ‚Wer heute noch an Sportmotoren arbeitet, ignoriert doch komplett den Klimawandel!‘",
       "audioRequirements": {
         "deliveryStyle": "Provokanter Einwurf mit Unterbrechung vor mehreren Zuhörern",
         "speakerCount": 2,
@@ -411,16 +572,38 @@
         "nativeAudioAsset": ""
       },
       "speakers": [
-        { "name": "Philipp (Gast)", "role": "Diskussionsfreudiger Bekannter", "personality": "Zugespitzt, unterbricht schnell", "variety": "Standarddeutsch" },
-        { "name": "Gastgeberin Nina", "role": "Freundin", "personality": "Gespannt, wie Sie reagieren", "variety": "Süddeutsch-Standard" }
+        {
+          "name": "Philipp (Gast)",
+          "role": "Diskussionsfreudiger Bekannter",
+          "personality": "Zugespitzt, unterbricht schnell",
+          "variety": "Standarddeutsch"
+        },
+        {
+          "name": "Gastgeberin Nina",
+          "role": "Freundin",
+          "personality": "Gespannt, wie Sie reagieren",
+          "variety": "Süddeutsch-Standard"
+        }
       ],
       "transcriptTurns": [
-        { "speaker": "Philipp (Gast)", "line": "Ach komm, lass mich kurz einhaken — mal ganz ehrlich: Wer heutzutage noch an V8-Hybriden oder Elfern schraubt, baut doch einfach Spielzeuge aus gestern!", "cue": "Polemische Unterbrechung am Tisch" },
-        { "speaker": "Gastgeberin Nina", "line": "Oha, steile These — jetzt lass ihn seinen Gedanken aber erst mal ausführen, Philipp!", "cue": "Bühne frei für ruhige C1-Souveränität" }
+        {
+          "speaker": "Philipp (Gast)",
+          "line": "Ach komm, lass mich kurz einhaken — mal ganz ehrlich: Wer heutzutage noch an V8-Hybriden oder Elfern schraubt, baut doch einfach Spielzeuge aus gestern!",
+          "cue": "Polemische Unterbrechung am Tisch"
+        },
+        {
+          "speaker": "Gastgeberin Nina",
+          "line": "Oha, steile These — jetzt lass ihn seinen Gedanken aber erst mal ausführen, Philipp!",
+          "cue": "Bühne frei für ruhige C1-Souveränität"
+        }
       ],
       "transcript": "Philipp: Wer heutzutage noch an V8-Hybriden oder Elfern schraubt, baut doch Spielzeuge aus gestern! Nina: Oha, steile These — lass ihn seinen Gedanken erst mal ausführen!",
       "connectedSpeechReductions": [
-        { "spoken": "steile These", "standard": "sehr gewagte / zugespitzte Behauptung", "note": "Sehr beliebter moderner Diskursbegriff" }
+        {
+          "spoken": "steile These",
+          "standard": "sehr gewagte / zugespitzte Behauptung",
+          "note": "Sehr beliebter moderner Diskursbegriff"
+        }
       ],
       "vocabulary": [
         "lass mich den Gedanken kurz zu Ende führen",
@@ -429,8 +612,8 @@
         "den Hebel über Flotteneffizienz und Wirkungsgrad ansetzen"
       ],
       "usefulExpressions": [
-        "Ich gehe gleich auf deinen Punkt ein — lass mich meinen Gedanken nur kurz zu Ende führen: Eine reine Schwarz-Weiß-Sicht wird der Technik da kaum gerecht.",
-        "Gerade Hochleistungs-Hybride waren schon immer Technologieträger für Leistungselektronik, Thermomanagement und Wirkungsgrad, die wenige Jahre später in der breiten Großserie Verbrauch sparen."
+        "Ich gehe gleich auf deinen Punkt ein; lass mich meinen Gedanken kurz zu Ende führen.",
+        "Mögliche Technologietransfers sollten wir konkret belegen und von der gesamten Klimabilanz unterscheiden."
       ],
       "grammarPatterns": [
         "Rederecht-Sicherung + Differenzierung: Lass mich den Punkt kurz zu Ende führen — eine pauschale [X]-Sicht übersieht nämlich, dass [Y]."
@@ -438,33 +621,39 @@
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Was bewirkt der Satz ‚Ich gehe gleich auf deinen Punkt ein — lass mich meinen Gedanken nur kurz zu Ende führen‘ in einer deutschen Diskussion?",
+          "question": "Welche Gesprächsfunktion hat „Ich gehe gleich auf deinen Punkt ein; lass mich meinen Gedanken kurz zu Ende führen“?",
           "options": [
-            "Er beleidigt das Gegenüber.",
-            "Er verteidigt Ihr Rederecht ruhig und respektvoll ohne Lautstärkeduell und verschafft Ihnen sofort die Aufmerksamkeit der ganzen Runde.",
-            "Er beendet das Gespräch sofort.",
-            "Er gibt dem Angreifer vollständig recht."
+            "Er sichert Ihr Rederecht ruhig und respektvoll, ohne laut zu werden.",
+            "Er beleidigt das Gegenüber und eskaliert die ganze Diskussion weiter.",
+            "Er beendet das Gespräch an dieser Stelle sofort und endgültig.",
+            "Er gibt dem Angreifer in der Sache vollständig und kommentarlos recht."
           ],
-          "correctIndex": 1,
-          "acceptableInterpretations": ["Ruhige Sicherung des Rederechts + Signal der Gesprächssouveränität"]
+          "correctIndex": 0,
+          "acceptableInterpretations": [
+            "Die Formulierung beansprucht den eigenen Redebeitrag und kündigt zugleich die Antwort auf den Einwand an. Die Reaktion des Gegenübers bleibt offen."
+          ]
         }
       ],
       "speakingTask": "Sichern Sie freundlich Ihr Rederecht, weisen Sie die Schwarz-Weiß-Verkürzung zurück und bringen Sie ein sachliches Argument (z. B. Technologieträger für Bordnetz/Rekuperation oder globale Bestandsflotte).",
       "interactionTask": "Philipp lenkt halb ein: ‚Okay, bei Rekuperation geh ich mit — aber im Stadtverkehr braucht doch niemand fünfhundert PS.‘ Setzen Sie einen ruhigen, humorvoll-differenzierten Schlusspunkt.",
       "expectedResponseCharacteristics": [
-        "Null Gereiztheit, souveräne Rhetorik",
         "Idiome wie ‚Schwarz-Weiß-Rechnung‘ und ‚Technologieträger‘"
       ],
       "understandableBaseline": {
         "userPhrase": "Bitte lass mich kurz fertig reden. Das ist zu einfach gedacht, weil aus Sportwagen oft wichtige Technik für normale Elektroautos kommt.",
-        "verdict": "Stark und ruhig gekontert! Mit ‚Schwarz-Weiß-Rechnung‘ und ‚als Technologieträger in die Großserie einfließen‘ führen Sie die Debatte auf muttersprachlichem Spitzenniveau."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
-        { "register": "Rhetorisch souverän & entspannt (C1+)", "text": "Auf den Einwand geh ich sofort ein — lass mich den Satz nur kurz zu Ende bringen: Mir ist diese Schwarz-Weiß-Rechnung zu simpel. Viele Innovationen bei 800-Volt-Technik, Kühlung und Rekuperation entstehen zuerst genau in solchen Technologieträgern, bevor sie Millionen Alltagsautos effizienter machen." },
-        { "register": "Schlagfertig & versöhnlich", "text": "Im Stuttgarter Berufsverkehr reichen natürlich auch vierzig PS, da widerspreche ich dir gar nicht! Aber aus Ingenieurssicht treiben genau diese Grenzbereichs-Projekte die Wirkungsgrad- und Batterietechnik voran, von der am Ende alle profitieren." }
+        {
+          "register": "Ruhig und differenziert",
+          "text": "Ich gehe gleich auf deinen Einwand ein; lass mich den Gedanken kurz abschließen. Ein möglicher Technologietransfer wäre ein Argument, das wir an konkreten Beispielen prüfen müssten. Er ersetzt aber nicht die Frage nach der gesamten Energie- und Klimabilanz."
+        }
       ],
-      "errorClassifications": ["INTERACTION", "SENTENCE_FORMULATION"],
-      "correctionGuidance": "Wer bei Gegenwind ruhig lächelt, sein Rederecht mit ‚Lass mich den Gedanken kurz zu Ende führen‘ schützt und differenziert, wirkt in jeder deutschen Runde sofort überlegen.",
+      "errorClassifications": [
+        "INTERACTION",
+        "SENTENCE_FORMULATION"
+      ],
+      "correctionGuidance": "Bewerte ruhige Gesprächssteuerung und die Bereitschaft, Sachargumente zu prüfen. Eine Wendung macht niemanden automatisch überlegen, und ein denkbarer Technologietransfer rechtfertigt nicht jede Klimabilanz.",
       "transferTask": "Nutzen Sie dieselbe Unterbrechungs-Abwehr in einer hitzigen Projektbesprechung, wenn zwei Kollegen gleichzeitig dazwischenreden.",
       "delayedRetrievalTarget": "den Gedanken kurz zu Ende führen / keine Schwarz-Weiß-Rechnung aufmachen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"

@@ -246,12 +246,12 @@
           "type": "COMPREHENSION",
           "question": "Was signalisiert die Rückfrage „Passt was net?“ in diesem Moment?",
           "options": [
+            "Sie bittet höflich den nächsten wartenden Kunden, an ihr Terminal vorzutreten.",
             "Die Kassiererin lädt Sie knapp ein, das Problem sofort konkret zu benennen.",
-            "Sie lehnt jede Reklamation ab, weil schon bezahlt wurde.",
-            "Sie fragt, ob Sie eine Einkaufstüte brauchen.",
-            "Sie bittet den nächsten Kunden vorzutreten."
+            "Sie fragt routinemäßig nach, ob Sie noch eine Einkaufstüte dazukaufen möchten.",
+            "Sie lehnt jede weitere Reklamation ab, weil der Betrag angeblich schon gebucht ist."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Kurze, pragmatische Aufforderung, den Fehler direkt zu nennen."
           ]
@@ -260,24 +260,24 @@
           "type": "INTENTION",
           "question": "Warum wirkt „versehentlich“ oder „wohl“ hier natürlicher als „Sie haben das zweimal gescannt“?",
           "options": [
+            "Sie machen den Satz künstlich akademisch und heben Sie damit ab.",
             "Es nimmt den Vorwurf heraus und löst die Situation kooperativ trotz Zeitdruck.",
-            "Es ist grammatisch zwingend vorgeschrieben.",
-            "Sonst versteht die Kassiererin den Satz inhaltlich nicht.",
-            "Es macht den Satz künstlich akademisch."
+            "Diese beiden Partikeln sind an jeder Kasse grammatisch zwingend vorgeschrieben.",
+            "Ohne sie versteht die Kassiererin den Satz inhaltlich überhaupt nicht."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Deeskaliert sofort und vermeidet direkten Schuldvorwurf."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Was ist an Ihrem realen Satz „Das steht zweimal hier“ sprachlich genau der Lernpunkt?",
+          "question": "Was lässt die knappe Formulierung „Das steht zweimal hier“ noch offen?",
           "options": [
-            "Er ist völlig verständlich, lässt aber offen, was passiert ist und welche Handlung Sie wünschen.",
-            "Er ist grammatisch komplett falsch und unverständlich.",
-            "Man darf an der Kasse kein Demonstrativpronomen benutzen.",
-            "Das Wort ‚zweimal‘ existiert im gesprochenen Deutsch nicht."
+            "Die Aussage ist verständlich; offen bleiben der genaue Vorgang und die gewünschte Handlung.",
+            "Er ist grammatisch so fehlerhaft, dass die Kassiererin Sie nicht verstehen kann.",
+            "Demonstrativpronomen wie ‚das‘ sind im gesprochenen Deutsch an der Kasse verboten.",
+            "Das Wort ‚zweimal‘ existiert nur in der Schriftsprache, nie im gesprochenen Deutsch."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -396,40 +396,40 @@
           "type": "COMPREHENSION",
           "question": "Was bedeutet „einmal Linsen komplett“ im Kontext des Kellners?",
           "options": [
-            "Die Standardportion inklusive aller üblichen Fleisch-/Speckbeilagen.",
-            "Dass das Gericht kostenlos aufs Haus geht.",
-            "Dass die Küche keine Linsen mehr hat.",
-            "Dass der Kellner die Rechnung sofort kassieren möchte."
+            "Dass der Kellner die Rechnung für den ganzen Tisch sofort kassieren möchte.",
+            "Dass die Küche leider keine Linsengerichte mehr vorrätig hat.",
+            "Dass das Gericht heute auf Kosten des Hauses serviert wird.",
+            "Die Standardportion inklusive aller üblichen Fleisch-/Speckbeilagen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Standardausführung mit allen Beilagen, also inklusive Speck."
           ]
         },
         {
           "type": "INTENTION",
-          "question": "Warum nutzt man im Deutschen bei Reklamationen im Restaurant fast immer „Ich HATTE ... bestellt“?",
+          "question": "Welche Wirkung kann „Ich hatte ... bestellt“ bei einer Reklamation haben?",
           "options": [
-            "Das Plusquamperfekt verlegt den Fakt höflich in die Vorvergangenheit und klingt sachlich statt anklagend.",
-            "Weil Perfekt im Restaurant grammatisch falsch wäre.",
-            "Um zu zeigen, dass man keinen Hunger mehr hat.",
-            "Weil es ein schwäbischer Dialektzwang ist."
+            "Um dem Kellner höflich zu zeigen, dass man inzwischen gar keinen Hunger mehr hat und bald gehen möchte.",
+            "Weil das Perfekt bei Reklamationen im Restaurant grammatisch schlicht falsch und unhöflich wäre.",
+            "Es verweist auf die frühere Bestellung und kann mit ruhigem Ton eine sachliche Korrektur einleiten.",
+            "Weil diese Zeitform im Schwäbischen bei jeder Restaurantbestellung zwingend vorgeschrieben ist."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
-            "Höfliche Distanzierung ohne direkten Vorwurf an den Kellner."
+            "Das Plusquamperfekt verweist auf eine frühere Handlung. Es ist keine Pflichtform und garantiert keine Höflichkeit; auch „Ich habe ohne Speck bestellt“ kann passend sein."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
           "question": "Was signalisiert Jonas mit „Du, warte mal kurz ...“?",
           "options": [
+            "Er schlägt vor, das Lokal lieber sofort und ganz ohne jede Reklamation wieder zu verlassen.",
+            "Er rät Ihnen, lieber nichts zu sagen und den Speck einfach still mitzuessen.",
             "Er bestärkt Sie darin, den Kellner sofort anzusprechen, bevor dieser wieder verschwindet.",
-            "Er möchte Ihren Teller selbst essen.",
-            "Er bittet Sie, nichts zu sagen.",
-            "Er will das Lokal verlassen."
+            "Er möchte Ihren Teller gern übernehmen, weil er selbst noch richtig Hunger hat."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Kurzer Impuls, sofort zu reagieren, solange der Kellner noch am Tisch steht."
           ]
@@ -465,7 +465,7 @@
         "GRAMMAR_UNDER_PRESSURE: Unsicherheit bei Plusquamperfekt vs. Präsens",
         "INTERACTION: Zu langsamer Einstieg, wenn das Gegenüber schon weitergeht"
       ],
-      "correctionGuidance": "Achte auf den schnellen Gesprächseinstieg (‚Entschuldigung, kurzen Moment!‘) plus Plusquamperfekt ‚hatte bestellt‘.",
+      "correctionGuidance": "Übe einen kurzen Gesprächseinstieg und eine klare Bitte um Korrektur. Sowohl „Ich hatte ohne Speck bestellt“ als auch „Ich habe ohne Speck bestellt“ können in passendem Ton funktionieren.",
       "transferTask": "Transfer (Werkstatt-Kantine bei Mercedes-Benz): An der Essensausgabe legt der Koch versehentlich Bratensoße mit Speck über Ihre Beilage. Reagieren Sie freundlich direkt am Tresen.",
       "delayedRetrievalTarget": "Abruf-Anker: ‚Entschuldigung, ich hatte ... eigentlich ohne [X] bestellt – könnten wir das kurz tauschen?‘",
       "reviewSchedule": "10 Min. -> 1 Tag -> 3 Tage -> 10 Tage"
@@ -545,28 +545,28 @@
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Was versucht Herr Beck mit „kommen S’ halt morgen nochmal vorbei“ eigentlich zu erreichen?",
+          "question": "Welche Wirkung hat Herrn Becks Antwort auf die konkrete Suchanfrage?",
           "options": [
-            "Er möchte sich den Suchaufwand im Hinterzimmer sparen und Sie auf morgen vertrösten.",
-            "Er garantiert Ihnen, dass der Brief erst morgen geliefert wird.",
-            "Er bietet Ihnen einen persönlichen VIP-Termin an.",
-            "Er erklärt, dass die Filiale heute geschlossen ist."
+            "Er bietet Ihnen für morgen einen persönlichen Termin beim Filialleiter an.",
+            "Er garantiert Ihnen verbindlich, dass der Brief erst morgen früh zugestellt wird.",
+            "Er erklärt Ihnen ausführlich, dass die Filiale heute geschlossen bleibt.",
+            "Er vertagt die Suche, ohne den angegebenen Sendungsstatus vor Ort zu prüfen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Bequemes Abwimmeln ohne Prüfung der Sendungsnummer."
+            "Die Antwort schiebt die Klärung auf morgen. Seine tatsächlichen Motive lassen sich aus den beiden Äußerungen allein nicht sicher bestimmen."
           ]
         },
         {
           "type": "INTENTION",
           "question": "Welche Funktion hat das Wort „halt“ in „kommen S’ halt morgen nochmal“?",
           "options": [
+            "Es bedeutet wörtlich ‚Bleiben Sie stehen!‘ und verweist Sie höflich zum Ausgang.",
+            "Es drückt im süddeutschen Raum höchste formelle Ehrerbietung gegenüber den Kunden aus.",
             "Es stellt die Situation als angeblich unveränderlich dar und senkt seine eigene Verantwortlichkeit.",
-            "Es drückt höchste formelle Ehrerbietung aus.",
-            "Es bedeutet wörtlich ‚Stopp! Bleiben Sie stehen!‘.",
-            "Es leitet eine Entschuldigung ein."
+            "Es leitet eine ausführliche und durchaus ehrlich gemeinte Entschuldigung für die fehlende Abholkarte ein."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "stellt das Wegschicken als alternativlose Kleinigkeit dar."
           ]
@@ -575,10 +575,10 @@
           "type": "IMPLICIT_MEANING",
           "question": "Wie reagieren Sie auf C1-Niveau am wirksamsten?",
           "options": [
-            "Verständnis kurz signalisieren, konkreten Scan-Zeitpunkt + Ausweis anbieten und freundlich um kurzes Nachsehen bitten.",
-            "Sofort laut mit einem Anwalt drohen.",
-            "Wortlos gehen und hoffen, dass die Karte noch kommt.",
-            "Auf Englisch wechseln, um seriöser zu wirken."
+            "Verständnis signalisieren, Scan-Zeitpunkt und Ausweis anbieten, freundlich um kurzes Nachsehen bitten.",
+            "Auf Englisch wechseln, um gegenüber den wartenden Kunden insgesamt seriöser zu wirken.",
+            "Sofort lautstark mit rechtlichen Schritten und einer offiziellen Anzeige bei der zuständigen Polizei drohen.",
+            "Wortlos die Filiale verlassen und einfach darauf hoffen, dass die Abholkarte noch eintrifft."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -696,26 +696,26 @@
           "type": "COMPREHENSION",
           "question": "Was meint Herr Häberle mit „Net gschimpft isch globt gnug!“ zur Kehrwoche?",
           "options": [
-            "Er lobt Sie auf humorvoll-schwäbische Art dafür, dass Sie den Flur tadellos sauber gemacht haben.",
-            "Er beschwert sich, dass Sie überhaupt nicht geputzt haben.",
-            "Er kündigt eine Beschwerde bei der Hausverwaltung an.",
-            "Er bittet Sie, leiser im Treppenhaus zu sprechen."
+            "Er beschwert sich ausdrücklich, dass Sie das Treppenhaus gar nicht geputzt haben.",
+            "Er erkennt die erledigte Kehrwoche humorvoll und indirekt an, statt ausdrücklich zu loben.",
+            "Er kündigt eine offizielle Beschwerde bei der Hausverwaltung wegen Ihrer Kehrwoche heute an.",
+            "Er bittet Sie, im Treppenhaus künftig deutlich leiser zu sprechen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
-            "Herzliches schwäbisches Lob durch typische Untertreibung."
+            "In dieser freundlichen Szene liegt eine scherzhafte Anerkennung nahe. Die Redewendung allein beweist weder perfekte Sauberkeit noch überall dieselbe Haltung."
           ]
         },
         {
           "type": "INTENTION",
           "question": "Warum erwähnt er am Ende die Schuhe und die Hausverwaltung?",
           "options": [
+            "Er möchte Ihre Gartenschuhe kaufen, weil ihm genau dieses Modell so gut gefällt.",
+            "Er beschuldigt Sie, den Hausflur mit Ihrem Paket nun schon seit Tagen komplett blockiert zu haben.",
             "Er gibt Ihnen einen wohlmeinenden Nachbarschafts-Tipp, damit Sie morgen keinen Ärger bekommen.",
-            "Er will Ihre Schuhe kaufen.",
-            "Er beschuldigt Sie, den Flur blockiert zu haben.",
-            "Er arbeitet selbst als Hausverwalter."
+            "Er erzählt Ihnen, dass er selbst viele Jahre lang als Hausverwalter gearbeitet hat."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Kameradschaftliche Vorwarnung unter Nachbarn."
           ]
@@ -724,12 +724,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Welche Nuance trägt „fei“ in „des war fei sauschwer“?",
           "options": [
+            "Formelle Distanz gegenüber dem neuen Nachbarn.",
+            "Verneinung („Das war überhaupt nicht schwer zu tragen, wirklich nicht.“).",
             "Echte Anerkennung („Das war übrigens wirklich ganz schön schwer!“).",
-            "Verneinung („Das war überhaupt nicht schwer“).",
-            "Zeitangabe („gestern früh“).",
-            "Formelle Distanz."
+            "Reine Zeitangabe („Das war erst gestern früh.“)."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Bekräftigung und Wertschätzung Ihrer Hilfe."
           ]
@@ -857,12 +857,12 @@
           "type": "COMPREHENSION",
           "question": "Was meint Tobi mit „knusprig war da höchstens der Preis“?",
           "options": [
+            "Er lobt ausdrücklich die abwechslungsreiche Speisekarte der Kantine.",
             "Das Gemüse war überhaupt nicht knusprig und dafür ziemlich teuer.",
-            "Das Essen war hervorragend gebraten und sehr günstig.",
-            "Er hat heute gar nichts in der Kantine gegessen.",
-            "Er lobt die Speisekarte der Kantine."
+            "Das Essen war hervorragend gebraten und dabei erstaunlich günstig.",
+            "Er hat heute aus Zeitgründen gar nichts in der Kantine gegessen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Ironische Kritik an matschigem Essen bei hohem Preis."
           ]
@@ -871,10 +871,10 @@
           "type": "INTENTION",
           "question": "Warum wirft Miriam mitten beim Essen „Du, apropos morgen früh – eh ich’s wieder vergess“ ein?",
           "options": [
-            "Sie nutzt die informelle Runde, um sich rasch abzusichern, ob der Prüfstandstermin morgen wirklich klappt.",
-            "Sie möchte das Mittagessen sofort abbrechen.",
-            "Sie kritisiert Ihre Arbeitsweise vor dem Team.",
-            "Sie fragt nach dem Speiseplan für morgen."
+            "Sie nutzt die informelle Runde, um sich rasch abzusichern, ob der Prüfstandstermin morgen klappt.",
+            "Sie fragt nur danach, was es morgen mittag eigentlich in der Kantine geben wird.",
+            "Sie kritisiert Ihre bisherige Arbeitsweise öffentlich vor dem gesamten Team am Tisch.",
+            "Sie möchte das gemeinsame Mittagessen aus reiner Zeitnot sofort abbrechen lassen."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -885,10 +885,10 @@
           "type": "IMPLICIT_MEANING",
           "question": "Was verrät die Formulierung „oder schiebt sich das schon wieder?“?",
           "options": [
-            "Dass es in letzter Zeit mehrfach Verzögerungen gab und sie Planungssicherheit für ihren Morgen braucht.",
-            "Dass der Prüfstand physisch in eine andere Halle geschoben wird.",
-            "Dass der Test komplett gestrichen wurde.",
-            "Dass sie morgen Urlaub hat."
+            "Dass es zuletzt mehrfach Verzögerungen gab und sie Planungssicherheit für ihren Morgen braucht.",
+            "Dass der Prüfstand in der Nacht physisch in eine andere Halle des Werks geschoben wird, wieder einmal.",
+            "Dass der Messtest für morgen komplett und ohne jeden Ersatztermin gestrichen wurde.",
+            "Dass sie morgen Urlaub hat und den Termin daher gar nicht wahrnehmen kann."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -1007,12 +1007,12 @@
           "type": "COMPREHENSION",
           "question": "Stimmt Claudia Bernds Vorschlag inhaltlich zu?",
           "options": [
-            "Nein – „Jaaa gut, kann man theoretisch schon so machen ... hat halt ein Gschmäckle“ ist eine klare, aber höflich verpackte Ablehnung.",
-            "Ja, sie findet die Idee ausgezeichnet.",
-            "Sie hat überhaupt keine Meinung dazu.",
-            "Sie möchte das Sommerfest komplett absagen."
+            "Sie möchte das diesjährige Sommerfest lieber komplett absagen und neu planen lassen.",
+            "Sie hat zu dieser Regelung überhaupt keine eigene Meinung und bleibt bewusst neutral.",
+            "Nein – „kann man theoretisch schon so machen ... hat halt ein Gschmäckle“ ist verpackte Ablehnung.",
+            "Ja, sie hält Bernds Idee für ausgezeichnet und unterstützt sie aus voller Überzeugung."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Höflich verpackter Widerspruch: sie hält die Regelung für unfair."
           ]
@@ -1021,12 +1021,12 @@
           "type": "INTENTION",
           "question": "Warum gibt Claudia die Frage direkt an Sie („Was meinst’n du als Neuer dazu?“) weiter?",
           "options": [
+            "Sie prüft nebenbei, wie sicher Ihre deutsche Grammatik bereits ist.",
+            "Sie möchte das unangenehme Thema möglichst schnell beenden.",
             "Sie holt Ihre Perspektive als Betroffener rein, ohne Bernd frontal bloßzustellen.",
-            "Sie will Sie zwingen, alle Schichten allein zu übernehmen.",
-            "Sie prüft Ihre Deutschgrammatik.",
-            "Sie möchte das Thema beenden."
+            "Sie will Sie dazu bewegen, künftig alle Helferschichten komplett allein zu übernehmen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Bindet Sie solidarisch ein, um eine fairere Lösung anzustoßen."
           ]
@@ -1035,12 +1035,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Was bedeutet „ein Gschmäckle haben“ in Süddeutschland genau?",
           "options": [
-            "Etwas wirkt unfair, parteiisch oder hinterlässt einen unangenehmen Eindruck.",
-            "Das Essen beim Vereinsfest ist gut gewürzt.",
-            "Ein Vorschlag ist besonders kreativ.",
-            "Eine Regel ist gesetzlich vorgeschrieben."
+            "Das Essen beim Vereinsfest wurde diesmal besonders gut gewürzt.",
+            "Eine Regelung ist so im Vereinsrecht ausdrücklich vorgeschrieben.",
+            "Ein Vorschlag gilt als ungewöhnlich kreativ und originell.",
+            "Etwas wirkt unfair, parteiisch oder hinterlässt einen unangenehmen Eindruck."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Fader, fragwürdiger Beigeschmack bei Entscheidungen."
           ]
@@ -1151,12 +1151,12 @@
           "type": "COMPREHENSION",
           "question": "Welche zwei Möglichkeiten stellt Dr. Kramer gegenüber?",
           "options": [
+            "Eine Messreihe auf Prüfstand A versus eine Vergleichsmessung auf Prüfstand B.",
+            "Ein überfälliges Software-Update des Steuergeräts versus den Verkauf des Versuchsfahrzeugs.",
             "Einen realen physikalischen Drehmomentstoß im Antriebsstrang versus ein messtechnisches Sensor-Artefakt.",
-            "Einen Motorschaden versus eine leere 12V-Batterie.",
-            "Software-Update versus Fahrzeugverkauf.",
-            "Prüfstand A versus Prüfstand B."
+            "Einen beginnenden mechanischen Motorschaden versus eine schwächelnde 12V-Bordnetzbatterie."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Reales physikalisches Phänomen im Antriebspfad vs. Messfehler/Sensor-Offset."
           ]
@@ -1166,9 +1166,9 @@
           "question": "Worauf achtet ein erfahrener Entwicklungsbetreuer bei Ihrer Antwort am meisten?",
           "options": [
             "Dass Sie Beobachtung, Ausschlusskriterien und nächste Prüfschritte klar trennen, statt zu raten.",
-            "Dass Sie möglichst lange Schachtelsätze bilden.",
-            "Dass Sie sofort versprechen, dass gar kein Problem vorliegt.",
-            "Dass Sie die Schuld auf den Zulieferer schieben."
+            "Dass Sie sofort versichern, dass in den Daten garantiert überhaupt kein Problem vorliegt.",
+            "Dass Sie Ihre Analyse in möglichst langen und mehrfach verschachtelten Sätzen vortragen.",
+            "Dass Sie die Verantwortung für den Peak direkt und ganz ohne Prüfung auf den Zulieferer schieben."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -1179,12 +1179,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Warum wäre die Antwort „Das ist bestimmt die Kupplungssoftware“ hier riskant?",
           "options": [
+            "Weil ein Peak von 18 Nm bei diesem Antrieb physikalisch unmöglich ist.",
             "Weil eine unbewiesene Hypothese als feststehende Tatsache ausgegeben wird.",
-            "Weil das Wort ‚Kupplung‘ umgangssprachlich ist.",
-            "Weil man gegenüber Vorgesetzten nie technische Begriffe nennt.",
-            "Weil 18 Nm physikalisch unmöglich sind."
+            "Weil ‚Kupplungssoftware‘ ein reines Umgangswort ohne jede Fachbedeutung ist.",
+            "Weil man gegenüber Vorgesetzten grundsätzlich keine technischen Begriffe nennt."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Verletzt technische Glaubwürdigkeit durch vorschnelle Festlegung ohne Nachweis."
           ]
@@ -1290,12 +1290,12 @@
           "type": "COMPREHENSION",
           "question": "Was befürchtet Markus beim früheren Reduzieren des E-Maschinen-Moments?",
           "options": [
+            "Dass dadurch die Höchstgeschwindigkeit des Fahrzeugs deutlich spürbar sinkt.",
+            "Dass das Getriebe bei häufigen Rückschaltungen mechanisch stark überhitzt.",
             "Dass im Stadtbetrieb messbar weniger Bremsenergie zurückgewonnen wird.",
-            "Dass das Getriebe mechanisch überhitzt.",
-            "Dass die Höchstgeschwindigkeit sinkt.",
-            "Dass die Diagnose-LED im Cockpit angeht."
+            "Dass die gelbe Diagnoseleuchte im Cockpit dauerhaft angehen könnte."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Einbußen bei der Rekuperationsenergie im relevanten Fahrzyklus."
           ]
@@ -1304,10 +1304,10 @@
           "type": "INTENTION",
           "question": "Was braucht Markus von Ihnen, um dem Kompromiss zuzustimmen?",
           "options": [
-            "Eine sachliche Gegenüberstellung von gemessenem Komfortgewinn (Längsruck) und tatsächlicher Energieeinbuße.",
-            "Eine allgemeine Bitte um kollegiale Hilfe.",
-            "Den Hinweis, dass Effizienz unwichtig sei.",
-            "Einen Verweis auf Marketing-Slogans."
+            "Eine sachliche Gegenüberstellung von gemessenem Komfortgewinn und tatsächlicher Energieeinbuße.",
+            "Eine allgemeine Bitte um kollegiale Unterstützung bei der nächsten gemeinsamen Messdatenauswertung im Team.",
+            "Den Hinweis, dass die Rekuperationseffizienz für seine eigene Abteilung ohnehin komplett unwichtig sei.",
+            "Einen Verweis auf die aktuellen Marketing-Slogans und Imagebroschüren des Herstellers."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -1316,16 +1316,16 @@
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Warum passt das Verb „überwiegen“ in solchen Design-Entscheidungen ideal?",
+          "question": "Was lässt sich mit „überwiegen“ in einer solchen Abwägung ausdrücken?",
           "options": [
             "Es erkennt beide Kriterien als valide an, begründet aber sachlich, warum eines im konkreten Fall Vorrang hat.",
-            "Es ignoriert das Gegenargument komplett.",
-            "Es drückt persönliche Unsicherheit aus.",
-            "Es wird nur in Gesetzestexten verwendet."
+            "Es wird außerhalb juristischer Gutachten und Vertragstexte praktisch niemals verwendet.",
+            "Es drückt vor allem die eigene persönliche Unsicherheit in dieser Entscheidungsfrage aus.",
+            "Es ignoriert das Gegenargument vollständig und behauptet stattdessen eine klare Eindeutigkeit."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
-            "Diplomatische, kriterienbasierte Priorisierung."
+            "Man kann ein Kriterium im konkreten Vergleich stärker gewichten. Das Wort allein macht die Gewichtung noch nicht sachlich begründet; dafür braucht es die genannten Belege."
           ]
         }
       ],
@@ -1435,12 +1435,12 @@
           "type": "COMPREHENSION",
           "question": "An welche Bedingung knüpft Frau Dr. Lin ihre Zustimmung?",
           "options": [
-            "Dass die Erkennungs- und Abregelzeit auch in Grenzfällen innerhalb der zulässigen Fehlertoleranzzeit bleibt.",
-            "Dass überhaupt kein Temperatursensor verbaut wird.",
-            "Dass die FMEA komplett gelöscht wird.",
-            "Dass der Test erst nächstes Jahr stattfindet."
+            "Dass die zugehörige FMEA aus dem gemeinsamen Projektordner vollständig gelöscht wird.",
+            "Dass im Serienfahrzeug künftig überhaupt kein physischer Temperatursensor mehr verbaut werden soll.",
+            "Dass der nächste Verifikationstest aus reinen Kapazitätsgründen erst im kommenden Jahr stattfindet.",
+            "Dass Erkennungs- und Abregelzeit auch in Grenzfällen innerhalb der Fehlertoleranzzeit bleiben."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Einhaltung der Fehlertoleranzzeit (FTTI) über alle relevanten Betriebspunkte."
           ]
@@ -1449,12 +1449,12 @@
           "type": "INTENTION",
           "question": "Wie bringen Sie Ihre Beobachtung der 4 Sekunden Verzögerung am professionellsten ein?",
           "options": [
-            "Erst den Normalbereich bestätigen, dann den gemessenen Heißland-Grenzfall sachlich benennen und einen kurzen Verifikationslauf vorschlagen.",
-            "Schweigen, damit Herr Vogt seinen Meilenstein schafft.",
-            "Rufen: „Das Ersatzmodell funktioniert überhaupt nicht!“",
-            "Sagen, man sei nur Praktikant und wisse nichts."
+            "In die Runde rufen: „Dieses Ersatzmodell funktioniert im Ernstfall überhaupt nicht!“",
+            "Erst den Nennbetrieb bestätigen, dann den Grenzfall benennen und einen Verifikationslauf vorschlagen.",
+            "Sagen, man sei ja nur Praktikant und könne zu solchen technischen Details nichts sagen.",
+            "Schweigen, damit Herr Vogt seinen geplanten Meilenstein in dieser Woche ungestört schafft."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Sachliche Differenzierung zwischen Nennbetrieb und Heißland-Grenzfall mit Lösungsvorschlag."
           ]
@@ -1463,12 +1463,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Warum schützt präzises Eingrenzen hier sowohl das Team als auch Herrn Vogt?",
           "options": [
-            "Es verhindert eine ungedeckte FMEA-Abstufung bei einem sicherheitsrelevanten Pfad und liefert sofort einen klaren Absicherungspfad.",
-            "Es verzögert das Projekt absichtlich ohne Grund.",
-            "Es ersetzt alle künftigen Prüfstandstests.",
-            "Es dient nur der Grammatikübung."
+            "Es ersetzt künftig sämtliche geplanten Prüfstandstests in der gesamten Heißland- und Kältlanderprobung.",
+            "Es verhindert eine ungedeckte FMEA-Abstufung und liefert sofort einen klaren Absicherungspfad.",
+            "Es verzögert das Projekt bewusst, ohne dafür auch nur einen einzigen sachlichen Grund zu nennen.",
+            "Es dient an dieser Stelle vor allem als grammatische Übung im Konjunktiv."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Konstruktive Risikotransparenz im Sinne von ISO 26262."
           ]
@@ -1569,42 +1569,42 @@
           "type": "COMPREHENSION",
           "question": "Welche zwei Hauptursachen-Pfade will Frau Weber voneinander abgegrenzt haben?",
           "options": [
-            "Reiner Kommunikationssoftware-Fehler im Bus-Stack vs. elektrischer Versorgungsspannungseinbruch beim Startvorgang.",
-            "Mechanischer Zahnradschaden vs. falscher Reifendruck.",
-            "Lieferverzug vs. Kostenerhöhung.",
-            "Kundenfehlbedienung vs. Waschanlage."
+            "Fehlbedienung durch den Kunden versus Rückstände aus der letzten Waschanlage.",
+            "Mechanischer Zahnradschaden im Getriebe versus ein deutlich zu niedriger Reifendruck.",
+            "Software-Fehler im Kommunikations-Stack versus elektrischer Versorgungseinbruch beim Startvorgang.",
+            "Lieferverzug beim Steuergerät versus eine allgemeine Erhöhung der Bauteilkosten."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Software-Fehler im Stack vs. Unterspannung im 12V-Bordnetz."
           ]
         },
         {
           "type": "INTENTION",
-          "question": "Warum überzeugt der Hinweis auf den 40-Stunden-HIL-Lauf ohne Fehler in einer 8D-Runde sofort?",
+          "question": "Was kann ein fehlerfreier 40-Stunden-HIL-Lauf unter Nennspannung zur Eingrenzung beitragen?",
           "options": [
-            "Er liefert ein starkes Ausschlussindiz gegen einen permanenten Software-Stack-Fehler unter Nennspannung.",
-            "Er zeigt nur, dass man viel gearbeitet hat.",
-            "Er beweist, dass im Fahrzeug überhaupt kein Fehler auftrat.",
-            "Er ersetzt jede weitere Messung."
+            "Er beweist endgültig, dass im Fahrzeug selbst überhaupt kein Fehler aufgetreten ist, nicht einmal sporadisch.",
+            "Er ersetzt jede weitere Messung am Fahrzeug oder am zugehörigen Prüfstand.",
+            "Er spricht gegen einen im getesteten Nennspannungsfall ständig auftretenden Stack-Fehler.",
+            "Er zeigt allen Beteiligten vor allem, dass in dieser Woche viele Überstunden investiert wurden."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
-            "Systematischer Ausschluss des Alternativpfads unter stabiler Spannung."
+            "Der Befund gilt für die getesteten Bedingungen. Er schließt sporadische oder anders ausgelöste Softwarefehler nicht aus und beweist allein keine andere Ursache."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
           "question": "Warum sagt man „deutet stark auf ... hin; zur Bestätigung fahren wir ...“ statt „Die Ursache steht zu 100 % fest“?",
           "options": [
-            "Weil in 8D/Root-Cause-Prozessen eine Ursache erst nach gezieltem Reproduktionstest ( Ein-/Ausschalten des Fehlers ) als bewiesen gilt.",
-            "Weil man sich vor Verantwortung drücken will.",
-            "Weil der Konjunktiv verboten ist.",
-            "Weil man den Transceiver nicht kennt."
+            "Weil man sich im Team gern vor Verantwortung für Fehlentscheidungen drückt.",
+            "Weil die vermutete Ursache noch gezielt geprüft werden muss, statt sie als sicher auszugeben.",
+            "Weil man die genaue Funktion des Transceivers nicht kennt.",
+            "Weil der Konjunktiv in technischen Protokollen verboten ist."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
-            "Methodische Strenge: Korrelation benennen + gezielte Reproduktion ankündigen."
+            "Befund, Erklärung und bestätigende Prüfung bleiben getrennt. Ein einzelner Reproduktionstest ist keine allgemeine Garantie für einen endgültigen Ursachenbeweis."
           ]
         }
       ],
@@ -1617,7 +1617,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Immer wenn der Timeout passiert, geht die Spannung unter 7,2 Volt. Am HIL war kein Fehler, also ist es die Spannung.",
-        "verdict": "Logisch richtig, aber ‚also ist es die Spannung‘ überspringt die methodische Reproduktionsformulierung auf C1-Niveau."
+        "verdict": "Verständlich, aber der Schluss von gleichzeitigem Spannungseinbruch auf die Ursache ist noch nicht bewiesen. Die Hypothese braucht eine gezielte Prüfung unter passenden Bedingungen."
       },
       "acceptableAlternatives": [
         {
@@ -1711,14 +1711,14 @@
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Warum wird das Fahrzeug erst gegen 13:30 Uhr fertig?",
+          "question": "Welche Begründung nennt Ralf für die Verzögerung gegenüber elf Uhr?",
           "options": [
-            "Das Gewinde des neuen Drucksensors weicht minimal ab, sodass die Werkstatt erst einen passenden Adapterring dreht.",
-            "Die Werkstatt hat den Auftrag komplett vergessen.",
-            "Der Sensor wurde noch gar nicht geliefert.",
-            "Die Hebebühne ist defekt."
+            "Die Hebebühne in der Halle ist seit dem frühen Morgen komplett defekt.",
+            "Das Gewinde des neuen Drucksensors weicht minimal ab; die Werkstatt dreht einen Adapterring.",
+            "Der benötigte Ersatzsensor wurde vom zuständigen Lieferanten bis heute Morgen gar nicht geliefert.",
+            "Die Werkstatt hat den Auftrag für den Sensorwechsel über den ganzen Morgen schlicht vergessen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Minimale Maßabweichung am Adaptergewinde; Werkstatt fertigt bereits eine Lösung an."
           ]
@@ -1727,24 +1727,24 @@
           "type": "INTENTION",
           "question": "Was bedeutet „um a Muggaseggele net“ hier technisch?",
           "options": [
-            "Es fehlt nur ein winziges Bisschen / wenige Zehntelmillimeter Passung.",
-            "Das Bauteil ist komplett aus dem falschen Fahrzeugprojekt.",
-            "Der Sensor wiegt zu viel.",
-            "Es gibt ein Softwareproblem."
+            "Es passt nur um ein winziges Stück nicht; ein genaues Maß nennt Ralf nicht.",
+            "Es liegt ein reines Softwareproblem am Steuergerät vor.",
+            "Das Bauteil stammt aus einem komplett anderen Fahrzeugprojekt.",
+            "Der neue Sensor ist für die Halterung schlicht zu schwer."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
-            "Minimale mechanische Maßabweichung."
+            "Die regionale Wendung bezeichnet hier eine sehr kleine Abweichung. Einen Zahlenwert in Millimetern kann man daraus nicht ableiten."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
           "question": "Welcher Fehler würde die Zusammenarbeit mit Ralf sofort abkühlen lassen?",
           "options": [
-            "Steifes Vorwurfsdeutsch („Gemäß Terminplan war 11 Uhr vereinbart!“), obwohl sein Team längst eigeninitiativ einen Adapter fertigt.",
-            "Zurückgrüßen mit „Mahlzeit!“ und sich fürs Anfertigen des Rings bedanken.",
-            "Kurz fragen, wann man realistisch abholen kann.",
-            "Anbieten, bei Rückfragen erreichbar zu sein."
+            "Steifes Vorwurfsdeutsch („Gemäß Plan war 11 Uhr vereinbart!“), obwohl sein Team längst einen Adapter fertigt.",
+            "Sachlich und ruhig nachfragen, ab wann man den Wagen denn realistisch abholen kann.",
+            "Freundlich mit „Mahlzeit!“ zurückgrüßen und sich sehr herzlich für das Anfertigen des Adapterrings bei ihm bedanken.",
+            "Anbieten, bei technischen Rückfragen zum Fahrzeug jederzeit telefonisch oder per Kurznachricht erreichbar zu sein."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -1760,7 +1760,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Okay danke. Ich sage meinem Chef, das Teil passt ein Muggaseggele nicht und wir starten um halb zwei.",
-        "verdict": "Sympathisch, übernimmt aber das Dialektwort ungefiltert in die formelle Projektmeldung."
+        "verdict": "Verständlich, gibt aber den frühesten möglichen Zeitpunkt als feste Startzusage weiter. „Vor halb zwei geht nichts“ garantiert keine Fertigstellung um halb zwei; ein genauer Termin muss erfragt werden."
       },
       "acceptableAlternatives": [
         {
@@ -1846,28 +1846,28 @@
           "type": "COMPREHENSION",
           "question": "Was verlangt Herr Hartmann mit „unter dem Strich Freigabe ja oder nein“?",
           "options": [
+            "Einen ausführlichen, dreißigseitigen Theorieteil zum Thema Tribologie.",
             "Eine klare, begründete Entscheidungsempfehlung statt bloßer Aufzählung von Rohdaten.",
-            "Einen 30-seitigen Theorieteil über Tribologie.",
-            "Dass Sie den fünften Lauf heimlich aus der Tabelle löschen.",
-            "Dass Sie gar keine Empfehlung abgeben."
+            "Dass Sie den auffälligen fünften Lauf heimlich aus der Tabelle entfernen.",
+            "Dass Sie sich heute jeder eigenen Empfehlung enthalten."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Belastbares Fazit inklusive klarer Risikobegründung."
           ]
         },
         {
           "type": "INTENTION",
-          "question": "Warum ist die Differenzierung „keine Vollfreigabe, wohl aber bedingte Erprobungsfreigabe mit Monitoring“ auf C1-Niveau so stark?",
+          "question": "Was leistet die sprachliche Unterscheidung zwischen Voll- und bedingter Erprobungsfreigabe?",
           "options": [
-            "Sie blockiert das Projekt nicht unnötig, schützt aber die technische Sorgfaltspflicht bis zur Klärung des Ausreißers.",
-            "Sie vermeidet jede Aussage.",
-            "Sie verspricht null Risiko ohne Prüfung.",
-            "Sie klingt nur kompliziert."
+            "Sie verspricht dem Team null Risiko, ganz ohne eine einzige weitere technische Nachprüfung im Labor.",
+            "Sie klingt beeindruckend kompliziert, sagt inhaltlich aber überhaupt nichts aus.",
+            "Sie vermeidet geschickt jede eindeutige Aussage zur vorliegenden Daten- und zur Risikolage.",
+            "Sie trennt zwei Freigabearten und benennt Bedingungen; ihre Zulässigkeit bleibt zu prüfen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Verbindet Projektfortschritt mit sauberer technischer Risikoabsicherung."
+            "Eine differenzierte Formulierung kann den Entscheidungsumfang klären. Ob eine Erprobung sicher oder zulässig ist, verlangt eine gesonderte technische Bewertung; die Formulierung selbst leistet das nicht."
           ]
         },
         {
@@ -1875,9 +1875,9 @@
           "question": "Welche sprachliche Wendung markiert den ungewöhnlichen 5. Messlauf präzise?",
           "options": [
             "der Ausreißer / der auffällige Einzellauf",
-            "das kaputte Ding",
-            "die Katastrophe",
-            "der Zufallstreffer"
+            "die regelrechte Messkatastrophe im Lauf",
+            "das kaputte Ding ganz am Ende der langen Messliste",
+            "der reine Zufallstreffer im Messsystem der fünf Dauerläufe"
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -1931,7 +1931,7 @@
       "difficulty": "B2",
       "visualSceneType": "FUNINO_PITCH_SPLIT",
       "learningObjective": "Komplexe Trainingsgedanken radikal auf kurze, bildhafte Kinder-Sätze und offene DFB-Leitfragen herunterbrechen (ohne Trainer-Fachchinesisch!).",
-      "germanInput": "Dienstagstraining bei der F-Jugend des SV 1845 Esslingen. 12 Achtjährige scharren ungeduldig mit den Füßen am Ball. Sie bauen 3-gegen-3 auf vier Minitore mit Schusszone auf.",
+      "germanInput": "Dienstagstraining bei der F-Jugend des SV 1845 Esslingen. 12 Achtjährige scharren ungeduldig mit den Füßen am Ball. Sie bauen 3-gegen-3 auf vier Minitore mit gelb markierter Schusszone auf.",
       "audioRequirements": {
         "deliveryStyle": "Lebendig, warm, klare Betonung, Sportplatz-Atmosphäre mit Kinderrufen (150 Silben/Min.)",
         "speakerCount": 2,
@@ -1992,12 +1992,12 @@
           "type": "COMPREHENSION",
           "question": "Welche zwei Spielregeln müssen Sie Leo und Mila jetzt in maximal 3 kurzen Sätzen klarmachen?",
           "options": [
-            "1. Kein fester Torwart (alle spielen mit), 2. Tore zählen erst innerhalb der gelben Schusszone.",
-            "1. Abseitsfalle auf Zuruf, 2. asymmetrisches Aufbausystem im Halbraum.",
-            "1. Fernschüsse zählen dreifach, 2. zwei Kinder müssen draußen sitzen bleiben.",
-            "1. Absolutes Dribblingverbot, 2. nur Kopfballtore."
+            "1. Abseitsfalle auf Zuruf, 2. asymmetrisches Aufbauspiel bevorzugt über den jeweils offenen Halbraum.",
+            "1. Absolutes Dribblingverbot für alle, 2. nur Kopfballtore zählen doppelt.",
+            "1. Fernschüsse zählen dreifach, 2. zwei Kinder müssen in jeder einzelnen Runde draußen sitzen bleiben.",
+            "1. Kein fester Torwart (alle spielen mit), 2. Tore zählen erst innerhalb der gelben Schusszone."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Alle verteidigen/greifen gemeinsam an + Abschluss erst ab der Schusszone."
           ]
@@ -2006,28 +2006,28 @@
           "type": "INTENTION",
           "question": "Warum fragt man in der F-Jugend während des Spiels lieber „Welches Tor ist frei?“ statt „Pass sofort zu Mila nach rechts!“?",
           "options": [
-            "Damit das Kind selbst den Kopf hebt, wahrnimmt und eine eigene Spielentscheidung trifft (DFB-Kinderfußball-Prinzip).",
-            "Weil man den Namen der Kinder vergessen hat.",
-            "Weil Pässe im FUNiño verboten sind.",
-            "Um möglichst streng zu klingen."
+            "Um möglichst streng und autoritär als neuer Übungsleiter auf dem eigenen Platz zu klingen.",
+            "Damit das Kind selbst den Kopf hebt, wahrnimmt und eine eigene Spielentscheidung trifft.",
+            "Weil direkte Pässe nach rechts in dieser Altersklasse nicht erlaubt sind.",
+            "Weil man sich die Namen der Kinder in der neuen Gruppe einfach noch nicht alle merken konnte."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Fördert eigene Wahrnehmung und Spielintelligenz statt Joystick-Coaching."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Warum funktioniert ein langer Satz wie „Aufgrund der fehlenden Torhüterposition müsst ihr die Tiefensicherung beachten“ bei 8-Jährigen nicht?",
+          "question": "Warum kann die Formulierung mit „Torhüterposition“ und „Tiefensicherung“ für Achtjährige schwer zugänglich sein?",
           "options": [
-            "Zu abstrakter Nominalstil – Kinder schalten nach 5 Sekunden ab und brauchen konkrete Bilder.",
-            "Der Satz enthält englische Wörter.",
-            "Kinder verstehen das Wort ‚und‘ nicht.",
-            "Er ist zu leise gesprochen."
+            "Der Satz enthält schlicht viel zu viele englische Fachwörter für Kinder in diesem jungen Alter.",
+            "Er wurde bei dem Hallenlärm am Dienstag einfach viel zu leise und zu undeutlich gesprochen.",
+            "Die abstrakten Begriffe erschweren das Verstehen; konkrete Bilder wären hier zugänglicher.",
+            "Kinder in diesem Alter verstehen die Konjunktion ‚und‘ im Nebensatz einfach noch nicht sicher."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
-            "Fehlende Altersangemessenheit; Kinder brauchen kurze, handlungsnahe Bilder."
+            "Die Ansage soll an das Vorwissen der Kinder angepasst sein. Nicht jedes Kind schaltet nach einer festen Sekundenzahl ab, und abstrakte Wörter sind nicht grundsätzlich verboten."
           ]
         }
       ],
@@ -2126,12 +2126,12 @@
           "type": "COMPREHENSION",
           "question": "Was ist in dieser Szene das eigentliche Lernziel für Ben?",
           "options": [
-            "Mut zum Dribbling behalten und nach Ballverlust nicht abschalten, sondern sofort hinterherjagen.",
-            "Nie wieder ins Dribbling gehen.",
-            "Auf die Ersatzbank gesetzt werden.",
-            "Eine Taktiktafel über Konterabsicherung lesen."
+            "Ben soll sich eine Taktiktafel zur Konterabsicherung durchlesen.",
+            "Ben soll künftig in keinem Spiel mehr freiwillig in ein Dribbling hineingehen.",
+            "Ben gehört für genau diese Aktion sofort und ohne Diskussion auf die Ersatzbank.",
+            "Mut zum Dribbling behalten und nach Ballverlust sofort wieder hinterherjagen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Mut bestärken + sofortige Anschlussaktion nach Ballverlust verankern."
           ]
@@ -2140,24 +2140,24 @@
           "type": "INTENTION",
           "question": "Warum wirkt „Ball verlieren passiert jedem Profi – wichtig ist, was du in der Sekunde danach machst“ bei Kindern so stark?",
           "options": [
-            "Es entkoppelt den Fehler vom Selbstwert und gibt dem Kind eine sofort machbare Aufgabe.",
-            "Es entschuldigt Faulheit.",
-            "Es verbietet Tore.",
-            "Es ist ein Zitat aus dem Regelbuch."
+            "Es ist ein wörtliches Zitat aus dem offiziellen Jugendregelbuch des DFB aus dem letzten Jahr.",
+            "Es entschuldigt im Grunde jede Form von Faulheit und Nachlässigkeit auf dem Fußballplatz.",
+            "Es untersagt den Kindern ausdrücklich, in diesem kleinen Spielformat überhaupt Tore zu schießen.",
+            "Es entkoppelt den Fehler vom Selbstwert und gibt dem Kind eine sofort machbare Aufgabe."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Nimmt die Scham aus dem Fehler und lenkt den Fokus auf die nächste Aktion."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Wie übersetzt man den Trainerbegriff „defensives Umschaltverhalten / Gegenpressing“ perfekt für 8-Jährige?",
+          "question": "Welche Ansage übersetzt „defensives Umschalten“ hier konkret und kindnah?",
           "options": [
             "„Ball weg? Sofortjagd – holt ihn euch zu zweit zurück!“",
-            "„Verdichtet sofort das Zentrum im Gegenpressing!“",
-            "„Stellt die Passwege im Halbraum zu!“",
-            "„Sichert die Restverteidigung ab!“"
+            "„Stellt die Passwege im Halbraum geschlossen zu!“",
+            "„Verdichtet jetzt sofort das Zentrum und presst gemeinsam!“",
+            "„Sichert zuerst die Restverteidigung im eigenen Drittel ab!“"
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -2271,12 +2271,12 @@
           "type": "COMPREHENSION",
           "question": "Was braucht Noah in dieser Sekunde zuerst?",
           "options": [
+            "Noch ein drittes lautes Kommando von der Seitenlinie, damit auf dem Feld endlich wieder volle Klarheit herrscht.",
             "Sofortige Entlastung durch ein kurzes positives Signal von Ihnen („Alles gut Noah, deine Entscheidung!“).",
-            "Eine 5-minütige Diskussion zwischen Ihnen und seinem Vater mitten auf dem Spielfeld.",
-            "Eine sofortige Auswechslung als Strafe.",
-            "Noch ein drittes Kommando von Ihnen."
+            "Eine fünfminütige Aussprache zwischen Ihnen und seinem Vater mitten auf dem laufenden Spielfeld vor allen.",
+            "Eine sofortige Auswechslung, damit er sich abseits des Spielfelds in aller Ruhe auf der Bank wieder sammeln kann."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Sofort den Druck vom Kind nehmen, dann ruhig den Vater abholen."
           ]
@@ -2285,28 +2285,28 @@
           "type": "INTENTION",
           "question": "Wie setzen Sie Herrn Roth eine klare Grenze, ohne am Spielfeldrand vor den Kindern einen Streit auszulösen?",
           "options": [
-            "Sein Engagement kurz anerkennen („Anfeuern sehr gern“), die DFB-Fanzonen-/Trainerregel klar benennen und Details auf nach Abpfiff vertagen.",
-            "Zurückschreien, dass er keine Ahnung von Fußball hat.",
-            "Nichts sagen und wegschauen.",
-            "Mit Paragraphen der Vereinssatzung drohen."
+            "Gar nichts sagen und demonstrativ in die komplett andere Richtung des Spielfelds schauen.",
+            "Laut zurückrufen, dass er als Zuschauer offensichtlich überhaupt keine Ahnung vom Fußball hat.",
+            "Mitfiebern anerkennen, ‚kein Reincoachen‘ benennen, Details auf nach Abpfiff vertagen.",
+            "Mit einem offiziellen Ordnungsverfahren nach der Jugendordnung des eigenen Vereins drohen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Freundlich-verbindliche Grenze: Anfeuern ja, Reincoachen nein + Gespräch nach Abpfiff."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Was steckt hinter Herrn Roths Satz „irgendwer muss ihm doch sagen, wann er schießen soll“?",
+          "question": "Welche Vorstellung legt Herrn Roths Satz über das Entscheiden der Kinder nahe?",
           "options": [
-            "Er verwechselt Erwachsenenfußball mit kindlichem Lernspiel und hält fehlende Kommandos für Untätigkeit.",
-            "Er möchte Ihr Co-Trainer werden.",
-            "Er kennt seinen Sohn nicht.",
-            "Er will nach Hause fahren."
+            "Er kennt die Stärken und die Schwächen seines eigenen Sohnes schlicht und einfach überhaupt nicht.",
+            "Er möchte das Spiel heute unbedingt abkürzen und danach schnellstmöglich nach Hause fahren.",
+            "Er möchte ab dem nächsten Spieltag offiziell Ihr neuer fester Co-Trainer an der Linie werden.",
+            "Er hält Kommandos von außen für nötig und traut dem Kind die Entscheidung noch wenig zu."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Unkenntnis über selbstständiges Entscheidenlernen in der F-Jugend."
+            "Die Äußerung zeigt hier den Wunsch nach äußeren Anweisungen. Sie erlaubt keine umfassende Diagnose seiner Haltung oder seines Wissens über Fußball."
           ]
         }
       ],
@@ -2410,12 +2410,12 @@
           "type": "COMPREHENSION",
           "question": "Welches Problem beobachtet Steffen später bei 12- bis 13-Jährigen?",
           "options": [
-            "Dass Spieler im Spielaufbau hinter Gegenspielern (im Deckungsschatten) stehen bleiben, statt sich anspielbar im offenen Raum zu zeigen.",
-            "Dass sie körperlich zu langsam laufen.",
-            "Dass sie keine Schuhe binden können.",
-            "Dass sie zu viele Tore schießen."
+            "Dass die Spieler in diesem Alter körperlich schlicht viel zu langsam laufen.",
+            "Dass die Mannschaft aus jeder erdenklichen Lage viel zu viele Tore schießt.",
+            "Dass Spieler im Aufbau im Deckungsschatten stehen, statt sich im offenen Raum anzubieten.",
+            "Dass viele der Kinder ihre Fußballschuhe noch nicht selbst binden können."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Mangelnde Freilaufbewegung und Raumwahrnehmung außerhalb des Deckungsschattens."
           ]
@@ -2424,26 +2424,26 @@
           "type": "INTENTION",
           "question": "Was unterscheidet Ihr Register hier gegenüber Steffen fundamental vom Kinder-Register auf dem Platz?",
           "options": [
-            "Unter Trainern nutzen Sie präzise Methodikbegriffe (Deckungsschatten, Provokationsregel, Vororientierung, implizites Lernen), die Sie vor 8-Jährigen nie aussprechen würden.",
-            "Sie sprechen mit Steffen wie mit einem Grundschulkind.",
-            "Sie verwenden ausschließlich englische Fußballwörter.",
-            "Es gibt keinerlei Unterschied."
+            "Sie sprechen mit Steffen genauso einfach und bildhaft wie sonst mit einem Grundschulkind auch.",
+            "Zwischen diesen beiden Gesprächssituationen gibt es tatsächlich überhaupt keinerlei Unterschied.",
+            "Sie verwenden gegenüber Steffen konsequent und durchgehend nur englische Fußballterminologie.",
+            "Unter Kollegen passen Fachbegriffe; für Kinder wird das Gemeinte konkreter erklärt."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Gezielter Einsatz professioneller Trainings- und Taktikterminologie unter Kollegen."
+            "Register richtet sich nach Vorwissen, Situation und Zweck. Fachbegriffe sind gegenüber Kindern nicht ausnahmslos verboten, müssen aber verständlich eingeführt sein."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
           "question": "Was bedeutet „über Provokationsregeln steuern“ in der modernen Trainingslehre?",
           "options": [
-            "Die Spielform (Zonen, Torwertung, Überzahl) so gestalten, dass die gewünschte Lösung für die Spieler am lohnendsten wird.",
-            "Den Gegner verbal provozieren.",
-            "Das Spiel alle 20 Sekunden mit der Pfeife einfrieren.",
-            "Runden ohne Ball laufen lassen."
+            "Den gegnerischen Trainer und dessen Spieler gezielt und besonders lautstark verbal provozieren.",
+            "Das Spiel etwa alle zwanzig Sekunden mit einem lauten Pfiff sofort komplett einfrieren lassen.",
+            "Die Spielform so gestalten, dass die gewünschte Lösung für die Spieler am lohnendsten wird.",
+            "Die Kinder komplette zusätzliche Runden ohne jede Ballarbeit um den ganzen Platz laufen lassen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Implizite Steuerung des Entscheidungsverhaltens durch intelligente Spielregeln."
           ]
@@ -2544,12 +2544,12 @@
           "type": "COMPREHENSION",
           "question": "Was ist das methodische Hauptproblem an Jürgens ursprünglichem Aufbau mit 14 Kindern in einer Reihe?",
           "options": [
-            "Extrem lange Warte-/Standzeiten in der Kälte und sehr wenige Aktionen pro Kind.",
-            "Dass Torschuss im Fußball unwichtig ist.",
-            "Dass Jürgen zu pünktlich ist.",
-            "Dass man dafür zu viele Bälle braucht."
+            "Dass man für diese eine einzige Übung viel zu viele Bälle gleichzeitig benötigt.",
+            "Dass Torschusstraining im Kinderfußball grundsätzlich und generell völlig unwichtig ist.",
+            "Dass Jürgen mit seinem fertigen Trainingsplan heute viel zu pünktlich erschienen ist.",
+            "Extrem lange Warte-/Standzeiten in der Kälte und sehr wenige Aktionen pro Kind."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Hohe Standzeit, Auskühlen und geringe Aktionsdichte."
           ]
@@ -2558,10 +2558,10 @@
           "type": "INTENTION",
           "question": "Warum klappt der Vorschlag „Torschuss find ich super – lass uns wegen der Kälte in zwei 7er-Stationen teilen, ich übernehm die zweite“ zwischenmenschlich so gut?",
           "options": [
-            "Er bestätigt Jürgens Trainingsschwerpunkt, nennt einen sachlichen Grund (Kälte) und bietet sofort eigene Arbeitsteilung an.",
-            "Er erklärt Jürgen, dass seine Methoden veraltet sind.",
-            "Er übernimmt heimlich die Mannschaftsleitung.",
-            "Er sagt das Training ab."
+            "Er bestätigt Jürgens Schwerpunkt, nennt die Kälte als Grund und bietet eigene Arbeitsteilung an.",
+            "Er übernimmt unbemerkt die komplette Leitung der heutigen Trainingseinheit.",
+            "Er schlägt vor, das heutige Training wegen der Kälte kurzerhand komplett abzusagen.",
+            "Er erklärt Jürgen vor allen Kindern ausführlich, dass dessen Methoden veraltet sind."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -2572,12 +2572,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Was signalisiert Jürgens „Passt für dich, oder?“?",
           "options": [
-            "Er bindet Sie kollegial ein – ein kurzes, konstruktives Mitgestalten ist genau jetzt möglich.",
-            "Er verbietet jeden Vorschlag.",
-            "Er will heute nach Hause gehen.",
-            "Er testet Ihre Aussprache."
+            "Er testet dabei ganz beiläufig Ihre genaue Aussprache im schwäbischen Dialekt der ganzen Region.",
+            "Er bindet Sie kollegial ein – kurzes, konstruktives Mitgestalten ist genau jetzt möglich.",
+            "Er möchte das heutige Training lieber ganz komplett allein vorbereiten und selbstständig halten.",
+            "Er untersagt Ihnen damit zwar höflich, aber sehr bestimmt jeden weiteren eigenen Vorschlag."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Offenes Fenster für einen partnerschaftlichen Ergänzungsvorschlag."
           ]
@@ -2683,12 +2683,12 @@
           "type": "COMPREHENSION",
           "question": "Welche zwei Teilfragen stellt Ausbilder Lehner gleichzeitig?",
           "options": [
-            "1. Ob das 4v4+1 den Gegnerdruck verwässert hat, und 2. warum Sie anfangs 5 Minuten ohne Unterbrechung laufen ließen.",
-            "1. Warum drei Spieler krank waren, und 2. welche Trikotfarbe besser aussieht.",
-            "1. Wie alt die Spieler sind, und 2. wann das Abendessen beginnt.",
-            "1. Warum Sie keinen Konditionslauf gemacht haben, und 2. wer gewonnen hat."
+            "1. Warum heute kein Konditionslauf stattfand, und 2. welche der beiden Mannschaften gewonnen hat.",
+            "1. Ob das 4v4+1 den Gegnerdruck verwässert, und 2. warum Sie anfangs 5 Minuten ohne Unterbrechung laufen ließen.",
+            "1. Wie alt die Spieler genau sind, und 2. wann es nach der Einheit endlich Essen gibt.",
+            "1. Warum genau drei Spieler krank waren, und 2. welche Trikotfarbe besser zum Platz passt."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Steuerung des Gegnerdrucks trotz Überzahl + Begründung des anfänglichen Beobachtens."
           ]
@@ -2697,24 +2697,24 @@
           "type": "INTENTION",
           "question": "Worauf will ein DFB-Ausbilder mit einer solchen kritischen Doppelfrage hinaus?",
           "options": [
-            "Er prüft, ob Sie Ihre organisatorische Anpassung (Raumgröße/Spielerzahl) und Ihr Coaching-Timing bewusst begründen können.",
-            "Er möchte, dass Sie Ihre komplette Einheit als Fehler bezeichnen.",
-            "Er verlangt auswendig gelernte Buchsätze.",
-            "Er testet nur Ihre Lautstärke."
+            "Er testet bei dieser Gelegenheit vor allem Ihre Stimme, Ihre Aussprache und Ihre allgemeine Lautstärke.",
+            "Er möchte, dass Sie Ihre komplette gestaltete Einheit vor allen öffentlich als großen Fehler bezeichnen.",
+            "Er verlangt von Ihnen auswendig gelernte Lehrsätze aus dem offiziellen DFB-Ausbildungsbuch der C-Lizenz.",
+            "Er prüft, ob Sie Anpassung von Raumgröße und Spielerzahl sowie Ihr Coaching-Timing begründen können."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Nachweis bewusster methodischer Steuerung (Raum-Zeit-Gegnerdruck + Beobachtungsphase)."
           ]
         },
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Welche Steuergröße gleicht eine numerische Überzahl (4+1 gegen 4) im Fußballtraining am direktesten wieder aus?",
+          "question": "Welche Anpassung könnte den Gegnerdruck bei numerischer Überzahl wieder erhöhen?",
           "options": [
-            "Eine bewusste Verkleinerung/Verengung des Spielfelds (weniger Raum = höherer Zeitdruck) oder Kontaktbegrenzung für den Neutralen.",
-            "Ein noch größeres Spielfeld über den ganzen Platz.",
-            "Zehn Minuten Trinkpause.",
-            "Abschaffung der Tore."
+            "Eine Verengung des Felds (weniger Raum, mehr Zeitdruck) oder ein Kontaktlimit für den Neutralen.",
+            "Eine zusätzliche lange Trinkpause von zehn Minuten in jeder einzelnen der beiden Spielhälften der Einheit.",
+            "Ein noch größeres Spielfeld, das nahezu den gesamten verfügbaren Trainingsplatz komplett ausnutzt.",
+            "Die vorübergehende und komplette Abschaffung der beiden Minitore am Spielfeldrand für heute Nachmittag."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -2818,9 +2818,9 @@
           "question": "Welche Stimmung erzeugt „Komm doch noch ’ne Stunde mit“ durch die Partikel „doch“?",
           "options": [
             "Eine herzliche, unkomplizierte Einladung ohne Druck.",
-            "Einen strengen Befehl.",
-            "Einen Vorwurf wegen Fehlzeiten.",
-            "Eine formelle Prüfungseinladung."
+            "Einen strengen Befehl zum sofortigen Mitkommen ohne Widerspruch.",
+            "Einen versteckten Vorwurf wegen Ihrer häufigen Fehlzeiten.",
+            "Eine formelle Einladung zu einer offiziellen Prüfungsrunde."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -2831,10 +2831,10 @@
           "type": "INTENTION",
           "question": "Wodurch unterscheidet sich im Deutschen eine herzliche Absage von einem kühlen Abblocken?",
           "options": [
-            "Man zeigt echte Freude über die Frage, nennt kurz den Grund und schlägt von sich aus sofort einen konkreten Ersatztermin vor.",
-            "Man sagt nur „Nein, keine Zeit“ und geht weiter.",
-            "Man sagt zum Schein zu und erscheint dann nicht.",
-            "Man schreibt später eine formelle E-Mail."
+            "Man freut sich sichtbar über die Frage, nennt kurz den Grund und schlägt einen Ersatztermin vor.",
+            "Man schreibt den beiden später noch eine höfliche, aber formelle E-Mail.",
+            "Man sagt zum Schein freundlich zu und erscheint dann schlicht und einfach nicht.",
+            "Man sagt knapp „Nein, leider absolut keine Zeit“ und geht direkt weiter zum Gleis."
           ],
           "correctIndex": 0,
           "acceptableInterpretations": [
@@ -2845,12 +2845,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Was schwingt in „dich sieht man ja auch mal außerhalb vom Labor!“ mit?",
           "options": [
-            "Freundliches Necken unter Studierenden, weil Sie viel arbeiten/studieren.",
-            "Ernsthafte Kritik an Ihrem Studium.",
-            "Hausverbot im Labor.",
-            "Verwechslung mit einer anderen Person."
+            "Ernsthafte Kritik an Ihrem Studienverhalten und an Ihren Prioritäten insgesamt.",
+            "Die Verwechslung mit einer ganz anderen Person aus dem eigenen Studiengang an der Hochschule.",
+            "Die Ankündigung eines sofortigen Hausverbots für das gesamte Laborgebäude der Hochschule.",
+            "Freundliches Necken unter Studierenden, weil Sie viel arbeiten oder studieren."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Sympathischer kleiner Scherz über Ihren vollen Zeitplan."
           ]
@@ -2949,28 +2949,28 @@
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Was unterscheidet souveräne C1-Sprecher bei einer kurzen Wortlücke von B1/B2-Lernenden?",
+          "question": "Welche Strategie kann bei einer Wortlücke den Gesprächsfluss erhalten?",
           "options": [
-            "Sie brechen den Satz nicht ab und wechseln nicht auf Englisch, sondern umschreiben Funktion + Ort flüssig auf Deutsch.",
-            "Sie kennen ausnahmslos jedes seltene Substantiv der deutschen Sprache.",
-            "Sie schweigen zehn Sekunden lang komplett.",
-            "Sie beenden sofort das Thema."
+            "Sie schweigen in solchen unangenehmen Momenten dann mehrere Sekunden lang komplett.",
+            "Sie brechen nicht ab und wechseln nicht auf Englisch, sondern umschreiben Funktion und Ort flüssig.",
+            "Sie kennen schlichtweg jedes einzelne seltene Substantiv der gesamten deutschen Sprache sicher auswendig.",
+            "Sie beenden das heikle Gesprächsthema in solchen Fällen so schnell wie möglich."
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "acceptableInterpretations": [
             "Flüssige funktionale Umschreibung auf Deutsch hält das Gespräch mühelos am Laufen."
           ]
         },
         {
           "type": "INTENTION",
-          "question": "Welche kurze Formel überbrückt 1,5 Sekunden Nachdenken absolut muttersprachlich?",
+          "question": "Welche kurze Formel kann das Suchen nach einem Wort hörbar überbrücken?",
           "options": [
-            "„Mir fehlt grad das genaue Wort – ich meine diesen Gummistreifen, der ...“",
-            "„Sorry, how do you say rubber seal in German?“",
-            "„Ähm ... ähm ... Moment ...“",
-            "„Ich spreche nicht genug Deutsch.“"
+            "„Sorry, but how do you say ‚rubber seal‘ in German again, please? Help me.“",
+            "„Ähm ... ähm ... also ... einen kleinen Moment bitte noch ... gleich hab ich's ...“",
+            "„Ich spreche leider immer noch nicht gut genug Deutsch dafür, tut mir echt leid.“",
+            "„Mir fehlt grad das genaue Wort – ich meine diesen Gummistreifen, der ...“"
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Natürliche deutsche Metakommunikation + funktionale Beschreibung."
           ]
@@ -2979,12 +2979,12 @@
           "type": "IMPLICIT_MEANING",
           "question": "Wie bestätigen Sie elegant, wenn das Gegenüber Ihnen das gesuchte Wort („Ach, die Dichtung!“) zuwirft?",
           "options": [
-            "Kurz aufgreifen („Genau, die Fensterdichtung!“) und nahtlos den Gedanken zu Ende führen.",
-            "Sich dreimal für den Fehler entschuldigen.",
-            "Das Wort ignorieren.",
-            "Aufhören zu sprechen."
+            "Das genannte Wort bewusst ignorieren und einfach im eigenen bisherigen Satz ruhig weiterreden.",
+            "Sich ausführlich und mehrfach für die kleine Wortlücke entschuldigen.",
+            "Das Gespräch an genau dieser Stelle besser komplett und schnell beenden.",
+            "Kurz aufgreifen („Genau, die Fensterdichtung!“) und nahtlos den Gedanken zu Ende führen."
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "acceptableInterpretations": [
             "Kurzes Aufgreifen verankert das Wort sofort im eigenen Gedächtnis und hält den Fluss."
           ]

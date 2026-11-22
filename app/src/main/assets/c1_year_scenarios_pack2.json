@@ -11,7 +11,7 @@
       "difficulty": "C1.2",
       "visualSceneType": "POWERTRAIN_SIGNAL_FLOW",
       "learningObjective": "Einen technischen Zielkonflikt zwischen spontanem Lastaufbau (Tip-in) und Inverter-Derating präzise einordnen und eine fundierte Kompromisskennlinie verteidigen.",
-      "germanInput": "In der Freitags-Abstimmung fordert das Produktmanagement aggressiveren Drehmomentaufbau aus dem Stand; Ihre Messfahrt zeigt jedoch ab dem dritten Launch thermisches Derating.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der Freitags-Abstimmung fordert das Produktmanagement aggressiveren Drehmomentaufbau aus dem Stand; Ihre Messfahrt zeigt jedoch ab dem dritten Launch thermisches Derating.",
       "audioRequirements": {
         "deliveryStyle": "Präzises, schnelles Entwicklungs-Meeting mit kritischen Zwischenfragen",
         "speakerCount": 2,
@@ -71,12 +71,12 @@
           "type": "INTENTION",
           "question": "Worauf kommt es bei Ihrer Antwort gegenüber Herrn Vogt kommunikativ am meisten an?",
           "options": [
-            "Seinen Wunsch als fachlich falsch abzukanzeln.",
-            "Sein Performance-Ziel ernst zu nehmen, das thermische Risiko ab Zyklus 3 mit Messfakten zu belegen und sofort einen applikativen Lösungsvorschlag vorzulegen.",
-            "Nur auf Englisch mit Rohdaten-Tabellen zu antworten.",
-            "Das Thema auf nächsten Monat zu vertagen."
+            "Das Thema ohne jede Begründung auf die Runde im nächsten Monat zu vertagen.",
+            "Nur auf Englisch mit unkommentierten Tabellen voller Rohdaten zu antworten.",
+            "Ziel aufgreifen, Derating mit Daten erklären, einen Kompromiss vorschlagen.",
+            "Seinen Wunsch vor der ganzen Runde als fachlich falsch abzukanzeln."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Kundenerlebnis bestätigen + Derating-Fakten nennen + Kompromisskennlinie vorschlagen"
           ]
@@ -90,7 +90,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Wir können nicht vollen Boost geben, weil nach dreimal Beschleunigen wird der Inverter zu heiß und regelt runter.",
-        "verdict": "Technisch 100 % treffsicher! Mit konzessiver Rahmung + ‚Reproduzierbarkeit sicherstellen‘ überzeugen Sie auch auf Management-Ebene sofort."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
@@ -122,7 +122,7 @@
       "difficulty": "C1.2",
       "visualSceneType": "POWERTRAIN_SIGNAL_FLOW",
       "learningObjective": "Bei noch laufender Ursachenforschung präzise zwischen belegter Messung und vorläufiger Arbeitshypothese trennen, ohne sich voreilig festnageln zu lassen.",
-      "germanInput": "Bei 3.800 U/min tritt im Schubbetrieb ein tonales Getriebeheulen (NVH) auf; der Qualitätsleiter will sofort eine endgültige Root-Cause-Aussage für den 8D-Bericht.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nBei 3.800 U/min tritt im Schubbetrieb ein tonales Getriebeheulen (NVH) auf; der Qualitätsleiter will sofort eine endgültige Root-Cause-Aussage für den 8D-Bericht.",
       "audioRequirements": {
         "deliveryStyle": "Angespannte Taskforce-Atmosphäre mit präzisem Nachbohren",
         "speakerCount": 2,
@@ -182,12 +182,12 @@
           "type": "INTENTION",
           "question": "Warum wäre ein simples ‚Ja, schreiben Sie Verzahnungstoleranz rein‘ hier ingenieurtechnisch gefährlich?",
           "options": [
-            "Weil 8D-Reports keine technischen Begriffe enthalten dürfen.",
-            "Weil die akustische Ordnung nur den Anregungsort nahelegt, die geometrische Toleranzabweichung aber noch nicht vermessen ist — eine falsche D4-Festlegung führt zu teuren Fehlmaßnahmen.",
-            "Weil das Geräusch unterhalb der Hörschwelle liegt.",
-            "Weil NVH nur für Elektromotoren gilt."
+            "Weil NVH-Messungen nur bei reinen Elektromotoren zulässig sind.",
+            "Weil das Heulen deutlich unterhalb der menschlichen Hörschwelle liegt und niemand es hört.",
+            "Weil die Analyse nur ein Indiz liefert, die Toleranzabweichung aber unvermessen ist.",
+            "Weil 8D-Reports grundsätzlich keine technischen Fachbegriffe enthalten dürfen."
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "acceptableInterpretations": [
             "Unterschied zwischen akustischem Indiz und geometrisch bewiesener Grundursache wahren"
           ]
@@ -201,7 +201,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Es ist noch nicht 100 Prozent sicher, dass es Toleranz ist. Wir schreiben besser Verdacht auf Stirnrad und prüfen morgen genau.",
-        "verdict": "Fachlich goldrichtig! Mit ‚als führende Arbeitshypothese aufnehmen und morgen geometrisch absichern‘ liefern Sie direkt den fertigen Satz für den 8D-Bericht."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
@@ -225,15 +225,15 @@
     {
       "id": "yr_amg_11",
       "scenarioFamilyId": "fam_amg_911_dynamics",
-      "title": "Funktionale Sicherheit (ISO 26262): Momentenüberwachung im Hybrid-Antriebsstrang erklären",
+      "title": "Momentenüberwachung im Hybridantrieb: ein Konzept verständlich erläutern",
       "skill": "ENGINEERING_COMMUNICATION",
-      "subskill": "Komplexe 3-Ebenen-Überwachungsarchitektur klar strukturiert erläutern",
+      "subskill": "Funktionsberechnung, Überwachung und bedingte Reaktion sprachlich trennen",
       "context": "AUTOMOTIVE_ENGINEERING",
       "subRegister": "Technisches Fachgespräch / Vorstellungs- & Übernahmegespräch",
       "difficulty": "Goethe C1",
       "visualSceneType": "POWERTRAIN_SIGNAL_FLOW",
       "learningObjective": "Sicherheitskritische Zusammenhänge (ungewollte Beschleunigung / ASIL) ohne Schachtelsatz-Chaos glasklar auf Deutsch präsentieren.",
-      "germanInput": "Ein Abteilungsleiter fragt Sie spontan nach Ihrer Erfahrung mit Momentenüberwachung (Torque Monitoring) bei Hybridfahrzeugen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin Abteilungsleiter fragt Sie spontan nach Ihrer Erfahrung mit Momentenüberwachung (Torque Monitoring) bei Hybridfahrzeugen. Die Szene ist erfunden. Sie beschreibt kein freigegebenes Sicherheitskonzept und keinen Nachweis nach ISO 26262.",
       "audioRequirements": {
         "deliveryStyle": "Ruhiges, prüfendes Abteilungsleiter-Gespräch auf Augenhöhe",
         "speakerCount": 2,
@@ -282,8 +282,8 @@
         "Funktionsebene und Überwachungsebene strikt trennen"
       ],
       "usefulExpressions": [
-        "Im Kern trennen wir strikt zwischen der Funktionsberechnung in Ebene 1 und einer unabhängigen Momentenüberwachung in Ebene 2, die das tatsächliche Summenmoment aus Verbrenner und E-Maschine gegen den Fahrerwunsch plausibilisiert.",
-        "Sobald die Abweichung das zulässige Toleranzfenster verlässt, greift die Sicherheitsreaktion ein und führt den Antrieb kontrolliert in einen sicheren Zustand zurück."
+        "In diesem vereinfachten Beispiel wird die Momentenberechnung durch eine unabhängige Prüfung ergänzt.",
+        "Welche Reaktion geeignet ist, muss das konkrete Sicherheitskonzept festlegen."
       ],
       "grammarPatterns": [
         "Zweistufiger Erklärrahmen: Im Kern beruht das Konzept darauf, dass [Prinzip 1] — sobald [Fehlerfall], [Sicherheitsreaktion]."
@@ -291,44 +291,40 @@
       "comprehensionTasks": [
         {
           "type": "COMPREHENSION",
-          "question": "Welche sprachliche Struktur überzeugt in deutschen Ingenieurs-Interviews auf Abteilungsleiterebene am stärksten?",
+          "question": "Welche sprachliche Struktur hilft, das vereinfachte Konzept im Fachgespräch verständlich zu erklären?",
           "options": [
-            "Lose Aufzählung englischer Akronyme ohne deutsche Verben.",
-            "Eine zweistufige Strukturformel (‚Im Kern trennen wir… / Sobald eine Abweichung auftritt, greift…‘) mit präzisen deutschen Verben wie ‚plausibilisieren‘ und ‚überführen‘.",
-            "Lange Entschuldigungen über das eigene Sprachniveau.",
-            "Reine Lehrbuchdefinitionen auswendig aufsagen."
+            "Ausführliche Entschuldigungen für das eigene Sprachniveau vorwegschicken.",
+            "Eine klare Zweistufen-Formel mit präzisen Verben wie ‚plausibilisieren‘.",
+            "Eine lose Aufzählung englischer Akronyme ohne ein einziges deutsches Verb.",
+            "Möglichst viele auswendig gelernte Lehrbuchdefinitionen fehlerfrei aufsagen."
           ],
           "correctIndex": 1,
           "acceptableInterpretations": [
-            "Klare Zweistufen-Architektur mit 'plausibilisieren' und 'in den sicheren Zustand überführen'"
+            "Eine klare Gliederung und präzise Verben erleichtern die Erklärung. Sie ersetzen keinen Sicherheitsnachweis und garantieren keinen Gesprächserfolg."
           ]
         }
       ],
-      "speakingTask": "Beantworten Sie die Frage von Dr. Seifert und Frau Nguyen in 2–3 souveränen, mündlich gut sprechbaren C1-Sätzen.",
-      "interactionTask": "Dr. Seifert fragt nach: ‚Und wie verhindern Sie Fehlauslösungen bei hochdynamischen Schaltvorgängen?‘ Antworten Sie mit Entprellzeit / dynamischem Toleranzband.",
+      "speakingTask": "Erkläre die Rollen von Berechnung und Überwachung im fiktiven Beispiel. Benenne, welche Informationen für Aussagen über eine sichere Reaktion noch fehlen.",
+      "interactionTask": "Die Rückfrage betrifft Fehlauslösungen. Erkläre, dass Prüfbedingungen, Zeitverhalten und Reaktion im konkreten Sicherheitskonzept begründet werden müssen, statt einen beliebigen Grenzwert zu nennen.",
       "expectedResponseCharacteristics": [
-        "Exakte FuSi-Verben (plausibilisieren, überwachen, in den sicheren Zustand überführen)",
-        "Klare Satzklammer ohne Verheddern"
+        "Rollen verständlich unterscheiden",
+        "Beispiel und Sicherheitsnachweis klar trennen"
       ],
       "understandableBaseline": {
         "userPhrase": "Wir prüfen in einer zweiten Ebene, ob Summe von Motor und Elektromotor zum Gaspedal passt. Wenn Abweichung zu groß ist, schaltet das System sicher ab.",
-        "verdict": "Klar und logisch aufgebaut! Mit ‚Summenmoment gegen den Fahrerwunsch plausibilisieren‘ und ‚Entprellzeit‘ stechen Sie im Übernahmegespräch heraus."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
-          "register": "Überzeugend im Fachgespräch (Optimal)",
-          "text": "Im Kern plausibilisieren wir auf einer unabhängigen zweiten Überwachungsebene permanent, ob das kombinierte Ist-Moment aus Verbrenner und E-Maschine zum Fahrerwunsch passt. Überschreitet die Differenz länger als die definierte Entprellzeit den Schwellwert, begrenzen wir das Moment sofort und überführen das System in den sicheren Zustand."
-        },
-        {
-          "register": "Kompakt & anschaulich",
-          "text": "Entscheidend ist, dass wir nicht nur die Einzelaggregate betrachten, sondern das Summenmoment am Ausgang unabhängig gegenrechnen — weicht der Übergang zwischen E-Maschine und Verbrenner unplausibel ab, greift verzögerungsfrei die Momentenbegrenzung."
+          "register": "Technisch und vorsichtig",
+          "text": "Im vereinfachten Beispiel prüfen wir, ob die berechnete Momentenanforderung zu den vorgesehenen Eingangsgrößen passt. Eine Abweichung müsste nach dem festgelegten Konzept erkannt und behandelt werden. Welche Schwellen, Zeitfenster und Reaktionen geeignet sind, lässt sich ohne die konkrete Gefährdungsanalyse und Validierung nicht beantworten."
         }
       ],
       "errorClassifications": [
         "VOCABULARY",
         "SENTENCE_FORMULATION"
       ],
-      "correctionGuidance": "Das Verb ‚plausibilisieren‘ ist im deutschen Automotive-Umfeld unverzichtbar und ersetzt umständliche Umschreibungen sofort.",
+      "correctionGuidance": "Bewerte die verständliche Rollenbeschreibung. Ein Fachverb, eine pauschale Abschaltung oder eine genannte Entprellzeit beweist weder funktionale Sicherheit noch ein bestimmtes Sprachniveau.",
       "transferTask": "Erklären Sie dasselbe Prinzip in einfacher Alltagssprache einem neugierigen Freund beim Kaffee in Esslingen.",
       "delayedRetrievalTarget": "gegen den Fahrerwunsch plausibilisieren / in den sicheren Zustand überführen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 3d -> 7d -> 18d"
@@ -338,13 +334,13 @@
       "scenarioFamilyId": "fam_bvb_dfb_coaching",
       "title": "Seitenlinien-Diplomatie beim SV 1845 Esslingen: Überehrgeizigen Vater souverän einbremsen",
       "skill": "SITUATIONAL_PRAGMATICS",
-      "subskill": "Freundlich, aber autoritär Grenzen am Spielfeldrand ziehen (Kinderfußball-Kodex)",
+      "subskill": "Wertschätzend eine klare Grenze für Zurufe vereinbaren",
       "context": "FOOTBALL_COACHING",
       "subRegister": "Elterngespräch am Platzrand während F-Jugend-Spieltag",
       "difficulty": "C1.1",
       "visualSceneType": "FUNINO_PITCH_SPLIT",
       "learningObjective": "Einen Vater, der seinen 8-jährigen Sohn permanent von außen fernsteuert (‚Schieß doch!!‘), wertschätzend, aber unmissverständlich stoppen.",
-      "germanInput": "Beim Funino-Festival in Esslingen ruft ein Vater im Sekundentakt taktische Kommandos rein, sodass der Junge völlig verunsichert zum Rand schaut.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nBeim Funino-Festival in Esslingen ruft ein Vater im Sekundentakt taktische Kommandos rein, sodass der Junge völlig verunsichert zum Rand schaut.",
       "audioRequirements": {
         "deliveryStyle": "Emotionales Platzumfeld mit lautem Zwischenruf und defensiver Elternreaktion",
         "speakerCount": 2,
@@ -407,16 +403,16 @@
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Wie lösen Sie diesen Klassiker im deutschen Jugendfußball nach DFB-Leitlinie am wirkungsvollsten?",
+          "question": "Welche Ansprache verbindet in dieser Szene Wertschätzung mit einer klaren Bitte an den Vater?",
           "options": [
-            "Den Vater vor allen anderen Eltern laut anschreien.",
-            "Das Mitfiebern positiv aufgreifen, den konkreten Lerneffekt für das Kind erklären (Entscheidungsfreiheit statt Fernsteuerung) und dem Vater eine positive Rolle (Applaus statt Zuruf) geben.",
-            "Das Kind sofort auswechseln.",
-            "Gar nichts sagen und hoffen, dass es aufhört."
+            "Den Jungen sofort auswechseln, damit er wieder zur Ruhe kommt.",
+            "Den Vater vor allen anderen Eltern laut und deutlich zur Ordnung rufen lassen.",
+            "Gar nichts sagen und darauf hoffen, dass es von selbst aufhört.",
+            "Mitfiebern würdigen, Ablenkung erklären und weniger Zurufe verabreden."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Mitfiebern würdigen, Fernsteuerungs-Effekt erklären, klare Rolle 'Jubeln statt Steuern' verabreden"
+            "Die Antwort würdigt sein Mitfiebern und beschreibt zugleich das beobachtete Ablenkungsproblem. Sie ist eine mögliche Gesprächsstrategie, keine Garantie für jede Situation."
           ]
         }
       ],
@@ -428,7 +424,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Bitte rufen Sie nicht immer Pass oder Schuss rein, Herr Brenner. Lukas wird nervös und soll selbst lernen zu entscheiden. Jubeln ist natürlich super.",
-        "verdict": "Absolut klar und respektvoll! Mit der Rollenformel ‚Sie übernehmen den Applaus, wir die Impulse‘ nehmen Sie jeden Vater sofort ins Boot."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
@@ -444,7 +440,7 @@
         "REGISTER",
         "INTERACTION"
       ],
-      "correctionGuidance": "Elternarbeit am Spielfeldrand ist eine echte C1-Pragmatikprüfung: Wer Absicht würdigt und Verhalten klar begrenzt, gewinnt dauerhaft Autorität im Verein.",
+      "correctionGuidance": "Beschreibe die beobachtete Wirkung, vermeide Bloßstellung und formuliere eine konkrete Bitte. Eine gelungene Formulierung garantiert nicht die Reaktion des Gegenübers.",
       "transferTask": "Erklären Sie denselben Grundsatz beim Elternabend vor Saisonbeginn in 3 kompakten Sätzen.",
       "delayedRetrievalTarget": "Anfeuern jederzeit gern, aber keine Kommandos von außen / eigene Lösungen finden lassen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 1d -> 4d -> 11d"
@@ -460,7 +456,7 @@
       "difficulty": "C1.2",
       "visualSceneType": "FUNINO_PITCH_SPLIT",
       "learningObjective": "Über Pressinghöhe, Staffelung im Sechserraum und Restverteidigung präzise, lebendig und ohne Wortsuche diskutieren.",
-      "germanInput": "Nach dem Abendspiel von Borussia Dortmund sitzen Sie mit zwei C-/B-Lizenz-Trainern zusammen und streiten darüber, warum Dortmund nach Ballverlusten im Aufbau so verwundbar war.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nNach dem Abendspiel von Borussia Dortmund sitzen Sie mit zwei C-/B-Lizenz-Trainern zusammen und streiten darüber, warum Dortmund nach Ballverlusten im Aufbau so verwundbar war.",
       "audioRequirements": {
         "deliveryStyle": "Leidenschaftliche, schnelle Trainerrunde mit Fachbegriffen und Gegenargumenten",
         "speakerCount": 2,
@@ -520,10 +516,10 @@
           "type": "COMPREHENSION",
           "question": "Was unterscheidet Jans taktische Diagnose von Svens Aussage?",
           "options": [
-            "Jan gibt dem Torwart die alleinige Schuld.",
-            "Jan blickt auf die strukturelle Ursache vor dem Ballverlust (fehlende Staffelung / Restverteidigung im Zentrum), statt nur das letzte verlorene Duell isoliert zu betrachten.",
-            "Beide fordern eine Fünferkette am eigenen Strafraum.",
-            "Jan lehnt Pressing grundsätzlich ab."
+            "Jan gibt allein dem Torwart die komplette Schuld an den verlorenen Zweikämpfen und Gegentoren.",
+            "Jan benennt die fehlende Absicherung als Ursache der heiklen Duelle.",
+            "Beide fordern übereinstimmend eine Fünferkette mit tiefem Strafraumschutz.",
+            "Jan lehnt jede Form von offensivem Pressing grundsätzlich ab."
           ],
           "correctIndex": 1,
           "acceptableInterpretations": [
@@ -539,7 +535,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Beide haben bisschen recht: Die Staffelung im Mittelfeld war zu offen, und danach ist der Verteidiger zu früh rausgerückt.",
-        "verdict": "Taktisch stark beobachtet! Mit ‚ins Gegenpressing kommen‘, ‚Restverteidigung‘ und ‚herausstechen vs. verzögern‘ sprechen Sie wie im DFB-Stützpunkt."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
@@ -563,15 +559,15 @@
     {
       "id": "yr_goethe_14",
       "scenarioFamilyId": "fam_goethe_c1_oral_exam",
-      "title": "Goethe-Zertifikat C1 Sprechen Teil 1: 3-Minuten-Vortrag & kritische Prüfer-Nachfrage",
+      "title": "Kritische Rückfragen zu automatisiertem Fahren beantworten",
       "skill": "SPONTANEOUS_SPEAKING",
-      "subskill": "Strukturierter Kurzvortrag (Automatisisiertes Fahren & Haftung) + spontane Verteidigung",
+      "subskill": "Einwand aufgreifen und technische Rollen von offenen Haftungsfragen trennen",
       "context": "AUTOMOTIVE_ENGINEERING",
-      "subRegister": "Offizielles Prüfungsregister Goethe-Zertifikat C1 (Modul Sprechen Teil 1)",
-      "difficulty": "Goethe C1",
+      "subRegister": "Fiktive C1-Übungsfragerunde, kein offizielles Prüfungsformat",
+      "difficulty": "C1.2",
       "visualSceneType": "MULTI_SPEAKER_TABLE",
-      "learningObjective": "Ein gesellschaftlich-technisches Thema klar gliedern, Vor- und Nachteile abwägen und eine unerwartete Rückfrage der Prüfenden ohne Stocken parieren.",
-      "germanInput": "Im Goethe-Zertifikat C1 haben Sie soeben Ihren Vortrag über Level-3-Autopiloten beendet; nun haken Prüferin und Mitkandidat kritisch nach.",
+      "learningObjective": "Eine Rückfrage strukturiert beantworten und kenntlich machen, welche technischen und rechtlichen Informationen für eine belastbare Aussage fehlen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn einer fiktiven Übungsfragerunde hast du einen Kurzvortrag über automatisiertes Fahren gehalten. Eine Teilnehmerin fragt nach nachlassender Aufmerksamkeit; ein anderer Teilnehmer fragt nach Verantwortung bei einem Unfall während einer Übergabe. Der genaue Systemzustand, die Ereignisfolge und die rechtlichen Anspruchsgrundlagen sind nicht angegeben.",
       "audioRequirements": {
         "deliveryStyle": "Klare, formelle Prüfungssituation mit pointierter Rückfrage",
         "speakerCount": 2,
@@ -595,17 +591,15 @@
       ],
       "transcriptTurns": [
         {
-          "speaker": "Prüferin Dr. Weber",
-          "line": "Vielen Dank für Ihren strukturierten Beitrag. Sie haben betont, dass Assistenzsysteme die Verkehrssicherheit erhöhen — birgt die Teilautomatisierung aber nicht gerade die Gefahr, dass Fahrer unaufmerksam werden und im Ernstfall zu spät übernehmen?",
-          "cue": "Klassische kritische Einwandfrage in Sprechen Teil 1"
+          "speaker": "Moderatorin",
+          "line": "Kann zu großes Vertrauen in ein System die Aufmerksamkeit beeinträchtigen?"
         },
         {
-          "speaker": "Mitkandidat Lukas",
-          "line": "Und wer sollte Ihrer Ansicht nach haften, wenn genau in dieser Übergabesekunde ein Unfall passiert?",
-          "cue": "Konkrete Zuspitzung auf Haftungsfrage"
+          "speaker": "Teilnehmer",
+          "line": "Und wer wäre bei einem Unfall während der Übergabe verantwortlich?"
         }
       ],
-      "transcript": "Dr. Weber: Birgt die Teilautomatisierung nicht die Gefahr, dass Fahrer unaufmerksam werden und im Ernstfall zu spät übernehmen? Lukas: Und wer sollte haften, wenn genau in dieser Übergabesekunde ein Unfall passiert?",
+      "transcript": "Moderatorin: Kann zu großes Vertrauen in ein System die Aufmerksamkeit beeinträchtigen? Teilnehmer: Und wer wäre bei einem Unfall während der Übergabe verantwortlich? Die Szene lässt die Einzelheiten und die rechtliche Beurteilung offen.",
       "connectedSpeechReductions": [
         {
           "spoken": "Ihrer Ansicht nach",
@@ -614,75 +608,76 @@
         }
       ],
       "vocabulary": [
-        "einen berechtigten Einwand aufgreifen",
-        "die Übergabeaufforderung mit ausreichendem Zeitpuffer gestalten",
-        "die Haftung eindeutig beim Hersteller verorten, solange...",
-        "in falscher Sicherheit wiegen"
+        "einen Einwand aufgreifen",
+        "technische Rolle und rechtliche Haftung unterscheiden",
+        "den genauen Ablauf klären",
+        "eine Aussage unter Vorbehalt formulieren"
       ],
       "usefulExpressions": [
-        "Sie sprechen damit genau die zentrale Schwachstelle im Übergangsbereich an: Solange ein System nur unterstützend arbeitet, darf es den Fahrer keinesfalls in falscher Sicherheit wiegen.",
-        "Bei echten Level-3-Systemen ist die Rechtslage in Deutschland hingegen klar geregelt: Solange das System aktiv die Fahraufgabe übernimmt und keine rechtzeitige Übergabeaufforderung erfolgt ist, liegt die Verantwortung beim Hersteller."
+        "Sie sprechen eine wichtige Frage an; zunächst müssen wir den konkreten Übergabeablauf klären.",
+        "Aus der Bezeichnung des Automatisierungsgrads allein lässt sich die Haftung in diesem Unfallfall nicht ableiten."
       ],
       "grammarPatterns": [
-        "Souveräne Prüfer-Antwort: Sie sprechen damit einen zentralen Punkt an: Zwar [Gefahr anerkennen], entscheidend ist jedoch die Unterscheidung zwischen [Level 2] und [Level 3]."
+        "Differenzierung: Einerseits [beobachtetes Risiko], andererseits [offene Voraussetzung].",
+        "Begrenzung: Ohne [fehlende Information] lässt sich [Schluss] nicht belastbar ziehen."
       ],
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Was bewerten Goethe-C1-Prüfende in der anschließenden Fragerunde zu Sprechen Teil 1 besonders hoch?",
+          "question": "Welche Antwortstrategie passt zur fiktiven Fragerunde?",
           "options": [
-            "Auswendig gelernte Textblöcke zu wiederholen, die gar nicht zur Frage passen.",
-            "Den Einwand direkt aufzugreifen, begrifflich präzise zu differenzieren (z. B. Assistenz vs. hochautomatisierter Betrieb) und kohärent Stellung zu beziehen.",
-            "Nur mit ‚Ja, da haben Sie recht‘ zu antworten.",
-            "Möglichst viele seltene Fremdwörter ohne Satzstruktur aneinanderzureihen."
+            "Nur mit einem knappen ‚Ja, da haben Sie recht‘ antworten.",
+            "Auswendig gelernte Textblöcke völlig unabhängig von der gestellten Frage wiederholen.",
+            "Möglichst viele seltene Fremdwörter ohne klare Satzstruktur aneinanderreihen.",
+            "Den Einwand aufgreifen, präzise differenzieren und kohärent die eigene Position begründen."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Direkter Bezug auf den Einwand + präzise Differenzierung + klare Schlussfolgerung"
+            "Einwände aufgreifen, differenzieren und die Grenze der eigenen Aussage benennen. Eine feste Punktzahl oder ein bestimmtes Haftungsergebnis folgt daraus nicht."
           ]
         }
       ],
-      "speakingTask": "Beantworten Sie beide Rückfragen zusammenhängend in 3–4 gut gegliederten Sätzen: Greifen Sie das Risiko ‚in falscher Sicherheit wiegen‘ auf und klären Sie die Haftungslogik zwischen Level 2 und Level 3.",
-      "interactionTask": "Die Prüferin fragt abschließend nach Ihrer persönlichen Prognose für die nächsten 10 Jahre auf deutschen Autobahnen.",
+      "speakingTask": "Greife beide Fragen auf. Erkläre, warum klare Systemgrenzen und Übergabeabläufe wichtig sind. Trenne das von der offenen rechtlichen Beurteilung, statt automatisch einer Seite die Haftung zuzuweisen.",
+      "interactionTask": "Die Moderatorin bittet um eine kurze Zusammenfassung der noch fehlenden Angaben.",
       "expectedResponseCharacteristics": [
-        "Prüfungssichere Redemittel (‚Sie sprechen einen entscheidenden Punkt an‘, ‚in falscher Sicherheit wiegen‘)",
-        "Klare kausale und konzessive Verknüpfung"
+        "Auf beide Fragen eingehen",
+        "Wissen, Hypothese und offene Rechtsfrage unterscheiden"
       ],
       "understandableBaseline": {
-        "userPhrase": "Das ist ein wichtiges Risiko bei Level 2, weil Fahrer zu viel vertrauen. Aber bei echtem Level 3 haftet der Hersteller, bis das Auto rechtzeitig zurückgibt.",
-        "verdict": "Fachlich überragend! Mit C1-Kohäsionsmitteln (‚Sie sprechen genau die kritische Schnittstelle an…‘) holen Sie im Modul Sprechen Höchstpunktzahl."
+        "userPhrase": "Das Risiko muss man ernst nehmen. Für die Verantwortung müssten wir aber erst den genauen Ablauf und die rechtlichen Grundlagen kennen.",
+        "verdict": "Verständlich und vorsichtig. Die Antwort erkennt das Risiko an und behauptet kein ungeklärtes Haftungsergebnis."
       },
       "acceptableAlternatives": [
         {
-          "register": "Goethe-C1 Bestleistung (Mündlicher Diskurs)",
-          "text": "Sie sprechen damit genau die kritische Schnittstelle an: Bei reinen Level-2-Assistenten besteht tatsächlich das Risiko, dass sich Fahrende in falscher Sicherheit wiegen. Bei zugelassenen Level-3-Systemen hingegen übernimmt das Fahrzeug in definierten Bereichen die volle Verantwortung — passiert vor Ablauf einer rechtzeitigen Übergabefrist ein Unfall, haftet folglich der Hersteller und nicht die Person am Steuer."
+          "register": "Sachlich im Fachgespräch",
+          "text": "Der Einwand betrifft eine wichtige Schnittstelle zwischen System und Mensch. Deshalb sollten wir zuerst klären, welche Aufgaben vorgesehen waren, was das System angezeigt hat und wie die Übergabe ablief. Die rechtliche Haftung kann ich daraus ohne weitere Prüfung nicht pauschal dem Hersteller oder der fahrenden Person zuweisen."
         },
         {
-          "register": "Kompakt & strukturiert",
-          "text": "Dieser Einwand trifft den Kern der Debatte. Deshalb müssen wir strikt zwischen Assistenz und echter Teilautomatisierung trennen: Erst wenn das System ein ausreichendes Übergabefenster garantiert und bis dahin die Herstellerhaftung greift, entsteht ein echter Sicherheitsgewinn."
+          "register": "Kompakt",
+          "text": "Übermäßiges Vertrauen kann ein relevantes Risiko sein. Für die Bewertung des Beispiels fehlen aber der genaue Systemzustand, der Ablauf und die rechtlichen Grundlagen. Eine technische Systemkategorie allein beantwortet die Haftungsfrage nicht."
         }
       ],
       "errorClassifications": [
         "SENTENCE_FORMULATION",
         "REGISTER"
       ],
-      "correctionGuidance": "Ihr echter Ingenieurs-Hintergrund ist im Goethe C1 ein riesiger Trumpf — nutzen Sie konkrete Systemunterscheidungen, verpackt in saubere deutsche Konnektoren!",
+      "correctionGuidance": "Bewerte Bezug zur Frage, klare Gliederung und angemessene Begrenzung. Die Aufgabe vermittelt keine pauschale Herstellerhaftung und verspricht keine offizielle Prüfungsbewertung.",
       "transferTask": "Halten Sie einen 90-sekündigen Mini-Impuls nach demselben Muster zum Thema ‚Digitalisierung und Videoanalyse im Breiten- und Jugendfußball‘.",
-      "delayedRetrievalTarget": "in falscher Sicherheit wiegen / einen berechtigten Einwand aufgreifen",
+      "delayedRetrievalTarget": "technische Rolle / konkrete Ereignisfolge / offene rechtliche Beurteilung",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
     },
     {
       "id": "yr_goethe_15",
       "scenarioFamilyId": "fam_goethe_c1_oral_exam",
-      "title": "Goethe-Zertifikat C1 Sprechen Teil 2: Kontroverse Verhandlung zu Präsenzpflicht vs. Mobiles Arbeiten",
+      "title": "Mobiles Arbeiten und Präsenz: einen Kompromiss aushandeln",
       "skill": "SPONTANEOUS_SPEAKING",
       "subskill": "Widersprechen, Kompromisskorridor öffnen & zu einer gemeinsamen Einigung führen",
       "context": "AUTOMOTIVE_ENGINEERING",
-      "subRegister": "Prüfungsverhandlung Goethe C1 Teil 2 & Betriebliche Projektkultur",
+      "subRegister": "Fiktives Gespräch über eine Teamregelung",
       "difficulty": "Goethe C1",
       "visualSceneType": "PARTICLE_TONE_DIAL",
       "learningObjective": "Mit einem Diskussionspartner, der eine starre Gegenposition vertritt, höflich streiten, Argumente gewichten und aktiv einen tragfähigen Kompromiss formulieren.",
-      "germanInput": "In Sprechen Teil 2 sollen Sie mit Ihrer Gesprächspartnerin eine neue Abteilungsregelung aushandeln: Sie plädiert für 100 % Homeoffice-Freiheit, während Sie die Bedeutung von Prüfstands- und Teampräsenz kennen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn einer fiktiven Gesprächsübung sollst du mit deiner Gesprächspartnerin eine neue Abteilungsregelung aushandeln: Sie plädiert für 100 % Homeoffice-Freiheit, während Sie die Bedeutung von Prüfstands- und Teampräsenz kennen.",
       "audioRequirements": {
         "deliveryStyle": "Engagierter Dialog auf Augenhöhe mit Unterbrechungsimpuls",
         "speakerCount": 2,
@@ -711,12 +706,12 @@
           "cue": "Starke Einstiegsthese der Partnerin"
         },
         {
-          "speaker": "Prüfer (Moderation)",
+          "speaker": "Moderation",
           "line": "Denken Sie daran, dass Sie sich am Ende auf ein gemeinsames Modell für ein gemischtes Entwicklungsteam einigen sollen.",
           "cue": "Prüfungsauftrag: Kompromiss schmieden!"
         }
       ],
-      "transcript": "Elena: Feste Bürotage sind überholt — wer Auswertungen fährt, verliert im Stuttgarter Stau nur Lebenszeit! Prüfer: Denken Sie daran, sich am Ende auf ein gemeinsames Modell zu einigen.",
+      "transcript": "Elena: Feste Bürotage sind überholt — wer Auswertungen fährt, verliert im Stuttgarter Stau nur Lebenszeit! Moderation: Denken Sie daran, sich am Ende auf ein gemeinsames Modell zu einigen.",
       "connectedSpeechReductions": [
         {
           "spoken": "verliert ... doch nur",
@@ -740,16 +735,16 @@
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Welcher Fehler kostet in Goethe C1 Sprechen Teil 2 häufig wertvolle Interaktionspunkte?",
+          "question": "Welches Verhalten verhindert in dieser Übung einen tatsächlichen Austausch über den Kompromiss?",
           "options": [
-            "Auf das Argument der Partnerin einzugehen.",
-            "Entweder sofort konfliktscheu allem zuzustimmen ODER zwei getrennte Monologe nebeneinander her zu halten, ohne aktiv einen Kompromiss auszuhandeln.",
-            "Konkrete Praxisbeispiele zu nennen.",
-            "Vorschläge als Frage zu formulieren."
+            "Konkrete Beispiele aus dem eigenen beruflichen Alltag zu nennen.",
+            "Eigene Vorschläge vorsichtig und höflich als Frage zu formulieren.",
+            "Auf die Argumente der Gesprächspartnerin konkret und wertschätzend einzugehen.",
+            "Allem sofort zuzustimmen oder zwei Parallelmonologe zu führen statt auszuhandeln."
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "acceptableInterpretations": [
-            "Weder sofortiges Einknicken noch isolierter Monolog — echter Aushandlungsdialog ist Pflicht"
+            "Sofortige Zustimmung ohne Klärung oder zwei getrennte Monologe bearbeiten die Zielkonflikte nicht. Das ist eine Gesprächsbeobachtung, keine offizielle Prüfungsregel."
           ]
         }
       ],
@@ -761,15 +756,15 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Beim Stau stimme ich zu, aber für Hardware und neue Leute braucht man Kontakt vor Ort. Lass uns zwei feste Teamtage machen und den Rest flexibel.",
-        "verdict": "Stark verhandelt! Mit ‚greift zu kurz‘, ‚informeller Wissenstransfer‘ und ‚auf einen gemeinsamen Nenner kommen‘ glänzen Sie sprachlich wie inhaltlich."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
-          "register": "Prüfungssouveräne Verhandlung (Goethe C1)",
+          "register": "Mögliche sachliche Verhandlungsantwort",
           "text": "Was die verlorene Pendelzeit angeht, bin ich sofort bei dir — für reine Auswertungsarbeit ist Homeoffice ideal. Bei Entwicklungs- und Prüfstandsteams greift eine reine Remote-Lösung aber zu kurz, weil der schnelle Erfahrungsaustausch zwischendurch sonst wegbricht. Könnten wir uns als gemeinsamen Nenner auf einen festen Team-Ankertag pro Woche plus aufgabenbezogene Präsenz einigen?"
         },
         {
-          "register": "Konstruktiv & lösungsorientiert",
+          "register": "Mögliche sachliche Verhandlungsantwort",
           "text": "Deinen Punkt zur konzentrierten Einzelarbeit teile ich durchaus; gleichzeitig leidet bei null Präsenz gerade die Einarbeitung jüngerer Teammitglieder erheblich. Lass uns doch statt starrer Pflichtquoten vereinbaren, dass Abstimmungs- und Hardwarephasen gebündelt vor Ort stattfinden und Analyseblöcke flexibel zu Hause."
         }
       ],
@@ -777,7 +772,7 @@
         "INTERACTION",
         "NATURALNESS"
       ],
-      "correctionGuidance": "Die Wendung ‚In diesem Punkt greift mir das etwas zu kurz‘ ist eine der elegantesten C1-Formulierungen auf Deutsch, um respektvoll, aber intellektuell klar zu widersprechen.",
+      "correctionGuidance": "Greife ein konkretes Argument auf, erkläre einen Zielkonflikt und formuliere einen prüfbaren Vorschlag. Elegante Wendungen allein machen keine gelungene Verhandlung aus.",
       "transferTask": "Verhandeln Sie nach demselben Muster im Verein die Aufteilung knapper Hallenzeiten im Winter zwischen F-Jugend und C-Jugend.",
       "delayedRetrievalTarget": "in diesem Punkt zu kurz greifen / auf einen gemeinsamen Nenner kommen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 5d -> 14d"
@@ -793,7 +788,7 @@
       "difficulty": "C1.2",
       "visualSceneType": "RECEIPT_REGISTER_MORPH",
       "learningObjective": "Eine unplausibel hohe Nachzahlung höflich hinterfragen und Einsicht in die Originalbelege bzw. den Verteilerschlüssel erbitten.",
-      "germanInput": "Ihr Vermieter übergibt Ihnen im Hausflur persönlich die Betriebskostenabrechnung mit 680 € Nachzahlung und meint, das liege pauschal an den Energiepreisen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIhr Vermieter übergibt Ihnen im Hausflur persönlich die Betriebskostenabrechnung mit 680 € Nachzahlung und meint, das liege pauschal an den Energiepreisen.",
       "audioRequirements": {
         "deliveryStyle": "Bürgerlich-freundlicher, aber bestimmter Vermieterton",
         "speakerCount": 2,
@@ -851,16 +846,16 @@
       "comprehensionTasks": [
         {
           "type": "INTENTION",
-          "question": "Warum ist die Formulierung ‚für meine Unterlagen sauber nachvollziehen‘ gegenüber privaten Vermietern so viel klüger als ‚Ihre Rechnung stimmt nicht‘?",
+          "question": "Warum kann die Formulierung „für meine Unterlagen nachvollziehen“ die Rückfrage versachlichen?",
           "options": [
-            "Weil man damit sofort bezahlt, ohne zu prüfen.",
-            "Sie wahrt das Gesicht des Vermieters (kein Betrugsvorwurf), sichert Ihnen aber gleichzeitig Prüfzeit und Belegeinsicht ohne Überrumpelung an der Wohnungstür.",
-            "Weil private Vermieter keine Rechnungen zeigen müssen.",
-            "Weil man Nebenkosten nur mündlich abrechnet."
+            "Sie begründet den Belegwunsch sachlich, ohne sofort einen Abrechnungsfehler zu behaupten.",
+            "Weil private Vermieter grundsätzlich keine Belege vorlegen müssen.",
+            "Weil Nebenkosten in Deutschland ohnehin nur mündlich abgerechnet werden dürfen.",
+            "Weil man damit sofort zahlt, ohne die Abrechnung auch nur prüfen zu müssen."
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "acceptableInterpretations": [
-            "Kein Gesichtsverlust fürs Mietverhältnis, aber klare Wahrung von Prüfzeit und Belegrecht"
+            "Die Formulierung stellt das Verstehen der Abrechnung in den Vordergrund. Sie garantiert weder eine bestimmte Reaktion noch automatisch zusätzliche Prüfzeit oder Fristverlängerung."
           ]
         }
       ],
@@ -872,7 +867,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Danke für den Brief. Ich schaue es mir am Wochenende genau an. Können Sie mir bitte noch die Rechnungen vom Hausmeister zeigen?",
-        "verdict": "Sachlich und ruhig gelöst! Mit ‚Ich unterstelle überhaupt nichts, ich möchte den Sprung nur für meine Unterlagen nachvollziehen‘ nehmen Sie jede Spannung sofort heraus."
+        "verdict": "Die Grundidee ist verständlich. Achte zusätzlich auf die im Fall vorgegebenen Fakten, eine klare Bitte oder Begründung und die Grenze zwischen Beobachtung und Vermutung."
       },
       "acceptableAlternatives": [
         {
@@ -888,7 +883,7 @@
         "REGISTER",
         "SITUATIONAL_UNDERSTANDING"
       ],
-      "correctionGuidance": "An der Haustür gilt auf C1-Niveau immer: Freundlich entgegennehmen, Zeitfenster öffnen (‚in Ruhe durchgehen‘) und Belegwunsch neutral begründen.",
+      "correctionGuidance": "Die neutrale Begründung kann eine sachliche Rückfrage erleichtern. Sie verändert keine Fristen und ersetzt keine Prüfung konkreter Rechte oder Pflichten.",
       "transferTask": "Nutzen Sie dieselbe diplomatische Formulierung bei einer unklaren Handwerker-Endabrechnung.",
       "delayedRetrievalTarget": "anhand der Belege sauber nachvollziehen / in Ruhe mit dem Vorjahr abgleichen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 5d -> 14d"
