@@ -475,6 +475,27 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         settle()
         shot("listen_02_transcript_tab")
     }
+
+    @Test fun sentenceSurgeryRoleColors() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val surgery = unit.visualDeck!!.surgery
+        val scroll = androidx.compose.foundation.ScrollState(0)
+        hostScroll = scroll
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).testTag("scroller")) {
+                        com.example.ui.components.SentenceSurgeryVisualCard(surgery = surgery)
+                    }
+                }
+            }
+        }
+        settle()
+        // The s4-argument surgery carries grammar-role spans; the legend only
+        // composes when at least one span parsed, so this asserts data + parser + render.
+        compose.onNodeWithTag("surgery_role_legend").assertExists()
+        shot("surgery_00_role_colors")
+    }
 }
 
 /**

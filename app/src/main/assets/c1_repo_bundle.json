@@ -5151,6 +5151,78 @@
           "Nominalstil („Entscheidungsdichte“)",
           "Konzessives „zwar … jedoch“",
           "Geltungsbedingung mit „sofern“"
+        ],
+        "beforeSpans": [
+          {
+            "text": "Kleinfeldtraining",
+            "role": "SUBJEKT"
+          },
+          {
+            "text": "bringt",
+            "role": "PRAEDIKAT"
+          },
+          {
+            "text": "immer",
+            "role": "ANGABE"
+          },
+          {
+            "text": "bessere Spieler",
+            "role": "OBJEKT"
+          },
+          {
+            "text": "hervor",
+            "role": "PRAEDIKAT"
+          }
+        ],
+        "afterSpans": [
+          {
+            "text": "Das Kleinfeld",
+            "role": "SUBJEKT"
+          },
+          {
+            "text": "erhöht",
+            "role": "PRAEDIKAT"
+          },
+          {
+            "text": "zwar",
+            "role": "KONNEKTOR"
+          },
+          {
+            "text": "Entscheidungsdichte",
+            "role": "NOMINALSTIL"
+          },
+          {
+            "text": "je Kind",
+            "role": "ANGABE"
+          },
+          {
+            "text": "entfaltet",
+            "role": "PRAEDIKAT"
+          },
+          {
+            "text": "seinen Vorteil",
+            "role": "OBJEKT"
+          },
+          {
+            "text": "jedoch",
+            "role": "KONNEKTOR"
+          },
+          {
+            "text": "nur, sofern",
+            "role": "KONNEKTOR"
+          },
+          {
+            "text": "jede Einheit",
+            "role": "SUBJEKT"
+          },
+          {
+            "text": "einen klaren Schwerpunkt",
+            "role": "OBJEKT"
+          },
+          {
+            "text": "verfolgt",
+            "role": "PRAEDIKAT"
+          }
         ]
       },
       "motion": {

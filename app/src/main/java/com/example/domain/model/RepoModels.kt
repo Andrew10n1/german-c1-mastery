@@ -111,12 +111,29 @@ data class ClauseSnapPuzzle(
     val syntaxRule: String
 )
 
+/** A contiguous sentence segment tagged with its grammatical role. */
+data class SentenceRoleSpan(
+    val text: String,
+    val role: GrammarRole
+)
+
+enum class GrammarRole(val labelDe: String) {
+    SUBJEKT("Subjekt"),
+    PRAEDIKAT("Prädikat"),
+    OBJEKT("Objekt"),
+    ANGABE("Angabe"),
+    KONNEKTOR("Konnektor"),
+    NOMINALSTIL("Nominalstil")
+}
+
 data class SentenceSurgeryItem(
     val label: String,
     val before: String,
     val diagnosis: String,
     val after: String,
-    val steps: List<String>
+    val steps: List<String>,
+    val beforeSpans: List<SentenceRoleSpan> = emptyList(),
+    val afterSpans: List<SentenceRoleSpan> = emptyList()
 )
 
 enum class UnitVisualMotionStyle {

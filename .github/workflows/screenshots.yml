@@ -62,7 +62,7 @@ jobs:
         if: always()
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
 
       - name: Upload beat card screenshots
         if: always()

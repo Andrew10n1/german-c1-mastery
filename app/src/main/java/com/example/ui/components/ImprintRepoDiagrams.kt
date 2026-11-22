@@ -56,6 +56,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -63,8 +64,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import com.example.domain.model.ClauseSnapPuzzle
+import com.example.domain.model.GrammarRole
 import com.example.domain.model.MentalDiagramArchetype
+import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.UnitVisualMotionSpec
 import com.example.domain.model.UnitVisualMotionStyle
@@ -405,7 +413,7 @@ fun SentenceSurgeryVisualCard(
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
-                    Text("„${surgery.before}“", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(roleHighlightedSentence(surgery.before, surgery.beforeSpans), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
@@ -439,12 +447,63 @@ fun SentenceSurgeryVisualCard(
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text(
-                        text = "„${surgery.after}“",
+                        text = roleHighlightedSentence(surgery.after, surgery.afterSpans),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
                 }
             }
+
+            val usedRoles = (surgery.beforeSpans + surgery.afterSpans).map { it.role }.distinct()
+            if (usedRoles.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("surgery_role_legend"),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    usedRoles.forEach { role ->
+                        Surface(
+                            shape = RoundedCornerShape(99.dp),
+                            color = grammarRoleColor(role).copy(alpha = 0.14f),
+                            border = BorderStroke(1.dp, grammarRoleColor(role).copy(alpha = 0.55f))
+                        ) {
+                            Text(
+                                role.labelDe,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = grammarRoleColor(role),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
+
+/** Fixed muted role colors for the grammar legend; readable on the dark canvas. */
+private fun grammarRoleColor(role: GrammarRole): Color = when (role) {
+    GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
+    GrammarRole.PRAEDIKAT -> Color(0xFFD5FF55)
+    GrammarRole.OBJEKT -> Color(0xFFFFB4A2)
+    GrammarRole.ANGABE -> Color(0xFF8FE3B0)
+    GrammarRole.KONNEKTOR -> Color(0xFFFFD479)
+    GrammarRole.NOMINALSTIL -> Color(0xFFD7B4FF)
+}
+
+/** Colors each annotated role span's first occurrence inside the sentence. */
+private fun roleHighlightedSentence(sentence: String, spans: List<SentenceRoleSpan>) =
+    buildAnnotatedString {
+        append("„")
+        append(sentence)
+        append("“")
+        spans.forEach { span ->
+            val start = sentence.indexOf(span.text)
+            if (start >= 0) {
+                addStyle(
+                    style = SpanStyle(color = grammarRoleColor(span.role), fontWeight = FontWeight.Bold),
+                    start = start + 1,
+                    end = start + 1 + span.text.length
+                )
+            }
+        }
+    }

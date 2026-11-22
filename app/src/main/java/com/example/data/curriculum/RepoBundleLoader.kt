@@ -6,6 +6,8 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ClauseSnapPuzzle
+import com.example.domain.model.GrammarRole
+import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ContextTransformPair
 import com.example.domain.model.ConversationScenarioItem
@@ -206,7 +208,9 @@ object RepoBundleLoader {
                         before = sg.optString("before"),
                         diagnosis = sg.optString("diagnosis"),
                         after = sg.optString("after"),
-                        steps = sg.getJSONArray("steps").toStringList()
+                        steps = sg.getJSONArray("steps").toStringList(),
+                        beforeSpans = sg.toRoleSpans("beforeSpans", sg.optString("before")),
+                        afterSpans = sg.toRoleSpans("afterSpans", sg.optString("after"))
                     ),
                     motionSpec = UnitVisualMotionSpec(
                         style = UnitVisualMotionStyle.valueOf(motion.getString("style")),
@@ -673,6 +677,17 @@ object RepoBundleLoader {
         C1Pillar.NOMEN_VERB -> VisualDiagramType.COLLOCATION_NETWORK
         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
+    }
+
+    /** Optional grammar-role spans; every span must literally occur in its sentence. */
+    private fun JSONObject.toRoleSpans(key: String, sentence: String): List<SentenceRoleSpan> {
+        val arr = optJSONArray(key) ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val span = SentenceRoleSpan(o.getString("text"), GrammarRole.valueOf(o.getString("role")))
+            require(sentence.contains(span.text)) { "Role span '${span.text}' not found in surgery sentence." }
+            span
+        }
     }
 
     private fun JSONArray?.toStringList(): List<String> {
