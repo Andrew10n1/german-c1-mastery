@@ -39,8 +39,9 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Cache Robolectric android-all jars
-        uses: actions/cache@v4
+      - name: Restore Robolectric jar cache
+        id: m2cache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.m2/repository
           key: robolectric-m2-${{ runner.os }}-4.16.1
@@ -48,6 +49,13 @@ jobs:
 
       - name: Run unit tests and lint
         run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug
+
+      - name: Save Robolectric jar cache
+        if: success() && steps.m2cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-4.16.1
 
       - name: Upload test and lint reports
         if: always()
