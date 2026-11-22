@@ -137,20 +137,28 @@ abstract class BeatShotTestBase {
         // is swallowed by Robolectric, or worse lands on a neighbor control.
         var revealed = false
         var pass = 0
-        while (!revealed && pass < 6) {
+        while (!revealed && pass < 4) {
             pass++
             val view = scrollerNode.boundsInRoot
             val box = interaction.fetchSemanticsNode().boundsInRoot
             val boxCenter = (box.top + box.bottom) / 2f
+            System.err.println("REVEAL pass=$pass value=${scroll?.value} max=${scroll?.maxValue} boxCenter=$boxCenter view=${view.top}..${view.bottom}")
             if (boxCenter > view.top && boxCenter < view.bottom) {
                 revealed = true
-            } else if (scroll != null) {
+            } else if (pass <= 2 && scroll != null) {
                 val viewCenter = (view.top + view.bottom) / 2f
                 val target = (scroll.value + boxCenter - viewCenter).toInt().coerceIn(0, scroll.maxValue)
                 compose.runOnIdle { hostScope?.launch { scroll.scrollTo(target) } }
                 repeat(2) { settle() }
             } else {
-                break
+                // Official semantics path: verticalScroll exposes ScrollBy, and
+                // performScrollTo uses it. Bounded to two passes per target.
+                try {
+                    interaction.performScrollTo()
+                } catch (t: Throwable) {
+                    System.err.println("REVEAL performScrollTo threw: $t")
+                }
+                repeat(2) { settle() }
             }
         }
         check(revealed) { "revealAndClick: target never became visible in the scroller viewport" }

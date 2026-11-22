@@ -1555,7 +1555,7 @@ internal fun renderVisualMediaBeat(
                     showTranscript = phase == 2
                 )
                 Text(
-                    "Folge, Titel und Transkript stammen aus dem Feed. Selbstkontrolle, kein bewerteter Hörtest.",
+                    "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
