@@ -1,0 +1,566 @@
+{
+  "provenance": "KI-generiert",
+  "noticeDe": "Originale Übungsaufgaben; keine offizielle C1-Prüfung und keine Rechts- oder Gesundheitsberatung.",
+  "items": [
+    {
+      "id": "precision_cloze_health",
+      "taskType": "LUECKENTEXT",
+      "pillar": "RHETORIK",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Eine Klinik führt eine digitale Terminvergabe ein. ___ dadurch telefonische Rückfragen entfallen sollen, kann das System neue Hürden schaffen. Wer keinen Internetzugang hat, braucht weiterhin einen anderen Zugang. ___ wäre ein rein digitales Verfahren keine Vereinfachung für alle. Die Leitung hält deshalb an der telefonischen Anmeldung fest, ___ sie zeitaufwendig ist.",
+      "promptDe": "Lückentext: Welche Konnektoren stellen die beabsichtigten Beziehungen her?",
+      "options": [
+        "Obwohl / Folglich / obwohl",
+        "Da / Außerdem / falls",
+        "Obwohl / Dennoch / weil",
+        "Wenn / Hingegen / sodass"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Obwohl räumt eine erwartete Entlastung ein; „kann“ eröffnet die Einschränkung. Folglich zieht eine Schlussfolgerung aus der Zugangshürde. Obwohl markiert den eingeräumten Nachteil der telefonischen Anmeldung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Obwohl räumt eine erwartete Entlastung ein; „kann“ eröffnet die Einschränkung. Folglich zieht eine Schlussfolgerung aus der Zugangshürde. Obwohl markiert den eingeräumten Nachteil der telefonischen Anmeldung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_housing",
+      "taskType": "LUECKENTEXT",
+      "pillar": "SATZGEFUEGE",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Der Beirat verlangt, dass die geplante Sanierung ___ geprüft wird, bevor Aufträge vergeben werden. Die Vorschläge sollen ___ hinsichtlich ihrer Kosten ___ mit Blick auf die Belastung der Bewohner verglichen werden. Nicht die schnellste, ___ die insgesamt tragfähigste Lösung soll den Zuschlag erhalten.",
+      "promptDe": "Lückentext: Welche Folge ergibt einen schlüssigen Satz?",
+      "options": [
+        "gründlich / entweder / als auch / aber",
+        "gründlich / sowohl / als auch / sondern",
+        "gründlich / nicht nur / sondern / weder",
+        "gründlich / sowohl / oder / sondern"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Sowohl ... als auch verbindet gleichrangige Prüfkriterien. Nach „nicht die schnellste“ korrigiert „sondern die insgesamt tragfähigste“ die verworfene Alternative.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Sowohl ... als auch verbindet gleichrangige Prüfkriterien. Nach „nicht die schnellste“ korrigiert „sondern die insgesamt tragfähigste“ die verworfene Alternative.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_media",
+      "taskType": "LUECKENTEXT",
+      "pillar": "KONJUNKTIV",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Redaktion berichtet über ein noch nicht ausgewertetes Pilotprojekt. Die Projektleiterin erklärte, die Maßnahme ___ erste Verbesserungen. Ob diese dauerhaft ___, ___ sich nach ihrer Einschätzung erst nach längerer Beobachtung beurteilen.",
+      "promptDe": "Lückentext: Welche Formen kennzeichnen die wiedergegebene Einschätzung durchgehend als indirekte Rede?",
+      "options": [
+        "zeigt / sind / lässt",
+        "habe gezeigt / wären / ließ",
+        "zeige / seien / lasse",
+        "zeigen würde / waren / ließe"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Zeige, seien und lasse sind Konjunktiv I. Sie markieren die Quelle, ohne automatisch Zweifel oder Zustimmung auszudrücken. Die anderen Folgen wechseln unmotiviert Zeitstufe oder Perspektive.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Zeige, seien und lasse sind Konjunktiv I. Sie markieren die Quelle, ohne automatisch Zweifel oder Zustimmung auszudrücken. Die anderen Folgen wechseln unmotiviert Zeitstufe oder Perspektive.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_academic",
+      "taskType": "LUECKENTEXT",
+      "pillar": "RHETORIK",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · In der Studie wird ein Zusammenhang zwischen Beratungsangeboten und Studienzufriedenheit beschrieben. Daraus lässt sich ___ ableiten, dass Beratung allein die Zufriedenheit erhöht. ___ könnten besonders motivierte Studierende häufiger Beratung nutzen. ___ wäre eine Untersuchung nötig, die solche Unterschiede berücksichtigt.",
+      "promptDe": "Lückentext: Welche Folge trennt Befund, Alternativerklärung und Prüfbedarf?",
+      "options": [
+        "zweifellos / Trotzdem / Andernfalls",
+        "bereits / Folglich / Dennoch",
+        "immerhin / Hingegen / Stattdessen",
+        "keineswegs / Beispielsweise / Deshalb"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Keineswegs weist den voreiligen Kausalschluss zurück. Beispielsweise führt eine mögliche Alternativerklärung ein. Deshalb begründet den zusätzlichen Untersuchungsbedarf.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Keineswegs weist den voreiligen Kausalschluss zurück. Beispielsweise führt eine mögliche Alternativerklärung ein. Deshalb begründet den zusätzlichen Untersuchungsbedarf.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_participle",
+      "taskType": "LUECKENTEXT",
+      "pillar": "SATZGEFUEGE",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die ___ Unterlagen bilden die Grundlage der Anhörung. Der Ausschuss berücksichtigt auch die von mehreren Initiativen ___ Einwände. Er will jedoch keine Entscheidung treffen, ohne die ___ Fragen öffentlich zu erörtern.",
+      "promptDe": "Lückentext: Welche Folge enthält die passenden Partizipialattribute?",
+      "options": [
+        "gestern veröffentlichten / vorgebrachten / noch zu klärenden",
+        "gestern veröffentlichende / vorbringenden / noch geklärten",
+        "gestern veröffentlichten / vorbringenden / noch geklärten",
+        "gestern veröffentlichende / vorgebrachten / noch zu klärenden"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Die Unterlagen wurden veröffentlicht und die Einwände wurden vorgebracht: Partizip II. Die Fragen sind noch zu klären: „zu klärenden“ bezeichnet die ausstehende Bearbeitung, nicht eine abgeschlossene Klärung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Die Unterlagen wurden veröffentlicht und die Einwände wurden vorgebracht: Partizip II. Die Fragen sind noch zu klären: „zu klärenden“ bezeichnet die ausstehende Bearbeitung, nicht eine abgeschlossene Klärung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_concession",
+      "taskType": "LUECKENTEXT",
+      "pillar": "RHETORIK",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Initiative begrüßt die zusätzlichen Wohnungen. ___ kritisiert sie, dass Begegnungsräume wegfallen. ___ beide Anliegen gegeneinander auszuspielen, schlägt sie eine Überarbeitung des Entwurfs vor. Der Neubau soll ermöglicht werden, ___ bestehende soziale Strukturen unnötig zu schwächen.",
+      "promptDe": "Lückentext: Welche Folge beschreibt eine vermittelnde Position?",
+      "options": [
+        "Daher / Um / damit",
+        "Gleichzeitig / Statt / ohne",
+        "Deshalb / Ohne / um",
+        "Immerhin / Statt / sodass"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Gleichzeitig verbindet Zustimmung und Kritik. Statt ... zu bezeichnet die verworfene Vorgehensweise; ohne ... zu nennt eine zu vermeidende Nebenfolge.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Gleichzeitig verbindet Zustimmung und Kritik. Statt ... zu bezeichnet die verworfene Vorgehensweise; ohne ... zu nennt eine zu vermeidende Nebenfolge.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_nominal",
+      "taskType": "LUECKENTEXT",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Verwaltung verschiebt die Einführung des Portals ___ noch bestehender Sicherheitsbedenken. ___ der Veröffentlichung personenbezogener Daten soll ein unabhängiger Test stattfinden. Die Verzögerung dient somit ___ möglicher Folgeschäden.",
+      "promptDe": "Lückentext: Welche Folge ist in Bedeutung und Kasus stimmig?",
+      "options": [
+        "trotz / Nach / der Verursachung",
+        "infolge / Während / dem Vermeiden",
+        "angesichts / Vor / der Vermeidung",
+        "ungeachtet / Seit / die Vermeidung"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Angesichts + Genitiv begründet die Vorsicht. Vor + Dativ stellt die Prüfung zeitlich vor die Veröffentlichung. Dienen verlangt Dativ: der Vermeidung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Angesichts + Genitiv begründet die Vorsicht. Vor + Dativ stellt die Prüfung zeitlich vor die Veröffentlichung. Dienen verlangt Dativ: der Vermeidung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_cloze_register",
+      "taskType": "LUECKENTEXT",
+      "pillar": "MODALPARTIKELN",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · In einer informellen Besprechung zweifelt eine Kollegin am Zeitplan. Du möchtest den Einwand anerkennen und gemeinsam nach einer Lösung suchen, ohne ihr mangelndes Verständnis vorzuwerfen. Du sagst: „Da ist ___ etwas dran. Wir könnten ___ zuerst den kritischen Schritt testen. Dann sehen wir ___, ob unsere Annahme trägt.“",
+      "promptDe": "Lückentext: Welche Folge passt am besten zur kooperativen Gesprächsabsicht?",
+      "options": [
+        "gefälligst / ohnehin / endlich",
+        "angeblich / bekanntlich / zwangsläufig",
+        "niemals / gefälligst / natürlich",
+        "wohl / ja mal / zumindest"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "„Da ist wohl etwas dran“ räumt vorsichtig Berechtigung ein; „ja mal“ macht den Vorschlag unverbindlicher; „zumindest“ begrenzt den erhofften Erkenntnisgewinn. Die anderen Folgen sind abwertend oder behaupten Sicherheit.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. „Da ist wohl etwas dran“ räumt vorsichtig Berechtigung ein; „ja mal“ macht den Vorschlag unverbindlicher; „zumindest“ begrenzt den erhofften Erkenntnisgewinn. Die anderen Folgen sind abwertend oder behaupten Sicherheit.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_health",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Praxis informiert verständlich über Nutzen und Risiken. Damit schafft sie die Voraussetzung für eine ___ Entscheidung der Patienten.",
+      "promptDe": "Wortbildung: Welche Ableitung von „informieren“ passt als Attribut?",
+      "options": [
+        "informierte",
+        "informative",
+        "informierende",
+        "informierbare"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Informiert ist, wer Informationen erhalten hat. Informativ ist die Information selbst; informierend beschreibt eine vermittelnde Tätigkeit; informierbar nur die Möglichkeit der Information.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Informiert ist, wer Informationen erhalten hat. Informativ ist die Information selbst; informierend beschreibt eine vermittelnde Tätigkeit; informierbar nur die Möglichkeit der Information.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_housing",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Für den Umbau fehlt noch die ___ der Eigentümergemeinschaft. Ob die Versammlung zustimmt, ist offen.",
+      "promptDe": "Wortbildung: Welches Nomen von „genehmigen“ bezeichnet die erforderliche Entscheidung?",
+      "options": [
+        "Genehmigungsfähigkeit",
+        "Genehmigung",
+        "Genehmigungspraxis",
+        "Genehmigungsbehörde"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Genehmigung bezeichnet die Entscheidung. Genehmigungsfähigkeit ist die grundsätzliche Zulässigkeit; Praxis die übliche Handhabung; Behörde eine Institution, nicht die Entscheidung der Gemeinschaft.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Genehmigung bezeichnet die Entscheidung. Genehmigungsfähigkeit ist die grundsätzliche Zulässigkeit; Praxis die übliche Handhabung; Behörde eine Institution, nicht die Entscheidung der Gemeinschaft.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_academic",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Untersuchung kann einen Zusammenhang beschreiben. Eine eindeutige ___ der Unterschiede durch einen einzigen Faktor wäre jedoch verfrüht.",
+      "promptDe": "Wortbildung: Welches Nomen aus der Wortfamilie „erklären“ passt?",
+      "options": [
+        "Erklärungsnot",
+        "Erklärbarkeit",
+        "Erklärung",
+        "Erklärungsversuch"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Die Erklärung der Unterschiede durch einen Faktor bezeichnet die kausale Deutung. Erklärbarkeit wäre eine Eigenschaft; Erklärungsnot eine Schwierigkeit beim Rechtfertigen; ein bloßer Versuch wird nicht durch „eindeutig“ gestützt.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Die Erklärung der Unterschiede durch einen Faktor bezeichnet die kausale Deutung. Erklärbarkeit wäre eine Eigenschaft; Erklärungsnot eine Schwierigkeit beim Rechtfertigen; ein bloßer Versuch wird nicht durch „eindeutig“ gestützt.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_media",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Redaktion hat den Fehler offen berichtigt. Dadurch bleibt ihre ___ erhalten: Das Publikum hält sie weiterhin für vertrauenswürdig.",
+      "promptDe": "Wortbildung: Welches Nomen bezeichnet die hier gemeinte Eigenschaft?",
+      "options": [
+        "Glaubensfreiheit",
+        "Leichtgläubigkeit",
+        "Ungläubigkeit",
+        "Glaubwürdigkeit"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Glaubwürdigkeit bedeutet, dass Aussagen oder Personen als vertrauenswürdig gelten. Die anderen Wörter betreffen Religionsfreiheit, unkritisches Vertrauen oder Zweifel.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Glaubwürdigkeit bedeutet, dass Aussagen oder Personen als vertrauenswürdig gelten. Die anderen Wörter betreffen Religionsfreiheit, unkritisches Vertrauen oder Zweifel.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_law",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Ein formgerechter Antrag kann zulässig sein, ohne inhaltlich zu überzeugen. Die Behörde trennt deshalb ___ und Begründetheit.",
+      "promptDe": "Wortbildung: Welches Nomen bezeichnet das Erfüllen der formalen Voraussetzungen?",
+      "options": [
+        "Zulässigkeit",
+        "Zulassung",
+        "Zulassungsstelle",
+        "Zulassungsverfahren"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Zulässigkeit bezeichnet die formale Prüfebene. Zulassung ist eine konkrete Erlaubnis; Stelle und Verfahren bezeichnen Organisation beziehungsweise Ablauf. Das Beispiel ist Sprachtraining, keine Rechtsauskunft.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Zulässigkeit bezeichnet die formale Prüfebene. Zulassung ist eine konkrete Erlaubnis; Stelle und Verfahren bezeichnen Organisation beziehungsweise Ablauf. Das Beispiel ist Sprachtraining, keine Rechtsauskunft.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_science",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Das Verfahren liefert bei Wiederholung unter gleichen Bedingungen vergleichbare Ergebnisse. Die Forschenden untersuchen seine ___.",
+      "promptDe": "Wortbildung: Welche Ableitung von „reproduzieren“ bezeichnet diese Eigenschaft?",
+      "options": [
+        "Reproduktion",
+        "Reproduzierbarkeit",
+        "Reproduktionsrate",
+        "Reproduktionsanlage"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Reproduzierbarkeit ist die Eigenschaft, Ergebnisse erneut erzielen zu können. Reproduktion ist der Vorgang; Rate eine Häufigkeit; Anlage eine Einrichtung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Reproduzierbarkeit ist die Eigenschaft, Ergebnisse erneut erzielen zu können. Reproduktion ist der Vorgang; Rate eine Häufigkeit; Anlage eine Einrichtung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_participation",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Die Verwaltung veröffentlicht nicht nur Daten. Sie erklärt auch, wie die Entscheidung zustande kam, damit deren ___ für Außenstehende steigt.",
+      "promptDe": "Wortbildung: Welches Nomen von „nachvollziehen“ passt?",
+      "options": [
+        "Nachvollzug",
+        "Nachvollziehung",
+        "Nachvollziehbarkeit",
+        "Nachvollzugsbedarf"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Nachvollziehbarkeit bezeichnet die Eigenschaft eines Verfahrens, verständlich und überprüfbar zu sein. Die bloße Handlung des Nachvollziehens oder ein Bedarf daran bezeichnet nicht diese Eigenschaft.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Nachvollziehbarkeit bezeichnet die Eigenschaft eines Verfahrens, verständlich und überprüfbar zu sein. Die bloße Handlung des Nachvollziehens oder ein Bedarf daran bezeichnet nicht diese Eigenschaft.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_word_care",
+      "taskType": "WORTBILDUNG",
+      "pillar": "NOMINALISIERUNG",
+      "difficulty": 3,
+      "archetype": "REGISTER_COLLOCATION",
+      "contextSnippet": "KI-generiert · Ein einmaliges Hilfsangebot genügt nicht. Die Einrichtung will eine ___ Versorgung gewährleisten, die auch bei Personalwechseln fortbesteht.",
+      "promptDe": "Wortbildung: Welches Adjektiv aus der Wortfamilie „Kontinuität“ passt?",
+      "options": [
+        "kontinuitätslose",
+        "diskontinuierliche",
+        "kontinuitätsarme",
+        "kontinuierliche"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Kontinuierlich bedeutet fortlaufend. Diskontinuierlich bezeichnet Unterbrechungen. Kontinuitätsarm und kontinuitätslos bezeichnen ebenfalls einen Mangel an Fortbestand, nicht das im Kontext gewünschte Ziel.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Kontinuierlich bedeutet fortlaufend. Diskontinuierlich bezeichnet Unterbrechungen. Kontinuitätsarm und kontinuitätslos bezeichnen ebenfalls einen Mangel an Fortbestand, nicht das im Kontext gewünschte Ziel.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_abhangen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Ob die geplante Maßnahme umgesetzt wird, hängt ___ der noch ausstehenden Prüfung ab.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "von",
+        "an",
+        "für",
+        "über"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Abhängen von verlangt Dativ: von der Prüfung. „An etwas hängen“ hat eine andere Bedeutung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Abhängen von verlangt Dativ: von der Prüfung. „An etwas hängen“ hat eine andere Bedeutung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_berufen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Die Initiative beruft sich ___ ein bereits veröffentlichtes Gutachten.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "über",
+        "auf",
+        "an",
+        "von"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Sich berufen auf + Akkusativ bedeutet, etwas als Stütze der eigenen Position anzuführen.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Sich berufen auf + Akkusativ bedeutet, etwas als Stütze der eigenen Position anzuführen.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_bestehen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Die Bewohner bestehen ___ einer schriftlichen Bestätigung der zugesagten Reparatur.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "für",
+        "über",
+        "auf",
+        "an"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Bestehen auf + Dativ bedeutet nachdrücklich verlangen. Bestehen aus bezeichnet Zusammensetzung; bestehen in den wesentlichen Inhalt.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Bestehen auf + Dativ bedeutet nachdrücklich verlangen. Bestehen aus bezeichnet Zusammensetzung; bestehen in den wesentlichen Inhalt.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_einwand",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Der Beirat erhebt Einwände ___ die Verlegung der Beratungsstelle.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "mit",
+        "an",
+        "für",
+        "gegen"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Einwände gegen + Akkusativ. Die Einwände richten sich gegen die Maßnahme, nicht gegen eine Person als notwendige Bedingung.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Einwände gegen + Akkusativ. Die Einwände richten sich gegen die Maßnahme, nicht gegen eine Person als notwendige Bedingung.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_beitragen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Eine verständliche Begründung kann ___ der Akzeptanz einer schwierigen Entscheidung beitragen.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "zu",
+        "an",
+        "in",
+        "auf"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Beitragen zu + Dativ: zur Akzeptanz. Es wird ein möglicher Beitrag, keine garantierte Wirkung behauptet.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Beitragen zu + Dativ: zur Akzeptanz. Es wird ein möglicher Beitrag, keine garantierte Wirkung behauptet.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_verfuegen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Nicht alle Haushalte verfügen ___ einen zuverlässigen Internetzugang.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "mit",
+        "über",
+        "an",
+        "von"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Verfügen über + Akkusativ bedeutet besitzen oder nutzen können. „Mit etwas verfügen“ ist keine passende Rektion.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Verfügen über + Akkusativ bedeutet besitzen oder nutzen können. „Mit etwas verfügen“ ist keine passende Rektion.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_auseinandersetzen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Im Kommentar setzt du dich ___ den Gegenargumenten auseinander, statt sie nur aufzulisten.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "über",
+        "für",
+        "mit",
+        "an"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Sich auseinandersetzen mit + Dativ bezeichnet die gründliche gedankliche Beschäftigung mit etwas.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Sich auseinandersetzen mit + Dativ bezeichnet die gründliche gedankliche Beschäftigung mit etwas.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_verhaeltnis",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Der zeitliche Aufwand steht in keinem angemessenen Verhältnis ___ dem erwarteten Nutzen.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "mit",
+        "für",
+        "an",
+        "zu"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Im Verhältnis zu + Dativ stellt zwei Größen zueinander in Beziehung. Hier wird ein Missverhältnis bewertet.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Im Verhältnis zu + Dativ stellt zwei Größen zueinander in Beziehung. Hier wird ein Missverhältnis bewertet.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_absehen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Von einer Veröffentlichung wird vorerst abgesehen. Welche Formulierung gibt diese Entscheidung korrekt wieder?",
+      "promptDe": "Präpositionen und Rektion: Welche Wiedergabe ist korrekt?",
+      "options": [
+        "Die Redaktion verzichtet vorerst auf die Veröffentlichung.",
+        "Die Redaktion besteht vorerst auf die Veröffentlichung.",
+        "Die Redaktion rechnet vorerst an der Veröffentlichung.",
+        "Die Redaktion warnt vorerst zu der Veröffentlichung."
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Absehen von + Dativ entspricht hier verzichten auf + Akkusativ. Der Wechsel des Verbs verändert also auch Präposition und Kasus.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Absehen von + Dativ entspricht hier verzichten auf + Akkusativ. Der Wechsel des Verbs verändert also auch Präposition und Kasus.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_rechnen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Die Einrichtung rechnet ___ einer längeren Bearbeitungszeit, ohne sie bereits genau beziffern zu können.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "auf",
+        "mit",
+        "über",
+        "an"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "Rechnen mit + Dativ bedeutet erwarten. Auf jemanden rechnen bedeutet auf dessen Hilfe vertrauen und ist nicht dieselbe Konstruktion.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Rechnen mit + Dativ bedeutet erwarten. Auf jemanden rechnen bedeutet auf dessen Hilfe vertrauen und ist nicht dieselbe Konstruktion.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_warnen",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Die Forschenden warnen ___ einer Übertragung der Ergebnisse auf andere Altersgruppen.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "an",
+        "zu",
+        "vor",
+        "für"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Warnen vor + Dativ nennt die mögliche Gefahr. Zu etwas raten und sich für etwas aussprechen würden eine andere Aussage machen.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Warnen vor + Dativ nennt die mögliche Gefahr. Zu etwas raten und sich für etwas aussprechen würden eine andere Aussage machen.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "precision_prep_mangeln",
+      "taskType": "PRAEPOSITIONEN",
+      "pillar": "NOMEN_VERB",
+      "difficulty": 3,
+      "archetype": "CASE_GOVERNMENT",
+      "contextSnippet": "KI-generiert · Nicht an Ideen, sondern ___ verlässlicher Finanzierung mangelt es dem Projekt.",
+      "promptDe": "Präpositionen und Rektion: Welche Ergänzung passt?",
+      "options": [
+        "von",
+        "mit",
+        "für",
+        "an"
+      ],
+      "correctIndex": 3,
+      "explanationDe": "Es mangelt an + Dativ. Die Voranstellung „nicht an Ideen“ setzt dieselbe Rektion bereits voraus.",
+      "explanationEn": "Compare meaning, grammatical government and the relation between clauses. Es mangelt an + Dativ. Die Voranstellung „nicht an Ideen“ setzt dieselbe Rektion bereits voraus.",
+      "trapNote": "Entscheidend ist der vollständige Kontext, nicht die Länge der Antwort.",
+      "provenance": "KI-generiert"
+    }
+  ]
+}
