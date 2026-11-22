@@ -546,6 +546,7 @@ internal fun renderVisualLessonBeat(
     onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     audioController: HybridC1AudioController? = null,
     onRecordRepoStep: (String, String) -> Unit = { _, _ -> },
+    pilotInitialStage: Int? = null,
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -553,7 +554,7 @@ internal fun renderVisualLessonBeat(
     val unitDeck = unit?.visualDeck
     // Pilot session engine: one unit, one subject, staged flow
     // 0 visual deck+puzzle -> 1 vocab -> 2 listening -> 3 video -> 4 reading -> 5 recall.
-    var pilotStage by remember(beat.id) { mutableIntStateOf(if (unit?.visualDeck != null) 0 else 1) }
+    var pilotStage by remember(beat.id) { mutableIntStateOf(pilotInitialStage ?: if (unit?.visualDeck != null) 0 else 1) }
     var showPuzzle by remember(beat.id) { mutableStateOf(false) }
     var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current

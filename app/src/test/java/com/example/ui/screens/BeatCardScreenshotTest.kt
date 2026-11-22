@@ -44,21 +44,16 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Render proof for the long-reading card and the live-listening card: real
- * Compose output (Robolectric native graphics), real repository passages.
- * PNGs land in app/build/screenshots and are uploaded by CI as the
- * "beat-card-screenshots" artifact. Layout evidence only: no audio, no
- * device scroll physics.
+ * Shared scaffolding for native-graphics render-proof tests: hand-stepped clock
+ * (infinite card animations), decor-view capture, watchdog, and deterministic
+ * scroll-into-view taps that never rely on performScrollTo.
  */
-@RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
-class BeatCardScreenshotTest {
+abstract class BeatShotTestBase {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val context: Context get() = ApplicationProvider.getApplicationContext()
-    private val repo by lazy { C1CurriculumRepository(context) }
+    protected val context: Context get() = ApplicationProvider.getApplicationContext()
+    protected val repo by lazy { C1CurriculumRepository(context) }
 
     @Before
     fun freezeClock() {
@@ -76,13 +71,13 @@ class BeatCardScreenshotTest {
         }.apply { isDaemon = true; start() }
     }
 
-    private fun settle() {
+    protected fun settle() {
         System.err.println("STEP settle " + System.currentTimeMillis()); System.err.flush()
         compose.mainClock.advanceTimeBy(700)
         compose.waitForIdle()
     }
 
-    private fun shot(name: String) {
+    protected fun shot(name: String) {
         settle()
         val dir = File("build/screenshots").apply { mkdirs() }
         // captureToImage waits for a frame that never comes under Robolectric with
@@ -98,7 +93,7 @@ class BeatCardScreenshotTest {
         FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun beat(passage: C1ReadingPassage?, unitId: String?): DailySessionBeat {
+    protected fun beat(passage: C1ReadingPassage?, unitId: String?): DailySessionBeat {
         val unit = unitId?.let { repo.getRepoUnitById(it) }
         return DailySessionBeat(
             id = "shot_${passage?.id ?: unitId}",
@@ -120,20 +115,22 @@ class BeatCardScreenshotTest {
         )
     }
 
-    private class Result {
+
+    protected class Result {
         var completed = 0
         var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
     }
+
 
     // Off-screen nodes inside the scrollable host silently swallow injected touches, and
     // performScrollTo proved hang-prone in the native-graphics screenshots run (watchdog after
     // 400+s in a coroutine dispatch trampoline). Reveal deterministically instead: the host is a
     // plain verticalScroll Column, so every child is composed and has bounds; scroll by the exact
     // overlap delta, then click.
-    private var hostScroll: androidx.compose.foundation.ScrollState? = null
-    private var hostScope: CoroutineScope? = null
+    protected var hostScroll: androidx.compose.foundation.ScrollState? = null
+    protected var hostScope: CoroutineScope? = null
 
-    private fun revealAndClick(interaction: androidx.compose.ui.test.SemanticsNodeInteraction) {
+    protected fun revealAndClick(interaction: androidx.compose.ui.test.SemanticsNodeInteraction) {
         val scrollerNode = compose.onNodeWithTag("scroller").fetchSemanticsNode()
         val target = interaction.fetchSemanticsNode()
         val view = scrollerNode.boundsInRoot
@@ -151,11 +148,11 @@ class BeatCardScreenshotTest {
         repeat(2) { settle() }
     }
 
-    private fun tapText(text: String) = revealAndClick(compose.onNodeWithText(text, substring = true))
-    private fun tapTag(tag: String) = revealAndClick(compose.onNodeWithTag(tag))
+    protected fun tapText(text: String) = revealAndClick(compose.onNodeWithText(text, substring = true))
+    protected fun tapTag(tag: String) = revealAndClick(compose.onNodeWithTag(tag))
 
     // Walks the pilot stages (deck, vocab, listening, video) until the reading stage is shown.
-    private fun walkPilotStagesToReading(unit: com.example.domain.model.RepoCurriculumUnit) {
+    protected fun walkPilotStagesToReading(unit: com.example.domain.model.RepoCurriculumUnit) {
         val deck = unit.visualDeck
         if (deck != null) {
             compose.onNodeWithTag("unit_visual_deck").assertExists()
@@ -176,6 +173,23 @@ class BeatCardScreenshotTest {
         compose.onNodeWithTag("pilot_video_step").assertExists()
         tapText("Weiter zum Text")
     }
+
+}
+
+/**
+ * Render proof for the long-reading card and the live-listening card: real
+ * Compose output (Robolectric native graphics), real repository passages.
+ * PNGs land in app/build/screenshots and are uploaded by CI as the
+ * "beat-card-screenshots" artifact. Layout evidence only: no audio, no
+ * device scroll physics.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class BeatCardScreenshotTest : BeatShotTestBase() {
+
+
+
 
     private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat, stopAfterReopen: Boolean = false) {
         val result = Result()
@@ -412,5 +426,106 @@ class BeatCardScreenshotTest {
         Thread.sleep(3000)
         settle()
         shot("listen_02_transcript_tab")
+    }
+}
+
+/**
+ * Isolated per-stage-group render proof for the pilot unit session. Each method
+ * enters the staged flow directly (pilotInitialStage), so one slow or failing
+ * stage group can never suppress the frames of another, and each method stays
+ * far below the watchdog limit. Union of the three covers the same navigation
+ * as the full walk: deck 0->1, vocab 1->2->3->4, reading 4->5->complete.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class BeatPilotStageShotTest : BeatShotTestBase() {
+
+    private fun renderPilot(initialStage: Int, result: Result): androidx.compose.foundation.ScrollState {
+        val scroll = androidx.compose.foundation.ScrollState(0)
+        lateinit var scope: CoroutineScope
+        hostScroll = scroll
+        compose.setContent {
+            GermanC1Theme {
+                scope = rememberCoroutineScope()
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).testTag("scroller")) {
+                        renderVisualLessonBeat(
+                            beat = beat(null, "s4-argument"), module = null,
+                            pillarColor = LocalVibePalette.current.primaryAccent,
+                            onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
+                            pilotInitialStage = initialStage,
+                            onComplete = { result.completed++ }
+                        )
+                    }
+                }
+            }
+        }
+        compose.runOnIdle { hostScope = scope }
+        settle()
+        return scroll
+    }
+
+    @Test fun deckAndVocabStages() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val deck = unit.visualDeck!!
+        val result = Result()
+        renderPilot(0, result)
+        compose.onNodeWithTag("unit_visual_deck").assertExists()
+        shot("pilot_00_deck_idea1")
+        repeat(deck.steps.size) { tapTag("visual_next_idea") }
+        shot("pilot_01_deck_context")
+        val context = deck.contextTransforms[unit.subjectTrack ?: com.example.domain.model.ContextTrack.GENERAL]
+            ?: deck.contextTransforms.values.first()
+        tapText(context.c1Phrase.take(30))
+        tapTag("visual_to_recall")
+        tapTag("visual_recall_${'$'}{deck.microCheck.correctIndex}")
+        shot("pilot_02_deck_recall")
+        tapTag("visual_to_puzzle")
+        shot("pilot_03_puzzle")
+        tapText("Weiter zum Wortschatz")
+        compose.onNodeWithTag("pilot_vocab_step").assertExists()
+        shot("pilot_04_vocab")
+    }
+
+    @Test fun mediaStagesIntoReading() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val result = Result()
+        renderPilot(1, result)
+        compose.onNodeWithTag("pilot_vocab_step").assertExists()
+        tapText("Weiter zum Hören")
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        shot("pilot_05_listening")
+        tapText("Weiter zum Video")
+        compose.onNodeWithTag("pilot_video_step").assertExists()
+        shot("pilot_06_video")
+        tapText("Weiter zum Text")
+        val passage = unit.asReadingPassage()
+        compose.onNodeWithText("LESEN · ${'$'}{passage.wordCount} WÖRTER", substring = true).assertExists()
+        shot("pilot_07_reading")
+    }
+
+    @Test fun readingRetrievalAndRecallCompletion() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val passage = unit.asReadingPassage()
+        val result = Result()
+        val scroll = renderPilot(4, result)
+        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
+        settle()
+        passage.comprehensionTasks.forEachIndexed { index, task ->
+            compose.onAllNodesWithText(task.options[task.correctIndex])[0].performScrollTo().performClick()
+            settle()
+            val last = index == passage.comprehensionTasks.lastIndex
+            compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
+                .performScrollTo().performClick()
+            settle()
+        }
+        compose.runOnIdle { hostScope?.launch { scroll.scrollTo(0) } }
+        repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_recall_step").assertExists()
+        shot("pilot_08_recall")
+        tapText("Einheit abschließen")
+        assertEquals(1, result.completed)
+        assertEquals(passage.id, result.recorded?.first)
     }
 }
