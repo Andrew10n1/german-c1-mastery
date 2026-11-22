@@ -240,7 +240,7 @@ fun VisualSessionBeat(
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
                             ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -545,6 +545,7 @@ internal fun renderVisualLessonBeat(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     audioController: HybridC1AudioController? = null,
+    onRecordRepoStep: (String, String) -> Unit = { _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -566,12 +567,12 @@ internal fun renderVisualLessonBeat(
                     activeContextTrack = ContextTrack.GENERAL,
                     accent = pillarColor,
                     onSpeakLine = { line -> audioController?.speakPhrase(line) },
-                    onVisualStoryCompleted = {},
+                    onVisualStoryCompleted = { onRecordRepoStep(unit.id, "VISUAL") },
                     onRecallCompleted = {},
                     onProceedToPractice = { showPuzzle = true }
                 )
             } else {
-                InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true })
+                InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true; onRecordRepoStep(unit.id, "PUZZLE") })
                 DsGlowButton(text = "Weiter zum Wortschatz", onClick = { pilotStage = 1 }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
