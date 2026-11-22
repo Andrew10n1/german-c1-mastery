@@ -41,6 +41,22 @@ enum class ContextTrack(
         titleDe = "Schwarzgelb Pressing & Jugend-Coaching",
         subtitleDe = "Gegenpressing im Halbraum, SV 1845 Training & Taktik",
         artworkRes = R.drawable.img_bvb_yellow_pitch
+    ),
+    UNIVERSITY(
+        id = "UNIVERSITY",
+        shortLabel = "Uni & Studium",
+        titleDe = "Uni, Ämter & Studienalltag",
+        subtitleDe = "Seminardiskussion, Prüfungsamt, WG & Konflikte",
+        // Placeholder artwork until the screens lane ships a teaching visual.
+        artworkRes = R.drawable.ctx_hero_studio
+    ),
+    WORKPLACE(
+        id = "WORKPLACE",
+        shortLabel = "Beruf & Projekte",
+        titleDe = "Beruf, Meetings & Verhandlung",
+        subtitleDe = "Präsentationen, Problemmeldungen, Deadlines & Feedback",
+        // Placeholder artwork until the screens lane ships a teaching visual.
+        artworkRes = R.drawable.ctx_hero_studio
     );
 
     companion object {
@@ -244,6 +260,104 @@ data class FootballTacticalScenario(
     val correctIndex: Int,
     val coachingExplanation: String,
     val keyCommandToShout: String
+)
+
+/** Quality tier of one branching answer in a coaching-track roleplay. */
+enum class TrackBranchQuality {
+    INFORMAL_WEAK,
+    DEFENSIVE,
+    EXECUTIVE_C1
+}
+
+data class TrackRoleplayOption(
+    val id: String,
+    val textDe: String,
+    val quality: TrackBranchQuality,
+    val counterpartReactionDe: String,
+    val technicalRationaleDe: String
+)
+
+/** A word in a scene dialogue line the learner can tap for its meaning. */
+data class TappableWord(
+    val word: String,
+    val meaningDe: String
+)
+
+/** One line of the scene dialogue, spoken by a named character. */
+data class TrackDialogueLine(
+    val speakerName: String,
+    val textDe: String,
+    val tappableWords: List<TappableWord> = emptyList(),
+    /** Stable identity binding into TrackCharacter; empty for legacy lines. */
+    val speakerCharacterId: String = ""
+)
+
+/**
+ * Stable identity of a recurring (or single-scene) character in a coaching
+ * track: one ID for art and voice consistency across scenes. The visual
+ * description is machine-facing (consistent art generation); voiceKey is an
+ * assignment slot the screens lane maps to an actual TTS voice.
+ */
+data class TrackCharacter(
+    val characterId: String,
+    /** Track id this character belongs to; "ALL" for the learner figure. */
+    val contextTrack: String,
+    val nameDe: String,
+    val roleDe: String,
+    val isRecurring: Boolean,
+    /** Speaker labels allowed for this character in dialogue lines. */
+    val displayNames: List<String>,
+    val visualDescriptionEn: String,
+    val voiceKey: String,
+    val voiceToneNotesDe: String,
+    val isAiGenerated: Boolean = true
+)
+
+/** The speaking step closing a scene: what to say, and the target sentence. */
+data class TrackSpeakingStep(
+    val instructionDe: String,
+    val targetSentenceDe: String
+)
+
+/**
+ * Coaching-track branching roleplay (doc 1 §9 P1). Authored content, marked
+ * as such; in-scenario dialogue keeps its natural register while the
+ * rationale copy addresses the learner as "du". Scene-player fields
+ * (sceneTitleDe/sceneSettingDe/dialogueLines/speakingStep) carry the
+ * Fluedy-style presentation: scene-by-scene, dialogue-driven, named
+ * characters, per-scene speaking target.
+ */
+data class TrackRoleplayScenario(
+    val id: String,
+    val contextTrack: ContextTrack,
+    val institutionBadge: String,
+    val interlocutorName: String,
+    val interlocutorRole: String,
+    val initialPromptDe: String,
+    val options: List<TrackRoleplayOption>,
+    /** Position in the track's continuing story arc; 0 = standalone. */
+    val arcBeat: Int = 0,
+    val arcBeatTitleDe: String = "",
+    val sceneTitleDe: String = "",
+    val sceneSettingDe: String = "",
+    val dialogueLines: List<TrackDialogueLine> = emptyList(),
+    val speakingStep: TrackSpeakingStep? = null
+)
+
+/**
+ * The continuing story of one coaching track: the learner keeps one role,
+ * one recurring character returns, and scenarios form an ordered arc
+ * (Owner's Fluedy-style story steal, applied to the coaching tracks).
+ */
+data class TrackStoryArc(
+    val contextTrack: ContextTrack,
+    val protagonistRoleDe: String,
+    val recurringCharacterDe: String,
+    val arcTitleDe: String,
+    val arcSummaryDe: String,
+    /** Scenario ids in arc order. */
+    val beats: List<String>,
+    val isAiGenerated: Boolean = true
 )
 
 data class SituationAiFeedback(

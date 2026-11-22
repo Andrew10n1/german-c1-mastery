@@ -41,14 +41,14 @@ object PodcastRssClient {
             id = "ams_moove",
             name = "auto motor und sport · Moove",
             categoryDe = "Antrieb, E-Mobilität & Fahrzeugtechnik",
-            rssUrl = "https://moove-der-mobilitaetspodcast.podigee.io/feed/mp3",
+            rssUrl = "https://moove.podigee.io/feed/mp3",  // verified live 2026-11-22; old moove-der-mobilitaetspodcast host returns 404
             websiteUrl = "https://www.auto-motor-und-sport.de/podcast/"
         ),
         PodcastFeedSpec(
             id = "rasenfunk",
-            name = "Rasenfunk · Fußball-Taktik & Liga",
+            name = "Rasenfunk · Schlusskonferenz (Bundesliga Männer)",
             categoryDe = "Taktikanalyse, BVB & DFB",
-            rssUrl = "https://rasenfunk.de/feed/rss",
+            rssUrl = "https://schlusskonferenz.podigee.io/feed/mp3",  // verified live 2026-11-22 via rasenfunk.de/abonnieren; old rasenfunk.de/feed/rss returns 404
             websiteUrl = "https://rasenfunk.de/"
         ),
         PodcastFeedSpec(

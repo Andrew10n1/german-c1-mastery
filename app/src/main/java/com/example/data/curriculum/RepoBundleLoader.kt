@@ -19,6 +19,14 @@ import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
 import com.example.domain.model.SentenceSurgeryItem
+import com.example.domain.model.TappableWord
+import com.example.domain.model.TrackBranchQuality
+import com.example.domain.model.TrackCharacter
+import com.example.domain.model.TrackDialogueLine
+import com.example.domain.model.TrackRoleplayOption
+import com.example.domain.model.TrackRoleplayScenario
+import com.example.domain.model.TrackSpeakingStep
+import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.UnexpectedInterruptionItem
 import com.example.domain.model.UnitVisualDeck
 import com.example.domain.model.UnitVisualMotionSpec
@@ -35,6 +43,9 @@ data class LoadedRepoBundle(
     val conversations: List<ConversationScenarioItem>,
     val mediations: List<MediationScenarioItem>,
     val footballScenarios: List<FootballTacticalScenario>,
+    val trackRoleplayScenarios: List<TrackRoleplayScenario>,
+    val trackStoryArcs: List<TrackStoryArc>,
+    val trackCharacters: List<TrackCharacter> = emptyList(),
     val repoVocabCards: List<C1VocabCard>,
     val repoQuizItems: List<C1QuizItem>
 )
@@ -353,6 +364,111 @@ object RepoBundleLoader {
             }
         }
 
+        // 5b. Coaching-track branching roleplay scenarios (doc 1 §9 P1),
+        // including the scene-player fields (scene, dialogue lines, speaking step)
+        val trackScenarios = mutableListOf<TrackRoleplayScenario>()
+        val tsArr = root.optJSONArray("trackRoleplayScenarios") ?: JSONArray()
+        for (i in 0 until tsArr.length()) {
+            val s = tsArr.getJSONObject(i)
+            val optArr = s.getJSONArray("options")
+            val dlgArr = s.optJSONArray("dialogueLines") ?: JSONArray()
+            val dialogueLines = (0 until dlgArr.length()).map { d ->
+                val line = dlgArr.getJSONObject(d)
+                val tapArr = line.optJSONArray("tappableWords") ?: JSONArray()
+                TrackDialogueLine(
+                    speakerName = line.optString("speakerName"),
+                    textDe = line.optString("textDe"),
+                    speakerCharacterId = line.optString("speakerCharacterId"),
+                    tappableWords = (0 until tapArr.length()).map { w ->
+                        val tap = tapArr.getJSONObject(w)
+                        TappableWord(
+                            word = tap.optString("word"),
+                            meaningDe = tap.optString("meaningDe")
+                        )
+                    }
+                )
+            }
+            val spObj = s.optJSONObject("speakingStep")
+            trackScenarios.add(
+                TrackRoleplayScenario(
+                    id = s.getString("id"),
+                    contextTrack = ContextTrack.fromId(s.optString("contextTrack")),
+                    institutionBadge = s.optString("institutionBadge"),
+                    interlocutorName = s.optString("interlocutorName"),
+                    interlocutorRole = s.optString("interlocutorRole"),
+                    initialPromptDe = s.optString("initialPromptDe"),
+                    arcBeat = s.optInt("arcBeat", 0),
+                    arcBeatTitleDe = s.optString("arcBeatTitleDe"),
+                    sceneTitleDe = s.optString("sceneTitleDe"),
+                    sceneSettingDe = s.optString("sceneSettingDe"),
+                    dialogueLines = dialogueLines,
+                    speakingStep = spObj?.let {
+                        TrackSpeakingStep(
+                            instructionDe = it.optString("instructionDe"),
+                            targetSentenceDe = it.optString("targetSentenceDe")
+                        )
+                    },
+                    options = (0 until optArr.length()).map { o ->
+                        val opt = optArr.getJSONObject(o)
+                        TrackRoleplayOption(
+                            id = opt.getString("id"),
+                            textDe = opt.optString("textDe"),
+                            quality = runCatching {
+                                TrackBranchQuality.valueOf(opt.optString("quality"))
+                            }.getOrDefault(TrackBranchQuality.INFORMAL_WEAK),
+                            counterpartReactionDe = opt.optString("counterpartReactionDe"),
+                            technicalRationaleDe = opt.optString("technicalRationaleDe")
+                        )
+                    }
+                )
+            )
+        }
+
+        // 5c-i. Stable character identities for the scene player
+        // (consistent art + voice per character across scenes)
+        val trackCharacters = mutableListOf<TrackCharacter>()
+        val chArr = root.optJSONArray("trackCharacters") ?: JSONArray()
+        for (i in 0 until chArr.length()) {
+            val c = chArr.getJSONObject(i)
+            trackCharacters.add(
+                TrackCharacter(
+                    characterId = c.getString("characterId"),
+                    contextTrack = c.optString("contextTrack"),
+                    nameDe = c.optString("nameDe"),
+                    roleDe = c.optString("roleDe"),
+                    isRecurring = c.optBoolean("isRecurring", false),
+                    displayNames = (c.optJSONArray("displayNames") ?: JSONArray()).toStringList(),
+                    visualDescriptionEn = c.optString("visualDescriptionEn"),
+                    voiceKey = c.optString("voiceKey"),
+                    voiceToneNotesDe = c.optString("voiceToneNotesDe"),
+                    isAiGenerated = c.optBoolean("isAiGenerated", true)
+                )
+            )
+        }
+
+        // 5c. Track story arcs: one continuing character per coaching track
+        val storyArcs = mutableListOf<TrackStoryArc>()
+        val arcArr = root.optJSONArray("trackStoryArcs") ?: JSONArray()
+        for (i in 0 until arcArr.length()) {
+            val a = arcArr.getJSONObject(i)
+            storyArcs.add(
+                TrackStoryArc(
+                    contextTrack = ContextTrack.fromId(a.optString("contextTrack")),
+                    protagonistRoleDe = a.optString("protagonistRoleDe"),
+                    recurringCharacterDe = a.optString("recurringCharacterDe"),
+                    arcTitleDe = a.optString("arcTitleDe"),
+                    arcSummaryDe = a.optString("arcSummaryDe"),
+                    beats = a.optJSONArray("beats").let { arr ->
+                        if (arr == null) emptyList()
+                        else (0 until arr.length()).map { b ->
+                            arr.getJSONObject(b).optString("scenarioId")
+                        }.filter { it.isNotBlank() }
+                    },
+                    isAiGenerated = a.optBoolean("isAiGenerated", true)
+                )
+            )
+        }
+
         // 6. Conversation Simulator Scenarios (with Unexpected Interruptions)
         val conversations = mutableListOf<ConversationScenarioItem>()
         val convArr = root.optJSONArray("conversations") ?: JSONArray()
@@ -457,6 +573,9 @@ object RepoBundleLoader {
             conversations = conversations,
             mediations = mediations,
             footballScenarios = footballScenarios,
+            trackRoleplayScenarios = trackScenarios,
+            trackStoryArcs = storyArcs,
+            trackCharacters = trackCharacters,
             repoVocabCards = repoVocab + unitVocabCards,
             repoQuizItems = diagQuiz + unitQuizItems
         )
