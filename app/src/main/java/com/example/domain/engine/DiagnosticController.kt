@@ -379,6 +379,26 @@ class DiagnosticController(
         return exerciseStructureAnalyzer.analyze(instructions)
     }
 
+    // Weekly progress aggregation (doc 1 §9 P2): actual performance only -
+    // valid scored observations, honest empty weeks, no invented baseline.
+    private val weeklyProgressAggregator = WeeklyProgressAggregator()
+
+    /** Performance aggregation for the rolling 7-day window ending at [now]. */
+    suspend fun weeklyProgressReport(now: Long = System.currentTimeMillis()): WeeklyProgressReport {
+        ensureInitialized()
+        val weekMillis = 7L * 24 * 60 * 60 * 1000
+        val observations = dao.getRecentLearningObservations(1000)
+        fun List<LearningObservationEntity>.between(windowStart: Long, windowEnd: Long) =
+            filter { it.createdAt in windowStart until windowEnd }.map {
+                PerformanceObservation(it.taskType, it.skillId, it.scorePercent, it.isValid, it.confidence)
+            }
+        return weeklyProgressAggregator.aggregate(
+            currentWeek = observations.between(now - weekMillis, now),
+            previousWeek = observations.between(now - 2 * weekMillis, now - weekMillis),
+            allSkillIds = C1SkillDomain.entries.map { it.id }
+        )
+    }
+
     // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
     // rounds, the loop computes deltas and verdicts, and every round is
     // recorded as a valid learning observation so revision work feeds skill
