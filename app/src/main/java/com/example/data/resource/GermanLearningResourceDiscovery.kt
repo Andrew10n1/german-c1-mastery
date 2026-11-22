@@ -55,7 +55,10 @@ data class GermanLearningResource(
     val roleDe: String? = null,
     val sessionUseDe: String? = null,
     val sourceTags: Set<String> = emptySet(),
-    val practiceTier: String? = null
+    val practiceTier: String? = null,
+    val preferOriginal: Boolean = false,
+    val licenceUrl: String? = null,
+    val companionUrl: String? = null
 )
 
 data class ResourceDiscoveryReport(
@@ -74,7 +77,8 @@ internal data class ResourceFeed(
     val roleDe: String? = null,
     val sessionUseDe: String? = null,
     val sourceTags: Set<String> = emptySet(),
-    val practiceTier: String? = null
+    val practiceTier: String? = null,
+    val preferOriginal: Boolean = false
 )
 
 object GermanLearningResourceDiscovery {
@@ -186,7 +190,7 @@ object GermanLearningResourceDiscovery {
         )
     )
 
-    fun curatedForExplore(): List<GermanLearningResource> = defaultCuratedResources
+    fun curatedForExplore(context: Context? = null): List<GermanLearningResource> = sources(context).second
 
     // Source definitions live in assets/c1_content_sources.json (plus externalListeningSources
     // from c1_repo_bundle.json). The asset is parsed once and cached; any parse problem falls
@@ -224,7 +228,8 @@ object GermanLearningResourceDiscovery {
                 roleDe = f.optString("roleDe").ifBlank { null },
                 sessionUseDe = f.optString("sessionUseDe").ifBlank { null },
                 sourceTags = f.optJSONArray("sourceTags")?.toStringSet().orEmpty(),
-                practiceTier = f.optString("practiceTier").ifBlank { null }
+                practiceTier = f.optString("practiceTier").ifBlank { null },
+                preferOriginal = f.optBoolean("preferOriginal", false)
             )
         }
         require(parsedFeeds.isNotEmpty()) { "content sources asset contains no feeds" }
@@ -249,7 +254,10 @@ object GermanLearningResourceDiscovery {
                 roleDe = c.optString("roleDe").ifBlank { null },
                 sessionUseDe = c.optString("sessionUseDe").ifBlank { null },
                 sourceTags = c.optJSONArray("sourceTags")?.toStringSet().orEmpty(),
-                practiceTier = c.optString("practiceTier").ifBlank { null }
+                practiceTier = c.optString("practiceTier").ifBlank { null },
+                preferOriginal = c.optBoolean("preferOriginal", false),
+                licenceUrl = c.optString("licenceUrl").ifBlank { null },
+                companionUrl = c.optString("companionUrl").ifBlank { null }
             )
         }
         return parsedFeeds to (parsedCurated + externalListeningResources(context))
@@ -312,18 +320,29 @@ object GermanLearningResourceDiscovery {
                     ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
         val liveResources = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
-        val catalog = (liveResources + curatedDefs)
-            .distinctBy { it.url }
-            .sortedByDescending { resource ->
-                val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
-                skillScore + interestScore(resource, interestTopics)
-            }
-            .take(30)
+        val catalog = selectExploreCatalog(liveResources, curatedDefs, skillFocus, interestTopics)
         if (catalog.isEmpty()) {
             Result.failure(IllegalStateException("Keine geeigneten Ressourcen verfügbar."))
         } else {
             Result.success(ResourceDiscoveryReport(catalog, failures))
         }
+    }
+
+    /** Keep original-provider cards visible rather than burying them behind thirty items from one RSS. */
+    internal fun selectExploreCatalog(
+        live: List<GermanLearningResource>,
+        curated: List<GermanLearningResource>,
+        skillFocus: C1SkillDomain? = null,
+        interestTopics: Set<String> = emptySet()
+    ): List<GermanLearningResource> {
+        val providerCards = curated.filter {
+            it.preferOriginal && "NATIVE_GERMAN" in it.sourceTags && (skillFocus == null || skillFocus in it.relatedSkills)
+        }
+        val ranked = (live + curated).distinctBy { it.url }.sortedByDescending { resource ->
+            val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
+            skillScore + interestScore(resource, interestTopics)
+        }
+        return (providerCards + ranked).distinctBy { it.url }.take(30)
     }
 
     suspend fun discover(
@@ -464,6 +483,7 @@ object GermanLearningResourceDiscovery {
                                 sessionUseDe = feed.sessionUseDe,
                                 sourceTags = feed.sourceTags,
                                 practiceTier = feed.practiceTier,
+                                preferOriginal = feed.preferOriginal,
                                 sourceTextContextDe = decodeText(sourceText.toString())
                                     .take(MAX_SOURCE_CONTEXT_CHARS)
                                     .takeIf { it.isNotBlank() }

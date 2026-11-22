@@ -1,5 +1,5 @@
 {
- "version": "1.1",
+ "version": "1.2",
  "updated": "2026-11-22",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links.",
  "feeds": [
@@ -100,6 +100,31 @@
     "GENERAL_COLLOQUIAL"
    ],
    "practiceTier": "CORE"
+  },
+  {
+   "id": "bpb-online-feed",
+   "name": "bpb · Neue Online-Angebote",
+   "feedUrl": "https://www.bpb.de/rss-feed/133223.rss",
+   "allowedHosts": [
+    "bpb.de",
+    "www.bpb.de"
+   ],
+   "format": "ARTICLE",
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Muttersprachliches Deutsch. Allgemeiner bpb-Feed, nicht nur Grafiken. Originalseite mit Abbildungen und Lizenz pro Beitrag prüfen; keine pauschale CC-Lizenz für alle Inhalte.",
+   "roleDe": "Aktuelle politische Bildung · Original mit Abbildungen",
+   "sessionUseDe": "Einen passenden Originalbeitrag öffnen und Argumente mit Daten und Grafiken abgleichen. Rechte und Datum pro Beitrag beachten.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
   }
  ],
  "curatedResources": [
@@ -350,6 +375,103 @@
     "REGIONAL_SWABIAN"
    ],
    "practiceTier": "SMALL_DOSE_REGIONAL"
+  },
+  {
+   "id": "bpb-zahlen-fakten",
+   "title": "bpb · Zahlen und Fakten",
+   "url": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: Infografiken, Tabellen und erklärende Texte zu Gesellschaft, Europa und Wirtschaft. Originalgrafiken statt textreduzierter Kopien.",
+   "relatedSkills": [
+    "READING",
+    "SPEAKING",
+    "WRITING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Original beim Anbieter öffnen. Lizenz pro Beitrag prüfen: z. B. CC BY-NC-ND 3.0 DE, keine pauschale Lizenz für alle Inhalte. Datum und Quellen der Grafik beachten; umfangreiche oder kommerzielle Nutzung kann Erlaubnis erfordern.",
+   "roleDe": "Grafiken lesen · Aussagen belegen",
+   "sessionUseDe": "Eine Originalgrafik mit zugehörigem Text lesen. Zwei Werte vergleichen, einen Trend vorsichtig erklären und eine Schlussfolgerung benennen, die aus den Daten allein nicht folgt.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "INFOGRAPHIC",
+    "DATA_LITERACY"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70673/nutzungsbedingungen/"
+  },
+  {
+   "id": "destatis-visualisiert",
+   "title": "Destatis · Statistik visualisiert",
+   "url": "https://www.destatis.de/DE/Service/Statistik-Visualisiert/_inhalt.html",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Muttersprachliches Deutsch: interaktive Diagramme, Karten, Bevölkerungspyramiden und Wirtschaftsindikatoren. Daten sprachlich erklären statt nur Zahlen vorlesen.",
+   "relatedSkills": [
+    "READING",
+    "SPEAKING",
+    "WRITING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Grafiken und Interaktionen auf der Originalseite ansehen. DL-DE-BY 2.0 gilt für GENESIS-Daten und Metadaten mit Quellen-, Lizenz- und Änderungshinweisen, nicht pauschal für alle Bilder, Karten oder eingebetteten Anwendungen.",
+   "roleDe": "Daten erklären · technische Argumentation",
+   "sessionUseDe": "Eine Visualisierung auswählen, Achsen, Zeitraum und Datenquelle benennen. Eine Entwicklung erklären, zwei mögliche Ursachen unterscheiden und Grenzen der Daten formulieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "INFOGRAPHIC",
+    "WORKPLACE_TECHNICAL",
+    "DATA_LITERACY"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.destatis.de/DE/Service/Impressum/copyright-genesis-online.html"
+  },
+  {
+   "id": "swr-handwerkskunst",
+   "title": "SWR · Handwerkskunst",
+   "url": "https://www.ardmediathek.de/sendung/handwerkskunst/Y3JpZDovL3N3ci5kZS8yNTA4MjkzNg",
+   "format": "VIDEO",
+   "summaryDe": "Muttersprachliches Deutsch: Handwerker zeigen sichtbare Arbeitsschritte, Werkzeuge und Materialien. Technische Verben werden durch reale Handlungen verständlich.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "UT beim Beispiel Metallgravur bestätigt, pro Film prüfen. Nur ausgewählte offizielle ARD-Einbettungen, privat/nichtkommerziell und ohne Playeränderungen. Keine freie Untertiteldatei bestätigt. Lange Filme sind nicht von der lokalen Ganzfolgen-ASR bis 10 Minuten abgedeckt.",
+   "roleDe": "Sichtbare Arbeitsabläufe · Fachverben",
+   "sessionUseDe": "Beim Anbieter eine kurze Passage ansehen. Werkzeuge und Arbeitsschritte benennen, die Reihenfolge mit Begründung erklären und eine natürliche Rückfrage zur Ausführung formulieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "WORKPLACE_TECHNICAL",
+    "VISUAL_PROCESS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.ardmediathek.de/nutzungsbedingungen"
+  },
+  {
+   "id": "br-radiowissen",
+   "title": "BR · Radiowissen",
+   "url": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
+   "format": "PODCAST",
+   "summaryDe": "Muttersprachliches Deutsch: recherchierte Hörbeiträge über Wissenschaft, Geschichte und Kultur. Offizielle Manuskripte sind separat beim BR verlinkt, nicht automatisch zeitlich synchronisiert.",
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "SPEAKING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "BR-RSS unverändert/nichtkommerziell mit Quellenverweis; keine Archivierung oder Weitergabe des Feeds. Manuskripte nur über Original-Links, keine Massenkopie. Keine Transkript-Tags im geprüften RSS; Manuskript ist kein cue-synchrones Transkript.",
+   "roleDe": "Anspruchsvolles Hören · Text zum Nachprüfen",
+   "sessionUseDe": "Zuerst einen kurzen Abschnitt ohne Text hören, Hauptaussage und Begründung notieren. Das passende Originalmanuskript beim BR suchen, Verständnis prüfen und in eigenen Worten zusammenfassen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PUBLISHER_MANUSCRIPTS"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.br.de/service/nutzungsbedingungen-rss-feeds-100.html",
+   "companionUrl": "https://www.br.de/radio/bayern2/service/manuskripte/radiowissen/index.html"
   }
  ]
 }
