@@ -492,6 +492,9 @@ fun GermanC1AppRoot(
                                 onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,
+                                savedWords = savedWords,
+                                onReviewSavedWord = viewModel::reviewSavedWord,
+                                onRemoveSavedWord = viewModel::removeSavedWord,
                                 modifier = Modifier.weight(1f)
                             )
                         }

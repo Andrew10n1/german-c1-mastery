@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
+import com.example.data.local.SavedWordReviewItem
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
 import com.example.data.local.DailyActivityEntity
@@ -165,6 +166,9 @@ fun ProfileScreen(
     onDeleteAllLearnerData: () -> Unit,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onSelectAccentStyle: (AccentStyle) -> Unit = {},
+    savedWords: List<SavedWordReviewItem> = emptyList(),
+    onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
+    onRemoveSavedWord: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -347,6 +351,15 @@ fun ProfileScreen(
         // Rhythm + evaluated trend (Owner's approved Du enrichment)
         StreakCalendarCard(streakDays = streakDays, dailyActivity = dailyActivity)
         ProficiencyTrendCard(learningObservations = learningObservations)
+
+        // Mein Wortschatz: personal saved senses. A separate list — these
+        // words do NOT join the automatic lesson queue, saving creates no
+        // mastery, ratings only reschedule practice.
+        SavedWordsCard(
+            savedWords = savedWords,
+            onReview = onReviewSavedWord,
+            onRemove = onRemoveSavedWord
+        )
 
         // Einstellungen: everything below configures, nothing here is an insight
         DsSectionHeader(
@@ -614,6 +627,106 @@ fun ProfileScreen(
 }
 
 
+
+@Composable
+private fun SavedWordsCard(
+    savedWords: List<SavedWordReviewItem>,
+    onReview: (String, Int) -> Unit,
+    onRemove: (String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val now = System.currentTimeMillis()
+    val dueCount = savedWords.count { it.nextReviewAt == null || it.nextReviewAt <= now }
+    DsCard {
+        DsSectionHeader(
+            title = "Mein Wortschatz",
+            trailing = {
+                if (savedWords.isNotEmpty()) {
+                    Text(
+                        text = if (dueCount > 0) "$dueCount fällig" else "${savedWords.size} Wörter",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = if (dueCount > 0) {
+                            palette.accentFor(DsMood.PRIMARY)
+                        } else {
+                            palette.textSecondary
+                        }
+                    )
+                }
+            }
+        )
+        if (savedWords.isEmpty()) {
+            Text(
+                text = "Tippe beim Lesen oder Hören ein Wort an und speichere seine Erklärung — hier sammelt sich dein persönlicher Wortschatz.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+        } else {
+            savedWords.take(5).forEach { item ->
+                val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = item.word.lemma,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = item.word.translation,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.accentFor(DsMood.PRIMARY)
+                            )
+                            if (item.word.sourceTitle.isNotBlank()) {
+                                Text(
+                                    text = item.word.sourceTitle,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        Text(
+                            text = "Entfernen",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { onRemove(item.word.id) }
+                                .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
+                        )
+                    }
+                    if (isDue) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            listOf(1 to "Nochmal", 2 to "Schwer", 3 to "Gut", 4 to "Leicht").forEach { (quality, label) ->
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.textSecondary,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(50))
+                                        .border(1.dp, palette.borderStroke, RoundedCornerShape(50))
+                                        .clickable { onReview(item.word.id, quality) }
+                                        .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (savedWords.size > 5) {
+                Text(
+                    text = "+${savedWords.size - 5} weitere in deiner Liste",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+    }
+}
 
 @Composable
 private fun StylePill(
