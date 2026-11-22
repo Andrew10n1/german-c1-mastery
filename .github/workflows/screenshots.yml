@@ -55,7 +55,7 @@ jobs:
         id: pilot
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatPilotStageShotTest' -i
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatPilotStageShotTest' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' -i
 
       - name: Run legacy beat card screenshot tests
         id: legacy
