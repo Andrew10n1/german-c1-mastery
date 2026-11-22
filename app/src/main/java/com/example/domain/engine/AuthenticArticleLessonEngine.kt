@@ -176,7 +176,8 @@ object AuthenticArticleLessonEngine {
                     "und warum das Thema für Ihren Alltag relevant sein könnte. Sprechen Sie frei, ohne vorher zu schreiben.",
                 targetObjectiveDe = "Vorwissen aktivieren und Erwartungen bilden, bevor der Text gelesen wird.",
                 sourceResourceTitle = article.title,
-                sourceResourceUrl = article.url
+                sourceResourceUrl = article.url,
+                sourceResourceId = article.id
             )
         )
 
@@ -202,7 +203,8 @@ object AuthenticArticleLessonEngine {
                     "oder der Autor eine Haltung erkennen lässt.",
                 targetObjectiveDe = "Zentrale Aussage, Details und Autorenhaltung eigenständig erschließen.",
                 sourceResourceTitle = article.title,
-                sourceResourceUrl = article.url
+                sourceResourceUrl = article.url,
+                sourceResourceId = article.id
             )
         )
 

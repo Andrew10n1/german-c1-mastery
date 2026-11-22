@@ -157,6 +157,7 @@ class AuthenticArticleLessonEngineTest {
         assertEquals(C1SkillDomain.READING, prompt.skill)
         assertTrue(prompt.contextDe.contains("Bilder, Tabellen oder interaktive Elemente können fehlen"))
         assertEquals("https://example.de/a1", prompt.sourceResourceUrl)
+        assertEquals("a1", prompt.sourceResourceId)
         assertTrue(prompt.instructionDe.contains("Kernaussage"))
     }
 

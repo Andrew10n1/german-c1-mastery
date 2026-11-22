@@ -91,6 +91,7 @@ fun SessionPlayerScreen(
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
+    onOpenLessonArticle: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -268,7 +269,8 @@ fun SessionPlayerScreen(
                         onConcludeStint = onConcludeStint,
                         onAdvanceStintCycle = onAdvanceStintCycle,
                         onOpenEngineSettings = onOpenEngineSettings,
-                        onExitToHome = onExitToHome
+                        onExitToHome = onExitToHome,
+                        onOpenLessonArticle = onOpenLessonArticle
                     )
                 }
             }

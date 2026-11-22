@@ -158,6 +158,7 @@ fun VisualSessionBeat(
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
+    onOpenLessonArticle: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -196,7 +197,13 @@ fun VisualSessionBeat(
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
                     beat.adaptiveProductionPrompts.forEach { prompt ->
-                        AdaptiveProductionPracticeCard(prompt = prompt, pillarColor = pillarColor)
+                        AdaptiveProductionPracticeCard(
+                            prompt = prompt,
+                            pillarColor = pillarColor,
+                            onOpenArticle = prompt.sourceResourceId?.let { id ->
+                                { onOpenLessonArticle(id) }
+                            }
+                        )
                     }
                 } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
@@ -704,7 +711,8 @@ private fun AuthenticStageResponseCard(
 @Composable
 private fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
-    pillarColor: Color
+    pillarColor: Color,
+    onOpenArticle: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     Surface(
@@ -729,6 +737,9 @@ private fun AdaptiveProductionPracticeCard(
                     Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 }
+            }
+            if (onOpenArticle != null) {
+                DsGhostAction(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
             }
         }
     }

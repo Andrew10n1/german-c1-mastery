@@ -435,6 +435,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _articleReaderState.value = ArticleReaderUiState.Idle
     }
 
+    /** Opens the catalog resource behind a lesson prompt (e.g. today's authentic article). */
+    fun openLessonArticle(resourceId: String) {
+        val resource = GermanLearningResourceDiscovery.curatedForExplore(getApplication())
+            .firstOrNull { it.id == resourceId } ?: return
+        openNativeArticle(resource)
+    }
+
     fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "", sourceUrl: String? = null) {
         if (word.isBlank() || sentence.isBlank()) return
         _wordLookupState.value = WordLookupUiState.Loading(word, sentence)

@@ -285,7 +285,9 @@ data class AdaptiveProductionPrompt(
     val targetObjectiveDe: String,
     val sourceResourceTitle: String? = null,
     val sourceResourceUrl: String? = null,
-    val sourceResourceAccessNote: String? = null
+    val sourceResourceAccessNote: String? = null,
+    /** Resource-config id when the prompt is anchored on a catalog source (e.g. an authentic article). */
+    val sourceResourceId: String? = null
 )
 
 data class AdaptiveProductionAssessment(
