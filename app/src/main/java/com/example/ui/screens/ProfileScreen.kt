@@ -162,6 +162,9 @@ fun ProfileScreen(
     offlineAssessmentQueueError: String?,
     onSelectGoal: (Int) -> Unit,
     onSelectTrack: (ContextTrack?) -> Unit,
+    /** (scenarioId, title) of the selected track's story scenes. */
+    trackScenes: List<Pair<String, String>> = emptyList(),
+    onOpenStory: (String) -> Unit = {},
     onToggleInterest: (String) -> Unit,
     onSaveLearnerProfile: (String) -> Unit,
     onRetryOfflineAssessments: () -> Unit,
@@ -538,6 +541,29 @@ fun ProfileScreen(
                         selected = !isAutoRotateTrack && selectedTrack == track,
                         palette = palette,
                         onClick = { onSelectTrack(track) }
+                    )
+                }
+            }
+        }
+
+        if (trackScenes.isNotEmpty()) {
+            DsCard {
+                DsSectionHeader(title = "Szenen: ${selectedTrack.shortLabel}")
+                Text(
+                    text = "Hör die Gespräche an, tippe jedes Wort für die Bedeutung und sprich den Schlusssatz nach.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                trackScenes.forEach { (scenarioId, title) ->
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpenStory(scenarioId) }
+                            .padding(vertical = DsSpace.sm)
+                            .testTag("profile_story_$scenarioId")
                     )
                 }
             }

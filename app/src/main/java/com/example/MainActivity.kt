@@ -554,6 +554,8 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_PROFILE) {
+                        val storyAppContext = LocalContext.current.applicationContext
+                        val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
                             DsGhostAction(
                                 text = "Zurück",
@@ -575,6 +577,12 @@ fun GermanC1AppRoot(
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,
                                 onSelectGoal = viewModel::setDailyGoal,
                                 onSelectTrack = viewModel::selectContextTrack,
+                                trackScenes = remember(state.selectedContextTrack) {
+                                    storyRepo.getTrackRoleplayScenarios(state.selectedContextTrack)
+                                        .filter { it.dialogueLines.isNotEmpty() }
+                                        .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
+                                },
+                                onOpenStory = { id -> openSubScreen("story/$id") },
                                 onToggleInterest = viewModel::toggleContentInterest,
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,

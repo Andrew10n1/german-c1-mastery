@@ -43,6 +43,7 @@ fun StoryPlayerScreen(
     playbackPositionMs: Int = 0,
     playbackDurationMs: Int = 0,
     activeLineIndex: Int = 0,
+    onAdvanceLine: (() -> Unit)? = null,
     onSceneActive: (StoryScene) -> Unit,
     onToggleAudio: (StoryScene) -> Unit,
     onWordTapped: (word: String, sentence: String) -> Unit,
@@ -87,7 +88,8 @@ fun StoryPlayerScreen(
                     onWordTapped = onWordTapped,
                     playbackPositionMs = playbackPositionMs,
                     playbackDurationMs = playbackDurationMs,
-                    activeLineIndex = activeLineIndex
+                    activeLineIndex = activeLineIndex,
+                    onAdvanceLine = onAdvanceLine
                 )
                 is StoryScene.SpeakPrompt -> Box(modifier = Modifier.fillMaxSize()) {
                     scene.imageUrl?.let {
