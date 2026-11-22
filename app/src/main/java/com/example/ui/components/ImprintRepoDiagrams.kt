@@ -265,7 +265,8 @@ fun InteractiveClauseSnapCard(
                             .clickable(enabled = !used) {
                                 checked = false
                                 selectedIndices.add(idx)
-                            },
+                            }
+                            .testTag("puzzle_tile_$idx"),
                         shape = RoundedCornerShape(10.dp),
                         color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
                         else palette.cardSurface,

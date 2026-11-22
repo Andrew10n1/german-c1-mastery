@@ -398,6 +398,17 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         shot("pilot_02_deck_recall")
         tapTag("visual_to_puzzle")
         shot("pilot_03_puzzle")
+        // #8: the transformation puzzle is genuinely manipulated, not only rendered:
+        // a wrong tile order is rejected with the rule shown, the correct order solves.
+        val puzzle = deck.clausePuzzle
+        puzzle.tiles.indices.reversed().forEach { tapTag("puzzle_tile_$it") }
+        tapText("Prüfen")
+        compose.onNodeWithText("Ziel-Reihenfolge:", substring = true).assertExists()
+        tapText("Reset")
+        puzzle.targetOrder.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
+        tapText("Prüfen")
+        compose.onNodeWithText("Perfekte C1-Satzklammer!", substring = true).assertExists()
+        shot("pilot_03_puzzle_solved")
         tapText("Weiter zum Wortschatz")
         // Stage 1: vocabulary from the lesson and the verified video.
         compose.onNodeWithTag("pilot_vocab_step").assertExists()
