@@ -55,6 +55,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -192,8 +193,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         geminiService = geminiService,
         learnerProfileProvider = { currentLearnerProfile() }
     )
-    val writingPrompts = diagnosticController.getWritingPrompts()
-    val authenticListeningMissions = diagnosticController.getAuthenticListeningMissions()
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val writingSubmissions: StateFlow<List<WritingSubmissionEntity>> = diagnosticController.observeWritingSubmissions()
@@ -361,7 +360,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
-    }.stateIn(
+    }.flowOn(Dispatchers.Default)
+        .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = null
@@ -558,7 +558,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var creatingAdaptivePlanKey: String? = null
 
     init {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
         }
         // Authentic lesson: prepare once after learner state is available,
