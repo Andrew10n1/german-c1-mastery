@@ -5147,7 +5147,7 @@
         "explanation": "Wer Gegenargumente selbst benennt und einordnet, erhöht die Überzeugungskraft enorm."
       },
       "clausePuzzle": {
-        "instruction": "Verknüpfe Konzessivsatz und Hauptsatz in C1-Syntax:",
+        "instruction": "Verknüpfe Konzessivsatz und Hauptsatz in C1-Syntax.",
         "tiles": [
           "Obwohl Kleinfeldspiele",
           "ohne Struktur",
