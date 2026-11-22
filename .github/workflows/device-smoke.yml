@@ -33,7 +33,8 @@ jobs:
         run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
+        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
 
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2
