@@ -10198,7 +10198,8 @@
        "word": "Modulprüfung",
        "meaningDe": "die Prüfung, die ein ganzes Modul abschließt"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_frau_berger"
     },
     {
      "speakerName": "Du",
@@ -10208,7 +10209,8 @@
        "word": "Anmeldefrist",
        "meaningDe": "der letzte Tag, an dem eine Anmeldung noch angenommen wird"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Frau Berger",
@@ -10218,7 +10220,8 @@
        "word": "Frist",
        "meaningDe": "der feste Zeitraum, bis zu dem etwas erledigt sein muss"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_frau_berger"
     }
    ],
    "speakingStep": {
@@ -10269,7 +10272,8 @@
        "word": "Exposé",
        "meaningDe": "der kurze schriftliche Plan einer wissenschaftlichen Arbeit"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_dr_klein"
     },
     {
      "speakerName": "Du",
@@ -10279,7 +10283,8 @@
        "word": "Fragestellung",
        "meaningDe": "die konkrete Frage, die deine Arbeit beantworten soll"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Dr. Klein",
@@ -10289,7 +10294,8 @@
        "word": "Leitfrage",
        "meaningDe": "die zentrale Frage, an der sich der ganze Text orientiert"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_dr_klein"
     }
    ],
    "speakingStep": {
@@ -10340,7 +10346,8 @@
        "word": "nachträglich anmelden",
        "meaningDe": "nach Ablauf der Frist offiziell doch noch anmelden"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_frau_berger"
     },
     {
      "speakerName": "Du",
@@ -10350,7 +10357,8 @@
        "word": "Bescheid",
        "meaningDe": "die offizielle schriftliche Entscheidung eines Amtes"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Frau Berger",
@@ -10360,7 +10368,8 @@
        "word": "Kulanz",
        "meaningDe": "freiwillige Entgegenkommen, auf das es keinen Anspruch gibt"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_uni_frau_berger"
     }
    ],
    "speakingStep": {
@@ -10406,7 +10415,8 @@
     {
      "speakerName": "Frau Dr. Sommer",
      "textDe": "Guten Morgen. Setzen Sie sich, wir haben zehn Minuten.",
-     "tappableWords": []
+     "tappableWords": [],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     },
     {
      "speakerName": "Du",
@@ -10416,7 +10426,8 @@
        "word": "Schnittstelle",
        "meaningDe": "der definierte Übergabepunkt zwischen zwei Systemen"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Frau Dr. Sommer",
@@ -10426,7 +10437,8 @@
        "word": "blockieren",
        "meaningDe": "verhindern, dass ein Arbeitsschritt weitergeht"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     }
    ],
    "speakingStep": {
@@ -10477,7 +10489,8 @@
        "word": "Projektstand",
        "meaningDe": "der aktuelle Fortschritt eines Projekts"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     },
     {
      "speakerName": "Du",
@@ -10487,12 +10500,14 @@
        "word": "gliedern",
        "meaningDe": "in klare Abschnitte einteilen"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Frau Dr. Sommer",
      "textDe": "Gut. Zehn Minuten haben Sie. Das Team hört zu.",
-     "tappableWords": []
+     "tappableWords": [],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     }
    ],
    "speakingStep": {
@@ -10543,7 +10558,8 @@
        "word": "Deadline vorziehen",
        "meaningDe": "einen Abgabetermin auf ein früheres Datum legen"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     },
     {
      "speakerName": "Du",
@@ -10553,12 +10569,14 @@
        "word": "ausgelastet",
        "meaningDe": "mit Arbeit voll belegt, ohne freie Kapazität"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Frau Dr. Sommer",
      "textDe": "Absagen will ich nicht. Was schlagen Sie stattdessen vor?",
-     "tappableWords": []
+     "tappableWords": [],
+     "speakerCharacterId": "char_wp_frau_dr_sommer"
     }
    ],
    "speakingStep": {
@@ -10609,7 +10627,8 @@
        "word": "Belastungsspitze",
        "meaningDe": "ein kurzer, starker Anstieg der Belastung über den Normalwert"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     },
     {
      "speakerName": "Du",
@@ -10619,7 +10638,8 @@
        "word": "Referenzsensor",
        "meaningDe": "der zweite, unabhängige Sensor zum Gegenprüfen der Messung"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Dr. Weber",
@@ -10629,7 +10649,8 @@
        "word": "Datenlage",
        "meaningDe": "die Gesamtheit der vorliegenden Messdaten und ihrer Qualität"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     }
    ],
    "speakingStep": {
@@ -10680,7 +10701,8 @@
        "word": "Korrelation",
        "meaningDe": "ein statistischer Zusammenhang, der noch keine Ursache beweist"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     },
     {
      "speakerName": "Du",
@@ -10690,7 +10712,8 @@
        "word": "Kühlleistung",
        "meaningDe": "die Wärmemenge, die das Kühlsystem pro Zeit abführen kann"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Dr. Weber",
@@ -10700,7 +10723,8 @@
        "word": "Ursache",
        "meaningDe": "der auslösende Grund eines beobachteten Effekts"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     }
    ],
    "speakingStep": {
@@ -10751,7 +10775,8 @@
        "word": "Grenzwert",
        "meaningDe": "der festgelegte Wert, der nicht überschritten werden darf"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     },
     {
      "speakerName": "Du",
@@ -10761,7 +10786,8 @@
        "word": "validieren",
        "meaningDe": "nachweisen, dass ein Verfahren misst, was es messen soll"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Dr. Weber",
@@ -10771,7 +10797,8 @@
        "word": "Fertigungsstreuung",
        "meaningDe": "die natürliche Schwankung zwischen einzelnen produzierten Teilen"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_eng_dr_weber"
     }
    ],
    "speakingStep": {
@@ -10822,7 +10849,8 @@
        "word": "das Pressing",
        "meaningDe": "das frühe, gemeinsame Angelaufen des Gegners, sobald er den Ball hat"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     },
     {
      "speakerName": "Du",
@@ -10836,7 +10864,8 @@
        "word": "verpuffen",
        "meaningDe": "wirkungslos verlaufen, ohne dass etwas dabei herauskommt"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Mark",
@@ -10846,7 +10875,8 @@
        "word": "konkret",
        "meaningDe": "genau und umsetzbar, nicht nur allgemein"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     }
    ],
    "speakingStep": {
@@ -10898,7 +10928,8 @@
        "word": "das Derby",
        "meaningDe": "das Spiel gegen den Rivalen aus derselben Stadt oder Region"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     },
     {
      "speakerName": "Du",
@@ -10908,7 +10939,8 @@
        "word": "tief stehen",
        "meaningDe": "sich weit hinten, nahe am eigenen Tor, verteidigen"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Mark",
@@ -10918,7 +10950,8 @@
        "word": "die Fünferkette",
        "meaningDe": "eine Abwehrreihe aus fünf Spielern"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     }
    ],
    "speakingStep": {
@@ -10970,7 +11003,8 @@
        "word": "die Nachspielzeit",
        "meaningDe": "die angehängten Minuten nach der regulären Spielzeit"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     },
     {
      "speakerName": "Du",
@@ -10980,7 +11014,8 @@
        "word": "strittig",
        "meaningDe": "umstritten; darüber lässt sich begründet streiten"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_learner"
     },
     {
      "speakerName": "Mark",
@@ -10990,7 +11025,8 @@
        "word": "der Pfiff",
        "meaningDe": "die Entscheidung des Schiedsrichters, umgangssprachlich"
       }
-     ]
+     ],
+     "speakerCharacterId": "char_coach_mark_steiner"
     }
    ],
    "speakingStep": {
@@ -11087,6 +11123,93 @@
      "beatTitleDe": "Die Debatte nach dem Abpfiff"
     }
    ],
+   "isAiGenerated": true
+  }
+ ],
+ "trackCharacters": [
+  {
+   "characterId": "char_uni_frau_berger",
+   "contextTrack": "UNIVERSITY",
+   "nameDe": "Frau Berger",
+   "roleDe": "Sachbearbeiterin im Prüfungsamt",
+   "isRecurring": true,
+   "displayNames": [
+    "Frau Berger"
+   ],
+   "visualDescriptionEn": "German woman in her mid-40s, clerk at a university examination office: shoulder-length dark blonde hair, thin metal-frame glasses, navy cardigan over a light blouse, friendly but formal expression, seated behind an office desk stacked with files and a stamp pad",
+   "voiceKey": "voice_female_formal_warm",
+   "voiceToneNotesDe": "Sachlich-freundlich, ruhiges Tempo, Sie-Register; wird bei Wiederholung etwas waermer, bleibt aber amtlich.",
+   "isAiGenerated": true
+  },
+  {
+   "characterId": "char_uni_dr_klein",
+   "contextTrack": "UNIVERSITY",
+   "nameDe": "Dr. Klein",
+   "roleDe": "Dozentin und Betreuerin der Hausarbeit",
+   "isRecurring": false,
+   "displayNames": [
+    "Dr. Klein"
+   ],
+   "visualDescriptionEn": "German woman in her late 30s, university lecturer: chin-length brown hair, dark blazer over a plain t-shirt, holding a notebook, office with a full bookshelf behind her, attentive and encouraging expression",
+   "voiceKey": "voice_female_calm_precise",
+   "voiceToneNotesDe": "Ruhig, praezise, zugewandt; duzt die Studierenden, gibt strukturierte Rueckfragen.",
+   "isAiGenerated": true
+  },
+  {
+   "characterId": "char_wp_frau_dr_sommer",
+   "contextTrack": "WORKPLACE",
+   "nameDe": "Frau Dr. Sommer",
+   "roleDe": "Projektleiterin und direkte Vorgesetzte",
+   "isRecurring": true,
+   "displayNames": [
+    "Frau Dr. Sommer"
+   ],
+   "visualDescriptionEn": "German woman in her early 50s, engineering project lead: short grey-streaked hair, dark suit jacket, a watch as her only jewelry, standing in a modern meeting room with a whiteboard, direct and confident posture",
+   "voiceKey": "voice_female_executive_clear",
+   "voiceToneNotesDe": "Klar, zeitbewusst, loesungsorientiert; Sie-Register im Meeting, direktes Feedback ohne Umschweife.",
+   "isAiGenerated": true
+  },
+  {
+   "characterId": "char_eng_dr_weber",
+   "contextTrack": "ENGINEERING",
+   "nameDe": "Dr. Weber",
+   "roleDe": "Leiter E-Antrieb & Leistungselektronik",
+   "isRecurring": true,
+   "displayNames": [
+    "Dr. Weber"
+   ],
+   "visualDescriptionEn": "German man in his late 50s, head of electric powertrain engineering: short grey hair and a trimmed grey beard, light blue shirt with rolled-up sleeves, safety glasses pushed up on his forehead, test-bench hall with measurement screens in the background",
+   "voiceKey": "voice_male_technical_measured",
+   "voiceToneNotesDe": "Ruhig, technisch praezise, Sie-Register; hoert zu, dann eine gezielte Gegenfrage.",
+   "isAiGenerated": true
+  },
+  {
+   "characterId": "char_coach_mark_steiner",
+   "contextTrack": "COACHING",
+   "nameDe": "Mark Steiner",
+   "roleDe": "Cheftrainer der U19",
+   "isRecurring": true,
+   "displayNames": [
+    "Mark Steiner",
+    "Mark"
+   ],
+   "visualDescriptionEn": "German man in his mid-40s, youth football head coach: short dark hair with first grey streaks, black and red tracksuit jacket, a whistle on a lanyard around his neck, standing at the edge of a training pitch with cones in the background",
+   "voiceKey": "voice_male_coach_energetic",
+   "voiceToneNotesDe": "Direkt, motivierend, Du-Register unter Trainern; kurze Saetze, verlangt konkrete Antworten.",
+   "isAiGenerated": true
+  },
+  {
+   "characterId": "char_learner",
+   "contextTrack": "ALL",
+   "nameDe": "Du",
+   "roleDe": "die Lernendenfigur (Spieler-Avatar)",
+   "isRecurring": true,
+   "displayNames": [
+    "Du"
+   ],
+   "visualDescriptionEn": "Neutral placeholder avatar for the learner; the app lets the user pick their own avatar and this slot is intentionally generic",
+   "voiceKey": "voice_learner_user_pick",
+   "voiceToneNotesDe": "Die Stimme der Lernendenfigur waehlt der Nutzer selbst; Texte bleiben in Du-Ansprache.",
    "isAiGenerated": true
   }
  ]

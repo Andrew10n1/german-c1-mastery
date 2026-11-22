@@ -21,6 +21,7 @@ import com.example.domain.model.RepoUnitContent
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.TappableWord
 import com.example.domain.model.TrackBranchQuality
+import com.example.domain.model.TrackCharacter
 import com.example.domain.model.TrackDialogueLine
 import com.example.domain.model.TrackRoleplayOption
 import com.example.domain.model.TrackRoleplayScenario
@@ -44,6 +45,7 @@ data class LoadedRepoBundle(
     val footballScenarios: List<FootballTacticalScenario>,
     val trackRoleplayScenarios: List<TrackRoleplayScenario>,
     val trackStoryArcs: List<TrackStoryArc>,
+    val trackCharacters: List<TrackCharacter> = emptyList(),
     val repoVocabCards: List<C1VocabCard>,
     val repoQuizItems: List<C1QuizItem>
 )
@@ -376,6 +378,7 @@ object RepoBundleLoader {
                 TrackDialogueLine(
                     speakerName = line.optString("speakerName"),
                     textDe = line.optString("textDe"),
+                    speakerCharacterId = line.optString("speakerCharacterId"),
                     tappableWords = (0 until tapArr.length()).map { w ->
                         val tap = tapArr.getJSONObject(w)
                         TappableWord(
@@ -417,6 +420,28 @@ object RepoBundleLoader {
                             technicalRationaleDe = opt.optString("technicalRationaleDe")
                         )
                     }
+                )
+            )
+        }
+
+        // 5c-i. Stable character identities for the scene player
+        // (consistent art + voice per character across scenes)
+        val trackCharacters = mutableListOf<TrackCharacter>()
+        val chArr = root.optJSONArray("trackCharacters") ?: JSONArray()
+        for (i in 0 until chArr.length()) {
+            val c = chArr.getJSONObject(i)
+            trackCharacters.add(
+                TrackCharacter(
+                    characterId = c.getString("characterId"),
+                    contextTrack = c.optString("contextTrack"),
+                    nameDe = c.optString("nameDe"),
+                    roleDe = c.optString("roleDe"),
+                    isRecurring = c.optBoolean("isRecurring", false),
+                    displayNames = (c.optJSONArray("displayNames") ?: JSONArray()).toStringList(),
+                    visualDescriptionEn = c.optString("visualDescriptionEn"),
+                    voiceKey = c.optString("voiceKey"),
+                    voiceToneNotesDe = c.optString("voiceToneNotesDe"),
+                    isAiGenerated = c.optBoolean("isAiGenerated", true)
                 )
             )
         }
@@ -550,6 +575,7 @@ object RepoBundleLoader {
             footballScenarios = footballScenarios,
             trackRoleplayScenarios = trackScenarios,
             trackStoryArcs = storyArcs,
+            trackCharacters = trackCharacters,
             repoVocabCards = repoVocab + unitVocabCards,
             repoQuizItems = diagQuiz + unitQuizItems
         )

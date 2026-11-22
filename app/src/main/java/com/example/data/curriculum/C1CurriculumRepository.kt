@@ -19,6 +19,7 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.ScenarioFamily
+import com.example.domain.model.TrackCharacter
 import com.example.domain.model.TrackRoleplayScenario
 import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.VisualLessonModule
@@ -136,6 +137,12 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getTrackStoryArc(track: ContextTrack): TrackStoryArc? =
         bundle.trackStoryArcs.find { it.contextTrack == track }
+
+    fun getTrackCharacters(): List<TrackCharacter> = bundle.trackCharacters
+
+    /** Characters of one track plus the shared learner figure. */
+    fun getTrackCharacters(track: ContextTrack): List<TrackCharacter> =
+        bundle.trackCharacters.filter { it.contextTrack == track.id || it.contextTrack == "ALL" }
 
     fun getAllModules(): List<VisualLessonModule> = C1VisualModulesData.modules
 

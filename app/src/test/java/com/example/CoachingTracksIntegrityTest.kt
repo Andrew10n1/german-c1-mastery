@@ -147,6 +147,55 @@ class CoachingTracksIntegrityTest {
     }
 
     @Test
+    fun characterIdentitiesAreStableAndBoundToDialogue() {
+        val root = asset("c1_repo_bundle.json")
+        val characters = objects(root.getJSONArray("trackCharacters"))
+        val characterIds = characters.map { it.getString("characterId") }
+        assertEquals("Duplicate character IDs", characterIds.size, characterIds.toSet().size)
+        characters.forEach { character ->
+            val id = character.getString("characterId")
+            assertTrue("$id blank name", character.getString("nameDe").isNotBlank())
+            assertTrue("$id blank visual description", character.getString("visualDescriptionEn").isNotBlank())
+            assertTrue("$id blank voice slot", character.getString("voiceKey").isNotBlank())
+            assertTrue("$id needs display names", character.getJSONArray("displayNames").length() > 0)
+        }
+        val byId = characters.associateBy { it.getString("characterId") }
+        // every track arc has a recurring character from its own track
+        objects(root.getJSONArray("trackStoryArcs")).forEach { arc ->
+            val track = arc.getString("contextTrack")
+            val recurring = characters.filter {
+                it.getString("contextTrack") == track && it.getBoolean("isRecurring")
+            }
+            assertTrue("Arc $track has no recurring character", recurring.isNotEmpty())
+        }
+        // every scenario interlocutor is a known character of that track
+        objects(root.getJSONArray("trackRoleplayScenarios")).forEach { scenario ->
+            val id = scenario.getString("id")
+            val track = scenario.getString("contextTrack")
+            val interlocutor = scenario.getString("interlocutorName")
+            val match = characters.any {
+                it.getString("contextTrack") == track &&
+                    (0 until it.getJSONArray("displayNames").length()).any { n ->
+                        it.getJSONArray("displayNames").getString(n) == interlocutor
+                    }
+            }
+            assertTrue("$id interlocutor $interlocutor is not a known $track character", match)
+            // every dialogue line is bound to a character and uses an allowed display name
+            objects(scenario.getJSONArray("dialogueLines")).forEachIndexed { index, line ->
+                val speakerCharacterId = line.getString("speakerCharacterId")
+                val character = byId[speakerCharacterId]
+                assertNotNull("$id line $index bound to unknown character", character)
+                val displayNames = (0 until character!!.getJSONArray("displayNames").length())
+                    .map { character.getJSONArray("displayNames").getString(it) }
+                assertTrue(
+                    "$id line $index speaker ${line.getString("speakerName")} not in $speakerCharacterId display names",
+                    line.getString("speakerName") in displayNames
+                )
+            }
+        }
+    }
+
+    @Test
     fun externalListeningSourcesCoverTrackPodcasts() {
         val root = asset("c1_repo_bundle.json")
         val sources = objects(root.getJSONArray("externalListeningSources"))

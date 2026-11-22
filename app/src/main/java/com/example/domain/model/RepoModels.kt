@@ -287,7 +287,30 @@ data class TappableWord(
 data class TrackDialogueLine(
     val speakerName: String,
     val textDe: String,
-    val tappableWords: List<TappableWord> = emptyList()
+    val tappableWords: List<TappableWord> = emptyList(),
+    /** Stable identity binding into TrackCharacter; empty for legacy lines. */
+    val speakerCharacterId: String = ""
+)
+
+/**
+ * Stable identity of a recurring (or single-scene) character in a coaching
+ * track: one ID for art and voice consistency across scenes. The visual
+ * description is machine-facing (consistent art generation); voiceKey is an
+ * assignment slot the screens lane maps to an actual TTS voice.
+ */
+data class TrackCharacter(
+    val characterId: String,
+    /** Track id this character belongs to; "ALL" for the learner figure. */
+    val contextTrack: String,
+    val nameDe: String,
+    val roleDe: String,
+    val isRecurring: Boolean,
+    /** Speaker labels allowed for this character in dialogue lines. */
+    val displayNames: List<String>,
+    val visualDescriptionEn: String,
+    val voiceKey: String,
+    val voiceToneNotesDe: String,
+    val isAiGenerated: Boolean = true
 )
 
 /** The speaking step closing a scene: what to say, and the target sentence. */
