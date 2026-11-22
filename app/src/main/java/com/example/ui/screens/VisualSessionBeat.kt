@@ -53,6 +53,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -144,6 +145,7 @@ fun VisualSessionBeat(
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
@@ -234,7 +236,7 @@ fun VisualSessionBeat(
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
                             ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -537,10 +539,13 @@ private fun renderVisualLessonBeat(
     module: VisualLessonModule?,
     pillarColor: Color,
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     beat.readingPassage?.let { passage ->
+        // First tap per question is the only evidence; later taps (after the explanation) are not.
+        val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
         var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
         var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
         var retrievalMode by remember(passage.id) { mutableStateOf(false) }
@@ -599,7 +604,10 @@ private fun renderVisualLessonBeat(
                                 shape = RoundedCornerShape(14.dp),
                                 color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
                                 border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected = index }
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable {
+                                    if (taskIndex !in firstChoice) firstChoice[taskIndex] = (index == currentTask.correctIndex)
+                                    selected = index
+                                }
                             ) {
                                 Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
                             }
@@ -616,6 +624,7 @@ private fun renderVisualLessonBeat(
                                         taskIndex++
                                         selected = null
                                     } else {
+                                        onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
                                         onComplete()
                                     }
                                 },

@@ -3438,6 +3438,39 @@ class DiagnosticController(
         }
     }
 
+    /**
+     * Scored READING evidence from the long-text reading card. [firstChoiceCorrect] holds the
+     * result of the first tap per question; an incomplete card records nothing.
+     * Idempotent per passage and day, so reopening the card cannot farm credit.
+     */
+    suspend fun recordReadingCardResult(
+        passageId: String,
+        pillar: C1Pillar,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        val score = ReadingCardEvidence.scorePercent(firstChoiceCorrect, totalQuestions) ?: return
+        recordLearningObservation(
+            observationId = "reading_card_${passageId}_${currentEpochDay()}",
+            taskType = "READING_CARD",
+            itemVersion = passageId,
+            pillar = pillar,
+            scorePercent = score,
+            dimensionsJson = JSONObject(mapOf(
+                "correct" to firstChoiceCorrect.values.count { it },
+                "questions" to totalQuestions,
+                "firstChoiceOnly" to true
+            )).toString(),
+            rawEvidenceJson = LearningEvidenceRules.buildRawEvidence(
+                extraFields = mapOf("passageId" to passageId)
+            ),
+            evaluatorVersion = "reading-card-v1",
+            confidence = ReadingCardEvidence.reliability(totalQuestions),
+            isValid = true,
+            skillDomain = C1SkillDomain.READING
+        )
+    }
+
     suspend fun recordPersonalizedBeat(
         exerciseId: String,
         beatType: String

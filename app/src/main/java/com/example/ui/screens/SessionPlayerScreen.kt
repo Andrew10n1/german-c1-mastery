@@ -72,6 +72,7 @@ fun SessionPlayerScreen(
     onDismissWordSheet: () -> Unit = {},
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -220,6 +221,7 @@ fun SessionPlayerScreen(
                             onBeatCompleted(beatId, beatType)
                             advanceToNextSector()
                         },
+                        onRecordReadingResult = onRecordReadingResult,
                         onEvaluateSpontaneous = onEvaluateSpontaneous,
                         onResetSpontaneousEval = onResetSpontaneousEval,
                         onRateSrsCard = onRateSrsCard,

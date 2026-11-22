@@ -409,6 +409,7 @@ fun GermanC1AppRoot(
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
+                            onRecordReadingResult = viewModel::recordReadingCardResult,
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },

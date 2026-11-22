@@ -1048,6 +1048,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _situationEvalState.value = SituationEvalUiState.Idle
     }
 
+    fun recordReadingCardResult(
+        passageId: String,
+        pillar: com.example.domain.model.C1Pillar,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordReadingCardResult(passageId, pillar, firstChoiceCorrect, totalQuestions)
+        }
+    }
+
     fun recordPersonalizedBeat(exerciseId: String, beatType: String) {
         viewModelScope.launch {
             diagnosticController.recordPersonalizedBeat(exerciseId, beatType)
