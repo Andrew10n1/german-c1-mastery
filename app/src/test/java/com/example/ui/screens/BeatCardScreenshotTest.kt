@@ -31,6 +31,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -59,7 +60,20 @@ class BeatCardScreenshotTest {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val repo by lazy { C1CurriculumRepository(context) }
 
+    @Before
+    fun freezeClock() {
+        // Cards carry infinite animations (glow, pulse); with auto-advance on the
+        // test never reports idle and captureToImage times out. Step time by hand.
+        compose.mainClock.autoAdvance = false
+    }
+
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(700)
+        compose.waitForIdle()
+    }
+
     private fun shot(name: String) {
+        settle()
         val dir = File("build/screenshots").apply { mkdirs() }
         val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
         FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
@@ -110,7 +124,7 @@ class BeatCardScreenshotTest {
                 }
             }
         }
-        compose.waitForIdle()
+        settle()
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         // Scroll through the passage, one viewport at a time.
         var step = 0
@@ -119,30 +133,30 @@ class BeatCardScreenshotTest {
             step++
             val target = minOf(scroll.maxValue, scroll.value + 1800)
             compose.runOnIdle { scope.launch { scroll.scrollTo(target) } }
-            compose.waitForIdle()
+            settle()
             shot("${tag}_scroll_%02d".format(step))
         }
         // Retrieval
         compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
-        compose.waitForIdle()
+        settle()
         compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }
-        compose.waitForIdle()
+        settle()
         shot("${tag}_10_retrieval_q1")
         // Reopen the text, then go back to retrieval.
         compose.onNodeWithText("Text zum Nachprüfen öffnen").performScrollTo().performClick()
-        compose.waitForIdle()
+        settle()
         shot("${tag}_11_reopened_text")
         compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
-        compose.waitForIdle()
+        settle()
         // Answer every question (first option each time).
         passage.comprehensionTasks.forEachIndexed { index, task ->
             compose.onAllNodesWithText(task.options.first())[0].performScrollTo().performClick()
-            compose.waitForIdle()
+            settle()
             shot("${tag}_2${index}_answered_q${index + 1}")
             val last = index == passage.comprehensionTasks.lastIndex
             compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage")
                 .performScrollTo().performClick()
-            compose.waitForIdle()
+            settle()
         }
         assertEquals(1, result.completed)
         assertEquals(passage.id, result.recorded?.first)
@@ -192,16 +206,16 @@ class BeatCardScreenshotTest {
                 }
             }
         }
-        compose.waitForIdle()
+        settle()
         shot("listen_00_initial")
         // Feed fetch runs on IO against the real network of the CI runner; give it time.
         Thread.sleep(6000)
-        compose.waitForIdle()
+        settle()
         shot("listen_01_after_feed_attempt")
         compose.onAllNodesWithText("Transkript")[0].performClick()
-        compose.waitForIdle()
+        settle()
         Thread.sleep(3000)
-        compose.waitForIdle()
+        settle()
         shot("listen_02_transcript_tab")
     }
 }
