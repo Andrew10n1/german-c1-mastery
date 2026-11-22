@@ -196,7 +196,8 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                val isAuthenticStage = beat.authenticLessonStageId != null
+                val isAuthenticStage = beat.authenticLessonStageId != null &&
+                    beat.authenticListeningMission == null && beat.readingPassage == null
                 if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
@@ -1406,7 +1407,7 @@ private fun renderVisualMediaBeat(
                 1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
                     TappableGermanText(
-                        text = "KI-generierter Übungskontext, kein Transkript der aktuellen Folge.\n\n${mission.transcriptDe}",
+                        text = mission.transcriptDe,
                         onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
                         style = DsReadingBody,
                         color = palette.textPrimary
