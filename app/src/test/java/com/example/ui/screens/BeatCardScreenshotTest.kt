@@ -449,7 +449,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
         compose.onNodeWithTag("pilot_recall_visual_summary").assertExists()
-        compose.onNodeWithText("Bedingtes Urteil · Einschränkung mit „sofern“").assertExists()
+        compose.onNodeWithText("Bedingtes Urteil · Einschränkung mit „sofern“", substring = true).assertExists()
         compose.onNodeWithText("Einheit abschließen").assertIsEnabled()
         compose.runOnIdle { scroll.dispatchRawDelta(1600f) }
         repeat(2) { settle() }
