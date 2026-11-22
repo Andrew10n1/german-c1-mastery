@@ -95,6 +95,7 @@ import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.components.VisualMemoryCard
 import com.example.ui.components.VisualConceptInfographic
+import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
@@ -207,6 +208,7 @@ fun VisualSessionBeat(
                         beat.adaptiveProductionPrompts.forEach { prompt ->
                             AdaptiveProductionPracticeCard(
                                 prompt = prompt,
+                                pillar = beat.targetPillar,
                                 pillarColor = pillarColor,
                                 anchorImageUrl = beat.anchorImageUrl,
                                 anchorImageCreditDe = beat.anchorImageCreditDe
@@ -832,6 +834,7 @@ private fun AuthenticStageResponseCard(
 @Composable
 private fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
+    pillar: C1Pillar,
     pillarColor: Color,
     anchorImageUrl: String? = null,
     anchorImageCreditDe: String? = null
@@ -853,6 +856,17 @@ private fun AdaptiveProductionPracticeCard(
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (anchorImageUrl == null || anchorImageCreditDe == null) {
+                // Honest fallback: no substitute photo — the pattern's own
+                // teaching graphic (lime linework, follows Dein Stil accent).
+                val (diagram, before, after) = practiceDiagramFor(pillar)
+                VisualConceptInfographic(
+                    diagramType = diagram,
+                    formulaBefore = before,
+                    formulaAfter = after,
+                    highlightRule = prompt.targetObjectiveDe.ifBlank { prompt.instructionDe }
+                )
+            }
             Text(
                 "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -872,6 +886,16 @@ private fun AdaptiveProductionPracticeCard(
             }
         }
     }
+}
+
+/** Canonical teaching diagram per pillar for the no-image practice fallback. */
+private fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, String, String> = when (pillar) {
+    C1Pillar.NOMINALISIERUNG -> Triple(VisualDiagramType.NOMINAL_TRANSFORM_FLOW, "weil er schnell entschied", "wegen seiner schnellen Entscheidung")
+    C1Pillar.KONJUNKTIV -> Triple(VisualDiagramType.KONJUNKTIV_SPECTRUM, "", "")
+    C1Pillar.SATZGEFUEGE -> Triple(VisualDiagramType.TEKAMOLO_PIPELINE, "", "")
+    C1Pillar.NOMEN_VERB -> Triple(VisualDiagramType.COLLOCATION_NETWORK, "", "")
+    C1Pillar.MODALPARTIKELN -> Triple(VisualDiagramType.MODAL_PARTICLE_MATRIX, "", "")
+    C1Pillar.RHETORIK -> Triple(VisualDiagramType.ARGUMENT_PYRAMID, "", "")
 }
 
 @Composable
@@ -1104,6 +1128,7 @@ private fun renderVisualProductionBeat(
             beat.adaptiveProductionPrompts.forEach { prompt ->
                 AdaptiveProductionPracticeCard(
                     prompt = prompt,
+                    pillar = beat.targetPillar,
                     pillarColor = pillarColor,
                     anchorImageUrl = beat.anchorImageUrl,
                     anchorImageCreditDe = beat.anchorImageCreditDe
@@ -1127,6 +1152,7 @@ private fun renderVisualProductionBeat(
             beat.adaptiveProductionPrompts.forEach { prompt ->
                 AdaptiveProductionPracticeCard(
                     prompt = prompt,
+                    pillar = beat.targetPillar,
                     pillarColor = pillarColor,
                     anchorImageUrl = beat.anchorImageUrl,
                     anchorImageCreditDe = beat.anchorImageCreditDe
