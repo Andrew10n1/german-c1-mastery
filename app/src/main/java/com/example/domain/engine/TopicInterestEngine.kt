@@ -77,7 +77,7 @@ class TopicInterestEngine(
         val contentTerms = terms(text)
         if (contentTerms.isEmpty()) return explorationFloor
         val matched = profile.weights.entries.sumOf { (topic, weight) ->
-            if (contentTerms.any { it.startsWith(topic) || topic.startsWith(it) }) weight.toDouble() else 0.0
+            if (contentTerms.any { termsMatch(it, topic) }) weight.toDouble() else 0.0
         }.toFloat()
         return if (matched > 0f) matched else explorationFloor
     }
@@ -85,6 +85,26 @@ class TopicInterestEngine(
     /** Integer score on the discovery scale (a direct skill match scores 4). */
     fun scoreForDiscovery(text: String, profile: TopicInterestProfile?): Int =
         (scoreText(text, profile) * DISCOVERY_SCALE).roundToInt()
+
+    /**
+     * German inflection tolerance: a term matches its topic on a full prefix
+     * either way ("gesellschaft" ~ "gesellschaftliche") or on a long shared
+     * stem ("technologie" ~ "technologische" share "technologi"). The stem
+     * threshold only kicks in for stems of at least 8 characters, so short
+     * topics like "sport" still require a real prefix and cannot bleed into
+     * unrelated words.
+     */
+    private fun termsMatch(contentTerm: String, topic: String): Boolean =
+        contentTerm.startsWith(topic) ||
+            topic.startsWith(contentTerm) ||
+            commonPrefixLength(contentTerm, topic) >= MIN_SHARED_STEM
+
+    private fun commonPrefixLength(a: String, b: String): Int {
+        val limit = minOf(a.length, b.length)
+        var i = 0
+        while (i < limit && a[i] == b[i]) i++
+        return i
+    }
 
     private fun normalizeTopic(topic: String): String =
         topic.trim().lowercase(Locale.GERMANY)
@@ -96,5 +116,6 @@ class TopicInterestEngine(
 
     private companion object {
         const val DISCOVERY_SCALE = 4f
+        const val MIN_SHARED_STEM = 8
     }
 }
