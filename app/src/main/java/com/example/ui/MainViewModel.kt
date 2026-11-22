@@ -256,9 +256,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _accentStyle = MutableStateFlow(AccentStyle.fromId(contentPrefs.getString("accent_style", null)))
     val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
 
+    // "Dein Stil" can also drive the launcher icon (activity-alias). Off by default = Standard icon.
+    private val _themeIconEnabled = MutableStateFlow(contentPrefs.getBoolean("theme_icon_enabled", false))
+    val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
+
+    init {
+        // Reconcile once at startup: the enabled alias must match the saved choice (also repairs a
+        // half-applied switch after a crash, and covers data restored from backup).
+        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, _themeIconEnabled.value)
+    }
+
     fun selectAccentStyle(style: AccentStyle) {
         _accentStyle.value = style
         contentPrefs.edit().putString("accent_style", style.id).apply()
+        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, _themeIconEnabled.value)
+    }
+
+    fun setThemeIconEnabled(enabled: Boolean) {
+        _themeIconEnabled.value = enabled
+        contentPrefs.edit().putBoolean("theme_icon_enabled", enabled).apply()
+        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, enabled)
     }
     private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()

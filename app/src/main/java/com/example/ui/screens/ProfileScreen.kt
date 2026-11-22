@@ -171,6 +171,8 @@ fun ProfileScreen(
     onDeleteAllLearnerData: () -> Unit,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onSelectAccentStyle: (AccentStyle) -> Unit = {},
+    themeIconEnabled: Boolean = false,
+    onThemeIconEnabledChange: (Boolean) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
     onRemoveSavedWord: (String) -> Unit = {},
@@ -386,6 +388,40 @@ fun ProfileScreen(
                         onClick = { onSelectAccentStyle(style) }
                     )
                 }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onThemeIconEnabledChange(!themeIconEnabled) }
+                    .testTag("theme_icon_toggle_row")
+                    .padding(vertical = DsSpace.xs),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+            ) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = "App-Icon",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = "Dein Stil als App-Icon nutzen. Der Launcher braucht danach einen Moment zum Aktualisieren.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                androidx.compose.material3.Switch(
+                    checked = themeIconEnabled,
+                    onCheckedChange = onThemeIconEnabledChange,
+                    colors = androidx.compose.material3.SwitchDefaults.colors(
+                        checkedThumbColor = palette.canvasBg,
+                        checkedTrackColor = palette.primaryAccent,
+                        uncheckedThumbColor = palette.textSecondary,
+                        uncheckedTrackColor = palette.elevatedSurface,
+                        uncheckedBorderColor = palette.borderStroke
+                    )
+                )
             }
         }
 
