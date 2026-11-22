@@ -72,6 +72,9 @@ import java.util.UUID
 import java.security.MessageDigest
 import java.util.Locale
 
+/** Reliability of one multiple-choice tap as evidence (a measurement property, not learner confidence). */
+private const val QUIZ_EVIDENCE_RELIABILITY = 0.5f
+private const val IRT_RECALIBRATE_EVERY = 25
 private const val ADAPTIVE_TASK_PENDING = "PENDING"
 private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
 private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
@@ -659,6 +662,23 @@ class DiagnosticController(
         )
     }
 
+    /**
+     * Refit per-tier IRT difficulty offsets from the learner's own answer log (see [IrtCalibration]).
+     * Cheap; runs at start and every [IRT_RECALIBRATE_EVERY] answers.
+     */
+    suspend fun recalibrateIrt() {
+        val logs = dao.getSessionLogsSince(0L)
+        if (logs.isEmpty()) return
+        val pillars = dao.getAllPillarMasteryOnce()
+        if (pillars.isEmpty()) return
+        val meanTheta = PsychometricMathEngine.masteryToTheta(pillars.map { it.masteryScore }.average().toFloat())
+        PsychometricMathEngine.tierBetaOffsets =
+            IrtCalibration.fitTierOffsets(logs.map { it.difficulty to it.isCorrect }, meanTheta)
+        answersSinceCalibration = 0
+    }
+
+    private var answersSinceCalibration = 0
+
     /** Preload bundled curriculum off the main thread (parallel parse). */
     fun warmUpCurriculum() = curriculum.warmUp()
 
@@ -698,6 +718,8 @@ class DiagnosticController(
                 ErrorArchetype.entries.map { ErrorPatternEntity(it.id, 0, 0, 0L) }
             )
         }
+
+        recalibrateIrt()
 
         val existingConfig = dao.getControllerConfigOnce()
         if (existingConfig == null) {
@@ -1382,6 +1404,7 @@ class DiagnosticController(
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             speakingPrompts = curriculum.getSpeakingPrompts(),
+            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay
@@ -2159,7 +2182,7 @@ class DiagnosticController(
 
             val a = PsychometricMathEngine.difficultyToDiscrimination(item.difficulty, item.isAiGenerated)
             val b = PsychometricMathEngine.difficultyToBeta(item.difficulty)
-            val fisher3Pl = PsychometricMathEngine.fisherInformation3Pl(adjustedTheta, a, b, 0.22f)
+            val fisher3Pl = PsychometricMathEngine.fisherInformation3Pl(adjustedTheta, a, b, PsychometricMathEngine.GUESSING_FLOOR)
 
             val targetSuccess = (
                 0.72f + state.strategyMode.targetDifficultyBias * 0.06f -
@@ -2190,7 +2213,9 @@ class DiagnosticController(
                 else -> 1.0f
             }
 
-            val aiCustomBoost = if (item.isAiGenerated) 1.50f else 1.0f
+            // Unreviewed AI items get no selection advantage over curated items; targeted repair
+            // already earns its weight through mistakeBoost.
+            val aiCustomBoost = 1.0f
 
             fisher3Pl * challengeFit * tierAlignment * ucbExplore * roiMultiplier * mistakeBoost * aiCustomBoost
         }
@@ -2277,7 +2302,7 @@ class DiagnosticController(
             isAiSurgical = item.isAiGenerated,
             isCorrect = isCorrect,
             responseTimeMs = responseTimeMs,
-            guessingFloorC = 0.22f
+            guessingFloorC = PsychometricMathEngine.GUESSING_FLOOR
         )
 
         val newStreak = if (isCorrect) existing.recentStreak + 1 else 0
@@ -2331,7 +2356,7 @@ class DiagnosticController(
             posterior.automaticity == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
             item.difficulty <= 2 &&
             posterior.updatedMastery >= 78f &&
-            existing.recentStreak >= 2
+            existing.recentStreak >= 3
         ) {
             // Require repeated fast correct evidence; one rapid response is not proof of mastery.
             dao.upsertPrunedContent(
@@ -2366,9 +2391,10 @@ class DiagnosticController(
         )
         val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
             responseTimeMs = responseTimeMs,
-            automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
-            confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f),
+            // No learner-reported confidence or measured automaticity exists for a quiz tap:
+            // the response-time class goes into extraFields instead of invented numbers.
             extraFields = mapOf(
+                "automaticityClass" to posterior.automaticity.name,
                 "itemId" to item.id,
                 "archetypeId" to item.archetype.id,
                 "selectedIndex" to selectedIndex,
@@ -2376,6 +2402,8 @@ class DiagnosticController(
             ) +
                 (item.remediationTaskId?.let { mapOf("remediationTaskId" to it) } ?: emptyMap())
         )
+        answersSinceCalibration++
+        if (answersSinceCalibration >= IRT_RECALIBRATE_EVERY) recalibrateIrt()
         persistLearningObservation(
             LearningObservationEntity(
                 observationId = "quiz_${item.id}_$now",
@@ -2391,7 +2419,7 @@ class DiagnosticController(
                 )).toString(),
                 rawEvidenceJson = nonBinaryEvidence,
                 evaluatorVersion = "psychometric-3pl-rt-v2",
-                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidence = QUIZ_EVIDENCE_RELIABILITY,
                 isValid = true,
                 validityReason = null,
                 promptId = null,
@@ -2408,8 +2436,7 @@ class DiagnosticController(
         if ((stage == ADAPTIVE_STAGE_TRANSFER || stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) && taskId != null) {
             val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
                 responseTimeMs = responseTimeMs,
-                automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
-                confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f)
+                extraFields = mapOf("automaticityClass" to posterior.automaticity.name)
             )
             recordLearningObservation(
                 observationId = "transfer_${taskId}_${item.id}_$now",
@@ -2423,7 +2450,7 @@ class DiagnosticController(
                 )).toString(),
                 rawEvidenceJson = nonBinaryEvidence,
                 evaluatorVersion = "psychometric-3pl-rt-v2",
-                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidence = QUIZ_EVIDENCE_RELIABILITY,
                 isValid = true,
                 skillDomain = C1SkillDomain.TRANSFER
             )
@@ -3178,12 +3205,16 @@ class DiagnosticController(
                 )
             )
         } else if (rating >= 3) {
+            // Same rule as quiz mistakes: a recurring lapse (2+ occurrences) needs two good recalls.
             dao.getMistakeByKey(vocabMistakeKey)?.takeIf { !it.isResolved }?.let { m ->
-                dao.upsertMistake(m.copy(remediationPasses = m.remediationPasses + 1, isResolved = true, lastSeenAt = now))
+                val passes = m.remediationPasses + 1
+                val required = if (m.occurrences >= 2) 2 else 1
+                dao.upsertMistake(m.copy(remediationPasses = passes, isResolved = passes >= required, lastSeenAt = now))
             }
         }
 
-        if (rating == 4 && schedule.stabilityDays >= 15f && schedule.lapses == 0) {
+        // Self-rated "easy" alone never retires a card: it takes two consecutive "easy" ratings.
+        if (rating == 4 && prev?.lastQuality == 4 && schedule.stabilityDays >= 15f && schedule.lapses == 0) {
             dao.upsertPrunedContent(
                 PrunedContentEntity(
                     contentId = card.id,
@@ -3638,12 +3669,18 @@ class DiagnosticController(
         val prevMode = ControllerStrategyMode.entries.find { it.id == oldConfig?.strategyModeId }
             ?: ControllerStrategyMode.PARETO_80_20
 
-        val nextMode = when {
-            unresolvedCount >= 2 || (sessionAcc != null && sessionAcc < 62) -> ControllerStrategyMode.INTENSIVE_REPAIR
-            overallAvg >= 72f && sessionAcc != null && sessionAcc >= 80 && unresolvedCount == 0 ->
-                ControllerStrategyMode.EXAM_SPRINT
-            else -> ControllerStrategyMode.PARETO_80_20
-        }
+        // Rolling window over the last 30 answers (not one session) plus hysteresis in the policy,
+        // so the plan does not flip on a single bad day.
+        val rollingLogs = dao.getRecentLogsOnce().take(30)
+        val rollingAcc = rollingLogs.takeIf { it.isNotEmpty() }
+            ?.let { l -> l.count { it.isCorrect }.toFloat() / l.size }
+        val nextMode = StrategyModePolicy.next(
+            previous = prevMode,
+            unresolvedMistakes = unresolvedCount,
+            rollingAccuracy = rollingAcc,
+            rollingAnswers = rollingLogs.size,
+            overallMastery = overallAvg
+        )
 
         oldConfig?.let { cfg ->
             dao.upsertControllerConfig(

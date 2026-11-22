@@ -64,7 +64,8 @@ object StintSequenceOptimizer {
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
-        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList()
+        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
+        skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -721,12 +722,16 @@ object StintSequenceOptimizer {
             ) {
                 WeeklyRhythm.FOCUS_EVPM_BONUS
             } else 0f
+            // Skill-level gap (weak Hören/Lesen/Sprechen/Schreiben) steers the plan even
+            // when mistakes are open; bounded below the mistake-repair weight.
+            val skillGapBoost = skillGapBonuses[beat.primarySkill()] ?: 0f
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
                     (masteryGap.coerceAtLeast(0f) * 0.05f) +
                     srsDueBoost +
-                    rhythmBoost
+                    rhythmBoost +
+                    skillGapBoost
             )
         }
 
@@ -777,6 +782,8 @@ object StintSequenceOptimizer {
                 "Ermüdung erkannt → Akustik & Echt-Podcast vorgezogen, Schwierigkeit gedämpft"
             translationRiskDetected ->
                 "Übersetzungs-Latenz erkannt → Spontan-Direktabruf (<7s) scharfgeschaltet"
+            topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
+                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → Sektor 1"
             isAutoRotateTrack ->
                 "Auto-Rotation (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
             else ->
