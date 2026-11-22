@@ -125,11 +125,12 @@ abstract class BeatShotTestBase {
     // Off-screen nodes inside the scrollable host silently swallow injected touches, and
     // performScrollTo hung in a waitForIdle trampoline (run 45046532827: watchdog stack in
     // fetchSemanticsNode -> RobolectricIdlingStrategy). Reveal deterministically instead.
-    // Key subtlety (run 45049229975 tree dumps): verticalScroll clips its content, and a
-    // fully clipped-out child reports a ZERO boundsInRoot even though it is placed with a
-    // real size - that is Compose semantics clipping, not a layout defect. The unclipped
-    // position lives in touchBoundsInRoot, so scroll math runs on touch bounds and only a
-    // node that is zero there too is treated as genuinely degenerate.
+    // Key subtlety (runs 45049229975/45051210232 tree dumps): verticalScroll clips content,
+    // and a fully clipped-out child reports a ZERO rect from BOTH boundsInRoot and
+    // touchBoundsInRoot while placed with a real size. So geometry comes from whichever
+    // rect is nonzero, and when both are zero the helper probe-scrolls down one viewport
+    // at a time until the node clips into view; only a target that stays zero through the
+    // whole scroll range is a genuine defect and fails fast with the tree dump.
     protected var hostScroll: androidx.compose.foundation.ScrollState? = null
     protected var hostScope: CoroutineScope? = null
 
@@ -160,8 +161,7 @@ abstract class BeatShotTestBase {
         // bounds every pass. Clicking a node whose center is outside the window
         // is swallowed by Robolectric, or worse lands on a neighbor control.
         var pass = 0
-        var degeneratePasses = 0
-        while (pass < 10) {
+        while (pass < 14) {
             pass++
             val view = scrollerNode.boundsInRoot
             val node = interaction.fetchSemanticsNode()
@@ -175,36 +175,29 @@ abstract class BeatShotTestBase {
                 repeat(2) { settle() }
                 return
             }
-            if (touch.width <= 0f || touch.height <= 0f) {
-                // Zero even in unclipped touch bounds: genuinely unplaced or zero-sized.
-                // Settling can fix a mid-layout read; if it persists it is a real layout
-                // defect and the test must say so loudly, tree included.
-                degeneratePasses++
-                System.err.println("REVEAL-DEGENERATE pass=$pass size=${node.layoutInfo.width}x${node.layoutInfo.height} placed=${node.layoutInfo.isPlaced} window=${node.boundsInWindow} config=${node.config}")
-                System.err.flush()
-                if (degeneratePasses >= 4) {
-                    dumpSemanticsTree(node)
-                    throw AssertionError("revealAndClick: target kept degenerate bounds across $degeneratePasses passes; see REVEAL-TREE dump")
-                }
-                repeat(2) { settle() }
-                continue
-            }
             if (scroll == null) break
             val viewCenter = (view.top + view.bottom) / 2f
-            val touchCenter = (touch.top + touch.bottom) / 2f
-            val delta = touchCenter - viewCenter
+            // Geometry for the delta: prefer the unclipped touch bounds; fall back to the
+            // clipped box; when both are zero the node is fully clipped out of the viewport,
+            // so probe downward one screen at a time (walks here are strictly top-to-bottom).
+            val probe = touch.width <= 0f && box.width <= 0f
+            val delta = when {
+                touch.width > 0f -> (touch.top + touch.bottom) / 2f - viewCenter
+                box.width > 0f -> boxCenter - viewCenter
+                else -> (view.bottom - view.top) * 0.85f
+            }
             val before = scroll.value
             // Synchronous, no coroutine, no animation: safe under the frozen test clock
             // where launched scrollTo and animated performScrollTo stall.
             compose.runOnIdle { scroll.dispatchRawDelta(delta) }
             val applied = scroll.value - before
-            System.err.println("REVEAL pass=$pass scroll delta=$delta applied=$applied value=${scroll.value}")
+            System.err.println("REVEAL pass=$pass ${if (probe) "probe " else ""}delta=$delta applied=$applied value=${scroll.value}")
             System.err.flush()
             if (applied == 0) {
-                // Target outside the viewport yet the scroller cannot move toward it:
-                // genuine host/layout problem, not a retryable race.
+                // Scroller cannot move toward the target: at the limit with the node still
+                // clipped out (never appeared through the full range) or genuinely unplaced.
                 dumpSemanticsTree(node)
-                throw AssertionError("revealAndClick: target outside viewport yet scroller at limit (value=${scroll.value} max=${scroll.maxValue}); see REVEAL-TREE dump")
+                throw AssertionError("revealAndClick: ${if (probe) "target stayed clipped out through the whole scroll range" else "target outside viewport yet scroller at limit"} (value=${scroll.value} max=${scroll.maxValue}); see REVEAL-TREE dump")
             }
             repeat(2) { settle() }
         }
