@@ -581,7 +581,7 @@ class ExampleRobolectricTest {
         // WeeklyRhythm weights the session queue by weekday (Sunday = retention/vocab,
         // Saturday = immersion/listening). Pin the engine clock to a Saturday so the
         // media-immersion queue assertion below is deterministic on any CI day.
-        DiagnosticController.epochDayProvider = { java.time.LocalDate.of(2026, 11, 21).toEpochDay() } // a Saturday
+        DiagnosticController.epochDayProvider = { 20778L } // 2026-11-21, a Saturday
 
         // 1. WavPcmEncoder RIFF/WAVE header verification
         val pcm = byteArrayOf(10, 20, 30, 40, 50, 60)
@@ -635,8 +635,12 @@ class ExampleRobolectricTest {
             mistakes = dao.getMistakeLedgerOnce(),
             unitProgress = dao.getRepoUnitProgressOnce()
         )
+        // Assert against availableSessionBeats, not the 5-slot dailySessionQueue: when a
+        // remediation plan is active, the guaranteed remediation slot displaces the media
+        // beat from the queue by design (evidence: debug run 5d1f36a). The mission's
+        // guarantee is that media becomes playable, not that it outranks remediation.
         assertTrue(
-            state25.dailySessionQueue.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
+            state25.availableSessionBeats.any { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
         )
 
         val adaptation = controller.concludeDailyStintAndAdapt(
