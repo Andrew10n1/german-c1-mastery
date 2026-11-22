@@ -156,33 +156,8 @@ fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel()
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
-    val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
-    val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
-    val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
-    val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
-    val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
-    val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
-    val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
-    val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
-    val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
-    val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
-    val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
-    val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
-    val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
-    val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
-    val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
-    val generatedContentVersions by viewModel.generatedContentVersions.collectAsStateWithLifecycle()
-    val recordingActionError by viewModel.recordingActionError.collectAsStateWithLifecycle()
-    val generatedContentActionError by viewModel.generatedContentActionError.collectAsStateWithLifecycle()
-    val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-    val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
-    val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
-    val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
-    val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
-    val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
     // Onboarding gate removed (Owner, 22.11.): the app opens straight into
     // Heute. Defaults (15-min goal, auto world rotation) come from the
     // controller config; both stay editable in Einstellungen.
@@ -328,6 +303,8 @@ fun GermanC1AppRoot(
                     modifier = Modifier.weight(1f)
                 ) {
                     composable(ROUTE_HUB) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         CoachHomeScreen(
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
@@ -345,6 +322,10 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_EXPLORE) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -365,6 +346,7 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_SPEAK) {
+                        val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
                         controlState?.let { state ->
                             SpeakHomeScreen(
                                 controlState = state,
@@ -385,6 +367,14 @@ fun GermanC1AppRoot(
                             }
                         )
                     ) { backStack ->
+                        val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
+                        val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
+                        val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
+                        val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+                        val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
                         Box(modifier = Modifier.fillMaxSize()) {
                         SessionPlayerScreen(
@@ -478,6 +468,7 @@ fun GermanC1AppRoot(
                         route = ROUTE_STORY,
                         arguments = listOf(navArgument("scenarioId") { type = NavType.StringType })
                     ) { backStack ->
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         com.example.ui.screens.StoryRoute(
                             scenarioId = backStack.arguments?.getString("scenarioId").orEmpty(),
                             wordLookupState = wordLookupState,
@@ -549,6 +540,17 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_PROFILE) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
+                        val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
+                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
+                        val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
+                        val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
+                        val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
                         val storyAppContext = LocalContext.current.applicationContext
                         val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
