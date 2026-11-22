@@ -13,7 +13,7 @@ class ShadowingCoverageScorerTest {
     fun `a verbatim repetition scores full coverage`() {
         val r = ShadowingCoverageScorer.score(reference, reference)
         assertEquals(100, r.coveragePercent)
-        assertEquals(10, r.matchedTokenCount)
+        assertEquals(9, r.matchedTokenCount)
         assertTrue(r.missedWords.isEmpty())
         assertEquals(0, r.insertedCount)
     }
@@ -33,8 +33,8 @@ class ShadowingCoverageScorerTest {
             reference,
             "Die Folgen von Schlafmangel unterschätzen viele Menschen deutlich"
         )
-        assertEquals(9, r.matchedTokenCount)
-        assertEquals(90, r.coveragePercent)
+        assertEquals(8, r.matchedTokenCount)
+        assertEquals(88, r.coveragePercent)
         assertEquals(listOf("langfristigen"), r.missedWords)
     }
 
@@ -62,7 +62,7 @@ class ShadowingCoverageScorerTest {
     fun `an empty transcript is an honest zero`() {
         val r = ShadowingCoverageScorer.score(reference, "   ")
         assertEquals(0, r.coveragePercent)
-        assertEquals(10, r.missedWords.size)
+        assertEquals(9, r.missedWords.size)
     }
 
     @Test
