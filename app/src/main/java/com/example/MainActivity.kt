@@ -56,6 +56,7 @@ import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.screens.SpeakHomeScreen
+import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
@@ -74,6 +75,7 @@ const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SPEAK = "speak"
+const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
@@ -99,6 +101,13 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
+        route = ROUTE_ROADMAP,
+        label = "Roadmap",
+        selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        testTag = "nav_roadmap"
+    ),
+    DockDestinationSpec(
         route = ROUTE_PROFILE,
         label = "Du",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
@@ -112,6 +121,7 @@ private val TopLevelRouteSet = setOf(
     ROUTE_EXPLORE,
     ROUTE_SPEAK,
     ROUTE_PROFILE,
+    ROUTE_ROADMAP,
     ROUTE_SESSION
 )
 
@@ -465,6 +475,17 @@ fun GermanC1AppRoot(
                             onOpenOriginal = { url -> uriHandler.openUri(url) }
                         )
                         }
+                    }
+
+                    composable(ROUTE_ROADMAP) {
+                        RoadmapPathScreen(
+                            controlState = state,
+                            onStartCurrentUnit = {
+                                viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
+                                    openSubScreen("session?startIndex=0")
+                                }
+                            }
+                        )
                     }
 
                     composable(ROUTE_PROFILE) {
