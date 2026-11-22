@@ -64,9 +64,18 @@ class BeatCardScreenshotTest {
         // Cards carry infinite animations (glow, pulse); with auto-advance on the
         // test never reports idle and captureToImage times out. Step time by hand.
         compose.mainClock.autoAdvance = false
+        val main = Thread.currentThread()
+        Thread {
+            try { Thread.sleep(100_000) } catch (e: InterruptedException) { return@Thread }
+            System.err.println("WATCHDOG main stack:")
+            main.stackTrace.take(60).forEach { System.err.println("  at $it") }
+            System.err.flush()
+            Runtime.getRuntime().halt(3)
+        }.apply { isDaemon = true; start() }
     }
 
     private fun settle() {
+        System.err.println("STEP settle " + System.currentTimeMillis()); System.err.flush()
         compose.mainClock.advanceTimeBy(700)
         compose.waitForIdle()
     }
