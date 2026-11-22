@@ -222,7 +222,7 @@ fun FullBleedSceneView(
                     Brush.verticalGradient(
                         0f to Color.Transparent,
                         0.45f to Color.Transparent,
-                        1f to palette.background.copy(alpha = 0.92f)
+                        1f to palette.canvasBg.copy(alpha = 0.92f)
                     )
                 )
         )
