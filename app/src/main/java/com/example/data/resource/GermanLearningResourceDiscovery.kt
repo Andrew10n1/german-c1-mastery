@@ -85,6 +85,15 @@ internal data class ResourceFeed(
     val preferOriginal: Boolean = false
 )
 
+/** Attribution entry for the About/Licenses surface in Einstellungen. */
+data class SourceAttribution(
+    val name: String,
+    val roleDe: String?,
+    val accessNoteDe: String,
+    val licenceUrl: String?,
+    val url: String?
+)
+
 object GermanLearningResourceDiscovery {
     private val defaultFeeds = listOf(
         ResourceFeed(
@@ -211,6 +220,16 @@ object GermanLearningResourceDiscovery {
             val resolved = parsed ?: (defaultFeeds to defaultCuratedResources)
             assetSources = resolved
             return resolved
+        }
+    }
+
+    /** All content sources (feeds + curated + external listening) for attribution display. */
+    fun sourceAttributions(context: Context?): List<SourceAttribution> {
+        val (feeds, curated) = sources(context)
+        return feeds.map {
+            SourceAttribution(name = it.name, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = null, url = null)
+        } + curated.map {
+            SourceAttribution(name = it.title, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = it.licenceUrl, url = it.url)
         }
     }
 

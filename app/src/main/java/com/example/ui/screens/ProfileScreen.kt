@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
+import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.local.SavedWordReviewItem
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
@@ -599,6 +600,38 @@ fun ProfileScreen(
                 onClick = { confirmDeleteData = true },
                 mood = DsMood.DANGER
             )
+        }
+
+        DsCard(modifier = Modifier.testTag("settings_sources_licenses")) {
+            DsSectionHeader(title = "Quellen & Lizenzen")
+            Text(
+                text = "Deine Inhalte kommen direkt von deutschsprachigen Quellen — Artikel, Podcasts und Grafiken der jeweiligen Anbieter.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Text(
+                text = "Bildmaterial ist das Originalbild des jeweiligen Beitrags: es wird direkt vom Anbieter geladen, immer mit „Bild: <Anbieter>“ ausgewiesen, und die Rechte bleiben beim Anbieter. Keine Stockfotos.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            val attributions = remember { GermanLearningResourceDiscovery.sourceAttributions(context) }
+            attributions.forEach { entry ->
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        entry.name,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    entry.roleDe?.let {
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = palette.primaryAccent)
+                    }
+                    Text(
+                        entry.accessNoteDe,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
         }
 
         if (confirmDeleteData) {
