@@ -210,9 +210,7 @@ class GeminiC1Service(
                     difficulty = requiredInteger(obj, "difficulty", 2, 4),
                     archetype = dominantArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
                     promptDe = requiredString(obj, "promptDe"),
-                    contextSnippet = if (remediationPlan?.skill == C1SkillDomain.READING && root.has("readingPassage")) {
-                        requiredString(root, "readingPassage")
-                    } else requiredString(obj, "contextSnippet"),
+                    contextSnippet = requiredString(obj, "contextSnippet"),
                     options = opts,
                     correctIndex = requiredInteger(obj, "correctIndex", 0, 3),
                     visualDiagram = diagramForPillar(focusPillar),
@@ -350,7 +348,9 @@ class GeminiC1Service(
                     difficulty = diff,
                     archetype = targetArchetype ?: ErrorArchetype.REGISTER_COLLOCATION,
                     promptDe = requiredString(obj, "promptDe"),
-                    contextSnippet = requiredString(obj, "contextSnippet"),
+                    contextSnippet = if (remediationPlan?.skill == C1SkillDomain.READING && root.has("readingPassage")) {
+                        requiredString(root, "readingPassage")
+                    } else requiredString(obj, "contextSnippet"),
                     options = options,
                     correctIndex = correctIdx,
                     visualDiagram = diagramForPillar(targetPillar),
