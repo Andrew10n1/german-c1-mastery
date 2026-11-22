@@ -151,4 +151,14 @@ class WritingRevisionLoop(
 
     private fun normalize(text: String): String =
         text.trim().replace(Regex("\\s+"), " ").lowercase()
+
+    companion object {
+        /** Loop targets follow the learner's difficulty profile (doc 1 §9 P2). */
+        fun forProfile(profile: C1DifficultyProfile, maxRounds: Int = 3): WritingRevisionLoop =
+            WritingRevisionLoop(
+                maxRounds = maxRounds,
+                targetScorePercent = profile.sessionTargetPercent,
+                dimensionFloorPercent = profile.dimensionFloorPercent
+            )
+    }
 }

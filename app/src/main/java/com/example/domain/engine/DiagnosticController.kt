@@ -337,11 +337,90 @@ class DiagnosticController(
 
     fun getWritingPrompts() = curriculum.getWritingPrompts()
 
+    // Topic-interest engine (doc 1 §9 P2): declared topics stay primary;
+    // engagement with tagged sources adds a gentle, capped observed boost.
+    private val topicInterestEngine = TopicInterestEngine()
+
+    /**
+     * The learner's topic-interest profile: declared topics at full weight
+     * plus observed completions on tagged source resources. Observations
+     * without a resolvable source tie are skipped, never guessed.
+     */
+    suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
+        ensureInitialized()
+        val resources = articleResourcesProvider()
+        val byUrl = resources.associateBy { it.url }
+        val byTitle = resources.associateBy { it.title }
+        val completions = mutableMapOf<String, Int>()
+        dao.getRecentLearningObservations(500)
+            .filter { it.isValid && it.scorePercent != null }
+            .forEach { observation ->
+                val raw = runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
+                    ?: return@forEach
+                val url = raw.optString("sourceUrl").ifBlank { null }
+                val title = raw.optString("sourceTitle").ifBlank { null }
+                val resource = url?.let(byUrl::get) ?: title?.let(byTitle::get) ?: return@forEach
+                resource.sourceTags.forEach { tag -> completions.merge(tag, 1, Int::plus) }
+            }
+        return topicInterestEngine.buildProfile(
+            declaredTopics = declaredTopics,
+            engagements = completions.map { (topic, count) -> TopicEngagement(topic, count) }
+        )
+    }
+
+    // Repetitive exercise structure detection (doc 1 §9 P2): advisory report
+    // over recent production prompts; the honest small-window state means
+    // callers never act on thin evidence.
+    private val exerciseStructureAnalyzer = ExerciseStructureAnalyzer()
+
+    suspend fun recentExerciseStructureReport(limit: Int = 30): ExerciseStructureReport {
+        ensureInitialized()
+        val instructions = dao.getRecentAdaptiveTaskPrompts(limit).map { it.instructionDe }
+        return exerciseStructureAnalyzer.analyze(instructions)
+    }
+
+    // Weekly progress aggregation (doc 1 §9 P2): actual performance only -
+    // valid scored observations, honest empty weeks, no invented baseline.
+    private val weeklyProgressAggregator = WeeklyProgressAggregator()
+
+    /** Performance aggregation for the rolling 7-day window ending at [now]. */
+    suspend fun weeklyProgressReport(now: Long = System.currentTimeMillis()): WeeklyProgressReport {
+        ensureInitialized()
+        val weekMillis = 7L * 24 * 60 * 60 * 1000
+        val observations = dao.getRecentLearningObservations(1000)
+        fun List<LearningObservationEntity>.between(windowStart: Long, windowEnd: Long) =
+            filter { it.createdAt in windowStart until windowEnd }.map {
+                PerformanceObservation(it.taskType, it.skillId, it.scorePercent, it.isValid, it.confidence)
+            }
+        return weeklyProgressAggregator.aggregate(
+            currentWeek = observations.between(now - weekMillis, now),
+            previousWeek = observations.between(now - 2 * weekMillis, now - weekMillis),
+            allSkillIds = C1SkillDomain.entries.map { it.id }
+        )
+    }
+
     // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
     // rounds, the loop computes deltas and verdicts, and every round is
     // recorded as a valid learning observation so revision work feeds skill
     // mastery honestly. MAX_ROUNDS_REACHED is an honest non-pass, not a fail.
+    // Loop targets follow the current difficulty profile (doc 1 §9 P2).
     private val writingRevisionLoop = WritingRevisionLoop()
+
+    /**
+     * The learner's current difficulty profile (doc 1 §9 P2): evidence-based,
+     * CORE without enough observations, and never a scoring change - profiles
+     * steer support and session targets only; the rubric stays one standard.
+     */
+    suspend fun currentDifficultyProfile(): C1DifficultyProfile {
+        ensureInitialized()
+        val recent = dao.getRecentLearningObservations(200)
+            .filter { it.isValid && it.scorePercent != null }
+        val average = recent.takeIf { it.isNotEmpty() }
+            ?.map { requireNotNull(it.scorePercent) }
+            ?.average()
+            ?.roundToInt()
+        return C1DifficultyProfiler.select(recent.size, average)
+    }
 
     /** Round 1 of a writing revision loop: assess the first draft. */
     suspend fun submitWritingDraft(
@@ -350,7 +429,8 @@ class DiagnosticController(
     ): Result<WritingRevisionStep> {
         val assessed = geminiService.evaluateProductionPrompt(prompt, draft, learnerProfileProvider())
         if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
-        val step = writingRevisionLoop.firstRound(draft, assessed.getOrThrow())
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .firstRound(draft, assessed.getOrThrow())
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
@@ -371,7 +451,8 @@ class DiagnosticController(
             prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
         )
         if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
-        val step = writingRevisionLoop.revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
