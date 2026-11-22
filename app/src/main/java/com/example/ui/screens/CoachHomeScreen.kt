@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,7 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.engine.MasterControlState
+import com.example.ui.WeeklyDashboardUiState
+import com.example.ui.ds.DsLinearProgress
+import kotlin.math.roundToInt
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
@@ -52,6 +58,8 @@ import java.util.Locale
 fun CoachHomeScreen(
     openSubScreen: (String) -> Unit = {},
     controlState: MasterControlState,
+    weeklyDashboard: WeeklyDashboardUiState = WeeklyDashboardUiState.Idle,
+    onRefreshWeeklyDashboard: () -> Unit = {},
     learningObservations: List<LearningObservationEntity>,
     onStartSession: (Int) -> Unit,
     onOpenProfile: () -> Unit = {},
@@ -61,6 +69,7 @@ fun CoachHomeScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    LaunchedEffect(Unit) { onRefreshWeeklyDashboard() }
     val queue = controlState.dailySessionQueue
     val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
         ?: controlState.directive.estimatedMinutes
@@ -251,6 +260,8 @@ fun CoachHomeScreen(
             )
         }
 
+        WeeklyDashboardSection(weeklyDashboard)
+
         // Open mistakes the coach will prioritize
         if (controlState.unresolvedMistakes.isNotEmpty()) {
             DsCard {
@@ -274,6 +285,148 @@ fun CoachHomeScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+
+@Composable
+private fun WeeklyDashboardSection(state: WeeklyDashboardUiState) {
+    val palette = LocalVibePalette.current
+    when (state) {
+        is WeeklyDashboardUiState.Ready -> {
+            WeeklyProgressCard(state)
+            DifficultyProfileCard(state)
+            RepetitionCheckCard(state)
+        }
+        WeeklyDashboardUiState.Loading -> {
+            DsCard {
+                DsSectionHeader(title = "Deine Woche")
+                listOf(14, 44, 14).forEach { h ->
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                        color = palette.elevatedSurface,
+                        modifier = Modifier.fillMaxWidth().height(h.dp)
+                    ) {}
+                }
+            }
+        }
+        is WeeklyDashboardUiState.Error -> Unit
+        WeeklyDashboardUiState.Idle -> Unit
+    }
+}
+
+@Composable
+private fun WeeklyProgressCard(state: WeeklyDashboardUiState.Ready) {
+    val palette = LocalVibePalette.current
+    val report = state.report
+    DsCard(modifier = Modifier.testTag("home_weekly_progress")) {
+        DsSectionHeader(title = "Deine Woche")
+        Text(
+            text = "${report.totalValidAssessments} bewertete Übungen · ${report.transferDemonstrations} Transfer-Nachweise",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary
+        )
+        report.skills.forEach { skill ->
+            val label = C1SkillDomain.entries.firstOrNull { it.id == skill.skillId }?.labelDe ?: skill.skillId
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        "${skill.averageScorePercent}%",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = skill.deltaPoints?.let { if (it >= 0) "+$it" else "$it" } ?: "keine Vorwoche",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = skill.deltaPoints?.let { if (it >= 0) palette.tertiaryAccent else palette.warningRed }
+                            ?: palette.textSecondary
+                    )
+                }
+                DsLinearProgress(
+                    progress = (skill.averageScorePercent / 100f).coerceIn(0f, 1f),
+                    mood = DsMood.PRIMARY
+                )
+            }
+        }
+        if (report.skillsWithoutEvidence.isNotEmpty()) {
+            Text(
+                text = "Noch ohne Belege: " + report.skillsWithoutEvidence.joinToString { id ->
+                    C1SkillDomain.entries.firstOrNull { it.id == id }?.labelDe ?: id
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+        }
+        if (report.noteDe.isNotBlank()) {
+            Text(report.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        }
+    }
+}
+
+@Composable
+private fun DifficultyProfileCard(state: WeeklyDashboardUiState.Ready) {
+    val palette = LocalVibePalette.current
+    val profile = state.profile
+    DsCard(modifier = Modifier.testTag("home_difficulty_profile")) {
+        DsSectionHeader(title = "Dein Arbeitsniveau")
+        Text(
+            profile.labelDe,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
+        )
+        Text(
+            "Sessionsziel ${profile.sessionTargetPercent} % · jede Dimension mindestens ${profile.dimensionFloorPercent} %",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary
+        )
+        if (profile.descriptionDe.isNotBlank()) {
+            Text(profile.descriptionDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        }
+    }
+}
+
+@Composable
+private fun RepetitionCheckCard(state: WeeklyDashboardUiState.Ready) {
+    val palette = LocalVibePalette.current
+    val structure = state.structure
+    DsCard(modifier = Modifier.testTag("home_repetition_check")) {
+        DsSectionHeader(title = "Übungsvielfalt")
+        if (structure.isRepetitive) {
+            Text(
+                "Deine Übungen ähneln sich gerade.",
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            structure.dominantSkeleton?.let { skeleton ->
+                Text(
+                    "Dominantes Muster: $skeleton · ${(structure.dominantShare * 100).roundToInt()} % der Anweisungen",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.primaryAccent
+                )
+            }
+            structure.sampleInstructionDe?.let { sample ->
+                Text(
+                    "Beleg: „$sample“",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+        // noteDe is verbatim engine text: it also carries the small-window
+        // state ("Zu wenige Übungen"), which is not an all-clear.
+        if (structure.noteDe.isNotBlank()) {
+            Text(structure.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         }
     }
 }
