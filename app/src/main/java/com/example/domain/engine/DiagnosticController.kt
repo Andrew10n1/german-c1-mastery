@@ -383,7 +383,24 @@ class DiagnosticController(
     // rounds, the loop computes deltas and verdicts, and every round is
     // recorded as a valid learning observation so revision work feeds skill
     // mastery honestly. MAX_ROUNDS_REACHED is an honest non-pass, not a fail.
+    // Loop targets follow the current difficulty profile (doc 1 §9 P2).
     private val writingRevisionLoop = WritingRevisionLoop()
+
+    /**
+     * The learner's current difficulty profile (doc 1 §9 P2): evidence-based,
+     * CORE without enough observations, and never a scoring change - profiles
+     * steer support and session targets only; the rubric stays one standard.
+     */
+    suspend fun currentDifficultyProfile(): C1DifficultyProfile {
+        ensureInitialized()
+        val recent = dao.getRecentLearningObservations(200)
+            .filter { it.isValid && it.scorePercent != null }
+        val average = recent.takeIf { it.isNotEmpty() }
+            ?.map { requireNotNull(it.scorePercent) }
+            ?.average()
+            ?.roundToInt()
+        return C1DifficultyProfiler.select(recent.size, average)
+    }
 
     /** Round 1 of a writing revision loop: assess the first draft. */
     suspend fun submitWritingDraft(
@@ -392,7 +409,8 @@ class DiagnosticController(
     ): Result<WritingRevisionStep> {
         val assessed = geminiService.evaluateProductionPrompt(prompt, draft, learnerProfileProvider())
         if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
-        val step = writingRevisionLoop.firstRound(draft, assessed.getOrThrow())
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .firstRound(draft, assessed.getOrThrow())
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
@@ -413,7 +431,8 @@ class DiagnosticController(
             prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
         )
         if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
-        val step = writingRevisionLoop.revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
