@@ -368,6 +368,17 @@ class DiagnosticController(
         )
     }
 
+    // Repetitive exercise structure detection (doc 1 §9 P2): advisory report
+    // over recent production prompts; the honest small-window state means
+    // callers never act on thin evidence.
+    private val exerciseStructureAnalyzer = ExerciseStructureAnalyzer()
+
+    suspend fun recentExerciseStructureReport(limit: Int = 30): ExerciseStructureReport {
+        ensureInitialized()
+        val instructions = dao.getRecentAdaptiveTaskPrompts(limit).map { it.instructionDe }
+        return exerciseStructureAnalyzer.analyze(instructions)
+    }
+
     // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
     // rounds, the loop computes deltas and verdicts, and every round is
     // recorded as a valid learning observation so revision work feeds skill

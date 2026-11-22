@@ -93,6 +93,9 @@ interface DiagnosticDao {
         cycleNumber: Int
     ): List<AdaptiveTaskPromptEntity>
 
+    @Query("SELECT * FROM adaptive_task_prompts ORDER BY createdAt DESC LIMIT :limit")
+    suspend fun getRecentAdaptiveTaskPrompts(limit: Int): List<AdaptiveTaskPromptEntity>
+
     @Query("DELETE FROM adaptive_task_prompts WHERE taskId = :taskId")
     suspend fun clearAdaptiveTaskPrompts(taskId: String)
 
