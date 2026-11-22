@@ -115,7 +115,7 @@ class PersonalVocabularyRepository(
             lemma = chosen.textDe,
             meaningDe = guidance.whyDe,
             translation = originalUtterance,
-            targetLanguage = "Ihre ursprüngliche Formulierung",
+            targetLanguage = "Deine ursprüngliche Formulierung",
             registerDe = chosen.labelDe,
             exampleDe = guidance.reusePromptDe,
             contextSentence = situationDe,

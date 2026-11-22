@@ -965,13 +965,13 @@ object StintSequenceOptimizer {
             translationRisk ->
                 "Sofort-Einstieg ohne Übersetzen: Beginne mit einem natürlichen Gesprächsanker (z. B. „Ich schätze mal …“ / „Unterm Strich …“) + $trackFlavor."
             dominantError == ErrorArchetype.WORD_ORDER_KLAMMER ->
-                "Live-Vorgabe (Satzklammer): Nutzen Sie 1 konzessive Struktur („Zwar …, allerdings …“) mit stabiler Verb-Endstellung ($trackFlavor)."
+                "Live-Vorgabe (Satzklammer): Nutze 1 konzessive Struktur („Zwar …, allerdings …“) mit stabiler Verb-Endstellung ($trackFlavor)."
             dominantError == ErrorArchetype.CASE_GOVERNMENT ->
-                "Live-Vorgabe (Kasus): Bauen Sie 1 präzise Genitiv-/Präpositionalverbindung („angesichts“, „infolge“) ein ($trackFlavor)."
+                "Live-Vorgabe (Kasus): Baue 1 präzise Genitiv-/Präpositionalverbindung („angesichts“, „infolge“) ein ($trackFlavor)."
             dominantError == ErrorArchetype.MOOD_MODALITY ->
                 "Live-Vorgabe (Modalität): Abtönung durch mindestens 1 Modalpartikel („doch“, „halt“, „eigentlich“, „wohl“) für $trackFlavor."
             else ->
-                "Live-Vorgabe (Register): Reagieren Sie auf den Gegenwind ohne Lehnübersetzung — erst Verständnis signalisieren, dann präzise nachsteuern ($trackFlavor)."
+                "Live-Vorgabe (Register): Reagiere auf den Gegenwind ohne Lehnübersetzung — erst Verständnis signalisieren, dann präzise nachsteuern ($trackFlavor)."
         }
         return BeatAdaptationSpec(
             adaptationBadge = if (translationRisk) "AUTO-MOD: ANTI-ÜBERSETZUNG" else "AUTO-MOD: LIVE-VORGABE",
