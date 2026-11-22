@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +13,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
@@ -49,7 +53,9 @@ private enum class RoadmapNodeState { DONE, CURRENT, OPEN, LOCKED }
 fun RoadmapPathScreen(
     controlState: MasterControlState,
     onStartCurrentUnit: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    unitImageUrls: Map<String, String> = emptyMap(),
+    stageImageUrls: Map<Int, String> = emptyMap()
 ) {
     val palette = LocalVibePalette.current
     val stages = controlState.stagesRoadmap.sortedBy { it.stageIndex }
@@ -76,7 +82,7 @@ fun RoadmapPathScreen(
 
         var runningIndex = -1
         stages.forEach { stage ->
-            StageHeaderCard(stage)
+            StageHeaderCard(stage, imageUrl = stageImageUrls[stage.stageIndex])
             stage.units.forEachIndexed { unitIndex, item ->
                 runningIndex += 1
                 val state = when {
@@ -89,6 +95,7 @@ fun RoadmapPathScreen(
                     item = item,
                     state = state,
                     nodeOnRight = unitIndex % 2 == 0,
+                    imageUrl = unitImageUrls[item.unit.id],
                     onStart = if (state == RoadmapNodeState.CURRENT) onStartCurrentUnit else null
                 )
                 if (unitIndex < stage.units.lastIndex) {
@@ -100,9 +107,20 @@ fun RoadmapPathScreen(
 }
 
 @Composable
-private fun StageHeaderCard(stage: RoadmapStageGroup) {
+private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null) {
     val palette = LocalVibePalette.current
     DsCard {
+        if (imageUrl != null) {
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .clip(RoundedCornerShape(16.dp))
+            )
+        }
         Text(
             text = "KAPITEL ${stage.stageIndex + 1}",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -140,13 +158,14 @@ private fun RoadmapNodeRow(
     item: PrioritizedRepoUnit,
     state: RoadmapNodeState,
     nodeOnRight: Boolean,
+    imageUrl: String? = null,
     onStart: (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
     val pillarColor = pillarAccentColor(item.unit.mappedPillar)
 
     val node: @Composable () -> Unit = {
-        RoadmapNodeCircle(item = item, state = state, pillarColor = pillarColor, onStart = onStart)
+        RoadmapNodeCircle(item = item, state = state, pillarColor = pillarColor, imageUrl = imageUrl, onStart = onStart)
     }
     val label: @Composable () -> Unit = {
         Column(
@@ -209,6 +228,7 @@ private fun RoadmapNodeCircle(
     item: PrioritizedRepoUnit,
     state: RoadmapNodeState,
     pillarColor: androidx.compose.ui.graphics.Color,
+    imageUrl: String? = null,
     onStart: (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
@@ -233,16 +253,33 @@ private fun RoadmapNodeCircle(
                 .then(if (onStart != null) Modifier.clickable(onClick = onStart) else Modifier)
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = pillarIcon(item.unit.mappedPillar),
-                    contentDescription = null,
-                    tint = when (state) {
-                        RoadmapNodeState.DONE -> palette.cardSurface
-                        RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> pillarColor
-                        RoadmapNodeState.LOCKED -> palette.textSecondary.copy(alpha = 0.5f)
-                    },
-                    modifier = Modifier.size(26.dp)
-                )
+                if (imageUrl != null) {
+                    AsyncImage(
+                        model = imageUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().clip(CircleShape)
+                    )
+                    if (state == RoadmapNodeState.LOCKED) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(CircleShape)
+                                .background(palette.canvasBg.copy(alpha = 0.55f))
+                        )
+                    }
+                } else {
+                    Icon(
+                        imageVector = pillarIcon(item.unit.mappedPillar),
+                        contentDescription = null,
+                        tint = when (state) {
+                            RoadmapNodeState.DONE -> palette.cardSurface
+                            RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> pillarColor
+                            RoadmapNodeState.LOCKED -> palette.textSecondary.copy(alpha = 0.5f)
+                        },
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
             }
         }
         when (state) {
