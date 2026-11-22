@@ -3499,8 +3499,15 @@ class DiagnosticController(
         ensureInitialized()
         require(unitId.isNotBlank())
         require(reachedStage in 1..PilotSessionRetention.STAGE_FINISHED)
+        // Idempotence: the deterministic observation id yields a deterministic
+        // mastery-event id, and mastery-event inserts are ABORT-on-conflict, so a
+        // repeated checkpoint for the same unit+stage must be skipped before writing.
+        val observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage)
+        val alreadyRecorded = dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+            .any { it.observationId == observationId }
+        if (alreadyRecorded) return
         recordLearningObservation(
-            observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage),
+            observationId = observationId,
             taskType = PilotSessionRetention.TASK_TYPE_PILOT_SECTION,
             itemVersion = PilotSessionRetention.ITEM_VERSION_PILOT_FLOW,
             pillar = null,
