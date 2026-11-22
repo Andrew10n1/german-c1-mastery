@@ -332,9 +332,11 @@ class BeatCardScreenshotTest {
         }
         // Stage 5: recall summary, then completion.
         compose.onNodeWithTag("pilot_recall_step").assertExists()
-        shot("pilot_08_recall")
-        compose.onNodeWithText("Einheit abschließen").performClick()
+        compose.runOnIdle { scope.launch { scroll.scrollTo(0) } }
         repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_recall_step").assertExists()
+        shot("pilot_08_recall")
+        tapText("Einheit abschließen")
         assertEquals(1, result.completed)
         assertEquals(passage.id, result.recorded?.first)
     }
