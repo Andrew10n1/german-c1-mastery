@@ -1,0 +1,14 @@
+{
+  "units": 36,
+  "totalWords": 25710,
+  "questionCount": 126,
+  "answerPositions": {
+    "0": 32,
+    "1": 32,
+    "2": 31,
+    "3": 31
+  },
+  "correctIsLongestIncludingTies": 36,
+  "lengthRatioAbove1_8": 0,
+  "review": "All answer keys re-derived during editorial review; structural metrics do not certify C1 level."
+}

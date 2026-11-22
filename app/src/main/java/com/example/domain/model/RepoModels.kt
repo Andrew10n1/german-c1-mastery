@@ -199,7 +199,10 @@ data class RepoUnitContent(
     val interaction: String,
     val writing: String,
     val transfer: String,
-    val feedback: String
+    val feedback: String,
+    val readingTitle: String = "",
+    val readingProvenance: String = "KI-generiert",
+    val readingQuestions: List<ReadingComprehensionTask> = emptyList()
 )
 
 data class RepoCurriculumUnit(

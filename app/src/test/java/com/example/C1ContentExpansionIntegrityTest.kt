@@ -124,26 +124,22 @@ class C1ContentExpansionIntegrityTest {
     @Test
     fun newUnitsAndMediationsReachActualRepositoryAndQuizPool() {
         val repo = C1CurriculumRepository(context)
-        val expected = mapOf(
-            "c1x-data-evidence" to "Die Besuche stiegen; der Beitrag der einzelnen Änderungen ist offen.",
-            "c1x-summarise-attribution" to "Die Schule brauche mehr Räume, erklärte die Sprecherin.",
-            "c1x-explain-passive" to "Die Verlängerung online ist möglich.",
-            "c1x-argument-concession" to "Obwohl der Nutzen möglich ist, bleiben die Kosten ungeklärt.",
-            "c1x-explain-participles" to "Die Lieferung, die gestern eingetroffen ist.",
-            "c1x-mediate-health" to "Ein kurzfristiger Ersatztermin hängt von freien Kapazitäten ab; fragen Sie bei der Praxis nach.",
-            "c1x-revise-cohesion" to "Welche der beiden Frauen ihren Vortrag beendet hatte.",
-            "c1x-data-percent" to "10 Prozentpunkte"
+        val expected = setOf(
+            "c1x-data-evidence", "c1x-summarise-attribution", "c1x-explain-passive",
+            "c1x-argument-concession", "c1x-explain-participles", "c1x-mediate-health",
+            "c1x-revise-cohesion", "c1x-data-percent"
         )
         val quizzes = repo.getAllQuizItems().associateBy { it.id }
         val cards = repo.getAllVocabCards().associateBy { it.id }
-        expected.forEach { (id, answer) ->
+        expected.forEach { id ->
             val unit = requireNotNull(repo.getRepoUnitById(id)) { "Missing unit $id" }
             val content = unit.content
             val deck = requireNotNull(unit.visualDeck) { "Missing deck $id" }
             assertTrue("No substantial reading for $id", content.reading.length > 700)
-            assertTrue("Missing worked example for $id", content.reading.contains("Muster:"))
+            assertTrue("Insufficient passage questions for $id", content.readingQuestions.size >= 3)
             assertEquals(4, content.options.size)
-            assertEquals(answer, content.options[content.correctOption])
+            assertEquals(content.readingQuestions.first().options[content.readingQuestions.first().correctIndex],
+                content.options[content.correctOption])
             assertTrue(content.explanation.isNotBlank())
             assertTrue(content.speaking.isNotBlank() && content.interaction.isNotBlank() && content.transfer.isNotBlank())
             assertEquals(3, deck.steps.size)
@@ -151,7 +147,7 @@ class C1ContentExpansionIntegrityTest {
             assertEquals(deck.clausePuzzle.tiles.sorted(), deck.clausePuzzle.targetOrder.sorted())
             val quiz = requireNotNull(quizzes["uquiz_$id"]) { "Unit check not in adaptive pool: $id" }
             assertEquals(content.question, quiz.promptDe)
-            assertEquals(answer, quiz.options[quiz.correctIndex])
+            assertEquals(content.options[content.correctOption], quiz.options[quiz.correctIndex])
             assertNotNull("Missing derived vocabulary for $id", cards["uvoc_${id}_0"])
             assertEquals(cards["uvoc_${id}_0"]?.expression, cards["uvoc_${id}_0"]?.exampleDe)
         }
@@ -163,6 +159,49 @@ class C1ContentExpansionIntegrityTest {
             assertTrue(med.sourceMaterial.isNotBlank() && med.recipientContext.isNotBlank())
             assertTrue(med.criticalPitfallsToAvoid.isNotEmpty() && med.targetReformulationModel.isNotBlank())
         }
+    }
+
+
+    @Test
+    fun substantialUnitReadingsAndEveryQuestionReachTheReaderAndQuizPool() {
+        val repo = C1CurriculumRepository(context)
+        val units = repo.getAllRepoUnits()
+        assertEquals(36, units.size)
+        assertEquals(36, units.map { it.content.reading }.toSet().size)
+        val quizzes = repo.getAllQuizItems().associateBy { it.id }
+        val answers = mutableListOf<Int>()
+        var longestCorrect = 0
+        units.forEach { unit ->
+            val content = unit.content
+            val passage = requireNotNull(repo.getReadingPassageById("unit_reading_${unit.id}"))
+            val words = content.reading.split(Regex("\\s+")).count { it.isNotBlank() }
+            assertTrue("Reading length ${unit.id}: $words", words in 600..900)
+            assertEquals(words, passage.wordCount)
+            assertEquals(content.reading, passage.text)
+            assertEquals(content.readingQuestions, passage.comprehensionTasks)
+            assertTrue(passage.source.contains("KI-generiert"))
+            assertTrue(content.readingQuestions.size >= 3)
+            content.readingQuestions.forEachIndexed { index, task ->
+                val id = if (index == 0) "uquiz_${unit.id}" else "uquiz_${unit.id}_$index"
+                val quiz = requireNotNull(quizzes[id]) { "Question missing from pool: $id" }
+                assertChoices(id, task.options, task.correctIndex)
+                assertEquals(task.question, quiz.promptDe)
+                assertEquals(task.options, quiz.options)
+                assertEquals(task.correctIndex, quiz.correctIndex)
+                assertTrue(quiz.contextSnippet.contains(passage.text))
+                assertEquals("READING", quiz.assessedSkillId)
+                assertEquals(3, quiz.difficulty)
+                assertTrue(quiz.isAiGenerated)
+                assertTrue("Length spread in $id", task.options.maxOf { it.length } <=
+                    1.8 * task.options.minOf { it.length })
+                answers.add(task.correctIndex)
+                if (task.options[task.correctIndex].length == task.options.maxOf { it.length }) longestCorrect++
+            }
+        }
+        assertTrue(answers.size >= 108)
+        val counts = (0..3).map { answer -> answers.count { it == answer } }
+        assertTrue("Unbalanced answers: $counts", counts.max() - counts.min() <= 3)
+        assertTrue("Longest answer leakage: $longestCorrect/${answers.size}", longestCorrect * 3 <= answers.size)
     }
 
     @Test
@@ -199,12 +238,12 @@ class C1ContentExpansionIntegrityTest {
 
         val passages = repo.getReadingPassages()
         val bankSize = asset("c1_reading_passages.json").getJSONArray("readingPassages").length()
-        assertEquals("Repository must load every bank passage", bankSize, passages.size)
+        assertEquals("Repository must load bank and unit passages", bankSize + 36, passages.size)
         passages.forEach { passage ->
             assertTrue(passage.id.isNotBlank())
             assertTrue(passage.title.isNotBlank())
             assertTrue(passage.text.length >= 700)
-            assertTrue(passage.comprehensionTasks.size >= 4)
+            assertTrue(passage.comprehensionTasks.size >= if (passage.id.startsWith("unit_reading_")) 3 else 4)
             passage.comprehensionTasks.forEach { task ->
                 assertTrue(task.options.size >= 3)
                 assertTrue(task.correctIndex in task.options.indices)

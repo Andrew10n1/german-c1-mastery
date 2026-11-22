@@ -24,6 +24,7 @@ import com.example.domain.model.TrackRoleplayScenario
 import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.WritingPromptSpec
+import com.example.domain.model.asReadingPassage
 import com.example.domain.model.YearReleaseAuditReport
 
 class C1CurriculumRepository(context: Context? = null) {
@@ -131,10 +132,10 @@ class C1CurriculumRepository(context: Context? = null) {
         yearExpansion.writingPrompts
 
     fun getReadingPassages(): List<C1ReadingPassage> =
-        yearExpansion.readingPassages
+        bundle.units.map { it.asReadingPassage() } + yearExpansion.readingPassages
 
     fun getReadingPassageById(id: String): C1ReadingPassage? =
-        yearExpansion.readingPassages.find { it.id == id }
+        getReadingPassages().find { it.id == id }
 
     fun getWritingPromptById(id: String): WritingPromptSpec? =
         yearExpansion.writingPrompts.find { it.id == id }

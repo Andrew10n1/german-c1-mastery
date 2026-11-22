@@ -18,6 +18,7 @@ import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
+import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.TappableWord
 import com.example.domain.model.TrackBranchQuality
@@ -236,7 +237,19 @@ object RepoBundleLoader {
                 interaction = cObj.optString("interaction"),
                 writing = cObj.optString("writing"),
                 transfer = cObj.optString("transfer"),
-                feedback = cObj.optString("feedback")
+                feedback = cObj.optString("feedback"),
+                readingTitle = cObj.optString("readingTitle", title),
+                readingProvenance = cObj.optString("readingProvenance", "KI-generiert"),
+                readingQuestions = cObj.optJSONArray("readingQuestions")?.let { questions ->
+                    (0 until questions.length()).map { index ->
+                        val q = questions.getJSONObject(index)
+                        val options = q.getJSONArray("options").toStringList()
+                        val answer = q.getInt("correctIndex")
+                        require(options.size == 4 && options.distinct().size == 4 && answer in options.indices)
+                        ReadingComprehensionTask(q.optString("type", "Leseverstehen"), q.getString("question"),
+                            options, answer, q.getString("explanation"))
+                    }
+                }.orEmpty()
             )
 
             val deck = visualDecksByUnit[id]
@@ -266,22 +279,36 @@ object RepoBundleLoader {
                     C1QuizItem(
                         id = "uquiz_$id",
                         pillar = mappedPillar,
-                        difficulty = (stage / 2 + 1).coerceIn(1, 4),
+                        difficulty = if (content.readingQuestions.isNotEmpty()) 3 else (stage / 2 + 1).coerceIn(1, 4),
                         archetype = mapStageToArchetype(stage),
                         promptDe = content.question,
-                        contextSnippet = if (id.startsWith("c1x-")) {
-                            "[$title] ${contextsMap[ContextTrack.GENERAL]}"
-                        } else {
-                            "[$title] ${content.reading}"
-                        },
+                        contextSnippet = "[${content.readingProvenance} · $title] ${content.reading}",
                         options = content.options.take(4),
                         correctIndex = content.correctOption.coerceIn(0, 3),
                         visualDiagram = mapPillarDiagram(mappedPillar),
                         explanationDe = content.explanation,
                         explanationEn = content.grammar,
-                        trapNote = content.feedback
+                        trapNote = content.feedback,
+                        isAiGenerated = true,
+                        assessedSkillId = "READING",
+                        sourceResourceTitle = content.readingTitle,
+                        sourceResourceAccessNote = content.readingProvenance
                     )
                 )
+            }
+
+            // Additional passage-specific checks use the same passage, never an unrelated RSS teaser.
+            content.readingQuestions.drop(1).forEachIndexed { questionIndex, q ->
+                unitQuizItems.add(C1QuizItem(
+                    id = "uquiz_${id}_${questionIndex + 1}", pillar = mappedPillar,
+                    difficulty = 3, archetype = ErrorArchetype.REGISTER_COLLOCATION,
+                    promptDe = q.question, contextSnippet = "[${content.readingProvenance} · $title] ${content.reading}",
+                    options = q.options, correctIndex = q.correctIndex,
+                    visualDiagram = mapPillarDiagram(mappedPillar), explanationDe = q.explanation,
+                    explanationEn = q.explanation, trapNote = "Begründe deine Antwort mit einer Textstelle.",
+                    isAiGenerated = true, assessedSkillId = "READING",
+                    sourceResourceTitle = content.readingTitle, sourceResourceAccessNote = content.readingProvenance
+                ))
             }
 
             // Convert top C1 Redemittel from each unit into SRS vocabulary cards

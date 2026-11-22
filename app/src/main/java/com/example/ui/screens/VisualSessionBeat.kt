@@ -80,6 +80,7 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
@@ -353,7 +354,7 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
  */
 internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: Boolean): Boolean =
     when (resolveVisualBeatType(beat)) {
-        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || moduleAvailable
+        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || beat.repoUnit != null || moduleAvailable
         VisualBeatType.VISUAL_STORY -> beat.personalizedExercise != null
         VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
         VisualBeatType.VISUAL_PRODUCTION ->
@@ -543,7 +544,7 @@ private fun renderVisualLessonBeat(
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    beat.readingPassage?.let { passage ->
+    (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
         // First tap per question is the only evidence; later taps (after the explanation) are not.
         val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
         var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
@@ -556,7 +557,7 @@ private fun renderVisualLessonBeat(
         ) {
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("LANGTEXT · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text("LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
                     Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (!retrievalMode) {
