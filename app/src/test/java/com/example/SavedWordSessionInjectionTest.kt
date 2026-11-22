@@ -228,4 +228,64 @@ class SavedWordSessionInjectionTest {
         assertEquals(card.pillar.id, observation.pillarId)
         assertTrue(!observation.dimensionsJson.contains("personalVocabulary"))
     }
+
+    private suspend fun buildStateForModuleOffer() = controller.buildMasterControlState(
+        pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+        errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+        srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+        recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+        configEntity = db.diagnosticDao().getControllerConfigOnce(),
+        mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+        savedWords = db.savedVocabularyDao().getAllOnce()
+    )
+
+    @Test
+    fun `slice driven only by due saved words offers no curriculum module`() = runTest {
+        // Due saved words outrank every new curriculum card and fill the whole slice.
+        val words = (0 until 3).map { i ->
+            savedWord(id = "saved-word:due-$i", word = "Erhalt$i").copy(senseKey = "due-$i")
+        }
+        val past = System.currentTimeMillis() - 86_400_000L
+        words.forEach { word ->
+            db.savedVocabularyDao().insert(word)
+            db.savedVocabularyDao().schedule(
+                SrsCardStateEntity(word.id, 2f, 4f, 1, 0, past, 3, past)
+            )
+        }
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+
+        val beat = buildStateForModuleOffer().availableSessionBeats.first { it.id == "beat_srs_0" }
+        assertTrue(beat.srsCards.isNotEmpty())
+        assertTrue(beat.srsCards.all { it.card.id.startsWith("saved-word:") })
+        // Placeholder taxonomy still labels the beat (display unchanged, "Eigenes Wort"
+        // stays the truthful card label), but it must not offer the unrelated module.
+        assertEquals(C1Pillar.NOMEN_VERB, beat.targetPillar)
+        assertTrue(!beat.offersCurriculumModule)
+    }
+
+    @Test
+    fun `slice with a genuine curriculum card of the target pillar keeps the module offer`() = runTest {
+        val curriculum = C1CurriculumRepository(ApplicationProvider.getApplicationContext<Context>())
+        val genuine = curriculum.getAllVocabCards().first { it.pillar == C1Pillar.NOMEN_VERB }
+        val words = (0 until 2).map { i ->
+            savedWord(id = "saved-word:mix-$i", word = "Gemisch$i").copy(senseKey = "mix-$i")
+        }
+        val past = System.currentTimeMillis() - 86_400_000L
+        words.forEach { word ->
+            db.savedVocabularyDao().insert(word)
+            db.savedVocabularyDao().schedule(
+                SrsCardStateEntity(word.id, 2f, 4f, 1, 0, past, 3, past)
+            )
+        }
+        // Identical due state: all three cards tie on priority, the stable sort keeps
+        // them in the slice together, and the genuine card justifies the offer.
+        db.diagnosticDao().upsertSrsState(
+            SrsCardStateEntity(genuine.id, 2f, 4f, 1, 0, past, 3, past)
+        )
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+
+        val beat = buildStateForModuleOffer().availableSessionBeats.first { it.id == "beat_srs_0" }
+        assertTrue(beat.srsCards.any { it.card.id == genuine.id })
+        assertTrue(beat.offersCurriculumModule)
+    }
 }

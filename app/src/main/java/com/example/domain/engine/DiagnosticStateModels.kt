@@ -235,7 +235,13 @@ data class DailySessionBeat(
     // from the anchor resource's own image; never stock, never off-topic.
     // Renders only with its credit line; icon band is the honest fallback.
     val anchorImageUrl: String? = null,
-    val anchorImageCreditDe: String? = null
+    val anchorImageCreditDe: String? = null,
+    // Truth in module offers (item 23 follow-up): an SRS beat offers the target
+    // pillar's curriculum module only when a genuine curriculum or AI card of
+    // that pillar drives the slice. A slice whose only targetPillar members are
+    // learner-saved words carries placeholder taxonomy (NOMEN_VERB), and offering
+    // that pillar's module would be unrelated content. True everywhere else.
+    val offersCurriculumModule: Boolean = true
 )
 
 data class MasterControlState(

@@ -459,6 +459,13 @@ object StintSequenceOptimizer {
                     controllerReason = "Abrufwahrscheinlichkeit Ø ${avgRet.roundToInt()}% (${srsEvpm.roundToInt()} EV/m) · Keine Wortlisten",
                     estimatedMinutes = 3,
                     targetPillar = srsSlice.first().card.pillar,
+                    // Only a genuine curriculum or AI card of the target pillar justifies
+                    // offering its module. Saved-word cards carry placeholder NOMEN_VERB
+                    // taxonomy; a slice driven only by them must not offer that module.
+                    offersCurriculumModule = srsSlice.any {
+                        !SavedWordSessionInjection.isSavedWordCardId(it.card.id) &&
+                            it.card.pillar == srsSlice.first().card.pillar
+                    },
                     evPerMinute = srsEvpm,
                     adaptation = srsAdaptation,
                     srsCards = srsSlice

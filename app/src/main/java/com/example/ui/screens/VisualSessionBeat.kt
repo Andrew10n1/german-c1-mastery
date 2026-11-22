@@ -236,7 +236,7 @@ fun VisualSessionBeat(
                     }
                 } else if (!beatHasRenderableContent(
                         beat,
-                        moduleAvailable = controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
+                        moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
                     )
                 ) {
                     // Fresh install / cold start: the queue holds beats whose
@@ -244,9 +244,15 @@ fun VisualSessionBeat(
                     VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor)
                 } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
-                        val module = controlState.orderedModules
-                            .firstOrNull { it.module.pillar == beat.targetPillar }
-                            ?.module
+                        // Saved-word-only slices carry placeholder pillar taxonomy; they
+                        // must not resolve that pillar's curriculum module.
+                        val module = if (beat.offersCurriculumModule) {
+                            controlState.orderedModules
+                                .firstOrNull { it.module.pillar == beat.targetPillar }
+                                ?.module
+                        } else {
+                            null
+                        }
                         renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
