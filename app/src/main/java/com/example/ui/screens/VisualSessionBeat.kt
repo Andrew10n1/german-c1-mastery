@@ -481,14 +481,14 @@ private fun renderVisualLessonBeat(
                             color = palette.cardSurface
                         ) {
                             Text(
-                                "Der Langtext ist ausgeblendet. Beantworten Sie jede Frage zunächst aus dem Gedächtnis; öffnen Sie den Text nur zur Quelleprüfung.",
+                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
                                 modifier = Modifier.padding(12.dp),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
                             )
                         }
                         DsGhostAction(
-                            text = "Text zur Quelleprüfung erneut öffnen",
+                            text = "Text zum Nachprüfen öffnen",
                             onClick = { retrievalMode = false }
                         )
                     }
@@ -600,16 +600,54 @@ private fun renderVisualMemoryBeat(
     onRateCard: (C1VocabCard, Int) -> Unit,
     onComplete: () -> Unit
 ) {
-    // For embedded version, show a sample card
-    // Full version would navigate to SrsVisualTrainerScreen
-    beat.srsCards.firstOrNull { it.card.pillar == beat.targetPillar }?.card?.let { card ->
+    // Imprint-style mini-deck: every queued card for this pillar, one card
+    // on stage at a time with deck progress — not a single sample card.
+    val deck = remember(beat.id) {
+        beat.srsCards.filter { it.card.pillar == beat.targetPillar }
+            .ifEmpty { beat.srsCards }
+    }
+    if (deck.isEmpty()) return
+    val palette = LocalVibePalette.current
+    var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
+    val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                deck.indices.take(12).forEach { i ->
+                    Box(
+                        modifier = Modifier
+                            .size(if (i == cardIndex) 9.dp else 6.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(
+                                if (i <= cardIndex) pillarColor
+                                else palette.textSecondary.copy(alpha = 0.25f)
+                            )
+                    )
+                }
+            }
+            Text(
+                text = "${cardIndex + 1}/${deck.size}",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum"
+                ),
+                color = palette.textSecondary
+            )
+        }
         VisualMemoryCard(
-            card = card,
+            card = entry.card,
             pillarColor = pillarColor,
-            stabilityDays = 5f, // Sample
+            stabilityDays = entry.state?.stabilityDays ?: 0f,
             onRate = { rating ->
-                onRateCard(card, rating)
-                onComplete()
+                onRateCard(entry.card, rating)
+                if (cardIndex >= deck.lastIndex) onComplete() else cardIndex++
             },
             onSpeak = { /* TTS */ }
         )
