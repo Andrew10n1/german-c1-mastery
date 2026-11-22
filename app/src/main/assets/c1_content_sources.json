@@ -1,5 +1,5 @@
 {
- "version": "1.4",
+ "version": "1.5",
  "updated": "2026-11-22",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links.",
  "feeds": [
@@ -125,6 +125,24 @@
    ],
    "practiceTier": "CORE",
    "preferOriginal": true
+  },
+  {
+   "id": "fluter-feed",
+   "name": "fluter / bpb",
+   "feedUrl": "https://www.fluter.de/rss.xml",
+   "allowedHosts": [
+    "fluter.de",
+    "www.fluter.de"
+   ],
+   "format": "VISUAL_MAGAZINE",
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Gesellschaftsartikel",
+   "roleDe": "Gesellschaftliche Themen lesen",
+   "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
   }
  ],
  "curatedResources": [
