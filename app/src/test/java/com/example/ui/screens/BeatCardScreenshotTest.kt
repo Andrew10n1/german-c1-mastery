@@ -141,7 +141,7 @@ class BeatCardScreenshotTest {
         if (deck != null) {
             compose.onNodeWithTag("unit_visual_deck").assertExists()
             repeat(deck.steps.size) { tapTag("visual_next_idea") }
-            val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.firstOrNull()
+            val context = deck.contextTransforms[unit.subjectTrack ?: com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.firstOrNull()
             if (context != null) {
                 tapText(context.c1Phrase.take(30))
             }
@@ -299,7 +299,7 @@ class BeatCardScreenshotTest {
         shot("pilot_00_deck_idea1")
         repeat(deck.steps.size) { tapTag("visual_next_idea") }
         shot("pilot_01_deck_context")
-        val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.first()
+        val context = deck.contextTransforms[unit.subjectTrack ?: com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.first()
         tapText(context.c1Phrase.take(30))
         tapTag("visual_to_recall")
         tapTag("visual_recall_${deck.microCheck.correctIndex}")

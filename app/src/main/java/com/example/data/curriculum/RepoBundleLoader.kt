@@ -289,7 +289,9 @@ object RepoBundleLoader {
                 visualDeck = deck,
                 bookBridge = bookBridge,
                 listeningEpisode = episode,
-                video = video
+                video = video,
+                subjectTrack = u.optString("subjectTrack").takeIf { it.isNotBlank() }
+                    ?.let { runCatching { ContextTrack.valueOf(it) }.getOrNull() }
             )
             units.add(unit)
 

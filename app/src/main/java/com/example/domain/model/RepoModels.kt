@@ -230,7 +230,9 @@ data class RepoCurriculumUnit(
     val visualDeck: UnitVisualDeck?,
     val bookBridge: BookBridgeInfo?,
     val listeningEpisode: ListeningEpisodeInfo?,
-    val video: UnitVideoInfo? = null
+    val video: UnitVideoInfo? = null,
+    // Scene that matches the unit's own materials (reading/media); null = learner's track.
+    val subjectTrack: ContextTrack? = null
 )
 
 data class ConversationTurnItem(

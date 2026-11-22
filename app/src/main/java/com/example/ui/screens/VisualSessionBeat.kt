@@ -564,7 +564,7 @@ internal fun renderVisualLessonBeat(
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
                     deck = unitDeck,
-                    activeContextTrack = ContextTrack.GENERAL,
+                    activeContextTrack = unit.subjectTrack ?: ContextTrack.GENERAL,
                     accent = pillarColor,
                     onSpeakLine = { line -> audioController?.speakPhrase(line) },
                     onVisualStoryCompleted = { onRecordRepoStep(unit.id, "VISUAL") },
