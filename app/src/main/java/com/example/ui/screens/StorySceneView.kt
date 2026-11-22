@@ -66,6 +66,22 @@ private val STORY_VOICE_POOL = listOf("Charon", "Aoede", "Kore", "Fenrir", "Puck
 fun stableVoiceForCharacter(speakerId: String): String =
     STORY_VOICE_POOL[kotlin.math.abs(speakerId.hashCode()) % STORY_VOICE_POOL.size]
 
+/**
+ * Maps the content lane's curated voiceKey slots (TrackCharacter.voiceKey)
+ * to concrete Gemini voices. A mapped voice wins over the hash fallback so
+ * the track author's intent (formal-warm, coach-energetic, ...) survives.
+ * voice_learner_user_pick returns null: the learner is not voiced by TTS.
+ */
+fun voiceForVoiceKey(voiceKey: String): String? = when (voiceKey) {
+    "voice_female_formal_warm" -> "Aoede"
+    "voice_female_calm_precise" -> "Kore"
+    "voice_female_executive_clear" -> "Leda"
+    "voice_male_technical_measured" -> "Charon"
+    "voice_male_coach_energetic" -> "Fenrir"
+    "voice_learner_user_pick" -> null
+    else -> null
+}
+
 private val CHARACTER_COLOR_POOL = listOf(0xFFD5FF55, 0xFF7FB8C9, 0xFFC9A0DC, 0xFFE0B084, 0xFF9BC9A8, 0xFFD9A0A0)
 
 /** Deterministic avatar color per character; real art replaces this later. */
