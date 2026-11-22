@@ -50,6 +50,8 @@ fun UnitVisualLearningExperience(
     // Scoreable first-attempt evidence: fires exactly once on the learner's first
     // recall selection, correct or not. Retries after the explanation are not evidence.
     onRecallFirstChoice: ((selectedIndex: Int, isCorrect: Boolean) -> Unit)? = null,
+    // Same for the register comparison: the first C1-vs-avoid pick is scoreable.
+    onContextFirstChoice: ((chosenText: String, correctText: String, sceneLabel: String, grammarHint: String, isCorrect: Boolean) -> Unit)? = null,
     onPageChanged: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -141,6 +143,15 @@ fun UnitVisualLearningExperience(
                     choice = branchChoice,
                     targetIndex = targetIndex,
                     onChoose = { choice ->
+                        if (branchChoice == -1) {
+                            onContextFirstChoice?.invoke(
+                                if (choice == targetIndex) context.c1Phrase else context.avoidPhrase,
+                                context.c1Phrase,
+                                context.sceneLabel,
+                                context.grammarHint,
+                                choice == targetIndex
+                            )
+                        }
                         branchChoice = choice
                         onSpeakLine(if (choice == targetIndex) context.c1Phrase else context.avoidPhrase)
                     },

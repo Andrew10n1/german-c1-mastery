@@ -1162,6 +1162,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Pilot register comparison: first C1-vs-avoid pick is scoreable; retries are not. */
+    fun recordPilotContextFirstChoice(
+        unitId: String,
+        trackId: String,
+        pillarId: String,
+        chosenText: String,
+        correctText: String,
+        sceneLabel: String,
+        grammarHint: String,
+        isCorrect: Boolean
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosenText, correctText, sceneLabel, grammarHint, isCorrect)
+        }
+    }
+
     /** Persists the highest reached stage of a unit's staged pilot flow (survives restart). */
     fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
         viewModelScope.launch {

@@ -168,6 +168,7 @@ fun VisualSessionBeat(
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
+    onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -259,7 +260,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -572,6 +573,7 @@ internal fun renderVisualLessonBeat(
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
+    onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -617,7 +619,21 @@ internal fun renderVisualLessonBeat(
                             )
                         }
                     },
-                    onProceedToPractice = { showPuzzle = true }
+                    onProceedToPractice = { showPuzzle = true },
+                    onContextFirstChoice = { chosen, correct, scene, hint, isCorrect ->
+                        unit?.id?.let { unitId ->
+                            onPilotContextFirstChoice(
+                                unitId,
+                                (unit.subjectTrack ?: ContextTrack.GENERAL).id,
+                                beat.targetPillar.id,
+                                chosen,
+                                correct,
+                                scene,
+                                hint,
+                                isCorrect
+                            )
+                        }
+                    }
                 )
             } else {
                 SentenceBuilder(

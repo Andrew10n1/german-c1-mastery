@@ -3745,6 +3745,58 @@ class DiagnosticController(
         }
     }
 
+    /**
+     * Pilot register comparison (C1 formulation vs avoid phrase): the first pick is
+     * scoreable; the UI fires it before the choice state changes. Same day-boundary
+     * rules as puzzle/recall: same-day repeats and same-day passes after the revealed
+     * answer are not evidence; archetype REGISTER_COLLOCATION fits the register choice.
+     */
+    suspend fun recordPilotContextFirstChoice(
+        unitId: String,
+        trackId: String,
+        pillarId: String,
+        chosenText: String,
+        correctText: String,
+        sceneLabel: String,
+        grammarHint: String,
+        isCorrect: Boolean
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_context_${unitId}_$trackId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        val now = System.currentTimeMillis()
+        if (!isCorrect) {
+            if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            dao.upsertMistake(
+                MistakeLedgerEntity(
+                    mistakeKey = mistakeKey,
+                    sourceItemId = unitId,
+                    pillarId = pillarId,
+                    archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
+                    contextSnippet = sceneLabel,
+                    wrongChoice = chosenText,
+                    correctForm = correctText,
+                    explanationDe = grammarHint,
+                    occurrences = (existing?.occurrences ?: 0) + 1,
+                    remediationPasses = 0,
+                    isResolved = false,
+                    lastSeenAt = now
+                )
+            )
+        } else if (existing != null && !existing.isResolved) {
+            if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            val passes = existing.remediationPasses + 1
+            val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+            dao.upsertMistake(
+                existing.copy(
+                    remediationPasses = passes,
+                    isResolved = passes >= requiredPasses,
+                    lastSeenAt = now
+                )
+            )
+        }
+    }
+
     suspend fun recordPersonalizedBeat(
         exerciseId: String,
         beatType: String

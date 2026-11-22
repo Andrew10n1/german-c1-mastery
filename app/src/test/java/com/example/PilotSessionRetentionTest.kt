@@ -201,6 +201,42 @@ class PilotSessionRetentionTest {
     }
 
     @Test
+    fun `pilot register comparison wrong first pick writes mistake, later-day correct resolves`() = runTest {
+        controller.recordPilotContextFirstChoice(
+            unitId = "s4-argument",
+            trackId = "GENERAL",
+            pillarId = "argumentation",
+            chosenText = "Das ist halt so.",
+            correctText = "Dies laesst sich nicht bestreiten.",
+            sceneLabel = "These einfuehren",
+            grammarHint = "C1-Register verlangt eine nominalisierte Einleitung",
+            isCorrect = false
+        )
+
+        val mistake = db.diagnosticDao().getMistakeByKey("pilot_context_s4-argument_GENERAL")
+        assertNotNull("wrong register pick must enter the mistake ledger", mistake)
+        mistake!!
+        assertEquals(ErrorArchetype.REGISTER_COLLOCATION.id, mistake.archetypeId)
+        assertEquals("Das ist halt so.", mistake.wrongChoice)
+        assertEquals("Dies laesst sich nicht bestreiten.", mistake.correctForm)
+        assertEquals(1, mistake.occurrences)
+        assertFalse(mistake.isResolved)
+
+        // Same-day correct pick after the feedback: not evidence.
+        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "argumentation",
+            "Dies laesst sich nicht bestreiten.", "Dies laesst sich nicht bestreiten.", "These einfuehren", "hint", true)
+        assertEquals(0, db.diagnosticDao().getMistakeByKey("pilot_context_s4-argument_GENERAL")!!.remediationPasses)
+
+        // Later-day correct pick: genuine retrieval, resolves.
+        backdateMistake("pilot_context_s4-argument_GENERAL", 2)
+        controller.recordPilotContextFirstChoice("s4-argument", "GENERAL", "argumentation",
+            "Dies laesst sich nicht bestreiten.", "Dies laesst sich nicht bestreiten.", "These einfuehren", "hint", true)
+        val resolved = db.diagnosticDao().getMistakeByKey("pilot_context_s4-argument_GENERAL")!!
+        assertEquals(1, resolved.remediationPasses)
+        assertTrue(resolved.isResolved)
+    }
+
+    @Test
     fun `section checkpoints persist and resume stage survives a fresh controller`() = runTest {
         controller.recordPilotSectionCheckpoint("unit_a", 1)
         controller.recordPilotSectionCheckpoint("unit_a", 2)

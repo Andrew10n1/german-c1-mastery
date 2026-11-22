@@ -412,6 +412,9 @@ fun GermanC1AppRoot(
                             onPilotRecallFirstChoice = { unitId, pillarId, prompt, chosen, correct, explanation, isCorrect ->
                                 viewModel.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosen, correct, explanation, isCorrect)
                             },
+                            onPilotContextFirstChoice = { unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect ->
+                                viewModel.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect)
+                            },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },
