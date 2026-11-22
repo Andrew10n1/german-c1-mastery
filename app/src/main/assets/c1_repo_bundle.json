@@ -8768,8 +8768,14 @@
    "unitId": "s4-argument",
    "title": "Spieltrieb · Vom FUNino ins Kleinfeld (Jugendfußball-Podcast)",
    "url": "https://spieltrieb.podigee.io/96-korpulent",
-   "task": "Notiere, welche Gründe die Folge für Kleinfeldformen nennt, und prüfe, ob sie die These der Stellungnahme stützen.",
-   "review": "metadata_only"
+   "task": "Die Folge beschreibt den Übergang vom FUNino ins Kleinfeld und Regeln wie „Tore zählen nur aus der eigenen Hälfte“. Wähle eine genannte Spielform-Regel und erkläre mit These, Beleg und Einschränkung, welches Lernziel sie verfolgt.",
+   "review": "reviewed_transcript",
+   "keyTerms": [
+    "das Passfenster",
+    "schnell umschalten",
+    "in die Tiefe laufen",
+    "der Abschluss"
+   ]
   },
   {
    "unitId": "s4-ethics",

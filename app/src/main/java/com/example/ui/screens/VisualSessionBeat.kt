@@ -592,6 +592,20 @@ internal fun renderVisualLessonBeat(
                         Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
                     }
                 }
+                val podcastTerms = unit.listeningEpisode?.keyTerms.orEmpty()
+                if (podcastTerms.isNotEmpty()) {
+                    Text("AUS DEM PODCAST (SCHRITT 3)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    podcastTerms.forEach { term ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface,
+                            border = BorderStroke(1.dp, palette.borderStroke),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                        ) {
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                        }
+                    }
+                }
                 val videoTerms = unit.video?.keyTerms.orEmpty()
                 if (videoTerms.isNotEmpty()) {
                     Text("AUS DEM VIDEO (SCHRITT 4)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -620,7 +634,7 @@ internal fun renderVisualLessonBeat(
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(
-                        "Externer Link (${hostOf(episode.url)}), kein eingebettetes Audio. " + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht der Inhalt." else "Inhalt von uns geprüft.",
+                        "Externer Link (${hostOf(episode.url)}), kein eingebettetes Audio. " + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht der Inhalt." else "Inhalt von uns per Transkript geprüft.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
                     DsGhostAction(text = "Folge öffnen", onClick = { uriHandler.openUri(episode.url) })

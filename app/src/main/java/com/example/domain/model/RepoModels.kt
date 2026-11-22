@@ -182,6 +182,7 @@ data class ListeningEpisodeInfo(
     val title: String,
     val url: String,
     val task: String,
+    val keyTerms: List<String> = emptyList(),
     // metadata_only: only title/page verified; reviewed_transcript: spoken content reviewed by us.
     val review: String = "metadata_only"
 )

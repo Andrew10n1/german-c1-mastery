@@ -113,6 +113,7 @@ object RepoBundleLoader {
                 title = obj.optString("title"),
                 url = obj.optString("url"),
                 task = obj.optString("task"),
+                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
                 review = obj.optString("review", "metadata_only")
             )
         }
