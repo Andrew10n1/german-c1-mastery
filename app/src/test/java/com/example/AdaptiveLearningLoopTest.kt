@@ -145,7 +145,7 @@ class AdaptiveLearningLoopTest {
                     request.contains("Independently quality-check") ->
                         """{"approved":true,"issues":[]}"""
                     else -> """
-                        {"assessmentStatus":"complete","scorePercent":84,"dimensionScores":{"grammar":84,"lexicalRange":83,"coherence":85,"taskAchievement":84},"assessmentConfidence":90,"feedbackDe":"Die Argumentation ist klar und gut belegt.","nextStepDe":"Variiere die Konnektoren im Transfer."}
+                        {"assessmentStatus":"complete","scorePercent":84,"dimensionScores":{"grammar":84,"lexicalRange":83,"coherence":85,"taskAchievement":84,"naturalness":84},"assessmentConfidence":90,"feedbackDe":"Die Argumentation ist klar und gut belegt.","nextStepDe":"Variiere die Konnektoren im Transfer."}
                     """.trimIndent()
                 }
             }
@@ -366,7 +366,7 @@ class AdaptiveLearningLoopTest {
 
         evaluatorResponse = """
             {"assessmentStatus":"complete","scorePercent":84,
-             "dimensionScores":{"grammar":84,"lexicalRange":84,"coherence":84,"taskAchievement":84},
+             "dimensionScores":{"grammar":84,"lexicalRange":84,"coherence":84,"taskAchievement":84,"naturalness":84},
              "assessmentConfidence":90,"feedbackDe":"Klar begründet.","nextStepDe":"Belege präzisieren."}
         """.trimIndent()
         val successfulRetry = retryController.retryOfflineProductionAssessment(queueId, "neutral")
