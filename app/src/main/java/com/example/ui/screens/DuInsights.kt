@@ -30,11 +30,9 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.temporal.WeekFields
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 /**
@@ -57,12 +55,20 @@ fun StreakCalendarCard(
     val activeDays = remember(dailyActivity) {
         dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     }
-    val today = remember { LocalDate.now() }
-    val month = YearMonth.from(today)
-    val firstOfMonth = month.atDay(1)
-    val leadingBlanks = firstOfMonth.dayOfWeek.value - 1 // Monday first
-    val monthLabel = firstOfMonth.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.GERMAN))
-    val todayEpochDay = today.toEpochDay()
+    // API-24-safe date math (no java.time/desugaring): local-midnight
+    // "epoch days" are used consistently for grid, today and activity keys.
+    val todayCal = remember { zeroedLocalCalendar() }
+    val todayEpochDay = remember { todayCal.timeInMillis / DAY_MS }
+    val monthLabel = remember {
+        SimpleDateFormat("MMMM yyyy", Locale.GERMANY).format(todayCal.time)
+    }
+    val monthGrid = remember {
+        val first = zeroedLocalCalendar().apply { set(Calendar.DAY_OF_MONTH, 1) }
+        val leadingBlanks = (first.get(Calendar.DAY_OF_WEEK) + 5) % 7 // Monday first
+        val daysInMonth = first.getActualMaximum(Calendar.DAY_OF_MONTH)
+        val firstEpochDay = first.timeInMillis / DAY_MS
+        Triple(leadingBlanks, daysInMonth, firstEpochDay)
+    }
 
     DsCard {
         DsSectionHeader(
@@ -105,7 +111,7 @@ fun StreakCalendarCard(
                 )
             }
         }
-        val totalCells = leadingBlanks + month.lengthOfMonth()
+        val totalCells = monthGrid.first + monthGrid.second
         val rows = (totalCells + 6) / 7
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(rows) { row ->
@@ -115,14 +121,14 @@ fun StreakCalendarCard(
                 ) {
                     repeat(7) { col ->
                         val cellIndex = row * 7 + col
-                        val day = cellIndex - leadingBlanks + 1
-                        if (day < 1 || day > month.lengthOfMonth()) {
+                        val day = cellIndex - monthGrid.first + 1
+                        if (day < 1 || day > monthGrid.second) {
                             Box(modifier = Modifier.weight(1f).height(34.dp))
                         } else {
-                            val date = month.atDay(day)
-                            val isToday = date == today
-                            val isFuture = date.isAfter(today)
-                            val isActive = activeDays.contains(date.toEpochDay())
+                            val cellEpochDay = monthGrid.third + (day - 1)
+                            val isToday = cellEpochDay == todayEpochDay
+                            val isFuture = cellEpochDay > todayEpochDay
+                            val isActive = activeDays.contains(cellEpochDay)
                             val bg = when {
                                 isActive -> lime
                                 else -> palette.cardSurface
@@ -181,6 +187,15 @@ fun StreakCalendarCard(
     }
 }
 
+private const val DAY_MS = 86_400_000L
+
+private fun zeroedLocalCalendar(): Calendar = Calendar.getInstance().apply {
+    set(Calendar.HOUR_OF_DAY, 0)
+    set(Calendar.MINUTE, 0)
+    set(Calendar.SECOND, 0)
+    set(Calendar.MILLISECOND, 0)
+}
+
 private data class WeekPoint(val label: String, val average: Int?)
 
 @Composable
@@ -189,24 +204,28 @@ fun ProficiencyTrendCard(
 ) {
     val palette = LocalVibePalette.current
     val lime = palette.accentFor(DsMood.PRIMARY)
-    val zone = remember { ZoneId.systemDefault() }
-    val weekFields = WeekFields.of(Locale.GERMANY)
-    val labelFormat = remember { DateTimeFormatter.ofPattern("d. MMM", Locale.GERMAN) }
+    val labelFormat = remember { SimpleDateFormat("d. MMM", Locale.GERMANY) }
 
     val weeks = remember(learningObservations) {
-        val today = LocalDate.now()
-        val currentWeekStart = today.with(weekFields.dayOfWeek(), 1L)
+        // API-24-safe week bucketing: Monday-first, Calendar arithmetic so
+        // DST weeks stay correct, timestamps compared in millis.
+        val currentWeekStart = zeroedLocalCalendar().apply {
+            add(Calendar.DAY_OF_YEAR, -((get(Calendar.DAY_OF_WEEK) + 5) % 7))
+        }
         (7 downTo 0).map { back ->
-            val weekStart = currentWeekStart.minusWeeks(back.toLong())
-            val weekEnd = weekStart.plusDays(6)
+            val startCal = (currentWeekStart.clone() as Calendar).apply {
+                add(Calendar.WEEK_OF_YEAR, -back)
+            }
+            val endExclusive = ((startCal.clone() as Calendar).apply {
+                add(Calendar.WEEK_OF_YEAR, 1)
+            }).timeInMillis
             val scores = learningObservations.filter { obs ->
                 if (!obs.isValid) return@filter false
-                val score = obs.scorePercent ?: return@filter false
-                val date = java.time.Instant.ofEpochMilli(obs.createdAt).atZone(zone).toLocalDate()
-                !date.isBefore(weekStart) && !date.isAfter(weekEnd)
+                obs.scorePercent ?: return@filter false
+                obs.createdAt >= startCal.timeInMillis && obs.createdAt < endExclusive
             }.mapNotNull { it.scorePercent }
             WeekPoint(
-                label = weekStart.format(labelFormat),
+                label = labelFormat.format(Date(startCal.timeInMillis)),
                 average = scores.takeIf { it.isNotEmpty() }?.average()?.toInt()
             )
         }
