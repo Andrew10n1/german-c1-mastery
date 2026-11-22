@@ -2,6 +2,7 @@ package com.example
 
 import com.example.domain.engine.NaturalnessGuidance
 import com.example.domain.engine.RepairDrillFactory
+import com.example.domain.engine.C1AssessmentRubric
 import com.example.domain.model.C1SkillDomain
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -61,6 +62,17 @@ class SpeakTabEngineTest {
     fun `coach parse blanks the quoted form when absent`() {
         val json = coachJson().put("unnaturalFormDe", "")
         assertNull(NaturalnessGuidance.fromJson(json, "test-v1").unnaturalFormDe)
+    }
+
+    @Test
+    fun `naturalness is a required production dimension for speaking and writing only`() {
+        assertEquals(
+            listOf("grammar", "lexicalRange", "coherence", "communication", "naturalness"),
+            C1AssessmentRubric.productionDimensionsFor(C1SkillDomain.SPEAKING)
+        )
+        assertTrue(C1AssessmentRubric.productionDimensionsFor(C1SkillDomain.WRITING).contains("naturalness"))
+        assertTrue(!C1AssessmentRubric.productionDimensionsFor(C1SkillDomain.READING).contains("naturalness"))
+        assertTrue(!C1AssessmentRubric.productionDimensionsFor(C1SkillDomain.LISTENING).contains("naturalness"))
     }
 
     @Test
