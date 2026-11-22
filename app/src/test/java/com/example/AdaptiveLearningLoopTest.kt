@@ -318,7 +318,7 @@ class AdaptiveLearningLoopTest {
             feedXmlById = mapOf("zeit" to feedXml),
             interestTopics = setOf("Bildung")
         ).getOrThrow()
-        val source = discovery.resources.single()
+        val source = discovery.resources.single { it.title == "Bildungspolitik und soziale Teilhabe" }
         val dao = db.diagnosticDao()
         controller.ensureInitialized()
         dao.upsertLearningObservation(observation)
