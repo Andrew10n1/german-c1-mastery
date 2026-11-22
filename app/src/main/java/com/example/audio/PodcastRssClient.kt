@@ -15,7 +15,10 @@ data class PodcastFeedSpec(
     val name: String,
     val categoryDe: String,
     val rssUrl: String,
-    val websiteUrl: String
+    val websiteUrl: String,
+    val allowFeedDiskCache: Boolean = true,
+    val companionUrl: String? = null,
+    val accessNoteDe: String? = null
 )
 
 data class PodcastEpisodeItem(
@@ -75,6 +78,16 @@ object PodcastRssClient {
             categoryDe = "Umgangssprache · Erzählen und Nachfragen",
             rssUrl = "https://www.ndr.de/n-joy/podcast/podcast4504.xml",
             websiteUrl = "https://www.ardsounds.de/sendung/deutschland3000-mit-eva-schulz/urn:ard:show:c2c6cf0ba1f70fe4/"
+        ),
+        PodcastFeedSpec(
+            id = "br_radiowissen",
+            name = "BR · Radiowissen",
+            categoryDe = "Muttersprachliches Deutsch · Wissenschaft, Geschichte und Kultur",
+            rssUrl = "https://feeds.br.de/radiowissen/feed.xml",
+            websiteUrl = "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
+            allowFeedDiskCache = false,
+            companionUrl = "https://www.br.de/radio/bayern2/service/manuskripte/radiowissen/index.html",
+            accessNoteDe = "BR-RSS: unverändert, nichtkommerziell, mit Quellenlink; keine Feed-Archivierung/Weitergabe. Manuskripte nur beim Anbieter öffnen."
         )
     )
 
@@ -91,7 +104,8 @@ object PodcastRssClient {
         val cacheFile = File(cacheDir, "${feed.id}.xml")
         val maxAgeMs = 6L * 3_600_000L
 
-        if (!forceRefresh && cacheFile.exists() && (System.currentTimeMillis() - cacheFile.lastModified()) < maxAgeMs) {
+        if (!feed.allowFeedDiskCache) cacheFile.delete()
+        if (feed.allowFeedDiskCache && !forceRefresh && cacheFile.exists() && (System.currentTimeMillis() - cacheFile.lastModified()) < maxAgeMs) {
             val cachedParsed = runCatching { parseRssXml(cacheFile.readText(), feed) }.getOrNull()
             if (!cachedParsed.isNullOrEmpty()) {
                 return@withContext Result.success(cachedParsed)
@@ -111,6 +125,19 @@ object PodcastRssClient {
                 if (code !in 200..299) {
                     error("HTTP $code beim Laden des RSS-Feeds (${feed.name})")
                 }
+                if (!feed.allowFeedDiskCache) {
+                    return@runCatching conn.inputStream.bufferedReader().use { reader ->
+                        parseRssReader(object : java.io.FilterReader(reader) {
+                            var count = 0
+                            override fun read(buffer: CharArray, offset: Int, length: Int): Int {
+                                val n = super.read(buffer, offset, length)
+                                if (n > 0) count += n
+                                require(count <= 1_000_000) { "Podcast feed excerpt exceeds limit" }
+                                return n
+                            }
+                        }, feed)
+                    }
+                }
                 val xml = conn.inputStream.bufferedReader().use { it.readText() }
                 val episodes = parseRssXml(xml, feed)
                 if (episodes.isNotEmpty()) {
@@ -126,7 +153,7 @@ object PodcastRssClient {
             return@withContext networkResult
         }
 
-        if (cacheFile.exists()) {
+        if (feed.allowFeedDiskCache && cacheFile.exists()) {
             val stale = runCatching { parseRssXml(cacheFile.readText(), feed) }.getOrNull()
             if (!stale.isNullOrEmpty()) {
                 return@withContext Result.success(stale)
@@ -137,10 +164,12 @@ object PodcastRssClient {
         Result.failure(err ?: IllegalStateException("Keine Audio-Episoden im Feed gefunden."))
     }
 
-    fun parseRssXml(xml: String, feed: PodcastFeedSpec): List<PodcastEpisodeItem> {
+    fun parseRssXml(xml: String, feed: PodcastFeedSpec): List<PodcastEpisodeItem> = parseRssReader(StringReader(xml), feed)
+
+    private fun parseRssReader(reader: java.io.Reader, feed: PodcastFeedSpec): List<PodcastEpisodeItem> {
         val factory = XmlPullParserFactory.newInstance().apply { isNamespaceAware = false }
         val parser = factory.newPullParser()
-        parser.setInput(StringReader(xml))
+        parser.setInput(reader)
 
         val items = mutableListOf<PodcastEpisodeItem>()
         var insideItem = false
@@ -155,7 +184,7 @@ object PodcastRssClient {
         var transcriptMimeType: String? = null
 
         var eventType = parser.eventType
-        while (eventType != XmlPullParser.END_DOCUMENT) {
+        while (eventType != XmlPullParser.END_DOCUMENT && items.size < 8) {
             when (eventType) {
                 XmlPullParser.START_TAG -> {
                     val tag = parser.name.lowercase()
@@ -226,6 +255,7 @@ object PodcastRssClient {
                     currentTag = ""
                 }
             }
+            if (items.size >= 8) break
             eventType = parser.next()
         }
         return items.take(8)

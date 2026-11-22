@@ -14,6 +14,7 @@ data class NativeArticle(
 
 object NativeArticleRepository {
     suspend fun load(resource: GermanLearningResource): Result<NativeArticle> = try {
+        require(!resource.preferOriginal) { "Diese Quelle enthält wichtige Grafiken, Interaktionen oder Rechtehinweise. Bitte vollständig beim Anbieter öffnen; keine textreduzierte Kopie." }
         require(resource.format in setOf(GermanResourceFormat.ARTICLE, GermanResourceFormat.VISUAL_MAGAZINE)) {
             "Diese Quelle ist kein Artikel"
         }
