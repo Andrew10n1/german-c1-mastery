@@ -13,11 +13,14 @@ import com.example.domain.model.ConversationScenarioItem
 import com.example.domain.model.FootballTacticalScenario
 import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediaImmersionMission
+import com.example.domain.model.ContextTrack
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.ScenarioFamily
+import com.example.domain.model.TrackRoleplayScenario
+import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.YearReleaseAuditReport
@@ -123,6 +126,16 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getMediations(): List<MediationScenarioItem> = bundle.mediations
 
     fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
+
+    fun getTrackRoleplayScenarios(): List<TrackRoleplayScenario> = bundle.trackRoleplayScenarios
+
+    fun getTrackRoleplayScenarios(track: ContextTrack): List<TrackRoleplayScenario> =
+        bundle.trackRoleplayScenarios.filter { it.contextTrack == track }.sortedBy { it.arcBeat }
+
+    fun getTrackStoryArcs(): List<TrackStoryArc> = bundle.trackStoryArcs
+
+    fun getTrackStoryArc(track: ContextTrack): TrackStoryArc? =
+        bundle.trackStoryArcs.find { it.contextTrack == track }
 
     fun getAllModules(): List<VisualLessonModule> = C1VisualModulesData.modules
 

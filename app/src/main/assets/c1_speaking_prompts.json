@@ -215,6 +215,75 @@
    ],
    "audioPromptSpeed": 0.95,
    "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+  },
+  {
+   "id": "uni-speak-seminar",
+   "title": "Seminardebatte: Mündliche statt schriftlicher Prüfungen",
+   "targetSentence": "Mündliche Prüfungen sollten Hausarbeiten zumindest ergänzen, weil sie Transfer statt Auswendiglernen prüfen.",
+   "category": "Argumentation & Debatte",
+   "contextBrief": "UNIVERSITY-Track: Seminardiskussion zur Prüfungsreform; du begründest deine Position und greifst ein Gegenargument auf.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Prüfungen",
+     "ipa": "[ˈpʁyːfʊŋən]",
+     "focusArea": "Langes ü [yː] am Wortanfang",
+     "tipDe": "Lippen rund und gespannt halten, wie ein langes i mit gerundeten Lippen."
+    },
+    {
+     "word": "zumindest",
+     "ipa": "[tsuˈmɪndəst]",
+     "focusArea": "Betonung auf der zweiten Silbe",
+     "tipDe": "Nicht 'ZUmindest' sagen; die Betonung liegt auf 'mindest'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "uni-speak-konflikt",
+   "title": "WG-Konflikt: Der ausgebliebene Putzdienst",
+   "targetSentence": "Ich möchte das Putzproblem direkt ansprechen, bevor daraus ein richtiger Streit wird.",
+   "category": "Konflikt & Deeskalation",
+   "contextBrief": "UNIVERSITY-Track: Du sprichst deinen WG-Mitbewohner sachlich an und schlägst eine verbindliche Lösung vor.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "ansprechen",
+     "ipa": "[ˈanˌʃpʁɛçən]",
+     "focusArea": "sch-Laut [ʃ] vor p",
+     "tipDe": "Wie 'Schp...' mit rundem sch, nicht wie ein hartes 'sp'."
+    },
+    {
+     "word": "bevor",
+     "ipa": "[bəˈfoːɐ̯]",
+     "focusArea": "Vokales r am Wortende [ɐ̯]",
+     "tipDe": "Das r am Ende klingt wie ein kurzes a: 'befo-a'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "uni-speak-termin",
+   "title": "Studentenwerk: Dringend einen früheren Termin aushandeln",
+   "targetSentence": "Ich brauche dringend einen früheren Termin und wäre Ihnen dankbar, wenn Sie mich bei einer Absage nachrücken ließen.",
+   "category": "Verhandlung & Amt",
+   "contextBrief": "UNIVERSITY-Track: Du schilderst am Telefon die Dringlichkeit und handelst einen früheren Beratungstermin aus.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "dringend",
+     "ipa": "[ˈdʁɪŋənt]",
+     "focusArea": "dr-Verschluss mit gerolltem oder uvularem r",
+     "tipDe": "Das r direkt nach dem d anschließen, ohne Vokal dazwischen."
+    },
+    {
+     "word": "nachrücken",
+     "ipa": "[ˈnaːxˌʁʏkən]",
+     "focusArea": "Ach-Laut [x] nach langem a",
+     "tipDe": "Nach dem langen a hinten im Rachen reiben, nicht wie ein k abstoßen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
   }
  ],
  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."

@@ -503,6 +503,7 @@ fun RepoUnitStudioScreen(
                                         ContextTrack.ENGINEERING -> "Dr. Kramer (Chefingenieur EV-Review)"
                                         ContextTrack.COACHING -> "Jugendleiter / Spielervater (U15)"
                                         ContextTrack.SOCIAL -> "Vorstand beim schwäbischen Vereinsabend"
+                                        ContextTrack.UNIVERSITY -> "Sachbearbeitung im Prüfungsamt / Dozentin in der Sprechstunde"
                                         ContextTrack.GENERAL -> "Gesprächspartner / Behördenleitung"
                                     }
                                     val turns = listOf(

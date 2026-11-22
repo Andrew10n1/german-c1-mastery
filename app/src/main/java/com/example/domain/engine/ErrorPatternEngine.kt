@@ -120,6 +120,8 @@ object ErrorPatternEngine {
                         "Alltagsnahe Genitiv-Präpositionen im Kollegenkreis (trotz des Staus, mangels Zeit, anlässlich des Termins)."
                     ContextTrack.GENERAL ->
                         "Standard-C1 Genitiv-Präpositionen in Verträgen, Debatten und formeller Korrespondenz."
+                    ContextTrack.UNIVERSITY ->
+                        "Genitiv-Präpositionen in Ordnungen und Anträgen (trotz der Anmeldefrist, wegen der Krankmeldung, angesichts der Bewerbungsfrist)."
                 }
                 ErrorArchetype.WORD_ORDER_KLAMMER -> when (track) {
                     ContextTrack.ENGINEERING ->
@@ -130,6 +132,8 @@ object ErrorPatternEngine {
                         "Natürlicher Gesprächfluss mit Partikeln: 'Ich bin halt gerade noch dabei, das zu prüfen' vs. formale Struktur."
                     ContextTrack.GENERAL ->
                         "Standard-Satzklammer & TeKaMoLo in argumentativen Texten und Präsentationen."
+                    ContextTrack.UNIVERSITY ->
+                        "Stabile Satzklammer trotz langer Attribute in Amtssprache und Nominalstil ('Die nachträglich wegen Krankheit eingereichte Bescheinigung wurde akzeptiert')."
                 }
                 ErrorArchetype.REGISTER_COLLOCATION -> when (track) {
                     ContextTrack.ENGINEERING ->
@@ -140,6 +144,8 @@ object ErrorPatternEngine {
                         "Alltagskollokationen: 'einen Termin wahrnehmen', 'eine Entscheidung treffen', 'einen Eindruck hinterlassen'."
                     ContextTrack.GENERAL ->
                         "Bildungssprache: 'eine Analyse durchführen', 'zu einem Ergebnis gelangen', 'in Kraft treten'."
+                    ContextTrack.UNIVERSITY ->
+                        "Uni- und Amtskollokationen: 'einen Antrag einreichen' statt 'abgeben', 'eine Frist einhalten' statt 'schaffen', 'ein Thema eingrenzen' statt 'kleiner machen'."
                 }
                 ErrorArchetype.MOOD_MODALITY -> when (track) {
                     ContextTrack.ENGINEERING ->
@@ -150,6 +156,8 @@ object ErrorPatternEngine {
                         "Modalpartikeln für Zwischentöne: 'Das ist ja gerade der Punkt', 'Wäre das nicht vielleicht besser?'"
                     ContextTrack.GENERAL ->
                         "Wissenschaftliche Rhetorik: Konjunktiv I für Zitate, Konjunktiv II für Konjunktivale Argumente."
+                    ContextTrack.UNIVERSITY ->
+                        "Konjunktiv II für höfliche Anliegen am Amt ('Ich wäre Ihnen dankbar'), Konjunktiv I für Quellenwiedergabe in der Hausarbeit."
                 }
                 ErrorArchetype.PARTICIPLE_AGREEMENT -> when (track) {
                     ContextTrack.ENGINEERING ->
@@ -160,6 +168,8 @@ object ErrorPatternEngine {
                         "Alltägliche Partizipialkonstruktionen: 'die gerade anrufende Kollegin', 'die noch fehlenden Unterlagen'."
                     ContextTrack.GENERAL ->
                         "Standard Partizip I/II Kongruenz in geschriebenen C1-Texten (Attributsatz-Ersatz)."
+                    ContextTrack.UNIVERSITY ->
+                        "Akademische Partizipialattribute: 'die in der Ordnung festgelegte Frist', 'der nachträglich eingereichte Antrag'."
                 }
                 else -> "Context-spezifische Analyse für ${track.titleDe} verfügbar."
             }
@@ -180,6 +190,7 @@ object ErrorPatternEngine {
                         ContextTrack.COACHING -> "Taktik-Coaching Kasussteuerung (Pressing-Gegenpressing-Dynamik)"
                         ContextTrack.SOCIAL -> "Alltagsnahe Genitiv-Verwendung in Team-Kommunikation"
                         ContextTrack.GENERAL -> "Standard C1 Genitiv-Präpositionen in formellen Kontexten"
+                        ContextTrack.UNIVERSITY -> "Genitiv in Amtssprache: Fristen, Anträge, Bescheide präzise verbinden"
                     },
                     interventionType = "CONTRASTIVE_REPAIR",
                     scaffoldedExamples = when (track) {
@@ -207,6 +218,12 @@ object ErrorPatternEngine {
                                 "Infolge der Prüfung treten die neuen Regelungen in Kraft.",
                                 "Kraft seiner Vollmacht entscheidet der Geschäftsführer."
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Trotz der Krankmeldung verstrich die Anmeldefrist.",
+                                "Wegen des Umzugs beantragte sie eine Fristverlängerung.",
+                                "Angesichts der Beleglage entschied der Prüfungsausschuss anders."
+                            )
                     },
                     transferSituations = when (track) {
                         ContextTrack.ENGINEERING ->
@@ -229,6 +246,11 @@ object ErrorPatternEngine {
                                 "Formulieren Sie eine E-Mail: 'Infolge der Prüfung...'",
                                 "Diskutieren Sie: 'Trotz der Einwände...'"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Formulieren Sie am Prüfungsamt: 'Wegen der Krankmeldung bitte ich um...'",
+                                "Schreiben Sie in die Hausarbeit: 'Angesichts der Beleglage lässt sich...'"
+                            )
                     },
                     redFlags = listOf(
                         "Verwechslung Genitiv/Dativ nach 'trotz', 'wegen', 'während'",
@@ -244,6 +266,7 @@ object ErrorPatternEngine {
                         ContextTrack.COACHING -> "Direkte Befehlsstruktur unter Zeitdruck (Vorfeld = Handlung, Nachfeld = Begründung)"
                         ContextTrack.SOCIAL -> "Natürlicher Fluss mit Modalpartikeln vs. formale Struktur"
                         ContextTrack.GENERAL -> "Standard TeKaMoLo & Satzklammer in Argumentation"
+                        ContextTrack.UNIVERSITY -> "Stabile Satzklammer mit langen Attributen in Amtssprache und wissenschaftlichem Stil"
                     },
                     interventionType = "VISUAL_EXPLANATION",
                     scaffoldedExamples = when (track) {
@@ -271,6 +294,12 @@ object ErrorPatternEngine {
                                 "Obwohl [das Risiko] [bekannt] [war] [,] [wurde] [es] [ignoriert].",
                                 "Man [muss] [zwar] [die Kosten] [sehen] [,] [aber] [der Nutzen] [überwiegt]."
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Die [nachträglich] [wegen Krankheit] [eingereichte] Bescheinigung [wurde] [akzeptiert].",
+                                "Weil [die Frist] [bereits] [verstrichen] war, [musste] [ich] [einen Antrag] [stellen].",
+                                "Das Thema [wurde] [nach der Sprechstunde] [deutlich] [eingegrenzt]."
+                            )
                     },
                     transferSituations = when (track) {
                         ContextTrack.ENGINEERING ->
@@ -293,6 +322,11 @@ object ErrorPatternEngine {
                                 "Formulieren Sie: 'Obwohl bekannt, wurde entschieden...'",
                                 "Argumentieren Sie: 'Man muss die Kosten sehen, aber...'"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Erklären Sie der Sachbearbeiterin in einem Satz, warum der Antrag verspätet ist.",
+                                "Formulieren Sie die Einladung zur Lerngruppe: 'Wir treffen uns [morgen] [wegen der Prüfung] [in der Bibliothek].'"
+                            )
                     },
                     redFlags = listOf(
                         "Verbklammer bricht auseinander: 'Der Parameter wurde... geprüft' (Lücke zu groß)",
@@ -308,6 +342,7 @@ object ErrorPatternEngine {
                         ContextTrack.COACHING -> "Fußball-Fachsprache: Pressing, Raumaufteilung, Spielaufbau"
                         ContextTrack.SOCIAL -> "Alltagskollokationen: Termine wahrnehmen, Entscheidungen treffen"
                         ContextTrack.GENERAL -> "Standard C1 Bildungssprache & Funktionsverbgefüge"
+                        ContextTrack.UNIVERSITY -> "Uni- und Amtskollokationen: Anträge, Fristen, Themen sauber verbinden"
                     },
                     interventionType = "AUTHENTIC_CONTEXT",
                     scaffoldedExamples = when (track) {
@@ -339,6 +374,13 @@ object ErrorPatternEngine {
                                 "in Kraft treten",
                                 "Geltung beanspruchen"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "einen Antrag einreichen (nicht: abgeben)",
+                                "eine Frist einhalten (nicht: schaffen)",
+                                "ein Thema eingrenzen (nicht: kleiner machen)",
+                                "eine Prüfung ablegen (nicht: machen)"
+                            )
                     },
                     transferSituations = when (track) {
                         ContextTrack.ENGINEERING ->
@@ -361,6 +403,11 @@ object ErrorPatternEngine {
                                 "Bericht: 'Die Analyse wurde durchgeführt, das Ergebnis liegt vor.'",
                                 "Argumentation: 'Die Regelung tritt in Kraft...'"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "E-Mail ans Prüfungsamt nur mit NV-Verbindungen: 'Ich reiche den Antrag ein...'",
+                                "Erklären Sie in der Lerngruppe: 'Ich habe das Thema eingegrenzt...'"
+                            )
                     },
                     redFlags = listOf(
                         "B2-Verben statt NV-Verbindungen: 'machen', 'tun', 'haben', 'geben'",
@@ -376,6 +423,7 @@ object ErrorPatternEngine {
                         ContextTrack.COACHING -> "Konjunktiv II für taktische Optionen, Konjunktiv I für Spielberichte"
                         ContextTrack.SOCIAL -> "Modalpartikeln für Zwischentöne & Abtönung im Gespräch"
                         ContextTrack.GENERAL -> "Wissenschaftliche Rhetorik: Distanzierung, Irrealität, Höflichkeit"
+                        ContextTrack.UNIVERSITY -> "Konjunktiv II für höfliche Anliegen am Amt, Konjunktiv I für Quellenwiedergabe"
                     },
                     interventionType = "VISUAL_EXPLANATION",
                     scaffoldedExamples = when (track) {
@@ -403,6 +451,12 @@ object ErrorPatternEngine {
                                 "Man *könnte* (KII) *einwenden*, *dass* das Risiko *zu* *hoch* *wäre*.",
                                 "*Zwar* *sei* (KI) *das* *Risiko* *bekannt*, *dennoch* *überwiege* (KI) *der* *Nutzen*."
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Ich *wäre* (KII) Ihnen *dankbar*, *wenn* Sie mir die Bescheinigung *zukommen* *ließen*.",
+                                "Müller *argumentiert*, die Bedingungen *seien* (KI) prekär.",
+                                "*Hätte* (KII) ich die Frist *gekannt*, *hätte* ich mich früher *angemeldet*."
+                            )
                     },
                     transferSituations = when (track) {
                         ContextTrack.ENGINEERING ->
@@ -425,6 +479,11 @@ object ErrorPatternEngine {
                                 "Distanzieren Sie: 'Es lasse sich zeigen, dass...'",
                                 "Konzedieren: 'Zwar sei das Risiko bekannt, dennoch...'"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Formulieren Sie drei höfliche Bitten ans Amt mit Konjunktiv II.",
+                                "Geben Sie die Kernaussage eines Artikels in indirekter Rede wieder."
+                            )
                     },
                     redFlags = listOf(
                         "Konjunktiv I statt II bei Irrealität: 'wäre' (nicht 'ist')",
@@ -440,6 +499,7 @@ object ErrorPatternEngine {
                         ContextTrack.COACHING -> "Handlungsbezogene Partizipien im Spielgeschehen (führend, einrückend, pressend)"
                         ContextTrack.SOCIAL -> "Alltägliche Partizipialkonstruktionen als Attributsatz-Ersatz"
                         ContextTrack.GENERAL -> "Standard Partizip I/II Kongruenz in geschriebenen C1-Texten"
+                        ContextTrack.UNIVERSITY -> "Akademische Partizipialattribute in Ordnungen und wissenschaftlichen Texten"
                     },
                     interventionType = "CONTRASTIVE_REPAIR",
                     scaffoldedExamples = when (track) {
@@ -467,6 +527,12 @@ object ErrorPatternEngine {
                                 "das [untersuchte] Phänomen (Partizip II, passiv)",
                                 "die [entsprechende] Regelung (Partizip I, aktiv)"
                             )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "die [in der Ordnung] [festgelegte] Frist (Partizip II, passiv, feminin)",
+                                "der [nachträglich] [eingereichte] Antrag (Partizip II, passiv, maskulin)",
+                                "die [das Thema] [einengende] Fragestellung (Partizip I, aktiv, feminin)"
+                            )
                     },
                     transferSituations = when (track) {
                         ContextTrack.ENGINEERING ->
@@ -488,6 +554,11 @@ object ErrorPatternEngine {
                             listOf(
                                 "Formulieren Sie: 'Die vorliegende Analyse zeigt...'",
                                 "Argumentieren Sie: 'Das untersuchte Phänomen deutet auf...'"
+                            )
+                        ContextTrack.UNIVERSITY ->
+                            listOf(
+                                "Übersetzen Sie einen Satz der Prüfungsordnung in Klartext.",
+                                "Formulieren Sie: 'Die eingereichte Bescheinigung wurde...'"
                             )
                     },
                     redFlags = listOf(

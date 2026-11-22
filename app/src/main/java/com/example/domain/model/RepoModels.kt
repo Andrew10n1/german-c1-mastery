@@ -41,6 +41,14 @@ enum class ContextTrack(
         titleDe = "Schwarzgelb Pressing & Jugend-Coaching",
         subtitleDe = "Gegenpressing im Halbraum, SV 1845 Training & Taktik",
         artworkRes = R.drawable.img_bvb_yellow_pitch
+    ),
+    UNIVERSITY(
+        id = "UNIVERSITY",
+        shortLabel = "Uni & Studium",
+        titleDe = "Uni, Ämter & Studienalltag",
+        subtitleDe = "Seminardiskussion, Prüfungsamt, WG & Konflikte",
+        // Placeholder artwork until the screens lane ships a teaching visual.
+        artworkRes = R.drawable.ctx_hero_studio
     );
 
     companion object {
@@ -244,6 +252,55 @@ data class FootballTacticalScenario(
     val correctIndex: Int,
     val coachingExplanation: String,
     val keyCommandToShout: String
+)
+
+/** Quality tier of one branching answer in a coaching-track roleplay. */
+enum class TrackBranchQuality {
+    INFORMAL_WEAK,
+    DEFENSIVE,
+    EXECUTIVE_C1
+}
+
+data class TrackRoleplayOption(
+    val id: String,
+    val textDe: String,
+    val quality: TrackBranchQuality,
+    val counterpartReactionDe: String,
+    val technicalRationaleDe: String
+)
+
+/**
+ * Coaching-track branching roleplay (doc 1 §9 P1). Authored content, marked
+ * as such; in-scenario dialogue keeps its natural register while the
+ * rationale copy addresses the learner as "du".
+ */
+data class TrackRoleplayScenario(
+    val id: String,
+    val contextTrack: ContextTrack,
+    val institutionBadge: String,
+    val interlocutorName: String,
+    val interlocutorRole: String,
+    val initialPromptDe: String,
+    val options: List<TrackRoleplayOption>,
+    /** Position in the track's continuing story arc; 0 = standalone. */
+    val arcBeat: Int = 0,
+    val arcBeatTitleDe: String = ""
+)
+
+/**
+ * The continuing story of one coaching track: the learner keeps one role,
+ * one recurring character returns, and scenarios form an ordered arc
+ * (Owner's Fluedy-style story steal, applied to the coaching tracks).
+ */
+data class TrackStoryArc(
+    val contextTrack: ContextTrack,
+    val protagonistRoleDe: String,
+    val recurringCharacterDe: String,
+    val arcTitleDe: String,
+    val arcSummaryDe: String,
+    /** Scenario ids in arc order. */
+    val beats: List<String>,
+    val isAiGenerated: Boolean = true
 )
 
 data class SituationAiFeedback(
