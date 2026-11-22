@@ -124,6 +124,37 @@ class BeatCardScreenshotTest {
         var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
     }
 
+    // Walks the pilot stages (deck, vocab, listening, video) until the reading stage is shown.
+    private fun walkPilotStagesToReading(unit: com.example.domain.model.RepoCurriculumUnit) {
+        val deck = unit.visualDeck
+        if (deck != null) {
+            compose.onNodeWithTag("unit_visual_deck").assertExists()
+            repeat(deck.steps.size) { compose.onNodeWithTag("visual_next_idea").performClick(); repeat(2) { settle() } }
+            val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.firstOrNull()
+            if (context != null) {
+                compose.onNodeWithText(context.c1Phrase.take(30), substring = true).performClick()
+                repeat(2) { settle() }
+            }
+            compose.onNodeWithTag("visual_to_recall").performClick()
+            repeat(2) { settle() }
+            compose.onNodeWithText(deck.microCheck.options[deck.microCheck.correctIndex].take(30), substring = true).performClick()
+            repeat(2) { settle() }
+            compose.onNodeWithTag("visual_to_puzzle").performClick()
+            repeat(2) { settle() }
+            compose.onNodeWithText("Weiter zum Wortschatz").performClick()
+            repeat(2) { settle() }
+        }
+        compose.onNodeWithTag("pilot_vocab_step").assertExists()
+        compose.onNodeWithText("Weiter zum Hören").performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        compose.onNodeWithText("Weiter zum Video").performClick()
+        repeat(2) { settle() }
+        compose.onNodeWithTag("pilot_video_step").assertExists()
+        compose.onNodeWithText("Weiter zum Text").performClick()
+        repeat(2) { settle() }
+    }
+
     private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat, stopAfterReopen: Boolean = false) {
         val result = Result()
         val scroll = androidx.compose.foundation.ScrollState(0)
@@ -143,6 +174,7 @@ class BeatCardScreenshotTest {
             }
         }
         settle()
+        beat.repoUnit?.let { walkPilotStagesToReading(it.unit) }
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         // Scroll through the passage, one viewport at a time.
         var step = 0
@@ -193,7 +225,7 @@ class BeatCardScreenshotTest {
 
     @Test fun visualLessonDeck() {
         val module = com.example.data.curriculum.C1VisualModulesData.modules.first()
-        val passage = repo.getReadingPassageById("unit_reading_s0-profile")!!
+        val passage = repo.getReadingPassageById("unit_reading_s0-profile")!! // for ids only
         val result = Result()
         val scroll = androidx.compose.foundation.ScrollState(0)
         lateinit var scope: CoroutineScope
@@ -203,7 +235,7 @@ class BeatCardScreenshotTest {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                         renderVisualLessonBeat(
-                            beat = beat(passage, null), module = module,
+                            beat = beat(null, null), module = module,
                             pillarColor = LocalVibePalette.current.primaryAccent,
                             onComplete = { result.completed++ }
                         )
@@ -234,7 +266,6 @@ class BeatCardScreenshotTest {
         next(); frame("card2_falle_shown")
         compose.onNodeWithTag("visual_deck_finish").performClick()
         repeat(2) { settle() }
-        frame("after_deck_reading")
     }
 
     @Test fun pilotUnitSessionS4Argument() {
@@ -318,7 +349,7 @@ class BeatCardScreenshotTest {
     @Test fun readingC1xReviseCohesion() = longPassageTest("unit_reading_c1x-revise-cohesion", "read_c1x_cohesion", 800)
 
     @Test fun readingS0ProfileFourQuestions() {
-        val passage = repo.getReadingPassageById("unit_reading_s0-profile")!!
+        val passage = repo.getReadingPassageById("unit_reading_s0-profile")!! // for ids only
         assertEquals(4, passage.comprehensionTasks.size)
         runReadingFlow("read_s0_profile", passage, beat(passage, null))
     }
