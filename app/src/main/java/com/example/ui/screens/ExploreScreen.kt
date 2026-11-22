@@ -180,7 +180,7 @@ fun ExploreScreen(
                         }
                         item {
                             ExploreFilterPill(
-                                label = "Gespeichert",
+                                label = "Gemerkt",
                                 selected = showSavedOnly,
                                 palette = palette,
                                 onClick = { showSavedOnly = !showSavedOnly }
@@ -242,7 +242,7 @@ fun ExploreScreen(
                             icon = AppIcon.READING
                         )
                         DsGhostAction(
-                            text = if (isSaved(featuredResource)) "Gespeichert ✓" else "Offline speichern",
+                            text = if (isSaved(featuredResource)) "Gemerkt ✓" else "Merken",
                             onClick = { onToggleSave(featuredResource) }
                         )
                     }
@@ -320,7 +320,7 @@ fun ExploreScreen(
             if (cachedResources.isNotEmpty() && !showSavedOnly) {
                 item {
                     DsSectionHeader(
-                        title = "Offline verfügbar",
+                        title = "Zuletzt geladen (Zwischenspeicher)",
                         trailing = { DsPill(text = "${cachedResources.size}", mood = DsMood.GOLD) }
                     )
                 }
@@ -581,7 +581,7 @@ private fun ExploreFeedCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     if (showOfflineBadge || resource.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED)) {
-                        DsPill(text = "Offline", mood = DsMood.GOLD)
+                        DsPill(text = "Zwischenspeicher", mood = DsMood.GOLD)
                     }
                 }
                 Text(

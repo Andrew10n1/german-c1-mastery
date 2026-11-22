@@ -587,7 +587,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 resources = GermanLearningResourceDiscovery.curatedForExplore(application),
                 feedFailures = emptyList()
             ),
-            savedResources = emptyList()
+            savedResources = loadSavedResources()
         )
     )
     val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
@@ -990,9 +990,46 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (resource.url in current.map { it.url }) {
             current.removeAll { it.url == resource.url }
         } else {
-            current.add(resource.copy(origin = com.example.data.resource.ResourceOrigin.CACHED_FEED))
+            current.add(resource)
         }
         _exploreState.update { it.copy(savedResources = current) }
+        persistSavedResources(current)
+    }
+
+    // "Merken" is a persisted bookmark list (title, source, link, summary). It does NOT
+    // download anything, so the UI never calls it offline.
+    private fun persistSavedResources(list: List<GermanLearningResource>) {
+        val arr = org.json.JSONArray()
+        list.forEach { r ->
+            arr.put(
+                org.json.JSONObject()
+                    .put("id", r.id).put("title", r.title).put("source", r.sourceName)
+                    .put("url", r.url).put("format", r.format.name).put("summary", r.summaryDe)
+                    .put("published", r.publishedAt ?: org.json.JSONObject.NULL)
+                    .put("access", r.accessNoteDe)
+            )
+        }
+        contentPrefs.edit().putString(SAVED_RESOURCES_KEY, arr.toString()).apply()
+    }
+
+    private fun loadSavedResources(): List<GermanLearningResource> {
+        val raw = contentPrefs.getString(SAVED_RESOURCES_KEY, null) ?: return emptyList()
+        return try {
+            val arr = org.json.JSONArray(raw)
+            (0 until arr.length()).mapNotNull { i ->
+                val o = arr.getJSONObject(i)
+                val format = runCatching { com.example.data.resource.GermanResourceFormat.valueOf(o.getString("format")) }
+                    .getOrNull() ?: return@mapNotNull null
+                GermanLearningResource(
+                    id = o.getString("id"), title = o.getString("title"), sourceName = o.getString("source"),
+                    url = o.getString("url"), format = format, summaryDe = o.optString("summary"),
+                    publishedAt = if (o.isNull("published")) null else o.optString("published"),
+                    relatedSkills = emptySet(), accessNoteDe = o.optString("access")
+                )
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 
     fun isResourceSaved(resource: GermanLearningResource): Boolean =
@@ -1840,3 +1877,5 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val aiQuiz: List<com.example.data.local.AiGeneratedQuizEntity>
     )
 }
+
+private const val SAVED_RESOURCES_KEY = "explore_saved_resources_v1"

@@ -31,7 +31,7 @@ fun VisualMemoryCard(
     pillarColor: Color,
     stabilityDays: Float,
     onRate: (Int) -> Unit,
-    onSpeak: () -> Unit,
+    onSpeak: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -49,7 +49,7 @@ fun VisualMemoryCard(
             }
             VisualMemoryBatteryBar(stabilityDays, pillarColor, modifier = Modifier.fillMaxWidth())
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onSpeak, modifier = Modifier.weight(1f)) { Text("Anhören") }
+                if (onSpeak != null) Button(onClick = onSpeak, modifier = Modifier.weight(1f)) { Text("Anhören") }
                 Button(onClick = { onRate(3) }, modifier = Modifier.weight(1f)) { Text("Gewusst") }
                 Button(onClick = { onRate(1) }, modifier = Modifier.weight(1f)) { Text("Nochmal") }
             }

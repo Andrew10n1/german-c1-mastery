@@ -247,7 +247,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEMORY -> {
-                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard) {
+                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, audioController) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -688,10 +688,16 @@ private fun renderVisualStoryBeat(
 
     val metaphor = com.example.ui.components.VisualMetaphor(
         type = metaphorType,
-        steps = (1..3).map { index ->
+        // Real exercise content only; blank fields are skipped rather than padded with filler.
+        steps = listOf(
+            "Lage" to exercise.germanInput.trim().let { if (it.length > 140) it.take(140).trimEnd() + "…" else it },
+            "Ausdruck" to (exercise.usefulExpressions.firstOrNull() ?: exercise.vocabulary.firstOrNull().orEmpty()),
+            "Muster" to exercise.grammarPatterns.firstOrNull().orEmpty(),
+            "Du sagst" to exercise.speakingTask.trim()
+        ).filter { it.second.isNotBlank() }.map { (label, text) ->
             com.example.ui.components.VisualMetaphorStep(
-                label = "Schritt $index",
-                description = "Visueller Schritt $index von 3 für ${beat.targetPillar.shortLabel}",
+                label = label,
+                description = text,
                 icon = "",
                 color = pillarColor
             )
@@ -713,6 +719,7 @@ private fun renderVisualMemoryBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRateCard: (C1VocabCard, Int) -> Unit,
+    audioController: HybridC1AudioController?,
     onComplete: () -> Unit
 ) {
     // Imprint-style mini-deck: every queued card for this pillar, one card
@@ -764,8 +771,11 @@ private fun renderVisualMemoryBeat(
                 onRateCard(entry.card, rating)
                 if (cardIndex >= deck.lastIndex) onComplete() else cardIndex++
             },
-            onSpeak = { /* TTS */ }
+            onSpeak = audioController?.let { audio -> { audio.speakPhrase(entry.card.expression) } }
         )
+        audioController?.errorMessage?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = LocalVibePalette.current.warningRed)
+        }
     }
 }
 
@@ -1475,28 +1485,6 @@ internal fun renderVisualMediaBeat(
                     }
 
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-
-                    // Visual progress indicator
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        (1..3).forEach { step ->
-                            Surface(
-                                modifier = Modifier.weight(1f).height(40.dp),
-                                shape = RoundedCornerShape(12.dp),
-                                color = if (step == 1) pillarColor else palette.elevatedSurface,
-                                border = BorderStroke(1.dp, if (step == 1) pillarColor else palette.borderStroke)
-                            ) {
-                                Box(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("Schritt $step", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = if (step == 1) com.example.ui.theme.contentColorOnAccent(pillarColor) else palette.textPrimary)
-                                }
-                            }
-                        }
-                    }
                 }
             }
 

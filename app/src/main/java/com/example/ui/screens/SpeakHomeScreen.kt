@@ -64,6 +64,7 @@ fun SpeakHomeScreen(
 ) {
     val palette = LocalVibePalette.current
     val voiceController = rememberGeminiLiveVoiceController()
+    val wordAudio = com.example.audio.rememberHybridC1AudioController()
     val task = controlState.remediationPlan
     val objective = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
@@ -164,14 +165,20 @@ fun SpeakHomeScreen(
             color = palette.cardSurface,
             border = BorderStroke(1.dp, palette.borderStroke)
         ) {
+            androidx.compose.foundation.layout.Column {
             LiveVoiceRoleplayDeck(
                 liveController = voiceController,
                 scenarioContextHint = contextHint,
-                onSpeakWord = {},
+                onSpeakWord = { word -> wordAudio.speakPhrase(word, speed = 0.85f) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(8.dp)
             )
+                wordAudio.errorMessage?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                }
+            }
         }
     }
 }
