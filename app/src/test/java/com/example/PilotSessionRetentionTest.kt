@@ -10,6 +10,8 @@ import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.PilotSessionRetention
 import com.example.domain.model.C1SkillDomain
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -178,5 +180,59 @@ class PilotSessionRetentionTest {
     fun `first sections write no progress backfill`() = runTest {
         controller.recordPilotSectionCheckpoint("unit_a", 1)
         assertNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
+    }
+
+    // --- Concurrency and repeat-callback invariants (hardening characterizations) ---
+    // These pin the INTENDED post-fix behavior. On unfixed code the repeat-media test
+    // fails deterministically (ABORT mastery-event insert) and the two launch-based
+    // tests are scheduling-sensitive; with the serialized check-then-write in place
+    // all three must pass on every run.
+
+    @Test
+    fun `same-day media quiz re-record keeps the first result and does not throw`() = runTest {
+        // A learner replaying the same unit's episode the same day must not crash on
+        // the deterministic observation/event id. First record of the day stands: a
+        // same-day replay is not fresh first-choice evidence.
+        controller.recordPilotMediaQuizResult(
+            unitId = "unit_a",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+            firstChoiceCorrect = mapOf(0 to true, 1 to false),
+            totalQuestions = 2
+        )
+        controller.recordPilotMediaQuizResult(
+            unitId = "unit_a",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+            firstChoiceCorrect = mapOf(0 to false, 1 to false),
+            totalQuestions = 2
+        )
+        val rows = db.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION")
+        assertEquals(1, rows.size)
+        assertEquals(50, rows.single().scorePercent)
+    }
+
+    @Test
+    fun `concurrent duplicate section advances record one checkpoint and do not throw`() = runTest {
+        // Fired back-to-back like the UI's fire-and-forget callbacks: both launches
+        // must survive, and exactly one checkpoint row may exist for the stage.
+        val first = launch { controller.recordPilotSectionCheckpoint("unit_a", 2) }
+        val second = launch { controller.recordPilotSectionCheckpoint("unit_a", 2) }
+        joinAll(first, second)
+
+        val rows = db.diagnosticDao().getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+        assertEquals(1, rows.size)
+        assertEquals(2, controller.getPilotResumeStage("unit_a"))
+    }
+
+    @Test
+    fun `back-to-back section advances never lower progress flags`() = runTest {
+        // The stage-5 write must never be overwritten by a stale stage-2
+        // read-modify-write: progress flags only ever rise, even under interleaving.
+        val advanced = launch { controller.recordPilotSectionCheckpoint("unit_a", 2) }
+        val finished = launch { controller.recordPilotSectionCheckpoint("unit_a", 5) }
+        joinAll(advanced, finished)
+
+        val progress = requireNotNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
+        assertTrue(progress.visualDone && progress.puzzleDone && progress.bookDone)
+        assertEquals(5, controller.getPilotResumeStage("unit_a"))
     }
 }

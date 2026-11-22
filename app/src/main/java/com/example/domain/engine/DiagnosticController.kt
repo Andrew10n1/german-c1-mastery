@@ -67,6 +67,7 @@ import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import org.json.JSONObject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -282,6 +283,7 @@ class DiagnosticController(
         lessonDao?.activateNext(lessonId, stageId) != null
 
     private val lessonAssessmentMutex = kotlinx.coroutines.sync.Mutex()
+    private val pilotRetentionLock = lessonAssessmentMutex // placeholder
 
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
@@ -3490,6 +3492,17 @@ class DiagnosticController(
     }
 
     /**
+     * Serializes the complete retention check/write/backfill sequences. Without it,
+     * concurrent ViewModel launches race the query-before-write guard and the
+     * monotonic progress backfill: both callers pass the guard, and the second
+     * insert hits mastery-event ABORT-on-conflict, or a stage-2 backfill stale-
+     * writes flags a stage-6 backfill just raised. Controller-scoped is the right
+     * lifetime: the production controller is app-scoped, and a process restart
+     * (fresh instance) serializes by definition.
+     */
+    private val pilotRetentionMutex = kotlinx.coroutines.sync.Mutex()
+
+    /**
      * Retention checkpoint for the staged pilot unit flow: records the highest stage the
      * learner reached so the flow can resume at the right section after an app restart.
      * Deliberately non-scored (isValid = false): a checkpoint is navigation evidence only
@@ -3499,27 +3512,29 @@ class DiagnosticController(
         ensureInitialized()
         require(unitId.isNotBlank())
         require(reachedStage in 1..PilotSessionRetention.STAGE_FINISHED)
-        // Idempotence: the deterministic observation id yields a deterministic
-        // mastery-event id, and mastery-event inserts are ABORT-on-conflict, so a
-        // repeated checkpoint for the same unit+stage must be skipped before writing.
-        val observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage)
-        val alreadyRecorded = dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
-            .any { it.observationId == observationId }
-        if (alreadyRecorded) return
-        recordLearningObservation(
-            observationId = observationId,
-            taskType = PilotSessionRetention.TASK_TYPE_PILOT_SECTION,
-            itemVersion = PilotSessionRetention.ITEM_VERSION_PILOT_FLOW,
-            pillar = null,
-            scorePercent = null,
-            dimensionsJson = PilotSessionRetention.checkpointDimensionsJson(unitId, reachedStage),
-            rawEvidenceJson = JSONObject().put("unitId", unitId).put("reachedStage", reachedStage).toString(),
-            evaluatorVersion = "pilot-retention-v1",
-            confidence = 1f,
-            isValid = false,
-            validityReason = PilotSessionRetention.VALIDITY_REASON_CHECKPOINT
-        )
-        backfillPilotUnitProgress(unitId, reachedStage)
+        pilotRetentionMutex.withLock {
+            // Idempotence: the deterministic observation id yields a deterministic
+            // mastery-event id, and mastery-event inserts are ABORT-on-conflict, so a
+            // repeated checkpoint for the same unit+stage must be skipped before writing.
+            val observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage)
+            val alreadyRecorded = dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+                .any { it.observationId == observationId }
+            if (alreadyRecorded) return@withLock
+            recordLearningObservation(
+                observationId = observationId,
+                taskType = PilotSessionRetention.TASK_TYPE_PILOT_SECTION,
+                itemVersion = PilotSessionRetention.ITEM_VERSION_PILOT_FLOW,
+                pillar = null,
+                scorePercent = null,
+                dimensionsJson = PilotSessionRetention.checkpointDimensionsJson(unitId, reachedStage),
+                rawEvidenceJson = JSONObject().put("unitId", unitId).put("reachedStage", reachedStage).toString(),
+                evaluatorVersion = "pilot-retention-v1",
+                confidence = 1f,
+                isValid = false,
+                validityReason = PilotSessionRetention.VALIDITY_REASON_CHECKPOINT
+            )
+            backfillPilotUnitProgress(unitId, reachedStage)
+        }
     }
 
     /**
@@ -3571,26 +3586,36 @@ class DiagnosticController(
         firstChoiceCorrect: Map<Int, Boolean>,
         totalQuestions: Int
     ) {
+        ensureInitialized()
         val score = ReadingCardEvidence.scorePercent(firstChoiceCorrect, totalQuestions) ?: return
-        recordLearningObservation(
-            observationId = "pilot_media_quiz_${mediaKind}_${unitId}_${currentEpochDay()}",
-            taskType = "MEDIA_COMPREHENSION",
-            itemVersion = "pilot-media-quiz-v1:$mediaKind:$unitId",
-            pillar = null,
-            scorePercent = score,
-            dimensionsJson = JSONObject(mapOf(
-                "correct" to firstChoiceCorrect.values.count { it },
-                "questions" to totalQuestions,
-                "firstChoiceOnly" to true,
-                "mediaKind" to mediaKind,
-                "unitId" to unitId
-            )).toString(),
-            rawEvidenceJson = JSONObject().put("unitId", unitId).put("mediaKind", mediaKind).toString(),
-            evaluatorVersion = "pilot-media-quiz-v1",
-            confidence = ReadingCardEvidence.reliability(totalQuestions),
-            isValid = true,
-            skillDomain = C1SkillDomain.LISTENING
-        )
+        pilotRetentionMutex.withLock {
+            // First record of the day only: the observation id is deterministic per
+            // unit+kind+day, so a repeated same-day replay would hit mastery-event
+            // ABORT-on-conflict - and replaying the same quiz is not fresh evidence.
+            val observationId = "pilot_media_quiz_${mediaKind}_${unitId}_${currentEpochDay()}"
+            val alreadyRecordedToday = dao.getAllObservationsForTask("MEDIA_COMPREHENSION")
+                .any { it.observationId == observationId }
+            if (alreadyRecordedToday) return@withLock
+            recordLearningObservation(
+                observationId = observationId,
+                taskType = "MEDIA_COMPREHENSION",
+                itemVersion = "pilot-media-quiz-v1:$mediaKind:$unitId",
+                pillar = null,
+                scorePercent = score,
+                dimensionsJson = JSONObject(mapOf(
+                    "correct" to firstChoiceCorrect.values.count { it },
+                    "questions" to totalQuestions,
+                    "firstChoiceOnly" to true,
+                    "mediaKind" to mediaKind,
+                    "unitId" to unitId
+                )).toString(),
+                rawEvidenceJson = JSONObject().put("unitId", unitId).put("mediaKind", mediaKind).toString(),
+                evaluatorVersion = "pilot-media-quiz-v1",
+                confidence = ReadingCardEvidence.reliability(totalQuestions),
+                isValid = true,
+                skillDomain = C1SkillDomain.LISTENING
+            )
+        }
     }
 
     suspend fun recordPersonalizedBeat(
