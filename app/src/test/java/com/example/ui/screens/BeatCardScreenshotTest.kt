@@ -17,6 +17,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
@@ -402,9 +404,17 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         shot("pilot_04_vocab")
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
-        unit.listeningEpisode?.quiz?.forEach { q ->
+        unit.listeningEpisode?.quiz?.forEachIndexed { qi, q ->
+            if (qi == 0) {
+                // Wrong-path evidence: first choice wrong shows Noch-pruefen feedback.
+                val wrongIndex = (q.correctIndex + 1) % q.options.size
+                revealAndClick(compose.onAllNodesWithText(q.options[wrongIndex])[0])
+                compose.onAllNodesWithText("Noch prüfen", substring = true)[0].assertExists()
+                shot("pilot_05_quiz_wrong")
+            }
             revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
         }
+        compose.onAllNodesWithText("Richtig", substring = true)[0].assertExists()
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         shot("pilot_05_listening")
@@ -428,9 +438,12 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         }
         // Stage 5: unaided recall — retrieval first, summary only after reveal.
         compose.onNodeWithTag("pilot_recall_step").assertExists()
+        compose.onNodeWithTag("pilot_recall_summary").assertDoesNotExist()
+        compose.onNodeWithText("Einheit abschließen").assertIsNotEnabled()
         compose.onNodeWithTag("pilot_recall_input").performTextInput("These mit Geltungsbedingung, drei Belege mit Quelle, staerkster Einwand, bedingtes Urteil mit sofern.")
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
+        compose.onNodeWithText("Einheit abschließen").assertIsEnabled()
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         shot("pilot_08_recall")
