@@ -100,6 +100,9 @@ import com.example.ui.components.VisualConceptInfographic
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.ds.DsCard
+import com.example.domain.model.ContextTrack
+import com.example.ui.components.UnitVisualLearningExperience
+import com.example.ui.components.InteractiveClauseSnapCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -237,7 +240,7 @@ fun VisualSessionBeat(
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
                             ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -541,16 +544,53 @@ internal fun renderVisualLessonBeat(
     pillarColor: Color,
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    audioController: HybridC1AudioController? = null,
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    // Teach first, visually: when a diagram lesson exists for this pillar it opens the beat
-    // as a swipeable card deck. The long text and its retrieval questions follow unchanged.
-    var visualDeckDone by remember(beat.id) { mutableStateOf(false) }
-    val hasPassage = (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage()) != null
-    if (hasPassage && module != null && !visualDeckDone) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-            VisualLessonDeck(module = module, finishText = "Weiter zum Text", onFinished = { visualDeckDone = true })
+    val unit = beat.repoUnit?.unit
+    val unitDeck = unit?.visualDeck
+    var unitDeckDone by remember(beat.id) { mutableStateOf(false) }
+    var showPuzzle by remember(beat.id) { mutableStateOf(false) }
+    var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
+    var readingDone by remember(beat.id) { mutableStateOf(false) }
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
+    if (unitDeck != null && !unitDeckDone) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (!showPuzzle) {
+                UnitVisualLearningExperience(
+                    deck = unitDeck,
+                    activeContextTrack = ContextTrack.GENERAL,
+                    accent = pillarColor,
+                    onSpeakLine = { line -> audioController?.speakPhrase(line) },
+                    onVisualStoryCompleted = {},
+                    onRecallCompleted = {},
+                    onProceedToPractice = { showPuzzle = true }
+                )
+            } else {
+                InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true })
+                DsGlowButton(text = "Weiter zum Text", onClick = { unitDeckDone = true }, mood = pillarMood(beat.targetPillar))
+                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
+            }
+        }
+        return
+    }
+    if (readingDone && unit != null) {
+        val episode = unit.listeningEpisode
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("HÖREN · PASSEND ZU „${unit.title}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                if (episode != null) {
+                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text("Externer Link zum Anbieter (${episode.url.substringAfter("://").substringBefore('/')}). Kein eingebettetes Audio; Inhalt nicht in der App geprüft.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    DsGhostAction(text = "Beitrag öffnen", onClick = { uriHandler.openUri(episode.url) })
+                } else {
+                    Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                }
+            }
+            DsGlowButton(text = "Einheit abschließen", onClick = onComplete, mood = pillarMood(beat.targetPillar))
         }
         return
     }
@@ -597,7 +637,7 @@ internal fun renderVisualLessonBeat(
                                         selected = null
                                     } else {
                                         onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
-                                        onComplete()
+                                        if (unit != null) readingDone = true else onComplete()
                                     }
                                 },
                                 mood = pillarMood(beat.targetPillar)
