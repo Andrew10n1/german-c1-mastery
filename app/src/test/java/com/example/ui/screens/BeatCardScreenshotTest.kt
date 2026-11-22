@@ -60,6 +60,7 @@ class BeatCardScreenshotTest {
 
     @Before
     fun freezeClock() {
+        org.junit.Assume.assumeTrue("screenshot workflow only", System.getenv("BEAT_SCREENSHOTS") != null)
         // Cards carry infinite animations (glow, pulse); with auto-advance on the
         // test never reports idle and captureToImage times out. Step time by hand.
         compose.mainClock.autoAdvance = false
