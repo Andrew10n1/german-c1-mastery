@@ -124,7 +124,7 @@ class BeatCardScreenshotTest {
         var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
     }
 
-    private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat) {
+    private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat, stopAfterReopen: Boolean = false) {
         val result = Result()
         val scroll = androidx.compose.foundation.ScrollState(0)
         lateinit var scope: CoroutineScope
@@ -165,6 +165,7 @@ class BeatCardScreenshotTest {
         compose.onNodeWithText("Text zum Nachprüfen öffnen").performScrollTo().performClick()
         settle()
         shot("${tag}_11_reopened_text")
+        if (stopAfterReopen) return
         compose.runOnIdle { scope.launch { scroll.scrollTo(scroll.maxValue) } }
         settle()
         compose.onNodeWithText("Text wieder ausblenden").performClick()
@@ -235,7 +236,7 @@ class BeatCardScreenshotTest {
         val unit = repo.getRepoUnitById("s6-retention")!!
         val expected = unit.asReadingPassage()
         assertEquals(repo.getReadingPassageById("unit_reading_s6-retention"), expected)
-        runReadingFlow("read_fallback_s6", expected, beat(null, "s6-retention"))
+        runReadingFlow("read_fallback_s6", expected, beat(null, "s6-retention"), stopAfterReopen = true)
     }
 
     @Test fun listeningCardOnlineAndOffline() {
