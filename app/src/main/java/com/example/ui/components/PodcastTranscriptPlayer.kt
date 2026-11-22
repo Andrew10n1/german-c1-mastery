@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.audio.HybridC1AudioController
@@ -77,6 +78,7 @@ fun PodcastPlayerCard(
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val asr = remember { PodcastLocalAsrRepository(context) }
 
@@ -146,6 +148,25 @@ fun PodcastPlayerCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = palette.textSecondary
             )
+            // Feed-level access terms (e.g. BR no-archive) + official companion link
+            val feedSpec = remember(episode?.feedId) {
+                episode?.let { PodcastRssClient.feedForId(it.feedId) }
+            }
+            feedSpec?.accessNoteDe?.let { note ->
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+            feedSpec?.companionUrl?.let { url ->
+                Text(
+                    text = "Offizielles Archiv / Manuskripte ↗",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.accentFor(DsMood.PRIMARY),
+                    modifier = Modifier.clickable { uriHandler.openUri(url) }
+                )
+            }
             when {
                 feedLoading -> Row(
                     verticalAlignment = Alignment.CenterVertically,

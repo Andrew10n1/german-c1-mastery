@@ -528,7 +528,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _exploreState = MutableStateFlow(
         ExploreUiState(
             report = ResourceDiscoveryReport(
-                resources = GermanLearningResourceDiscovery.curatedForExplore(),
+                resources = GermanLearningResourceDiscovery.curatedForExplore(application),
                 feedFailures = emptyList()
             ),
             savedResources = emptyList()
@@ -880,7 +880,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null
                 _exploreState.value = ExploreUiState(
-                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(), emptyList())
+                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(application), emptyList())
                 )
                 _learnerDataDeletionError.value = null
                 _offlineAssessmentQueueError.value = null

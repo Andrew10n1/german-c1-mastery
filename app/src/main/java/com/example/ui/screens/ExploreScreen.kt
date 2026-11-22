@@ -113,10 +113,12 @@ fun ExploreScreen(
 
     val featuredResource = resources.firstOrNull()
 
-    // Native reader for article formats; everything else keeps the external link
+    // Native reader for article formats — but never for preferOriginal
+    // cards (graphics/rights): those always open the original source.
     val openResource: (GermanLearningResource) -> Unit = { resource ->
-        if (resource.format == GermanResourceFormat.ARTICLE ||
-            resource.format == GermanResourceFormat.VISUAL_MAGAZINE
+        if (!resource.preferOriginal &&
+            (resource.format == GermanResourceFormat.ARTICLE ||
+                resource.format == GermanResourceFormat.VISUAL_MAGAZINE)
         ) {
             onOpenArticle(resource)
         } else {
@@ -230,7 +232,7 @@ fun ExploreScreen(
                             )
                         }
                         DsGlowButton(
-                            text = "Lesen",
+                            text = if (featuredResource.preferOriginal) "Original öffnen" else "Lesen",
                             onClick = { openResource(featuredResource) },
                             icon = AppIcon.READING
                         )
