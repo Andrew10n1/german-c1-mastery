@@ -3461,9 +3461,7 @@ class DiagnosticController(
                 "questions" to totalQuestions,
                 "firstChoiceOnly" to true
             )).toString(),
-            rawEvidenceJson = LearningEvidenceRules.buildRawEvidence(
-                extraFields = mapOf("passageId" to passageId)
-            ),
+            rawEvidenceJson = JSONObject().put("passageId", passageId).toString(),
             evaluatorVersion = "reading-card-v1",
             confidence = ReadingCardEvidence.reliability(totalQuestions),
             isValid = true,
