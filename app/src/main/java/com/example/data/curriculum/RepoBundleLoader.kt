@@ -25,6 +25,7 @@ import com.example.domain.model.RepoUnitContent
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.ReadingGloss
 import com.example.domain.model.SentenceSurgeryItem
+import com.example.domain.model.SurgeryStepSpanLink
 import com.example.domain.model.TappableWord
 import com.example.domain.model.TrackBranchQuality
 import com.example.domain.model.TrackCharacter
@@ -214,7 +215,9 @@ object RepoBundleLoader {
                         after = sg.optString("after"),
                         steps = sg.getJSONArray("steps").toStringList(),
                         beforeSpans = sg.toRoleSpans("beforeSpans", sg.optString("before")),
-                        afterSpans = sg.toRoleSpans("afterSpans", sg.optString("after"))
+                        afterSpans = sg.toRoleSpans("afterSpans", sg.optString("after")),
+                        stepSpanLinks = sg.toStepSpanLinks(),
+                        stepWhys = sg.optJSONArray("stepWhys").toStringList()
                     ),
                     motionSpec = UnitVisualMotionSpec(
                         style = UnitVisualMotionStyle.valueOf(motion.getString("style")),
@@ -686,6 +689,24 @@ object RepoBundleLoader {
     }
 
     /** Optional grammar-role spans; every span must literally occur in its sentence. */
+    private fun JSONObject.toStepSpanLinks(): List<SurgeryStepSpanLink> {
+        val arr = optJSONArray("stepSpans") ?: return emptyList()
+        val steps = getJSONArray("steps")
+        require(arr.length() == steps.length()) { "stepSpans must align with surgery steps." }
+        val beforeTexts = toRoleSpans("beforeSpans", optString("before")).map { it.text }.toSet()
+        val afterTexts = toRoleSpans("afterSpans", optString("after")).map { it.text }.toSet()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val link = SurgeryStepSpanLink(
+                before = o.optJSONArray("before").toStringList(),
+                after = o.optJSONArray("after").toStringList()
+            )
+            require(link.before.all { it in beforeTexts }) { "stepSpans before text must be an existing beforeSpan." }
+            require(link.after.all { it in afterTexts }) { "stepSpans after text must be an existing afterSpan." }
+            link
+        }
+    }
+
     private fun JSONObject.toRoleSpans(key: String, sentence: String): List<SentenceRoleSpan> {
         val arr = optJSONArray(key) ?: return emptyList()
         return (0 until arr.length()).map { i ->

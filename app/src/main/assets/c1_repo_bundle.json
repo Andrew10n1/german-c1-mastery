@@ -5245,6 +5245,42 @@
             "text": "verfolgt",
             "role": "PRAEDIKAT"
           }
+        ],
+        "stepSpans": [
+          {
+            "before": [
+              "bringt",
+              "bessere Spieler",
+              "hervor"
+            ],
+            "after": [
+              "erhöht",
+              "Entscheidungsdichte"
+            ]
+          },
+          {
+            "before": [],
+            "after": [
+              "zwar",
+              "jedoch"
+            ]
+          },
+          {
+            "before": [
+              "immer"
+            ],
+            "after": [
+              "nur, sofern",
+              "jede Einheit",
+              "einen klaren Schwerpunkt",
+              "verfolgt"
+            ]
+          }
+        ],
+        "stepWhys": [
+          "Nominalstil verdichtet: aus „bringt bessere Spieler hervor“ wird „erhöht die Entscheidungsdichte“ – der Vorgang wird zum prüfbaren Begriff.",
+          "„zwar … jedoch“ lädt den Gegenpunkt selbst ein, statt ihn zu überhören – die Stellungnahme wirkt geprüft, nicht einseitig.",
+          "„sofern“ ersetzt das absolute „immer“ durch eine überprüfbare Bedingung – die These bleibt, ihr Absolutheitsanspruch fällt."
         ]
       },
       "motion": {

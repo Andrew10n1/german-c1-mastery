@@ -375,6 +375,8 @@ fun SentenceSurgeryVisualCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    var selectedStep by remember(surgery.label) { mutableStateOf(-1) }
+    val stepLink = surgery.stepSpanLinks.getOrNull(selectedStep)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -412,29 +414,40 @@ fun SentenceSurgeryVisualCard(
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
-                    Text(roleHighlightedSentence(surgery.before, surgery.beforeSpans), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(roleHighlightedSentence(surgery.before, surgery.beforeSpans, stepLink?.before?.toSet()), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
             }
 
-            // Surgical Steps
+            // Surgical Steps: tap a step to isolate exactly which spans it changes.
             surgery.steps.forEachIndexed { i, step ->
+                val isSelected = selectedStep == i
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size) { selectedStep = if (isSelected) -1 else i }
+                        .background(if (isSelected) palette.goldAccent.copy(alpha = 0.12f) else Color.Transparent)
+                        .padding(vertical = 4.dp, horizontal = 4.dp)
+                        .testTag("surgery_step_$i")
                 ) {
                     Box(
                         modifier = Modifier
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(palette.goldAccent.copy(alpha = 0.18f)),
+                            .background(palette.goldAccent.copy(alpha = if (isSelected) 0.5f else 0.18f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text("${i + 1}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
                     }
                     Text(step, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                 }
+            }
+            surgery.stepWhys.getOrNull(selectedStep)?.let { why ->
+                Text(why, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("surgery_step_why"))
             }
 
             // After
@@ -446,7 +459,7 @@ fun SentenceSurgeryVisualCard(
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text(
-                        text = roleHighlightedSentence(surgery.after, surgery.afterSpans),
+                        text = roleHighlightedSentence(surgery.after, surgery.afterSpans, stepLink?.after?.toSet()),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
@@ -491,7 +504,7 @@ private fun grammarRoleColor(role: GrammarRole): Color = when (role) {
 }
 
 /** Colors each annotated role span's first occurrence inside the sentence. */
-private fun roleHighlightedSentence(sentence: String, spans: List<SentenceRoleSpan>) =
+private fun roleHighlightedSentence(sentence: String, spans: List<SentenceRoleSpan>, emphasis: Set<String>? = null) =
     buildAnnotatedString {
         append("„")
         append(sentence)
@@ -499,8 +512,12 @@ private fun roleHighlightedSentence(sentence: String, spans: List<SentenceRoleSp
         spans.forEach { span ->
             val start = sentence.indexOf(span.text)
             if (start >= 0) {
+                val dimmed = emphasis != null && span.text !in emphasis
                 addStyle(
-                    style = SpanStyle(color = grammarRoleColor(span.role), fontWeight = FontWeight.Bold),
+                    style = SpanStyle(
+                        color = grammarRoleColor(span.role).copy(alpha = if (dimmed) 0.30f else 1f),
+                        fontWeight = FontWeight.Bold
+                    ),
                     start = start + 1,
                     end = start + 1 + span.text.length
                 )

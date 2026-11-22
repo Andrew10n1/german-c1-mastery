@@ -525,6 +525,10 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         // composes when at least one span parsed, so this asserts data + parser + render.
         compose.onNodeWithTag("surgery_role_legend").assertExists()
         shot("surgery_00_role_colors")
+        // Step isolation: tapping step 3 dims unrelated spans and shows the why.
+        revealAndClick(compose.onNodeWithTag("surgery_step_2"))
+        compose.onNodeWithTag("surgery_step_why").assertExists()
+        shot("surgery_01_step_focus")
     }
 }
 

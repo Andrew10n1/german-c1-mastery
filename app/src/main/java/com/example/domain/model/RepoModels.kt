@@ -126,6 +126,12 @@ enum class GrammarRole(val labelDe: String) {
     NOMINALSTIL("Nominalstil")
 }
 
+/** Which spans of the before/after sentence one transformation step changes. */
+data class SurgeryStepSpanLink(
+    val before: List<String>,
+    val after: List<String>
+)
+
 data class SentenceSurgeryItem(
     val label: String,
     val before: String,
@@ -133,7 +139,10 @@ data class SentenceSurgeryItem(
     val after: String,
     val steps: List<String>,
     val beforeSpans: List<SentenceRoleSpan> = emptyList(),
-    val afterSpans: List<SentenceRoleSpan> = emptyList()
+    val afterSpans: List<SentenceRoleSpan> = emptyList(),
+    // Optional per-step manipulation data: which spans each step touches and why.
+    val stepSpanLinks: List<SurgeryStepSpanLink> = emptyList(),
+    val stepWhys: List<String> = emptyList()
 )
 
 enum class UnitVisualMotionStyle {
