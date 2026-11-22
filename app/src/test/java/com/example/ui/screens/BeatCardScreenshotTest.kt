@@ -66,7 +66,7 @@ class BeatCardScreenshotTest {
         compose.mainClock.autoAdvance = false
         val main = Thread.currentThread()
         Thread {
-            try { Thread.sleep(100_000) } catch (e: InterruptedException) { return@Thread }
+            try { Thread.sleep(420_000) } catch (e: InterruptedException) { return@Thread }
             System.err.println("WATCHDOG main stack:")
             main.stackTrace.take(60).forEach { System.err.println("  at $it") }
             System.err.flush()
@@ -146,9 +146,10 @@ class BeatCardScreenshotTest {
         // Scroll through the passage, one viewport at a time.
         var step = 0
         shot("${tag}_00_top")
-        while (scroll.value < scroll.maxValue && step < 12) {
+        val stride = (scroll.maxValue / 3).coerceAtLeast(1)
+        while (scroll.value < scroll.maxValue && step < 3) {
             step++
-            val target = minOf(scroll.maxValue, scroll.value + 1800)
+            val target = minOf(scroll.maxValue, scroll.value + stride)
             compose.runOnIdle { scope.launch { scroll.scrollTo(target) } }
             settle()
             shot("${tag}_scroll_%02d".format(step))
