@@ -880,7 +880,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null
                 _exploreState.value = ExploreUiState(
-                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(application), emptyList())
+                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(getApplication()), emptyList())
                 )
                 _learnerDataDeletionError.value = null
                 _offlineAssessmentQueueError.value = null
