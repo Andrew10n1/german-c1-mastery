@@ -27,18 +27,21 @@ object ThemeAppIcon {
 
     /**
      * Enables [targetAlias] first, then disables the rest, so the app is never without a launcher
-     * entry. A no-op for aliases already in the right state. Failures are swallowed on purpose:
-     * a missing icon swap must never crash the app.
+     * entry. A no-op for aliases already in the right state. Returns true only when the final state
+     * was verified; a failed swap never crashes the app, the caller must surface it.
      */
-    fun apply(context: Context, style: AccentStyle, useThemeIcon: Boolean) {
+    fun apply(context: Context, style: AccentStyle, useThemeIcon: Boolean): Boolean {
         val pm = context.packageManager
         val target = targetAlias(style, useThemeIcon)
-        runCatching {
+        return runCatching {
             if (!isEnabled(pm, context, target)) setState(pm, context, target, true)
             AccentStyle.entries.map { aliasFor(it) }.filter { it != target }.forEach { other ->
                 if (isEnabled(pm, context, other)) setState(pm, context, other, false)
             }
-        }
+            // Verify, do not assume: exactly the target alias must be enabled now.
+            isEnabled(pm, context, target) &&
+                AccentStyle.entries.map { aliasFor(it) }.filter { it != target }.none { isEnabled(pm, context, it) }
+        }.getOrDefault(false)
     }
 
     private fun isEnabled(pm: PackageManager, context: Context, cls: String): Boolean =

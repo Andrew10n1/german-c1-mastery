@@ -269,13 +269,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun selectAccentStyle(style: AccentStyle) {
         _accentStyle.value = style
         contentPrefs.edit().putString("accent_style", style.id).apply()
-        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, _themeIconEnabled.value)
+        if (_themeIconEnabled.value) {
+            _themeIconError.value = !com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, true)
+        }
     }
 
+    private val _themeIconError = MutableStateFlow(false)
+    val themeIconError: StateFlow<Boolean> = _themeIconError.asStateFlow()
+
     fun setThemeIconEnabled(enabled: Boolean) {
-        _themeIconEnabled.value = enabled
-        contentPrefs.edit().putBoolean("theme_icon_enabled", enabled).apply()
-        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, enabled)
+        val ok = com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, enabled)
+        _themeIconError.value = !ok
+        // Only claim the switch when the system confirmed it; otherwise fall back to the Standard icon state.
+        val effective = enabled && ok
+        _themeIconEnabled.value = effective
+        contentPrefs.edit().putBoolean("theme_icon_enabled", effective).apply()
+        if (!ok) com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, false)
     }
     private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()

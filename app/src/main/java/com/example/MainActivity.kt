@@ -158,6 +158,7 @@ fun GermanC1AppRoot(
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
     val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
+    val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
     val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
     val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
     val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
@@ -584,6 +585,7 @@ fun GermanC1AppRoot(
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,
                                 themeIconEnabled = themeIconEnabled,
+                                themeIconError = themeIconError,
                                 onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,

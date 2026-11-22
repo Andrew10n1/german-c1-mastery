@@ -172,6 +172,7 @@ fun ProfileScreen(
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onSelectAccentStyle: (AccentStyle) -> Unit = {},
     themeIconEnabled: Boolean = false,
+    themeIconError: Boolean = false,
     onThemeIconEnabledChange: (Boolean) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
@@ -406,9 +407,10 @@ fun ProfileScreen(
                         color = palette.textPrimary
                     )
                     Text(
-                        text = "Dein Stil als App-Icon nutzen. Der Launcher braucht danach einen Moment zum Aktualisieren.",
+                        text = if (themeIconError) "Das Icon konnte nicht gewechselt werden. Das Standard-Icon bleibt aktiv."
+                        else "Dein Stil als App-Icon nutzen. Der Launcher braucht danach einen Moment zum Aktualisieren.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        color = if (themeIconError) palette.warningRed else palette.textSecondary
                     )
                 }
                 androidx.compose.material3.Switch(
