@@ -12,16 +12,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
+import com.example.ui.components.TappableGermanText
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1Pillar
@@ -401,7 +405,10 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         // #8: the transformation puzzle is genuinely manipulated, not only rendered:
         // a wrong tile order is rejected with the rule shown, the correct order solves.
         val puzzle = deck.clausePuzzle
-        puzzle.tiles.indices.reversed().forEach { tapTag("puzzle_tile_$it") }
+        // Deterministic wrong order: the target's last tile first. This never
+        // equals targetOrder (first element differs), independent of tile listing.
+        val wrongTiles = listOf(puzzle.targetOrder.last()) + puzzle.targetOrder.dropLast(1)
+        wrongTiles.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
         tapText("Prüfen")
         compose.onNodeWithText("Ziel-Reihenfolge:", substring = true).assertExists()
         tapText("Reset")
@@ -693,6 +700,13 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         val result = Result()
         val scroll = renderPilot(4, result)
         revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
+        // Reading surface state handling (#11): hidden during retrieval,
+        // re-openable for checking, hideable again - the questions stay usable.
+        compose.onNodeWithTag("pilot_reading_text").assertDoesNotExist()
+        revealAndClick(compose.onNodeWithText("Text zum Nachprüfen öffnen", substring = true))
+        compose.onNodeWithTag("pilot_reading_text").assertExists()
+        revealAndClick(compose.onNodeWithText("Text wieder ausblenden", substring = true))
+        compose.onNodeWithTag("pilot_reading_text").assertDoesNotExist()
         passage.comprehensionTasks.forEachIndexed { index, task ->
             revealAndClick(compose.onAllNodesWithText(task.options[task.correctIndex])[0])
             val last = index == passage.comprehensionTasks.lastIndex
@@ -709,5 +723,80 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         tapText("Einheit abschließen")
         assertEquals(1, result.completed)
         assertEquals(passage.id, result.recorded?.first)
+    }
+
+    @Test fun pilotHighlightedWordTapOpensCuratedGloss() {
+        // #11 pilot interaction: in the REAL reading beat, tapping a highlighted
+        // key term must expand its curated annotation below (tap -> termIndex ->
+        // openGloss); tapping an unmarked word must not open any gloss.
+        val result = Result()
+        renderPilot(4, result)
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val glosses = unit.content.readingGlosses
+        assertTrue(glosses.isNotEmpty())
+        fun glossOpen(i: Int) = compose.onAllNodesWithTag("pilot_gloss_explanation_$i", useUnmergedTree = true)
+            .fetchSemanticsNodes().isNotEmpty()
+        // Negative control: first word of the passage is not a marked term.
+        compose.onNodeWithTag("pilot_reading_text").performTouchInput {
+            click(androidx.compose.ui.geometry.Offset(6f, 6f))
+        }
+        settle()
+        glosses.indices.forEach { i -> assertTrue("gloss $i opened from unmarked word", !glossOpen(i)) }
+        // Positive: scan the text rows around the earliest highlighted span until
+        // a marked word is hit; exactly its curated annotation may open.
+        val passage = unit.asReadingPassage()
+        val spans = com.example.domain.vocabulary.ReadingHighlights.spans(passage.text, glosses.map { it.word })
+        assertTrue(spans.isNotEmpty())
+        val firstSpan = spans.minBy { it.start }
+        val node = compose.onNodeWithTag("pilot_reading_text").fetchSemanticsNode()
+        val w = node.size.width.toFloat()
+        val h = node.size.height.toFloat()
+        // Rough vertical estimate: uniform body text => span offset fraction ~= row fraction.
+        val estY = (firstSpan.start.toFloat() / passage.text.length) * h
+        var opened = -1
+        var y = (estY - 60f).coerceAtLeast(4f)
+        val yEnd = (estY + 90f).coerceAtMost(h - 2f)
+        scan@ while (y <= yEnd) {
+            var x = 8f
+            while (x < w - 4f) {
+                compose.onNodeWithTag("pilot_reading_text").performTouchInput {
+                    click(androidx.compose.ui.geometry.Offset(x, y))
+                }
+                settle()
+                for (i in glosses.indices) if (glossOpen(i)) { opened = i; break@scan }
+                x += 36f
+            }
+            y += 12f
+        }
+        assertTrue("no highlighted-word tap opened a curated gloss (estY=$estY of h=$h)", opened >= 0)
+        // Existing lookup path still fires for the same tap (callback reached the beat).
+        // Covered directly by highlightedWordTapKeepsWordLookupIntact on the component.
+    }
+
+    @Test fun highlightedWordTapKeepsWordLookupIntact() {
+        // #11: a tap on a highlighted key term must still deliver the exact word
+        // and its sentence to the existing lookup flow - highlight spans are
+        // visual only and must not shift tap offsets.
+        var tappedWord: String? = null
+        var tappedSentence: String? = null
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    TappableGermanText(
+                        text = "Rückgrat trägt alles.",
+                        onWordTapped = { word, sentence -> tappedWord = word; tappedSentence = sentence },
+                        highlightedWords = listOf("Rückgrat"),
+                        modifier = Modifier.testTag("highlight_surface")
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithTag("highlight_surface").performTouchInput {
+            click(androidx.compose.ui.geometry.Offset(6f, 6f))
+        }
+        settle()
+        assertEquals("Rückgrat", tappedWord)
+        assertEquals("Rückgrat trägt alles.", tappedSentence)
     }
 }
