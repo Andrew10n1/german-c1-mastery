@@ -43,15 +43,45 @@ import com.example.ui.theme.SpectralReadingFamily
  * The pager/shell that hosts these scenes is decided separately.
  */
 
+/**
+ * speakerId is the stable character key across scenes (content lane maps its
+ * TrackDialogueLine speakers to it). It drives the stable voice and avatar
+ * color, so one character always sounds and looks the same - the "series"
+ * feeling. Scene art per character depends on the art-generation pass.
+ */
 data class StoryLine(
     val speakerName: String?,
-    val text: String
+    val text: String,
+    val speakerId: String? = null
 )
 
 data class StoryWordVerdict(
     val word: String,
     val pronouncedOk: Boolean
 )
+
+private val STORY_VOICE_POOL = listOf("Charon", "Aoede", "Kore", "Fenrir", "Puck", "Leda", "Orus", "Zephyr")
+
+/** Deterministic per-character Gemini TTS voice, stable across scenes. */
+fun stableVoiceForCharacter(speakerId: String): String =
+    STORY_VOICE_POOL[kotlin.math.abs(speakerId.hashCode()) % STORY_VOICE_POOL.size]
+
+private val CHARACTER_COLOR_POOL = listOf(0xFFD5FF55, 0xFF7FB8C9, 0xFFC9A0DC, 0xFFE0B084, 0xFF9BC9A8, 0xFFD9A0A0)
+
+/** Deterministic avatar color per character; real art replaces this later. */
+fun stableColorForCharacter(speakerId: String): Color =
+    Color(CHARACTER_COLOR_POOL[kotlin.math.abs(speakerId.hashCode()) % CHARACTER_COLOR_POOL.size])
+
+/**
+ * Karaoke approximation: the TTS stream carries no word timestamps, so the
+ * active word is estimated from playback progress. Honest approximation,
+ * not a measured alignment.
+ */
+fun karaokeActiveWordCount(positionMs: Int, durationMs: Int, wordCount: Int): Int {
+    if (durationMs <= 0 || wordCount <= 0) return 0
+    val ratio = (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
+    return (ratio * wordCount).toInt().coerceIn(0, wordCount)
+}
 
 sealed interface StoryScene {
     val id: String
@@ -79,7 +109,8 @@ sealed interface StoryScene {
 fun TappableStoryText(
     text: String,
     onWordTapped: (word: String, sentence: String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    karaokeActiveWords: Int = 0
 ) {
     val palette = LocalVibePalette.current
     val words = text.split(" ")
@@ -90,7 +121,8 @@ fun TappableStoryText(
                     withStyle(
                         SpanStyle(
                             fontFamily = SpectralReadingFamily,
-                            textDecoration = TextDecoration.Underline
+                            textDecoration = TextDecoration.Underline,
+                            color = if (index < karaokeActiveWords) palette.primaryAccent else palette.textPrimary
                         )
                     ) { append(word) }
                     if (index < words.lastIndex) append(" ")
@@ -116,13 +148,14 @@ fun TappableStoryText(
 }
 
 @Composable
-private fun StorySpeakerChip(name: String) {
+private fun StorySpeakerChip(name: String, speakerId: String?) {
     val palette = LocalVibePalette.current
+    val chipColor = speakerId?.let { stableColorForCharacter(it) } ?: palette.primaryAccent
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
-        Surface(shape = CircleShape, color = palette.primaryAccent, modifier = Modifier.size(22.dp)) {
+        Surface(shape = CircleShape, color = chipColor, modifier = Modifier.size(22.dp)) {
             Box(contentAlignment = Alignment.Center) {
                 Text(
                     name.take(1).uppercase(),
@@ -134,7 +167,7 @@ private fun StorySpeakerChip(name: String) {
         Text(
             name,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent
+            color = chipColor
         )
     }
 }
@@ -149,7 +182,10 @@ fun FullBleedSceneView(
     isAudioPlaying: Boolean,
     onToggleAudio: () -> Unit,
     onWordTapped: (word: String, sentence: String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    playbackPositionMs: Int = 0,
+    playbackDurationMs: Int = 0,
+    activeLineIndex: Int = 0
 ) {
     val palette = LocalVibePalette.current
     Box(modifier = modifier.fillMaxSize().testTag("story_scene_${scene.id}")) {
@@ -210,10 +246,13 @@ fun FullBleedSceneView(
                 .padding(horizontal = DsSpace.md)
                 .padding(bottom = 72.dp)
         ) {
-            scene.lines.forEach { line ->
+            scene.lines.forEachIndexed { lineIndex, line ->
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    line.speakerName?.let { StorySpeakerChip(it) }
-                    TappableStoryText(text = line.text, onWordTapped = onWordTapped)
+                    line.speakerName?.let { StorySpeakerChip(it, line.speakerId) }
+                    val karaoke = if (lineIndex == activeLineIndex) {
+                        karaokeActiveWordCount(playbackPositionMs, playbackDurationMs, line.text.split(" ").size)
+                    } else 0
+                    TappableStoryText(text = line.text, onWordTapped = onWordTapped, karaokeActiveWords = karaoke)
                 }
             }
         }

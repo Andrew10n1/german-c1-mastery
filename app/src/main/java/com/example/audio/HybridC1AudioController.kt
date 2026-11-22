@@ -100,7 +100,8 @@ class HybridC1AudioController(
 
     fun speakPhrase(
         phrase: String,
-        speed: Float = 1.0f
+        speed: Float = 1.0f,
+        voice: String? = null
     ) {
         val trimmed = phrase.trim()
         if (trimmed.isEmpty()) return
@@ -118,7 +119,7 @@ class HybridC1AudioController(
             activeKey = key
             engineBadge = "Gemini 3.8 Studio · Einzelstimme"
             try {
-                val wavFile = getOrGenerateSingleVoiceWav(trimmed)
+                val wavFile = getOrGenerateSingleVoiceWav(trimmed, voice)
                 playLocalWavFile(wavFile, speed)
             } catch (e: CancellationException) {
                 throw e
@@ -274,7 +275,7 @@ class HybridC1AudioController(
         return cachedFile
     }
 
-    private suspend fun getOrGenerateSingleVoiceWav(phrase: String): File {
+    private suspend fun getOrGenerateSingleVoiceWav(phrase: String, voice: String? = null): File {
         val cacheKey = sha256("single_v2_$phrase")
         val cachedFile = File(cacheDir, "$cacheKey.wav")
         if (cachedFile.exists() && cachedFile.length() > 128L) {
@@ -288,7 +289,7 @@ class HybridC1AudioController(
                         text = "Lies diesen deutschen Satz klar, idiomatisch und mit natürlicher Betonung vor:\n$phrase"
                     )
                 ),
-                voices = mapOf("single" to "Charon")
+                voices = mapOf("single" to (voice ?: "Charon"))
             )
         }
 
