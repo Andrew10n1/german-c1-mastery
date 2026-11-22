@@ -406,10 +406,10 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         unit.listeningEpisode?.quiz?.forEachIndexed { qi, q ->
             if (qi == 0) {
-                // Wrong-path evidence: first choice wrong shows Noch-pruefen feedback.
+                // Wrong-path evidence: first choice wrong shows the correction feedback.
                 val wrongIndex = (q.correctIndex + 1) % q.options.size
                 revealAndClick(compose.onAllNodesWithText(q.options[wrongIndex])[0])
-                compose.onAllNodesWithText("Noch prüfen", substring = true)[0].assertExists()
+                compose.onAllNodesWithText("Nicht ganz", substring = true)[0].assertExists()
                 shot("pilot_05_quiz_wrong")
             }
             revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
