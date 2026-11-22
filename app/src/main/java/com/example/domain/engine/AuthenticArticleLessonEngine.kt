@@ -151,10 +151,19 @@ object AuthenticArticleLessonEngine {
             adaptiveProductionPrompts = listOf(prompt),
             authenticLessonId = lessonKey,
             authenticLessonStageId = "${lessonKey}_stage_$ordinal",
-            authenticLessonStageOrdinal = ordinal
+            authenticLessonStageOrdinal = ordinal,
+            // Topic imagery propagates from the anchor resource only when it
+            // carries one; the renderer falls back to the icon band and never
+            // substitutes stock. Credit rides with the image, always.
+            anchorImageUrl = article.imageUrl,
+            anchorImageCreditDe = article.imageUrl?.let { article.imageCreditDe ?: article.sourceName }
         )
 
-        val sourceRole = article.roleDe?.takeIf { it.isNotBlank() } ?: article.summaryDe
+        // Normalize to a terminated sentence: roleDe values like "Argumentation"
+        // would otherwise concatenate with the next sentence on screen.
+        val sourceRole = (article.roleDe?.takeIf { it.isNotBlank() } ?: article.summaryDe)
+            .trim()
+            .let { if (it.endsWith('.') || it.endsWith('!') || it.endsWith('?')) it else "$it." }
 
         val discover = stageBeat(
             ordinal = 0,

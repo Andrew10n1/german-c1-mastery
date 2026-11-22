@@ -58,7 +58,12 @@ data class GermanLearningResource(
     val practiceTier: String? = null,
     val preferOriginal: Boolean = false,
     val licenceUrl: String? = null,
-    val companionUrl: String? = null
+    val companionUrl: String? = null,
+    // Topic image for visual-first cards (Owner's visual rule: real imagery,
+    // not icon bands). Curated entries may pin a known-good image; feed items
+    // fill it from og:image at fetch time. No licenceUrl/credit, no render.
+    val imageUrl: String? = null,
+    val imageCreditDe: String? = null
 )
 
 data class ResourceDiscoveryReport(

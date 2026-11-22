@@ -218,6 +218,46 @@ class AuthenticArticleLessonEngineTest {
     }
 
     @Test
+    fun `article image propagates to article-anchored beats with credit defaulting to source name`() {
+        val withImage = resource("img").copy(imageUrl = "https://example.de/img/teaser.jpg")
+        val plan = AuthenticArticleLessonEngine.assemble(withImage, missions.first(), emptySet(), 20780L)
+        val staged = plan.beats.filter { it.authenticLessonStageId != null }
+        assertTrue(staged.isNotEmpty())
+        val articleBeats = staged.filter { it.beatType != DailyBeatType.NATIVE_MEDIA_IMMERSION }
+        assertTrue(articleBeats.isNotEmpty())
+        articleBeats.forEach {
+            assertEquals("https://example.de/img/teaser.jpg", it.anchorImageUrl)
+            assertEquals("Quelle-img", it.anchorImageCreditDe)
+        }
+        // The listening beat is anchored to the mission's own source, so it
+        // must not wear the article's image (honest attribution); the
+        // renderer falls back to the icon band.
+        staged.filter { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }.forEach {
+            assertNull(it.anchorImageUrl)
+            assertNull(it.anchorImageCreditDe)
+        }
+    }
+
+    @Test
+    fun `no article image means no anchor image and no credit`() {
+        val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
+        plan.beats.forEach {
+            assertNull(it.anchorImageUrl)
+            assertNull(it.anchorImageCreditDe)
+        }
+    }
+
+    @Test
+    fun `source role without trailing punctuation renders as a terminated sentence`() {
+        // Fixture roleDe is "Rolle <id>" with no period; the context line must
+        // not concatenate with the following sentence on screen.
+        val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
+        val discover = plan.beats.first { it.authenticLessonStageOrdinal == 0 }
+        val context = discover.adaptiveProductionPrompts.first().contextDe
+        assertTrue(context.contains("Rolle a1. Den vollständigen Beitrag"))
+    }
+
+    @Test
     fun `different days produce different beat ids`() {
         val a = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
         val b = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20781L)
