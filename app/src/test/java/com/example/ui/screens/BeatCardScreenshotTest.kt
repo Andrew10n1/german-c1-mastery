@@ -124,35 +124,38 @@ class BeatCardScreenshotTest {
         var recorded: Triple<String, Map<Int, Boolean>, Int>? = null
     }
 
+    // Off-screen nodes inside the scrollable host silently swallow injected touches,
+    // so always scroll the target into view before clicking.
+    private fun tapText(text: String) {
+        compose.onNodeWithText(text, substring = true).performScrollTo().performClick()
+        repeat(2) { settle() }
+    }
+    private fun tapTag(tag: String) {
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
+        repeat(2) { settle() }
+    }
+
     // Walks the pilot stages (deck, vocab, listening, video) until the reading stage is shown.
     private fun walkPilotStagesToReading(unit: com.example.domain.model.RepoCurriculumUnit) {
         val deck = unit.visualDeck
         if (deck != null) {
             compose.onNodeWithTag("unit_visual_deck").assertExists()
-            repeat(deck.steps.size) { compose.onNodeWithTag("visual_next_idea").performClick(); repeat(2) { settle() } }
+            repeat(deck.steps.size) { tapTag("visual_next_idea") }
             val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.firstOrNull()
             if (context != null) {
-                compose.onNodeWithText(context.c1Phrase.take(30), substring = true).performClick()
-                repeat(2) { settle() }
+                tapText(context.c1Phrase.take(30))
             }
-            compose.onNodeWithTag("visual_to_recall").performClick()
-            repeat(2) { settle() }
-            compose.onNodeWithText(deck.microCheck.options[deck.microCheck.correctIndex].take(30), substring = true).performClick()
-            repeat(2) { settle() }
-            compose.onNodeWithTag("visual_to_puzzle").performClick()
-            repeat(2) { settle() }
-            compose.onNodeWithText("Weiter zum Wortschatz").performClick()
-            repeat(2) { settle() }
+            tapTag("visual_to_recall")
+            tapText(deck.microCheck.options[deck.microCheck.correctIndex].take(30))
+            tapTag("visual_to_puzzle")
+            tapText("Weiter zum Wortschatz")
         }
         compose.onNodeWithTag("pilot_vocab_step").assertExists()
-        compose.onNodeWithText("Weiter zum Hören").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
-        compose.onNodeWithText("Weiter zum Video").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Video")
         compose.onNodeWithTag("pilot_video_step").assertExists()
-        compose.onNodeWithText("Weiter zum Text").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Text")
     }
 
     private fun runReadingFlow(tag: String, passage: C1ReadingPassage, beat: DailySessionBeat, stopAfterReopen: Boolean = false) {
@@ -294,34 +297,26 @@ class BeatCardScreenshotTest {
         // Stage 0: the unit's own visual deck.
         compose.onNodeWithTag("unit_visual_deck").assertExists()
         shot("pilot_00_deck_idea1")
-        repeat(deck.steps.size) { compose.onNodeWithTag("visual_next_idea").performClick(); repeat(2) { settle() } }
+        repeat(deck.steps.size) { tapTag("visual_next_idea") }
         shot("pilot_01_deck_context")
         val context = deck.contextTransforms[com.example.domain.model.ContextTrack.GENERAL] ?: deck.contextTransforms.values.first()
-        compose.onNodeWithText(context.c1Phrase.take(30), substring = true).performClick()
-        repeat(2) { settle() }
-        compose.onNodeWithTag("visual_to_recall").performClick()
-        repeat(2) { settle() }
-        compose.onNodeWithText(deck.microCheck.options[deck.microCheck.correctIndex].take(30), substring = true).performClick()
-        repeat(2) { settle() }
+        tapText(context.c1Phrase.take(30))
+        tapTag("visual_to_recall")
+        tapText(deck.microCheck.options[deck.microCheck.correctIndex].take(30))
         shot("pilot_02_deck_recall")
-        compose.onNodeWithTag("visual_to_puzzle").performClick()
-        repeat(2) { settle() }
+        tapTag("visual_to_puzzle")
         shot("pilot_03_puzzle")
-        compose.onNodeWithText("Weiter zum Wortschatz").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Wortschatz")
         // Stage 1: vocabulary from the lesson and the verified video.
         compose.onNodeWithTag("pilot_vocab_step").assertExists()
         shot("pilot_04_vocab")
-        compose.onNodeWithText("Weiter zum Hören").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         shot("pilot_05_listening")
-        compose.onNodeWithText("Weiter zum Video").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Video")
         compose.onNodeWithTag("pilot_video_step").assertExists()
         shot("pilot_06_video")
-        compose.onNodeWithText("Weiter zum Text").performClick()
-        repeat(2) { settle() }
+        tapText("Weiter zum Text")
         // Stage 4: reading with retrieval questions.
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         shot("pilot_07_reading")
