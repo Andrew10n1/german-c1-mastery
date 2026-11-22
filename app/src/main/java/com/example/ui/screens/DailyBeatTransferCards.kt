@@ -433,6 +433,7 @@ internal fun EmbeddedTextbookBlueprintBeat(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StintCompletedCard(
     completedCount: Int,
