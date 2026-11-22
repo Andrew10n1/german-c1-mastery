@@ -96,6 +96,10 @@
         {
           "register": "Sachlich im Kolloquium",
           "text": "Die Referenzprüfung spricht gegen einen Nullpunktfehler am Messflansch. Die vereinfachte Kaltreibung könnte einen Teil des Offsets erklären; diese Annahme müssen wir gesondert prüfen. Dass sich die Kurven ab Sekunde 90 annähern, ist ein weiterer Befund, aber noch kein allgemeiner Ausschluss anderer Ursachen."
+        },
+        {
+          "register": "Kurze Antwort auf die Rückfrage",
+          "text": "Den Nullpunkt haben wir anhand der Referenz geprüft. Die vereinfachte Kaltreibung ist eine mögliche Erklärung für die Abweichung, die wir noch untersuchen müssen. Den Befund würde ich deshalb nicht als vollständigen Ausschluss aller Messfehler darstellen."
         }
       ],
       "errorClassifications": [
@@ -203,6 +207,10 @@
         {
           "register": "Sachlich im Versuchsgespräch",
           "text": "Den Ruck habe ich auch gespürt. Ob die Drehzahlanpassung oder der Kupplungsverlauf dazu beigetragen hat, würde ich zuerst anhand der synchronisierten Signale prüfen. Eine Änderung sollten wir erst nach der Auswertung und nach dem vorgesehenen Prüfverfahren festlegen."
+        },
+        {
+          "register": "Knapp im Versuchsgespräch",
+          "text": "Ja, den Ruck habe ich auch gespürt. Bevor wir etwas ändern, würde ich den Verlauf der Drehzahlen und Kupplungssignale ansehen. Die Ursache und einen geeigneten nächsten Prüfschritt müssen wir aus den Daten ableiten, nicht aus dem Eindruck allein."
         }
       ],
       "errorClassifications": [
@@ -647,6 +655,10 @@
         {
           "register": "Ruhig und differenziert",
           "text": "Ich gehe gleich auf deinen Einwand ein; lass mich den Gedanken kurz abschließen. Ein möglicher Technologietransfer wäre ein Argument, das wir an konkreten Beispielen prüfen müssten. Er ersetzt aber nicht die Frage nach der gesamten Energie- und Klimabilanz."
+        },
+        {
+          "register": "Kurz und dialogisch",
+          "text": "Lass mich den Satz kurz abschließen, dann bin ich bei deinem Einwand. Einen möglichen Technologietransfer würde ich nicht pauschal behaupten, sondern an einem Beispiel prüfen. Die Frage nach der gesamten Klimabilanz bleibt trotzdem bestehen."
         }
       ],
       "errorClassifications": [

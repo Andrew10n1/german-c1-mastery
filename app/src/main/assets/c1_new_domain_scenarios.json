@@ -275,7 +275,13 @@
         }
       ],
       "transcript": "Fiktiver Bescheidauszug: Eine Fortsetzung des Arbeitsverhältnisses ist in den vorliegenden Unterlagen nicht dokumentiert. Eine neue Verlängerungszusage liegt der betroffenen Person inzwischen vor. Ihr Eingang und ihre Berücksichtigung sind offen.",
-      "connectedSpeechReductions": [],
+      "connectedSpeechReductions": [
+        {
+          "spoken": "zur Prüfung",
+          "standard": "zu der Prüfung",
+          "note": "Standardsprachliche Zusammenziehung von zu und der, auch schriftlich üblich. Kein Hinweis auf Dialekt oder eine Originalaufnahme."
+        }
+      ],
       "vocabulary": [
         "Unterlagen einem Vorgang zuordnen",
         "den Eingang bestätigen lassen",
@@ -353,6 +359,10 @@
         {
           "register": "Sachlich-formell",
           "text": "Zu Ihrem Schreiben vom [Datum], Aktenzeichen [Nummer], übersende ich die beigefügte Verlängerungszusage meines Arbeitgebers. Bitte bestätigen Sie den Eingang und teilen Sie mir mit, ob diese Unterlage bereits berücksichtigt wurde. Falls weitere Nachweise benötigt werden, bitte ich um eine konkrete Mitteilung."
+        },
+        {
+          "register": "Kurz und formell",
+          "text": "Zum Vorgang [Nummer] reiche ich die Verlängerungszusage als Anlage nach. Bitte bestätigen Sie den Eingang und teilen Sie mir mit, ob die neue Unterlage bereits in Ihrer Beurteilung berücksichtigt wurde. Welche weiteren Angaben benötigen Sie zur Prüfung des ergänzten Sachverhalts?"
         }
       ],
       "errorClassifications": [

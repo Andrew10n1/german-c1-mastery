@@ -70,6 +70,17 @@ class LegacyContentEditorialIntegrityTest {
         }
     }
 
+    @Test fun everyLibraryScenarioRetainsUsefulAlternativeAndContractionExamples() {
+        val scenarios = rows(root("c1_personalized_library.json").getJSONArray("exercises")) +
+            rows(root("c1_new_domain_scenarios.json").getJSONArray("newExercises")) +
+            (1..3).flatMap { rows(root("c1_year_scenarios_pack$it.json").getJSONArray("exercises")) }
+        scenarios.forEach { e ->
+            val id = e.getString("id")
+            assertTrue("$id needs two model alternatives", e.getJSONArray("acceptableAlternatives").length() >= 2)
+            assertTrue("$id needs a contraction example", e.getJSONArray("connectedSpeechReductions").length() > 0)
+        }
+    }
+
     @Test fun sixBankReadingsHaveFullLengthAndHonestProvenance() {
         val passages = rows(root("c1_reading_passages.json").getJSONArray("readingPassages"))
         assertEquals(6, passages.size)

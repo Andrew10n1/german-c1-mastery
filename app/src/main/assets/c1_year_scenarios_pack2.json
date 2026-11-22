@@ -318,6 +318,10 @@
         {
           "register": "Technisch und vorsichtig",
           "text": "Im vereinfachten Beispiel prüfen wir, ob die berechnete Momentenanforderung zu den vorgesehenen Eingangsgrößen passt. Eine Abweichung müsste nach dem festgelegten Konzept erkannt und behandelt werden. Welche Schwellen, Zeitfenster und Reaktionen geeignet sind, lässt sich ohne die konkrete Gefährdungsanalyse und Validierung nicht beantworten."
+        },
+        {
+          "register": "Kompakt für fachfremde Zuhörende",
+          "text": "Vereinfacht gesagt werden die angeforderte Antriebsleistung und ihre Überwachung getrennt betrachtet. Welche Abweichung wie behandelt werden muss, hängt vom konkreten Sicherheitskonzept ab. Aus dieser kurzen Erklärung allein folgt noch kein Nachweis, dass ein System sicher ist."
         }
       ],
       "errorClassifications": [
