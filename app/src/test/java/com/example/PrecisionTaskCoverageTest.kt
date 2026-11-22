@@ -31,4 +31,33 @@ class PrecisionTaskCoverageTest {
         }
         (0..3).forEach { answer -> assertEquals(7, source.count { it.getInt("correctIndex") == answer }) }
     }
+    @Test fun visualMicroChecksNoLongerExposeOneAnswerPositionOrALongestAnswerRule() {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val root = JSONObject(context.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() })
+        val decks = root.getJSONObject("visualLessonDecks")
+        val checks = decks.keys().asSequence().map { decks.getJSONObject(it).getJSONObject("microCheck") }.toList()
+        assertEquals(36, checks.size)
+        (0..2).forEach { answer -> assertEquals(12, checks.count { it.getInt("correctIndex") == answer }) }
+        val correctIsLongest = checks.count { check ->
+            val options = check.getJSONArray("options")
+            options.getString(check.getInt("correctIndex")).length == (0 until options.length()).maxOf { options.getString(it).length }
+        }
+        assertTrue("The longest answer must not be a reliable shortcut", correctIsLongest < checks.size / 2)
+    }
+
+    @Test fun newWritingTextTypesReachTheActualWritingPool() {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val prompts = C1CurriculumRepository(context).getWritingPrompts().filter { it.id.startsWith("c1_texttype_") }
+        assertEquals(6, prompts.size)
+        assertTrue(prompts.any { it.writingType == "FORUMSBEITRAG" })
+        assertTrue(prompts.any { it.writingType == "EROERTERUNG" })
+        assertTrue(prompts.any { it.writingType == "KOMMENTAR" })
+        prompts.forEach {
+            assertTrue(it.minWords >= 300)
+            assertTrue(it.promptDe.startsWith("KI-generiert"))
+            assertTrue(it.modelResponse.contains("kein vollständiger"))
+            assertTrue(it.requiredRegister.isNotBlank())
+        }
+    }
+
 }
