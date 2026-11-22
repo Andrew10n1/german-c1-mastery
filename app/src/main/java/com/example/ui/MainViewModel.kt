@@ -1128,6 +1128,32 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Persists the highest reached stage of a unit's staged pilot flow (survives restart). */
+    fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotSectionCheckpoint(unitId, reachedStage)
+        }
+    }
+
+    /** Persists a first-choice pilot media quiz result so mistakes feed future practice selection. */
+    fun recordPilotMediaQuizResult(
+        unitId: String,
+        mediaKind: String,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotMediaQuizResult(unitId, mediaKind, firstChoiceCorrect, totalQuestions)
+        }
+    }
+
+    /** Loads the persisted resume stage of a unit's staged pilot flow (null = never started). */
+    fun loadPilotResumeStage(unitId: String, onResult: (Int?) -> Unit) {
+        viewModelScope.launch {
+            onResult(diagnosticController.getPilotResumeStage(unitId))
+        }
+    }
+
     fun recordHumanSpeakingBenchmark(
         recordingId: String,
         transcript: String,

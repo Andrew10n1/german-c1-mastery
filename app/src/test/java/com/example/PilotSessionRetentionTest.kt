@@ -1,0 +1,140 @@
+package com.example
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.example.data.curriculum.C1CurriculumRepository
+import com.example.data.local.AppDatabase
+import com.example.domain.engine.AdaptiveRemediationPlanner
+import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.PilotSessionRetention
+import com.example.domain.model.C1SkillDomain
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Retention items 22-23 for the staged pilot unit flow:
+ * section progress persists across an app restart, and media-quiz mistakes become
+ * skill evidence that drives the selection of future practice.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class PilotSessionRetentionTest {
+    private lateinit var db: AppDatabase
+    private lateinit var controller: DiagnosticController
+
+    @Before
+    fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context))
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+    }
+
+    @Test
+    fun `section checkpoints persist and resume stage survives a fresh controller`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_a", 1)
+        controller.recordPilotSectionCheckpoint("unit_a", 2)
+        controller.recordPilotSectionCheckpoint("unit_a", 3)
+
+        // Simulate an app restart: a brand-new controller over the same database.
+        val afterRestart = DiagnosticController(
+            db.diagnosticDao(),
+            C1CurriculumRepository(ApplicationProvider.getApplicationContext())
+        )
+        assertEquals(3, afterRestart.getPilotResumeStage("unit_a"))
+        // A unit the learner never started resumes from the default entry point.
+        assertNull(afterRestart.getPilotResumeStage("unit_b"))
+    }
+
+    @Test
+    fun `no checkpoints yields null resume stage`() = runTest {
+        assertNull(controller.getPilotResumeStage("unit_never_started"))
+    }
+
+    @Test
+    fun `finishing recall reports the flow as finished`() = runTest {
+        for (stage in 1..PilotSessionRetention.STAGE_FINISHED) {
+            controller.recordPilotSectionCheckpoint("unit_a", stage)
+        }
+        assertEquals(PilotSessionRetention.STAGE_FINISHED, controller.getPilotResumeStage("unit_a"))
+    }
+
+    @Test
+    fun `re-recording the same stage is idempotent`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_a", 2)
+        controller.recordPilotSectionCheckpoint("unit_a", 2)
+        val rows = db.diagnosticDao().getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+        assertEquals(1, rows.size)
+        assertEquals(2, controller.getPilotResumeStage("unit_a"))
+    }
+
+    @Test
+    fun `checkpoints never pollute scored skill evidence`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_a", 4)
+        val checkpoints = db.diagnosticDao().getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+        assertEquals(1, checkpoints.size)
+        assertTrue(checkpoints.all { !it.isValid && it.scorePercent == null })
+        val evidence = AdaptiveRemediationPlanner.summarize(checkpoints)
+        assertTrue(evidence.all { it.assessmentCount == 0 })
+    }
+
+    @Test
+    fun `media quiz mistakes become listening evidence that drives future practice`() = runTest {
+        controller.recordPilotMediaQuizResult(
+            unitId = "unit_a",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+            firstChoiceCorrect = mapOf(0 to true, 1 to false),
+            totalQuestions = 2
+        )
+        controller.recordPilotMediaQuizResult(
+            unitId = "unit_a",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_VIDEO,
+            firstChoiceCorrect = mapOf(0 to false, 1 to false),
+            totalQuestions = 2
+        )
+
+        val rows = db.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION")
+        assertEquals(2, rows.size)
+        assertTrue(rows.all { it.skillId == C1SkillDomain.LISTENING.id })
+        // Same-millisecond writes make createdAt ordering unreliable; compare order-insensitively.
+        assertEquals(listOf(0, 50), rows.map { it.scorePercent }.sorted())
+
+        // The same planner the session controller already consults must now see the
+        // weak listening evidence and select listening practice for a future session.
+        val evidence = AdaptiveRemediationPlanner.summarize(rows)
+        val listening = evidence.first { it.skill == C1SkillDomain.LISTENING }
+        assertEquals(2, listening.assessmentCount)
+        assertEquals(25, listening.averageScorePercent)
+
+        val plan = AdaptiveRemediationPlanner.createPlan(evidence)
+        assertNotNull(plan)
+        assertEquals(C1SkillDomain.LISTENING, plan!!.skill)
+    }
+
+    @Test
+    fun `partially answered media quiz records nothing`() = runTest {
+        controller.recordPilotMediaQuizResult(
+            unitId = "unit_a",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+            firstChoiceCorrect = mapOf(0 to true),
+            totalQuestions = 2
+        )
+        assertTrue(db.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION").isEmpty())
+    }
+}

@@ -73,6 +73,9 @@ fun SessionPlayerScreen(
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -203,9 +206,19 @@ fun SessionPlayerScreen(
                     DsGhostAction(text = "Zurück", onClick = onExitToHome)
                 } else {
                     val activeBeat = pinnedBeat!!
+                    val pilotUnitId = activeBeat.repoUnit?.unit?.id
+                    var pilotResumeStage by remember(pilotUnitId) { mutableStateOf<Int?>(null) }
+                    LaunchedEffect(pilotUnitId) {
+                        if (pilotUnitId != null) {
+                            pilotResumeStageLoader(pilotUnitId) { loaded -> pilotResumeStage = loaded }
+                        }
+                    }
                     VisualSessionBeat(
                         beat = activeBeat,
                         controlState = controlState,
+                        pilotResumeStage = pilotResumeStage,
+                        onPilotStageAdvanced = onPilotStageAdvanced,
+                        onPilotMediaQuizResult = onPilotMediaQuizResult,
                         adaptiveProductionEvalState = adaptiveProductionEvalState,
                         writingEvalState = writingEvalState,
                         authenticAssessmentState = authenticAssessmentState,

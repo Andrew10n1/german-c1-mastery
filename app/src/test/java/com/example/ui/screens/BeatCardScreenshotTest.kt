@@ -545,7 +545,13 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class BeatPilotStageShotTest : BeatShotTestBase() {
 
-    private fun renderPilot(initialStage: Int, result: Result): androidx.compose.foundation.ScrollState {
+    private fun renderPilot(
+        initialStage: Int?,
+        result: Result,
+        resumeStage: Int? = null,
+        onStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+        onMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> }
+    ): androidx.compose.foundation.ScrollState {
         val scroll = androidx.compose.foundation.ScrollState(0)
         lateinit var scope: CoroutineScope
         hostScroll = scroll
@@ -559,6 +565,9 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                             pillarColor = LocalVibePalette.current.primaryAccent,
                             onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
                             pilotInitialStage = initialStage,
+                            pilotResumeStage = resumeStage,
+                            onPilotStageAdvanced = onStageAdvanced,
+                            onPilotMediaQuizResult = onMediaQuizResult,
                             onComplete = { result.completed++ }
                         )
                     }
@@ -568,6 +577,48 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         compose.runOnIdle { hostScope = scope }
         settle()
         return scroll
+    }
+
+    @Test fun pilotResumeStartsAtReachedStage() {
+        val result = Result()
+        renderPilot(null, result, resumeStage = 3)
+        compose.onNodeWithTag("pilot_video_step").assertExists()
+        compose.onNodeWithTag("unit_visual_deck").assertDoesNotExist()
+    }
+
+    @Test fun pilotFinishedFlowReopensAtRecall() {
+        val result = Result()
+        renderPilot(null, result, resumeStage = 6)
+        compose.onNodeWithTag("pilot_recall_step").assertExists()
+    }
+
+    @Test fun pilotStageAdvanceCheckpoints() {
+        val advanced = mutableListOf<Pair<String, Int>>()
+        val result = Result()
+        renderPilot(1, result, onStageAdvanced = { unitId, stage -> advanced += unitId to stage })
+        compose.onNodeWithTag("pilot_vocab_step").assertExists()
+        tapText("Weiter zum Hören")
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        assertEquals(listOf("s4-argument" to 2), advanced)
+    }
+
+    @Test fun pilotMediaQuizReportsFirstChoiceOnce() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val quiz = unit.listeningEpisode!!.quiz
+        val results = mutableListOf<Pair<String, Map<Int, Boolean>>>()
+        val result = Result()
+        renderPilot(2, result, onMediaQuizResult = { unitId, kind, firstChoice, total ->
+            results += kind to firstChoice
+            assertEquals("s4-argument", unitId)
+            assertEquals(quiz.size, total)
+        })
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        // Answer every question; re-tap the first one to prove only the first choice counts.
+        quiz.indices.forEach { q -> tapTag("pilot_media_quiz_${q}_0") }
+        tapTag("pilot_media_quiz_0_1")
+        assertEquals(1, results.size)
+        assertEquals("LISTENING", results[0].first)
+        assertEquals(quiz.size, results[0].second.size)
     }
 
     @Test fun deckAndVocabStages() {

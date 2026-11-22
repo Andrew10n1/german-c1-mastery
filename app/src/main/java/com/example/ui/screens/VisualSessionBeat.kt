@@ -83,6 +83,7 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.MediaQuizQuestion
+import com.example.domain.engine.PilotSessionRetention
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.VisualLessonModule
@@ -157,6 +158,10 @@ fun VisualSessionBeat(
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
     onRecordRepoStep: (String, String) -> Unit,
+    pilotInitialStage: Int? = null,
+    pilotResumeStage: Int? = null,
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -242,7 +247,7 @@ fun VisualSessionBeat(
                         val module = controlState.orderedModules
                             .firstOrNull { it.module.pillar == beat.targetPillar }
                             ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -549,6 +554,9 @@ internal fun renderVisualLessonBeat(
     audioController: HybridC1AudioController? = null,
     onRecordRepoStep: (String, String) -> Unit = { _, _ -> },
     pilotInitialStage: Int? = null,
+    pilotResumeStage: Int? = null,
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -556,7 +564,15 @@ internal fun renderVisualLessonBeat(
     val unitDeck = unit?.visualDeck
     // Pilot session engine: one unit, one subject, staged flow
     // 0 visual deck+puzzle -> 1 vocab -> 2 listening -> 3 video -> 4 reading -> 5 recall.
-    var pilotStage by remember(beat.id) { mutableIntStateOf(pilotInitialStage ?: if (unit?.visualDeck != null) 0 else 1) }
+    // Resume: a persisted checkpoint restarts the flow at the highest stage REACHED.
+    // A finished flow (6) re-opens at recall so the learner can re-finish - it never
+    // auto-completes and never skips into a stage beyond recall.
+    val resumeStage = pilotResumeStage?.takeIf { it in 1..PilotSessionRetention.STAGE_RECALL }
+    var pilotStage by remember(beat.id) { mutableIntStateOf(pilotInitialStage ?: resumeStage ?: if (unit?.visualDeck != null) 0 else 1) }
+    fun advanceTo(stage: Int) {
+        pilotStage = stage
+        unit?.id?.let { onPilotStageAdvanced(it, stage) }
+    }
     var showPuzzle by remember(beat.id) { mutableStateOf(false) }
     var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
@@ -576,7 +592,7 @@ internal fun renderVisualLessonBeat(
                 )
             } else {
                 InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true; onRecordRepoStep(unit.id, "PUZZLE") })
-                DsGlowButton(text = "Weiter zum Wortschatz", onClick = { pilotStage = 1 }, mood = pillarMood(beat.targetPillar))
+                DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
         }
@@ -625,7 +641,7 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             }
-            DsGlowButton(text = "Weiter zum Hören", onClick = { pilotStage = 2 }, mood = pillarMood(beat.targetPillar))
+            DsGlowButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
         }
         return
     }
@@ -647,9 +663,15 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (episode != null && episode.quiz.isNotEmpty()) {
-                PilotMediaQuizCard(questions = episode.quiz, pillarColor = pillarColor)
+                PilotMediaQuizCard(
+                    questions = episode.quiz,
+                    pillarColor = pillarColor,
+                    onFirstChoiceComplete = { firstChoice ->
+                        unit?.id?.let { onPilotMediaQuizResult(it, PilotSessionRetention.MEDIA_KIND_LISTENING, firstChoice, episode.quiz.size) }
+                    }
+                )
             }
-            DsGlowButton(text = "Weiter zum Video", onClick = { pilotStage = 3 }, mood = pillarMood(beat.targetPillar))
+            DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
         }
         return
     }
@@ -671,9 +693,15 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (video != null && video.quiz.isNotEmpty()) {
-                PilotMediaQuizCard(questions = video.quiz, pillarColor = pillarColor)
+                PilotMediaQuizCard(
+                    questions = video.quiz,
+                    pillarColor = pillarColor,
+                    onFirstChoiceComplete = { firstChoice ->
+                        unit?.id?.let { onPilotMediaQuizResult(it, PilotSessionRetention.MEDIA_KIND_VIDEO, firstChoice, video.quiz.size) }
+                    }
+                )
             }
-            DsGlowButton(text = "Weiter zum Text", onClick = { pilotStage = 4 }, mood = pillarMood(beat.targetPillar))
+            DsGlowButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
         }
         return
     }
@@ -725,7 +753,10 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             }
-            DsGlowButton(text = "Einheit abschließen", onClick = onComplete, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
+            DsGlowButton(text = "Einheit abschließen", onClick = {
+                unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
+                onComplete()
+            }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
         }
         return
     }
@@ -773,7 +804,7 @@ internal fun renderVisualLessonBeat(
                                         selected = null
                                     } else {
                                         onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
-                                        if (unit != null) pilotStage = 5 else onComplete()
+                                        if (unit != null) advanceTo(5) else onComplete()
                                     }
                                 },
                                 mood = pillarMood(beat.targetPillar)
@@ -1906,10 +1937,14 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
 @Composable
 private fun PilotMediaQuizCard(
     questions: List<MediaQuizQuestion>,
-    pillarColor: Color
+    pillarColor: Color,
+    onFirstChoiceComplete: (Map<Int, Boolean>) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
     val selected = remember { mutableStateMapOf<Int, Int>() }
+    // First tap per question is the comprehension evidence; later taps are practice.
+    val firstChoice = remember { mutableStateMapOf<Int, Boolean>() }
+    var firstChoiceReported by remember { mutableStateOf(false) }
     DsCard {
         Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -1921,7 +1956,16 @@ private fun PilotMediaQuizCard(
                     shape = RoundedCornerShape(14.dp),
                     color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected[questionIndex] = optionIndex }
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).testTag("pilot_media_quiz_${questionIndex}_$optionIndex").clickable {
+                        selected[questionIndex] = optionIndex
+                        if (questionIndex !in firstChoice) {
+                            firstChoice[questionIndex] = (optionIndex == question.correctIndex)
+                            if (!firstChoiceReported && firstChoice.size == questions.size) {
+                                firstChoiceReported = true
+                                onFirstChoiceComplete(firstChoice.toMap())
+                            }
+                        }
+                    }
                 ) {
                     Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
                 }

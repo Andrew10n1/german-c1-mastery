@@ -3469,6 +3469,78 @@ class DiagnosticController(
         )
     }
 
+    /**
+     * Retention checkpoint for the staged pilot unit flow: records the highest stage the
+     * learner reached so the flow can resume at the right section after an app restart.
+     * Deliberately non-scored (isValid = false): a checkpoint is navigation evidence only
+     * and must never enter mastery or remediation scoring.
+     */
+    suspend fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
+        ensureInitialized()
+        require(unitId.isNotBlank())
+        require(reachedStage in 1..PilotSessionRetention.STAGE_FINISHED)
+        recordLearningObservation(
+            observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage),
+            taskType = PilotSessionRetention.TASK_TYPE_PILOT_SECTION,
+            itemVersion = PilotSessionRetention.ITEM_VERSION_PILOT_FLOW,
+            pillar = null,
+            scorePercent = null,
+            dimensionsJson = PilotSessionRetention.checkpointDimensionsJson(unitId, reachedStage),
+            rawEvidenceJson = JSONObject().put("unitId", unitId).put("reachedStage", reachedStage).toString(),
+            evaluatorVersion = "pilot-retention-v1",
+            confidence = 1f,
+            isValid = false,
+            validityReason = PilotSessionRetention.VALIDITY_REASON_CHECKPOINT
+        )
+    }
+
+    /**
+     * Resume point for one unit's staged pilot flow, computed from persisted checkpoints.
+     * @return null when the learner never reached past the entry stage (start normally),
+     * otherwise the highest reached stage (1..6; 6 = flow finished).
+     */
+    suspend fun getPilotResumeStage(unitId: String): Int? {
+        ensureInitialized()
+        return PilotSessionRetention.resumeStageFor(
+            dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION),
+            unitId
+        )
+    }
+
+    /**
+     * First-choice result of a pilot media comprehension quiz (the unit's listening episode
+     * or video). Recorded as LISTENING skill evidence so wrong answers feed the existing
+     * remediation planning (AdaptiveRemediationPlanner) that selects future practice -
+     * the same loop reading-card results already use.
+     */
+    suspend fun recordPilotMediaQuizResult(
+        unitId: String,
+        mediaKind: String,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        val score = ReadingCardEvidence.scorePercent(firstChoiceCorrect, totalQuestions) ?: return
+        recordLearningObservation(
+            observationId = "pilot_media_quiz_${mediaKind}_${unitId}_${currentEpochDay()}",
+            taskType = "MEDIA_COMPREHENSION",
+            itemVersion = "pilot-media-quiz-v1:$mediaKind:$unitId",
+            pillar = null,
+            scorePercent = score,
+            dimensionsJson = JSONObject(mapOf(
+                "correct" to firstChoiceCorrect.values.count { it },
+                "questions" to totalQuestions,
+                "firstChoiceOnly" to true,
+                "mediaKind" to mediaKind,
+                "unitId" to unitId
+            )).toString(),
+            rawEvidenceJson = JSONObject().put("unitId", unitId).put("mediaKind", mediaKind).toString(),
+            evaluatorVersion = "pilot-media-quiz-v1",
+            confidence = ReadingCardEvidence.reliability(totalQuestions),
+            isValid = true,
+            skillDomain = C1SkillDomain.LISTENING
+        )
+    }
+
     suspend fun recordPersonalizedBeat(
         exerciseId: String,
         beatType: String

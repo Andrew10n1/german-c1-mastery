@@ -394,6 +394,15 @@ fun GermanC1AppRoot(
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
                             onRecordReadingResult = viewModel::recordReadingCardResult,
+                            pilotResumeStageLoader = { unitId, onResult ->
+                                viewModel.loadPilotResumeStage(unitId, onResult)
+                            },
+                            onPilotStageAdvanced = { unitId, stage ->
+                                viewModel.recordPilotSectionCheckpoint(unitId, stage)
+                            },
+                            onPilotMediaQuizResult = { unitId, mediaKind, firstChoice, total ->
+                                viewModel.recordPilotMediaQuizResult(unitId, mediaKind, firstChoice, total)
+                            },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },
