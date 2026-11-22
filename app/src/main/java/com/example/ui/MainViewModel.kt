@@ -331,8 +331,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     emit(Unit)
                     delay(60_000L)
                 }
-            }
-        ) { tasks, prompts, authentic, _ -> Triple(tasks, prompts, authentic) }
+            },
+            diagnosticController.observeSavedWords()
+        ) { tasks, prompts, authentic, _, saved ->
+            AdaptiveSources(tasks, prompts, authentic.first, authentic.second, saved.map { it.word })
+        }
     ) { base, offset, cmdConfig, observations, adaptiveData ->
         ControlStateSources(
             base.first,
@@ -341,10 +344,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             offset,
             cmdConfig,
             observations,
-            adaptiveData.first,
-            adaptiveData.second,
-            adaptiveData.third.first,
-            adaptiveData.third.second
+            adaptiveData.tasks,
+            adaptiveData.prompts,
+            adaptiveData.authenticLessons,
+            adaptiveData.authenticStages,
+            adaptiveData.savedWords
         )
     }
 
@@ -384,7 +388,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             adaptiveTaskPrompts = sources.adaptiveTaskPrompts,
             dailyActivity = core.dailyActivity,
             authenticLessons = sources.authenticLessons,
-            authenticLessonStages = sources.authenticLessonStages
+            authenticLessonStages = sources.authenticLessonStages,
+            savedWords = sources.savedWords
         ).let { state ->
             if (manualOrder == null) state else {
                 val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
@@ -1882,6 +1887,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val dailyActivity: List<com.example.data.local.DailyActivityEntity> = emptyList()
     )
 
+    private data class AdaptiveSources(
+        val tasks: List<AdaptiveLearningTaskEntity>,
+        val prompts: List<AdaptiveTaskPromptEntity>,
+        val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
+        val authenticStages: List<com.example.data.local.AuthenticLessonStageEntity>,
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity>
+    )
+
     private data class ControlStateSources(
         val core: CoreTelemetryBundle,
         val mutations: CurriculumMutationBundle,
@@ -1892,7 +1905,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val adaptiveTasks: List<AdaptiveLearningTaskEntity>,
         val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>,
         val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
-        val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>
+        val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>,
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity> = emptyList()
     )
 
     private data class CurriculumMutationBundle(

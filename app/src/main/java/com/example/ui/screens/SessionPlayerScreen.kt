@@ -207,13 +207,32 @@ fun SessionPlayerScreen(
                 } else {
                     val activeBeat = pinnedBeat!!
                     val pilotUnitId = activeBeat.repoUnit?.unit?.id
+                    // Tri-state resume gate: null = no checkpoint (fresh start), and the beat
+                    // must not compose until the load finished, because VisualSessionBeat seeds
+                    // its section stage in remember(beat.id) at first composition. A resume value
+                    // arriving after first composition could never apply, so the restored
+                    // progress would be silently ignored and the just-completed checkpoint write
+                    // could then overwrite a more advanced live session on the next resume.
+                    var pilotResumeLoaded by remember(pilotUnitId) { mutableStateOf(pilotUnitId == null) }
                     var pilotResumeStage by remember(pilotUnitId) { mutableStateOf<Int?>(null) }
                     LaunchedEffect(pilotUnitId) {
                         if (pilotUnitId != null) {
-                            pilotResumeStageLoader(pilotUnitId) { loaded -> pilotResumeStage = loaded }
+                            pilotResumeStageLoader(pilotUnitId) { loaded ->
+                                pilotResumeStage = loaded
+                                pilotResumeLoaded = true
+                            }
                         }
                     }
-                    VisualSessionBeat(
+                    if (pilotUnitId != null && !pilotResumeLoaded) {
+                        DsCard {
+                            Text(
+                                text = "Der gespeicherte Lernstand wird geladen...",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                    } else {
+                        VisualSessionBeat(
                         beat = activeBeat,
                         controlState = controlState,
                         pilotResumeStage = pilotResumeStage,
@@ -253,7 +272,8 @@ fun SessionPlayerScreen(
                         onOpenEngineSettings = onOpenEngineSettings,
                         onExitToHome = onExitToHome,
                         onOpenLessonArticle = onOpenLessonArticle
-                    )
+                        )
+                    }
                 }
             }
         }

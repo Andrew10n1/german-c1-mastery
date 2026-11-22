@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
+import com.example.data.local.RepoUnitProgressEntity
 import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.PilotSessionRetention
@@ -136,5 +137,46 @@ class PilotSessionRetentionTest {
             totalQuestions = 2
         )
         assertTrue(db.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION").isEmpty())
+    }
+
+    @Test
+    fun `reaching a later section backfills unit progress flags`() = runTest {
+        // Stage 2 means the deck and puzzle sections (0-1) were completed.
+        controller.recordPilotSectionCheckpoint("unit_a", 2)
+        val early = requireNotNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
+        assertTrue(early.visualDone)
+        assertTrue(early.puzzleDone)
+        assertTrue(!early.bookDone)
+
+        // Finishing the flow also marks the reading/book section done.
+        controller.recordPilotSectionCheckpoint("unit_a", PilotSessionRetention.STAGE_FINISHED)
+        val finished = requireNotNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
+        assertTrue(finished.visualDone && finished.puzzleDone && finished.bookDone)
+    }
+
+    @Test
+    fun `backfill never lowers flags an earlier path already set`() = runTest {
+        db.diagnosticDao().upsertRepoUnitProgress(
+            RepoUnitProgressEntity(
+                unitId = "unit_a",
+                masteryScore = 0.5f,
+                visualDone = false,
+                puzzleDone = false,
+                bookDone = false,
+                situationDone = true,
+                lastPracticedAt = 1L
+            )
+        )
+        controller.recordPilotSectionCheckpoint("unit_a", 2)
+        val progress = requireNotNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
+        assertTrue(progress.situationDone)
+        assertTrue(!progress.bookDone)
+        assertEquals(0.5f, progress.masteryScore)
+    }
+
+    @Test
+    fun `first sections write no progress backfill`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_a", 1)
+        assertNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
     }
 }

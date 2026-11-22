@@ -1,0 +1,163 @@
+package com.example
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.example.data.curriculum.C1CurriculumRepository
+import com.example.data.local.AppDatabase
+import com.example.data.local.SavedWordSenseEntity
+import com.example.data.local.SrsCardStateEntity
+import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.SavedWordSessionInjection
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.VisualDiagramType
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Item 23 follow-up: vocabulary the learner explicitly saved must enter the shared
+ * session SRS queue, so future practice actually resurfaces it. Before this hook,
+ * saved words were reviewed only on the Profile screen and never reached the
+ * adaptive queue.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SavedWordSessionInjectionTest {
+    private lateinit var db: AppDatabase
+    private lateinit var controller: DiagnosticController
+
+    @Before
+    fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        controller = DiagnosticController(
+            db.diagnosticDao(),
+            C1CurriculumRepository(context),
+            savedVocabularyDao = db.savedVocabularyDao()
+        )
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+    }
+
+    private fun savedWord(
+        id: String = "saved-word:test-erhalt",
+        word: String = "Erhalt"
+    ) = SavedWordSenseEntity(
+        id = id,
+        senseKey = "erhalt|bedeutung|english",
+        word = word,
+        lemma = word,
+        meaningDe = "das Bewahren",
+        translation = "preservation",
+        targetLanguage = "English",
+        registerDe = "gehoben",
+        exampleDe = "Der Erhalt der Waelder ist wichtig.",
+        contextSentence = "Der Erhalt der Waelder ist wichtig.",
+        sourceTitle = "Testquelle",
+        sourceUrl = null,
+        provenance = "AI_CONTEXTUAL_GLOSS_V1",
+        createdAt = 1L
+    )
+
+    @Test
+    fun `mapping keeps saved-word identity and honest provenance`() {
+        val card = SavedWordSessionInjection.practiceCard(savedWord())
+        // The saved-word id is preserved so the queue card shares the SRS state the
+        // Profile self-review path already writes under the same key.
+        assertEquals("saved-word:test-erhalt", card.id)
+        assertEquals("Erhalt", card.expression)
+        assertEquals("preservation", card.meaningEn)
+        // Saved by the learner, never AI-generated: no AI priority boost.
+        assertFalse(card.isAiGenerated)
+        // Closest vocabulary pillar; an attribution approximation, documented in the mapper.
+        assertEquals(C1Pillar.NOMEN_VERB, card.pillar)
+        assertEquals(VisualDiagramType.COLLOCATION_NETWORK, card.diagramType)
+    }
+
+    @Test
+    fun `saved words join the session SRS queue as due new cards`() = runTest {
+        val word = savedWord()
+        db.savedVocabularyDao().insert(word)
+        // Seeds config and pillar mastery on a fresh database.
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+
+        val state = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+
+        val queued = state.orderedSrsCards.firstOrNull { it.card.id == word.id }
+        assertNotNull("saved word must appear in the session SRS queue", queued)
+        val card = requireNotNull(queued)
+        assertNull(card.state)
+        assertTrue("a never-reviewed saved word is due for introduction", card.isDue)
+    }
+
+    @Test
+    fun `queue card shares the SRS state written by the profile review path`() = runTest {
+        val word = savedWord()
+        db.savedVocabularyDao().insert(word)
+        // The Profile self-review persists its schedule under the saved-word id.
+        db.savedVocabularyDao().schedule(
+            SrsCardStateEntity(
+                cardId = word.id,
+                stabilityDays = 6f,
+                difficulty = 4f,
+                repetitions = 2,
+                lapses = 0,
+                nextReviewAt = System.currentTimeMillis() + 86_400_000L,
+                lastQuality = 4,
+                lastReviewedAt = System.currentTimeMillis()
+            )
+        )
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+
+        val state = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+
+        val queued = state.orderedSrsCards.firstOrNull { it.card.id == word.id }
+        assertNotNull(queued)
+        val card = requireNotNull(queued)
+        assertNotNull("one schedule per saved sense, never a forked one", card.state)
+        assertEquals(2, card.state!!.repetitions)
+    }
+
+    @Test
+    fun `empty saved vocabulary leaves the queue unchanged`() = runTest {
+        controller.recordPilotSectionCheckpoint("unit_seed", 1)
+        val state = controller.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            savedWords = emptyList()
+        )
+        assertTrue(state.orderedSrsCards.none { it.card.id.startsWith("saved-word:") })
+    }
+}

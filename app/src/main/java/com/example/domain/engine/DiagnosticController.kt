@@ -30,6 +30,9 @@ import com.example.data.local.PrunedContentEntity
 import com.example.data.local.ReadingMissionStepEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
 import com.example.data.local.RepoUnitProgressEntity
+import com.example.data.local.SavedVocabularyDao
+import com.example.data.local.SavedWordReviewItem
+import com.example.data.local.SavedWordSenseEntity
 import com.example.data.local.SrsCardStateEntity
 import com.example.domain.engine.ContentGate
 import com.example.domain.model.AiMutationReport
@@ -210,7 +213,8 @@ class DiagnosticController(
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
     private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
     private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
-    private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null
+    private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
+    private val savedVocabularyDao: SavedVocabularyDao? = null
 ) {
     constructor(
         context: Context,
@@ -222,6 +226,7 @@ class DiagnosticController(
         geminiService = geminiService,
         learnerProfileProvider = learnerProfileProvider,
         lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
+        savedVocabularyDao = AppDatabase.getInstance(context.applicationContext).savedVocabularyDao(),
         articleResourcesProvider = {
             com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
         },
@@ -507,6 +512,11 @@ class DiagnosticController(
     fun observeWritingSubmissions() = dao.observeWritingSubmissions()
 
     fun observeLearningObservations() = dao.observeValidLearningObservations()
+
+    /** Saved personal vocabulary feeding the session-queue merge (item 23); empty when unwired. */
+    fun observeSavedWords(): kotlinx.coroutines.flow.Flow<List<SavedWordReviewItem>> =
+        savedVocabularyDao?.observeWords()
+            ?: kotlinx.coroutines.flow.flowOf(emptyList())
 
     fun observeGeneratedContentVersions() = dao.observeGeneratedContentVersions()
 
@@ -849,7 +859,8 @@ class DiagnosticController(
         adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity> = emptyList(),
         dailyActivity: List<DailyActivityEntity> = emptyList(),
         authenticLessons: List<com.example.data.local.AuthenticLessonEntity> = emptyList(),
-        authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList()
+        authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList(),
+        savedWords: List<SavedWordSenseEntity> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1096,7 +1107,7 @@ class DiagnosticController(
         }
 
         // Step 2: Custom power-law SRS retrievability & desirable-difficulty ranking
-        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet)
+        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, savedWords)
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
@@ -3492,6 +3503,31 @@ class DiagnosticController(
             isValid = false,
             validityReason = PilotSessionRetention.VALIDITY_REASON_CHECKPOINT
         )
+        backfillPilotUnitProgress(unitId, reachedStage)
+    }
+
+    /**
+     * Checkpoint backfill: reaching the listening section (stage 2) means the deck
+     * and puzzle sections (0-1) were completed, and finishing the flow (stage 5+)
+     * means the reading/book section was completed. Mirror that into
+     * repo_unit_progress so the unit's completion flags survive restart too and a
+     * resumed unit does not look untouched on progress surfaces. Only ever raises
+     * flags, never lowers them, and never touches masteryScore.
+     */
+    private suspend fun backfillPilotUnitProgress(unitId: String, reachedStage: Int) {
+        if (reachedStage < 2) return
+        val existing = dao.getRepoUnitProgressById(unitId)
+        dao.upsertRepoUnitProgress(
+            RepoUnitProgressEntity(
+                unitId = unitId,
+                masteryScore = existing?.masteryScore ?: 0f,
+                visualDone = true,
+                puzzleDone = true,
+                bookDone = (existing?.bookDone == true) || reachedStage >= 5,
+                situationDone = existing?.situationDone == true,
+                lastPracticedAt = System.currentTimeMillis()
+            )
+        )
     }
 
     /**
@@ -3810,6 +3846,7 @@ class DiagnosticController(
             aiVocab = dao.getAiVocabOnce(),
             aiQuiz = dao.getAiQuizOnce(),
             unitProgress = dao.getRepoUnitProgressOnce(),
+            savedWords = savedVocabularyDao?.getAllOnce().orEmpty(),
             stintOffset = nextStintOffset
         )
 
@@ -3973,7 +4010,8 @@ class DiagnosticController(
 
     private fun buildActiveVocabList(
         aiVocab: List<AiGeneratedVocabEntity>,
-        prunedIds: Set<String>
+        prunedIds: Set<String>,
+        savedWords: List<SavedWordSenseEntity> = emptyList()
     ): List<C1VocabCard> {
         val dynamic = aiVocab.mapNotNull { entity ->
             val pillar = C1Pillar.entries.find { it.id == entity.pillarId } ?: return@mapNotNull null
@@ -3993,7 +4031,10 @@ class DiagnosticController(
                 isAiGenerated = true
             )
         }
-        val active = (dynamic + curriculum.getAllVocabCards()).filterNot { it.id in prunedIds }
+        // Saved personal vocabulary joins the same queue (item 23): its cards share
+        // the saved-word SRS state and can never collide with curriculum or AI ids.
+        val savedCards = SavedWordSessionInjection.practiceCards(savedWords)
+        val active = (dynamic + savedCards + curriculum.getAllVocabCards()).filterNot { it.id in prunedIds }
         return active.ifEmpty { curriculum.getAllVocabCards() }
     }
 

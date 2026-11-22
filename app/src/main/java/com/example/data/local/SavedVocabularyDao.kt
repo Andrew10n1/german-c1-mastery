@@ -32,6 +32,10 @@ interface SavedVocabularyDao {
     @Query("SELECT w.*, s.nextReviewAt FROM saved_word_senses w LEFT JOIN srs_card_state s ON s.cardId = w.id ORDER BY COALESCE(s.nextReviewAt, 0), w.createdAt")
     fun observeWords(): Flow<List<SavedWordReviewItem>>
 
+    /** One-shot read for the session-queue merge (item 23); the observable source stays observeWords(). */
+    @Query("SELECT * FROM saved_word_senses ORDER BY createdAt")
+    suspend fun getAllOnce(): List<SavedWordSenseEntity>
+
     @Query("SELECT * FROM saved_word_senses WHERE id = :id")
     suspend fun get(id: String): SavedWordSenseEntity?
 

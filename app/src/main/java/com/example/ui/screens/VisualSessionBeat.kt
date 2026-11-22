@@ -1952,10 +1952,23 @@ private fun PilotMediaQuizCard(
             Text(question.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             question.options.forEachIndexed { optionIndex, option ->
                 val chosen = selected[questionIndex] == optionIndex
+                val answered = selected[questionIndex] != null
+                val isCorrectOption = optionIndex == question.correctIndex
+                // After answering, the correct option takes the lime accent and a wrong
+                // selection turns red - the accent must never reinforce a mistake.
+                val optionColor = when {
+                    answered && isCorrectOption -> palette.primaryAccent.copy(alpha = 0.12f)
+                    else -> palette.elevatedSurface
+                }
+                val optionBorder = when {
+                    answered && isCorrectOption -> palette.primaryAccent
+                    chosen -> palette.warningRed
+                    else -> palette.borderStroke
+                }
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
-                    border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
+                    color = optionColor,
+                    border = BorderStroke(1.dp, optionBorder),
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).testTag("pilot_media_quiz_${questionIndex}_$optionIndex").clickable {
                         selected[questionIndex] = optionIndex
                         if (questionIndex !in firstChoice) {
@@ -1973,7 +1986,8 @@ private fun PilotMediaQuizCard(
             selected[questionIndex]?.let { sel ->
                 val correct = sel == question.correctIndex
                 Text(
-                    if (correct) "Richtig · ${question.explanation}" else "Noch prüfen · ${question.explanation}",
+                    if (correct) "Richtig · ${question.explanation}"
+                    else "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ${question.explanation}",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (correct) palette.tertiaryAccent else palette.warningRed
                 )
