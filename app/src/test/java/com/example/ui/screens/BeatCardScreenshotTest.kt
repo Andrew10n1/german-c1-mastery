@@ -163,7 +163,7 @@ class BeatCardScreenshotTest {
         compose.onNodeWithText("Text zum Nachprüfen öffnen").performScrollTo().performClick()
         settle()
         shot("${tag}_11_reopened_text")
-        compose.onNodeWithText("Abruffragen starten", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Text wieder ausblenden").performScrollTo().performClick()
         settle()
         // Answer every question (first option each time).
         passage.comprehensionTasks.forEachIndexed { index, task ->

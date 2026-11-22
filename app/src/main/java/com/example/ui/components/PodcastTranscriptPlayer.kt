@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -170,15 +173,10 @@ fun PodcastPlayerCard(
                 )
             }
             when {
-                feedLoading -> Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        color = palette.accentFor(DsMood.PRIMARY),
-                        strokeWidth = 2.dp
-                    )
+                feedLoading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    SkeletonBar(0.55f, 18.dp)
+                    SkeletonBar(1f, 6.dp)
+                    SkeletonBar(1f, 44.dp, 22.dp)
                     Text(
                         text = "Folge wird geladen …",
                         style = MaterialTheme.typography.bodySmall,
@@ -247,15 +245,10 @@ fun PodcastPlayerCard(
                 }
             )
             when (val state = transcriptState) {
-                TranscriptUi.Loading -> Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        color = palette.accentFor(DsMood.PRIMARY),
-                        strokeWidth = 2.dp
-                    )
+                TranscriptUi.Loading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    SkeletonBar(1f, 12.dp)
+                    SkeletonBar(0.92f, 12.dp)
+                    SkeletonBar(0.7f, 12.dp)
                     Text(
                         text = "Transkript wird gesucht …",
                         style = MaterialTheme.typography.bodySmall,
@@ -270,7 +263,8 @@ fun PodcastPlayerCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
-                    transcript.cues.forEach { cue ->
+                    LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
+                    items(transcript.cues) { cue ->
                         val start = cue.startMs
                         val end = cue.endMs
                         val isActiveCue = isActive && start != null && end != null &&
@@ -318,6 +312,7 @@ fun PodcastPlayerCard(
                             )
                         }
                     }
+                    }
                 }
                 is TranscriptUi.Unavailable -> {
                     Text(
@@ -335,11 +330,6 @@ fun PodcastPlayerCard(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                                 ) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(16.dp),
-                                        color = palette.accentFor(DsMood.PRIMARY),
-                                        strokeWidth = 2.dp
-                                    )
                                     Text(
                                         text = when (asrStatus.phase) {
                                             "MODEL_DOWNLOAD" -> "Sprachmodell wird geladen …"
@@ -457,4 +447,17 @@ fun PodcastPlayerCard(
             }
         )
     }
+}
+
+/** Static placeholder bar (no infinite animation, so tests and low-end devices stay idle). */
+@Composable
+private fun SkeletonBar(fraction: Float, height: androidx.compose.ui.unit.Dp, radius: androidx.compose.ui.unit.Dp = 6.dp) {
+    val palette = LocalVibePalette.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth(fraction)
+            .height(height)
+            .clip(RoundedCornerShape(radius))
+            .background(palette.elevatedSurface)
+    ) {}
 }

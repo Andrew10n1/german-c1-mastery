@@ -551,49 +551,10 @@ internal fun renderVisualLessonBeat(
         var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
         var retrievalMode by remember(passage.id) { mutableStateOf(false) }
         val task = passage.comprehensionTasks.getOrNull(taskIndex)
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
-                    Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    if (!retrievalMode) {
-                        TappableGermanText(
-                            text = passage.text,
-                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title, null) },
-                            style = DsReadingBody,
-                            color = palette.textPrimary
-                        )
-                        DsGlowButton(
-                            text = "Lesen abgeschlossen · Abruffragen starten",
-                            onClick = { retrievalMode = true },
-                            mood = pillarMood(beat.targetPillar)
-                        )
-                    } else {
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            color = palette.cardSurface
-                        ) {
-                            Text(
-                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
-                                modifier = Modifier.padding(12.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
-                        DsGhostAction(
-                            text = "Text zum Nachprüfen öffnen",
-                            onClick = { retrievalMode = false }
-                        )
-                    }
-                }
-            }
+        var showText by remember(passage.id) { mutableStateOf(false) }
+        val questionBlock: @Composable () -> Unit = {
+            if (retrievalMode) {
             task?.let { currentTask ->
-                if (!retrievalMode) return@let
                 DsCard {
                         Text("ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -634,6 +595,54 @@ internal fun renderVisualLessonBeat(
                         }
                 }
             }
+            }
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (retrievalMode && showText) questionBlock()
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
+                    Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    if (!retrievalMode || showText) {
+                        TappableGermanText(
+                            text = passage.text,
+                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, passage.title, null) },
+                            style = DsReadingBody,
+                            color = palette.textPrimary
+                        )
+                        if (!retrievalMode) DsGlowButton(
+                            text = "Abruffragen starten",
+                            onClick = { retrievalMode = true; showText = false },
+                            mood = pillarMood(beat.targetPillar)
+                        ) else DsGhostAction(
+                            text = "Text wieder ausblenden",
+                            onClick = { showText = false }
+                        )
+                    } else {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface
+                        ) {
+                            Text(
+                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
+                                modifier = Modifier.padding(12.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                        DsGhostAction(
+                            text = "Text zum Nachprüfen öffnen",
+                            onClick = { showText = true }
+                        )
+                    }
+                }
+            }
+            if (retrievalMode && !showText) questionBlock()
         }
         return
     }
@@ -1406,9 +1415,7 @@ internal fun renderVisualMediaBeat(
                     showTranscript = phase == 2
                 )
                 Text(
-                    "Die Folge, ihr Titel und ihr Transkript werden gemeinsam aus dem Feed geladen. " +
-                        "Die alten KI-Übungstexte und Musterfragen sind keine Belege für diese Folge. " +
-                        "Notiere die Hauptaussage, zwei Belege und einen offenen Punkt. Eine Selbstkontrolle ist kein bewerteter Hörtest.",
+                    "Folge, Titel und Transkript stammen aus dem Feed. Selbstkontrolle, kein bewerteter Hörtest.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
