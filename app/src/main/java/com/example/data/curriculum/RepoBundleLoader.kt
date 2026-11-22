@@ -23,6 +23,7 @@ import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
 import com.example.domain.model.ReadingComprehensionTask
+import com.example.domain.model.ReadingGloss
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.TappableWord
 import com.example.domain.model.TrackBranchQuality
@@ -223,7 +224,8 @@ object RepoBundleLoader {
                         staggerDelayMs = motion.getInt("staggerDelayMs"),
                         revealOrder = revealOrderIndices,
                         highlightSequence = highlightIndices
-                    )
+                    ),
+                    recallPoints = d.optJSONArray("recallPoints").toStringList()
                 )
             }
         }
@@ -275,7 +277,8 @@ object RepoBundleLoader {
                         ReadingComprehensionTask(q.optString("type", "Leseverstehen"), q.getString("question"),
                             options, answer, q.getString("explanation"))
                     }
-                }.orEmpty()
+                }.orEmpty(),
+                readingGlosses = cObj.toReadingGlosses()
             )
 
             val deck = visualDecksByUnit[id]
@@ -690,6 +693,17 @@ object RepoBundleLoader {
             val span = SentenceRoleSpan(o.getString("text"), GrammarRole.valueOf(o.getString("role")))
             require(sentence.contains(span.text)) { "Role span '${span.text}' not found in surgery sentence." }
             span
+        }
+    }
+
+    private fun JSONObject.toReadingGlosses(): List<ReadingGloss> {
+        val arr = optJSONArray("readingGlosses") ?: return emptyList()
+        val passage = optString("reading")
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val gloss = ReadingGloss(o.getString("word"), o.getString("explanationDe"))
+            require(passage.contains(gloss.word)) { "Reading gloss '${gloss.word}' not found in passage." }
+            gloss
         }
     }
 

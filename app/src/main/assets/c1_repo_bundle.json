@@ -833,6 +833,28 @@
             "correctIndex": 0,
             "explanation": "Der Schluss beschreibt den kontrollierten Vergleich mit Messgrößen und die Entscheidung auf dieser Grundlage – statt einer Entscheidung aus Autorität oder Überzeugung."
           }
+        ],
+        "readingGlosses": [
+          {
+            "word": "Geltungsbedingung",
+            "explanationDe": "Die Bedingung, unter der eine Aussage überhaupt gilt. Sie macht eine These präzise statt absolut."
+          },
+          {
+            "word": "überhören",
+            "explanationDe": "Bewusst nicht zur Kenntnis nehmen; im Text: eine Seite der Debatte einfach ignorieren."
+          },
+          {
+            "word": "Plädoyer",
+            "explanationDe": "Eine engagierte Rede für eine Sache; hier abwertend für einseitiges Fürsprechen ohne Bedingung."
+          },
+          {
+            "word": "Rückgrat",
+            "explanationDe": "Übertragen: die tragende Grundlage, die alles andere hält."
+          },
+          {
+            "word": "Einschränkung",
+            "explanationDe": "Die ausdrückliche Grenze einer Aussage; signalisiert: das gilt nur unter bestimmten Bedingungen."
+          }
         ]
       },
       "contentProvenance": "KI-generiert; eigenständiger Originaltext und originale Aufgaben, nicht extern zertifiziert",
@@ -5241,7 +5263,13 @@
           1,
           2
         ]
-      }
+      },
+      "recallPoints": [
+        "These · Behauptung mit überprüfbarem Gewicht",
+        "Beleg · Beobachtung offen von Messwerten trennen",
+        "Einwand · stärksten Gegenwind selbst einladen",
+        "Bedingtes Urteil · Einschränkung mit „sofern“"
+      ]
     },
     "s4-present": {
       "unitId": "s4-present",

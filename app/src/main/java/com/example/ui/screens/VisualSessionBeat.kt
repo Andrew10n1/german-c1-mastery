@@ -705,8 +705,8 @@ internal fun renderVisualLessonBeat(
                     Column(Modifier.fillMaxWidth().testTag("pilot_recall_summary"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("MUSTERLÖSUNG ZUM ABGLEICH", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        deck.steps.forEach { step ->
-                            Text("• ${step.title}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        deck.recallPoints.ifEmpty { deck.steps.map { it.title } }.forEach { point ->
+                            Text("• $point", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         }
                     }
                 }
@@ -718,6 +718,7 @@ internal fun renderVisualLessonBeat(
     (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
         // First tap per question is the only evidence; later taps (after the explanation) are not.
         val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
+        var openGloss by remember(passage.id) { mutableIntStateOf(-1) }
         var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
         var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
         var retrievalMode by remember(passage.id) { mutableStateOf(false) }
@@ -785,6 +786,26 @@ internal fun renderVisualLessonBeat(
                             style = DsReadingBody,
                             color = palette.textPrimary
                         )
+                        val glosses = unit?.content?.readingGlosses.orEmpty()
+                        if (glosses.isNotEmpty()) {
+                            Text("MARKANTE WÖRTER IM TEXT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                            glosses.forEachIndexed { glossIndex, gloss ->
+                                val glossOpen = openGloss == glossIndex
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = palette.cardSurface,
+                                    border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
+                                ) {
+                                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                                        if (glossOpen) {
+                                            Text(gloss.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("pilot_gloss_explanation_$glossIndex"))
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         if (!retrievalMode) DsGlowButton(
                             text = "Abruffragen starten",
                             onClick = { retrievalMode = true; showText = false },

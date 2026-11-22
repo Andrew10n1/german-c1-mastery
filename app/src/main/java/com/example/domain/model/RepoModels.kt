@@ -176,7 +176,10 @@ data class UnitVisualDeck(
     val microCheck: EmbeddedMicroCheck,
     val clausePuzzle: ClauseSnapPuzzle,
     val surgery: SentenceSurgeryItem,
-    val motionSpec: UnitVisualMotionSpec
+    val motionSpec: UnitVisualMotionSpec,
+    // Explicit pillar lines for the unaided-recall summary; steps may group two
+    // pillars into one visual beat, so recall must not derive from steps alone.
+    val recallPoints: List<String> = emptyList()
 )
 
 data class BookBridgeInfo(
@@ -224,6 +227,12 @@ data class UnitVideoInfo(
     val quiz: List<MediaQuizQuestion> = emptyList()
 )
 
+/** A coach explanation for one marked word inside a unit's reading passage. */
+data class ReadingGloss(
+    val word: String,
+    val explanationDe: String
+)
+
 data class RepoUnitContent(
     val reading: String,
     val listening: String,
@@ -242,7 +251,8 @@ data class RepoUnitContent(
     val feedback: String,
     val readingTitle: String = "",
     val readingProvenance: String = "KI-generiert",
-    val readingQuestions: List<ReadingComprehensionTask> = emptyList()
+    val readingQuestions: List<ReadingComprehensionTask> = emptyList(),
+    val readingGlosses: List<ReadingGloss> = emptyList()
 )
 
 data class RepoCurriculumUnit(

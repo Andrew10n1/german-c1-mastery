@@ -430,6 +430,9 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         // Stage 4: reading with retrieval questions.
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         shot("pilot_07_reading")
+        revealAndClick(compose.onNodeWithTag("pilot_gloss_0"))
+        compose.onNodeWithTag("pilot_gloss_explanation_0").assertExists()
+        shot("pilot_07_reading_gloss")
         revealAndClick(compose.onNodeWithText("Abruffragen starten", substring = true))
         passage.comprehensionTasks.forEachIndexed { index, task ->
             revealAndClick(compose.onAllNodesWithText(task.options[task.correctIndex])[0])
@@ -443,6 +446,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         compose.onNodeWithTag("pilot_recall_input").performTextInput("These mit Geltungsbedingung, drei Belege mit Quelle, staerkster Einwand, bedingtes Urteil mit sofern.")
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
+        compose.onNodeWithText("Bedingtes Urteil · Einschränkung mit „sofern“").assertExists()
         compose.onNodeWithText("Einheit abschließen").assertIsEnabled()
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
