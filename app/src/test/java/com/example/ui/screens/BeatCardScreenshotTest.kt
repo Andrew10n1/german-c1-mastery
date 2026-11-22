@@ -140,7 +140,11 @@ abstract class BeatShotTestBase {
             else -> 0f
         }
         if (delta != 0f) {
-            compose.runOnIdle { hostScope?.launch { hostScroll?.scrollBy(delta) } }
+            compose.runOnIdle {
+                val scroll = hostScroll ?: return@runOnIdle
+                val target = (scroll.value + delta).toInt().coerceIn(0, scroll.maxValue)
+                hostScope?.launch { scroll.scrollTo(target) }
+            }
             repeat(2) { settle() }
         }
         interaction.performClick()
