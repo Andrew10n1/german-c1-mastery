@@ -51,7 +51,7 @@ jobs:
       - name: Run beat card screenshot tests
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest' -i
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
 
       - name: Upload beat card screenshots
         if: always()
