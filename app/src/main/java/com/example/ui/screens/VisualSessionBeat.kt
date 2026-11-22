@@ -544,6 +544,16 @@ internal fun renderVisualLessonBeat(
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    // Teach first, visually: when a diagram lesson exists for this pillar it opens the beat
+    // as a swipeable card deck. The long text and its retrieval questions follow unchanged.
+    var visualDeckDone by remember(beat.id) { mutableStateOf(false) }
+    val hasPassage = (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage()) != null
+    if (hasPassage && module != null && !visualDeckDone) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+            VisualLessonDeck(module = module, finishText = "Weiter zum Text", onFinished = { visualDeckDone = true })
+        }
+        return
+    }
     (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
         // First tap per question is the only evidence; later taps (after the explanation) are not.
         val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
@@ -647,20 +657,8 @@ internal fun renderVisualLessonBeat(
         return
     }
     val lessonModule = module ?: return
-
-    // Navigate to full VisualLessonModuleScreen would be ideal
-    // For embedded version, show first slide as preview
-    val slide = lessonModule.slides.firstOrNull()
-    slide?.let {
-        VisualConceptInfographic(
-            diagramType = it.diagramType,
-            formulaBefore = it.formulaBefore,
-            formulaAfter = it.formulaAfter,
-            highlightRule = it.highlightRule,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-        )
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        VisualLessonDeck(module = lessonModule, finishText = "Lektion abschließen", onFinished = onComplete)
     }
 }
 
