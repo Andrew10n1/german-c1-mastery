@@ -56,7 +56,6 @@ import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
-import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
@@ -73,7 +72,6 @@ const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
-const val ROUTE_ONBOARDING = "onboarding"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
@@ -148,7 +146,6 @@ fun GermanC1AppRoot(
     val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
     val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
-    val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
     val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
     val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
     val generatedContentVersions by viewModel.generatedContentVersions.collectAsStateWithLifecycle()
@@ -160,7 +157,9 @@ fun GermanC1AppRoot(
     val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
     val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
     val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
-    var pendingAutoStartSession by remember { mutableStateOf(false) }
+    // Onboarding gate removed (Owner, 22.11.): the app opens straight into
+    // Heute. Defaults (15-min goal, auto world rotation) come from the
+    // controller config; both stay editable in Einstellungen.
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -216,40 +215,6 @@ fun GermanC1AppRoot(
     val topDestinations = remember(palette.iconSet) {
         topDestinationsFor(palette.iconSet)
     }
-    if (!onboardingCompleted) {
-        Scaffold(
-            contentWindowInsets = WindowInsets.safeDrawing,
-            containerColor = palette.canvasBg
-        ) { innerPadding ->
-            OnboardingScreen(
-                initialTrack = if (state.isAutoRotateTrack) null else state.selectedContextTrack,
-                initialGoalMinutes = state.dailyGoalMinutes,
-                onCompleteStartSession = { track, mins ->
-                    viewModel.prepareNewSession()
-                    pendingAutoStartSession = true
-                    viewModel.completeOnboarding(track, mins)
-                },
-                onCompleteExploreHub = { track, mins ->
-                    pendingAutoStartSession = false
-                    viewModel.completeOnboarding(track, mins)
-                },
-                onSkip = {
-                    pendingAutoStartSession = false
-                    viewModel.skipOnboarding()
-                },
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
-        return
-    }
-
-    LaunchedEffect(onboardingCompleted, pendingAutoStartSession) {
-        if (onboardingCompleted && pendingAutoStartSession) {
-            pendingAutoStartSession = false
-            openSubScreen("session?startIndex=0")
-        }
-    }
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 600.dp
 
