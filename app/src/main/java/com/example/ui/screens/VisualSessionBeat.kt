@@ -104,9 +104,11 @@ import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.ds.DsCard
 import com.example.domain.model.ContextTrack
+import com.example.ui.components.InteractiveExercise
+import com.example.ui.components.LessonSummaryVisual
+import com.example.ui.components.ReadingContext
+import com.example.ui.components.SentenceBuilder
 import com.example.ui.components.UnitVisualLearningExperience
-import com.example.ui.components.InteractiveClauseSnapCard
-import com.example.ui.components.ImprintMentalModelCanvas
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -598,7 +600,7 @@ internal fun renderVisualLessonBeat(
                     onProceedToPractice = { showPuzzle = true }
                 )
             } else {
-                InteractiveClauseSnapCard(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true; onRecordRepoStep(unit.id, "PUZZLE") })
+                SentenceBuilder(puzzle = unitDeck.clausePuzzle, onSolved = { puzzleSolved = true; onRecordRepoStep(unit.id, "PUZZLE") })
                 DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
@@ -737,28 +739,12 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (solutionRevealed && deck != null) {
-                DsCard {
-                    Column(Modifier.fillMaxWidth().testTag("pilot_recall_summary"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("MUSTERLÖSUNG ZUM ABGLEICH", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                        Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        deck.steps.lastOrNull()?.let { finalStep ->
-                            androidx.compose.foundation.layout.Box(modifier = Modifier.testTag("pilot_recall_visual_summary")) {
-                                ImprintMentalModelCanvas(
-                                    diagramType = deck.diagramType,
-                                    modelTitle = deck.modelTitle,
-                                    visualHook = deck.visualHook,
-                                    nodes = deck.summaryNodes.ifEmpty { finalStep.nodes },
-                                    highlightIndex = -1,
-                                    motionSpec = deck.motionSpec,
-                                    accent = pillarColor
-                                )
-                            }
-                        }
-                        deck.recallPoints.ifEmpty { deck.steps.map { it.title } }.forEach { point ->
-                            Text("• $point", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        }
-                    }
-                }
+                LessonSummaryVisual(
+                    deck = deck,
+                    accent = pillarColor,
+                    modifier = Modifier.testTag("pilot_recall_summary"),
+                    visualTestTag = "pilot_recall_visual_summary"
+                )
             }
             DsGlowButton(text = "Einheit abschließen", onClick = {
                 unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
@@ -778,76 +764,66 @@ internal fun renderVisualLessonBeat(
         var showText by remember(passage.id) { mutableStateOf(false) }
         val questionBlock: @Composable () -> Unit = {
             if (retrievalMode) {
-            task?.let { currentTask ->
-                DsCard {
-                        Text("ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = pillarColor)
-                        Text(currentTask.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        currentTask.options.forEachIndexed { index, option ->
-                            val chosen = selected == index
-                            Surface(
-                                shape = RoundedCornerShape(14.dp),
-                                color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
-                                border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable {
-                                    if (taskIndex !in firstChoice) firstChoice[taskIndex] = (index == currentTask.correctIndex)
-                                    selected = index
+                task?.let { currentTask ->
+                    DsCard {
+                        InteractiveExercise(
+                            kicker = "ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
+                            kickerColor = pillarColor,
+                            prompt = currentTask.question,
+                            options = currentTask.options,
+                            correctIndex = currentTask.correctIndex,
+                            selectedIndex = selected,
+                            explanation = currentTask.explanation,
+                            lockAfterSelection = false,
+                            correctMessagePrefix = "Richtig · ",
+                            wrongMessagePrefix = "Noch prüfen · ",
+                            onSelect = { index ->
+                                if (taskIndex !in firstChoice) firstChoice[taskIndex] = (index == currentTask.correctIndex)
+                                selected = index
+                            },
+                            footer = {
+                                if (selected != null) {
+                                    DsGlowButton(
+                                        text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
+                                        onClick = {
+                                            if (taskIndex < passage.comprehensionTasks.lastIndex) {
+                                                taskIndex++
+                                                selected = null
+                                            } else {
+                                                onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
+                                                if (unit != null) advanceTo(5) else onComplete()
+                                            }
+                                        },
+                                        mood = pillarMood(beat.targetPillar)
+                                    )
                                 }
-                            ) {
-                                Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
                             }
-                        }
-                        if (selected != null) {
-                            val correct = selected == currentTask.correctIndex
-                            Text(if (correct) "Richtig · ${currentTask.explanation}" else "Noch prüfen · ${currentTask.explanation}", color = if (correct) palette.tertiaryAccent else palette.warningRed)
-                        }
-                        if (selected != null) {
-                            DsGlowButton(
-                                text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
-                                onClick = {
-                                    if (taskIndex < passage.comprehensionTasks.lastIndex) {
-                                        taskIndex++
-                                        selected = null
-                                    } else {
-                                        onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
-                                        if (unit != null) advanceTo(5) else onComplete()
-                                    }
-                                },
-                                mood = pillarMood(beat.targetPillar)
-                            )
-                        }
+                        )
+                    }
                 }
             }
-            }
         }
+        val glosses = unit?.content?.readingGlosses.orEmpty()
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (retrievalMode && showText) questionBlock()
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
-                    Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+            ReadingContext(
+                kicker = "LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}",
+                kickerColor = pillarColor,
+                title = passage.title,
+                sourceLine = passage.source,
+                bodyParagraphs = if (!retrievalMode || showText) listOf(passage.text) else emptyList(),
+                highlightedWords = glosses.map { it.word },
+                textTestTag = "pilot_reading_text",
+                onWordTapped = { word, sentence ->
+                    val glossIndex = ReadingHighlights.termIndex(word, glosses.map { it.word })
+                    if (glossIndex >= 0) openGloss = glossIndex
+                    onWordTapped(word, sentence, passage.title, null)
+                },
+                footerExtra = {
                     if (!retrievalMode || showText) {
-                        val glosses = unit?.content?.readingGlosses.orEmpty()
-                        // Inline key-term highlighting: the passage's curated gloss words are
-                        // marked inside the text; tapping one also opens its curated annotation
-                        // below. Every word keeps the existing lookup sheet; nothing is removed.
-                        TappableGermanText(
-                            text = passage.text,
-                            onWordTapped = { word, sentence ->
-                                val glossIndex = ReadingHighlights.termIndex(word, glosses.map { it.word })
-                                if (glossIndex >= 0) openGloss = glossIndex
-                                onWordTapped(word, sentence, passage.title, null)
-                            },
-                            style = DsReadingBody,
-                            color = palette.textPrimary,
-                            highlightedWords = glosses.map { it.word },
-                            modifier = Modifier.testTag("pilot_reading_text")
-                        )
                         if (glosses.isNotEmpty()) {
                             Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             glosses.forEachIndexed { glossIndex, gloss ->
@@ -894,7 +870,7 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 }
-            }
+            )
             if (retrievalMode && !showText) questionBlock()
         }
         return
@@ -1527,65 +1503,26 @@ private fun renderVisualSituationBeat(
 private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
     val palette = LocalVibePalette.current
     var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
-    val revealed = selected != null
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = probe.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            probe.options.forEachIndexed { index, option ->
-                val isCorrect = index == probe.correctIndex
-                val isPicked = index == selected
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(enabled = !revealed) { selected = index },
-                    shape = RoundedCornerShape(12.dp),
-                    color = when {
-                        revealed && isCorrect -> palette.tertiaryAccent.copy(alpha = 0.12f)
-                        revealed && isPicked -> palette.warningRed.copy(alpha = 0.10f)
-                        else -> palette.cardSurface
-                    },
-                    border = BorderStroke(
-                        1.dp,
-                        when {
-                            revealed && isCorrect -> palette.tertiaryAccent
-                            revealed && isPicked -> palette.warningRed
-                            else -> palette.borderStroke
-                        }
-                    )
-                ) {
-                    Text(
-                        text = when {
-                            revealed && isCorrect -> "✓ $option"
-                            revealed && isPicked -> "✗ $option"
-                            else -> option
-                        },
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary
-                    )
-                }
-            }
-            if (revealed && probe.explanationDe.isNotBlank()) {
-                Text(
-                    text = probe.explanationDe,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
-        }
+        InteractiveExercise(
+            prompt = probe.promptDe,
+            options = probe.options,
+            correctIndex = probe.correctIndex,
+            selectedIndex = selected,
+            explanation = probe.explanationDe.takeIf { it.isNotBlank() },
+            lockAfterSelection = true,
+            showOutcomeIcons = true,
+            correctMessagePrefix = "",
+            wrongMessagePrefix = "",
+            kickerColor = pillarColor,
+            onSelect = { selected = it },
+            modifier = Modifier.padding(16.dp)
+        )
     }
 }
 
@@ -1957,57 +1894,35 @@ private fun PilotMediaQuizCard(
     onFirstChoiceComplete: (Map<Int, Boolean>) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    val selected = remember { mutableStateMapOf<Int, Int>() }
+    val selected = remember(questions) { mutableStateMapOf<Int, Int>() }
     // First tap per question is the comprehension evidence; later taps are practice.
-    val firstChoice = remember { mutableStateMapOf<Int, Boolean>() }
-    var firstChoiceReported by remember { mutableStateOf(false) }
+    val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
+    var firstChoiceReported by remember(questions) { mutableStateOf(false) }
     DsCard {
         Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         questions.forEachIndexed { questionIndex, question ->
-            Text(question.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            question.options.forEachIndexed { optionIndex, option ->
-                val chosen = selected[questionIndex] == optionIndex
-                val answered = selected[questionIndex] != null
-                val isCorrectOption = optionIndex == question.correctIndex
-                // After answering, the correct option takes the lime accent and a wrong
-                // selection turns red - the accent must never reinforce a mistake.
-                val optionColor = when {
-                    answered && isCorrectOption -> palette.primaryAccent.copy(alpha = 0.12f)
-                    else -> palette.elevatedSurface
-                }
-                val optionBorder = when {
-                    answered && isCorrectOption -> palette.primaryAccent
-                    chosen -> palette.warningRed
-                    else -> palette.borderStroke
-                }
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = optionColor,
-                    border = BorderStroke(1.dp, optionBorder),
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).testTag("pilot_media_quiz_${questionIndex}_$optionIndex").clickable {
-                        selected[questionIndex] = optionIndex
-                        if (questionIndex !in firstChoice) {
-                            firstChoice[questionIndex] = (optionIndex == question.correctIndex)
-                            if (!firstChoiceReported && firstChoice.size == questions.size) {
-                                firstChoiceReported = true
-                                onFirstChoiceComplete(firstChoice.toMap())
-                            }
+            InteractiveExercise(
+                prompt = question.question,
+                options = question.options,
+                correctIndex = question.correctIndex,
+                selectedIndex = selected[questionIndex],
+                explanation = question.explanation,
+                lockAfterSelection = false,
+                correctMessagePrefix = "Richtig · ",
+                wrongMessagePrefix = "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ",
+                optionTestTagPrefix = "pilot_media_quiz_${questionIndex}_",
+                onSelect = { optionIndex ->
+                    selected[questionIndex] = optionIndex
+                    if (questionIndex !in firstChoice) {
+                        firstChoice[questionIndex] = (optionIndex == question.correctIndex)
+                        if (!firstChoiceReported && firstChoice.size == questions.size) {
+                            firstChoiceReported = true
+                            onFirstChoiceComplete(firstChoice.toMap())
                         }
                     }
-                ) {
-                    Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
                 }
-            }
-            selected[questionIndex]?.let { sel ->
-                val correct = sel == question.correctIndex
-                Text(
-                    if (correct) "Richtig · ${question.explanation}"
-                    else "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ${question.explanation}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (correct) palette.tertiaryAccent else palette.warningRed
-                )
-            }
+            )
         }
     }
 }

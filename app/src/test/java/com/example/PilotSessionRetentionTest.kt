@@ -6,13 +6,16 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.RepoUnitProgressEntity
+import com.example.data.local.SavedWordSenseEntity
 import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.PilotSessionRetention
+import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
+import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -234,5 +237,186 @@ class PilotSessionRetentionTest {
         val progress = requireNotNull(db.diagnosticDao().getRepoUnitProgressById("unit_a"))
         assertTrue(progress.visualDone && progress.puzzleDone && progress.bookDone)
         assertEquals(5, controller.getPilotResumeStage("unit_a"))
+    }
+
+    @Test
+    fun `file-backed Room persistence survives database close and cold reopen for s4-argument`() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dbFile = File.createTempFile("pilot_cold_restart_", ".db").apply { delete() }
+        try {
+            val repo = C1CurriculumRepository(context)
+            val firstDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
+                .allowMainThreadQueries()
+                .build()
+            val firstController = DiagnosticController(
+                firstDb.diagnosticDao(),
+                repo,
+                savedVocabularyDao = firstDb.savedVocabularyDao()
+            )
+            firstController.recordPilotSectionCheckpoint("s4-argument", 4)
+            firstController.recordPilotMediaQuizResult(
+                unitId = "s4-argument",
+                mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+                firstChoiceCorrect = mapOf(0 to true, 1 to false),
+                totalQuestions = 2
+            )
+            firstController.recordPilotMediaQuizResult(
+                unitId = "s4-argument",
+                mediaKind = PilotSessionRetention.MEDIA_KIND_VIDEO,
+                firstChoiceCorrect = mapOf(0 to false, 1 to false),
+                totalQuestions = 2
+            )
+            firstController.recordReadingCardResult(
+                passageId = "unit_reading_s4-argument",
+                pillar = C1Pillar.SATZGEFUEGE,
+                firstChoiceCorrect = mapOf(0 to true, 1 to false),
+                totalQuestions = 2
+            )
+            val savedWord = SavedWordSenseEntity(
+                id = "saved-word:funino-spielintelligenz",
+                senseKey = "spielintelligenz|bedeutung|english",
+                word = "Spielintelligenz",
+                lemma = "Spielintelligenz",
+                meaningDe = "Fähigkeit, Spielsituationen schnell und kreativ zu lösen",
+                translation = "game intelligence",
+                targetLanguage = "English",
+                registerDe = "fachsprachlich",
+                exampleDe = "FUNino fördert die Spielintelligenz junger Spieler.",
+                contextSentence = "Das Modell stärkt Spielintelligenz durch häufige Ballkontakte.",
+                sourceTitle = "FUNino-Leitartikel",
+                sourceUrl = null,
+                provenance = "AI_CONTEXTUAL_GLOSS_V1",
+                createdAt = 100L
+            )
+            firstDb.savedVocabularyDao().insert(savedWord)
+            firstDb.close()
+
+            // Reopen a brand-new Room instance and DiagnosticController from the same SQLite file.
+            val reopenedDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
+                .allowMainThreadQueries()
+                .build()
+            try {
+                val reopenedController = DiagnosticController(
+                    reopenedDb.diagnosticDao(),
+                    repo,
+                    savedVocabularyDao = reopenedDb.savedVocabularyDao()
+                )
+                assertEquals(4, reopenedController.getPilotResumeStage("s4-argument"))
+                val unitProgress = requireNotNull(reopenedDb.diagnosticDao().getRepoUnitProgressById("s4-argument"))
+                assertTrue(unitProgress.visualDone && unitProgress.puzzleDone)
+                assertEquals(2, reopenedDb.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION").size)
+                assertEquals(1, reopenedDb.diagnosticDao().getValidObservationsForTask("READING_CARD").size)
+
+                // Re-recording the same-day media quiz after restart must remain idempotent.
+                reopenedController.recordPilotMediaQuizResult(
+                    unitId = "s4-argument",
+                    mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+                    firstChoiceCorrect = mapOf(0 to false, 1 to false),
+                    totalQuestions = 2
+                )
+                assertEquals(2, reopenedDb.diagnosticDao().getValidObservationsForTask("MEDIA_COMPREHENSION").size)
+
+                val state = reopenedController.buildMasterControlState(
+                    pillars = reopenedDb.diagnosticDao().getAllPillarMasteryOnce(),
+                    errorPatterns = reopenedDb.diagnosticDao().getErrorPatternsOnce(),
+                    srsStates = reopenedDb.diagnosticDao().getAllSrsStatesOnce(),
+                    recentLogs = reopenedDb.diagnosticDao().getRecentLogsOnce(),
+                    configEntity = reopenedDb.diagnosticDao().getControllerConfigOnce(),
+                    mistakes = reopenedDb.diagnosticDao().getMistakeLedgerOnce(),
+                    unitProgress = reopenedDb.diagnosticDao().getRepoUnitProgressOnce(),
+                    learningObservations = reopenedDb.diagnosticDao().getRecentLearningObservations(100),
+                    savedWords = reopenedDb.savedVocabularyDao().getAllOnce()
+                )
+                assertTrue(state.orderedSrsCards.any { it.card.id == savedWord.id && it.card.expression == "Spielintelligenz" })
+            } finally {
+                reopenedDb.close()
+            }
+        } finally {
+            dbFile.delete()
+            File("${dbFile.absolutePath}-wal").delete()
+            File("${dbFile.absolutePath}-shm").delete()
+        }
+    }
+
+    @Test
+    fun `integrated s4-argument media mistakes and saved FUNino vocabulary surface in remediation and due queue`() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = C1CurriculumRepository(context)
+        val integratedController = DiagnosticController(
+            db.diagnosticDao(),
+            repo,
+            savedVocabularyDao = db.savedVocabularyDao()
+        )
+        // Simulate FUNino pilot evidence: weak listening/video quizzes, one reading mistake, and a lapsed saved word.
+        integratedController.recordPilotSectionCheckpoint("s4-argument", 5)
+        integratedController.recordPilotMediaQuizResult(
+            unitId = "s4-argument",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_LISTENING,
+            firstChoiceCorrect = mapOf(0 to false, 1 to true),
+            totalQuestions = 2
+        )
+        integratedController.recordPilotMediaQuizResult(
+            unitId = "s4-argument",
+            mediaKind = PilotSessionRetention.MEDIA_KIND_VIDEO,
+            firstChoiceCorrect = mapOf(0 to false, 1 to false),
+            totalQuestions = 2
+        )
+        integratedController.recordReadingCardResult(
+            passageId = "unit_reading_s4-argument",
+            pillar = C1Pillar.SATZGEFUEGE,
+            firstChoiceCorrect = mapOf(0 to true, 1 to false),
+            totalQuestions = 2
+        )
+
+        val funinoWord = SavedWordSenseEntity(
+            id = "saved-word:funino-ueberzahl",
+            senseKey = "ueberzahl|bedeutung|english",
+            word = "Überzahl",
+            lemma = "Überzahl",
+            meaningDe = "Situation mit mehr eigenen Spielerinnen oder Spielern in Ballnähe",
+            translation = "numerical superiority",
+            targetLanguage = "English",
+            registerDe = "allgemeinsprachlich",
+            exampleDe = "Auf vier Minitore entstehen ständig Überzahl-Situationen.",
+            contextSentence = "Durch Überzahl ergeben sich klare Passoptionen.",
+            sourceTitle = "FUNino-Einheit",
+            sourceUrl = null,
+            provenance = "AI_CONTEXTUAL_GLOSS_V1",
+            createdAt = 50L
+        )
+        db.savedVocabularyDao().insert(funinoWord)
+        val card = com.example.domain.engine.SavedWordSessionInjection.practiceCard(funinoWord)
+        // Record a lapse (quality = 1), then simulate its nextReviewAt becoming due now.
+        integratedController.recordSrsReview(card, 1)
+        val lapsedSchedule = requireNotNull(db.diagnosticDao().getSrsState(funinoWord.id))
+        assertEquals(1, lapsedSchedule.lapses)
+        db.savedVocabularyDao().schedule(
+            lapsedSchedule.copy(nextReviewAt = System.currentTimeMillis() - 60_000L)
+        )
+
+        val controlState = integratedController.buildMasterControlState(
+            pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+            configEntity = db.diagnosticDao().getControllerConfigOnce(),
+            mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = db.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = db.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = db.savedVocabularyDao().getAllOnce()
+        )
+
+        val plan = requireNotNull(controlState.remediationPlan)
+        assertEquals(C1SkillDomain.LISTENING, plan.skill)
+        assertEquals(2, plan.evidenceCount)
+        assertTrue(plan.evidenceSummaryDe.contains("25%"))
+
+        val savedQueueIdx = controlState.orderedSrsCards.indexOfFirst { it.card.id == funinoWord.id }
+        val firstNewIdx = controlState.orderedSrsCards.indexOfFirst { it.state == null }
+        assertTrue("saved FUNino word must enter orderedSrsCards", savedQueueIdx >= 0)
+        assertTrue(
+            "lapsed/due saved word must outrank unseen introductions",
+            firstNewIdx == -1 || savedQueueIdx < firstNewIdx
+        )
     }
 }

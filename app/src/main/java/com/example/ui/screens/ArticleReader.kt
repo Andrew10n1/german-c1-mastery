@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
+import com.example.ui.components.ReadingContext
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard
@@ -147,54 +148,50 @@ fun ArticleReaderOverlay(
                             creditUrl = state.resource.url,
                             imageModifier = Modifier.aspectRatio(16f / 9f)
                         )
-                        Text(
-                            text = article.title,
-                            style = titleStyle,
-                            color = palette.textPrimary
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                            DsPill(text = "Volltext · Wörter antippbar", mood = DsMood.PRIMARY)
-                            DsPill(text = "~$readingMinutes Min", mood = DsMood.NEUTRAL)
-                        }
-                        Text(
-                            text = article.noticeDe,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
-                        )
-                        // Visual anchor: the publisher's own lead image, credited
-                        // and linked to the original. Never an invented visual.
-                        article.imageUrl?.let { imageUrl ->
-                            DsCard {
-                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    coil.compose.AsyncImage(
-                                        model = imageUrl,
-                                        contentDescription = "Titelbild des Originalartikels: ${article.title}",
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-                                    Text(
-                                        text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textSecondary
-                                    )
-                                }
-                            }
-                        }
                         val tap: (String, String) -> Unit = { word, sentence ->
                             onWordTapped(word, sentence, article.title, article.sourceUrl)
                         }
-                        // Lede: the article's own first paragraph, set larger
-                        paragraphs.firstOrNull()?.let { lede ->
-                            TappableGermanText(
-                                text = lede,
-                                onWordTapped = tap,
-                                style = bodyStyle.copy(
-                                    fontSize = bodyStyle.fontSize * 1.18f,
-                                    lineHeight = bodyStyle.lineHeight * 1.15f,
-                                    fontWeight = FontWeight.Medium
-                                ),
-                                color = palette.textPrimary
-                            )
-                        }
+                        ReadingContext(
+                            title = article.title,
+                            bodyParagraphs = listOfNotNull(paragraphs.firstOrNull()),
+                            onWordTapped = tap,
+                            titleStyle = titleStyle,
+                            bodyStyle = bodyStyle.copy(
+                                fontSize = bodyStyle.fontSize * 1.18f,
+                                lineHeight = bodyStyle.lineHeight * 1.15f,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            wrapInStageSurface = false,
+                            headerExtra = {
+                                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                                    DsPill(text = "Volltext · Wörter antippbar", mood = DsMood.PRIMARY)
+                                    DsPill(text = "~$readingMinutes Min", mood = DsMood.NEUTRAL)
+                                }
+                                Text(
+                                    text = article.noticeDe,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                                // Visual anchor: the publisher's own lead image, credited
+                                // and linked to the original. Never an invented visual.
+                                article.imageUrl?.let { imageUrl ->
+                                    DsCard {
+                                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                            coil.compose.AsyncImage(
+                                                model = imageUrl,
+                                                contentDescription = "Titelbild des Originalartikels: ${article.title}",
+                                                modifier = Modifier.fillMaxWidth()
+                                            )
+                                            Text(
+                                                text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = palette.textSecondary
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        )
                         // Every paragraph its own card: no viewport is a page of prose
                         paragraphs.drop(1).forEach { paragraph ->
                             DsCard {

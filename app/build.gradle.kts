@@ -88,11 +88,13 @@ android {
     includeInBundle = true
   }
 
-  // CMake configuration for whisper.cpp JNI
-  externalNativeBuild {
-    cmake {
-      path("src/main/cpp/CMakeLists.txt")
-      version = "3.22.1"
+  // CMake configuration for whisper.cpp JNI (enabled when whisper.cpp v1.5.4 is present)
+  if (file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()) {
+    externalNativeBuild {
+      cmake {
+        path("src/main/cpp/CMakeLists.txt")
+        version = "3.22.1"
+      }
     }
   }
 }

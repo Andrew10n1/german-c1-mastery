@@ -5149,11 +5149,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe Konzessivsatz und Hauptsatz in C1-Syntax.",
         "tiles": [
-          "Obwohl Kleinfeldspiele",
-          "ohne Struktur",
           "chaotisch wirken können,",
+          "Lernvorteile deutlich.",
+          "Obwohl Kleinfeldspiele",
           "überwiegen die",
-          "Lernvorteile deutlich."
+          "ohne Struktur"
         ],
         "targetOrder": [
           "Obwohl Kleinfeldspiele",

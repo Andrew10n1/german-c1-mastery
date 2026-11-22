@@ -29,8 +29,16 @@ The single signature design ("Editorial Intelligence"), derived from the owner's
 
 Visual learning is implemented in reusable components and session beats, not only in the theme layer. Current component families include:
 
-- Grammar diagrams and infographics: `VisualGrammarDiagrams.kt`, `VisualInfographics.kt`.
-- Visual memory and imprint cards: `VisualMemoryCard.kt`, `ImprintVisualComponents.kt`, `ImprintRepoDiagrams.kt`.
+- **7 named reusable lesson component roles** (`LessonRoleComponents.kt`):
+  - `ConceptVisual` — delegates to `ImprintMentalModelCanvas` (`ImprintRepoDiagrams.kt`) for unit mental models or `VisualConceptInfographic` (`VisualInfographics.kt`) for slide infographics; reused across `UnitVisualLearningExperience`, `LessonSummaryVisual`, and `VisualLessonDeck`.
+  - `SentenceBuilder` — delegates to `InteractiveClauseSnapCard` (`ImprintRepoDiagrams.kt`) for interactive clause-assembly puzzles (non-solved initial pool safeguard + unambiguous warning/success feedback icons); used in `VisualSessionBeat` (`pilotStage == 0`) and tested via `ReusableLessonRolesTest`.
+  - `SentenceTransformation` — delegates to `SentenceSurgeryVisualCard` (`ImprintRepoDiagrams.kt`) for before/after syntactic surgery with role-colored spans; used in `UnitVisualLearningExperience` and tested via `BeatCardScreenshotTest.sentenceSurgeryRoleColors`.
+  - `GrammarHighlight` + `GrammarRoleLegend` — inline grammar role/phrase highlighting (`ImprintRepoDiagrams.kt` / `LessonRoleComponents.kt`); reused across `SentenceSurgeryVisualCard` and `VisualLessonDeck` (`ExampleStage`).
+  - `InteractiveExercise` — shared multiple-choice exercise renderer supporting feedback prefixes, outcome icons, retry/lock modes, and custom footers; reused across `UnitVisualLearningExperience`, `VisualLessonDeck` (`CheckStage`), `VisualSessionBeat` reading retrieval `questionBlock`, `PilotMediaQuizCard`, and `MediaProbeCard`.
+  - `ReadingContext` — shared tappable reading surface wrapping `TappableGermanText` + `ReadingHighlights`; reused across `VisualSessionBeat` (pilot/long reading beat) and `ArticleReaderOverlay` (magazine reader).
+  - `LessonSummaryVisual` — shared post-recall / summary synthesis card combining `ConceptVisual` and recall takeaways; reused across `UnitVisualLearningExperience` and `VisualSessionBeat` (`pilotStage == 5`).
+- Grammar diagrams and infographics: `VisualInfographics.kt`.
+- Visual memory and imprint cards: `VisualMemoryCard.kt`, `ImprintRepoDiagrams.kt`.
 - Story and unit experiences: `VisualStoryModule.kt`, `VisualStoryLearningComponents.kt`, `UnitVisualLearningExperience.kt`.
 - Telemetry and audio visualizers: `VisualTelemetryGraphs.kt`, `VoiceWaveformVisualizer.kt`.
 - Session integration: `ThemedSessionWrapper.kt`, `VisualSessionBeat.kt`, `DailyBeatVisualCards.kt`, and `SessionVisualBlueprintBeat.kt`.

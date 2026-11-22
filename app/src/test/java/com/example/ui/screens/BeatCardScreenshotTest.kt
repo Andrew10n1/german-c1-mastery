@@ -11,17 +11,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.click
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
@@ -30,8 +34,10 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.ClauseSnapPuzzle
 import com.example.domain.model.PrioritizedRepoUnit
 import com.example.domain.model.asReadingPassage
+import com.example.ui.components.InteractiveClauseSnapCard
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.CoroutineScope
@@ -411,10 +417,15 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         wrongTiles.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
         tapText("Prüfen")
         compose.onNodeWithText("Ziel-Reihenfolge:", substring = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_wrong", useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithTag("puzzle_feedback_icon_solved", useUnmergedTree = true).fetchSemanticsNodes().let {
+            assertTrue("solved icon must not appear on wrong answer", it.isEmpty())
+        }
         tapText("Reset")
         puzzle.targetOrder.forEach { target -> tapTag("puzzle_tile_${puzzle.tiles.indexOf(target)}") }
         tapText("Prüfen")
         compose.onNodeWithText("Perfekte C1-Satzklammer!", substring = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_solved", useUnmergedTree = true).assertExists()
         shot("pilot_03_puzzle_solved")
         tapText("Weiter zum Wortschatz")
         // Stage 1: vocabulary from the lesson and the verified video.
@@ -554,6 +565,64 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         compose.onNodeWithTag("surgery_step_why").assertExists()
         shot("surgery_01_step_focus")
     }
+
+    @Test fun interactiveClauseSnapNeverRendersSolvedOrderWhenInputMatchesTarget() {
+        val target = listOf(
+            "Obwohl Kleinfeldspiele",
+            "ohne Struktur",
+            "chaotisch wirken können,",
+            "überwiegen die",
+            "Lernvorteile deutlich."
+        )
+        // Input tiles deliberately equal targetOrder so the UI safeguard must produce a non-solved pool order.
+        val unshuffledPuzzle = ClauseSnapPuzzle(
+            instruction = "Baue einen konzessiven C1-Satz.",
+            tiles = target,
+            targetOrder = target,
+            syntaxRule = "Nebensatz mit Verbendstellung"
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    InteractiveClauseSnapCard(puzzle = unshuffledPuzzle, onSolved = {})
+                }
+            }
+        }
+        settle()
+
+        fun firstTileText(): List<String> =
+            compose.onNodeWithTag("puzzle_tile_0").fetchSemanticsNode()
+                .config[SemanticsProperties.Text].map { it.text }
+
+        val firstBefore = firstTileText()
+        compose.onNodeWithTag("puzzle_tile_0").performClick()
+        settle()
+        compose.onNodeWithText("Reset").performClick()
+        settle()
+        assertEquals("tile order must stay stable across recompositions", firstBefore, firstTileText())
+
+        val renderedOrder = target.indices
+            .map { idx ->
+                val b = compose.onNodeWithTag("puzzle_tile_$idx").fetchSemanticsNode().boundsInRoot
+                Triple(idx, b.top, b.left)
+            }
+            .sortedWith(compareBy({ (it.second / 8f).toInt() }, { it.third }))
+            .map { it.first }
+        assertTrue(
+            "rendered tile pool must never match targetOrder when input is unshuffled",
+            renderedOrder.map { unshuffledPuzzle.tiles[it] } != target
+        )
+
+        renderedOrder.forEach { idx ->
+            compose.onNodeWithTag("puzzle_tile_$idx").performClick()
+            settle()
+        }
+        compose.onNodeWithText("Prüfen").performClick()
+        settle()
+        // Clicking the rendered tiles straight across must NOT already be the solved target order.
+        compose.onNodeWithText("Ziel-Reihenfolge:", substring = true).assertExists()
+        compose.onNodeWithTag("puzzle_feedback_icon_wrong", useUnmergedTree = true).assertExists()
+    }
 }
 
 /**
@@ -573,7 +642,8 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         result: Result,
         resumeStage: Int? = null,
         onStageAdvanced: (String, Int) -> Unit = { _, _ -> },
-        onMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> }
+        onMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+        onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> }
     ): androidx.compose.foundation.ScrollState {
         val scroll = androidx.compose.foundation.ScrollState(0)
         lateinit var scope: CoroutineScope
@@ -586,6 +656,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                         renderVisualLessonBeat(
                             beat = beat(null, "s4-argument"), module = null,
                             pillarColor = LocalVibePalette.current.primaryAccent,
+                            onWordTapped = onWordTapped,
                             onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
                             pilotInitialStage = initialStage,
                             pilotResumeStage = resumeStage,
@@ -727,50 +798,83 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
 
     @Test fun pilotHighlightedWordTapOpensCuratedGloss() {
         // #11 pilot interaction: in the REAL reading beat, tapping a highlighted
-        // key term must expand its curated annotation below (tap -> termIndex ->
-        // openGloss); tapping an unmarked word must not open any gloss.
+        // key term must open its exact curated annotation below AND forward the exact
+        // word/sentence/sourceTitle to the lookup sheet; tapping an unmarked word
+        // must still fire the lookup callback without opening any gloss.
         val result = Result()
-        renderPilot(4, result)
+        val lookupCalls = mutableListOf<Triple<String, String, String>>()
+        val scroll = renderPilot(4, result, onWordTapped = { word, sentence, sourceTitle, _ ->
+            lookupCalls += Triple(word, sentence, sourceTitle)
+        })
         val unit = repo.getRepoUnitById("s4-argument")!!
         val glosses = unit.content.readingGlosses
-        assertTrue(glosses.isNotEmpty())
+        assertTrue(glosses.size >= 2)
+        val passage = unit.asReadingPassage()
+
         fun glossOpen(i: Int) = compose.onAllNodesWithTag("pilot_gloss_explanation_$i", useUnmergedTree = true)
             .fetchSemanticsNodes().isNotEmpty()
-        // Negative control: first word of the passage is not a marked term.
-        compose.onNodeWithTag("pilot_reading_text").performTouchInput {
-            click(androidx.compose.ui.geometry.Offset(6f, 6f))
+
+        fun textLayout(): TextLayoutResult {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithTag("pilot_reading_text")
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> action(layouts) }
+            return layouts.single()
         }
-        settle()
-        glosses.indices.forEach { i -> assertTrue("gloss $i opened from unmarked word", !glossOpen(i)) }
-        // Positive: scan the text rows around the earliest highlighted span until
-        // a marked word is hit; exactly its curated annotation may open.
-        val passage = unit.asReadingPassage()
-        val spans = com.example.domain.vocabulary.ReadingHighlights.spans(passage.text, glosses.map { it.word })
-        assertTrue(spans.isNotEmpty())
-        val firstSpan = spans.minBy { it.start }
-        val node = compose.onNodeWithTag("pilot_reading_text").fetchSemanticsNode()
-        val w = node.size.width.toFloat()
-        val h = node.size.height.toFloat()
-        // Rough vertical estimate: uniform body text => span offset fraction ~= row fraction.
-        val estY = (firstSpan.start.toFloat() / passage.text.length) * h
-        var opened = -1
-        var y = (estY - 60f).coerceAtLeast(4f)
-        val yEnd = (estY + 90f).coerceAtMost(h - 2f)
-        scan@ while (y <= yEnd) {
-            var x = 8f
-            while (x < w - 4f) {
-                compose.onNodeWithTag("pilot_reading_text").performTouchInput {
-                    click(androidx.compose.ui.geometry.Offset(x, y))
-                }
-                settle()
-                for (i in glosses.indices) if (glossOpen(i)) { opened = i; break@scan }
-                x += 36f
+
+        fun tapTextOffset(charOffset: Int) {
+            val scroller = compose.onNodeWithTag("scroller").fetchSemanticsNode().boundsInRoot
+            val textNode = compose.onNodeWithTag("pilot_reading_text").fetchSemanticsNode()
+            val layout = textLayout()
+            val localCenter = layout.getBoundingBox(charOffset.coerceIn(0, (passage.text.length - 1).coerceAtLeast(0))).center
+            val rootY = textNode.positionInRoot.y + localCenter.y
+            val viewCenter = (scroller.top + scroller.bottom) / 2f
+            if (rootY < scroller.top + 20f || rootY > scroller.bottom - 20f) {
+                compose.runOnIdle { scroll.dispatchRawDelta(rootY - viewCenter) }
+                repeat(2) { settle() }
             }
-            y += 12f
+            val refreshed = compose.onNodeWithTag("pilot_reading_text").fetchSemanticsNode()
+            val view = compose.onNodeWithTag("scroller").fetchSemanticsNode().boundsInRoot
+            val visibleTopInNode = (view.top - refreshed.positionInRoot.y).coerceAtLeast(0f)
+            val tapX = localCenter.x.coerceIn(1f, refreshed.size.width.toFloat() - 1f)
+            // performTouchInput click() expects coordinates relative to the SemanticsNode's
+            // clipped viewport rect (boundsInRoot). Translate node-local Y into clipped-rect Y.
+            val tapY = (localCenter.y - visibleTopInNode).coerceIn(1f, refreshed.boundsInRoot.height.coerceAtLeast(2f) - 1f)
+            compose.onNodeWithTag("pilot_reading_text").performTouchInput {
+                click(androidx.compose.ui.geometry.Offset(tapX, tapY))
+            }
+            repeat(2) { settle() }
         }
-        assertTrue("no highlighted-word tap opened a curated gloss (estY=$estY of h=$h)", opened >= 0)
-        // Existing lookup path still fires for the same tap (callback reached the beat).
-        // Covered directly by highlightedWordTapKeepsWordLookupIntact on the component.
+
+        // Negative control: first word of the passage ("Die") is not a marked term.
+        tapTextOffset(0)
+        assertEquals(1, lookupCalls.size)
+        assertEquals("Die", lookupCalls.last().first)
+        assertEquals(passage.title, lookupCalls.last().third)
+        glosses.indices.forEach { i -> assertTrue("gloss $i opened from unmarked word", !glossOpen(i)) }
+
+        // Positive control: tap the first two highlighted spans at their exact center glyph offsets.
+        val spans = com.example.domain.vocabulary.ReadingHighlights.spans(passage.text, glosses.map { it.word })
+        assertTrue(spans.size >= 2)
+        spans.take(2).forEach { span ->
+            val midOffset = (span.start + span.endExclusive) / 2
+            val expectedWord = com.example.domain.vocabulary.GermanWordTapTargets.at(passage.text, midOffset)?.word
+                ?: passage.text.substring(span.start, span.endExclusive)
+            val expectedIndex = com.example.domain.vocabulary.ReadingHighlights.termIndex(
+                expectedWord,
+                glosses.map { it.word }
+            )
+            assertTrue("expected valid gloss index for $expectedWord", expectedIndex >= 0)
+            val callsBefore = lookupCalls.size
+            tapTextOffset(midOffset)
+            assertEquals(callsBefore + 1, lookupCalls.size)
+            assertEquals(expectedWord, lookupCalls.last().first)
+            assertTrue(lookupCalls.last().second.isNotBlank())
+            assertEquals(passage.title, lookupCalls.last().third)
+            glosses.indices.forEach { i ->
+                assertEquals("only gloss $expectedIndex should be open after tapping $expectedWord", i == expectedIndex, glossOpen(i))
+            }
+            compose.onNodeWithText(glosses[expectedIndex].explanationDe).assertExists()
+        }
     }
 
     @Test fun highlightedWordTapKeepsWordLookupIntact() {

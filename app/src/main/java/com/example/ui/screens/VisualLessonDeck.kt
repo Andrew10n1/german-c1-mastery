@@ -44,15 +44,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
-import com.example.ui.components.VisualConceptInfographic
+import com.example.ui.components.ConceptVisual
+import com.example.ui.components.GrammarHighlight
+import com.example.ui.components.InteractiveExercise
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.theme.DsArticleTitle
@@ -216,7 +215,7 @@ fun VisualLessonDeck(
 private fun SeeStage(slide: VisualSlide) {
     val palette = LocalVibePalette.current
     Text(slide.headline, style = DsArticleTitle, color = palette.textPrimary)
-    VisualConceptInfographic(
+    ConceptVisual(
         diagramType = slide.diagramType,
         formulaBefore = slide.formulaBefore,
         formulaAfter = slide.formulaAfter,
@@ -291,17 +290,6 @@ private fun WordTile(word: String, color: Color) {
 private fun ExampleStage(slide: VisualSlide) {
     val palette = LocalVibePalette.current
     val key = slide.highlightRule.substringBefore("+").trim()
-    val lit = buildAnnotatedString {
-        val text = slide.microExampleDe
-        val at = if (key.isBlank()) -1 else text.indexOf(key, ignoreCase = true)
-        if (at < 0) append(text) else {
-            append(text.substring(0, at))
-            withStyle(SpanStyle(color = palette.primaryAccent, fontWeight = FontWeight.Bold)) {
-                append(text.substring(at, at + key.length))
-            }
-            append(text.substring(at + key.length))
-        }
-    }
     Text("Im Satz", style = DsArticleTitle, color = palette.textPrimary)
     Surface(
         shape = RoundedCornerShape(18.dp),
@@ -310,7 +298,13 @@ private fun ExampleStage(slide: VisualSlide) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(lit, style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+            GrammarHighlight(
+                text = slide.microExampleDe,
+                highlightPhrase = key,
+                accent = palette.primaryAccent,
+                style = MaterialTheme.typography.titleLarge,
+                color = palette.textPrimary
+            )
             Text(slide.microExampleGloss, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
         }
     }
@@ -346,37 +340,14 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
 
 @Composable
 private fun CheckStage(slide: VisualSlide, chosen: Int?, onPick: (Int) -> Unit) {
-    val palette = LocalVibePalette.current
     val cp = slide.checkpoint ?: return
-    Text(cp.prompt, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-    cp.options.forEachIndexed { index, option ->
-        val picked = chosen == index
-        val show = chosen != null
-        val correct = index == cp.correctIndex
-        val border = when {
-            show && correct -> palette.tertiaryAccent
-            picked -> palette.warningRed
-            else -> palette.borderStroke
-        }
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = if (show && correct) palette.tertiaryAccent.copy(alpha = 0.14f)
-            else if (picked) palette.warningRed.copy(alpha = 0.14f) else palette.elevatedSurface,
-            border = BorderStroke(if (show && (correct || picked)) 1.5.dp else 1.dp, border),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp))
-                .clickable { onPick(index) }
-        ) {
-            Box(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), contentAlignment = Alignment.CenterStart) {
-                Text(option, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
-            }
-        }
-    }
-    chosen?.let {
-        val ok = it == cp.correctIndex
-        Text(
-            (if (ok) "Richtig · " else "Noch prüfen · ") + cp.feedback,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (ok) palette.tertiaryAccent else palette.warningRed
-        )
-    }
+    InteractiveExercise(
+        prompt = cp.prompt,
+        options = cp.options,
+        correctIndex = cp.correctIndex,
+        selectedIndex = chosen,
+        explanation = cp.feedback,
+        lockAfterSelection = false,
+        onSelect = onPick
+    )
 }

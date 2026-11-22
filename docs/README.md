@@ -11,6 +11,7 @@ This folder is organized by the app's major product and engineering areas. Start
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
 - [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
 - [Learner data flow](data/data-flow.md) — local storage, external services, backup, and deletion behavior.
+- [FUNino pilot reconciliation](qa/pilot-reconciliation.md) — `pilot/funino-remediation` changes, JVM/screenshot/lint evidence, and honest 30-item status.
 - [Device QA checklist](qa/device-checklist.md) — manual device and accessibility checks; results remain pending until run.
 - [Theme regression matrix](qa/theme-regression-matrix.md) — per-theme visual checks; this is a test plan, not a validation report.
 - [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.

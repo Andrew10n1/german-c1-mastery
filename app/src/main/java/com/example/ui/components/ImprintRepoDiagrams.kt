@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoFixHigh
+import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Refresh
@@ -164,6 +165,18 @@ fun ImprintMentalModelCanvas(
     }
 }
 
+internal fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
+    val indices = puzzle.tiles.indices.toList()
+    if (puzzle.tiles.size <= 1 || puzzle.tiles != puzzle.targetOrder) return indices
+    val candidate = indices.shuffled(java.util.Random(puzzle.instruction.hashCode().toLong()))
+    if (candidate.map { puzzle.tiles[it] } != puzzle.targetOrder) return candidate
+    for (shift in 1 until indices.size) {
+        val rotated = indices.drop(shift) + indices.take(shift)
+        if (rotated.map { puzzle.tiles[it] } != puzzle.targetOrder) return rotated
+    }
+    return indices
+}
+
 /**
  * Interactive Clause Snap Puzzle from visualLessonDecks.ts.
  */
@@ -175,8 +188,9 @@ fun InteractiveClauseSnapCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val selectedIndices = remember(puzzle.instruction) { mutableStateListOf<Int>() }
-    var checked by remember(puzzle.instruction) { mutableStateOf(false) }
+    val selectedIndices = remember(puzzle) { mutableStateListOf<Int>() }
+    var checked by remember(puzzle) { mutableStateOf(false) }
+    val displayIndices = remember(puzzle) { stableNonSolvedTileIndices(puzzle) }
 
     val builtPhrase = selectedIndices.mapNotNull { puzzle.tiles.getOrNull(it) }
     val isSolved = checked && builtPhrase == puzzle.targetOrder
@@ -257,7 +271,8 @@ fun InteractiveClauseSnapCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                puzzle.tiles.forEachIndexed { idx, tile ->
+                displayIndices.forEach { idx ->
+                    val tile = puzzle.tiles[idx]
                     val used = idx in selectedIndices
                     Surface(
                         modifier = Modifier
@@ -322,7 +337,7 @@ fun InteractiveClauseSnapCard(
             }
 
             if (checked) {
-                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.goldAccent
+                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = feedbackAccent.copy(alpha = 0.12f)
@@ -336,10 +351,12 @@ fun InteractiveClauseSnapCard(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                Icons.Rounded.CheckCircle,
-                                contentDescription = null,
+                                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                                contentDescription = if (isSolved) "Richtige Lösung" else "Falsche Reihenfolge",
                                 tint = feedbackAccent,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
                             )
                             Text(
                                 text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
@@ -415,7 +432,13 @@ fun SentenceSurgeryVisualCard(
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
-                    Text(roleHighlightedSentence(surgery.before, surgery.beforeSpans, stepLink?.before?.toSet()), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    GrammarHighlight(
+                        text = surgery.before,
+                        spans = surgery.beforeSpans,
+                        emphasis = stepLink?.before?.toSet(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
@@ -459,8 +482,10 @@ fun SentenceSurgeryVisualCard(
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text(
-                        text = roleHighlightedSentence(surgery.after, surgery.afterSpans, stepLink?.after?.toSet()),
+                    GrammarHighlight(
+                        text = surgery.after,
+                        spans = surgery.afterSpans,
+                        emphasis = stepLink?.after?.toSet(),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
@@ -469,33 +494,17 @@ fun SentenceSurgeryVisualCard(
 
             val usedRoles = (surgery.beforeSpans + surgery.afterSpans).map { it.role }.distinct()
             if (usedRoles.isNotEmpty()) {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth().testTag("surgery_role_legend"),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    usedRoles.forEach { role ->
-                        Surface(
-                            shape = RoundedCornerShape(99.dp),
-                            color = grammarRoleColor(role).copy(alpha = 0.14f),
-                            border = BorderStroke(1.dp, grammarRoleColor(role).copy(alpha = 0.55f))
-                        ) {
-                            Text(
-                                role.labelDe,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = grammarRoleColor(role),
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
-                }
+                GrammarRoleLegend(
+                    roles = usedRoles,
+                    modifier = Modifier.testTag("surgery_role_legend")
+                )
             }
         }
     }
 }
 
 /** Fixed muted role colors for the grammar legend; readable on the dark canvas. */
-private fun grammarRoleColor(role: GrammarRole): Color = when (role) {
+fun grammarRoleColor(role: GrammarRole): Color = when (role) {
     GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
     GrammarRole.PRAEDIKAT -> Color(0xFFD5FF55)
     GrammarRole.OBJEKT -> Color(0xFFFFB4A2)
@@ -505,23 +514,28 @@ private fun grammarRoleColor(role: GrammarRole): Color = when (role) {
 }
 
 /** Colors each annotated role span's first occurrence inside the sentence. */
-private fun roleHighlightedSentence(sentence: String, spans: List<SentenceRoleSpan>, emphasis: Set<String>? = null) =
-    buildAnnotatedString {
-        append("„")
-        append(sentence)
-        append("“")
-        spans.forEach { span ->
-            val start = sentence.indexOf(span.text)
-            if (start >= 0) {
-                val dimmed = emphasis != null && span.text !in emphasis
-                addStyle(
-                    style = SpanStyle(
-                        color = grammarRoleColor(span.role).copy(alpha = if (dimmed) 0.30f else 1f),
-                        fontWeight = FontWeight.Bold
-                    ),
-                    start = start + 1,
-                    end = start + 1 + span.text.length
-                )
-            }
+fun roleHighlightedSentence(
+    sentence: String,
+    spans: List<SentenceRoleSpan>,
+    emphasis: Set<String>? = null,
+    quoted: Boolean = true
+) = buildAnnotatedString {
+    if (quoted) append("„")
+    append(sentence)
+    if (quoted) append("“")
+    val offset = if (quoted) 1 else 0
+    spans.forEach { span ->
+        val start = sentence.indexOf(span.text)
+        if (start >= 0) {
+            val dimmed = emphasis != null && span.text !in emphasis
+            addStyle(
+                style = SpanStyle(
+                    color = grammarRoleColor(span.role).copy(alpha = if (dimmed) 0.30f else 1f),
+                    fontWeight = FontWeight.Bold
+                ),
+                start = start + offset,
+                end = start + offset + span.text.length
+            )
         }
     }
+}

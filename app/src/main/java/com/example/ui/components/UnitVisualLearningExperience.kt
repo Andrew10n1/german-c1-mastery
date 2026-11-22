@@ -98,7 +98,7 @@ fun UnitVisualLearningExperience(
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
-                    ImprintMentalModelCanvas(
+                    ConceptVisual(
                         diagramType = deck.diagramType,
                         modelTitle = step.title,
                         visualHook = step.caption,
@@ -147,7 +147,7 @@ fun UnitVisualLearningExperience(
                     OutlinedButton(onClick = { showSurgery = !showSurgery }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (showSurgery) "Satzumbau ausblenden" else "Satzumbau genauer ansehen")
                     }
-                    if (showSurgery) SentenceSurgeryVisualCard(surgery = deck.surgery)
+                    if (showSurgery) SentenceTransformation(surgery = deck.surgery)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { stage = 0; onPageChanged() }, modifier = Modifier.weight(1f)) { Text("Zu den Ideen") }
@@ -163,21 +163,47 @@ fun UnitVisualLearningExperience(
                 OutlinedButton(onClick = { stage = 2; onPageChanged() }) { Text("Zum Abruf") }
             }
             else -> {
-                RecallExercise(
-                    deck = deck,
-                    selectedIndex = recallChoice,
-                    onSelect = { index ->
-                        if (index == -1) {
-                            recallChoice = -1
-                        } else if (recallChoice == -1) {
-                            recallChoice = index
-                            if (index == deck.microCheck.correctIndex && !recallRecorded) {
-                                recallRecorded = true
-                                onRecallCompleted()
-                            }
-                        }
+                val check = deck.microCheck
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = palette.cardSurface,
+                    border = BorderStroke(1.dp, palette.borderStroke)
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        InteractiveExercise(
+                            kicker = "OHNE VORLAGE",
+                            prompt = check.prompt,
+                            subtitle = "Ein Übungsabruf, kein benoteter Test.",
+                            options = check.options,
+                            correctIndex = check.correctIndex,
+                            selectedIndex = recallChoice.takeIf { it != -1 },
+                            explanation = check.explanation,
+                            lockAfterSelection = true,
+                            showLetterPrefixes = true,
+                            correctMessagePrefix = "Richtig. ",
+                            wrongMessagePrefix = "Noch nicht ganz. ",
+                            optionTestTagPrefix = "visual_recall_",
+                            onSelect = { index ->
+                                if (recallChoice == -1) {
+                                    recallChoice = index
+                                    if (index == check.correctIndex && !recallRecorded) {
+                                        recallRecorded = true
+                                        onRecallCompleted()
+                                    }
+                                }
+                            },
+                            onRetry = { recallChoice = -1 }
+                        )
                     }
-                )
+                }
+                if (recallChoice == check.correctIndex) {
+                    LessonSummaryVisual(
+                        deck = deck,
+                        accent = accent,
+                        kicker = "KERNSTRUKTUR AUF EINEN BLICK"
+                    )
+                }
                 OutlinedButton(onClick = { stage = if (context == null) 0 else 1; onPageChanged() }, modifier = Modifier.fillMaxWidth()) {
                     Text("Beispiel noch einmal ansehen")
                 }
@@ -239,46 +265,6 @@ private fun ContextComparison(
                 }
                 OutlinedButton(onClick = { onSpeakLine(context.c1Phrase) }, modifier = Modifier.fillMaxWidth()) {
                     Text("Passende Variante anhören")
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RecallExercise(deck: UnitVisualDeck, selectedIndex: Int, onSelect: (Int) -> Unit) {
-    val palette = LocalVibePalette.current
-    val check = deck.microCheck
-    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = palette.cardSurface, border = BorderStroke(1.dp, palette.borderStroke)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("OHNE VORLAGE", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-            Text(check.prompt, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            Text("Ein Übungsabruf, kein benoteter Test.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-            check.options.forEachIndexed { index, option ->
-                val selected = index == selectedIndex
-                val correct = index == check.correctIndex
-                val status = if (selectedIndex == -1) "" else when {
-                    correct -> " · RICHTIGE ANTWORT"
-                    selected -> " · DEINE ANTWORT"
-                    else -> ""
-                }
-                Surface(
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(enabled = selectedIndex == -1) { onSelect(index) }.testTag("visual_recall_$index"),
-                    shape = RoundedCornerShape(14.dp),
-                    color = palette.elevatedSurface,
-                    border = BorderStroke(if (selected || (selectedIndex != -1 && correct)) 2.dp else 1.dp, if (selected || (selectedIndex != -1 && correct)) palette.primaryAccent else palette.borderStroke)
-                ) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("${('A'.code + index).toChar()}$status", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        Text(option, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
-                    }
-                }
-            }
-            if (selectedIndex != -1) {
-                Text(if (selectedIndex == check.correctIndex) "Richtig." else "Noch nicht ganz.", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                Text(check.explanation, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                if (selectedIndex != check.correctIndex) {
-                    OutlinedButton(onClick = { onSelect(-1) }) { Text("Noch einmal versuchen") }
                 }
             }
         }
