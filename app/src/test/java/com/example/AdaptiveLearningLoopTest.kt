@@ -378,7 +378,8 @@ class AdaptiveLearningLoopTest {
             prompt.copy(
                 promptId = "${task.taskId}_DELAYED_TRANSFER_${dueTransferTask.cycleNumber}_${prompt.promptIndex}",
                 titleDe = "Neue Transfer-Situation ${prompt.promptIndex}",
-                contextDe = "Eine andere Organisation muss unter Zeitdruck Prioritäten setzen (${prompt.promptIndex})."
+                contextDe = "Eine andere Organisation muss unter Zeitdruck Prioritäten setzen (${prompt.promptIndex}).",
+                instructionDe = "Übertrage die Argumentationsstrategie auf die neue Organisation und begründe die Prioritäten (${prompt.promptIndex})."
             )
         }
         controller.persistAdaptiveTaskProductionPrompts(dueTransferTask, transferPrompts)
@@ -402,7 +403,8 @@ class AdaptiveLearningLoopTest {
             prompt.copy(
                 promptId = "${task.taskId}_WEEKLY_TRANSFER_${dueWeeklyTask.cycleNumber}_${prompt.promptIndex}",
                 titleDe = "Wöchentliche Transfer-Situation ${prompt.promptIndex}",
-                contextDe = "Eine Woche später: ein neuer Stadtrat entscheidet (${prompt.promptIndex})."
+                contextDe = "Eine Woche später: ein neuer Stadtrat entscheidet (${prompt.promptIndex}).",
+                instructionDe = "Wende die Strategie eine Woche später selbstständig im neuen Gremium an (${prompt.promptIndex})."
             )
         }
         controller.persistAdaptiveTaskProductionPrompts(dueWeeklyTask, weeklyPrompts)

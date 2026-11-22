@@ -1677,10 +1677,15 @@ class DiagnosticController(
         require(latest.dueAt <= System.currentTimeMillis()) {
             "Adaptive task is not due yet."
         }
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        val priorTransferStage = when (task.stage) {
+            ADAPTIVE_STAGE_TRANSFER -> ADAPTIVE_STAGE_REMEDIATE
+            ADAPTIVE_STAGE_WEEKLY_TRANSFER -> ADAPTIVE_STAGE_TRANSFER
+            else -> null
+        }
+        if (priorTransferStage != null) {
             val priorRemediationPrompts = dao.getAdaptiveTaskPrompts(
                 task.taskId,
-                ADAPTIVE_STAGE_REMEDIATE,
+                priorTransferStage,
                 task.cycleNumber - 1
             )
             require(priorRemediationPrompts.size == 3) {
