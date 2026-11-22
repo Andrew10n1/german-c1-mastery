@@ -194,6 +194,14 @@ data class BookBridgeInfo(
         }
 }
 
+/** One content-grounded check question for an external media step. */
+data class MediaQuizQuestion(
+    val question: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val explanation: String
+)
+
 data class ListeningEpisodeInfo(
     val unitId: String,
     val title: String,
@@ -201,7 +209,9 @@ data class ListeningEpisodeInfo(
     val task: String,
     val keyTerms: List<String> = emptyList(),
     // metadata_only: only title/page verified; reviewed_transcript: spoken content reviewed by us.
-    val review: String = "metadata_only"
+    val review: String = "metadata_only",
+    // Content-grounded questions, only authored from reviewed material.
+    val quiz: List<MediaQuizQuestion> = emptyList()
 )
 
 data class UnitVideoInfo(
@@ -210,7 +220,8 @@ data class UnitVideoInfo(
     val url: String,
     val task: String,
     val keyTerms: List<String> = emptyList(),
-    val review: String = "metadata_only"
+    val review: String = "metadata_only",
+    val quiz: List<MediaQuizQuestion> = emptyList()
 )
 
 data class RepoUnitContent(

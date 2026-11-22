@@ -82,6 +82,7 @@ import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
+import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.VisualLessonModule
@@ -644,6 +645,9 @@ internal fun renderVisualLessonBeat(
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
+            if (episode != null && episode.quiz.isNotEmpty()) {
+                PilotMediaQuizCard(questions = episode.quiz, pillarColor = pillarColor)
+            }
             DsGlowButton(text = "Weiter zum Video", onClick = { pilotStage = 3 }, mood = pillarMood(beat.targetPillar))
         }
         return
@@ -665,24 +669,49 @@ internal fun renderVisualLessonBeat(
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
+            if (video != null && video.quiz.isNotEmpty()) {
+                PilotMediaQuizCard(questions = video.quiz, pillarColor = pillarColor)
+            }
             DsGlowButton(text = "Weiter zum Text", onClick = { pilotStage = 4 }, mood = pillarMood(beat.targetPillar))
         }
         return
     }
     if (unit != null && pilotStage == 5) {
         val deck = unit.visualDeck
+        var retrievalText by remember(beat.id) { mutableStateOf("") }
+        var solutionRevealed by remember(beat.id) { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             DsCard {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                if (deck != null) {
-                    Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    deck.steps.forEach { step ->
-                        Text("• ${step.title}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                OutlinedTextField(
+                    value = retrievalText,
+                    onValueChange = { retrievalText = it },
+                    enabled = !solutionRevealed,
+                    minLines = 3,
+                    placeholder = { Text("Dein Abruf aus dem Gedächtnis …") },
+                    modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
+                )
+                if (!solutionRevealed) {
+                    DsGhostAction(
+                        text = "Abgleichen & Lösung aufdecken",
+                        testTag = "pilot_recall_reveal",
+                        onClick = { if (retrievalText.isNotBlank()) solutionRevealed = true }
+                    )
+                }
+            }
+            if (solutionRevealed && deck != null) {
+                DsCard {
+                    Column(Modifier.fillMaxWidth().testTag("pilot_recall_summary"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("MUSTERLÖSUNG ZUM ABGLEICH", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                        Text(deck.modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        deck.steps.forEach { step ->
+                            Text("• ${step.title}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        }
                     }
                 }
-                Text("Deck die Kernideen und die Redemittel aus dem Gedächtnis ab, bevor du weiterlernst.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
-            DsGlowButton(text = "Einheit abschließen", onClick = onComplete, mood = pillarMood(beat.targetPillar))
+            DsGlowButton(text = "Einheit abschließen", onClick = onComplete, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
         }
         return
     }
@@ -1836,5 +1865,40 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
         drawPath(leftPath, color, style = Stroke(0.8.dp.toPx()))
         val rightPath = Path().apply { moveTo(rightBoxX, boxY); lineTo(rightBoxX + boxWidth, boxY); lineTo(rightBoxX + boxWidth, boxY + boxHeight); lineTo(rightBoxX, boxY + boxHeight); close() }
         drawPath(rightPath, color, style = Stroke(0.8.dp.toPx()))
+    }
+}
+/** Content-grounded check questions for an external media step (pilot listening/video). */
+@Composable
+private fun PilotMediaQuizCard(
+    questions: List<MediaQuizQuestion>,
+    pillarColor: Color
+) {
+    val palette = LocalVibePalette.current
+    val selected = remember { mutableStateMapOf<Int, Int>() }
+    DsCard {
+        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+        Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        questions.forEachIndexed { questionIndex, question ->
+            Text(question.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+            question.options.forEachIndexed { optionIndex, option ->
+                val chosen = selected[questionIndex] == optionIndex
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
+                    border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected[questionIndex] = optionIndex }
+                ) {
+                    Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
+                }
+            }
+            selected[questionIndex]?.let { sel ->
+                val correct = sel == question.correctIndex
+                Text(
+                    if (correct) "Richtig · ${question.explanation}" else "Noch prüfen · ${question.explanation}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (correct) palette.tertiaryAccent else palette.warningRed
+                )
+            }
+        }
     }
 }

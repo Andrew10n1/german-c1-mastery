@@ -8848,6 +8848,30 @@
         "schnell umschalten",
         "in die Tiefe laufen",
         "der Abschluss"
+      ],
+      "quiz": [
+        {
+          "question": "Welche Spielform-Regel wird in der Folge ausdrücklich genannt?",
+          "options": [
+            "Tore zählen nur aus der eigenen Hälfte.",
+            "Abseits gilt bereits im Kleinfeld.",
+            "Es wird ausschließlich auf Großfeld trainiert.",
+            "Der Torwart darf jederzeit mitspielen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Die Folge nennt diese Regel beim Übergang vom FUNino ins Kleinfeld; sie belohnt schnelles Umschalten und das Spiel in die Tiefe."
+        },
+        {
+          "question": "Was bezeichnet das „Passfenster“?",
+          "options": [
+            "Der kurze Moment, in dem eine Passlinie frei ist.",
+            "Die Pausenzeit zwischen zwei Spielen.",
+            "Der Bereich direkt vor dem eigenen Tor.",
+            "Die Anzahl erlaubter Kontakte pro Spieler."
+          ],
+          "correctIndex": 0,
+          "explanation": "Ein Passfenster öffnet und schließt sich in Sekunden; die Folge nutzt den Begriff für den richtigen Moment des Vertikalspiels."
+        }
       ]
     },
     {
@@ -13002,7 +13026,31 @@
         "die Ballaktion",
         "das Feld in Breite und Tiefe bespielen"
       ],
-      "review": "reviewed_transcript"
+      "review": "reviewed_transcript",
+      "quiz": [
+        {
+          "question": "Auf wie viele Minitore wird beim Funino 3-gegen-3 gespielt?",
+          "options": [
+            "Vier",
+            "Zwei",
+            "Sechs",
+            "Acht"
+          ],
+          "correctIndex": 0,
+          "explanation": "Das Video erklärt die Grundform: 3-gegen-3 auf vier Minitore, zwei pro Seite."
+        },
+        {
+          "question": "Welche zwei Elemente führen laut Video zu mehr Ballaktionen?",
+          "options": [
+            "Schusszone und Rotation",
+            "Abseitsfalle und Pressing",
+            "Flügelspiel und Standardsituationen",
+            "Auszeiten und häufige Wechsel"
+          ],
+          "correctIndex": 0,
+          "explanation": "Die Schusszone erzwingt Annäherung ans Tor, die Rotation des Rotationsspielers hält das Spiel in Bewegung – beides erhöht die Zahl der Ballaktionen."
+        }
+      ]
     }
   ]
 }

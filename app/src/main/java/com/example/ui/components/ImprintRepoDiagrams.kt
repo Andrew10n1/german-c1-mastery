@@ -64,8 +64,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -371,6 +369,7 @@ fun InteractiveClauseSnapCard(
  * Visual Sentence Surgery Card from visualLessonDecks.ts.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun SentenceSurgeryVisualCard(
     surgery: SentenceSurgeryItem,
     modifier: Modifier = Modifier
@@ -456,9 +455,10 @@ fun SentenceSurgeryVisualCard(
 
             val usedRoles = (surgery.beforeSpans + surgery.afterSpans).map { it.role }.distinct()
             if (usedRoles.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("surgery_role_legend"),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().testTag("surgery_role_legend"),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     usedRoles.forEach { role ->
                         Surface(

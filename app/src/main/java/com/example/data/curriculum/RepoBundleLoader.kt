@@ -18,6 +18,7 @@ import com.example.domain.model.FootballTacticalScenario
 import com.example.domain.model.ListeningEpisodeInfo
 import com.example.domain.model.UnitVideoInfo
 import com.example.domain.model.MediationScenarioItem
+import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
@@ -117,7 +118,8 @@ object RepoBundleLoader {
                 url = obj.optString("url"),
                 task = obj.optString("task"),
                 keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
-                review = obj.optString("review", "metadata_only")
+                review = obj.optString("review", "metadata_only"),
+                quiz = parseMediaQuiz(obj)
             )
         }
 
@@ -133,7 +135,8 @@ object RepoBundleLoader {
                 url = obj.optString("url"),
                 task = obj.optString("task"),
                 keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
-                review = obj.optString("review", "metadata_only")
+                review = obj.optString("review", "metadata_only"),
+                quiz = parseMediaQuiz(obj)
             )
         }
 
@@ -687,6 +690,22 @@ object RepoBundleLoader {
             val span = SentenceRoleSpan(o.getString("text"), GrammarRole.valueOf(o.getString("role")))
             require(sentence.contains(span.text)) { "Role span '${span.text}' not found in surgery sentence." }
             span
+        }
+    }
+
+    private fun parseMediaQuiz(obj: JSONObject): List<MediaQuizQuestion> {
+        val arr = obj.optJSONArray("quiz") ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val q = arr.getJSONObject(i)
+            val opts = q.getJSONArray("options").toStringList()
+            val correct = q.getInt("correctIndex")
+            require(correct in opts.indices) { "Media quiz correctIndex out of range." }
+            MediaQuizQuestion(
+                question = q.getString("question"),
+                options = opts,
+                correctIndex = correct,
+                explanation = q.optString("explanation", "")
+            )
         }
     }
 

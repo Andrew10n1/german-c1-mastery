@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
@@ -401,9 +402,19 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         shot("pilot_04_vocab")
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
+        unit.listeningEpisode?.quiz?.forEach { q ->
+            revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
+        }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+        repeat(2) { settle() }
         shot("pilot_05_listening")
         tapText("Weiter zum Video")
         compose.onNodeWithTag("pilot_video_step").assertExists()
+        unit.video?.quiz?.forEach { q ->
+            revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
+        }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+        repeat(2) { settle() }
         shot("pilot_06_video")
         tapText("Weiter zum Text")
         // Stage 4: reading with retrieval questions.
@@ -415,11 +426,13 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
             val last = index == passage.comprehensionTasks.lastIndex
             revealAndClick(compose.onNodeWithText(if (last) "Lesemission abschließen" else "Nächste Abruffrage"))
         }
-        // Stage 5: recall summary, then completion.
+        // Stage 5: unaided recall — retrieval first, summary only after reveal.
         compose.onNodeWithTag("pilot_recall_step").assertExists()
+        compose.onNodeWithTag("pilot_recall_input").performTextInput("These mit Geltungsbedingung, drei Belege mit Quelle, staerkster Einwand, bedingtes Urteil mit sofern.")
+        revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
+        compose.onNodeWithTag("pilot_recall_summary").assertExists()
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
-        compose.onNodeWithTag("pilot_recall_step").assertExists()
         shot("pilot_08_recall")
         tapText("Einheit abschließen")
         assertEquals(1, result.completed)
@@ -560,13 +573,23 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
     @Test fun mediaStagesIntoReading() {
         val unit = repo.getRepoUnitById("s4-argument")!!
         val result = Result()
-        renderPilot(1, result)
+        val scroll = renderPilot(1, result)
         compose.onNodeWithTag("pilot_vocab_step").assertExists()
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
+        unit.listeningEpisode?.quiz?.forEach { q ->
+            revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
+        }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+        repeat(2) { settle() }
         shot("pilot_05_listening")
         tapText("Weiter zum Video")
         compose.onNodeWithTag("pilot_video_step").assertExists()
+        unit.video?.quiz?.forEach { q ->
+            revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
+        }
+        compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+        repeat(2) { settle() }
         shot("pilot_06_video")
         tapText("Weiter zum Text")
         val passage = unit.asReadingPassage()
@@ -588,6 +611,9 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         compose.onNodeWithTag("pilot_recall_step").assertExists()
+        compose.onNodeWithTag("pilot_recall_input").performTextInput("Vier Saeulen: These, Belege, Einwand, bedingtes Urteil.")
+        revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
+        compose.onNodeWithTag("pilot_recall_summary").assertExists()
         shot("pilot_08_recall")
         tapText("Einheit abschließen")
         assertEquals(1, result.completed)
