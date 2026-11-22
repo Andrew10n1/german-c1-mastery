@@ -44,7 +44,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -166,7 +165,8 @@ fun VisualSessionBeat(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
-    val pillarColor = com.example.ui.components.pillarAccentColor(beat.targetPillar)
+    // One signal accent: lime. Pillar identity lives in label + icon, not hue.
+    val pillarColor = palette.primaryAccent
 
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
@@ -374,7 +374,7 @@ private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         shape = RoundedCornerShape(24.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+        border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
         Column(
             modifier = Modifier.padding(24.dp),
@@ -403,14 +403,7 @@ private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
 }
 
 /** Map a learning pillar to the nearest ds mood for accent-driven chrome. */
-private fun pillarMood(pillar: C1Pillar): DsMood = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> DsMood.PRIMARY
-    C1Pillar.KONJUNKTIV -> DsMood.SECONDARY
-    C1Pillar.SATZGEFUEGE -> DsMood.SUCCESS
-    C1Pillar.NOMEN_VERB -> DsMood.GOLD
-    C1Pillar.MODALPARTIKELN -> DsMood.DANGER
-    C1Pillar.RHETORIK -> DsMood.NEUTRAL
-}
+private fun pillarMood(pillar: C1Pillar): DsMood = DsMood.PRIMARY
 
 // ============================================================
 // Top Bar
@@ -548,7 +541,7 @@ private fun renderVisualLessonBeat(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("LANGTEXT · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(passage.title, style = DsArticleTitle, color = palette.imprintStageText)
@@ -593,8 +586,14 @@ private fun renderVisualLessonBeat(
                             color = pillarColor)
                         Text(currentTask.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                         currentTask.options.forEachIndexed { index, option ->
-                            OutlinedButton(onClick = { selected = index }, modifier = Modifier.fillMaxWidth()) {
-                                Text(option, color = if (selected == index) pillarColor else palette.textPrimary)
+                            val chosen = selected == index
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
+                                border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected = index }
+                            ) {
+                                Text(option, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
                             }
                         }
                         if (selected != null) {
@@ -768,7 +767,7 @@ private fun AuthenticStageResponseCard(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         shape = RoundedCornerShape(24.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+        border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
@@ -842,23 +841,24 @@ private fun AdaptiveProductionPracticeCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+        border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Topic image of the anchor article (88dp band); absent without a
-            // credited image — the plain stage card is the honest fallback.
+        Column {
+            // Anchor-article image as a 16:9 hero; absent without a credited
+            // image — the typographic card below is the honest fallback.
             TopicImageWithCredit(
                 imageUrl = anchorImageUrl,
                 creditDe = anchorImageCreditDe,
                 creditUrl = null,
-                imageModifier = Modifier.height(88.dp)
+                imageModifier = Modifier.aspectRatio(16f / 9f)
             )
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 "ÜBUNG · ${prompt.skill.labelDe.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = pillarColor
             )
-            Text(prompt.titleDe, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+            Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = palette.imprintStageText)
             if (prompt.contextDe.isNotBlank()) {
                 Text(prompt.contextDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
             }
@@ -868,6 +868,7 @@ private fun AdaptiveProductionPracticeCard(
                     Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 }
+            }
             }
         }
     }
@@ -900,7 +901,7 @@ private fun renderVisualProductionBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("C1 SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -913,7 +914,7 @@ private fun renderVisualProductionBeat(
                 value = draft,
                 onValueChange = { draft = it },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Ihre unabhängige Fassung") }
+                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Deine eigene Fassung") }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 DsGlowButton(
@@ -1023,7 +1024,7 @@ private fun renderVisualProductionBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -1053,7 +1054,7 @@ private fun renderVisualProductionBeat(
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = pillarColor.copy(alpha = 0.1f),
-                        border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.3f))
+                        border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
@@ -1063,7 +1064,7 @@ private fun renderVisualProductionBeat(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("IHR IMPULS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                                Text("DEIN IMPULS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                                 Box(modifier = Modifier.width(24.dp).height(2.dp).background(pillarColor.copy(alpha = 0.4f)))
                             }
                             Text(
@@ -1084,7 +1085,7 @@ private fun renderVisualProductionBeat(
                                 Surface(
                                     shape = RoundedCornerShape(99.dp),
                                     color = palette.cardSurface,
-                                    border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.3f))
+                                    border = BorderStroke(1.dp, palette.borderStroke)
                                 ) {
                                     Text(
                                         text = structure,
@@ -1159,7 +1160,7 @@ private fun renderVisualSituationBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -1195,7 +1196,7 @@ private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarCol
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.35f))
+        border = BorderStroke(1.dp, palette.borderStroke)
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -1294,7 +1295,7 @@ private fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
@@ -1305,7 +1306,20 @@ private fun renderVisualMediaBeat(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Blindhören", "Notizen", "Transkript").forEachIndexed { index, label ->
-                    OutlinedButton(onClick = { phase = index }) { Text(label) }
+                    val active = phase == index
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = if (active) palette.primaryAccent else palette.elevatedSurface,
+                        border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
+                        modifier = Modifier.clip(RoundedCornerShape(99.dp)).clickable { phase = index }
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                        )
+                    }
                 }
             }
             when (phase) {
@@ -1339,7 +1353,7 @@ private fun renderVisualMediaBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -1424,7 +1438,7 @@ private fun renderVisualTransferBeat(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
             color = palette.imprintStageBg,
-            border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+            border = BorderStroke(1.5.dp, palette.borderStroke)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
