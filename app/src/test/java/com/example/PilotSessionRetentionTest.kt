@@ -114,7 +114,7 @@ class PilotSessionRetentionTest {
         assertEquals(2, rows.size)
         assertTrue(rows.all { it.skillId == C1SkillDomain.LISTENING.id })
         // Same-millisecond writes make createdAt ordering unreliable; compare order-insensitively.
-        assertEquals(listOf(0, 50), rows.map { it.scorePercent }.sorted())
+        assertEquals(listOf(0, 50), rows.map { it.scorePercent ?: -1 }.sorted())
 
         // The same planner the session controller already consults must now see the
         // weak listening evidence and select listening practice for a future session.
