@@ -40,9 +40,9 @@ object AuthenticArticleLessonEngine {
 
     /** Deterministic challenge follow-ups for the Produce beat, rotated by day. */
     private val challengeFollowUpsDe = listOf(
-        "Beantworten Sie danach ohne Vorbereitung diese Gegenfrage: Was würde ein skeptischer Kritiker Ihrer Position entgegnen?",
-        "Beantworten Sie danach ohne Vorbereitung diese Gegenfrage: Welche Ihrer Annahmen wäre am leichtesten zu widerlegen?",
-        "Beantworten Sie danach ohne Vorbereitung diese Gegenfrage: Was müsste passieren, damit Sie Ihre Meinung ändern?"
+        "Beantworte danach ohne Vorbereitung diese Gegenfrage: Was würde ein skeptischer Kritiker deiner Position entgegnen?",
+        "Beantworte danach ohne Vorbereitung diese Gegenfrage: Welche deiner Annahmen wäre am leichtesten zu widerlegen?",
+        "Beantworte danach ohne Vorbereitung diese Gegenfrage: Was müsste passieren, damit du deine Meinung änderst?"
     )
 
     private fun eligibleArticles(resources: List<GermanLearningResource>): List<GermanLearningResource> =
@@ -174,16 +174,16 @@ object AuthenticArticleLessonEngine {
             minutes = 5,
             evpm = 16f,
             badge = "AUTHENTIC LESSON · ENTDECKEN",
-            constraintDe = "Sprechen Sie frei und ohne Notizen; Vermutungen sind ausdrücklich erlaubt.",
+            constraintDe = "Sprich frei und ohne Notizen; Vermutungen sind ausdrücklich erlaubt.",
             prompt = AdaptiveProductionPrompt(
                 promptId = "artdiscover_${article.id}_$epochDay",
                 promptIndex = 0,
                 skill = C1SkillDomain.SPEAKING,
                 titleDe = "Entdecken: ${article.title}",
                 contextDe = "Quelle: ${article.sourceName}. Rolle dieser Quelle: $sourceRole " +
-                    "Den vollständigen Beitrag öffnen Sie im nächsten Schritt; Bilder und Grafiken verbleiben beim Anbieter.",
-                instructionDe = "Bevor Sie lesen: Formulieren Sie laut drei Hypothesen, was dieser Beitrag behaupten könnte, " +
-                    "und warum das Thema für Ihren Alltag relevant sein könnte. Sprechen Sie frei, ohne vorher zu schreiben.",
+                    "Den vollständigen Beitrag öffnest du im nächsten Schritt; Bilder und Grafiken verbleiben beim Anbieter.",
+                instructionDe = "Bevor du liest: Formuliere laut drei Hypothesen, was dieser Beitrag behaupten könnte, " +
+                    "und warum das Thema für deinen Alltag relevant sein könnte. Sprich frei, ohne vorher zu schreiben.",
                 targetObjectiveDe = "Vorwissen aktivieren und Erwartungen bilden, bevor der Text gelesen wird.",
                 sourceResourceTitle = article.title,
                 sourceResourceUrl = article.url,
@@ -205,11 +205,11 @@ object AuthenticArticleLessonEngine {
                 promptIndex = 0,
                 skill = C1SkillDomain.READING,
                 titleDe = "Verstehen: ${article.title}",
-                contextDe = "Lesen Sie den Artikel über die Lesansicht der App (jedes Wort ist antippbar). " +
+                contextDe = "Lies den Artikel über die Lesansicht der App (jedes Wort ist antippbar). " +
                     "Hinweis: Der Text stammt aus der öffentlich gelieferten Seite; Bilder, Tabellen oder " +
                     "interaktive Elemente können fehlen — das Original bleibt einen Tipp entfernt.",
-                instructionDe = "Fassen Sie nach dem Lesen die Kernaussage und zwei wichtige Details in eigenen Worten " +
-                    "zusammen, ohne in den Text zu schauen. Nennen Sie anschließend eine Stelle, an der die Autorin " +
+                instructionDe = "Fasse nach dem Lesen die Kernaussage und zwei wichtige Details in eigenen Worten " +
+                    "zusammen, ohne in den Text zu schauen. Nenne anschließend eine Stelle, an der die Autorin " +
                     "oder der Autor eine Haltung erkennen lässt.",
                 targetObjectiveDe = "Zentrale Aussage, Details und Autorenhaltung eigenständig erschließen.",
                 sourceResourceTitle = article.title,
@@ -245,7 +245,7 @@ object AuthenticArticleLessonEngine {
                         titleDe = "Hören: ${m.title}",
                         contextDe = "Quelle: ${m.sourceName}. Eigenständiger Beitrag zum Kompetenzbereich Hören — " +
                             "kein Begleitmaterial und keine Abschrift zum Artikel. ${m.spokenFeaturesNoteDe}",
-                        instructionDe = "Notieren Sie beim Hören die Hauptthese und zwei Belege. Vergleichen Sie danach: " +
+                        instructionDe = "Notiere beim Hören die Hauptthese und zwei Belege. Vergleiche danach: " +
                             "Wo würde dieser Beitrag der Kernaussage des Artikels zustimmen, wo widersprechen?",
                         targetObjectiveDe = "Hauptaussagen authentischer Rede erfassen und Perspektiven vergleichen.",
                         sourceResourceTitle = m.sourceName,
@@ -269,14 +269,14 @@ object AuthenticArticleLessonEngine {
             minutes = if (busyDay) 8 else 10,
             evpm = 17f,
             badge = "AUTHENTIC LESSON · PRODUZIEREN",
-            constraintDe = "Antworten Sie ohne Vorbereitung und beziehen Sie klar Position.",
+            constraintDe = "Antworte ohne Vorbereitung und beziehe klar Position.",
             prompt = AdaptiveProductionPrompt(
                 promptId = "artproduce_${article.id}_$epochDay",
                 promptIndex = 0,
                 skill = C1SkillDomain.SPEAKING,
                 titleDe = "Position beziehen: ${article.title}",
                 contextDe = "Bezug: der gelesene Artikel aus ${article.sourceName}.",
-                instructionDe = "Stimmen Sie der Kernaussage des Artikels zu? Verteidigen Sie Ihre Position mit zwei " +
+                instructionDe = "Stimmst du der Kernaussage des Artikels zu? Verteidige deine Position mit zwei " +
                     "Argumenten aus eigenem Wissen oder eigener Erfahrung. $challenge",
                 targetObjectiveDe = "Spontan und zusammenhängend argumentieren, ohne zu übersetzen.",
                 sourceResourceTitle = article.title,
@@ -291,7 +291,7 @@ object AuthenticArticleLessonEngine {
                 append(collocations.joinToString(", "))
                 append(". ")
             }
-            append("Ihre heute im Artikel gespeicherten Wörter finden Sie unter „Mein Wortschatz“.")
+            append("Deine heute im Artikel gespeicherten Wörter findest du unter „Mein Wortschatz“.")
         }
         val refine = stageBeat(
             ordinal = 4,
@@ -308,10 +308,10 @@ object AuthenticArticleLessonEngine {
                 skill = C1SkillDomain.VOCABULARY,
                 titleDe = "Präzision: ${article.title}",
                 contextDe = refineContext,
-                instructionDe = "Verwenden Sie " +
+                instructionDe = "Verwende " +
                     (if (collocations.isNotEmpty()) "zwei der Zielkollokationen und " else "") +
-                    "zwei Ihrer heute gespeicherten Wörter in eigenen Sätzen zum Thema des Artikels. " +
-                    "Reformulieren Sie dann einen dieser Sätze so, dass er in einer offiziellen E-Mail stehen könnte.",
+                    "zwei deiner heute gespeicherten Wörter in eigenen Sätzen zum Thema des Artikels. " +
+                    "Reformuliere dann einen dieser Sätze so, dass er in einer offiziellen E-Mail stehen könnte.",
                 targetObjectiveDe = "Vom Erkennen zum aktiven, präzisen und registergerechten Gebrauch.",
                 sourceResourceTitle = article.title,
                 sourceResourceUrl = article.url

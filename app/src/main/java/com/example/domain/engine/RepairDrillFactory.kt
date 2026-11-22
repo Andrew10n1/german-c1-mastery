@@ -24,63 +24,63 @@ object RepairDrillFactory {
     private val templates = listOf(
         DrillTemplate(
             titleDe = "Nachfrage parieren",
-            situationDe = "Sie erklären einer Kollegin, warum sich ein Projekt verzögert.",
-            interruptionDe = "Sie unterbricht Sie nach zwei Sätzen: \"Wie meinen Sie das genau - verzögert heißt um Tage oder um Wochen?\"",
-            repairTaskDe = "Antworten Sie sofort und präzisieren Sie Ihre Aussage, ohne den Faden zu verlieren. " +
-                "Führen Sie danach Ihre Erklärung in eigenen Worten fort.",
+            situationDe = "Du erklärst einer Kollegin, warum sich ein Projekt verzögert.",
+            interruptionDe = "Sie unterbricht dich nach zwei Sätzen: \"Wie meinst du das genau - verzögert heißt um Tage oder um Wochen?\"",
+            repairTaskDe = "Antworte sofort und präzisiere deine Aussage, ohne den Faden zu verlieren. " +
+                "Führe danach deine Erklärung in eigenen Worten fort.",
             objectiveDe = "Auf Unterbrechungen ohne Vorbereitung reagieren und präzisieren."
         ),
         DrillTemplate(
             titleDe = "Missverständnis aufklären",
-            situationDe = "Ein Bekannter hat Sie falsch verstanden und glaubt, Sie würden nächsten Monat nach Berlin ziehen.",
+            situationDe = "Ein Bekannter hat dich falsch verstanden und glaubt, du würdest nächsten Monat nach Berlin ziehen.",
             interruptionDe = "Er sagt: \"Also, dann viel Spaß in Berlin! Schick mir deine neue Adresse.\"",
-            repairTaskDe = "Klären Sie das Missverständnis freundlich aber bestimmt auf und erklären Sie, " +
-                "was Sie tatsächlich gesagt haben, mit anderen Worten als beim ersten Mal.",
+            repairTaskDe = "Kläre das Missverständnis freundlich aber bestimmt auf und erkläre, " +
+                "was du tatsächlich gesagt hast, mit anderen Worten als beim ersten Mal.",
             objectiveDe = "Missverständnisse erkennen und durch Umformulierung auflösen."
         ),
         DrillTemplate(
             titleDe = "Höflich widersprechen",
-            situationDe = "In einer Diskussion über Homeoffice behauptet Ihr Gegenüber: " +
+            situationDe = "In einer Diskussion über Homeoffice behauptet dein Gegenüber: " +
                 "\"Alle Studien zeigen doch, dass Menschen zu Hause weniger leisten.\"",
-            interruptionDe = "Er schaut Sie erwartungsvoll an und wartet auf Ihre Reaktion.",
-            repairTaskDe = "Widersprechen Sie differenziert: Relativieren Sie die Verallgemeinerung, " +
-                "nennen Sie mindestens einen Gegenpunkt und bleiben Sie dabei sachlich und freundlich.",
+            interruptionDe = "Er schaut dich erwartungsvoll an und wartet auf deine Reaktion.",
+            repairTaskDe = "Widersprich differenziert: Relativiere die Verallgemeinerung, " +
+                "nenne mindestens einen Gegenpunkt und bleibe dabei sachlich und freundlich.",
             objectiveDe = "Natürlich und diplomatisch widersprechen, ohne auszuweichen."
         ),
         DrillTemplate(
             titleDe = "Laut denken unter Druck",
-            situationDe = "In einem Gespräch werden Sie gefragt: " +
-                "\"Was halten Sie davon, dass immer mehr Stellen durch KI ersetzt werden?\"",
-            interruptionDe = "Sie haben noch keine fertige Meinung - und genau das ist der Punkt der Übung.",
-            repairTaskDe = "Denken Sie laut nach: Skizzieren Sie Ihren Gedankengang mit sichtbarer Struktur " +
+            situationDe = "In einem Gespräch wirst du gefragt: " +
+                "\"Was hältst du davon, dass immer mehr Stellen durch KI ersetzt werden?\"",
+            interruptionDe = "Du hast noch keine fertige Meinung - und genau das ist der Punkt der Übung.",
+            repairTaskDe = "Denke laut nach: Skizziere deinen Gedankengang mit sichtbarer Struktur " +
                 "(\"einerseits\", \"was mich dabei stört\", \"ich tendiere zu\"), statt eine fertige Antwort vorzutäuschen.",
             objectiveDe = "Unvorbereitet strukturiert laut denken statt zu blockieren."
         ),
         DrillTemplate(
             titleDe = "Umschreiben statt aufgeben",
-            situationDe = "Sie beschreiben einem Handwerker ein Problem an Ihrem Auto. " +
-                "Ihnen fällt das Fachwort für das Bauteil nicht ein.",
+            situationDe = "Du beschreibst einem Handwerker ein Problem an deinem Auto. " +
+                "Dir fällt das Fachwort für das Bauteil nicht ein.",
             interruptionDe = "Er fragt ungeduldig: \"Was genau ist denn kaputt?\"",
-            repairTaskDe = "Umschreiben Sie das Bauteil und das Problem so, dass ein Fachmann Sie versteht - " +
+            repairTaskDe = "Umschreibe das Bauteil und das Problem so, dass ein Fachmann dich versteht - " +
                 "ohne ins Englische zu wechseln und ohne aufzugeben.",
             objectiveDe = "Fehlende Wörter durch Umschreibung kompensieren (Zirkumlokution)."
         ),
         DrillTemplate(
             titleDe = "Zugehakt im Meeting",
-            situationDe = "Sie präsentieren eine Idee. Ein Kollege fährt Ihnen dazwischen: " +
+            situationDe = "Du präsentierst eine Idee. Ein Kollege fährt dir dazwischen: " +
                 "\"Das haben wir doch 2019 schon probiert, das klappt nicht.\"",
-            interruptionDe = "Alle schauen zu Ihnen.",
-            repairTaskDe = "Nehmen Sie den Einwand ernst, ohne Ihre Position aufzugeben: Greifen Sie den " +
-                "Einwand kurz auf, benennen Sie einen Unterschied zu damals und führen Sie Ihren Punkt zu Ende.",
+            interruptionDe = "Alle schauen zu dir.",
+            repairTaskDe = "Nimm den Einwand ernst, ohne deine Position aufzugeben: Greife den " +
+                "Einwand kurz auf, benenne einen Unterschied zu damals und führe deinen Punkt zu Ende.",
             objectiveDe = "Unterbrechungen souverän aufnehmen und den roten Faden behalten."
         ),
         DrillTemplate(
             titleDe = "Zurückfragen statt nicken",
-            situationDe = "Ihre Vermieterin erklärt Ihnen etwas Kompliziertes zur Nebenkostenabrechnung. " +
-                "Sie verstehen nur die Hälfte.",
+            situationDe = "Deine Vermieterin erklärt dir etwas Kompliziertes zur Nebenkostenabrechnung. " +
+                "Du verstehst nur die Hälfte.",
             interruptionDe = "Sie fragt: \"Ist das so weit klar?\"",
-            repairTaskDe = "Nicken Sie nicht nur: Stellen Sie zwei gezielte Rückfragen zu den Teilen, " +
-                "die Sie nicht verstanden haben, und fassen Sie zur Kontrolle mit eigenen Worten zusammen, was Sie verstanden haben.",
+            repairTaskDe = "Nicke nicht nur: Stelle zwei gezielte Rückfragen zu den Teilen, " +
+                "die du nicht verstanden hast, und fasse zur Kontrolle mit eigenen Worten zusammen, was du verstanden hast.",
             objectiveDe = "Verständnislücken aktiv durch Rückfragen und Zusammenfassen schließen."
         )
     )
