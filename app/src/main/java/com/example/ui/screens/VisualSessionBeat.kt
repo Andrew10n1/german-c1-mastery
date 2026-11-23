@@ -175,6 +175,7 @@ fun VisualSessionBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -266,7 +267,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -580,6 +581,7 @@ internal fun renderVisualLessonBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -935,7 +937,15 @@ internal fun renderVisualLessonBeat(
     }
     val lessonModule = module ?: return
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-        VisualLessonDeck(module = lessonModule, finishText = "Lektion abschließen", onFinished = onComplete)
+        VisualLessonDeck(
+            module = lessonModule,
+            finishText = "Lektion abschließen",
+            onCheckpoint = { slideId, correct ->
+                val slideIndex = lessonModule.slides.indexOfFirst { it.id == slideId }
+                if (slideIndex >= 0) onSlideCheckpoint(lessonModule.pillar, slideIndex, correct)
+            },
+            onFinished = onComplete
+        )
     }
 }
 

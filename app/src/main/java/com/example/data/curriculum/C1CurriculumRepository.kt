@@ -169,6 +169,9 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getModuleById(id: String): VisualLessonModule? =
         C1VisualModulesData.modules.find { it.id == id }
 
+    fun getModulesForPillar(pillar: C1Pillar): List<VisualLessonModule> =
+        C1VisualModulesData.modules.filter { it.pillar == pillar }
+
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
         C1VisualModulesData.modules.first { it.pillar == pillar }
 

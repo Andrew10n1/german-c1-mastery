@@ -504,6 +504,8 @@ class DiagnosticController(
 
     fun getModuleById(id: String) = curriculum.getModuleById(id)
 
+    fun getModulesForPillar(pillar: C1Pillar) = curriculum.getModulesForPillar(pillar)
+
     fun getModuleForPillar(pillar: C1Pillar) = curriculum.getModuleForPillar(pillar)
 
     fun getRepoUnitById(unitId: String) = curriculum.getRepoUnitById(unitId)

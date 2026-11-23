@@ -465,6 +465,9 @@ fun GermanC1AppRoot(
                             onPilotContextFirstChoice = { unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect ->
                                 viewModel.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect)
                             },
+                            onSlideCheckpoint = { pillar, slideIndex, correct ->
+                                viewModel.recordSlideSeen(pillar, slideIndex, correct)
+                            },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },
