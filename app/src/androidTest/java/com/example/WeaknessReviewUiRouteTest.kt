@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -39,6 +40,11 @@ class WeaknessReviewUiRouteTest {
         val now = System.currentTimeMillis()
         val objective = "Artikel in der Wiederholung sicher bestimmen."
         runBlocking {
+            // Hermetic seed: clear prior adaptive tasks (the app's own
+            // remediation collector can create one during the pre-test app
+            // walk; the controller picks the earliest-due PENDING task).
+            db.openHelper.writableDatabase.execSQL("DELETE FROM adaptive_learning_tasks")
+            db.openHelper.writableDatabase.execSQL("DELETE FROM adaptive_task_prompts")
             db.diagnosticDao().upsertAdaptiveLearningTask(
                 AdaptiveLearningTaskEntity(
                     taskId = "task-ui-review-1",
