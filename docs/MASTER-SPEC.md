@@ -1954,6 +1954,8 @@ Accent| "#D5FF55"| Standard accent
 
 27.3 Light mode palette
 
+> Owner decision (23 Nov 2026): the product is dark-only. This section is retained for reference but is not a requirement. All four accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) use the dark palette and share the same layout, typography and component structure.
+
 Token| Value| Usage
 Background| "#F4F3EE"| Main background
 Surface| "#FFFFFF"| Cards

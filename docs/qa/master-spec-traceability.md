@@ -8,10 +8,19 @@ verification state. Statuses:
 - **PARTIAL** — exists in part; the note names the gap.
 - **GAP** — missing.
 - **NOT ASSESSED** — not yet audited; no claim either way.
+- **DESCOPED** — requirement removed by owner decision.
 
 "Automated checks" = GitHub Actions CI / quality / screenshot / device-smoke workflows on
 `review/funino-remediation` (head 1568cdf at writing). Emulator = API 34 emulator smoke,
 including inspected frames and accessibility-tree dumps.
+
+Second pass 23 Nov 2026 at `a2f07ef` (main): the five primary destinations and four dark accent themes
+landed in `7b79120` + `a2f07ef`; compile and the full unit suite were reported passing by the owner on
+his machine (not log-verified here). Owner decisions 23 Nov: dark-only product (§27.3 descoped), four
+accent themes retained with shared layout/typography/component structure, five primary destinations
+(Roadmap contextual, not a tab). Rows updated: §05, §17, §19, §24, §25, §27, §28, §31, §32, §36, §37.
+Wording rule from this pass: a missing named class or label is not proof of missing user behavior;
+unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 
 ## 00–03 Vision, philosophy, learner, outcomes
 | Requirement | Status | Evidence / note |
@@ -29,9 +38,9 @@ including inspected frames and accessibility-tree dumps.
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Five destinations: Heute, Entdecken, Sprechen, Fortschritt, Profil | PARTIAL | Current navigation differs (home, roadmap, progress exist; dedicated Sprechen/Fortschritt destinations NOT ASSESSED as such). |
+| Five destinations: Heute, Entdecken, Sprechen, Fortschritt, Profil | IMPLEMENTED | Code audit 23 Nov at a2f07ef: five primary destinations in MainActivity.topDestinationsFor + DockNav (7b79120); Roadmap contextual, not a sixth tab. Owner-reported compile/unit pass; on-device behavior unverified. |
 | Session survives navigation/interruption | VERIFIED | Force-stop/restart resume verdict PASS in device smoke (persist_verdict). |
-| Predictable nav, no duplicates, no interruption | PARTIAL | Code audit 23 Nov: single NavHost; dock has 4 destinations (hub/explore/speak/outcomes) + profile/roadmap routes; spec's five-destination set not fully mapped (no dedicated Profil destination; roadmap extra); no duplicate routes found. |
+| Predictable nav, no duplicates, no interruption | PARTIAL | Code audit 23 Nov at a2f07ef: single NavHost; dock has the five primary destinations; roadmap/profile routes contextual; no duplicate routes found. Interruption handling unverified on device. |
 
 ## 06 Heute
 | Requirement | Status | Evidence / note |
@@ -115,7 +124,7 @@ including inspected frames and accessibility-tree dumps.
 ## 17 Writing engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | WritingRevisionLoop exists (domain/engine, code audit 23 Nov); format breadth and full workflow coverage not audited. |
+| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | WritingRevisionLoop exists and the loop is reachable embedded in sessions (MainActivity.kt:390–403 wires writingEvalState into SessionPlayerScreen); a standalone writing screen is not required by the spec. §17 formats referenced in C1AssessmentRubric/AuthenticArticleLessonEngine; format breadth and full journey coverage unverified. |
 
 ## 18 Grammar engine
 | Requirement | Status | Evidence / note |
@@ -126,7 +135,7 @@ including inspected frames and accessibility-tree dumps.
 ## 19 Discussion engine / 20 Situational simulation
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Argumentation competence set; multi-perspective topics | PARTIAL | Argumentation/negotiation/de-escalation scenarios exist as unit beats (content audit 23 Nov); dedicated discussion engine not found in code audit. |
+| Argumentation competence set; multi-perspective topics | PARTIAL | Argumentation/negotiation/de-escalation scenarios exist as unit beats (content audit 23 Nov); no dedicated discussion engine found — absence of the named engine is not proof of missing user behavior; coverage unverified. |
 | Scenario structure with dynamic characters | NOT ASSESSED | No ScenarioCharacter/dynamic-simulation engine found in code audit 23 Nov; likely GAP, kept as not assessed pending spec mapping. |
 
 ## 21 Visual learning system
@@ -151,27 +160,27 @@ including inspected frames and accessibility-tree dumps.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Skills dashboard (10 dimensions) | NOT ASSESSED | |
-| Insights: strengths/weaknesses/trends/recommendations | NOT ASSESSED | |
+| Insights: strengths/weaknesses/trends/recommendations | PARTIAL | Code audit 23 Nov at a2f07ef: weekly progress report computed (DiagnosticController.kt:395–406) but no UI references WeeklyProgressReport — wiring GAP within row. Does not prove all Fortschritt trends absent. |
 | Never invent proficiency percentages | PLANNED AUDIT | Current progress displays not yet audited against this rule. |
 
 ## 25 Profile / 26 Brand
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Learning profile + full settings list | NOT ASSESSED | Profile/settings exist in some form; mapping pending. |
+| Learning profile + full settings list | PARTIAL | Code audit 23 Nov at a2f07ef: §25.2 learner controls (audio speed, feedback intensity, review frequency, speaking intensity, accessibility/font scaling) not exposed in ProfileScreen.kt; some engine-side fields exist, but fields are not usable settings — GAP within row. |
 | Ä logo rules; theme-accent umlaut; consistent body | NOT ASSESSED | |
 
 ## 27 Visual design system
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Dark palette #101214 / #D5FF55 etc. | VERIFIED | Obsidian/editorial-white/lime system in use; frames inspected. |
-| Light palette | GAP | Dark-only today. |
+| Light palette | DESCOPED | Owner decision 23 Nov: dark-only product; light palette no longer required. (A lightColorScheme definition remains in code, unreachable since Color.kt:63 hardcodes dark.) |
 | Typography Manrope/Inter + serif | PARTIAL | Spectral serif in use; UI family mapping NOT ASSESSED. |
 | Spacing/radius/shadow/icon/button/card/animation tokens | PARTIAL | Design system exists; token audit not done. |
 
 ## 28 Theme system
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| 4 themes (Standard lime, BVB, 911, AMG EQ), instant, persistent | GAP | Fixed lime today; supersedes the older fixed-lime rule per owner decision 23 Nov. |
+| 4 themes (Standard lime, BVB, 911, AMG EQ), instant, persistent | IMPLEMENTED | Code audit 23 Nov at a2f07ef: four dark accent themes (Standard/acid-lime, BVB/yellow, 911, AMG-EQ/cyan) sharing layout/typography/structure; accent selection in ProfileScreen. Instant switch, persistence and on-device rendering unverified. |
 | Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
 | Theme accessibility checks | GAP | |
 
@@ -190,13 +199,13 @@ including inspected frames and accessibility-tree dumps.
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| User-controlled notifications, quiet hours, no manipulation | GAP | Code audit 23 Nov: only a foreground-service notification (StreamingAsrService) exists; no user-facing notification system found. |
+| User-controlled notifications, quiet hours, no manipulation | GAP | Confirmed omission (code audit 23 Nov at a2f07ef): manifest declares POST_NOTIFICATIONS and the mic foreground-service posts a notification (StreamingAsrService.kt), but no reminder scheduling exists (no WorkManager/AlarmManager) and no quiet-hour/frequency controls. |
 
 ## 32–35 Technology, architecture, session engine, data model
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Kotlin/Compose/M3/MVVM/Coroutines/Flow/Room | VERIFIED | Codebase stack; builds green. |
-| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | Dependency audit 23 Nov: Navigation Compose 2.8.9 + OkHttp in use; Hilt, DataStore, Media3, WorkManager, Retrofit not in build config (custom DI and decoder pipeline) — spec deviation, owner decision needed if spec is strict. |
+| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | Dependency audit 23 Nov: Navigation Compose 2.8.9 + OkHttp in use. Hilt explicitly required but absent from build files — confirmed GAP; DI is manual. DataStore, Media3, WorkManager, Retrofit also not in build config (custom DI and decoder pipeline). |
 | Session/Flow/Activity controller split; idempotent completion; validated transitions | PARTIAL | Session engine + beat orchestration exist; formal split NOT ASSESSED. |
 | Data model entities as specified | PARTIAL | Room schema exists; entity mapping pending. |
 | UI renders state, no business logic in UI | NOT ASSESSED | |
@@ -213,7 +222,7 @@ including inspected frames and accessibility-tree dumps.
 ## 37 Offline
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Offline reading/vocab/reviews/history/settings | NOT ASSESSED | RSS cache exists; full offline map pending. |
+| Offline reading/vocab/reviews/history/settings | NOT ASSESSED | RSS cache exists; full offline map pending. Scope note (23 Nov): the spec requires offline reading/vocab/reviews/grammar/history — not audio/video downloads; no media-download requirement exists. |
 | Recovery/persistence/migrations/cancellation/retry/no silent failures | PARTIAL | Persistence verified; migrations exist; silent-failure audit found+fixed one instance. |
 
 ## 38 Privacy

@@ -1,5 +1,7 @@
 # German C1 Mastery v1.1.0 — Release Notes
 
+> **Corrections (23 Nov 2026):** The navigation described below is superseded — the app now has five primary destinations (Heute, Entdecken, Sprechen, Fortschritt, Profil) per the master spec, and Roadmap is contextual, not a tab. Themes are four dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) sharing one layout, typography and component structure, not per-theme visual identities; the product is dark-only per owner decision.
+
 ## What's New
 
 ### Navigation Restructured

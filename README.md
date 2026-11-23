@@ -4,19 +4,18 @@
 
 # German C1 Mastery
 
-An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four distinct learning identities (Porsche 911 · AMG Red · Mercedes-EQ Cyan · BVB Dortmund).
+An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · BVB yellow · Porsche 911 · AMG EQ cyan).
 
 ## What's new in v1.1.0
 
-### Controller-driven sessions (no more menu bloat)
-- Navigation reduced from **7 tabs → 2** — just **Session** and **Profil**
+### Five primary destinations (master spec)
+- **Heute · Entdecken · Sprechen · Fortschritt · Profil** — Roadmap stays contextual, not a sixth tab
 - The diagnostic controller auto-selects your next lesson; you tap one button to start
 - Inline **"Warum?"** toggle shows the controller's rationale without leaving screen
-- Speaking is integrated as session beats, not a separate tab
-- Focus: goals set automatically, confirmed once in Profile
+- Speaking practice lives in the dedicated Sprechen destination and as session beats
 
 ### Visual-first learning experience
-- Every session wrapped in **theme-specific ambient visuals**: telemetry grid (Porsche), dyno curves (AMG), energy flow (EQ), pitch zones (BVB)
+- Four **dark accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure; dark-only per owner decision (23 Nov 2026)
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
@@ -32,8 +31,8 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 
 ## Architecture
 
-- **Navigation**: Single primary flow (Session) + settings (Profil)
-- **Theming**: 4 distinct visual identities, each with unique color palette, corner radii, icon glyphs, and session metaphors
+- **Navigation**: Five primary destinations — Heute, Entdecken, Sprechen, Fortschritt, Profil
+- **Theming**: 4 dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) with shared layout, typography and component structure; the accent color differs
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
 - **Data**: Room persistence with migration from schema version 3 → 10
 - **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content
