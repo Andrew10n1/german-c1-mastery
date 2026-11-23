@@ -128,7 +128,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Rich item structure (14 fields) | IMPLEMENTED | Model carries meaning/context/example/etc.; full field depth NOT ASSESSED. |
 | Mastery ladder NEW→…→RETAINED | PARTIAL | Instinct, 23 Nov 2026 16:31 Berlin: derived item-evidence ladder shown in session word cards; independent production task stores context-specific rubric evidence. Naturalness requires multiple contexts; retention delayed evidence. Self-ratings do not establish either. RECALLED needs a separate hidden-target assessment path. Three fixed contexts and draft crash recovery remain limited. Full local suite 409 total / 373 pass / 36 skipped / 0 failures; native production-task screenshot inspected. No live AI or device proof. See docs/changes/2026-11-23-instinct.md. |
-| Adaptive SRS with priority rules | VERIFIED (scope: persistence + queue) | SRS beat renders; persistence verified; priority-rule audit pending. |
+| Adaptive SRS with priority rules | PARTIAL | Instinct, 23 Nov 2026 16:33 Berlin: cb31aae orders overdue, repeated failures, recurring errors, important weak expressions, upcoming reviews, then new expressions, with adaptive urgency within tiers. Unit policy tests and saved-word injection regressions pass; full local suite 409 total / 373 pass / 36 skipped / 0 failures. Production-accuracy, broad contextual evidence and device behavior remain unverified; no whole-SRS certification. |
 | Don't overwhelm; saved ≠ mastered | IMPLEMENTED | Burst sizing exists; rule audit pending. |
 
 ## 15 Listening engine
@@ -190,7 +190,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 25 Profile / 26 Brand
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Learning profile + full settings list | PARTIAL | 23 Nov implementation pass: §25.2 controls ARE exposed + persisted in ProfileScreen/MainViewModel (audio speed, feedback intensity, speaking intensity, review frequency, preferred formats, reduced motion, save-recordings, reminders + editable quiet hours). Audio speed is consumed by the engine; several others (feedback/speaking intensity, review frequency, preferred formats, reduced motion) persist but are not yet wired to learning/UI behavior — GAP within row. Text-scaling control still absent. |
+| Learning profile + full settings list | PARTIAL | Instinct, 23 Nov 2026 16:33 Berlin, correcting stale status after 499b095: exposed/persisted controls retained. Feedback intensity now changes request instructions; speaking focus/formats reorder optional practice without breaking connected lessons; cadence filters early optional review only, never overdue/weak vocabulary; reduced motion suppresses shared theme/press/pulse/navigation animations. Independent compile and full local suite passed at 499b095 (403 total / 368 pass / 35 skipped); native reduced-motion component render inspected. Broader animation coverage, save-recordings behavior, text-scaling control and end-to-end/device/live-AI proof remain open. This is not full §25.2 completion. See docs/changes/2026-11-23-instinct.md. |
 | Ä logo rules; theme-accent umlaut; consistent body | NOT ASSESSED | |
 
 ## 27 Visual design system
