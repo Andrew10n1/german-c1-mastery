@@ -64,6 +64,19 @@ jobs:
             adb pull /sdcard/player2_ui.xml emulator-shots/player2_ui.xml
             python3 tools/emulator/route_verdict.py
             adb shell dumpsys activity top | head -80 > emulator-shots/top_activity.txt || true
+            # Beat-walk probe: tap Weiter through the next beats, dump each, so a
+            # player-wide blank is distinguished from a beat-specific blank.
+            python3 tools/emulator/tap_text.py emulator-shots/player2_ui.xml "Weiter" weiter_1
+            sleep 12
+            adb exec-out screencap -p > emulator-shots/emulator_03_beat2.png
+            adb shell uiautomator dump /sdcard/beat2_ui.xml
+            adb pull /sdcard/beat2_ui.xml emulator-shots/beat2_ui.xml
+            python3 tools/emulator/tap_text.py emulator-shots/beat2_ui.xml "Weiter" weiter_2
+            sleep 12
+            adb exec-out screencap -p > emulator-shots/emulator_04_beat3.png
+            adb shell uiautomator dump /sdcard/beat3_ui.xml
+            adb pull /sdcard/beat3_ui.xml emulator-shots/beat3_ui.xml
+            adb logcat -d -t 3000 > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence
         if: always()
