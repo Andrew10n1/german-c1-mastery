@@ -1259,6 +1259,20 @@ private fun renderVisualProductionBeat(
         var showModel by remember(prompt.id) { mutableStateOf(false) }
         var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
+        /** Saved once when the learner first enters independent revision. */
+        var firstDraftSaved by remember(prompt.id) { mutableStateOf(false) }
+
+        // Reset all writing-cycle state when a new prompt arrives, so a previous
+        // prompt's draft/result never leaks into a new writing beat.
+        LaunchedEffect(prompt.id) {
+            originalDraft = ""
+            revisedDraft = ""
+            rewriteMode = false
+            showModel = false
+            initialResult = null
+            revisionResult = null
+            firstDraftSaved = false
+        }
 
         val activeText = if (rewriteMode) revisedDraft else originalDraft
         val wordCount = activeText.trim().split(Regex("\\s+")).count { it.isNotBlank() }
@@ -1344,9 +1358,12 @@ private fun renderVisualProductionBeat(
                     }
 
                     DsCard {
-                        val isRevision = rewriteMode && initialResult != null && revisionResult != null
+                        // Delegated (remember) properties can't be smart-cast; capture values into locals.
+                        val initialScore = initialResult?.c1Score
+                        val revisionScore = revisionResult?.c1Score
+                        val isRevision = rewriteMode && initialScore != null && revisionScore != null
                         val header = if (isRevision) {
-                            val delta = result.c1Score - (initialResult?.c1Score ?: result.c1Score)
+                            val delta = result.c1Score - initialScore
                             val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
                             "REASSESSMENT (RUNDE 2) · ${result.c1Score}/100 ($deltaPrefix Pkt.)"
                         } else {
@@ -1358,8 +1375,8 @@ private fun renderVisualProductionBeat(
 
                         if (result.transformations.isNotEmpty()) {
                             Text("Empfohlene Umformungen:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                            result.transformations.take(4).forEach {
-                                Text("${it.ruleTag}: ${it.originalPhrase} → ${it.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                            result.transformations.take(4).forEach { transformation ->
+                                Text("${transformation.ruleTag}: ${transformation.originalPhrase} → ${transformation.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             }
                         }
 
@@ -1367,8 +1384,24 @@ private fun renderVisualProductionBeat(
                             DsGlowButton(
                                 text = "Jetzt eigenständig überarbeiten",
                                 onClick = {
+                                    // Save the first draft before independent revision (§17 REFINE → REWRITE).
+                                    if (!firstDraftSaved) {
+                                        val initial = initialResult
+                                        if (initial != null) {
+                                            onSaveWritingSubmission(
+                                                prompt.id,
+                                                prompt.writingType,
+                                                originalDraft,
+                                                null,
+                                                initial
+                                            )
+                                            firstDraftSaved = true
+                                        }
+                                    }
                                     revisedDraft = originalDraft
                                     rewriteMode = true
+                                    // Clear prior round results so no stale revision data is shown.
+                                    revisionResult = null
                                 },
                                 mood = pillarMood(beat.targetPillar)
                             )
@@ -1385,6 +1418,7 @@ private fun renderVisualProductionBeat(
                                     )
                                     onComplete()
                                 },
+                                enabled = !isUnchanged,
                                 mood = pillarMood(beat.targetPillar)
                             )
                         }

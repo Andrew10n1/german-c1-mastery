@@ -81,7 +81,7 @@ class ExampleRobolectricTest {
     private val viewModelJobs = mutableListOf<Job>()
 
     private fun createMainViewModel(application: Application): MainViewModel {
-        val viewModel = MainViewModel(application, db)
+        val viewModel = MainViewModel(application, db, initializeBackgroundTasks = false)
         viewModelStore.put("main-view-model-${nextViewModelId++}", viewModel)
         viewModelJobs += checkNotNull(viewModel.viewModelScope.coroutineContext[Job])
         return viewModel

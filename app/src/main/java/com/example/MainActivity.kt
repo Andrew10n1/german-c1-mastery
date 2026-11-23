@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -129,6 +130,7 @@ private val TopLevelRouteSet = setOf(
     ROUTE_SESSION
 )
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -657,7 +659,9 @@ fun GermanC1AppRoot(
                                 onToggleRemindersEnabled = viewModel::setRemindersEnabled,
                                 reminderHour = reminderHour,
                                 onSelectReminderHour = viewModel::setReminderHour,
-                                quietHoursLabel = "${String.format(java.util.Locale.US, "%02d:00", quietHoursStart)} – ${String.format(java.util.Locale.US, "%02d:00", quietHoursEnd)}",
+                                quietHoursStart = quietHoursStart,
+                                quietHoursEnd = quietHoursEnd,
+                                onSetQuietHours = viewModel::setQuietHours,
                                 modifier = Modifier.weight(1f)
                             )
                         }

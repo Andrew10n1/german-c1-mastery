@@ -5,6 +5,8 @@ import android.content.Context
 import java.io.File
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import com.example.ai.GeminiC1Service
 import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
@@ -95,7 +97,13 @@ data class ArenaUiState(
 sealed interface WritingEvalUiState {
     data object Idle : WritingEvalUiState
     data object Loading : WritingEvalUiState
-    data class Success(val result: WritingDiagnosticResult) : WritingEvalUiState
+    /** A draft/revision was assessed. roundNumber/isRevision let the UI render
+     *  round-appropriate headers (DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS, §17). */
+    data class Success(
+        val result: WritingDiagnosticResult,
+        val roundNumber: Int = 1,
+        val isRevision: Boolean = false
+    ) : WritingEvalUiState
     data class Error(val message: String) : WritingEvalUiState
 }
 
@@ -200,17 +208,17 @@ sealed interface SpontaneousEvalUiState {
     data class Error(val message: String) : SpontaneousEvalUiState
 }
 
-class MainViewModel private constructor(
+@HiltViewModel
+class MainViewModel internal constructor(
     application: Application,
     database: AppDatabase,
     private val initializeBackgroundTasks: Boolean
 ) : AndroidViewModel(application) {
 
-    constructor(application: Application) :
-        this(application, AppDatabase.getInstance(application), true)
-
-    internal constructor(application: Application, database: AppDatabase) :
-        this(application, database, initializeBackgroundTasks = false)
+    /** Production constructor used by Hilt; background startup jobs enabled. */
+    @Inject
+    constructor(application: Application, database: AppDatabase) :
+        this(application, database, initializeBackgroundTasks = true)
 
     private val geminiService = GeminiC1Service(
         learnerProfileProvider = { currentLearnerProfile() }
@@ -565,6 +573,8 @@ class MainViewModel private constructor(
 
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
+    /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
+    private var currentWritingPromptId: String? = null
 
     private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
@@ -763,6 +773,11 @@ class MainViewModel private constructor(
     init {
         if (initializeBackgroundTasks) {
             launchStartupJobs()
+        }
+        // Reconcile the reminder schedule at startup so reminders that are already
+        // enabled get periodic work enqueued even without the user touching a toggle (§31).
+        if (initializeBackgroundTasks && _remindersEnabled.value) {
+            updateReminderSchedule()
         }
     }
 

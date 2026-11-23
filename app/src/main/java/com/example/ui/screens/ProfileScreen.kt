@@ -1,5 +1,10 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.provider.Settings
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
@@ -135,7 +140,9 @@ fun ProfileScreen(
     onToggleRemindersEnabled: (Boolean) -> Unit = {},
     reminderHour: Int = 19,
     onSelectReminderHour: (Int) -> Unit = {},
-    quietHoursLabel: String = "22:00 – 07:00",
+    quietHoursStart: Int = 22,
+    quietHoursEnd: Int = 7,
+    onSetQuietHours: (Int, Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -148,6 +155,8 @@ fun ProfileScreen(
     var hasGeminiApiKey by remember { mutableStateOf(false) }
     var geminiKeyBusy by remember { mutableStateOf(false) }
     var geminiKeyMessage by remember { mutableStateOf<String?>(null) }
+    var quietHoursStartDraft by remember(quietHoursStart, quietHoursEnd) { mutableStateOf(quietHoursStart) }
+    var quietHoursEndDraft by remember(quietHoursStart, quietHoursEnd) { mutableStateOf(quietHoursEnd) }
 
     LaunchedEffect(context) {
         try {
@@ -498,7 +507,26 @@ fun ProfileScreen(
                     label = if (remindersEnabled) "Aktiv" else "Pausiert",
                     selected = remindersEnabled,
                     palette = palette,
-                    onClick = { onToggleRemindersEnabled(!remindersEnabled) }
+                    onClick = {
+                        val enabling = !remindersEnabled
+                        if (enabling &&
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.POST_NOTIFICATIONS
+                            ) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            // Android 13+ (targetSdk 36): user-facing reminders need the runtime
+                            // notification permission. Open the app's notification settings so the
+                            // learner can grant it before reminders can fire (§31).
+                            context.startActivity(
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                                }
+                            )
+                        } else {
+                            onToggleRemindersEnabled(enabling)
+                        }
+                    }
                 )
             }
             if (remindersEnabled) {
@@ -523,7 +551,44 @@ fun ProfileScreen(
                 }
                 Spacer(Modifier.height(DsSpace.xs))
                 Text(
-                    text = "Ruhezeiten: $quietHoursLabel (keine Mitteilungen)",
+                    text = "Ruhezeiten (keine Mitteilungen)",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    listOf(22 to "22:00", 23 to "23:00", 0 to "00:00", 1 to "01:00", 6 to "06:00", 7 to "07:00").forEach { (h, label) ->
+                        SelectablePill(
+                            label = label,
+                            selected = quietHoursStartDraft == h,
+                            palette = palette,
+                            onClick = {
+                                quietHoursStartDraft = h
+                                onSetQuietHours(h, quietHoursEndDraft)
+                            }
+                        )
+                    }
+                    Text(
+                        text = "bis",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    listOf(6 to "06:00", 7 to "07:00", 8 to "08:00", 9 to "09:00", 10 to "10:00").forEach { (h, label) ->
+                        SelectablePill(
+                            label = label,
+                            selected = quietHoursEndDraft == h,
+                            palette = palette,
+                            onClick = {
+                                quietHoursEndDraft = h
+                                onSetQuietHours(quietHoursStartDraft, h)
+                            }
+                        )
+                    }
+                }
+                Text(
+                    text = "${String.format(java.util.Locale.US, "%02d:00", quietHoursStartDraft)} – ${String.format(java.util.Locale.US, "%02d:00", quietHoursEndDraft)} aktiv",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
                 )

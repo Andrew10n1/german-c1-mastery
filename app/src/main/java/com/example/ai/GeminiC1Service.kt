@@ -46,8 +46,12 @@ fun interface AdaptiveGeminiJsonClient {
     suspend fun generate(prompt: String): String
 }
 
-private class DirectGeminiJsonClient : AdaptiveGeminiJsonClient {
-    override suspend fun generate(prompt: String): String = GeminiApiClient.generateJson(prompt)
+/** Routes JSON generation through the §36 provider (timeout/retry/cost policies). */
+private class DirectGeminiJsonClient(
+    private val provider: AIProvider = GeminiAIProvider(),
+) : AdaptiveGeminiJsonClient {
+    override suspend fun generate(prompt: String): String =
+        provider.generate(AIRequest(prompt = prompt)).text
 }
 
 class GeminiC1Service(

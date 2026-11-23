@@ -14,6 +14,25 @@ verification state. Statuses:
 `review/funino-remediation` (head 1568cdf at writing). Emulator = API 34 emulator smoke,
 including inspected frames and accessibility-tree dumps.
 
+## Implementation pass — 23 Nov 2026 (local, `main`)
+
+Evidence for the rows updated below: `:app:testDebugUnitTest` = **397 tests, 0 failures,
+0 errors, 34 skipped** (71 suites); `:app:assembleDebug` builds a signed debug APK with the
+Hilt transform. This pass closed the six confirmed omissions:
+
+1. Weekly progress report → Fortschritt (was already wired; re-confirmed).
+2. Learner settings (§25.2) present; quiet-hours start/end now user-editable.
+3. Learning reminders (§31): runtime `POST_NOTIFICATIONS` gate, startup schedule reconcile,
+   editable quiet hours. Worker/scheduler were already present.
+4. Writing loop (§17): independent rewrite/reassess hardened (stale-result reset, unchanged
+   guard, first-draft save, per-prompt state reset).
+5. `AIProvider` abstraction (§36) added with timeout/bounded-retry/token-cost policies + tests.
+6. Hilt DI (§32) added (Application, `AppModule`, `@HiltViewModel`); Hilt 2.60.1 required for
+   AGP 9 compatibility (2.57.x fails: "Android BaseExtension not found").
+
+Device/emulator verification of these changes is still pending; statuses below are bounded
+to the local build/test evidence named here.
+
 Second pass 23 Nov 2026 at `a2f07ef` (main): the five primary destinations and four dark accent themes
 landed in `7b79120` + `a2f07ef`; compile and the full unit suite were reported passing by the owner on
 his machine (not log-verified here). Owner decisions 23 Nov: dark-only product (§27.3 descoped), four
@@ -124,7 +143,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 17 Writing engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | WritingRevisionLoop exists and the loop is reachable embedded in sessions (MainActivity.kt:390–403 wires writingEvalState into SessionPlayerScreen); a standalone writing screen is not required by the spec. §17 formats referenced in C1AssessmentRubric/AuthenticArticleLessonEngine; format breadth and full journey coverage unverified. |
+| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | 23 Nov implementation pass hardened the in-session writing beat (VisualSessionBeat): independent rewrite/reassess, per-prompt state reset (no stale-result leak), unchanged-revision guard on the complete action, and first-draft save before revision. WritingRevisionLoop domain logic exists; the beat's two-round UI flow now enforces REFINE→REWRITE→REASSESS. Format breadth and multi-round (>2) journey coverage still unverified. |
 
 ## 18 Grammar engine
 | Requirement | Status | Evidence / note |
@@ -160,13 +179,13 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Skills dashboard (10 dimensions) | NOT ASSESSED | |
-| Insights: strengths/weaknesses/trends/recommendations | PARTIAL | Code audit 23 Nov at a2f07ef: weekly progress report computed (DiagnosticController.kt:395–406) but no UI references WeeklyProgressReport — wiring GAP within row. Does not prove all Fortschritt trends absent. |
+| Insights: strengths/weaknesses/trends/recommendations | PARTIAL | 23 Nov: weekly report IS wired — MainViewModel.weeklyProgressReport (from DiagnosticController.weeklyProgressReport) is collected in MainActivity and rendered by FortschrittScreen.WeeklyProgressCard (skill deltas, valid-assessment count, transfer demonstrations, no-evidence skills, honest note). Re-confirmed in the implementation pass. Broader trends/recommendations coverage still unverified. |
 | Never invent proficiency percentages | PLANNED AUDIT | Current progress displays not yet audited against this rule. |
 
 ## 25 Profile / 26 Brand
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Learning profile + full settings list | PARTIAL | Code audit 23 Nov at a2f07ef: §25.2 learner controls (audio speed, feedback intensity, review frequency, speaking intensity, accessibility/font scaling) not exposed in ProfileScreen.kt; some engine-side fields exist, but fields are not usable settings — GAP within row. |
+| Learning profile + full settings list | PARTIAL | 23 Nov implementation pass: §25.2 controls ARE exposed + persisted in ProfileScreen/MainViewModel (audio speed, feedback intensity, speaking intensity, review frequency, preferred formats, reduced motion, save-recordings, reminders + editable quiet hours). Audio speed is consumed by the engine; several others (feedback/speaking intensity, review frequency, preferred formats, reduced motion) persist but are not yet wired to learning/UI behavior — GAP within row. Text-scaling control still absent. |
 | Ä logo rules; theme-accent umlaut; consistent body | NOT ASSESSED | |
 
 ## 27 Visual design system
@@ -199,13 +218,13 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| User-controlled notifications, quiet hours, no manipulation | GAP | Confirmed omission (code audit 23 Nov at a2f07ef): manifest declares POST_NOTIFICATIONS and the mic foreground-service posts a notification (StreamingAsrService.kt), but no reminder scheduling exists (no WorkManager/AlarmManager) and no quiet-hour/frequency controls. |
+| User-controlled notifications, quiet hours, no manipulation | IMPLEMENTED | 23 Nov implementation pass: `LearningReminderWorker` + `LearningReminderScheduler` (WorkManager periodic), enable/hour toggles, editable quiet-hours start/end in Profile, startup schedule reconcile, and a `POST_NOTIFICATIONS` settings gate before enabling. Copy is pressure-free ("Ohne Druck, in deinem Tempo"). Device delivery not yet verified. |
 
 ## 32–35 Technology, architecture, session engine, data model
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Kotlin/Compose/M3/MVVM/Coroutines/Flow/Room | VERIFIED | Codebase stack; builds green. |
-| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | Dependency audit 23 Nov: Navigation Compose 2.8.9 + OkHttp in use. Hilt explicitly required but absent from build files — confirmed GAP; DI is manual. DataStore, Media3, WorkManager, Retrofit also not in build config (custom DI and decoder pipeline). |
+| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | 23 Nov implementation pass: **Hilt 2.60.1 added** (`GermanC1App` @HiltAndroidApp, `di/AppModule` provides AppDatabase, MainViewModel @HiltViewModel, MainActivity @AndroidEntryPoint); **WorkManager added** for reminders. Navigation Compose 2.8.9 + OkHttp in use. Hilt 2.57.x is incompatible with AGP 9 ("Android BaseExtension not found"); 2.60.1 required. DataStore, Media3, Retrofit still absent (custom decoder pipeline) — owner decision if spec is strict. |
 | Session/Flow/Activity controller split; idempotent completion; validated transitions | PARTIAL | Session engine + beat orchestration exist; formal split NOT ASSESSED. |
 | Data model entities as specified | PARTIAL | Room schema exists; entity mapping pending. |
 | UI renders state, no business logic in UI | NOT ASSESSED | |
@@ -213,7 +232,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 36 AI architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Provider abstraction, model-per-task, retries, rate limits, cost tracking, timeouts | PARTIAL | Timeouts configured (OkHttp 20/90/30s + withTimeout, code audit 23 Nov); retry/rate-limit/cost-tracking not found — GAP within row. |
+| Provider abstraction, model-per-task, retries, rate limits, cost tracking, timeouts | IMPLEMENTED | 23 Nov implementation pass: `ai/AIProvider.kt` (`AIProvider`/`AIRequest`/`AIResponse` + `GeminiAIProvider`) with per-call model selection, `withTimeout`, bounded backoff retries, empty-output rejection, cancellation propagation, and running token-cost estimate; `GeminiC1Service` default client routes through it. Covered by `AIProviderTest` (5 tests). Rate-limit handling still GAP within row. |
 | TTS request/response contract | VERIFIED (static) | Matches current Google speech-generation docs; runtime blocked (see §16). |
 | Validation of AI outputs | PARTIAL | Structured parsing + error surfacing exist; systematic validation NOT ASSESSED. |
 | Failure handling preserves progress | VERIFIED (one instance) | Story silent-stall fixed; systematic audit pending. |
