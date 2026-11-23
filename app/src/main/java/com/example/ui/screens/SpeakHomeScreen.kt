@@ -42,6 +42,9 @@ import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.ListeningReconstructionEngine
+import com.example.data.curriculum.C1CurriculumRepository
+import com.example.domain.model.GoetheSpeakingScenario
+import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.TranscriptTurn
 import com.example.domain.engine.DiscussionTopic
 import com.example.domain.engine.RegisterOption
@@ -76,6 +79,8 @@ fun SpeakHomeScreen(
     aiSimulationTurn: SimulationTurn? = null,
     onGenerateDiscussionTopic: () -> Unit = {},
     onGenerateSimulationTurn: (String, String, String, Int, String) -> Unit = { _, _, _, _, _ -> },
+    speakingScenarios: List<GoetheSpeakingScenario> = emptyList(),
+    mediationScenarios: List<MediationScenarioItem> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -113,6 +118,103 @@ fun SpeakHomeScreen(
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary
         )
+
+        // WS04: echte Prüfungsszenarien (T1/T2) + Mediation – aus dem Bundle, nicht aus Templates.
+        var expandedScenarioId by remember { mutableStateOf<String?>(null) }
+
+        speakingScenarios.forEach { scenario ->
+            DsCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}")) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(
+                            scenario.topic,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(scenario.format.name, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
+                    Text(
+                        scenario.promptDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        "Erwartete Struktur: ${scenario.expectedStructure.joinToString(" · ")}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    if (expandedScenarioId == scenario.id) {
+                        Text(
+                            "Rückfragen der Prüfer:",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        scenario.followUpQuestions.forEach { q ->
+                            Text("· $q", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                        Text(
+                            "Leitkollokationen:",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        scenario.keyCollocations.forEach { c ->
+                            Text("· $c", style = MaterialTheme.typography.bodySmall, color = palette.tertiaryAccent)
+                        }
+                        Text(
+                            "Musterantwort (nicht auswendig lernen – Struktur und Kollokationen übernehmen):",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
+                    DsGhostAction(
+                        text = if (expandedScenarioId == scenario.id) "Weniger anzeigen" else "Rückfragen, Kollokationen & Musterantwort",
+                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
+                    )
+                }
+            }
+        }
+
+        if (mediationScenarios.isNotEmpty()) {
+            Text(
+                text = "Mediation: Vermitteln statt übersetzen",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            mediationScenarios.forEach { med ->
+                DsCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            med.title,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        Text(med.sourceMaterial, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        Text(
+                            "Adressat: ${med.recipientContext}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.tertiaryAccent
+                        )
+                        if (med.criticalPitfallsToAvoid.isNotEmpty()) {
+                            Text(
+                                "Typische Fallstricke:",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            med.criticalPitfallsToAvoid.forEach { pit ->
+                                Text("· $pit", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                        }
+                        Text(
+                            med.targetReformulationModel,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+        }
 
         LiveRoleplayPersona.entries.chunked(2).forEach { personaRow ->
             Row(

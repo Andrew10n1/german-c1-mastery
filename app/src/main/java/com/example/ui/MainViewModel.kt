@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.example.ai.GeminiC1Service
+import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
@@ -34,6 +35,8 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.AdaptiveProductionPrompt
+import com.example.domain.model.GoetheSpeakingScenario
+import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.LearnerProfileDefaults
@@ -2104,6 +2107,12 @@ class MainViewModel internal constructor(
             )
         }
     }
+
+    fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
+        C1CurriculumRepository.getInstance().getGoetheSpeakingScenarios()
+
+    fun getMediationScenarios(): List<MediationScenarioItem> =
+        C1CurriculumRepository.getInstance().getMediations()
 
     fun coachNaturalness(utterance: String, contextDe: String) {
         val state = controlState.value ?: return

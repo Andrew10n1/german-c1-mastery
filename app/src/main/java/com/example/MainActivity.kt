@@ -380,6 +380,8 @@ fun GermanC1AppRoot(
                                 onCoachNaturalness = viewModel::coachNaturalness,
                                 onSaveCorrection = viewModel::saveNaturalnessCorrection,
                                 onResetCoach = viewModel::resetNaturalnessCoach,
+                                speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
+                                mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
                                 aiSimulationTurn = aiSimulationTurn,
                                 onGenerateDiscussionTopic = { viewModel.generateDiscussionTopic() },

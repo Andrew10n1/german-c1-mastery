@@ -28,6 +28,13 @@ import com.example.domain.model.asReadingPassage
 import com.example.domain.model.YearReleaseAuditReport
 
 class C1CurriculumRepository(context: Context? = null) {
+    companion object {
+        @Volatile private var instance: C1CurriculumRepository? = null
+        fun getInstance(): C1CurriculumRepository =
+            instance ?: synchronized(this) {
+                instance ?: C1CurriculumRepository().also { instance = it }
+            }
+    }
     private val bundle: LoadedRepoBundle by lazy { RepoBundleLoader.load(context) }
     private val yearExpansion: LoadedYearExpansion by lazy { YearExpansionLoader.load(context) }
     private val personalizedBundle: PersonalizedLibraryBundle by lazy { PersonalizedLibraryLoader.load(context) }
