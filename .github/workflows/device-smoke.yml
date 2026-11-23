@@ -102,6 +102,11 @@ jobs:
             adb shell uiautomator dump /sdcard/persist_session_ui.xml
             adb pull /sdcard/persist_session_ui.xml emulator-shots/persist_session_ui.xml
             python3 tools/emulator/persist_verdict.py
+            # Podcast playback probe (free, no API key): real public RSS fetch +
+            # app-owned HybridC1AudioController stream + real MediaPlayer decode;
+            # asserts playback position advances. Podcast path only: proves
+            # decoder/player progress, not audible sound, and not generated TTS.
+            ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest --no-daemon --stacktrace
             adb logcat -d > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence
