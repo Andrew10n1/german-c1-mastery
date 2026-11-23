@@ -22,6 +22,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.datastore.preferences.core.edit
+import com.example.data.settings.ReaderPrefs
+import com.example.data.settings.readerDataStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
@@ -70,24 +76,30 @@ fun ArticleReaderOverlay(
     var textScale by remember { mutableStateOf(1f) }
     val scrollState = rememberScrollState()
     val context = LocalContext.current
-    val readerPrefs = remember(context) {
-        context.getSharedPreferences("german_c1_reader", Context.MODE_PRIVATE)
-    }
-    // §13.1: bookmark + notes, persisted per article.
+    // §13.1: bookmark + notes, persisted per article (DataStore).
     val articleKey = when (state) {
         is ArticleReaderUiState.Ready -> state.article.sourceUrl
         is ArticleReaderUiState.Failed -> state.resource.url
         else -> ""
     }
-    var bookmarked by remember(articleKey) {
-        mutableStateOf(readerPrefs.getBoolean("bm_$articleKey", false))
-    }
-    var notes by remember(articleKey) {
-        mutableStateOf(readerPrefs.getString("notes_$articleKey", "") ?: "")
+    val readerDataStore = context.readerDataStore
+    val scope = rememberCoroutineScope()
+    var bookmarked by remember(articleKey) { mutableStateOf(false) }
+    var notes by remember(articleKey) { mutableStateOf("") }
+    LaunchedEffect(articleKey) {
+        if (articleKey.isNotBlank()) {
+            readerDataStore.data.first().let { prefs ->
+                bookmarked = prefs[ReaderPrefs.bookmark(articleKey)] ?: false
+                notes = prefs[ReaderPrefs.notes(articleKey)] ?: ""
+            }
+        }
     }
     var showNotes by remember { mutableStateOf(false) }
     LaunchedEffect(notes, articleKey) {
-        if (articleKey.isNotBlank()) readerPrefs.edit().putString("notes_$articleKey", notes).apply()
+        if (articleKey.isNotBlank()) {
+            val value = notes
+            readerDataStore.edit { it[ReaderPrefs.notes(articleKey)] = value }
+        }
     }
     val readingProgress = if (scrollState.maxValue > 0) {
         (scrollState.value.toFloat() / scrollState.maxValue).coerceIn(0f, 1f)
@@ -155,7 +167,8 @@ fun ArticleReaderOverlay(
                     text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
                     onClick = {
                         bookmarked = !bookmarked
-                        readerPrefs.edit().putBoolean("bm_$articleKey", bookmarked).apply()
+                        val value = bookmarked
+                        scope.launch { readerDataStore.edit { it[ReaderPrefs.bookmark(articleKey)] = value } }
                     },
                     modifier = Modifier.weight(1f)
                 )

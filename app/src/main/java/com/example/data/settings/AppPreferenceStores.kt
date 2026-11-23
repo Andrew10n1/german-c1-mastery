@@ -1,0 +1,124 @@
+package com.example.data.settings
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
+import androidx.datastore.preferences.SharedPreferencesMigration
+import kotlinx.coroutines.flow.first
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * §32 (amended): preferences live in Jetpack DataStore. Each store keeps its legacy
+ * SharedPreferences name for a one-time automatic migration of existing user data;
+ * after the first read the old XML file is removed.
+ *
+ * `gemini_credentials` (GeminiApiKeyStore) deliberately stays on SharedPreferences:
+ * it is a security-sensitive, strictly synchronous Keystore-backed store (§38) whose
+ * callers (OkHttp interceptor, ProfileScreen error reporting) require synchronous access.
+ */
+internal object AppPreferenceStores {
+    private val stores = ConcurrentHashMap<String, DataStore<Preferences>>()
+
+    fun get(context: Context, name: String, legacyPrefsName: String): DataStore<Preferences> {
+        val app = context.applicationContext
+        val file = app.preferencesDataStoreFile(name)
+        // Key by resolved path: DataStore must stay a singleton per file, and the
+        // files dir can differ per instrumentation/test environment.
+        return stores.getOrPut(file.absolutePath) {
+            PreferenceDataStoreFactory.create(
+                produceFile = { file },
+                migrations = listOf(
+                    androidx.datastore.preferences.SharedPreferencesMigration(app, legacyPrefsName)
+                )
+            )
+        }
+    }
+}
+
+internal val Context.contentDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_content", "german_c1_content_preferences")
+
+internal val Context.commanderDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_commander", "german_c1_commander_prefs")
+
+internal val Context.onboardingDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_onboarding", "german_c1_onboarding_prefs")
+
+internal val Context.sessionProgressDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_session_progress", "german_c1_session_progress")
+
+internal val Context.readerDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_reader", "german_c1_reader")
+
+internal val Context.draftsDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "vocabulary_production_drafts", "vocabulary_production_drafts")
+
+object ContentPrefs {
+    val ACCENT_STYLE = stringPreferencesKey("accent_style")
+    val THEME_ICON_ENABLED = booleanPreferencesKey("theme_icon_enabled")
+    val INTEREST_TOPICS = stringSetPreferencesKey("interest_topics")
+    val LEARNER_PROFILE = stringPreferencesKey("learner_profile")
+    val FEEDBACK_INTENSITY = stringPreferencesKey("feedback_intensity")
+    val SPEAKING_INTENSITY = stringPreferencesKey("speaking_intensity")
+    val REVIEW_FREQUENCY_DAYS = intPreferencesKey("review_frequency_days")
+    val PREFERRED_FORMATS = stringSetPreferencesKey("preferred_formats")
+    val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
+    val SAVE_RECORDINGS_LOCALLY = booleanPreferencesKey("save_recordings_locally")
+    val VOICE_RECORDING_CONSENT = booleanPreferencesKey("voice_recording_consent")
+    val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
+    val REMINDER_HOUR = intPreferencesKey("reminder_hour")
+    val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+    val QUIET_HOURS_START = intPreferencesKey("quiet_hours_start")
+    val QUIET_HOURS_END = intPreferencesKey("quiet_hours_end")
+    val SAVED_RESOURCES = stringPreferencesKey("explore_saved_resources_v1")
+}
+
+object CommanderPrefs {
+    val CMD_ENABLED = booleanPreferencesKey("cmd_enabled")
+    val CMD_PILLAR = stringPreferencesKey("cmd_pillar")
+    val CMD_BEATS = stringSetPreferencesKey("cmd_beats")
+    val CMD_SPEED = floatPreferencesKey("cmd_speed")
+    val CMD_DIFF = intPreferencesKey("cmd_diff")
+}
+
+object OnboardingPrefs {
+    val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
+}
+
+object SessionProgressPrefs {
+    val EPOCH_DAY = longPreferencesKey("epoch_day")
+    val QUEUE_SIGNATURE = stringPreferencesKey("queue_signature")
+    val COMPLETED_BEAT_IDS = stringSetPreferencesKey("completed_beat_ids")
+}
+
+object ReaderPrefs {
+    fun bookmark(articleKey: String) = booleanPreferencesKey("bm_$articleKey")
+    fun notes(articleKey: String) = stringPreferencesKey("notes_$articleKey")
+}
+
+object DraftPrefs {
+    fun seen(cardId: String) = longPreferencesKey("seen:$cardId")
+
+    suspend fun readSeen(dataStore: DataStore<Preferences>, cardId: String): Long =
+        dataStore.data.first()[seen(cardId)] ?: 0L
+
+    suspend fun writeSeen(dataStore: DataStore<Preferences>, cardId: String, timestamp: Long) {
+        dataStore.edit { it[seen(cardId)] = timestamp }
+    }
+
+    suspend fun readDraft(dataStore: DataStore<Preferences>, key: String): String =
+        dataStore.data.first()[stringPreferencesKey(key)] ?: ""
+
+    suspend fun writeDraft(dataStore: DataStore<Preferences>, key: String, value: String) {
+        dataStore.edit { it[stringPreferencesKey(key)] = value }
+    }
+}

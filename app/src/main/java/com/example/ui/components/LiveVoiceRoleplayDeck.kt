@@ -48,7 +48,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import android.content.Context
-import android.content.SharedPreferences
+import androidx.datastore.preferences.core.edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,6 +56,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import androidx.datastore.preferences.core.edit
+import com.example.data.settings.contentDataStore
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,17 +95,19 @@ fun LiveVoiceRoleplayDeck(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var hasMicPerm by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         )
     }
-    val consentPrefs = remember(context) {
-        context.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
-    }
     var voiceConsent by remember {
-        mutableStateOf(consentPrefs.getBoolean("voice_recording_consent", false))
+        mutableStateOf(false)
+    }
+    LaunchedEffect(Unit) {
+        voiceConsent = context.applicationContext.contentDataStore.data
+            .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
     }
     var showConsentDialog by remember { mutableStateOf(false) }
 
@@ -140,7 +148,11 @@ fun LiveVoiceRoleplayDeck(
             confirmButton = {
                 TextButton(onClick = {
                     voiceConsent = true
-                    consentPrefs.edit().putBoolean("voice_recording_consent", true).apply()
+                    scope.launch {
+                        context.applicationContext.contentDataStore.edit {
+                            it[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] = true
+                        }
+                    }
                     showConsentDialog = false
                     permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                 }) { Text("Zustimmen") }

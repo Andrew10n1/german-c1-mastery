@@ -37,7 +37,8 @@ Hilt transform. This pass closed the six confirmed omissions:
 9. P2 infra/polish pass (§28.6/§36/§37/§38/§39/§40): theme accessibility audit,
    offline capability map, performance measurement (cold start 3.5 s), AI rate-limit/
    validation/multi-provider, and explicit voice-recording consent gate. Stack migration
-   (DataStore/Media3/Retrofit/Serialization) remains an owner decision.
+   (Media3/Retrofit/Serialization) remains an owner decision; the DataStore preferences
+   migration was completed on 23 Nov 2026 (all stores in `data/settings/AppPreferenceStores.kt`).
 10. P1 learning-depth + prior-caveat closure (23 Nov 2026):
    - §16 speaking reformulation loop (`SpeakingReformulationLoop`): prioritized 1–2 issues,
      mandatory reformulation (unchanged rejected), transfer gate; UI in SpeakHomeScreen.
@@ -245,7 +246,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Kotlin/Compose/M3/MVVM/Coroutines/Flow/Room | VERIFIED | Codebase stack; builds green. |
-| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | 23 Nov implementation pass: **Hilt 2.60.1 added** (`GermanC1App` @HiltAndroidApp, `di/AppModule` provides AppDatabase, MainViewModel @HiltViewModel, MainActivity @AndroidEntryPoint); **WorkManager added** for reminders. Navigation Compose 2.8.9 + OkHttp in use. Hilt 2.57.x is incompatible with AGP 9 ("Android BaseExtension not found"); 2.60.1 required. DataStore, Media3, Retrofit still absent (custom decoder pipeline) — owner decision if spec is strict. |
+| Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | 23 Nov implementation pass: **Hilt 2.60.1 added** (`GermanC1App` @HiltAndroidApp, `di/AppModule` provides AppDatabase, MainViewModel @HiltViewModel, MainActivity @AndroidEntryPoint); **WorkManager added** for reminders. Navigation Compose 2.8.9 + OkHttp in use. **DataStore 1.1.7 added (23 Nov 2026 pass): all user preferences migrated to DataStore** (`data/settings/AppPreferenceStores.kt`: content/commander/onboarding/session/reader/drafts stores, each with automatic SharedPreferences migration; `gemini_credentials` stays on SharedPreferences by design — Keystore-backed, synchronous callers per §38). Media3/Retrofit remain descoped (OkHttp is the HTTP client; MediaPlayer+MediaCodec retained for PCM-level VAD/ASR/waveform) — owner decision if spec is strict. |
 | Session/Flow/Activity controller split; idempotent completion; validated transitions | PARTIAL | Session engine + beat orchestration exist; formal split NOT ASSESSED. |
 | Data model entities as specified | PARTIAL | Room schema exists; entity mapping pending. |
 | UI renders state, no business logic in UI | NOT ASSESSED | |

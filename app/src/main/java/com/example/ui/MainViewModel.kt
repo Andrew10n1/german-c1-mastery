@@ -56,6 +56,18 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import com.example.data.settings.CommanderPrefs
+import com.example.data.settings.ContentPrefs
+import com.example.data.settings.DraftPrefs
+import com.example.data.settings.OnboardingPrefs
+import com.example.data.settings.SessionProgressPrefs
+import com.example.data.settings.commanderDataStore
+import com.example.data.settings.contentDataStore
+import com.example.data.settings.draftsDataStore
+import com.example.data.settings.onboardingDataStore
+import com.example.data.settings.sessionProgressDataStore
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -278,29 +290,87 @@ class MainViewModel internal constructor(
     }
 
     private val stintOffsetFlow = MutableStateFlow(0)
-    private val contentPrefs = application.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
-    private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
-    private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
-    private val sessionProgressPrefs = application.getSharedPreferences("german_c1_session_progress", Context.MODE_PRIVATE)
-    private val _commanderConfig = MutableStateFlow(loadCommanderConfig())
+    private val contentDataStore = application.contentDataStore
+    private val commanderDataStore = application.commanderDataStore
+    private val onboardingDataStore = application.onboardingDataStore
+    private val sessionProgressDataStore = application.sessionProgressDataStore
+    private val draftsDataStore = application.draftsDataStore
+    private val _sessionProgress = MutableStateFlow(
+        SessionResumePlanner.StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet())
+    )
+    private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
     // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
-    private val _accentStyle = MutableStateFlow(AccentStyle.fromId(contentPrefs.getString("accent_style", null)))
+    private val _accentStyle = MutableStateFlow(AccentStyle.fromId(null))
     val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
 
     // "Dein Stil" can also drive the launcher icon (activity-alias). Off by default = Standard icon.
-    private val _themeIconEnabled = MutableStateFlow(contentPrefs.getBoolean("theme_icon_enabled", false))
+    private val _themeIconEnabled = MutableStateFlow(false)
     val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
 
     init {
-        // Reconcile once at startup: the enabled alias must match the saved choice (also repairs a
-        // half-applied switch after a crash, and covers data restored from backup).
-        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, _themeIconEnabled.value)
+        // Hydrate all persisted preferences from DataStore, then keep every cache in
+        // step with subsequent writes (writes also re-emit here — idempotent).
+        var lastAppliedAccent: AccentStyle? = null
+        var lastAppliedIcon: Boolean? = null
+        viewModelScope.launch {
+            contentDataStore.data.collect { prefs ->
+                val accent = AccentStyle.fromId(prefs[ContentPrefs.ACCENT_STYLE])
+                val iconEnabled = prefs[ContentPrefs.THEME_ICON_ENABLED] ?: false
+                _accentStyle.value = accent
+                _themeIconEnabled.value = iconEnabled
+                _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
+                _learnerProfile.value = LearnerProfileDefaults.normalize(
+                    prefs[ContentPrefs.LEARNER_PROFILE] ?: LearnerProfileDefaults.NEUTRAL
+                )
+                _feedbackIntensity.value = prefs[ContentPrefs.FEEDBACK_INTENSITY] ?: "Ausgewogen"
+                _speakingIntensity.value = prefs[ContentPrefs.SPEAKING_INTENSITY] ?: "Ausgewogen"
+                _reviewFrequencyDays.value = prefs[ContentPrefs.REVIEW_FREQUENCY_DAYS] ?: 1
+                _preferredFormats.value =
+                    prefs[ContentPrefs.PREFERRED_FORMATS] ?: setOf("Story", "Infografik", "Medien")
+                _reducedMotion.value = prefs[ContentPrefs.REDUCED_MOTION] ?: false
+                _saveRecordingsLocally.value = prefs[ContentPrefs.SAVE_RECORDINGS_LOCALLY] ?: true
+                _voiceRecordingConsent.value = prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+                _remindersEnabled.value = prefs[ContentPrefs.REMINDERS_ENABLED] ?: true
+                _reminderHour.value = prefs[ContentPrefs.REMINDER_HOUR] ?: 19
+                _quietHoursStart.value = prefs[ContentPrefs.QUIET_HOURS_START] ?: 22
+                _quietHoursEnd.value = prefs[ContentPrefs.QUIET_HOURS_END] ?: 7
+                val saved = prefs[ContentPrefs.SAVED_RESOURCES]
+                _exploreState.update { state ->
+                    state.copy(savedResources = parseSavedResources(saved))
+                }
+                // Reconcile the launcher alias whenever the persisted choice differs from
+                // what the system last confirmed (also repairs a half-applied switch
+                // after a crash, and covers data restored from backup).
+                if (accent != lastAppliedAccent || iconEnabled != lastAppliedIcon) {
+                    com.example.ui.theme.ThemeAppIcon.apply(getApplication(), accent, iconEnabled)
+                    lastAppliedAccent = accent
+                    lastAppliedIcon = iconEnabled
+                }
+            }
+        }
+        viewModelScope.launch {
+            commanderDataStore.data.collect { prefs -> _commanderConfig.value = commanderConfigFrom(prefs) }
+        }
+        viewModelScope.launch {
+            onboardingDataStore.data.collect { prefs ->
+                _onboardingCompleted.value = prefs[OnboardingPrefs.ONBOARDING_COMPLETED] ?: false
+            }
+        }
+        viewModelScope.launch {
+            sessionProgressDataStore.data.collect { prefs ->
+                _sessionProgress.value = SessionResumePlanner.StoredProgress(
+                    epochDay = prefs[SessionProgressPrefs.EPOCH_DAY] ?: -1L,
+                    queueSignature = prefs[SessionProgressPrefs.QUEUE_SIGNATURE] ?: "",
+                    completedBeatIds = prefs[SessionProgressPrefs.COMPLETED_BEAT_IDS].orEmpty().toSet()
+                )
+            }
+        }
     }
 
     fun selectAccentStyle(style: AccentStyle) {
         _accentStyle.value = style
-        contentPrefs.edit().putString("accent_style", style.id).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.ACCENT_STYLE] = style.id } }
         if (_themeIconEnabled.value) {
             _themeIconError.value = !com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, true)
         }
@@ -315,20 +385,18 @@ class MainViewModel internal constructor(
         // Only claim the switch when the system confirmed it; otherwise fall back to the Standard icon state.
         val effective = enabled && ok
         _themeIconEnabled.value = effective
-        contentPrefs.edit().putBoolean("theme_icon_enabled", effective).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.THEME_ICON_ENABLED] = effective } }
         if (!ok) com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, false)
     }
-    private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
+    private val _onboardingCompleted = MutableStateFlow(false)
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
     private val sessionDurationOverride = MutableStateFlow<Int?>(null)
     // One-session edit, held in memory as types, not persisted exercise or prompt snapshots.
     private val sessionQueueOrder = MutableStateFlow<List<DailyBeatType>?>(null)
-    private val _contentInterests = MutableStateFlow(
-        contentPrefs.getStringSet("interest_topics", emptySet()).orEmpty().toSet()
-    )
+    private val _contentInterests = MutableStateFlow(emptySet<String>())
     val contentInterests: StateFlow<Set<String>> = _contentInterests.asStateFlow()
-    private val _learnerProfile = MutableStateFlow(currentLearnerProfile())
+    private val _learnerProfile = MutableStateFlow(LearnerProfileDefaults.NEUTRAL)
     val learnerProfile: StateFlow<String> = _learnerProfile.asStateFlow()
     private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
     val learnerDataDeletionError: StateFlow<String?> = _learnerDataDeletionError.asStateFlow()
@@ -336,51 +404,42 @@ class MainViewModel internal constructor(
     val audioSpeedBias: StateFlow<Float> = _commanderConfig.map { it.audioSpeedBias }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 1.0f)
 
-    private val _feedbackIntensity = MutableStateFlow(
-        contentPrefs.getString("feedback_intensity", "Ausgewogen") ?: "Ausgewogen"
-    )
+    private val _feedbackIntensity = MutableStateFlow("Ausgewogen")
     val feedbackIntensity: StateFlow<String> = _feedbackIntensity.asStateFlow()
 
     private fun practicePreferences() = com.example.domain.engine.LearnerPracticePreferences(
-        feedbackIntensity = contentPrefs.getString("feedback_intensity", "Ausgewogen") ?: "Ausgewogen",
-        speakingIntensity = contentPrefs.getString("speaking_intensity", "Ausgewogen") ?: "Ausgewogen",
-        reviewFrequencyDays = contentPrefs.getInt("review_frequency_days", 1),
-        preferredFormats = contentPrefs.getStringSet("preferred_formats", setOf("Story", "Infografik", "Medien"))
-            ?.toSet() ?: setOf("Story", "Infografik", "Medien")
+        feedbackIntensity = _feedbackIntensity.value,
+        speakingIntensity = _speakingIntensity.value,
+        reviewFrequencyDays = _reviewFrequencyDays.value,
+        preferredFormats = _preferredFormats.value
     )
 
     private val practicePreferencesRevision = MutableStateFlow(0)
 
     fun setFeedbackIntensity(intensity: String) {
         _feedbackIntensity.value = intensity
-        contentPrefs.edit().putString("feedback_intensity", intensity).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FEEDBACK_INTENSITY] = intensity } }
     }
 
-    private val _speakingIntensity = MutableStateFlow(
-        contentPrefs.getString("speaking_intensity", "Ausgewogen") ?: "Ausgewogen"
-    )
+    private val _speakingIntensity = MutableStateFlow("Ausgewogen")
     val speakingIntensity: StateFlow<String> = _speakingIntensity.asStateFlow()
 
     fun setSpeakingIntensity(intensity: String) {
         _speakingIntensity.value = intensity
-        contentPrefs.edit().putString("speaking_intensity", intensity).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SPEAKING_INTENSITY] = intensity } }
         practicePreferencesRevision.value++
     }
 
-    private val _reviewFrequencyDays = MutableStateFlow(
-        contentPrefs.getInt("review_frequency_days", 1)
-    )
+    private val _reviewFrequencyDays = MutableStateFlow(1)
     val reviewFrequencyDays: StateFlow<Int> = _reviewFrequencyDays.asStateFlow()
 
     fun setReviewFrequencyDays(days: Int) {
         _reviewFrequencyDays.value = days
-        contentPrefs.edit().putInt("review_frequency_days", days).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REVIEW_FREQUENCY_DAYS] = days } }
         practicePreferencesRevision.value++
     }
 
-    private val _preferredFormats = MutableStateFlow(
-        contentPrefs.getStringSet("preferred_formats", setOf("Story", "Infografik", "Medien")) ?: setOf("Story", "Infografik", "Medien")
-    )
+    private val _preferredFormats = MutableStateFlow(setOf("Story", "Infografik", "Medien"))
     val preferredFormats: StateFlow<Set<String>> = _preferredFormats.asStateFlow()
 
     fun togglePreferredFormat(format: String) {
@@ -391,78 +450,69 @@ class MainViewModel internal constructor(
             current + format
         }
         _preferredFormats.value = updated
-        contentPrefs.edit().putStringSet("preferred_formats", updated).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.PREFERRED_FORMATS] = updated } }
         practicePreferencesRevision.value++
     }
 
-    private val _reducedMotion = MutableStateFlow(
-        contentPrefs.getBoolean("reduced_motion", false)
-    )
+    private val _reducedMotion = MutableStateFlow(false)
     val reducedMotion: StateFlow<Boolean> = _reducedMotion.asStateFlow()
 
     fun setReducedMotion(enabled: Boolean) {
         _reducedMotion.value = enabled
-        contentPrefs.edit().putBoolean("reduced_motion", enabled).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REDUCED_MOTION] = enabled } }
     }
 
-    private val _saveRecordingsLocally = MutableStateFlow(
-        contentPrefs.getBoolean("save_recordings_locally", true)
-    )
+    private val _saveRecordingsLocally = MutableStateFlow(true)
     val saveRecordingsLocally: StateFlow<Boolean> = _saveRecordingsLocally.asStateFlow()
 
     fun setSaveRecordingsLocally(enabled: Boolean) {
         _saveRecordingsLocally.value = enabled
-        contentPrefs.edit().putBoolean("save_recordings_locally", enabled).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SAVE_RECORDINGS_LOCALLY] = enabled } }
     }
 
     // §38 privacy: explicit, revocable consent for voice recording (separate from
     // the OS microphone permission, which is a system-level gate).
-    private val _voiceRecordingConsent = MutableStateFlow(
-        contentPrefs.getBoolean("voice_recording_consent", false)
-    )
+    private val _voiceRecordingConsent = MutableStateFlow(false)
     val voiceRecordingConsent: StateFlow<Boolean> = _voiceRecordingConsent.asStateFlow()
 
     fun setVoiceRecordingConsent(granted: Boolean) {
         _voiceRecordingConsent.value = granted
-        contentPrefs.edit().putBoolean("voice_recording_consent", granted).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = granted } }
     }
 
-    private val _remindersEnabled = MutableStateFlow(
-        contentPrefs.getBoolean("reminders_enabled", true)
-    )
+    private val _remindersEnabled = MutableStateFlow(true)
     val remindersEnabled: StateFlow<Boolean> = _remindersEnabled.asStateFlow()
 
-    private val _reminderHour = MutableStateFlow(
-        contentPrefs.getInt("reminder_hour", 19)
-    )
+    private val _reminderHour = MutableStateFlow(19)
     val reminderHour: StateFlow<Int> = _reminderHour.asStateFlow()
 
-    private val _quietHoursStart = MutableStateFlow(
-        contentPrefs.getInt("quiet_hours_start", 22)
-    )
+    private val _quietHoursStart = MutableStateFlow(22)
     val quietHoursStart: StateFlow<Int> = _quietHoursStart.asStateFlow()
 
-    private val _quietHoursEnd = MutableStateFlow(
-        contentPrefs.getInt("quiet_hours_end", 7)
-    )
+    private val _quietHoursEnd = MutableStateFlow(7)
     val quietHoursEnd: StateFlow<Int> = _quietHoursEnd.asStateFlow()
 
     fun setRemindersEnabled(enabled: Boolean) {
         _remindersEnabled.value = enabled
-        contentPrefs.edit().putBoolean("reminders_enabled", enabled).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REMINDERS_ENABLED] = enabled } }
         updateReminderSchedule()
     }
 
     fun setReminderHour(hour: Int) {
         _reminderHour.value = hour
-        contentPrefs.edit().putInt("reminder_hour", hour).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REMINDER_HOUR] = hour } }
         updateReminderSchedule()
     }
 
     fun setQuietHours(start: Int, end: Int) {
         _quietHoursStart.value = start
         _quietHoursEnd.value = end
-        contentPrefs.edit().putInt("quiet_hours_start", start).putInt("quiet_hours_end", end).apply()
+        viewModelScope.launch {
+            contentDataStore.edit {
+                it[ContentPrefs.QUIET_HOURS_START] = start
+                it[ContentPrefs.QUIET_HOURS_END] = end
+            }
+        }
         updateReminderSchedule()
     }
 
@@ -784,7 +834,7 @@ class MainViewModel internal constructor(
                 resources = GermanLearningResourceDiscovery.curatedForExplore(application),
                 feedFailures = emptyList()
             ),
-            savedResources = loadSavedResources()
+            savedResources = emptyList()
         )
     )
     val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
@@ -998,11 +1048,11 @@ class MainViewModel internal constructor(
             ?: GermanLearningResourceDiscovery.curatedFor(plan).firstOrNull()
     }
 
-    private fun loadCommanderConfig(): CommanderOverrideConfig {
-        val enabled = commanderPrefs.getBoolean("cmd_enabled", false)
-        val pillarId = commanderPrefs.getString("cmd_pillar", null)
+    private fun commanderConfigFrom(prefs: Preferences): CommanderOverrideConfig {
+        val enabled = prefs[CommanderPrefs.CMD_ENABLED] ?: false
+        val pillarId = prefs[CommanderPrefs.CMD_PILLAR]
         val pinnedPillar = C1Pillar.entries.firstOrNull { it.id == pillarId }
-        val savedBeats = commanderPrefs.getStringSet("cmd_beats", null)
+        val savedBeats = prefs[CommanderPrefs.CMD_BEATS]
         val beats = if (savedBeats.isNullOrEmpty()) {
             DailyBeatType.entries.toSet()
         } else {
@@ -1010,8 +1060,8 @@ class MainViewModel internal constructor(
                 .toSet()
                 .ifEmpty { DailyBeatType.entries.toSet() }
         }
-        val speed = commanderPrefs.getFloat("cmd_speed", 1.0f).coerceIn(0.85f, 1.30f)
-        val diff = commanderPrefs.getInt("cmd_diff", 0).coerceIn(-1, 1)
+        val speed = (prefs[CommanderPrefs.CMD_SPEED] ?: 1.0f).coerceIn(0.85f, 1.30f)
+        val diff = (prefs[CommanderPrefs.CMD_DIFF] ?: 0).coerceIn(-1, 1)
         return CommanderOverrideConfig(
             commanderEnabled = enabled,
             pinnedFocusPillar = pinnedPillar,
@@ -1023,13 +1073,16 @@ class MainViewModel internal constructor(
 
     private fun persistCommanderConfig(cfg: CommanderOverrideConfig) {
         _commanderConfig.value = cfg
-        commanderPrefs.edit()
-            .putBoolean("cmd_enabled", cfg.commanderEnabled)
-            .putString("cmd_pillar", cfg.pinnedFocusPillar?.id)
-            .putStringSet("cmd_beats", cfg.enabledBeatTypes.map { it.name }.toSet())
-            .putFloat("cmd_speed", cfg.audioSpeedBias)
-            .putInt("cmd_diff", cfg.difficultyOffset)
-            .apply()
+        viewModelScope.launch {
+            commanderDataStore.edit {
+                it[CommanderPrefs.CMD_ENABLED] = cfg.commanderEnabled
+                cfg.pinnedFocusPillar?.id?.let { id -> it[CommanderPrefs.CMD_PILLAR] = id }
+                    ?: it.remove(CommanderPrefs.CMD_PILLAR)
+                it[CommanderPrefs.CMD_BEATS] = cfg.enabledBeatTypes.map { b -> b.name }.toSet()
+                it[CommanderPrefs.CMD_SPEED] = cfg.audioSpeedBias
+                it[CommanderPrefs.CMD_DIFF] = cfg.difficultyOffset
+            }
+        }
     }
 
     fun setCommanderEnabled(enabled: Boolean) {
@@ -1126,11 +1179,7 @@ class MainViewModel internal constructor(
 
     fun restorableSessionBeatIds(): Set<String> {
         val queue = controlState.value?.dailySessionQueue ?: return emptySet()
-        val stored = SessionResumePlanner.StoredProgress(
-            epochDay = sessionProgressPrefs.getLong("epoch_day", -1L),
-            queueSignature = sessionProgressPrefs.getString("queue_signature", "") ?: "",
-            completedBeatIds = sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
-        )
+        val stored = _sessionProgress.value
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
     }
 
@@ -1139,22 +1188,29 @@ class MainViewModel internal constructor(
         if (queue.none { it.id == beatId }) return
         val signature = SessionResumePlanner.queueSignature(queue)
         val today = localEpochDay()
-        val sameScope = sessionProgressPrefs.getLong("epoch_day", -1L) == today &&
-            sessionProgressPrefs.getString("queue_signature", "") == signature
-        val base = if (sameScope) {
-            sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
+        val stored = _sessionProgress.value
+        val base = if (stored.epochDay == today && stored.queueSignature == signature) {
+            stored.completedBeatIds
         } else {
             emptySet()
         }
-        sessionProgressPrefs.edit()
-            .putLong("epoch_day", today)
-            .putString("queue_signature", signature)
-            .putStringSet("completed_beat_ids", base + beatId)
-            .apply()
+        val updated = SessionResumePlanner.StoredProgress(
+            epochDay = today,
+            queueSignature = signature,
+            completedBeatIds = base + beatId
+        )
+        _sessionProgress.value = updated
+        viewModelScope.launch {
+            sessionProgressDataStore.edit {
+                it[SessionProgressPrefs.EPOCH_DAY] = updated.epochDay
+                it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
+                it[SessionProgressPrefs.COMPLETED_BEAT_IDS] = updated.completedBeatIds
+            }
+        }
     }
 
     fun clearSessionBeatProgress() {
-        sessionProgressPrefs.edit().clear().apply()
+        viewModelScope.launch { sessionProgressDataStore.edit { it.clear() } }
     }
 
     fun toggleContentInterest(topic: String) {
@@ -1162,20 +1218,20 @@ class MainViewModel internal constructor(
             if (!add(topic)) remove(topic)
         }.toSet()
         _contentInterests.value = updated
-        contentPrefs.edit().putStringSet("interest_topics", updated).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.INTEREST_TOPICS] = updated } }
     }
 
     fun saveLearnerProfile(value: String) {
         val normalized = LearnerProfileDefaults.normalize(value)
         _learnerProfile.value = normalized
-        contentPrefs.edit().putString("learner_profile", normalized).apply()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.LEARNER_PROFILE] = normalized } }
     }
 
     fun deleteAllLearnerData() {
         viewModelScope.launch {
             try {
                 diagnosticController.deleteAllLearnerData()
-                getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE).edit().clear().commit().also { check(it) { "Wortschatz-Entwürfe konnten nicht gelöscht werden." } }
+                draftsDataStore.edit { it.clear() }
                 listOf(
                     File(getApplication<Application>().filesDir, "speaking-recordings"),
                     File(getApplication<Application>().cacheDir, "gemini_studio_wav"),
@@ -1186,7 +1242,7 @@ class MainViewModel internal constructor(
                         "Could not delete ${directory.name}."
                     }
                 }
-                contentPrefs.edit().clear().apply()
+                contentDataStore.edit { it.clear() }
                 _contentInterests.value = emptySet()
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null
@@ -1202,9 +1258,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    private fun currentLearnerProfile(): String = LearnerProfileDefaults.normalize(
-        contentPrefs.getString("learner_profile", LearnerProfileDefaults.NEUTRAL)
-    )
+    private fun currentLearnerProfile(): String = _learnerProfile.value
 
     fun refreshExploreResources() {
         if (_exploreState.value.isLoading) return
@@ -1261,11 +1315,12 @@ class MainViewModel internal constructor(
                     .put("access", r.accessNoteDe)
             )
         }
-        contentPrefs.edit().putString(SAVED_RESOURCES_KEY, arr.toString()).apply()
+        val json = arr.toString()
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SAVED_RESOURCES] = json } }
     }
 
-    private fun loadSavedResources(): List<GermanLearningResource> {
-        val raw = contentPrefs.getString(SAVED_RESOURCES_KEY, null) ?: return emptyList()
+    private fun parseSavedResources(raw: String?): List<GermanLearningResource> {
+        if (raw.isNullOrEmpty()) return emptyList()
         return try {
             val arr = org.json.JSONArray(raw)
             (0 until arr.length()).mapNotNull { i ->
@@ -1530,8 +1585,9 @@ class MainViewModel internal constructor(
         val recall = contextId == "vocab-recall" || delayedRecall
         if (delayedRecall) {
             val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
-            val lastSeen = getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE)
-                .getLong("seen:" + card.id, 0L)
+            val lastSeen = kotlinx.coroutines.runBlocking {
+                draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
+            }
             if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
                     maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
                 onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
@@ -1568,8 +1624,7 @@ class MainViewModel internal constructor(
                     validityReason = if (recall && !delayedRecall) "Cued practice after visible word card, not independent recall evidence" else null, promptId = card.id,
                     skillDomain = C1SkillDomain.VOCABULARY
                 )
-                if (recall) getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE)
-                    .edit().putLong("seen:" + card.id, System.currentTimeMillis()).commit()
+                if (recall) draftsDataStore.edit { it[DraftPrefs.seen(card.id)] = System.currentTimeMillis() }
                 onResult(Result.success(assessment))
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) { onResult(Result.failure(error)) }
@@ -1977,7 +2032,7 @@ class MainViewModel internal constructor(
         track: ContextTrack? = null,
         dailyGoalMinutes: Int
     ) {
-        onboardingPrefs.edit().putBoolean("onboarding_completed", true).apply()
+        viewModelScope.launch { onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = true } }
         _onboardingCompleted.value = true
         viewModelScope.launch {
             diagnosticController.updateContextTrack(track)
@@ -1986,7 +2041,7 @@ class MainViewModel internal constructor(
     }
 
     fun skipOnboarding() {
-        onboardingPrefs.edit().putBoolean("onboarding_completed", true).apply()
+        viewModelScope.launch { onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = true } }
         _onboardingCompleted.value = true
     }
 
@@ -2004,7 +2059,7 @@ class MainViewModel internal constructor(
             _drillGenState.value = DrillGenUiState.Idle
             _lastPruneCount.value = null
             if (reopenOnboarding) {
-                onboardingPrefs.edit().putBoolean("onboarding_completed", false).apply()
+                onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = false }
                 _onboardingCompleted.value = false
             }
         }
@@ -2307,4 +2362,3 @@ class MainViewModel internal constructor(
     )
 }
 
-private const val SAVED_RESOURCES_KEY = "explore_saved_resources_v1"

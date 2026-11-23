@@ -68,6 +68,11 @@ import com.example.domain.model.TranscriptTurn
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.datastore.preferences.core.edit
+import com.example.data.settings.contentDataStore
 import kotlin.math.roundToInt
 
 /**
@@ -84,6 +89,11 @@ fun SentenceShadowingDeck(
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
+    var consentSnapshot by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        consentSnapshot = context.applicationContext.contentDataStore.data
+            .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+    }
     var selectedTurnIndex by remember { mutableIntStateOf(0) }
     var selectedSpeed by remember { mutableFloatStateOf(1.0f) }
     var isKaraokePlaying by remember { mutableStateOf(false) }
@@ -349,8 +359,7 @@ fun SentenceShadowingDeck(
                             speechController.stopListening()
                         } else if (hasRecordPerm) {
                             speechController.startListening()
-                        } else if (context.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
-                                .getBoolean("voice_recording_consent", false)) {
+                        } else if (consentSnapshot) {
                             micPermLauncher.launch(Manifest.permission.RECORD_AUDIO)
                         } else {
                             // §38: explicit consent required first; grant it in Profile → Datenschutz.

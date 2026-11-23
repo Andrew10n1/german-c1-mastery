@@ -7,6 +7,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.*
+import kotlinx.coroutines.runBlocking
+import com.example.data.settings.draftsDataStore
+import androidx.datastore.preferences.core.edit
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -65,8 +68,12 @@ class LearnerPreferencesScreenshotTest : BeatShotTestBase() {
             "Kollokation", "neutral", "consider", "", "", "",
             com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
         )
-        context.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE)
-            .edit().putString("draft-word:context-0", "Mein gespeicherter eigener Entwurf bleibt erhalten.").commit()
+        runBlocking {
+            context.draftsDataStore.edit {
+                it[androidx.datastore.preferences.core.stringPreferencesKey("draft-word:context-0")] =
+                    "Mein gespeicherter eigener Entwurf bleibt erhalten."
+            }
+        }
         compose.setContent {
             GermanC1Theme(reducedMotion = true) {
                 AmbientVibeBackdrop {
@@ -91,8 +98,12 @@ class LearnerPreferencesScreenshotTest : BeatShotTestBase() {
             "Kollokation", "neutral", "consider", "", "", "",
             com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
         )
-        context.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE)
-            .edit().putString("delayed-word:recall", "in Betracht ziehen").commit()
+        runBlocking {
+            context.draftsDataStore.edit {
+                it[androidx.datastore.preferences.core.stringPreferencesKey("delayed-word:recall")] =
+                    "in Betracht ziehen"
+            }
+        }
         compose.setContent {
             GermanC1Theme(reducedMotion = true) {
                 AmbientVibeBackdrop {

@@ -126,6 +126,9 @@ import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
 import kotlinx.coroutines.launch
+import com.example.data.settings.DraftPrefs
+import com.example.data.settings.draftsDataStore
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
 
@@ -1009,17 +1012,20 @@ private fun renderVisualMemoryBeat(
     val palette = LocalVibePalette.current
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
-    val draftContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
-    val drafts = remember(draftContext) { draftContext.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE) }
-    val delayedEligible = remember(beat.id, cardIndex) {
+    val draftsDataStore = androidx.compose.ui.platform.LocalContext.current.applicationContext.draftsDataStore
+    var seenAt by remember(beat.id, cardIndex) { mutableStateOf(0L) }
+    LaunchedEffect(beat.id, cardIndex) {
+        seenAt = DraftPrefs.readSeen(draftsDataStore, entry.card.id)
+    }
+    val delayedEligible = remember(beat.id, cardIndex, seenAt) {
         com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
-            maxOf(drafts.getLong("seen:" + entry.card.id, 0L), entry.state?.lastReviewedAt ?: 0L),
+            maxOf(seenAt, entry.state?.lastReviewedAt ?: 0L),
             entry.card.meaningEn, entry.card.expression, System.currentTimeMillis()
         )
     }
     var productionMode by remember(beat.id, cardIndex) { mutableStateOf(delayedEligible) }
     LaunchedEffect(entry.card.id, productionMode) {
-        if (!productionMode) drafts.edit().putLong("seen:" + entry.card.id, System.currentTimeMillis()).commit()
+        if (!productionMode) DraftPrefs.writeSeen(draftsDataStore, entry.card.id, System.currentTimeMillis())
     }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),

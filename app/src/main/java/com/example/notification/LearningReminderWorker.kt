@@ -14,6 +14,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.example.MainActivity
 import com.example.R
+import com.example.data.settings.contentDataStore
+import kotlinx.coroutines.flow.first
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
@@ -23,13 +25,13 @@ class LearningReminderWorker(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
-        val prefs = appContext.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
+        val prefs = appContext.contentDataStore.data.first()
         val config = NotificationPreferences(
-            remindersEnabled = prefs.getBoolean("reminders_enabled", true),
-            reminderHour = prefs.getInt("reminder_hour", 19),
-            reminderMinute = prefs.getInt("reminder_minute", 0),
-            quietHoursStartHour = prefs.getInt("quiet_hours_start", 22),
-            quietHoursEndHour = prefs.getInt("quiet_hours_end", 7)
+            remindersEnabled = prefs[com.example.data.settings.ContentPrefs.REMINDERS_ENABLED] ?: true,
+            reminderHour = prefs[com.example.data.settings.ContentPrefs.REMINDER_HOUR] ?: 19,
+            reminderMinute = prefs[com.example.data.settings.ContentPrefs.REMINDER_MINUTE] ?: 0,
+            quietHoursStartHour = prefs[com.example.data.settings.ContentPrefs.QUIET_HOURS_START] ?: 22,
+            quietHoursEndHour = prefs[com.example.data.settings.ContentPrefs.QUIET_HOURS_END] ?: 7
         )
 
         if (!config.remindersEnabled) {

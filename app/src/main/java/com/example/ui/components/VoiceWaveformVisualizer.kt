@@ -52,6 +52,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import com.example.data.settings.contentDataStore
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -138,6 +142,11 @@ fun GermanVoiceInputDeck(
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
+    var consentSnapshot by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        consentSnapshot = context.applicationContext.contentDataStore.data
+            .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+    }
     var hasRecordPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -404,8 +413,7 @@ fun GermanVoiceInputDeck(
                                 } else {
                                     if (hasRecordPermission) {
                                         speechController.startListening()
-                                    } else if (context.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
-                                            .getBoolean("voice_recording_consent", false)) {
+                                    } else if (consentSnapshot) {
                                         permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                     } else {
                                         // §38: explicit consent required first; grant it in Profile → Datenschutz.

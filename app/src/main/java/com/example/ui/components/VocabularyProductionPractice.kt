@@ -11,6 +11,9 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.model.AdaptiveProductionAssessment
 import com.example.domain.vocabulary.VocabularyMasteryStage
 import com.example.ui.theme.LocalVibePalette
+import com.example.data.settings.DraftPrefs
+import com.example.data.settings.draftsDataStore
+import kotlinx.coroutines.launch
 
 /** Instinct, 2026-11-23. Independent evidence is separate from reveal/self-rating. */
 @Composable
@@ -31,12 +34,16 @@ fun VocabularyProductionPractice(
     var recallMode by rememberSaveable(card.id) { mutableStateOf(independentRecall) }
     var targetRevealed by rememberSaveable(card.id) { mutableStateOf(!independentRecall) }
     val appContext = LocalContext.current.applicationContext
-    val drafts = remember(appContext) { appContext.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE) }
+    val draftsDataStore = appContext.draftsDataStore
+    val scope = rememberCoroutineScope()
     val draftKey = remember(card.id, contextIndex, recallMode) { card.id + ":" + if (recallMode) "recall" else "context-$contextIndex" }
-    var response by remember(draftKey) { mutableStateOf(if (independentRecall && !targetRevealed) "" else drafts.getString(draftKey, "") ?: "") }
+    var response by remember(draftKey) { mutableStateOf(if (independentRecall && !targetRevealed) "" else "") }
+    LaunchedEffect(draftKey) {
+        response = DraftPrefs.readDraft(draftsDataStore, draftKey)
+    }
     LaunchedEffect(card.id, recallMode, targetRevealed) {
         if (!recallMode || targetRevealed) {
-            drafts.edit().putLong("seen:" + card.id, System.currentTimeMillis()).commit()
+            DraftPrefs.writeSeen(draftsDataStore, card.id, System.currentTimeMillis())
         }
     }
     var saveError by remember(draftKey) { mutableStateOf(false) }
@@ -61,7 +68,7 @@ fun VocabularyProductionPractice(
         Text(if (recallMode) "Schreibe den passenden deutschen Ausdruck aus dem Gedächtnis. KI-Bewertung benötigt eine eingerichtete Verbindung." else "Formuliere zwei eigene Sätze. Keine Musterlösung wird angezeigt. KI-Bewertung benötigt eine eingerichtete Verbindung; ohne sie bleibt dein Text hier erhalten.", color = palette.textSecondary)
         OutlinedTextField(response, {
             response = it.take(5000)
-            saveError = !drafts.edit().putString(draftKey, response).commit()
+            scope.launch { DraftPrefs.writeDraft(draftsDataStore, draftKey, response) }
             feedback = null
             error = null
         }, label = { Text("Deine eigene Formulierung") }, modifier = Modifier.fillMaxWidth(), minLines = 3, enabled = !loading)

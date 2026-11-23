@@ -103,6 +103,23 @@ class ExampleRobolectricTest {
     private fun describeJob(job: Job): String =
         "$job children=[${job.children.joinToString { describeJob(it) }}]"
 
+    /** DataStore preferences hydrate asynchronously; idle the main looper until [predicate] holds. */
+    private fun awaitCommanderConfig(
+        flow: kotlinx.coroutines.flow.StateFlow<CommanderOverrideConfig>,
+        predicate: (CommanderOverrideConfig) -> Boolean
+    ): CommanderOverrideConfig {
+        val mainLooper = shadowOf(Looper.getMainLooper())
+        val deadline = System.nanoTime() + 10_000_000_000L
+        while (!predicate(flow.value)) {
+            mainLooper.idle()
+            check(System.nanoTime() < deadline) {
+                "Commander config did not hydrate from DataStore (last=${flow.value})"
+            }
+            Thread.yield()
+        }
+        return flow.value
+    }
+
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -783,10 +800,17 @@ class ExampleRobolectricTest {
         }
         @Suppress("UNCHECKED_CAST")
         val restoredFlow = restoredField.get(vmRestored) as kotlinx.coroutines.flow.StateFlow<CommanderOverrideConfig>
-        assertTrue(restoredFlow.value.commanderEnabled)
-        assertEquals(C1Pillar.RHETORIK, restoredFlow.value.pinnedFocusPillar)
-        assertEquals(1.15f, restoredFlow.value.audioSpeedBias, 0.01f)
-        assertEquals(-1, restoredFlow.value.difficultyOffset)
+        // DataStore hydration is asynchronous: wait until all persisted overrides are emitted.
+        val restored = awaitCommanderConfig(restoredFlow) {
+            it.commanderEnabled &&
+                it.pinnedFocusPillar == C1Pillar.RHETORIK &&
+                kotlin.math.abs(it.audioSpeedBias - 1.15f) < 0.01f &&
+                it.difficultyOffset == -1
+        }
+        assertTrue(restored.commanderEnabled)
+        assertEquals(C1Pillar.RHETORIK, restored.pinnedFocusPillar)
+        assertEquals(1.15f, restored.audioSpeedBias, 0.01f)
+        assertEquals(-1, restored.difficultyOffset)
 
         vmRestored.resetCommanderToAutopilot()
         assertFalse(restoredFlow.value.commanderEnabled)
