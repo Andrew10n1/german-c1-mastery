@@ -276,7 +276,7 @@ class HybridC1AudioController(
     }
 
     private suspend fun getOrGenerateSingleVoiceWav(phrase: String, voice: String? = null): File {
-        val cacheKey = sha256("single_v2_$phrase")
+        val cacheKey = sha256("single_v3_$phrase")
         val cachedFile = File(cacheDir, "$cacheKey.wav")
         if (cachedFile.exists() && cachedFile.length() > 128L) {
             return cachedFile
@@ -284,11 +284,7 @@ class HybridC1AudioController(
 
         val audio = withTimeout(45_000L) {
             GeminiApiClient.generateSpeech(
-                turns = listOf(
-                    GeminiSpeechTurn(
-                        text = "Lies diesen deutschen Satz klar, idiomatisch und mit natürlicher Betonung vor:\n$phrase"
-                    )
-                ),
+                turns = listOf(buildSingleVoiceTurn(phrase)),
                 voices = mapOf("single" to (voice ?: "Charon"))
             )
         }
