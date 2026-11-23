@@ -143,7 +143,8 @@ class MainActivity : ComponentActivity() {
             val rootViewModel: MainViewModel = viewModel()
             // Dein Stil: accent swap only, applied over the base palette
             val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
-            GermanC1Theme {
+            val reducedMotion by rootViewModel.reducedMotion.collectAsStateWithLifecycle()
+            GermanC1Theme(reducedMotion = reducedMotion) {
                 val basePalette = LocalVibePalette.current
                 val styledPalette = remember(basePalette, accentStyle) {
                     accentStyle.accent?.let { basePalette.copy(primaryAccent = it) } ?: basePalette

@@ -19,6 +19,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
+val LocalReducedMotion = staticCompositionLocalOf { false }
+
 val LocalVibePalette = staticCompositionLocalOf { appVibePalette() }
 
 val AppShapes = Shapes(
@@ -37,6 +39,7 @@ private fun shapesForVibe(style: VibeVisualStyle) = Shapes(
 
 @Composable
 private fun animateThemeColor(target: Color, label: String): Color {
+    if (LocalReducedMotion.current) return target
     val animated by animateColorAsState(
         targetValue = target,
         animationSpec = tween(durationMillis = 480, easing = FastOutSlowInEasing),
@@ -47,6 +50,7 @@ private fun animateThemeColor(target: Color, label: String): Color {
 
 @Composable
 fun GermanC1Theme(
+    reducedMotion: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val target = appVibePalette()
@@ -63,6 +67,7 @@ fun GermanC1Theme(
         }
     }
 
+    CompositionLocalProvider(LocalReducedMotion provides reducedMotion) {
     val animatedPalette = VibePalette(
         visualStyle = target.visualStyle,
         isDark = target.isDark,
@@ -153,5 +158,6 @@ fun GermanC1Theme(
             shapes = shapesForVibe(target.visualStyle),
             content = content
         )
+    }
     }
 }

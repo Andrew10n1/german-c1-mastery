@@ -33,7 +33,7 @@ Hilt transform. This pass closed the six confirmed omissions:
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.
 
-Second pass 23 Nov 2026 at `a2f07ef` (main): the five primary destinations and four dark accent themes
+Second pass 23 Nov 2026 at `a2f07ef` (main), made by Instinct (owner instruction: Instinct changes are dated and labeled; the "Implementation pass" block above and its row updates are by Owner's other tooling, not Instinct): the five primary destinations and four dark accent themes
 landed in `7b79120` + `a2f07ef`; compile and the full unit suite were reported passing by the owner on
 his machine (not log-verified here). Owner decisions 23 Nov: dark-only product (§27.3 descoped), four
 accent themes retained with shared layout/typography/component structure, five primary destinations
@@ -262,7 +262,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | UI/E2E (first-run→session→interrupt→resume→review→recover) | PARTIAL | Emulator smoke walks route + restart; seeded full E2E route GAP. |
 | Real-device testing (audio, voice, media, performance, permissions) | BLOCKED | Needs an authorized device route (owner's phone pass or approved alternative). Emulator insufficient per spec. |
 
-## 41 Progressive personalization & diagnostic system (revised per owner decision 23 Nov)
+## 41 Progressive personalization & diagnostic system (revised per owner decision 23 Nov; section rewrite by Instinct, 23 Nov 2026)
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | No mandatory onboarding questionnaire/entry wizard | IMPLEMENTED | Owner decision 23 Nov replaced §41; code audit 23 Nov found no entry wizard — matches the revised requirement. |

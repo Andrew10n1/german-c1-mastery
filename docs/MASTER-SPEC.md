@@ -5,7 +5,7 @@ Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirem
 (including the earlier dark-only / fixed-lime design rules), this document wins.
 This file describes the DESIRED state. It is not evidence that anything is implemented.
 Implementation and verification status lives in `master-spec-traceability.md`.
-Revision 23 Nov 2026: dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). §41 replaced per owner decision: no entry wizard/questionnaire; progressive personalization with the retained s0-diagnose diagnostic engine. All other sections unchanged.
+Revisions by Instinct, 23 Nov 2026 (owner instruction: changes are dated and labeled "Instinct" because several tools work on this repo concurrently): dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). §41 replaced per owner decision: no entry wizard/questionnaire; progressive personalization with the retained s0-diagnose diagnostic engine. All other sections unchanged.
 The earlier 30-item FUNino pilot list stays as historical pilot scope, a subset of this standard.
 
 ---

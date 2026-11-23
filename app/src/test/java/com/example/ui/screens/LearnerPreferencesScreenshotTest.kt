@@ -1,0 +1,39 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.ui.theme.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Instinct, 2026-11-23: shared reduced-motion surfaces, actual rendered evidence. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class LearnerPreferencesScreenshotTest : BeatShotTestBase() {
+    @Test fun reducedMotionSharedSurfaces() {
+        compose.setContent {
+            GermanC1Theme(reducedMotion = true) {
+                AmbientVibeBackdrop {
+                    Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text("Ä · Lerneinstellungen", color = LocalVibePalette.current.textPrimary)
+                        LuxuryGlassSurface {
+                            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                Text("Bewegung reduzieren", color = LocalVibePalette.current.textPrimary)
+                                Text("Statische Statusanzeige", color = LocalVibePalette.current.textSecondary)
+                                PulsingStatusDot(color = LocalVibePalette.current.primaryAccent)
+                            }
+                        }
+                        SegmentedPillMenu(options = listOf("Kompakt", "Ausgewogen", "Rigoros"), selectedIndex = 1, onSelect = {})
+                    }
+                }
+            }
+        }
+        shot("instinct_reduced_motion_shared_surfaces")
+    }
+}

@@ -49,15 +49,20 @@ fun interface AdaptiveGeminiJsonClient {
 /** Routes JSON generation through the §36 provider (timeout/retry/cost policies). */
 private class DirectGeminiJsonClient(
     private val provider: AIProvider = GeminiAIProvider(),
+    private val feedbackInstructionProvider: () -> String = { "" },
 ) : AdaptiveGeminiJsonClient {
     override suspend fun generate(prompt: String): String =
-        provider.generate(AIRequest(prompt = prompt)).text
+        provider.generate(AIRequest(prompt = prompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider())).text
 }
 
 class GeminiC1Service(
-    private val adaptiveJsonClient: AdaptiveGeminiJsonClient = DirectGeminiJsonClient(),
-    private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
+    adaptiveJsonClient: AdaptiveGeminiJsonClient? = null,
+    private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
+    feedbackInstructionProvider: () -> String = { "" }
 ) {
+    private val adaptiveJsonClient: AdaptiveGeminiJsonClient = adaptiveJsonClient
+        ?: DirectGeminiJsonClient(feedbackInstructionProvider = feedbackInstructionProvider)
+
     fun authenticLessonGenerator(): com.example.domain.engine.AuthenticLessonGenerator =
         ReviewedAuthenticLessonGenerator(adaptiveJsonClient)
 
