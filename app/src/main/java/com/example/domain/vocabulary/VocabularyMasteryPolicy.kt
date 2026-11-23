@@ -11,6 +11,11 @@ enum class VocabularyMasteryStage(val labelDe: String) {
 }
 
 object VocabularyMasteryPolicy {
+    const val RECALL_DELAY_MS = 48L * 60 * 60 * 1000
+    fun delayedRecallEligible(lastSeenAt: Long, meaning: String, expression: String, now: Long): Boolean =
+        lastSeenAt > 0 && now - lastSeenAt >= RECALL_DELAY_MS && meaning.isNotBlank() &&
+            !meaning.contains(expression, ignoreCase = true)
+
     fun stage(cardId: String, observations: List<LearningObservationEntity>, now: Long): VocabularyMasteryStage {
         val itemEvidence = observations.filter { it.itemVersion == cardId || it.promptId == cardId }
         val assessed = itemEvidence.filter {

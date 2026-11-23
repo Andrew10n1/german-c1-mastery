@@ -3,6 +3,8 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.*
 import org.junit.Test
@@ -55,5 +57,56 @@ class LearnerPreferencesScreenshotTest : BeatShotTestBase() {
             }
         }
         shot("instinct_vocabulary_production")
+    }
+
+    @Test fun vocabularyDraftRestoresAndCuedRecallHidesTarget() {
+        val card = com.example.domain.model.C1VocabCard(
+            "draft-word", com.example.domain.model.C1Pillar.NOMEN_VERB, "in Betracht ziehen",
+            "Kollokation", "neutral", "consider", "", "", "",
+            com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
+        context.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE)
+            .edit().putString("draft-word:context-0", "Mein gespeicherter eigener Entwurf bleibt erhalten.").commit()
+        compose.setContent {
+            GermanC1Theme(reducedMotion = true) {
+                AmbientVibeBackdrop {
+                    com.example.ui.components.VocabularyProductionPractice(
+                        card, com.example.domain.vocabulary.VocabularyMasteryStage.NEW,
+                        onAssess = { _, _, _, done -> done(kotlin.Result.failure(IllegalStateException("Offline"))) }, onClose = {}
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("Mein gespeicherter eigener Entwurf bleibt erhalten.").assertExists()
+        compose.onNodeWithText("Ohne Vorlage abrufen").performClick()
+        settle()
+        compose.onNodeWithText("Ausdruck: in Betracht ziehen").assertDoesNotExist()
+        compose.onNodeWithText("Bedeutung: consider").assertExists()
+        shot("instinct_vocabulary_cued_recall")
+    }
+
+    @Test fun delayedRecallStartsWithoutTargetOrOldAnswer() {
+        val card = com.example.domain.model.C1VocabCard(
+            "delayed-word", com.example.domain.model.C1Pillar.NOMEN_VERB, "in Betracht ziehen",
+            "Kollokation", "neutral", "consider", "", "", "",
+            com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
+        context.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE)
+            .edit().putString("delayed-word:recall", "in Betracht ziehen").commit()
+        compose.setContent {
+            GermanC1Theme(reducedMotion = true) {
+                AmbientVibeBackdrop {
+                    com.example.ui.components.VocabularyProductionPractice(
+                        card, com.example.domain.vocabulary.VocabularyMasteryStage.RECOGNIZED,
+                        onAssess = { _, _, _, done -> done(kotlin.Result.failure(IllegalStateException("Offline"))) },
+                        onClose = {}, independentRecall = true
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("Ausdruck: in Betracht ziehen").assertDoesNotExist()
+        compose.onNodeWithText("in Betracht ziehen").assertDoesNotExist()
+        compose.onNodeWithText("Bedeutung: consider").assertExists()
+        shot("instinct_vocabulary_delayed_recall")
     }
 }

@@ -1009,7 +1009,18 @@ private fun renderVisualMemoryBeat(
     val palette = LocalVibePalette.current
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
-    var productionMode by remember(beat.id, cardIndex) { mutableStateOf(false) }
+    val draftContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val drafts = remember(draftContext) { draftContext.getSharedPreferences("vocabulary_production_drafts", android.content.Context.MODE_PRIVATE) }
+    val delayedEligible = remember(beat.id, cardIndex) {
+        com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
+            maxOf(drafts.getLong("seen:" + entry.card.id, 0L), entry.state?.lastReviewedAt ?: 0L),
+            entry.card.meaningEn, entry.card.expression, System.currentTimeMillis()
+        )
+    }
+    var productionMode by remember(beat.id, cardIndex) { mutableStateOf(delayedEligible) }
+    LaunchedEffect(entry.card.id, productionMode) {
+        if (!productionMode) drafts.edit().putLong("seen:" + entry.card.id, System.currentTimeMillis()).commit()
+    }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -1045,7 +1056,7 @@ private fun renderVisualMemoryBeat(
         if (productionMode) {
             com.example.ui.components.VocabularyProductionPractice(
                 card = entry.card, stage = entry.masteryStage, onAssess = onAssessVocabulary,
-                onClose = { productionMode = false }
+                onClose = { productionMode = false }, independentRecall = delayedEligible
             )
         } else {
         DsGhostAction(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true })

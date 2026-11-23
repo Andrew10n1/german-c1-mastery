@@ -1165,6 +1165,7 @@ class MainViewModel internal constructor(
         viewModelScope.launch {
             try {
                 diagnosticController.deleteAllLearnerData()
+                getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE).edit().clear().commit().also { check(it) { "Wortschatz-Entwürfe konnten nicht gelöscht werden." } }
                 listOf(
                     File(getApplication<Application>().filesDir, "speaking-recordings"),
                     File(getApplication<Application>().cacheDir, "gemini_studio_wav"),
@@ -1515,7 +1516,19 @@ class MainViewModel internal constructor(
             "vocab-context-1" to "Widersprich in einer öffentlichen Diskussion höflich einer verallgemeinerten Behauptung.",
             "vocab-context-2" to "Erkläre einem Freund eine unerwartete Änderung eines gemeinsamen Plans."
         )
-        val context = contexts[contextId]
+        val delayedRecall = contextId == "vocab-delayed-recall"
+        val recall = contextId == "vocab-recall" || delayedRecall
+        if (delayedRecall) {
+            val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
+            val lastSeen = getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE)
+                .getLong("seen:" + card.id, 0L)
+            if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
+                    maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
+                onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
+                return
+            }
+        }
+        val context = if (recall) "Verdeckter Abruf aus der Bedeutung: " + card.meaningEn else contexts[contextId]
         if (context == null || response.isBlank()) {
             onResult(Result.failure(IllegalArgumentException("Keine bewertbare Antwort oder ungültiger Kontext.")))
             return
@@ -1525,24 +1538,28 @@ class MainViewModel internal constructor(
                 val prompt = AdaptiveProductionPrompt(
                     card.id, 0, C1SkillDomain.SPEAKING, "Ausdruck eigenständig verwenden",
                     context,
-                    "Verwende den Ausdruck in zwei eigenen Sätzen im angegebenen Kontext: " + card.expression,
-                    "Evaluate semantic and grammatical use of the specified expression, register and naturalness. " +
+                    if (recall) "Recall the German expression for the displayed meaning without seeing the target. Expected expression: " + card.expression
+                    else "Verwende den Ausdruck in zwei eigenen Sätzen im angegebenen Kontext: " + card.expression,
+                    (if (recall) "Assess whether the learner independently recalled the expected expression; accept inflection and orthographic variation but not a different expression. " else "Evaluate semantic and grammatical use of the specified expression, register and naturalness. ") +
                         "A missing, misused or merely copied expression must not pass. Accept valid inflection. " +
                         "This is written language-production evidence only, never pronunciation evidence."
                 )
                 val assessment = geminiService.evaluateProductionPrompt(prompt, response.trim(), currentLearnerProfile()).getOrThrow()
                 diagnosticController.recordLearningObservation(
                     observationId = "vocab-production-" + java.util.UUID.randomUUID(),
-                    taskType = "VOCABULARY_PRODUCTION", itemVersion = card.id, pillar = null,
+                    taskType = if (delayedRecall) "VOCABULARY_RECALL" else if (recall) "VOCABULARY_CUED_RECALL" else "VOCABULARY_PRODUCTION", itemVersion = card.id, pillar = null,
                     scorePercent = assessment.scorePercent,
-                    dimensionsJson = org.json.JSONObject(assessment.dimensionScores).put("assisted", false).toString(),
+                    dimensionsJson = org.json.JSONObject(assessment.dimensionScores).put("assisted", recall && !delayedRecall).toString(),
                     rawEvidenceJson = org.json.JSONObject().put("response", response.trim()).put("contextId", contextId)
-                        .put("assisted", false).put("naturalnessScore", assessment.dimensionScores["naturalness"] ?: 0)
+                        .put("assisted", recall && !delayedRecall).put("naturalnessScore", assessment.dimensionScores["naturalness"] ?: 0)
                         .put("expression", card.expression).put("context", context).toString(),
                     evaluatorVersion = assessment.evaluatorVersion,
-                    confidence = assessment.confidence, isValid = true, promptId = card.id,
+                    confidence = assessment.confidence, isValid = !recall || delayedRecall,
+                    validityReason = if (recall && !delayedRecall) "Cued practice after visible word card, not independent recall evidence" else null, promptId = card.id,
                     skillDomain = C1SkillDomain.VOCABULARY
                 )
+                if (recall) getApplication<Application>().getSharedPreferences("vocabulary_production_drafts", Context.MODE_PRIVATE)
+                    .edit().putLong("seen:" + card.id, System.currentTimeMillis()).commit()
                 onResult(Result.success(assessment))
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) { onResult(Result.failure(error)) }

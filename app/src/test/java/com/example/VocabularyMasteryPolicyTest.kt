@@ -54,4 +54,16 @@ class VocabularyMasteryPolicyTest {
         assertEquals(4, VocabularyMasteryPolicy.reviewTier(upcoming, false, false, now))
         assertEquals(5, VocabularyMasteryPolicy.reviewTier(null, false, false, now))
     }
+
+    @Test fun delayedRecallRequiresARealGapAndNoAnswerInCue() {
+        assertFalse(VocabularyMasteryPolicy.delayedRecallEligible(0, "consider", "in Betracht ziehen", 10 * day))
+        assertFalse(VocabularyMasteryPolicy.delayedRecallEligible(day, "consider", "in Betracht ziehen", 2 * day))
+        assertTrue(VocabularyMasteryPolicy.delayedRecallEligible(day, "consider", "in Betracht ziehen", 3 * day))
+        assertFalse(VocabularyMasteryPolicy.delayedRecallEligible(day, "in Betracht ziehen means consider", "in Betracht ziehen", 4 * day))
+    }
+    @Test fun delayedRecallEvidenceReachesRecallNotProduction() {
+        val recalled = evidence("recall", "recall", 4 * day).copy(taskType = "VOCABULARY_RECALL")
+        assertEquals(VocabularyMasteryStage.RECALLED, VocabularyMasteryPolicy.stage("word", listOf(recalled), 4 * day))
+        assertNotEquals(VocabularyMasteryStage.RECALLED, VocabularyMasteryPolicy.stage("word", listOf(recalled.copy(isValid = false)), 4 * day))
+    }
 }
