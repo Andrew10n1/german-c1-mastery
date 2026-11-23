@@ -1104,9 +1104,16 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 // emulator placed the beat body at 0x0 (unbounded scroll host
                 // collapsing fillMaxSize/weight). Assert real placement.
                 val longest = bodyTexts.maxByOrNull { it.length }!!
-                val placed = compose.onAllNodesWithText(
+                settle()
+                val matches = compose.onAllNodesWithText(
                     longest, substring = true, useUnmergedTree = true
-                ).fetchSemanticsNodes().any { it.boundsInRoot.height > 0f }
+                ).fetchSemanticsNodes()
+                println("QUEUE-DIAG $label boundsProbe longest='${longest.take(40)}' matches=${matches.size} " +
+                    "root=${compose.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot} " +
+                    matches.joinToString { m ->
+                        "b=${m.boundsInRoot} placed=${m.layoutInfo.isPlaced} size=${m.layoutInfo.width}x${m.layoutInfo.height}"
+                    })
+                val placed = matches.any { it.boundsInRoot.height > 0f }
                 assertTrue("$label body content composed but never placed (zero bounds)", placed)
                 // Pinned control: Weiter must stay displayed under the bounded host.
                 if (beat.authenticLessonStageId == null) {
