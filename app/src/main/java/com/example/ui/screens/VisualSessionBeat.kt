@@ -160,6 +160,9 @@ fun VisualSessionBeat(
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
+    onAssessVocabulary: (C1VocabCard, String, String, (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit) -> Unit = { _, _, _, done ->
+        done(Result.failure(IllegalStateException("Bewertung ist hier nicht verfügbar.")))
+    },
     onRecordRepoStep: (String, String) -> Unit,
     pilotInitialStage: Int? = null,
     pilotResumeStage: Int? = null,
@@ -270,7 +273,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEMORY -> {
-                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, audioController) {
+                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, audioController, onAssessVocabulary) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -991,6 +994,7 @@ private fun renderVisualMemoryBeat(
     pillarColor: Color,
     onRateCard: (C1VocabCard, Int) -> Unit,
     audioController: HybridC1AudioController?,
+    onAssessVocabulary: (C1VocabCard, String, String, (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit) -> Unit,
     onComplete: () -> Unit
 ) {
     // Imprint-style mini-deck: every queued card for this pillar, one card
@@ -1005,6 +1009,7 @@ private fun renderVisualMemoryBeat(
     val palette = LocalVibePalette.current
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
+    var productionMode by remember(beat.id, cardIndex) { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -1036,6 +1041,14 @@ private fun renderVisualMemoryBeat(
                 color = palette.textSecondary
             )
         }
+        Text("Belegter Stand: ${entry.masteryStage.labelDe}", color = palette.textSecondary)
+        if (productionMode) {
+            com.example.ui.components.VocabularyProductionPractice(
+                card = entry.card, stage = entry.masteryStage, onAssess = onAssessVocabulary,
+                onClose = { productionMode = false }
+            )
+        } else {
+        DsGhostAction(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true })
         VisualMemoryCard(
             card = entry.card,
             pillarColor = pillarColor,
@@ -1046,6 +1059,7 @@ private fun renderVisualMemoryBeat(
             },
             onSpeak = audioController?.let { audio -> { audio.speakPhrase(entry.card.expression) } }
         )
+        }
         audioController?.errorMessage?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = LocalVibePalette.current.warningRed)
         }

@@ -1492,6 +1492,51 @@ class MainViewModel internal constructor(
         }
     }
 
+    fun assessVocabularyProduction(
+        card: C1VocabCard,
+        contextId: String,
+        response: String,
+        onResult: (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit
+    ) {
+        val contexts = mapOf(
+            "vocab-context-0" to "Erkläre einem Kollegen eine begründete Entscheidung im Arbeitsalltag.",
+            "vocab-context-1" to "Widersprich in einer öffentlichen Diskussion höflich einer verallgemeinerten Behauptung.",
+            "vocab-context-2" to "Erkläre einem Freund eine unerwartete Änderung eines gemeinsamen Plans."
+        )
+        val context = contexts[contextId]
+        if (context == null || response.isBlank()) {
+            onResult(Result.failure(IllegalArgumentException("Keine bewertbare Antwort oder ungültiger Kontext.")))
+            return
+        }
+        viewModelScope.launch {
+            try {
+                val prompt = AdaptiveProductionPrompt(
+                    card.id, 0, C1SkillDomain.SPEAKING, "Ausdruck eigenständig verwenden",
+                    context,
+                    "Verwende den Ausdruck in zwei eigenen Sätzen im angegebenen Kontext: " + card.expression,
+                    "Evaluate semantic and grammatical use of the specified expression, register and naturalness. " +
+                        "A missing, misused or merely copied expression must not pass. Accept valid inflection. " +
+                        "This is written language-production evidence only, never pronunciation evidence."
+                )
+                val assessment = geminiService.evaluateProductionPrompt(prompt, response.trim(), currentLearnerProfile()).getOrThrow()
+                diagnosticController.recordLearningObservation(
+                    observationId = "vocab-production-" + java.util.UUID.randomUUID(),
+                    taskType = "VOCABULARY_PRODUCTION", itemVersion = card.id, pillar = null,
+                    scorePercent = assessment.scorePercent,
+                    dimensionsJson = org.json.JSONObject(assessment.dimensionScores).put("assisted", false).toString(),
+                    rawEvidenceJson = org.json.JSONObject().put("response", response.trim()).put("contextId", contextId)
+                        .put("assisted", false).put("naturalnessScore", assessment.dimensionScores["naturalness"] ?: 0)
+                        .put("expression", card.expression).put("context", context).toString(),
+                    evaluatorVersion = assessment.evaluatorVersion,
+                    confidence = assessment.confidence, isValid = true, promptId = card.id,
+                    skillDomain = C1SkillDomain.VOCABULARY
+                )
+                onResult(Result.success(assessment))
+            } catch (error: CancellationException) { throw error }
+            catch (error: Exception) { onResult(Result.failure(error)) }
+        }
+    }
+
     fun evaluateSpontaneousExercise(exercise: PersonalizedExercise, userReply: String) {
         if (userReply.isBlank()) return
         viewModelScope.launch {

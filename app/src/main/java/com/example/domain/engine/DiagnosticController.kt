@@ -1167,9 +1167,16 @@ class DiagnosticController(
                 retrievabilityPercent = retrievabilityPct,
                 roiScore = pillarRoi,
                 priorityScore = priority,
-                controllerTag = tag
+                controllerTag = tag,
+                masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now),
+                reviewPriorityTier = com.example.domain.vocabulary.VocabularyMasteryPolicy.reviewTier(
+                    st,
+                    unresolvedMistakes.any { it.sourceItemId == card.id && it.occurrences >= 2 },
+                    st != null && retrievabilityPct < 75 && snap?.isParetoVital20 == true,
+                    now
+                )
             )
-        }.sortedByDescending { it.priorityScore }
+        }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
 
         val dueCount = orderedSrs.count { it.isDue }
 
@@ -3252,20 +3259,8 @@ class DiagnosticController(
             }
         }
 
-        // Self-rated "easy" alone never retires a card: it takes two consecutive "easy" ratings.
-        if (rating == 4 && prev?.lastQuality == 4 && schedule.stabilityDays >= 15f && schedule.lapses == 0) {
-            dao.upsertPrunedContent(
-                PrunedContentEntity(
-                    contentId = card.id,
-                    contentType = "VOCAB",
-                    pillarId = attributionPillarId,
-                    titleLabel = card.expression,
-                    reason = "Auto-pruned (local SRS): effortless recall with ${schedule.stabilityDays.roundToInt()}d stability.",
-                    minutesSaved = 2,
-                    prunedAt = now
-                )
-            )
-        }
+        // Instinct 2026-11-23: self-rated recall never retires an expression.
+        // Production/naturalness/retention need independent, context-specific evidence.
 
         val score = when (rating) { 1 -> 0; 2 -> 45; 3 -> 75; else -> 95 }
         val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(

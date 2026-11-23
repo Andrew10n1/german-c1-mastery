@@ -36,4 +36,24 @@ class LearnerPreferencesScreenshotTest : BeatShotTestBase() {
         }
         shot("instinct_reduced_motion_shared_surfaces")
     }
+
+    @Test fun vocabularyIndependentProductionSurface() {
+        val card = com.example.domain.model.C1VocabCard(
+            "test-word", com.example.domain.model.C1Pillar.NOMEN_VERB, "in Betracht ziehen",
+            "Kollokation", "neutral", "consider", "Wir ziehen eine Alternative in Betracht.",
+            "", "", com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
+        compose.setContent {
+            GermanC1Theme(reducedMotion = true) {
+                AmbientVibeBackdrop {
+                    com.example.ui.components.VocabularyProductionPractice(
+                        card, com.example.domain.vocabulary.VocabularyMasteryStage.NEW,
+                        onAssess = { _, _, _, done -> done(kotlin.Result.failure(IllegalStateException("Offline"))) },
+                        onClose = {}
+                    )
+                }
+            }
+        }
+        shot("instinct_vocabulary_production")
+    }
 }

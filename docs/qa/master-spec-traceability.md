@@ -127,7 +127,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Rich item structure (14 fields) | IMPLEMENTED | Model carries meaning/context/example/etc.; full field depth NOT ASSESSED. |
-| Mastery ladder NEW→…→RETAINED | PARTIAL | SRS states exist; naturalness/usage-based states NOT ASSESSED. |
+| Mastery ladder NEW→…→RETAINED | PARTIAL | Instinct, 23 Nov 2026 16:31 Berlin: derived item-evidence ladder shown in session word cards; independent production task stores context-specific rubric evidence. Naturalness requires multiple contexts; retention delayed evidence. Self-ratings do not establish either. RECALLED needs a separate hidden-target assessment path. Three fixed contexts and draft crash recovery remain limited. Full local suite 409 total / 373 pass / 36 skipped / 0 failures; native production-task screenshot inspected. No live AI or device proof. See docs/changes/2026-11-23-instinct.md. |
 | Adaptive SRS with priority rules | VERIFIED (scope: persistence + queue) | SRS beat renders; persistence verified; priority-rule audit pending. |
 | Don't overwhelm; saved ≠ mastered | IMPLEMENTED | Burst sizing exists; rule audit pending. |
 
