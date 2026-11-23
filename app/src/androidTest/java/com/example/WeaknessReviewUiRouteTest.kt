@@ -110,6 +110,6 @@ class WeaknessReviewUiRouteTest {
             }
             throw AssertionError("Objective not shown. dao=$daoCheck\n$tree", e)
         }
-        composeRule.onNodeWithText(objective).assertIsDisplayed()
+        composeRule.onNodeWithText(objective).performScrollTo().assertIsDisplayed()
     }
 }
