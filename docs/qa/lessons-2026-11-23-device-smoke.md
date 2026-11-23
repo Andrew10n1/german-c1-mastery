@@ -16,7 +16,10 @@ same mistakes don't repeat.
   workflow in minutes. Emulator smoke is dispatched only after that gate is
   green.
 - Standing rule: check test-API names against the resolved dependency
-  version, not memory.
+  version, not memory. Concretely: resolve the version from
+  `./gradlew :app:dependencies --configuration debugAndroidTestCompileClasspath`,
+  then confirm the API signature in that exact artifact (its sources or
+  class files) before using it in a test.
 
 ## 2. Seed instrumented tests hermetically
 
