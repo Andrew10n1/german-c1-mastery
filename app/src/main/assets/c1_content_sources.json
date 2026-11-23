@@ -786,18 +786,39 @@
   },
   {
    "id": "rasenfunk",
-   "landingUrl": "https://rasenfunk.de/",
-   "note": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+   "url": "https://rasenfunk.de/",
+   "relatedSkills": [
+    "LISTENING"
+   ],
+   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
+   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
+   "title": "Rasenfunk",
+   "format": "PODCAST",
+   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
   },
   {
    "id": "ams_moove",
-   "landingUrl": "https://www.auto-motor-und-sport.de/podcast/",
-   "note": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+   "url": "https://www.auto-motor-und-sport.de/podcast/",
+   "relatedSkills": [
+    "LISTENING"
+   ],
+   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
+   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
+   "title": "auto motor und sport Podcast",
+   "format": "PODCAST",
+   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
   },
   {
    "id": "br_radiowissen",
-   "landingUrl": "https://www.br.de/radio/bayern2/programmkalender/radiowissen-100.html",
-   "note": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+   "url": "https://www.br.de/radio/bayern2/programmkalender/radiowissen-100.html",
+   "relatedSkills": [
+    "LISTENING"
+   ],
+   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
+   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
+   "title": "BR Radiowissen",
+   "format": "PODCAST",
+   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
   }
  ]
 }

@@ -83,7 +83,7 @@ class LegacyContentEditorialIntegrityTest {
 
     @Test fun sixBankReadingsHaveFullLengthAndHonestProvenance() {
         val passages = rows(root("c1_reading_passages.json").getJSONArray("readingPassages"))
-        assertEquals(6, passages.size)
+        assertEquals(8, passages.size)
         passages.forEach { p ->
             val words = p.getString("text").split(Regex("\\s+")).count { it.isNotBlank() }
             assertTrue("${p.getString("id")} length $words", words in 600..900)

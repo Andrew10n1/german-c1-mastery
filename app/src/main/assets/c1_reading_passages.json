@@ -50,12 +50,12 @@
      "type": "VOCABULARY_IN_CONTEXT",
      "question": "Was bedeutet ‚Streuungen von ±25 %‘ im Kontext der Kontaktwiderstände?",
      "options": [
-      "Abweichungen bis zu 25 % nach oben und unten vom Referenzwert.",
+      "Die thermische Leitfähigkeit der verbauten Materialien schwankt um 25 %.",
       "Ein Viertel aller Bauteile ist defekt und muss aussortiert werden.",
       "Die Simulationswerte weichen insgesamt um 25 % von den Messwerten ab.",
-      "Die thermische Leitfähigkeit der verbauten Materialien schwankt um 25 %."
+      "Abweichungen bis zu 25 % nach oben und unten vom Referenzwert."
      ],
-     "correctIndex": 0,
+     "correctIndex": 3,
      "explanation": "Im erfundenen Datensatz ist eine beidseitige Bandbreite um den angegebenen Referenzwert gemeint. Das ist weder eine Ausschussquote noch eine allgemeine Fertigungskennzahl."
     },
     {
@@ -63,11 +63,11 @@
      "question": "Welche Funktion hat der letzte Absatz im Textaufbau?",
      "options": [
       "Er widerlegt die Ergebnisse der mittleren Regelebene komplett und nachhaltig.",
-      "Er verbindet Validierung und kritische Limitation.",
       "Er fasst die zentralen Aussagen der Einleitung noch einmal zusammen.",
+      "Er verbindet Validierung und kritische Limitation.",
       "Er führt ein völlig neues, vom Rest unabhängiges Thema ein."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanation": "Der Schlussabsatz verbindet Prüfstands-Validierung mit der kritischen Anmerkung zur Modellgenauigkeit: Ergebnisse, Validierung, Limitation."
     },
     {
@@ -99,7 +99,7 @@
      "question": "Was ist die zentrale Funktion dieses fiktiven Schreibens?",
      "options": [
       "Eine endgültige Ablehnung samt feststehender Rechtsfolge offiziell bekannt geben.",
-      "Den Unterlagenstand erklären und eine Ergänzung erbitten, ohne schon zu entscheiden.",
+      "Den Unterlagenstand erklären und eine Ergänzung erbitten, ohne zu entscheiden.",
       "Eine bereits bewilligte Förderung mit allen Zahlungsdaten verbindlich bestätigen.",
       "Eine allgemeine Anleitung für alle deutschen Verwaltungsverfahren veröffentlichen."
      ],
@@ -182,12 +182,12 @@
      "type": "GLOBAL_UNDERSTANDING",
      "question": "Was ist der Kernkonflikt, der im Bericht beschrieben wird?",
      "options": [
-      "Eine wiederholte Temperaturabweichung gefährdet M5.1 und den SOP.",
+      "Das Team am Rollenprüfstand befindet sich seit Wochen im Arbeitskampf.",
       "Das Projekt ist budgetär vollständig außer Kontrolle geraten und wird gestoppt.",
       "Der Lieferant der SiC-MOSFETs hat überraschend Insolvenz angemeldet.",
-      "Das Team am Rollenprüfstand befindet sich seit Wochen im Arbeitskampf."
+      "Eine wiederholte Temperaturabweichung gefährdet M5.1 und den SOP."
      ],
-     "correctIndex": 0,
+     "correctIndex": 3,
      "explanation": "Kernkonflikt: reproduzierbare 14-K-Abweichung, früheres Derating, gefährdete Meilensteine und SOP."
     },
     {
@@ -353,7 +353,7 @@
       "Die Inszenierung gilt als Meilenstein der Aischylos-Deutung.",
       "Die Inszenierung scheitert allein an der schwachen Hauptbesetzung.",
       "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
-      "Viel Effekt, wenig Dramaturgie; nur eine Szene überzeugt wirklich."
+      "Viel Effekt, wenig Dramaturgie; nur eine Szene überzeugt."
      ],
      "correctIndex": 3,
      "explanation": "Die Kritik konzediert den Mut des Ansatzes, moniert aber Beliebigkeit und Überdeckung; nur die Atossa-Szene wird gelobt."
@@ -376,7 +376,7 @@
      "options": [
       "Keiner soll das Theater verlassen, bevor die Premiere endet.",
       "Keiner der Schauspieler wird bei der Kritik verschont.",
-      "Keiner soll den Abend unbehelligt erleben; alle sollen konfrontiert werden.",
+      "Keiner bleibt unbehelligt; alle Zuschauer werden konfrontiert.",
       "Kein Zuschauer wird mit einer unordentlichen Frisur erscheinen."
      ],
      "correctIndex": 2,
@@ -398,7 +398,7 @@
      "type": "TEXT_STRUCTURE",
      "question": "Wie ist die Rezension argumentativ aufgebaut?",
      "options": [
-      "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, Schlusswertung.",
+      "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, Wertung.",
       "Ein chronologischer Nachtrag des Premierenabends bis zum Schlussapplaus.",
       "Eine bloße Reihung von Zitaten ohne eigene Wertung.",
       "Ein Vergleich mit drei früheren Inszenierungen desselben Stücks."
@@ -519,7 +519,7 @@
      "question": "Welche Grundthese vertritt der Kommentar?",
      "options": [
       "Push-Benachrichtigungen sollten technisch verboten werden.",
-      "Aufmerksamkeit hat sich zu einer handelbaren knappen Ressource entwickelt, und das verändert das Verhältnis zwischen Nutzern und Anbietern.",
+      "Aufmerksamkeit ist zu einer handelbaren, knappen Ressource geworden.",
       "Glücksspiel ist gefährlicher als Smartphone-Nutzung und sollte stärker reguliert werden.",
       "Nutzer sind den Verfahren ohnehin nicht gewachsen."
      ],
@@ -531,7 +531,7 @@
      "question": "Warum vergleicht der Autor das Smartphone mit einem „Spielautomaten im Jackett“?",
      "options": [
       "Weil beide Geräte vom selben Hersteller stammen.",
-      "Weil beide legal sind und auf dieselben psychologischen Mechanismen setzen, aber nur das eine als solches erkennbar ist.",
+      "Weil beide legal dieselben Mechanismen nutzen, doch nur einer es zugibt.",
       "Weil Smartphone-Nutzer im Durchschnitt mehr Geld verlieren als Spieler.",
       "Weil beide in öffentlichen Räumen verboten werden sollten."
      ],
@@ -544,7 +544,7 @@
      "options": [
       "Er hält nur das Architekturlager für seriös.",
       "Er verweigert beiden Lagern jede Wirkung.",
-      "Er hält beide für berechtigt und ihre Debatte für ergiebiger als ihren Wettstreit.",
+      "Er hält beide für berechtigt und die Debatte für ergiebig.",
       "Er vertritt die Position der Industrie gegen beide."
      ],
      "correctIndex": 2,
@@ -554,7 +554,7 @@
      "type": "VOCABULARY_IN_CONTEXT",
      "question": "Was bedeutet „kalibriert“ im Satz über Standardwerte?",
      "options": [
-      "So eingestellt, dass ein bestimmter Zielwert (Zufriedenheit statt Verweildauer) erreicht wird.",
+      "So, dass ein Zielwert wie Zufriedenheit erreicht wird.",
       "Per Gerichtsbeschluss festgelegt.",
       "Auf die Messgenauigkeit von Studien ausgerichtet.",
       "Vom Nutzer selbst zusammengebaut."
@@ -566,7 +566,7 @@
      "type": "TEXT_STRUCTURE",
      "question": "Welche Funktion hat der vorletzte Absatz (fehlende Langzeitdaten)?",
      "options": [
-      "Er relativiert die eigene Position durch eine eingeräumte Wissenslücke und erklärt diese strukturell.",
+      "Er räumt eine Wissenslücke ein und erklärt sie strukturell.",
       "Er widerlegt die Forderungen der eigenen Argumentation.",
       "Er dient nur als Überleitung zur Schlussparabel.",
       "Er beweist, dass die Industrie die Studienlage selbst gefälscht hat."
@@ -579,7 +579,7 @@
      "question": "Eine zweite Quelle berichtet, eine Plattform habe Verweildauer-Ziele intern als Erfolgskennzahl abgeschafft. Wie verhält sich das zum Kommentar?",
      "options": [
       "Es widerlegt die These der Aufmerksamkeitsökonomie.",
-      "Es bestätigt, dass genau die Anreizstrukturen veränderbar sind, deren Veränderung der Text fordert.",
+      "Es bestätigt, dass genau die geforderten Anreizstrukturen veränderbar sind.",
       "Es zeigt, dass Fürsorgepflichten rechtlich schon durchgesetzt sind.",
       "Es belegt, dass Nutzer ihr Verhalten nicht ändern müssen."
      ],
@@ -603,7 +603,7 @@
      "question": "Welches Bild zeichnet der Text von der Schwammstadt im Quartier?",
      "options": [
       "Ein vollständig gescheitertes Projekt ohne jeden Nutzen.",
-      "Ein technisch wirksames Teilprojekt, dessen Flächenausbau weit hinter dem communicated Versprechen zurückliegt.",
+      "Ein technisch wirksames Teilprojekt, das dem ursprünglichen Versprechen weit hinterherhinkt.",
       "Ein erfolgreich abgeschlossenes Flächensanierungsprogramm.",
       "Ein Projekt, das an fehlenden Fördermitteln endgültig gescheitert ist."
      ],
@@ -626,7 +626,7 @@
      "type": "IMPLICIT_MEANING",
      "question": "Warum entlasten die Zahlen die Stadt laut Text „eher“ – und was wird trotzdem kritisiert?",
      "options": [
-      "Die Vollausbau wäre unbezahlbar gewesen; kritisiert wird allein die Selbstbewusste Vermarktung des Teilfortschritts.",
+      "Ein Vollausbau wäre unbezahlbar gewesen; kritisiert wird nur die Vermarktung des Teilfortschritts.",
       "Die Zahlen belegen, dass die Fachabteilung falsch gerechnet hat; kritisiert wird die Bauleitung.",
       "Die Zahlen zeigen Bürgerwiderstand; kritisiert wird die Mitteilung an die Öffentlichkeit.",
       "Die Zahlen widerlegen die Wirkung von Schwammstädten überhaupt."
@@ -639,9 +639,9 @@
      "question": "Welcher Ton prägt den Schlusssatz („das Schild und die Zahl“)?",
      "options": [
       "Offenbarte Empörung über die Stadtverwaltung.",
-      "Distanzierte Aufforderung, Werbung und Fachberichterstattung gleichermaßen zur Kenntnis zu nehmen.",
+      "Distanzierte Aufforderung, Werbung und Fachbericht gleich zu beachten.",
       "Ironische Verabschiedung des gesamten Themas.",
-      "Neutraler Bericht ohne jede Bewertung."
+      "Ein neutraler Bericht ohne jede erkennbare Wertung."
      ],
      "correctIndex": 1,
      "explanation": "Der Schlusssatz verdoppelt die Perspektiven, statt eine Seite zu verwerfen: beides gehört zur Wahrheit dieses Quartiers."
@@ -650,7 +650,7 @@
      "type": "VOCABULARY_IN_CONTEXT",
      "question": "Was ist ein „Pilotprojekt“ im Kontrast zur „Flächensanierung“?",
      "options": [
-      "Ein zuerst gebauter, begrenzter Umsetzungsabschnitt – nicht die flächendeckende Umsetzung.",
+      "Ein zuerst gebauter, begrenzter Abschnitt – nicht die Fläche.",
       "Ein von Flugzeugen aus untersuchtes Bauvorhaben.",
       "Ein Bauprojekt mit besonders strengen Prüfstandards.",
       "Ein Projekt, das keinerlei Vorstudien benötigt."

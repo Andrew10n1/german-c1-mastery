@@ -76,12 +76,12 @@
       "type": "Leseverstehen",
       "question": "Was bleibt nach dem Zahlenfehler in der schriftlichen Zusammenfassung laut Beraterin offen?",
       "options": [
-       "Ob Rabea den Beitrag insgesamt nicht verstanden hat, denn Zahlenfehler gelten als sicheres Verstehensdefizit.",
        "Ob die Abweichung beim Hören, Erinnern oder Schreiben entstand; das soll noch gezielt geprüft werden.",
+       "Ob Rabea den Beitrag insgesamt nicht verstanden hat, denn Zahlenfehler gelten als sicheres Verstehensdefizit.",
        "Ob Rabea die Zahlen bewusst geändert hat, um ihre Zusammenfassung überzeugender wirken zu lassen.",
        "Ob die Zahlen im Radiobeitrag selbst falsch waren, denn der Sender gilt bei Statistiken als wenig zuverlässig."
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Der überarbeitete Text betont, der Fehler belege weder eine allgemeine Verstehensschwäche noch sicher ein reines Schreibproblem; die Ursache muss getrennt geprüft und eingegrenzt werden."
      },
      {
@@ -1242,7 +1242,7 @@
    "content": {
     "reading": "Der Preis der ständigen Erreichbarkeit\n\nWer heute in einem Büro arbeitet, kennt das Bild: ein Bildschirm mit einem Dutzend offener Fenster, ein Telefon, das nebenbei mitläuft, eine Chatliste, die alle paar Minuten aufblinkt. Wer so arbeitet, hat trotzdem das Gefühl, den ganzen Tag beschäftigt zu sein – und fragt sich am Abend, wofür eigentlich. Die Aufmerksamkeitsforschung, die sich seit Jahrzehnten mit Konzentration und Unterbrechung beschäftigt, liefert eine unbequeme Erklärung: Beschäftigt und konzentriert sind nicht dasselbe, und wer ständig erreichbar ist, arbeitet häufig ohne Tiefe.\n\nZunächst eine Unterscheidung, ohne die alles Weitere unklar bleibt. Konzentration ist die Fähigkeit, die Aufmerksamkeit über längere Zeit auf eine einzige Aufgabe zu richten. Aufmerksamkeit dagegen ist ein begrenzter Vorrat, den das Gehirn verteilt. Was die Forschung als „Selektion“ bezeichnet, geschieht nicht nach Lust und Laune, sondern unter harten Bedingungen: Jede Reizquelle, die um Aufmerksamkeit wettet, erhält einen Teil davon, und wer zehn Quellen gleichzeitig bedient, kann keine einzige mit voller Tiefe bedienen. Vielfache Aufgaben nebeneinander heißen in der Fachsprache Multitasking – und genau dieser vielfach gepriesene Modus ist, vorsichtig formuliert, keineswegs eine Leistungstechnik für alle. Was vielmehr gut belegt ist, sind die Kosten des Wechsels: Nach Untersuchungen zum Unterbrechungsverhalten braucht ein Mensch nach einer tiefen Störung im Schnitt mehrere Minuten, bis er die verlassene Aufgabe mit derselben Tiefe fortsetzt wie zuvor. Wer also dreimal pro Stunde unterbrochen wird, verliert nicht die Unterbrechung selbst – er verliert den Wiedereinstieg.\n\nBemerkenswert an diesen Befunden ist, wie gut sie sich beobachten lassen, wer nur will. Wer eine Aufgabe hat, die Schreiben erfordert, bemerkt den Effekt sofort: Mit jedem Blick auf das blinkende Fenster bricht der Gedankengang ab, und was danach folgt, ist Flickarbeit. Was viele dagegen nicht bemerken, ist die Verlockung, die von kleinen Erledigungen ausgeht. Eine kurze Nachricht zu beantworten fühlt sich wie Arbeit an – sie ist einfach, sie bringt Fortschritt, sie belohnt sofort. Eine schwierige Analyse dagegen belohnt zunächst gar nichts: Sie kostet Kraft, sie liefert erst nach einer Stunde etwas Sichtbares, und wer sich dazwischen stört, muss neu anfangen. Die Psychologie nennt dieses Verhalten „Aufgabenumweg“, und genau darin liegt die eigentliche Gefahr: Was die Aufmerksamkeit zerstreut, muss nicht das Handy sein – es kann die eigene Lust auf die leichtere Aufgabe sein.\n\nAus diesen Erkenntnissen folgen die Regeln, die heute in vielen Betrieben gelten, meist freilich ohne dass jemand die Forschung dazu gelesen hätte. Fokusrzeiten – feste Blöcke, in denen Kommunikation pausiert – wirken genau deshalb, weil sie die Entscheidungsarbeit wegnehmen, wer wann unterbrochen wird. Wer die Regeln dagegen nur einzeln befolgt, gewinnt wenig: Ein schöner Kalender ohne richtige Absprache hilft niemandem, wer den Kollegen die Regel nicht erklärt, erzeugt Kummer statt Ruhe, und was der Chefin nicht gemeldet wurde, wird spätestens dann Problem, wenn sie in den Fokustagen niemanden erreicht. Wichtig ist vor allem eins: Fokusrzeiten sind eine Vereinbarung, keine Verordnung. Wer sie verordnet, ohne die Erreichbarkeit für Notfälle zu regeln, erzeugt gerade das Gegenteil – denn wer eine Katastrophe befürchtet, arbeitet trotzdem ohne Tiefe, nur eben mit schlechterem Gewissen.\n\nWas die Forschung zuletzt prüft, betrifft die Erholung. Konzentration ist nach heutigem Verständnis keine Eigenschaft, sondern ein Zustand mit Verbrauch; wer sich zwischen zwei schweren Aufgaben keine echte Pause gönnt, arbeitet im zweiten Teil deutlich schlechter, auch wenn er es nicht merkt. Bemerkenswert ist dabei die Rolle des Weggehens: Ein Spaziergang ohne Bildschirm erholt nachweislich besser als der Blick auf ein Unterhaltungsangebot, weil die Aufmerksamkeit in der Natur ohne Anstrengung ruhen kann, während ein Bildschirm neue Reize liefert. Wer dagegen glaubt, Pause und Videoclip seien dasselbe, verwechselt Ablenkung mit Erholung – und genau wer das begriffen hat, plant Pausen so ernst wie Termine.\n\nAm Ende bleibt eine nüchterne Bilanz. Keineswegs ist jede Unterbrechung schädlich; manche unterbricht bewusst, um den Blick zu wechseln. Aber wer dauerhaft in Ausschnitten arbeitet, bezieht seine Arbeitszeit aus einer Quelle, die erschöpft ist, bevor der Tag es ist. Die folgenden Aufgaben zeichnen dieses Bild nach – in Sätzen, in denen man für Verallgemeinerungen die Relativpronomen „wer“ und „was“ braucht, und in denen Gewissheitsgrade wie „nachweislich“, „vermutlich“ und „keineswegs“ den Unterschied zwischen Befund und Meinung tragen.",
     "readingTitle": "Der Preis der ständigen Erreichbarkeit: Wie Aufmerksamkeit funktioniert – und was sie erschöpft",
-    "readingProvenance": "Originaltext für dieses Modul; beschreibt allgemein bekannte Befunde der Aufmerksamkeitsforschung ohne Zitation einzelner Studien.",
+    "readingProvenance": "KI-generiert; eigenständiger Originaltext für dieses Modul, beschreibt allgemein bekannte Befunde der Aufmerksamkeitsforschung ohne Zitation einzelner Studien; kein Verlagstext.",
     "listening": "Mitarbeiter: Herr Sengül, ich verstehe die neue Regel nicht ganz – von 9 bis 12 soll niemand uns ansprechen?\nSengül: Wer die Regel so liest, hat recht – und wer sie so liest, hat leider nur die Hälfte. Die Fokusrzeit bedeutet: In dieser Zeit stören wir uns gegenseitig nicht für normale Angelegenheiten.\nMitarbeiter: Und was passiert, wenn etwas dringend ist?\nSengül: Dafür gibt es den Notfallweg. Wer einen echten Notfall hat, ruft direkt durch – Notfall bedeutet: außer Betrieb, betroffene Kunden, Frist heute.\nMitarbeiter: Also ist es eigentlich eine Absprache, keine Sperre?\nSengül: Genau das ist der Kern. Was wir vereinbart haben, ist eine Vereinbarung, keine Verordnung. Und was die Auswertung zeigen wird, ist noch keineswegs klar – vermutlich sinkt die Zahl der Unterbrechungen, aber messen werden wir es erst nach vier Wochen.\nMitarbeiter: Wer die Regel nicht einhält?\nSengül: Wer sie bricht, ohne es zu müssen, dem erkläre ich noch einmal den Notfallweg. Nachweislich hilft es schon, wenn alle denselben Wortlaut benutzen: normal drüber schreiben, Notfall anrufen.",
     "expressions": [
      "Wer den Vorteil haben will, muss auch die Nebenwirkung einkalkulieren.",
@@ -1251,15 +1251,15 @@
      "die Aufmerksamkeit auf etwas richten; aus der Aufgabe aussteigen; den Faden wieder aufnehmen"
     ],
     "grammar": "Relativsätze mit „wer“ und „was“ verallgemeinern: „Wer ständig erreichbar ist, arbeitet ohne Tiefe“ – „wer“ bezieht sich auf Personen allgemein (≈ diejenigen, die …). „Was die Messung zeigt, ist ein Hinweis“ – „was“ bezieht sich auf einen ganzen Sachverhalt (≈ das, was …). Nach „alles, nichts, etwas, vieles“ steht immer „was“ als Relativpronomen. Gewissheitsgrade ordnen Aussagen ein: nachweislich/belegt > vermutlich/plausibel > durchaus möglich/möglich > keineswegs ausgeschlossen > keineswegs belegt. In Berichten trägt dieses Wörterbuch der Gewissheit die Verantwortung: Ein Sachverhalt, der „vermutlich“ gilt, darf nicht als „nachgewiesen“ formuliert werden – und umgekehrt schwächt ein vorsichtiges „möglich“ einen echten Befund unnötig ab.",
-    "question": "Welcher Satz verwendet „wer“ bzw. „was“ und den Gewissheitsgrad korrekt?",
+    "question": "Was unterscheidet laut Text Konzentration von Aufmerksamkeit?",
     "options": [
-     "Wer viel arbeitet, hat nachweislich immer die beste Konzentration.",
-     "Was die Studie vermutlich zeigt, ist keineswegs bewiesen, aber durchaus plausibel.",
-     "Was die Fokusrzeit einführt, der muss niemanden mehr fragen.",
-     "Wer die Ergebnisse kennt, dem ist jede Deutung keineswegs egal."
+     "Konzentration ist eine Technik, Aufmerksamkeit ein Charakterzug.",
+     "Aufmerksamkeit ist ein begrenzter Vorrat, Konzentration richtet ihn auf eine Aufgabe.",
+     "Beides sind Namen für dasselbe Phänomen der Wahrnehmung.",
+     "Konzentration entsteht durch Pausen, Aufmerksamkeit durch starke Reize."
     ],
     "correctOption": 1,
-    "explanation": "Nur Satz 2 verbindet „was“ als Bezugswort mit gestufter Gewissheit (vermutlich – keineswegs bewiesen – durchaus plausibel). Satz 1 überzieht („immer“ + „nachweislich“), Satz 3 zerstört die Konstruktion („wer …, der“ hier mit falschem Bezug „was“), Satz 4 ist grammatisch vertretbar, aber inhaltsleer und hält die Gewissheitsstufen nicht auseinander.",
+    "explanation": "Der 2. Absatz führt beide Begriffe genau so ein; alle anderen Optionen verdrehen oder verwischen die Unterscheidung.",
     "controlledPrompt": "Schreiben Sie drei Sätze über Ihr eigenes Arbeitsumfeld: einen mit „Wer …“, einen mit „Was …“ (Bezug auf einen Sachverhalt) und einen, der einen Befund mit „vermutlich“ und einen mit „nachweislich“ voneinander abgrenzt.",
     "controlledModel": "Wer in offenen Büros arbeitet, kennt die ständigen Unterbrechungen. Was das Team in den Fokustagen geschafft hat, überzeugt auch Skeptiker. Nachweislich gesunken ist die Zahl der Störungen; vermutlich steigt auch die Qualität der Berichte, das zeigen die Daten aber erst ansatzweise.",
     "speaking": "Erklären Sie einem neuen Kollegen in 60 Sekunden die Fokusrzeit: Zweck, Notfallweg und eine Grenze der Erwartungen. Benutzen Sie mindestens einmal „wer“, einmal „was“ und zwei verschiedene Gewissheitswörter.",
@@ -1271,10 +1271,10 @@
      {
       "question": "Was unterscheidet laut Text Konzentration von Aufmerksamkeit?",
       "options": [
-       "Konzentration ist ein Charakterzug, Aufmerksamkeit eine Technik.",
-       "Aufmerksamkeit ist ein begrenzter Vorrat, der verteilt wird; Konzentration richtet ihn längere Zeit auf eine Aufgabe.",
-       "Beides sind Namen für dasselbe Phänomen.",
-       "Konzentration entsteht durch Pausen, Aufmerksamkeit durch Reize."
+       "Konzentration ist eine Technik, Aufmerksamkeit ein Charakterzug.",
+       "Aufmerksamkeit ist ein begrenzter Vorrat, Konzentration richtet ihn auf eine Aufgabe.",
+       "Beides sind Namen für dasselbe Phänomen der Wahrnehmung.",
+       "Konzentration entsteht durch Pausen, Aufmerksamkeit durch starke Reize."
       ],
       "correctIndex": 1,
       "explanation": "Der 2. Absatz führt beide Begriffe genau so ein; alle anderen Optionen verdrehen oder verwischen die Unterscheidung."
@@ -1282,10 +1282,10 @@
      {
       "question": "Warum fühlt sich das Beantworten kurzer Nachrichten wie Arbeit an?",
       "options": [
-       "Weil Nachrichten immer dringend sind.",
-       "Weil sie einfach sind, sofortiges Fortschrittsgefühl geben und belohnen – während schwere Aufgaben erst spät etwas sichtbares liefern.",
-       "Weil das Gehirn Bilder lieber verarbeitet als Text.",
-       "Weil Kollegen die Antwort sofort erwarten."
+       "Weil Nachrichten in der Regel dringend sind und sofort beantwortet werden müssen.",
+       "Weil sie leicht sind und sofort belohnen, während schwere Aufgaben spät belohnen.",
+       "Weil das Gehirn Bilder schneller verarbeitet als geschriebene Wörter.",
+       "Weil Kollegen die Antwort im Durchschnitt sofort erwarten und nachfragen."
       ],
       "correctIndex": 1,
       "explanation": "3. Absatz: „Aufgabenumweg“ – die leichte Aufgabe belohnt sofort, die schwere erst nach langer Zeit; genau diese Verlockung zerstreut die Aufmerksamkeit."
@@ -1293,10 +1293,10 @@
      {
       "question": "Was ist laut Text die eigentliche Gefahr an Fokusrzeiten, die verordnet statt vereinbart werden?",
       "options": [
-       "Sie gelten automatisch auch für Notfälle.",
-       "Sie gelten nur für Führungskräfte.",
-       "Wer eine Katastrophe befürchtet, arbeitet trotzdem ohne Tiefe – nur mit schlechterem Gewissen.",
-       "Sie werden von der Belegschaft nachweislich ignoriert."
+       "Sie gelten automatisch auch für alle Notfälle im Betrieb.",
+       "Sie gelten im Betrieb nur für die Führungskräfte und Teams.",
+       "Wer eine Katastrophe befürchtet, arbeitet ohne Tiefe und mit Gewissensdruck.",
+       "Sie werden nachweislich von der gesamten Belegschaft ignoriert."
       ],
       "correctIndex": 2,
       "explanation": "4. Absatz: Ohne geregelte Erreichbarkeit für Notfälle erzeugt die Verordnung genau das Gegenteil ihrer Wirkung; der Text sagt ausdrücklich „keine Verordnung“."
@@ -4134,10 +4134,10 @@
     "prompt": "Welche Verknüpfung grenzt einen Fachbegriff sauber gegen Missverständnisse ab?",
     "options": [
      "Freilaufen bedeutet hier, möglichst schnell wegzulaufen, unabhängig davon, ob ein Zuspiel möglich ist.",
-     "Freilaufen bedeutet hier, sich anspielbar zu machen, nicht lediglich möglichst schnell wegzulaufen.",
-     "Freilaufen bedeutet hier, anspielbar zu bleiben, indem man die eigene Position unverändert hält."
+     "Freilaufen bedeutet hier, anspielbar zu bleiben, indem man die eigene Position unverändert hält.",
+     "Freilaufen bedeutet hier, sich anspielbar zu machen, nicht lediglich möglichst schnell wegzulaufen."
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanation": "Die Definition nennt das entscheidende Merkmal und grenzt es gegen das naheliegende Missverständnis ab."
    },
    "clausePuzzle": {
@@ -8519,52 +8519,86 @@
    "visualHook": "Ein Aufgabenblock wird von drei Pfeilen durchbrochen: Klingeln, Fenster, Chat – was unten ankommt, ist ein Drittel des Blocks.",
    "steps": [
     {
-     "label": "ABSICHT",
-     "text": "Eine Aufgabe, ein Ziel, eine volle Aufmerksamkeitsmenge.",
-     "note": "WER sich darauf einlässt, plant den Schutz gleich mit."
+     "tag": "1 · ABSICHT",
+     "title": "Was willst du erreichen?",
+     "caption": "Eine Aufgabe, ein Ziel, eine volle Aufmerksamkeitsmenge.",
+     "nodes": [
+      "ABSICHT",
+      "STÖRUNG",
+      "WIEDERBEITRITT",
+      "ERGEBNIS"
+     ],
+     "highlightIndex": 0
     },
     {
-     "label": "STÖRUNG",
-     "text": "Jede Reizquelle zieht Aufmerksamkeit ab – auch die Lust auf die leichtere Aufgabe.",
-     "note": "Was hier abgezweigt wird, kommt nicht zurück."
+     "tag": "2 · STÖRUNG",
+     "title": "Was zieht dich raus?",
+     "caption": "Jede Reizquelle zieht Aufmerksamkeit ab – auch die Lust auf die leichtere Aufgabe.",
+     "nodes": [
+      "ABSICHT",
+      "STÖRUNG",
+      "WIEDERBEITRITT",
+      "ERGEBNIS"
+     ],
+     "highlightIndex": 1
     },
     {
-     "label": "WIEDERBEITRITT",
-     "text": "Nach einer tiefen Störung dauert der Rückstand Minuten, nicht Sekunden.",
-     "note": "Was der Kalender zeigt, ist Absicht – kein Befund."
-    },
-    {
-     "label": "ERGEBNIS",
-     "text": "Vermutlich hilft die Fokusrzeit; gemessen wird es erst nach vier Wochen.",
-     "note": "Wer Befund und Vermutung vermischt, verkauft Meinung."
+     "tag": "3 · WIEDERBEITRITT",
+     "title": "Was kostet der Wiedereinstieg – und was bleibt messbar?",
+     "caption": "Nach einer tiefen Störung dauert der Rückstand Minuten, nicht Sekunden. Vermutlich hilft die Fokusrzeit; gemessen wird erst nach vier Wochen.",
+     "nodes": [
+      "ABSICHT",
+      "STÖRUNG",
+      "WIEDERBEITRITT",
+      "ERGEBNIS"
+     ],
+     "highlightIndex": 2
     }
    ],
-   "contextTransforms": [
-    {
-     "context": "GENERAL",
-     "text": "Telefon weglegen, ein Fenster, eine Aufgabe – der Versuch für diese Woche."
+   "contextTransforms": {
+    "GENERAL": {
+     "sceneLabel": "Fokusrzeiten und Konzentration",
+     "avoidLabel": "Verweildauer als Erfolg",
+     "avoidPhrase": "Die App hat die Aufmerksamkeit nachweislich verbessert.",
+     "c1Phrase": "Vermutlich hilft die Fokusrzeit; gemessen wird das erst nach vier Wochen.",
+     "grammarHint": "Gewissheitsgrade: nachweislich > vermutlich > möglich"
     },
-    {
-     "context": "SOCIAL",
-     "text": "Bildschirmfreier Abend: als Absprache mit der Familie, nicht als Vorwurf."
+    "SOCIAL": {
+     "sceneLabel": "Bildschirmfreier Abend",
+     "avoidLabel": "Verborgener Vorwurf",
+     "avoidPhrase": "Ihr sitzt sowieso nur am Handy.",
+     "c1Phrase": "Lass uns heute Abend die Bildschirme weglegen – als Versuch, nicht als Regel.",
+     "grammarHint": "Vorschlag ohne Vorwurf: Konjunktiv II / Imperativ-Fragen"
     },
-    {
-     "context": "ENGINEERING",
-     "text": "Auswertungstag mit Notfallnummer – Datentreue braucht Tiefe."
+    "ENGINEERING": {
+     "sceneLabel": "Auswertungstag mit Notfallregelung",
+     "avoidLabel": "Pauschales Verbot",
+     "avoidPhrase": "Während der Auswertung ist niemand erreichbar.",
+     "c1Phrase": "Während der Auswertung sind wir nur für Notfälle erreichbar – so ist definiert.",
+     "grammarHint": "Relativsatz mit wer: Wer Notfälle meldet, ruft direkt durch."
     },
-    {
-     "context": "COACHING",
-     "text": "Kursvorbereitung am Morgen, Ansagen danach: erst Plan, dann Pflege."
+    "COACHING": {
+     "sceneLabel": "Kursvorbereitung",
+     "avoidLabel": "Kreationismus der Ausreden",
+     "avoidPhrase": "Es gab einfach keine Zeit.",
+     "c1Phrase": "Die Vorbereitung ist vormittags blockiert; Ansagen folgen danach – so war der Plan.",
+     "grammarHint": "Nominalstil auflösen: erst Plan, dann Pflege"
     },
-    {
-     "context": "UNIVERSITY",
-     "text": "Selbstversuch fürs Seminar: Faktoren getrennt messen, nichts vermischen."
+    "UNIVERSITY": {
+     "sceneLabel": "Selbstversuch fürs Seminar",
+     "avoidLabel": "Ungetrennte Variablen",
+     "avoidPhrase": "Das Handy stört das Lernen.",
+     "c1Phrase": "Ob Push-Meldungen die Konzentration senken, lässt sich im Versuch trennen – nicht behaupten.",
+     "grammarHint": "Indirekte Frage als Subjekt: Ob… lässt sich prüfen."
     },
-    {
-     "context": "WORKPLACE",
-     "text": "Im Team einführen: Zweck, Notfallweg, Prüfzeitraum – Vereinbarung statt Verordnung."
+    "WORKPLACE": {
+     "sceneLabel": "Fokusrzeit im Team",
+     "avoidLabel": "Verordnung ohne Ausnahme",
+     "avoidPhrase": "Ab heute gilt absolutes Funkstille.",
+     "c1Phrase": "Wir führen Fokusrzeiten ein; der Notfallweg bleibt offen – wer ihn braucht, ruft durch.",
+     "grammarHint": "wer-Relativsatz für Ausnahmen"
     }
-   ],
+   },
    "microCheck": {
     "question": "Welcher Satz stuft die Aussage am verantwortungsvollsten ein?",
     "options": [
@@ -8605,9 +8639,21 @@
     ]
    },
    "motion": {
-    "intro": "Der Block wandert durch die Pipeline.",
-    "loop": "Jede Störung verkleinert den Block sichtbar.",
-    "outro": "Was übrig bleibt, ist die echte Tiefe."
+    "style": "FLOW",
+    "pulseDurationMs": 780,
+    "flowDurationMs": 1900,
+    "revealDurationMs": 380,
+    "staggerDelayMs": 70,
+    "revealOrder": [
+     0,
+     1,
+     2
+    ],
+    "highlightSequence": [
+     0,
+     1,
+     2
+    ]
    }
   }
  },
@@ -8781,6 +8827,12 @@
    "audioFilenameHint": "Wähle die Lehrbuch-CD-Datei anhand der im Kursbuch beim Hörtext gedruckten Tracknummer.",
    "audioReference": "Lehrbuch-CD 3 · Ordner „CD 3 K 8-10“; Tracknummer im Kursbuch abgleichen.",
    "originalPrompt": "Bereiten Sie aus einem Fachtext des Kapitels eine dreiminütige freie Vermittlung für fachfremde Beteiligte vor, inklusive expliziter Grenzen dessen, was der Text nicht belegt."
+  },
+  {
+   "unitId": "s2-psy-attention",
+   "bookReference": "Aspekte neu C1 · Kapitel 7 „Verantwortung & Forschung“ · Kursbuch S. 104–119",
+   "audioFilenameHint": "Im Ordner „audio AB“ tragen passende Dateien _K07_ im Namen.",
+   "originalPrompt": "Erklären Sie in einem kurzen Vortrag, wie Multitasking und ständige Unterbrechungen die Konzentration im Team beeinträchtigen, und begründen Sie – mit entsprechend vorsichtigen Gewissheitsgraden („nachweislich“, „vermutlich“, „keineswegs“) – welche Fokusregeln Sie für Ihren Arbeitsalltag vorschlagen."
   }
  ],
  "lessonListeningEpisodes": [

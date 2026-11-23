@@ -32,6 +32,9 @@ enum class GermanResourceFormat {
     VISUAL_MAGAZINE,
     VIDEO,
     PODCAST,
+    NEWS_BRIEF,
+    NEWS_ANALYSIS,
+    SCIENCE_TALK,
     LEARNING_REFERENCE
 }
 

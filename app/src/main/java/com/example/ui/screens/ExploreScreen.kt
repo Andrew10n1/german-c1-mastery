@@ -680,5 +680,8 @@ private fun GermanResourceFormat.displayLabel(): String = when (this) {
     GermanResourceFormat.VISUAL_MAGAZINE -> "MAGAZIN"
     GermanResourceFormat.VIDEO -> "VIDEO"
     GermanResourceFormat.PODCAST -> "PODCAST"
+    GermanResourceFormat.NEWS_BRIEF -> "NEWS"
+    GermanResourceFormat.NEWS_ANALYSIS -> "ANALYSE"
+    GermanResourceFormat.SCIENCE_TALK -> "WISSEN"
     GermanResourceFormat.LEARNING_REFERENCE -> "LERNWISSEN"
 }

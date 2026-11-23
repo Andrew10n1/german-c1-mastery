@@ -1838,7 +1838,9 @@ internal fun renderVisualMediaBeat(
                     mission = mission,
                     audioController = audioController,
                     onWordTapped = onWordTapped,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    segmentStartSec = mission.segmentStartSec,
+                    segmentEndSec = mission.segmentEndSec
                 )
             }
         }

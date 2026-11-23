@@ -1,6 +1,8 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +81,9 @@ fun PodcastPlayerCard(
     audioController: HybridC1AudioController,
     onWordTapped: (String, String, String, String?) -> Unit,
     modifier: Modifier = Modifier,
-    showTranscript: Boolean = true
+    showTranscript: Boolean = true,
+    segmentStartSec: Int = -1,
+    segmentEndSec: Int = -1
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -226,12 +230,103 @@ fun PodcastPlayerCard(
                         onClick = { audioController.togglePodcastStream(episode) },
                         mood = DsMood.PRIMARY
                     )
+                    if (segmentStartSec >= 0 && segmentEndSec > segmentStartSec && episode != null) {
+                        DsGlowButton(
+                            text = "Segment erneut hören ($segmentStartSec–$segmentEndSec s)",
+                            onClick = { audioController.playPodcastFrom(episode, segmentStartSec * 1000) },
+                            mood = DsMood.SECONDARY
+                        )
+                        Text(
+                            text = "Hör den definierten Ausschnitt so oft du brauchst — Wiederholen ist Strategie, kein Fehler.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
                     if (isActive && audioController.errorMessage != null) {
                         Text(
                             text = audioController.errorMessage ?: "",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.accentFor(DsMood.DANGER)
                         )
+                    }
+                }
+            }
+        }
+
+        // Immersion self-check: shown only when the mission carries a real
+        // question with options; the sample reaction is revealed on demand.
+        if (mission.checkQuestionDe.isNotBlank() && mission.checkOptions.size >= 2) {
+            var selected by remember(mission.id) { mutableIntStateOf(-1) }
+            var showSample by remember(mission.id) { mutableStateOf(false) }
+            DsCard {
+                DsSectionHeader(title = "Hör-Check")
+                Text(
+                    text = mission.checkQuestionDe,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                mission.checkOptions.forEachIndexed { index, option ->
+                    val chosen = selected == index
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = when {
+                            selected < 0 -> palette.elevatedSurface
+                            index == mission.correctOptionIndex -> palette.tertiaryAccent.copy(alpha = 0.18f)
+                            chosen -> palette.warningRed.copy(alpha = 0.14f)
+                            else -> palette.elevatedSurface
+                        },
+                        border = BorderStroke(
+                            1.dp,
+                            when {
+                                selected < 0 -> palette.borderStroke
+                                index == mission.correctOptionIndex -> palette.tertiaryAccent
+                                chosen -> palette.warningRed
+                                else -> palette.borderStroke
+                            }
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { selected = index }
+                    ) {
+                        Text(
+                            text = option,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                        )
+                    }
+                }
+                if (selected >= 0) {
+                    if (mission.checkExplanationDe.isNotBlank()) {
+                        Text(
+                            text = mission.checkExplanationDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                    if (mission.activeReactionPromptDe.isNotBlank()) {
+                        Text(
+                            text = mission.activeReactionPromptDe,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary
+                        )
+                    }
+                    if (mission.sampleSovereignReactionDe.isNotBlank()) {
+                        if (!showSample) {
+                            Text(
+                                text = "Eigenes Beispiel vorschlagen",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.accentFor(DsMood.PRIMARY),
+                                modifier = Modifier.clickable { showSample = true }
+                            )
+                        } else {
+                            Text(
+                                text = mission.sampleSovereignReactionDe,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
                     }
                 }
             }
