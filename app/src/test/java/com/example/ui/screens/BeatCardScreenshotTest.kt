@@ -1015,6 +1015,79 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         freshDb.close()
     }
 
+    @Test fun everyFreshQueueBeatRendersContentOrHonestEmptyState() = runTest {
+        // Per-beat negative coverage for the emulator-reproduced bug: a fresh-install
+        // session opened the player on an SRS_VOCAB_BURST beat whose body rendered
+        // NOTHING (chrome only, no content, no honest empty state). Every queued beat
+        // must render real content or the honest empty card - never a silent blank.
+        val freshDb = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context))
+        val state = freshController.buildMasterControlState(
+            pillars = freshDb.diagnosticDao().getAllPillarMasteryOnce(),
+            errorPatterns = freshDb.diagnosticDao().getErrorPatternsOnce(),
+            srsStates = freshDb.diagnosticDao().getAllSrsStatesOnce(),
+            recentLogs = freshDb.diagnosticDao().getRecentLogsOnce(),
+            configEntity = freshDb.diagnosticDao().getControllerConfigOnce(),
+            mistakes = freshDb.diagnosticDao().getMistakeLedgerOnce(),
+            unitProgress = freshDb.diagnosticDao().getRepoUnitProgressOnce(),
+            learningObservations = freshDb.diagnosticDao().getRecentLearningObservations(100),
+            savedWords = freshDb.savedVocabularyDao().getAllOnce()
+        )
+        assertTrue("fresh install queue must not be empty", state.dailySessionQueue.isNotEmpty())
+
+        state.dailySessionQueue.forEachIndexed { index, beat ->
+            compose.setContent {
+                GermanC1Theme {
+                    SessionPlayerScreen(
+                        controlState = state,
+                        initialBeatIndex = index,
+                        spontaneousEvalState = SpontaneousEvalUiState.Idle,
+                        situationEvalState = SituationEvalUiState.Idle,
+                        adaptiveProductionEvalState = AdaptiveProductionEvalUiState.Idle,
+                        onBeatCompleted = { _, _ -> },
+                        onEvaluateSpontaneous = { _, _ -> },
+                        onResetSpontaneousEval = {},
+                        onRateSrsCard = { _, _ -> },
+                        onRecordRepoStep = { _, _ -> },
+                        onRecordMediaMission = { _, _ -> },
+                        onSubmitQuizProbe = { _, _, _, _ -> },
+                        onEvaluateSituationReply = { _, _, _, _, _ -> },
+                        onEvaluateAdaptiveProduction = { _, _, _ -> },
+                        onResetAdaptiveProductionEval = {},
+                        onResetSituationEval = {},
+                        onConcludeStint = { _, _, _ -> },
+                        onAdvanceStintCycle = {},
+                        onOpenEngineSettings = {},
+                        onExitToHome = {}
+                    )
+                }
+            }
+            repeat(3) { settle() }
+            val tree = compose.onRoot(useUnmergedTree = true).printToString()
+            val label = "beat[$index] type=${beat.beatType} pillar=${beat.targetPillar.id} " +
+                "srs=${beat.srsCards.size} authStage=${beat.authenticLessonStageId} repoUnit=${beat.repoUnit?.unit?.id}"
+            println("QUEUE-DIAG $label")
+            val honestEmpty = tree.contains("Dieser Schritt ist noch nicht bereit") ||
+                tree.contains("keine Aufgaben") || tree.contains("wird vorbereitet")
+            // Chrome texts that exist even with a blank body.
+            val chrome = listOf(
+                "Weiter zum nächsten Schritt", "Strategie:", "PRÄZISION:", "TEIL ", "LIVE",
+                "SESSION", beat.targetPillar.shortLabel, beat.beatType.shortSectorLabel,
+                "~${beat.estimatedMinutes} min", "Zurück", "min"
+            )
+            val texts = Regex("Text = '([^']*)'").findAll(tree).map { it.groupValues[1] }.toList()
+            val bodyTexts = texts.filter { t -> t.isNotBlank() && chrome.none { c -> t.contains(c) } }
+            println("QUEUE-DIAG $label bodyTexts=$bodyTexts")
+            assertTrue(
+                "$label renders chrome only (silent blank body)",
+                honestEmpty || bodyTexts.isNotEmpty()
+            )
+        }
+        freshDb.close()
+    }
+
     @Test fun freshInstallSessionPlayerRendersBeatContent() = runTest {
         // Reproduction of Owner's "sessions open empty" report via the real
         // Heute -> SessionPlayerScreen route: build a control state from a fresh
