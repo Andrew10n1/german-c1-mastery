@@ -106,7 +106,8 @@ jobs:
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
             # decoder/player progress, not audible sound, and not generated TTS.
-            ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest --no-daemon --stacktrace
+            # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest --no-daemon --stacktrace
             adb logcat -d > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence
