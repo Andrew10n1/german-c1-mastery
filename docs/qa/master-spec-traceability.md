@@ -259,13 +259,15 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Unit tests (engine, SRS, state, validation, theme) | VERIFIED (scope: current suites) | Unit + lint green on head 1568cdf. |
 | Integration tests (DB, repo, AI, session, audio, nav, persistence) | PARTIAL | Room instrumented test + session tests; breadth pending. |
-| UI/E2E (onboarding→session→interrupt→resume→review→recover) | PARTIAL | Emulator smoke walks route + restart; seeded full E2E route GAP. |
+| UI/E2E (first-run→session→interrupt→resume→review→recover) | PARTIAL | Emulator smoke walks route + restart; seeded full E2E route GAP. |
 | Real-device testing (audio, voice, media, performance, permissions) | BLOCKED | Needs an authorized device route (owner's phone pass or approved alternative). Emulator insufficient per spec. |
 
-## 41 Onboarding
+## 41 Progressive personalization & diagnostic system (revised per owner decision 23 Nov)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Level/goals/topics/time/preferences; short adaptive diagnostic | PARTIAL | Diagnostic engine exists (DiagnosticController, s0-diagnose content); dedicated onboarding wizard not found in code audit 23 Nov. |
+| No mandatory onboarding questionnaire/entry wizard | IMPLEMENTED | Owner decision 23 Nov replaced §41; code audit 23 Nov found no entry wizard — matches the revised requirement. |
+| Diagnostic engine retained, baseline via progressive assessment | IMPLEMENTED | DiagnosticController + s0-diagnose content exist; owner decision keeps them. Depth of progressive integration into early sessions unverified. |
+| Profile built progressively from evidence; manual adjust via Settings | PARTIAL | Bayesian learner model + Settings exist; full progressive-population coverage unverified. |
 
 ## 42 Gamification
 | Requirement | Status | Evidence / note |
