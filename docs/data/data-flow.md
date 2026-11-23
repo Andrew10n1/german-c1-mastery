@@ -3,9 +3,10 @@
 ## Local storage
 
 - Room stores mastery priors, scored learning observations, session logs, SRS state, mistakes, generated lessons, assessment results, decision records, and migration history in `german_c1_diagnostic.db`.
-- Profile context and content interests are stored in the `german_c1_content_preferences` app preference file. The default profile is neutral and contains no name, employer, or location.
-- Speaking recordings are written under `files/speaking-recordings/`. Temporary synthesized audio and RSS responses are placed in cache directories.
-- The Profile screen's confirmed delete action clears the Room tables, speaking recordings, temporary audio/feed caches, profile context, and content interests. The controller then seeds only non-personal starting priors.
+- Profile context, content interests, learner settings (speaking intensity, review frequency, formats, reduced motion), notification/quiet-hour preferences, explicit voice-recording consent, and the selected accent theme live in the `german_c1_content_preferences` app preference file; session navigation and commander config use their own pref files. The default profile is neutral and contains no name, employer, or location.
+- Speaking recordings are written under `files/speaking-recordings/` only when the learner has granted explicit, revocable consent (Profile → Datenschutz) and the OS microphone permission; `saveRecordingsLocally` controls retention. Temporary synthesized audio and RSS responses are placed in cache directories.
+- Article bookmarks and notes are stored per article URL in `german_c1_reader` preferences.
+- The Profile screen's confirmed delete action clears the Room tables, speaking recordings, temporary audio/feed caches, profile context, and content interests. The controller then seeds only non-personal starting priors. A noted gap: voice-recording consent and reader bookmarks/notes are preference keys not yet included in this deletion path.
 
 ## AI and external services
 

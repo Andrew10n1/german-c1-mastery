@@ -4,13 +4,13 @@
 
 Unless a path starts with `app/src/main/assets/`, source paths below are relative to `app/src/main/java/com/example/`.
 
-The Android app is a Jetpack Compose application. `MainActivity` initializes the Gemini key store, applies `GermanC1Theme`, and hosts the navigation graph. `MainViewModel` exposes screen state and user actions as lifecycle-aware flows. It delegates learning decisions and persistence to `DiagnosticController`.
+The Android app is a Jetpack Compose application. `GermanC1App` (`@HiltAndroidApp`) initializes Hilt; `MainActivity` (`@AndroidEntryPoint`) initializes the Gemini key store, applies `GermanC1Theme`, and hosts the navigation graph. `MainViewModel` (`@HiltViewModel`) exposes screen state and user actions as lifecycle-aware flows. It delegates learning decisions and persistence to `DiagnosticController`. `di/AppModule` provides the Room database singleton.
 
 The main layers are:
 
 | Layer | Responsibility | Main locations |
 |---|---|---|
-| App and navigation | Activity setup, onboarding, routes, and shared screen state | `MainActivity.kt`, `ui/MainViewModel.kt` |
+| App and navigation | Activity setup, DI (`GermanC1App`, `di/AppModule`), routes, and shared screen state | `MainActivity.kt`, `GermanC1App.kt`, `di/AppModule.kt`, `ui/MainViewModel.kt` |
 | UI | Compose screens, reusable components, icons, and theme | `ui/screens/`, `ui/components/`, `ui/icons/`, `ui/theme/` |
 | Domain | Learning models, evidence rules, adaptive planning, and controller decisions | `domain/model/`, `domain/engine/` |
 | Data | Curriculum asset parsing, local Room database, and resource discovery | `data/curriculum/`, `data/local/`, `data/resource/` |
@@ -27,7 +27,7 @@ Keep presentation decisions in the UI, learning policy and evidence rules in the
 
 ## Navigation
 
-The navigation graph is defined in `MainActivity.kt`. Its primary destinations are the Session hub and Profile; plan and active-session routes are opened from the hub flow. Onboarding is shown until completion. Route names and actual screen wiring are authoritative in that file; update this summary when the graph changes.
+The navigation graph is defined in `MainActivity.kt`. Its five primary destinations are **Heute** (`CoachHomeScreen`), **Entdecken** (`ExploreScreen`), **Sprechen** (`SpeakHomeScreen`), **Fortschritt** (`FortschrittScreen`), and **Profil** (`ProfileScreen`). Session, Story and Roadmap are contextual routes opened from those destinations — not extra tabs. Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Route names and actual screen wiring are authoritative in that file; update this summary when the graph changes.
 
 ## Source of truth
 

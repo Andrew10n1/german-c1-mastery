@@ -4,17 +4,17 @@
 
 Source paths below are relative to `app/src/main/java/com/example/`.
 
-**The app has ONE design.** There are no switchable themes, no theme picker, no per-user theme persistence. The earlier four-way theme system (Porsche/AMG/EQ/BVB) was removed on explicit owner decision (2026-11-21).
+**One dark design, four accent themes (§28).** The product is dark-only per owner decision (23 Nov 2026). "Dein Stil" offers four persisted accents — Standard (acid lime `#D5FF55`), BVB (`#EFC93D`), 911 (`#D64B45`), AMG EQ (`#00D2BE`) — that swap only the accent color and selected visual details. They share the same layout, typography, component structure and dark palette; theme changes never alter logo geometry, navigation or content hierarchy. Selection lives in `AccentStyle` (`ui/theme/AccentStyle.kt`), is persisted via SharedPreferences in `MainViewModel`, and is applied over the base palette in `MainActivity`. Optional themed launcher icons use activity aliases.
 
-The single signature design ("Editorial Intelligence"), derived from the owner's design direction doc and mockup (2026-11-21): a premium German learning magazine crossed with an intelligent coach - not a gamified language app.
+The signature design ("Dark Editorial Intelligence"): a premium German learning magazine crossed with an intelligent coach - not a gamified language app, not a dashboard.
 
 - Obsidian canvas (`#101214`), graphite cards (`#1A1D20`), slate elevated surfaces (`#262A2E`).
 - Editorial white text (`#F2F0E9`) with silver secondary (`#9BA1A5`).
-- One signal color: acid lime (`#D5FF55`) with dark ink (`#101214`) on it. Restraint is structural: lime flows only through `DsMood.PRIMARY`, the hero card, and the primary CTA; supporting accents are silver, muted editorial green (`#7FB069`, success) and rare warm gold (`#E8C872`).
+- One signal color at a time: the selected accent (default acid lime `#D5FF55`) with dark ink (`#101214`) on it. Restraint is structural: the accent flows only through `DsMood.PRIMARY`, the hero card, and the primary CTA; supporting accents are silver, muted editorial green (`#7FB069`, success) and rare warm gold (`#E8C872`). See the [contrast audit](../qa/theme-accessibility-audit.md) — all pairs pass WCAG AA.
 - Editorial typography: Spectral serif for article surfaces (headline + reading body via `DsArticleTitle` / `DsReadingBody` in `ui/theme/Type.kt`), modern sans (`SpaceGroteskFamily` / `PlusJakartaSansFamily`) for app chrome, tabular `JetBrainsMonoFamily` numerals for stats/timers.
 - Clean cards, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one glowing primary CTA per screen.
 - Home is one featured daily session, not a metric grid; progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
-- Navigation stays the shipped 3-destination Heute / Entdecken / Du (owner exception to the direction doc's 5-tab bar).
+- Navigation has five primary destinations — Heute / Entdecken / Sprechen / Fortschritt / Profil — matching master spec §05 (updated 23 Nov 2026).
 - Thin-line icon glyph set (`EqGlyphs`, served via `appIconSet()`).
 
 `GermanC1Theme` provides Material colors, typography, shapes and a `LocalVibePalette` built from `appVibePalette()` in `ui/theme/Color.kt`. All tokens (colors, surfaces, radii, glow) live there; `ui/theme/Theme.kt` provides the theme to Compose. Typography is the single `Typography` in `ui/theme/Type.kt`.

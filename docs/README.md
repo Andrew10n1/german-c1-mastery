@@ -2,6 +2,11 @@
 
 This folder is organized by the app's major product and engineering areas. Start here, then use the focused guide for the area you are changing.
 
+## Baseline and status
+
+- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE (desired state; dark-only per owner decision 23 Nov 2026). Where it conflicts with older requirements, this wins.
+- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record.
+
 ## Guides
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
@@ -14,6 +19,10 @@ This folder is organized by the app's major product and engineering areas. Start
 - [FUNino pilot reconciliation](qa/pilot-reconciliation.md) — `pilot/funino-remediation` changes, JVM/screenshot/lint evidence, and honest 30-item status.
 - [Device QA checklist](qa/device-checklist.md) — manual device and accessibility checks; results remain pending until run.
 - [Theme regression matrix](qa/theme-regression-matrix.md) — per-theme visual checks; this is a test plan, not a validation report.
+- [Theme accessibility audit](qa/theme-accessibility-audit.md) — WCAG contrast ratios, color-blindness review, reduced-motion status.
+- [Offline capability map](qa/offline-capability-map.md) — what works offline, what fails honestly, and remaining gaps.
+- [Performance measurement](qa/performance-measurement.md) — cold-start timing, frame stats caveats, permission checks.
+- [23 Nov device smoke](qa/lessons-2026-11-23-device-smoke.md) — emulator walk evidence.
 - [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.
 
 ## Maintenance

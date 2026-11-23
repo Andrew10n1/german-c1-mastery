@@ -92,4 +92,4 @@ The engine is ready; these content assets remain to add:
 - **P1** Passiv/Partizipialkonstruktionen module
 - **P2** 500+ general C1 collocations across 10 Goethe domains
 
-See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.
+The [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.

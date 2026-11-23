@@ -6,13 +6,15 @@ Source paths below are relative to `app/src/main/java/com/example/`.
 
 `MainActivity` hosts `GermanC1AppRoot`, applies the selected theme, collects `MainViewModel` state with lifecycle awareness, and defines the Compose navigation graph.
 
-- **Onboarding** — choose initial preferences and proceed into the learning flow.
-- **Session hub** (`CoachHomeScreen`) — home surface for current learning state and actions into plan/session flows.
-- **Plan** — the plan route opened from the hub flow.
-- **Session** (`SessionPlayerScreen`) — present and complete session beats.
-- **Profile** (`ProfileScreen`) — theme, learner settings, API configuration, and data controls.
+Five primary destinations (`MainActivity.topDestinationsFor`):
 
-Additional feature screens are opened from these flows rather than being primary destinations. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
+- **Heute** (`CoachHomeScreen`) — personalized daily home: featured session, adaptive focus, due-review preview, weakness, quick-speaking, prominent resume.
+- **Entdecken** (`ExploreScreen`) — authentic content, saved resources, native article reader.
+- **Sprechen** (`SpeakHomeScreen`) — live roleplay, naturalness coach with mandatory reformulation + transfer, argumentation/discussion and scenario-simulation cards.
+- **Fortschritt** (`FortschrittScreen`) — skills, evidence, weekly progress report, trends.
+- **Profil** (`ProfileScreen`) — themes ("Dein Stil"), learner settings, reminders/quiet hours, privacy/accessibility, data controls.
+
+Contextual routes, not tabs: **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
 
 ## State and actions
 
