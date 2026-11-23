@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -22,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,13 +39,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
+import com.example.domain.engine.ArgumentMove
+import com.example.domain.engine.DiscussionEngine
+import com.example.domain.engine.DiscussionTopic
 import com.example.domain.engine.RegisterOption
 import com.example.domain.engine.RepairDrillFactory
+import com.example.domain.engine.SimulationEngine
+import com.example.domain.engine.SimulationTurn
+import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.GlowHero
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
@@ -60,6 +70,10 @@ fun SpeakHomeScreen(
     onCoachNaturalness: (String, String) -> Unit,
     onSaveCorrection: (RegisterOption) -> Unit,
     onResetCoach: () -> Unit,
+    aiDiscussionTopic: DiscussionTopic? = null,
+    aiSimulationTurn: SimulationTurn? = null,
+    onGenerateDiscussionTopic: () -> Unit = {},
+    onGenerateSimulationTurn: (String, String, String, Int, String) -> Unit = { _, _, _, _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -151,6 +165,10 @@ fun SpeakHomeScreen(
         }
 
         RepairDrillCard()
+
+        DiscussionCard(aiTopic = aiDiscussionTopic, onGenerate = onGenerateDiscussionTopic)
+
+        SimulationCard(aiTurn = aiSimulationTurn, onGenerate = onGenerateSimulationTurn)
 
         NaturalnessCoachCard(
             state = naturalnessState,
@@ -293,33 +311,40 @@ private fun NaturalnessCoachCard(
     var utterance by remember { mutableStateOf("") }
     var contextDe by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<Int?>(null) }
+    var reformulation by remember { mutableStateOf("") }
+    var transfer by remember { mutableStateOf("") }
+    var stage by remember { mutableStateOf(SpeakingReformulationLoop.Stage.FEEDBACK) }
     DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
-            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach prüft, ob dein Satz so klingt, wie ein deutscher Sprecher ihn formulieren würde — und zeigt natürlichere Varianten in drei Registern.",
+            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach zeigt die wichtigsten 1–2 Punkte. " +
+                "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation (§16).",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary
         )
         when (state) {
             is NaturalnessCoachUiState.Success -> {
                 val guidance = state.guidance
-                val unnatural = guidance.unnaturalFormDe?.takeIf { it.isNotBlank() }
-                Text(
-                    if (unnatural != null) "Verständlich, aber unnatürlich: „$unnatural“" else "Klingt bereits natürlich — hier sind Register-Varianten.",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = if (unnatural != null) palette.primaryAccent else palette.tertiaryAccent
-                )
-                Text(guidance.whyDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                LaunchedEffect(guidance) {
+                    reformulation = ""
+                    transfer = ""
+                    stage = SpeakingReformulationLoop.Stage.FEEDBACK
+                }
+                SpeakingReformulationLoop.prioritize(guidance).forEach { issue ->
+                    Surface(shape = RoundedCornerShape(12.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("PRIORITÄT · ${issue.labelDe}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                            Text(issue.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                        }
+                    }
+                }
                 guidance.options.forEachIndexed { index, option ->
                     val chosen = selected == index
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
                         border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable { selected = index }
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
@@ -327,68 +352,193 @@ private fun NaturalnessCoachCard(
                         }
                     }
                 }
-                if (guidance.reusePromptDe.isNotBlank()) {
-                    Text("Wende es wieder an:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                    Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                }
-                if (state.saved) {
-                    Text(
-                        "Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = palette.tertiaryAccent
-                    )
-                } else {
-                    DsGlowButton(
-                        text = "Zum Wiederholen speichern",
-                        onClick = { selected?.let { onSave(guidance.options[it]) } },
-                        enabled = selected != null
-                    )
+                when (stage) {
+                    SpeakingReformulationLoop.Stage.DRAFT,
+                    SpeakingReformulationLoop.Stage.FEEDBACK -> {
+                        DsGlowButton(
+                            text = "Jetzt selbst neu formulieren",
+                            onClick = { stage = SpeakingReformulationLoop.Stage.REFORMULATE },
+                            modifier = Modifier.testTag("speak_begin_reformulation")
+                        )
+                    }
+                    SpeakingReformulationLoop.Stage.REFORMULATE -> {
+                        OutlinedTextField(
+                            value = reformulation,
+                            onValueChange = { reformulation = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            minLines = 2,
+                            maxLines = 4,
+                            label = { Text("Deine eigene neue Fassung") },
+                            supportingText = {
+                                if (reformulation.isNotBlank() && SpeakingReformulationLoop.isUnchanged(state.utterance, reformulation)) {
+                                    Text("Bitte verändere deinen Satz wirklich – eine Kopie zählt nicht.", color = palette.warningRed)
+                                }
+                            }
+                        )
+                        DsGlowButton(
+                            text = "Reformulierung abschicken",
+                            onClick = { stage = SpeakingReformulationLoop.Stage.TRANSFER },
+                            enabled = SpeakingReformulationLoop.canSubmit(state.utterance, reformulation),
+                            modifier = Modifier.testTag("speak_reformulation_submit")
+                        )
+                    }
+                    SpeakingReformulationLoop.Stage.TRANSFER -> {
+                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        OutlinedTextField(
+                            value = transfer,
+                            onValueChange = { transfer = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            minLines = 2,
+                            maxLines = 3,
+                            label = { Text("Deine Antwort im neuen Kontext") }
+                        )
+                        if (state.saved) {
+                            Text("Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.", style = MaterialTheme.typography.labelMedium, color = palette.tertiaryAccent)
+                        } else {
+                            DsGlowButton(
+                                text = "Zum Wiederholen speichern",
+                                onClick = { selected?.let { onSave(guidance.options[it]) } },
+                                enabled = transfer.isNotBlank() && selected != null,
+                                modifier = Modifier.testTag("speak_transfer_save")
+                            )
+                        }
+                    }
+                    SpeakingReformulationLoop.Stage.DONE -> Unit
                 }
                 DsGhostAction(
                     text = "Neuer Satz",
                     onClick = {
-                        onReset()
-                        utterance = ""
-                        contextDe = ""
-                        selected = null
+                        onReset(); utterance = ""; contextDe = ""; reformulation = ""; transfer = ""
+                        selected = null; stage = SpeakingReformulationLoop.Stage.FEEDBACK
                     }
                 )
             }
             NaturalnessCoachUiState.Loading -> {
-                // Skeleton rows, no spinner.
                 listOf(14, 64, 14).forEach { h ->
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = palette.elevatedSurface,
-                        modifier = Modifier.fillMaxWidth().height(h.dp)
-                    ) {}
+                    Surface(shape = RoundedCornerShape(8.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
                 }
             }
             else -> {
-                OutlinedTextField(
-                    value = utterance,
-                    onValueChange = { utterance = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 2,
-                    maxLines = 4,
-                    label = { Text("Dein Satz auf Deutsch") }
-                )
-                OutlinedTextField(
-                    value = contextDe,
-                    onValueChange = { contextDe = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    label = { Text("Situation (optional)") }
-                )
+                OutlinedTextField(value = utterance, onValueChange = { utterance = it }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4, label = { Text("Dein Satz auf Deutsch") })
+                OutlinedTextField(value = contextDe, onValueChange = { contextDe = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Situation (optional)") })
                 if (state is NaturalnessCoachUiState.Error) {
                     Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                 }
-                DsGlowButton(
-                    text = "Coach fragen",
-                    onClick = { selected = null; onCoach(utterance, contextDe) },
-                    enabled = utterance.isNotBlank()
-                )
+                DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(utterance, contextDe) }, enabled = utterance.isNotBlank())
             }
+        }
+    }
+}
+
+@Composable
+private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
+    val palette = LocalVibePalette.current
+    var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.first().id) }
+    val curated = remember(selectedTopicId) { DiscussionEngine.topic(selectedTopicId) }
+    val topic = aiTopic ?: curated
+    DsCard(modifier = Modifier.testTag("speak_discussion_card")) {
+        DsSectionHeader(title = "Diskussion (§19)")
+        Text(
+            "Mehrere Perspektiven, keine vorgegebene Meinung. Wähle ein Thema und vertrete bewusst auch eine Gegenposition.",
+            style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+        )
+        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            DiscussionEngine.topics.forEach { t ->
+                Surface(
+                    shape = RoundedCornerShape(99.dp),
+                    color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+                    border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.borderStroke),
+                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { selectedTopicId = t.id }
+                ) {
+                    Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
+                        color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.textSecondary,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                }
+            }
+        }
+        DsGhostAction(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
+        if (aiTopic != null) {
+            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+        }
+        topic?.perspectives?.forEach { p ->
+            Surface(shape = RoundedCornerShape(12.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(p.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    Text(p.claimDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                }
+            }
+        }
+        Text("Argumentations-Moves", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.secondaryAccent)
+        ArgumentMove.entries.take(6).forEach { move ->
+            Text("• ${move.labelDe}: ${DiscussionEngine.moveStems[move].orEmpty()}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        }
+    }
+}
+
+@Composable
+private fun SimulationCard(
+    aiTurn: SimulationTurn?,
+    onGenerate: (String, String, String, Int, String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    var selectedId by remember { mutableStateOf(SimulationEngine.scenarios.first().id) }
+    var turnIndex by remember(selectedId) { mutableStateOf(0) }
+    var learnerReply by remember { mutableStateOf("") }
+    val scenario = remember(selectedId) { SimulationEngine.scenario(selectedId) }
+    val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
+    val turn = aiTurn ?: scripted.getOrNull(turnIndex)
+    DsCard(modifier = Modifier.testTag("speak_simulation_card")) {
+        DsSectionHeader(title = "Szenario-Simulation (§20)")
+        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            SimulationEngine.scenarios.forEach { s ->
+                Surface(
+                    shape = RoundedCornerShape(99.dp),
+                    color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+                    border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.borderStroke),
+                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { selectedId = s.id; turnIndex = 0 }
+                ) {
+                    Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
+                        color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.textSecondary,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                }
+            }
+        }
+        scenario?.let { s ->
+            Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = palette.secondaryAccent)
+            turn?.let { t ->
+                Surface(shape = RoundedCornerShape(12.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
+                        t.unexpectedDevelopmentDe?.let {
+                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
+                        }
+                    }
+                }
+                if (aiTurn != null) DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+            }
+            OutlinedTextField(
+                value = learnerReply,
+                onValueChange = { learnerReply = it },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 2,
+                maxLines = 3,
+                label = { Text("Deine Reaktion auf Deutsch") }
+            )
+            DsGhostAction(
+                text = "KI antwortet als ${s.character.name}",
+                onClick = { onGenerate(s.situationDe, s.character.personalityDe, s.character.goalDe, turnIndex + 1, learnerReply) },
+                testTag = "speak_simulation_ai"
+            )
+            DsGhostAction(
+                text = "Skript-Zug weiter",
+                onClick = {
+                    turnIndex = if (turnIndex < scripted.lastIndex) turnIndex + 1 else 0
+                },
+                testTag = "speak_simulation_next"
+            )
         }
     }
 }

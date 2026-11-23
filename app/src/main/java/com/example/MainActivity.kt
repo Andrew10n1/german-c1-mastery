@@ -355,13 +355,21 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_SPEAK) {
                         val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
+                        val aiDiscussionTopic by viewModel.aiDiscussionTopic.collectAsStateWithLifecycle()
+                        val aiSimulationTurn by viewModel.aiSimulationTurn.collectAsStateWithLifecycle()
                         controlState?.let { state ->
                             SpeakHomeScreen(
                                 controlState = state,
                                 naturalnessState = naturalnessCoachState,
                                 onCoachNaturalness = viewModel::coachNaturalness,
                                 onSaveCorrection = viewModel::saveNaturalnessCorrection,
-                                onResetCoach = viewModel::resetNaturalnessCoach
+                                onResetCoach = viewModel::resetNaturalnessCoach,
+                                aiDiscussionTopic = aiDiscussionTopic,
+                                aiSimulationTurn = aiSimulationTurn,
+                                onGenerateDiscussionTopic = { viewModel.generateDiscussionTopic() },
+                                onGenerateSimulationTurn = { situation, personality, goal, turn, reply ->
+                                    viewModel.generateSimulationTurn(situation, personality, goal, turn, reply)
+                                }
                             )
                         }
                     }

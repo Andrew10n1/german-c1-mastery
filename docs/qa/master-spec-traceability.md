@@ -38,6 +38,18 @@ Hilt transform. This pass closed the six confirmed omissions:
    offline capability map, performance measurement (cold start 3.5 s), AI rate-limit/
    validation/multi-provider, and explicit voice-recording consent gate. Stack migration
    (DataStore/Media3/Retrofit/Serialization) remains an owner decision.
+10. P1 learning-depth + prior-caveat closure (23 Nov 2026):
+   - §16 speaking reformulation loop (`SpeakingReformulationLoop`): prioritized 1–2 issues,
+     mandatory reformulation (unchanged rejected), transfer gate; UI in SpeakHomeScreen.
+   - §19/§20 discussion + simulation engines (11 argument moves, multi-perspective topics,
+     dynamic characters, turn scripts) with UI cards; 7 new unit tests.
+   - Engines now also AI-backed: `GeminiC1Service.generateDiscussionTopic` +
+     `generateSimulationTurn` with strict JSON validation and curated fallback; wired via
+     MainViewModel flows; surfaces labeled "KI-generiert".
+   - Theme-switch device-timed: `ThemeSwitchDeviceTest` (connectedAndroidTest) passed on
+     emulator. Honest note: measurement includes harness + 480 ms animation on swiftshader,
+     not a frame-level figure. `SpeakingSurfacesDeviceTest` asserts the new cards render
+     on-device (passed). Voice INPUT remains a manual device pass (ASR not tappable).
 
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.

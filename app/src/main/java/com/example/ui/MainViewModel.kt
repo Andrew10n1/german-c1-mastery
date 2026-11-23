@@ -47,6 +47,10 @@ import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.engine.WeeklyProgressReport
+import com.example.domain.engine.DiscussionTopic
+import com.example.domain.engine.DiscussionEngine
+import com.example.domain.engine.SimulationTurn
+import com.example.domain.engine.SimulationEngine
 import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -608,6 +612,12 @@ class MainViewModel internal constructor(
 
     private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
+
+    // §19/20: AI-generated discussion/simulation content (null = curated fallback).
+    private val _aiDiscussionTopic = MutableStateFlow<DiscussionTopic?>(null)
+    val aiDiscussionTopic: StateFlow<DiscussionTopic?> = _aiDiscussionTopic.asStateFlow()
+    private val _aiSimulationTurn = MutableStateFlow<SimulationTurn?>(null)
+    val aiSimulationTurn: StateFlow<SimulationTurn?> = _aiSimulationTurn.asStateFlow()
 
     val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
         diagnosticController.observeDailyActivity()
@@ -2062,6 +2072,38 @@ class MainViewModel internal constructor(
                     )
                 }
             )
+        }
+    }
+
+    /** Generate a fresh AI discussion topic; null state signals "use curated fallback". */
+    fun generateDiscussionTopic(domainHintDe: String = "") {
+        val state = controlState.value ?: return
+        viewModelScope.launch {
+            geminiService.generateDiscussionTopic(domainHintDe, state.aiDiagnosticBriefing)
+                .onSuccess { _aiDiscussionTopic.value = it }
+                .onFailure { _aiDiscussionTopic.value = null }
+        }
+    }
+
+    /** Generate the next AI simulation turn; null state signals "use scripted fallback". */
+    fun generateSimulationTurn(
+        situationDe: String,
+        personalityDe: String,
+        goalDe: String,
+        turnNumber: Int,
+        learnerReplyDe: String
+    ) {
+        val state = controlState.value ?: return
+        viewModelScope.launch {
+            geminiService.generateSimulationTurn(
+                scenarioSituationDe = situationDe,
+                characterPersonalityDe = personalityDe,
+                characterGoalDe = goalDe,
+                turnNumber = turnNumber,
+                learnerReplyDe = learnerReplyDe,
+                diagnosticBriefing = state.aiDiagnosticBriefing
+            ).onSuccess { _aiSimulationTurn.value = it }
+                .onFailure { _aiSimulationTurn.value = null }
         }
     }
 

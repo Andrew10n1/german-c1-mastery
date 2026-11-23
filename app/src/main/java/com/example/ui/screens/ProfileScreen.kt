@@ -1035,6 +1035,7 @@ private fun StylePill(
     val dotColor = style.accent ?: palette.primaryAccent
     Row(
         modifier = Modifier
+            .testTag("style_pill_${style.id}")
             .clip(RoundedCornerShape(50))
             .background(if (selected) palette.elevatedSurface else Color.Transparent)
             .border(
