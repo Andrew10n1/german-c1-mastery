@@ -315,9 +315,13 @@ class MainViewModel internal constructor(
     private val _themeIconEnabled = MutableStateFlow(false)
     val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
 
-    init {
+    private fun startPreferenceHydration() {
         // Hydrate all persisted preferences from DataStore, then keep every cache in
         // step with subsequent writes (writes also re-emit here — idempotent).
+        // Invoked after all StateFlow fields are declared: the collectors below can
+        // emit on a Dispatchers.Default thread while the constructor is still running,
+        // so running them from an earlier init block raced field initialization
+        // (NullPointerException on _contentInterests under fast CI DataStores).
         var lastAppliedAccent: AccentStyle? = null
         var lastAppliedIcon: Boolean? = null
         viewModelScope.launch {
@@ -869,6 +873,7 @@ class MainViewModel internal constructor(
     private var creatingAdaptivePlanKey: String? = null
 
     init {
+        startPreferenceHydration()
         if (initializeBackgroundTasks) {
             launchStartupJobs()
         }
