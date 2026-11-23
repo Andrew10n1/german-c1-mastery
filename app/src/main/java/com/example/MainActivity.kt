@@ -501,7 +501,9 @@ fun GermanC1AppRoot(
                             onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
                             onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
                             onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
-                            onEvaluateWriting = viewModel::evaluateWriting,
+                            onEvaluateWriting = { text, topic, isRevision, previous ->
+                                viewModel.evaluateWriting(text, topic, isRevision, previous)
+                            },
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {

@@ -180,7 +180,7 @@ fun VisualSessionBeat(
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
-    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
@@ -282,11 +282,17 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_PRODUCTION -> {
-                        renderVisualProductionBeat(beat, adaptiveProductionEvalState, pillarColor,
-                            onEvaluateAdaptiveProduction, onResetAdaptiveProductionEval, {
-                                onBeatCompleted(beat.id, beat.beatType.name)
-                            },
-                            writingEvalState, onEvaluateWriting, onSaveWritingSubmission)
+                        renderVisualProductionBeat(
+                            beat = beat,
+                            evalState = adaptiveProductionEvalState,
+                            pillarColor = pillarColor,
+                            onEvaluate = onEvaluateAdaptiveProduction,
+                            onReset = onResetAdaptiveProductionEval,
+                            onComplete = { onBeatCompleted(beat.id, beat.beatType.name) },
+                            writingEvalState = writingEvalState,
+                            onEvaluateWriting = onEvaluateWriting,
+                            onSaveWritingSubmission = onSaveWritingSubmission
+                        )
                     }
                     VisualBeatType.VISUAL_SITUATION -> {
                         renderVisualSituationBeat(beat, situationEvalState, pillarColor,
@@ -1289,7 +1295,7 @@ private fun renderVisualProductionBeat(
     onReset: () -> Unit,
     onComplete: () -> Unit,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
-    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
 ) {
     val palette = LocalVibePalette.current
@@ -1367,7 +1373,7 @@ private fun renderVisualProductionBeat(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
-                        onEvaluateWriting(textToEval, prompt.topic)
+                        onEvaluateWriting(textToEval, prompt.topic, rewriteMode, if (rewriteMode) originalDraft else null)
                     },
                     modifier = Modifier.weight(1f),
                     mood = pillarMood(beat.targetPillar),

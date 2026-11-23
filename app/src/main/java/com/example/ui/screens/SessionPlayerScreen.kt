@@ -101,7 +101,7 @@ fun SessionPlayerScreen(
     onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
     onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
     onResetAuthenticAssessment: () -> Unit = {},
-    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,

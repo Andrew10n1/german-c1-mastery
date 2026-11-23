@@ -2073,7 +2073,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun evaluateWriting(userText: String, topic: String) {
+    fun evaluateWriting(userText: String, topic: String, isRevision: Boolean = false, previousDraft: String? = null) {
         val state = controlState.value ?: return
         if (userText.isBlank()) {
             _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
@@ -2081,6 +2081,66 @@ class MainViewModel internal constructor(
         }
         viewModelScope.launch {
             _writingState.value = WritingEvalUiState.Loading
+            // WS05: revision-aware path — a rewrite goes through submitWritingRevision so the
+            // previous draft, its scores and the addressedPreviousFeedback check are used (§17),
+            // instead of the blind one-shot evaluator.
+            if (isRevision && previousDraft != null) {
+                val adaptivePrompt = com.example.domain.model.AdaptiveProductionPrompt(
+                    promptId = "writing-revision-${topic.hashCode()}",
+                    promptIndex = 0,
+                    skill = com.example.domain.model.C1SkillDomain.WRITING,
+                    titleDe = topic,
+                    contextDe = topic,
+                    instructionDe = "Überarbeite deinen Text zum Thema. Adressiere die frühere Rückmeldung konkret.",
+                    targetObjectiveDe = "Überarbeitung mit erkennbarem Fortschritt gegenüber der ersten Fassung."
+                )
+                val firstRound = com.example.domain.engine.WritingRevisionRound(
+                    roundNumber = 1,
+                    draft = previousDraft,
+                    assessment = com.example.domain.model.AdaptiveProductionAssessment(
+                        scorePercent = 0,
+                        dimensionScores = emptyMap(), feedbackDe = "", nextStepDe = "",
+                        evaluatorVersion = "previous-session", confidence = 0f
+                    ),
+                    addressedPreviousFeedback = null,
+                    dimensionDeltas = emptyMap(),
+                    overallDelta = null
+                )
+                val result = diagnosticController.submitWritingRevision(adaptivePrompt, firstRound, userText.trim())
+                result.fold(
+                    onSuccess = { step ->
+                        val a = step.round.assessment
+                        _writingState.value = WritingEvalUiState.Success(
+                            result = WritingDiagnosticResult(
+                                estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
+                                c1Score = a.scorePercent,
+                                upgradedText = step.round.draft,
+                                diagnosticFeedback = a.feedbackDe,
+                                detectedArchetypes = emptyList(),
+                                transformations = emptyList(),
+                                dimensionScores = a.dimensionScores,
+                                confidence = a.confidence
+                            ),
+                            roundNumber = step.round.roundNumber,
+                            isRevision = true
+                        )
+                    },
+                    onFailure = { err ->
+                        diagnosticController.recordInvalidEvaluation(
+                            observationId = "writing_revision_failure_${System.currentTimeMillis()}",
+                            taskType = "WRITING_REVISION",
+                            itemVersion = "writing-c1-v1",
+                            pillar = C1Pillar.RHETORIK,
+                            promptId = topic,
+                            rawFailure = err.localizedMessage ?: "AI revision assessment failed"
+                        )
+                        _writingState.value = WritingEvalUiState.Error(
+                            err.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden."
+                        )
+                    }
+                )
+                return@launch
+            }
             val result = geminiService.evaluateAndUpgradeWriting(
                 userText = userText.trim(),
                 topicPrompt = topic,
