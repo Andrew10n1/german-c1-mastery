@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,9 +50,12 @@ fun VisualMemoryCard(
             }
             VisualMemoryBatteryBar(stabilityDays, pillarColor, modifier = Modifier.fillMaxWidth())
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (onSpeak != null) Button(onClick = onSpeak, modifier = Modifier.weight(1f)) { Text("Anhören") }
-                Button(onClick = { onRate(3) }, modifier = Modifier.weight(1f)) { Text("Gewusst") }
-                Button(onClick = { onRate(1) }, modifier = Modifier.weight(1f)) { Text("Nochmal") }
+                // Tight content padding + single-line labels: default Button
+                // padding (24dp each side) squeezed weighted buttons until
+                // labels broke mid-word on device ("Gewuss t").
+                if (onSpeak != null) Button(onClick = onSpeak, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Anhören", maxLines = 1, softWrap = false) }
+                Button(onClick = { onRate(3) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Gewusst", maxLines = 1, softWrap = false) }
+                Button(onClick = { onRate(1) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Nochmal", maxLines = 1, softWrap = false) }
             }
         }
     }
