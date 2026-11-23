@@ -64,6 +64,14 @@ jobs:
       - name: Run unit tests, lint, and release assembly
         run: scripts/ci-gradle-retry.sh --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
 
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.sha }}
+          path: app/build/test-results/
+          if-no-files-found: ignore
+
       - name: Save Robolectric jar cache
         if: success() && steps.m2cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
