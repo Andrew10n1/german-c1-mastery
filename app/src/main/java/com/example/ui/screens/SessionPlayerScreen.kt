@@ -89,6 +89,9 @@ fun SessionPlayerScreen(
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
+    onAssessVocabulary: (C1VocabCard, String, String, (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit) -> Unit = { _, _, _, done ->
+        done(Result.failure(IllegalStateException("Bewertung ist hier nicht verfügbar.")))
+    },
     onRecordRepoStep: (String, String) -> Unit,
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
@@ -368,6 +371,7 @@ fun SessionPlayerScreen(
                         onEvaluateSpontaneous = onEvaluateSpontaneous,
                         onResetSpontaneousEval = onResetSpontaneousEval,
                         onRateSrsCard = onRateSrsCard,
+                        onAssessVocabulary = onAssessVocabulary,
                         onRecordRepoStep = onRecordRepoStep,
                         onRecordMediaMission = onRecordMediaMission,
                         onSubmitQuizProbe = onSubmitQuizProbe,

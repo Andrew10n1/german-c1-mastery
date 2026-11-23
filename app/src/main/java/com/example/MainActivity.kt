@@ -447,6 +447,7 @@ fun GermanC1AppRoot(
                             onResetSpontaneousEval = {
                                 viewModel.resetSpontaneousEval()
                             },
+                            onAssessVocabulary = viewModel::assessVocabularyProduction,
                             onRateSrsCard = { card, quality ->
                                 viewModel.rateSrsCard(card, quality)
                             },

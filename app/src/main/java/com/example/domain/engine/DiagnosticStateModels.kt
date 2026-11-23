@@ -122,7 +122,9 @@ data class PrioritizedSrsCard(
     val retrievabilityPercent: Int = 90,
     val roiScore: Float,
     val priorityScore: Float,
-    val controllerTag: String
+    val controllerTag: String,
+    val masteryStage: com.example.domain.vocabulary.VocabularyMasteryStage = com.example.domain.vocabulary.VocabularyMasteryStage.NEW,
+    val reviewPriorityTier: Int = 5
 )
 
 data class ParetoSummary(
