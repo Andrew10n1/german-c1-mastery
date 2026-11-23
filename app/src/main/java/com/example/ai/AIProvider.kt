@@ -25,6 +25,10 @@ data class AIRequest(
     /** Bounded retries on transient failures (0 = single attempt). */
     val maxRetries: Int = 2,
     val timeoutMillis: Long = 60_000L,
+    /** Optional provider id for multi-provider routing (default = Gemini). */
+    val providerId: String = "gemini",
+    /** Optional structured-output validator; returning false triggers a retry. */
+    val validate: ((String) -> Boolean)? = null,
 )
 
 /** Structured result plus an honest, estimate-only token-cost figure. */
@@ -63,6 +67,11 @@ class GeminiAIProvider(
         require(request.audio == null || request.audio.size <= 10 * 1024 * 1024) {
             "Audio input exceeds the 10 MB limit."
         }
+        // Multi-provider routing: delegate to a registered provider when requested.
+        if (request.providerId != "gemini") {
+            val delegate = AIProviderRegistry.get(request.providerId)
+            if (delegate != null && delegate !== this) return delegate.generate(request)
+        }
         val inputTokens = estimateTokens(request.prompt)
         var attempt = 0
         var lastError: Throwable? = null
@@ -72,6 +81,12 @@ class GeminiAIProvider(
                     generateJson(request.prompt, request.audio, request.model, request.temperature)
                 }
                 if (text.isBlank()) throw IOException("AI returned an empty response.")
+                // §36 structured-output validation: a failed validation is retried
+                // (it counts as a transient failure), not silently accepted.
+                val validator = request.validate
+                if (validator != null && !validator(text)) {
+                    throw IOException("AI output failed validation.")
+                }
                 val outputTokens = estimateTokens(text)
                 totalEstimatedTokens.addAndGet((inputTokens + outputTokens).toLong())
                 return AIResponse(
@@ -87,6 +102,13 @@ class GeminiAIProvider(
                 lastError = timeout
             } catch (error: Exception) {
                 lastError = error
+                // §36 rate-limit handling: honour a Retry-After hint when present.
+                if (isRateLimit(error) && attempt < request.maxRetries) {
+                    val waitMs = parseRetryAfterMs(error.message) ?: (1_000L * (attempt + 1))
+                    delay(waitMs.coerceAtMost(8_000L))
+                    attempt++
+                    continue
+                }
             }
             attempt++
             if (attempt <= request.maxRetries) {
@@ -97,8 +119,27 @@ class GeminiAIProvider(
         throw lastError ?: IOException("AI generation failed after ${request.maxRetries + 1} attempts.")
     }
 
+    private fun isRateLimit(error: Exception): Boolean {
+        val msg = error.message.orEmpty().lowercase()
+        return msg.contains("429") || msg.contains("rate") || msg.contains("quota") || msg.contains("resource exhausted")
+    }
+
+    private fun parseRetryAfterMs(message: String?): Long? {
+        val m = Regex("retry[- ]?after[: ]*(\\d+)", RegexOption.IGNORE_CASE).find(message.orEmpty())
+        return m?.groupValues?.get(1)?.toLongOrNull()?.times(1_000L)
+    }
+
     /** Rough ~4 chars/token estimate; clearly an estimate, never billed as exact. */
     private fun estimateTokens(text: String): Int = (text.length / 4).coerceAtLeast(1)
+}
+
+/** Registry for multi-provider routing (§36). Providers register under an id; the
+ *  default "gemini" provider is always available. */
+object AIProviderRegistry {
+    private val providers = mutableMapOf<String, AIProvider>("gemini" to GeminiAIProvider())
+    fun register(id: String, provider: AIProvider) { providers[id] = provider }
+    fun get(id: String): AIProvider? = providers[id]
+    fun ids(): Set<String> = providers.keys.toSet()
 }
 
 /** Adapts an [AIProvider] to the narrow JSON-client seam used by [GeminiC1Service]. */

@@ -136,6 +136,8 @@ fun ProfileScreen(
     onToggleReducedMotion: (Boolean) -> Unit = {},
     saveRecordingsLocally: Boolean = true,
     onToggleSaveRecordingsLocally: (Boolean) -> Unit = {},
+    voiceRecordingConsent: Boolean = false,
+    onToggleVoiceRecordingConsent: (Boolean) -> Unit = {},
     remindersEnabled: Boolean = true,
     onToggleRemindersEnabled: (Boolean) -> Unit = {},
     reminderHour: Int = 19,
@@ -738,6 +740,31 @@ fun ProfileScreen(
                     selected = saveRecordingsLocally,
                     palette = palette,
                     onClick = { onToggleSaveRecordingsLocally(!saveRecordingsLocally) }
+                )
+            }
+            Spacer(Modifier.height(DsSpace.xs))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Sprachaufnahme erlauben (§38)",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = "Explizite Zustimmung zur Nutzung des Mikrofons für Sprechübungen. Widerrufbar.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                SelectablePill(
+                    label = if (voiceRecordingConsent) "Zugestimmt" else "Ausstehend",
+                    selected = voiceRecordingConsent,
+                    palette = palette,
+                    onClick = { onToggleVoiceRecordingConsent(!voiceRecordingConsent) }
                 )
             }
         }

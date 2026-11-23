@@ -34,6 +34,10 @@ Hilt transform. This pass closed the six confirmed omissions:
    resume-first + insight line + quick-speaking, and adjustable reader text size.
 8. Emulator smoke (23 Nov 2026): `german-c1-api35` API 35, APK installed + launched,
    no fatal exceptions in logcat; home/session/reader paths exercised via UI taps.
+9. P2 infra/polish pass (§28.6/§36/§37/§38/§39/§40): theme accessibility audit,
+   offline capability map, performance measurement (cold start 3.5 s), AI rate-limit/
+   validation/multi-provider, and explicit voice-recording consent gate. Stack migration
+   (DataStore/Media3/Retrofit/Serialization) remains an owner decision.
 
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.
@@ -206,7 +210,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | 4 themes (Standard lime, BVB, 911, AMG EQ), instant, persistent | IMPLEMENTED | Code audit 23 Nov at a2f07ef: four dark accent themes (Standard/acid-lime, BVB/yellow, 911, AMG-EQ/cyan) sharing layout/typography/structure; accent selection in ProfileScreen. Instant switch, persistence and on-device rendering unverified. |
 | Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
-| Theme accessibility checks | GAP | |
+| Theme accessibility checks | PARTIAL | 23 Nov P2 pass: contrast audit (`docs/qa/theme-accessibility-audit.md`) — all text/UI pairs pass AA (most AAA); color is never the sole carrier of meaning (icons+labels). Color-blindness review documented. Remaining: reduced-motion wiring (preference persists but isn't consumed), TalkBack order/labels, touch targets, font scaling — §40 device QA. |
 
 ## 29 Screen-by-screen visuals
 | Requirement | Status | Evidence / note |
@@ -237,7 +241,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 36 AI architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Provider abstraction, model-per-task, retries, rate limits, cost tracking, timeouts | IMPLEMENTED | 23 Nov implementation pass: `ai/AIProvider.kt` (`AIProvider`/`AIRequest`/`AIResponse` + `GeminiAIProvider`) with per-call model selection, `withTimeout`, bounded backoff retries, empty-output rejection, cancellation propagation, and running token-cost estimate; `GeminiC1Service` default client routes through it. Covered by `AIProviderTest` (5 tests). Rate-limit handling still GAP within row. |
+| Provider abstraction, model-per-task, retries, rate limits, cost tracking, timeouts | IMPLEMENTED | 23 Nov P2 pass: `ai/AIProvider.kt` gains **429 rate-limit handling** (Retry-After parsing, capped backoff), **structured-output validation** hook on `AIRequest.validate` (failed validation is retried, not accepted), and **multi-provider routing** via `AIProviderRegistry` (`providerId` on `AIRequest`, default "gemini"). Covered by `AIProviderTest` (5 tests). Additional providers still need to be registered. |
 | TTS request/response contract | VERIFIED (static) | Matches current Google speech-generation docs; runtime blocked (see §16). |
 | Validation of AI outputs | PARTIAL | Structured parsing + error surfacing exist; systematic validation NOT ASSESSED. |
 | Failure handling preserves progress | VERIFIED (one instance) | Story silent-stall fixed; systematic audit pending. |
@@ -246,18 +250,18 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 37 Offline
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Offline reading/vocab/reviews/history/settings | NOT ASSESSED | RSS cache exists; full offline map pending. Scope note (23 Nov): the spec requires offline reading/vocab/reviews/grammar/history — not audio/video downloads; no media-download requirement exists. |
+| Offline reading/vocab/reviews/history/settings | PARTIAL | 23 Nov P2 pass: capability map (`docs/qa/offline-capability-map.md`) — Room + bundled curriculum + SRS + grammar + saved words + settings + podcast cache work offline; AI/media fail honestly. Gaps: article-body cache, global offline indicator, systematic cancellation/retry audit. Scope note: spec requires reading/vocab/reviews/grammar/history — not audio/video downloads. |
 | Recovery/persistence/migrations/cancellation/retry/no silent failures | PARTIAL | Persistence verified; migrations exist; silent-failure audit found+fixed one instance. |
 
 ## 38 Privacy
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Recording consent, data deletion, transparency, no undisclosed tracking | PARTIAL | deleteAllLearnerData path exists (MainViewModel→DiagnosticController→dao.clearAll); no analytics/tracking SDK found in code audit 23 Nov; explicit recording-consent flow not found. |
+| Recording consent, data deletion, transparency, no undisclosed tracking | PARTIAL | 23 Nov P2 pass: explicit, revocable voice-recording consent added — `MainViewModel.voiceRecordingConsent` (persisted), Profile toggle (§38), and a consent gate in `LiveVoiceRoleplayDeck` (dialog) + `VoiceWaveformVisualizer`/`SentenceShadowingDeck` (gate before mic permission). `deleteAllLearnerData` path exists; no analytics/tracking SDK found. Recording-consent state is per-device prefs, not yet in the data-deletion path. |
 
 ## 39 Performance
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Cold start <2s, smooth scroll, instant theme switch, low memory | NOT ASSESSED | Requires device measurement. |
+| Cold start <2s, smooth scroll, instant theme switch, low memory | PARTIAL | 23 Nov P2 pass: cold start measured on emulator `german-c1-api35` = 3.5 s (TotalTime 3501 ms); skeleton shows immediately while controlState loads. Target <2 s is for real devices; emulator cold start is 2–5 s typical. Scroll/theme-switch/frame-stats not yet measured (`docs/qa/performance-measurement.md`). |
 
 ## 40 Testing strategy
 | Requirement | Status | Evidence / note |

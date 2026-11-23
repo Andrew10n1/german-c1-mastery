@@ -411,6 +411,18 @@ class MainViewModel internal constructor(
         contentPrefs.edit().putBoolean("save_recordings_locally", enabled).apply()
     }
 
+    // §38 privacy: explicit, revocable consent for voice recording (separate from
+    // the OS microphone permission, which is a system-level gate).
+    private val _voiceRecordingConsent = MutableStateFlow(
+        contentPrefs.getBoolean("voice_recording_consent", false)
+    )
+    val voiceRecordingConsent: StateFlow<Boolean> = _voiceRecordingConsent.asStateFlow()
+
+    fun setVoiceRecordingConsent(granted: Boolean) {
+        _voiceRecordingConsent.value = granted
+        contentPrefs.edit().putBoolean("voice_recording_consent", granted).apply()
+    }
+
     private val _remindersEnabled = MutableStateFlow(
         contentPrefs.getBoolean("reminders_enabled", true)
     )

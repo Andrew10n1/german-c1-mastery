@@ -47,7 +47,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -91,6 +95,13 @@ fun LiveVoiceRoleplayDeck(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         )
     }
+    val consentPrefs = remember(context) {
+        context.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
+    }
+    var voiceConsent by remember {
+        mutableStateOf(consentPrefs.getBoolean("voice_recording_consent", false))
+    }
+    var showConsentDialog by remember { mutableStateOf(false) }
 
     val permLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -114,6 +125,31 @@ fun LiveVoiceRoleplayDeck(
         animationSpec = infiniteRepeatable(tween(750, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "orbPulse"
     )
+
+    if (showConsentDialog) {
+        AlertDialog(
+            onDismissRequest = { showConsentDialog = false },
+            title = { Text("Sprachaufnahme (§38)") },
+            text = {
+                Text(
+                    "Für Sprechübungen nutzt die App das Mikrofon. Aufnahmen werden nur nach deiner " +
+                        "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
+                        "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    voiceConsent = true
+                    consentPrefs.edit().putBoolean("voice_recording_consent", true).apply()
+                    showConsentDialog = false
+                    permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                }) { Text("Zustimmen") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConsentDialog = false }) { Text("Nicht jetzt") }
+            }
+        )
+    }
 
     Column(
         modifier = modifier
@@ -374,6 +410,7 @@ fun LiveVoiceRoleplayDeck(
                                     persona = liveController.activePersona,
                                     customContextPrompt = scenarioContextHint
                                 )
+                                !voiceConsent -> showConsentDialog = true
                                 else -> permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                             }
                         },

@@ -603,6 +603,7 @@ fun GermanC1AppRoot(
                         val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
                         val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
+                        val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
                         val remindersEnabled by viewModel.remindersEnabled.collectAsStateWithLifecycle()
                         val reminderHour by viewModel.reminderHour.collectAsStateWithLifecycle()
                         val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
@@ -658,6 +659,8 @@ fun GermanC1AppRoot(
                                 onToggleReducedMotion = viewModel::setReducedMotion,
                                 saveRecordingsLocally = saveRecordingsLocally,
                                 onToggleSaveRecordingsLocally = viewModel::setSaveRecordingsLocally,
+                                voiceRecordingConsent = voiceRecordingConsent,
+                                onToggleVoiceRecordingConsent = viewModel::setVoiceRecordingConsent,
                                 remindersEnabled = remindersEnabled,
                                 onToggleRemindersEnabled = viewModel::setRemindersEnabled,
                                 reminderHour = reminderHour,

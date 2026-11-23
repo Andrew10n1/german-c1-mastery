@@ -44,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -348,8 +349,16 @@ fun SentenceShadowingDeck(
                             speechController.stopListening()
                         } else if (hasRecordPerm) {
                             speechController.startListening()
-                        } else {
+                        } else if (context.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
+                                .getBoolean("voice_recording_consent", false)) {
                             micPermLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        } else {
+                            // §38: explicit consent required first; grant it in Profile → Datenschutz.
+                            android.widget.Toast.makeText(
+                                context,
+                                "Bitte zuerst in Profil → Datenschutz der Sprachaufnahme zustimmen.",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
                         }
                     },
                     shape = RoundedCornerShape(12.dp),
