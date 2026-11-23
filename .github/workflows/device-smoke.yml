@@ -82,6 +82,22 @@ jobs:
             adb exec-out screencap -p > emulator-shots/emulator_05_scrolled.png
             adb shell uiautomator dump /sdcard/scrolled_ui.xml
             adb pull /sdcard/scrolled_ui.xml emulator-shots/scrolled_ui.xml
+            # Persistence probe (#22): two beats were completed via Weiter above.
+            # Force-stop, relaunch cold, re-enter the session: the completed SRS
+            # beat must stay completed (next pending beat pinned, not beat 1).
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl
+            sleep 3
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl -c android.intent.category.LAUNCHER 1
+            sleep 30
+            adb exec-out screencap -p > emulator-shots/persist_00_home_after_restart.png
+            adb shell uiautomator dump /sdcard/persist_home_ui.xml
+            adb pull /sdcard/persist_home_ui.xml emulator-shots/persist_home_ui.xml
+            python3 tools/emulator/tap_start.py emulator-shots/persist_home_ui.xml
+            sleep 25
+            adb exec-out screencap -p > emulator-shots/persist_01_session_after_restart.png
+            adb shell uiautomator dump /sdcard/persist_session_ui.xml
+            adb pull /sdcard/persist_session_ui.xml emulator-shots/persist_session_ui.xml
+            python3 tools/emulator/persist_verdict.py
             adb logcat -d > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence

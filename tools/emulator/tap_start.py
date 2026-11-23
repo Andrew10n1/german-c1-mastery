@@ -1,5 +1,6 @@
 import re, subprocess, sys
-xml = open('emulator-shots/home_ui.xml', encoding='utf-8').read()
+dump_path = sys.argv[1] if len(sys.argv) > 1 else 'emulator-shots/home_ui.xml'
+xml = open(dump_path, encoding='utf-8').read()
 target = None
 for tag in re.findall(r'<node[^>]*/?>', xml):
     text_m = re.search(r'text="([^"]*)"', tag)
@@ -8,7 +9,7 @@ for tag in re.findall(r'<node[^>]*/?>', xml):
         target = bounds_m
         break
 if not target:
-    with open('emulator-shots/route_verdict.txt', 'w') as f:
+    with open('emulator-shots/route_verdict.txt', 'a') as f:
         f.write('FAIL: Heute start button (Session beginnen) not found on home screen\n')
     sys.exit(0)
 x = (int(target.group(1)) + int(target.group(3))) // 2

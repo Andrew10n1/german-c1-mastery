@@ -1,0 +1,25 @@
+import re, sys
+
+def texts(path):
+    xml = open(path, encoding='utf-8').read()
+    return set(re.findall(r'text="([^"]*)"', xml))
+
+# After the walk above, beats 1 (SRS burst, pillar nomen_verb) and 2 (blind
+# listening) were completed. A persisted relaunch must NOT pin beat 1 again.
+# Beat 1's body tells: the SRS deck counter "1/3" and the rating row.
+session = texts('emulator-shots/persist_session_ui.xml')
+home = texts('emulator-shots/persist_home_ui.xml')
+
+beat1_markers = {'Anhören', 'Gewusst', 'Nochmal', '1/3'}
+replayed = beat1_markers & session
+in_session = any('Weiter' in t for t in session)
+
+lines = []
+if not in_session:
+    lines.append('FAIL: after force-stop + relaunch the session route did not open (no Weiter control found)')
+elif replayed:
+    lines.append('FAIL: completed SRS beat pinned again after restart (markers: %s) - completion not persisted' % sorted(replayed))
+else:
+    lines.append('PASS: session resumed after force-stop; completed SRS beat not replayed (next pending beat pinned)')
+open('emulator-shots/persistence_verdict.txt', 'w').write('\n'.join(lines) + '\n')
+print('\n'.join(lines))
