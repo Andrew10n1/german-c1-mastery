@@ -107,7 +107,7 @@ jobs:
             # asserts playback position advances. Podcast path only: proves
             # decoder/player progress, not audible sound, and not generated TTS.
             # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest --no-daemon --stacktrace
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace
             adb logcat -d > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence

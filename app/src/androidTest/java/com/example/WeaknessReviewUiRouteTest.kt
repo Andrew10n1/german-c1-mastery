@@ -1,0 +1,79 @@
+package com.example
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.data.local.AppDatabase
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * On-screen seeded journey for the weakness-review route:
+ * a PENDING, due adaptive review task for the SPEAKING skill is seeded into the
+ * app's own Room database; the app's reactive control state must surface it as
+ * the remediation objective on the Speak destination.
+ *
+ * Scope limit: proves the UI journey home -> Speak renders the seeded weakness
+ * review objective from the real database. It does not cover the session
+ * interrupt-resume walk, which remains open.
+ */
+@RunWith(AndroidJUnit4::class)
+class WeaknessReviewUiRouteTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun seededWeaknessReviewSurfacesOnSpeakDestination() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val db = AppDatabase.getInstance(context)
+        val now = System.currentTimeMillis()
+        val objective = "Artikel in der Wiederholung sicher bestimmen."
+        runBlocking {
+            db.diagnosticDao().upsertAdaptiveLearningTask(
+                AdaptiveLearningTaskEntity(
+                    taskId = "task-ui-review-1",
+                    planId = "plan-ui-1",
+                    skillId = "SPEAKING",
+                    targetPillarId = "GRAMMAR",
+                    evidenceCount = 2,
+                    evidenceSummaryDe = "Zwei Fehler bei Artikelwahl.",
+                    objectiveDe = objective,
+                    scaffoldingLevel = 1,
+                    taskConstraintDe = "Nur bestimmte Artikel.",
+                    successCriteriaDe = "Mindestens 80 Prozent korrekt.",
+                    minimumScorePercent = 80,
+                    maxAttempts = 3,
+                    retryRuleDe = "Bei Fehler erneut versuchen.",
+                    delayedTransferTaskDe = "Transferaufgabe nach 24 Stunden.",
+                    transferDelayHours = 24,
+                    interventionType = "REVIEW",
+                    stage = "REVIEW",
+                    cycleNumber = 1,
+                    attemptedCount = 0,
+                    correctCount = 0,
+                    dueAt = now - 60_000L,
+                    status = "PENDING",
+                    sourceResourceTitle = null,
+                    sourceResourceUrl = null,
+                    sourceResourceSummary = null,
+                    createdAt = now - 3_600_000L,
+                    updatedAt = now - 3_600_000L
+                )
+            )
+        }
+
+        composeRule.onNodeWithText("Speak").performClick()
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText(objective).assertIsDisplayed()
+    }
+}
