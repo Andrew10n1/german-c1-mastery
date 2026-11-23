@@ -45,6 +45,21 @@ findings instead of fixing them; no fabricated sources; every change validated a
 - Standalone library now 8 passages / 7 domains (was 6 / 6, automotive-heavy per audit).
 - Word counts synchronized to actual text length; JSON validated; integrity tests pass.
 
+## WS07 — Authentic listening
+- Status: **COMPLETE (labels, URLs, feeds)**. Committed 23 Nov 2026.
+- Missions: honest provenance label on every mission ("KI-generierte Übungsaufgabe; Audio läuft
+  über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript"); the two fake
+  YouTube-search "externalUrl" values replaced with verified publisher landing pages
+  (auto-motor-und-sport.de/podcast, rasenfunk.de).
+- Feeds: c1_content_sources.json rebuilt on a no-fabrication basis. Live-verified with HTTP 200
+  + audio enclosures: tagesschau-in-100-Sekunden (100 enclosures), SWR2 Wissen (1308), DLF Der Tag
+  (100). Three feeds that could not be verified live (Rasenfunk, AMS Moove, BR Radiowissen) were
+  demoted to curated landing-page entries WITHOUT feed URLs — a guessed feed URL is exactly the
+  defect WS07 exists to remove.
+- Per-pack documentation rule: no UI consumer exists for the immersion check fields
+  (checkQuestionDe / activeReactionPromptDe / sampleSovereignReactionDe) — documented instead of
+  built (UI = WS08 scope). Segment replay UI likewise deferred to WS08.
+
 ## WS03 — Grammar rebuild
 - Status: PENDING. Note: `d9e20dd` (Windows machine) already added Relativsatz/Passiv visual
   modules — verify against current code before re-fixing.
