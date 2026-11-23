@@ -117,6 +117,25 @@ fun ProfileScreen(
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
     onRemoveSavedWord: (String) -> Unit = {},
+    audioSpeed: Float = 1.0f,
+    onSelectAudioSpeed: (Float) -> Unit = {},
+    feedbackIntensity: String = "Ausgewogen",
+    onSelectFeedbackIntensity: (String) -> Unit = {},
+    speakingIntensity: String = "Ausgewogen",
+    onSelectSpeakingIntensity: (String) -> Unit = {},
+    reviewFrequencyDays: Int = 1,
+    onSelectReviewFrequencyDays: (Int) -> Unit = {},
+    preferredFormats: Set<String> = setOf("Story", "Infografik", "Medien"),
+    onTogglePreferredFormat: (String) -> Unit = {},
+    reducedMotion: Boolean = false,
+    onToggleReducedMotion: (Boolean) -> Unit = {},
+    saveRecordingsLocally: Boolean = true,
+    onToggleSaveRecordingsLocally: (Boolean) -> Unit = {},
+    remindersEnabled: Boolean = true,
+    onToggleRemindersEnabled: (Boolean) -> Unit = {},
+    reminderHour: Int = 19,
+    onSelectReminderHour: (Int) -> Unit = {},
+    quietHoursLabel: String = "22:00 – 07:00",
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -348,6 +367,170 @@ fun ProfileScreen(
         }
 
         DsCard {
+            DsSectionHeader(title = "Lerneinstellungen")
+            Text(
+                text = "Passe Intensität, Taktung und Medienformate an (§25.2).",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+
+            Text(
+                text = "Audio-Tempo (${String.format(java.util.Locale.US, "%.2f", audioSpeed)}×)",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                listOf(0.85f to "0.85×", 1.0f to "1.0×", 1.15f to "1.15×", 1.30f to "1.30×").forEach { (speed, label) ->
+                    SelectablePill(
+                        label = label,
+                        selected = kotlin.math.abs(audioSpeed - speed) < 0.05f,
+                        palette = palette,
+                        onClick = { onSelectAudioSpeed(speed) }
+                    )
+                }
+            }
+
+            Text(
+                text = "Feedback-Intensität",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                listOf("Kompakt", "Ausgewogen", "Rigoros").forEach { intensity ->
+                    SelectablePill(
+                        label = intensity,
+                        selected = feedbackIntensity.equals(intensity, ignoreCase = true),
+                        palette = palette,
+                        onClick = { onSelectFeedbackIntensity(intensity) }
+                    )
+                }
+            }
+
+            Text(
+                text = "Sprech-Fokus",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                listOf("Niedrig", "Ausgewogen", "Fokus Sprechen").forEach { intensity ->
+                    SelectablePill(
+                        label = intensity,
+                        selected = speakingIntensity.equals(intensity, ignoreCase = true),
+                        palette = palette,
+                        onClick = { onSelectSpeakingIntensity(intensity) }
+                    )
+                }
+            }
+
+            Text(
+                text = "Wiederholungs-Taktung",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                listOf(1 to "Täglich", 2 to "Alle 2 Tage", 7 to "Wöchentlich").forEach { (days, label) ->
+                    SelectablePill(
+                        label = label,
+                        selected = reviewFrequencyDays == days,
+                        palette = palette,
+                        onClick = { onSelectReviewFrequencyDays(days) }
+                    )
+                }
+            }
+
+            Text(
+                text = "Bevorzugte Formate",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                listOf("Story" to "Geschichten", "Infografik" to "Infografiken", "Medien" to "Echte Medien").forEach { (fmt, label) ->
+                    SelectablePill(
+                        label = label,
+                        selected = fmt in preferredFormats,
+                        palette = palette,
+                        onClick = { onTogglePreferredFormat(fmt) }
+                    )
+                }
+            }
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Lern-Erinnerungen (§31)")
+            Text(
+                text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Tägliche Erinnerung",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = if (remindersEnabled) "Aktiviert" else "Pausiert",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                SelectablePill(
+                    label = if (remindersEnabled) "Aktiv" else "Pausiert",
+                    selected = remindersEnabled,
+                    palette = palette,
+                    onClick = { onToggleRemindersEnabled(!remindersEnabled) }
+                )
+            }
+            if (remindersEnabled) {
+                Spacer(Modifier.height(DsSpace.xs))
+                Text(
+                    text = "Uhrzeit",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    listOf(8 to "08:00", 12 to "12:00", 18 to "18:00", 19 to "19:00", 20 to "20:00").forEach { (h, label) ->
+                        SelectablePill(
+                            label = label,
+                            selected = reminderHour == h,
+                            palette = palette,
+                            onClick = { onSelectReminderHour(h) }
+                        )
+                    }
+                }
+                Spacer(Modifier.height(DsSpace.xs))
+                Text(
+                    text = "Ruhezeiten: $quietHoursLabel (keine Mitteilungen)",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
+        DsCard {
             DsSectionHeader(title = "Themenkontext")
             Text(
                 text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
@@ -433,6 +616,64 @@ fun ProfileScreen(
                         onClick = { onToggleInterest(topic) }
                     )
                 }
+            }
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Barrierefreiheit & Datenschutz")
+            Text(
+                text = "Einstellungen für Darstellung und lokale Speicherung.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Animationen reduzieren",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = "Schont Ressourcen und minimiert Bewegungseffekte",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                SelectablePill(
+                    label = if (reducedMotion) "Aktiv" else "Inaktiv",
+                    selected = reducedMotion,
+                    palette = palette,
+                    onClick = { onToggleReducedMotion(!reducedMotion) }
+                )
+            }
+            Spacer(Modifier.height(DsSpace.xs))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Sprachaufnahmen lokal speichern",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = "Audio zur Selbstkontrolle behalten",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                SelectablePill(
+                    label = if (saveRecordingsLocally) "Aktiv" else "Inaktiv",
+                    selected = saveRecordingsLocally,
+                    palette = palette,
+                    onClick = { onToggleSaveRecordingsLocally(!saveRecordingsLocally) }
+                )
             }
         }
 

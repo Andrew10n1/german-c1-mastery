@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.ProficiencyProfileSnapshot
+import com.example.domain.engine.WeeklyProgressReport
+import com.example.domain.model.C1SkillDomain
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
@@ -52,6 +57,7 @@ fun FortschrittScreen(
     streakDays: Int = 0,
     dailyActivity: List<DailyActivityEntity> = emptyList(),
     learningObservations: List<LearningObservationEntity> = emptyList(),
+    weeklyProgressReport: WeeklyProgressReport? = null,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -64,6 +70,11 @@ fun FortschrittScreen(
             subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
             trailing = { StyleCrest(style = accentStyle) }
         )
+
+        // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
+        weeklyProgressReport?.let { report ->
+            WeeklyProgressCard(report = report)
+        }
 
         // Evaluated proficiency only; never XP, minutes or completions
         if (proficiencyProfile.validScoredSkillCount == 0 &&
@@ -278,6 +289,120 @@ private fun MiniRing(
                 ),
                 color = palette.textPrimary
             )
+        }
+    }
+}
+
+@Composable
+private fun WeeklyProgressCard(report: WeeklyProgressReport) {
+    val palette = LocalVibePalette.current
+    DsCard {
+        DsSectionHeader(title = "Wochenbericht (7 Tage)")
+        Text(
+            text = report.noteDe,
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .background(palette.elevatedSurface, RoundedCornerShape(12.dp))
+                    .padding(DsSpace.sm),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "${report.totalValidAssessments}",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                Text(
+                    text = "Bewertungen",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .background(palette.elevatedSurface, RoundedCornerShape(12.dp))
+                    .padding(DsSpace.sm),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "${report.transferDemonstrations}",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.tertiaryAccent
+                )
+                Text(
+                    text = "Transferbelege",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
+        if (report.skills.isNotEmpty()) {
+            Spacer(Modifier.height(DsSpace.xs))
+            report.skills.forEach { skillSummary ->
+                val skillName = C1SkillDomain.fromId(skillSummary.skillId)?.labelDe ?: skillSummary.skillId
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = skillName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Text(
+                            text = "${skillSummary.averageScorePercent}%",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        if (skillSummary.deltaPoints != null) {
+                            val delta = skillSummary.deltaPoints
+                            val (prefix, deltaColor) = when {
+                                delta > 0 -> "+$delta" to palette.tertiaryAccent
+                                delta < 0 -> "$delta" to palette.warningRed
+                                else -> "±0" to palette.textSecondary
+                            }
+                            Text(
+                                text = prefix,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = deltaColor
+                            )
+                        }
+                    }
+                }
+                DsLinearProgress(
+                    progress = (skillSummary.averageScorePercent / 100f).coerceIn(0f, 1f),
+                    mood = DsMood.PRIMARY
+                )
+            }
+        }
+
+        if (report.skillsWithoutEvidence.isNotEmpty()) {
+            Spacer(Modifier.height(DsSpace.xs))
+            val missingLabels = report.skillsWithoutEvidence.mapNotNull {
+                C1SkillDomain.fromId(it)?.labelDe
+            }.joinToString(", ")
+            if (missingLabels.isNotBlank()) {
+                Text(
+                    text = "Noch ohne Belege diese Woche: $missingLabels",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
         }
     }
 }

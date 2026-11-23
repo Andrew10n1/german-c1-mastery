@@ -365,11 +365,13 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val weeklyProgressReport by viewModel.weeklyProgressReport.collectAsStateWithLifecycle()
                         FortschrittScreen(
                             proficiencyProfile = remember(state) { state.toProficiencyProfile() },
                             streakDays = state.streakDays,
                             dailyActivity = dailyActivity,
                             learningObservations = learningObservations,
+                            weeklyProgressReport = weeklyProgressReport,
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
                         )
@@ -589,6 +591,17 @@ fun GermanC1AppRoot(
                         val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
                         val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
                         val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
+                        val audioSpeed by viewModel.audioSpeedBias.collectAsStateWithLifecycle()
+                        val feedbackIntensity by viewModel.feedbackIntensity.collectAsStateWithLifecycle()
+                        val speakingIntensity by viewModel.speakingIntensity.collectAsStateWithLifecycle()
+                        val reviewFrequencyDays by viewModel.reviewFrequencyDays.collectAsStateWithLifecycle()
+                        val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
+                        val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
+                        val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
+                        val remindersEnabled by viewModel.remindersEnabled.collectAsStateWithLifecycle()
+                        val reminderHour by viewModel.reminderHour.collectAsStateWithLifecycle()
+                        val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
+                        val quietHoursEnd by viewModel.quietHoursEnd.collectAsStateWithLifecycle()
                         val storyAppContext = LocalContext.current.applicationContext
                         val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
@@ -626,6 +639,25 @@ fun GermanC1AppRoot(
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,
                                 onRemoveSavedWord = viewModel::removeSavedWord,
+                                audioSpeed = audioSpeed,
+                                onSelectAudioSpeed = viewModel::setCommanderAudioSpeed,
+                                feedbackIntensity = feedbackIntensity,
+                                onSelectFeedbackIntensity = viewModel::setFeedbackIntensity,
+                                speakingIntensity = speakingIntensity,
+                                onSelectSpeakingIntensity = viewModel::setSpeakingIntensity,
+                                reviewFrequencyDays = reviewFrequencyDays,
+                                onSelectReviewFrequencyDays = viewModel::setReviewFrequencyDays,
+                                preferredFormats = preferredFormats,
+                                onTogglePreferredFormat = viewModel::togglePreferredFormat,
+                                reducedMotion = reducedMotion,
+                                onToggleReducedMotion = viewModel::setReducedMotion,
+                                saveRecordingsLocally = saveRecordingsLocally,
+                                onToggleSaveRecordingsLocally = viewModel::setSaveRecordingsLocally,
+                                remindersEnabled = remindersEnabled,
+                                onToggleRemindersEnabled = viewModel::setRemindersEnabled,
+                                reminderHour = reminderHour,
+                                onSelectReminderHour = viewModel::setReminderHour,
+                                quietHoursLabel = "${String.format(java.util.Locale.US, "%02d:00", quietHoursStart)} – ${String.format(java.util.Locale.US, "%02d:00", quietHoursEnd)}",
                                 modifier = Modifier.weight(1f)
                             )
                         }

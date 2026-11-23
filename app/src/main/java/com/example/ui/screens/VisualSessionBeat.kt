@@ -1253,10 +1253,17 @@ private fun renderVisualProductionBeat(
 ) {
     val palette = LocalVibePalette.current
     beat.writingPrompt?.let { prompt ->
-        var draft by remember(prompt.id) { mutableStateOf("") }
         var originalDraft by remember(prompt.id) { mutableStateOf("") }
+        var revisedDraft by remember(prompt.id) { mutableStateOf("") }
         var rewriteMode by remember(prompt.id) { mutableStateOf(false) }
         var showModel by remember(prompt.id) { mutableStateOf(false) }
+        var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
+        var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
+
+        val activeText = if (rewriteMode) revisedDraft else originalDraft
+        val wordCount = activeText.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+        val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
+
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -1268,107 +1275,128 @@ private fun renderVisualProductionBeat(
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("C1 SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.topic, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                     Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
             }
+
+            // Original draft reference card when in rewrite mode
+            if (rewriteMode && originalDraft.isNotBlank()) {
+                DsCard {
+                    Text("DEINE ERSTE FASSUNG (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                    Text(originalDraft, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                }
+            }
+
             OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
+                value = if (rewriteMode) revisedDraft else originalDraft,
+                onValueChange = {
+                    if (rewriteMode) revisedDraft = it else originalDraft = it
+                },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Deine eigene Fassung") }
+                label = { Text(if (rewriteMode) "Überarbeitete Fassung (eigenständige Korrektur)" else "Deine eigene Fassung (Erster Entwurf)") }
             )
+
+            if (isUnchanged) {
+                Text(
+                    text = "Bitte passe deinen Text anhand des Feedbacks an, bevor du die Überarbeitung bewertest.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.warningRed
+                )
+            }
+
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 DsGlowButton(
-                    text = if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback",
+                    text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
-                        if (!rewriteMode) originalDraft = draft
-                        onEvaluateWriting(draft, prompt.topic)
+                        val textToEval = if (rewriteMode) revisedDraft else originalDraft
+                        onEvaluateWriting(textToEval, prompt.topic)
                     },
                     modifier = Modifier.weight(1f),
                     mood = pillarMood(beat.targetPillar),
-                    enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords
+                    enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
                 )
                 DsGhostAction(
-                    text = if (showModel) "Muster ausblenden" else "Muster prüfen",
+                    text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
                     onClick = { showModel = !showModel },
                     modifier = Modifier.weight(1f)
                 )
-                if (!rewriteMode) {
+                if (rewriteMode) {
                     DsGhostAction(
-                        text = "Neu schreiben",
-                        onClick = {
-                            val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
-                            if (initialResult != null) {
-                                onSaveWritingSubmission(
-                                    prompt.id,
-                                    prompt.writingType,
-                                    originalDraft.ifBlank { draft },
-                                    null,
-                                    initialResult
-                                )
-                                draft = ""
-                                rewriteMode = true
-                                showModel = false
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    )
-                } else {
-                    DsGhostAction(
-                        text = "Erste Fassung",
+                        text = "Zurück zu Entwurf",
                         onClick = { rewriteMode = false },
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
+
             when (writingEvalState) {
                 is WritingEvalUiState.Loading -> CircularProgressIndicator()
                 is WritingEvalUiState.Error -> Text(writingEvalState.message, color = palette.warningRed)
                 is WritingEvalUiState.Success -> {
                     val result = writingEvalState.result
+                    if (!rewriteMode) {
+                        initialResult = result
+                    } else {
+                        revisionResult = result
+                    }
+
                     DsCard {
-                            Text("STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                            Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                        val isRevision = rewriteMode && initialResult != null && revisionResult != null
+                        val header = if (isRevision) {
+                            val delta = result.c1Score - (initialResult?.c1Score ?: result.c1Score)
+                            val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
+                            "REASSESSMENT (RUNDE 2) · ${result.c1Score}/100 ($deltaPrefix Pkt.)"
+                        } else {
+                            "STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100"
+                        }
+
+                        Text(header, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                        Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+
+                        if (result.transformations.isNotEmpty()) {
+                            Text("Empfohlene Umformungen:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                             result.transformations.take(4).forEach {
                                 Text("${it.ruleTag}: ${it.originalPhrase} → ${it.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             }
+                        }
+
+                        if (!rewriteMode) {
                             DsGlowButton(
-                                text = if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen",
+                                text = "Jetzt eigenständig überarbeiten",
                                 onClick = {
-                                    if (rewriteMode) {
-                                        onSaveWritingSubmission(
-                                            prompt.id,
-                                            prompt.writingType,
-                                            originalDraft.ifBlank { draft },
-                                            draft,
-                                            result
-                                        )
-                                        onComplete()
-                                    } else {
-                                        draft = result.upgradedText
-                                        rewriteMode = true
-                                        onSaveWritingSubmission(
-                                            prompt.id,
-                                            prompt.writingType,
-                                            originalDraft.ifBlank { draft },
-                                            result.upgradedText,
-                                            result
-                                        )
-                                    }
+                                    revisedDraft = originalDraft
+                                    rewriteMode = true
                                 },
                                 mood = pillarMood(beat.targetPillar)
                             )
+                        } else {
+                            DsGlowButton(
+                                text = "Schreibzyklus abschließen",
+                                onClick = {
+                                    onSaveWritingSubmission(
+                                        prompt.id,
+                                        prompt.writingType,
+                                        originalDraft,
+                                        revisedDraft,
+                                        result
+                                    )
+                                    onComplete()
+                                },
+                                mood = pillarMood(beat.targetPillar)
+                            )
+                        }
                     }
                 }
                 WritingEvalUiState.Idle -> Unit
             }
+
             if (showModel) {
                 DsCard {
-                        Text("MUSTER NACH ERSTER FASSUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                        Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                    Text("C1-MUSTERSTRUKTUR (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                 }
             }
         }

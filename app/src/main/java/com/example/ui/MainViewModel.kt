@@ -44,6 +44,7 @@ import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.domain.engine.WeeklyProgressReport
 import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +52,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -225,6 +227,9 @@ class MainViewModel private constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val learningObservations: StateFlow<List<LearningObservationEntity>> = diagnosticController.observeLearningObservations()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val weeklyProgressReport: StateFlow<WeeklyProgressReport?> = learningObservations
+        .map { diagnosticController.weeklyProgressReport() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val generatedContentVersions: StateFlow<List<GeneratedContentVersionEntity>> =
         diagnosticController.observeGeneratedContentVersions()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -314,6 +319,129 @@ class MainViewModel private constructor(
     val learnerProfile: StateFlow<String> = _learnerProfile.asStateFlow()
     private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
     val learnerDataDeletionError: StateFlow<String?> = _learnerDataDeletionError.asStateFlow()
+
+    val audioSpeedBias: StateFlow<Float> = _commanderConfig.map { it.audioSpeedBias }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 1.0f)
+
+    private val _feedbackIntensity = MutableStateFlow(
+        contentPrefs.getString("feedback_intensity", "Ausgewogen") ?: "Ausgewogen"
+    )
+    val feedbackIntensity: StateFlow<String> = _feedbackIntensity.asStateFlow()
+
+    fun setFeedbackIntensity(intensity: String) {
+        _feedbackIntensity.value = intensity
+        contentPrefs.edit().putString("feedback_intensity", intensity).apply()
+    }
+
+    private val _speakingIntensity = MutableStateFlow(
+        contentPrefs.getString("speaking_intensity", "Ausgewogen") ?: "Ausgewogen"
+    )
+    val speakingIntensity: StateFlow<String> = _speakingIntensity.asStateFlow()
+
+    fun setSpeakingIntensity(intensity: String) {
+        _speakingIntensity.value = intensity
+        contentPrefs.edit().putString("speaking_intensity", intensity).apply()
+    }
+
+    private val _reviewFrequencyDays = MutableStateFlow(
+        contentPrefs.getInt("review_frequency_days", 1)
+    )
+    val reviewFrequencyDays: StateFlow<Int> = _reviewFrequencyDays.asStateFlow()
+
+    fun setReviewFrequencyDays(days: Int) {
+        _reviewFrequencyDays.value = days
+        contentPrefs.edit().putInt("review_frequency_days", days).apply()
+    }
+
+    private val _preferredFormats = MutableStateFlow(
+        contentPrefs.getStringSet("preferred_formats", setOf("Story", "Infografik", "Medien")) ?: setOf("Story", "Infografik", "Medien")
+    )
+    val preferredFormats: StateFlow<Set<String>> = _preferredFormats.asStateFlow()
+
+    fun togglePreferredFormat(format: String) {
+        val current = _preferredFormats.value
+        val updated = if (format in current) {
+            if (current.size > 1) current - format else current
+        } else {
+            current + format
+        }
+        _preferredFormats.value = updated
+        contentPrefs.edit().putStringSet("preferred_formats", updated).apply()
+    }
+
+    private val _reducedMotion = MutableStateFlow(
+        contentPrefs.getBoolean("reduced_motion", false)
+    )
+    val reducedMotion: StateFlow<Boolean> = _reducedMotion.asStateFlow()
+
+    fun setReducedMotion(enabled: Boolean) {
+        _reducedMotion.value = enabled
+        contentPrefs.edit().putBoolean("reduced_motion", enabled).apply()
+    }
+
+    private val _saveRecordingsLocally = MutableStateFlow(
+        contentPrefs.getBoolean("save_recordings_locally", true)
+    )
+    val saveRecordingsLocally: StateFlow<Boolean> = _saveRecordingsLocally.asStateFlow()
+
+    fun setSaveRecordingsLocally(enabled: Boolean) {
+        _saveRecordingsLocally.value = enabled
+        contentPrefs.edit().putBoolean("save_recordings_locally", enabled).apply()
+    }
+
+    private val _remindersEnabled = MutableStateFlow(
+        contentPrefs.getBoolean("reminders_enabled", true)
+    )
+    val remindersEnabled: StateFlow<Boolean> = _remindersEnabled.asStateFlow()
+
+    private val _reminderHour = MutableStateFlow(
+        contentPrefs.getInt("reminder_hour", 19)
+    )
+    val reminderHour: StateFlow<Int> = _reminderHour.asStateFlow()
+
+    private val _quietHoursStart = MutableStateFlow(
+        contentPrefs.getInt("quiet_hours_start", 22)
+    )
+    val quietHoursStart: StateFlow<Int> = _quietHoursStart.asStateFlow()
+
+    private val _quietHoursEnd = MutableStateFlow(
+        contentPrefs.getInt("quiet_hours_end", 7)
+    )
+    val quietHoursEnd: StateFlow<Int> = _quietHoursEnd.asStateFlow()
+
+    fun setRemindersEnabled(enabled: Boolean) {
+        _remindersEnabled.value = enabled
+        contentPrefs.edit().putBoolean("reminders_enabled", enabled).apply()
+        updateReminderSchedule()
+    }
+
+    fun setReminderHour(hour: Int) {
+        _reminderHour.value = hour
+        contentPrefs.edit().putInt("reminder_hour", hour).apply()
+        updateReminderSchedule()
+    }
+
+    fun setQuietHours(start: Int, end: Int) {
+        _quietHoursStart.value = start
+        _quietHoursEnd.value = end
+        contentPrefs.edit().putInt("quiet_hours_start", start).putInt("quiet_hours_end", end).apply()
+        updateReminderSchedule()
+    }
+
+    private fun updateReminderSchedule() {
+        if (!initializeBackgroundTasks) return
+        val config = com.example.notification.NotificationPreferences(
+            remindersEnabled = _remindersEnabled.value,
+            reminderHour = _reminderHour.value,
+            quietHoursStartHour = _quietHoursStart.value,
+            quietHoursEndHour = _quietHoursEnd.value
+        )
+        try {
+            com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)
+        } catch (_: Exception) {
+            // WorkManager may be uninitialized in some test harnesses
+        }
+    }
     val offlineAssessmentQueue: StateFlow<List<OfflineAssessmentQueueEntity>> =
         diagnosticController.observeOfflineAssessmentQueue()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
