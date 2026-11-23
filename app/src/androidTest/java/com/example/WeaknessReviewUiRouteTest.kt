@@ -82,8 +82,25 @@ class WeaknessReviewUiRouteTest {
             composeRule.onAllNodesWithTag("nav_speak").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("nav_speak").performClick()
-        composeRule.waitUntil(timeoutMillis = 30_000) {
-            composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()
+        try {
+            composeRule.waitUntil(timeoutMillis = 30_000) {
+                composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (e: Throwable) {
+            // Diagnostics in the failure message itself (CI captures the gradle
+            // test output): what the DAO sees for this task and what the Speak
+            // destination actually rendered.
+            val daoCheck = runBlocking {
+                db.diagnosticDao().getAdaptiveLearningTask("task-ui-review-1")
+                    ?.let { "present skill=${it.skillId} pillar=${it.targetPillarId} intervention=${it.interventionType} stage=${it.stage} status=${it.status} dueAt=${it.dueAt}" }
+                    ?: "MISSING"
+            }
+            val tree = try {
+                composeRule.onRoot(useUnmergedTree = true).printToString()
+            } catch (t: Throwable) {
+                "tree-unavailable: ${t.message}"
+            }
+            throw AssertionError("Objective not shown. dao=$daoCheck\n$tree", e)
         }
         composeRule.onNodeWithText(objective).assertIsDisplayed()
     }
