@@ -1039,14 +1039,14 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         )
         assertTrue("fresh install queue must not be empty", state.dailySessionQueue.isNotEmpty())
 
-        var activeIndex by androidx.compose.runtime.mutableIntStateOf(-1)
+        val activeIndexState = androidx.compose.runtime.mutableIntStateOf(-1)
         compose.setContent {
             GermanC1Theme {
-                if (activeIndex >= 0) {
+                if (activeIndexState.intValue >= 0) {
                     // key() forces a fresh composition scope per beat so every
                     // remember(queue)/remember(beat.id) re-initializes, exactly
                     // like a fresh navigation to that beat.
-                    androidx.compose.runtime.key(activeIndex) {
+                    androidx.compose.runtime.key(activeIndexState.intValue) {
                     SessionPlayerScreen(
                         controlState = state,
                         initialBeatIndex = activeIndex,
@@ -1075,7 +1075,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         }
 
         state.dailySessionQueue.forEachIndexed { index, beat ->
-            compose.runOnIdle { activeIndex = index }
+            compose.runOnIdle { activeIndexState.intValue = index }
             repeat(3) { settle() }
             val tree = compose.onRoot(useUnmergedTree = true).printToString()
             val label = "beat[$index] type=${beat.beatType} pillar=${beat.targetPillar.id} " +

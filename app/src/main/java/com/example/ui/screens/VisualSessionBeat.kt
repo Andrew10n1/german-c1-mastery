@@ -218,6 +218,19 @@ fun VisualSessionBeat(
             ) {
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
+                val gatePass = beatHasRenderableContent(
+                    beat,
+                    moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
+                )
+                android.util.Log.w(
+                    "BeatDiag",
+                    "dispatch id=${beat.id} type=${beat.beatType} visual=$visualBeatType " +
+                        "isAuth=$isAuthenticStage gate=$gatePass srs=${beat.srsCards.size} " +
+                        "ex=${beat.personalizedExercise != null} prompts=${beat.adaptiveProductionPrompts.size} " +
+                        "repo=${beat.repoUnit?.unit?.id} reading=${beat.readingPassage != null} " +
+                        "authStage=${beat.authenticLessonStageId} media=${beat.mediaMission != null}/${beat.authenticListeningMission != null} " +
+                        "writing=${beat.writingPrompt != null}"
+                )
                 if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
@@ -241,11 +254,7 @@ fun VisualSessionBeat(
                             )
                         }
                     }
-                } else if (!beatHasRenderableContent(
-                        beat,
-                        moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
-                    )
-                ) {
+                } else if (!gatePass) {
                     // Fresh install / cold start: the queue holds beats whose
                     // payloads are not loaded yet. Honest state, never blank.
                     VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor)
