@@ -1,0 +1,52 @@
+package com.example.domain.engine
+
+/**
+ * Place-keeping restore for the daily session player (pilot item 22).
+ *
+ * Pure decision logic, separated from storage so the scoping rules are unit
+ * testable: stored progress is honored only for the SAME local day AND the
+ * SAME queue identity (ordered beat ids). Yesterday's progress or the ids of
+ * a regenerated queue must never skip learning. This carries no mastery or
+ * activity evidence: restored beats are only skipped for navigation, the
+ * evidence writes stay on the existing beat-completion path.
+ */
+object SessionResumePlanner {
+
+    data class StoredProgress(
+        val epochDay: Long,
+        val queueSignature: String,
+        val completedBeatIds: Set<String>
+    )
+
+    data class RestorePlan(
+        val completedBeatIds: Set<String>,
+        val pinnedBeatIndex: Int,
+        val allCompleted: Boolean
+    )
+
+    fun queueSignature(queue: List<DailySessionBeat>): String =
+        queue.joinToString("|") { it.id }
+
+    fun plan(
+        stored: StoredProgress?,
+        queue: List<DailySessionBeat>,
+        todayEpochDay: Long,
+        initialBeatIndex: Int = 0
+    ): RestorePlan {
+        if (queue.isEmpty()) return RestorePlan(emptySet(), pinnedBeatIndex = -1, allCompleted = false)
+        val usable = stored != null &&
+            stored.epochDay == todayEpochDay &&
+            stored.queueSignature == queueSignature(queue)
+        if (!usable) {
+            val freshIndex = initialBeatIndex.coerceIn(0, queue.size - 1)
+            return RestorePlan(emptySet(), freshIndex, allCompleted = false)
+        }
+        val completed = stored!!.completedBeatIds.intersect(queue.map { it.id }.toSet())
+        val firstRemaining = queue.indexOfFirst { it.id !in completed }
+        return if (firstRemaining == -1) {
+            RestorePlan(completed, pinnedBeatIndex = -1, allCompleted = true)
+        } else {
+            RestorePlan(completed, firstRemaining, allCompleted = false)
+        }
+    }
+}

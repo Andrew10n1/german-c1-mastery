@@ -26,8 +26,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Create ephemeral CI debug keystore (runner-only, never committed)
+        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
+        # standard androiddebugkey credentials). Supply that file on the runner only;
+        # no real signing credential is created, changed, or uploaded.
+        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
+        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
 
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2
@@ -40,13 +47,67 @@ jobs:
             adb wait-for-device
             adb shell input keyevent 82
             adb install -r app/build/outputs/apk/debug/app-debug.apk
+            # A restored AVD snapshot can keep the PREVIOUS build's process alive;
+            # monkey would then bring the stale process forward and early frames
+            # would show the old UI. Kill any leftover process so the fresh build owns the walk.
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl
             adb shell monkey -p com.aistudio.germanc1.vxmqpl -c android.intent.category.LAUNCHER 1
-            sleep 20
+            sleep 30
             mkdir -p emulator-shots
-            adb exec-out screencap -p > emulator-shots/emulator_00_launch.png
-            sleep 10
-            adb exec-out screencap -p > emulator-shots/emulator_01_settled.png
+            adb exec-out screencap -p > emulator-shots/emulator_00_home.png
+            adb shell uiautomator dump /sdcard/home_ui.xml
+            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            python3 tools/emulator/tap_start.py
+            sleep 25
+            adb exec-out screencap -p > emulator-shots/emulator_01_player.png
+            adb shell uiautomator dump /sdcard/player_ui.xml
+            adb pull /sdcard/player_ui.xml emulator-shots/player_ui.xml
+            sleep 15
+            adb exec-out screencap -p > emulator-shots/emulator_02_player_settled.png
+            adb shell uiautomator dump /sdcard/player2_ui.xml
+            adb pull /sdcard/player2_ui.xml emulator-shots/player2_ui.xml
+            python3 tools/emulator/route_verdict.py
             adb shell dumpsys activity top | head -80 > emulator-shots/top_activity.txt || true
+            # Beat-walk probe: tap Weiter through the next beats, dump each, so a
+            # player-wide blank is distinguished from a beat-specific blank.
+            python3 tools/emulator/tap_text.py emulator-shots/player2_ui.xml "Weiter" weiter_1
+            sleep 12
+            adb exec-out screencap -p > emulator-shots/emulator_03_beat2.png
+            adb shell uiautomator dump /sdcard/beat2_ui.xml
+            adb pull /sdcard/beat2_ui.xml emulator-shots/beat2_ui.xml
+            python3 tools/emulator/tap_text.py emulator-shots/beat2_ui.xml "Weiter" weiter_2
+            sleep 12
+            adb exec-out screencap -p > emulator-shots/emulator_04_beat3.png
+            adb shell uiautomator dump /sdcard/beat3_ui.xml
+            adb pull /sdcard/beat3_ui.xml emulator-shots/beat3_ui.xml
+            # Scroll probe: if body content were placed off-viewport, swiping reveals it.
+            adb shell input swipe 540 1800 540 500
+            sleep 4
+            adb exec-out screencap -p > emulator-shots/emulator_05_scrolled.png
+            adb shell uiautomator dump /sdcard/scrolled_ui.xml
+            adb pull /sdcard/scrolled_ui.xml emulator-shots/scrolled_ui.xml
+            # Persistence probe (#22): two beats were completed via Weiter above.
+            # Force-stop, relaunch cold, re-enter the session: the completed SRS
+            # beat must stay completed (next pending beat pinned, not beat 1).
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl
+            sleep 3
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl -c android.intent.category.LAUNCHER 1
+            sleep 30
+            adb exec-out screencap -p > emulator-shots/persist_00_home_after_restart.png
+            adb shell uiautomator dump /sdcard/persist_home_ui.xml
+            adb pull /sdcard/persist_home_ui.xml emulator-shots/persist_home_ui.xml
+            python3 tools/emulator/tap_start.py emulator-shots/persist_home_ui.xml
+            sleep 25
+            adb exec-out screencap -p > emulator-shots/persist_01_session_after_restart.png
+            adb shell uiautomator dump /sdcard/persist_session_ui.xml
+            adb pull /sdcard/persist_session_ui.xml emulator-shots/persist_session_ui.xml
+            python3 tools/emulator/persist_verdict.py
+            # Podcast playback probe (free, no API key): real public RSS fetch +
+            # app-owned HybridC1AudioController stream + real MediaPlayer decode;
+            # asserts playback position advances. Podcast path only: proves
+            # decoder/player progress, not audible sound, and not generated TTS.
+            # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
+            TEST_EXIT=0; ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace; TEST_EXIT=$?; adb logcat -d > emulator-shots/logcat_tail.txt || true; exit $TEST_EXIT
 
       - name: Upload emulator evidence
         if: always()
@@ -54,3 +115,69 @@ jobs:
         with:
           name: emulator-smoke
           path: emulator-shots/
+
+  # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
+  # prerequisites preserved). Signed with the EXISTING stable project key from the repo
+  # secret - no signing identity change, update-compatible with prior stable-key builds.
+  # Artifact only: NO GitHub Release, nothing public.
+  personal-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMAN="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Fetch whisper.cpp sources (native ASR prerequisite)
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode stable project key (fail closed without it)
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$STABLE_KEYSTORE_B64" ]; then
+            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build with a throwaway key."
+            exit 1
+          fi
+          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+          test -s "$GITHUB_WORKSPACE/debug.keystore"
+
+      - name: Build Personal APK
+        run: ./gradlew assemblePersonal --no-daemon --stacktrace
+
+      - name: Verify APK (signature identity, package, native libs)
+        run: |
+          APK=app/build/outputs/apk/personal/app-personal.apk
+          test -s "$APK"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          EXPECTED_FP=$(keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android 2>/dev/null | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -1)
+          echo "stable-key SHA-256: $EXPECTED_FP"
+          "$BT/apksigner" verify --print-certs "$APK" | tee signer.txt
+          if [ -n "$EXPECTED_FP" ]; then
+            NORM=$(echo "$EXPECTED_FP" | tr -d ':' | tr 'A-F' 'a-f')
+            grep -qi "$NORM" signer.txt && echo "SIGNATURE IDENTITY MATCHES stable project key" || { echo "::error::APK not signed with the stable key"; exit 1; }
+          fi
+          "$BT/aapt" dump badging "$APK" | head -4
+          echo "--- native libraries ---"
+          unzip -l "$APK" | grep -E "lib/(arm64-v8a|armeabi-v7a|x86)" || echo "no native libs packaged"
+
+      - name: Upload Personal APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-apk
+          path: app/build/outputs/apk/personal/app-personal.apk

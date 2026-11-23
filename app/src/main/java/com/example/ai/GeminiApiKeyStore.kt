@@ -61,7 +61,7 @@ object GeminiApiKeyStore {
 
     fun requireApiKey(): String = getApiKey()
         ?.takeIf(String::isNotBlank)
-        ?: throw IllegalStateException("Add your Gemini API key in Profile > Gemini API before using AI features.")
+        ?: throw IllegalStateException("Gemini API-Schlüssel fehlt. Füge deinen Schlüssel unter Profil > Gemini API hinzu, bevor du KI-Funktionen nutzt.")
 
     fun clearApiKey() {
         val removed = preferences().edit().remove(API_KEY_KEY).commit()

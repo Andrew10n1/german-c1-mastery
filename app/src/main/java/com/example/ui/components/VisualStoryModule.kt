@@ -14,11 +14,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.VisualSceneType
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.contentColorOnAccent
 
 enum class VisualMetaphorType { TRANSFORM_FLOW, SPECTRUM, MATRIX, PIPELINE, PYRAMID, NETWORK }
 
@@ -93,7 +96,7 @@ fun VisualStoryModule(
                 Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = pillarColor.copy(alpha = 0.07f), border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.18f))) {
                     Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Surface(shape = CircleShape, color = pillarColor, modifier = Modifier.size(28.dp)) {
-                            Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = Color.White, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)) }
+                            Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = contentColorOnAccent(pillarColor), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)) }
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(step.label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -105,7 +108,7 @@ fun VisualStoryModule(
             beforeAfter?.let {
                 Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = palette.tertiaryAccent.copy(alpha = 0.08f)) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Vorher: ${it.before}", style = MaterialTheme.typography.bodySmall)
+                        Text("Vorher: ${it.before}", style = MaterialTheme.typography.bodySmall, color = palette.imprintStageText)
                         Text("Nachher: ${it.after}", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
                     }
                 }
@@ -113,7 +116,14 @@ fun VisualStoryModule(
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = pillarColor.copy(alpha = 0.1f)) {
                 Text(keyInsight, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.imprintStageText)
             }
-            Button(onClick = onSceneComplete) { Text("Abschnitt abschließen") }
+            Button(
+                onClick = onSceneComplete,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = palette.primaryAccent,
+                    contentColor = contentColorOnAccent(palette.primaryAccent)
+                ),
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) { Text("Abschnitt abschließen") }
         }
     }
 }

@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
@@ -23,7 +25,12 @@ android {
 
     // NDK configuration for whisper.cpp
     ndk {
-      abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+      // Personal build: arm64 only (every current phone). Pass -PallAbis=true for emulators / 32-bit.
+      if (project.hasProperty("allAbis")) {
+        abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+      } else {
+        abiFilters.add("arm64-v8a")
+      }
     }
   }
 
@@ -48,11 +55,18 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")
+    }
+    // Installable, R8-optimised build signed with the debug key (no upload keystore needed).
+    create("personal") {
+      initWith(getByName("release"))
+      signingConfig = signingConfigs.getByName("debugConfig")
+      matchingFallbacks += listOf("release")
     }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
@@ -74,17 +88,26 @@ android {
     includeInBundle = true
   }
 
-  // CMake configuration for whisper.cpp JNI
-  externalNativeBuild {
-    cmake {
-      path("src/main/cpp/CMakeLists.txt")
-      version = "3.22.1"
+  // CMake configuration for whisper.cpp JNI (enabled when whisper.cpp v1.5.4 is present)
+  if (file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()) {
+    externalNativeBuild {
+      cmake {
+        path("src/main/cpp/CMakeLists.txt")
+        version = "3.22.1"
+      }
     }
   }
 }
 
 ksp {
   arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+// A stuck unit test (e.g. a Robolectric idle-loop) must fail THAT test and let the
+// rest of the run produce evidence, not freeze the worker until the job times out.
+// The in-test watchdog only dumps the stack for diagnosis; this enforces.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+  timeout = Duration.ofMinutes(5)
 }
 
 // Some unused dependencies are commented out below instead of being removed.
@@ -97,7 +120,6 @@ dependencies {
   // implementation(libs.androidx.camera.core)
   // implementation(libs.androidx.camera.lifecycle)
   // implementation(libs.androidx.camera.view)
-  implementation(libs.androidx.compose.material.icons.core)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
@@ -111,7 +133,7 @@ dependencies {
   implementation(libs.androidx.navigation.compose)
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
-  // implementation(libs.coil.compose)
+  implementation(libs.coil.compose)
   // implementation(libs.converter.moshi)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.android)

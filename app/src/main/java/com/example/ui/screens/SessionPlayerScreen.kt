@@ -1,21 +1,18 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,8 +23,12 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.audio.rememberHybridC1AudioController
@@ -41,9 +42,19 @@ import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
+import com.example.ui.WordLookupUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMonoValue
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsSpace
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 @Composable
@@ -54,8 +65,23 @@ fun SessionPlayerScreen(
     situationEvalState: SituationEvalUiState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
+    authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
+    wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    restoredCompletedBeatIds: Set<String> = emptySet(),
+    onSessionBeatNavigated: (String) -> Unit = {},
+    onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
+    onPilotPuzzleSolved: (String) -> Unit = {},
+    onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
+    onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -64,6 +90,9 @@ fun SessionPlayerScreen(
     onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
+    onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
+    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onResetAuthenticAssessment: () -> Unit = {},
     onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
@@ -72,14 +101,30 @@ fun SessionPlayerScreen(
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
+    onOpenLessonArticle: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val queue = controlState.dailySessionQueue
-    val startBeat = queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
-    val completedBeats = remember(queue) { mutableStateListOf<com.example.domain.engine.DailySessionBeat>() }
+    // Place-keeping restore (pilot item 22): beats already advanced past in
+    // this same daily queue are skipped after process death, without any
+    // replay of their evidence writes.
+    val restoredIds = remember(queue) { restoredCompletedBeatIds.intersect(queue.map { it.id }.toSet()) }
+    val restoredAllCompleted = remember(queue) { queue.isNotEmpty() && restoredIds.isNotEmpty() && queue.all { it.id in restoredIds } }
+    val startBeat = remember(queue) {
+        when {
+            queue.isEmpty() -> null
+            restoredIds.isEmpty() -> queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
+            else -> queue.firstOrNull { it.id !in restoredIds }
+        }
+    }
+    val completedBeats = remember(queue) {
+        mutableStateListOf<com.example.domain.engine.DailySessionBeat>().apply {
+            addAll(queue.filter { it.id in restoredIds })
+        }
+    }
     var pinnedBeat by remember(queue) { mutableStateOf(startBeat) }
-    var stintCompleted by remember(queue) { mutableStateOf(false) }
+    var stintCompleted by remember(queue) { mutableStateOf(restoredAllCompleted) }
     var manualLapCounter by remember(queue) { mutableIntStateOf(0) }
     val scrollState = rememberScrollState()
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
@@ -100,8 +145,21 @@ fun SessionPlayerScreen(
         onExitToHome()
     }
 
+    // Authentic lesson stage begins when its beat becomes active (freeze +
+    // crash recovery); assessment state resets when the beat changes.
+    LaunchedEffect(pinnedBeat?.id) {
+        pinnedBeat?.let { beat ->
+            if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                onBeginAuthenticStage(beat.authenticLessonId!!, beat.authenticLessonStageId!!)
+            }
+            onResetAuthenticAssessment()
+        }
+    }
+
     LaunchedEffect(stintCompleted) {
-        if (stintCompleted) {
+        // A fully restored stint was already concluded before the process
+        // died; concluding again would double-count session activity.
+        if (stintCompleted && !restoredAllCompleted) {
             onConcludeStint(
                 completedBeats.size,
                 sessionStartedAtMs,
@@ -115,6 +173,7 @@ fun SessionPlayerScreen(
         pinnedBeat?.let { finished ->
             if (completedBeats.none { it.id == finished.id }) {
                 completedBeats.add(finished)
+                onSessionBeatNavigated(finished.id)
             }
         }
         val remaining = queue.filter { beat ->
@@ -133,32 +192,19 @@ fun SessionPlayerScreen(
         modifier = modifier,
         content = {
         Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-            IconButton(
-                onClick = {
-                    stopAudio()
-                    onExitToHome()
-                },
-                modifier = Modifier.testTag("session_close_btn")
-            ) {
-                Icon(Icons.Rounded.Close, contentDescription = "Session beenden")
-                }
-
-            val progress = if (queue.isEmpty()) 0f else
-                completedBeats.size.toFloat().coerceIn(0f, queue.size.toFloat()) / queue.size.toFloat()
-            LinearProgressIndicator(
-                progress = progress,
-                modifier = Modifier.fillMaxWidth().height(8.dp).testTag("session_progress_bar")
-            )
+            // Chrome lives in the wrapper header + VisualBeatTopBar (which now
+            // carries session_close_btn / session_progress_bar). A third row
+            // here stacked three progress bars on device.
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .weight(1f)
-                    .verticalScroll(scrollState)
                     .padding(vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (stintCompleted) {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                     StintCompletedCard(
                         completedCount = completedBeats.size,
                         totalSectorsCount = queue.size,
@@ -173,18 +219,65 @@ fun SessionPlayerScreen(
                         },
                         onOpenEngine = onOpenEngineSettings
                     )
+                    }
                 } else if (pinnedBeat == null) {
-                    Text(
-                        text = if (queue.isEmpty()) "Für diese Sitzung sind derzeit keine Aufgaben verfügbar." else "Die Sitzung wird vorbereitet..."
-                    )
-                    OutlinedButton(onClick = onExitToHome) { Text("Zurück") }
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
+                    DsCard {
+                        Text(
+                            text = if (queue.isEmpty()) "Für diese Sitzung sind derzeit keine Aufgaben verfügbar." else "Die Sitzung wird vorbereitet...",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary
+                        )
+                    }
+                    DsGhostAction(text = "Zurück", onClick = onExitToHome)
+                    }
                 } else {
                     val activeBeat = pinnedBeat!!
-                    VisualSessionBeat(
+                    val pilotUnitId = activeBeat.repoUnit?.unit?.id
+                    // Tri-state resume gate: null = no checkpoint (fresh start), and the beat
+                    // must not compose until the load finished, because VisualSessionBeat seeds
+                    // its section stage in remember(beat.id) at first composition. A resume value
+                    // arriving after first composition could never apply, so the restored
+                    // progress would be silently ignored and the just-completed checkpoint write
+                    // could then overwrite a more advanced live session on the next resume.
+                    var pilotResumeLoaded by remember(pilotUnitId) { mutableStateOf(pilotUnitId == null) }
+                    var pilotResumeStage by remember(pilotUnitId) { mutableStateOf<Int?>(null) }
+                    LaunchedEffect(pilotUnitId) {
+                        if (pilotUnitId != null) {
+                            pilotResumeStageLoader(pilotUnitId) { loaded ->
+                                pilotResumeStage = loaded
+                                pilotResumeLoaded = true
+                            }
+                        }
+                    }
+                    if (pilotUnitId != null && !pilotResumeLoaded) {
+                        DsCard {
+                            Text(
+                                text = "Der gespeicherte Lernstand wird geladen...",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                    } else {
+                        VisualSessionBeat(
+                        modifier = Modifier.fillMaxSize(),
                         beat = activeBeat,
                         controlState = controlState,
+                        pilotResumeStage = pilotResumeStage,
+                        onPilotStageAdvanced = onPilotStageAdvanced,
+                        onPilotMediaQuizResult = onPilotMediaQuizResult,
+                        onPilotPuzzleFirstWrong = onPilotPuzzleFirstWrong,
+                        onPilotPuzzleSolved = onPilotPuzzleSolved,
+                        onPilotRecallFirstChoice = onPilotRecallFirstChoice,
+                        onPilotContextFirstChoice = onPilotContextFirstChoice,
                         adaptiveProductionEvalState = adaptiveProductionEvalState,
                         writingEvalState = writingEvalState,
+                        authenticAssessmentState = authenticAssessmentState,
+                        wordLookupState = wordLookupState,
+                        onWordTapped = onWordTapped,
+                        onSaveTappedWord = onSaveTappedWord,
+                        onDismissWordSheet = onDismissWordSheet,
+                        audioController = audioController,
                         situationEvalState = situationEvalState,
                         spontaneousEvalState = spontaneousEvalState,
                         postSessionAdaptation = postSessionAdaptation,
@@ -192,6 +285,7 @@ fun SessionPlayerScreen(
                             onBeatCompleted(beatId, beatType)
                             advanceToNextSector()
                         },
+                        onRecordReadingResult = onRecordReadingResult,
                         onEvaluateSpontaneous = onEvaluateSpontaneous,
                         onResetSpontaneousEval = onResetSpontaneousEval,
                         onRateSrsCard = onRateSrsCard,
@@ -200,6 +294,7 @@ fun SessionPlayerScreen(
                         onSubmitQuizProbe = onSubmitQuizProbe,
                         onEvaluateSituationReply = onEvaluateSituationReply,
                         onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
+                        onSubmitAuthenticStage = onSubmitAuthenticStage,
                         onEvaluateWriting = onEvaluateWriting,
                         onSaveWritingSubmission = onSaveWritingSubmission,
                         onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
@@ -207,8 +302,10 @@ fun SessionPlayerScreen(
                         onConcludeStint = onConcludeStint,
                         onAdvanceStintCycle = onAdvanceStintCycle,
                         onOpenEngineSettings = onOpenEngineSettings,
-                        onExitToHome = onExitToHome
-                    )
+                        onExitToHome = onExitToHome,
+                        onOpenLessonArticle = onOpenLessonArticle
+                        )
+                    }
                 }
             }
         }

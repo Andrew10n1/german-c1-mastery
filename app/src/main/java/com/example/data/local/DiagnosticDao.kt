@@ -93,6 +93,9 @@ interface DiagnosticDao {
         cycleNumber: Int
     ): List<AdaptiveTaskPromptEntity>
 
+    @Query("SELECT * FROM adaptive_task_prompts ORDER BY createdAt DESC LIMIT :limit")
+    suspend fun getRecentAdaptiveTaskPrompts(limit: Int): List<AdaptiveTaskPromptEntity>
+
     @Query("DELETE FROM adaptive_task_prompts WHERE taskId = :taskId")
     suspend fun clearAdaptiveTaskPrompts(taskId: String)
 
@@ -135,6 +138,10 @@ interface DiagnosticDao {
 
     @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND isValid = 1 ORDER BY createdAt")
     suspend fun getValidObservationsForTask(taskType: String): List<LearningObservationEntity>
+
+    /** All observations of one task type regardless of validity (e.g. non-scored section checkpoints). Query-only change, no schema change. */
+    @Query("SELECT * FROM learning_observations WHERE taskType = :taskType ORDER BY createdAt")
+    suspend fun getAllObservationsForTask(taskType: String): List<LearningObservationEntity>
 
     @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND itemVersion = :itemVersion AND isValid = 1 ORDER BY createdAt")
     suspend fun getComparableLearningObservations(taskType: String, itemVersion: String): List<LearningObservationEntity>

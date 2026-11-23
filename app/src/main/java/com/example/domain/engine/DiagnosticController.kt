@@ -30,6 +30,9 @@ import com.example.data.local.PrunedContentEntity
 import com.example.data.local.ReadingMissionStepEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
 import com.example.data.local.RepoUnitProgressEntity
+import com.example.data.local.SavedVocabularyDao
+import com.example.data.local.SavedWordReviewItem
+import com.example.data.local.SavedWordSenseEntity
 import com.example.data.local.SrsCardStateEntity
 import com.example.domain.engine.ContentGate
 import com.example.domain.model.AiMutationReport
@@ -64,6 +67,7 @@ import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import org.json.JSONObject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -72,10 +76,15 @@ import java.util.UUID
 import java.security.MessageDigest
 import java.util.Locale
 
+/** Reliability of one multiple-choice tap as evidence (a measurement property, not learner confidence). */
+private const val QUIZ_EVIDENCE_RELIABILITY = 0.5f
+private const val IRT_RECALIBRATE_EVERY = 25
 private const val ADAPTIVE_TASK_PENDING = "PENDING"
 private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
 private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
 private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
+private const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
+private const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
 
 private fun normalizePromptText(value: String): String =
     value.lowercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
@@ -203,7 +212,10 @@ class DiagnosticController(
     private val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
-    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null
+    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
+    private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
+    private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
+    private val savedVocabularyDao: SavedVocabularyDao? = null
 ) {
     constructor(
         context: Context,
@@ -214,7 +226,22 @@ class DiagnosticController(
         curriculum = C1CurriculumRepository(context.applicationContext),
         geminiService = geminiService,
         learnerProfileProvider = learnerProfileProvider,
-        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao()
+        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
+        savedVocabularyDao = AppDatabase.getInstance(context.applicationContext).savedVocabularyDao(),
+        articleResourcesProvider = {
+            com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
+        },
+        // Frequency backbone for new-card introduction order (steal #6).
+        // If the asset is missing the queue silently keeps its old order -
+        // an honest degradation, never a crash.
+        vocabularyRanker = try {
+            com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(
+                context.applicationContext.assets.open("de_frequency_ranks.json")
+                    .bufferedReader().use { it.readText() }
+            )
+        } catch (e: Exception) {
+            null
+        }
     )
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -229,6 +256,20 @@ class DiagnosticController(
         val day = currentEpochDay()
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
+        // Article-track days have no persisted mission lesson: the deterministic
+        // article plan owns the queue projection, and generation stays mission-only.
+        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+            val todaysArticle = AuthenticArticleLessonEngine.selectArticle(
+                enrichedArticleResources(), WeeklyRhythm.focusSkillsForEpochDay(day), day
+            )
+            if (todaysArticle != null) {
+                // Warm the imagery write-back cache so the synchronous queue
+                // projection can render the publisher's own hero image with
+                // credit. Failures leave the honest icon-band fallback.
+                com.example.data.resource.ArticleImageEnricher.warm(listOf(todaysArticle))
+                return null
+            }
+        }
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
@@ -242,6 +283,7 @@ class DiagnosticController(
         lessonDao?.activateNext(lessonId, stageId) != null
 
     private val lessonAssessmentMutex = kotlinx.coroutines.sync.Mutex()
+    private val pilotRetentionLock = lessonAssessmentMutex // placeholder
 
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
@@ -305,6 +347,156 @@ class DiagnosticController(
 
     fun getWritingPrompts() = curriculum.getWritingPrompts()
 
+    // Topic-interest engine (doc 1 §9 P2): declared topics stay primary;
+    // engagement with tagged sources adds a gentle, capped observed boost.
+    private val topicInterestEngine = TopicInterestEngine()
+
+    /**
+     * The learner's topic-interest profile: declared topics at full weight
+     * plus observed completions on tagged source resources. Observations
+     * without a resolvable source tie are skipped, never guessed.
+     */
+    suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
+        ensureInitialized()
+        val resources = articleResourcesProvider()
+        val byUrl = resources.associateBy { it.url }
+        val byTitle = resources.associateBy { it.title }
+        val completions = mutableMapOf<String, Int>()
+        dao.getRecentLearningObservations(500)
+            .filter { it.isValid && it.scorePercent != null }
+            .forEach { observation ->
+                val raw = runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
+                    ?: return@forEach
+                val url = raw.optString("sourceUrl").ifBlank { null }
+                val title = raw.optString("sourceTitle").ifBlank { null }
+                val resource = url?.let(byUrl::get) ?: title?.let(byTitle::get) ?: return@forEach
+                resource.sourceTags.forEach { tag -> completions.merge(tag, 1, Int::plus) }
+            }
+        return topicInterestEngine.buildProfile(
+            declaredTopics = declaredTopics,
+            engagements = completions.map { (topic, count) -> TopicEngagement(topic, count) }
+        )
+    }
+
+    // Repetitive exercise structure detection (doc 1 §9 P2): advisory report
+    // over recent production prompts; the honest small-window state means
+    // callers never act on thin evidence.
+    private val exerciseStructureAnalyzer = ExerciseStructureAnalyzer()
+
+    suspend fun recentExerciseStructureReport(limit: Int = 30): ExerciseStructureReport {
+        ensureInitialized()
+        val instructions = dao.getRecentAdaptiveTaskPrompts(limit).map { it.instructionDe }
+        return exerciseStructureAnalyzer.analyze(instructions)
+    }
+
+    // Weekly progress aggregation (doc 1 §9 P2): actual performance only -
+    // valid scored observations, honest empty weeks, no invented baseline.
+    private val weeklyProgressAggregator = WeeklyProgressAggregator()
+
+    /** Performance aggregation for the rolling 7-day window ending at [now]. */
+    suspend fun weeklyProgressReport(now: Long = System.currentTimeMillis()): WeeklyProgressReport {
+        ensureInitialized()
+        val weekMillis = 7L * 24 * 60 * 60 * 1000
+        val observations = dao.getRecentLearningObservations(1000)
+        fun List<LearningObservationEntity>.between(windowStart: Long, windowEnd: Long) =
+            filter { it.createdAt in windowStart until windowEnd }.map {
+                PerformanceObservation(it.taskType, it.skillId, it.scorePercent, it.isValid, it.confidence)
+            }
+        return weeklyProgressAggregator.aggregate(
+            currentWeek = observations.between(now - weekMillis, now),
+            previousWeek = observations.between(now - 2 * weekMillis, now - weekMillis),
+            allSkillIds = C1SkillDomain.entries.map { it.id }
+        )
+    }
+
+    // Writing feedback and revision loop (doc 1 §9 P1): the caller holds the
+    // rounds, the loop computes deltas and verdicts, and every round is
+    // recorded as a valid learning observation so revision work feeds skill
+    // mastery honestly. MAX_ROUNDS_REACHED is an honest non-pass, not a fail.
+    // Loop targets follow the current difficulty profile (doc 1 §9 P2).
+    private val writingRevisionLoop = WritingRevisionLoop()
+
+    /**
+     * The learner's current difficulty profile (doc 1 §9 P2): evidence-based,
+     * CORE without enough observations, and never a scoring change - profiles
+     * steer support and session targets only; the rubric stays one standard.
+     */
+    suspend fun currentDifficultyProfile(): C1DifficultyProfile {
+        ensureInitialized()
+        val recent = dao.getRecentLearningObservations(200)
+            .filter { it.isValid && it.scorePercent != null }
+        val average = recent.takeIf { it.isNotEmpty() }
+            ?.map { requireNotNull(it.scorePercent) }
+            ?.average()
+            ?.roundToInt()
+        return C1DifficultyProfiler.select(recent.size, average)
+    }
+
+    /** Round 1 of a writing revision loop: assess the first draft. */
+    suspend fun submitWritingDraft(
+        prompt: AdaptiveProductionPrompt,
+        draft: String
+    ): Result<WritingRevisionStep> {
+        val assessed = geminiService.evaluateProductionPrompt(prompt, draft, learnerProfileProvider())
+        if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .firstRound(draft, assessed.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    /**
+     * Round N: re-assess the revised draft against the previous round. An
+     * unchanged resubmission is refused before any evaluator call is spent.
+     */
+    suspend fun submitWritingRevision(
+        prompt: AdaptiveProductionPrompt,
+        previousRound: WritingRevisionRound,
+        revisedDraft: String
+    ): Result<WritingRevisionStep> {
+        if (writingRevisionLoop.isUnchanged(previousRound.draft, revisedDraft)) {
+            return Result.failure(IllegalStateException("The revision is unchanged from the previous draft."))
+        }
+        val evaluated = geminiService.evaluateWritingRevision(
+            prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
+        )
+        if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
+        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
+            .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        recordWritingRevisionRound(prompt, step)
+        return Result.success(step)
+    }
+
+    private suspend fun recordWritingRevisionRound(
+        prompt: AdaptiveProductionPrompt,
+        step: WritingRevisionStep
+    ) {
+        val assessment = step.round.assessment
+        recordLearningObservation(
+            observationId = "writing-revision:${prompt.promptId}:round-${step.round.roundNumber}",
+            taskType = "WRITING_REVISION_ROUND",
+            itemVersion = "writing-revision-v1",
+            pillar = null,
+            scorePercent = assessment.scorePercent,
+            dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
+            rawEvidenceJson = JSONObject()
+                .put("promptId", prompt.promptId)
+                .put("roundNumber", step.round.roundNumber)
+                .put("outcome", step.outcome.name)
+                .put("dimensionDeltas", JSONObject(step.round.dimensionDeltas))
+                .put("overallDelta", step.round.overallDelta ?: JSONObject.NULL)
+                .put("addressedPreviousFeedback", step.round.addressedPreviousFeedback ?: JSONObject.NULL)
+                .put("focusDimensions", org.json.JSONArray(step.focusDimensions))
+                .put("feedbackDe", assessment.feedbackDe)
+                .put("nextStepDe", assessment.nextStepDe).toString(),
+            evaluatorVersion = assessment.evaluatorVersion,
+            confidence = assessment.confidence,
+            isValid = true,
+            promptId = prompt.promptId,
+            skillDomain = prompt.skill
+        )
+    }
+
     fun getAuthenticListeningMissions() = curriculum.getAuthenticListeningMissions()
 
     fun getReadingPassages() = curriculum.getReadingPassages()
@@ -322,6 +514,11 @@ class DiagnosticController(
     fun observeWritingSubmissions() = dao.observeWritingSubmissions()
 
     fun observeLearningObservations() = dao.observeValidLearningObservations()
+
+    /** Saved personal vocabulary feeding the session-queue merge (item 23); empty when unwired. */
+    fun observeSavedWords(): kotlinx.coroutines.flow.Flow<List<SavedWordReviewItem>> =
+        savedVocabularyDao?.observeWords()
+            ?: kotlinx.coroutines.flow.flowOf(emptyList())
 
     fun observeGeneratedContentVersions() = dao.observeGeneratedContentVersions()
 
@@ -477,6 +674,26 @@ class DiagnosticController(
         )
     }
 
+    /**
+     * Refit per-tier IRT difficulty offsets from the learner's own answer log (see [IrtCalibration]).
+     * Cheap; runs at start and every [IRT_RECALIBRATE_EVERY] answers.
+     */
+    suspend fun recalibrateIrt() {
+        val logs = dao.getSessionLogsSince(0L)
+        if (logs.isEmpty()) return
+        val pillars = dao.getAllPillarMasteryOnce()
+        if (pillars.isEmpty()) return
+        val meanTheta = PsychometricMathEngine.masteryToTheta(pillars.map { it.masteryScore }.average().toFloat())
+        PsychometricMathEngine.tierBetaOffsets =
+            IrtCalibration.fitTierOffsets(logs.map { it.difficulty to it.isCorrect }, meanTheta)
+        answersSinceCalibration = 0
+    }
+
+    private var answersSinceCalibration = 0
+
+    /** Preload bundled curriculum off the main thread (parallel parse). */
+    fun warmUpCurriculum() = curriculum.warmUp()
+
     suspend fun ensureInitialized() {
         val existingPillars = dao.getAllPillarMasteryOnce()
         val now = System.currentTimeMillis()
@@ -513,6 +730,8 @@ class DiagnosticController(
                 ErrorArchetype.entries.map { ErrorPatternEntity(it.id, 0, 0, 0L) }
             )
         }
+
+        recalibrateIrt()
 
         val existingConfig = dao.getControllerConfigOnce()
         if (existingConfig == null) {
@@ -560,14 +779,40 @@ class DiagnosticController(
         sourceResourceAccessNote = sourceResourceAccessNote
     )
 
+    /**
+     * Curated article resources with the harvested topic image written back
+     * from ArticleImageEnricher's cache (publisher og:image + publisher-name
+     * credit). Resources without a cached image pass through unchanged and
+     * keep the honest icon-band fallback.
+     */
+    private fun enrichedArticleResources(): List<com.example.data.resource.GermanLearningResource> =
+        articleResourcesProvider().map { resource ->
+            if (resource.imageUrl != null) return@map resource
+            val cached = com.example.data.resource.ArticleImageEnricher.cachedImageUrl(resource.id)
+                ?: return@map resource
+            resource.copy(
+                imageUrl = cached,
+                imageCreditDe = resource.imageCreditDe ?: resource.sourceName
+            )
+        }
+
     private fun projectAuthenticLesson(
         lesson: com.example.data.local.AuthenticLessonEntity?,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
         weakPillars: Set<C1Pillar>, day: Long
     ): List<DailySessionBeat> {
-        if (lesson == null) return AuthenticLessonEngine.todaysLesson(
-            curriculum.getAuthenticListeningMissions(), WeeklyRhythm.focusSkillsForEpochDay(day), weakPillars, day
-        )?.beats.orEmpty()
+        if (lesson == null) {
+            val focus = WeeklyRhythm.focusSkillsForEpochDay(day)
+            if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
+                AuthenticArticleLessonEngine.todaysLesson(
+                    enrichedArticleResources(), curriculum.getAuthenticListeningMissions(),
+                    focus, weakPillars, day
+                )?.let { return it.beats }
+            }
+            return AuthenticLessonEngine.todaysLesson(
+                curriculum.getAuthenticListeningMissions(), focus, weakPillars, day
+            )?.beats.orEmpty()
+        }
         val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
             ?: return emptyList()
         val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay).beats
@@ -616,7 +861,8 @@ class DiagnosticController(
         adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity> = emptyList(),
         dailyActivity: List<DailyActivityEntity> = emptyList(),
         authenticLessons: List<com.example.data.local.AuthenticLessonEntity> = emptyList(),
-        authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList()
+        authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList(),
+        savedWords: List<SavedWordSenseEntity> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -746,6 +992,14 @@ class DiagnosticController(
                     C1Pillar.MODALPARTIKELN, C1Pillar.SATZGEFUEGE -> 1.20f
                     else -> 1.0f
                 }
+                ContextTrack.UNIVERSITY -> when (pillar) {
+                    C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.SATZGEFUEGE -> 1.18f
+                    else -> 1.0f
+                }
+                ContextTrack.WORKPLACE -> when (pillar) {
+                    C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.RHETORIK -> 1.18f
+                    else -> 1.0f
+                }
                 ContextTrack.GENERAL -> 1.0f
             }
 
@@ -855,7 +1109,7 @@ class DiagnosticController(
         }
 
         // Step 2: Custom power-law SRS retrievability & desirable-difficulty ranking
-        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet)
+        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, savedWords)
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
@@ -870,7 +1124,31 @@ class DiagnosticController(
             val pillarRoi = snap?.roiScore ?: 20f
             val aiBoost = if (card.isAiGenerated) 24f else 0f
             val vitalBoost = if (snap?.isParetoVital20 == true) 22f else 0f
-            val priority = srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            // Frequency backbone: only NEW cards (st == null) get the boost,
+            // so due cards keep outranking introduction candidates.
+            val freqBoost = if (st == null) {
+                vocabularyRanker?.introductionBoost(card.expression) ?: 0f
+            } else 0f
+            // Module 1 is Critical priority: typed collocation cards enter
+            // slightly before other new cards of the same frequency. Total
+            // new-card boost stays below any due card's urgency (48f).
+            val collocationBoost = if (st == null &&
+                card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+            ) 2f else 0f
+            // Due reviews outrank introductions STRUCTURALLY, not by numeric
+            // coincidence: tier 1 is every scheduled card due now, tier 2 the new
+            // introductions (base 38 + frequency <= 8 + collocation 2), tier 3 the
+            // scheduled cards not yet due. Pillar ROI, vital and AI boosts reorder
+            // only within a tier. A pure numeric cap was not enough: adding pillarRoi
+            // to new cards let high-ROI-pillar introductions leapfrog due reviews of
+            // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
+            // exact-48 tie would have kept a new card ahead by list order.
+            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
+            val priority = when {
+                scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+                st == null -> 38f + freqBoost + collocationBoost
+                else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            }
 
             val tag = when {
                 card.isAiGenerated -> "AI Custom ROI"
@@ -1152,6 +1430,7 @@ class DiagnosticController(
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             speakingPrompts = curriculum.getSpeakingPrompts(),
+            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay
@@ -1539,10 +1818,15 @@ class DiagnosticController(
         require(latest.dueAt <= System.currentTimeMillis()) {
             "Adaptive task is not due yet."
         }
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        val priorTransferStage = when (task.stage) {
+            ADAPTIVE_STAGE_TRANSFER -> ADAPTIVE_STAGE_REMEDIATE
+            ADAPTIVE_STAGE_WEEKLY_TRANSFER -> ADAPTIVE_STAGE_TRANSFER
+            else -> null
+        }
+        if (priorTransferStage != null) {
             val priorRemediationPrompts = dao.getAdaptiveTaskPrompts(
                 task.taskId,
-                ADAPTIVE_STAGE_REMEDIATE,
+                priorTransferStage,
                 task.cycleNumber - 1
             )
             require(priorRemediationPrompts.size == 3) {
@@ -1835,11 +2119,12 @@ class DiagnosticController(
             provenance = "AI rubric assessment of the learner-submitted adaptive production response.",
             rubricVersion = C1AssessmentRubric.VERSION
         )
-        if (task.stage == ADAPTIVE_STAGE_TRANSFER) {
+        if (task.stage == ADAPTIVE_STAGE_TRANSFER || task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) {
+            val weeklyTransfer = task.stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER
             recordLearningObservation(
                 observationId = "transfer_${prompt.promptId}_$now",
-                taskType = "DELAYED_TRANSFER",
-                itemVersion = "${prompt.skill.id.lowercase()}-delayed-transfer-rubric-v1",
+                taskType = if (weeklyTransfer) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
+                itemVersion = "${prompt.skill.id.lowercase()}-${if (weeklyTransfer) "weekly" else "delayed"}-transfer-rubric-v1",
                 pillar = null,
                 scorePercent = assessment.scorePercent,
                 dimensionsJson = JSONObject(assessment.dimensionScores).toString(),
@@ -1923,7 +2208,7 @@ class DiagnosticController(
 
             val a = PsychometricMathEngine.difficultyToDiscrimination(item.difficulty, item.isAiGenerated)
             val b = PsychometricMathEngine.difficultyToBeta(item.difficulty)
-            val fisher3Pl = PsychometricMathEngine.fisherInformation3Pl(adjustedTheta, a, b, 0.22f)
+            val fisher3Pl = PsychometricMathEngine.fisherInformation3Pl(adjustedTheta, a, b, PsychometricMathEngine.GUESSING_FLOOR)
 
             val targetSuccess = (
                 0.72f + state.strategyMode.targetDifficultyBias * 0.06f -
@@ -1954,7 +2239,9 @@ class DiagnosticController(
                 else -> 1.0f
             }
 
-            val aiCustomBoost = if (item.isAiGenerated) 1.50f else 1.0f
+            // Unreviewed AI items get no selection advantage over curated items; targeted repair
+            // already earns its weight through mistakeBoost.
+            val aiCustomBoost = 1.0f
 
             fisher3Pl * challengeFit * tierAlignment * ucbExplore * roiMultiplier * mistakeBoost * aiCustomBoost
         }
@@ -2041,7 +2328,7 @@ class DiagnosticController(
             isAiSurgical = item.isAiGenerated,
             isCorrect = isCorrect,
             responseTimeMs = responseTimeMs,
-            guessingFloorC = 0.22f
+            guessingFloorC = PsychometricMathEngine.GUESSING_FLOOR
         )
 
         val newStreak = if (isCorrect) existing.recentStreak + 1 else 0
@@ -2095,7 +2382,7 @@ class DiagnosticController(
             posterior.automaticity == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
             item.difficulty <= 2 &&
             posterior.updatedMastery >= 78f &&
-            existing.recentStreak >= 2
+            existing.recentStreak >= 3
         ) {
             // Require repeated fast correct evidence; one rapid response is not proof of mastery.
             dao.upsertPrunedContent(
@@ -2130,9 +2417,10 @@ class DiagnosticController(
         )
         val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
             responseTimeMs = responseTimeMs,
-            automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
-            confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f),
+            // No learner-reported confidence or measured automaticity exists for a quiz tap:
+            // the response-time class goes into extraFields instead of invented numbers.
             extraFields = mapOf(
+                "automaticityClass" to posterior.automaticity.name,
                 "itemId" to item.id,
                 "archetypeId" to item.archetype.id,
                 "selectedIndex" to selectedIndex,
@@ -2140,6 +2428,8 @@ class DiagnosticController(
             ) +
                 (item.remediationTaskId?.let { mapOf("remediationTaskId" to it) } ?: emptyMap())
         )
+        answersSinceCalibration++
+        if (answersSinceCalibration >= IRT_RECALIBRATE_EVERY) recalibrateIrt()
         persistLearningObservation(
             LearningObservationEntity(
                 observationId = "quiz_${item.id}_$now",
@@ -2155,7 +2445,7 @@ class DiagnosticController(
                 )).toString(),
                 rawEvidenceJson = nonBinaryEvidence,
                 evaluatorVersion = "psychometric-3pl-rt-v2",
-                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidence = QUIZ_EVIDENCE_RELIABILITY,
                 isValid = true,
                 validityReason = null,
                 promptId = null,
@@ -2169,15 +2459,14 @@ class DiagnosticController(
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
-        if (stage == ADAPTIVE_STAGE_TRANSFER && taskId != null) {
+        if ((stage == ADAPTIVE_STAGE_TRANSFER || stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) && taskId != null) {
             val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
                 responseTimeMs = responseTimeMs,
-                automaticityIndex = posterior.fisherInformation.coerceIn(0f, 1f),
-                confidenceRating = posterior.fisherInformation.coerceIn(0f, 1f)
+                extraFields = mapOf("automaticityClass" to posterior.automaticity.name)
             )
             recordLearningObservation(
                 observationId = "transfer_${taskId}_${item.id}_$now",
-                taskType = "DELAYED_TRANSFER",
+                taskType = if (stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER) "WEEKLY_TRANSFER" else "DELAYED_TRANSFER",
                 itemVersion = assessmentVersion,
                 pillar = null,
                 scorePercent = if (isCorrect) 100 else 0,
@@ -2187,7 +2476,7 @@ class DiagnosticController(
                 )).toString(),
                 rawEvidenceJson = nonBinaryEvidence,
                 evaluatorVersion = "psychometric-3pl-rt-v2",
-                confidence = posterior.fisherInformation.coerceIn(0f, 1f),
+                confidence = QUIZ_EVIDENCE_RELIABILITY,
                 isValid = true,
                 skillDomain = C1SkillDomain.TRANSFER
             )
@@ -2254,6 +2543,7 @@ class DiagnosticController(
             ?: AdaptiveInterventionType.CONTRASTIVE_REPAIR
         val failedAttempts = task.attemptedCount + 1
         val switchIntervention = stage == ADAPTIVE_STAGE_TRANSFER ||
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER ||
             failedAttempts >= task.maxAttempts.coerceAtLeast(1)
         val nextTask = when {
             stage == ADAPTIVE_STAGE_REMEDIATE && score >= task.minimumScorePercent -> task.copy(
@@ -2266,6 +2556,17 @@ class DiagnosticController(
                 updatedAt = now
             )
             stage == ADAPTIVE_STAGE_TRANSFER && score >= task.minimumScorePercent -> task.copy(
+                // Spaced retrieval across days and weeks (doc 1 §9 P1): a passed
+                // 24h transfer earns a second, week-delayed transfer probe before
+                // the task completes, so retention is measured at both horizons.
+                stage = ADAPTIVE_STAGE_WEEKLY_TRANSFER,
+                cycleNumber = cycle + 1,
+                attemptedCount = 0,
+                correctCount = 0,
+                dueAt = now + WEEKLY_TRANSFER_DELAY_HOURS * 60L * 60L * 1000L,
+                updatedAt = now
+            )
+            stage == ADAPTIVE_STAGE_WEEKLY_TRANSFER && score >= task.minimumScorePercent -> task.copy(
                 attemptedCount = evidence.size,
                 correctCount = correctCount,
                 status = ADAPTIVE_TASK_COMPLETED,
@@ -2896,6 +3197,14 @@ class DiagnosticController(
         val delayedRecall = LearningEvidenceRules.isDelayedRecall(prev?.lastReviewedAt, now)
         val schedule = PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
 
+        // Saved personal vocabulary shares the SRS schedule but must not wear the
+        // placeholder pillar's taxonomy (acceptance fix): pillar-carrying writes use
+        // neutral attribution, vocabulary skill evidence stays real.
+        val savedWordCard = SavedWordSessionInjection.isSavedWordCardId(card.id)
+        val attributionPillar = if (savedWordCard) null else card.pillar
+        val attributionPillarId =
+            if (savedWordCard) SavedWordSessionInjection.PERSONAL_VOCABULARY_PILLAR_ID else card.pillar.id
+
         dao.upsertSrsState(
             SrsCardStateEntity(
                 cardId = card.id,
@@ -2917,7 +3226,7 @@ class DiagnosticController(
                 MistakeLedgerEntity(
                     mistakeKey = vocabMistakeKey,
                     sourceItemId = card.id,
-                    pillarId = card.pillar.id,
+                    pillarId = attributionPillarId,
                     archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
                     contextSnippet = "SRS lapse (${card.grammarTag})",
                     wrongChoice = card.meaningEn,
@@ -2930,17 +3239,21 @@ class DiagnosticController(
                 )
             )
         } else if (rating >= 3) {
+            // Same rule as quiz mistakes: a recurring lapse (2+ occurrences) needs two good recalls.
             dao.getMistakeByKey(vocabMistakeKey)?.takeIf { !it.isResolved }?.let { m ->
-                dao.upsertMistake(m.copy(remediationPasses = m.remediationPasses + 1, isResolved = true, lastSeenAt = now))
+                val passes = m.remediationPasses + 1
+                val required = if (m.occurrences >= 2) 2 else 1
+                dao.upsertMistake(m.copy(remediationPasses = passes, isResolved = passes >= required, lastSeenAt = now))
             }
         }
 
-        if (rating == 4 && schedule.stabilityDays >= 15f && schedule.lapses == 0) {
+        // Self-rated "easy" alone never retires a card: it takes two consecutive "easy" ratings.
+        if (rating == 4 && prev?.lastQuality == 4 && schedule.stabilityDays >= 15f && schedule.lapses == 0) {
             dao.upsertPrunedContent(
                 PrunedContentEntity(
                     contentId = card.id,
                     contentType = "VOCAB",
-                    pillarId = card.pillar.id,
+                    pillarId = attributionPillarId,
                     titleLabel = card.expression,
                     reason = "Auto-pruned (local SRS): effortless recall with ${schedule.stabilityDays.roundToInt()}d stability.",
                     minutesSaved = 2,
@@ -2960,14 +3273,15 @@ class DiagnosticController(
             sessionId = null,
             taskType = if (delayedRecall) "DELAYED_RECALL" else "SRS_RECALL",
             itemVersion = card.id,
-            pillar = card.pillar,
+            pillar = attributionPillar,
             scorePercent = score,
             dimensionsJson = JSONObject(
-                mapOf(
-                    "recallQuality" to rating,
-                    "delayedRecall" to delayedRecall,
-                    "assisted" to false
-                )
+                buildMap {
+                    put("recallQuality", rating)
+                    put("delayedRecall", delayedRecall)
+                    put("assisted", false)
+                    if (savedWordCard) put("personalVocabulary", true)
+                }
             ).toString(),
             rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "local-srs-v1",
@@ -3156,6 +3470,330 @@ class DiagnosticController(
         }
         dao.getControllerConfigOnce()?.let { cfg ->
             dao.upsertControllerConfig(updateDailyActivity(cfg, 30, 3, cfg.diagnosticCalibrated))
+        }
+    }
+
+    /**
+     * Scored READING evidence from the long-text reading card. [firstChoiceCorrect] holds the
+     * result of the first tap per question; an incomplete card records nothing.
+     * Idempotent per passage and day, so reopening the card cannot farm credit.
+     */
+    suspend fun recordReadingCardResult(
+        passageId: String,
+        pillar: C1Pillar,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        val score = ReadingCardEvidence.scorePercent(firstChoiceCorrect, totalQuestions) ?: return
+        recordLearningObservation(
+            observationId = "reading_card_${passageId}_${currentEpochDay()}",
+            taskType = "READING_CARD",
+            itemVersion = passageId,
+            pillar = pillar,
+            scorePercent = score,
+            dimensionsJson = JSONObject(mapOf(
+                "correct" to firstChoiceCorrect.values.count { it },
+                "questions" to totalQuestions,
+                "firstChoiceOnly" to true
+            )).toString(),
+            rawEvidenceJson = JSONObject().put("passageId", passageId).toString(),
+            evaluatorVersion = "reading-card-v1",
+            confidence = ReadingCardEvidence.reliability(totalQuestions),
+            isValid = true,
+            skillDomain = C1SkillDomain.READING
+        )
+    }
+
+    /**
+     * Serializes the complete retention check/write/backfill sequences. Without it,
+     * concurrent ViewModel launches race the query-before-write guard and the
+     * monotonic progress backfill: both callers pass the guard, and the second
+     * insert hits mastery-event ABORT-on-conflict, or a stage-2 backfill stale-
+     * writes flags a stage-6 backfill just raised. Controller-scoped is the right
+     * lifetime: the production controller is app-scoped, and a process restart
+     * (fresh instance) serializes by definition.
+     */
+    private val pilotRetentionMutex = kotlinx.coroutines.sync.Mutex()
+
+    /**
+     * Retention checkpoint for the staged pilot unit flow: records the highest stage the
+     * learner reached so the flow can resume at the right section after an app restart.
+     * Deliberately non-scored (isValid = false): a checkpoint is navigation evidence only
+     * and must never enter mastery or remediation scoring.
+     */
+    suspend fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
+        ensureInitialized()
+        require(unitId.isNotBlank())
+        require(reachedStage in 1..PilotSessionRetention.STAGE_FINISHED)
+        pilotRetentionMutex.withLock {
+            // Idempotence: the deterministic observation id yields a deterministic
+            // mastery-event id, and mastery-event inserts are ABORT-on-conflict, so a
+            // repeated checkpoint for the same unit+stage must be skipped before writing.
+            val observationId = PilotSessionRetention.checkpointObservationId(unitId, reachedStage)
+            val alreadyRecorded = dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION)
+                .any { it.observationId == observationId }
+            if (alreadyRecorded) return@withLock
+            recordLearningObservation(
+                observationId = observationId,
+                taskType = PilotSessionRetention.TASK_TYPE_PILOT_SECTION,
+                itemVersion = PilotSessionRetention.ITEM_VERSION_PILOT_FLOW,
+                pillar = null,
+                scorePercent = null,
+                dimensionsJson = PilotSessionRetention.checkpointDimensionsJson(unitId, reachedStage),
+                rawEvidenceJson = JSONObject().put("unitId", unitId).put("reachedStage", reachedStage).toString(),
+                evaluatorVersion = "pilot-retention-v1",
+                confidence = 1f,
+                isValid = false,
+                validityReason = PilotSessionRetention.VALIDITY_REASON_CHECKPOINT
+            )
+            backfillPilotUnitProgress(unitId, reachedStage)
+        }
+    }
+
+    /**
+     * Checkpoint backfill: reaching the listening section (stage 2) means the deck
+     * and puzzle sections (0-1) were completed, and finishing the flow (stage 5+)
+     * means the reading/book section was completed. Mirror that into
+     * repo_unit_progress so the unit's completion flags survive restart too and a
+     * resumed unit does not look untouched on progress surfaces. Only ever raises
+     * flags, never lowers them, and never touches masteryScore.
+     */
+    private suspend fun backfillPilotUnitProgress(unitId: String, reachedStage: Int) {
+        if (reachedStage < 2) return
+        val existing = dao.getRepoUnitProgressById(unitId)
+        dao.upsertRepoUnitProgress(
+            RepoUnitProgressEntity(
+                unitId = unitId,
+                masteryScore = existing?.masteryScore ?: 0f,
+                visualDone = true,
+                puzzleDone = true,
+                bookDone = (existing?.bookDone == true) || reachedStage >= 5,
+                situationDone = existing?.situationDone == true,
+                lastPracticedAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    /**
+     * Resume point for one unit's staged pilot flow, computed from persisted checkpoints.
+     * @return null when the learner never reached past the entry stage (start normally),
+     * otherwise the highest reached stage (1..6; 6 = flow finished).
+     */
+    suspend fun getPilotResumeStage(unitId: String): Int? {
+        ensureInitialized()
+        return PilotSessionRetention.resumeStageFor(
+            dao.getAllObservationsForTask(PilotSessionRetention.TASK_TYPE_PILOT_SECTION),
+            unitId
+        )
+    }
+
+    /**
+     * First-choice result of a pilot media comprehension quiz (the unit's listening episode
+     * or video). Recorded as LISTENING skill evidence so wrong answers feed the existing
+     * remediation planning (AdaptiveRemediationPlanner) that selects future practice -
+     * the same loop reading-card results already use.
+     */
+    suspend fun recordPilotMediaQuizResult(
+        unitId: String,
+        mediaKind: String,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        ensureInitialized()
+        val score = ReadingCardEvidence.scorePercent(firstChoiceCorrect, totalQuestions) ?: return
+        pilotRetentionMutex.withLock {
+            // First record of the day only: the observation id is deterministic per
+            // unit+kind+day, so a repeated same-day replay would hit mastery-event
+            // ABORT-on-conflict - and replaying the same quiz is not fresh evidence.
+            val observationId = "pilot_media_quiz_${mediaKind}_${unitId}_${currentEpochDay()}"
+            val alreadyRecordedToday = dao.getAllObservationsForTask("MEDIA_COMPREHENSION")
+                .any { it.observationId == observationId }
+            if (alreadyRecordedToday) return@withLock
+            recordLearningObservation(
+                observationId = observationId,
+                taskType = "MEDIA_COMPREHENSION",
+                itemVersion = "pilot-media-quiz-v1:$mediaKind:$unitId",
+                pillar = null,
+                scorePercent = score,
+                dimensionsJson = JSONObject(mapOf(
+                    "correct" to firstChoiceCorrect.values.count { it },
+                    "questions" to totalQuestions,
+                    "firstChoiceOnly" to true,
+                    "mediaKind" to mediaKind,
+                    "unitId" to unitId
+                )).toString(),
+                rawEvidenceJson = JSONObject().put("unitId", unitId).put("mediaKind", mediaKind).toString(),
+                evaluatorVersion = "pilot-media-quiz-v1",
+                confidence = ReadingCardEvidence.reliability(totalQuestions),
+                isValid = true,
+                skillDomain = C1SkillDomain.LISTENING
+            )
+        }
+    }
+
+    /**
+     * Pilot grammar mistake wiring (closes the pilot GAP: puzzle checks recorded nothing).
+     * First failed Satzklammer check only - the UI gates retries after the target order
+     * is shown, so repeated flailing never inflates occurrences. A later clean solve is a
+     * remediation pass with the same auto-pruning rule as quiz mistakes.
+     */
+    suspend fun recordPilotPuzzleFirstWrong(
+        unitId: String,
+        pillarId: String,
+        submittedOrder: String,
+        targetOrder: String,
+        syntaxRule: String
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_puzzle_$unitId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        // Same-day repeats add no fresh evidence (the wrong-check feedback already
+        // revealed the target order); only a first wrong on a new day raises occurrences.
+        if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+        dao.upsertMistake(
+            MistakeLedgerEntity(
+                mistakeKey = mistakeKey,
+                sourceItemId = unitId,
+                pillarId = pillarId,
+                archetypeId = ErrorArchetype.WORD_ORDER_KLAMMER.id,
+                contextSnippet = "Satzklammer Snap-Puzzle",
+                wrongChoice = submittedOrder,
+                correctForm = targetOrder,
+                explanationDe = syntaxRule,
+                occurrences = (existing?.occurrences ?: 0) + 1,
+                remediationPasses = 0,
+                isResolved = false,
+                lastSeenAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    /**
+     * Clean puzzle solve: remediation pass ONLY when the solve lands on a later day than
+     * the last recorded wrong attempt. A same-day solve after the feedback revealed the
+     * target order is copying, not retrieval, and must never erase evidence.
+     */
+    suspend fun recordPilotPuzzleSolved(unitId: String) {
+        ensureInitialized()
+        val existing = dao.getMistakeByKey("pilot_puzzle_$unitId") ?: return
+        if (existing.isResolved) return
+        if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+        val passes = existing.remediationPasses + 1
+        val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+        dao.upsertMistake(
+            existing.copy(
+                remediationPasses = passes,
+                isResolved = passes >= requiredPasses,
+                lastSeenAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    /**
+     * Pilot recall micro-check: the first selection is scoreable evidence (locked after
+     * selection in the UI). Wrong first choice enters the ledger; a correct first choice
+     * is a remediation pass. The free-text recall stage (self-reveal) is intentionally
+     * NOT wired: passive self-assessment of free prose is not honest scoring evidence.
+     */
+    suspend fun recordPilotRecallFirstChoice(
+        unitId: String,
+        pillarId: String,
+        prompt: String,
+        chosenText: String,
+        correctText: String,
+        explanation: String,
+        isCorrect: Boolean
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_recall_$unitId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        val now = System.currentTimeMillis()
+        if (!isCorrect) {
+            // Same-day repeats add no fresh evidence.
+            if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            dao.upsertMistake(
+                MistakeLedgerEntity(
+                    mistakeKey = mistakeKey,
+                    sourceItemId = unitId,
+                    pillarId = pillarId,
+                    // Recall checks test unit-specific argumentation/rhetoric patterns, not
+                    // one fixed grammar archetype; the pillar id carries the remediation axis.
+                    // Unknown-to-enum ids are tolerated (ErrorArchetype lookup is nullable).
+                    archetypeId = "PILOT_RECALL_CHECK",
+                    contextSnippet = prompt,
+                    wrongChoice = chosenText,
+                    correctForm = correctText,
+                    explanationDe = explanation,
+                    occurrences = (existing?.occurrences ?: 0) + 1,
+                    remediationPasses = 0,
+                    isResolved = false,
+                    lastSeenAt = now
+                )
+            )
+        } else if (existing != null && !existing.isResolved) {
+            // Same-day correct after seeing the explanation is not retrieval evidence.
+            if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            val passes = existing.remediationPasses + 1
+            val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+            dao.upsertMistake(
+                existing.copy(
+                    remediationPasses = passes,
+                    isResolved = passes >= requiredPasses,
+                    lastSeenAt = now
+                )
+            )
+        }
+    }
+
+    /**
+     * Pilot register comparison (C1 formulation vs avoid phrase): the first pick is
+     * scoreable; the UI fires it before the choice state changes. Same day-boundary
+     * rules as puzzle/recall: same-day repeats and same-day passes after the revealed
+     * answer are not evidence; archetype REGISTER_COLLOCATION fits the register choice.
+     */
+    suspend fun recordPilotContextFirstChoice(
+        unitId: String,
+        trackId: String,
+        pillarId: String,
+        chosenText: String,
+        correctText: String,
+        sceneLabel: String,
+        grammarHint: String,
+        isCorrect: Boolean
+    ) {
+        ensureInitialized()
+        val mistakeKey = "pilot_context_${unitId}_$trackId"
+        val existing = dao.getMistakeByKey(mistakeKey)
+        val now = System.currentTimeMillis()
+        if (!isCorrect) {
+            if (existing != null && epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            dao.upsertMistake(
+                MistakeLedgerEntity(
+                    mistakeKey = mistakeKey,
+                    sourceItemId = unitId,
+                    pillarId = pillarId,
+                    archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
+                    contextSnippet = sceneLabel,
+                    wrongChoice = chosenText,
+                    correctForm = correctText,
+                    explanationDe = grammarHint,
+                    occurrences = (existing?.occurrences ?: 0) + 1,
+                    remediationPasses = 0,
+                    isResolved = false,
+                    lastSeenAt = now
+                )
+            )
+        } else if (existing != null && !existing.isResolved) {
+            if (epochDayOf(existing.lastSeenAt) >= currentEpochDay()) return
+            val passes = existing.remediationPasses + 1
+            val requiredPasses = if (existing.occurrences >= 2) 2 else 1
+            dao.upsertMistake(
+                existing.copy(
+                    remediationPasses = passes,
+                    isResolved = passes >= requiredPasses,
+                    lastSeenAt = now
+                )
+            )
         }
     }
 
@@ -3390,12 +4028,18 @@ class DiagnosticController(
         val prevMode = ControllerStrategyMode.entries.find { it.id == oldConfig?.strategyModeId }
             ?: ControllerStrategyMode.PARETO_80_20
 
-        val nextMode = when {
-            unresolvedCount >= 2 || (sessionAcc != null && sessionAcc < 62) -> ControllerStrategyMode.INTENSIVE_REPAIR
-            overallAvg >= 72f && sessionAcc != null && sessionAcc >= 80 && unresolvedCount == 0 ->
-                ControllerStrategyMode.EXAM_SPRINT
-            else -> ControllerStrategyMode.PARETO_80_20
-        }
+        // Rolling window over the last 30 answers (not one session) plus hysteresis in the policy,
+        // so the plan does not flip on a single bad day.
+        val rollingLogs = dao.getRecentLogsOnce().take(30)
+        val rollingAcc = rollingLogs.takeIf { it.isNotEmpty() }
+            ?.let { l -> l.count { it.isCorrect }.toFloat() / l.size }
+        val nextMode = StrategyModePolicy.next(
+            previous = prevMode,
+            unresolvedMistakes = unresolvedCount,
+            rollingAccuracy = rollingAcc,
+            rollingAnswers = rollingLogs.size,
+            overallMastery = overallAvg
+        )
 
         oldConfig?.let { cfg ->
             dao.upsertControllerConfig(
@@ -3422,6 +4066,7 @@ class DiagnosticController(
             aiVocab = dao.getAiVocabOnce(),
             aiQuiz = dao.getAiQuizOnce(),
             unitProgress = dao.getRepoUnitProgressOnce(),
+            savedWords = savedVocabularyDao?.getAllOnce().orEmpty(),
             stintOffset = nextStintOffset
         )
 
@@ -3585,7 +4230,8 @@ class DiagnosticController(
 
     private fun buildActiveVocabList(
         aiVocab: List<AiGeneratedVocabEntity>,
-        prunedIds: Set<String>
+        prunedIds: Set<String>,
+        savedWords: List<SavedWordSenseEntity> = emptyList()
     ): List<C1VocabCard> {
         val dynamic = aiVocab.mapNotNull { entity ->
             val pillar = C1Pillar.entries.find { it.id == entity.pillarId } ?: return@mapNotNull null
@@ -3605,7 +4251,10 @@ class DiagnosticController(
                 isAiGenerated = true
             )
         }
-        val active = (dynamic + curriculum.getAllVocabCards()).filterNot { it.id in prunedIds }
+        // Saved personal vocabulary joins the same queue (item 23): its cards share
+        // the saved-word SRS state and can never collide with curriculum or AI ids.
+        val savedCards = SavedWordSessionInjection.practiceCards(savedWords)
+        val active = (dynamic + savedCards + curriculum.getAllVocabCards()).filterNot { it.id in prunedIds }
         return active.ifEmpty { curriculum.getAllVocabCards() }
     }
 
@@ -3762,6 +4411,10 @@ class DiagnosticController(
     }
 
     private fun currentEpochDay(): Long = epochDayProvider()
+
+    /** Epoch day for a millisecond timestamp, same local-time convention as the provider. */
+    private fun epochDayOf(timestampMs: Long): Long =
+        (timestampMs + java.util.TimeZone.getDefault().getOffset(timestampMs)) / 86_400_000L
 
     companion object {
         const val CONTEXT_TRACK_AUTO = "AUTO"

@@ -60,6 +60,7 @@ class HybridC1AudioController(
     private var mediaPlayer: MediaPlayer? = null
     private var activeJob: Job? = null
     private var progressJob: Job? = null
+    private var pendingSeekMs: Int? = null
 
     private val cacheDir: File by lazy {
         File(context.cacheDir, "gemini_studio_wav").apply { mkdirs() }
@@ -99,7 +100,8 @@ class HybridC1AudioController(
 
     fun speakPhrase(
         phrase: String,
-        speed: Float = 1.0f
+        speed: Float = 1.0f,
+        voice: String? = null
     ) {
         val trimmed = phrase.trim()
         if (trimmed.isEmpty()) return
@@ -117,7 +119,7 @@ class HybridC1AudioController(
             activeKey = key
             engineBadge = "Gemini 3.8 Studio · Einzelstimme"
             try {
-                val wavFile = getOrGenerateSingleVoiceWav(trimmed)
+                val wavFile = getOrGenerateSingleVoiceWav(trimmed, voice)
                 playLocalWavFile(wavFile, speed)
             } catch (e: CancellationException) {
                 throw e
@@ -171,6 +173,28 @@ class HybridC1AudioController(
                 mp.playbackParams = PlaybackParams().setSpeed(clamped)
             }
         }
+    }
+
+    /** Absolute seek, e.g. a tapped transcript cue. No-op without a prepared player. */
+    fun seekToMs(targetMs: Int) {
+        val mp = mediaPlayer ?: return
+        runCatching {
+            val dur = mp.duration.takeIf { it > 0 } ?: return
+            val target = targetMs.coerceIn(0, dur)
+            mp.seekTo(target)
+            positionMs = target
+        }
+    }
+
+    /** Start this episode and jump to a cue once the stream is prepared. */
+    fun playPodcastFrom(episode: PodcastEpisodeItem, startAtMs: Int, speed: Float = 1.0f) {
+        val key = "pod_${episode.audioUrl.hashCode()}"
+        if (activeKey == key && isPlaying) {
+            seekToMs(startAtMs)
+            return
+        }
+        pendingSeekMs = startAtMs
+        togglePodcastStream(episode, speed)
     }
 
     fun seekByMs(deltaMs: Int) {
@@ -251,8 +275,8 @@ class HybridC1AudioController(
         return cachedFile
     }
 
-    private suspend fun getOrGenerateSingleVoiceWav(phrase: String): File {
-        val cacheKey = sha256("single_v2_$phrase")
+    private suspend fun getOrGenerateSingleVoiceWav(phrase: String, voice: String? = null): File {
+        val cacheKey = sha256("single_v3_$phrase")
         val cachedFile = File(cacheDir, "$cacheKey.wav")
         if (cachedFile.exists() && cachedFile.length() > 128L) {
             return cachedFile
@@ -260,12 +284,8 @@ class HybridC1AudioController(
 
         val audio = withTimeout(45_000L) {
             GeminiApiClient.generateSpeech(
-                turns = listOf(
-                    GeminiSpeechTurn(
-                        text = "Lies diesen deutschen Satz klar, idiomatisch und mit natürlicher Betonung vor:\n$phrase"
-                    )
-                ),
-                voices = mapOf("single" to "Charon")
+                turns = listOf(buildSingleVoiceTurn(phrase)),
+                voices = mapOf("single" to (voice ?: "Charon"))
             )
         }
 
@@ -332,6 +352,11 @@ class HybridC1AudioController(
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true
+                pendingSeekMs?.let { target ->
+                    runCatching { mp.seekTo(target.coerceIn(0, mp.duration)) }
+                    this@HybridC1AudioController.positionMs = target
+                }
+                pendingSeekMs = null
                 mp.start()
                 startProgressTicker()
             }

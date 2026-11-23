@@ -10,6 +10,7 @@ import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
+import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.LearningObservationEntity
@@ -18,12 +19,12 @@ import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
 import com.example.domain.engine.AdaptiveRemediationPlanner
-import com.example.ui.theme.AppVibeTheme
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.SessionQueueEditor
+import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
@@ -42,6 +43,7 @@ import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -53,7 +55,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -92,6 +96,18 @@ sealed interface WritingEvalUiState {
     data class Error(val message: String) : WritingEvalUiState
 }
 
+sealed interface NaturalnessCoachUiState {
+    data object Idle : NaturalnessCoachUiState
+    data object Loading : NaturalnessCoachUiState
+    data class Success(
+        val guidance: com.example.domain.engine.NaturalnessGuidance,
+        val utterance: String,
+        val contextDe: String,
+        val saved: Boolean = false
+    ) : NaturalnessCoachUiState
+    data class Error(val message: String) : NaturalnessCoachUiState
+}
+
 sealed interface TutorStreamUiState {
     data object Idle : TutorStreamUiState
     data object Loading : TutorStreamUiState
@@ -122,6 +138,35 @@ sealed interface AdaptiveProductionEvalUiState {
         val assessment: com.example.domain.model.AdaptiveProductionAssessment
     ) : AdaptiveProductionEvalUiState
     data class Error(val promptId: String, val message: String) : AdaptiveProductionEvalUiState
+}
+
+sealed interface ArticleReaderUiState {
+    data object Idle : ArticleReaderUiState
+    data class Loading(val resource: GermanLearningResource) : ArticleReaderUiState
+    data class Ready(val article: com.example.data.resource.NativeArticle, val resource: GermanLearningResource) : ArticleReaderUiState
+    data class Failed(val message: String, val resource: GermanLearningResource) : ArticleReaderUiState
+}
+
+sealed interface WordLookupUiState {
+    data object Idle : WordLookupUiState
+    data class Loading(val word: String, val sentence: String) : WordLookupUiState
+    data class Ready(
+        val word: String,
+        val sentence: String,
+        val meaning: com.example.domain.vocabulary.ContextualWordMeaning,
+        val saved: Boolean = false
+    ) : WordLookupUiState
+    data class Failed(val word: String, val message: String) : WordLookupUiState
+}
+
+sealed interface AuthenticAssessmentUiState {
+    data object Idle : AuthenticAssessmentUiState
+    data class Loading(val stageId: String) : AuthenticAssessmentUiState
+    data class Success(
+        val stageId: String,
+        val assessment: com.example.domain.model.AdaptiveProductionAssessment
+    ) : AuthenticAssessmentUiState
+    data class Error(val stageId: String, val message: String) : AuthenticAssessmentUiState
 }
 
 data class ExploreUiState(
@@ -162,8 +207,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         geminiService = geminiService,
         learnerProfileProvider = { currentLearnerProfile() }
     )
-    val writingPrompts = diagnosticController.getWritingPrompts()
-    val authenticListeningMissions = diagnosticController.getAuthenticListeningMissions()
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val writingSubmissions: StateFlow<List<WritingSubmissionEntity>> = diagnosticController.observeWritingSubmissions()
@@ -205,11 +248,46 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private val stintOffsetFlow = MutableStateFlow(0)
-    private val vibePrefs = application.getSharedPreferences("german_c1_vibe_prefs", Context.MODE_PRIVATE)
     private val contentPrefs = application.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
     private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
     private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
+    private val sessionProgressPrefs = application.getSharedPreferences("german_c1_session_progress", Context.MODE_PRIVATE)
     private val _commanderConfig = MutableStateFlow(loadCommanderConfig())
+
+    // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
+    private val _accentStyle = MutableStateFlow(AccentStyle.fromId(contentPrefs.getString("accent_style", null)))
+    val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
+
+    // "Dein Stil" can also drive the launcher icon (activity-alias). Off by default = Standard icon.
+    private val _themeIconEnabled = MutableStateFlow(contentPrefs.getBoolean("theme_icon_enabled", false))
+    val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
+
+    init {
+        // Reconcile once at startup: the enabled alias must match the saved choice (also repairs a
+        // half-applied switch after a crash, and covers data restored from backup).
+        com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, _themeIconEnabled.value)
+    }
+
+    fun selectAccentStyle(style: AccentStyle) {
+        _accentStyle.value = style
+        contentPrefs.edit().putString("accent_style", style.id).apply()
+        if (_themeIconEnabled.value) {
+            _themeIconError.value = !com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, true)
+        }
+    }
+
+    private val _themeIconError = MutableStateFlow(false)
+    val themeIconError: StateFlow<Boolean> = _themeIconError.asStateFlow()
+
+    fun setThemeIconEnabled(enabled: Boolean) {
+        val ok = com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, enabled)
+        _themeIconError.value = !ok
+        // Only claim the switch when the system confirmed it; otherwise fall back to the Standard icon state.
+        val effective = enabled && ok
+        _themeIconEnabled.value = effective
+        contentPrefs.edit().putBoolean("theme_icon_enabled", effective).apply()
+        if (!ok) com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, false)
+    }
     private val _onboardingCompleted = MutableStateFlow(onboardingPrefs.getBoolean("onboarding_completed", false))
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
@@ -246,13 +324,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         combine(
             diagnosticController.observeAdaptiveLearningTasks(),
             diagnosticController.observeAdaptiveTaskPrompts(),
+            combine(
+                diagnosticController.authenticLessons,
+                diagnosticController.authenticLessonStages
+            ) { lessons, stages -> lessons to stages },
             flow {
                 while (true) {
                     emit(Unit)
                     delay(60_000L)
                 }
-            }
-        ) { tasks, prompts, _ -> tasks to prompts }
+            },
+            diagnosticController.observeSavedWords()
+        ) { tasks, prompts, authentic, _, saved ->
+            AdaptiveSources(tasks, prompts, authentic.first, authentic.second, saved.map { it.word })
+        }
     ) { base, offset, cmdConfig, observations, adaptiveData ->
         ControlStateSources(
             base.first,
@@ -261,13 +346,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             offset,
             cmdConfig,
             observations,
-            adaptiveData.first,
-            adaptiveData.second
+            adaptiveData.tasks,
+            adaptiveData.prompts,
+            adaptiveData.authenticLessons,
+            adaptiveData.authenticStages,
+            adaptiveData.savedWords
         )
     }
 
+    // Room re-emits on any table write and several tables change together after one answer.
+    // Collapse those bursts so buildMasterControlState,
+    // a heavy function, runs once per burst instead of once per table.
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    private val debouncedControlStateSources = controlStateSources
+        .debounce(120L)
+
     val controlState: StateFlow<MasterControlState?> = combine(
-        controlStateSources,
+        debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder
     ) { sources, durationOverride, manualOrder ->
@@ -293,7 +388,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             learningObservations = sources.learningObservations,
             adaptiveTasks = sources.adaptiveTasks,
             adaptiveTaskPrompts = sources.adaptiveTaskPrompts,
-            dailyActivity = core.dailyActivity
+            dailyActivity = core.dailyActivity,
+            authenticLessons = sources.authenticLessons,
+            authenticLessonStages = sources.authenticLessonStages,
+            savedWords = sources.savedWords
         ).let { state ->
             if (manualOrder == null) state else {
                 val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
@@ -315,7 +413,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
-    }.stateIn(
+    }.flowOn(Dispatchers.Default)
+        .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = null
@@ -326,6 +425,152 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
+
+    private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
+    val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
+
+    val dailyActivity: StateFlow<List<com.example.data.local.DailyActivityEntity>> =
+        diagnosticController.observeDailyActivity()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val personalVocabularyRepository =
+        com.example.domain.vocabulary.PersonalVocabularyRepository(application)
+
+    private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
+    val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
+
+    /** Personal saved-word senses (separate from C1 grammar pillar cards; saving creates no mastery). */
+    val savedWords: StateFlow<List<SavedWordReviewItem>> =
+        personalVocabularyRepository.words
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun reviewSavedWord(id: String, quality: Int) {
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.review(id, quality.coerceIn(1, 4))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Self-rated practice only; a failed rating never blocks reading.
+            }
+        }
+    }
+
+    fun removeSavedWord(id: String) {
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.remove(id)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // List state stays authoritative via the words flow.
+            }
+        }
+    }
+
+    private val _articleReaderState = MutableStateFlow<ArticleReaderUiState>(ArticleReaderUiState.Idle)
+    val articleReaderState: StateFlow<ArticleReaderUiState> = _articleReaderState.asStateFlow()
+
+    fun openNativeArticle(resource: GermanLearningResource) {
+        _articleReaderState.value = ArticleReaderUiState.Loading(resource)
+        viewModelScope.launch {
+            val result = com.example.data.resource.NativeArticleRepository.load(resource)
+            _articleReaderState.value = result.fold(
+                onSuccess = { ArticleReaderUiState.Ready(it, resource) },
+                onFailure = {
+                    ArticleReaderUiState.Failed(
+                        it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
+                        resource
+                    )
+                }
+            )
+        }
+    }
+
+    fun dismissArticleReader() {
+        _articleReaderState.value = ArticleReaderUiState.Idle
+    }
+
+    /** Opens the catalog resource behind a lesson prompt (e.g. today's authentic article). */
+    fun openLessonArticle(resourceId: String) {
+        val resource = GermanLearningResourceDiscovery.curatedForExplore(getApplication())
+            .firstOrNull { it.id == resourceId } ?: return
+        openNativeArticle(resource)
+    }
+
+    fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "", sourceUrl: String? = null) {
+        if (word.isBlank() || sentence.isBlank()) return
+        _wordLookupState.value = WordLookupUiState.Loading(word, sentence)
+        viewModelScope.launch {
+            val result = personalVocabularyRepository.lookup(word, sentence, sourceTitle, sourceUrl)
+            _wordLookupState.value = result.fold(
+                onSuccess = { WordLookupUiState.Ready(word, sentence, it) },
+                onFailure = {
+                    WordLookupUiState.Failed(
+                        word,
+                        it.localizedMessage ?: "Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an."
+                    )
+                }
+            )
+        }
+    }
+
+    fun saveTappedWord() {
+        val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
+        if (current.saved) return
+        viewModelScope.launch {
+            try {
+                personalVocabularyRepository.save(current.meaning)
+                _wordLookupState.value = current.copy(saved = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _wordLookupState.value = WordLookupUiState.Failed(
+                    current.word,
+                    error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                )
+            }
+        }
+    }
+
+    fun dismissWordLookup() {
+        _wordLookupState.value = WordLookupUiState.Idle
+    }
+
+    private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)
+    val authenticAssessmentState: StateFlow<AuthenticAssessmentUiState> = _authenticAssessmentState.asStateFlow()
+
+    fun beginAuthenticLessonStage(lessonId: String, stageId: String) {
+        viewModelScope.launch {
+            try {
+                diagnosticController.beginAuthenticLessonStage(lessonId, stageId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Stage begin is best-effort; assessment still records evidence.
+            }
+        }
+    }
+
+    fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String) {
+        viewModelScope.launch {
+            _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
+            val result = diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
+            _authenticAssessmentState.value = result.fold(
+                onSuccess = { AuthenticAssessmentUiState.Success(stageId, it) },
+                onFailure = {
+                    AuthenticAssessmentUiState.Error(
+                        stageId,
+                        it.localizedMessage ?: "Bewertung fehlgeschlagen. Bitte erneut versuchen."
+                    )
+                }
+            )
+        }
+    }
+
+    fun resetAuthenticAssessment() {
+        _authenticAssessmentState.value = AuthenticAssessmentUiState.Idle
+    }
 
     private val _tutorState = MutableStateFlow<TutorStreamUiState>(TutorStreamUiState.Idle)
     val tutorState: StateFlow<TutorStreamUiState> = _tutorState.asStateFlow()
@@ -346,10 +591,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _exploreState = MutableStateFlow(
         ExploreUiState(
             report = ResourceDiscoveryReport(
-                resources = GermanLearningResourceDiscovery.curatedForExplore(),
+                resources = GermanLearningResourceDiscovery.curatedForExplore(application),
                 feedFailures = emptyList()
             ),
-            savedResources = emptyList()
+            savedResources = loadSavedResources()
         )
     )
     val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
@@ -369,10 +614,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _postSessionAdaptation = MutableStateFlow<PostSessionAdaptationSummary?>(null)
     val postSessionAdaptation: StateFlow<PostSessionAdaptationSummary?> = _postSessionAdaptation.asStateFlow()
 
-    private val _vibeTheme = MutableStateFlow(
-        AppVibeTheme.fromId(vibePrefs.getString("selected_vibe_theme", AppVibeTheme.PORSCHE_911.id))
-    )
-    val vibeTheme: StateFlow<AppVibeTheme> = _vibeTheme.asStateFlow()
 
     private var activeAiDrills: List<C1QuizItem> = emptyList()
     private var lastAutoAiMutationMs: Long = 0L
@@ -380,8 +621,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var creatingAdaptivePlanKey: String? = null
 
     init {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
+            diagnosticController.warmUpCurriculum()
+        }
+        viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
+        }
+        // Authentic lesson: prepare once after learner state is available,
+        // outside Compose. generate=true fires the durable once-per-day
+        // assembly job; the job claim keeps repeat calls cheap.
+        viewModelScope.launch {
+            val state = controlState.filterNotNull().first()
+            try {
+                diagnosticController.prepareAuthenticLesson(state, generate = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Fallback projection still renders deterministic beats.
+            }
         }
         viewModelScope.launch {
             controlState.filterNotNull().collect { state ->
@@ -649,16 +906,54 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resetSessionQueue() {
         sessionQueueOrder.value = null
+        clearSessionBeatProgress()
     }
 
     fun regenerateSessionQueue() {
         sessionQueueOrder.value = null
+        clearSessionBeatProgress()
         stintOffsetFlow.update { it + 1 }
     }
 
-    fun selectVibeTheme(theme: AppVibeTheme) {
-        _vibeTheme.value = theme
-        vibePrefs.edit().putString("selected_vibe_theme", theme.id).apply()
+    // Session place-keeping (pilot item 22): which beats of the current daily
+    // queue were already advanced past, surviving process death. Pure
+    // navigation state, scoped to the local day and the exact queue identity;
+    // it carries no mastery or activity evidence (those stay on the existing
+    // beat-completion path) and never re-awards on restore.
+    private fun localEpochDay(nowMs: Long = System.currentTimeMillis()): Long =
+        (nowMs + java.util.TimeZone.getDefault().getOffset(nowMs)) / 86_400_000L
+
+    fun restorableSessionBeatIds(): Set<String> {
+        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = sessionProgressPrefs.getLong("epoch_day", -1L),
+            queueSignature = sessionProgressPrefs.getString("queue_signature", "") ?: "",
+            completedBeatIds = sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
+        )
+        return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
+    }
+
+    fun recordSessionBeatNavigated(beatId: String) {
+        val queue = controlState.value?.dailySessionQueue ?: return
+        if (queue.none { it.id == beatId }) return
+        val signature = SessionResumePlanner.queueSignature(queue)
+        val today = localEpochDay()
+        val sameScope = sessionProgressPrefs.getLong("epoch_day", -1L) == today &&
+            sessionProgressPrefs.getString("queue_signature", "") == signature
+        val base = if (sameScope) {
+            sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
+        } else {
+            emptySet()
+        }
+        sessionProgressPrefs.edit()
+            .putLong("epoch_day", today)
+            .putString("queue_signature", signature)
+            .putStringSet("completed_beat_ids", base + beatId)
+            .apply()
+    }
+
+    fun clearSessionBeatProgress() {
+        sessionProgressPrefs.edit().clear().apply()
     }
 
     fun toggleContentInterest(topic: String) {
@@ -694,13 +989,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null
                 _exploreState.value = ExploreUiState(
-                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(), emptyList())
+                    report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(getApplication()), emptyList())
                 )
                 _learnerDataDeletionError.value = null
                 _offlineAssessmentQueueError.value = null
             } catch (error: Exception) {
                 _learnerDataDeletionError.value =
-                    error.localizedMessage ?: "Learner data could not be fully deleted."
+                    error.localizedMessage ?: "Die Lerndaten konnten nicht vollständig gelöscht werden."
             }
         }
     }
@@ -745,19 +1040,50 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (resource.url in current.map { it.url }) {
             current.removeAll { it.url == resource.url }
         } else {
-            current.add(resource.copy(origin = com.example.data.resource.ResourceOrigin.CACHED_FEED))
+            current.add(resource)
         }
         _exploreState.update { it.copy(savedResources = current) }
+        persistSavedResources(current)
+    }
+
+    // "Merken" is a persisted bookmark list (title, source, link, summary). It does NOT
+    // download anything, so the UI never calls it offline.
+    private fun persistSavedResources(list: List<GermanLearningResource>) {
+        val arr = org.json.JSONArray()
+        list.forEach { r ->
+            arr.put(
+                org.json.JSONObject()
+                    .put("id", r.id).put("title", r.title).put("source", r.sourceName)
+                    .put("url", r.url).put("format", r.format.name).put("summary", r.summaryDe)
+                    .put("published", r.publishedAt ?: org.json.JSONObject.NULL)
+                    .put("access", r.accessNoteDe)
+            )
+        }
+        contentPrefs.edit().putString(SAVED_RESOURCES_KEY, arr.toString()).apply()
+    }
+
+    private fun loadSavedResources(): List<GermanLearningResource> {
+        val raw = contentPrefs.getString(SAVED_RESOURCES_KEY, null) ?: return emptyList()
+        return try {
+            val arr = org.json.JSONArray(raw)
+            (0 until arr.length()).mapNotNull { i ->
+                val o = arr.getJSONObject(i)
+                val format = runCatching { com.example.data.resource.GermanResourceFormat.valueOf(o.getString("format")) }
+                    .getOrNull() ?: return@mapNotNull null
+                GermanLearningResource(
+                    id = o.getString("id"), title = o.getString("title"), sourceName = o.getString("source"),
+                    url = o.getString("url"), format = format, summaryDe = o.optString("summary"),
+                    publishedAt = if (o.isNull("published")) null else o.optString("published"),
+                    relatedSkills = emptySet(), accessNoteDe = o.optString("access")
+                )
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 
     fun isResourceSaved(resource: GermanLearningResource): Boolean =
         _exploreState.value.savedResources.any { it.url == resource.url }
-
-    fun cycleVibeTheme() {
-        val all = AppVibeTheme.entries
-        val next = all[(all.indexOf(_vibeTheme.value) + 1) % all.size]
-        selectVibeTheme(next)
-    }
 
     fun getModuleById(id: String): VisualLessonModule? {
         return controlState.value?.orderedModules?.find { it.module.id == id }?.module
@@ -835,9 +1161,91 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _situationEvalState.value = SituationEvalUiState.Idle
     }
 
+    fun recordReadingCardResult(
+        passageId: String,
+        pillar: com.example.domain.model.C1Pillar,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordReadingCardResult(passageId, pillar, firstChoiceCorrect, totalQuestions)
+        }
+    }
+
     fun recordPersonalizedBeat(exerciseId: String, beatType: String) {
         viewModelScope.launch {
             diagnosticController.recordPersonalizedBeat(exerciseId, beatType)
+        }
+    }
+
+    /** Pilot puzzle: first failed check is scoreable mistake evidence (Satzklammer ordering). */
+    fun recordPilotPuzzleFirstWrong(unitId: String, pillarId: String, submittedOrder: String, targetOrder: String, syntaxRule: String) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotPuzzleFirstWrong(unitId, pillarId, submittedOrder, targetOrder, syntaxRule)
+        }
+    }
+
+    /** Pilot puzzle: a clean solve counts as a remediation pass against any open puzzle mistake. */
+    fun recordPilotPuzzleSolved(unitId: String) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotPuzzleSolved(unitId)
+        }
+    }
+
+    /** Pilot recall micro-check: first selection is scoreable; retries after the explanation are not. */
+    fun recordPilotRecallFirstChoice(
+        unitId: String,
+        pillarId: String,
+        prompt: String,
+        chosenText: String,
+        correctText: String,
+        explanation: String,
+        isCorrect: Boolean
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosenText, correctText, explanation, isCorrect)
+        }
+    }
+
+    /** Pilot register comparison: first C1-vs-avoid pick is scoreable; retries are not. */
+    fun recordPilotContextFirstChoice(
+        unitId: String,
+        trackId: String,
+        pillarId: String,
+        chosenText: String,
+        correctText: String,
+        sceneLabel: String,
+        grammarHint: String,
+        isCorrect: Boolean
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosenText, correctText, sceneLabel, grammarHint, isCorrect)
+        }
+    }
+
+    /** Persists the highest reached stage of a unit's staged pilot flow (survives restart). */
+    fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotSectionCheckpoint(unitId, reachedStage)
+        }
+    }
+
+    /** Persists a first-choice pilot media quiz result so mistakes feed future practice selection. */
+    fun recordPilotMediaQuizResult(
+        unitId: String,
+        mediaKind: String,
+        firstChoiceCorrect: Map<Int, Boolean>,
+        totalQuestions: Int
+    ) {
+        viewModelScope.launch {
+            diagnosticController.recordPilotMediaQuizResult(unitId, mediaKind, firstChoiceCorrect, totalQuestions)
+        }
+    }
+
+    /** Loads the persisted resume stage of a unit's staged pilot flow (null = never started). */
+    fun loadPilotResumeStage(unitId: String, onResult: (Int?) -> Unit) {
+        viewModelScope.launch {
+            onResult(diagnosticController.getPilotResumeStage(unitId))
         }
     }
 
@@ -1303,11 +1711,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun completeOnboarding(
-        theme: AppVibeTheme,
         track: ContextTrack? = null,
         dailyGoalMinutes: Int
     ) {
-        selectVibeTheme(theme)
         onboardingPrefs.edit().putBoolean("onboarding_completed", true).apply()
         _onboardingCompleted.value = true
         viewModelScope.launch {
@@ -1344,7 +1750,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun evaluateWriting(userText: String, topic: String) {
         val state = controlState.value ?: return
         if (userText.isBlank()) {
-            _writingState.value = WritingEvalUiState.Error("Please enter a German paragraph to diagnose.")
+            _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
             return
         }
         viewModelScope.launch {
@@ -1369,11 +1775,62 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         rawFailure = err.localizedMessage ?: "AI assessment failed"
                     )
                     _writingState.value = WritingEvalUiState.Error(
-                        err.localizedMessage ?: "Failed to evaluate writing with Gemini."
+                        err.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden."
                     )
                 }
             )
         }
+    }
+
+    fun coachNaturalness(utterance: String, contextDe: String) {
+        val state = controlState.value ?: return
+        if (utterance.isBlank()) {
+            _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
+            return
+        }
+        viewModelScope.launch {
+            _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
+            val result = geminiService.coachNaturalness(
+                utterance = utterance.trim(),
+                contextDe = contextDe.trim(),
+                diagnosticBriefing = state.aiDiagnosticBriefing
+            )
+            result.fold(
+                onSuccess = { guidance ->
+                    _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
+                        guidance = guidance,
+                        utterance = utterance.trim(),
+                        contextDe = contextDe.trim()
+                    )
+                },
+                onFailure = { err ->
+                    _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
+                        err.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                    )
+                }
+            )
+        }
+    }
+
+    fun saveNaturalnessCorrection(chosen: com.example.domain.engine.RegisterOption) {
+        val current = _naturalnessCoachState.value as? NaturalnessCoachUiState.Success ?: return
+        if (current.saved) return
+        viewModelScope.launch {
+            runCatching {
+                personalVocabularyRepository.saveCorrectiveExpression(
+                    guidance = current.guidance,
+                    chosen = chosen,
+                    originalUtterance = current.utterance,
+                    situationDe = current.contextDe
+                )
+            }.onSuccess {
+                _naturalnessCoachState.value = current.copy(saved = true)
+            }
+        }
+    }
+
+    fun resetNaturalnessCoach() {
+        _naturalnessCoachState.value = NaturalnessCoachUiState.Idle
     }
 
     fun saveWritingSubmission(
@@ -1413,7 +1870,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 },
                 onFailure = { err ->
                     _drillGenState.value = DrillGenUiState.Error(
-                        err.localizedMessage ?: "Failed to generate adaptive C1 drills."
+                        err.localizedMessage ?: "Die Übungen konnten gerade nicht erstellt werden."
                     )
                 }
             )
@@ -1520,6 +1977,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val dailyActivity: List<com.example.data.local.DailyActivityEntity> = emptyList()
     )
 
+    private data class AdaptiveSources(
+        val tasks: List<AdaptiveLearningTaskEntity>,
+        val prompts: List<AdaptiveTaskPromptEntity>,
+        val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
+        val authenticStages: List<com.example.data.local.AuthenticLessonStageEntity>,
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity>
+    )
+
     private data class ControlStateSources(
         val core: CoreTelemetryBundle,
         val mutations: CurriculumMutationBundle,
@@ -1528,7 +1993,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val commanderConfig: CommanderOverrideConfig,
         val learningObservations: List<LearningObservationEntity>,
         val adaptiveTasks: List<AdaptiveLearningTaskEntity>,
-        val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>
+        val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>,
+        val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
+        val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>,
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity> = emptyList()
     )
 
     private data class CurriculumMutationBundle(
@@ -1539,3 +2007,5 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val aiQuiz: List<com.example.data.local.AiGeneratedQuizEntity>
     )
 }
+
+private const val SAVED_RESOURCES_KEY = "explore_saved_resources_v1"

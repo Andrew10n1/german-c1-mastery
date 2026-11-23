@@ -44,6 +44,16 @@ data class CustomSrsNextSchedule(
  */
 object PsychometricMathEngine {
 
+    /** Chance level of a 4-option multiple-choice item (all banked quiz items have 4 options). */
+    const val GUESSING_FLOOR = 0.25f
+
+    /**
+     * Per-tier difficulty shifts (tiers 1..4) fitted from the learner's own answer log by
+     * [IrtCalibration]. All zero until enough answers exist; set by the controller.
+     */
+    @Volatile
+    var tierBetaOffsets: FloatArray = FloatArray(4)
+
     private const val CUSTOM_SRS_FACTOR = 19f / 81f
     private const val CUSTOM_SRS_DECAY = -0.5f
     private const val TARGET_RETENTION = 0.90f
@@ -71,11 +81,16 @@ object PsychometricMathEngine {
         return projectedMastery to inflatedSigma
     }
 
-    fun difficultyToBeta(difficultyTier: Int): Float = when (difficultyTier.coerceIn(1, 4)) {
+    private fun defaultBeta(tier: Int): Float = when (tier) {
         1 -> -1.15f
         2 -> -0.25f
         3 -> 0.60f
         else -> 1.40f
+    }
+
+    fun difficultyToBeta(difficultyTier: Int): Float {
+        val tier = difficultyTier.coerceIn(1, 4)
+        return defaultBeta(tier) + tierBetaOffsets[tier - 1]
     }
 
     fun probabilityAtMastery(mastery: Float, difficultyTier: Int, isAiSurgical: Boolean = false): Float {
@@ -150,7 +165,9 @@ object PsychometricMathEngine {
             3 -> 1.48f
             else -> 1.62f
         }
-        return if (isAiSurgical) baseA * 1.10f else baseA
+        // AI-generated items get no extra discrimination: they are unreviewed and must not
+        // count as more informative than curated items.
+        return baseA
     }
 
     fun masteryToTheta(mastery: Float): Float = (mastery - 50f) / 22f
@@ -160,7 +177,7 @@ object PsychometricMathEngine {
     /**
      * 3PL Item Characteristic Curve: P(X=1 | theta, a, b, c)
      */
-    fun prob3Pl(theta: Float, a: Float, b: Float, c: Float = 0.22f): Float {
+    fun prob3Pl(theta: Float, a: Float, b: Float, c: Float = GUESSING_FLOOR): Float {
         val logistic = 1f / (1f + exp(-a * (theta - b)))
         return (c + (1f - c) * logistic).coerceIn(0.02f, 0.995f)
     }
@@ -168,7 +185,7 @@ object PsychometricMathEngine {
     /**
      * Exact 3PL Fisher Information I(theta) measuring diagnostic precision at ability theta.
      */
-    fun fisherInformation3Pl(theta: Float, a: Float, b: Float, c: Float = 0.22f): Float {
+    fun fisherInformation3Pl(theta: Float, a: Float, b: Float, c: Float = GUESSING_FLOOR): Float {
         val p = prob3Pl(theta, a, b, c)
         val ratio = ((p - c) / (1f - c)).coerceAtLeast(0f)
         return (a * a * ratio * ratio * ((1f - p) / p)).coerceAtLeast(0.04f)
@@ -209,7 +226,7 @@ object PsychometricMathEngine {
         isAiSurgical: Boolean,
         isCorrect: Boolean,
         responseTimeMs: Long,
-        guessingFloorC: Float = 0.22f
+        guessingFloorC: Float = GUESSING_FLOOR
     ): Bayesian3PlPosterior {
         require(responseTimeMs > 0L) { "A scored quiz response requires a measured response time." }
         val theta = masteryToTheta(priorMastery)
@@ -429,4 +446,41 @@ object PsychometricMathEngine {
     }
 
     fun lnSafe(x: Float): Float = ln(x.coerceAtLeast(1e-4f))
+}
+
+/**
+ * Fits per-tier difficulty offsets from observed answers (Rasch-style, discrimination fixed).
+ * For tier t with n answers and observed accuracy p: the chance-corrected success
+ * q = (p - c) / (1 - c) implies b_hat = meanTheta - ln(q / (1 - q)) / a_t. The offset
+ * b_hat - b_default is shrunk toward 0 with n / (n + SHRINKAGE) and bounded, so a handful
+ * of answers cannot move the scale. Tiers with fewer than MIN_ANSWERS answers stay at 0.
+ */
+object IrtCalibration {
+    const val MIN_ANSWERS = 12
+    const val SHRINKAGE = 40f
+    const val MAX_OFFSET = 0.6f
+
+    fun fitTierOffsets(answers: List<Pair<Int, Boolean>>, meanTheta: Float): FloatArray {
+        val offsets = FloatArray(4)
+        val saved = PsychometricMathEngine.tierBetaOffsets
+        try {
+            // Fit against the uncalibrated defaults so refits do not compound.
+            PsychometricMathEngine.tierBetaOffsets = FloatArray(4)
+            for (tier in 1..4) {
+                val tierAnswers = answers.filter { it.first.coerceIn(1, 4) == tier }
+                val n = tierAnswers.size
+                if (n < MIN_ANSWERS) continue
+                val p = tierAnswers.count { it.second }.toFloat() / n
+                val c = PsychometricMathEngine.GUESSING_FLOOR
+                val q = ((p - c) / (1f - c)).coerceIn(0.04f, 0.96f)
+                val a = PsychometricMathEngine.difficultyToDiscrimination(tier, false)
+                val bHat = meanTheta - ln(q / (1f - q)) / a
+                val raw = bHat - PsychometricMathEngine.difficultyToBeta(tier)
+                offsets[tier - 1] = (raw * (n / (n + SHRINKAGE))).coerceIn(-MAX_OFFSET, MAX_OFFSET)
+            }
+        } finally {
+            PsychometricMathEngine.tierBetaOffsets = saved
+        }
+        return offsets
+    }
 }

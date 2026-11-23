@@ -5,8 +5,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import com.example.ui.icons.iconSetFor
-import com.example.ui.theme.AppVibeTheme
+import com.example.ui.icons.appIconSet
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Ignore
@@ -27,7 +26,7 @@ class MainActivityNavigationTest {
 
     @Test
     fun bottomBarHasExactlyTwoNavigationItems() {
-        val destinations = topDestinationsFor(iconSetFor(AppVibeTheme.PORSCHE_911))
+        val destinations = topDestinationsFor(appIconSet())
         val expectedTags = listOf("nav_session", "nav_profile")
 
         assertEquals(expectedTags, destinations.map { it.testTag })

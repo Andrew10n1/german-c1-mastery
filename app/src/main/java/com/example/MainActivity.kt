@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
@@ -31,15 +30,17 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -53,10 +54,13 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
+import com.example.domain.engine.toProficiencyProfile
+import com.example.ui.screens.SpeakHomeScreen
+import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
-import com.example.ui.screens.DailyPlanNavigatorScreen
-import com.example.ui.screens.OnboardingScreen
+import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ProfileScreen
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
@@ -69,30 +73,56 @@ import com.example.ui.theme.contentColorOnAccent
 const val ROUTE_HUB = "hub"
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
+const val ROUTE_EXPLORE = "explore"
+const val ROUTE_SPEAK = "speak"
+const val ROUTE_ROADMAP = "roadmap"
+const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
-const val ROUTE_ONBOARDING = "onboarding"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
-        label = "Session",
+        label = "Heute",
         selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
         testTag = "nav_session"
     ),
     DockDestinationSpec(
+        route = ROUTE_EXPLORE,
+        label = "Entdecken",
+        selectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        testTag = "nav_explore"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_SPEAK,
+        label = "Sprechen",
+        selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        testTag = "nav_speak"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_ROADMAP,
+        label = "Roadmap",
+        selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        testTag = "nav_roadmap"
+    ),
+    DockDestinationSpec(
         route = ROUTE_PROFILE,
-        label = "Profil",
-        selectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.SETTINGS),
+        label = "Du",
+        selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
+        unselectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
         testTag = "nav_profile"
     )
 )
 
 private val TopLevelRouteSet = setOf(
-    ROUTE_PLAN,
     ROUTE_HUB,
+    ROUTE_EXPLORE,
+    ROUTE_SPEAK,
     ROUTE_PROFILE,
+    ROUTE_ROADMAP,
     ROUTE_SESSION
 )
 
@@ -106,9 +136,16 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
-            val vibeTheme by rootViewModel.vibeTheme.collectAsStateWithLifecycle()
-            GermanC1Theme(vibeTheme = vibeTheme) {
-                GermanC1AppRoot(viewModel = rootViewModel)
+            // Dein Stil: accent swap only, applied over the base palette
+            val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
+            GermanC1Theme {
+                val basePalette = LocalVibePalette.current
+                val styledPalette = remember(basePalette, accentStyle) {
+                    accentStyle.accent?.let { basePalette.copy(primaryAccent = it) } ?: basePalette
+                }
+                CompositionLocalProvider(LocalVibePalette provides styledPalette) {
+                    GermanC1AppRoot(viewModel = rootViewModel)
+                }
             }
         }
     }
@@ -119,26 +156,11 @@ fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel()
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
-    val vibeTheme by viewModel.vibeTheme.collectAsStateWithLifecycle()
-    val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
-    val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
-    val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
-    val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
-    val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
-    val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
-    val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
-    val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
-    val generatedContentVersions by viewModel.generatedContentVersions.collectAsStateWithLifecycle()
-    val recordingActionError by viewModel.recordingActionError.collectAsStateWithLifecycle()
-    val generatedContentActionError by viewModel.generatedContentActionError.collectAsStateWithLifecycle()
-    val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-    val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
-    val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
-    val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
-    val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
-    val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
-    var pendingAutoStartSession by remember { mutableStateOf(false) }
+    // Onboarding gate removed (Owner, 22.11.): the app opens straight into
+    // Heute. Defaults (15-min goal, auto world rotation) come from the
+    // controller config; both stay editable in Einstellungen.
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -178,14 +200,7 @@ fun GermanC1AppRoot(
     val state = controlState
     if (state == null) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
+            com.example.ui.screens.AppStartupSkeleton(modifier = Modifier.padding(innerPadding))
         }
         return
     }
@@ -194,42 +209,6 @@ fun GermanC1AppRoot(
     val topDestinations = remember(palette.iconSet) {
         topDestinationsFor(palette.iconSet)
     }
-    if (!onboardingCompleted) {
-        Scaffold(
-            contentWindowInsets = WindowInsets.safeDrawing,
-            containerColor = palette.canvasBg
-        ) { innerPadding ->
-            OnboardingScreen(
-                initialTheme = vibeTheme,
-                initialTrack = if (state.isAutoRotateTrack) null else state.selectedContextTrack,
-                initialGoalMinutes = state.dailyGoalMinutes,
-                onPreviewTheme = { theme -> viewModel.selectVibeTheme(theme) },
-                onCompleteStartSession = { theme, track, mins ->
-                    viewModel.prepareNewSession()
-                    pendingAutoStartSession = true
-                    viewModel.completeOnboarding(theme, track, mins)
-                },
-                onCompleteExploreHub = { theme, track, mins ->
-                    pendingAutoStartSession = false
-                    viewModel.completeOnboarding(theme, track, mins)
-                },
-                onSkip = {
-                    pendingAutoStartSession = false
-                    viewModel.skipOnboarding()
-                },
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
-        return
-    }
-
-    LaunchedEffect(onboardingCompleted, pendingAutoStartSession) {
-        if (onboardingCompleted && pendingAutoStartSession) {
-            pendingAutoStartSession = false
-            openSubScreen("session?startIndex=0")
-        }
-    }
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 600.dp
 
@@ -323,23 +302,16 @@ fun GermanC1AppRoot(
                     },
                     modifier = Modifier.weight(1f)
                 ) {
-                    composable(ROUTE_PLAN) {
-                        DailyPlanNavigatorScreen(
-                            controlState = state,
-                            onStartSession = {
-                                openSubScreen("session?startIndex=0")
-                            },
-                            onBackToCoach = { navigateTop(ROUTE_HUB) }
-                        )
-                    }
-
                     composable(ROUTE_HUB) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         CoachHomeScreen(
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
+                            accentStyle = accentStyle,
                             onStartSession = { minutes ->
                                 viewModel.startSessionWithDuration(minutes) {
                                     openSubScreen("session?startIndex=0")
@@ -347,6 +319,43 @@ fun GermanC1AppRoot(
                             },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
+                    }
+
+                    composable(ROUTE_EXPLORE) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        ExploreScreen(
+                            state = exploreUiState,
+                            interestTopics = contentInterests,
+                            onRefresh = viewModel::refreshExploreResources,
+                            onToggleSave = viewModel::toggleSaveResource,
+                            isSaved = viewModel::isResourceSaved,
+                            // No generate-from-resource backend exists yet; the screen
+                            // already reuses this callback as its save toggle.
+                            onGenerateExercise = viewModel::toggleSaveResource,
+                            articleReaderState = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onOpenArticle = viewModel::openNativeArticle,
+                            onDismissArticle = viewModel::dismissArticleReader,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup
+                        )
+                    }
+
+                    composable(ROUTE_SPEAK) {
+                        val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
+                        controlState?.let { state ->
+                            SpeakHomeScreen(
+                                controlState = state,
+                                naturalnessState = naturalnessCoachState,
+                                onCoachNaturalness = viewModel::coachNaturalness,
+                                onSaveCorrection = viewModel::saveNaturalnessCorrection,
+                                onResetCoach = viewModel::resetNaturalnessCoach
+                            )
+                        }
                     }
 
                     composable(
@@ -358,7 +367,16 @@ fun GermanC1AppRoot(
                             }
                         )
                     ) { backStack ->
+                        val spontaneousEvalState by viewModel.spontaneousEvalState.collectAsStateWithLifecycle()
+                        val situationEvalState by viewModel.situationEvalState.collectAsStateWithLifecycle()
+                        val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
+                        val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+                        val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
+                        Box(modifier = Modifier.fillMaxSize()) {
                         SessionPlayerScreen(
                             controlState = state,
                             initialBeatIndex = startIndex,
@@ -366,9 +384,38 @@ fun GermanC1AppRoot(
                             situationEvalState = situationEvalState,
                             adaptiveProductionEvalState = adaptiveProductionEval,
                             writingEvalState = writingEvalState,
+                            authenticAssessmentState = authenticAssessmentState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
                             postSessionAdaptation = postSessionAdaptation,
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
+                            },
+                            restoredCompletedBeatIds = viewModel.restorableSessionBeatIds(),
+                            onSessionBeatNavigated = viewModel::recordSessionBeatNavigated,
+                            onRecordReadingResult = viewModel::recordReadingCardResult,
+                            pilotResumeStageLoader = { unitId, onResult ->
+                                viewModel.loadPilotResumeStage(unitId, onResult)
+                            },
+                            onPilotStageAdvanced = { unitId, stage ->
+                                viewModel.recordPilotSectionCheckpoint(unitId, stage)
+                            },
+                            onPilotMediaQuizResult = { unitId, mediaKind, firstChoice, total ->
+                                viewModel.recordPilotMediaQuizResult(unitId, mediaKind, firstChoice, total)
+                            },
+                            onPilotPuzzleFirstWrong = { unitId, pillarId, submitted, target, rule ->
+                                viewModel.recordPilotPuzzleFirstWrong(unitId, pillarId, submitted, target, rule)
+                            },
+                            onPilotPuzzleSolved = { unitId ->
+                                viewModel.recordPilotPuzzleSolved(unitId)
+                            },
+                            onPilotRecallFirstChoice = { unitId, pillarId, prompt, chosen, correct, explanation, isCorrect ->
+                                viewModel.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosen, correct, explanation, isCorrect)
+                            },
+                            onPilotContextFirstChoice = { unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect ->
+                                viewModel.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect)
                             },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
@@ -397,6 +444,9 @@ fun GermanC1AppRoot(
                                 viewModel.evaluateSituationReply(title, prompt, obj, reply, pillar)
                             },
                             onEvaluateAdaptiveProduction = viewModel::evaluateAdaptiveProductionResponse,
+                            onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
+                            onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
+                            onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
                             onEvaluateWriting = viewModel::evaluateWriting,
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
@@ -421,33 +471,150 @@ fun GermanC1AppRoot(
                                 if (!navController.popBackStack(ROUTE_HUB, inclusive = false)) {
                                     navigateTop(ROUTE_HUB)
                                 }
-                            }
+                            },
+                            onOpenLessonArticle = viewModel::openLessonArticle
+                        )
+                        // Native article reader overlay for lesson-anchored reading beats
+                        com.example.ui.screens.ArticleReaderOverlay(
+                            state = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = viewModel::dismissArticleReader,
+                            onOpenOriginal = { url -> uriHandler.openUri(url) }
+                        )
+                        }
+                    }
+
+                    composable(
+                        route = ROUTE_STORY,
+                        arguments = listOf(navArgument("scenarioId") { type = NavType.StringType })
+                    ) { backStack ->
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.StoryRoute(
+                            scenarioId = backStack.arguments?.getString("scenarioId").orEmpty(),
+                            wordLookupState = wordLookupState,
+                            onWordTapped = { word, sentence -> viewModel.lookupTappedWord(word, sentence) },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = { popOrGoHome() }
+                        )
+                    }
+
+                    composable(ROUTE_ROADMAP) {
+                        val artPkg = LocalContext.current.packageName
+                        fun artUri(name: String) = "android.resource://$artPkg/drawable/$name"
+                        RoadmapPathScreen(
+                            controlState = state,
+                            onStartCurrentUnit = {
+                                viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
+                                    openSubScreen("session?startIndex=0")
+                                }
+                            },
+                            unitImageUrls = mapOf(
+                                "s0-profile" to artUri("unit_s0_profile"),
+                                "s0-diagnose" to artUri("unit_s0_diagnose"),
+                                "s0-repair" to artUri("unit_s0_repair"),
+                                "s0-retrieve" to artUri("unit_s0_retrieve"),
+                                "s1-explain" to artUri("unit_s1_explain"),
+                                "s1-justify" to artUri("unit_s1_justify"),
+                                "s1-uncertainty" to artUri("unit_s1_uncertainty"),
+                                "s1-feedback" to artUri("unit_s1_feedback"),
+                                "s2-data" to artUri("unit_s2_data"),
+                                "s2-summarise" to artUri("unit_s2_summarise"),
+                                "s2-mediate" to artUri("unit_s2_mediate"),
+                                "s2-register" to artUri("unit_s2_register"),
+                                "s3-negotiate" to artUri("unit_s3_negotiate"),
+                                "s3-disagree" to artUri("unit_s3_disagree"),
+                                "s3-deescalate" to artUri("unit_s3_deescalate"),
+                                "s3-agree" to artUri("unit_s3_agree"),
+                                "s4-challenge" to artUri("unit_s4_challenge"),
+                                "s4-argument" to artUri("unit_s4_argument"),
+                                "s4-present" to artUri("unit_s4_present"),
+                                "s4-ethics" to artUri("unit_s4_ethics"),
+                                "s5-nuance" to artUri("unit_s5_nuance"),
+                                "s5-revise" to artUri("unit_s5_revise"),
+                                "s5-spontaneous" to artUri("unit_s5_spontaneous"),
+                                "s5-facilitate" to artUri("unit_s5_facilitate"),
+                                "s6-general" to artUri("unit_s6_general"),
+                                "s6-specialist" to artUri("unit_s6_specialist"),
+                                "s6-retention" to artUri("unit_s6_retention"),
+                                "s6-checkpoint" to artUri("unit_s6_checkpoint"),
+                                "c1x-explain-passive" to artUri("unit_c1x_explain_passive"),
+                                "c1x-explain-participles" to artUri("unit_c1x_explain_participles"),
+                                "c1x-data-evidence" to artUri("unit_c1x_data_evidence"),
+                                "c1x-data-percent" to artUri("unit_c1x_data_percent"),
+                                "c1x-summarise-attribution" to artUri("unit_c1x_summarise_attribution"),
+                                "c1x-argument-concession" to artUri("unit_c1x_argument_concession"),
+                                "c1x-revise-cohesion" to artUri("unit_c1x_revise_cohesion"),
+                                "c1x-mediate-health" to artUri("unit_c1x_mediate_health")
+                            ),
+                            stageImageUrls = mapOf(
+                                0 to artUri("chapter_stage0"),
+                                1 to artUri("chapter_stage1"),
+                                2 to artUri("chapter_stage2"),
+                                3 to artUri("chapter_stage3"),
+                                4 to artUri("chapter_stage4"),
+                                5 to artUri("chapter_stage5"),
+                                6 to artUri("chapter_stage6")
+                            )
                         )
                     }
 
                     composable(ROUTE_PROFILE) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
+                        val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
+                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
+                        val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
+                        val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
+                        val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
+                        val storyAppContext = LocalContext.current.applicationContext
+                        val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
-                            TextButton(
+                            DsGhostAction(
+                                text = "Zurück",
                                 onClick = { popOrGoHome() },
-                                modifier = Modifier.testTag("profile_back_btn")
-                            ) { Text("← Zurück") }
+                                testTag = "profile_back_btn"
+                            )
                             ProfileScreen(
-                                selectedTheme = vibeTheme,
                                 dailyGoalMinutes = state.dailyGoalMinutes,
                                 selectedTrack = state.selectedContextTrack,
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
+                                proficiencyProfile = remember(state) { state.toProficiencyProfile() },
+                                streakDays = state.streakDays,
+                                dailyActivity = dailyActivity,
+                                learningObservations = learningObservations,
                                 learnerProfile = learnerProfile,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,
-                                onSelectTheme = viewModel::selectVibeTheme,
                                 onSelectGoal = viewModel::setDailyGoal,
                                 onSelectTrack = viewModel::selectContextTrack,
+                                trackScenes = remember(state.selectedContextTrack) {
+                                    storyRepo.getTrackRoleplayScenarios(state.selectedContextTrack)
+                                        .filter { it.dialogueLines.isNotEmpty() }
+                                        .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
+                                },
+                                onOpenStory = { id -> openSubScreen("story/$id") },
                                 onToggleInterest = viewModel::toggleContentInterest,
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
                                 onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
+                                accentStyle = accentStyle,
+                                onSelectAccentStyle = viewModel::selectAccentStyle,
+                                themeIconEnabled = themeIconEnabled,
+                                themeIconError = themeIconError,
+                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
+                                savedWords = savedWords,
+                                onReviewSavedWord = viewModel::reviewSavedWord,
+                                onRemoveSavedWord = viewModel::removeSavedWord,
                                 modifier = Modifier.weight(1f)
                             )
                         }

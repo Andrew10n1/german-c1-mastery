@@ -29,18 +29,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.MasterControlState
-import com.example.ui.theme.AppVibeTheme
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Unified visual session wrapper providing theme-specific metaphors:
- * - Porsche 911 = Track Session with telemetry
- * - AMG = Performance Run with dyno
- * - Mercedes-EQ = Electric Sprint with energy flow
- * - BVB = Training Drill with pitch zones
- *
- * Wraps the session content with theme-appropriate visual identity
- * without changing the underlying session mechanics.
+ * Unified visual session wrapper: violet aurora backdrop, session header and
+ * footer indicators. Wraps session content without changing session mechanics.
  */
 @Composable
 fun ThemedSessionWrapper(
@@ -49,21 +42,15 @@ fun ThemedSessionWrapper(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val theme = controlState.commanderConfig.pinnedFocusPillar?.let { _ ->
-        // Use the app's selected theme from vibeTheme
-        AppVibeTheme.PORSCHE_911 // This will be overridden by the actual theme via GermanC1Theme
-    }
-
-    // The actual theme is determined by GermanC1Theme composition local
-    // We detect it via palette characteristics
-    val sessionTheme = detectSessionTheme(palette)
+    // Single signature session identity (no switchable themes).
+    val sessionTheme = SessionTheme.SIGNATURE
 
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
     ) {
         // Theme-specific ambient backdrop
-        SessionAmbientBackdrop(theme = sessionTheme, palette = palette)
+        SessionAmbientBackdrop(palette = palette)
 
         Column(
             modifier = Modifier
@@ -96,53 +83,17 @@ fun ThemedSessionWrapper(
     }
 }
 
-/**
- * Detects the active theme from palette characteristics
- */
-private fun detectSessionTheme(palette: com.example.ui.theme.VibePalette): SessionTheme {
-    val primary = palette.primaryAccent
-    // Match by primary accent color
-    return when {
-        primary == Color(0xFFC8102E) -> SessionTheme.PORSCHE_911      // Guards Red
-        primary == Color(0xFFFF2440) -> SessionTheme.AMG_RED         // AMG Crimson
-        primary == Color(0xFF2DE6D3) -> SessionTheme.MERCEDES_EQ_CYAN // Petronas Cyan
-        primary == Color(0xFFFFD52A) -> SessionTheme.BVB_DORTMUND     // Signal Yellow
-        else -> SessionTheme.PORSCHE_911
-    }
-}
-
-enum class SessionTheme {
-    PORSCHE_911,      // Track Session with telemetry
-    AMG_RED,          // Performance Run with dyno
-    MERCEDES_EQ_CYAN, // Electric Sprint with energy flow
-    BVB_DORTMUND      // Training Drill with pitch zones
-}
+/** The one session identity: violet aurora glow. */
+enum class SessionTheme { SIGNATURE }
 
 @Composable
 private fun SessionAmbientBackdrop(
-    theme: SessionTheme,
     palette: com.example.ui.theme.VibePalette,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.fillMaxSize()) {
-        when (theme) {
-            SessionTheme.PORSCHE_911 -> {
-                // Track telemetry grid lines
-                TrackTelemetryGrid(palette = palette)
-            }
-            SessionTheme.AMG_RED -> {
-                // Dyno graph backdrop
-                DynoGraphBackdrop(palette = palette)
-            }
-            SessionTheme.MERCEDES_EQ_CYAN -> {
-                // Energy flow lines
-                EnergyFlowBackdrop(palette = palette)
-            }
-            SessionTheme.BVB_DORTMUND -> {
-                // Pitch zone markings
-                PitchZonesBackdrop(palette = palette)
-            }
-        }
+        // Aurora energy-flow lines under the violet glow
+        EnergyFlowBackdrop(palette = palette)
 
         // Subtle vignette overlay
         Box(
@@ -161,100 +112,9 @@ private fun SessionAmbientBackdrop(
     }
 }
 
-@Composable
-private fun TrackTelemetryGrid(palette: com.example.ui.theme.VibePalette) {
-    androidx.compose.foundation.Canvas(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        val width = size.width
-        val height = size.height
-        val strokeWidth = 0.5.dp.toPx()
-        val color = palette.heroSecondaryAccent.copy(alpha = 0.06f)
-        val gridSpacing = (width / 12).coerceAtLeast(40f)
 
-        // Vertical grid lines (track sectors)
-        for (i in 0..12) {
-            val x = i * gridSpacing
-            drawLine(
-                color = color,
-                start = androidx.compose.ui.geometry.Offset(x, 0f),
-                end = androidx.compose.ui.geometry.Offset(x, height),
-                strokeWidth = strokeWidth
-            )
-        }
 
-        // Horizontal reference lines (speed/telemetry)
-        for (i in 1..5) {
-            val y = height * i / 6f
-            drawLine(
-                color = color.copy(alpha = 0.04f),
-                start = androidx.compose.ui.geometry.Offset(0f, y),
-                end = androidx.compose.ui.geometry.Offset(width, y),
-                strokeWidth = strokeWidth
-            )
-        }
 
-        // Sector markers at top
-        for (i in 1..11) {
-            val x = i * gridSpacing
-            drawLine(
-                color = palette.heroSecondaryAccent.copy(alpha = 0.15f),
-                start = androidx.compose.ui.geometry.Offset(x, 0f),
-                end = androidx.compose.ui.geometry.Offset(x, 30.dp.toPx()),
-                strokeWidth = 1.5.dp.toPx()
-            )
-        }
-    }
-}
-
-@Composable
-private fun DynoGraphBackdrop(palette: com.example.ui.theme.VibePalette) {
-    androidx.compose.foundation.Canvas(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        val width = size.width
-        val height = size.height
-        val color = palette.primaryAccent.copy(alpha = 0.05f)
-        val secondaryColor = palette.secondaryAccent.copy(alpha = 0.04f)
-
-        // Dyno curve background paths
-        val path = androidx.compose.ui.graphics.Path()
-        val steps = 20
-        for (i in 0..steps) {
-            val x = width * i / steps
-            // Simulated dyno curve: torque + power
-            val torqueY = height * (0.7f - 0.3f * kotlin.math.sin(i * 0.6f + 0.5f))
-            val powerY = height * (0.4f - 0.2f * kotlin.math.cos(i * 0.8f))
-
-            if (i == 0) {
-                path.moveTo(x, torqueY)
-            } else {
-                path.lineTo(x, torqueY)
-            }
-        }
-        drawPath(path, color, style = Stroke(1.5.dp.toPx()))
-
-        // Power curve
-        val powerPath = androidx.compose.ui.graphics.Path()
-        for (i in 0..steps) {
-            val x = width * i / steps
-            val powerY = height * (0.35f - 0.15f * kotlin.math.cos(i * 0.8f))
-            if (i == 0) powerPath.moveTo(x, powerY) else powerPath.lineTo(x, powerY)
-        }
-        drawPath(powerPath, secondaryColor, style = Stroke(1.dp.toPx()))
-
-        // RPM grid lines
-        for (i in 1..6) {
-            val y = height * i / 7f
-            drawLine(
-                color = palette.borderStroke.copy(alpha = 0.03f),
-                start = androidx.compose.ui.geometry.Offset(0f, y),
-                end = androidx.compose.ui.geometry.Offset(width, y),
-                strokeWidth = 0.5.dp.toPx()
-            )
-        }
-    }
-}
 
 @Composable
 private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
@@ -307,103 +167,7 @@ private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
     }
 }
 
-@Composable
-private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
-    androidx.compose.foundation.Canvas(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        val width = size.width
-        val height = size.height
-        val color = palette.primaryAccent.copy(alpha = 0.04f)
-        val accentColor = palette.secondaryAccent.copy(alpha = 0.05f)
 
-        // Pitch outline
-        val marginX = width * 0.08f
-        val marginY = height * 0.12f
-        val pitchWidth = width - 2 * marginX
-        val pitchHeight = height - 2 * marginY
-
-        // Center circle
-        drawCircle(
-            color = color,
-            center = androidx.compose.ui.geometry.Offset(width / 2f, height / 2f),
-            radius = (pitchWidth * 0.12f).coerceAtMost(60.dp.toPx()),
-            style = Stroke(1.dp.toPx())
-        )
-
-        // Center line
-        drawLine(
-            color = color,
-            start = androidx.compose.ui.geometry.Offset(width / 2f, marginY),
-            end = androidx.compose.ui.geometry.Offset(width / 2f, height - marginY),
-            strokeWidth = 0.5.dp.toPx()
-        )
-
-        // Penalty areas
-        val boxWidth = pitchWidth * 0.18f
-        val boxHeight = pitchHeight * 0.35f
-        val leftBoxX = marginX
-        val rightBoxX = width - marginX - boxWidth
-        val boxY = (height - boxHeight) / 2f
-
-        // Left penalty area
-        val leftPath = androidx.compose.ui.graphics.Path().apply {
-            moveTo(leftBoxX, boxY)
-            lineTo(leftBoxX + boxWidth, boxY)
-            lineTo(leftBoxX + boxWidth, boxY + boxHeight)
-            lineTo(leftBoxX, boxY + boxHeight)
-            close()
-        }
-        drawPath(leftPath, color, style = Stroke(0.8.dp.toPx()))
-
-        // Right penalty area
-        val rightPath = androidx.compose.ui.graphics.Path().apply {
-            moveTo(rightBoxX, boxY)
-            lineTo(rightBoxX + boxWidth, boxY)
-            lineTo(rightBoxX + boxWidth, boxY + boxHeight)
-            lineTo(rightBoxX, boxY + boxHeight)
-            close()
-        }
-        drawPath(rightPath, color, style = Stroke(0.8.dp.toPx()))
-
-        // Goal lines
-        drawLine(
-            color = accentColor,
-            start = androidx.compose.ui.geometry.Offset(marginX, boxY),
-            end = androidx.compose.ui.geometry.Offset(marginX, boxY + boxHeight),
-            strokeWidth = 2.dp.toPx()
-        )
-        drawLine(
-            color = accentColor,
-            start = androidx.compose.ui.geometry.Offset(width - marginX, boxY),
-            end = androidx.compose.ui.geometry.Offset(width - marginX, boxY + boxHeight),
-            strokeWidth = 2.dp.toPx()
-        )
-
-        // Training zones (quarters)
-        for (i in 1..3) {
-            val x = marginX + pitchWidth * i / 4f
-            drawLine(
-                color = color.copy(alpha = 0.3f),
-                start = androidx.compose.ui.geometry.Offset(x, marginY),
-                end = androidx.compose.ui.geometry.Offset(x, height - marginY),
-                strokeWidth = 0.5.dp.toPx()
-            )
-        }
-
-        // Zone labels (subtle)
-        val zoneLabels = listOf("AUFBAU", "ÜBERGANG", "ABLUSS", "PRESSING")
-        for (i in zoneLabels.indices) {
-            val x = marginX + pitchWidth * (i + 0.5f) / 4f
-            val y = marginY + 20.dp.toPx()
-            drawCircle(
-                color = palette.primaryAccent.copy(alpha = 0.18f),
-                radius = 3.dp.toPx(),
-                center = androidx.compose.ui.geometry.Offset(x, y)
-            )
-        }
-    }
-}
 
 @Composable
 private fun SessionHeader(
@@ -413,10 +177,7 @@ private fun SessionHeader(
 ) {
     val directive = controlState.directive
     val sessionLabel = when (theme) {
-        SessionTheme.PORSCHE_911 -> "TRACK SESSION"
-        SessionTheme.AMG_RED -> "PERFORMANCE RUN"
-        SessionTheme.MERCEDES_EQ_CYAN -> "ELECTRIC SPRINT"
-        SessionTheme.BVB_DORTMUND -> "TRAINING DRILL"
+        SessionTheme.SIGNATURE -> "SESSION"
     }
 
     Surface(
@@ -502,10 +263,7 @@ private fun SessionHeader(
 
 private fun sectorLabel(theme: SessionTheme, current: Int, total: Int): String {
     return when (theme) {
-        SessionTheme.PORSCHE_911 -> "SEKTOR $current / $total"
-        SessionTheme.AMG_RED -> "LAUF $current / $total"
-        SessionTheme.MERCEDES_EQ_CYAN -> "PHASE $current / $total"
-        SessionTheme.BVB_DORTMUND -> "DRILL $current / $total"
+        SessionTheme.SIGNATURE -> "TEIL $current / $total"
     }
 }
 
@@ -518,24 +276,9 @@ private fun ThemeLiveIndicator(
     val label: String
     val color: androidx.compose.ui.graphics.Color
     when (theme) {
-        SessionTheme.PORSCHE_911 -> {
-            icon = "🏁"
-            label = "LIVE TELEMETRY"
-            color = palette.heroSecondaryAccent
-        }
-        SessionTheme.AMG_RED -> {
+        SessionTheme.SIGNATURE -> {
             icon = "⚡"
-            label = "DYNO ACTIVE"
-            color = palette.primaryAccent
-        }
-        SessionTheme.MERCEDES_EQ_CYAN -> {
-            icon = "⚡"
-            label = "ENERGY FLOW"
-            color = palette.primaryAccent
-        }
-        SessionTheme.BVB_DORTMUND -> {
-            icon = "🎯"
-            label = "DRILL ACTIVE"
+            label = "LIVE"
             color = palette.primaryAccent
         }
     }
@@ -580,11 +323,14 @@ private fun SessionFooter(
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
-            Text(
-                text = "FOKUS: ${controlState.cognitiveLoad.label}",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = palette.textSecondary
-            )
+            // UNKNOWN load means "no telemetry yet" — never show "Unbekannt".
+            if (controlState.cognitiveLoad != com.example.domain.model.CognitiveLoadLevel.UNKNOWN) {
+                Text(
+                    text = "FOKUS: ${controlState.cognitiveLoad.label}",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                    color = palette.textSecondary
+                )
+            }
             Text(
                 text = "Strategie: ${controlState.strategyMode.title}",
                 style = MaterialTheme.typography.labelSmall,
@@ -598,29 +344,11 @@ private fun SessionFooter(
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             when (theme) {
-                SessionTheme.PORSCHE_911 -> {
-                    telemetry.medianResponseSeconds?.let { latency ->
-                        Text("SEKTORZEIT: ${latency}s", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.heroSecondaryAccent)
-                    }
-                    Text("CONSISTENCY: ${telemetry.diagnosticPrecisionPercent}%", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                }
-                SessionTheme.AMG_RED -> {
-                    telemetry.automaticityIndexPercent?.let { auto ->
-                        Text("LEISTUNG: $auto%", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                    }
-                    Text("DREHMOMENT: ${telemetry.diagnosticPrecisionPercent}%", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                }
-                SessionTheme.MERCEDES_EQ_CYAN -> {
+                SessionTheme.SIGNATURE -> {
                     telemetry.meanRetrievabilityPercent?.let { retr ->
-                        Text("ENERGIE: $retr%", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        Text("ABRUF: $retr%", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                     }
-                    Text("REKUPERATION: ${telemetry.diagnosticPrecisionPercent}%", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                }
-                SessionTheme.BVB_DORTMUND -> {
-                    telemetry.automaticityIndexPercent?.let { auto ->
-                        Text("BALLKONTAKT: $auto%", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                    }
-                    Text("POSSESSION: ${telemetry.diagnosticPrecisionPercent}%", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text("PRÄZISION: ${telemetry.diagnosticPrecisionPercent}%", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
             }
         }

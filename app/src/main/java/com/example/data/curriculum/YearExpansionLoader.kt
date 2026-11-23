@@ -395,16 +395,22 @@ object YearExpansionLoader {
                 difficulty = diffTier,
                 archetype = arch,
                 promptDe = comp.question,
-                // Keep the full source dialogue as context; only cap below the
-                // ContentGate CONTEXT_MAX_LENGTH (6000) so derived probes never
-                // lose the turns a comprehension question refers to.
-                contextSnippet = ex.transcriptTurns.joinToString(" · ") { "${it.speaker}: „${it.line}“" }.take(5_900),
+                // Include setup facts as well as dialogue: some questions refer
+                // to the supplied decision table or case notes, not spoken turns.
+                contextSnippet = listOf(
+                    ex.germanInput,
+                    ex.transcriptTurns.joinToString(" · ") { "${it.speaker}: „${it.line}“" }
+                ).filter { it.isNotBlank() }.joinToString("\n\n").take(5_900),
                 options = comp.options,
                 correctIndex = comp.correctIndex,
                 visualDiagram = VisualDiagramType.MODAL_PARTICLE_MATRIX,
                 explanationDe = ex.correctionGuidance,
                 explanationEn = ex.learningObjective,
-                trapNote = "Ziel-Anker: ${ex.delayedRetrievalTarget}"
+                trapNote = "Ziel-Anker: ${ex.delayedRetrievalTarget}",
+                isAiGenerated = true,
+                assessedSkillId = "READING",
+                sourceResourceTitle = "KI-generierte, fiktive Sprachübung",
+                sourceResourceAccessNote = "Schriftliches Fallbeispiel, keine Originalaufnahme"
             )
         }
     }
@@ -424,7 +430,11 @@ object YearExpansionLoader {
             val pillar = C1Pillar.entries.find { it.name.equals(m.optString("mappedPillar"), ignoreCase = true) }
                 ?: C1Pillar.SATZGEFUEGE
             val contextTrack = ContextTrack.fromId(m.optString("contextTrack"))
-            val probes = parseQuizProbes(m.optJSONArray("comprehensionProbes"))
+            val probes = parseQuizProbes(m.optJSONArray("comprehensionProbes")).map { probe ->
+                probe.copy(isAiGenerated = true, assessedSkillId = "GRAMMAR",
+                    sourceResourceTitle = "KI-generiertes Sprachbeispiel",
+                    sourceResourceAccessNote = "Eigenständige Sprachübung, kein Test der aktuellen Podcastfolge")
+            }
             AuthenticListeningMission(
                 id = m.getString("id"),
                 title = m.optString("title"),

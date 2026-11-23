@@ -6,6 +6,8 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ClauseSnapPuzzle
+import com.example.domain.model.GrammarRole
+import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ContextTransformPair
 import com.example.domain.model.ConversationScenarioItem
@@ -14,11 +16,24 @@ import com.example.domain.model.EmbeddedMicroCheck
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.FootballTacticalScenario
 import com.example.domain.model.ListeningEpisodeInfo
+import com.example.domain.model.UnitVideoInfo
 import com.example.domain.model.MediationScenarioItem
+import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
+import com.example.domain.model.ReadingComprehensionTask
+import com.example.domain.model.ReadingGloss
 import com.example.domain.model.SentenceSurgeryItem
+import com.example.domain.model.SurgeryStepSpanLink
+import com.example.domain.model.TappableWord
+import com.example.domain.model.TrackBranchQuality
+import com.example.domain.model.TrackCharacter
+import com.example.domain.model.TrackDialogueLine
+import com.example.domain.model.TrackRoleplayOption
+import com.example.domain.model.TrackRoleplayScenario
+import com.example.domain.model.TrackSpeakingStep
+import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.UnexpectedInterruptionItem
 import com.example.domain.model.UnitVisualDeck
 import com.example.domain.model.UnitVisualMotionSpec
@@ -35,6 +50,9 @@ data class LoadedRepoBundle(
     val conversations: List<ConversationScenarioItem>,
     val mediations: List<MediationScenarioItem>,
     val footballScenarios: List<FootballTacticalScenario>,
+    val trackRoleplayScenarios: List<TrackRoleplayScenario>,
+    val trackStoryArcs: List<TrackStoryArc>,
+    val trackCharacters: List<TrackCharacter> = emptyList(),
     val repoVocabCards: List<C1VocabCard>,
     val repoQuizItems: List<C1QuizItem>
 )
@@ -100,7 +118,27 @@ object RepoBundleLoader {
                 unitId = unitId,
                 title = obj.optString("title"),
                 url = obj.optString("url"),
-                task = obj.optString("task")
+                task = obj.optString("task"),
+                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
+                review = obj.optString("review", "metadata_only"),
+                quiz = parseMediaQuiz(obj)
+            )
+        }
+
+        // 2b. Topic-matched videos (only curated where a verified same-subject video exists)
+        val videosByUnit = mutableMapOf<String, UnitVideoInfo>()
+        val vidArr = root.optJSONArray("lessonVideos") ?: JSONArray()
+        for (i in 0 until vidArr.length()) {
+            val obj = vidArr.getJSONObject(i)
+            val unitId = obj.getString("unitId")
+            videosByUnit[unitId] = UnitVideoInfo(
+                unitId = unitId,
+                title = obj.optString("title"),
+                url = obj.optString("url"),
+                task = obj.optString("task"),
+                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
+                review = obj.optString("review", "metadata_only"),
+                quiz = parseMediaQuiz(obj)
             )
         }
 
@@ -175,7 +213,11 @@ object RepoBundleLoader {
                         before = sg.optString("before"),
                         diagnosis = sg.optString("diagnosis"),
                         after = sg.optString("after"),
-                        steps = sg.getJSONArray("steps").toStringList()
+                        steps = sg.getJSONArray("steps").toStringList(),
+                        beforeSpans = sg.toRoleSpans("beforeSpans", sg.optString("before")),
+                        afterSpans = sg.toRoleSpans("afterSpans", sg.optString("after")),
+                        stepSpanLinks = sg.toStepSpanLinks(),
+                        stepWhys = sg.optJSONArray("stepWhys").toStringList()
                     ),
                     motionSpec = UnitVisualMotionSpec(
                         style = UnitVisualMotionStyle.valueOf(motion.getString("style")),
@@ -185,7 +227,9 @@ object RepoBundleLoader {
                         staggerDelayMs = motion.getInt("staggerDelayMs"),
                         revealOrder = revealOrderIndices,
                         highlightSequence = highlightIndices
-                    )
+                    ),
+                    recallPoints = d.optJSONArray("recallPoints").toStringList(),
+                    summaryNodes = d.optJSONArray("summaryNodes").toStringList()
                 )
             }
         }
@@ -225,12 +269,26 @@ object RepoBundleLoader {
                 interaction = cObj.optString("interaction"),
                 writing = cObj.optString("writing"),
                 transfer = cObj.optString("transfer"),
-                feedback = cObj.optString("feedback")
+                feedback = cObj.optString("feedback"),
+                readingTitle = cObj.optString("readingTitle", title),
+                readingProvenance = cObj.optString("readingProvenance", "KI-generiert"),
+                readingQuestions = cObj.optJSONArray("readingQuestions")?.let { questions ->
+                    (0 until questions.length()).map { index ->
+                        val q = questions.getJSONObject(index)
+                        val options = q.getJSONArray("options").toStringList()
+                        val answer = q.getInt("correctIndex")
+                        require(options.size == 4 && options.distinct().size == 4 && answer in options.indices)
+                        ReadingComprehensionTask(q.optString("type", "Leseverstehen"), q.getString("question"),
+                            options, answer, q.getString("explanation"))
+                    }
+                }.orEmpty(),
+                readingGlosses = cObj.toReadingGlosses()
             )
 
             val deck = visualDecksByUnit[id]
             val bookBridge = bookBridgesByUnit[id]
             val episode = episodesByUnit[id]
+            val video = videosByUnit[id]
 
             val unit = RepoCurriculumUnit(
                 id = id,
@@ -244,7 +302,10 @@ object RepoBundleLoader {
                 content = content,
                 visualDeck = deck,
                 bookBridge = bookBridge,
-                listeningEpisode = episode
+                listeningEpisode = episode,
+                video = video,
+                subjectTrack = u.optString("subjectTrack").takeIf { it.isNotBlank() }
+                    ?.let { runCatching { ContextTrack.valueOf(it) }.getOrNull() }
             )
             units.add(unit)
 
@@ -255,22 +316,36 @@ object RepoBundleLoader {
                     C1QuizItem(
                         id = "uquiz_$id",
                         pillar = mappedPillar,
-                        difficulty = (stage / 2 + 1).coerceIn(1, 4),
+                        difficulty = if (content.readingQuestions.isNotEmpty()) 3 else (stage / 2 + 1).coerceIn(1, 4),
                         archetype = mapStageToArchetype(stage),
                         promptDe = content.question,
-                        contextSnippet = if (id.startsWith("c1x-")) {
-                            "[$title] ${contextsMap[ContextTrack.GENERAL]}"
-                        } else {
-                            "[$title] ${content.reading}"
-                        },
+                        contextSnippet = "[${content.readingProvenance} · $title] ${content.reading}",
                         options = content.options.take(4),
                         correctIndex = content.correctOption.coerceIn(0, 3),
                         visualDiagram = mapPillarDiagram(mappedPillar),
                         explanationDe = content.explanation,
                         explanationEn = content.grammar,
-                        trapNote = content.feedback
+                        trapNote = content.feedback,
+                        isAiGenerated = true,
+                        assessedSkillId = "READING",
+                        sourceResourceTitle = content.readingTitle,
+                        sourceResourceAccessNote = content.readingProvenance
                     )
                 )
+            }
+
+            // Additional passage-specific checks use the same passage, never an unrelated RSS teaser.
+            content.readingQuestions.drop(1).forEachIndexed { questionIndex, q ->
+                unitQuizItems.add(C1QuizItem(
+                    id = "uquiz_${id}_${questionIndex + 1}", pillar = mappedPillar,
+                    difficulty = 3, archetype = ErrorArchetype.REGISTER_COLLOCATION,
+                    promptDe = q.question, contextSnippet = "[${content.readingProvenance} · $title] ${content.reading}",
+                    options = q.options, correctIndex = q.correctIndex,
+                    visualDiagram = mapPillarDiagram(mappedPillar), explanationDe = q.explanation,
+                    explanationEn = q.explanation, trapNote = "Begründe deine Antwort mit einer Textstelle.",
+                    isAiGenerated = true, assessedSkillId = "READING",
+                    sourceResourceTitle = content.readingTitle, sourceResourceAccessNote = content.readingProvenance
+                ))
             }
 
             // Convert top C1 Redemittel from each unit into SRS vocabulary cards
@@ -351,6 +426,111 @@ object RepoBundleLoader {
                     )
                 )
             }
+        }
+
+        // 5b. Coaching-track branching roleplay scenarios (doc 1 §9 P1),
+        // including the scene-player fields (scene, dialogue lines, speaking step)
+        val trackScenarios = mutableListOf<TrackRoleplayScenario>()
+        val tsArr = root.optJSONArray("trackRoleplayScenarios") ?: JSONArray()
+        for (i in 0 until tsArr.length()) {
+            val s = tsArr.getJSONObject(i)
+            val optArr = s.getJSONArray("options")
+            val dlgArr = s.optJSONArray("dialogueLines") ?: JSONArray()
+            val dialogueLines = (0 until dlgArr.length()).map { d ->
+                val line = dlgArr.getJSONObject(d)
+                val tapArr = line.optJSONArray("tappableWords") ?: JSONArray()
+                TrackDialogueLine(
+                    speakerName = line.optString("speakerName"),
+                    textDe = line.optString("textDe"),
+                    speakerCharacterId = line.optString("speakerCharacterId"),
+                    tappableWords = (0 until tapArr.length()).map { w ->
+                        val tap = tapArr.getJSONObject(w)
+                        TappableWord(
+                            word = tap.optString("word"),
+                            meaningDe = tap.optString("meaningDe")
+                        )
+                    }
+                )
+            }
+            val spObj = s.optJSONObject("speakingStep")
+            trackScenarios.add(
+                TrackRoleplayScenario(
+                    id = s.getString("id"),
+                    contextTrack = ContextTrack.fromId(s.optString("contextTrack")),
+                    institutionBadge = s.optString("institutionBadge"),
+                    interlocutorName = s.optString("interlocutorName"),
+                    interlocutorRole = s.optString("interlocutorRole"),
+                    initialPromptDe = s.optString("initialPromptDe"),
+                    arcBeat = s.optInt("arcBeat", 0),
+                    arcBeatTitleDe = s.optString("arcBeatTitleDe"),
+                    sceneTitleDe = s.optString("sceneTitleDe"),
+                    sceneSettingDe = s.optString("sceneSettingDe"),
+                    dialogueLines = dialogueLines,
+                    speakingStep = spObj?.let {
+                        TrackSpeakingStep(
+                            instructionDe = it.optString("instructionDe"),
+                            targetSentenceDe = it.optString("targetSentenceDe")
+                        )
+                    },
+                    options = (0 until optArr.length()).map { o ->
+                        val opt = optArr.getJSONObject(o)
+                        TrackRoleplayOption(
+                            id = opt.getString("id"),
+                            textDe = opt.optString("textDe"),
+                            quality = runCatching {
+                                TrackBranchQuality.valueOf(opt.optString("quality"))
+                            }.getOrDefault(TrackBranchQuality.INFORMAL_WEAK),
+                            counterpartReactionDe = opt.optString("counterpartReactionDe"),
+                            technicalRationaleDe = opt.optString("technicalRationaleDe")
+                        )
+                    }
+                )
+            )
+        }
+
+        // 5c-i. Stable character identities for the scene player
+        // (consistent art + voice per character across scenes)
+        val trackCharacters = mutableListOf<TrackCharacter>()
+        val chArr = root.optJSONArray("trackCharacters") ?: JSONArray()
+        for (i in 0 until chArr.length()) {
+            val c = chArr.getJSONObject(i)
+            trackCharacters.add(
+                TrackCharacter(
+                    characterId = c.getString("characterId"),
+                    contextTrack = c.optString("contextTrack"),
+                    nameDe = c.optString("nameDe"),
+                    roleDe = c.optString("roleDe"),
+                    isRecurring = c.optBoolean("isRecurring", false),
+                    displayNames = (c.optJSONArray("displayNames") ?: JSONArray()).toStringList(),
+                    visualDescriptionEn = c.optString("visualDescriptionEn"),
+                    voiceKey = c.optString("voiceKey"),
+                    voiceToneNotesDe = c.optString("voiceToneNotesDe"),
+                    isAiGenerated = c.optBoolean("isAiGenerated", true)
+                )
+            )
+        }
+
+        // 5c. Track story arcs: one continuing character per coaching track
+        val storyArcs = mutableListOf<TrackStoryArc>()
+        val arcArr = root.optJSONArray("trackStoryArcs") ?: JSONArray()
+        for (i in 0 until arcArr.length()) {
+            val a = arcArr.getJSONObject(i)
+            storyArcs.add(
+                TrackStoryArc(
+                    contextTrack = ContextTrack.fromId(a.optString("contextTrack")),
+                    protagonistRoleDe = a.optString("protagonistRoleDe"),
+                    recurringCharacterDe = a.optString("recurringCharacterDe"),
+                    arcTitleDe = a.optString("arcTitleDe"),
+                    arcSummaryDe = a.optString("arcSummaryDe"),
+                    beats = a.optJSONArray("beats").let { arr ->
+                        if (arr == null) emptyList()
+                        else (0 until arr.length()).map { b ->
+                            arr.getJSONObject(b).optString("scenarioId")
+                        }.filter { it.isNotBlank() }
+                    },
+                    isAiGenerated = a.optBoolean("isAiGenerated", true)
+                )
+            )
         }
 
         // 6. Conversation Simulator Scenarios (with Unexpected Interruptions)
@@ -457,6 +637,9 @@ object RepoBundleLoader {
             conversations = conversations,
             mediations = mediations,
             footballScenarios = footballScenarios,
+            trackRoleplayScenarios = trackScenarios,
+            trackStoryArcs = storyArcs,
+            trackCharacters = trackCharacters,
             repoVocabCards = repoVocab + unitVocabCards,
             repoQuizItems = diagQuiz + unitQuizItems
         )
@@ -504,6 +687,62 @@ object RepoBundleLoader {
         C1Pillar.NOMEN_VERB -> VisualDiagramType.COLLOCATION_NETWORK
         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
+    }
+
+    /** Optional grammar-role spans; every span must literally occur in its sentence. */
+    private fun JSONObject.toStepSpanLinks(): List<SurgeryStepSpanLink> {
+        val arr = optJSONArray("stepSpans") ?: return emptyList()
+        val steps = getJSONArray("steps")
+        require(arr.length() == steps.length()) { "stepSpans must align with surgery steps." }
+        val beforeTexts = toRoleSpans("beforeSpans", optString("before")).map { it.text }.toSet()
+        val afterTexts = toRoleSpans("afterSpans", optString("after")).map { it.text }.toSet()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val link = SurgeryStepSpanLink(
+                before = o.optJSONArray("before").toStringList(),
+                after = o.optJSONArray("after").toStringList()
+            )
+            require(link.before.all { it in beforeTexts }) { "stepSpans before text must be an existing beforeSpan." }
+            require(link.after.all { it in afterTexts }) { "stepSpans after text must be an existing afterSpan." }
+            link
+        }
+    }
+
+    private fun JSONObject.toRoleSpans(key: String, sentence: String): List<SentenceRoleSpan> {
+        val arr = optJSONArray(key) ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val span = SentenceRoleSpan(o.getString("text"), GrammarRole.valueOf(o.getString("role")))
+            require(sentence.contains(span.text)) { "Role span '${span.text}' not found in surgery sentence." }
+            span
+        }
+    }
+
+    private fun JSONObject.toReadingGlosses(): List<ReadingGloss> {
+        val arr = optJSONArray("readingGlosses") ?: return emptyList()
+        val passage = optString("reading")
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val gloss = ReadingGloss(o.getString("word"), o.getString("explanationDe"))
+            require(passage.contains(gloss.word)) { "Reading gloss '${gloss.word}' not found in passage." }
+            gloss
+        }
+    }
+
+    private fun parseMediaQuiz(obj: JSONObject): List<MediaQuizQuestion> {
+        val arr = obj.optJSONArray("quiz") ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val q = arr.getJSONObject(i)
+            val opts = q.getJSONArray("options").toStringList()
+            val correct = q.getInt("correctIndex")
+            require(correct in opts.indices) { "Media quiz correctIndex out of range." }
+            MediaQuizQuestion(
+                question = q.getString("question"),
+                options = opts,
+                correctIndex = correct,
+                explanation = q.optString("explanation", "")
+            )
+        }
     }
 
     private fun JSONArray?.toStringList(): List<String> {

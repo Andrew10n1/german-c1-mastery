@@ -64,12 +64,12 @@ object ScenarioFamilyGenerator {
         return listOf(
             ScenarioFamily(
                 id = "${baseId}_comprehension",
-                title = "${mission.title} – Hörverstehen & Reaktion",
+                title = "${mission.title} – KI-Lesekontext & Reaktion",
                 priorityRank = 10,
-                targetWeakness = "Authentic Listening Comprehension & Spontaneous Production",
+                targetWeakness = "Original reading practice & spontaneous production",
                 environment = mission.contextTrack.titleDe,
                 visualTheme = template.visualTheme,
-                description = "Basierend auf authentischem Audio: ${mission.sourceName}. Verstehen, Zusammenfassen, Reagieren."
+                description = "KI-generierter Übungskontext mit Themenbezug zu ${mission.sourceName}; keine Abschrift und kein Nachweis gehörten Originalaudios."
             ),
             ScenarioFamily(
                 id = "${baseId}_production",
@@ -78,7 +78,7 @@ object ScenarioFamilyGenerator {
                 targetWeakness = "Goethe Speaking T1/T2 & Writing T1/T2 Transfer",
                 environment = mission.contextTrack.titleDe,
                 visualTheme = template.visualTheme,
-                description = "Transfer der gehörten Strukturen in eigene Monologe, Verhandlungen und Texte."
+                description = "Transfer der geübten Strukturen in eigene Monologe, Verhandlungen und Texte."
             )
         )
     }
@@ -111,21 +111,21 @@ object ScenarioFamilyGenerator {
         exercises.add(PersonalizedExercise(
             id = "${family.id}_ex01_detail",
             scenarioFamilyId = family.id,
-            title = "Detailverstehen: Kerneinträge & Sprecherpositionen",
-            skill = "NATURAL_LISTENING",
-            subskill = "Spezifische Information aus schnellem Fachdiskurs extrahieren",
+            title = "KI-Lesekontext: Kernaussagen & Positionen",
+            skill = "READING_COMPREHENSION",
+            subskill = "Information und Perspektive aus einem fiktiven Übungstext erschließen",
             context = mission.contextTrack.id,
-            subRegister = "Authentisches ${mission.sourceName} – ${mission.spokenFeaturesNoteDe.take(60)}…",
+            subRegister = "KI-Übung; kein veröffentlichtes Transkript von ${mission.sourceName}",
             difficulty = mission.difficulty,
             visualSceneType = template.visualTheme,
-            learningObjective = "3-4 Kernaussagen aus dem Audio identifizieren, Sprecherpositionen (Konjunktiv I) zuordnen",
-            germanInput = mission.listeningMissionDe,
+            learningObjective = "Kernaussagen aus einem fiktiven Text identifizieren und berichtete Positionen zuordnen",
+            germanInput = "Lies den KI-generierten Übungstext und trenne Aussagen, Quellenzuordnungen und Bewertungen. Er ist kein Transkript der aktuellen Podcastfolge.",
             audioRequirements = com.example.domain.model.AudioDeliverySpec(
-                deliveryStyle = "Authentisches Originalaudio, ${mission.segmentEndSec - mission.segmentStartSec}s Ausschnitt",
+                deliveryStyle = "KI-generierter Lesetext; kein zugeordnetes Originalaudio",
                 speakerCount = 2,
                 regionalVariety = "Standarddeutsch + Fachjargon",
-                ttsDisclosure = "Keine TTS – natives Audio aus ${mission.sourceName}",
-                nativeAudioAsset = mission.audioUrl
+                ttsDisclosure = "Kein Originalaudio vorhanden. Eine optionale Vorlesestimme wäre synthetisch.",
+                nativeAudioAsset = "MISSING_NATIVE_AUDIO"
             ),
             speakers = mission.transcriptDe.split("\n").take(3).mapIndexed { idx, line ->
                 val parts = line.split(": ", limit = 2)
@@ -147,7 +147,7 @@ object ScenarioFamilyGenerator {
             transcript = mission.transcriptDe,
             connectedSpeechReductions = extractReductions(mission.transcriptDe),
             vocabulary = mission.keyCollocationsToCatch,
-            usefulExpressions = mission.keyCollocationsToCatch.map { "„$it“ – im Originalkontext gehört" },
+            usefulExpressions = mission.keyCollocationsToCatch.map { "„$it“ – als KI-Übungsziel vorgeschlagen, nicht als tatsächlich gehört bestätigt" },
             grammarPatterns = listOf(
                 "Konjunktiv I bei Quellenangaben (${mission.goetheExamPartTag})",
                 "Nominalisierte Kausalketten (infolge, angesichts, zwecks + Genitiv)",
@@ -166,7 +166,7 @@ object ScenarioFamilyGenerator {
             interactionTask = "Ein Folgesatz: Stellen Sie eine präzise Nachfrage zum Gehörten (Konjunktiv II höflich).",
             expectedResponseCharacteristics = listOf(
                 "Kernaussagen korrekt wiedergeben (Indikativ für Fakten, Konjunktiv I für Quellen)",
-                "Mind. 2 gehörter Kollokationen aktiv einbauen",
+                "Mindestens zwei geübte Kollokationen passend einsetzen",
                 "Satzklammer unter Sprechdruck halten (V2)"
             ),
             understandableBaseline = com.example.domain.model.UnderstandableBaseline(
@@ -182,7 +182,7 @@ object ScenarioFamilyGenerator {
                 "VOCABULARY: Gehörte Kollokationen nicht aktiv abgerufen",
                 "GRAMMAR_UNDER_PRESSURE: V2-Verstöße bei komplexen Sätzen"
             ),
-            correctionGuidance = "1. Transkript mit Audio abgleichen → 2. Konjunktiv I Stellen markieren → 3. 3 Kollokationen in eigenen Satz einbauen → 4. Mündlich nachsprechen (Shadowing) → 5. Schriftlich zusammenfassen (150 Wörter, C1-Strukturen)",
+            correctionGuidance = "1. KI-Text genau lesen → 2. Quellenmarker kennzeichnen → 3. Drei Kollokationen in eigenen Sätzen verwenden → 4. Inhalt aus dem Gedächtnis wiedergeben → 5. Mit dem Text abgleichen. Das ist keine bewertete Hörleistung.",
             transferTask = "Hören Sie eine andere Folge desselben Podcasts. Wenden Sie dieselbe Struktur an: 3 Kernaussagen – Quellen konjunktivisch – eigene Stellungnahme (Konj. II).",
             delayedRetrievalTarget = "Abruf-Anker: ‚Die Kernthese: [nominalisiert]. Laut [Quelle] sei [Konj. I]. Meine Position: [Konj. II].‘",
             reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
@@ -196,16 +196,16 @@ object ScenarioFamilyGenerator {
             skill = "INTERPRETATION",
             subskill = "Sprecherabsicht, Ironie, Hedging zwischen den Zeilen lesen",
             context = mission.contextTrack.id,
-            subRegister = "Analytisches Hören – zwischen den Zeilen",
+            subRegister = "Fiktiven KI-Text analysieren – zwischen den Zeilen",
             difficulty = "C1.2",
             visualSceneType = VisualSceneType.WAVEFORM_RADAR,
             learningObjective = "Hedging (dürfte, könnte, lässt sich), Konzession (zwar/allerdings), Ironie identifizieren",
-            germanInput = "Analysieren Sie den Transkript-Ausschnitt auf implizite Bedeutungsebenen.",
+            germanInput = "Analysiere den fiktiven KI-Übungstext auf implizite Bedeutungsebenen. Er ist kein veröffentlichtes Transkript.",
             audioRequirements = com.example.domain.model.AudioDeliverySpec(
                 deliveryStyle = "Transkript-basierte Analyse (kein Audio nötig)",
                 speakerCount = 1,
                 regionalVariety = "Standarddeutsch",
-                ttsDisclosure = "Analyse-Modus",
+                ttsDisclosure = "KI-Textanalyse, kein Originalaudio",
                 nativeAudioAsset = ""
             ),
             speakers = listOf(),

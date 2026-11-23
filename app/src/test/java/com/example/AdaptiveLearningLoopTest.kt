@@ -145,7 +145,7 @@ class AdaptiveLearningLoopTest {
                     request.contains("Independently quality-check") ->
                         """{"approved":true,"issues":[]}"""
                     else -> """
-                        {"assessmentStatus":"complete","scorePercent":84,"dimensionScores":{"grammar":84,"lexicalRange":83,"coherence":85,"taskAchievement":84},"assessmentConfidence":90,"feedbackDe":"Die Argumentation ist klar und gut belegt.","nextStepDe":"Variiere die Konnektoren im Transfer."}
+                        {"assessmentStatus":"complete","scorePercent":84,"dimensionScores":{"grammar":84,"lexicalRange":83,"coherence":85,"taskAchievement":84,"naturalness":84},"assessmentConfidence":90,"feedbackDe":"Die Argumentation ist klar und gut belegt.","nextStepDe":"Variiere die Konnektoren im Transfer."}
                     """.trimIndent()
                 }
             }
@@ -273,6 +273,155 @@ class AdaptiveLearningLoopTest {
     }
 
     @Test
+    fun `passed delayed transfer schedules weekly transfer and weekly pass completes the task`() = runTest {
+        val now = System.currentTimeMillis()
+        val observation = LearningObservationEntity(
+            observationId = "weekly-writing-baseline",
+            sessionId = null,
+            taskType = "WRITING",
+            itemVersion = "human-benchmark-v1",
+            pillarId = C1Pillar.RHETORIK.id,
+            scorePercent = 45,
+            dimensionsJson = """{"grammar":50,"coherence":40}""",
+            rawEvidenceJson = """{"source":"test fixture"}""",
+            evaluatorVersion = "human-rater-v1",
+            confidence = 0.95f,
+            isValid = true,
+            validityReason = null,
+            promptId = null,
+            recordingUri = null,
+            createdAt = now,
+            skillId = C1SkillDomain.WRITING.id
+        )
+        val plan = AdaptiveRemediationPlanner.createPlan(
+            AdaptiveRemediationPlanner.summarize(
+                listOf(
+                    observation,
+                    observation.copy(
+                        observationId = "weekly-writing-baseline-2",
+                        itemVersion = "human-benchmark-v2",
+                        createdAt = observation.createdAt + 1
+                    )
+                )
+            )
+        )!!
+        val feedXml = """
+            <rss><channel>
+              <item><title>Bildungspolitik und soziale Teilhabe</title>
+                <link>https://www.zeit.de/gesellschaft/2025-01/bildung</link>
+                <description>Eine Reportage über Bildung, soziale Teilhabe und Chancengleichheit.</description>
+              </item>
+            </channel></rss>
+        """.trimIndent()
+        val discovery = GermanLearningResourceDiscovery.discoverFromMockFeedResponses(
+            plan = plan,
+            feedXmlById = mapOf("zeit" to feedXml),
+            interestTopics = setOf("Bildung")
+        ).getOrThrow()
+        val source = discovery.resources.single { it.title == "Bildungspolitik und soziale Teilhabe" }
+        val dao = db.diagnosticDao()
+        controller.ensureInitialized()
+        dao.upsertLearningObservation(observation)
+        val task = controller.createAdaptiveLearningTask(plan, source)
+        val gemini = GeminiC1Service(
+            AdaptiveGeminiJsonClient { request ->
+                when {
+                    request.contains("Create exactly three new") -> """
+                        {"prompts":[
+                          {"titleDe":"These präzisieren","contextDe":"Eine Debatte über Bildung.","instructionDe":"Formuliere deine These und begründe sie mit einem Beleg.","targetObjectiveDe":"Eine klare These mit einem passenden Beleg verbinden."},
+                          {"titleDe":"Ein Gegenargument einordnen","contextDe":"Eine andere Perspektive auf Bildung.","instructionDe":"Würdige ein Gegenargument und entkräfte es differenziert.","targetObjectiveDe":"Ein Gegenargument sprachlich differenziert einordnen."},
+                          {"titleDe":"Transfer: Stadtplanung","contextDe":"Eine Sitzung des Stadtrats.","instructionDe":"Übertrage die Argumentationsstrategie auf eine neue kommunale Frage.","targetObjectiveDe":"Die Argumentationsstrategie in einem neuen Kontext selbstständig nutzen."}
+                        ]}
+                    """.trimIndent()
+                    request.contains("Independently quality-check") ->
+                        """{"approved":true,"issues":[]}"""
+                    else -> """
+                        {"assessmentStatus":"complete","scorePercent":84,"dimensionScores":{"grammar":84,"lexicalRange":83,"coherence":85,"taskAchievement":84,"naturalness":84},"assessmentConfidence":90,"feedbackDe":"Die Argumentation ist klar und gut belegt.","nextStepDe":"Variiere die Konnektoren im Transfer."}
+                    """.trimIndent()
+                }
+            }
+        )
+        val prompts = gemini.generateAdaptiveProductionPrompts(
+            task = task,
+            plan = plan,
+            diagnosticBriefing = "Schreibkompetenz ist noch nicht stabil belegt.",
+            sourceResource = source
+        ).getOrThrow()
+        fun assessment() = AdaptiveProductionAssessment(
+            scorePercent = 84,
+            dimensionScores = mapOf(
+                "grammar" to 84, "lexicalRange" to 83, "coherence" to 85,
+                "taskAchievement" to 84, "naturalness" to 84
+            ),
+            feedbackDe = "Klar begründet.",
+            nextStepDe = "Belege präzisieren.",
+            confidence = 0.9f,
+            evaluatorVersion = "fixture-rubric-v1"
+        )
+
+        controller.persistAdaptiveTaskProductionPrompts(task, prompts)
+        prompts.forEach { prompt ->
+            controller.recordAdaptiveProductionAssessment(
+                task = task,
+                prompt = prompt,
+                response = "Eine fundierte Bildungspolitik stärkt die Chancengleichheit, indem sie ...",
+                assessment = assessment()
+            )
+        }
+        val transferTask = dao.getAdaptiveLearningTask(task.taskId)!!
+        assertEquals("DELAYED_TRANSFER", transferTask.stage)
+
+        // 24h transfer passes: a week-delayed probe is scheduled, not a completion.
+        val dueTransferTask = transferTask.copy(dueAt = System.currentTimeMillis() - 1)
+        dao.upsertAdaptiveLearningTask(dueTransferTask)
+        val transferPrompts = prompts.map { prompt ->
+            prompt.copy(
+                promptId = "${task.taskId}_DELAYED_TRANSFER_${dueTransferTask.cycleNumber}_${prompt.promptIndex}",
+                titleDe = "Neue Transfer-Situation ${prompt.promptIndex}",
+                contextDe = "Eine andere Organisation muss unter Zeitdruck Prioritäten setzen (${prompt.promptIndex}).",
+                instructionDe = "Übertrage die Argumentationsstrategie auf die neue Organisation und begründe die Prioritäten (${prompt.promptIndex})."
+            )
+        }
+        controller.persistAdaptiveTaskProductionPrompts(dueTransferTask, transferPrompts)
+        transferPrompts.forEach { prompt ->
+            controller.recordAdaptiveProductionAssessment(
+                task = dueTransferTask,
+                prompt = prompt,
+                response = "Die Organisation sollte zunächst die dringendsten Aufgaben priorisieren.",
+                assessment = assessment()
+            )
+        }
+        val weeklyTask = dao.getAdaptiveLearningTask(task.taskId)!!
+        assertEquals("WEEKLY_TRANSFER", weeklyTask.stage)
+        assertTrue(weeklyTask.dueAt > System.currentTimeMillis() + 167 * 60 * 60 * 1_000L)
+        assertEquals(3, dao.getValidObservationsForTask("DELAYED_TRANSFER").size)
+
+        // Weekly transfer passes: only now does the task complete.
+        val dueWeeklyTask = weeklyTask.copy(dueAt = System.currentTimeMillis() - 1)
+        dao.upsertAdaptiveLearningTask(dueWeeklyTask)
+        val weeklyPrompts = prompts.map { prompt ->
+            prompt.copy(
+                promptId = "${task.taskId}_WEEKLY_TRANSFER_${dueWeeklyTask.cycleNumber}_${prompt.promptIndex}",
+                titleDe = "Wöchentliche Transfer-Situation ${prompt.promptIndex}",
+                contextDe = "Eine Woche später: ein neuer Stadtrat entscheidet (${prompt.promptIndex}).",
+                instructionDe = "Wende die Strategie eine Woche später selbstständig im neuen Gremium an (${prompt.promptIndex})."
+            )
+        }
+        controller.persistAdaptiveTaskProductionPrompts(dueWeeklyTask, weeklyPrompts)
+        weeklyPrompts.forEach { prompt ->
+            controller.recordAdaptiveProductionAssessment(
+                task = dueWeeklyTask,
+                prompt = prompt,
+                response = "Die Strategie lässt sich auch eine Woche später selbstständig übertragen.",
+                assessment = assessment()
+            )
+        }
+        val completedTask = dao.getAdaptiveLearningTask(task.taskId)!!
+        assertEquals("COMPLETED", completedTask.status)
+        assertEquals(3, dao.getValidObservationsForTask("WEEKLY_TRANSFER").size)
+    }
+
+    @Test
     fun `offline assessment queue preserves responses and tracks retry attempts`() = runTest {
         val dao = db.diagnosticDao()
         val queued = OfflineAssessmentQueueEntity(
@@ -366,7 +515,7 @@ class AdaptiveLearningLoopTest {
 
         evaluatorResponse = """
             {"assessmentStatus":"complete","scorePercent":84,
-             "dimensionScores":{"grammar":84,"lexicalRange":84,"coherence":84,"taskAchievement":84},
+             "dimensionScores":{"grammar":84,"lexicalRange":84,"coherence":84,"taskAchievement":84,"naturalness":84},
              "assessmentConfidence":90,"feedbackDe":"Klar begründet.","nextStepDe":"Belege präzisieren."}
         """.trimIndent()
         val successfulRetry = retryController.retryOfflineProductionAssessment(queueId, "neutral")
@@ -506,7 +655,10 @@ class AdaptiveLearningLoopTest {
             verbinden und ihre Angebote an den konkreten Bedürfnissen der Bevölkerung auszurichten.
             Eine rein technische Modernisierung reicht dafür ebenso wenig aus wie die bloße Bewahrung
             gewohnter Strukturen. Entscheidend ist, ob die Einrichtung Teilhabe tatsächlich erleichtert.
-        """.trimIndent()
+        """.trimIndent().let { text ->
+            // Test-only repeated fixture: exercises length validation, not linguistic/content quality.
+            List(6) { text }.joinToString("\n\n")
+        }
         val firstItems = readingItems("reading-v1", passage)
         val readingGemini = GeminiC1Service(AdaptiveGeminiJsonClient { error("No network call expected.") })
         readingGemini.validateSharedReadingPassage(firstItems)

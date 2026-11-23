@@ -1,0 +1,67 @@
+name: Build test APK (manual)
+
+# Evidence label: build artifact only. Installing this APK on a physical phone
+# produces real-device evidence; this workflow itself proves only that the
+# verified commit builds. Manual trigger only: runs draw on included compute,
+# and the APK handoff happens only when the pilot is ready for it.
+# This never creates a GitHub Release and never publishes anything.
+on:
+  workflow_dispatch:
+
+jobs:
+  build-test-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMAN="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Fetch whisper.cpp sources
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Prepare signing key
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+        run: |
+          # Fail closed: a test APK signed with a throwaway key would not update
+          # over later builds and would silently cost the tester their data.
+          if [ -z "$STABLE_KEYSTORE_B64" ]; then
+            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build a test APK with a throwaway key."
+            exit 1
+          fi
+          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+          test -s "$GITHUB_WORKSPACE/debug.keystore"
+          keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android | grep -i "sha-256\|androiddebugkey"
+
+      - name: Build APK
+        run: gradle --no-daemon assemblePersonal
+
+      - name: Verify APK exists
+        run: test -s app/build/outputs/apk/personal/app-personal.apk
+
+      - name: Upload test APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: german-c1-mastery-test-apk
+          path: app/build/outputs/apk/personal/app-personal.apk
+          retention-days: 14

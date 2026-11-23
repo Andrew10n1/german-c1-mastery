@@ -1,0 +1,98 @@
+{
+  "c1_personalized_library.json": {
+    "questions": 60,
+    "positions": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "answerLengthRanksLongestFirst": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "lengthRatioFlags": []
+  },
+  "c1_new_domain_scenarios.json": {
+    "questions": 30,
+    "positions": [
+      8,
+      8,
+      7,
+      7
+    ],
+    "answerLengthRanksLongestFirst": [
+      9,
+      7,
+      7,
+      7
+    ],
+    "lengthRatioFlags": []
+  },
+  "c1_reading_passages.json": {
+    "questions": 36,
+    "positions": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "answerLengthRanksLongestFirst": [
+      10,
+      9,
+      8,
+      9
+    ],
+    "lengthRatioFlags": []
+  },
+  "scenario-packs": {
+    "questions": 23,
+    "positions": [
+      6,
+      5,
+      6,
+      6
+    ],
+    "answerLengthRanksLongestFirst": [
+      7,
+      7,
+      5,
+      4
+    ],
+    "lengthRatioFlags": []
+  },
+  "unit-readings": {
+    "questions": 126,
+    "positions": [
+      32,
+      32,
+      31,
+      31
+    ],
+    "answerLengthRanksLongestFirst": [
+      36,
+      31,
+      24,
+      35
+    ],
+    "lengthRatioFlags": []
+  },
+  "mission-grammar-probes": {
+    "questions": 20,
+    "positions": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "answerLengthRanksLongestFirst": [
+      6,
+      4,
+      5,
+      5
+    ],
+    "lengthRatioFlags": []
+  }
+}

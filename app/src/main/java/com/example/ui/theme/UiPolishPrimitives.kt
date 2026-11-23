@@ -74,7 +74,9 @@ fun AmbientVibeBackdrop(
     content: @Composable BoxScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
-    val glow = accentColor?.copy(alpha = if (palette.isDark) 0.16f else 0.08f) ?: palette.ambientGlow
+    val glowScale = palette.visualStyle.glowAlphaScale
+    val glow = accentColor?.copy(alpha = (if (palette.isDark) 0.16f else 0.08f) * glowScale)
+        ?: palette.ambientGlow.copy(alpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f))
     Box(
         modifier = modifier
             .fillMaxSize()

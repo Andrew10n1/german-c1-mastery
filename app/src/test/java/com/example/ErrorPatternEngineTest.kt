@@ -66,7 +66,7 @@ class ErrorPatternEngineTest {
         val diagnosis = diagnoses.single()
 
         // Check all context tracks have persona remediation
-        assertEquals(4, diagnosis.personaRemediationStrategy.size)
+        assertEquals(ContextTrack.entries.size, diagnosis.personaRemediationStrategy.size)
         ContextTrack.entries.forEach { track ->
             val strategy = diagnosis.personaRemediationStrategy[track]
                 ?: error("Missing strategy for $track")
@@ -158,7 +158,7 @@ class ErrorPatternEngineTest {
         )
         val diagnosis = ErrorPatternEngine.diagnose(observations, listOf(mistake)).single()
 
-        assertEquals(4, diagnosis.contextSpecificInsights.size)
+        assertEquals(ContextTrack.entries.size, diagnosis.contextSpecificInsights.size)
         ContextTrack.entries.forEach { track ->
             val insight = diagnosis.contextSpecificInsights[track]
                 ?: error("Missing insight for $track")

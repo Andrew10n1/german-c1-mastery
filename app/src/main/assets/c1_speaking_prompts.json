@@ -215,6 +215,282 @@
    ],
    "audioPromptSpeed": 0.95,
    "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+  },
+  {
+   "id": "uni-speak-seminar",
+   "title": "Seminardebatte: Mündliche statt schriftlicher Prüfungen",
+   "targetSentence": "Mündliche Prüfungen sollten Hausarbeiten zumindest ergänzen, weil sie Transfer statt Auswendiglernen prüfen.",
+   "category": "Argumentation & Debatte",
+   "contextBrief": "UNIVERSITY-Track: Seminardiskussion zur Prüfungsreform; du begründest deine Position und greifst ein Gegenargument auf.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Prüfungen",
+     "ipa": "[ˈpʁyːfʊŋən]",
+     "focusArea": "Langes ü [yː] am Wortanfang",
+     "tipDe": "Lippen rund und gespannt halten, wie ein langes i mit gerundeten Lippen."
+    },
+    {
+     "word": "zumindest",
+     "ipa": "[tsuˈmɪndəst]",
+     "focusArea": "Betonung auf der zweiten Silbe",
+     "tipDe": "Nicht 'ZUmindest' sagen; die Betonung liegt auf 'mindest'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "uni-speak-konflikt",
+   "title": "WG-Konflikt: Der ausgebliebene Putzdienst",
+   "targetSentence": "Ich möchte das Putzproblem direkt ansprechen, bevor daraus ein richtiger Streit wird.",
+   "category": "Konflikt & Deeskalation",
+   "contextBrief": "UNIVERSITY-Track: Du sprichst deinen WG-Mitbewohner sachlich an und schlägst eine verbindliche Lösung vor.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "ansprechen",
+     "ipa": "[ˈanˌʃpʁɛçən]",
+     "focusArea": "sch-Laut [ʃ] vor p",
+     "tipDe": "Wie 'Schp...' mit rundem sch, nicht wie ein hartes 'sp'."
+    },
+    {
+     "word": "bevor",
+     "ipa": "[bəˈfoːɐ̯]",
+     "focusArea": "Vokales r am Wortende [ɐ̯]",
+     "tipDe": "Das r am Ende klingt wie ein kurzes a: 'befo-a'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "uni-speak-termin",
+   "title": "Studentenwerk: Dringend einen früheren Termin aushandeln",
+   "targetSentence": "Ich brauche dringend einen früheren Termin und wäre Ihnen dankbar, wenn Sie mich bei einer Absage nachrücken ließen.",
+   "category": "Verhandlung & Amt",
+   "contextBrief": "UNIVERSITY-Track: Du schilderst am Telefon die Dringlichkeit und handelst einen früheren Beratungstermin aus.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "dringend",
+     "ipa": "[ˈdʁɪŋənt]",
+     "focusArea": "dr-Verschluss mit gerolltem oder uvularem r",
+     "tipDe": "Das r direkt nach dem d anschließen, ohne Vokal dazwischen."
+    },
+    {
+     "word": "nachrücken",
+     "ipa": "[ˈnaːxˌʁʏkən]",
+     "focusArea": "Ach-Laut [x] nach langem a",
+     "tipDe": "Nach dem langen a hinten im Rachen reiben, nicht wie ein k abstoßen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-problem",
+   "title": "Problemmeldung: Die verspätete Lieferantendoku",
+   "targetSentence": "Die Dokumentation fehlt seit drei Tagen; ich schlage vor, den Lieferanten heute in Verzug zu setzen und parallel die Rahmenstruktur vorzubereiten.",
+   "category": "Problemmeldung & Status",
+   "contextBrief": "WORKPLACE-Track: Du meldest der Projektleitung ein blockierendes Problem mit Lage und zwei Handlungsoptionen.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Dokumentation",
+     "ipa": "[dokumɛntaˈtsi̯oːn]",
+     "focusArea": "Endung -tion als [tsi̯oːn] mit Endbetonung",
+     "tipDe": "Das -tion wie 'zi-on' sprechen und die letzte Silbe betonen: Do-ku-men-ta-ZION."
+    },
+    {
+     "word": "Verzug",
+     "ipa": "[fɛɐ̯ˈtsuːk]",
+     "focusArea": "Betonung auf der zweiten Silbe, langes u",
+     "tipDe": "Ver-ZUG: das u lang und dunkel ziehen, die erste Silbe ganz kurz."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-deadline",
+   "title": "Deadline verhandeln: Teillieferung statt Verzicht",
+   "targetSentence": "Wir liefern den Hauptbericht eine Woche früher und schieben den Anhang auf den ursprünglichen Termin, ohne dass die Qualität leidet.",
+   "category": "Verhandlung & Amt",
+   "contextBrief": "WORKPLACE-Track: Der Kunde verschärft die Deadline; du verhandelst eine Teillieferung mit Begründung.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "ursprünglichen",
+     "ipa": "[ˈuːɐ̯ˌʃpʁʏŋlɪçən]",
+     "focusArea": "sch-Laut [ʃ] nach r",
+     "tipDe": "Nach dem r das sch anschließen: 'ur-schprüng-lichen', ruhig einzeln aufbauen."
+    },
+    {
+     "word": "Qualität",
+     "ipa": "[kvaliˈtɛːt]",
+     "focusArea": "Endbetonung mit langem ä",
+     "tipDe": "Qua-li-TÄT: die letzte Silbe betonen und das ä lang ziehen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "wp-speak-feedback",
+   "title": "Feedbackgespräch: Stärke benennen, Vorschlag machen",
+   "targetSentence": "Deine Argumentation war überzeugend; wenn du die Zahlen früher einordnest, können auch die nicht-technischen Entscheider folgen.",
+   "category": "Feedback & Würdigung",
+   "contextBrief": "WORKPLACE-Track: Du gibst einer Kollegin nach ihrer Präsentation strukturiertes Feedback.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "überzeugend",
+     "ipa": "[yːbɐˈtsoɪ̯ɡənt]",
+     "focusArea": "eu-Laut [ɔɪ̯] in Wortmitte",
+     "tipDe": "Von o nach i gleiten lassen, wie in 'heute'."
+    },
+    {
+     "word": "einordnest",
+     "ipa": "[ˈaɪ̯nˌʔɔɐ̯dnəst]",
+     "focusArea": "Vokalischer Einsatz (Knacklaut) nach n",
+     "tipDe": "Zwischen 'ein' und 'ordnest' kurz die Stimme absetzen, nicht durchziehen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-messabweichung",
+   "title": "Messabweichung erklären: Hypothese vor Befund",
+   "targetSentence": "Die Abweichung korreliert mit der Durchflussrate; das spricht dafür, dass ein Sensorfehler und nicht der Antrieb die Ursache ist.",
+   "category": "Befund & Hypothese",
+   "contextBrief": "ENGINEERING-Track: Dr. Weber fragt im System-Review nach deiner Hypothese zur Messabweichung am Prüfstand.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "korreliert",
+     "ipa": "[kɔʁeˈliːɐ̯t]",
+     "focusArea": "Betonung auf der dritten Silbe",
+     "tipDe": "Das 'liert' lang und betont sprechen: kor-re-LIERT, nicht am Anfang drücken."
+    },
+    {
+     "word": "Durchflussrate",
+     "ipa": "[ˈdʊʁçˌflʊsˌʁaːtə]",
+     "focusArea": "ch-Laut [ç] nach u",
+     "tipDe": "Weiches ch wie in 'ich', auch nach dem dunklen u nicht hart werden lassen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-validierung",
+   "title": "Versuchsbedingungen verteidigen: Validierung erklären",
+   "targetSentence": "Wir haben die Messung unter identischen Versuchsbedingungen dreimal wiederholt, sodass die Validierung der Hypothese abgesichert ist.",
+   "category": "Befund & Hypothese",
+   "contextBrief": "ENGINEERING-Track: Du erklärst Dr. Weber, warum deine Messreihe die Hypothese zur Belastungsspitze trägt.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Versuchsbedingungen",
+     "ipa": "[fɛɐ̯ˈzuːksbəˌdɪŋʊŋən]",
+     "focusArea": "Langes Kompositum ohne Pause",
+     "tipDe": "In zwei Bögen sprechen: Ver-SUCHS-be-DIN-gun-gen, das Wort nicht zerreißen."
+    },
+    {
+     "word": "identischen",
+     "ipa": "[iˈdɛntɪʃən]",
+     "focusArea": "Betonung auf 'den'",
+     "tipDe": "i-DEN-tischen: die zweite Silbe trägt, das erste i ganz kurz."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "eng-speak-ergebnis",
+   "title": "Ergebnis präsentieren: Wirkungsgrad und Ausblick",
+   "targetSentence": "Der Wirkungsgrad steigt um zwei Prozentpunkte, und die Belastungsspitze bleibt auch im Dauerbetrieb unter dem Grenzwert.",
+   "category": "Ergebnis & Ausblick",
+   "contextBrief": "ENGINEERING-Track: Im Abschluss-Meeting fasst du das Ergebnis der Prüfstandsreihe für Dr. Weber zusammen.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "Wirkungsgrad",
+     "ipa": "[ˈvɪʁkʊŋsˌɡʁaːt]",
+     "focusArea": "Übergang s-g im Kompositum",
+     "tipDe": "Das s leicht an das g binden: Wir-kungs-grad, sauberes langes a am Ende."
+    },
+    {
+     "word": "Prozentpunkte",
+     "ipa": "[pʁoˈtsɛntˌpʊŋktə]",
+     "focusArea": "ts-Laut [ts] am Silbenanfang",
+     "tipDe": "Das z wie in 'Zeit' sprechen: Pro-TZENT-punk-te, nicht wie ein englisches s."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-elfmeter",
+   "title": "Meinung sagen: Den strittigen Elfmeter einordnen",
+   "targetSentence": "Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; ich hätte ihn nicht gegeben.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Mark fragt dich nach dem Derby spontan nach deiner Meinung zum Elfmeter in der Nachspielzeit.",
+   "difficultyLevel": "C1.1",
+   "phoneticFocusWords": [
+    {
+     "word": "strittig",
+     "ipa": "[ˈʃtʁɪtɪç]",
+     "focusArea": "sch-Laut [ʃ] vor tr",
+     "tipDe": "Am Anfang wie 'sch-trittig' sprechen, das st wird zu scht."
+    },
+    {
+     "word": "vorhanden",
+     "ipa": "[ˈfoːɐ̯ˌhandn̩]",
+     "focusArea": "Langes o am Wortanfang",
+     "tipDe": "Das o lang ziehen: 'vooor-handen', das End-e fast weglassen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-spielervergleich",
+   "title": "Spieler vergleichen: Startelf gegen Fünferkette",
+   "targetSentence": "Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Du begründest vor dem Derby, warum Keller statt Öztürk in die Startelf soll.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Fünferkette",
+     "ipa": "[ˈfʏnfɐˌkɛtə]",
+     "focusArea": "Kurzes ü im Kompositum",
+     "tipDe": "Das ü kurz und rund: 'Fünf-fer-ket-te', alle vier Silben gleichmäßig."
+    },
+    {
+     "word": "Strafraum",
+     "ipa": "[ˈʃtʁaːfˌʁaʊ̯m]",
+     "focusArea": "au-Laut [aʊ̯] am Wortende",
+     "tipDe": "Von a nach u gleiten: 'Straf-rauum', nicht 'au' wie zwei getrennte Laute sprechen."
+    }
+   ],
+   "audioPromptSpeed": 1.0
+  },
+  {
+   "id": "fb-speak-spielanalyse",
+   "title": "Spiel spontan besprechen: Remis nach Führung einordnen",
+   "targetSentence": "Dem Spielverlauf nach war das Remis selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind.",
+   "category": "Meinung & Spielanalyse",
+   "contextBrief": "COACHING-Track: Nach dem 2:2 ordnest du das ganze Spiel ein, nicht nur den strittigen Elfmeter.",
+   "difficultyLevel": "C1.2",
+   "phoneticFocusWords": [
+    {
+     "word": "Spielverlauf",
+     "ipa": "[ˈʃpiːlfɛɐ̯ˌlaʊ̯f]",
+     "focusArea": "Langes ie [iː] am Anfang",
+     "tipDe": "Das ie lang und hell: 'Schpiiiel-verlauf', dann das au sauber gleiten lassen."
+    },
+    {
+     "word": "abgerutscht",
+     "ipa": "[ˈapˌɡəʁʊʃt]",
+     "focusArea": "schlussverhärtetes b [p]",
+     "tipDe": "Das b am Silbenende wie ein p sprechen: 'ap-geruscht'."
+    }
+   ],
+   "audioPromptSpeed": 1.0
   }
  ],
  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."

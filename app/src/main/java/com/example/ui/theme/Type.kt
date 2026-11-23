@@ -29,6 +29,37 @@ val JetBrainsMonoFamily = FontFamily(
 )
 
 /**
+ * Editorial serif (Spectral) reserved for article surfaces:
+ * the piece's headline and its reading body. App chrome stays sans.
+ * Owner picked Spectral over Playfair Display and Lora in the Nov 22
+ * render comparison. The family ships 400/500/600; Bold resolves to the
+ * SemiBold cut.
+ */
+val SpectralReadingFamily = FontFamily(
+    Font(R.font.spectral_regular, FontWeight.Normal),
+    Font(R.font.spectral_medium, FontWeight.Medium),
+    Font(R.font.spectral_semibold, FontWeight.SemiBold)
+)
+
+/** Article headline on editorial surfaces (reading mode, magazine cards). */
+val DsArticleTitle = TextStyle(
+    fontFamily = SpectralReadingFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 24.sp,
+    lineHeight = 30.sp,
+    letterSpacing = (-0.1).sp
+)
+
+/** Long-form reading body - magazine grade: serif, generous line height. */
+val DsReadingBody = TextStyle(
+    fontFamily = SpectralReadingFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 17.sp,
+    lineHeight = 28.sp,
+    letterSpacing = 0.1.sp
+)
+
+/**
  * Tabular monospace text style dedicated strictly to live timers, percentages & code metrics.
  */
 val MonoTelemetryStyle = TextStyle(

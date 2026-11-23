@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -185,7 +186,11 @@ fun LiveVoiceRoleplayDeck(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Aufnahmen lokal behalten", style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Aufnahmen lokal behalten",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.imprintStageText
+                        )
                         Text(
                             "Optional · nur auf diesem Gerät",
                             style = MaterialTheme.typography.labelSmall,
@@ -209,22 +214,27 @@ fun LiveVoiceRoleplayDeck(
                         val selected = persona == liveController.activePersona
                         Surface(
                             modifier = Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(99.dp))
                                 .clickable { liveController.selectPersona(persona) }
                                 .testTag("live_persona_${persona.id}"),
                             shape = RoundedCornerShape(99.dp),
-                            color = if (selected) palette.primaryAccent else Color.White.copy(alpha = 0.08f),
+                            color = if (selected) palette.primaryAccent else palette.elevatedSurface,
                             border = BorderStroke(
                                 1.dp,
-                                if (selected) palette.primaryAccent else Color.White.copy(alpha = 0.18f)
+                                if (selected) palette.primaryAccent else palette.borderStroke
                             )
                         ) {
-                            Text(
-                                text = persona.badgeDe,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                            )
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                            ) {
+                                Text(
+                                    text = persona.badgeDe,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText
+                                )
+                            }
                         }
                     }
                 }
@@ -291,7 +301,7 @@ fun LiveVoiceRoleplayDeck(
                                 recentTurns.forEach { turn ->
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.07f),
+                                        color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else palette.elevatedSurface,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {

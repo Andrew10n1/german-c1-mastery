@@ -51,86 +51,33 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PillarDiagnosticSnapshot
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualDiagramType
-import com.example.ui.theme.AmberBright
-import com.example.ui.theme.AmberGold
-import com.example.ui.theme.AmberSoftContainer
-import com.example.ui.theme.CobaltBright
-import com.example.ui.theme.CobaltInk
-import com.example.ui.theme.CobaltSoftContainer
-import com.example.ui.theme.CoralCrimson
-import com.example.ui.theme.CoralSoftContainer
-import com.example.ui.theme.EmeraldBright
-import com.example.ui.theme.EmeraldSage
-import com.example.ui.theme.EmeraldSoftContainer
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.PlumIndigo
-import com.example.ui.theme.PlumSoftContainer
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> CobaltBright
-    C1Pillar.KONJUNKTIV -> PlumIndigo
-    C1Pillar.SATZGEFUEGE -> EmeraldSage
-    C1Pillar.NOMEN_VERB -> AmberGold
-    C1Pillar.MODALPARTIKELN -> CoralCrimson
-    C1Pillar.RHETORIK -> CobaltInk
+/** German display labels for assessment dimension ids; unknown ids pass through. */
+fun dimensionLabelDe(id: String): String = when (id) {
+    "grammar" -> "Grammatik"
+    "lexicalRange" -> "Wortschatzbreite"
+    "coherence" -> "Kohärenz"
+    "taskAchievement" -> "Aufgabenerfüllung"
+    "fluency" -> "Flüssigkeit"
+    "register" -> "Register"
+    "goalAchievement" -> "Zielerreichung"
+    "naturalness" -> "Natürlichkeit"
+    else -> id
 }
 
-@Composable
-fun DailyProgressRing(
-    progress: Float,
-    centerTitle: String,
-    centerSubtitle: String,
-    accentColor: Color = LocalVibePalette.current.primaryAccent,
-    size: Dp = 76.dp,
-    modifier: Modifier = Modifier,
-    centerTextColor: Color = MaterialTheme.colorScheme.onSurface
-) {
-    val animatedProgress by animateFloatAsState(
-        targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
-        label = "ringProgress"
-    )
-    val trackColor = centerTextColor.copy(alpha = 0.18f)
-
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier.size(size)
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val strokeWidth = 7.dp.toPx()
-            drawArc(
-                color = trackColor,
-                startAngle = -90f,
-                sweepAngle = 360f,
-                useCenter = false,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-            )
-            drawArc(
-                color = accentColor,
-                startAngle = -90f,
-                sweepAngle = 360f * animatedProgress,
-                useCenter = false,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-            )
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = centerTitle,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = centerTextColor
-            )
-            Text(
-                text = centerSubtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = centerTextColor.copy(alpha = 0.72f)
-            )
-        }
-    }
+fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
+    C1Pillar.NOMINALISIERUNG -> Color(0xFFD5FF55)
+    C1Pillar.KONJUNKTIV -> Color(0xFFE9FFB0)
+    C1Pillar.SATZGEFUEGE -> Color(0xFF7FB069)
+    C1Pillar.NOMEN_VERB -> Color(0xFFE8C872)
+    C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)
+    C1Pillar.RHETORIK -> Color(0xFFC8D6B9)
 }
 
 @Composable
@@ -272,11 +219,12 @@ private fun RadarLabelBadge(
     modifier: Modifier = Modifier
 ) {
     if (snapshot == null) return
+    val palette = LocalVibePalette.current
     val color = pillarAccentColor(snapshot.pillar)
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f),
+        color = palette.elevatedSurface.copy(alpha = 0.9f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
         Row(
@@ -288,14 +236,14 @@ private fun RadarLabelBadge(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(if (snapshot.attemptsCount > 0) color else LocalVibePalette.current.textSecondary)
+                    .background(if (snapshot.attemptsCount > 0) color else palette.textSecondary)
             )
             Text(
                 text = "${snapshot.pillar.shortLabel} ${
                     if (snapshot.attemptsCount > 0) "${snapshot.mastery.roundToInt()}%" else "—"
                 }",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface
+                color = palette.textPrimary
             )
         }
     }
@@ -505,6 +453,7 @@ private fun KonjunktivSpectrumDiagram() {
 
 @Composable
 private fun SpectrumZone(title: String, sub: String, color: Color, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
@@ -517,7 +466,7 @@ private fun SpectrumZone(title: String, sub: String, color: Color, modifier: Mod
         ) {
             Text(title, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color, textAlign = TextAlign.Center)
             Spacer(Modifier.height(2.dp))
-            Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
+            Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = palette.textPrimary)
         }
     }
 }
@@ -537,7 +486,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
         }
         Surface(
             shape = RoundedCornerShape(10.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant
+            color = palette.elevatedSurface
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(10.dp),
@@ -547,7 +496,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
                 Text(
                     before,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
@@ -559,7 +508,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
                 Text(
                     after,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = palette.textPrimary,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -696,68 +645,6 @@ private fun TekamoloPipelineDiagram() {
         BracketNode("KA · Warum", palette.warningRed, Modifier.weight(1f))
         BracketNode("MO · Wie", palette.goldAccent, Modifier.weight(1f))
         BracketNode("LO · Wo", palette.tertiaryAccent, Modifier.weight(1f))
-    }
-}
-
-@Composable
-fun ParetoRoiVisualChart(
-    snapshots: List<PillarDiagnosticSnapshot>,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-    val maxRoi = (snapshots.maxOfOrNull { it.roiScore } ?: 1f).coerceAtLeast(1f)
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        snapshots.forEachIndexed { idx, snap ->
-            val fraction = (snap.roiScore / maxRoi).coerceIn(0.12f, 1f)
-            val barColor = if (snap.isParetoVital20) palette.primaryAccent else palette.secondaryAccent.copy(alpha = 0.55f)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = "${idx + 1}. ${snap.pillar.shortLabel}",
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = if (snap.isParetoVital20) FontWeight.Bold else FontWeight.Medium
-                    ),
-                    color = if (snap.isParetoVital20) palette.primaryAccent else palette.textPrimary,
-                    modifier = Modifier.width(88.dp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(14.dp)
-                        .clip(RoundedCornerShape(99.dp))
-                        .background(palette.elevatedSurface)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(fraction)
-                            .height(14.dp)
-                            .clip(RoundedCornerShape(99.dp))
-                            .background(
-                                if (snap.isParetoVital20) {
-                                    Brush.horizontalGradient(listOf(palette.primaryAccent, palette.goldAccent))
-                                } else {
-                                    Brush.horizontalGradient(listOf(barColor, barColor))
-                                }
-                            )
-                    )
-                }
-                Text(
-                    text = "L${snap.targetDifficultyTier} · ${snap.roiSharePercent}%",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (snap.isParetoVital20) palette.primaryAccent else palette.textSecondary,
-                    modifier = Modifier.width(56.dp),
-                    textAlign = TextAlign.End
-                )
-            }
-        }
     }
 }
 

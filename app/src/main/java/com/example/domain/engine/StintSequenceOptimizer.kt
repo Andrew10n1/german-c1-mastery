@@ -64,7 +64,8 @@ object StintSequenceOptimizer {
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
-        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList()
+        speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
+        skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap()
     ): OptimizedStintPlan {
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
@@ -171,7 +172,7 @@ object StintSequenceOptimizer {
                     beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
                     title = if (unresolvedMistakes.isNotEmpty()) {
                         "Präzisions-Reparatur: ${unresolvedMistakes.size} aktive Fehler"
-                    } else if (adaptiveTask?.stage == "DELAYED_TRANSFER") {
+                    } else if (adaptiveTask?.stage == "DELAYED_TRANSFER" || adaptiveTask?.stage == "WEEKLY_TRANSFER") {
                         "Verzögerter Transfer · ${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}"
                     } else if (adaptiveTask != null) {
                         "${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}: ${remediationPlan?.interventionType?.labelDe ?: "gezielte Reparatur"}"
@@ -205,7 +206,7 @@ object StintSequenceOptimizer {
                     id = "beat_production_${productionTask.taskId}_${productionTask.stage}_${productionTask.cycleNumber}",
                     sectorNumber = 0,
                     beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
-                    title = "$label · ${if (productionTask.stage == "DELAYED_TRANSFER") "Transfer" else "gezielte Praxis"}",
+                    title = "$label · ${if (productionTask.stage == "DELAYED_TRANSFER" || productionTask.stage == "WEEKLY_TRANSFER") "Transfer" else "gezielte Praxis"}",
                     controllerReason = "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}",
                     estimatedMinutes = 8,
                     targetPillar = remediationPlan.targetPillar,
@@ -278,8 +279,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        // --- CANDIDATE H: Delayed Transfer (when adaptive task is in DELAYED_TRANSFER stage) ---
-        if (adaptiveTask != null && adaptiveTask.stage == "DELAYED_TRANSFER" && remediationPlan != null) {
+        // --- CANDIDATE H: Delayed Transfer (when adaptive task is in a transfer stage) ---
+        if (adaptiveTask != null && (adaptiveTask.stage == "DELAYED_TRANSFER" || adaptiveTask.stage == "WEEKLY_TRANSFER") && remediationPlan != null) {
             val label = remediationPlan.skill.labelDe
             // Transfer uses the same production prompts but with transfer-specific adaptation
             candidates.add(
@@ -288,7 +289,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 0,
                     beatType = DailyBeatType.DELAYED_TRANSFER,
                     title = "Verzögerter Transfer · $label",
-                    controllerReason = "Transfer nach ${adaptiveTask.transferDelayHours}h · ${remediationPlan.delayedTransferTaskDe}",
+                    controllerReason = "Transfer nach ${if (adaptiveTask.stage == "WEEKLY_TRANSFER") 168 else adaptiveTask.transferDelayHours}h · ${remediationPlan.delayedTransferTaskDe}",
                     estimatedMinutes = 8,
                     targetPillar = remediationPlan.targetPillar,
                     evPerMinute = 900f, // High priority but slightly below active production
@@ -405,7 +406,7 @@ object StintSequenceOptimizer {
                     evPerMinute = mediaEvpm,
                     adaptation = BeatAdaptationSpec(
                         adaptationBadge = "ECHT-RUNDFUNK & PODCAST",
-                        modifiedConstraintDe = "100% echtes Muttersprachler-Audio: Streamen Sie die aktuelle Folge direkt ohne Transkript und achten Sie auf die 4 Ziel-Kollokationen.",
+                        modifiedConstraintDe = "100% echtes Muttersprachler-Audio: Streame die aktuelle Folge direkt ohne Transkript und achte auf die 4 Ziel-Kollokationen.",
                         targetLatencySeconds = 8,
                         recommendedAudioRate = 1.0f,
                         scaffoldingLevel = 1
@@ -440,9 +441,9 @@ object StintSequenceOptimizer {
                     "AUTO-MOD: AKTIV-SATZRAHMEN"
                 },
                 modifiedConstraintDe = if (translationRiskDetected) {
-                    "Direkt-Abruf (<5s): Bilden Sie sofort 1 eigenen Satz für ${selectedTrack.shortLabel} laut, bevor Sie die Karte umdrehen."
+                    "Direkt-Abruf (<5s): Bilde sofort 1 eigenen Satz für ${selectedTrack.shortLabel} laut, bevor du die Karte umdrehst."
                 } else {
-                    "Satzrahmen statt Einzelwort: Achten Sie beim Umdrehen exakt auf Kasus-Regierung und Funktionsverb."
+                    "Satzrahmen statt Einzelwort: Achte beim Umdrehen exakt auf Kasus-Regierung und Funktionsverb."
                 },
                 targetLatencySeconds = 5,
                 recommendedAudioRate = 1.0f,
@@ -458,6 +459,13 @@ object StintSequenceOptimizer {
                     controllerReason = "Abrufwahrscheinlichkeit Ø ${avgRet.roundToInt()}% (${srsEvpm.roundToInt()} EV/m) · Keine Wortlisten",
                     estimatedMinutes = 3,
                     targetPillar = srsSlice.first().card.pillar,
+                    // Only a genuine curriculum or AI card of the target pillar justifies
+                    // offering its module. Saved-word cards carry placeholder NOMEN_VERB
+                    // taxonomy; a slice driven only by them must not offer that module.
+                    offersCurriculumModule = srsSlice.any {
+                        !SavedWordSessionInjection.isSavedWordCardId(it.card.id) &&
+                            it.card.pillar == srsSlice.first().card.pillar
+                    },
                     evPerMinute = srsEvpm,
                     adaptation = srsAdaptation,
                     srsCards = srsSlice
@@ -480,14 +488,16 @@ object StintSequenceOptimizer {
 
             val unitAdaptation = BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: ${selectedTrack.shortLabel.uppercase()}-TRANSFER",
-                modifiedConstraintDe = "Struktur-Modifikation: Übertragen Sie das Vorher→Nachher-Muster mental auf ${
+                modifiedConstraintDe = "Struktur-Modifikation: Übertrage das Vorher→Nachher-Muster mental auf ${
                     when (selectedTrack) {
                         ContextTrack.ENGINEERING -> "ein technisches AMG/911-Abstimmungsmeeting"
                         ContextTrack.COACHING -> "eine präzise BVB/F-Jugend-Spielanalyse"
                         ContextTrack.SOCIAL -> "eine spontane Diskussion im Freundeskreis in Esslingen"
+                        ContextTrack.UNIVERSITY -> "ein Beratungsgespräch am Prüfungsamt oder in der Sprechstunde"
+                        ContextTrack.WORKPLACE -> "eine Deadline-Verhandlung mit der Projektleitung"
                         ContextTrack.GENERAL -> "eine souveräne C1-Alltagsverhandlung"
                     }
-                } und lösen Sie danach den Satzklammer-Snap fehlerfrei.",
+                } und löse danach den Satzklammer-Snap fehlerfrei.",
                 targetLatencySeconds = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 12 else 8,
                 recommendedAudioRate = 0.98f,
                 scaffoldingLevel = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 2 else 1
@@ -561,7 +571,7 @@ object StintSequenceOptimizer {
                         evPerMinute = precisionEvpm,
                         adaptation = BeatAdaptationSpec(
                             adaptationBadge = "AUTO-MOD: PRÄZISION + REFORMULIERUNG",
-                            modifiedConstraintDe = "Produzieren Sie zuerst frei, vergleichen Sie dann mit dem Muster und reformulieren Sie Ihre Antwort in einem Zug fehlerfrei.",
+                            modifiedConstraintDe = "Produziere zuerst frei, vergleiche dann mit dem Muster und reformuliere deine Antwort in einem Zug fehlerfrei.",
                             targetLatencySeconds = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 12 else 8,
                             recommendedAudioRate = 1.0f,
                             scaffoldingLevel = if (cognitiveLoad == CognitiveLoadLevel.FATIGUED) 2 else 1
@@ -624,7 +634,7 @@ object StintSequenceOptimizer {
                     evPerMinute = medEvpm,
                     adaptation = BeatAdaptationSpec(
                         adaptationBadge = "AUTO-MOD: KONJUNKTIV-DISTANZ",
-                        modifiedConstraintDe = "Präzisions-Filter: Komprimieren Sie die 3 Kernfakten ohne wörtliches Nachsprechen und nutzen Sie mindestens 1 indirekte Redewendung oder Nominalphrase.",
+                        modifiedConstraintDe = "Präzisions-Filter: Komprimiere die 3 Kernfakten ohne wörtliches Nachsprechen und nutze mindestens 1 indirekte Redewendung oder Nominalphrase.",
                         targetLatencySeconds = 9,
                         recommendedAudioRate = 1.0f,
                         scaffoldingLevel = 1
@@ -649,7 +659,7 @@ object StintSequenceOptimizer {
                     prompt.phoneticFocusWords.joinToString("\n") { word ->
                         "${word.word} [${word.ipa}]: ${word.tipDe}"
                     },
-                instructionDe = "Sprechen Sie den Zielsatz, nehmen Sie sich auf und reagieren Sie danach frei auf die Situation.",
+                instructionDe = "Sprich den Zielsatz, nimm dich auf und reagiere danach frei auf die Situation.",
                 targetObjectiveDe = "Verständliche Aussprache und situationsgerechtes Register.",
                 sourceResourceTitle = "Eigene fiktive Ausspracheübung"
             )
@@ -719,12 +729,16 @@ object StintSequenceOptimizer {
             ) {
                 WeeklyRhythm.FOCUS_EVPM_BONUS
             } else 0f
+            // Skill-level gap (weak Hören/Lesen/Sprechen/Schreiben) steers the plan even
+            // when mistakes are open; bounded below the mistake-repair weight.
+            val skillGapBoost = skillGapBonuses[beat.primarySkill()] ?: 0f
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
                     (masteryGap.coerceAtLeast(0f) * 0.05f) +
                     srsDueBoost +
-                    rhythmBoost
+                    rhythmBoost +
+                    skillGapBoost
             )
         }
 
@@ -775,6 +789,8 @@ object StintSequenceOptimizer {
                 "Ermüdung erkannt → Akustik & Echt-Podcast vorgezogen, Schwierigkeit gedämpft"
             translationRiskDetected ->
                 "Übersetzungs-Latenz erkannt → Spontan-Direktabruf (<7s) scharfgeschaltet"
+            topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
+                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → Sektor 1"
             isAutoRotateTrack ->
                 "Auto-Rotation (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
             else ->
@@ -902,9 +918,9 @@ object StintSequenceOptimizer {
         }
         val note = when {
             mistakesCount > 0 ->
-                "Controller hat Ihre letzten Fehlgriffe als Kontrast-Impulse geladen. Entscheiden Sie präzise nach Struktur-Signalwort."
+                "Controller hat deine letzten Fehlgriffe als Kontrast-Impulse geladen. Entscheide präzise nach Struktur-Signalwort."
             translationRisk ->
-                "Zielzeit <${targetSec}s pro Impuls: Erkennen Sie das deutsche Strukturmuster direkt, ohne innerlich ins Englische zu übersetzen."
+                "Zielzeit <${targetSec}s pro Impuls: Erkenne das deutsche Strukturmuster direkt, ohne innerlich ins Englische zu übersetzen."
             cognitiveLoad == CognitiveLoadLevel.FATIGUED ->
                 "Schwierigkeit um 1 Stufe stabilisiert für saubere Trefferquote trotz hoher kognitiver Last."
             else ->
@@ -927,21 +943,21 @@ object StintSequenceOptimizer {
         return when {
             cognitiveLoad == CognitiveLoadLevel.FATIGUED || pillarMastery < 52f -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 0.94× → 1.05× STUDIO-AUDIO",
-                modifiedConstraintDe = "Gemini Mehrsprecher-Audio: Hören Sie zuerst klar strukturiert auf Sprecherabsicht, danach im echten Umgangstempo ($reductionCount Reduktionen).",
+                modifiedConstraintDe = "Gemini Mehrsprecher-Audio: Höre zuerst klar strukturiert auf Sprecherabsicht, danach im echten Umgangstempo ($reductionCount Reduktionen).",
                 targetLatencySeconds = 10,
                 recommendedAudioRate = 0.94f,
                 scaffoldingLevel = 2
             )
             pillarMastery >= 72f -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 1.15× BLIND-SCHNELLSPRECH",
-                modifiedConstraintDe = "C1+ Echtzeit-Modus: Transkript gesperrt bei erhöhtem Sprechtempo — filtern Sie Subtext und Modalpartikeln beim ersten Hören.",
+                modifiedConstraintDe = "C1+ Echtzeit-Modus: Transkript gesperrt bei erhöhtem Sprechtempo — filtere Subtext und Modalpartikeln beim ersten Hören.",
                 targetLatencySeconds = 6,
                 recommendedAudioRate = 1.15f,
                 scaffoldingLevel = 0
             )
             else -> BeatAdaptationSpec(
                 adaptationBadge = "AUTO-MOD: 1.05× STUDIO-DIALOG",
-                modifiedConstraintDe = "Blind-First Fokus: Achten Sie gezielt auf verschliffene Endungen ($reductionCount Kurzformen) vor dem Öffnen der Sprechblasen.",
+                modifiedConstraintDe = "Blind-First Fokus: Achte gezielt auf verschliffene Endungen ($reductionCount Kurzformen) vor dem Öffnen der Sprechblasen.",
                 targetLatencySeconds = 8,
                 recommendedAudioRate = 1.05f,
                 scaffoldingLevel = 1
@@ -959,19 +975,21 @@ object StintSequenceOptimizer {
             ContextTrack.ENGINEERING -> "Mercedes-AMG / 911 Ingenieurs-Präzision"
             ContextTrack.COACHING -> "BVB / SV 1845 Trainer-Klarheit"
             ContextTrack.SOCIAL -> "natürlicher Esslinger Umgangston"
+            ContextTrack.UNIVERSITY -> "klares akademisches C1 (Seminar, Amt, WG)"
+            ContextTrack.WORKPLACE -> "präzises Berufs-C1 (Meeting, Mail, Verhandlung)"
             ContextTrack.GENERAL -> "souveränes Alltags-C1"
         }
         val grammarConstraint = when {
             translationRisk ->
-                "Sofort-Einstieg ohne Übersetzen: Beginnen Sie mit einem natürlichen Gesprächsanker (z. B. „Ich schätze mal …“ / „Unterm Strich …“) + $trackFlavor."
+                "Sofort-Einstieg ohne Übersetzen: Beginne mit einem natürlichen Gesprächsanker (z. B. „Ich schätze mal …“ / „Unterm Strich …“) + $trackFlavor."
             dominantError == ErrorArchetype.WORD_ORDER_KLAMMER ->
-                "Live-Vorgabe (Satzklammer): Nutzen Sie 1 konzessive Struktur („Zwar …, allerdings …“) mit stabiler Verb-Endstellung ($trackFlavor)."
+                "Live-Vorgabe (Satzklammer): Nutze 1 konzessive Struktur („Zwar …, allerdings …“) mit stabiler Verb-Endstellung ($trackFlavor)."
             dominantError == ErrorArchetype.CASE_GOVERNMENT ->
-                "Live-Vorgabe (Kasus): Bauen Sie 1 präzise Genitiv-/Präpositionalverbindung („angesichts“, „infolge“) ein ($trackFlavor)."
+                "Live-Vorgabe (Kasus): Baue 1 präzise Genitiv-/Präpositionalverbindung („angesichts“, „infolge“) ein ($trackFlavor)."
             dominantError == ErrorArchetype.MOOD_MODALITY ->
                 "Live-Vorgabe (Modalität): Abtönung durch mindestens 1 Modalpartikel („doch“, „halt“, „eigentlich“, „wohl“) für $trackFlavor."
             else ->
-                "Live-Vorgabe (Register): Reagieren Sie auf den Gegenwind ohne Lehnübersetzung — erst Verständnis signalisieren, dann präzise nachsteuern ($trackFlavor)."
+                "Live-Vorgabe (Register): Reagiere auf den Gegenwind ohne Lehnübersetzung — erst Verständnis signalisieren, dann präzise nachsteuern ($trackFlavor)."
         }
         return BeatAdaptationSpec(
             adaptationBadge = if (translationRisk) "AUTO-MOD: ANTI-ÜBERSETZUNG" else "AUTO-MOD: LIVE-VORGABE",

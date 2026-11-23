@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Approved folded-ribbon letter (raster, exact) + themed dots, inset to stay inside the adaptive safe zone. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_mark_letter" android:left="40dp" android:top="40dp" android:right="40dp" android:bottom="40dp" />
+    <item android:drawable="@drawable/ic_launcher_mark_dots_bvb09" android:left="40dp" android:top="40dp" android:right="40dp" android:bottom="40dp" />
+</layer-list>

@@ -14,6 +14,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,7 +44,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -53,6 +53,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -60,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -78,25 +80,54 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
+import com.example.domain.model.MediaQuizQuestion
+import com.example.domain.engine.PilotSessionRetention
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
+import com.example.domain.vocabulary.ReadingHighlights
 import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
+import com.example.ui.WordLookupUiState
+import com.example.audio.HybridC1AudioController
+import com.example.ui.components.PodcastPlayerCard
+import com.example.ui.components.TappableGermanText
+import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.components.VisualMemoryCard
 import com.example.ui.components.VisualConceptInfographic
+import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
-import com.example.ui.theme.AppVibeTheme
+import com.example.ui.ds.DsCard
+import com.example.domain.model.ContextTrack
+import com.example.ui.components.InteractiveExercise
+import com.example.ui.components.LessonSummaryVisual
+import com.example.ui.components.ReadingContext
+import com.example.ui.components.SentenceBuilder
+import com.example.ui.components.UnitVisualLearningExperience
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsLinearProgress
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
+import com.example.ui.icons.AppIcon
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.paletteForVibe
 import com.example.ui.theme.tactilePressScale
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.aspectRatio
+import com.example.ui.components.TopicImageWithCredit
 
 /**
  * Visual-First Session Beat - Imprint/Headway Style
@@ -114,14 +145,30 @@ fun VisualSessionBeat(
     controlState: MasterControlState,
     adaptiveProductionEvalState: AdaptiveProductionEvalUiState,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
+    authenticAssessmentState: AuthenticAssessmentUiState = AuthenticAssessmentUiState.Idle,
+    wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
+    audioController: HybridC1AudioController? = null,
     situationEvalState: SituationEvalUiState,
     spontaneousEvalState: SpontaneousEvalUiState,
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
     onRecordRepoStep: (String, String) -> Unit,
+    pilotInitialStage: Int? = null,
+    pilotResumeStage: Int? = null,
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
+    onPilotPuzzleSolved: (String) -> Unit = {},
+    onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
+    onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -134,12 +181,14 @@ fun VisualSessionBeat(
     onAdvanceStintCycle: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
+    onOpenLessonArticle: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
-    val pillarColor = com.example.ui.components.pillarAccentColor(beat.targetPillar)
+    // One signal accent: lime. Pillar identity lives in label + icon, not hue.
+    val pillarColor = palette.primaryAccent
 
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
@@ -167,12 +216,51 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                when (visualBeatType) {
+                val isAuthenticStage = beat.authenticLessonStageId != null &&
+                    beat.authenticListeningMission == null && beat.readingPassage == null
+                val gatePass = beatHasRenderableContent(
+                    beat,
+                    moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
+                )
+                if (isAuthenticStage) {
+                    // Persisted lesson stages render self-contained from their
+                    // prompts — never via mission/exercise-dependent renderers.
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        beat.adaptiveProductionPrompts.forEach { prompt ->
+                            AdaptiveProductionPracticeCard(
+                                prompt = prompt,
+                                pillar = beat.targetPillar,
+                                pillarColor = pillarColor,
+                                anchorImageUrl = beat.anchorImageUrl,
+                                anchorImageCreditDe = beat.anchorImageCreditDe,
+                                badge = beat.adaptation?.adaptationBadge,
+                                onOpenArticle = prompt.sourceResourceId?.let { id ->
+                                    { onOpenLessonArticle(id) }
+                                }
+                            )
+                        }
+                    }
+                } else if (!gatePass) {
+                    // Fresh install / cold start: the queue holds beats whose
+                    // payloads are not loaded yet. Honest state, never blank.
+                    VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor)
+                } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
-                        val module = controlState.orderedModules
-                            .firstOrNull { it.module.pillar == beat.targetPillar }
-                            ?.module
-                        renderVisualLessonBeat(beat, module, pillarColor) {
+                        // Saved-word-only slices carry placeholder pillar taxonomy; they
+                        // must not resolve that pillar's curriculum module.
+                        val module = if (beat.offersCurriculumModule) {
+                            controlState.orderedModules
+                                .firstOrNull { it.module.pillar == beat.targetPillar }
+                                ?.module
+                        } else {
+                            null
+                        }
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -182,7 +270,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEMORY -> {
-                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard) {
+                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, audioController) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -200,7 +288,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -210,14 +298,46 @@ fun VisualSessionBeat(
                         }
                     }
                 }
+
+                // Authentic lesson stage: response + assessed advancement.
+                // Advancement happens ONLY on assessment success — never via
+                // the generic continue below.
+                if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                    AuthenticStageResponseCard(
+                        beat = beat,
+                        assessmentState = authenticAssessmentState,
+                        pillarColor = pillarColor,
+                        onSubmit = { response ->
+                            onSubmitAuthenticStage(
+                                beat.authenticLessonId!!,
+                                beat.authenticLessonStageId!!,
+                                response
+                            )
+                        },
+                        onAdvance = { onBeatCompleted(beat.id, beat.beatType.name) }
+                    )
+                }
             }
 
-            // Bottom continue button
-            VisualBeatBottomAction(
-                beat = beat,
-                pillarColor = pillarColor,
-                onContinue = { onBeatCompleted(beat.id, "VISUAL_COMPLETE") }
+            // Tap-a-word gloss sheet (reader + transcript surfaces)
+            WordMeaningSheet(
+                state = wordLookupState,
+                onSave = onSaveTappedWord,
+                onDismiss = onDismissWordSheet
             )
+
+            // Bottom continue button — hidden for authentic lesson stages;
+            // their completion belongs to the assessed response only.
+            val authenticStagePassed =
+                (authenticAssessmentState as? AuthenticAssessmentUiState.Success)
+                    ?.takeIf { it.stageId == beat.authenticLessonStageId } != null
+            if (beat.authenticLessonStageId == null || authenticStagePassed) {
+                VisualBeatBottomAction(
+                    beat = beat,
+                    pillarColor = pillarColor,
+                    onContinue = { onBeatCompleted(beat.id, "VISUAL_COMPLETE") }
+                )
+            }
         }
     }
 }
@@ -241,13 +361,83 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
     DailyBeatType.BLIND_LISTENING_SCENE -> VisualBeatType.VISUAL_STORY
     DailyBeatType.SRS_VOCAB_BURST -> VisualBeatType.VISUAL_MEMORY
     DailyBeatType.ADAPTIVE_PRODUCTION -> VisualBeatType.VISUAL_PRODUCTION
-    DailyBeatType.DELAYED_TRANSFER -> VisualBeatType.VISUAL_PRODUCTION
+    DailyBeatType.DELAYED_TRANSFER -> VisualBeatType.VISUAL_TRANSFER
     DailyBeatType.LIVE_TACTICAL_TRANSFER -> VisualBeatType.VISUAL_SITUATION
     DailyBeatType.NATIVE_MEDIA_IMMERSION -> VisualBeatType.VISUAL_MEDIA
     DailyBeatType.ADAPTIVE_PROBE_BURST -> VisualBeatType.VISUAL_LESSON
     DailyBeatType.SPONTANEOUS_SPEAKING -> VisualBeatType.VISUAL_PRODUCTION
     else -> VisualBeatType.VISUAL_LESSON
 }
+
+/**
+ * Content gate: does this beat have anything renderable? Fresh installs and
+ * cold starts can queue beats whose payloads are not loaded yet; without this
+ * gate the session renders chrome over a blank body. A beat that fails the
+ * gate gets an honest unavailable state, never empty space.
+ */
+internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: Boolean): Boolean =
+    when (resolveVisualBeatType(beat)) {
+        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || beat.repoUnit != null || moduleAvailable
+        VisualBeatType.VISUAL_STORY -> beat.personalizedExercise != null
+        VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
+        VisualBeatType.VISUAL_PRODUCTION ->
+            beat.writingPrompt != null || beat.personalizedExercise != null ||
+                beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_SITUATION ->
+            beat.personalizedExercise != null || beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
+        VisualBeatType.VISUAL_TRANSFER -> true
+    }
+
+private fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
+    VisualBeatType.VISUAL_LESSON -> AppIcon.READING
+    VisualBeatType.VISUAL_STORY -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEMORY -> AppIcon.SRS
+    VisualBeatType.VISUAL_PRODUCTION -> AppIcon.WRITING
+    VisualBeatType.VISUAL_SITUATION -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEDIA -> AppIcon.LISTENING
+    VisualBeatType.VISUAL_TRANSFER -> AppIcon.TRANSFER
+}
+
+@Composable
+private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier.padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            DsIconChip(
+                icon = iconForEmptyBeat(beat),
+                mood = pillarMood(beat.targetPillar),
+                size = 56.dp
+            )
+            Text(
+                text = "Dieser Schritt ist noch nicht bereit",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar. Tippe auf Weiter — deine Session läuft normal weiter.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+/** Map a learning pillar to the nearest ds mood for accent-driven chrome. */
+private fun pillarMood(pillar: C1Pillar): DsMood = DsMood.PRIMARY
 
 // ============================================================
 // Top Bar
@@ -280,21 +470,23 @@ private fun VisualBeatTopBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                IconButton(
-                    onClick = onClose,
-                    modifier = Modifier.size(44.dp).tactilePressScale()
+                Box(
+                    modifier = Modifier
+                        .testTag("session_close_btn")
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(onClick = onClose)
                 ) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Sitzung beenden", tint = palette.textPrimary)
+                    DsIconChip(
+                        icon = AppIcon.CHEVRON_LEFT,
+                        mood = DsMood.NEUTRAL,
+                        size = 44.dp
+                    )
                 }
 
-                LinearProgressIndicator(
-                    progress = { (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f) },
-                    color = pillarColor,
-                    trackColor = palette.elevatedSurface,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(99.dp))
+                DsLinearProgress(
+                    progress = (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
+                    mood = pillarMood(beat.targetPillar),
+                    modifier = Modifier.weight(1f).testTag("session_progress_bar")
                 )
 
                 Surface(
@@ -320,17 +512,10 @@ private fun VisualBeatTopBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = pillarColor.copy(alpha = 0.14f)
-                    ) {
-                        Text(
-                            text = beat.targetPillar.shortLabel,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = pillarColor,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                        )
-                    }
+                    DsPill(
+                        text = beat.targetPillar.shortLabel,
+                        mood = pillarMood(beat.targetPillar)
+                    )
                     Text(
                         text = beat.beatType.shortSectorLabel,
                         style = MaterialTheme.typography.labelSmall,
@@ -355,32 +540,16 @@ private fun VisualBeatBottomAction(
 ) {
     val palette = LocalVibePalette.current
 
-    Surface(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .height(64.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = palette.imprintStageSurface.copy(alpha = 0.95f),
-        border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
+            .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        androidx.compose.material3.Button(
+        DsGlowButton(
+            text = "Weiter zum nächsten Schritt",
             onClick = onContinue,
-            modifier = Modifier.fillMaxSize(),
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                containerColor = pillarColor,
-                contentColor = contentColorOnAccent(pillarColor)
-            ),
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Weiter zum nächsten Schritt", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
-            }
-        }
+            mood = pillarMood(beat.targetPillar)
+        )
     }
 }
 
@@ -389,33 +558,351 @@ private fun VisualBeatBottomAction(
 // ============================================================
 
 @Composable
-private fun renderVisualLessonBeat(
+internal fun renderVisualLessonBeat(
     beat: DailySessionBeat,
     module: VisualLessonModule?,
     pillarColor: Color,
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    audioController: HybridC1AudioController? = null,
+    onRecordRepoStep: (String, String) -> Unit = { _, _ -> },
+    pilotInitialStage: Int? = null,
+    pilotResumeStage: Int? = null,
+    onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
+    onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
+    onPilotPuzzleSolved: (String) -> Unit = {},
+    onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
+    onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    beat.readingPassage?.let { passage ->
+    val unit = beat.repoUnit?.unit
+    val unitDeck = unit?.visualDeck
+    // Pilot session engine: one unit, one subject, staged flow
+    // 0 visual deck+puzzle -> 1 vocab -> 2 listening -> 3 video -> 4 reading -> 5 recall.
+    // Resume: a persisted checkpoint restarts the flow at the highest stage REACHED.
+    // A finished flow (6) re-opens at recall so the learner can re-finish - it never
+    // auto-completes and never skips into a stage beyond recall.
+    val resumeStage = pilotResumeStage?.let { it.coerceIn(1, PilotSessionRetention.STAGE_RECALL) }
+    var pilotStage by remember(beat.id) { mutableIntStateOf(pilotInitialStage ?: resumeStage ?: if (unit?.visualDeck != null) 0 else 1) }
+    fun advanceTo(stage: Int) {
+        pilotStage = stage
+        unit?.id?.let { onPilotStageAdvanced(it, stage) }
+    }
+    var showPuzzle by remember(beat.id) { mutableStateOf(false) }
+    var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    fun hostOf(url: String) = url.substringAfter("://").substringBefore('/')
+    // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
+    if (unitDeck != null && pilotStage == 0) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (!showPuzzle) {
+                UnitVisualLearningExperience(
+                    deck = unitDeck,
+                    activeContextTrack = unit.subjectTrack ?: ContextTrack.GENERAL,
+                    accent = pillarColor,
+                    onSpeakLine = { line -> audioController?.speakPhrase(line) },
+                    onVisualStoryCompleted = { onRecordRepoStep(unit.id, "VISUAL") },
+                    onRecallCompleted = {},
+                    onRecallFirstChoice = { selectedIndex, isCorrect ->
+                        unit?.id?.let { unitId ->
+                            val check = unitDeck.microCheck
+                            onPilotRecallFirstChoice(
+                                unitId,
+                                beat.targetPillar.id,
+                                check.prompt,
+                                check.options.getOrElse(selectedIndex) { "Unbekannte Option" },
+                                check.options.getOrElse(check.correctIndex) { "" },
+                                check.explanation,
+                                isCorrect
+                            )
+                        }
+                    },
+                    onProceedToPractice = { showPuzzle = true },
+                    onContextFirstChoice = { chosen, correct, scene, hint, isCorrect ->
+                        unit?.id?.let { unitId ->
+                            onPilotContextFirstChoice(
+                                unitId,
+                                (unit.subjectTrack ?: ContextTrack.GENERAL).id,
+                                beat.targetPillar.id,
+                                chosen,
+                                correct,
+                                scene,
+                                hint,
+                                isCorrect
+                            )
+                        }
+                    }
+                )
+            } else {
+                SentenceBuilder(
+                    puzzle = unitDeck.clausePuzzle,
+                    onSolved = {
+                        puzzleSolved = true
+                        onRecordRepoStep(unit.id, "PUZZLE")
+                        onPilotPuzzleSolved(unit.id)
+                    },
+                    onFirstWrongCheck = { submitted ->
+                        onPilotPuzzleFirstWrong(
+                            unit.id,
+                            beat.targetPillar.id,
+                            submitted.joinToString(" "),
+                            unitDeck.clausePuzzle.targetOrder.joinToString(" "),
+                            unitDeck.clausePuzzle.syntaxRule
+                        )
+                    }
+                )
+                DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
+                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
+            }
+        }
+        return
+    }
+    if (unit != null && pilotStage == 1) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                unit.content.expressions.forEach { expr ->
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(1.dp, palette.borderStroke),
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(expr.substringBefore(" – ")) }
+                    ) {
+                        Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                    }
+                }
+                val podcastTerms = unit.listeningEpisode?.keyTerms.orEmpty()
+                if (podcastTerms.isNotEmpty()) {
+                    Text("AUS DEM PODCAST (SCHRITT 3)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    podcastTerms.forEach { term ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface,
+                            border = BorderStroke(1.dp, palette.borderStroke),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                        ) {
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                        }
+                    }
+                }
+                val videoTerms = unit.video?.keyTerms.orEmpty()
+                if (videoTerms.isNotEmpty()) {
+                    Text("AUS DEM VIDEO (SCHRITT 4)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    videoTerms.forEach { term ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = palette.cardSurface,
+                            border = BorderStroke(1.dp, palette.borderStroke),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                        ) {
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                        }
+                    }
+                }
+            }
+            DsGlowButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 2) {
+        val episode = unit.listeningEpisode
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                if (episode != null) {
+                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(
+                        "Externer Link (${hostOf(episode.url)}), kein eingebettetes Audio. " + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht der Inhalt." else "Inhalt von uns per Transkript geprüft.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGhostAction(text = "Folge öffnen", onClick = { uriHandler.openUri(episode.url) })
+                } else {
+                    Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                }
+            }
+            if (episode != null && episode.quiz.isNotEmpty()) {
+                PilotMediaQuizCard(
+                    questions = episode.quiz,
+                    pillarColor = pillarColor,
+                    onFirstChoiceComplete = { firstChoice ->
+                        unit?.id?.let { onPilotMediaQuizResult(it, PilotSessionRetention.MEDIA_KIND_LISTENING, firstChoice, episode.quiz.size) }
+                    }
+                )
+            }
+            DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 3) {
+        val video = unit.video
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                if (video != null) {
+                    Text(video.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text("Aufgabe: ${video.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(
+                        "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGhostAction(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
+                } else {
+                    Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                }
+            }
+            if (video != null && video.quiz.isNotEmpty()) {
+                PilotMediaQuizCard(
+                    questions = video.quiz,
+                    pillarColor = pillarColor,
+                    onFirstChoiceComplete = { firstChoice ->
+                        unit?.id?.let { onPilotMediaQuizResult(it, PilotSessionRetention.MEDIA_KIND_VIDEO, firstChoice, video.quiz.size) }
+                    }
+                )
+            }
+            DsGlowButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
+        }
+        return
+    }
+    if (unit != null && pilotStage == 5) {
+        val deck = unit.visualDeck
+        var retrievalText by remember(beat.id) { mutableStateOf("") }
+        var solutionRevealed by remember(beat.id) { mutableStateOf(false) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DsCard {
+                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                OutlinedTextField(
+                    value = retrievalText,
+                    onValueChange = { retrievalText = it },
+                    enabled = !solutionRevealed,
+                    minLines = 3,
+                    placeholder = { Text("Dein Abruf aus dem Gedächtnis …") },
+                    modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
+                )
+                if (!solutionRevealed) {
+                    DsGhostAction(
+                        text = "Abgleichen & Lösung aufdecken",
+                        testTag = "pilot_recall_reveal",
+                        onClick = { if (retrievalText.isNotBlank()) solutionRevealed = true }
+                    )
+                }
+            }
+            if (solutionRevealed && deck != null) {
+                LessonSummaryVisual(
+                    deck = deck,
+                    accent = pillarColor,
+                    modifier = Modifier.testTag("pilot_recall_summary"),
+                    visualTestTag = "pilot_recall_visual_summary"
+                )
+            }
+            DsGlowButton(text = "Einheit abschließen", onClick = {
+                unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
+                onComplete()
+            }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
+        }
+        return
+    }
+    (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
+        // First tap per question is the only evidence; later taps (after the explanation) are not.
+        val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
+        var openGloss by remember(passage.id) { mutableIntStateOf(-1) }
         var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
         var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
         var retrievalMode by remember(passage.id) { mutableStateOf(false) }
         val task = passage.comprehensionTasks.getOrNull(taskIndex)
+        var showText by remember(passage.id) { mutableStateOf(false) }
+        val questionBlock: @Composable () -> Unit = {
+            if (retrievalMode) {
+                task?.let { currentTask ->
+                    DsCard {
+                        InteractiveExercise(
+                            kicker = "ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
+                            kickerColor = pillarColor,
+                            prompt = currentTask.question,
+                            options = currentTask.options,
+                            correctIndex = currentTask.correctIndex,
+                            selectedIndex = selected,
+                            explanation = currentTask.explanation,
+                            lockAfterSelection = false,
+                            correctMessagePrefix = "Richtig · ",
+                            wrongMessagePrefix = "Noch prüfen · ",
+                            onSelect = { index ->
+                                if (taskIndex !in firstChoice) firstChoice[taskIndex] = (index == currentTask.correctIndex)
+                                selected = index
+                            },
+                            footer = {
+                                if (selected != null) {
+                                    DsGlowButton(
+                                        text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
+                                        onClick = {
+                                            if (taskIndex < passage.comprehensionTasks.lastIndex) {
+                                                taskIndex++
+                                                selected = null
+                                            } else {
+                                                onRecordReadingResult(passage.id, beat.targetPillar, firstChoice.toMap(), passage.comprehensionTasks.size)
+                                                if (unit != null) advanceTo(5) else onComplete()
+                                            }
+                                        },
+                                        mood = pillarMood(beat.targetPillar)
+                                    )
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+        val glosses = unit?.content?.readingGlosses.orEmpty()
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("LANGTEXT · ${passage.textType}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(passage.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text(passage.source, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    if (!retrievalMode) {
-                        Text(passage.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        Button(
-                            onClick = { retrievalMode = true },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Lesen abgeschlossen · Abruffragen starten") }
+            if (retrievalMode && showText) questionBlock()
+            ReadingContext(
+                kicker = "LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}",
+                kickerColor = pillarColor,
+                title = passage.title,
+                sourceLine = passage.source,
+                bodyParagraphs = if (!retrievalMode || showText) listOf(passage.text) else emptyList(),
+                highlightedWords = glosses.map { it.word },
+                textTestTag = "pilot_reading_text",
+                onWordTapped = { word, sentence ->
+                    val glossIndex = ReadingHighlights.termIndex(word, glosses.map { it.word })
+                    if (glossIndex >= 0) openGloss = glossIndex
+                    onWordTapped(word, sentence, passage.title, null)
+                },
+                footerExtra = {
+                    if (!retrievalMode || showText) {
+                        if (glosses.isNotEmpty()) {
+                            Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                            glosses.forEachIndexed { glossIndex, gloss ->
+                                val glossOpen = openGloss == glossIndex
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = palette.cardSurface,
+                                    border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
+                                ) {
+                                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                                        if (glossOpen) {
+                                            Text(gloss.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("pilot_gloss_explanation_$glossIndex"))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (!retrievalMode) DsGlowButton(
+                            text = "Abruffragen starten",
+                            onClick = { retrievalMode = true; showText = false },
+                            mood = pillarMood(beat.targetPillar)
+                        ) else DsGhostAction(
+                            text = "Text wieder ausblenden",
+                            onClick = { showText = false }
+                        )
                     } else {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
@@ -423,67 +910,26 @@ private fun renderVisualLessonBeat(
                             color = palette.cardSurface
                         ) {
                             Text(
-                                "Der Langtext ist ausgeblendet. Beantworten Sie jede Frage zunächst aus dem Gedächtnis; öffnen Sie den Text nur zur Quelleprüfung.",
+                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
                                 modifier = Modifier.padding(12.dp),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
                             )
                         }
-                        OutlinedButton(
-                            onClick = { retrievalMode = false },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Text zur Quelleprüfung erneut öffnen") }
+                        DsGhostAction(
+                            text = "Text zum Nachprüfen öffnen",
+                            onClick = { showText = true }
+                        )
                     }
                 }
-            }
-            task?.let { currentTask ->
-                if (!retrievalMode) return@let
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = pillarColor)
-                        Text(currentTask.question, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        currentTask.options.forEachIndexed { index, option ->
-                            OutlinedButton(onClick = { selected = index }, modifier = Modifier.fillMaxWidth()) {
-                                Text(option, color = if (selected == index) pillarColor else palette.textPrimary)
-                            }
-                        }
-                        if (selected != null) {
-                            val correct = selected == currentTask.correctIndex
-                            Text(if (correct) "Richtig · ${currentTask.explanation}" else "Noch prüfen · ${currentTask.explanation}", color = if (correct) palette.tertiaryAccent else palette.warningRed)
-                        }
-                        if (selected != null) {
-                            Button(onClick = {
-                                if (taskIndex < passage.comprehensionTasks.lastIndex) {
-                                    taskIndex++
-                                    selected = null
-                                } else {
-                                    onComplete()
-                                }
-                            }) { Text(if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen") }
-                        }
-                    }
-                }
-            }
+            )
+            if (retrievalMode && !showText) questionBlock()
         }
         return
     }
     val lessonModule = module ?: return
-
-    // Navigate to full VisualLessonModuleScreen would be ideal
-    // For embedded version, show first slide as preview
-    val slide = lessonModule.slides.firstOrNull()
-    slide?.let {
-        VisualConceptInfographic(
-            diagramType = it.diagramType,
-            formulaBefore = it.formulaBefore,
-            formulaAfter = it.formulaAfter,
-            highlightRule = it.highlightRule,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-        )
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        VisualLessonDeck(module = lessonModule, finishText = "Lektion abschließen", onFinished = onComplete)
     }
 }
 
@@ -513,10 +959,16 @@ private fun renderVisualStoryBeat(
 
     val metaphor = com.example.ui.components.VisualMetaphor(
         type = metaphorType,
-        steps = (1..3).map { index ->
+        // Real exercise content only; blank fields are skipped rather than padded with filler.
+        steps = listOf(
+            "Lage" to exercise.germanInput.trim().let { if (it.length > 140) it.take(140).trimEnd() + "…" else it },
+            "Ausdruck" to (exercise.usefulExpressions.firstOrNull() ?: exercise.vocabulary.firstOrNull().orEmpty()),
+            "Muster" to exercise.grammarPatterns.firstOrNull().orEmpty(),
+            "Du sagst" to exercise.speakingTask.trim()
+        ).filter { it.second.isNotBlank() }.map { (label, text) ->
             com.example.ui.components.VisualMetaphorStep(
-                label = "Schritt $index",
-                description = "Visueller Schritt $index von 3 für ${beat.targetPillar.shortLabel}",
+                label = label,
+                description = text,
                 icon = "",
                 color = pillarColor
             )
@@ -538,22 +990,252 @@ private fun renderVisualMemoryBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRateCard: (C1VocabCard, Int) -> Unit,
+    audioController: HybridC1AudioController?,
     onComplete: () -> Unit
 ) {
-    // For embedded version, show a sample card
-    // Full version would navigate to SrsVisualTrainerScreen
-    beat.srsCards.firstOrNull { it.card.pillar == beat.targetPillar }?.card?.let { card ->
-        VisualMemoryCard(
-            card = card,
-            pillarColor = pillarColor,
-            stabilityDays = 5f, // Sample
-            onRate = { rating ->
-                onRateCard(card, rating)
-                onComplete()
-            },
-            onSpeak = { /* TTS */ }
-        )
+    // Imprint-style mini-deck: every queued card for this pillar, one card
+    // on stage at a time with deck progress — not a single sample card.
+    val deck = remember(beat.id) {
+        beat.srsCards.filter { it.card.pillar == beat.targetPillar }
+            .ifEmpty { beat.srsCards }
     }
+    if (deck.isEmpty()) {
+        return
+    }
+    val palette = LocalVibePalette.current
+    var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
+    val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                deck.indices.take(12).forEach { i ->
+                    Box(
+                        modifier = Modifier
+                            .size(if (i == cardIndex) 9.dp else 6.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(
+                                if (i <= cardIndex) pillarColor
+                                else palette.textSecondary.copy(alpha = 0.25f)
+                            )
+                    )
+                }
+            }
+            Text(
+                text = "${cardIndex + 1}/${deck.size}",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum"
+                ),
+                color = palette.textSecondary
+            )
+        }
+        VisualMemoryCard(
+            card = entry.card,
+            pillarColor = pillarColor,
+            stabilityDays = entry.state?.stabilityDays ?: 0f,
+            onRate = { rating ->
+                onRateCard(entry.card, rating)
+                if (cardIndex >= deck.lastIndex) onComplete() else cardIndex++
+            },
+            onSpeak = audioController?.let { audio -> { audio.speakPhrase(entry.card.expression) } }
+        )
+        audioController?.errorMessage?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = LocalVibePalette.current.warningRed)
+        }
+    }
+}
+
+@Composable
+private fun AuthenticStageResponseCard(
+    beat: DailySessionBeat,
+    assessmentState: AuthenticAssessmentUiState,
+    pillarColor: Color,
+    onSubmit: (String) -> Unit,
+    onAdvance: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val stageId = beat.authenticLessonStageId ?: return
+    var response by remember(stageId) { mutableStateOf("") }
+    val stageState = when (assessmentState) {
+        is AuthenticAssessmentUiState.Loading -> assessmentState.takeIf { it.stageId == stageId }
+        is AuthenticAssessmentUiState.Success -> assessmentState.takeIf { it.stageId == stageId }
+        is AuthenticAssessmentUiState.Error -> assessmentState.takeIf { it.stageId == stageId }
+        AuthenticAssessmentUiState.Idle -> null
+    }
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, palette.borderStroke)
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                "DEINE ANTWORT",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = pillarColor
+            )
+            when (stageState) {
+                is AuthenticAssessmentUiState.Success -> {
+                    val assessment = stageState.assessment
+                    Text(
+                        "BEWERTET · ${assessment.scorePercent}/100",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.SUCCESS)
+                    )
+                    Text(assessment.feedbackDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    if (assessment.nextStepDe.isNotBlank()) {
+                        Text(assessment.nextStepDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
+                    DsGlowButton(
+                        text = "Weiter",
+                        onClick = onAdvance,
+                        mood = DsMood.SUCCESS
+                    )
+                }
+                else -> {
+                    OutlinedTextField(
+                        value = response,
+                        onValueChange = { response = it },
+                        modifier = Modifier.fillMaxWidth().height(140.dp),
+                        label = { Text("Schreibe deine Antwort auf Deutsch") },
+                        enabled = stageState !is AuthenticAssessmentUiState.Loading
+                    )
+                    if (stageState is AuthenticAssessmentUiState.Loading) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            CircularProgressIndicator(modifier = Modifier.size(20.dp), color = pillarColor, strokeWidth = 2.dp)
+                            Text("Dein Coach bewertet …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                    if (stageState is AuthenticAssessmentUiState.Error) {
+                        Text(
+                            stageState.message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.accentFor(DsMood.DANGER)
+                        )
+                    }
+                    DsGlowButton(
+                        text = if (stageState is AuthenticAssessmentUiState.Error) "Erneut bewerten" else "Antwort bewerten",
+                        onClick = { onSubmit(response.trim()) },
+                        mood = pillarMood(beat.targetPillar),
+                        enabled = response.isNotBlank() && stageState !is AuthenticAssessmentUiState.Loading
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun articlePracticeIcon(skill: com.example.domain.model.C1SkillDomain): AppIcon = when (skill) {
+    com.example.domain.model.C1SkillDomain.LISTENING -> AppIcon.LISTENING
+    com.example.domain.model.C1SkillDomain.READING -> AppIcon.READING
+    com.example.domain.model.C1SkillDomain.SPEAKING -> AppIcon.SPEAK
+    com.example.domain.model.C1SkillDomain.WRITING -> AppIcon.WRITING
+    com.example.domain.model.C1SkillDomain.VOCABULARY -> AppIcon.VOCABULARY
+    com.example.domain.model.C1SkillDomain.GRAMMAR -> AppIcon.GRAMMAR
+    else -> AppIcon.QUIZ
+}
+
+@Composable
+private fun AdaptiveProductionPracticeCard(
+    prompt: com.example.domain.model.AdaptiveProductionPrompt,
+    pillar: C1Pillar,
+    pillarColor: Color,
+    anchorImageUrl: String? = null,
+    anchorImageCreditDe: String? = null,
+    badge: String? = null,
+    onOpenArticle: (() -> Unit)? = null
+) {
+    val palette = LocalVibePalette.current
+    // Visual-first (Imprint directive): a cover band carries the anchor, one
+    // idea per card. Provenance notes (public-page text, missing images) stay
+    // one tap away behind the Kontext toggle — accessible, never deleted.
+    var contextExpanded by androidx.compose.runtime.remember(prompt.promptId) {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, palette.borderStroke)
+    ) {
+        Column {
+            // Anchor-article image as a 16:9 hero; absent without a credited
+            // image the pattern's own teaching graphic leads (never a
+            // substitute photo, never an icon band).
+            TopicImageWithCredit(
+                imageUrl = anchorImageUrl,
+                creditDe = anchorImageCreditDe,
+                creditUrl = null,
+                imageModifier = Modifier.aspectRatio(16f / 9f)
+            )
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (anchorImageUrl == null || anchorImageCreditDe == null) {
+                val (diagram, before, after) = practiceDiagramFor(pillar)
+                VisualConceptInfographic(
+                    diagramType = diagram,
+                    formulaBefore = before,
+                    formulaAfter = after,
+                    highlightRule = prompt.targetObjectiveDe.ifBlank { prompt.instructionDe }
+                )
+            }
+            Text(
+                (badge ?: "ÜBUNG") + " · ${prompt.skill.labelDe.uppercase()}",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = pillarColor
+            )
+            Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = palette.imprintStageText)
+            Text(prompt.instructionDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+            if (prompt.contextDe.isNotBlank()) {
+                Row(
+                    modifier = Modifier.clickable { contextExpanded = !contextExpanded },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (contextExpanded) "Kontext ausblenden" else "Kontext & Quellenhinweis",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor
+                    )
+                }
+                if (contextExpanded) {
+                    Text(prompt.contextDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+            }
+            if (prompt.targetObjectiveDe.isNotBlank()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+                }
+            }
+            if (onOpenArticle != null) {
+                DsGhostAction(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
+            }
+            }
+        }
+    }
+}
+
+/** Canonical teaching diagram per pillar for the no-image practice fallback. */
+private fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, String, String> = when (pillar) {
+    C1Pillar.NOMINALISIERUNG -> Triple(VisualDiagramType.NOMINAL_TRANSFORM_FLOW, "weil er schnell entschied", "wegen seiner schnellen Entscheidung")
+    C1Pillar.KONJUNKTIV -> Triple(VisualDiagramType.KONJUNKTIV_SPECTRUM, "", "")
+    C1Pillar.SATZGEFUEGE -> Triple(VisualDiagramType.TEKAMOLO_PIPELINE, "", "")
+    C1Pillar.NOMEN_VERB -> Triple(VisualDiagramType.COLLOCATION_NETWORK, "", "")
+    C1Pillar.MODALPARTIKELN -> Triple(VisualDiagramType.MODAL_PARTICLE_MATRIX, "", "")
+    C1Pillar.RHETORIK -> Triple(VisualDiagramType.ARGUMENT_PYRAMID, "", "")
 }
 
 @Composable
@@ -583,7 +1265,7 @@ private fun renderVisualProductionBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("C1 SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -596,40 +1278,50 @@ private fun renderVisualProductionBeat(
                 value = draft,
                 onValueChange = { draft = it },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Ihre unabhängige Fassung") }
+                label = { Text(if (rewriteMode) "Überarbeitete Fassung" else "Deine eigene Fassung") }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Button(onClick = {
-                    if (!rewriteMode) originalDraft = draft
-                    onEvaluateWriting(draft, prompt.topic)
-                }, modifier = Modifier.weight(1f), enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords) {
-                    Text(if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback")
-                }
-                OutlinedButton(onClick = { showModel = !showModel }, modifier = Modifier.weight(1f)) {
-                    Text(if (showModel) "Muster ausblenden" else "Muster prüfen")
-                }
+                DsGlowButton(
+                    text = if (rewriteMode) "Überarbeitung bewerten" else "AI-Feedback",
+                    onClick = {
+                        if (!rewriteMode) originalDraft = draft
+                        onEvaluateWriting(draft, prompt.topic)
+                    },
+                    modifier = Modifier.weight(1f),
+                    mood = pillarMood(beat.targetPillar),
+                    enabled = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= prompt.minWords
+                )
+                DsGhostAction(
+                    text = if (showModel) "Muster ausblenden" else "Muster prüfen",
+                    onClick = { showModel = !showModel },
+                    modifier = Modifier.weight(1f)
+                )
                 if (!rewriteMode) {
-                    Button(onClick = {
-                        val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
-                        if (initialResult != null) {
-                            onSaveWritingSubmission(
-                                prompt.id,
-                                prompt.writingType,
-                                originalDraft.ifBlank { draft },
-                                null,
-                                initialResult
-                            )
-                            draft = ""
-                            rewriteMode = true
-                            showModel = false
-                        }
-                    }, modifier = Modifier.weight(1f)) {
-                        Text("Neu schreiben")
-                    }
+                    DsGhostAction(
+                        text = "Neu schreiben",
+                        onClick = {
+                            val initialResult = (writingEvalState as? WritingEvalUiState.Success)?.result
+                            if (initialResult != null) {
+                                onSaveWritingSubmission(
+                                    prompt.id,
+                                    prompt.writingType,
+                                    originalDraft.ifBlank { draft },
+                                    null,
+                                    initialResult
+                                )
+                                draft = ""
+                                rewriteMode = true
+                                showModel = false
+                            }
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
                 } else {
-                    OutlinedButton(onClick = { rewriteMode = false }, modifier = Modifier.weight(1f)) {
-                        Text("Erste Fassung")
-                    }
+                    DsGhostAction(
+                        text = "Erste Fassung",
+                        onClick = { rewriteMode = false },
+                        modifier = Modifier.weight(1f)
+                    )
                 }
             }
             when (writingEvalState) {
@@ -637,48 +1329,46 @@ private fun renderVisualProductionBeat(
                 is WritingEvalUiState.Error -> Text(writingEvalState.message, color = palette.warningRed)
                 is WritingEvalUiState.Success -> {
                     val result = writingEvalState.result
-                    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DsCard {
                             Text("STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             result.transformations.take(4).forEach {
                                 Text("${it.ruleTag}: ${it.originalPhrase} → ${it.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             }
-                            Button(onClick = {
-                                if (rewriteMode) {
-                                    onSaveWritingSubmission(
-                                        prompt.id,
-                                        prompt.writingType,
-                                        originalDraft.ifBlank { draft },
-                                        draft,
-                                        result
-                                    )
-                                    onComplete()
-                                } else {
-                                    draft = result.upgradedText
-                                    rewriteMode = true
-                                    onSaveWritingSubmission(
-                                        prompt.id,
-                                        prompt.writingType,
-                                        originalDraft.ifBlank { draft },
-                                        result.upgradedText,
-                                        result
-                                    )
-                                }
-                            }) {
-                                Text(if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen")
-                            }
-                        }
+                            DsGlowButton(
+                                text = if (rewriteMode) "Überarbeitung abschließen" else "Muster übernehmen",
+                                onClick = {
+                                    if (rewriteMode) {
+                                        onSaveWritingSubmission(
+                                            prompt.id,
+                                            prompt.writingType,
+                                            originalDraft.ifBlank { draft },
+                                            draft,
+                                            result
+                                        )
+                                        onComplete()
+                                    } else {
+                                        draft = result.upgradedText
+                                        rewriteMode = true
+                                        onSaveWritingSubmission(
+                                            prompt.id,
+                                            prompt.writingType,
+                                            originalDraft.ifBlank { draft },
+                                            result.upgradedText,
+                                            result
+                                        )
+                                    }
+                                },
+                                mood = pillarMood(beat.targetPillar)
+                            )
                     }
                 }
                 WritingEvalUiState.Idle -> Unit
             }
             if (showModel) {
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DsCard {
                         Text("MUSTER NACH ERSTER FASSUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                    }
                 }
             }
         }
@@ -698,7 +1388,7 @@ private fun renderVisualProductionBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -720,7 +1410,7 @@ private fun renderVisualProductionBeat(
                         }
                         Column {
                             Text("FREIE PRODUKTION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                            Text(exercise.situationDe ?: "Sprechen Sie über...", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                            Text(exercise.situationDe ?: "Sprich frei über...", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                         }
                     }
 
@@ -728,7 +1418,7 @@ private fun renderVisualProductionBeat(
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = pillarColor.copy(alpha = 0.1f),
-                        border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.3f))
+                        border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
@@ -738,11 +1428,11 @@ private fun renderVisualProductionBeat(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("IHR IMPULS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                                Text("DEIN IMPULS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                                 Box(modifier = Modifier.width(24.dp).height(2.dp).background(pillarColor.copy(alpha = 0.4f)))
                             }
                             Text(
-                                text = exercise.promptDe ?: "Formulieren Sie einen C1-Satz zu dieser Situation.",
+                                text = exercise.promptDe ?: "Formuliere einen C1-Satz zu dieser Situation.",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = palette.textPrimary
                             )
@@ -759,7 +1449,7 @@ private fun renderVisualProductionBeat(
                                 Surface(
                                     shape = RoundedCornerShape(99.dp),
                                     color = palette.cardSurface,
-                                    border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.3f))
+                                    border = BorderStroke(1.dp, palette.borderStroke)
                                 ) {
                                     Text(
                                         text = structure,
@@ -771,6 +1461,42 @@ private fun renderVisualProductionBeat(
                             }
                     }
                 }
+            }
+
+            // Pronunciation / adaptive production practice attached to this beat:
+            // extra practice block, the existing exercise stays visible.
+            beat.adaptiveProductionPrompts.forEach { prompt ->
+                AdaptiveProductionPracticeCard(
+                    prompt = prompt,
+                    pillar = beat.targetPillar,
+                    pillarColor = pillarColor,
+                    anchorImageUrl = beat.anchorImageUrl,
+                    anchorImageCreditDe = beat.anchorImageCreditDe
+                )
+            }
+        }
+    }
+
+    // Standalone adaptive production prompts without an eval task (Phase A
+    // authentic beats, pronunciation payloads) — learner-visible, completed
+    // via the bottom continue action.
+    if (beat.writingPrompt == null && beat.personalizedExercise == null &&
+        beat.adaptiveProductionPrompts.isNotEmpty()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            beat.adaptiveProductionPrompts.forEach { prompt ->
+                AdaptiveProductionPracticeCard(
+                    prompt = prompt,
+                    pillar = beat.targetPillar,
+                    pillarColor = pillarColor,
+                    anchorImageUrl = beat.anchorImageUrl,
+                    anchorImageCreditDe = beat.anchorImageCreditDe
+                )
             }
         }
     }
@@ -800,7 +1526,7 @@ private fun renderVisualSituationBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -828,6 +1554,33 @@ private fun renderVisualSituationBeat(
 }
 
 @Composable
+private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
+    val palette = LocalVibePalette.current
+    var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        InteractiveExercise(
+            prompt = probe.promptDe,
+            options = probe.options,
+            correctIndex = probe.correctIndex,
+            selectedIndex = selected,
+            explanation = probe.explanationDe.takeIf { it.isNotBlank() },
+            lockAfterSelection = true,
+            showOutcomeIcons = true,
+            correctMessagePrefix = "",
+            wrongMessagePrefix = "",
+            kickerColor = pillarColor,
+            onSelect = { selected = it },
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Composable
 private fun RowScope.VisualMediationBlock(label: String, text: String, color: Color) {
     val palette = LocalVibePalette.current
     Surface(
@@ -849,17 +1602,27 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
 }
 
 @Composable
-private fun renderVisualMediaBeat(
+internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRecordMission: (String, Boolean) -> Unit,
+    onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    audioController: HybridC1AudioController? = null,
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     beat.authenticListeningMission?.let { mission ->
         var phase by remember(mission.id) { mutableIntStateOf(0) }
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))) {
+            // Anchor article's topic image as the mission header (16:9); only
+            // when the engine carried a credited image, never a substitute.
+            TopicImageWithCredit(
+                imageUrl = beat.anchorImageUrl,
+                creditDe = beat.anchorImageCreditDe,
+                creditUrl = null,
+                imageModifier = Modifier.aspectRatio(16f / 9f)
+            )
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
@@ -870,19 +1633,46 @@ private fun renderVisualMediaBeat(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Blindhören", "Notizen", "Transkript").forEachIndexed { index, label ->
-                    OutlinedButton(onClick = { phase = index }) { Text(label) }
+                    val active = phase == index
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = if (active) palette.primaryAccent else palette.elevatedSurface,
+                        border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
+                        modifier = Modifier.clip(RoundedCornerShape(99.dp)).clickable { phase = index }
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                        )
+                    }
                 }
             }
-            when (phase) {
-                0 -> Text("Hören Sie zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                1 -> Text("Zweitens hören Sie mit Notizen bei normaler Geschwindigkeit. Prüfen Sie Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            if (audioController != null && mission.podcastFeedId.isNotBlank()) {
+                PodcastPlayerCard(
+                    mission = com.example.domain.model.asLiveMediaMission(mission),
+                    audioController = audioController,
+                    onWordTapped = onWordTapped,
+                    showTranscript = phase == 2
+                )
+                Text(
+                    "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            } else when (phase) {
+                0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 else -> {
-                    Text(mission.transcriptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    TappableGermanText(
+                        text = mission.transcriptDe,
+                        onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
+                        style = DsReadingBody,
+                        color = palette.textPrimary
+                    )
                     mission.comprehensionProbes.forEach { probe ->
-                        Text(probe.promptDe, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        probe.options.forEachIndexed { index, option ->
-                            Text("${if (index == probe.correctIndex) "✓" else "○"} $option", style = MaterialTheme.typography.bodySmall, color = if (index == probe.correctIndex) palette.tertiaryAccent else palette.textSecondary)
-                        }
+                        MediaProbeCard(probe = probe, pillarColor = pillarColor)
                     }
                 }
             }
@@ -902,7 +1692,7 @@ private fun renderVisualMediaBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+                border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -929,29 +1719,18 @@ private fun renderVisualMediaBeat(
                     }
 
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-
-                    // Visual progress indicator
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        (1..3).forEach { step ->
-                            Surface(
-                                modifier = Modifier.weight(1f).height(40.dp),
-                                shape = RoundedCornerShape(12.dp),
-                                color = if (step == 1) pillarColor else palette.elevatedSurface,
-                                border = BorderStroke(1.dp, if (step == 1) pillarColor else palette.borderStroke)
-                            ) {
-                                Box(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("Schritt $step", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = if (step == 1) com.example.ui.theme.contentColorOnAccent(pillarColor) else palette.textPrimary)
-                                }
-                            }
-                        }
-                    }
                 }
+            }
+
+            // Podcast player with cue-synced tappable transcript (explicit
+            // ASR controls live inside the card; nothing auto-transcribes)
+            if (audioController != null) {
+                PodcastPlayerCard(
+                    mission = mission,
+                    audioController = audioController,
+                    onWordTapped = onWordTapped,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
@@ -976,7 +1755,7 @@ private fun renderVisualTransferBeat(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
             color = palette.imprintStageBg,
-            border = BorderStroke(1.5.dp, pillarColor.copy(alpha = 0.5f))
+            border = BorderStroke(1.5.dp, palette.borderStroke)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -1003,7 +1782,7 @@ private fun renderVisualTransferBeat(
                 }
 
                 Text(
-                    "Rufen Sie die Struktur aus der letzten Sitzung ab – ohne Vorlage.",
+                    "Ruf die Struktur aus der letzten Sitzung ab – ohne Vorlage.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = palette.textPrimary
                 )
@@ -1026,7 +1805,7 @@ private fun renderVisualTransferBeat(
                             Box(modifier = Modifier.width(24.dp).height(2.dp).background(palette.goldAccent.copy(alpha = 0.4f)))
                         }
                         Text(
-                            beat.personalizedExercise?.promptDe ?: "Wenden Sie das Gelernte in einem neuen Kontext an.",
+                            beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                             color = palette.textPrimary
                         )
@@ -1159,5 +1938,45 @@ private fun PitchZonesBackdrop(palette: com.example.ui.theme.VibePalette) {
         drawPath(leftPath, color, style = Stroke(0.8.dp.toPx()))
         val rightPath = Path().apply { moveTo(rightBoxX, boxY); lineTo(rightBoxX + boxWidth, boxY); lineTo(rightBoxX + boxWidth, boxY + boxHeight); lineTo(rightBoxX, boxY + boxHeight); close() }
         drawPath(rightPath, color, style = Stroke(0.8.dp.toPx()))
+    }
+}
+/** Content-grounded check questions for an external media step (pilot listening/video). */
+@Composable
+private fun PilotMediaQuizCard(
+    questions: List<MediaQuizQuestion>,
+    pillarColor: Color,
+    onFirstChoiceComplete: (Map<Int, Boolean>) -> Unit = {}
+) {
+    val palette = LocalVibePalette.current
+    val selected = remember(questions) { mutableStateMapOf<Int, Int>() }
+    // First tap per question is the comprehension evidence; later taps are practice.
+    val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
+    var firstChoiceReported by remember(questions) { mutableStateOf(false) }
+    DsCard {
+        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+        Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        questions.forEachIndexed { questionIndex, question ->
+            InteractiveExercise(
+                prompt = question.question,
+                options = question.options,
+                correctIndex = question.correctIndex,
+                selectedIndex = selected[questionIndex],
+                explanation = question.explanation,
+                lockAfterSelection = false,
+                correctMessagePrefix = "Richtig · ",
+                wrongMessagePrefix = "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ",
+                optionTestTagPrefix = "pilot_media_quiz_${questionIndex}_",
+                onSelect = { optionIndex ->
+                    selected[questionIndex] = optionIndex
+                    if (questionIndex !in firstChoice) {
+                        firstChoice[questionIndex] = (optionIndex == question.correctIndex)
+                        if (!firstChoiceReported && firstChoice.size == questions.size) {
+                            firstChoiceReported = true
+                            onFirstChoiceComplete(firstChoice.toMap())
+                        }
+                    }
+                }
+            )
+        }
     }
 }

@@ -58,7 +58,12 @@ data class GermanLearningResource(
     val practiceTier: String? = null,
     val preferOriginal: Boolean = false,
     val licenceUrl: String? = null,
-    val companionUrl: String? = null
+    val companionUrl: String? = null,
+    // Topic image for visual-first cards (Owner's visual rule: real imagery,
+    // not icon bands). Curated entries may pin a known-good image; feed items
+    // fill it from og:image at fetch time. No licenceUrl/credit, no render.
+    val imageUrl: String? = null,
+    val imageCreditDe: String? = null
 )
 
 data class ResourceDiscoveryReport(
@@ -79,6 +84,15 @@ internal data class ResourceFeed(
     val sourceTags: Set<String> = emptySet(),
     val practiceTier: String? = null,
     val preferOriginal: Boolean = false
+)
+
+/** Attribution entry for the About/Licenses surface in Einstellungen. */
+data class SourceAttribution(
+    val name: String,
+    val roleDe: String?,
+    val accessNoteDe: String,
+    val licenceUrl: String?,
+    val url: String?
 )
 
 object GermanLearningResourceDiscovery {
@@ -210,6 +224,16 @@ object GermanLearningResourceDiscovery {
         }
     }
 
+    /** All content sources (feeds + curated + external listening) for attribution display. */
+    fun sourceAttributions(context: Context?): List<SourceAttribution> {
+        val (feeds, curated) = sources(context)
+        return feeds.map {
+            SourceAttribution(name = it.name, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = null, url = null)
+        } + curated.map {
+            SourceAttribution(name = it.title, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = it.licenceUrl, url = it.url)
+        }
+    }
+
     internal fun parseSourcesAsset(context: Context): Pair<List<ResourceFeed>, List<GermanLearningResource>> {
         val root = JSONObject(
             context.assets.open("c1_content_sources.json").bufferedReader().use { it.readText() }
@@ -306,7 +330,8 @@ object GermanLearningResourceDiscovery {
         context: Context,
         skillFocus: C1SkillDomain? = null,
         interestTopics: Set<String> = emptySet(),
-        forceRefresh: Boolean = false
+        forceRefresh: Boolean = false,
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
         val (feedDefs, curatedDefs) = sources(context)
         val results = coroutineScope {
@@ -320,7 +345,7 @@ object GermanLearningResourceDiscovery {
                     ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
         val liveResources = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
-        val catalog = selectExploreCatalog(liveResources, curatedDefs, skillFocus, interestTopics)
+        val catalog = selectExploreCatalog(liveResources, curatedDefs, skillFocus, interestTopics, interestProfile)
         if (catalog.isEmpty()) {
             Result.failure(IllegalStateException("Keine geeigneten Ressourcen verfügbar."))
         } else {
@@ -333,7 +358,8 @@ object GermanLearningResourceDiscovery {
         live: List<GermanLearningResource>,
         curated: List<GermanLearningResource>,
         skillFocus: C1SkillDomain? = null,
-        interestTopics: Set<String> = emptySet()
+        interestTopics: Set<String> = emptySet(),
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): List<GermanLearningResource> {
         val providerCards = curated.filter {
             it.preferOriginal && ("NATIVE_GERMAN" in it.sourceTags || "LEARNER_ADAPTED" in it.sourceTags) &&
@@ -341,7 +367,7 @@ object GermanLearningResourceDiscovery {
         }
         val ranked = (live + curated).distinctBy { it.url }.sortedByDescending { resource ->
             val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
-            skillScore + interestScore(resource, interestTopics)
+            skillScore + interestScore(resource, interestTopics, interestProfile)
         }
         return (providerCards + ranked).distinctBy { it.url }.take(30)
     }
@@ -349,7 +375,8 @@ object GermanLearningResourceDiscovery {
     suspend fun discover(
         context: Context,
         plan: AdaptiveRemediationPlan,
-        interestTopics: Set<String> = emptySet()
+        interestTopics: Set<String> = emptySet(),
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
         val (feedDefs, curatedDefs) = sources(context)
         val results = coroutineScope {
@@ -357,13 +384,14 @@ object GermanLearningResourceDiscovery {
                 async { feed to fetchFeed(context, feed) }
             }.awaitAll()
         }
-        buildPlanReport(results, plan, interestTopics, curatedDefs)
+        buildPlanReport(results, plan, interestTopics, curatedDefs, interestProfile)
     }
 
     internal fun discoverFromMockFeedResponses(
         plan: AdaptiveRemediationPlan,
         feedXmlById: Map<String, String>,
-        interestTopics: Set<String> = emptySet()
+        interestTopics: Set<String> = emptySet(),
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> {
         val results = defaultFeeds.filter { it.id in feedXmlById }.map { feed ->
             feed to runCatching {
@@ -373,14 +401,15 @@ object GermanLearningResourceDiscovery {
                 }
             }
         }
-        return buildPlanReport(results, plan, interestTopics, defaultCuratedResources)
+        return buildPlanReport(results, plan, interestTopics, defaultCuratedResources, interestProfile)
     }
 
     private fun buildPlanReport(
         results: List<Pair<ResourceFeed, Result<List<GermanLearningResource>>>>,
         plan: AdaptiveRemediationPlan,
         interestTopics: Set<String>,
-        curated: List<GermanLearningResource>
+        curated: List<GermanLearningResource>,
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> {
         val failures = results.mapNotNull { (feed, result) ->
             result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
@@ -396,7 +425,7 @@ object GermanLearningResourceDiscovery {
 
         val selected = (articles + curated)
             .distinctBy { it.url }
-            .sortedByDescending { relevanceScore(it, plan) + interestScore(it, interestTopics) }
+            .sortedByDescending { relevanceScore(it, plan) + interestScore(it, interestTopics, interestProfile) }
             .take(8)
         return Result.success(ResourceDiscoveryReport(selected, failures))
     }
@@ -569,7 +598,19 @@ object GermanLearningResourceDiscovery {
         return skillMatch + overlap * 2 + formatMatch
     }
 
-    private fun interestScore(resource: GermanLearningResource, interestTopics: Set<String>): Int {
+    private val topicInterestEngine = com.example.domain.engine.TopicInterestEngine()
+
+    private fun interestScore(
+        resource: GermanLearningResource,
+        interestTopics: Set<String>,
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
+    ): Int {
+        if (interestProfile != null) {
+            return topicInterestEngine.scoreForDiscovery(
+                "${resource.title} ${resource.summaryDe} ${resource.sourceName}",
+                interestProfile
+            )
+        }
         val content = terms("${resource.title} ${resource.summaryDe} ${resource.sourceName}")
         return interestTopics.sumOf { topic ->
             terms(topic).count { target -> content.any { it.startsWith(target) || target.startsWith(it) } }

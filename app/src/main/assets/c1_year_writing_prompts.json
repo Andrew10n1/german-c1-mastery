@@ -16,10 +16,6 @@
         "Rechnung tragen der Verkehrssicherheit"
       ],
       "trapCollocations": [
-        "Ich denke, dass…",
-        "Meiner Meinung nach…",
-        "Weil es sicherer ist…",
-        "Man sollte…",
         "Es ist gut, wenn…",
         "Leute fahren zu schnell"
       ],
@@ -44,7 +40,6 @@
         "unter dem Strich überwiegt der Nutzen"
       ],
       "trapCollocations": [
-        "Ich finde Homeoffice gut, weil…",
         "Chefs sollten das erlauben…",
         "Corona hat gezeigt, dass es geht…",
         "Alle wollen zu Hause bleiben…",
@@ -73,9 +68,7 @@
       "trapCollocations": [
         "KI ist gefährlich, also Regulierung…",
         "Die EU bremst Innovation…",
-        "Experten sagen, dass…",
-        "Man muss aufpassen, dass…",
-        "Es ist wichtig, dass…"
+        "Man muss aufpassen, dass…"
       ],
       "modelResponse": "Angesichts der systemischen Risiken generativer KI – Desinformation, Bias, Autonomieverlust – lässt sich eine europäische Regulierung nicht von der Hand weisen. Zwar warnen Verbände vor Innovationsbremsen durch Compliance-Kosten, allerdings schafft Rechtssicherheit Vertrauen – die Voraussetzung für Marktakzeptanz. Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass der risikobasierte Ansatz (verboten, hoch, begrenzt, minimal) Flexibilität wahrt. Infolge unverhältnismäßiger Bürokratie droht zwar Abwanderung, doch Reallabore (Sandboxes) und der Verhältnisgrundsatz federn das ab. Ungeachtet berechtigter Warnungen vor Überregulierung: Der Schutz der Grundrechte wiegt schwerer als kurzfristige Wettbewerbsnachteile. Unter dem Strich ist die Verordnung ein notwendiger, weil gestaltbarer Rahmen – nicht Innovationsbremse, sondern Innovationsleiter.",
       "rubricVersion": "goethe-c1-schreiben-v1",
@@ -98,7 +91,6 @@
         "Wäre es nicht sinnvoll, Pilotprojekte flächendeckend zu fördern…"
       ],
       "trapCollocations": [
-        "4-Tage-Woche ist super, weil…",
         "Alle wollen weniger arbeiten…",
         "Chefs zahlen gleich für weniger…",
         "Das geht nur in Büros…",
@@ -549,6 +541,144 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
       "difficulty": "C1"
+    },
+    {
+      "id": "c1_texttype_health",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "FORUMSBEITRAG",
+      "topic": "Digitale Termine: bequem, aber für wen?",
+      "promptDe": "KI-generiert · Fiktive Situation: In einem Stadtteilforum schreibt Lea, die telefonische Anmeldung in ihrer Hausarztpraxis solle ganz durch ein Onlineportal ersetzt werden. Karim begrüßt kürzere Warteschleifen, warnt aber vor neuen Hürden für Menschen ohne sicheren Internetzugang. Welche Funktionen das Portal genau bietet, ist noch offen.\n\nSchreib einen Forumsbeitrag von 300–350 Wörtern. Sprich die anderen Mitglieder passend an, greife beide Beiträge konkret auf und entwickle eine eigene Position. Unterscheide einen organisatorischen Vorteil von einer möglichen Zugangshürde. Unterbreite einen umsetzbaren Vorschlag mit einer Bedingung für die Erprobung. Schließe mit einer echten Frage, die andere zum Weiterdiskutieren einlädt. Gib keine medizinischen Ratschläge und erfinde keine Eigenschaften des Portals.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Zugewandt, persönlich und argumentativ; Du-Anrede im Forum. Kein Behördenbrief und kein werbender Text.",
+      "minWords": 300,
+      "targetCollocations": [
+        "einen Einwand aufgreifen",
+        "den Zugang zu etwas erleichtern",
+        "unter der Voraussetzung, dass"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nHallo zusammen, ich kann Leas Wunsch nach einer einfacheren Anmeldung gut nachvollziehen. Wenn sich ein Termin ohne Warteschleife vereinbaren lässt, ist das für viele Menschen eine Entlastung. Karim weist allerdings auf einen Punkt hin, der in der Begeisterung für digitale Lösungen leicht untergeht: Ein zusätzlicher bequemer Zugang ist etwas anderes als die Abschaffung aller anderen Zugänge. Gerade weil wir die Funktionen des Portals noch nicht kennen, halte ich ein abschließendes Urteil für verfrüht. Mein Vorschlag wäre deshalb eine befristete Erprobung, während der die telefonische Anmeldung erhalten bleibt. Ausgewertet werden sollte anschließend nicht nur, wie häufig das Portal genutzt wurde, sondern auch, welche Schwierigkeiten aufgetreten sind. Welche Erfahrungen müsste die Praxis aus eurer Sicht sammeln, bevor sie über den nächsten Schritt entscheidet?",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "c1_texttype_housing",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "EROERTERUNG",
+      "topic": "Gemeinschaftsraum oder zusätzliche Wohnung?",
+      "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Wohnungsgenossenschaft könnte einen ungenutzten Raum entweder als Treffpunkt herrichten oder in eine zusätzliche Wohnung umbauen. Beides ist nach dem vorgegebenen Szenario grundsätzlich möglich; Kosten und Nachfrage wurden noch nicht abschließend ermittelt.\n\nVerfasse eine abwägende Erörterung von 300–380 Wörtern für das Mitgliedermagazin. Formuliere zuerst das Entscheidungsproblem. Entwickle für beide Möglichkeiten je ein starkes Argument samt Begründung und einer Einschränkung. Lege offen, nach welchen Kriterien du abwägst. Ziehe ein begründetes, gegebenenfalls bedingtes Fazit. Nenne die Informationen, die vor einer tatsächlichen Entscheidung noch fehlen. Erfinde weder Mietrecht noch Kostenschätzungen.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Sachlich, differenziert und leserorientiert. Einleitung, geordneter Hauptteil, abgewogenes Fazit; keine Briefanrede.",
+      "minWords": 300,
+      "targetCollocations": [
+        "für etwas sprechen",
+        "gegenüber etwas ins Gewicht fallen",
+        "unter Abwägung der Interessen"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nOb aus dem freien Raum eine Wohnung oder ein Treffpunkt werden sollte, lässt sich nicht allein mit dem Hinweis auf einen grundsätzlich sinnvollen Zweck entscheiden. Für eine zusätzliche Wohnung spricht, dass sie unmittelbar Wohnraum schaffen würde. Wie stark dieses Argument wiegt, hängt allerdings unter anderem von der tatsächlichen Nachfrage und dem erforderlichen Umbau ab. Ein Gemeinschaftsraum könnte dagegen Kontakte ermöglichen, die im Alltag nicht von selbst entstehen. Auch dieser Nutzen ist nicht schon dadurch gesichert, dass ein Raum bereitsteht. Ohne ein tragfähiges Nutzungskonzept drohte er erneut leer zu bleiben. Entscheidend ist daher der Vergleich konkreter Nutzungsmöglichkeiten, nicht die Gegenüberstellung einer greifbaren Wohnung mit einem bloß erhofften Gemeinschaftsgefühl. Bevor die Mitglieder abstimmen, sollten für beide Varianten nachvollziehbare Angaben zu Aufwand, Bedarf und langfristiger Betreuung vorliegen.",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "c1_texttype_media",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "KOMMENTAR",
+      "topic": "Muss jede öffentliche Debatte sofort entschieden werden?",
+      "promptDe": "KI-generiert · Fiktive Situation: Eine Lokalredaktion hat einen umstrittenen Beitrag nach neuen Hinweisen ergänzt. Im fiktiven Leserforum wird ihr deshalb sowohl mangelnde Sorgfalt als auch unnötiges Zurückrudern vorgeworfen. Der genaue Gegenstand der ursprünglichen Meldung ist für diese Aufgabe nicht relevant.\n\nSchreib einen pointierten Kommentar von 300–350 Wörtern zur Frage, woran verantwortlicher Umgang mit vorläufigen Informationen erkennbar ist. Vertritt eine klare These, erläutere einen möglichen Einwand und entgegne ihm fair. Unterscheide begründete Korrektur, bloßen Meinungswechsel und Verschleierung eines Fehlers. Schließe mit einem konkreten Maßstab für redaktionelles Handeln. Unterstelle niemandem Absichten, für die das Szenario keinen Beleg enthält.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Journalistisch, prägnant und erkennbar wertend, aber ohne persönliche Abwertung. Überschrift und pointierter Schluss statt Briefschluss.",
+      "minWords": 300,
+      "targetCollocations": [
+        "eine Aussage richtigstellen",
+        "Transparenz herstellen",
+        "einem Einwand Rechnung tragen"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nWer eine Meldung korrigiert, gesteht nicht zwangsläufig journalistisches Versagen ein. Entscheidend ist vielmehr, ob die Redaktion erkennbar macht, was zuvor unzutreffend oder unvollständig war und auf welcher Grundlage sie die Darstellung ändert. Natürlich kann der Verweis auf einen laufenden Erkenntnisprozess auch zur Ausrede werden. Wer regelmäßig ungeprüfte Behauptungen veröffentlicht und spätere Ergänzungen als besondere Offenheit verkauft, wird damit berechtigte Kritik kaum entkräften. Daraus folgt jedoch nicht, dass eine einmal veröffentlichte Aussage um jeden Preis verteidigt werden müsste. Gerade das würde die Bindung an überprüfbare Tatsachen durch die Sorge um das eigene Ansehen ersetzen. Der Maßstab sollte deshalb weder Fehlerlosigkeit noch demonstrative Unbeirrbarkeit sein, sondern nachvollziehbare Sorgfalt vor der Veröffentlichung und eine sichtbar begründete Korrektur danach.",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "c1_texttype_academic",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "WISSENSCHAFTLICHE_STELLUNGNAHME",
+      "topic": "Was belegt eine freiwillige Befragung?",
+      "promptDe": "KI-generiert · Fiktive Situation: In einem Seminar wird eine fiktive freiwillige Onlinebefragung diskutiert. Die Teilnehmenden bewerten ein neues Lernangebot überwiegend positiv. Wie viele Personen nicht teilgenommen haben und welche Erfahrungen sie gemacht haben, ist unbekannt. Die Verfasser des Kurzberichts leiten daraus einen Erfolg für alle Studierenden ab.\n\nVerfasse eine wissenschaftsnahe Stellungnahme von 300–380 Wörtern. Gib den beobachteten Befund quellenbezogen wieder. Prüfe, ob die Schlussfolgerung über alle Studierenden gedeckt ist. Erläutere mindestens eine alternative Erklärung für das positive Ergebnis und schlage eine geeignete zusätzliche Datenerhebung vor. Unterscheide dabei systematisch Beobachtung, Deutung und offene Frage. Vermeide erfundene Prozentwerte und pauschale Aussagen, die Befragung sei wertlos.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Sachlich, vorsichtig und begrifflich genau; Quellenzuordnung und begrenzte Aussagen statt unnötig komplizierter Formulierungen.",
+      "minWords": 300,
+      "targetCollocations": [
+        "die Aussagekraft begrenzen",
+        "Rückschlüsse auf etwas zulassen",
+        "einer zusätzlichen Prüfung bedürfen"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nDem Kurzbericht zufolge bewerten die befragten Personen das Lernangebot überwiegend positiv. Dieser Befund ist zunächst auf die tatsächlich Antwortenden zu beziehen. Die weitergehende Aussage, das Angebot sei für alle Studierenden erfolgreich, wird dadurch nicht hinreichend gestützt. Da die Teilnahme freiwillig war, lässt sich nicht ausschließen, dass sich besonders zufriedene oder besonders engagierte Personen häufiger beteiligt haben. Ebenso wäre denkbar, dass unzufriedene Studierende ihre Erfahrungen auf anderen Wegen mitgeteilt haben. Diese Möglichkeiten widerlegen das positive Ergebnis nicht; sie begrenzen seine Übertragbarkeit. Eine zusätzliche, gezielte Befragung bisher nicht erreichter Gruppen könnte helfen, die Lücke einzugrenzen. Dabei müsste offengelegt werden, welche Personen weiterhin fehlen. Auch eine erweiterte Datenerhebung sollte somit nicht als Garantie vollständiger Repräsentativität dargestellt werden.",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "UNIVERSITY",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "c1_texttype_administration",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "FORMELLE_ANFRAGE",
+      "topic": "Eine unklare Gebührenmitteilung klären",
+      "promptDe": "KI-generiert · Fiktive Situation: Du hast von einer fiktiven Einrichtung eine Gebührenmitteilung erhalten. Die Mitteilung nennt eine Leistung, die du in deinen Unterlagen nicht eindeutig zuordnen kannst. Eine Frist und eine Kontaktadresse sind angegeben. Ob die Forderung berechtigt ist, lässt sich aus den vorliegenden Informationen nicht entscheiden.\n\nSchreib eine formelle Anfrage von 300–350 Wörtern. Nenne den Anlass, stelle den Sachstand ohne Vorwurf dar und formuliere präzise, welche Unterlagen oder Erläuterungen du brauchst. Bitte um Auskunft zum Umgang mit der genannten Frist, ohne selbst eine Fristverlängerung oder Rechtswirkung zu behaupten. Begründe die Dringlichkeit und schließe mit einer klaren Bitte um Rückmeldung. Erfinde keine Aktenzeichen, Rechtsnormen oder Zusagen. Nutze Platzhalter für persönliche Angaben.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Höflich-formell mit Betreff, Anrede, nachvollziehbarem Anliegen und Grußformel. Die Sie-Anrede gilt dem fiktiven Adressaten, nicht dir als Lernendem.",
+      "minWords": 300,
+      "targetCollocations": [
+        "um Erläuterung bitten",
+        "sich auf eine Mitteilung beziehen",
+        "zur Klärung beitragen"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nBetreff: Bitte um Erläuterung Ihrer Gebührenmitteilung [Datum]\n\nSehr geehrte Damen und Herren,\n\nich beziehe mich auf Ihre oben genannte Mitteilung. Die darin aufgeführte Leistung kann ich anhand meiner derzeit vorliegenden Unterlagen nicht eindeutig zuordnen. Ich möchte den Vorgang deshalb gern klären, bevor ich mich inhaltlich dazu äußere. Bitte teilen Sie mir mit, auf welchen konkreten Vorgang sich die berechnete Leistung bezieht und welche ergänzenden Unterlagen Sie mir hierzu zur Verfügung stellen können. Da in der Mitteilung eine Frist genannt wird, bitte ich außerdem um Auskunft, wie ich während der Klärung mit dieser Frist umgehen soll. Ich gehe nicht davon aus, dass meine Anfrage allein eine Änderung der Frist bewirkt. Für eine zeitnahe Rückmeldung wäre ich Ihnen daher dankbar.\n\nMit freundlichen Grüßen\n[Name]",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
+    },
+    {
+      "id": "c1_texttype_health_argument",
+      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+      "writingType": "ARGUMENTATIVER_GASTBEITRAG",
+      "topic": "Verständliche Gesundheitsinformationen",
+      "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Patienteninitiative plant einen Gastbeitrag. Sie möchte Fachbegriffe in Informationsblättern erklären lassen. Ein Redaktionsteam befürchtet, dass eine starke Vereinfachung wichtige Einschränkungen verschwinden lassen könnte. Es geht um die Verständlichkeit von Texten, nicht um eine konkrete Behandlung.\n\nVerfasse einen argumentativen Gastbeitrag von 300–380 Wörtern. Verbinde die beiden Anliegen, statt eines davon lächerlich zu machen. Erkläre an einem selbst erfundenen sprachlichen Beispiel den Unterschied zwischen Verständlichkeit und unzulässiger Gewissheit. Zeige, wie ein gestuftes Informationsangebot aussehen könnte. Benenne eine Grenze deines Vorschlags und ende mit einer konkreten Empfehlung für die Textredaktion. Gib keine medizinische Einschätzung.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+      "requiredRegister": "Allgemein verständlich und genau; Fachbegriffe werden erklärt, Einschränkungen bleiben erhalten.",
+      "minWords": 300,
+      "targetCollocations": [
+        "einen Begriff erläutern",
+        "eine Einschränkung kenntlich machen",
+        "unterschiedlichen Bedürfnissen gerecht werden"
+      ],
+      "trapCollocations": [
+        "unbelegte Zahlen oder erfundene Quellen",
+        "pauschale Behauptungen über alle Betroffenen"
+      ],
+      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nVerständlichkeit und Genauigkeit sind keine Gegensätze. Problematisch wird eine Vereinfachung erst dann, wenn sie nicht nur die Form, sondern den Aussagegehalt verändert. Aus „Das Verfahren kann unter bestimmten Voraussetzungen geeignet sein“ darf deshalb nicht „Das Verfahren ist geeignet“ werden. Der zweite Satz ist kürzer, verschweigt aber sowohl die Unsicherheit als auch die Bedingungen. Sinnvoller wäre es, die Kernaussage zunächst in alltäglichen Worten zu erklären und anschließend offenzulegen, wovon sie abhängt. Ein kurzer Überblick könnte auf vertiefende Abschnitte verweisen, statt alle Einzelheiten in den ersten Absatz zu drängen. Damit wäre allerdings noch nicht gesichert, dass unterschiedliche Lesergruppen die Informationen tatsächlich verstehen. Eine Redaktion sollte ihre Texte deshalb nicht nur auf Kürze prüfen, sondern auch anhand konkreter Rückfragen erproben.",
+      "rubricVersion": "functional-c1-texttypes-v1",
+      "contextTrack": "GENERAL",
+      "difficulty": "C1",
+      "provenance": "KI-generiert"
     }
   ]
 }

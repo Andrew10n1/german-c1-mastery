@@ -32,14 +32,14 @@ object C1VisualModulesData {
                     microExampleGloss = "Due to rising load demands, the ECU adjusts.",
                     commonTrap = "‚Infolge‘ nennt eine Folge; ‚angesichts‘ nennt einen berücksichtigten Umstand und behauptet nicht notwendig eine Ursache. Im formellen Standard: Genitiv.",
                     checkpoint = SlideCheckpoint(
-                        prompt = "Welche Form verdichtet ‚obwohl die Messdaten schwanken‘ korrekt?",
+                        prompt = "Welche Form verdichtet ‚weil die Messdaten schwanken‘ korrekt?",
                         options = listOf(
-                            "Ungeachtet schwankender Messdaten",
-                            "Trotz dass die Messdaten schwanken",
-                            "Wegen schwankenden Messdaten"
+                            "Infolge schwankender Messdaten",
+                            "Infolge dass die Messdaten schwanken",
+                            "Infolge schwankenden Messdaten"
                         ),
                         correctIndex = 0,
-                        feedback = "‚ungeachtet + Genitiv‘ drückt konzessive Verdichtung auf C1-Niveau aus."
+                        feedback = "‚infolge + Genitiv‘ verdichtet den Kausalsatz: Aus ‚weil … schwanken‘ wird ‚infolge schwankender Messdaten‘. ‚Infolge dass‘ ist kein Nebensatzeinleiter, ‚schwankenden‘ wäre Dativ statt Genitiv.",
                     )
                 ),
                 VisualSlide(

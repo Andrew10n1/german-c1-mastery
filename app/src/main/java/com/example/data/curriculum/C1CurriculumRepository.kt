@@ -13,52 +13,76 @@ import com.example.domain.model.ConversationScenarioItem
 import com.example.domain.model.FootballTacticalScenario
 import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediaImmersionMission
+import com.example.domain.model.ContextTrack
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.ScenarioFamily
+import com.example.domain.model.TrackCharacter
+import com.example.domain.model.TrackRoleplayScenario
+import com.example.domain.model.TrackStoryArc
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.WritingPromptSpec
+import com.example.domain.model.asReadingPassage
 import com.example.domain.model.YearReleaseAuditReport
 
 class C1CurriculumRepository(context: Context? = null) {
-    private val bundle: LoadedRepoBundle = RepoBundleLoader.load(context)
-    private val yearExpansion: LoadedYearExpansion = YearExpansionLoader.load(context)
-    private val personalizedBundle: PersonalizedLibraryBundle = PersonalizedLibraryLoader.load(context)
+    private val bundle: LoadedRepoBundle by lazy { RepoBundleLoader.load(context) }
+    private val yearExpansion: LoadedYearExpansion by lazy { YearExpansionLoader.load(context) }
+    private val personalizedBundle: PersonalizedLibraryBundle by lazy { PersonalizedLibraryLoader.load(context) }
 
     // Generate families & exercises from authentic missions
-    private val generatedContent: Pair<List<ScenarioFamily>, List<PersonalizedExercise>> =
+    private val generatedContent: Pair<List<ScenarioFamily>, List<PersonalizedExercise>> by lazy {
         ScenarioFamilyGenerator.generateAllFamiliesAndExercises(yearExpansion.authenticListeningMissions)
+    }
 
-    private val mergedVocab: List<C1VocabCard> = (
-        yearExpansion.extraVocabCards +
+    private val mergedVocab: List<C1VocabCard> by lazy {
+        (yearExpansion.extraVocabCards +
             PersonalizedLibraryLoader.extractContextualExpressionCards(personalizedBundle) +
             bundle.repoVocabCards +
             C1VocabAndQuizData.vocabCards
         ).distinctBy { it.expression.lowercase().trim() }
+    }
 
-    private val mergedQuiz: List<C1QuizItem> = (
-        yearExpansion.extraQuizProbes +
+    private val mergedQuiz: List<C1QuizItem> by lazy {
+        (yearExpansion.extraQuizProbes +
+            PrecisionTaskLoader.load(context) +
             bundle.repoQuizItems +
             C1VocabAndQuizData.quizItems
         ).distinctBy { it.id }
+    }
 
-    private val allExercises: List<PersonalizedExercise> = (
-        personalizedBundle.exercises + generatedContent.second
-    ).distinctBy { it.id }
+    private val allExercisesCache: List<PersonalizedExercise> by lazy {
+        (personalizedBundle.exercises + generatedContent.second).distinctBy { it.id }
+    }
 
-    private val allFamilies: List<ScenarioFamily> = (
-        personalizedBundle.scenarioFamilies + generatedContent.first
-    ).distinctBy { it.id }
+    private val allFamiliesCache: List<ScenarioFamily> by lazy {
+        (personalizedBundle.scenarioFamilies + generatedContent.first).distinctBy { it.id }
+    }
 
-    private val auditReport: YearReleaseAuditReport = yearExpansion.rawAuditReport.copy(
-        totalMultiSpeakerScenarios = allExercises.size,
-        totalContextualVocabChunks = mergedVocab.size,
-        totalAdaptiveIrtProbes = mergedQuiz.size,
-        totalTextbookUnits = bundle.units.size,
-        totalLiveMediaMissions = yearExpansion.mediaMissions.size + yearExpansion.authenticListeningMissions.size
-    )
+    private val auditReport: YearReleaseAuditReport by lazy {
+        yearExpansion.rawAuditReport.copy(
+            totalMultiSpeakerScenarios = allExercisesCache.size,
+            totalContextualVocabChunks = mergedVocab.size,
+            totalAdaptiveIrtProbes = mergedQuiz.size,
+            totalTextbookUnits = bundle.units.size,
+            totalLiveMediaMissions = yearExpansion.mediaMissions.size + yearExpansion.authenticListeningMissions.size
+        )
+    }
+
+    /**
+     * Parse the three asset bundles in parallel and build the merged pools, off the main thread,
+     * so the first screen never waits on JSON parsing. Safe to call repeatedly (lazy is synchronized).
+     */
+    fun warmUp() {
+        val loaders: List<() -> Any> = listOf({ bundle }, { yearExpansion }, { personalizedBundle })
+        val threads = loaders.map { load -> Thread { runCatching { load() } }.apply { isDaemon = true; start() } }
+        threads.forEach { it.join() }
+        mergedQuiz
+        mergedVocab
+        allExercisesCache
+    }
 
     fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
 
@@ -77,15 +101,15 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
     fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
-        allExercises.find { it.id == id }
+        allExercisesCache.find { it.id == id }
 
     fun getAllGeneratedFamilies(): List<ScenarioFamily> = generatedContent.first
 
     fun getAllGeneratedExercises(): List<PersonalizedExercise> = generatedContent.second
 
-    fun getAllFamilies(): List<ScenarioFamily> = allFamilies
+    fun getAllFamilies(): List<ScenarioFamily> = allFamiliesCache
 
-    fun getAllExercises(): List<PersonalizedExercise> = allExercises
+    fun getAllExercises(): List<PersonalizedExercise> = allExercisesCache
 
     fun getMediaImmersionMissions(): List<MediaImmersionMission> = yearExpansion.mediaMissions
 
@@ -108,10 +132,10 @@ class C1CurriculumRepository(context: Context? = null) {
         yearExpansion.writingPrompts
 
     fun getReadingPassages(): List<C1ReadingPassage> =
-        yearExpansion.readingPassages
+        bundle.units.map { it.asReadingPassage() } + yearExpansion.readingPassages
 
     fun getReadingPassageById(id: String): C1ReadingPassage? =
-        yearExpansion.readingPassages.find { it.id == id }
+        getReadingPassages().find { it.id == id }
 
     fun getWritingPromptById(id: String): WritingPromptSpec? =
         yearExpansion.writingPrompts.find { it.id == id }
@@ -123,6 +147,22 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getMediations(): List<MediationScenarioItem> = bundle.mediations
 
     fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
+
+    fun getTrackRoleplayScenarios(): List<TrackRoleplayScenario> = bundle.trackRoleplayScenarios
+
+    fun getTrackRoleplayScenarios(track: ContextTrack): List<TrackRoleplayScenario> =
+        bundle.trackRoleplayScenarios.filter { it.contextTrack == track }.sortedBy { it.arcBeat }
+
+    fun getTrackStoryArcs(): List<TrackStoryArc> = bundle.trackStoryArcs
+
+    fun getTrackStoryArc(track: ContextTrack): TrackStoryArc? =
+        bundle.trackStoryArcs.find { it.contextTrack == track }
+
+    fun getTrackCharacters(): List<TrackCharacter> = bundle.trackCharacters
+
+    /** Characters of one track plus the shared learner figure. */
+    fun getTrackCharacters(track: ContextTrack): List<TrackCharacter> =
+        bundle.trackCharacters.filter { it.contextTrack == track.id || it.contextTrack == "ALL" }
 
     fun getAllModules(): List<VisualLessonModule> = C1VisualModulesData.modules
 
