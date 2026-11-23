@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
@@ -1096,6 +1097,25 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 "$label renders chrome only (silent blank body)",
                 honestEmpty || bodyTexts.isNotEmpty()
             )
+            if (!honestEmpty && bodyTexts.isNotEmpty()) {
+                // Layout-level regression guard: the unmerged semantics tree
+                // contains zero-bounds nodes, so tree existence passed while the
+                // emulator placed the beat body at 0x0 (unbounded scroll host
+                // collapsing fillMaxSize/weight). Assert real placement.
+                val longest = bodyTexts.maxByOrNull { it.length }!!
+                val placed = compose.onAllNodesWithText(
+                    longest, substring = true, useUnmergedTree = true
+                ).fetchSemanticsNodes().any { it.boundsInRoot.height > 0f }
+                assertTrue("$label body content composed but never placed (zero bounds)", placed)
+                // Pinned control: Weiter must stay displayed under the bounded host.
+                if (beat.authenticLessonStageId == null) {
+                    val weiter = compose.onAllNodesWithText("Weiter zum nächsten Schritt", substring = true)
+                    weiter.fetchSemanticsNodes().isNotEmpty().also { found ->
+                        assertTrue("$label missing pinned continue action", found)
+                    }
+                    weiter.onFirst().assertIsDisplayed()
+                }
+            }
         }
         freshDb.close()
     }
