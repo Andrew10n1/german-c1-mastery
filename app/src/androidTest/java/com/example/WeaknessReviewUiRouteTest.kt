@@ -2,7 +2,9 @@ package com.example
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -70,7 +72,13 @@ class WeaknessReviewUiRouteTest {
             )
         }
 
-        composeRule.onNodeWithText("Speak").performClick()
+        // Wait for the dock to compose (the app shows a startup skeleton while
+        // control state loads), then navigate to the Speak destination by its
+        // dock test tag.
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithTag("nav_speak").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("nav_speak").performClick()
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()
         }
