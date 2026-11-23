@@ -170,7 +170,11 @@ sealed interface AdaptiveProductionEvalUiState {
 sealed interface ArticleReaderUiState {
     data object Idle : ArticleReaderUiState
     data class Loading(val resource: GermanLearningResource) : ArticleReaderUiState
-    data class Ready(val article: com.example.data.resource.NativeArticle, val resource: GermanLearningResource) : ArticleReaderUiState
+    data class Ready(
+        val article: com.example.data.resource.NativeArticle,
+        val resource: GermanLearningResource,
+        val fromCache: Boolean = false
+    ) : ArticleReaderUiState
     data class Failed(val message: String, val resource: GermanLearningResource) : ArticleReaderUiState
 }
 
@@ -714,9 +718,10 @@ class MainViewModel internal constructor(
     fun openNativeArticle(resource: GermanLearningResource) {
         _articleReaderState.value = ArticleReaderUiState.Loading(resource)
         viewModelScope.launch {
-            val result = com.example.data.resource.NativeArticleRepository.load(resource)
+            val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+            val result = com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao)
             _articleReaderState.value = result.fold(
-                onSuccess = { ArticleReaderUiState.Ready(it, resource) },
+                onSuccess = { (article, fromCache) -> ArticleReaderUiState.Ready(article, resource, fromCache) },
                 onFailure = {
                     ArticleReaderUiState.Failed(
                         it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",

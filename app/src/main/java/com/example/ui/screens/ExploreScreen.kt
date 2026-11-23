@@ -58,6 +58,8 @@ import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
+import com.example.data.resource.ResourceFilters
+import com.example.data.resource.ResourceVerificationState
 
 private val formatFilters = listOf(
     null to "Alle",
@@ -93,6 +95,8 @@ fun ExploreScreen(
     val uriHandler = LocalUriHandler.current
     var selectedFormat by remember { mutableStateOf<GermanResourceFormat?>(null) }
     var showSavedOnly by remember { mutableStateOf(false) }
+    var verificationFilter by remember { mutableStateOf<ResourceVerificationState?>(null) }
+    var recommendedOnly by remember { mutableStateOf(false) }
     val lazyListState = rememberLazyListState()
 
     LaunchedEffect(Unit) { onRefresh() }
@@ -103,6 +107,13 @@ fun ExploreScreen(
     val resources = allResources
         .filter { selectedFormat == null || it.format == selectedFormat }
         .filter { !showSavedOnly || savedResourceUrls.contains(it.url) }
+        .filter { verificationFilter == null || it.verificationState == verificationFilter }
+        .filter { r ->
+            if (!recommendedOnly) true else {
+                val text = "${r.title} ${r.summaryDe} ${r.sourceName}".lowercase()
+                interestTopics.any { t -> text.contains(t.lowercase()) }
+            }
+        }
         .sortedByDescending { resource ->
             val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
                 .lowercase()
@@ -185,6 +196,35 @@ fun ExploreScreen(
                                 palette = palette,
                                 onClick = { showSavedOnly = !showSavedOnly }
                             )
+                        }
+                        item {
+                            ExploreFilterPill(
+                                label = "Empfohlen",
+                                selected = recommendedOnly,
+                                palette = palette,
+                                onClick = { recommendedOnly = !recommendedOnly }
+                            )
+                        }
+                    }
+                    // §12.5 verification-state filter (DISCOVERED→…→UNAVAILABLE).
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        item {
+                            ExploreFilterPill(
+                                label = "Status: alle",
+                                selected = verificationFilter == null,
+                                palette = palette,
+                                onClick = { verificationFilter = null }
+                            )
+                        }
+                        ResourceVerificationState.entries.forEach { state ->
+                            item {
+                                ExploreFilterPill(
+                                    label = state.name.lowercase().replaceFirstChar { it.uppercase() },
+                                    selected = verificationFilter == state,
+                                    palette = palette,
+                                    onClick = { verificationFilter = state }
+                                )
+                            }
                         }
                     }
                     Row(

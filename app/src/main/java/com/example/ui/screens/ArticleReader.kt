@@ -283,6 +283,9 @@ fun ArticleReaderOverlay(
                                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                                     DsPill(text = "Volltext · Wörter antippbar", mood = DsMood.PRIMARY)
                                     DsPill(text = "~$readingMinutes Min", mood = DsMood.NEUTRAL)
+                                    if (state.fromCache) {
+                                        DsPill(text = "Offline gespeichert", mood = DsMood.SECONDARY)
+                                    }
                                 }
                                 Text(
                                     text = article.noticeDe,

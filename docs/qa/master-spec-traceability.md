@@ -52,6 +52,42 @@ Hilt transform. This pass closed the six confirmed omissions:
      not a frame-level figure. `SpeakingSurfacesDeviceTest` asserts the new cards render
      on-device (passed). Voice INPUT remains a manual device pass (ASR not tappable).
 
+11. Depth-closure pass (23 Nov 2026), 426 tests / 0 failures:
+    - §11: `ResourceVerificationState` (DISCOVERED→VERIFIED→AVAILABLE→EXPIRED/UNAVAILABLE)
+      derived on `GermanLearningResource`; Entdecken filters for verification state +
+      recommended + full filter value object (`ResourceFilters`). 3 tests.
+    - §15: shadowing mode wired (`SentenceShadowingDeck` call site in
+      `SpeakHomeScreen.ListeningCard`); new `ListeningReconstructionEngine` (gap-fill from
+      authentic transcript turns) with UI mode + 3 tests.
+    - §18: two new visual modules — Relativsatz (SENTENCE_BRACKET_ARCH) and Passiv/
+      Partizipialkonstruktionen (PARTICIPLE_UNPACK_TREE) — using existing renderers.
+    - §06: 7-step recommendation order now has home sections for unfinished pathway (4),
+      new learning (6), optional exploration (7).
+    - §37: Room v19 adds `cached_article_bodies` + `CachedArticleDao`;
+      `NativeArticleRepository.loadWithCache` persists fetched bodies and serves them
+      offline with an "Offline gespeichert" badge; `ConnectivityMonitor` flow drives a
+      non-blocking offline banner in MainActivity. Migration tests pass.
+    - Still BLOCKED (not fabricated): §16 TTS runtime (needs live key), §40 real-device
+      (emulator-only), authentic mock-exam audio and full semantic content review.
+12. Architecture audit (23 Nov 2026), source-level, no code changed — honest findings:
+    - §00–03 cross-activity learner model: PRESENT functionally — `LearningObservationEntity`
+      (cross-session query, 200-row cap), `SkillEvidenceSnapshot` per C1SkillDomain,
+      `MasterControlState.skillEvidence`, proficiency gate (count>=2, avg>=70). Caveats:
+      no named `LearningEvent` type (MasteryEventEntity/LearningObservationEntity instead),
+      9 of §23.2's 12 skills, 200-observation history cap, sufficiency gate in consumers.
+    - §34 controller split: PARTIAL — behaviours exist but named SessionController/
+      FlowController/ActivityController/ActivityResult are ABSENT; session state machine and
+      idempotency guard live in `SessionPlayerScreen` composable (`:115-218`); no structured
+      ActivityResult payload; no validated transition table; session progress in DataStore.
+    - §35 entity mapping: PARTIAL — 30 Room entities; WritingAttempt fully mapped; several
+      named entities ABSENT as such (UserProfile, LearningSession, SessionActivity,
+      ContentSource, GrammarSkill, Recommendation, ThemePreference in DataStore instead).
+      No Room @Relation/FK declarations — relationships are manual DAO queries.
+    - "UI renders state, not business logic": NOT MET — concrete violations in
+      SessionPlayerScreen (session state machine), VisualSessionBeat (pilot stage flow),
+      DuInsights (week bucketing + evidence rule), StoryRoute (advance decision).
+    These are real refactor candidates, not new features; statuses stay PARTIAL/NOT ASSESSED.
+
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.
 
@@ -120,7 +156,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 11 Real-media engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Authentic podcasts/articles/videos | PARTIAL | 5 podcast feeds verified live 22 Nov; code audit 23 Nov found no article/video media-session type (podcast only) — GAP within row. |
+| Authentic podcasts/articles/videos | PARTIAL | 5 podcast feeds verified live 22 Nov; native article reader + article/video catalog formats exist (`GermanResourceFormat`), video opens at source via URI. A dedicated VIDEO session beat (beyond external open) still GAP within row. |
 | Player: title/source/duration/seek/speed/segments | PARTIAL | Player card exists with progress + speed; seekToMs/seekByMs present in HybridC1AudioController (code audit 23 Nov); segments NOT ASSESSED. |
 | Podcast stream actually plays | IMPLEMENTED | Playback probe (real fetch/decode/play, position must advance) wired into device smoke; first run failed on a harness ABI issue, re-run pending at writing. |
 | Transcript readable, tappable words | VERIFIED (pilot) | Cue-synced tappable transcript; tap precision test green. |
@@ -152,7 +188,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Content variety incl. colloquial/regional | PARTIAL | Podcast feeds (5) span categories; content audit 23 Nov found colloquial/regional coverage in units (Swabian dialogue in s2-summarise listening). |
-| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | Transcript support + replay exist; shadowing/reconstruction GAP. |
+| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | 23 Nov depth pass: shadowing wired into `SpeakHomeScreen.ListeningCard` (`SentenceShadowingDeck` with karaoke/repeat/self-check); reconstruction added (`ListeningReconstructionEngine` gap-fill from authentic transcript turns) + 3 tests. Segment navigation still GAP within row. |
 | Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | Comprehension probes exist; full set GAP. |
 
 ## 16 Speaking engine
@@ -170,7 +206,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 18 Grammar engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Topic coverage (16 listed) | PARTIAL | Pilot covers Nominalstil/argumentation grammar; topic breadth GAP. |
+| Topic coverage (16 listed) | PARTIAL | 23 Nov depth pass: 6 visual modules now include Relativsatz + Passiv/Partizipialkonstruktionen (added to Nominalisierung, Konjunktiv, Satzklammer, Kollokationen, Modalpartikeln, Rhetorik). Asset grep finds 14/16 topics in content; Adjektivdeklination and Verben-mit-Präpositionen not distinct. Full coverage still PARTIAL. |
 | Visual learning cycle RECOGNIZE→…→RETRIEVE | VERIFIED (pilot) | Diagrams, transformations, color roles green in screenshots/frames. |
 
 ## 19 Discussion engine / 20 Situational simulation
@@ -263,7 +299,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 37 Offline
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Offline reading/vocab/reviews/history/settings | PARTIAL | 23 Nov P2 pass: capability map (`docs/qa/offline-capability-map.md`) — Room + bundled curriculum + SRS + grammar + saved words + settings + podcast cache work offline; AI/media fail honestly. Gaps: article-body cache, global offline indicator, systematic cancellation/retry audit. Scope note: spec requires reading/vocab/reviews/grammar/history — not audio/video downloads. |
+| Offline reading/vocab/reviews/history/settings | PARTIAL | 23 Nov depth pass: Room v19 `cached_article_bodies` + `CachedArticleDao` + `loadWithCache` now cache fetched article bodies for offline reading with an "Offline gespeichert" badge; `ConnectivityMonitor` flow shows a non-blocking global offline banner. Room + bundled curriculum + SRS + grammar + saved words + settings + podcast cache work offline; AI/media fail honestly. Gap: systematic cancellation/retry audit. Scope note: spec requires reading/vocab/reviews/grammar/history — not audio/video downloads. |
 | Recovery/persistence/migrations/cancellation/retry/no silent failures | PARTIAL | Persistence verified; migrations exist; silent-failure audit found+fixed one instance. |
 
 ## 38 Privacy

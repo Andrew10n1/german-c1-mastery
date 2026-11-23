@@ -233,6 +233,26 @@ fun CoachHomeScreen(
             }
         }
 
+        // §6.2 step 4: continue an unfinished learning pathway (partially done module).
+        val unfinishedModule = remember(controlState.orderedModules) {
+            controlState.orderedModules.firstOrNull { it.slidesCompleted > 0 && it.masteryPercent < 100 }
+        }
+        if (unfinishedModule != null) {
+            DsCard {
+                DsSectionHeader(title = "Weiterlernen")
+                Text(
+                    text = "${unfinishedModule.module.title} · ${unfinishedModule.masteryPercent}% gemeistert",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = unfinishedModule.controllerReason.ifBlank { "Dein Coach empfiehlt, hier weiterzumachen." },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
         // Featured session — the one thing to do today. Sector list and
         // Tagesziel live fully in the Tagesplan destination so home stays light.
         val directive = controlState.directive
@@ -318,6 +338,33 @@ fun CoachHomeScreen(
             text = "Kurz sprechen (2 Min)",
             onClick = { openSubScreen("speak") },
             testTag = "quick_speak_btn"
+        )
+
+        // §6.2 step 6: introduce new learning (next untouched module).
+        val newModule = remember(controlState.orderedModules) {
+            controlState.orderedModules.firstOrNull { it.slidesCompleted == 0 }
+        }
+        if (newModule != null) {
+            DsCard {
+                DsSectionHeader(title = "Neu entdecken")
+                Text(
+                    text = "Neues Modul: ${newModule.module.title}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGhostAction(
+                    text = "In Entdecken ansehen",
+                    onClick = { openSubScreen("explore") },
+                    testTag = "home_new_learning_btn"
+                )
+            }
+        }
+
+        // §6.2 step 7: optional exploration.
+        DsGhostAction(
+            text = "Optional: Bibliothek durchstöbern",
+            onClick = { openSubScreen("explore") },
+            testTag = "home_explore_btn"
         )
 
         // Adaptive task preparation states
