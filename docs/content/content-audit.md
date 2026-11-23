@@ -1,5 +1,10 @@
 # German C1 content audit
 
+> **Note (23 Nov 2026):** this is the baseline audit from 21 Nov. For the current, source-read
+> audit of all 36 units, domain skew, 16 grammar topics and skill/media integration, see
+> [Content overhaul audit](content-overhaul-audit.md) (Workstream 01). Where counts differ, that
+> document wins.
+
 Audit date: 21 November 2026. This records the **baseline before the additions in this change**, with a post-change inventory at the end. Counts refer to records, not hours, independently validated items, or evidence of a learner’s proficiency. Reading the code and inspecting samples and deterministic properties is not a comprehensive expert review of every German sentence. The examples below are concrete findings, not an exhaustive defect list.
 
 ## What the application actually uses

@@ -11,7 +11,8 @@ This folder is organized by the app's major product and engineering areas. Start
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
-- [Content audit](content/content-audit.md) — detailed inventory, findings, and limitations of the learning material.
+- [Content audit](content/content-audit.md) — baseline inventory, findings, and limitations of the learning material (21 Nov 2026).
+- [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Authoritative for the overhaul.
 - [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
 - [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
