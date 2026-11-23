@@ -64,7 +64,7 @@ fun VisualMemoryCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = card.grammarTag.uppercase(),
+                    text = grammarTagDisplayLabel(card.grammarTag).uppercase(),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = pillarColor,
                     modifier = Modifier.weight(1f)
