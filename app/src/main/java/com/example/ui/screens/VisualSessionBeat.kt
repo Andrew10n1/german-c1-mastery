@@ -175,11 +175,12 @@ fun VisualSessionBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
-    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
@@ -266,7 +267,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -281,11 +282,17 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_PRODUCTION -> {
-                        renderVisualProductionBeat(beat, adaptiveProductionEvalState, pillarColor,
-                            onEvaluateAdaptiveProduction, onResetAdaptiveProductionEval, {
-                                onBeatCompleted(beat.id, beat.beatType.name)
-                            },
-                            writingEvalState, onEvaluateWriting, onSaveWritingSubmission)
+                        renderVisualProductionBeat(
+                            beat = beat,
+                            evalState = adaptiveProductionEvalState,
+                            pillarColor = pillarColor,
+                            onEvaluate = onEvaluateAdaptiveProduction,
+                            onReset = onResetAdaptiveProductionEval,
+                            onComplete = { onBeatCompleted(beat.id, beat.beatType.name) },
+                            writingEvalState = writingEvalState,
+                            onEvaluateWriting = onEvaluateWriting,
+                            onSaveWritingSubmission = onSaveWritingSubmission
+                        )
                     }
                     VisualBeatType.VISUAL_SITUATION -> {
                         renderVisualSituationBeat(beat, situationEvalState, pillarColor,
@@ -580,6 +587,7 @@ internal fun renderVisualLessonBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -935,7 +943,15 @@ internal fun renderVisualLessonBeat(
     }
     val lessonModule = module ?: return
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-        VisualLessonDeck(module = lessonModule, finishText = "Lektion abschließen", onFinished = onComplete)
+        VisualLessonDeck(
+            module = lessonModule,
+            finishText = "Lektion abschließen",
+            onCheckpoint = { slideId, correct ->
+                val slideIndex = lessonModule.slides.indexOfFirst { it.id == slideId }
+                if (slideIndex >= 0) onSlideCheckpoint(lessonModule.pillar, slideIndex, correct)
+            },
+            onFinished = onComplete
+        )
     }
 }
 
@@ -1279,7 +1295,7 @@ private fun renderVisualProductionBeat(
     onReset: () -> Unit,
     onComplete: () -> Unit,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
-    onEvaluateWriting: (String, String) -> Unit = { _, _ -> },
+    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
 ) {
     val palette = LocalVibePalette.current
@@ -1357,7 +1373,7 @@ private fun renderVisualProductionBeat(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
-                        onEvaluateWriting(textToEval, prompt.topic)
+                        onEvaluateWriting(textToEval, prompt.topic, rewriteMode, if (rewriteMode) originalDraft else null)
                     },
                     modifier = Modifier.weight(1f),
                     mood = pillarMood(beat.targetPillar),
@@ -1822,7 +1838,9 @@ internal fun renderVisualMediaBeat(
                     mission = mission,
                     audioController = audioController,
                     onWordTapped = onWordTapped,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    segmentStartSec = mission.segmentStartSec,
+                    segmentEndSec = mission.segmentEndSec
                 )
             }
         }

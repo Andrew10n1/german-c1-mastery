@@ -380,6 +380,8 @@ fun GermanC1AppRoot(
                                 onCoachNaturalness = viewModel::coachNaturalness,
                                 onSaveCorrection = viewModel::saveNaturalnessCorrection,
                                 onResetCoach = viewModel::resetNaturalnessCoach,
+                                speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
+                                mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
                                 aiSimulationTurn = aiSimulationTurn,
                                 onGenerateDiscussionTopic = { viewModel.generateDiscussionTopic() },
@@ -465,6 +467,9 @@ fun GermanC1AppRoot(
                             onPilotContextFirstChoice = { unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect ->
                                 viewModel.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect)
                             },
+                            onSlideCheckpoint = { pillar, slideIndex, correct ->
+                                viewModel.recordSlideSeen(pillar, slideIndex, correct)
+                            },
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },
@@ -496,7 +501,9 @@ fun GermanC1AppRoot(
                             onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
                             onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
                             onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
-                            onEvaluateWriting = viewModel::evaluateWriting,
+                            onEvaluateWriting = { text, topic, isRevision, previous ->
+                                viewModel.evaluateWriting(text, topic, isRevision, previous)
+                            },
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {

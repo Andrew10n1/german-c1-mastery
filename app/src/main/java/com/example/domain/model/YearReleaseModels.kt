@@ -46,7 +46,9 @@ data class MediaImmersionMission(
     val correctOptionIndex: Int,
     val checkExplanationDe: String,
     val activeReactionPromptDe: String,
-    val sampleSovereignReactionDe: String
+    val sampleSovereignReactionDe: String,
+    val segmentStartSec: Int = -1,
+    val segmentEndSec: Int = -1
 )
 
 data class AuthenticListeningMission(

@@ -51,7 +51,7 @@
     "Fazit: ‚Unter dem Strich…‘"
    ],
    "keyCollocations": [
-    "Angesichts der gewandelten Arbeitsrealität…",
+    "im Zuge der Debatte umder gewandelten Arbeitsrealität…",
     "Rechnung tragen den Bedürfnissen der Beschäftigten",
     "zwar … allerdings …",
     "in Einklang bringen mit betriebswirtschaftlichen Erfordernissen",
@@ -88,7 +88,7 @@
     "Fazit: ‚Infolge…‘ / ‚Unter dem Strich…‘"
    ],
    "keyCollocations": [
-    "Angesichts der systemischen Risiken…",
+    "vor dem Hintergrund vonder systemischen Risiken…",
     "Rechnung tragen den Grundrechten",
     "zwar … allerdings …",
     "infolge unverhältnismäßiger Bürokratie…",
@@ -125,7 +125,7 @@
     "Fazit: ‚Unter dem Strich…‘"
    ],
    "keyCollocations": [
-    "Angesichts des demografischen Wandels…",
+    "in Anbetracht der Diskussion überdes demografischen Wandels…",
     "den Ausschlag geben für die Attraktivität",
     "zwar … allerdings …",
     "in Kauf nehmen (Produktivitätseinbußen)",
@@ -144,7 +144,7 @@
     "Interaktion": 0.2,
     "Kohärenz": 0.2
    },
-   "modelResponse": "Angesichts des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität. Zwar sind Branchenunterschiede und Schichtbetrieb nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte: Produktivität hält sich, Gesundheit gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation. Ungeachtet berechtigter Verteilungsfragen: Flexible Modelle (4-Tage-Wahl, 32h/40h) schaffen Lösungen. Unter dem Strich überwiegt der gesellschaftliche Gewinn.",
+   "modelResponse": "In Anbetracht der Diskussion über des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität. Zwar sind Branchenunterschiede und Schichtbetrieb nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte: Produktivität hält sich, Gesundheit gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation. Ungeachtet berechtigter Verteilungsfragen: Flexible Modelle (4-Tage-Wahl, 32h/40h) schaffen Lösungen. Unter dem Strich überwiegt der gesellschaftliche Gewinn.",
    "contextTrack": "GENERAL",
    "difficulty": "C1"
   },
@@ -162,7 +162,7 @@
     "Fazit: ‚Infolge… / Unter dem Strich…‘"
    ],
    "keyCollocations": [
-    "Angesichts der täglichen Todesfälle auf Wartelisten…",
+    "vor dem Hintergrund vonder täglichen Todesfälle auf Wartelisten…",
     "Rechnung tragen dem Selbstbestimmungsrecht",
     "zwar … allerdings …",
     "infolge mangelnder Spendebereitschaft…",
@@ -198,7 +198,7 @@
     "Abschluss: Zusammenfassung, nächste Schritte"
    ],
    "keyCollocations": [
-    "Angesichts der aktuellen Produktivitätsdaten…",
+    "vor dem Hintergrund vonder aktuellen Produktivitätsdaten…",
     "Wäre es denkbar, dass…",
     "Zwar … allerdings …",
     "Unter der Voraussetzung, dass…",
@@ -218,7 +218,7 @@
     "Interaktion": 0.2,
     "Kohärenz": 0.2
    },
-   "modelResponse": "Angesichts der aktuellen Produktivitätsdaten – unser Output ist im Hybridmodell stabil – bitte ich um Rechnung tragen der Team-Präferenz. Zwar verstehe ich den Wunsch nach Präsenzkultur, allerdings zeigt die Erfahrung: Zwang erzeugt Widerstand. Wäre es denkbar, ein Pilotmodell zu starten: 1 fester Bürotag (Dienstag) für Team-Sync, 4 freie Wahl, unter der Voraussetzung, dass die KPIs halten? Das brächte beide Seiten in Einklang. Lassen Sie uns in 3 Monaten evaluieren.",
+   "modelResponse": "Vor dem Hintergrund von der aktuellen Produktivitätsdaten – unser Output ist im Hybridmodell stabil – bitte ich um Rechnung tragen der Team-Präferenz. Zwar verstehe ich den Wunsch nach Präsenzkultur, allerdings zeigt die Erfahrung: Zwang erzeugt Widerstand. Wäre es denkbar, ein Pilotmodell zu starten: 1 fester Bürotag (Dienstag) für Team-Sync, 4 freie Wahl, unter der Voraussetzung, dass die KPIs halten? Das brächte beide Seiten in Einklang. Lassen Sie uns in 3 Monaten evaluieren.",
    "contextTrack": "ENGINEERING",
    "difficulty": "C1"
   },
@@ -343,7 +343,7 @@
     "Abschluss: Schriftliche Vereinbarung, Frist"
    ],
    "keyCollocations": [
-    "Angesichts der aktuellen Mietpreisbremse…",
+    "vor dem Hintergrund vonder aktuellen Mietpreisbremse…",
     "zwecks Prüfung der Wirtschaftlichkeit…",
     "Rechnung tragen den Mieterinteressen",
     "Wäre es denkbar, einen unabhängigen Gutachter zu beauftragen…",
@@ -362,7 +362,7 @@
     "Interaktion": 0.2,
     "Kohärenz": 0.2
    },
-   "modelResponse": "Angesichts der Mietpreisbremse prüfe ich die Umlage genau. Zwar sind energetische Sanierungen notwendig, allerdings sind nicht alle Maßnahmen wertsteigernd im Sinne von §559 BGB. Wäre es denkbar, einen unabhängigen Gutachter zu beauftragen, zwecks Prüfung der Wirtschaftlichkeit? Das trägt den Interessen beider Seiten Rechnung und bringt die Anpassung in Einklang mit dem Gesetz. Bei Härtefall (Einkommensgrenze) bitte ich um Staffelung über 36 Monate. Schriftliche Vereinbarung bis Monatsende.",
+   "modelResponse": "Vor dem Hintergrund von der Mietpreisbremse prüfe ich die Umlage genau. Zwar sind energetische Sanierungen notwendig, allerdings sind nicht alle Maßnahmen wertsteigernd im Sinne von §559 BGB. Wäre es denkbar, einen unabhängigen Gutachter zu beauftragen, zwecks Prüfung der Wirtschaftlichkeit? Das trägt den Interessen beider Seiten Rechnung und bringt die Anpassung in Einklang mit dem Gesetz. Bei Härtefall (Einkommensgrenze) bitte ich um Staffelung über 36 Monate. Schriftliche Vereinbarung bis Monatsende.",
    "contextTrack": "GENERAL",
    "difficulty": "C1"
   }

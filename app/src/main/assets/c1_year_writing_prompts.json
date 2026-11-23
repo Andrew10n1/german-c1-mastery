@@ -1,684 +1,684 @@
 {
-  "writingPrompts": [
-    {
-      "id": "w_schreiben_t1_01",
-      "goethePart": "Schreiben T1",
-      "topic": "Tempolimit 130 auf Autobahnen",
-      "promptDe": "Schreiben Sie einen Leserbrief an eine überregionale Zeitung. Beziehen Sie Stellung zu einem generellen Tempolimit auf deutschen Autobahnen. Begründen Sie Ihre Meinung und gehen Sie auf Gegenargumente ein. (ca. 150–180 Wörter)",
-      "requiredRegister": "Formell, Nominalstil, Konjunktiv I bei Quellen, Konzessivklammer (zwar/allerdings), Je-Desto",
-      "minWords": 150,
-      "targetCollocations": [
-        "Angesichts der Unfallstatistik…",
-        "zwar … allerdings …",
-        "infolge reduzierter Geschwindigkeitsdifferenzen…",
-        "ungeachtet entgegenstehender Bedenken…",
-        "unter dem Strich überwiegt…",
-        "Rechnung tragen der Verkehrssicherheit"
-      ],
-      "trapCollocations": [
-        "Es ist gut, wenn…",
-        "Leute fahren zu schnell"
-      ],
-      "modelResponse": "Angesichts der über 300 Verkehrstoten jährlich auf deutschen Autobahnen lässt sich ein generelles Tempolimit von 130 km/h nicht von der Hand weisen. Zwar argumentieren Gegner mit der individuellen Reisefreiheit, allerdings überwiegt unter dem Strich der Schutz von Leib und Leben. Infolge reduzierter Geschwindigkeitsdifferenzen sinkt die Unfallschwere nachweislich um bis zu 20 %. Ungeachtet entgegenstehender Bedenken zur Durchsetzbarkeit und zum Zeitverlust empfiehlt sich die Einführung – zumal Nachbarländer wie Frankreich oder die Niederlande positive Erfahrungen vorweisen. Rechnung zu tragen ist auch dem Klimaschutz: Eine gleichmäßigere Fahrweise senkt den CO2-Ausstoß. Unter dem Strich überwiegen Sicherheitsgewinn und gesellschaftlicher Nutzen die angeblichen Freiheitsverluste bei weitem.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_02",
-      "goethePart": "Schreiben T1",
-      "topic": "Homeoffice-Pflicht für Unternehmen",
-      "promptDe": "Verfassen Sie eine Stellungnahme für ein Wirtschaftsforum zum Thema: ‚Sollte Homeoffice gesetzlich als Anspruch verankert werden?‘. Beziehen Sie Position, würdigen Sie Gegenargumente und ziehen Sie ein begründetes Fazit. (ca. 160–190 Wörter)",
-      "requiredRegister": "Formell, Nominalstil, Konjunktiv I, Konzessivklammer, Nominalisierungen (zwecks, infolge, mangels)",
-      "minWords": 160,
-      "targetCollocations": [
-        "Angesichts der gewandelten Arbeitsrealität…",
-        "Rechnung tragen den Bedürfnissen der Beschäftigten",
-        "zwar … allerdings …",
-        "in Einklang bringen mit betriebswirtschaftlichen Erfordernissen",
-        "zwecks Vereinbarkeit von Beruf und Familie…",
-        "unter dem Strich überwiegt der Nutzen"
-      ],
-      "trapCollocations": [
-        "Chefs sollten das erlauben…",
-        "Corona hat gezeigt, dass es geht…",
-        "Alle wollen zu Hause bleiben…",
-        "Büro ist out…"
-      ],
-      "modelResponse": "Angesichts der gewandelten Arbeitsrealität lässt sich ein gesetzlicher Homeoffice-Anspruch nicht von der Hand weisen. Zwar berufen sich Kritiker auf die unternehmerische Entscheidungsfreiheit, allerdings zeigt die Praxis: Freiwillige Regelungen greifen oft nicht. Ein Anspruch würde den Bedürfnissen der Beschäftigten Rechnung tragen und Produktivität sowie Klimabilanz in Einklang bringen. Zwecks Vereinbarkeit von Beruf und Familie ist planbare Flexibilität unverzichtbar. Mangels flächendeckender betrieblicher Vereinbarungen schafft der Gesetzgeber Rechtssicherheit. Ungeachtet berechtigter Bedenken bei Teamkultur, Datenschutz und Ausbildungsqualität lassen sich diese durch Kernzeiten, IT-Standards und Präsenzpflicht für Azubis adressieren. Unter dem Strich überwiegt der gesamtgesellschaftliche Nutzen – Fachkräftesicherung, Verkehrsentlastung, Gleichstellung.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_03",
-      "goethePart": "Schreiben T1",
-      "topic": "KI-Regulierung: Innovation vs. Schutz",
-      "promptDe": "Schreiben Sie einen Gastbeitrag für eine Fachzeitschrift: ‚KI-Verordnung der EU – Innovationsbremse oder notwendiger Rahmen?‘. Strukturieren Sie: These – Evidenz (nominalisiert) – Konzession – Entgegnung – Fazit. (ca. 170–200 Wörter)",
-      "requiredRegister": "Formell, Fachsprache, Nominalstil, Konjunktiv I bei Experten, epistemisches Hedging",
-      "minWords": 170,
-      "targetCollocations": [
-        "Angesichts der systemischen Risiken…",
-        "Rechnung tragen den Grundrechten",
-        "zwar … allerdings …",
-        "infolge unverhältnismäßiger Bürokratie…",
-        "nicht von der Hand zu weisen",
-        "nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass…"
-      ],
-      "trapCollocations": [
-        "KI ist gefährlich, also Regulierung…",
-        "Die EU bremst Innovation…",
-        "Man muss aufpassen, dass…"
-      ],
-      "modelResponse": "Angesichts der systemischen Risiken generativer KI – Desinformation, Bias, Autonomieverlust – lässt sich eine europäische Regulierung nicht von der Hand weisen. Zwar warnen Verbände vor Innovationsbremsen durch Compliance-Kosten, allerdings schafft Rechtssicherheit Vertrauen – die Voraussetzung für Marktakzeptanz. Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass der risikobasierte Ansatz (verboten, hoch, begrenzt, minimal) Flexibilität wahrt. Infolge unverhältnismäßiger Bürokratie droht zwar Abwanderung, doch Reallabore (Sandboxes) und der Verhältnisgrundsatz federn das ab. Ungeachtet berechtigter Warnungen vor Überregulierung: Der Schutz der Grundrechte wiegt schwerer als kurzfristige Wettbewerbsnachteile. Unter dem Strich ist die Verordnung ein notwendiger, weil gestaltbarer Rahmen – nicht Innovationsbremse, sondern Innovationsleiter.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_04",
-      "goethePart": "Schreiben T1",
-      "topic": "Vier-Tage-Woche bei vollem Lohnausgleich",
-      "promptDe": "Verfassen Sie einen Kommentar für die Wirtschaftsseite einer Tageszeitung: ‚Vier-Tage-Woche – Modell der Zukunft oder ökonomischer Irrweg?‘. Nutzen Sie die volle C1-Struktur mit nominalisierten Kausalketten. (ca. 160–190 Wörter)",
-      "requiredRegister": "Formell, journalistisch, Nominalstil, Konzession, Je-Desto, Konjunktiv II",
-      "minWords": 160,
-      "targetCollocations": [
-        "Angesichts des demografischen Wandels…",
-        "den Ausschlag geben für die Attraktivität",
-        "zwar … allerdings …",
-        "in Kauf nehmen (Produktivitätseinbußen)",
-        "unter dem Strich überwiegt der Nutzen",
-        "Wäre es nicht sinnvoll, Pilotprojekte flächendeckend zu fördern…"
-      ],
-      "trapCollocations": [
-        "Alle wollen weniger arbeiten…",
-        "Chefs zahlen gleich für weniger…",
-        "Das geht nur in Büros…",
-        "Ich würde auch gern…"
-      ],
-      "modelResponse": "Angesichts des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität im globalen Wettbewerb um Fachkräfte. Zwar sind Branchenunterschiede – Schichtbetrieb, Pflege, Handwerk – nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte (Island, UK, Deutschland): Produktivität hält sich, Krankenstand sinkt, Employer Branding gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation und Rekrutierungskosten. Wäre es nicht sinnvoll, statt starrer Vorgaben flexible Modelle (4-Tage-Wahl, 32h bei 40h-Lohn, 9-Tage-Fortnight) flächendeckend zu fördern? Ungeachtet berechtigter Verteilungsfragen zwischen Branchen: Je flexibler das Modell, desto höher die Akzeptanz. Unter dem Strich überwiegt der gesellschaftliche Gewinn – Gesundheit, Gleichstellung, Klimaschutz durch weniger Pendeln.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_05",
-      "goethePart": "Schreiben T1",
-      "topic": "Organspende: Widerspruchslösung",
-      "promptDe": "Stellungnahme für einen Gesundheitsausschuss: ‚Sollte Deutschland die Widerspruchslösung bei der Organspende einführen?‘. Ethische Abwägung, nominalisiert, Konjunktiv II für Irrealität. (ca. 170–200 Wörter)",
-      "requiredRegister": "Formell, ethisch, Nominalstil, Konjunktiv II, Konzession, nominalisierte Kausalketten",
-      "minWords": 170,
-      "targetCollocations": [
-        "Angesichts der täglichen Todesfälle auf Wartelisten…",
-        "Rechnung tragen dem Selbstbestimmungsrecht",
-        "zwar … allerdings …",
-        "infolge mangelnder Spendebereitschaft…",
-        "nicht von der Hand zu weisen",
-        "Wäre die Widerspruchslösung eingeführt, ließen sich… retten"
-      ],
-      "trapCollocations": [
-        "Organspende rettet Leben, also Widerspruchslösung…",
-        "Jeder sollte spenden…",
-        "Wer nicht will, muss halt widersprechen…",
-        "Spanien macht es vor…",
-        "Autonomie ist wichtig, aber…"
-      ],
-      "modelResponse": "Angesichts der täglichen Todesfälle auf Wartelisten lässt sich die Widerspruchslösung nicht von der Hand weisen. Zwar wiegt das Selbstbestimmungsrecht schwer – Art. 2 GG –, allerdings rettet das spanische Modell (weiche Widerspruchslösung mit Angehörigenbefragung) nachweislich 40 % mehr Leben pro Million Einwohner. Infolge mangelnder Spendebereitschaft sterben in Deutschland jährlich über 1.000 Menschen, die transplantiert werden könnten. Wäre die Widerspruchslösung mit umfassender Aufklärung und einfacher Widerspruchsmöglichkeit (Register, Ausweis, App) eingeführt, ließen sich hunderte Leben jährlich retten – ohne die Autonomie zu verletzen, da der Wille zu Lebzeiten dokumentiert bliebe. Ungeachtet ethischer Bedenken vor stillschweigender Zustimmung: Die weiche Variante wahrt die Entscheidungsfreiheit und schafft zugleich die rettende Normalität. Unter dem Strich überwiegt der Schutz des Lebens.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_06",
-      "goethePart": "Schreiben T1",
-      "topic": "Klimaneutralität 2045 – realistisch?",
-      "promptDe": "Gastbeitrag: ‚Klimaneutral bis 2045 – realistisches Ziel oder politische Illusion?‘. Sektorale Analyse (Verkehr, Industrie, Gebäude), nominalisiert, hedging. (ca. 180–210 Wörter)",
-      "requiredRegister": "Formell, analytisch, Nominalstil, epistemisches Hedging, Konjunktiv I, Je-Desto",
-      "minWords": 180,
-      "targetCollocations": [
-        "Angesichts der verbleibenden CO2-Budgets…",
-        "zwar … allerdings …",
-        "infolge unzureichender Sektorziele…",
-        "nicht von der Hand zu weisen",
-        "nach derzeitigem Kenntnisstand dürfte…",
-        "je früher die Emissionen sinken, desto geringer der Anpassungsbedarf"
-      ],
-      "trapCollocations": [
-        "Wir schaffen das nicht…",
-        "Die Industrie ist schuld…",
-        "Politiker lügen…",
-        "Technologie wird es richten…",
-        "Es ist eh zu spät…"
-      ],
-      "modelResponse": "Angesichts der verbleibenden CO2-Budgets lässt sich die Klimaneutralität 2045 nicht von der Hand weisen – doch der Pfad ist prekär. Zwar liegen die Emissionen 2023 unter dem Vorjahresniveau, allerdings verfehlen Verkehr und Gebäude ihre Sektorziele deutlich. Infolge unzureichender Sektorziele droht eine Lücke von 200 Mio. t CO2 bis 2030. Nach derzeitigem Kenntnisstand dürfte das Ziel nur bei radikaler Beschleunigung erreichbar sein: Kohleausstieg 2030, 15 Mio. E-Pkw, 6 Mio. Wärmepumpen, grünes Wasserstoff-Backbone. Je früher die Emissionen sinken, desto geringer bleibt der Anpassungsbedarf in anderen Sektoren. Ungeachtet technologischer Optionen (CCS, DAC): Verhaltungsänderung (Tempolimit, Flugticketabgabe, Fleischkonsum) bleibt unverzichtbar. Unter dem Strich: Ziel technisch machbar, politisch offen – die nächste Legislatur gibt den Ausschlag.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_07",
-      "goethePart": "Schreiben T1",
-      "topic": "E-Fuels vs. BEV – Technologieentscheidung 2030+",
-      "promptDe": "Positionspapier für den Lenkungskreis: ‚Technologieentscheidung Antriebsstrang 2030+ – BEV, Performance-Hybrid, E-Fuels‘. NVV, Nominalstil, Konjunktiv II für Empfehlung. (ca. 170–200 Wörter)",
-      "requiredRegister": "Formell, technisch, NVV (Rechnung tragen, in Einklang bringen, auf den Prüfand stellen), Nominalstil, Konjunktiv II",
-      "minWords": 170,
-      "targetCollocations": [
-        "Rechnung tragen den Entwicklungskosten",
-        "in Einklang bringen mit Flottenzielen",
-        "auf den Prüfstand stellen",
-        "zwar … allerdings …",
-        "Wäre es nicht sinnvoll, die Plattformstrategie dual auszulegen…",
-        "unter dem Strich überwiegt…"
-      ],
-      "trapCollocations": [
-        "E-Fuels sind zu teuer…",
-        "BEV ist die einzige Lösung…",
-        "Hybrid ist Brückentechnologie…",
-        "Kunden wollen Reichweite…",
-        "Wir sollten alles machen…"
-      ],
-      "modelResponse": "Rechnung zu tragen den Entwicklungskosten 800-Volt-Architekturen, sollten wir den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das BEV-Konzept in Serie geht. Zwar setzen reine E-Plattformen im Flottenschnitt den Ton an, allerdings behalten Performance-Hybride im Sportwagensegment ihre Daseinsberechtigung – vorausgesetzt, Komplexität und Mehrgewicht bleiben beherrschbar. In Einklang zu bringen sind Flotten-CO2-Ziele und Markenidentität. Wäre es nicht sinnvoll, die Plattformstrategie so dual auszulegen, dass beide Antriebsarten vom selben Baukasten profitieren? E-Fuels bleiben für Bestandsflotte und Nischenmärkte unverzichtbar, für Neuprojekte aber wirtschaftlich kaum tragfähig. Ungeachtet technologischer Offenheit: Die Akzeptanz beim Kunden findet das Thema erst bei Preisparität. Unter dem Strich überwiegt der BEV-Pfad für Volumen, der Hybrid für Marge, E-Fuels für Heritage.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_08",
-      "goethePart": "Schreiben T1",
-      "topic": "Pressing-Taktik: Halbraum-Verdichtung vs. Mannorientierung",
-      "promptDe": "Fachartikel für DFB-Trainerzeitschrift: ‚Moderne Pressingauslösung – Halbraum-Verdichtung als Erfolgsfaktor‘. Fachterminologie, Provokationsregeln, Konjunktiv II. (ca. 160–190 Wörter)",
-      "requiredRegister": "Fachlich (Trainerlizenz), NVV, Nominalstil, Konjunktiv II, Provokationsregeln",
-      "minWords": 160,
-      "targetCollocations": [
-        "die Restverteidigung absichern vs. blind herausstechen",
-        "Übergangsspiel des Gegners antizipieren",
-        "zwar … allerdings …",
-        "Provokationsregel: Tor zählt doppelt nach…",
-        "Wäre es nicht sinnvoll, den Sechser als Anker zu definieren…",
-        "infolge sauberer Dreiecksbildung…"
-      ],
-      "trapCollocations": [
-        "Man muss früh attackieren…",
-        "Die Stürmer müssen laufen…",
-        "Hinten dichtmachen…",
-        "Einfach pressen…",
-        "Der Trainer muss entscheiden…"
-      ],
-      "modelResponse": "Die Restverteidigung abzusichern statt blind herauszustechen, bleibt die Voraussetzung für erfolgreiches Anlaufen. Zwar generiert hohes Mannorientiertes Pressing Ballgewinne, allerdings lädt es diagonale Konter in den Halbraum ein. Infolge sauberer Dreiecksbildung zwischen Sechser, Achter und Außenverteidiger lassen sich Passwege zustellen und der Gegner ins Seitenaus drängen. Wäre es nicht sinnvoll, den Sechser als Anker zu definieren, der die diagonalen Passwege in den Halbraum aktiv zustellt? Provokationsregel im Training: Tor zählt doppelt nach Seitenverlagerung über den Sechser – das zwingt die Spieler fast automatisch in die richtigen Räume. Ungeachtet individueller Qualität: Kollektive Kompaktheit schlägt individuelles Pressing. Unter dem Strich überwiegt die kontrolleierte Halbraum-Verdichtung das Risiko des Überspieltwerdens.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "COACHING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_09",
-      "goethePart": "Schreiben T1",
-      "topic": "Schwäbisch im Beruf – Dialekt als Ressource",
-      "promptDe": "Essay für eine kulturpolitische Zeitschrift: ‚‟Des isch fei net ohne“ – Schwäbisch im Beruf: Hindernis oder Identitätsressource?‘. Registerwechsel, Modalpartikeln, nominalisiert. (ca. 170–200 Wörter)",
-      "requiredRegister": "Essayistisch, Registerreflexion, Modalpartikeln (fei, gell, halt), Nominalstil",
-      "minWords": 170,
-      "targetCollocations": [
-        "Rechnung tragen der regionalen Identität",
-        "zwar … allerdings …",
-        "infolge fehlender Dialektkompetenz…",
-        "nicht von der Hand zu weisen",
-        "„fei“ als Warnpartikel",
-        "unter dem Strich bereichert…"
-      ],
-      "trapCollocations": [
-        "Dialekt ist unprofessionell…",
-        "Man muss Hochdeutsch sprechen…",
-        "Schwäbisch klingt dumm…",
-        "Chefs mögen das nicht…",
-        "Ich verstehe das nicht…"
-      ],
-      "modelResponse": "Rechnung zu tragen der regionalen Identität am Arbeitsplatz ist nicht bloß folkloristisches Beiwerk, sondern kommunikative Ressource. Zwar dominiert Standarddeutsch in formellen Gremien, allerdings signalisiert dialektale Kompetenz (Verstehen von „fei“, „gell“, „Muggaseggele“) Nähe, Vertrauen und kulturelle Verankerung – gerade in mittelständisch geprägten Regionen wie Stuttgart/Esslingen. Infolge fehlender Dialektkompetenz entstehen Missverständnisse: „Des isch fei net ohne“ warnt vor technischem Risiko, nicht vor „Feier“. Nicht von der Hand zu weisen: Code-Switching (Kanzlei-Deutsch ↔ Werkstatt-Schwäbisch) ist echte C1-Kompetenz. Unter dem Strich bereichert dialektale Sensibilität die Unternehmenskultur – sie verbindet, nicht trennt.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "SOCIAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_10",
-      "goethePart": "Schreiben T1",
-      "topic": "Elternarbeit im Jugendfußball – Entwicklung vor Ergebnis",
-      "promptDe": "Positionspapier für den Vereinsvorstand: ‚Elternarbeit beim SV 1845 – Warum gleiche Spielzeit (U12) nicht verhandelbar ist.‘ Pädagogisch, bestimmt, nominalisiert. (ca. 160–190 Wörter)",
-      "requiredRegister": "Formell, pädagogisch, bestimmt, Nominalstil, Konzession, DFB-Terminologie",
-      "minWords": 160,
-      "targetCollocations": [
-        "Rechnung tragen dem Entwicklungsgedanken",
-        "zwar … allerdings …",
-        "nicht von der Hand zu weisen, dass…",
-        "Unter der Voraussetzung, dass…",
-        "in Einklang bringen mit DFB-Richtlinien",
-        "frühe Spezialisierung schadet langfristig"
-      ],
-      "trapCollocations": [
-        "Eltern sollen sich nicht einmischen…",
-        "Kinder müssen spielen dürfen…",
-        "Der Verein gewinnt nicht…",
-        "Talent muss gefördert werden…",
-        "Andere Vereine machen das anders…"
-      ],
-      "modelResponse": "Rechnung zu tragen dem Entwicklungsgedanken ist im Kinderfußball (U12) nicht verhandelbar – das schreiben die DFB-Richtlinien verbindlich vor. Zwar ist elterliches Engagement willkommen, allerdings gefährdet früher Leistungsdruck (Spielzeit nach Torquote) die langfristige Persönlichkeitsentwicklung. Nicht von der Hand zu weisen: Frühe Spezialisierung korreliert mit höherer Abbruchquote und Überlastungssyndromen. Unter der Voraussetzung, dass Trainingsinhalte (Zweikampfführung, Raumeröffnung, Entscheidungsfindung) von allen Kindern gleichermaßen umgesetzt werden, erhält jeder seine Minuten – unabhängig vom Ergebnis. In Einklang zu bringen mit dem Vereinsauftrag: Entwicklung vor Ergebnis. Ungeachtet aufstiegsorientierter Elternwünsche: Der Verein bildet Menschen aus, nicht nur Spieler. Unter dem Strich sichert gleiche Spielzeit die Basis für lebenslange Vereinsbindung.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "COACHING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_11",
-      "goethePart": "Schreiben T1",
-      "topic": "Wohnungsmarkt: Mietpreisbremse vs. Neubau-Anreize",
-      "promptDe": "Leserbrief: ‚Mietpreisbremse verlängern oder Neubau steuerlich fördern?‘. Ökonomische Analyse, nominalisiert, Je-Desto. (ca. 160–190 Wörter)",
-      "requiredRegister": "Formell, ökonomisch, Nominalstil, Je-Desto, Konzession, Konjunktiv I",
-      "minWords": 160,
-      "targetCollocations": [
-        "Angesichts der angespannten Wohnungsmärkte…",
-        "zwar … allerdings …",
-        "je höher die Mieten, desto größer die Verdrängung",
-        "infolge fehlender Neubauanreize…",
-        "nicht von der Hand zu weisen",
-        "Wäre es nicht sinnvoll, beides zu kombinieren…"
-      ],
-      "trapCollocations": [
-        "Mieten sind zu hoch…",
-        "Vermieter sind gierig…",
-        "Bauen baut baut…",
-        "Der Staat muss regeln…",
-        "Ich zahle zu viel…"
-      ],
-      "modelResponse": "Angesichts der angespannten Wohnungsmärkte in Ballungsräumen lässt sich Handlungsbedarf nicht von der Hand weisen. Zwar entlastet die Mietpreisbremse Bestandsmieter kurzfristig, allerdings wirkt sie investitionshemmend und verschärft den Neubaumangel. Je höher die Mieten, desto größer die Verdrängung einkommensschwacher Haushalte – infolge fehlender Neubauanreize seit einem Jahrzehnt. Wäre es nicht sinnvoll, beides zu kombinieren: Mietpreisbremse befristet verlängern, zugleich Abschreibungsmodelle (degressive AfA, Sonder-AfA) für klimaneutralen Neubau schaffen? Ungeachtet ideologischer Gräben: Nur Angebotserweiterung löst das Verteilungsproblem strukturell. Unter dem Strich braucht es beides – Schutz und Anreiz.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_12",
-      "goethePart": "Schreiben T1",
-      "topic": "Pflegekrise: Akademisierung vs. Praxisnähe",
-      "promptDe": "Stellungnahme: ‚Pflegeakademisierung – Qualitätssicherung oder Praxisfremdheit?‘. Differenziert, nominalisiert, hedging. (ca. 170–200 Wörter)",
-      "requiredRegister": "Formell, gesundheitspolitisch, Nominalstil, epistemisches Hedging, Konzession",
-      "minWords": 170,
-      "targetCollocations": [
-        "Angesichts der demografischen Pflegebedarfe…",
-        "zwar … allerdings …",
-        "infolge steigender Komplexität…",
-        "nicht von der Hand zu weisen",
-        "nach derzeitigem Kenntnisstand dürfte…",
-        "Rechnung tragen der Praxisnähe"
-      ],
-      "trapCollocations": [
-        "Pflege braucht Studium…",
-        "Akademisierung bringt nichts…",
-        "Praktiker wissen es besser…",
-        "Geld kostet es auch…",
-        "Patienten leiden darunter…"
-      ],
-      "modelResponse": "Angesichts der demografischen Pflegebedarfe lässt sich Akademisierung nicht von der Hand weisen – evidenzbasiertes Handeln, klinisches Reasoning, Delegationsfähigkeit erfordern Hochschulniveau. Zwar warnen Praktiker vor Theorie-Lastigkeit und Verlust manueller Routine, allerdings korreliert akademisierte Pflege international mit geringerer Mortalität und weniger Komplikationen. Infolge steigender Komplexität (Multimorbidität, Technik, Ethik) ist wissenschaftliche Urteilsfähigkeit unverzichtbar. Nach derzeitigem Kenntnisstand dürfte ein dualer Pfad (Hochschule + intensive Praxisphasen, 50/50) die Balance wahren. Rechnung zu tragen ist der Praxisnähe – nicht als Gegenpol, sondern als integrierter Bestandteil. Ungeachtet Finanzierungsfragen: Die Professionalisierung ist Patientenschutz. Unter dem Strich überwiegt der Qualitätsgewinn.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_13",
-      "goethePart": "Schreiben T1",
-      "topic": "Bildung: KI in Prüfungen – erlauben oder verbieten?",
-      "promptDe": "Kommentar: ‚ChatGPT im Abitur – Cheating oder Kompetenznachweis?‘. Medienpädagogisch, nominalisiert, Konjunktiv II. (ca. 160–190 Wörter)",
-      "requiredRegister": "Formell, bildungspolitisch, Nominalstil, Konjunktiv II, Konzession, NVV",
-      "minWords": 160,
-      "targetCollocations": [
-        "Angesichts der ubiquitären KI-Verfügbarkeit…",
-        "zwar … allerdings …",
-        "infolge veränderter Kompetenzanforderungen…",
-        "nicht von der Hand zu weisen",
-        "Wäre es nicht sinnvoll, Prüfungsformate zu transformieren…",
-        "Rechnung tragen der neuen Realität"
-      ],
-      "trapCollocations": [
-        "KI macht dumm…",
-        "Verbieten bringt nichts…",
-        "Alle schummeln doch…",
-        "Lehrer checken das nicht…",
-        "Früher war alles besser…"
-      ],
-      "modelResponse": "Angesichts der ubiquitären KI-Verfügbarkeit lässt sich ein Verbot in Prüfungen nicht von der Hand weisen – es wäre lebensfremd. Zwar wiegen Täuschungsrisiken schwer, allerdings verlagert sich die Kompetenz: Nicht Wiedergabe, sondern Prompting, Kuratieren, Validieren, Synthetisieren werden prüfungsrelevant. Infolge veränderter Kompetenzanforderungen müssten Formate transformiert werden: Offene Aufgaben, Prozessdokumentation, mündliche Verteidigung. Wäre es nicht sinnvoll, KI-Nutzung transparent zu machen (Prompt-Protokoll, Reflexion) statt sie zu verbieten? Rechnung zu tragen der neuen Realität bedeutet: KI als Werkzeug, nicht als Ersatz. Ungeachtet Urheberrechts- und Datenschutzfragen: Die Schule bildet für eine KI-Welt aus. Unter dem Strich überwiegt der pädagogische Gewinn offener Formate.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_14",
-      "goethePart": "Schreiben T1",
-      "topic": "Energie: Wasserstoff-Import vs. Eigenproduktion",
-      "promptDe": "Positionspapier: ‚Grüner Wasserstoff – Importabhängigkeit oder heimische Elektrolyse?‘. Technisch-ökonomisch, nominalisiert, Je-Desto. (ca. 170–200 Wörter)",
-      "requiredRegister": "Formell, energiepolitisch, technisch, Nominalstil, Je-Desto, Konjunktiv II",
-      "minWords": 170,
-      "targetCollocations": [
-        "Angesichts der Importabhängigkeit…",
-        "zwar … allerdings …",
-        "je günstiger der Strom, desto wettbewerbsfähiger der H2",
-        "infolge hoher Elektrolysekosten…",
-        "nicht von der Hand zu weisen",
-        "Wäre es nicht sinnvoll, Partnerschaften abzusichern…"
-      ],
-      "trapCollocations": [
-        "Wasserstoff ist die Zukunft…",
-        "Import ist billiger…",
-        "Wir brauchen Autarkie…",
-        "Elektrolyse lohnt sich nicht…",
-        "Solar in der Wüste…"
-      ],
-      "modelResponse": "Angesichts der Importabhängigkeit bei grünem Wasserstoff lässt sich eine heimische Elektrolysekapazität nicht von der Hand weisen – Resilienz hat ihren Preis. Zwar sind Importkorridore (SüdEU, MENA, Chile) kostengünstiger, allerdings schaffen sie neue geopolitische Abhängigkeiten. Je günstiger der erneuerbare Strom, desto wettbewerbsfähiger der heimische H2 – infolge hoher Elektrolysekosten (CAPEX, OPEX, Wirkungsgrad 70 %) liegt der Break-even bei < 3 Ct/kWh. Wäre es nicht sinnvoll, Importpartnerschaften vertraglich abzusichern (Take-or-Pay, Preisdeckel) und parallel 10 GW Elektrolyse bis 2030 heimisch aufzubauen? Ungeachtet Effizienzverlusten (Well-to-Wheel): Für Stahl, Chemie, Schwerlastverkehr ist H2 unersetzlich. Unter dem Strich: Dualer Pfad – Import für Volumen, Eigenproduktion für Resilienz.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t1_15",
-      "goethePart": "Schreiben T1",
-      "topic": "Digitalisierung: Verwaltungsportalgesetz – Fortschritt oder Bürokratie?",
-      "promptDe": "Essay: ‚OZG-Umsetzung – Digitaler Staat oder digitales Potemkinsches Dorf?‘. Verwaltungsdeutsch ironisch gebrochen, nominalisiert, Konjunktiv I. (ca. 170–200 Wörter)",
-      "requiredRegister": "Essayistisch, verwaltungskritisch, Nominalstil, Konjunktiv I, Ironie, NVV",
-      "minWords": 170,
-      "targetCollocations": [
-        "Angesichts der OZG-Fristen…",
-        "zwar … allerdings …",
-        "infolge fehlender Interoperabilität…",
-        "nicht von der Hand zu weisen",
-        "wie es aus Verwaltungscreisen hieß…",
-        "Rechnung tragen der Nutzerzentrierung"
-      ],
-      "trapCollocations": [
-        "Ämter sind langsam…",
-        "Digitalisierung klappt nicht…",
-        "Formulare sind kompliziert…",
-        "Beamte wollen nicht…",
-        "Papier ist besser…"
-      ],
-      "modelResponse": "Angesichts der verstrichenen OZG-Fristen lässt sich Fortschritt nicht von der Hand weisen – doch das Tempo bleibt hinter dem Anspruch zurück. Zwar melden Länder fristgerechte Umsetzung, allerdings bleibt die Nutzererfahrung fragmentiert: 575 Einzelleistungen, 16 Portale, null durchgängige Once-Only. Infolge fehlender Interoperabilität (Registermodernisierung, Identitätsmanagement) bleiben Medienbrüche die Regel. Wie es aus Verwaltungscreisen hieß, sei der „digitale Staat“ auf Kurs – Konjunktiv I markiert die Distanz zur Realität. Rechnung zu tragen der Nutzerzentrierheit hieße: Ein Portal, ein Konto, ein Postkorb. Wäre es nicht sinnvoll, das Once-Only-Prinzip technisch durchzusetzen statt organisatorisch zu appellieren? Ungeachtet föderaler Zuständigkeiten: Der Bürger misst an Ergebnis, nicht an Zuständigkeit. Unter dem Strich: Digitalisierung ja, Potemkin nein.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t2_01",
-      "goethePart": "Schreiben T2",
-      "topic": "Beschwerdebrief: Flugverspätung + verpflegungsausfall",
-      "promptDe": "Sie hatten einen Flug von Stuttgart nach München (Inlandsflug, 45 Min.). Der Flug hatte 5 Stunden Verspätung. Am Gate gab es keine Verpflegung, keine Information, kein Personal. Schreiben Sie eine formelle Beschwerde an die Airline (Lufthansa/Discover). Fordern Sie Entschädigung nach VO (EG) 261/2004 und Erstattung der Verpflegungskosten. (ca. 180–220 Wörter)",
-      "requiredRegister": "Formell, juristisch, Nominalstil, Fristsetzung, Konjunktiv II für Forderung",
-      "minWords": 180,
-      "targetCollocations": [
-        "Angesichts der fünfstündigen Verspätung…",
-        "Rechnung tragen der Verordnung (EG) 261/2004",
-        "zwar … allerdings …",
-        "infolge mangelnder Betreuung…",
-        "zwecks Geltendmachung meiner Rechte…",
-        "Wäre es nicht sinnvoll, die Entschädigung unaufgefordert zu überweisen…",
-        "unter Vorbehalt weiterer rechtlicher Schritte"
-      ],
-      "trapCollocations": [
-        "Euer Service war schlecht…",
-        "Ich will mein Geld zurück…",
-        "Das geht gar nicht…",
-        "Nie wieder diese Airline…",
-        "Leute waren sauer…"
-      ],
-      "modelResponse": "Sehr geehrte Damen und Herren,\n\nangesichts der fünfstündigen Verspätung meines Fluges LH 2145 (STU → MUC, 15.11.2024, geplant 06:50, tatsächlich 11:55) fordere ich Sie auf, mir die Ausgleichszahlung gemäß Art. 7 VO (EG) 261/2004 in Höhe von 250 € sowie die Erstattung meiner Verpflegungskosten (18,50 €, Belege beiliegend) zu überweisen.\n\nZwar sehe ich ein, dass wetterbedingte Verspätungen außergewöhnliche Umstände darstellen können, allerdings hat Ihre Bodenorganisation am Gate Stuttgart die Betreuungspflichten nach Art. 9 VO (EG) 261/2004 (Verpflegung, Kommunikation, Hotel bei Bedarf) vollständig verletzt. Infolge mangelnder Betreuung entstanden mir nachweisbare Aufwendungen.\n\nZwecks Geltendmachung meiner Rechte setze ich Ihnen eine Frist bis zum 30.11.2024. Wäre es nicht sinnvoll, die Entschädigung unaufgefordert zu überweisen, um weiteren Aufwand zu vermeiden? Unter Vorbehalt weiterer rechtlicher Schritte verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Buchungsnummer] [IBAN]",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t2_02",
-      "goethePart": "Schreiben T2",
-      "topic": "Antrag: Homeoffice-Tage fixieren (Betriebsrat/AGG)",
-      "promptDe": "Sie sind Schwerbehindertenvertrauensperson. Beantragen Sie beim Arbeitgeber die verbindliche Festlegung von 3 Homeoffice-Tagen/Woche für einen schwerbehinderten Kollegen (GdB 50, chronische Erkrankung). Begründung: AGG, Fürsorgepflicht, ärztliches Attest. (ca. 190–230 Wörter)",
-      "requiredRegister": "Formell, juristisch-administrativ, Nominalstil, Konjunktiv II, Fristsetzung, Verweis auf Rechtsgrundlagen",
-      "minWords": 190,
-      "targetCollocations": [
-        "Angesichts der Schwerbehinderung (GdB 50)…",
-        "Rechnung tragen dem AGG (§ 164 SGB IX) und der Fürsorgepflicht",
-        "zwar … allerdings …",
-        "infolge der Erkrankung…",
-        "zwecks Herstellung chancengleicher Arbeitsbedingungen…",
-        "Wäre es nicht geboten, die Homeoffice-Regelung verbindlich zu fixieren…",
-        "unter Vorbehalt der Überprüfung der Zumutbarkeit"
-      ],
-      "trapCollocations": [
-        "Der Kollege braucht Homeoffice…",
-        "Der Chef soll das erlauben…",
-        "Ist doch klar, dass…",
-        "Gesetz sagt, man muss…",
-        "Menschlich gesehen…"
-      ],
-      "modelResponse": "Sehr geehrte Frau Personalchefin,\n\nangesichts der Schwerbehinderung unseres Kollegen M. (GdB 50, chronisch-entzündliche Darmerkrankung, ärztliches Attest Dr. K. v. 12.11.2024 beiliegend) beantrage ich namens der Schwerbehindertenvertretung die verbindliche Festlegung von drei Homeoffice-Tagen pro Woche (Di, Mi, Do).\n\nRechnung zu tragen ist dem AGG (§ 3 Abs. 1, § 5 AGG – Diskriminierungsverbot, angemessene Vorkehrungen) sowie der Fürsorgepflicht des Arbeitgebers (§ 618 BGB, § 164 SGB IX). Zwar besteht keine generelle Homeoffice-Pflicht, allerdings stellt die Präsenzpflicht an fünf Tagen für den Betroffenen eine unzumutbare Härte dar (häufige Toilettengänge, Infektionsrisiko, Medikamenteneinnahme). Infolge der Erkrankung sind Fehlzeiten und Produktivitätseinbußen im Präsenzbetrieb deutlich höher als im strukturierten Homeoffice.\n\nZwecks Herstellung chancengleicher Arbeitsbedingungen beantrage ich die vertragliche Fixierung bis 30.11.2024. Wäre es nicht geboten, die Regelung verbindlich zu fixieren, statt sie dem Ermessen des Vorgesetzten zu überlassen? Unter Vorbehalt der Überprüfung der betrieblichen Zumutbarkeit (§ 164 Abs. 4 SGB IX) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nSchwerbehindertenvertrauensperson",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t2_03",
-      "goethePart": "Schreiben T2",
-      "topic": "Widerspruch: Mietpreiserhöhung nach Modernisierung (§559 BGB)",
-      "promptDe": "Sie erhalten eine Mieterhöhung um 8 % nach Modernisierung (neue Fenster, Dämmung, Heizung). Sie prüfen: Fenster waren nicht defekt, Dämmung bringt kaum Einsparung, Heizung war erst 8 Jahre alt. Schreiben Sie formellen Widerspruch an den Vermieter. (ca. 200–240 Wörter)",
-      "requiredRegister": "Formell, juristisch (Mietrecht), Nominalstil, Beweisführung, Fristsetzung",
-      "minWords": 200,
-      "targetCollocations": [
-        "Angesichts der angekündigten Mieterhöhung…",
-        "Rechnung tragen § 559 BGB (wertsteigernd, nicht nur Instandhaltung)",
-        "zwar … allerdings …",
-        "infolge fehlender Wertsteigerung…",
-        "zwecks Prüfung der Wirtschaftlichkeit…",
-        "Wäre es nicht geboten, einen unabhängigen Gutachter zu beauftragen…",
-        "unter Vorbehalt der Rückforderung zu viel gezahlter Miete"
-      ],
-      "trapCollocations": [
-        "Die Erhöhung ist zu hoch…",
-        "Fenster waren doch okay…",
-        "Heizung war noch neu…",
-        "Ich zahle das nicht…",
-        "Machen Sie doch selbst…"
-      ],
-      "modelResponse": "Sehr geehrte Frau Vermieterin,\n\nangesichts der angekündigten Mieterhöhung um 8 % (Schreiben v. 10.11.2024) wegen Modernisierung (Fenster, Fassadendämmung, Gas-Brennwerttherme) widerspreche ich formell.\n\nRechnung zu tragen ist § 559 BGB: Nur wertsteigernde Maßnahmen (Energieeinsparung, Wohnwertverbesserung) berechtigen zur Umlage – nicht bloße Instandhaltung. Zwar waren energetische Sanierungen angezeigt, allerdings erfüllen die konkreten Maßnahmen die Wertsteigerungsvoraussetzungen nicht: Die Fenster wiesen keine Mängel auf (kein Schimmel, keine Undichtigkeit, Protokoll Hausmeister v. 03/2024 beiliegend). Die Fassadendämmung (6 cm WDVS) erzielt bei Bestandsbaujahr 1995 eine Einsparung von < 5 % (EnEV-Nachrechnung Ing. B. beiliegend) – nicht wertsteigernd. Die Gastherme (Bj. 2016, 8 Jahre) entsprach dem Stand der Technik; Austausch war nicht geboten. Infolge fehlender Wertsteigerung entfällt die Umlageberechtigung.\n\nZwecks Prüfung der Wirtschaftlichkeit fordere ich Sie auf, einen unabhängigen Gutachter (öffentlich bestellt) zu beauftragen. Wäre es nicht geboten, die Erhöhung bis zum Gutachten auszusetzen? Unter Vorbehalt der Rückforderung zu viel gezahlter Miete (§ 812 BGB) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Mietvertragsnummer]",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t2_04",
-      "goethePart": "Schreiben T2",
-      "topic": "E-Mail an Professor: Studienarbeit – Themenvorschlag + Betreuungsanfrage",
-      "promptDe": "Sie schreiben Prof. Dr. Weber (Lehrstuhl Fahrzeugtechnik, Uni Stuttgart). Thema: ‚Thermomanagement E-Achse bei Performance-Hybriden‘. Eigene Vorarbeit: Praktikum bei Mercedes (AMG), Simulationsmodell in GT-Suite. Bitten um Betreuung, schlagen 3 Arbeitspakete vor. (ca. 180–220 Wörter)",
-      "requiredRegister": "Formell, akademisch, Nominalstil, Konjunktiv II (Höflichkeit), Strukturierung",
-      "minWords": 180,
-      "targetCollocations": [
-        "Angesichts meines Praktikums bei Mercedes-AMG…",
-        "Rechnung tragen dem Forschungsschwerpunkt Ihres Lehrstuhls…",
-        "zwar … allerdings …",
-        "infolge der Simulationsergebnisse…",
-        "zwecks Abgrenzung des Untersuchungsgegenstandes…",
-        "Wäre es möglich, die Betreuung zu übernehmen…",
-        "unter der Voraussetzung, dass der Zeitrahmen realistisch ist"
-      ],
-      "trapCollocations": [
-        "Ich möchte bei Ihnen schreiben…",
-        "Ich habe bei AMG gearbeitet…",
-        "Das Thema finde ich cool…",
-        "Können Sie mich betreuen…",
-        "Ich brauche ein Thema…"
-      ],
-      "modelResponse": "Sehr geehrter Herr Professor Weber,\n\nangesichts meines Praktikums bei Mercedes-AMG (Bereich Thermomanagement E-Achse, 03–08/2024) und der dort erarbeiteten GT-Suite-Simulationsmodelle (Lastzyklus WLTP + Nürburgring) bitte ich um Betreuung meiner Masterarbeit zum Thema: ‚Thermomanagement der E-Achse bei Performance-Hybriden unter transienten Lastsprüngen‘.\n\nRechnung zu tragen dem Forschungsschwerpunkt Ihres Lehrstuhls (elektrische Antriebe, thermische Systeme) schlage ich folgende Arbeitspakete vor: AP1: Literaturreview Thermomanagement-Strategien (Porsche T-Hybrid, AMG PHEV). AP2: Modellvalidierung – Abgleich Simulationsmodell (GT-Suite) mit Prüfstandsdaten (Mercedes, vertraulich, NDA liegt vor). AP3: Parametervariation – Kühlmittelfluss, Ölkühlung, Phasenwechselspeicher (PCM) zur Abfederung transientscher Lastspitzen (> 300 kW/s).\n\nZwar sind Prüfstandsdaten vertraulich, allerdings liegt eine Kooperationsvereinbarung vor, die die wissenschaftliche Nutzung anonymisierter Datensätze zulässt. Infolge der Simulationsergebnisse erwarte ich quantifizierbare Aussagen zur PCM-Dimensionierung.\n\nZwecks Abgrenzung des Untersuchungsgegenstandes bitte ich um ein kurzes Abstimmungsgespräch. Wäre es möglich, die Betreuung zu übernehmen? Unter der Voraussetzung, dass der Zeitrahmen (Abgabe 03/2026) realistisch ist, verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nMatrikel: [Nummer]\nAnhang: Exposé (2 S.), NDA-Bestätigung, Praktikumszeugnis",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "w_schreiben_t2_05",
-      "goethePart": "Schreiben T2",
-      "topic": "Stellungnahme: Projektverzögerung an Lenkungskreis (8D-Report)",
-      "promptDe": "Sie sind Projektleiter. Der Meilenstein M3 (SOP-Vorfeld) verschiebt sich um 6 Wochen. Grund: Lieferantenqualität (Bremssattel) + eigenes Versäumnis (späte Freigabe). Schreiben Sie den 8D-Report für den Lenkungskreis: D1-D8. (ca. 220–260 Wörter)",
-      "requiredRegister": "Formell, 8D-Struktur, Nominalstil, Kausalketten, Verantwortung, Maßnahmen",
-      "minWords": 220,
-      "targetCollocations": [
-        "D1: Teambildung – interdisziplinär (QS, Einkauf, Entwicklung, Lieferant)",
-        "D2: Problembeschreibung – 5W2H (Wer, Was, Wann, Wo, Warum, Wie, Wie viel)",
-        "D3: Sofortmaßnahmen – Lieferantenstopp, Nacharbeit, Sortierung",
-        "D4: Ursachenanalyse – 5-Why, Fischgrät (Material, Methode, Mensch, Maschine, Management, Milieu)",
-        "D5: Dauerhafte Korrektur – Lieferantenprozess, eigene Freigaberoutine",
-        "D6: Wirksamkeitsprüfung – PPAP, SPC, Cp/Cpk > 1,33",
-        "D7: Prävention – FMEA-Update, Lessons Learned, Lieferantenentwicklung",
-        "D8: Teamdank – formell, konkret",
-        "zwar … allerdings …",
-        "infolge eigener Versäumnisse…",
-        "Rechnung tragen der Terminsicherung"
-      ],
-      "trapCollocations": [
-        "Der Lieferant ist schuld…",
-        "Wir haben Pech gehabt…",
-        "Nächstes Mal besser…",
-        "Chef muss entscheiden…",
-        "Ist halt so…"
-      ],
-      "modelResponse": "Betreff: 8D-Report – Verspätung Meilenstein M3 (SOP-Vorfeld) um 6 Wochen\n\nD1 Teambildung: Interdisziplinäres Team (QS-Leitung, Strateg. Einkauf, Entwicklungsleiter Fahrwerk, Lieferanten-QM Brembo).\n\nD2 Problembeschreibung (5W2H): Wer: Brembo (Bremssattel VA). Was: Maßabweichung Kolbenbohrung +0,03 mm (Spezifikation ±0,01 mm). Wann: Entdeckt Wareneingang 14.10.2024, Charge B-2024-44. Wo: Werk Stuttgart, Linie 3. Warum: Schleifprozess instabil (Cpk 0,82). Wie: 100 % Sortierung, Nachschleifen. Wie viel: 2.400 Sätze betroffen, 6 Wochen Verzögerung M3.\n\nD3 Sofortmaßnahmen: Lieferstopp Charge B-2024-44. 100 % Sortierung vor Ort (Brembo). Nachschleifen kapazitär limitiert → Engpass. Eigene Fertigung: Pufferbestand 300 Sätze aktiviert.\n\nD4 Ursachenanalyse (5-Why): 1. Kolbenbohrung außerhalb Toleranz. 2. Schleifradverschleiß ungleichmäßig. 3. Dressierzyklus nicht an Verschleiß angepasst. 4. SPC-Regelkarte nicht geführt (Cpk < 1,0 seit 07/2024 unbemerkt). 5. Eigene Freigabe APQP Phase 3 (PPAP) ohne SPC-Nachweis erfolgt – eigenes Versäumnis.\n\nD5 Dauerhafte Korrektur: Lieferant: SPC-Pflicht (Cpk > 1,33), Dressieradaptiv, wöchentlicher Bericht. Eigenhaus: Freigaberoutine ergänzt um SPC-Nachweis, Lieferanten-Audit Q4/2024.\n\nD6 Wirksamkeitsprüfung: PPAP Level 3 neu, SPC-live im Wareneingang, Cp/Cpk > 1,33 über 3 Chargen.\n\nD7 Prävention: FMEA Bremssattel aktualisiert (RPN 120 → 45). Lessons Learned: „Keine PPAP-Freigabe ohne SPC-Reife“. Lieferantenentwicklungsprogramm Q1/2025.\n\nD8 Teamdank: Besonderer Dank an QS Wareneingang (Fr. Schmidt) für frühzeitige Entdeckung – verhinderte Serieneinbau.\n\nZwar trug der Lieferant die Hauptursache, allerdings bleibt die eigene späte Freigabe nicht von der Hand zu weisen. Rechnung zu tragen der Terminsicherung: Pufferbestand erhöht, parallele Qualifizierung Zweitquelle (Akebono) gestartet.",
-      "rubricVersion": "goethe-c1-schreiben-v1",
-      "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
-    },
-    {
-      "id": "c1_texttype_health",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "FORUMSBEITRAG",
-      "topic": "Digitale Termine: bequem, aber für wen?",
-      "promptDe": "KI-generiert · Fiktive Situation: In einem Stadtteilforum schreibt Lea, die telefonische Anmeldung in ihrer Hausarztpraxis solle ganz durch ein Onlineportal ersetzt werden. Karim begrüßt kürzere Warteschleifen, warnt aber vor neuen Hürden für Menschen ohne sicheren Internetzugang. Welche Funktionen das Portal genau bietet, ist noch offen.\n\nSchreib einen Forumsbeitrag von 300–350 Wörtern. Sprich die anderen Mitglieder passend an, greife beide Beiträge konkret auf und entwickle eine eigene Position. Unterscheide einen organisatorischen Vorteil von einer möglichen Zugangshürde. Unterbreite einen umsetzbaren Vorschlag mit einer Bedingung für die Erprobung. Schließe mit einer echten Frage, die andere zum Weiterdiskutieren einlädt. Gib keine medizinischen Ratschläge und erfinde keine Eigenschaften des Portals.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Zugewandt, persönlich und argumentativ; Du-Anrede im Forum. Kein Behördenbrief und kein werbender Text.",
-      "minWords": 300,
-      "targetCollocations": [
-        "einen Einwand aufgreifen",
-        "den Zugang zu etwas erleichtern",
-        "unter der Voraussetzung, dass"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nHallo zusammen, ich kann Leas Wunsch nach einer einfacheren Anmeldung gut nachvollziehen. Wenn sich ein Termin ohne Warteschleife vereinbaren lässt, ist das für viele Menschen eine Entlastung. Karim weist allerdings auf einen Punkt hin, der in der Begeisterung für digitale Lösungen leicht untergeht: Ein zusätzlicher bequemer Zugang ist etwas anderes als die Abschaffung aller anderen Zugänge. Gerade weil wir die Funktionen des Portals noch nicht kennen, halte ich ein abschließendes Urteil für verfrüht. Mein Vorschlag wäre deshalb eine befristete Erprobung, während der die telefonische Anmeldung erhalten bleibt. Ausgewertet werden sollte anschließend nicht nur, wie häufig das Portal genutzt wurde, sondern auch, welche Schwierigkeiten aufgetreten sind. Welche Erfahrungen müsste die Praxis aus eurer Sicht sammeln, bevor sie über den nächsten Schritt entscheidet?",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    },
-    {
-      "id": "c1_texttype_housing",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "EROERTERUNG",
-      "topic": "Gemeinschaftsraum oder zusätzliche Wohnung?",
-      "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Wohnungsgenossenschaft könnte einen ungenutzten Raum entweder als Treffpunkt herrichten oder in eine zusätzliche Wohnung umbauen. Beides ist nach dem vorgegebenen Szenario grundsätzlich möglich; Kosten und Nachfrage wurden noch nicht abschließend ermittelt.\n\nVerfasse eine abwägende Erörterung von 300–380 Wörtern für das Mitgliedermagazin. Formuliere zuerst das Entscheidungsproblem. Entwickle für beide Möglichkeiten je ein starkes Argument samt Begründung und einer Einschränkung. Lege offen, nach welchen Kriterien du abwägst. Ziehe ein begründetes, gegebenenfalls bedingtes Fazit. Nenne die Informationen, die vor einer tatsächlichen Entscheidung noch fehlen. Erfinde weder Mietrecht noch Kostenschätzungen.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Sachlich, differenziert und leserorientiert. Einleitung, geordneter Hauptteil, abgewogenes Fazit; keine Briefanrede.",
-      "minWords": 300,
-      "targetCollocations": [
-        "für etwas sprechen",
-        "gegenüber etwas ins Gewicht fallen",
-        "unter Abwägung der Interessen"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nOb aus dem freien Raum eine Wohnung oder ein Treffpunkt werden sollte, lässt sich nicht allein mit dem Hinweis auf einen grundsätzlich sinnvollen Zweck entscheiden. Für eine zusätzliche Wohnung spricht, dass sie unmittelbar Wohnraum schaffen würde. Wie stark dieses Argument wiegt, hängt allerdings unter anderem von der tatsächlichen Nachfrage und dem erforderlichen Umbau ab. Ein Gemeinschaftsraum könnte dagegen Kontakte ermöglichen, die im Alltag nicht von selbst entstehen. Auch dieser Nutzen ist nicht schon dadurch gesichert, dass ein Raum bereitsteht. Ohne ein tragfähiges Nutzungskonzept drohte er erneut leer zu bleiben. Entscheidend ist daher der Vergleich konkreter Nutzungsmöglichkeiten, nicht die Gegenüberstellung einer greifbaren Wohnung mit einem bloß erhofften Gemeinschaftsgefühl. Bevor die Mitglieder abstimmen, sollten für beide Varianten nachvollziehbare Angaben zu Aufwand, Bedarf und langfristiger Betreuung vorliegen.",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    },
-    {
-      "id": "c1_texttype_media",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "KOMMENTAR",
-      "topic": "Muss jede öffentliche Debatte sofort entschieden werden?",
-      "promptDe": "KI-generiert · Fiktive Situation: Eine Lokalredaktion hat einen umstrittenen Beitrag nach neuen Hinweisen ergänzt. Im fiktiven Leserforum wird ihr deshalb sowohl mangelnde Sorgfalt als auch unnötiges Zurückrudern vorgeworfen. Der genaue Gegenstand der ursprünglichen Meldung ist für diese Aufgabe nicht relevant.\n\nSchreib einen pointierten Kommentar von 300–350 Wörtern zur Frage, woran verantwortlicher Umgang mit vorläufigen Informationen erkennbar ist. Vertritt eine klare These, erläutere einen möglichen Einwand und entgegne ihm fair. Unterscheide begründete Korrektur, bloßen Meinungswechsel und Verschleierung eines Fehlers. Schließe mit einem konkreten Maßstab für redaktionelles Handeln. Unterstelle niemandem Absichten, für die das Szenario keinen Beleg enthält.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Journalistisch, prägnant und erkennbar wertend, aber ohne persönliche Abwertung. Überschrift und pointierter Schluss statt Briefschluss.",
-      "minWords": 300,
-      "targetCollocations": [
-        "eine Aussage richtigstellen",
-        "Transparenz herstellen",
-        "einem Einwand Rechnung tragen"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nWer eine Meldung korrigiert, gesteht nicht zwangsläufig journalistisches Versagen ein. Entscheidend ist vielmehr, ob die Redaktion erkennbar macht, was zuvor unzutreffend oder unvollständig war und auf welcher Grundlage sie die Darstellung ändert. Natürlich kann der Verweis auf einen laufenden Erkenntnisprozess auch zur Ausrede werden. Wer regelmäßig ungeprüfte Behauptungen veröffentlicht und spätere Ergänzungen als besondere Offenheit verkauft, wird damit berechtigte Kritik kaum entkräften. Daraus folgt jedoch nicht, dass eine einmal veröffentlichte Aussage um jeden Preis verteidigt werden müsste. Gerade das würde die Bindung an überprüfbare Tatsachen durch die Sorge um das eigene Ansehen ersetzen. Der Maßstab sollte deshalb weder Fehlerlosigkeit noch demonstrative Unbeirrbarkeit sein, sondern nachvollziehbare Sorgfalt vor der Veröffentlichung und eine sichtbar begründete Korrektur danach.",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    },
-    {
-      "id": "c1_texttype_academic",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "WISSENSCHAFTLICHE_STELLUNGNAHME",
-      "topic": "Was belegt eine freiwillige Befragung?",
-      "promptDe": "KI-generiert · Fiktive Situation: In einem Seminar wird eine fiktive freiwillige Onlinebefragung diskutiert. Die Teilnehmenden bewerten ein neues Lernangebot überwiegend positiv. Wie viele Personen nicht teilgenommen haben und welche Erfahrungen sie gemacht haben, ist unbekannt. Die Verfasser des Kurzberichts leiten daraus einen Erfolg für alle Studierenden ab.\n\nVerfasse eine wissenschaftsnahe Stellungnahme von 300–380 Wörtern. Gib den beobachteten Befund quellenbezogen wieder. Prüfe, ob die Schlussfolgerung über alle Studierenden gedeckt ist. Erläutere mindestens eine alternative Erklärung für das positive Ergebnis und schlage eine geeignete zusätzliche Datenerhebung vor. Unterscheide dabei systematisch Beobachtung, Deutung und offene Frage. Vermeide erfundene Prozentwerte und pauschale Aussagen, die Befragung sei wertlos.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Sachlich, vorsichtig und begrifflich genau; Quellenzuordnung und begrenzte Aussagen statt unnötig komplizierter Formulierungen.",
-      "minWords": 300,
-      "targetCollocations": [
-        "die Aussagekraft begrenzen",
-        "Rückschlüsse auf etwas zulassen",
-        "einer zusätzlichen Prüfung bedürfen"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nDem Kurzbericht zufolge bewerten die befragten Personen das Lernangebot überwiegend positiv. Dieser Befund ist zunächst auf die tatsächlich Antwortenden zu beziehen. Die weitergehende Aussage, das Angebot sei für alle Studierenden erfolgreich, wird dadurch nicht hinreichend gestützt. Da die Teilnahme freiwillig war, lässt sich nicht ausschließen, dass sich besonders zufriedene oder besonders engagierte Personen häufiger beteiligt haben. Ebenso wäre denkbar, dass unzufriedene Studierende ihre Erfahrungen auf anderen Wegen mitgeteilt haben. Diese Möglichkeiten widerlegen das positive Ergebnis nicht; sie begrenzen seine Übertragbarkeit. Eine zusätzliche, gezielte Befragung bisher nicht erreichter Gruppen könnte helfen, die Lücke einzugrenzen. Dabei müsste offengelegt werden, welche Personen weiterhin fehlen. Auch eine erweiterte Datenerhebung sollte somit nicht als Garantie vollständiger Repräsentativität dargestellt werden.",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "UNIVERSITY",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    },
-    {
-      "id": "c1_texttype_administration",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "FORMELLE_ANFRAGE",
-      "topic": "Eine unklare Gebührenmitteilung klären",
-      "promptDe": "KI-generiert · Fiktive Situation: Du hast von einer fiktiven Einrichtung eine Gebührenmitteilung erhalten. Die Mitteilung nennt eine Leistung, die du in deinen Unterlagen nicht eindeutig zuordnen kannst. Eine Frist und eine Kontaktadresse sind angegeben. Ob die Forderung berechtigt ist, lässt sich aus den vorliegenden Informationen nicht entscheiden.\n\nSchreib eine formelle Anfrage von 300–350 Wörtern. Nenne den Anlass, stelle den Sachstand ohne Vorwurf dar und formuliere präzise, welche Unterlagen oder Erläuterungen du brauchst. Bitte um Auskunft zum Umgang mit der genannten Frist, ohne selbst eine Fristverlängerung oder Rechtswirkung zu behaupten. Begründe die Dringlichkeit und schließe mit einer klaren Bitte um Rückmeldung. Erfinde keine Aktenzeichen, Rechtsnormen oder Zusagen. Nutze Platzhalter für persönliche Angaben.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Höflich-formell mit Betreff, Anrede, nachvollziehbarem Anliegen und Grußformel. Die Sie-Anrede gilt dem fiktiven Adressaten, nicht dir als Lernendem.",
-      "minWords": 300,
-      "targetCollocations": [
-        "um Erläuterung bitten",
-        "sich auf eine Mitteilung beziehen",
-        "zur Klärung beitragen"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nBetreff: Bitte um Erläuterung Ihrer Gebührenmitteilung [Datum]\n\nSehr geehrte Damen und Herren,\n\nich beziehe mich auf Ihre oben genannte Mitteilung. Die darin aufgeführte Leistung kann ich anhand meiner derzeit vorliegenden Unterlagen nicht eindeutig zuordnen. Ich möchte den Vorgang deshalb gern klären, bevor ich mich inhaltlich dazu äußere. Bitte teilen Sie mir mit, auf welchen konkreten Vorgang sich die berechnete Leistung bezieht und welche ergänzenden Unterlagen Sie mir hierzu zur Verfügung stellen können. Da in der Mitteilung eine Frist genannt wird, bitte ich außerdem um Auskunft, wie ich während der Klärung mit dieser Frist umgehen soll. Ich gehe nicht davon aus, dass meine Anfrage allein eine Änderung der Frist bewirkt. Für eine zeitnahe Rückmeldung wäre ich Ihnen daher dankbar.\n\nMit freundlichen Grüßen\n[Name]",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    },
-    {
-      "id": "c1_texttype_health_argument",
-      "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
-      "writingType": "ARGUMENTATIVER_GASTBEITRAG",
-      "topic": "Verständliche Gesundheitsinformationen",
-      "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Patienteninitiative plant einen Gastbeitrag. Sie möchte Fachbegriffe in Informationsblättern erklären lassen. Ein Redaktionsteam befürchtet, dass eine starke Vereinfachung wichtige Einschränkungen verschwinden lassen könnte. Es geht um die Verständlichkeit von Texten, nicht um eine konkrete Behandlung.\n\nVerfasse einen argumentativen Gastbeitrag von 300–380 Wörtern. Verbinde die beiden Anliegen, statt eines davon lächerlich zu machen. Erkläre an einem selbst erfundenen sprachlichen Beispiel den Unterschied zwischen Verständlichkeit und unzulässiger Gewissheit. Zeige, wie ein gestuftes Informationsangebot aussehen könnte. Benenne eine Grenze deines Vorschlags und ende mit einer konkreten Empfehlung für die Textredaktion. Gib keine medizinische Einschätzung.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
-      "requiredRegister": "Allgemein verständlich und genau; Fachbegriffe werden erklärt, Einschränkungen bleiben erhalten.",
-      "minWords": 300,
-      "targetCollocations": [
-        "einen Begriff erläutern",
-        "eine Einschränkung kenntlich machen",
-        "unterschiedlichen Bedürfnissen gerecht werden"
-      ],
-      "trapCollocations": [
-        "unbelegte Zahlen oder erfundene Quellen",
-        "pauschale Behauptungen über alle Betroffenen"
-      ],
-      "modelResponse": "KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nVerständlichkeit und Genauigkeit sind keine Gegensätze. Problematisch wird eine Vereinfachung erst dann, wenn sie nicht nur die Form, sondern den Aussagegehalt verändert. Aus „Das Verfahren kann unter bestimmten Voraussetzungen geeignet sein“ darf deshalb nicht „Das Verfahren ist geeignet“ werden. Der zweite Satz ist kürzer, verschweigt aber sowohl die Unsicherheit als auch die Bedingungen. Sinnvoller wäre es, die Kernaussage zunächst in alltäglichen Worten zu erklären und anschließend offenzulegen, wovon sie abhängt. Ein kurzer Überblick könnte auf vertiefende Abschnitte verweisen, statt alle Einzelheiten in den ersten Absatz zu drängen. Damit wäre allerdings noch nicht gesichert, dass unterschiedliche Lesergruppen die Informationen tatsächlich verstehen. Eine Redaktion sollte ihre Texte deshalb nicht nur auf Kürze prüfen, sondern auch anhand konkreter Rückfragen erproben.",
-      "rubricVersion": "functional-c1-texttypes-v1",
-      "contextTrack": "GENERAL",
-      "difficulty": "C1",
-      "provenance": "KI-generiert"
-    }
-  ]
+ "writingPrompts": [
+  {
+   "id": "w_schreiben_t1_01",
+   "goethePart": "Schreiben T1",
+   "topic": "Tempolimit 130 auf Autobahnen",
+   "promptDe": "Schreiben Sie einen Leserbrief an eine überregionale Zeitung. Beziehen Sie Stellung zu einem generellen Tempolimit auf deutschen Autobahnen. Begründen Sie Ihre Meinung und gehen Sie auf Gegenargumente ein. (ca. 150–180 Wörter)",
+   "requiredRegister": "Formell, Nominalstil, Konjunktiv I bei Quellen, Konzessivklammer (zwar/allerdings), Je-Desto",
+   "minWords": 150,
+   "targetCollocations": [
+    "Angesichts der Unfallstatistik…",
+    "zwar … allerdings …",
+    "infolge reduzierter Geschwindigkeitsdifferenzen…",
+    "ungeachtet entgegenstehender Bedenken…",
+    "unter dem Strich überwiegt…",
+    "Rechnung tragen der Verkehrssicherheit"
+   ],
+   "trapCollocations": [
+    "Es ist gut, wenn…",
+    "Leute fahren zu schnell"
+   ],
+   "modelResponse": "Angesichts der über 300 Verkehrstoten jährlich auf deutschen Autobahnen lässt sich ein generelles Tempolimit von 130 km/h nicht von der Hand weisen. Zwar argumentieren Gegner mit der individuellen Reisefreiheit, allerdings überwiegt unter dem Strich der Schutz von Leib und Leben. Infolge reduzierter Geschwindigkeitsdifferenzen sinkt die Unfallschwere nachweislich um bis zu 20 %. Ungeachtet entgegenstehender Bedenken zur Durchsetzbarkeit und zum Zeitverlust empfiehlt sich die Einführung – zumal Nachbarländer wie Frankreich oder die Niederlande positive Erfahrungen vorweisen. Rechnung zu tragen ist auch dem Klimaschutz: Eine gleichmäßigere Fahrweise senkt den CO2-Ausstoß. Unter dem Strich überwiegen Sicherheitsgewinn und gesellschaftlicher Nutzen die angeblichen Freiheitsverluste bei weitem.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_02",
+   "goethePart": "Schreiben T1",
+   "topic": "Homeoffice-Pflicht für Unternehmen",
+   "promptDe": "Verfassen Sie eine Stellungnahme für ein Wirtschaftsforum zum Thema: ‚Sollte Homeoffice gesetzlich als Anspruch verankert werden?‘. Beziehen Sie Position, würdigen Sie Gegenargumente und ziehen Sie ein begründetes Fazit. (ca. 160–190 Wörter)",
+   "requiredRegister": "Formell, Nominalstil, Konjunktiv I, Konzessivklammer, Nominalisierungen (zwecks, infolge, mangels)",
+   "minWords": 160,
+   "targetCollocations": [
+    "Angesichts der gewandelten Arbeitsrealität…",
+    "Rechnung tragen den Bedürfnissen der Beschäftigten",
+    "zwar … allerdings …",
+    "in Einklang bringen mit betriebswirtschaftlichen Erfordernissen",
+    "zwecks Vereinbarkeit von Beruf und Familie…",
+    "unter dem Strich überwiegt der Nutzen"
+   ],
+   "trapCollocations": [
+    "Chefs sollten das erlauben…",
+    "Corona hat gezeigt, dass es geht…",
+    "Alle wollen zu Hause bleiben…",
+    "Büro ist out…"
+   ],
+   "modelResponse": "Angesichts der gewandelten Arbeitsrealität lässt sich ein gesetzlicher Homeoffice-Anspruch nicht von der Hand weisen. Zwar berufen sich Kritiker auf die unternehmerische Entscheidungsfreiheit, allerdings zeigt die Praxis: Freiwillige Regelungen greifen oft nicht. Ein Anspruch würde den Bedürfnissen der Beschäftigten Rechnung tragen und Produktivität sowie Klimabilanz in Einklang bringen. Zwecks Vereinbarkeit von Beruf und Familie ist planbare Flexibilität unverzichtbar. Mangels flächendeckender betrieblicher Vereinbarungen schafft der Gesetzgeber Rechtssicherheit. Ungeachtet berechtigter Bedenken bei Teamkultur, Datenschutz und Ausbildungsqualität lassen sich diese durch Kernzeiten, IT-Standards und Präsenzpflicht für Azubis adressieren. Unter dem Strich überwiegt der gesamtgesellschaftliche Nutzen – Fachkräftesicherung, Verkehrsentlastung, Gleichstellung.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_03",
+   "goethePart": "Schreiben T1",
+   "topic": "KI-Regulierung: Innovation vs. Schutz",
+   "promptDe": "Schreiben Sie einen Gastbeitrag für eine Fachzeitschrift: ‚KI-Verordnung der EU – Innovationsbremse oder notwendiger Rahmen?‘. Strukturieren Sie: These – Evidenz (nominalisiert) – Konzession – Entgegnung – Fazit. (ca. 170–200 Wörter)",
+   "requiredRegister": "Formell, Fachsprache, Nominalstil, Konjunktiv I bei Experten, epistemisches Hedging",
+   "minWords": 170,
+   "targetCollocations": [
+    "Angesichts der systemischen Risiken…",
+    "Rechnung tragen den Grundrechten",
+    "zwar … allerdings …",
+    "infolge unverhältnismäßiger Bürokratie…",
+    "nicht von der Hand zu weisen",
+    "nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass…"
+   ],
+   "trapCollocations": [
+    "KI ist gefährlich, also Regulierung…",
+    "Die EU bremst Innovation…",
+    "Man muss aufpassen, dass…"
+   ],
+   "modelResponse": "Angesichts der systemischen Risiken generativer KI – Desinformation, Bias, Autonomieverlust – lässt sich eine europäische Regulierung nicht von der Hand weisen. Zwar warnen Verbände vor Innovationsbremsen durch Compliance-Kosten, allerdings schafft Rechtssicherheit Vertrauen – die Voraussetzung für Marktakzeptanz. Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass der risikobasierte Ansatz (verboten, hoch, begrenzt, minimal) Flexibilität wahrt. Infolge unverhältnismäßiger Bürokratie droht zwar Abwanderung, doch Reallabore (Sandboxes) und der Verhältnisgrundsatz federn das ab. Ungeachtet berechtigter Warnungen vor Überregulierung: Der Schutz der Grundrechte wiegt schwerer als kurzfristige Wettbewerbsnachteile. Unter dem Strich ist die Verordnung ein notwendiger, weil gestaltbarer Rahmen – nicht Innovationsbremse, sondern Innovationsleiter.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_04",
+   "goethePart": "Schreiben T1",
+   "topic": "Vier-Tage-Woche bei vollem Lohnausgleich",
+   "promptDe": "Verfassen Sie einen Kommentar für die Wirtschaftsseite einer Tageszeitung: ‚Vier-Tage-Woche – Modell der Zukunft oder ökonomischer Irrweg?‘. Nutzen Sie die volle C1-Struktur mit nominalisierten Kausalketten. (ca. 160–190 Wörter)",
+   "requiredRegister": "Formell, journalistisch, Nominalstil, Konzession, Je-Desto, Konjunktiv II",
+   "minWords": 160,
+   "targetCollocations": [
+    "Angesichts des demografischen Wandels…",
+    "den Ausschlag geben für die Attraktivität",
+    "zwar … allerdings …",
+    "in Kauf nehmen (Produktivitätseinbußen)",
+    "unter dem Strich überwiegt der Nutzen",
+    "Wäre es nicht sinnvoll, Pilotprojekte flächendeckend zu fördern…"
+   ],
+   "trapCollocations": [
+    "Alle wollen weniger arbeiten…",
+    "Chefs zahlen gleich für weniger…",
+    "Das geht nur in Büros…",
+    "Ich würde auch gern…"
+   ],
+   "modelResponse": "Angesichts des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität im globalen Wettbewerb um Fachkräfte. Zwar sind Branchenunterschiede – Schichtbetrieb, Pflege, Handwerk – nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte (Island, UK, Deutschland): Produktivität hält sich, Krankenstand sinkt, Employer Branding gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation und Rekrutierungskosten. Wäre es nicht sinnvoll, statt starrer Vorgaben flexible Modelle (4-Tage-Wahl, 32h bei 40h-Lohn, 9-Tage-Fortnight) flächendeckend zu fördern? Ungeachtet berechtigter Verteilungsfragen zwischen Branchen: Je flexibler das Modell, desto höher die Akzeptanz. Unter dem Strich überwiegt der gesellschaftliche Gewinn – Gesundheit, Gleichstellung, Klimaschutz durch weniger Pendeln.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_05",
+   "goethePart": "Schreiben T1",
+   "topic": "Organspende: Widerspruchslösung",
+   "promptDe": "Stellungnahme für einen Gesundheitsausschuss: ‚Sollte Deutschland die Widerspruchslösung bei der Organspende einführen?‘. Ethische Abwägung, nominalisiert, Konjunktiv II für Irrealität. (ca. 170–200 Wörter)",
+   "requiredRegister": "Formell, ethisch, Nominalstil, Konjunktiv II, Konzession, nominalisierte Kausalketten",
+   "minWords": 170,
+   "targetCollocations": [
+    "Angesichts der täglichen Todesfälle auf Wartelisten…",
+    "Rechnung tragen dem Selbstbestimmungsrecht",
+    "zwar … allerdings …",
+    "infolge mangelnder Spendebereitschaft…",
+    "nicht von der Hand zu weisen",
+    "Wäre die Widerspruchslösung eingeführt, ließen sich… retten"
+   ],
+   "trapCollocations": [
+    "Organspende rettet Leben, also Widerspruchslösung…",
+    "Jeder sollte spenden…",
+    "Wer nicht will, muss halt widersprechen…",
+    "Spanien macht es vor…",
+    "Autonomie ist wichtig, aber…"
+   ],
+   "modelResponse": "Angesichts der täglichen Todesfälle auf Wartelisten lässt sich die Widerspruchslösung nicht von der Hand weisen. Zwar wiegt das Selbstbestimmungsrecht schwer – Art. 2 GG –, allerdings rettet das spanische Modell (weiche Widerspruchslösung mit Angehörigenbefragung) nachweislich 40 % mehr Leben pro Million Einwohner. Infolge mangelnder Spendebereitschaft sterben in Deutschland jährlich über 1.000 Menschen, die transplantiert werden könnten. Wäre die Widerspruchslösung mit umfassender Aufklärung und einfacher Widerspruchsmöglichkeit (Register, Ausweis, App) eingeführt, ließen sich hunderte Leben jährlich retten – ohne die Autonomie zu verletzen, da der Wille zu Lebzeiten dokumentiert bliebe. Ungeachtet ethischer Bedenken vor stillschweigender Zustimmung: Die weiche Variante wahrt die Entscheidungsfreiheit und schafft zugleich die rettende Normalität. Unter dem Strich überwiegt der Schutz des Lebens.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_06",
+   "goethePart": "Schreiben T1",
+   "topic": "Klimaneutralität 2045 – realistisch?",
+   "promptDe": "Gastbeitrag: ‚Klimaneutral bis 2045 – realistisches Ziel oder politische Illusion?‘. Sektorale Analyse (Verkehr, Industrie, Gebäude), nominalisiert, hedging. (ca. 180–210 Wörter)",
+   "requiredRegister": "Formell, analytisch, Nominalstil, epistemisches Hedging, Konjunktiv I, Je-Desto",
+   "minWords": 180,
+   "targetCollocations": [
+    "Angesichts der verbleibenden CO2-Budgets…",
+    "zwar … allerdings …",
+    "infolge unzureichender Sektorziele…",
+    "nicht von der Hand zu weisen",
+    "nach derzeitigem Kenntnisstand dürfte…",
+    "je früher die Emissionen sinken, desto geringer der Anpassungsbedarf"
+   ],
+   "trapCollocations": [
+    "Wir schaffen das nicht…",
+    "Die Industrie ist schuld…",
+    "Politiker lügen…",
+    "Technologie wird es richten…",
+    "Es ist eh zu spät…"
+   ],
+   "modelResponse": "Angesichts der verbleibenden CO2-Budgets lässt sich die Klimaneutralität 2045 nicht von der Hand weisen – doch der Pfad ist prekär. Zwar liegen die Emissionen 2023 unter dem Vorjahresniveau, allerdings verfehlen Verkehr und Gebäude ihre Sektorziele deutlich. Infolge unzureichender Sektorziele droht eine Lücke von 200 Mio. t CO2 bis 2030. Nach derzeitigem Kenntnisstand dürfte das Ziel nur bei radikaler Beschleunigung erreichbar sein: Kohleausstieg 2030, 15 Mio. E-Pkw, 6 Mio. Wärmepumpen, grünes Wasserstoff-Backbone. Je früher die Emissionen sinken, desto geringer bleibt der Anpassungsbedarf in anderen Sektoren. Ungeachtet technologischer Optionen (CCS, DAC): Verhaltungsänderung (Tempolimit, Flugticketabgabe, Fleischkonsum) bleibt unverzichtbar. Unter dem Strich: Ziel technisch machbar, politisch offen – die nächste Legislatur gibt den Ausschlag.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_07",
+   "goethePart": "Schreiben T1",
+   "topic": "E-Fuels vs. BEV – Technologieentscheidung 2030+",
+   "promptDe": "Positionspapier für den Lenkungskreis: ‚Technologieentscheidung Antriebsstrang 2030+ – BEV, Performance-Hybrid, E-Fuels‘. NVV, Nominalstil, Konjunktiv II für Empfehlung. (ca. 170–200 Wörter)",
+   "requiredRegister": "Formell, technisch, NVV (Rechnung tragen, in Einklang bringen, auf den Prüfand stellen), Nominalstil, Konjunktiv II",
+   "minWords": 170,
+   "targetCollocations": [
+    "Rechnung tragen den Entwicklungskosten",
+    "in Einklang bringen mit Flottenzielen",
+    "auf den Prüfstand stellen",
+    "zwar … allerdings …",
+    "Wäre es nicht sinnvoll, die Plattformstrategie dual auszulegen…",
+    "unter dem Strich überwiegt…"
+   ],
+   "trapCollocations": [
+    "E-Fuels sind zu teuer…",
+    "BEV ist die einzige Lösung…",
+    "Hybrid ist Brückentechnologie…",
+    "Kunden wollen Reichweite…",
+    "Wir sollten alles machen…"
+   ],
+   "modelResponse": "Angesichts der den Entwicklungskosten 800-Volt-Architekturen, sollten wir den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das BEV-Konzept in Serie geht. Zwar setzen reine E-Plattformen im Flottenschnitt den Ton an, allerdings behalten Performance-Hybride im Sportwagensegment ihre Daseinsberechtigung – vorausgesetzt, Komplexität und Mehrgewicht bleiben beherrschbar. In Einklang zu bringen sind Flotten-CO2-Ziele und Markenidentität. Wäre es nicht sinnvoll, die Plattformstrategie so dual auszulegen, dass beide Antriebsarten vom selben Baukasten profitieren? E-Fuels bleiben für Bestandsflotte und Nischenmärkte unverzichtbar, für Neuprojekte aber wirtschaftlich kaum tragfähig. Ungeachtet technologischer Offenheit: Die Akzeptanz beim Kunden findet das Thema erst bei Preisparität. Unter dem Strich überwiegt der BEV-Pfad für Volumen, der Hybrid für Marge, E-Fuels für Heritage.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_08",
+   "goethePart": "Schreiben T1",
+   "topic": "Pressing-Taktik: Halbraum-Verdichtung vs. Mannorientierung",
+   "promptDe": "Fachartikel für DFB-Trainerzeitschrift: ‚Moderne Pressingauslösung – Halbraum-Verdichtung als Erfolgsfaktor‘. Fachterminologie, Provokationsregeln, Konjunktiv II. (ca. 160–190 Wörter)",
+   "requiredRegister": "Fachlich (Trainerlizenz), NVV, Nominalstil, Konjunktiv II, Provokationsregeln",
+   "minWords": 160,
+   "targetCollocations": [
+    "die Restverteidigung absichern vs. blind herausstechen",
+    "Übergangsspiel des Gegners antizipieren",
+    "zwar … allerdings …",
+    "Provokationsregel: Tor zählt doppelt nach…",
+    "Wäre es nicht sinnvoll, den Sechser als Anker zu definieren…",
+    "infolge sauberer Dreiecksbildung…"
+   ],
+   "trapCollocations": [
+    "Man muss früh attackieren…",
+    "Die Stürmer müssen laufen…",
+    "Hinten dichtmachen…",
+    "Einfach pressen…",
+    "Der Trainer muss entscheiden…"
+   ],
+   "modelResponse": "Die Restverteidigung abzusichern statt blind herauszustechen, bleibt die Voraussetzung für erfolgreiches Anlaufen. Zwar generiert hohes Mannorientiertes Pressing Ballgewinne, allerdings lädt es diagonale Konter in den Halbraum ein. Infolge sauberer Dreiecksbildung zwischen Sechser, Achter und Außenverteidiger lassen sich Passwege zustellen und der Gegner ins Seitenaus drängen. Wäre es nicht sinnvoll, den Sechser als Anker zu definieren, der die diagonalen Passwege in den Halbraum aktiv zustellt? Provokationsregel im Training: Tor zählt doppelt nach Seitenverlagerung über den Sechser – das zwingt die Spieler fast automatisch in die richtigen Räume. Ungeachtet individueller Qualität: Kollektive Kompaktheit schlägt individuelles Pressing. Unter dem Strich überwiegt die kontrolleierte Halbraum-Verdichtung das Risiko des Überspieltwerdens.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "COACHING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_09",
+   "goethePart": "Schreiben T1",
+   "topic": "Schwäbisch im Beruf – Dialekt als Ressource",
+   "promptDe": "Essay für eine kulturpolitische Zeitschrift: ‚‟Des isch fei net ohne“ – Schwäbisch im Beruf: Hindernis oder Identitätsressource?‘. Registerwechsel, Modalpartikeln, nominalisiert. (ca. 170–200 Wörter)",
+   "requiredRegister": "Essayistisch, Registerreflexion, Modalpartikeln (fei, gell, halt), Nominalstil",
+   "minWords": 170,
+   "targetCollocations": [
+    "Rechnung tragen der regionalen Identität",
+    "zwar … allerdings …",
+    "infolge fehlender Dialektkompetenz…",
+    "nicht von der Hand zu weisen",
+    "„fei“ als Warnpartikel",
+    "unter dem Strich bereichert…"
+   ],
+   "trapCollocations": [
+    "Dialekt ist unprofessionell…",
+    "Man muss Hochdeutsch sprechen…",
+    "Schwäbisch klingt dumm…",
+    "Chefs mögen das nicht…",
+    "Ich verstehe das nicht…"
+   ],
+   "modelResponse": "Angesichts der der regionalen Identität am Arbeitsplatz ist nicht bloß folkloristisches Beiwerk, sondern kommunikative Ressource. Zwar dominiert Standarddeutsch in formellen Gremien, allerdings signalisiert dialektale Kompetenz (Verstehen von „fei“, „gell“, „Muggaseggele“) Nähe, Vertrauen und kulturelle Verankerung – gerade in mittelständisch geprägten Regionen wie Stuttgart/Esslingen. Infolge fehlender Dialektkompetenz entstehen Missverständnisse: „Des isch fei net ohne“ warnt vor technischem Risiko, nicht vor „Feier“. Nicht von der Hand zu weisen: Code-Switching (Kanzlei-Deutsch ↔ Werkstatt-Schwäbisch) ist echte C1-Kompetenz. Unter dem Strich bereichert dialektale Sensibilität die Unternehmenskultur – sie verbindet, nicht trennt.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "SOCIAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_10",
+   "goethePart": "Schreiben T1",
+   "topic": "Elternarbeit im Jugendfußball – Entwicklung vor Ergebnis",
+   "promptDe": "Positionspapier für den Vereinsvorstand: ‚Elternarbeit beim SV 1845 – Warum gleiche Spielzeit (U12) nicht verhandelbar ist.‘ Pädagogisch, bestimmt, nominalisiert. (ca. 160–190 Wörter)",
+   "requiredRegister": "Formell, pädagogisch, bestimmt, Nominalstil, Konzession, DFB-Terminologie",
+   "minWords": 160,
+   "targetCollocations": [
+    "Rechnung tragen dem Entwicklungsgedanken",
+    "zwar … allerdings …",
+    "nicht von der Hand zu weisen, dass…",
+    "Unter der Voraussetzung, dass…",
+    "in Einklang bringen mit DFB-Richtlinien",
+    "frühe Spezialisierung schadet langfristig"
+   ],
+   "trapCollocations": [
+    "Eltern sollen sich nicht einmischen…",
+    "Kinder müssen spielen dürfen…",
+    "Der Verein gewinnt nicht…",
+    "Talent muss gefördert werden…",
+    "Andere Vereine machen das anders…"
+   ],
+   "modelResponse": "Angesichts der dem Entwicklungsgedanken ist im Kinderfußball (U12) nicht verhandelbar – das schreiben die DFB-Richtlinien verbindlich vor. Zwar ist elterliches Engagement willkommen, allerdings gefährdet früher Leistungsdruck (Spielzeit nach Torquote) die langfristige Persönlichkeitsentwicklung. Nicht von der Hand zu weisen: Frühe Spezialisierung korreliert mit höherer Abbruchquote und Überlastungssyndromen. Unter der Voraussetzung, dass Trainingsinhalte (Zweikampfführung, Raumeröffnung, Entscheidungsfindung) von allen Kindern gleichermaßen umgesetzt werden, erhält jeder seine Minuten – unabhängig vom Ergebnis. In Einklang zu bringen mit dem Vereinsauftrag: Entwicklung vor Ergebnis. Ungeachtet aufstiegsorientierter Elternwünsche: Der Verein bildet Menschen aus, nicht nur Spieler. Unter dem Strich sichert gleiche Spielzeit die Basis für lebenslange Vereinsbindung.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "COACHING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_11",
+   "goethePart": "Schreiben T1",
+   "topic": "Wohnungsmarkt: Mietpreisbremse vs. Neubau-Anreize",
+   "promptDe": "Leserbrief: ‚Mietpreisbremse verlängern oder Neubau steuerlich fördern?‘. Ökonomische Analyse, nominalisiert, Je-Desto. (ca. 160–190 Wörter)",
+   "requiredRegister": "Formell, ökonomisch, Nominalstil, Je-Desto, Konzession, Konjunktiv I",
+   "minWords": 160,
+   "targetCollocations": [
+    "Angesichts der angespannten Wohnungsmärkte…",
+    "zwar … allerdings …",
+    "je höher die Mieten, desto größer die Verdrängung",
+    "infolge fehlender Neubauanreize…",
+    "nicht von der Hand zu weisen",
+    "Wäre es nicht sinnvoll, beides zu kombinieren…"
+   ],
+   "trapCollocations": [
+    "Mieten sind zu hoch…",
+    "Vermieter sind gierig…",
+    "Bauen baut baut…",
+    "Der Staat muss regeln…",
+    "Ich zahle zu viel…"
+   ],
+   "modelResponse": "Angesichts der angespannten Wohnungsmärkte in Ballungsräumen lässt sich Handlungsbedarf nicht von der Hand weisen. Zwar entlastet die Mietpreisbremse Bestandsmieter kurzfristig, allerdings wirkt sie investitionshemmend und verschärft den Neubaumangel. Je höher die Mieten, desto größer die Verdrängung einkommensschwacher Haushalte – infolge fehlender Neubauanreize seit einem Jahrzehnt. Wäre es nicht sinnvoll, beides zu kombinieren: Mietpreisbremse befristet verlängern, zugleich Abschreibungsmodelle (degressive AfA, Sonder-AfA) für klimaneutralen Neubau schaffen? Ungeachtet ideologischer Gräben: Nur Angebotserweiterung löst das Verteilungsproblem strukturell. Unter dem Strich braucht es beides – Schutz und Anreiz.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_12",
+   "goethePart": "Schreiben T1",
+   "topic": "Pflegekrise: Akademisierung vs. Praxisnähe",
+   "promptDe": "Stellungnahme: ‚Pflegeakademisierung – Qualitätssicherung oder Praxisfremdheit?‘. Differenziert, nominalisiert, hedging. (ca. 170–200 Wörter)",
+   "requiredRegister": "Formell, gesundheitspolitisch, Nominalstil, epistemisches Hedging, Konzession",
+   "minWords": 170,
+   "targetCollocations": [
+    "Angesichts der demografischen Pflegebedarfe…",
+    "zwar … allerdings …",
+    "infolge steigender Komplexität…",
+    "nicht von der Hand zu weisen",
+    "nach derzeitigem Kenntnisstand dürfte…",
+    "Rechnung tragen der Praxisnähe"
+   ],
+   "trapCollocations": [
+    "Pflege braucht Studium…",
+    "Akademisierung bringt nichts…",
+    "Praktiker wissen es besser…",
+    "Geld kostet es auch…",
+    "Patienten leiden darunter…"
+   ],
+   "modelResponse": "Angesichts der demografischen Pflegebedarfe lässt sich Akademisierung nicht von der Hand weisen – evidenzbasiertes Handeln, klinisches Reasoning, Delegationsfähigkeit erfordern Hochschulniveau. Zwar warnen Praktiker vor Theorie-Lastigkeit und Verlust manueller Routine, allerdings korreliert akademisierte Pflege international mit geringerer Mortalität und weniger Komplikationen. Infolge steigender Komplexität (Multimorbidität, Technik, Ethik) ist wissenschaftliche Urteilsfähigkeit unverzichtbar. Nach derzeitigem Kenntnisstand dürfte ein dualer Pfad (Hochschule + intensive Praxisphasen, 50/50) die Balance wahren. Rechnung zu tragen ist der Praxisnähe – nicht als Gegenpol, sondern als integrierter Bestandteil. Ungeachtet Finanzierungsfragen: Die Professionalisierung ist Patientenschutz. Unter dem Strich überwiegt der Qualitätsgewinn.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_13",
+   "goethePart": "Schreiben T1",
+   "topic": "Bildung: KI in Prüfungen – erlauben oder verbieten?",
+   "promptDe": "Kommentar: ‚ChatGPT im Abitur – Cheating oder Kompetenznachweis?‘. Medienpädagogisch, nominalisiert, Konjunktiv II. (ca. 160–190 Wörter)",
+   "requiredRegister": "Formell, bildungspolitisch, Nominalstil, Konjunktiv II, Konzession, NVV",
+   "minWords": 160,
+   "targetCollocations": [
+    "Angesichts der ubiquitären KI-Verfügbarkeit…",
+    "zwar … allerdings …",
+    "infolge veränderter Kompetenzanforderungen…",
+    "nicht von der Hand zu weisen",
+    "Wäre es nicht sinnvoll, Prüfungsformate zu transformieren…",
+    "Rechnung tragen der neuen Realität"
+   ],
+   "trapCollocations": [
+    "KI macht dumm…",
+    "Verbieten bringt nichts…",
+    "Alle schummeln doch…",
+    "Lehrer checken das nicht…",
+    "Früher war alles besser…"
+   ],
+   "modelResponse": "Angesichts der ubiquitären KI-Verfügbarkeit lässt sich ein Verbot in Prüfungen nicht von der Hand weisen – es wäre lebensfremd. Zwar wiegen Täuschungsrisiken schwer, allerdings verlagert sich die Kompetenz: Nicht Wiedergabe, sondern Prompting, Kuratieren, Validieren, Synthetisieren werden prüfungsrelevant. Infolge veränderter Kompetenzanforderungen müssten Formate transformiert werden: Offene Aufgaben, Prozessdokumentation, mündliche Verteidigung. Wäre es nicht sinnvoll, KI-Nutzung transparent zu machen (Prompt-Protokoll, Reflexion) statt sie zu verbieten? Rechnung zu tragen der neuen Realität bedeutet: KI als Werkzeug, nicht als Ersatz. Ungeachtet Urheberrechts- und Datenschutzfragen: Die Schule bildet für eine KI-Welt aus. Unter dem Strich überwiegt der pädagogische Gewinn offener Formate.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_14",
+   "goethePart": "Schreiben T1",
+   "topic": "Energie: Wasserstoff-Import vs. Eigenproduktion",
+   "promptDe": "Positionspapier: ‚Grüner Wasserstoff – Importabhängigkeit oder heimische Elektrolyse?‘. Technisch-ökonomisch, nominalisiert, Je-Desto. (ca. 170–200 Wörter)",
+   "requiredRegister": "Formell, energiepolitisch, technisch, Nominalstil, Je-Desto, Konjunktiv II",
+   "minWords": 170,
+   "targetCollocations": [
+    "Angesichts der Importabhängigkeit…",
+    "zwar … allerdings …",
+    "je günstiger der Strom, desto wettbewerbsfähiger der H2",
+    "infolge hoher Elektrolysekosten…",
+    "nicht von der Hand zu weisen",
+    "Wäre es nicht sinnvoll, Partnerschaften abzusichern…"
+   ],
+   "trapCollocations": [
+    "Wasserstoff ist die Zukunft…",
+    "Import ist billiger…",
+    "Wir brauchen Autarkie…",
+    "Elektrolyse lohnt sich nicht…",
+    "Solar in der Wüste…"
+   ],
+   "modelResponse": "Angesichts der Importabhängigkeit bei grünem Wasserstoff lässt sich eine heimische Elektrolysekapazität nicht von der Hand weisen – Resilienz hat ihren Preis. Zwar sind Importkorridore (SüdEU, MENA, Chile) kostengünstiger, allerdings schaffen sie neue geopolitische Abhängigkeiten. Je günstiger der erneuerbare Strom, desto wettbewerbsfähiger der heimische H2 – infolge hoher Elektrolysekosten (CAPEX, OPEX, Wirkungsgrad 70 %) liegt der Break-even bei < 3 Ct/kWh. Wäre es nicht sinnvoll, Importpartnerschaften vertraglich abzusichern (Take-or-Pay, Preisdeckel) und parallel 10 GW Elektrolyse bis 2030 heimisch aufzubauen? Ungeachtet Effizienzverlusten (Well-to-Wheel): Für Stahl, Chemie, Schwerlastverkehr ist H2 unersetzlich. Unter dem Strich: Dualer Pfad – Import für Volumen, Eigenproduktion für Resilienz.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_15",
+   "goethePart": "Schreiben T1",
+   "topic": "Digitalisierung: Verwaltungsportalgesetz – Fortschritt oder Bürokratie?",
+   "promptDe": "Essay: ‚OZG-Umsetzung – Digitaler Staat oder digitales Potemkinsches Dorf?‘. Verwaltungsdeutsch ironisch gebrochen, nominalisiert, Konjunktiv I. (ca. 170–200 Wörter)",
+   "requiredRegister": "Essayistisch, verwaltungskritisch, Nominalstil, Konjunktiv I, Ironie, NVV",
+   "minWords": 170,
+   "targetCollocations": [
+    "Angesichts der OZG-Fristen…",
+    "zwar … allerdings …",
+    "infolge fehlender Interoperabilität…",
+    "nicht von der Hand zu weisen",
+    "wie es aus Verwaltungscreisen hieß…",
+    "Rechnung tragen der Nutzerzentrierung"
+   ],
+   "trapCollocations": [
+    "Ämter sind langsam…",
+    "Digitalisierung klappt nicht…",
+    "Formulare sind kompliziert…",
+    "Beamte wollen nicht…",
+    "Papier ist besser…"
+   ],
+   "modelResponse": "Angesichts der verstrichenen OZG-Fristen lässt sich Fortschritt nicht von der Hand weisen – doch das Tempo bleibt hinter dem Anspruch zurück. Zwar melden Länder fristgerechte Umsetzung, allerdings bleibt die Nutzererfahrung fragmentiert: 575 Einzelleistungen, 16 Portale, null durchgängige Once-Only. Infolge fehlender Interoperabilität (Registermodernisierung, Identitätsmanagement) bleiben Medienbrüche die Regel. Wie es aus Verwaltungscreisen hieß, sei der „digitale Staat“ auf Kurs – Konjunktiv I markiert die Distanz zur Realität. Rechnung zu tragen der Nutzerzentrierheit hieße: Ein Portal, ein Konto, ein Postkorb. Wäre es nicht sinnvoll, das Once-Only-Prinzip technisch durchzusetzen statt organisatorisch zu appellieren? Ungeachtet föderaler Zuständigkeiten: Der Bürger misst an Ergebnis, nicht an Zuständigkeit. Unter dem Strich: Digitalisierung ja, Potemkin nein.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_01",
+   "goethePart": "Schreiben T2",
+   "topic": "Beschwerdebrief: Flugverspätung + verpflegungsausfall",
+   "promptDe": "Sie hatten einen Flug von Stuttgart nach München (Inlandsflug, 45 Min.). Der Flug hatte 5 Stunden Verspätung. Am Gate gab es keine Verpflegung, keine Information, kein Personal. Schreiben Sie eine formelle Beschwerde an die Airline (Lufthansa/Discover). Fordern Sie Entschädigung nach VO (EG) 261/2004 und Erstattung der Verpflegungskosten. (ca. 180–220 Wörter)",
+   "requiredRegister": "Formell, juristisch, Nominalstil, Fristsetzung, Konjunktiv II für Forderung",
+   "minWords": 180,
+   "targetCollocations": [
+    "Angesichts der fünfstündigen Verspätung…",
+    "Rechnung tragen der Verordnung (EG) 261/2004",
+    "zwar … allerdings …",
+    "infolge mangelnder Betreuung…",
+    "zwecks Geltendmachung meiner Rechte…",
+    "Wäre es nicht sinnvoll, die Entschädigung unaufgefordert zu überweisen…",
+    "unter Vorbehalt weiterer rechtlicher Schritte"
+   ],
+   "trapCollocations": [
+    "Euer Service war schlecht…",
+    "Ich will mein Geld zurück…",
+    "Das geht gar nicht…",
+    "Nie wieder diese Airline…",
+    "Leute waren sauer…"
+   ],
+   "modelResponse": "Sehr geehrte Damen und Herren,\n\nangesichts der fünfstündigen Verspätung meines Fluges LH 2145 (STU → MUC, 15.11.2024, geplant 06:50, tatsächlich 11:55) fordere ich Sie auf, mir die Ausgleichszahlung gemäß Art. 7 VO (EG) 261/2004 in Höhe von 250 € sowie die Erstattung meiner Verpflegungskosten (18,50 €, Belege beiliegend) zu überweisen.\n\nZwar sehe ich ein, dass wetterbedingte Verspätungen außergewöhnliche Umstände darstellen können, allerdings hat Ihre Bodenorganisation am Gate Stuttgart die Betreuungspflichten nach Art. 9 VO (EG) 261/2004 (Verpflegung, Kommunikation, Hotel bei Bedarf) vollständig verletzt. Infolge mangelnder Betreuung entstanden mir nachweisbare Aufwendungen.\n\nZwecks Geltendmachung meiner Rechte setze ich Ihnen eine Frist bis zum 30.11.2024. Wäre es nicht sinnvoll, die Entschädigung unaufgefordert zu überweisen, um weiteren Aufwand zu vermeiden? Unter Vorbehalt weiterer rechtlicher Schritte verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Buchungsnummer] [IBAN]",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_02",
+   "goethePart": "Schreiben T2",
+   "topic": "Antrag: Homeoffice-Tage fixieren (Betriebsrat/AGG)",
+   "promptDe": "Sie sind Schwerbehindertenvertrauensperson. Beantragen Sie beim Arbeitgeber die verbindliche Festlegung von 3 Homeoffice-Tagen/Woche für einen schwerbehinderten Kollegen (GdB 50, chronische Erkrankung). Begründung: AGG, Fürsorgepflicht, ärztliches Attest. (ca. 190–230 Wörter)",
+   "requiredRegister": "Formell, juristisch-administrativ, Nominalstil, Konjunktiv II, Fristsetzung, Verweis auf Rechtsgrundlagen",
+   "minWords": 190,
+   "targetCollocations": [
+    "Angesichts der Schwerbehinderung (GdB 50)…",
+    "Rechnung tragen dem AGG (§ 164 SGB IX) und der Fürsorgepflicht",
+    "zwar … allerdings …",
+    "infolge der Erkrankung…",
+    "zwecks Herstellung chancengleicher Arbeitsbedingungen…",
+    "Wäre es nicht geboten, die Homeoffice-Regelung verbindlich zu fixieren…",
+    "unter Vorbehalt der Überprüfung der Zumutbarkeit"
+   ],
+   "trapCollocations": [
+    "Der Kollege braucht Homeoffice…",
+    "Der Chef soll das erlauben…",
+    "Ist doch klar, dass…",
+    "Gesetz sagt, man muss…",
+    "Menschlich gesehen…"
+   ],
+   "modelResponse": "Sehr geehrte Frau Personalchefin,\n\nangesichts der Schwerbehinderung unseres Kollegen M. (GdB 50, chronisch-entzündliche Darmerkrankung, ärztliches Attest Dr. K. v. 12.11.2024 beiliegend) beantrage ich namens der Schwerbehindertenvertretung die verbindliche Festlegung von drei Homeoffice-Tagen pro Woche (Di, Mi, Do).\n\nRechnung zu tragen ist dem AGG (§ 3 Abs. 1, § 5 AGG – Diskriminierungsverbot, angemessene Vorkehrungen) sowie der Fürsorgepflicht des Arbeitgebers (§ 618 BGB, § 164 SGB IX). Zwar besteht keine generelle Homeoffice-Pflicht, allerdings stellt die Präsenzpflicht an fünf Tagen für den Betroffenen eine unzumutbare Härte dar (häufige Toilettengänge, Infektionsrisiko, Medikamenteneinnahme). Infolge der Erkrankung sind Fehlzeiten und Produktivitätseinbußen im Präsenzbetrieb deutlich höher als im strukturierten Homeoffice.\n\nZwecks Herstellung chancengleicher Arbeitsbedingungen beantrage ich die vertragliche Fixierung bis 30.11.2024. Wäre es nicht geboten, die Regelung verbindlich zu fixieren, statt sie dem Ermessen des Vorgesetzten zu überlassen? Unter Vorbehalt der Überprüfung der betrieblichen Zumutbarkeit (§ 164 Abs. 4 SGB IX) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nSchwerbehindertenvertrauensperson",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_03",
+   "goethePart": "Schreiben T2",
+   "topic": "Widerspruch: Mietpreiserhöhung nach Modernisierung (§559 BGB)",
+   "promptDe": "Sie erhalten eine Mieterhöhung um 8 % nach Modernisierung (neue Fenster, Dämmung, Heizung). Sie prüfen: Fenster waren nicht defekt, Dämmung bringt kaum Einsparung, Heizung war erst 8 Jahre alt. Schreiben Sie formellen Widerspruch an den Vermieter. (ca. 200–240 Wörter)",
+   "requiredRegister": "Formell, juristisch (Mietrecht), Nominalstil, Beweisführung, Fristsetzung",
+   "minWords": 200,
+   "targetCollocations": [
+    "Angesichts der angekündigten Mieterhöhung…",
+    "Rechnung tragen § 559 BGB (wertsteigernd, nicht nur Instandhaltung)",
+    "zwar … allerdings …",
+    "infolge fehlender Wertsteigerung…",
+    "zwecks Prüfung der Wirtschaftlichkeit…",
+    "Wäre es nicht geboten, einen unabhängigen Gutachter zu beauftragen…",
+    "unter Vorbehalt der Rückforderung zu viel gezahlter Miete"
+   ],
+   "trapCollocations": [
+    "Die Erhöhung ist zu hoch…",
+    "Fenster waren doch okay…",
+    "Heizung war noch neu…",
+    "Ich zahle das nicht…",
+    "Machen Sie doch selbst…"
+   ],
+   "modelResponse": "Sehr geehrte Frau Vermieterin,\n\nangesichts der angekündigten Mieterhöhung um 8 % (Schreiben v. 10.11.2024) wegen Modernisierung (Fenster, Fassadendämmung, Gas-Brennwerttherme) widerspreche ich formell.\n\nRechnung zu tragen ist § 559 BGB: Nur wertsteigernde Maßnahmen (Energieeinsparung, Wohnwertverbesserung) berechtigen zur Umlage – nicht bloße Instandhaltung. Zwar waren energetische Sanierungen angezeigt, allerdings erfüllen die konkreten Maßnahmen die Wertsteigerungsvoraussetzungen nicht: Die Fenster wiesen keine Mängel auf (kein Schimmel, keine Undichtigkeit, Protokoll Hausmeister v. 03/2024 beiliegend). Die Fassadendämmung (6 cm WDVS) erzielt bei Bestandsbaujahr 1995 eine Einsparung von < 5 % (EnEV-Nachrechnung Ing. B. beiliegend) – nicht wertsteigernd. Die Gastherme (Bj. 2016, 8 Jahre) entsprach dem Stand der Technik; Austausch war nicht geboten. Infolge fehlender Wertsteigerung entfällt die Umlageberechtigung.\n\nZwecks Prüfung der Wirtschaftlichkeit fordere ich Sie auf, einen unabhängigen Gutachter (öffentlich bestellt) zu beauftragen. Wäre es nicht geboten, die Erhöhung bis zum Gutachten auszusetzen? Unter Vorbehalt der Rückforderung zu viel gezahlter Miete (§ 812 BGB) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Mietvertragsnummer]",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_04",
+   "goethePart": "Schreiben T2",
+   "topic": "E-Mail an Professor: Studienarbeit – Themenvorschlag + Betreuungsanfrage",
+   "promptDe": "Sie schreiben Prof. Dr. Weber (Lehrstuhl Fahrzeugtechnik, Uni Stuttgart). Thema: ‚Thermomanagement E-Achse bei Performance-Hybriden‘. Eigene Vorarbeit: Praktikum bei Mercedes (AMG), Simulationsmodell in GT-Suite. Bitten um Betreuung, schlagen 3 Arbeitspakete vor. (ca. 180–220 Wörter)",
+   "requiredRegister": "Formell, akademisch, Nominalstil, Konjunktiv II (Höflichkeit), Strukturierung",
+   "minWords": 180,
+   "targetCollocations": [
+    "Angesichts meines Praktikums bei Mercedes-AMG…",
+    "Rechnung tragen dem Forschungsschwerpunkt Ihres Lehrstuhls…",
+    "zwar … allerdings …",
+    "infolge der Simulationsergebnisse…",
+    "zwecks Abgrenzung des Untersuchungsgegenstandes…",
+    "Wäre es möglich, die Betreuung zu übernehmen…",
+    "unter der Voraussetzung, dass der Zeitrahmen realistisch ist"
+   ],
+   "trapCollocations": [
+    "Ich möchte bei Ihnen schreiben…",
+    "Ich habe bei AMG gearbeitet…",
+    "Das Thema finde ich cool…",
+    "Können Sie mich betreuen…",
+    "Ich brauche ein Thema…"
+   ],
+   "modelResponse": "Sehr geehrter Herr Professor Weber,\n\nangesichts meines Praktikums bei Mercedes-AMG (Bereich Thermomanagement E-Achse, 03–08/2024) und der dort erarbeiteten GT-Suite-Simulationsmodelle (Lastzyklus WLTP + Nürburgring) bitte ich um Betreuung meiner Masterarbeit zum Thema: ‚Thermomanagement der E-Achse bei Performance-Hybriden unter transienten Lastsprüngen‘.\n\nRechnung zu tragen dem Forschungsschwerpunkt Ihres Lehrstuhls (elektrische Antriebe, thermische Systeme) schlage ich folgende Arbeitspakete vor: AP1: Literaturreview Thermomanagement-Strategien (Porsche T-Hybrid, AMG PHEV). AP2: Modellvalidierung – Abgleich Simulationsmodell (GT-Suite) mit Prüfstandsdaten (Mercedes, vertraulich, NDA liegt vor). AP3: Parametervariation – Kühlmittelfluss, Ölkühlung, Phasenwechselspeicher (PCM) zur Abfederung transientscher Lastspitzen (> 300 kW/s).\n\nZwar sind Prüfstandsdaten vertraulich, allerdings liegt eine Kooperationsvereinbarung vor, die die wissenschaftliche Nutzung anonymisierter Datensätze zulässt. Infolge der Simulationsergebnisse erwarte ich quantifizierbare Aussagen zur PCM-Dimensionierung.\n\nZwecks Abgrenzung des Untersuchungsgegenstandes bitte ich um ein kurzes Abstimmungsgespräch. Wäre es möglich, die Betreuung zu übernehmen? Unter der Voraussetzung, dass der Zeitrahmen (Abgabe 03/2026) realistisch ist, verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nMatrikel: [Nummer]\nAnhang: Exposé (2 S.), NDA-Bestätigung, Praktikumszeugnis",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_05",
+   "goethePart": "Schreiben T2",
+   "topic": "Stellungnahme: Projektverzögerung an Lenkungskreis (8D-Report)",
+   "promptDe": "Sie sind Projektleiter. Der Meilenstein M3 (SOP-Vorfeld) verschiebt sich um 6 Wochen. Grund: Lieferantenqualität (Bremssattel) + eigenes Versäumnis (späte Freigabe). Schreiben Sie den 8D-Report für den Lenkungskreis: D1-D8. (ca. 220–260 Wörter)",
+   "requiredRegister": "Formell, 8D-Struktur, Nominalstil, Kausalketten, Verantwortung, Maßnahmen",
+   "minWords": 220,
+   "targetCollocations": [
+    "D1: Teambildung – interdisziplinär (QS, Einkauf, Entwicklung, Lieferant)",
+    "D2: Problembeschreibung – 5W2H (Wer, Was, Wann, Wo, Warum, Wie, Wie viel)",
+    "D3: Sofortmaßnahmen – Lieferantenstopp, Nacharbeit, Sortierung",
+    "D4: Ursachenanalyse – 5-Why, Fischgrät (Material, Methode, Mensch, Maschine, Management, Milieu)",
+    "D5: Dauerhafte Korrektur – Lieferantenprozess, eigene Freigaberoutine",
+    "D6: Wirksamkeitsprüfung – PPAP, SPC, Cp/Cpk > 1,33",
+    "D7: Prävention – FMEA-Update, Lessons Learned, Lieferantenentwicklung",
+    "D8: Teamdank – formell, konkret",
+    "zwar … allerdings …",
+    "infolge eigener Versäumnisse…",
+    "Rechnung tragen der Terminsicherung"
+   ],
+   "trapCollocations": [
+    "Der Lieferant ist schuld…",
+    "Wir haben Pech gehabt…",
+    "Nächstes Mal besser…",
+    "Chef muss entscheiden…",
+    "Ist halt so…"
+   ],
+   "modelResponse": "Betreff: 8D-Report – Verspätung Meilenstein M3 (SOP-Vorfeld) um 6 Wochen\n\nD1 Teambildung: Interdisziplinäres Team (QS-Leitung, Strateg. Einkauf, Entwicklungsleiter Fahrwerk, Lieferanten-QM Brembo).\n\nD2 Problembeschreibung (5W2H): Wer: Brembo (Bremssattel VA). Was: Maßabweichung Kolbenbohrung +0,03 mm (Spezifikation ±0,01 mm). Wann: Entdeckt Wareneingang 14.10.2024, Charge B-2024-44. Wo: Werk Stuttgart, Linie 3. Warum: Schleifprozess instabil (Cpk 0,82). Wie: 100 % Sortierung, Nachschleifen. Wie viel: 2.400 Sätze betroffen, 6 Wochen Verzögerung M3.\n\nD3 Sofortmaßnahmen: Lieferstopp Charge B-2024-44. 100 % Sortierung vor Ort (Brembo). Nachschleifen kapazitär limitiert → Engpass. Eigene Fertigung: Pufferbestand 300 Sätze aktiviert.\n\nD4 Ursachenanalyse (5-Why): 1. Kolbenbohrung außerhalb Toleranz. 2. Schleifradverschleiß ungleichmäßig. 3. Dressierzyklus nicht an Verschleiß angepasst. 4. SPC-Regelkarte nicht geführt (Cpk < 1,0 seit 07/2024 unbemerkt). 5. Eigene Freigabe APQP Phase 3 (PPAP) ohne SPC-Nachweis erfolgt – eigenes Versäumnis.\n\nD5 Dauerhafte Korrektur: Lieferant: SPC-Pflicht (Cpk > 1,33), Dressieradaptiv, wöchentlicher Bericht. Eigenhaus: Freigaberoutine ergänzt um SPC-Nachweis, Lieferanten-Audit Q4/2024.\n\nD6 Wirksamkeitsprüfung: PPAP Level 3 neu, SPC-live im Wareneingang, Cp/Cpk > 1,33 über 3 Chargen.\n\nD7 Prävention: FMEA Bremssattel aktualisiert (RPN 120 → 45). Lessons Learned: „Keine PPAP-Freigabe ohne SPC-Reife“. Lieferantenentwicklungsprogramm Q1/2025.\n\nD8 Teamdank: Besonderer Dank an QS Wareneingang (Fr. Schmidt) für frühzeitige Entdeckung – verhinderte Serieneinbau.\n\nZwar trug der Lieferant die Hauptursache, allerdings bleibt die eigene späte Freigabe nicht von der Hand zu weisen. Rechnung zu tragen der Terminsicherung: Pufferbestand erhöht, parallele Qualifizierung Zweitquelle (Akebono) gestartet.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "c1_texttype_health",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "FORUMSBEITRAG",
+   "topic": "Digitale Termine: bequem, aber für wen?",
+   "promptDe": "KI-generiert · Fiktive Situation: In einem Stadtteilforum schreibt Lea, die telefonische Anmeldung in ihrer Hausarztpraxis solle ganz durch ein Onlineportal ersetzt werden. Karim begrüßt kürzere Warteschleifen, warnt aber vor neuen Hürden für Menschen ohne sicheren Internetzugang. Welche Funktionen das Portal genau bietet, ist noch offen.\n\nSchreib einen Forumsbeitrag von 300–350 Wörtern. Sprich die anderen Mitglieder passend an, greife beide Beiträge konkret auf und entwickle eine eigene Position. Unterscheide einen organisatorischen Vorteil von einer möglichen Zugangshürde. Unterbreite einen umsetzbaren Vorschlag mit einer Bedingung für die Erprobung. Schließe mit einer echten Frage, die andere zum Weiterdiskutieren einlädt. Gib keine medizinischen Ratschläge und erfinde keine Eigenschaften des Portals.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Zugewandt, persönlich und argumentativ; Du-Anrede im Forum. Kein Behördenbrief und kein werbender Text.",
+   "minWords": 300,
+   "targetCollocations": [
+    "einen Einwand aufgreifen",
+    "den Zugang zu etwas erleichtern",
+    "unter der Voraussetzung, dass"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Ein Blick auf Digitale Termine: bequem, aber für wen? zeigt: KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nHallo zusammen, ich kann Leas Wunsch nach einer einfacheren Anmeldung gut nachvollziehen. Wenn sich ein Termin ohne Warteschleife vereinbaren lässt, ist das für viele Menschen eine Entlastung. Karim weist allerdings auf einen Punkt hin, der in der Begeisterung für digitale Lösungen leicht untergeht: Ein zusätzlicher bequemer Zugang ist etwas anderes als die Abschaffung aller anderen Zugänge. Gerade weil wir die Funktionen des Portals noch nicht kennen, halte ich ein abschließendes Urteil für verfrüht. Mein Vorschlag wäre deshalb eine befristete Erprobung, während der die telefonische Anmeldung erhalten bleibt. Ausgewertet werden sollte anschließend nicht nur, wie häufig das Portal genutzt wurde, sondern auch, welche Schwierigkeiten aufgetreten sind. Welche Erfahrungen müsste die Praxis aus eurer Sicht sammeln, bevor sie über den nächsten Schritt entscheidet?",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  },
+  {
+   "id": "c1_texttype_housing",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "EROERTERUNG",
+   "topic": "Gemeinschaftsraum oder zusätzliche Wohnung?",
+   "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Wohnungsgenossenschaft könnte einen ungenutzten Raum entweder als Treffpunkt herrichten oder in eine zusätzliche Wohnung umbauen. Beides ist nach dem vorgegebenen Szenario grundsätzlich möglich; Kosten und Nachfrage wurden noch nicht abschließend ermittelt.\n\nVerfasse eine abwägende Erörterung von 300–380 Wörtern für das Mitgliedermagazin. Formuliere zuerst das Entscheidungsproblem. Entwickle für beide Möglichkeiten je ein starkes Argument samt Begründung und einer Einschränkung. Lege offen, nach welchen Kriterien du abwägst. Ziehe ein begründetes, gegebenenfalls bedingtes Fazit. Nenne die Informationen, die vor einer tatsächlichen Entscheidung noch fehlen. Erfinde weder Mietrecht noch Kostenschätzungen.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Sachlich, differenziert und leserorientiert. Einleitung, geordneter Hauptteil, abgewogenes Fazit; keine Briefanrede.",
+   "minWords": 300,
+   "targetCollocations": [
+    "für etwas sprechen",
+    "gegenüber etwas ins Gewicht fallen",
+    "unter Abwägung der Interessen"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Wer gemeinschaftsraum oder zusätzliche wohnung? kritisch verfolgt, erkennt schnell: KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nOb aus dem freien Raum eine Wohnung oder ein Treffpunkt werden sollte, lässt sich nicht allein mit dem Hinweis auf einen grundsätzlich sinnvollen Zweck entscheiden. Für eine zusätzliche Wohnung spricht, dass sie unmittelbar Wohnraum schaffen würde. Wie stark dieses Argument wiegt, hängt allerdings unter anderem von der tatsächlichen Nachfrage und dem erforderlichen Umbau ab. Ein Gemeinschaftsraum könnte dagegen Kontakte ermöglichen, die im Alltag nicht von selbst entstehen. Auch dieser Nutzen ist nicht schon dadurch gesichert, dass ein Raum bereitsteht. Ohne ein tragfähiges Nutzungskonzept drohte er erneut leer zu bleiben. Entscheidend ist daher der Vergleich konkreter Nutzungsmöglichkeiten, nicht die Gegenüberstellung einer greifbaren Wohnung mit einem bloß erhofften Gemeinschaftsgefühl. Bevor die Mitglieder abstimmen, sollten für beide Varianten nachvollziehbare Angaben zu Aufwand, Bedarf und langfristiger Betreuung vorliegen.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  },
+  {
+   "id": "c1_texttype_media",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "KOMMENTAR",
+   "topic": "Muss jede öffentliche Debatte sofort entschieden werden?",
+   "promptDe": "KI-generiert · Fiktive Situation: Eine Lokalredaktion hat einen umstrittenen Beitrag nach neuen Hinweisen ergänzt. Im fiktiven Leserforum wird ihr deshalb sowohl mangelnde Sorgfalt als auch unnötiges Zurückrudern vorgeworfen. Der genaue Gegenstand der ursprünglichen Meldung ist für diese Aufgabe nicht relevant.\n\nSchreib einen pointierten Kommentar von 300–350 Wörtern zur Frage, woran verantwortlicher Umgang mit vorläufigen Informationen erkennbar ist. Vertritt eine klare These, erläutere einen möglichen Einwand und entgegne ihm fair. Unterscheide begründete Korrektur, bloßen Meinungswechsel und Verschleierung eines Fehlers. Schließe mit einem konkreten Maßstab für redaktionelles Handeln. Unterstelle niemandem Absichten, für die das Szenario keinen Beleg enthält.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Journalistisch, prägnant und erkennbar wertend, aber ohne persönliche Abwertung. Überschrift und pointierter Schluss statt Briefschluss.",
+   "minWords": 300,
+   "targetCollocations": [
+    "eine Aussage richtigstellen",
+    "Transparenz herstellen",
+    "einem Einwand Rechnung tragen"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Die Debatte um Muss jede öffentliche Debatte sofort entschieden werden? wird meist mit Paradigmen geführt – selten mit Befunden. KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nWer eine Meldung korrigiert, gesteht nicht zwangsläufig journalistisches Versagen ein. Entscheidend ist vielmehr, ob die Redaktion erkennbar macht, was zuvor unzutreffend oder unvollständig war und auf welcher Grundlage sie die Darstellung ändert. Natürlich kann der Verweis auf einen laufenden Erkenntnisprozess auch zur Ausrede werden. Wer regelmäßig ungeprüfte Behauptungen veröffentlicht und spätere Ergänzungen als besondere Offenheit verkauft, wird damit berechtigte Kritik kaum entkräften. Daraus folgt jedoch nicht, dass eine einmal veröffentlichte Aussage um jeden Preis verteidigt werden müsste. Gerade das würde die Bindung an überprüfbare Tatsachen durch die Sorge um das eigene Ansehen ersetzen. Der Maßstab sollte deshalb weder Fehlerlosigkeit noch demonstrative Unbeirrbarkeit sein, sondern nachvollziehbare Sorgfalt vor der Veröffentlichung und eine sichtbar begründete Korrektur danach.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  },
+  {
+   "id": "c1_texttype_academic",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "WISSENSCHAFTLICHE_STELLUNGNAHME",
+   "topic": "Was belegt eine freiwillige Befragung?",
+   "promptDe": "KI-generiert · Fiktive Situation: In einem Seminar wird eine fiktive freiwillige Onlinebefragung diskutiert. Die Teilnehmenden bewerten ein neues Lernangebot überwiegend positiv. Wie viele Personen nicht teilgenommen haben und welche Erfahrungen sie gemacht haben, ist unbekannt. Die Verfasser des Kurzberichts leiten daraus einen Erfolg für alle Studierenden ab.\n\nVerfasse eine wissenschaftsnahe Stellungnahme von 300–380 Wörtern. Gib den beobachteten Befund quellenbezogen wieder. Prüfe, ob die Schlussfolgerung über alle Studierenden gedeckt ist. Erläutere mindestens eine alternative Erklärung für das positive Ergebnis und schlage eine geeignete zusätzliche Datenerhebung vor. Unterscheide dabei systematisch Beobachtung, Deutung und offene Frage. Vermeide erfundene Prozentwerte und pauschale Aussagen, die Befragung sei wertlos.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Sachlich, vorsichtig und begrifflich genau; Quellenzuordnung und begrenzte Aussagen statt unnötig komplizierter Formulierungen.",
+   "minWords": 300,
+   "targetCollocations": [
+    "die Aussagekraft begrenzen",
+    "Rückschlüsse auf etwas zulassen",
+    "einer zusätzlichen Prüfung bedürfen"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Solange die Zahlen fehlen, bleibt alles Behauptung: KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nDem Kurzbericht zufolge bewerten die befragten Personen das Lernangebot überwiegend positiv. Dieser Befund ist zunächst auf die tatsächlich Antwortenden zu beziehen. Die weitergehende Aussage, das Angebot sei für alle Studierenden erfolgreich, wird dadurch nicht hinreichend gestützt. Da die Teilnahme freiwillig war, lässt sich nicht ausschließen, dass sich besonders zufriedene oder besonders engagierte Personen häufiger beteiligt haben. Ebenso wäre denkbar, dass unzufriedene Studierende ihre Erfahrungen auf anderen Wegen mitgeteilt haben. Diese Möglichkeiten widerlegen das positive Ergebnis nicht; sie begrenzen seine Übertragbarkeit. Eine zusätzliche, gezielte Befragung bisher nicht erreichter Gruppen könnte helfen, die Lücke einzugrenzen. Dabei müsste offengelegt werden, welche Personen weiterhin fehlen. Auch eine erweiterte Datenerhebung sollte somit nicht als Garantie vollständiger Repräsentativität dargestellt werden.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "UNIVERSITY",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  },
+  {
+   "id": "c1_texttype_administration",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "FORMELLE_ANFRAGE",
+   "topic": "Eine unklare Gebührenmitteilung klären",
+   "promptDe": "KI-generiert · Fiktive Situation: Du hast von einer fiktiven Einrichtung eine Gebührenmitteilung erhalten. Die Mitteilung nennt eine Leistung, die du in deinen Unterlagen nicht eindeutig zuordnen kannst. Eine Frist und eine Kontaktadresse sind angegeben. Ob die Forderung berechtigt ist, lässt sich aus den vorliegenden Informationen nicht entscheiden.\n\nSchreib eine formelle Anfrage von 300–350 Wörtern. Nenne den Anlass, stelle den Sachstand ohne Vorwurf dar und formuliere präzise, welche Unterlagen oder Erläuterungen du brauchst. Bitte um Auskunft zum Umgang mit der genannten Frist, ohne selbst eine Fristverlängerung oder Rechtswirkung zu behaupten. Begründe die Dringlichkeit und schließe mit einer klaren Bitte um Rückmeldung. Erfinde keine Aktenzeichen, Rechtsnormen oder Zusagen. Nutze Platzhalter für persönliche Angaben.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Höflich-formell mit Betreff, Anrede, nachvollziehbarem Anliegen und Grußformel. Die Sie-Anrede gilt dem fiktiven Adressaten, nicht dir als Lernendem.",
+   "minWords": 300,
+   "targetCollocations": [
+    "um Erläuterung bitten",
+    "sich auf eine Mitteilung beziehen",
+    "zur Klärung beitragen"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Ein Blick auf Eine unklare Gebührenmitteilung klären zeigt: KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nBetreff: Bitte um Erläuterung Ihrer Gebührenmitteilung [Datum]\n\nSehr geehrte Damen und Herren,\n\nich beziehe mich auf Ihre oben genannte Mitteilung. Die darin aufgeführte Leistung kann ich anhand meiner derzeit vorliegenden Unterlagen nicht eindeutig zuordnen. Ich möchte den Vorgang deshalb gern klären, bevor ich mich inhaltlich dazu äußere. Bitte teilen Sie mir mit, auf welchen konkreten Vorgang sich die berechnete Leistung bezieht und welche ergänzenden Unterlagen Sie mir hierzu zur Verfügung stellen können. Da in der Mitteilung eine Frist genannt wird, bitte ich außerdem um Auskunft, wie ich während der Klärung mit dieser Frist umgehen soll. Ich gehe nicht davon aus, dass meine Anfrage allein eine Änderung der Frist bewirkt. Für eine zeitnahe Rückmeldung wäre ich Ihnen daher dankbar.\n\nMit freundlichen Grüßen\n[Name]",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  },
+  {
+   "id": "c1_texttype_health_argument",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "ARGUMENTATIVER_GASTBEITRAG",
+   "topic": "Verständliche Gesundheitsinformationen",
+   "promptDe": "KI-generiert · Fiktive Situation: Eine fiktive Patienteninitiative plant einen Gastbeitrag. Sie möchte Fachbegriffe in Informationsblättern erklären lassen. Ein Redaktionsteam befürchtet, dass eine starke Vereinfachung wichtige Einschränkungen verschwinden lassen könnte. Es geht um die Verständlichkeit von Texten, nicht um eine konkrete Behandlung.\n\nVerfasse einen argumentativen Gastbeitrag von 300–380 Wörtern. Verbinde die beiden Anliegen, statt eines davon lächerlich zu machen. Erkläre an einem selbst erfundenen sprachlichen Beispiel den Unterschied zwischen Verständlichkeit und unzulässiger Gewissheit. Zeige, wie ein gestuftes Informationsangebot aussehen könnte. Benenne eine Grenze deines Vorschlags und ende mit einer konkreten Empfehlung für die Textredaktion. Gib keine medizinische Einschätzung.\n\nÜberarbeite anschließend deinen Text: Markiere die Hauptthese, prüfe die Bezüge zwischen den Absätzen und streiche unbelegte Verallgemeinerungen. Beurteile nicht nur die Grammatik, sondern auch Adressatenbezug, Argumentation und Textsorte.",
+   "requiredRegister": "Allgemein verständlich und genau; Fachbegriffe werden erklärt, Einschränkungen bleiben erhalten.",
+   "minWords": 300,
+   "targetCollocations": [
+    "einen Begriff erläutern",
+    "eine Einschränkung kenntlich machen",
+    "unterschiedlichen Bedürfnissen gerecht werden"
+   ],
+   "trapCollocations": [
+    "unbelegte Zahlen oder erfundene Quellen",
+    "pauschale Behauptungen über alle Betroffenen"
+   ],
+   "modelResponse": "Wer verständliche gesundheitsinformationen kritisch verfolgt, erkennt schnell: KI-generierter Musterabschnitt, kein vollständiger 300-Wörter-Text:\n\nVerständlichkeit und Genauigkeit sind keine Gegensätze. Problematisch wird eine Vereinfachung erst dann, wenn sie nicht nur die Form, sondern den Aussagegehalt verändert. Aus „Das Verfahren kann unter bestimmten Voraussetzungen geeignet sein“ darf deshalb nicht „Das Verfahren ist geeignet“ werden. Der zweite Satz ist kürzer, verschweigt aber sowohl die Unsicherheit als auch die Bedingungen. Sinnvoller wäre es, die Kernaussage zunächst in alltäglichen Worten zu erklären und anschließend offenzulegen, wovon sie abhängt. Ein kurzer Überblick könnte auf vertiefende Abschnitte verweisen, statt alle Einzelheiten in den ersten Absatz zu drängen. Damit wäre allerdings noch nicht gesichert, dass unterschiedliche Lesergruppen die Informationen tatsächlich verstehen. Eine Redaktion sollte ihre Texte deshalb nicht nur auf Kürze prüfen, sondern auch anhand konkreter Rückfragen erproben.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "GENERAL",
+   "difficulty": "C1",
+   "provenance": "KI-generiert"
+  }
+ ]
 }

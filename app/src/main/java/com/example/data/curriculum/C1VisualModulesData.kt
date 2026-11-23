@@ -402,7 +402,69 @@ object C1VisualModulesData {
                     keyInsight = "Partizipialattribute verdichten – wie Nominalstil, nur mit Bezug auf ein Nomen.",
                     microExampleDe = "Die bereits validierten Messwerte liegen vor.",
                     microExampleGloss = "The already validated measurement values are available.",
-                    commonTrap = "Partizip mit Adjektivendung deklinieren: ‚die beschlossenen Maßnahmen‘."
+                    commonTrap = "Partizip mit Adjektivendung deklinieren: ‚die beschlossenen Maßnahmen‘.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Welches Satzpaar unterscheidet Vorgang und Zustand korrekt?",
+                        options = listOf(
+                            "Der Bericht ist erstellt. / Der Bericht wird erstellt.",
+                            "Der Bericht wird erstellt. / Der Bericht ist erstellt.",
+                            "Der Bericht wird erstellt. / Der Bericht wird fertig."
+                        ),
+                        correctIndex = 1,
+                        feedback = "‚werden + Partizip II‘ nennt den Vorgang (etwas passiert gerade), ‚sein + Partizip II‘ den Zustand als Ergebnis. Satz 1 dreht die Reihenfolge um, Satz 3 verwechselt werden und sein.",
+                    )
+                )
+            )
+        ),
+        VisualLessonModule(
+            id = "mod_adjektiv",
+            pillar = C1Pillar.SATZGEFUEGE,
+            title = "Adjektivdeklination: stark, schwach, gemischt",
+            germanSubtitle = "Welche Endung? Es entscheidet der Artikel vor dem Nomen",
+            estimatedMinutes = 6,
+            keyVisualDiagram = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+            slides = listOf(
+                VisualSlide(
+                    id = "sl_adj_1",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 1,
+                    totalSlides = 2,
+                    headline = "Nach bestimmtem Artikel: die schwache Endung",
+                    subheadline = "Der Artikel zeigt schon Kasus – das Adjektiv braucht nur -e / -en",
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "das neue Konzept → Ich sehe das neue Konzept.",
+                    formulaAfter = "mit dem neuen Konzept · für die neue Kollegin",
+                    highlightRule = "der/die/das → Adjektiv: -e (Nom/Akk Sg) · -en (sonst)",
+                    keyInsight = "Schwach heißt: Der Artikel trägt die Kasusinformation, das Adjektiv darf bescheiden bleiben.",
+                    microExampleDe = "Die ausführliche Analyse überzeugt; wir arbeiten mit der ausführlichen Analyse weiter.",
+                    microExampleGloss = "The detailed analysis convinces; we continue working with the detailed analysis.",
+                    commonTrap = "Nach „dem“ nie die starke Endung anhängen: ‚mit dem neuen Konzept‘ bleibt schwach dekliniert."
+                ),
+                VisualSlide(
+                    id = "sl_adj_2",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 2,
+                    totalSlides = 2,
+                    headline = "Ohne Artikel: stark – und im Gemisch: genau hinsehen",
+                    subheadline = "Ohne Artikel übernimmt das Adjektiv die Endung; nach ein/kein/possessiv wird gemischt",
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "Frische Daten liegen vor. · ein frisches Datum",
+                    formulaAfter = "mit frischen Daten · keins der frischen Daten",
+                    highlightRule = "ohne Artikel → starke Endung · nach ein/kein → gemischt",
+                    keyInsight = "Gemischt heißt: Der unbestimmte Artikel verrät den Kasus nicht vollständig, deshalb greift das Adjektiv ein.",
+                    microExampleDe = "Reine Daten brauchen keine mühsame Nachbereitung; ein reines Protokoll genügt.",
+                    microExampleGloss = "Clean data need no tedious follow-up; a clean log suffices.",
+                    commonTrap = "Plural ohne Artikel ist stark: ‚frische Daten‘ – nicht ‚frischen Daten‘ im Nominativ.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Welche Form ist korrekt?",
+                        options = listOf(
+                            "Wir analysieren verlässliche Daten mit einem zuverlässigen Verfahren.",
+                            "Wir analysieren verlässliches Daten mit einem zuverlässiges Verfahren.",
+                            "Wir analysieren verlässliche Daten mit einem zuverlässiges Verfahren."
+                        ),
+                        correctIndex = 0,
+                        feedback = "Akkusativ Plural ohne Artikel → starke Endung ‚verlässliche Daten‘; ‚mit einem … Verfahren‘ ist gemischt (Dativ nach ‚einem‘) → schwach ‚zuverlässigen Verfahren‘. Die anderen Optionen mischen die Paradigmen.",
+                    )
                 )
             )
         )

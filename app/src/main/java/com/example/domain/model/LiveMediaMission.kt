@@ -10,5 +10,6 @@ fun asLiveMediaMission(mission: AuthenticListeningMission): MediaImmersionMissio
     keyCollocationsToCatch = emptyList(), spokenFeaturesNoteDe = "Aktuelle Folge beim Anbieter",
     checkQuestionDe = "", checkOptions = emptyList(), correctOptionIndex = 0,
     checkExplanationDe = "", activeReactionPromptDe = mission.speakingReactionPromptDe,
-    sampleSovereignReactionDe = ""
+    sampleSovereignReactionDe = "",
+    segmentStartSec = mission.segmentStartSec, segmentEndSec = mission.segmentEndSec
 )

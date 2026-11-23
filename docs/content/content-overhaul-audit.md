@@ -8,6 +8,14 @@ It supersedes the inventory guesses in older docs where they conflict.
 
 ## Executive summary
 
+> **UPDATE (WS02, 23 Nov 2026):** `s2-data` (Sport · U17-Passquoten) has been replaced by the new
+> unit `s2-psy-attention` (Psychologie/Arbeitswissenschaft: Fokus, Unterbrechung, Gewissheitsgrade;
+> wer/was-Relativsätze), closing the Psychologie=0 gap. All 27 remaining legacy units' EV/U-Youth/
+> Swabian context frames were re-contextualised across 11 domains; the eight `c1x-*` units received
+> real listening dialogues plus listening episodes (parity achieved, 36/36 units covered).
+> Unit/deck/episode counts: 36/36/36 unchanged; bridges 28→27 (s2-data bridge removed, no c1x book
+> bridges added — lesson mappings could not be verified without the physical books, so none were invented).
+
 The repository holds a substantial but **unevenly integrated** content system. The headline
 findings a serious C1 learner would notice:
 

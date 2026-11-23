@@ -28,6 +28,13 @@ import com.example.domain.model.asReadingPassage
 import com.example.domain.model.YearReleaseAuditReport
 
 class C1CurriculumRepository(context: Context? = null) {
+    companion object {
+        @Volatile private var instance: C1CurriculumRepository? = null
+        fun getInstance(): C1CurriculumRepository =
+            instance ?: synchronized(this) {
+                instance ?: C1CurriculumRepository().also { instance = it }
+            }
+    }
     private val bundle: LoadedRepoBundle by lazy { RepoBundleLoader.load(context) }
     private val yearExpansion: LoadedYearExpansion by lazy { YearExpansionLoader.load(context) }
     private val personalizedBundle: PersonalizedLibraryBundle by lazy { PersonalizedLibraryLoader.load(context) }
@@ -168,6 +175,9 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getModuleById(id: String): VisualLessonModule? =
         C1VisualModulesData.modules.find { it.id == id }
+
+    fun getModulesForPillar(pillar: C1Pillar): List<VisualLessonModule> =
+        C1VisualModulesData.modules.filter { it.pillar == pillar }
 
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
         C1VisualModulesData.modules.first { it.pillar == pillar }

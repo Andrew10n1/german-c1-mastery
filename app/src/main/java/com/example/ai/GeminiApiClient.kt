@@ -36,6 +36,7 @@ data class GeminiSpeechTurn(
 
 object GeminiApiClient {
     const val TEXT_MODEL = "gemini-3.8-flash"
+    const val TEXT_MODEL_FALLBACK = "gemini-3.5-flash"
     const val LIVE_MODEL = "gemini-3.8-live"
     const val TTS_MODEL = "gemini-3.8-flash-tts"
 
@@ -78,43 +79,56 @@ object GeminiApiClient {
                 .put("responseMimeType", "application/json")
                 .put("temperature", temperature))
 
-        val url = HttpUrl.Builder()
-            .scheme("https")
-            .host("generativelanguage.googleapis.com")
-            .addPathSegments("v1beta/models")
-            .addPathSegment("$model:generateContent")
-            .build()
-        val request = Request.Builder()
-            .url(url)
-            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
-            .post(body.toString().toRequestBody(jsonMediaType))
-            .build()
-        httpClient.newCall(request).execute().use { response ->
-            val responseBody = response.body?.string().orEmpty()
-            if (!response.isSuccessful) throw apiError(response.code, responseBody)
-            extractText(JSONObject(responseBody))
-                .takeIf(String::isNotBlank)
-                ?: throw IOException("Gemini returned an empty response.")
+        if (model == TEXT_MODEL) {
+            withTextFallback { m -> postGenerateJson(m, body) }
+        } else {
+            postGenerateJson(model, body)
         }
     }
+
+    private fun fallbackChain(): List<String> = listOf(TEXT_MODEL, TEXT_MODEL_FALLBACK)
+
+    internal suspend fun <T> withTextFallback(call: suspend (String) -> T): T {
+        var lastError: IOException? = null
+        for (model in fallbackChain()) {
+            try {
+                return call(model)
+            } catch (e: GeminiApiException) {
+                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                lastError = e
+            }
+        }
+        throw lastError ?: IOException("Gemini request failed.")
+    }
+
+    private suspend fun postGenerateJson(model: String, payload: JSONObject): String =
+        withContext(Dispatchers.IO) {
+            val url = HttpUrl.Builder()
+                .scheme("https")
+                .host("generativelanguage.googleapis.com")
+                .addPathSegments("v1beta/models")
+                .addPathSegment("$model:generateContent")
+                .build()
+            val request = Request.Builder()
+                .url(url)
+                .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+                .post(payload.toString().toRequestBody(jsonMediaType))
+                .build()
+            httpClient.newCall(request).execute().use { response ->
+                val responseBody = response.body?.string().orEmpty()
+                if (!response.isSuccessful) throw apiError(response.code, responseBody)
+                extractText(JSONObject(responseBody))
+                    .takeIf(String::isNotBlank)
+                    ?: throw IOException("Gemini returned an empty response.")
+            }
+        }
 
     suspend fun generateText(prompt: String): String = withContext(Dispatchers.IO) {
         val body = JSONObject()
             .put("contents", JSONArray().put(JSONObject()
                 .put("role", "user")
                 .put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
-        val request = Request.Builder()
-            .url(modelUrl(TEXT_MODEL, "generateContent"))
-            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
-            .post(body.toString().toRequestBody(jsonMediaType))
-            .build()
-        httpClient.newCall(request).execute().use { response ->
-            val responseBody = response.body?.string().orEmpty()
-            if (!response.isSuccessful) throw apiError(response.code, responseBody)
-            extractText(JSONObject(responseBody))
-                .takeIf(String::isNotBlank)
-                ?: throw IOException("Gemini returned an empty response.")
-        }
+        withTextFallback { model -> postGenerateJson(model, body) }
     }
 
     fun streamText(prompt: String, systemInstruction: String): Flow<String> = flow {
@@ -125,7 +139,21 @@ object GeminiApiClient {
             .put("systemInstruction", JSONObject()
                 .put("parts", JSONArray().put(JSONObject().put("text", systemInstruction))))
             .put("contents", contents)
-        val url = modelUrl(TEXT_MODEL, "streamGenerateContent")
+        var lastError: IOException? = null
+        for (model in fallbackChain()) {
+            try {
+                emitSseFrom(model, body)
+                return@flow
+            } catch (e: GeminiApiException) {
+                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                lastError = e
+            }
+        }
+        throw lastError ?: IOException("Gemini streaming request failed.")
+    }.flowOn(Dispatchers.IO)
+
+    private suspend fun kotlinx.coroutines.flow.FlowCollector<String>.emitSseFrom(model: String, body: JSONObject) {
+        val url = modelUrl(model, "streamGenerateContent")
             .newBuilder()
             .addQueryParameter("alt", "sse")
             .build()
@@ -142,7 +170,7 @@ object GeminiApiClient {
             }
             emitSseText(responseBody.source()) { chunk -> emit(chunk) }
         }
-    }.flowOn(Dispatchers.IO)
+    }
 
     suspend fun generateSpeech(
         turns: List<GeminiSpeechTurn>,
@@ -336,13 +364,15 @@ object GeminiApiClient {
         }
     }
 
-    private fun apiError(statusCode: Int, responseBody: String): IOException {
+    private fun apiError(statusCode: Int, responseBody: String): GeminiApiException {
         val message = runCatching {
             JSONObject(responseBody).optJSONObject("error")?.optString("message")
         }.getOrNull()?.takeIf(String::isNotBlank)
-        return IOException(message ?: "Gemini request failed (HTTP $statusCode).")
+        return GeminiApiException(statusCode, message ?: "Gemini request failed (HTTP $statusCode).")
     }
 }
+
+class GeminiApiException(val statusCode: Int, message: String) : IOException(message)
 
 class GeminiLiveSession internal constructor() {
     private val incoming = Channel<JSONObject>(Channel.UNLIMITED)

@@ -174,7 +174,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
 | Tap-word contextual panel (collocations/register/synonyms/mistakes) | PARTIAL | Tap lookup exists (precision verified); panel depth NOT ASSESSED. |
-| Comprehension question types (11 listed) | PARTIAL | Subset exists in beats. |
+| Comprehension question types (11 listed) | PARTIAL | Subset exists in beats. 23 Nov WS06: standalone reading library grew 6→8 passages (7 domains, new: PSYCHOLOGY_SOCIETY editorial 627 w, ENVIRONMENT_URBAN reportage 734 w), each with 6 tasks incl. IMPLICIT_MEANING, AUTHOR_TONE, VOCABULARY_IN_CONTEXT, TEXT_STRUCTURE, CROSS_TEXT_SYNTHESIS; honest KI-generiert source labels (no fabricated publishers/URLs). Library still 100% original/fictional by design — real licensed texts remain a human content decision. |
 
 ## 14 Vocabulary engine
 | Requirement | Status | Evidence / note |

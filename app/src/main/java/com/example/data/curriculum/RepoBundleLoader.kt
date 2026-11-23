@@ -142,7 +142,7 @@ object RepoBundleLoader {
             )
         }
 
-        // 3. Imprint Visual Lesson Decks (all 28 units)
+        // 3. Imprint Visual Lesson Decks (one per curriculum unit)
         val visualDecksByUnit = mutableMapOf<String, UnitVisualDeck>()
         val decksObj = root.optJSONObject("visualLessonDecks")
         if (decksObj != null) {
@@ -234,7 +234,7 @@ object RepoBundleLoader {
             }
         }
 
-        // 4. All 28 Communicative Curriculum Units across Stages 0..6
+        // 4. All Communicative Curriculum Units across Stages 0..6
         val unitsArr = root.getJSONArray("curriculumUnits")
         val units = mutableListOf<RepoCurriculumUnit>()
         val unitVocabCards = mutableListOf<C1VocabCard>()
