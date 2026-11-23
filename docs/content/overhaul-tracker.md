@@ -35,6 +35,16 @@ findings instead of fixing them; no fabricated sources; every change validated a
   for `s2-psy-attention` (UI code = out of WS02 scope; wire in WS08). `DiagnosticController.kt:1238`
   carries a stale "28 units" comment (engine = out of WS02 scope) — cosmetic only.
 
+## WS06 — Reading library
+- Status: **COMPLETE (standalone passages)**. Committed 23 Nov 2026.
+- Two new standalone passages close the audited domain gaps: `rp_psychology_07` (PSYCHOLOGY_SOCIETY,
+  EDITORIAL, 627 w) and `rp_environment_08` (ENVIRONMENT_URBAN, REPORTAGE_ANALYSIS, 734 w).
+- Both carry the honest source label (KI-generiert, fiktiv, keine übernommene Veröffentlichung) per
+  the authenticity rule; no fabricated publishers/URLs. Each has 6 comprehension tasks incl.
+  implicit meaning, author tone, vocabulary-in-context, text structure and cross-text synthesis.
+- Standalone library now 8 passages / 7 domains (was 6 / 6, automotive-heavy per audit).
+- Word counts synchronized to actual text length; JSON validated; integrity tests pass.
+
 ## WS03 — Grammar rebuild
 - Status: PENDING. Note: `d9e20dd` (Windows machine) already added Relativsatz/Passiv visual
   modules — verify against current code before re-fixing.

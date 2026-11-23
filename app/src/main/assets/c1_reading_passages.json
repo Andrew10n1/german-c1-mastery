@@ -1,508 +1,676 @@
 {
-  "readingPassages": [
+ "readingPassages": [
+  {
+   "id": "rp_academic_01",
+   "domain": "ACADEMIC_RESEARCH",
+   "textType": "SCIENTIFIC_ARTICLE",
+   "cefrLevel": "C1",
+   "wordCount": 628,
+   "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+   "title": "Thermomanagement bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze",
+   "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nEine fiktive Entwicklungsgruppe untersucht für diesen Lerntext eine kompakt gebaute Leistungselektronik in einem 800-Volt-Fahrzeug. Die gewählten Zahlen sind erfundene Versuchsdaten, keine Ergebnisse einer realen Hochschule oder Veröffentlichung. Im betrachteten Entwurf soll die höhere Spannung große Ladeleistungen bei begrenztem Strom ermöglichen. Zugleich sind engere Einbauräume vorgesehen. Damit stellt sich für die Gruppe die Frage, ob sich elektrische Vorteile und thermische Anforderungen gemeinsam beherrschen lassen. Eine höhere Systemspannung allein legt weder die Ladezeit noch die Zahl der Kühlkreisläufe fest; entscheidend sind im beschriebenen Beispiel die gesamte Auslegung und die Betriebsbedingungen. Die Gruppe vergleicht deshalb ihren neuen Entwurf mit einem weniger kompakten Referenzsystem. Für die untersuchte Bauform schlägt sie getrennte Kühlpfade und eine abgestimmte Regelung vor, ohne daraus eine allgemeine Pflicht für sämtliche 800-Volt-Systeme abzuleiten. Der folgende Bericht erläutert die Annahmen dieses vereinfachten, erfundenen Vergleichs.\n\nDie Ursachen der verschärften Lage liegen weniger in den Halbleitern selbst als in ihrer Einbausituation. Eine für diese Übung erfundene Simulationsstudie ergibt unter den gewählten Annahmen, dass die maximale Junction-Temperatur der SiC-MOSFETs im Inverter unter WLTP-Lastzyklen um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen, sofern die Kühlmitteltemperatur nicht abgesenkt wird. Dieser Anstieg resultiert, wie die fiktiven Autoren ausdrücklich betonen, nicht aus höheren spezifischen Verlusten der Wide-Bandgap-Halbleiter; im Gegenteil weisen SiC-MOSFETs bei gleicher Sperrspannung deutlich geringere Schaltverluste auf. Der eigentliche Treiber ist die kompaktere Bauform der Leistungselektronik bei gleichzeitig gestiegener Leistungsdichte: Eine geringere oder allenfalls gleiche Verlustenergie trifft auf eine kleinere wirksame Fläche, sodass der Wärmefluss pro Flächeneinheit wächst und der thermische Widerstand zwischen Chip und Kühlmedium an Einfluss gewinnt. Wer die Auslegung allein an den Datenblattwerten der Halbleiter festmacht, unterschätzt daher die tatsächliche thermische Belastung im Fahrzeugsystem. Hinzu kommt, dass die Alterungsgeschwindigkeit der Chips mit der Temperatur überproportional steigt: Schon wenige Kelvin höhere mittlere Sperrschichttemperatur verkürzen die erreichbare Lebensdauer spürbar, weshalb konservative Temperaturmargen die bislang übliche, aber teure Antwort auf unsichere Modelle waren.\n\nVor diesem Befund schlagen die Autoren ein hierarchisches Regelkonzept vor, das die Kühlung nicht länger als starres Nebenaggregat, sondern als aktiv geführtes Teilsystem begreift. Auf der untersten Ebene regeln lokale PID-Controller die Volumenströme in den einzelnen Kühlkreisläufen und halten die vorgegebenen Solltemperaturen mit hoher Dynamik ein. Die mittlere Ebene koordiniert über einen Model-Predictive-Control-Ansatz die Wärmeverteilung zwischen den Kreisläufen; sie berücksichtigt die aktuelle Fahrsituation und die Ladezustände und kann dank ihres prädiktiven Charakters thermische Spitzen antizipieren, etwa vor einem absehbaren Schnellladevorgang oder einer Passfahrt mit hoher Dauerleistung. Erschwerend wirkt dabei, dass die Leistungselektronik thermisch mit weiteren Verbrauchern konkurriert, namentlich mit der Beheizung des Innenraums und der Konditionierung der Batterie; die mittlere Ebene muss diese Ansprüche gegen die Anforderungen der Antriebskühlung abwägen, ohne die Fahrsicherheit oder den Ladekomfort zu beeinträchtigen. Die oberste Ebene schließlich optimiert die Gesamtenergiebilanz des Thermosystems im Konfliktfeld zwischen Reichweite, Ladegeschwindigkeit und Bauteillebensdauer, indem sie abwägt, wann ein kühleres Bauteil den Energieaufwand der Kühlung rechtfertigt und wann eine zeitlich begrenzte Temperaturerhöhung die sparsamere Entscheidung darstellt.\n\nDie im Beispiel angenommenen Prüfstandsversuche bestätigen die Simulationsergebnisse weitgehend; die Messkampagnen wurden unter kontrollierten Umgebungsbedingungen wiederholt und erwiesen sich als gut reproduzierbar. Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, während der Energiebedarf für die Kühlung um 15 % reduziert wurde. Kritisch anzumerken bleibt jedoch, dass die Regelgüte stark von der Genauigkeit der thermischen Ersatzmodelle abhängt: Insbesondere die Kontaktwiderstände zwischen Halbleiterchip und Kühlkörper weisen in der Serienfertigung im gewählten Beispieldatensatz Streuungen von ±25 % um einen Referenzwert auf, die in der Simulation bislang nur unzureichend abgebildet werden. Künftige Arbeiten müssen daher Ansätze entwickeln, die diese Streuung entweder messtechnisch im Fahrzeug erfassen oder in der Modellbildung als Unsicherheitsgröße explizit berücksichtigen. Erst dann lässt sich belastbar beurteilen, ob die nachgewiesenen Einsparungen auch über die gesamte Bandbreite der Serienstreuung hinweg robust Bestand haben.",
+   "comprehensionTasks": [
     {
-      "id": "rp_academic_01",
-      "domain": "ACADEMIC_RESEARCH",
-      "textType": "SCIENTIFIC_ARTICLE",
-      "cefrLevel": "C1",
-      "wordCount": 628,
-      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
-      "title": "Thermomanagement bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze",
-      "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nEine fiktive Entwicklungsgruppe untersucht für diesen Lerntext eine kompakt gebaute Leistungselektronik in einem 800-Volt-Fahrzeug. Die gewählten Zahlen sind erfundene Versuchsdaten, keine Ergebnisse einer realen Hochschule oder Veröffentlichung. Im betrachteten Entwurf soll die höhere Spannung große Ladeleistungen bei begrenztem Strom ermöglichen. Zugleich sind engere Einbauräume vorgesehen. Damit stellt sich für die Gruppe die Frage, ob sich elektrische Vorteile und thermische Anforderungen gemeinsam beherrschen lassen. Eine höhere Systemspannung allein legt weder die Ladezeit noch die Zahl der Kühlkreisläufe fest; entscheidend sind im beschriebenen Beispiel die gesamte Auslegung und die Betriebsbedingungen. Die Gruppe vergleicht deshalb ihren neuen Entwurf mit einem weniger kompakten Referenzsystem. Für die untersuchte Bauform schlägt sie getrennte Kühlpfade und eine abgestimmte Regelung vor, ohne daraus eine allgemeine Pflicht für sämtliche 800-Volt-Systeme abzuleiten. Der folgende Bericht erläutert die Annahmen dieses vereinfachten, erfundenen Vergleichs.\n\nDie Ursachen der verschärften Lage liegen weniger in den Halbleitern selbst als in ihrer Einbausituation. Eine für diese Übung erfundene Simulationsstudie ergibt unter den gewählten Annahmen, dass die maximale Junction-Temperatur der SiC-MOSFETs im Inverter unter WLTP-Lastzyklen um bis zu 18 Kelvin höher liegt als bei vergleichbaren Si-basierten 400-Volt-Systemen, sofern die Kühlmitteltemperatur nicht abgesenkt wird. Dieser Anstieg resultiert, wie die fiktiven Autoren ausdrücklich betonen, nicht aus höheren spezifischen Verlusten der Wide-Bandgap-Halbleiter; im Gegenteil weisen SiC-MOSFETs bei gleicher Sperrspannung deutlich geringere Schaltverluste auf. Der eigentliche Treiber ist die kompaktere Bauform der Leistungselektronik bei gleichzeitig gestiegener Leistungsdichte: Eine geringere oder allenfalls gleiche Verlustenergie trifft auf eine kleinere wirksame Fläche, sodass der Wärmefluss pro Flächeneinheit wächst und der thermische Widerstand zwischen Chip und Kühlmedium an Einfluss gewinnt. Wer die Auslegung allein an den Datenblattwerten der Halbleiter festmacht, unterschätzt daher die tatsächliche thermische Belastung im Fahrzeugsystem. Hinzu kommt, dass die Alterungsgeschwindigkeit der Chips mit der Temperatur überproportional steigt: Schon wenige Kelvin höhere mittlere Sperrschichttemperatur verkürzen die erreichbare Lebensdauer spürbar, weshalb konservative Temperaturmargen die bislang übliche, aber teure Antwort auf unsichere Modelle waren.\n\nVor diesem Befund schlagen die Autoren ein hierarchisches Regelkonzept vor, das die Kühlung nicht länger als starres Nebenaggregat, sondern als aktiv geführtes Teilsystem begreift. Auf der untersten Ebene regeln lokale PID-Controller die Volumenströme in den einzelnen Kühlkreisläufen und halten die vorgegebenen Solltemperaturen mit hoher Dynamik ein. Die mittlere Ebene koordiniert über einen Model-Predictive-Control-Ansatz die Wärmeverteilung zwischen den Kreisläufen; sie berücksichtigt die aktuelle Fahrsituation und die Ladezustände und kann dank ihres prädiktiven Charakters thermische Spitzen antizipieren, etwa vor einem absehbaren Schnellladevorgang oder einer Passfahrt mit hoher Dauerleistung. Erschwerend wirkt dabei, dass die Leistungselektronik thermisch mit weiteren Verbrauchern konkurriert, namentlich mit der Beheizung des Innenraums und der Konditionierung der Batterie; die mittlere Ebene muss diese Ansprüche gegen die Anforderungen der Antriebskühlung abwägen, ohne die Fahrsicherheit oder den Ladekomfort zu beeinträchtigen. Die oberste Ebene schließlich optimiert die Gesamtenergiebilanz des Thermosystems im Konfliktfeld zwischen Reichweite, Ladegeschwindigkeit und Bauteillebensdauer, indem sie abwägt, wann ein kühleres Bauteil den Energieaufwand der Kühlung rechtfertigt und wann eine zeitlich begrenzte Temperaturerhöhung die sparsamere Entscheidung darstellt.\n\nDie im Beispiel angenommenen Prüfstandsversuche bestätigen die Simulationsergebnisse weitgehend; die Messkampagnen wurden unter kontrollierten Umgebungsbedingungen wiederholt und erwiesen sich als gut reproduzierbar. Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, während der Energiebedarf für die Kühlung um 15 % reduziert wurde. Kritisch anzumerken bleibt jedoch, dass die Regelgüte stark von der Genauigkeit der thermischen Ersatzmodelle abhängt: Insbesondere die Kontaktwiderstände zwischen Halbleiterchip und Kühlkörper weisen in der Serienfertigung im gewählten Beispieldatensatz Streuungen von ±25 % um einen Referenzwert auf, die in der Simulation bislang nur unzureichend abgebildet werden. Künftige Arbeiten müssen daher Ansätze entwickeln, die diese Streuung entweder messtechnisch im Fahrzeug erfassen oder in der Modellbildung als Unsicherheitsgröße explizit berücksichtigen. Erst dann lässt sich belastbar beurteilen, ob die nachgewiesenen Einsparungen auch über die gesamte Bandbreite der Serienstreuung hinweg robust Bestand haben.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welche Lösung schlägt die fiktive Gruppe für die betrachtete Bauform vor?",
-          "options": [
-            "Die Kühlmitteltemperatur muss bei 800-Volt-Systemen generell deutlich abgesenkt werden.",
-            "SiC-MOSFETs verursachen höhere Schaltverluste als vergleichbare Silizium-Halbleiter.",
-            "Eine abgestimmte, mehrstufige Kühlregelung für die untersuchte kompakte Bauform.",
-            "800-Volt-Architekturen sind thermisch nicht beherrschbar und sollten verworfen werden."
-          ],
-          "correctIndex": 2,
-          "explanation": "Der Lerntext beschreibt einen konkreten, erfundenen Vergleich. Er leitet aus der Systemspannung allein keine universelle Kühlarchitektur ab."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welchen maximalen Temperaturunterschied nennt der erfundene WLTP-Vergleich?",
-          "options": [
-            "12 Kelvin höher bei 800-Volt-Systemen",
-            "25 Kelvin Streuung durch Kontaktwiderstände",
-            "15 Kelvin niedriger durch das Regelkonzept",
-            "Bis zu 18 Kelvin mehr im Vergleich."
-          ],
-          "correctIndex": 3,
-          "explanation": "Unter den gewählten fiktiven Bedingungen wird eine Erhöhung um bis zu 18 Kelvin genannt, nicht eine allgemeine Differenz aller Systeme."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum nennt der Text die kompaktere Bauform als Ursache für höhere Temperaturen, obwohl SiC-MOSFETs geringere Schaltverluste haben?",
-          "options": [
-            "Weil sich die Kühlmitteltemperatur technisch nicht weiter absenken lässt.",
-            "Weil SiC-MOSFETs in der Praxis doch höhere Verluste aufweisen als im Datenblatt angegeben.",
-            "Weil die Autoren einen systematischen Fehler in der Simulation vermuten.",
-            "Weil die kleinere wirksame Fläche bei hoher Leistungsdichte die Wärmeabfuhr erschwert."
-          ],
-          "correctIndex": 3,
-          "explanation": "Geringere spezifische Verluste bei höherer Leistungsdichte: der Wärmefluss pro Fläche wächst, also wird die Wärmeabfuhr schwieriger. Das ist der implizite Kausalzusammenhang."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚Streuungen von ±25 %‘ im Kontext der Kontaktwiderstände?",
-          "options": [
-            "Abweichungen bis zu 25 % nach oben und unten vom Referenzwert.",
-            "Ein Viertel aller Bauteile ist defekt und muss aussortiert werden.",
-            "Die Simulationswerte weichen insgesamt um 25 % von den Messwerten ab.",
-            "Die thermische Leitfähigkeit der verbauten Materialien schwankt um 25 %."
-          ],
-          "correctIndex": 0,
-          "explanation": "Im erfundenen Datensatz ist eine beidseitige Bandbreite um den angegebenen Referenzwert gemeint. Das ist weder eine Ausschussquote noch eine allgemeine Fertigungskennzahl."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der letzte Absatz im Textaufbau?",
-          "options": [
-            "Er widerlegt die Ergebnisse der mittleren Regelebene komplett und nachhaltig.",
-            "Er verbindet Validierung und kritische Limitation.",
-            "Er fasst die zentralen Aussagen der Einleitung noch einmal zusammen.",
-            "Er führt ein völlig neues, vom Rest unabhängiges Thema ein."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Schlussabsatz verbindet Prüfstands-Validierung mit der kritischen Anmerkung zur Modellgenauigkeit: Ergebnisse, Validierung, Limitation."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Wenn ein zweiter Text berichten würde, dass neue Diamond-Substrate die Kontaktwiderstandsstreuung auf ±5 % reduzieren: Welche Aussage des vorliegenden Textes würde dadurch direkt adressiert?",
-          "options": [
-            "Die Notwendigkeit getrennter Kühlkreisläufe für die Leistungselektronik.",
-            "Die Bedeutung der Kontaktwiderstandsstreuung für die Modellunsicherheit.",
-            "Die These, dass SiC-MOSFETs geringere Schaltverluste aufweisen.",
-            "Die Aussage zu den Vorteilen der 800-Volt-Architektur bei der Ladeleistung."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der hypothetische zweite Text würde eine kleinere Streuung nennen und damit die bezeichnete Unsicherheitsquelle betreffen. Ob das verbleibende Modell sie ausreichend abbildet, wäre weiterhin zu prüfen."
-        }
-      ]
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Lösung schlägt die fiktive Gruppe für die betrachtete Bauform vor?",
+     "options": [
+      "Die Kühlmitteltemperatur muss bei 800-Volt-Systemen generell deutlich abgesenkt werden.",
+      "SiC-MOSFETs verursachen höhere Schaltverluste als vergleichbare Silizium-Halbleiter.",
+      "Eine abgestimmte, mehrstufige Kühlregelung für die untersuchte kompakte Bauform.",
+      "800-Volt-Architekturen sind thermisch nicht beherrschbar und sollten verworfen werden."
+     ],
+     "correctIndex": 2,
+     "explanation": "Der Lerntext beschreibt einen konkreten, erfundenen Vergleich. Er leitet aus der Systemspannung allein keine universelle Kühlarchitektur ab."
     },
     {
-      "id": "rp_legal_02",
-      "domain": "LEGAL_ADMINISTRATIVE",
-      "textType": "ADMINISTRATIVE_CORRESPONDENCE",
-      "cefrLevel": "C1",
-      "wordCount": 657,
-      "source": "KI-generierter, vollständig fiktiver Lerntext. Keine echte Behörde, keine Rechtsberatung und kein amtlicher Bescheid.",
-      "title": "Fiktives Verwaltungsschreiben: Unterlagenstand und Nachforderung",
-      "text": "KI-generierter, vollständig fiktiver Lerntext. Die genannte Servicestelle, das Verfahren, die Termine und die Unterlagenanforderungen sind erfunden. Dieses Schreiben ist kein echter Bescheid, keine Rechtsberatung und kein Nachweis über Aufenthalt, Arbeit oder sonstige Berechtigungen.\n\nBetreff: Stand der Unterlagen zu einem fiktiven Antrag auf Teilnahmeförderung\nVorgangsnummer: ÜBUNG-204\n\nSehr geehrte antragstellende Person,\n\nIhre Unterlagen sind im Übungssystem angelegt. Mit diesem Schreiben informieren wir Sie über den dokumentierten Bearbeitungsstand und bitten um eine Ergänzung. Über die beantragte Förderung ist noch nicht entschieden. Bitte unterscheiden Sie deshalb die technische Eingangsbestätigung, den Stand der Vollständigkeitsprüfung und die spätere inhaltliche Entscheidung. Diese drei Schritte werden in unserem fiktiven Verfahren getrennt dokumentiert; keiner davon darf ohne Weiteres mit einem anderen gleichgesetzt werden.\n\n1. Bereits zugeordnete Unterlagen\n\nDem Vorgang sind das ausgefüllte Formular und die Kursanmeldung zugeordnet. Beide Dateien konnten geöffnet werden. Bei der Anmeldung ist allerdings eine ältere Kursbezeichnung hinterlegt. Das ist zunächst ein Zuordnungsproblem, kein festgestellter Ablehnungsgrund. Bitte geben Sie bei weiteren Nachrichten sowohl die Vorgangsnummer als auch die neue Kursbezeichnung an, damit die Sachbearbeitung die Unterlagen miteinander vergleichen kann. Senden Sie bereits vorliegende Dateien nicht mehrfach ohne Erläuterung, da dadurch unklar werden kann, welche Fassung gelten soll.\n\n2. Noch benötigte Ergänzung\n\nEs fehlt eine aktuelle Bestätigung des Arbeitgebers über den vorgesehenen Freistellungszeitraum. In der bisher gespeicherten Nachricht wird eine mündliche Zusage erwähnt; die angekündigte schriftliche Bestätigung ist dem Vorgang noch nicht zugeordnet. Bitte reichen Sie diese Unterlage bis zum 20. November im Übungspostfach nach. Für den hier beschriebenen Arbeitsablauf zählt der dokumentierte Eingang, nicht allein das Datum einer vorbereiteten Nachricht. Dieser Übungstermin sagt nichts über Fristen in einem wirklichen Verwaltungsverfahren aus.\n\nSollte die Bestätigung erst später vorliegen, teilen Sie dies bitte mit einer nachvollziehbaren Begründung mit. Aus einer solchen Mitteilung folgt in diesem fiktiven Fall noch keine bewilligte Friständerung. Die zuständige Person muss prüfen und rückmelden, wie weiter verfahren wird. Vermeiden Sie deshalb die Annahme, eine unbeantwortete Bitte sei bereits genehmigt. Bewahren Sie eine Kopie Ihrer Nachricht auf und kennzeichnen Sie gegebenenfalls, welche frühere Angabe Sie korrigieren möchten.\n\n3. Übermittlung und Bestätigung\n\nVerwenden Sie im Übungspostfach den Betreff „Ergänzung zu ÜBUNG-204“. Die Datei soll vollständig und lesbar sein. Nach dem Hochladen zeigt das System einen Eintrag mit Dateiname und Eingangszeit an. Kontrollieren Sie diesen Eintrag und vergleichen Sie ihn mit der tatsächlich ausgewählten Datei. Die Anzeige bestätigt in diesem Beispiel den technischen Eingang, nicht die inhaltliche Eignung der Bestätigung. Ein Versandvermerk auf Ihrem eigenen Gerät belegt dagegen zunächst nur den dort festgehaltenen Sendevorgang.\n\nFalls die Datei nicht im Eintrag erscheint, beschreiben Sie den beobachteten Fehler und fragen Sie nach einer geeigneten Übermittlungsmöglichkeit. Behaupten Sie nicht vorsorglich, eine bestimmte Stelle habe die Unterlage verloren. Die Ursache kann aus einer fehlenden Anzeige allein nicht bestimmt werden. Eine sachliche Nachricht nennt den Zeitpunkt, den Dateinamen und das Ergebnis der eigenen Kontrolle; sie trennt Beobachtung und Vermutung.\n\n4. Vorläufiger Bearbeitungsstand\n\nDer Vermerk „Unterlagenprüfung offen“ bedeutet, dass die zugeordneten Angaben noch nicht abschließend geprüft wurden. Er ist weder eine Zusage noch eine Ablehnung der Förderung. Auch die vollständig eingegangene Arbeitgeberbestätigung würde für sich allein noch keine positive Entscheidung belegen. Über weitere Voraussetzungen enthält dieser Auszug keine Angaben. Ergänzen Sie die Lücken nicht mit vermuteten Regeln aus anderen Verfahren oder mit einer früheren Erfahrung, deren Bedingungen anders gewesen sein können.\n\n5. Rückfragen und weiteres Vorgehen\n\nBitte bündeln Sie zusammengehörige Rückfragen in einer Nachricht. Geben Sie an, auf welchen Abschnitt Sie sich beziehen und welche Information Sie benötigen. Änderungen des Kursnamens oder des beantragten Zeitraums sollten ausdrücklich als Änderung gekennzeichnet werden, damit nicht zwei widersprüchliche Fassungen nebeneinander stehen bleiben. Eine verständliche Alltagssprache ist dafür ausreichend; unklare Formeln und nicht überprüfte Paragraphen helfen bei der Zuordnung nicht.\n\nFür Fragen nach einem möglichen Rechtsbehelf oder einer tatsächlichen Frist in einem realen Fall wären das vollständige Originalschreiben und die einschlägigen Umstände erforderlich. Dieser Lerntext legt keine Verfahrensart fest und wahrt keine Frist. Die Übung besteht darin, den gegebenen Unterlagenstand genau wiederzugeben, den noch offenen Punkt zu erkennen und die passende Rückfrage zu formulieren.\n",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist die zentrale Funktion dieses fiktiven Schreibens?",
-          "options": [
-            "Eine endgültige Ablehnung samt feststehender Rechtsfolge offiziell bekannt geben.",
-            "Den Unterlagenstand erklären und eine Ergänzung erbitten, ohne schon zu entscheiden.",
-            "Eine bereits bewilligte Förderung mit allen Zahlungsdaten verbindlich bestätigen.",
-            "Eine allgemeine Anleitung für alle deutschen Verwaltungsverfahren veröffentlichen."
-          ],
-          "correctIndex": 1,
-          "explanation": "Das Schreiben trennt Eingang, Vollständigkeitsprüfung und Entscheidung ausdrücklich."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche Ergänzung wird im fiktiven Fall bis zum 20. November erbeten?",
-          "options": [
-            "Eine erneute Kopie des schon zugeordneten Formulars mit neuer Vorgangsnummer.",
-            "Die Arbeitgeberbestätigung zum geplanten Freistellungszeitraum.",
-            "Ein Zahlungsbeleg über eine im Auszug bereits bewilligte Kursförderung.",
-            "Eine Bescheinigung der Hochschule über das Ende eines Pflichtpraktikums."
-          ],
-          "correctIndex": 1,
-          "explanation": "Abschnitt 2 nennt die fehlende schriftliche Bestätigung. Der Termin ist ausschließlich Teil des erfundenen Falles."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Was bedeutet der Vermerk „Unterlagenprüfung offen“ im beschriebenen Ablauf?",
-          "options": [
-            "Die Förderung wurde endgültig abgelehnt, auch wenn dies nicht ausdrücklich dasteht.",
-            "Die Förderung wurde bereits zugesagt, lediglich ihre Auszahlung ist noch offen.",
-            "Eine offene Unterlagenprüfung, noch keine Förderentscheidung.",
-            "Die Arbeitgeberbestätigung ist entbehrlich, weil die Kursanmeldung geöffnet wurde."
-          ],
-          "correctIndex": 2,
-          "explanation": "Der Vermerk beschreibt den Bearbeitungsstand, keine positive oder negative Sachentscheidung."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet „nachreichen“ bei der fehlenden Arbeitgeberbestätigung?",
-          "options": [
-            "Eine aktuelle Entscheidung durch eine neue Vorgangsnummer ersetzen.",
-            "Eine schon vorhandene Unterlage wieder aus dem Verfahren zurückziehen.",
-            "Eine bereits bewilligte Förderung nach Ablauf der Frist auszahlen.",
-            "Eine bislang fehlende Unterlage später ergänzend einreichen."
-          ],
-          "correctIndex": 3,
-          "explanation": "Gemeint ist das ergänzende Einreichen eines zuvor fehlenden Dokuments."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der abschließende Hinweis auf reale Verfahren?",
-          "options": [
-            "Er bestätigt, dass das Übungsschreiben gegenüber allen Behörden als Nachweis verwendet wird.",
-            "Er ersetzt die fehlende Rechtsbehelfsbelehrung durch eine verbindliche Antragsentscheidung.",
-            "Er grenzt die Sprachübung von einer echten rechtlichen oder verfahrensbezogenen Prüfung ab.",
-            "Er bestimmt für alle tatsächlichen Bescheide eine gemeinsame neue Rechtsbehelfsfrist."
-          ],
-          "correctIndex": 2,
-          "explanation": "Der Hinweis verhindert, dass erfundene Anforderungen oder Termine auf einen echten Fall übertragen werden."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Ein zweiter Text zeigt nur einen Versandvermerk vom 18. November. Was bleibt im beschriebenen Ablauf zu klären?",
-          "options": [
-            "Ob die Förderung bereits endgültig bewilligt wurde und der Kurs ohne weiteres beginnt.",
-            "Ob die richtige Datei eingegangen und dem vorgesehenen Vorgang zugeordnet worden ist.",
-            "Ob mit dem Versand eine neue Vorgangsnummer für alle Unterlagen verbindlich entsteht.",
-            "Ob durch das bloße Absenden jede im Schreiben genannte Prüfung automatisch entfällt."
-          ],
-          "correctIndex": 1,
-          "explanation": "Ein Vermerk am eigenen Gerät beschreibt zunächst den Versand. Er ist nicht dasselbe wie der im Beispiel beschriebene Eingangseintrag."
-        }
-      ]
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welchen maximalen Temperaturunterschied nennt der erfundene WLTP-Vergleich?",
+     "options": [
+      "12 Kelvin höher bei 800-Volt-Systemen",
+      "25 Kelvin Streuung durch Kontaktwiderstände",
+      "15 Kelvin niedriger durch das Regelkonzept",
+      "Bis zu 18 Kelvin mehr im Vergleich."
+     ],
+     "correctIndex": 3,
+     "explanation": "Unter den gewählten fiktiven Bedingungen wird eine Erhöhung um bis zu 18 Kelvin genannt, nicht eine allgemeine Differenz aller Systeme."
     },
     {
-      "id": "rp_business_03",
-      "domain": "BUSINESS_CORPORATE",
-      "textType": "PROJECT_STATUS_REPORT",
-      "cefrLevel": "C1",
-      "wordCount": 626,
-      "source": "KI-generierter, fiktiver Projektbericht. Unternehmen, Versuchsdaten, Termine und Entscheidungswerte sind erfunden; keine anonymisierte interne Quelle.",
-      "title": "Monatsbericht Projekt E-Hybrid-Plattform Q3/2024: Meilenstein M4.2 - Risikoabschätzung Thermomanagement",
-      "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nAn: Lenkungskreis E-Hybrid-Plattform\nVon: Projektleitung Thermomanagement\nDatum: 28.10.2024\nBetreff: Status Meilenstein M4.2 (Thermische Validierung Inverter-Gen2) – Abweichungsanalyse und Entscheidungsvorlage\n\n1. Ausgangslage\nDer Meilenstein M4.2 (thermische Validierung des Inverter-Gen2 unter WLTP- und RDE-Bedingungen) war für KW 42/2024 terminiert. Die vollständige Messkampagne auf dem fiktiven Rollenprüfstand 4 konnte planmäßig abgeschlossen werden; alle prüfplanmäßigen Lastpunkte wurden angefahren und die Messtechnik vor Kampagnenbeginn kalibriert. Die Auswertung der Rohdaten zeigt jedoch eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells (GT-Suite v2024.1), die in ihrer Größenordnung die bisher angenommenen Modellunsicherheiten deutlich überschreitet. Da der Applikationsdatenstand auf diesen Vorhersagen aufbaut, ist die Abweichung nicht nur ein messtechnisches, sondern unmittelbar ein terminliches Problem.\n\n2. Messbefund\nBei maximaler Dauerleistung (180 kW DC-Link) über 1200 Sekunden liegt die gemessene Junction-Temperatur der SiC-MOSFETs im Mittel 14 K über dem Simulationswert. Die Abweichung ist reproduzierbar über fünf unabhängige Messläufe (Standardabweichung < 1,2 K) und daher nicht allein mit einem einzelnen Ausreißer zu erklären. Eine Sensitivitätsanalyse identifiziert als Haupttreiber die Unterschätzung der thermischen Kontaktwiderstände zwischen Modul und Kühlkörper im Modell um ca. 22 % gegenüber den gemessenen Werten der Vorserienteile. Sekundäre Einflussgrößen, etwa die Kühlmitteltemperatur und der Pumpenkennlinienverlauf, wurden gegengerechnet und tragen nur untergeordnet zur Gesamtabweichung bei. Die Temperaturerfassung selbst wurde durch eine redundante Sensorik abgesichert, sodass ein Messfehler als Ursache der Abweichung weitgehend ausgeschlossen werden kann.\n\n3. Auswirkung auf Folgeaktivitäten\nDie Überschreitung des thermischen Budgets hat folgende Konsequenzen:\n- Der für KW 44 geplante Meilenstein M5.1 (Freigabe Applikationsdatenstand B-Serie) kann nicht wie vorgesehen erfolgen, da die thermische Abregelung (Derating) bereits bei 85 % der maximalen Leistung eingreift. Eine Freigabe unter diesen Bedingungen würde einen Datensatz produzieren, der die spezifizierte Dauerleistung im Kundenbetrieb nicht hält und damit Gewährleistungs- und Image-Risiken erzeugt.\n- Die für Q4/2024 geplante Fahrzeug-Erprobung in Südeuropa (Hitzeland) ist gefährdet, sofern keine kurzfristige Kompensationsmaßnahme greift; ein Verzug würde dortige Saisonfenster gefährden und auf das Folgejahr verschieben.\n- Der Serienanlauf (SOP 03/2025) bleibt bei unverändertem Vorgehen gefährdet (Risikoklasse ROT nach internem Risikokatalog).\n\n4. Optionen zur Risikominimierung\nEs werden drei Alternativen zur Entscheidung vorgelegt, die sich in Wirktiefe, Zeitbedarf und Kosten deutlich unterscheiden und bewusst unterschiedliche Zeithorizonte abdecken:\n\nOption A (Kurzfristig): Applikative Derating-Verschiebung via Software-Update (Reduktion max. Leistung auf 165 kW für 1200 s). Die Maßnahme verlagert den Abregelungspunkt so, dass das thermische Budget eingehalten wird, ohne dass ein Bauteil getauscht werden müsste.\n- Vorteil: Sofort umsetzbar, keine Hardware-Änderung, Kosten < 50 TEUR.\n- Nachteil: Leistungsverlust 8,3 %, Kundenwahrnehmung negativ, Wettbewerbsnachteil gegenüber Wettbewerbsfahrzeugen der gleichen Klasse.\n\nOption B (Mittelfristig): Wechsel auf optimiertes Thermal Interface Material (TIM) mit 30 % geringerem thermischem Widerstand (Lieferantenqualifizierung läuft, Musterverfügbarkeit KW 48).\n- Vorteil: Chance auf 180 kW ohne grundsätzliche Architekturänderung; erneute Validierung erforderlich.\n- Nachteil: Qualifizierungsaufwand ca. 6 Wochen, Kosten ~350 TEUR, Lieferantenrisiko (Single Source), da bislang kein zweiter Anbieter qualifiziert ist.\n\nOption C (Strukturell): Neuentwicklung Kühlkörpergeometrie mit integriertem Heatpipe-System (Konzeptphase abgeschlossen, Prototypenverfügbarkeit KW 06/2025).\n- Vorteil: Nachhaltige Lösung, Reserve für künftige Leistungssteigerungen (Gen3).\n- Nachteil: Entwicklungszeit ~20 Wochen, Kosten ~1,2 MEUR, SOP-Verzug wahrscheinlich.\n\n5. Empfehlung\nDie Projektleitung empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung (Entscheidung bis 31.10.2024), parallele Beschleunigung von Option B als Target-Lösung für M5.1 (Entscheidung bis 29.11.2024 nach TIM-Musterergebnissen). Option C wird als strategische Option für Gen3 weiterverfolgt, aber nicht für SOP 03/2025 commitet. Diese Staffelung begrenzt den Kundennachteil auf das kleinstmögliche Zeitfenster, ohne die mittelfristige Leistungsfähigkeit der Plattform zu opfern.\n\n6. Entscheidungsbedarf\nDer Lenkungskreis wird um Entscheidung zu Option A (Brückenlösung) bis 31.10.2024 gebeten. Für Option B wird um vorläufiges Mandat zur Beschleunigung der Lieferantenqualifizierung gebeten (Budgetfreigabe 350 TEUR). Über Option C ist in dieser Sitzung nicht zu entscheiden; eine gesonderte Vorlage folgt mit der Gen3-Architekturplanung. Der nächste Statusbericht wird die Wirkung der beschlossenen Maßnahmen anhand aktualisierter Messdaten nachhalten.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Was ist der Kernkonflikt, der im Bericht beschrieben wird?",
-          "options": [
-            "Eine wiederholte Temperaturabweichung gefährdet M5.1 und den SOP.",
-            "Das Projekt ist budgetär vollständig außer Kontrolle geraten und wird gestoppt.",
-            "Der Lieferant der SiC-MOSFETs hat überraschend Insolvenz angemeldet.",
-            "Das Team am Rollenprüfstand befindet sich seit Wochen im Arbeitskampf."
-          ],
-          "correctIndex": 0,
-          "explanation": "Kernkonflikt: reproduzierbare 14-K-Abweichung, früheres Derating, gefährdete Meilensteine und SOP."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche Option empfiehlt die Projektleitung als sofortige Brückenlösung?",
-          "options": [
-            "Keine der Optionen; empfohlen wird ein Projektstopp.",
-            "Option C: die Neuentwicklung des Kühlkörpers mit Heatpipes.",
-            "Option B: der Wechsel auf ein optimiertes TIM-Material.",
-            "Option A: Softwarebegrenzung auf 165 kW."
-          ],
-          "correctIndex": 3,
-          "explanation": "Explizit im Text: 'Sofortige Umsetzung von Option A als Brückenlösung'."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum wird Option C trotz ‚nachhaltiger Lösung‘ nicht für den SOP 03/2025 commitet?",
-          "options": [
-            "Weil die Heatpipe-Technologie in der Praxis physikalisch nachweislich nicht funktioniert.",
-            "Weil die Kosten von 1,2 MEUR das gesamte Projektbudget sprengen würden.",
-            "Weil der Lenkungskreis Heatpipe-Systeme in Fahrzeugen grundsätzlich ablehnt.",
-            "Weil Entwicklungsdauer und spätes Prototypenfenster die SOP-Zusage unsicher machen."
-          ],
-          "correctIndex": 3,
-          "explanation": "Die Daten begründen ein Terminrisiko, keinen mathematischen Nachweis, dass jeder Termin im März ausgeschlossen ist."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚commitet‘ in ‚nicht für SOP 03/2025 commitet‘?",
-          "options": [
-            "Verbindlich zugesagt, eingeplant.",
-            "Auf unbestimmte Zeit vertagt.",
-            "Grundsätzlich abgelehnt, verworfen.",
-            "Von den Kosten entbunden, gestrichen."
-          ],
-          "correctIndex": 0,
-          "explanation": "Anglizismus des Projektmanagements: ‚commiten‘ = sich verbindlich festlegen, eine Lieferung zusagen."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Struktur folgt der Empfehlungsteil (Abschnitt 5)?",
-          "options": [
-            "Eine Risikomatrix aus Eintrittswahrscheinlichkeit und zu erwartender Schadenshöhe.",
-            "Problembeschreibung, dann Ursachenanalyse, dann ein Maßnahmenkatalog ohne Termine.",
-            "Sofortige Brücke und parallele Target-Lösung, jeweils mit Entscheidungstermin.",
-            "Eine Kosten-Nutzen-Analyse, die alle drei Optionen gleichrangig bewertet."
-          ],
-          "correctIndex": 2,
-          "explanation": "Abschnitt 5 staffelt: sofort Option A mit Termin, parallel Option B mit Termin nach Musterergebnis, Option C nur strategisch."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Ein zweiter Text (Lieferantenqualifizierungsbericht TIM) meldet: ‚Musterprüfung TIM-Charge 3: thermischer Widerstand 0,12 K/W (Soll: ≤ 0,15 K/W), Lieferfähigkeit ab KW 46 gesichert.‘ Wie ändert sich die Bewertung von Option B?",
-          "options": [
-            "Sie wird irrelevant, weil Option A nun dauerhaft ausreicht.",
-            "Sie wird risikoreicher, weil der Lieferant offenbar nicht liefern kann.",
-            "Gute Musterwerte und frühe Lieferung mindern das Risiko von B.",
-            "Sie entfällt, weil Option C das TIM-Konzept vollständig ersetzt."
-          ],
-          "correctIndex": 2,
-          "explanation": "Positiver Musterbericht: Sollwert unterschritten, KW 46 statt KW 48, Qualifizierung plausibler; Option B gewinnt an Attraktivität."
-        }
-      ]
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum nennt der Text die kompaktere Bauform als Ursache für höhere Temperaturen, obwohl SiC-MOSFETs geringere Schaltverluste haben?",
+     "options": [
+      "Weil sich die Kühlmitteltemperatur technisch nicht weiter absenken lässt.",
+      "Weil SiC-MOSFETs in der Praxis doch höhere Verluste aufweisen als im Datenblatt angegeben.",
+      "Weil die Autoren einen systematischen Fehler in der Simulation vermuten.",
+      "Weil die kleinere wirksame Fläche bei hoher Leistungsdichte die Wärmeabfuhr erschwert."
+     ],
+     "correctIndex": 3,
+     "explanation": "Geringere spezifische Verluste bei höherer Leistungsdichte: der Wärmefluss pro Fläche wächst, also wird die Wärmeabfuhr schwieriger. Das ist der implizite Kausalzusammenhang."
     },
     {
-      "id": "rp_policy_04",
-      "domain": "POLITICS_SOCIETY",
-      "textType": "CITIZEN_HEARING_REPORT",
-      "cefrLevel": "C1",
-      "wordCount": 615,
-      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
-      "title": "Kommunale Wärmeplanung: Beteiligungsverfahren, Kostenannahmen und offene Fragen",
-      "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nDie Stadtverwaltung hat am 12. Mai den Entwurf für den kommunalen Wärmeplan vorgestellt. Das Dokument beschreibt drei räumliche Transformationsgebiete und legt einen Zeithorizont bis 2045 fest. Für 38 Prozent der Gebäude, überwiegend Mehrfamilienhäuser in innerstädtischen Quartieren, wird ein Anschluss an ein Nahwärmenetz als wirtschaftlich günstigste Variante ausgewiesen. In weiteren 41 Prozent der Gebäude sei nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich, während dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde. Die Einteilung beruht auf einer Gebäudetypologie, welche Baujahr, Dämmstandard und vorhandene Heiztechnik kombiniert; sie erhebt ausdrücklich keinen Anspruch, die Situation jeder einzelnen Liegenschaft zutreffend abzubilden.\n\nDiese Zahlen sind jedoch keine Beschlüsse über die technische Ausstattung einzelner Häuser. Die Verwaltung betont ausdrücklich, dass die Gebietsgrenzen verkleinert oder verschoben werden können, nachdem Eigentümerinnen und Eigentümer sowie Mietparteien in den kommenden sechs Monaten Daten zu Gebäudekonstruktion, Wärmebedarf und Energieversorgung eingebracht haben. Eine solche Anpassung könne auch dann erforderlich werden, wenn vor Ort verfügbare Flächen für Energiezentralen oder Leitungsrechte nicht belastbar seien. Mehrere Teilnehmende mahnten in der Aussprache, diese Offenheit nicht als Beliebigkeit zu missverstehen: Wer jetzt Investitionsentscheidungen vorbereite, brauche verlässliche Aussagen darüber, in welchem Rahmen sich die Gebiete noch verschieben könnten.\n\nBesonders umstritten ist die angenommene Kostenentwicklung. Der Entwurf nennt für den Anschluss an ein Nahwärmenetz Investitionskosten von durchschnittlich 42 Euro pro Quadratmeter Wohnfläche und jährliche Einsparungen von 180 Euro pro Haushalt. Diese Werte beruhen auf einer Wärmeerzeugung mit zunächst 55 Prozent erneuerbarer Energie. Die Planungsfirma schreibt zugleich, dass die Zahlen unter Annahme unveränderter Energiepreise berechnet seien. Steigt der Anteil fossiler Energie oder verzögert sich der Ausbau der Fernwärmereserve, könnten sich sowohl Anschlusskosten als auch laufende Tarife verändern. Die Verwaltung wies darauf hin, dass es sich um eine Punktlandung unter heutigen Annahmen handle, nicht um eine Zusage für die gesamte Transformationsdauer; regelmäßige Fortschreibungen des Plans seien vorgesehen.\n\nDie Hausbesitzervertretung kritisierte daher, dass aus den Haushaltszahlen der Eindruck entstehe, der Anschluss sei für alle Beteiligten finanziell sicher. Der Vertreter der Stadt erwiderte, dass der Plan keine Pflichtfestlegung vornehme und dass die endgültige Kostenverteilung erst in einer späteren Satzung bestimmt werde. Zugleich räumte er ein, dass eine Konsultation der Energieversorger bisher vor allem mit zwei Unternehmen stattgefunden habe und weitere Anbieter erst ab dem Herbst eingeladen würden.\n\nDie Mietergewerkschaft fordert einen Schutzmechanismus gegen die Weitergabe von Modernisierungskosten. Der Entwurf sieht vor, dass die Stadt Fördermittel vermittelt und Eigentümerinnen und Eigentümern in ausgewiesenen sozialen Brennpunkten Beratung zu Härtefällen anbietet. Eine mietseitige Begrenzung der Umlagen ist darin nicht enthalten. Der Ausschuss beschloss deshalb, die Verwaltung solle bis September einen Vergleich verschiedener Finanzierungsmöglichkeiten vorlegen. Dazu gehören eine gestaffelte Förderhöhe, ein zinsverbilligtes Kommunalkreditprogramm und die Prüfung, ob Kosten für Anschluss und Hausanschlusstechnik teilweise in kommunale Anschlussprogramme integriert werden können.\n\nAm Ende der Bürgerversammlung sprachen sich 64 Prozent der teilnehmenden Gruppen für eine weitere Auswertung der sozialen Folgen aus. 29 Prozent sprachen sich für einen beschleunigten Netzbau aus, die übrigen sieben Prozent enthielten sich oder verlangten nach mehreren Alternativberechnungen. Die Erhebung ist wegen der begrenzten Teilnehmerzahl nicht repräsentativ. Sie zeigt damit keine Mehrheit der Gesamtbevölkerung, sondern lediglich die Haltung der beim Verfahren anwesenden Verbände und Initiativen.\n\nDer Ausschuss muss bis zum 30. November eine Empfehlung an den Stadtrat abgeben. Zwei Fachausschüsse sollen die Vorlage parallel begutachten, damit technische und soziale Bewertungen nicht nacheinander, sondern zeitgleich vorliegen. Bis dahin sollen technische Machbarkeit, Haushaltskosten und sozialverträgliche Finanzierung getrennt bewertet werden. Der Entwurf soll danach nicht inhaltlich unverändert beschlossen werden, sondern als Arbeitsgrundlage für einen zweiten Entwurf dienen, der die Prüfergebnisse nachvollziehbar einarbeitet. Offen bleibt insbesondere, ob die Verwaltung eine bindende Beteiligungsform für Eigentümerinnen und Eigentümer und Mietparteien einführt oder sich auf die unverbindliche Sammlung von Einzelfällen beschränkt.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welche Aussage beschreibt den gegenwärtigen Status des Wärmeplans am besten?",
-          "options": [
-            "Der Stadtrat hat den Anschluss aller Gebäude bereits verbindlich beschlossen.",
-            "Alle Häuser sollen binnen sechs Monaten ans Nahwärmenetz angeschlossen werden.",
-            "Eine Arbeitsgrundlage mit möglichen Änderungen; Folgen werden weiter geprüft.",
-            "Die Mieterkosten sind durch den Entwurf bereits vollständig gedeckelt."
-          ],
-          "correctIndex": 2,
-          "explanation": "Der Entwurf ist keine verbindliche Festlegung; Verwaltung und Ausschuss planen weitere Prüfungen und einen zweiten Entwurf."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Welche drei Lösungstypen werden für die Gebäudebestände genannt?",
-          "options": [
-            "Gasheizung, Ölheizung und Holzheizung.",
-            "Fernwärme, Solarthermie und verbrauchsabhängige Tarife.",
-            "Mieterstrom, Batteriespeicher und Blockheizkraftwerk.",
-            "Nahwärme, Wärmepumpe und dezentrale Übergangslösung."
-          ],
-          "correctIndex": 3,
-          "explanation": "Der Text nennt 38 Prozent Nahwärme, 41 Prozent Wärmepumpe und 21 Prozent dezentrale Lösungen."
-        },
-        {
-          "type": "RETRIEVAL",
-          "question": "Welche drei Unsicherheiten begrenzen die Aussagekraft der Kostenannahmen?",
-          "options": [
-            "Teilnehmerzahl, Ausschussmehrheit sowie die Stadtratsgruppierung.",
-            "Haushaltsfläche, Anbieteranzahl und Witterungsbedingungen.",
-            "Gebietsgrenzen, Energiepreise, Reserve-Ausbauverzug.",
-            "Gebäudefläche, Mieterlöhne und die Fahrkartenpreise."
-          ],
-          "correctIndex": 2,
-          "explanation": "Die Rechnung setzt unveränderte Energiepreise voraus; die Gebiete können angepasst werden; Ausbauverzögerungen verändern Tarife."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Warum belegt die 64-Prozent-Angabe keine Zustimmung der gesamten Stadtbevölkerung?",
-          "options": [
-            "Weil die Erhebung nicht repräsentativ ist und nur anwesende Verbände erfasst.",
-            "Weil 29 Prozent bereits gegen jede Modernisierung stimmen.",
-            "Weil das Dokument keine Umfrageergebnisse nennen darf.",
-            "Weil eine Mehrheit der Anwesenden ausdrücklich gegen jeden Nahwärmeausbau stimmte."
-          ],
-          "correctIndex": 0,
-          "explanation": "Begrenzte Teilnehmerzahl und die Auswahl anwesender Verbände und Initiativen erlauben keinen Schluss auf die Bevölkerungsmehrheit."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Welche Funktion hat der Abschnitt über Mieterschutz und Fördermöglichkeiten?",
-          "options": [
-            "Er beschreibt den bereits rechtlich endgültigen Beschluss des Ausschusses.",
-            "Er ergänzt Technikplanung um Verteilungsfragen und eine weitere Prüfung.",
-            "Er beweist, dass die Umlage der Modernisierungskosten sozial ungerecht ist.",
-            "Er ersetzt die bisherige Kostenberechnung der Planungsfirma vollständig."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Abschnitt verbindet technische Transformation mit sozialer Verteilung und führt die Prüfungsvorgaben des Ausschusses ein."
-        },
-        {
-          "type": "DELAYED_RECALL",
-          "question": "Nach kurzer Ablenkung: Welches Ergebnis muss der Ausschuss bis zum 30. November liefern?",
-          "options": [
-            "Eine Empfehlung an den Stadtrat nach getrennter Bewertung der Bereiche.",
-            "Eine Entscheidung über eine konkrete Kesselanlage im Zentrum.",
-            "Eine repräsentativ ausgewertete zweite Bürgerversammlung mit verbindlichem Beschluss.",
-            "Eine bindende Verordnung für sämtliche Eigentümer der Stadt."
-          ],
-          "correctIndex": 0,
-          "explanation": "Bis zum Termin soll der Ausschuss eine Empfehlung abgeben, nachdem drei Bereiche getrennt bewertet wurden."
-        }
-      ]
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚Streuungen von ±25 %‘ im Kontext der Kontaktwiderstände?",
+     "options": [
+      "Abweichungen bis zu 25 % nach oben und unten vom Referenzwert.",
+      "Ein Viertel aller Bauteile ist defekt und muss aussortiert werden.",
+      "Die Simulationswerte weichen insgesamt um 25 % von den Messwerten ab.",
+      "Die thermische Leitfähigkeit der verbauten Materialien schwankt um 25 %."
+     ],
+     "correctIndex": 0,
+     "explanation": "Im erfundenen Datensatz ist eine beidseitige Bandbreite um den angegebenen Referenzwert gemeint. Das ist weder eine Ausschussquote noch eine allgemeine Fertigungskennzahl."
     },
     {
-      "id": "rp_culture_05",
-      "domain": "CULTURE_ARTS",
-      "textType": "THEATER_REVIEW",
-      "cefrLevel": "C1",
-      "wordCount": 627,
-      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
-      "title": "Große Geste, leere Mitte: 'Die Perser' am Stadttheater",
-      "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nMan muss dem Regisseur eines lassen: Er scheut den Konflikt mit dem Publikum nicht. Schon bevor der erste Ton fällt, hat er den Zuschauerraum in ein Flüchtlingslager aus Pappwänden verwandelt, durch das die Besucher zu ihren Plätzen irren, während Statisten sie um Wechselgeld ansprechen und Lautsprecherdurchsagen in mehreren Sprachen über den Rang hallen. Die Ankündigung ist Programm: Hier soll keiner ungeschoren davonkommen. Wer seine Eintrittskarte für ein ruhiges Klassikerabonnement gelöst hat, wird spätestens am Eingang eines Besseren belehrt und findet sich zwischen Koffern, Planen und Absperrbändern wieder.\n\nDass das Stadttheater sich überhaupt an Aischylos' „Die Perser\" wagt, eine erhaltene Tragödie aus dem antiken Griechenland, verdient Respekt; immerhin stellt sich das Haus damit einem Stück, das manche Regieteams eher umgehen. Die Tragödie, in der die Besiegten von Salamis selbst zu Wort kommen und der Hof von Susa über die eigene Hybris klagt, ist aktueller kaum denkbar: Sie handelt von imperialem Größenwahn, von den Kosten des Krieges und davon, wie schwer Gesellschaften Niederlagen verwinden. Die Ausgangslage für einen starken Abend könnte also günstiger nicht sein. Auch szenisch beginnt die Produktion verheißungsvoll: Das Bühnenbild stellt den Hof von Susa als halb verfallene Empfangshalle aus, in der goldene Stuckleisten über provisorischen Feldbetten schweben, und die Kostüme der Hofstaatsmitglieder changieren zwischen Staatsrobe und Fluchtgepäck. Ein präzises Bild, das anfangs trägt und dem Publikum die ganze erste Szene lang etwas zu lesen gibt.\n\nDoch was als radikale Vergegenwärtigung beginnt, verliert sich zusehends in einer Folge effektvoller, letztlich beliebiger Bilder. Die Choreografien der Chorszenen, anfangs von bezwingender Präzision, nutzen sich ab, weil die Inszenierung ihnen keine dramaturgische Funktion zugesteht. Was beim ersten Mal noch als Erschütterung wirkt, wird beim dritten Mal zur bloßen Wiederholung, beim fünften zur Geduldsprobe. Wo der Text von Hybris und Vergänglichkeit spricht, setzt die Regie auf laute Projektionen, die eher überdecken als freilegen: Videowände zeigen Nachrichtenmontagen, Stroboskopgewitter zerreißen die Klagelieder, und die berühmte Beschwörung des Dareios geht in einem Klangteppich unter, der jede Wortdeutlichkeit erstickt. Man verlässt die Chorszenen mit dem unguten Gefühl, eine Installation besichtigt, aber kein Theater erlebt zu haben. Hinzu kommt ein Problem der Dramaturgie des Abends selbst: Die Pausenlosigkeit der Effekte lässt keine Steigerung zu. Weil schon die erste Viertelstunde mit voller Lautstärke und vollem Bilderaufwand spielt, bleibt für die eigentlichen Katastrophenmeldungen des Stücks kein Raum mehr, in dem sie sich verbreitern könnten. Der Botenbericht, diese gewaltige Schilderung der Seeschlacht, wird von einer Beschallung zugedeckt, die ihn kaum noch verstehbar macht.\n\nHerausragend allein die Darstellerin der Atossa, die mit bemerkenswert ökonomischer Mimik den Zusammenbruch einer Weltordnung in wenige Gesichtszüge bannt. Ihr Zuhören ist präziser als jede Geste des Abends; wenn sie die Nachricht von der Niederlage entgegennimmt, genügt ein einziges, langsam erstarrendes Profil, um das Ausmaß der Katastrophe fassbar zu machen. Man spürt in diesen Minuten, wie wenig es braucht – ein aufmerksames Gesicht, ein kontrollierter Atem, ein Text, der stehen bleiben darf –, um dieselbe Wirkung zu erzielen, der die Maschinerie den ganzen Abend vergeblich nachjagt. In ihrer Szene, und nur in ihr, erreicht der Abend die Dringlichkeit, die er über zweieinhalb Stunden verspricht.\n\nBleibt die Frage, wem diese Aufführung nutzt. Dem Stück, das aktueller kaum sein könnte, tut sie wenig, denn sie vertraut seiner Wirkung nicht und überformt es, wo sie es durchsprechen lassen müsste. Dem Theater, das seine Mittel so aufwendig wie beliebig verschleudert, auch nicht; wer für jede Szene dieselbe Überwältigungstaktik auffährt, hat am Ende kein Register mehr für den Moment, in dem es wirklich gilt. Das Ensemble trägt dabei keine Schuld: Es spielt diszipliniert und mit hörbarer Lust am antiken Versmaß, und sein Einsatz verdient eine Inszenierung, die ihm mehr Luft ließe. Applaus gab es dennoch – aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welches Gesamturteil zieht die Rezensentin?",
-          "options": [
-            "Die Inszenierung gilt als Meilenstein der Aischylos-Deutung.",
-            "Die Inszenierung scheitert allein an der schwachen Hauptbesetzung.",
-            "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
-            "Viel Effekt, wenig Dramaturgie; nur eine Szene überzeugt wirklich."
-          ],
-          "correctIndex": 3,
-          "explanation": "Die Kritik konzediert den Mut des Ansatzes, moniert aber Beliebigkeit und Überdeckung; nur die Atossa-Szene wird gelobt."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Was kritisiert die Rezensentin an den Chorszenen?",
-          "options": [
-            "Die Chorszenen sind so lang, dass die Regie deshalb den ganzen Text gekürzt hat.",
-            "In dieser Aufführung fehlen die Chorszenen vollständig.",
-            "Die Wiederholung verliert ohne dramaturgische Aufgabe an Wirkung.",
-            "Die Choreografien sind technisch fehlerhaft und sichtbar unvorbereitet."
-          ],
-          "correctIndex": 2,
-          "explanation": "Die Choreografien sind zunächst 'von bezwingender Präzision', verlieren aber ohne dramaturgische Funktion ihre Wirkung."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was bedeutet ‚Hier soll keiner ungeschoren davonkommen‘ in diesem Zusammenhang?",
-          "options": [
-            "Keiner soll das Theater verlassen, bevor die Premiere endet.",
-            "Keiner der Schauspieler wird bei der Kritik verschont.",
-            "Keiner soll den Abend unbehelligt erleben; alle sollen konfrontiert werden.",
-            "Kein Zuschauer wird mit einer unordentlichen Frisur erscheinen."
-          ],
-          "correctIndex": 2,
-          "explanation": "Idiomatisch: 'ungeschoren davonkommen' = ohne Schaden, unbehelligt aus etwas herausgehen; hier soll jeder konfrontiert werden."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Was liegt dem Schlusssatz über den Applaus (‚aus Erschöpfung ... mehr denn aus Überzeugung‘) zugrunde?",
-          "options": [
-            "Die Kritikerin deutet den Applaus skeptisch, nicht als eindeutige Begeisterung.",
-            "Das Publikum war zu erschöpft, um überhaupt zu klatschen.",
-            "Die Kritikerin hat selbst demonstrativ nicht geklatscht.",
-            "Das Publikum feierte die Aufführung lange und überschwänglich."
-          ],
-          "correctIndex": 0,
-          "explanation": "Die Formulierung „wie es schien“ markiert die Deutung der Kritikerin. Sie stellt die Motive aller Zuschauenden nicht als bewiesene Tatsache fest."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Wie ist die Rezension argumentativ aufgebaut?",
-          "options": [
-            "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, Schlusswertung.",
-            "Ein chronologischer Nachtrag des Premierenabends bis zum Schlussapplaus.",
-            "Eine bloße Reihung von Zitaten ohne eigene Wertung.",
-            "Ein Vergleich mit drei früheren Inszenierungen desselben Stücks."
-          ],
-          "correctIndex": 0,
-          "explanation": "Klassischer Rezensionsbogen: Konzession ('Man muss ... lassen'), Kritiksteigerung, Einzellob, Schlusswertung."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Welche Haltung teilt diese Rezension mit einer kulturkritischen Kolumne, die ‚Effekt um des Effekts willen‘ im Gegenwartstheater beklagt?",
-          "options": [
-            "Beide lehnen politische Theaterästhetik grundsätzlich ab.",
-            "Beide beanstanden dramaturgisch beliebig eingesetzte, aufwendige Mittel.",
-            "Beide fordern die Rückkehr zu texttreuer Regie ohne Aktualisierung.",
-            "Beide loben die ökonomische Schauspielkunst der Atossa."
-          ],
-          "correctIndex": 1,
-          "explanation": "Gemeinsamer Nenner: die Kritik an beliebiger Effekthascherei, also an Mitteln ohne dramaturgische Funktion."
-        }
-      ]
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der letzte Absatz im Textaufbau?",
+     "options": [
+      "Er widerlegt die Ergebnisse der mittleren Regelebene komplett und nachhaltig.",
+      "Er verbindet Validierung und kritische Limitation.",
+      "Er fasst die zentralen Aussagen der Einleitung noch einmal zusammen.",
+      "Er führt ein völlig neues, vom Rest unabhängiges Thema ein."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Schlussabsatz verbindet Prüfstands-Validierung mit der kritischen Anmerkung zur Modellgenauigkeit: Ergebnisse, Validierung, Limitation."
     },
     {
-      "id": "rp_science_06",
-      "domain": "SCIENCE_TECHNOLOGY",
-      "textType": "EXPERT_INTERVIEW",
-      "cefrLevel": "C1",
-      "wordCount": 649,
-      "source": "KI-generiertes, fiktives Interview. Es stellt die zugespitzte Position einer erfundenen Gesprächspartnerin dar, keinen Forschungsstand und kein veröffentlichtes Gespräch.",
-      "title": "'Die Maschine versteht nicht, sie interpoliert' - Gespräch mit einer Sprachmodellforscherin",
-      "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nFrau Berger, große Sprachmodelle schreiben inzwischen Essays, die von Menschenhand kaum zu unterscheiden sind. Verstehen diese Systeme, was sie sagen?\n\nNein – und dieser Punkt wird öffentlich systematisch unterschätzt, weil die sprachliche Glätte der Antworten als Kompetenzbeweis missverstanden wird. Die Modelle lernen statistische Verteilungen über enorme Textkorpora und interpolieren daraus Antworten. Das kann erstaunlich kohärent wirken, ist aber keine Semantik im menschlichen Sinn. Woher die Stärke kommt, ist zugleich die Grenze: Was in den Trainingsdaten selten oder widersprüchlich belegt ist, wird im Zweifel glatt und falsch zugleich ausgegeben.\n\nKönnen Sie das an einem Beispiel festmachen?\n\nGern. Ein Modell, das tausend korrekte Abschnitte über die Hauptstadt Frankreichs gesehen hat, wird auf die entsprechende Frage zuverlässig „Paris\" nennen – nicht weil es etwas über Frankreich weiß, sondern weil diese Fortsetzung statistisch am besten passt. Fragt man es aber nach einem obskuren Ortsrecht oder einer seltenen chemischen Verbindung, fehlt ihm jede Möglichkeit zu wissen, dass es das nicht weiß. Es produziert dann denselben flüssigen Satz wie im sicheren Fall – nur eben einen, der nicht stimmt. Die Form verrät nichts über den Wahrheitsgehalt. Genau daraus erwächst das Risiko: Die Schwachstelle liegt nicht dort, wo die Antwort holprig klingt, sondern dort, wo sie am souveränsten daherkommt.\n\nSie sprechen von „glatt und falsch\" – meinen Sie die berüchtigten Halluzinationen?\n\nIch vermeide den Begriff, weil er vermenschlicht. Ein Modell halluziniert nicht; es hat kein Bild von der Welt, das es verkennen könnte. Es erzeugt plausible Fortsetzungen. Das Problem für die Anwendung ist weniger der Irrtum selbst als seine Unsichtbarkeit: Die Antwort kommt im selben selbstsicheren Duktus wie die zutreffende. Ein Mensch, der unsicher ist, zögert, qualifiziert, ringt sichtbar um Worte; das Modell tut das nur, wenn es diese Zeichen imitiert, nicht weil es zweifelt. Wer also auf Zögern als Warnsignal vertraut, verlässt sich auf ein Signal, das bei diesen Systemen keine Bedeutung trägt.\n\nKritiker entgegnen, Menschen irrten doch ebenso souverän. Warum ist das bei Maschinen schlimmer?\n\nWeil wir mit Maschinen anders umgehen als mit Menschen. Einem Kollegen misstrauen wir aus Erfahrung, wir fragen nach, wir wägen seine Aussagen und kennen seine blinden Flecken. Dem System gegenüber sinkt diese Wachsamkeit erstaunlich schnell, gerade weil es so unermüdlich und so stilsicher antwortet. Hinzu kommt die Skalierbarkeit: Ein einzelnes fehlerhaftes Modell kann in einer Stunde mehr falsche Behauptungen in Umlauf bringen als tausend nachlässige Redakteure – und jede einzelne davon klingt überprüfbar, ohne es zu sein.\n\nWelche Konsequenz ziehen Sie für Schule und Hochschule?\n\nVerbote greifen zu kurz. Wir müssen Lesekompetenz neu fassen: Wer einen flüssigen Text liest, darf Flüssigkeit nicht länger als Evidenz für Wahrheit nehmen. Das ist anspruchsvoller als die frühere Frage, ob ein Text gut geschrieben ist. Übrigens ist das auch eine Chance: Der Umgang mit den Systemen zwingt zu einer Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist.\n\nBrauchen wir dafür neue Prüfungsformen?\n\nJa, aber keine panischen. Wer verstehen will, ob jemand etwas verstanden hat, muss nach Begründungen fragen, nach Quellen, nach dem Umgang mit Gegenbeispielen – nicht nach reproduzierbaren Glanzformulierungen. Das ist mühsamer zu bewerten, aber ehrlicher. Im Übrigen würde eine solche Prüfungspraxis auch ohne Sprachmodelle bessere wissenschaftliche Arbeit belohnen; die Systeme machen einen Mangel sichtbar, der schon vorher bestand.\n\nWie sähe eine sichtbare Darstellung von Unsicherheit konkret aus?\n\nDas heißt konkret: Systeme, die zu jeder Aussage anzeigen, wie dünn oder widersprüchlich ihre Datenlage ist, statt jedes Ergebnis im selben Ton auszugeben. Dafür arbeiten wir an Verfahren, die Konfidenz nicht nur intern messen, sondern für Nutzerinnen und Nutzer verständlich übersetzen.\n\nUnd wo sehen Sie die Forschung in fünf Jahren?\n\nBei Modellen, die Unsicherheit sichtbar machen, statt sie zu verbergen – und hoffentlich bei einer Öffentlichkeit, die aufgehört hat, zwischen Wunder und Weltuntergang zu pendeln. Beides, die Verklärung wie die Panik, verstellt den Blick auf die eigentliche Aufgabe: Werkzeuge zu bauen, deren Grenzen man sehen kann.",
-      "comprehensionTasks": [
-        {
-          "type": "GLOBAL_UNDERSTANDING",
-          "question": "Welche Kernthese vertritt die Forscherin?",
-          "options": [
-            "Plausible Texte ohne Weltverständnis; die Fehler bleiben unsichtbar.",
-            "Sprachmodelle verstehen Sprache inzwischen wie Menschen.",
-            "Sprachmodelle sind ein vorübergehender Hype ohne Bedeutung.",
-            "Sprachmodelle sollten an Schulen und Hochschulen verboten werden."
-          ],
-          "correctIndex": 0,
-          "explanation": "Sie bestreitet Verstehen ('sie interpoliert') und nennt die Unsichtbarkeit der Irrtümer das eigentliche Anwendungsproblem."
-        },
-        {
-          "type": "DETAIL_COMPREHENSION",
-          "question": "Warum lehnt die Forscherin den Begriff ‚Halluzination‘ ab?",
-          "options": [
-            "Weil der Begriff medizinisch geschützt und reserviert ist.",
-            "Weil Halluzinationen bei Modellen schlicht nicht vorkommen.",
-            "Weil der Begriff ursprünglich aus der Werbung stammt.",
-            "Weil er dem Modell ein nicht vorhandenes Weltbild unterstellt."
-          ],
-          "correctIndex": 3,
-          "explanation": "Ihre Begründung: Vermenschlichung. Ohne Weltbild gibt es nichts zu verkennen; das Modell erzeugt nur plausible Fortsetzungen."
-        },
-        {
-          "type": "VOCABULARY_IN_CONTEXT",
-          "question": "Was meint ‚im selben selbstsicheren Duktus‘?",
-          "options": [
-            "In derselben technischen Programmiersprache.",
-            "In demselben überzeugt klingenden Sprachstil.",
-            "In derselben amtlichen Betriebsanleitung.",
-            "Mit demselben wissenschaftlichen Literaturverzeichnis."
-          ],
-          "correctIndex": 1,
-          "explanation": "‚Duktus‘ = charakteristischer Tonfall eines Textes; Falsches klingt ebenso selbstsicher wie Richtiges."
-        },
-        {
-          "type": "IMPLICIT_MEANING",
-          "question": "Welches Defizit wirft die Sprecherin manchen wissenschaftlichen Ausbildungsangeboten vor?",
-          "options": [
-            "Sie hat präzises Formulieren bislang zu wenig trainiert.",
-            "Sie hat jede Verbindung zur beruflichen Praxis verloren.",
-            "Sie hat Sprachmodelle schon früh flächendeckend verboten.",
-            "Sie hat ihre Lesekompetenz bereits vollständig neu gefasst."
-          ],
-          "correctIndex": 0,
-          "explanation": "Sie spricht ausdrücklich von manchen Angeboten, nicht von jeder wissenschaftlichen Ausbildung."
-        },
-        {
-          "type": "TEXT_STRUCTURE",
-          "question": "Wie entwickelt das Interview seine Argumentation?",
-          "options": [
-            "Als Abfolge kritischer Leserbriefe mit kurzen Antworten.",
-            "Vom technischen Befund über Begriffskritik zu Bildungskonsequenz und Prognose.",
-            "Als Protokoll eines hitzigen Streitgesprächs zweier Forscherinnen.",
-            "Von der Prognose zurück zur Technikgeschichte der Modelle."
-          ],
-          "correctIndex": 1,
-          "explanation": "Der Verlauf folgt den Fragen: Funktionsweise und Beispiel, Begriffskritik, Konsequenz für die Bildung, Ausblick."
-        },
-        {
-          "type": "CROSS_TEXT_SYNTHESIS",
-          "question": "Ein Leitartikel fordert: ‚Texte müssen künftig ihre Zweifel mitliefern.‘ Wo berührt sich das mit dem Interview?",
-          "options": [
-            "Beide lehnen jede Nutzung von Sprachmodellen ab.",
-            "Beide propagieren ein Verbot flüssiger Textstile.",
-            "Beide fordern gesetzliche Kennzeichnungspflichten für Texte.",
-            "Beide fordern sichtbare Unsicherheit statt glatter Selbstsicherheit."
-          ],
-          "correctIndex": 3,
-          "explanation": "Die Forscherin wünscht Modelle, 'die Unsicherheit sichtbar machen, statt sie zu verbergen' – exakt die Forderung des Leitartikels."
-        }
-      ]
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Wenn ein zweiter Text berichten würde, dass neue Diamond-Substrate die Kontaktwiderstandsstreuung auf ±5 % reduzieren: Welche Aussage des vorliegenden Textes würde dadurch direkt adressiert?",
+     "options": [
+      "Die Notwendigkeit getrennter Kühlkreisläufe für die Leistungselektronik.",
+      "Die Bedeutung der Kontaktwiderstandsstreuung für die Modellunsicherheit.",
+      "Die These, dass SiC-MOSFETs geringere Schaltverluste aufweisen.",
+      "Die Aussage zu den Vorteilen der 800-Volt-Architektur bei der Ladeleistung."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der hypothetische zweite Text würde eine kleinere Streuung nennen und damit die bezeichnete Unsicherheitsquelle betreffen. Ob das verbleibende Modell sie ausreichend abbildet, wäre weiterhin zu prüfen."
     }
-  ]
+   ]
+  },
+  {
+   "id": "rp_legal_02",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "textType": "ADMINISTRATIVE_CORRESPONDENCE",
+   "cefrLevel": "C1",
+   "wordCount": 657,
+   "source": "KI-generierter, vollständig fiktiver Lerntext. Keine echte Behörde, keine Rechtsberatung und kein amtlicher Bescheid.",
+   "title": "Fiktives Verwaltungsschreiben: Unterlagenstand und Nachforderung",
+   "text": "KI-generierter, vollständig fiktiver Lerntext. Die genannte Servicestelle, das Verfahren, die Termine und die Unterlagenanforderungen sind erfunden. Dieses Schreiben ist kein echter Bescheid, keine Rechtsberatung und kein Nachweis über Aufenthalt, Arbeit oder sonstige Berechtigungen.\n\nBetreff: Stand der Unterlagen zu einem fiktiven Antrag auf Teilnahmeförderung\nVorgangsnummer: ÜBUNG-204\n\nSehr geehrte antragstellende Person,\n\nIhre Unterlagen sind im Übungssystem angelegt. Mit diesem Schreiben informieren wir Sie über den dokumentierten Bearbeitungsstand und bitten um eine Ergänzung. Über die beantragte Förderung ist noch nicht entschieden. Bitte unterscheiden Sie deshalb die technische Eingangsbestätigung, den Stand der Vollständigkeitsprüfung und die spätere inhaltliche Entscheidung. Diese drei Schritte werden in unserem fiktiven Verfahren getrennt dokumentiert; keiner davon darf ohne Weiteres mit einem anderen gleichgesetzt werden.\n\n1. Bereits zugeordnete Unterlagen\n\nDem Vorgang sind das ausgefüllte Formular und die Kursanmeldung zugeordnet. Beide Dateien konnten geöffnet werden. Bei der Anmeldung ist allerdings eine ältere Kursbezeichnung hinterlegt. Das ist zunächst ein Zuordnungsproblem, kein festgestellter Ablehnungsgrund. Bitte geben Sie bei weiteren Nachrichten sowohl die Vorgangsnummer als auch die neue Kursbezeichnung an, damit die Sachbearbeitung die Unterlagen miteinander vergleichen kann. Senden Sie bereits vorliegende Dateien nicht mehrfach ohne Erläuterung, da dadurch unklar werden kann, welche Fassung gelten soll.\n\n2. Noch benötigte Ergänzung\n\nEs fehlt eine aktuelle Bestätigung des Arbeitgebers über den vorgesehenen Freistellungszeitraum. In der bisher gespeicherten Nachricht wird eine mündliche Zusage erwähnt; die angekündigte schriftliche Bestätigung ist dem Vorgang noch nicht zugeordnet. Bitte reichen Sie diese Unterlage bis zum 20. November im Übungspostfach nach. Für den hier beschriebenen Arbeitsablauf zählt der dokumentierte Eingang, nicht allein das Datum einer vorbereiteten Nachricht. Dieser Übungstermin sagt nichts über Fristen in einem wirklichen Verwaltungsverfahren aus.\n\nSollte die Bestätigung erst später vorliegen, teilen Sie dies bitte mit einer nachvollziehbaren Begründung mit. Aus einer solchen Mitteilung folgt in diesem fiktiven Fall noch keine bewilligte Friständerung. Die zuständige Person muss prüfen und rückmelden, wie weiter verfahren wird. Vermeiden Sie deshalb die Annahme, eine unbeantwortete Bitte sei bereits genehmigt. Bewahren Sie eine Kopie Ihrer Nachricht auf und kennzeichnen Sie gegebenenfalls, welche frühere Angabe Sie korrigieren möchten.\n\n3. Übermittlung und Bestätigung\n\nVerwenden Sie im Übungspostfach den Betreff „Ergänzung zu ÜBUNG-204“. Die Datei soll vollständig und lesbar sein. Nach dem Hochladen zeigt das System einen Eintrag mit Dateiname und Eingangszeit an. Kontrollieren Sie diesen Eintrag und vergleichen Sie ihn mit der tatsächlich ausgewählten Datei. Die Anzeige bestätigt in diesem Beispiel den technischen Eingang, nicht die inhaltliche Eignung der Bestätigung. Ein Versandvermerk auf Ihrem eigenen Gerät belegt dagegen zunächst nur den dort festgehaltenen Sendevorgang.\n\nFalls die Datei nicht im Eintrag erscheint, beschreiben Sie den beobachteten Fehler und fragen Sie nach einer geeigneten Übermittlungsmöglichkeit. Behaupten Sie nicht vorsorglich, eine bestimmte Stelle habe die Unterlage verloren. Die Ursache kann aus einer fehlenden Anzeige allein nicht bestimmt werden. Eine sachliche Nachricht nennt den Zeitpunkt, den Dateinamen und das Ergebnis der eigenen Kontrolle; sie trennt Beobachtung und Vermutung.\n\n4. Vorläufiger Bearbeitungsstand\n\nDer Vermerk „Unterlagenprüfung offen“ bedeutet, dass die zugeordneten Angaben noch nicht abschließend geprüft wurden. Er ist weder eine Zusage noch eine Ablehnung der Förderung. Auch die vollständig eingegangene Arbeitgeberbestätigung würde für sich allein noch keine positive Entscheidung belegen. Über weitere Voraussetzungen enthält dieser Auszug keine Angaben. Ergänzen Sie die Lücken nicht mit vermuteten Regeln aus anderen Verfahren oder mit einer früheren Erfahrung, deren Bedingungen anders gewesen sein können.\n\n5. Rückfragen und weiteres Vorgehen\n\nBitte bündeln Sie zusammengehörige Rückfragen in einer Nachricht. Geben Sie an, auf welchen Abschnitt Sie sich beziehen und welche Information Sie benötigen. Änderungen des Kursnamens oder des beantragten Zeitraums sollten ausdrücklich als Änderung gekennzeichnet werden, damit nicht zwei widersprüchliche Fassungen nebeneinander stehen bleiben. Eine verständliche Alltagssprache ist dafür ausreichend; unklare Formeln und nicht überprüfte Paragraphen helfen bei der Zuordnung nicht.\n\nFür Fragen nach einem möglichen Rechtsbehelf oder einer tatsächlichen Frist in einem realen Fall wären das vollständige Originalschreiben und die einschlägigen Umstände erforderlich. Dieser Lerntext legt keine Verfahrensart fest und wahrt keine Frist. Die Übung besteht darin, den gegebenen Unterlagenstand genau wiederzugeben, den noch offenen Punkt zu erkennen und die passende Rückfrage zu formulieren.\n",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist die zentrale Funktion dieses fiktiven Schreibens?",
+     "options": [
+      "Eine endgültige Ablehnung samt feststehender Rechtsfolge offiziell bekannt geben.",
+      "Den Unterlagenstand erklären und eine Ergänzung erbitten, ohne schon zu entscheiden.",
+      "Eine bereits bewilligte Förderung mit allen Zahlungsdaten verbindlich bestätigen.",
+      "Eine allgemeine Anleitung für alle deutschen Verwaltungsverfahren veröffentlichen."
+     ],
+     "correctIndex": 1,
+     "explanation": "Das Schreiben trennt Eingang, Vollständigkeitsprüfung und Entscheidung ausdrücklich."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche Ergänzung wird im fiktiven Fall bis zum 20. November erbeten?",
+     "options": [
+      "Eine erneute Kopie des schon zugeordneten Formulars mit neuer Vorgangsnummer.",
+      "Die Arbeitgeberbestätigung zum geplanten Freistellungszeitraum.",
+      "Ein Zahlungsbeleg über eine im Auszug bereits bewilligte Kursförderung.",
+      "Eine Bescheinigung der Hochschule über das Ende eines Pflichtpraktikums."
+     ],
+     "correctIndex": 1,
+     "explanation": "Abschnitt 2 nennt die fehlende schriftliche Bestätigung. Der Termin ist ausschließlich Teil des erfundenen Falles."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was bedeutet der Vermerk „Unterlagenprüfung offen“ im beschriebenen Ablauf?",
+     "options": [
+      "Die Förderung wurde endgültig abgelehnt, auch wenn dies nicht ausdrücklich dasteht.",
+      "Die Förderung wurde bereits zugesagt, lediglich ihre Auszahlung ist noch offen.",
+      "Eine offene Unterlagenprüfung, noch keine Förderentscheidung.",
+      "Die Arbeitgeberbestätigung ist entbehrlich, weil die Kursanmeldung geöffnet wurde."
+     ],
+     "correctIndex": 2,
+     "explanation": "Der Vermerk beschreibt den Bearbeitungsstand, keine positive oder negative Sachentscheidung."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet „nachreichen“ bei der fehlenden Arbeitgeberbestätigung?",
+     "options": [
+      "Eine aktuelle Entscheidung durch eine neue Vorgangsnummer ersetzen.",
+      "Eine schon vorhandene Unterlage wieder aus dem Verfahren zurückziehen.",
+      "Eine bereits bewilligte Förderung nach Ablauf der Frist auszahlen.",
+      "Eine bislang fehlende Unterlage später ergänzend einreichen."
+     ],
+     "correctIndex": 3,
+     "explanation": "Gemeint ist das ergänzende Einreichen eines zuvor fehlenden Dokuments."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der abschließende Hinweis auf reale Verfahren?",
+     "options": [
+      "Er bestätigt, dass das Übungsschreiben gegenüber allen Behörden als Nachweis verwendet wird.",
+      "Er ersetzt die fehlende Rechtsbehelfsbelehrung durch eine verbindliche Antragsentscheidung.",
+      "Er grenzt die Sprachübung von einer echten rechtlichen oder verfahrensbezogenen Prüfung ab.",
+      "Er bestimmt für alle tatsächlichen Bescheide eine gemeinsame neue Rechtsbehelfsfrist."
+     ],
+     "correctIndex": 2,
+     "explanation": "Der Hinweis verhindert, dass erfundene Anforderungen oder Termine auf einen echten Fall übertragen werden."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein zweiter Text zeigt nur einen Versandvermerk vom 18. November. Was bleibt im beschriebenen Ablauf zu klären?",
+     "options": [
+      "Ob die Förderung bereits endgültig bewilligt wurde und der Kurs ohne weiteres beginnt.",
+      "Ob die richtige Datei eingegangen und dem vorgesehenen Vorgang zugeordnet worden ist.",
+      "Ob mit dem Versand eine neue Vorgangsnummer für alle Unterlagen verbindlich entsteht.",
+      "Ob durch das bloße Absenden jede im Schreiben genannte Prüfung automatisch entfällt."
+     ],
+     "correctIndex": 1,
+     "explanation": "Ein Vermerk am eigenen Gerät beschreibt zunächst den Versand. Er ist nicht dasselbe wie der im Beispiel beschriebene Eingangseintrag."
+    }
+   ]
+  },
+  {
+   "id": "rp_business_03",
+   "domain": "BUSINESS_CORPORATE",
+   "textType": "PROJECT_STATUS_REPORT",
+   "cefrLevel": "C1",
+   "wordCount": 626,
+   "source": "KI-generierter, fiktiver Projektbericht. Unternehmen, Versuchsdaten, Termine und Entscheidungswerte sind erfunden; keine anonymisierte interne Quelle.",
+   "title": "Monatsbericht Projekt E-Hybrid-Plattform Q3/2024: Meilenstein M4.2 - Risikoabschätzung Thermomanagement",
+   "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nAn: Lenkungskreis E-Hybrid-Plattform\nVon: Projektleitung Thermomanagement\nDatum: 28.10.2024\nBetreff: Status Meilenstein M4.2 (Thermische Validierung Inverter-Gen2) – Abweichungsanalyse und Entscheidungsvorlage\n\n1. Ausgangslage\nDer Meilenstein M4.2 (thermische Validierung des Inverter-Gen2 unter WLTP- und RDE-Bedingungen) war für KW 42/2024 terminiert. Die vollständige Messkampagne auf dem fiktiven Rollenprüfstand 4 konnte planmäßig abgeschlossen werden; alle prüfplanmäßigen Lastpunkte wurden angefahren und die Messtechnik vor Kampagnenbeginn kalibriert. Die Auswertung der Rohdaten zeigt jedoch eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells (GT-Suite v2024.1), die in ihrer Größenordnung die bisher angenommenen Modellunsicherheiten deutlich überschreitet. Da der Applikationsdatenstand auf diesen Vorhersagen aufbaut, ist die Abweichung nicht nur ein messtechnisches, sondern unmittelbar ein terminliches Problem.\n\n2. Messbefund\nBei maximaler Dauerleistung (180 kW DC-Link) über 1200 Sekunden liegt die gemessene Junction-Temperatur der SiC-MOSFETs im Mittel 14 K über dem Simulationswert. Die Abweichung ist reproduzierbar über fünf unabhängige Messläufe (Standardabweichung < 1,2 K) und daher nicht allein mit einem einzelnen Ausreißer zu erklären. Eine Sensitivitätsanalyse identifiziert als Haupttreiber die Unterschätzung der thermischen Kontaktwiderstände zwischen Modul und Kühlkörper im Modell um ca. 22 % gegenüber den gemessenen Werten der Vorserienteile. Sekundäre Einflussgrößen, etwa die Kühlmitteltemperatur und der Pumpenkennlinienverlauf, wurden gegengerechnet und tragen nur untergeordnet zur Gesamtabweichung bei. Die Temperaturerfassung selbst wurde durch eine redundante Sensorik abgesichert, sodass ein Messfehler als Ursache der Abweichung weitgehend ausgeschlossen werden kann.\n\n3. Auswirkung auf Folgeaktivitäten\nDie Überschreitung des thermischen Budgets hat folgende Konsequenzen:\n- Der für KW 44 geplante Meilenstein M5.1 (Freigabe Applikationsdatenstand B-Serie) kann nicht wie vorgesehen erfolgen, da die thermische Abregelung (Derating) bereits bei 85 % der maximalen Leistung eingreift. Eine Freigabe unter diesen Bedingungen würde einen Datensatz produzieren, der die spezifizierte Dauerleistung im Kundenbetrieb nicht hält und damit Gewährleistungs- und Image-Risiken erzeugt.\n- Die für Q4/2024 geplante Fahrzeug-Erprobung in Südeuropa (Hitzeland) ist gefährdet, sofern keine kurzfristige Kompensationsmaßnahme greift; ein Verzug würde dortige Saisonfenster gefährden und auf das Folgejahr verschieben.\n- Der Serienanlauf (SOP 03/2025) bleibt bei unverändertem Vorgehen gefährdet (Risikoklasse ROT nach internem Risikokatalog).\n\n4. Optionen zur Risikominimierung\nEs werden drei Alternativen zur Entscheidung vorgelegt, die sich in Wirktiefe, Zeitbedarf und Kosten deutlich unterscheiden und bewusst unterschiedliche Zeithorizonte abdecken:\n\nOption A (Kurzfristig): Applikative Derating-Verschiebung via Software-Update (Reduktion max. Leistung auf 165 kW für 1200 s). Die Maßnahme verlagert den Abregelungspunkt so, dass das thermische Budget eingehalten wird, ohne dass ein Bauteil getauscht werden müsste.\n- Vorteil: Sofort umsetzbar, keine Hardware-Änderung, Kosten < 50 TEUR.\n- Nachteil: Leistungsverlust 8,3 %, Kundenwahrnehmung negativ, Wettbewerbsnachteil gegenüber Wettbewerbsfahrzeugen der gleichen Klasse.\n\nOption B (Mittelfristig): Wechsel auf optimiertes Thermal Interface Material (TIM) mit 30 % geringerem thermischem Widerstand (Lieferantenqualifizierung läuft, Musterverfügbarkeit KW 48).\n- Vorteil: Chance auf 180 kW ohne grundsätzliche Architekturänderung; erneute Validierung erforderlich.\n- Nachteil: Qualifizierungsaufwand ca. 6 Wochen, Kosten ~350 TEUR, Lieferantenrisiko (Single Source), da bislang kein zweiter Anbieter qualifiziert ist.\n\nOption C (Strukturell): Neuentwicklung Kühlkörpergeometrie mit integriertem Heatpipe-System (Konzeptphase abgeschlossen, Prototypenverfügbarkeit KW 06/2025).\n- Vorteil: Nachhaltige Lösung, Reserve für künftige Leistungssteigerungen (Gen3).\n- Nachteil: Entwicklungszeit ~20 Wochen, Kosten ~1,2 MEUR, SOP-Verzug wahrscheinlich.\n\n5. Empfehlung\nDie Projektleitung empfiehlt eine zweistufige Vorgehensweise: Sofortige Umsetzung von Option A als Brückenlösung (Entscheidung bis 31.10.2024), parallele Beschleunigung von Option B als Target-Lösung für M5.1 (Entscheidung bis 29.11.2024 nach TIM-Musterergebnissen). Option C wird als strategische Option für Gen3 weiterverfolgt, aber nicht für SOP 03/2025 commitet. Diese Staffelung begrenzt den Kundennachteil auf das kleinstmögliche Zeitfenster, ohne die mittelfristige Leistungsfähigkeit der Plattform zu opfern.\n\n6. Entscheidungsbedarf\nDer Lenkungskreis wird um Entscheidung zu Option A (Brückenlösung) bis 31.10.2024 gebeten. Für Option B wird um vorläufiges Mandat zur Beschleunigung der Lieferantenqualifizierung gebeten (Budgetfreigabe 350 TEUR). Über Option C ist in dieser Sitzung nicht zu entscheiden; eine gesonderte Vorlage folgt mit der Gen3-Architekturplanung. Der nächste Statusbericht wird die Wirkung der beschlossenen Maßnahmen anhand aktualisierter Messdaten nachhalten.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Was ist der Kernkonflikt, der im Bericht beschrieben wird?",
+     "options": [
+      "Eine wiederholte Temperaturabweichung gefährdet M5.1 und den SOP.",
+      "Das Projekt ist budgetär vollständig außer Kontrolle geraten und wird gestoppt.",
+      "Der Lieferant der SiC-MOSFETs hat überraschend Insolvenz angemeldet.",
+      "Das Team am Rollenprüfstand befindet sich seit Wochen im Arbeitskampf."
+     ],
+     "correctIndex": 0,
+     "explanation": "Kernkonflikt: reproduzierbare 14-K-Abweichung, früheres Derating, gefährdete Meilensteine und SOP."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche Option empfiehlt die Projektleitung als sofortige Brückenlösung?",
+     "options": [
+      "Keine der Optionen; empfohlen wird ein Projektstopp.",
+      "Option C: die Neuentwicklung des Kühlkörpers mit Heatpipes.",
+      "Option B: der Wechsel auf ein optimiertes TIM-Material.",
+      "Option A: Softwarebegrenzung auf 165 kW."
+     ],
+     "correctIndex": 3,
+     "explanation": "Explizit im Text: 'Sofortige Umsetzung von Option A als Brückenlösung'."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum wird Option C trotz ‚nachhaltiger Lösung‘ nicht für den SOP 03/2025 commitet?",
+     "options": [
+      "Weil die Heatpipe-Technologie in der Praxis physikalisch nachweislich nicht funktioniert.",
+      "Weil die Kosten von 1,2 MEUR das gesamte Projektbudget sprengen würden.",
+      "Weil der Lenkungskreis Heatpipe-Systeme in Fahrzeugen grundsätzlich ablehnt.",
+      "Weil Entwicklungsdauer und spätes Prototypenfenster die SOP-Zusage unsicher machen."
+     ],
+     "correctIndex": 3,
+     "explanation": "Die Daten begründen ein Terminrisiko, keinen mathematischen Nachweis, dass jeder Termin im März ausgeschlossen ist."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚commitet‘ in ‚nicht für SOP 03/2025 commitet‘?",
+     "options": [
+      "Verbindlich zugesagt, eingeplant.",
+      "Auf unbestimmte Zeit vertagt.",
+      "Grundsätzlich abgelehnt, verworfen.",
+      "Von den Kosten entbunden, gestrichen."
+     ],
+     "correctIndex": 0,
+     "explanation": "Anglizismus des Projektmanagements: ‚commiten‘ = sich verbindlich festlegen, eine Lieferung zusagen."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Struktur folgt der Empfehlungsteil (Abschnitt 5)?",
+     "options": [
+      "Eine Risikomatrix aus Eintrittswahrscheinlichkeit und zu erwartender Schadenshöhe.",
+      "Problembeschreibung, dann Ursachenanalyse, dann ein Maßnahmenkatalog ohne Termine.",
+      "Sofortige Brücke und parallele Target-Lösung, jeweils mit Entscheidungstermin.",
+      "Eine Kosten-Nutzen-Analyse, die alle drei Optionen gleichrangig bewertet."
+     ],
+     "correctIndex": 2,
+     "explanation": "Abschnitt 5 staffelt: sofort Option A mit Termin, parallel Option B mit Termin nach Musterergebnis, Option C nur strategisch."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein zweiter Text (Lieferantenqualifizierungsbericht TIM) meldet: ‚Musterprüfung TIM-Charge 3: thermischer Widerstand 0,12 K/W (Soll: ≤ 0,15 K/W), Lieferfähigkeit ab KW 46 gesichert.‘ Wie ändert sich die Bewertung von Option B?",
+     "options": [
+      "Sie wird irrelevant, weil Option A nun dauerhaft ausreicht.",
+      "Sie wird risikoreicher, weil der Lieferant offenbar nicht liefern kann.",
+      "Gute Musterwerte und frühe Lieferung mindern das Risiko von B.",
+      "Sie entfällt, weil Option C das TIM-Konzept vollständig ersetzt."
+     ],
+     "correctIndex": 2,
+     "explanation": "Positiver Musterbericht: Sollwert unterschritten, KW 46 statt KW 48, Qualifizierung plausibler; Option B gewinnt an Attraktivität."
+    }
+   ]
+  },
+  {
+   "id": "rp_policy_04",
+   "domain": "POLITICS_SOCIETY",
+   "textType": "CITIZEN_HEARING_REPORT",
+   "cefrLevel": "C1",
+   "wordCount": 615,
+   "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+   "title": "Kommunale Wärmeplanung: Beteiligungsverfahren, Kostenannahmen und offene Fragen",
+   "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nDie Stadtverwaltung hat am 12. Mai den Entwurf für den kommunalen Wärmeplan vorgestellt. Das Dokument beschreibt drei räumliche Transformationsgebiete und legt einen Zeithorizont bis 2045 fest. Für 38 Prozent der Gebäude, überwiegend Mehrfamilienhäuser in innerstädtischen Quartieren, wird ein Anschluss an ein Nahwärmenetz als wirtschaftlich günstigste Variante ausgewiesen. In weiteren 41 Prozent der Gebäude sei nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich, während dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde. Die Einteilung beruht auf einer Gebäudetypologie, welche Baujahr, Dämmstandard und vorhandene Heiztechnik kombiniert; sie erhebt ausdrücklich keinen Anspruch, die Situation jeder einzelnen Liegenschaft zutreffend abzubilden.\n\nDiese Zahlen sind jedoch keine Beschlüsse über die technische Ausstattung einzelner Häuser. Die Verwaltung betont ausdrücklich, dass die Gebietsgrenzen verkleinert oder verschoben werden können, nachdem Eigentümerinnen und Eigentümer sowie Mietparteien in den kommenden sechs Monaten Daten zu Gebäudekonstruktion, Wärmebedarf und Energieversorgung eingebracht haben. Eine solche Anpassung könne auch dann erforderlich werden, wenn vor Ort verfügbare Flächen für Energiezentralen oder Leitungsrechte nicht belastbar seien. Mehrere Teilnehmende mahnten in der Aussprache, diese Offenheit nicht als Beliebigkeit zu missverstehen: Wer jetzt Investitionsentscheidungen vorbereite, brauche verlässliche Aussagen darüber, in welchem Rahmen sich die Gebiete noch verschieben könnten.\n\nBesonders umstritten ist die angenommene Kostenentwicklung. Der Entwurf nennt für den Anschluss an ein Nahwärmenetz Investitionskosten von durchschnittlich 42 Euro pro Quadratmeter Wohnfläche und jährliche Einsparungen von 180 Euro pro Haushalt. Diese Werte beruhen auf einer Wärmeerzeugung mit zunächst 55 Prozent erneuerbarer Energie. Die Planungsfirma schreibt zugleich, dass die Zahlen unter Annahme unveränderter Energiepreise berechnet seien. Steigt der Anteil fossiler Energie oder verzögert sich der Ausbau der Fernwärmereserve, könnten sich sowohl Anschlusskosten als auch laufende Tarife verändern. Die Verwaltung wies darauf hin, dass es sich um eine Punktlandung unter heutigen Annahmen handle, nicht um eine Zusage für die gesamte Transformationsdauer; regelmäßige Fortschreibungen des Plans seien vorgesehen.\n\nDie Hausbesitzervertretung kritisierte daher, dass aus den Haushaltszahlen der Eindruck entstehe, der Anschluss sei für alle Beteiligten finanziell sicher. Der Vertreter der Stadt erwiderte, dass der Plan keine Pflichtfestlegung vornehme und dass die endgültige Kostenverteilung erst in einer späteren Satzung bestimmt werde. Zugleich räumte er ein, dass eine Konsultation der Energieversorger bisher vor allem mit zwei Unternehmen stattgefunden habe und weitere Anbieter erst ab dem Herbst eingeladen würden.\n\nDie Mietergewerkschaft fordert einen Schutzmechanismus gegen die Weitergabe von Modernisierungskosten. Der Entwurf sieht vor, dass die Stadt Fördermittel vermittelt und Eigentümerinnen und Eigentümern in ausgewiesenen sozialen Brennpunkten Beratung zu Härtefällen anbietet. Eine mietseitige Begrenzung der Umlagen ist darin nicht enthalten. Der Ausschuss beschloss deshalb, die Verwaltung solle bis September einen Vergleich verschiedener Finanzierungsmöglichkeiten vorlegen. Dazu gehören eine gestaffelte Förderhöhe, ein zinsverbilligtes Kommunalkreditprogramm und die Prüfung, ob Kosten für Anschluss und Hausanschlusstechnik teilweise in kommunale Anschlussprogramme integriert werden können.\n\nAm Ende der Bürgerversammlung sprachen sich 64 Prozent der teilnehmenden Gruppen für eine weitere Auswertung der sozialen Folgen aus. 29 Prozent sprachen sich für einen beschleunigten Netzbau aus, die übrigen sieben Prozent enthielten sich oder verlangten nach mehreren Alternativberechnungen. Die Erhebung ist wegen der begrenzten Teilnehmerzahl nicht repräsentativ. Sie zeigt damit keine Mehrheit der Gesamtbevölkerung, sondern lediglich die Haltung der beim Verfahren anwesenden Verbände und Initiativen.\n\nDer Ausschuss muss bis zum 30. November eine Empfehlung an den Stadtrat abgeben. Zwei Fachausschüsse sollen die Vorlage parallel begutachten, damit technische und soziale Bewertungen nicht nacheinander, sondern zeitgleich vorliegen. Bis dahin sollen technische Machbarkeit, Haushaltskosten und sozialverträgliche Finanzierung getrennt bewertet werden. Der Entwurf soll danach nicht inhaltlich unverändert beschlossen werden, sondern als Arbeitsgrundlage für einen zweiten Entwurf dienen, der die Prüfergebnisse nachvollziehbar einarbeitet. Offen bleibt insbesondere, ob die Verwaltung eine bindende Beteiligungsform für Eigentümerinnen und Eigentümer und Mietparteien einführt oder sich auf die unverbindliche Sammlung von Einzelfällen beschränkt.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Aussage beschreibt den gegenwärtigen Status des Wärmeplans am besten?",
+     "options": [
+      "Der Stadtrat hat den Anschluss aller Gebäude bereits verbindlich beschlossen.",
+      "Alle Häuser sollen binnen sechs Monaten ans Nahwärmenetz angeschlossen werden.",
+      "Eine Arbeitsgrundlage mit möglichen Änderungen; Folgen werden weiter geprüft.",
+      "Die Mieterkosten sind durch den Entwurf bereits vollständig gedeckelt."
+     ],
+     "correctIndex": 2,
+     "explanation": "Der Entwurf ist keine verbindliche Festlegung; Verwaltung und Ausschuss planen weitere Prüfungen und einen zweiten Entwurf."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche drei Lösungstypen werden für die Gebäudebestände genannt?",
+     "options": [
+      "Gasheizung, Ölheizung und Holzheizung.",
+      "Fernwärme, Solarthermie und verbrauchsabhängige Tarife.",
+      "Mieterstrom, Batteriespeicher und Blockheizkraftwerk.",
+      "Nahwärme, Wärmepumpe und dezentrale Übergangslösung."
+     ],
+     "correctIndex": 3,
+     "explanation": "Der Text nennt 38 Prozent Nahwärme, 41 Prozent Wärmepumpe und 21 Prozent dezentrale Lösungen."
+    },
+    {
+     "type": "RETRIEVAL",
+     "question": "Welche drei Unsicherheiten begrenzen die Aussagekraft der Kostenannahmen?",
+     "options": [
+      "Teilnehmerzahl, Ausschussmehrheit sowie die Stadtratsgruppierung.",
+      "Haushaltsfläche, Anbieteranzahl und Witterungsbedingungen.",
+      "Gebietsgrenzen, Energiepreise, Reserve-Ausbauverzug.",
+      "Gebäudefläche, Mieterlöhne und die Fahrkartenpreise."
+     ],
+     "correctIndex": 2,
+     "explanation": "Die Rechnung setzt unveränderte Energiepreise voraus; die Gebiete können angepasst werden; Ausbauverzögerungen verändern Tarife."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum belegt die 64-Prozent-Angabe keine Zustimmung der gesamten Stadtbevölkerung?",
+     "options": [
+      "Weil die Erhebung nicht repräsentativ ist und nur anwesende Verbände erfasst.",
+      "Weil 29 Prozent bereits gegen jede Modernisierung stimmen.",
+      "Weil das Dokument keine Umfrageergebnisse nennen darf.",
+      "Weil eine Mehrheit der Anwesenden ausdrücklich gegen jeden Nahwärmeausbau stimmte."
+     ],
+     "correctIndex": 0,
+     "explanation": "Begrenzte Teilnehmerzahl und die Auswahl anwesender Verbände und Initiativen erlauben keinen Schluss auf die Bevölkerungsmehrheit."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der Abschnitt über Mieterschutz und Fördermöglichkeiten?",
+     "options": [
+      "Er beschreibt den bereits rechtlich endgültigen Beschluss des Ausschusses.",
+      "Er ergänzt Technikplanung um Verteilungsfragen und eine weitere Prüfung.",
+      "Er beweist, dass die Umlage der Modernisierungskosten sozial ungerecht ist.",
+      "Er ersetzt die bisherige Kostenberechnung der Planungsfirma vollständig."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Abschnitt verbindet technische Transformation mit sozialer Verteilung und führt die Prüfungsvorgaben des Ausschusses ein."
+    },
+    {
+     "type": "DELAYED_RECALL",
+     "question": "Nach kurzer Ablenkung: Welches Ergebnis muss der Ausschuss bis zum 30. November liefern?",
+     "options": [
+      "Eine Empfehlung an den Stadtrat nach getrennter Bewertung der Bereiche.",
+      "Eine Entscheidung über eine konkrete Kesselanlage im Zentrum.",
+      "Eine repräsentativ ausgewertete zweite Bürgerversammlung mit verbindlichem Beschluss.",
+      "Eine bindende Verordnung für sämtliche Eigentümer der Stadt."
+     ],
+     "correctIndex": 0,
+     "explanation": "Bis zum Termin soll der Ausschuss eine Empfehlung abgeben, nachdem drei Bereiche getrennt bewertet wurden."
+    }
+   ]
+  },
+  {
+   "id": "rp_culture_05",
+   "domain": "CULTURE_ARTS",
+   "textType": "THEATER_REVIEW",
+   "cefrLevel": "C1",
+   "wordCount": 627,
+   "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+   "title": "Große Geste, leere Mitte: 'Die Perser' am Stadttheater",
+   "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nMan muss dem Regisseur eines lassen: Er scheut den Konflikt mit dem Publikum nicht. Schon bevor der erste Ton fällt, hat er den Zuschauerraum in ein Flüchtlingslager aus Pappwänden verwandelt, durch das die Besucher zu ihren Plätzen irren, während Statisten sie um Wechselgeld ansprechen und Lautsprecherdurchsagen in mehreren Sprachen über den Rang hallen. Die Ankündigung ist Programm: Hier soll keiner ungeschoren davonkommen. Wer seine Eintrittskarte für ein ruhiges Klassikerabonnement gelöst hat, wird spätestens am Eingang eines Besseren belehrt und findet sich zwischen Koffern, Planen und Absperrbändern wieder.\n\nDass das Stadttheater sich überhaupt an Aischylos' „Die Perser\" wagt, eine erhaltene Tragödie aus dem antiken Griechenland, verdient Respekt; immerhin stellt sich das Haus damit einem Stück, das manche Regieteams eher umgehen. Die Tragödie, in der die Besiegten von Salamis selbst zu Wort kommen und der Hof von Susa über die eigene Hybris klagt, ist aktueller kaum denkbar: Sie handelt von imperialem Größenwahn, von den Kosten des Krieges und davon, wie schwer Gesellschaften Niederlagen verwinden. Die Ausgangslage für einen starken Abend könnte also günstiger nicht sein. Auch szenisch beginnt die Produktion verheißungsvoll: Das Bühnenbild stellt den Hof von Susa als halb verfallene Empfangshalle aus, in der goldene Stuckleisten über provisorischen Feldbetten schweben, und die Kostüme der Hofstaatsmitglieder changieren zwischen Staatsrobe und Fluchtgepäck. Ein präzises Bild, das anfangs trägt und dem Publikum die ganze erste Szene lang etwas zu lesen gibt.\n\nDoch was als radikale Vergegenwärtigung beginnt, verliert sich zusehends in einer Folge effektvoller, letztlich beliebiger Bilder. Die Choreografien der Chorszenen, anfangs von bezwingender Präzision, nutzen sich ab, weil die Inszenierung ihnen keine dramaturgische Funktion zugesteht. Was beim ersten Mal noch als Erschütterung wirkt, wird beim dritten Mal zur bloßen Wiederholung, beim fünften zur Geduldsprobe. Wo der Text von Hybris und Vergänglichkeit spricht, setzt die Regie auf laute Projektionen, die eher überdecken als freilegen: Videowände zeigen Nachrichtenmontagen, Stroboskopgewitter zerreißen die Klagelieder, und die berühmte Beschwörung des Dareios geht in einem Klangteppich unter, der jede Wortdeutlichkeit erstickt. Man verlässt die Chorszenen mit dem unguten Gefühl, eine Installation besichtigt, aber kein Theater erlebt zu haben. Hinzu kommt ein Problem der Dramaturgie des Abends selbst: Die Pausenlosigkeit der Effekte lässt keine Steigerung zu. Weil schon die erste Viertelstunde mit voller Lautstärke und vollem Bilderaufwand spielt, bleibt für die eigentlichen Katastrophenmeldungen des Stücks kein Raum mehr, in dem sie sich verbreitern könnten. Der Botenbericht, diese gewaltige Schilderung der Seeschlacht, wird von einer Beschallung zugedeckt, die ihn kaum noch verstehbar macht.\n\nHerausragend allein die Darstellerin der Atossa, die mit bemerkenswert ökonomischer Mimik den Zusammenbruch einer Weltordnung in wenige Gesichtszüge bannt. Ihr Zuhören ist präziser als jede Geste des Abends; wenn sie die Nachricht von der Niederlage entgegennimmt, genügt ein einziges, langsam erstarrendes Profil, um das Ausmaß der Katastrophe fassbar zu machen. Man spürt in diesen Minuten, wie wenig es braucht – ein aufmerksames Gesicht, ein kontrollierter Atem, ein Text, der stehen bleiben darf –, um dieselbe Wirkung zu erzielen, der die Maschinerie den ganzen Abend vergeblich nachjagt. In ihrer Szene, und nur in ihr, erreicht der Abend die Dringlichkeit, die er über zweieinhalb Stunden verspricht.\n\nBleibt die Frage, wem diese Aufführung nutzt. Dem Stück, das aktueller kaum sein könnte, tut sie wenig, denn sie vertraut seiner Wirkung nicht und überformt es, wo sie es durchsprechen lassen müsste. Dem Theater, das seine Mittel so aufwendig wie beliebig verschleudert, auch nicht; wer für jede Szene dieselbe Überwältigungstaktik auffährt, hat am Ende kein Register mehr für den Moment, in dem es wirklich gilt. Das Ensemble trägt dabei keine Schuld: Es spielt diszipliniert und mit hörbarer Lust am antiken Versmaß, und sein Einsatz verdient eine Inszenierung, die ihm mehr Luft ließe. Applaus gab es dennoch – aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welches Gesamturteil zieht die Rezensentin?",
+     "options": [
+      "Die Inszenierung gilt als Meilenstein der Aischylos-Deutung.",
+      "Die Inszenierung scheitert allein an der schwachen Hauptbesetzung.",
+      "Die Inszenierung überzeugt durchgehend durch radikale Aktualität.",
+      "Viel Effekt, wenig Dramaturgie; nur eine Szene überzeugt wirklich."
+     ],
+     "correctIndex": 3,
+     "explanation": "Die Kritik konzediert den Mut des Ansatzes, moniert aber Beliebigkeit und Überdeckung; nur die Atossa-Szene wird gelobt."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Was kritisiert die Rezensentin an den Chorszenen?",
+     "options": [
+      "Die Chorszenen sind so lang, dass die Regie deshalb den ganzen Text gekürzt hat.",
+      "In dieser Aufführung fehlen die Chorszenen vollständig.",
+      "Die Wiederholung verliert ohne dramaturgische Aufgabe an Wirkung.",
+      "Die Choreografien sind technisch fehlerhaft und sichtbar unvorbereitet."
+     ],
+     "correctIndex": 2,
+     "explanation": "Die Choreografien sind zunächst 'von bezwingender Präzision', verlieren aber ohne dramaturgische Funktion ihre Wirkung."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet ‚Hier soll keiner ungeschoren davonkommen‘ in diesem Zusammenhang?",
+     "options": [
+      "Keiner soll das Theater verlassen, bevor die Premiere endet.",
+      "Keiner der Schauspieler wird bei der Kritik verschont.",
+      "Keiner soll den Abend unbehelligt erleben; alle sollen konfrontiert werden.",
+      "Kein Zuschauer wird mit einer unordentlichen Frisur erscheinen."
+     ],
+     "correctIndex": 2,
+     "explanation": "Idiomatisch: 'ungeschoren davonkommen' = ohne Schaden, unbehelligt aus etwas herausgehen; hier soll jeder konfrontiert werden."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Was liegt dem Schlusssatz über den Applaus (‚aus Erschöpfung ... mehr denn aus Überzeugung‘) zugrunde?",
+     "options": [
+      "Die Kritikerin deutet den Applaus skeptisch, nicht als eindeutige Begeisterung.",
+      "Das Publikum war zu erschöpft, um überhaupt zu klatschen.",
+      "Die Kritikerin hat selbst demonstrativ nicht geklatscht.",
+      "Das Publikum feierte die Aufführung lange und überschwänglich."
+     ],
+     "correctIndex": 0,
+     "explanation": "Die Formulierung „wie es schien“ markiert die Deutung der Kritikerin. Sie stellt die Motive aller Zuschauenden nicht als bewiesene Tatsache fest."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Wie ist die Rezension argumentativ aufgebaut?",
+     "options": [
+      "Anerkennende Eröffnung, zunehmende Kritik, punktuelles Lob, Schlusswertung.",
+      "Ein chronologischer Nachtrag des Premierenabends bis zum Schlussapplaus.",
+      "Eine bloße Reihung von Zitaten ohne eigene Wertung.",
+      "Ein Vergleich mit drei früheren Inszenierungen desselben Stücks."
+     ],
+     "correctIndex": 0,
+     "explanation": "Klassischer Rezensionsbogen: Konzession ('Man muss ... lassen'), Kritiksteigerung, Einzellob, Schlusswertung."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Welche Haltung teilt diese Rezension mit einer kulturkritischen Kolumne, die ‚Effekt um des Effekts willen‘ im Gegenwartstheater beklagt?",
+     "options": [
+      "Beide lehnen politische Theaterästhetik grundsätzlich ab.",
+      "Beide beanstanden dramaturgisch beliebig eingesetzte, aufwendige Mittel.",
+      "Beide fordern die Rückkehr zu texttreuer Regie ohne Aktualisierung.",
+      "Beide loben die ökonomische Schauspielkunst der Atossa."
+     ],
+     "correctIndex": 1,
+     "explanation": "Gemeinsamer Nenner: die Kritik an beliebiger Effekthascherei, also an Mitteln ohne dramaturgische Funktion."
+    }
+   ]
+  },
+  {
+   "id": "rp_science_06",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "textType": "EXPERT_INTERVIEW",
+   "cefrLevel": "C1",
+   "wordCount": 649,
+   "source": "KI-generiertes, fiktives Interview. Es stellt die zugespitzte Position einer erfundenen Gesprächspartnerin dar, keinen Forschungsstand und kein veröffentlichtes Gespräch.",
+   "title": "'Die Maschine versteht nicht, sie interpoliert' - Gespräch mit einer Sprachmodellforscherin",
+   "text": "KI-generierter, fiktiver Lerntext. Alle Szenarien und Zahlen gehören zum Beispiel, nicht zu einer belegten Veröffentlichung.\n\nFrau Berger, große Sprachmodelle schreiben inzwischen Essays, die von Menschenhand kaum zu unterscheiden sind. Verstehen diese Systeme, was sie sagen?\n\nNein – und dieser Punkt wird öffentlich systematisch unterschätzt, weil die sprachliche Glätte der Antworten als Kompetenzbeweis missverstanden wird. Die Modelle lernen statistische Verteilungen über enorme Textkorpora und interpolieren daraus Antworten. Das kann erstaunlich kohärent wirken, ist aber keine Semantik im menschlichen Sinn. Woher die Stärke kommt, ist zugleich die Grenze: Was in den Trainingsdaten selten oder widersprüchlich belegt ist, wird im Zweifel glatt und falsch zugleich ausgegeben.\n\nKönnen Sie das an einem Beispiel festmachen?\n\nGern. Ein Modell, das tausend korrekte Abschnitte über die Hauptstadt Frankreichs gesehen hat, wird auf die entsprechende Frage zuverlässig „Paris\" nennen – nicht weil es etwas über Frankreich weiß, sondern weil diese Fortsetzung statistisch am besten passt. Fragt man es aber nach einem obskuren Ortsrecht oder einer seltenen chemischen Verbindung, fehlt ihm jede Möglichkeit zu wissen, dass es das nicht weiß. Es produziert dann denselben flüssigen Satz wie im sicheren Fall – nur eben einen, der nicht stimmt. Die Form verrät nichts über den Wahrheitsgehalt. Genau daraus erwächst das Risiko: Die Schwachstelle liegt nicht dort, wo die Antwort holprig klingt, sondern dort, wo sie am souveränsten daherkommt.\n\nSie sprechen von „glatt und falsch\" – meinen Sie die berüchtigten Halluzinationen?\n\nIch vermeide den Begriff, weil er vermenschlicht. Ein Modell halluziniert nicht; es hat kein Bild von der Welt, das es verkennen könnte. Es erzeugt plausible Fortsetzungen. Das Problem für die Anwendung ist weniger der Irrtum selbst als seine Unsichtbarkeit: Die Antwort kommt im selben selbstsicheren Duktus wie die zutreffende. Ein Mensch, der unsicher ist, zögert, qualifiziert, ringt sichtbar um Worte; das Modell tut das nur, wenn es diese Zeichen imitiert, nicht weil es zweifelt. Wer also auf Zögern als Warnsignal vertraut, verlässt sich auf ein Signal, das bei diesen Systemen keine Bedeutung trägt.\n\nKritiker entgegnen, Menschen irrten doch ebenso souverän. Warum ist das bei Maschinen schlimmer?\n\nWeil wir mit Maschinen anders umgehen als mit Menschen. Einem Kollegen misstrauen wir aus Erfahrung, wir fragen nach, wir wägen seine Aussagen und kennen seine blinden Flecken. Dem System gegenüber sinkt diese Wachsamkeit erstaunlich schnell, gerade weil es so unermüdlich und so stilsicher antwortet. Hinzu kommt die Skalierbarkeit: Ein einzelnes fehlerhaftes Modell kann in einer Stunde mehr falsche Behauptungen in Umlauf bringen als tausend nachlässige Redakteure – und jede einzelne davon klingt überprüfbar, ohne es zu sein.\n\nWelche Konsequenz ziehen Sie für Schule und Hochschule?\n\nVerbote greifen zu kurz. Wir müssen Lesekompetenz neu fassen: Wer einen flüssigen Text liest, darf Flüssigkeit nicht länger als Evidenz für Wahrheit nehmen. Das ist anspruchsvoller als die frühere Frage, ob ein Text gut geschrieben ist. Übrigens ist das auch eine Chance: Der Umgang mit den Systemen zwingt zu einer Präzision im Formulieren, die manche wissenschaftliche Ausbildung bislang schuldig geblieben ist.\n\nBrauchen wir dafür neue Prüfungsformen?\n\nJa, aber keine panischen. Wer verstehen will, ob jemand etwas verstanden hat, muss nach Begründungen fragen, nach Quellen, nach dem Umgang mit Gegenbeispielen – nicht nach reproduzierbaren Glanzformulierungen. Das ist mühsamer zu bewerten, aber ehrlicher. Im Übrigen würde eine solche Prüfungspraxis auch ohne Sprachmodelle bessere wissenschaftliche Arbeit belohnen; die Systeme machen einen Mangel sichtbar, der schon vorher bestand.\n\nWie sähe eine sichtbare Darstellung von Unsicherheit konkret aus?\n\nDas heißt konkret: Systeme, die zu jeder Aussage anzeigen, wie dünn oder widersprüchlich ihre Datenlage ist, statt jedes Ergebnis im selben Ton auszugeben. Dafür arbeiten wir an Verfahren, die Konfidenz nicht nur intern messen, sondern für Nutzerinnen und Nutzer verständlich übersetzen.\n\nUnd wo sehen Sie die Forschung in fünf Jahren?\n\nBei Modellen, die Unsicherheit sichtbar machen, statt sie zu verbergen – und hoffentlich bei einer Öffentlichkeit, die aufgehört hat, zwischen Wunder und Weltuntergang zu pendeln. Beides, die Verklärung wie die Panik, verstellt den Blick auf die eigentliche Aufgabe: Werkzeuge zu bauen, deren Grenzen man sehen kann.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Kernthese vertritt die Forscherin?",
+     "options": [
+      "Plausible Texte ohne Weltverständnis; die Fehler bleiben unsichtbar.",
+      "Sprachmodelle verstehen Sprache inzwischen wie Menschen.",
+      "Sprachmodelle sind ein vorübergehender Hype ohne Bedeutung.",
+      "Sprachmodelle sollten an Schulen und Hochschulen verboten werden."
+     ],
+     "correctIndex": 0,
+     "explanation": "Sie bestreitet Verstehen ('sie interpoliert') und nennt die Unsichtbarkeit der Irrtümer das eigentliche Anwendungsproblem."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Warum lehnt die Forscherin den Begriff ‚Halluzination‘ ab?",
+     "options": [
+      "Weil der Begriff medizinisch geschützt und reserviert ist.",
+      "Weil Halluzinationen bei Modellen schlicht nicht vorkommen.",
+      "Weil der Begriff ursprünglich aus der Werbung stammt.",
+      "Weil er dem Modell ein nicht vorhandenes Weltbild unterstellt."
+     ],
+     "correctIndex": 3,
+     "explanation": "Ihre Begründung: Vermenschlichung. Ohne Weltbild gibt es nichts zu verkennen; das Modell erzeugt nur plausible Fortsetzungen."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was meint ‚im selben selbstsicheren Duktus‘?",
+     "options": [
+      "In derselben technischen Programmiersprache.",
+      "In demselben überzeugt klingenden Sprachstil.",
+      "In derselben amtlichen Betriebsanleitung.",
+      "Mit demselben wissenschaftlichen Literaturverzeichnis."
+     ],
+     "correctIndex": 1,
+     "explanation": "‚Duktus‘ = charakteristischer Tonfall eines Textes; Falsches klingt ebenso selbstsicher wie Richtiges."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Welches Defizit wirft die Sprecherin manchen wissenschaftlichen Ausbildungsangeboten vor?",
+     "options": [
+      "Sie hat präzises Formulieren bislang zu wenig trainiert.",
+      "Sie hat jede Verbindung zur beruflichen Praxis verloren.",
+      "Sie hat Sprachmodelle schon früh flächendeckend verboten.",
+      "Sie hat ihre Lesekompetenz bereits vollständig neu gefasst."
+     ],
+     "correctIndex": 0,
+     "explanation": "Sie spricht ausdrücklich von manchen Angeboten, nicht von jeder wissenschaftlichen Ausbildung."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Wie entwickelt das Interview seine Argumentation?",
+     "options": [
+      "Als Abfolge kritischer Leserbriefe mit kurzen Antworten.",
+      "Vom technischen Befund über Begriffskritik zu Bildungskonsequenz und Prognose.",
+      "Als Protokoll eines hitzigen Streitgesprächs zweier Forscherinnen.",
+      "Von der Prognose zurück zur Technikgeschichte der Modelle."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Verlauf folgt den Fragen: Funktionsweise und Beispiel, Begriffskritik, Konsequenz für die Bildung, Ausblick."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein Leitartikel fordert: ‚Texte müssen künftig ihre Zweifel mitliefern.‘ Wo berührt sich das mit dem Interview?",
+     "options": [
+      "Beide lehnen jede Nutzung von Sprachmodellen ab.",
+      "Beide propagieren ein Verbot flüssiger Textstile.",
+      "Beide fordern gesetzliche Kennzeichnungspflichten für Texte.",
+      "Beide fordern sichtbare Unsicherheit statt glatter Selbstsicherheit."
+     ],
+     "correctIndex": 3,
+     "explanation": "Die Forscherin wünscht Modelle, 'die Unsicherheit sichtbar machen, statt sie zu verbergen' – exakt die Forderung des Leitartikels."
+    }
+   ]
+  },
+  {
+   "id": "rp_psychology_07",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "textType": "EDITORIAL",
+   "cefrLevel": "C1",
+   "wordCount": 627,
+   "source": "Eigener KI-generierter, fiktiver Lerntext (Essay/Commentar). Keine übernommene oder bearbeitete Veröffentlichung; genannte Forschungsdebatten sind allgemein gehalten, keine zitieren Studie.",
+   "title": "Die Aufmerksamkeitsökonomie: Wenn Konzerne unser Denken vermieten",
+   "text": "Die Aufmerksamkeitsökonomie: Wenn Konzerne unser Denken vermieten\n\nEs gibt einen Satz, der in den Strategiepapieren der digitalen Wirtschaft selten fehlt und trotzdem kaum jemand ausspricht: Aufmerksamkeit ist eine Ressource, die sich fördern, bündeln und verkaufen lässt – wie Rohstoff, wie Strom, wie Kaltblut in der Pferdezucht. Wer diesen Satz ernst nimmt, hört auf, Push-Benachrichtigungen für harmlose Hilfestellungen zu halten. Er erkennt in ihnen Gebote, mit denen jemand um Sekunden unserer Lebenszeit bietet.\n\nDie Ökonomie der Aufmerksamkeit ist keine Metapher mehr, obwohl sie lange als eine solche behandelt wurde. Wenn Ökonomen von Knappheit sprechen, meinen sie Güter, die sich nicht vermehren lassen; und nichts vermehrt sich schlechter als die Stunden eines Tages. Genau deshalb hat sich ein Markt entwickelt, der formal an Börsen erinnert: Anzeigenauktionen entscheiden in Millisekunden, wessen Botschaft in welchen Augenblick eingespeist wird, und die Währung ist nicht Geld allein, sondern die Wahrscheinlichkeit einer Reaktion. Wer selten reagiert, wird billig; wer impulsiv reagiert, wird teuer. Der Mensch erscheint hier nicht als Bürger, sondern als Kurvenobjekt mit vorhersagbarem Erregungsmuster.\n\nKritiker dieser Entwicklung kann man in zwei Lager einteilen, und die Unterscheidung lohnt sich. Die einen verlangen Aufklärung: Nutzer sollten wissen, welche Hebel gegen sie gezogen werden, und darauf ihre Entscheidungen gründen. Die anderen fordern Architektur: Es nütze wenig, wenn jeder Einzelne verstanden habe, wie die Falle funktioniert – Fallen, so ihr Einwand, funktionieren auch dann, wenn man sie kennt, solange die Umgebung sie begünstigt. Beide Lager haben recht, und gerade deshalb ist ihre Debatte fruchtbarer als ihre Konkurrenz.\n\nBemerkenswert ist freilich, wie selektiv der Aufschrei ausfällt. Über Glücksspielplattformen empört man sich seit Generationen; über den Spielautomaten im Jackett, der uns den ganzen Tag begleitet, dagegen nur dann, wenn ein Enthüllungsbericht Anlass gibt. Die Begründung liegt auf der Hand: Ein Gerät erkennt man, ein Verfahren nicht. Wer sein Smartphone beiseitelegen will, kämpft gegen eine Infrastruktur, die aus Rückfallquoten gelernt hat – aus Momenten der Schwäche, aus Fahrten im Linienbus, aus dem Warten auf die Unvernunft, die jeder Mensch zu bestimmten Tageszeiten in sich trägt. Ein Verfahren lässt sich nicht verbannen; man kann höchstens seine Rahmenbedingungen verändern.\n\nGenau hier setzt der Vorschlag an, den verschiedene Forschergruppen unter dem Namen Aufmerksamkeitsgerechtigkeit diskutieren. Die Idee ist so unspektakulär wie durchgreifend: Wer ein Medium betreibt, in dem Menschen verweilen, trägt eine Fürsorgepflicht für deren Zeit ähnlich wie Arbeitgeber eine Fürsorgepflicht für deren Gesundheit tragen. Konkret hieße das: Standardwerte, die nicht auf maximale Verweildauer, sondern auf Zufriedenheit kalibriert sind; Stellschrauben, die der Nutzer selbst besetzt, statt Einstellungen, die man in dritten Untermenüs sucht; und eine Pflicht zur Angabe, nach welchen Kriterien Empfehlungen sortiert werden. Keine dieser Forderungen verbietet etwas. Sie verschieben lediglich den Ort der Entscheidung von der Maschine zurück zu der Person, deren Tag verbraucht wird.\n\nEinwandfreie Daten über die Langzeitwirkung fehlen bislang, und das ist selbst Teil des Problems. Wer wissen will, ob Zucker dick macht, findet Studien; wer wissen will, ob das Hin- und Herspringen zwischen Aufgaben die Konzentrationsfähigkeit dauerhaft verändert, findet vor allem Autoren, die sich streiten. Die Industrie wiederum hat wenig Anreiz, diese Lücke zu füllen: Ein Konzern, der von Verweildauer lebt, hat kein Interesse an einer Messgröße, die Verweildauer als Schaden ausweist. Bemerkenswert an diesem Argument ist nicht seine Zynik, sondern seine Logik.\n\nWas bleibt für den Einzelnen? Gewiss nicht der Rückzug in die Kaltwasser-Enthaltsamkeit, die meisten scheitern an ihr, und das Scheitern nährt nur das Gefühl eigener Unzulänglichkeit, während die Verfahren unangetastet bleiben. Realistischer wäre eine Haltung, die man kaufmännisch nennen könnte: Wer weiß, dass seine Aufmerksamkeit ein Handelsgut ist, verhandelt den Preis. Er entscheidet bewusst, wofür er die knappen Sekunden ausgibt, und behandelt jeden Vorschlag, der unversucht auf sein Display drängt, als das, was er ist: ein Angebot. Angebote darf man ablehnen, ohne sich zu rechtfertigen – das gilt auf jedem Markt, auch auf diesem.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welche Grundthese vertritt der Kommentar?",
+     "options": [
+      "Push-Benachrichtigungen sollten technisch verboten werden.",
+      "Aufmerksamkeit hat sich zu einer handelbaren knappen Ressource entwickelt, und das verändert das Verhältnis zwischen Nutzern und Anbietern.",
+      "Glücksspiel ist gefährlicher als Smartphone-Nutzung und sollte stärker reguliert werden.",
+      "Nutzer sind den Verfahren ohnehin nicht gewachsen."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Text führt die Aufmerksamkeit konsequent als Ökonomie-Kategorie (Knappheit, Auktionen, Preise) und leitet daraus Forderungen ab – nicht ein Verbot, sondern eine Verantwortungsverteilung."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum vergleicht der Autor das Smartphone mit einem „Spielautomaten im Jackett“?",
+     "options": [
+      "Weil beide Geräte vom selben Hersteller stammen.",
+      "Weil beide legal sind und auf dieselben psychologischen Mechanismen setzen, aber nur das eine als solches erkennbar ist.",
+      "Weil Smartphone-Nutzer im Durchschnitt mehr Geld verlieren als Spieler.",
+      "Weil beide in öffentlichen Räumen verboten werden sollten."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Absatz erklärt die Pointe selbst: Ein Gerät erkennt man, ein Verfahren nicht. Die Gleichsetzung zielt auf die Unsichtbarkeit des Mechanismus."
+    },
+    {
+     "type": "AUTHOR_TONE",
+     "question": "Wie ist die Haltung des Autors zu den beiden Kritikerlagern (Aufklärung vs. Architektur)?",
+     "options": [
+      "Er hält nur das Architekturlager für seriös.",
+      "Er verweigert beiden Lagern jede Wirkung.",
+      "Er hält beide für berechtigt und ihre Debatte für ergiebiger als ihren Wettstreit.",
+      "Er vertritt die Position der Industrie gegen beide."
+     ],
+     "correctIndex": 2,
+     "explanation": "„Beide Lager haben recht, und gerade deshalb ist ihre Debatte fruchtbarer als ihre Konkurrenz“ – eine ausbalancierte, nicht parteiliche Haltung."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was bedeutet „kalibriert“ im Satz über Standardwerte?",
+     "options": [
+      "So eingestellt, dass ein bestimmter Zielwert (Zufriedenheit statt Verweildauer) erreicht wird.",
+      "Per Gerichtsbeschluss festgelegt.",
+      "Auf die Messgenauigkeit von Studien ausgerichtet.",
+      "Vom Nutzer selbst zusammengebaut."
+     ],
+     "correctIndex": 0,
+     "explanation": "Kalibrieren heißt im Kontext: auf ein Ziel justieren. Der Text kontrastiert genau zwei Zielgrößen – maximale Verweildauer vs. Zufriedenheit."
+    },
+    {
+     "type": "TEXT_STRUCTURE",
+     "question": "Welche Funktion hat der vorletzte Absatz (fehlende Langzeitdaten)?",
+     "options": [
+      "Er relativiert die eigene Position durch eine eingeräumte Wissenslücke und erklärt diese strukturell.",
+      "Er widerlegt die Forderungen der eigenen Argumentation.",
+      "Er dient nur als Überleitung zur Schlussparabel.",
+      "Er beweist, dass die Industrie die Studienlage selbst gefälscht hat."
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Absatz räumt fehlende Evidenz ein und erklärt die Lücke durch Interessenlagen – eine klassische concession-and-refutation-Bewegung, die die These stärkt."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Eine zweite Quelle berichtet, eine Plattform habe Verweildauer-Ziele intern als Erfolgskennzahl abgeschafft. Wie verhält sich das zum Kommentar?",
+     "options": [
+      "Es widerlegt die These der Aufmerksamkeitsökonomie.",
+      "Es bestätigt, dass genau die Anreizstrukturen veränderbar sind, deren Veränderung der Text fordert.",
+      "Es zeigt, dass Fürsorgepflichten rechtlich schon durchgesetzt sind.",
+      "Es belegt, dass Nutzer ihr Verhalten nicht ändern müssen."
+     ],
+     "correctIndex": 1,
+     "explanation": "Die Forderung des Textes richtet sich an dieselbe Stellschraube (Zielgrößen der Plattform). Ein Einzelfall widerlegt nichts, stützt aber die Machbarkeit."
+    }
+   ]
+  },
+  {
+   "id": "rp_environment_08",
+   "domain": "ENVIRONMENT_URBAN",
+   "textType": "REPORTAGE_ANALYSIS",
+   "cefrLevel": "C1",
+   "wordCount": 734,
+   "source": "Eigener KI-generierter, fiktiver Lerntext (Reportage mit Analyse). Stadt, Amt und Bericht sind erfunden; keine übernommene oder bearbeitete Veröffentlichung.",
+   "title": "Das Versprechen der Wasserstadt",
+   "text": "Das Versprechen der Wasserstadt\n\nMan muss den Bürgersteig an der Neuen Hafenkante nur einmal entlanggehen, um zu verstehen, warum Städte vom wassersensiblen Umbau schwärmen. Das Pflaster ist hell, es schluckt den Sommerregen in Rinnsalen zwischen Baumscheiben, und ein Schild erklärt den Passanten, dass dieses Quartier an einem Starkregentag nichts will als genau das: Wasser aufnehmen, zwischenspeichern, langsam abgeben. Die Stadt nennt das Schwammstadt-Prinzip, und wer an einem Juliabend entlanggeht, hält den Entwurf für eine Erfolgsgeschichte.\n\nDer Bericht, auf den sich der Eifer der Verwaltung stützt, ist indes weniger glänzend als das Pflaster. Er stammt aus der eigenen Fachabteilung, wurde intern ergänzt, und auf seiner dritten Seite steht ein Satz, den niemand auf dem Schild zitiert: Von den geplanten 34 Kilometern entsickernder Rinnen und Speicher jetzt sind nach dreijähriger Bauzeit knapp neun realisiert. Der Rest liegt auf dem Papier eines Konzepts, das längst in Werbebroschüren gewandert ist, während die Kanäle im Altstadtviertel weiter so konstruiert sind wie zu Zeiten, in denen niemand vom Klimawandel sprach.\n\nWie es zu dieser Lücke kam, lässt sich in drei Akten erzählen. Die erste handelt von der Bewilligung: Fördermittel fließen nachweislich und bevorzugt in sichtbare Projekte, und nichts ist sichtbarer als ein umgebauter Bürgersteig vor einer Kulisse aus Cafés. Die zweite handelt vom Untergrund: Unter der Altstadt liegen Leitungen, deren Alter niemand präzise kennt, und jeder Spatenstich birgt das Risiko, dass aus einer Rinnen-Renovierung eine kostenintensive Kampagne gegen Schimmelpilze und Altlasten wird. Die dritte Akt handelt von der Zuständigkeit: Regenwasser kümmert seit jeher die Tiefbauabteilung, Hitze die Umweltabteilung, Artenvielfalt das Grünflächenamt – und kein Ressort trägt allein die Verantwortung für ein Quartier, das unter allen drei leidet.\n\nDer Clou der Geschichte ist, dass die Zahlen die Kritiker der Stadt eher entlasten als belasten. Wer die Kosten des Ausbaus hochrechnet, kommt auf Beträge, die den Haushalt einer mittelgroßen Kommune über Jahre binden würden; das Versprechen, alles gleichzeitig zu erneuern, war von Anfang an nicht einhaltbar. Bemerkenswert ist daher weniger, dass nur ein Viertel fertig ist, sondern dass dies mit so viel Selbstbewusstsein vermarktet wurde. Die Broschüre der Stadtwerke zitiert das Schwammstadt-Prinzip als gelebte Praxis, aus dem Konzeptentwurf ist ein Qualitätsversprechen geworden, und aus dem Fertigstellungstermin ein Termin im Ungefähren.\n\nExperten, die nicht zur Stadt gehören, bewerten die Lage nüchterner. Ihre Einschätzung: Ein Viertel der Fläche nützt bereits messbar etwas, bei Starkregen bleiben die ersten Rückhaltebecken wirksam, die Sommerhitze auf den umgebauten Straßen liegt spürbar niedriger. Aber sie warnen vor der Verwechslung, die in der Kommunikation der Stadt steckt: Ein Pilotprojekt ist keine Flächensanierung, und wer Pilotauskunft mit Vollzug gleichsetzt, betreibtim Grunde Wishful Thinking mit Bildunterschrift.\n\nWas sich aus dieser Geschichte lernen lässt, hat mit Wasser erstaunlich wenig zu tun. Sie ist ein Lehrstück über den Unterschied zwischen dem Bekannten eines Konzepts und seiner Umsetzung, über Behörden, die Sichtbares bevorzugen, weil Sichtbares legitimiert, und über die Frage, wie eine Stadt eigentlich über ihre eigenen Berichte spricht. Die Wasserstadt würde weiter bestehen, auch wenn niemand sie fotografieren würde; aber sie wird fotografiert, und der Bericht aus der dritten Seite bleibt im Regal. Wer den Bürgersteig an der Neuen Hafenkante entlanggeht, sollte beides kennen: das Schild und die Zahl.\n\nInteressant ist schließlich, wie die Stadt inzwischen selbst mit der Kluft umgeht. Die Verwaltung hat auf den Bericht reagiert, allerdings auf ihre Art: Es gibt eine neue Broschüre, darin eine Zeitleiste, und auf der Zeitleiste einen Punkt, der den Abschluss aller 34 Kilometer für das Jahr übernächsten Jahres verheißt. Wer die Baugeschichte der vergangenen drei Jahre als Maßstab nimmt, rechnet anders; aber Zeitleisten haben die Eigenschaft, dass sie Erwartungen kanalisieren, statt sie zu erfüllen. Der Bericht aus der dritten Seite wird darin nicht zitiert, wohl aber das Prinzip, das die Broschüre ins Zentrum rückt und das inzwischen wie eine Marke über dem Quartier steht. Ein Verwaltungsmitarbeiter bringt es auf eine Formel, die man als Zynismus lesen könnte und die eher eine Resignation mit Erfahrung ist: Erst das Schild, dann die Rinnen, irgendwann vielleicht die Zahl. Die Passanten, für die all das gedacht ist, merken von dieser Rechnung nichts; sie sehen helle Steine, schattige Bäume und trockene Füße an einem Tag, an dem andere Stadtteile im Wasser stehen. Dass beides stimmt – die Erleichterung an diesem einen Abend und die Lücke in den 34 Kilometern –, ist keine Widersprüchlichkeit, sondern die eigentliche Lehre dieser Geschichte. Städte werden nicht in Broschüren umgebaut, und Berichte werden nicht durch Schilder wahrgenommen; aber beides existiert, gleichzeitig, ein paar Schritte auseinander.",
+   "comprehensionTasks": [
+    {
+     "type": "GLOBAL_UNDERSTANDING",
+     "question": "Welches Bild zeichnet der Text von der Schwammstadt im Quartier?",
+     "options": [
+      "Ein vollständig gescheitertes Projekt ohne jeden Nutzen.",
+      "Ein technisch wirksames Teilprojekt, dessen Flächenausbau weit hinter dem communicated Versprechen zurückliegt.",
+      "Ein erfolgreich abgeschlossenes Flächensanierungsprogramm.",
+      "Ein Projekt, das an fehlenden Fördermitteln endgültig gescheitert ist."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Text hält beides fest: messbare Wirkung des gebauten Viertels und die Kluft zwischen 34 geplanten und 9 realisierten Kilometern."
+    },
+    {
+     "type": "DETAIL_COMPREHENSION",
+     "question": "Welche drei Ursachen nennt der Text für die Lücke zwischen Konzept und Baurealität?",
+     "options": [
+      "Bewilligungspraxis, unbekannter Untergrund, unklare Zuständigkeiten",
+      "Fehlende Fachpläne, Widerstand der Cafés, schlechtes Wetter",
+      "Bürgerproteste, Materialmangel, Personalmangel",
+      "Klimawandel, Bodenversiegelung, Kanalalter"
+     ],
+     "correctIndex": 0,
+     "explanation": "Die „drei Akte“ der Erzählung benennen genau diese drei Ursachen in dieser Reihenfolge."
+    },
+    {
+     "type": "IMPLICIT_MEANING",
+     "question": "Warum entlasten die Zahlen die Stadt laut Text „eher“ – und was wird trotzdem kritisiert?",
+     "options": [
+      "Die Vollausbau wäre unbezahlbar gewesen; kritisiert wird allein die Selbstbewusste Vermarktung des Teilfortschritts.",
+      "Die Zahlen belegen, dass die Fachabteilung falsch gerechnet hat; kritisiert wird die Bauleitung.",
+      "Die Zahlen zeigen Bürgerwiderstand; kritisiert wird die Mitteilung an die Öffentlichkeit.",
+      "Die Zahlen widerlegen die Wirkung von Schwammstädten überhaupt."
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Text rechnet selbst hoch und nennt das Versprechen „von Anfang an nicht einhaltbar“; die Kritik zielt auf die Vermarktung des Konzepts als gelebte Praxis."
+    },
+    {
+     "type": "AUTHOR_TONE",
+     "question": "Welcher Ton prägt den Schlusssatz („das Schild und die Zahl“)?",
+     "options": [
+      "Offenbarte Empörung über die Stadtverwaltung.",
+      "Distanzierte Aufforderung, Werbung und Fachberichterstattung gleichermaßen zur Kenntnis zu nehmen.",
+      "Ironische Verabschiedung des gesamten Themas.",
+      "Neutraler Bericht ohne jede Bewertung."
+     ],
+     "correctIndex": 1,
+     "explanation": "Der Schlusssatz verdoppelt die Perspektiven, statt eine Seite zu verwerfen: beides gehört zur Wahrheit dieses Quartiers."
+    },
+    {
+     "type": "VOCABULARY_IN_CONTEXT",
+     "question": "Was ist ein „Pilotprojekt“ im Kontrast zur „Flächensanierung“?",
+     "options": [
+      "Ein zuerst gebauter, begrenzter Umsetzungsabschnitt – nicht die flächendeckende Umsetzung.",
+      "Ein von Flugzeugen aus untersuchtes Bauvorhaben.",
+      "Ein Bauprojekt mit besonders strengen Prüfstandards.",
+      "Ein Projekt, das keinerlei Vorstudien benötigt."
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Text warnt explizit vor der Verwechslung von Pilot und flächendeckendem Vollzug – die Antwort hält diesen Kontrast fest."
+    },
+    {
+     "type": "CROSS_TEXT_SYNTHESIS",
+     "question": "Ein zweiter Text dokumentiert, dass ein anderes Bundesland Schwammstadt-Umbauten über eine zentrale Baukörperschaft finansiert. Welche Aussage des vorliegenden Textes würde dadurch am direktesten adressiert?",
+     "options": [
+      "Die Kritik an der sichtbarkeitsgetriebenen Bewilligungspraxis.",
+      "Die Klage über das Alter der Altstadt-Leitungen.",
+      "Die Beschreibung der sommerlichen Kühlwirkung.",
+      "Die Empfehlung, Cafés in Straßenräume zu verlagern."
+     ],
+     "correctIndex": 0,
+     "explanation": "Die erste „Akt“ benennt Förderlogik als Ursache; eine alternative Finanzierungsarchitektur greift genau dort ein."
+    }
+   ]
+  }
+ ]
 }
