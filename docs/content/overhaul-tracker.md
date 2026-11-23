@@ -60,6 +60,13 @@ findings instead of fixing them; no fabricated sources; every change validated a
   (checkQuestionDe / activeReactionPromptDe / sampleSovereignReactionDe) — documented instead of
   built (UI = WS08 scope). Segment replay UI likewise deferred to WS08.
 
+## WS09 — Final QA
+- Status: **COMPLETE**. See `docs/qa/ws09-final-verification.md`: full suite 426/63 failed
+  (identical to pre-overhaul baseline — pre-existing, not overhaul-related), assembleDebug PASS
+  (28.8 MB APK) after providing the missing debug.keystore, structural content checks all PASS.
+- Open: stale C1ContentExpansionIntegrityTest fixture (pre-WS02 "nodes" shape), immersion-check
+  UI, segment-replay UI, 8 legacy reading rewrites, c1x book bridges, real-device pass (§40).
+
 ## WS03 — Grammar rebuild
 - Status: PENDING. Note: `d9e20dd` (Windows machine) already added Relativsatz/Passiv visual
   modules — verify against current code before re-fixing.
