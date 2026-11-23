@@ -59,6 +59,7 @@ import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
+import com.example.ui.screens.FortschrittScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
@@ -75,6 +76,7 @@ const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_SPEAK = "speak"
+const val ROUTE_FORTSCHRITT = "fortschritt"
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
@@ -102,15 +104,15 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
-        route = ROUTE_ROADMAP,
-        label = "Roadmap",
+        route = ROUTE_FORTSCHRITT,
+        label = "Fortschritt",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
         unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
-        testTag = "nav_roadmap"
+        testTag = "nav_fortschritt"
     ),
     DockDestinationSpec(
         route = ROUTE_PROFILE,
-        label = "Du",
+        label = "Profil",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
         unselectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
         testTag = "nav_profile"
@@ -121,6 +123,7 @@ private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
     ROUTE_EXPLORE,
     ROUTE_SPEAK,
+    ROUTE_FORTSCHRITT,
     ROUTE_PROFILE,
     ROUTE_ROADMAP,
     ROUTE_SESSION
@@ -358,6 +361,20 @@ fun GermanC1AppRoot(
                         }
                     }
 
+                    composable(ROUTE_FORTSCHRITT) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        FortschrittScreen(
+                            proficiencyProfile = remember(state) { state.toProficiencyProfile() },
+                            streakDays = state.streakDays,
+                            dailyActivity = dailyActivity,
+                            learningObservations = learningObservations,
+                            accentStyle = accentStyle,
+                            onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
+                        )
+                    }
+
                     composable(
                         route = ROUTE_SESSION,
                         arguments = listOf(
@@ -566,9 +583,7 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
                         val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
-                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
-                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
                         val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
@@ -587,10 +602,6 @@ fun GermanC1AppRoot(
                                 selectedTrack = state.selectedContextTrack,
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
-                                proficiencyProfile = remember(state) { state.toProficiencyProfile() },
-                                streakDays = state.streakDays,
-                                dailyActivity = dailyActivity,
-                                learningObservations = learningObservations,
                                 learnerProfile = learnerProfile,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,

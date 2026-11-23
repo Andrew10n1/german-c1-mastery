@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 enum class AccentStyle(val id: String, val labelDe: String, val accent: Color?) {
     DEFAULT("default", "Standard", null),                  // acid lime, no crest
     PORSCHE_911("porsche_911", "911", Color(0xFFD64B45)),  // muted guards red
-    AMG_EQ("amg_eq", "AMG EQ", Color(0xFFC9CDD2)),         // silver
+    AMG_EQ("amg_eq", "AMG EQ", Color(0xFF00D2BE)),         // cyan (spec 28.1)
     BVB09("bvb09", "BVB 09", Color(0xFFEFC93D));           // restrained yellow
 
     companion object {

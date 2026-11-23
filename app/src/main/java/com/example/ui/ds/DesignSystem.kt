@@ -75,8 +75,9 @@ import com.example.ui.theme.tactilePressScale
  * DsReadingBody in ui/theme/Type.kt); app chrome stays sans.
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
- * [MaterialTheme.shapes], so Porsche 911 / AMG / EQ / BVB keep their own
- * colors, radii and icon sets while sharing layout, motion and depth rules.
+ * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / 911 / AMG EQ / BVB)
+ * swap the accent only; layout, typography, navigation and component
+ * structure stay identical across themes (master spec §28.2).
  * Screens compose these primitives; they do not invent local styling.
  *
  * Density principle (from first user review): glanceable over exhaustive.

@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -41,12 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
@@ -54,7 +47,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
@@ -63,13 +55,9 @@ import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.local.SavedWordReviewItem
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
-import com.example.data.local.DailyActivityEntity
-import com.example.data.local.LearningObservationEntity
-import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
@@ -102,63 +90,11 @@ private val interestTopics = listOf(
  * is unchanged; only the presentation moved to ds primitives.
  */
 @Composable
-private fun MiniRing(
-    percent: Int,
-    color: Color,
-    modifier: Modifier = Modifier,
-    size: Dp = 40.dp,
-    strokeWidth: Dp = 4.dp,
-    centerText: String? = null
-) {
-    val palette = LocalVibePalette.current
-    Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(size)) {
-            val strokePx = strokeWidth.toPx()
-            val diameter = this.size.minDimension - strokePx
-            val topLeft = Offset((this.size.width - diameter) / 2f, (this.size.height - diameter) / 2f)
-            val arcSize = Size(diameter, diameter)
-            drawArc(
-                color = palette.elevatedSurface,
-                startAngle = 0f,
-                sweepAngle = 360f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-            )
-            drawArc(
-                color = color,
-                startAngle = -90f,
-                sweepAngle = percent.coerceIn(0, 100) * 3.6f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-            )
-        }
-        if (centerText != null) {
-            Text(
-                text = centerText,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontFeatureSettings = "tnum"
-                ),
-                color = palette.textPrimary
-            )
-        }
-    }
-}
-
-@Composable
 fun ProfileScreen(
     dailyGoalMinutes: Int,
     selectedTrack: ContextTrack,
     isAutoRotateTrack: Boolean,
     selectedInterests: Set<String>,
-    proficiencyProfile: ProficiencyProfileSnapshot,
-    streakDays: Int = 0,
-    dailyActivity: List<DailyActivityEntity> = emptyList(),
-    learningObservations: List<LearningObservationEntity> = emptyList(),
     learnerProfile: String,
     learnerDataDeletionError: String?,
     pendingOfflineAssessmentCount: Int,
@@ -203,165 +139,11 @@ fun ProfileScreen(
 
     DsScreen(modifier = modifier) {
         DsScreenHeader(
-            kicker = "Dein Sprachprofil",
-            title = "Wo du gerade stehst.",
-            subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
+            kicker = "Profil",
+            title = "Dein Profil.",
+            subtitle = "Ziele, Stil und Einstellungen.",
             trailing = { StyleCrest(style = accentStyle) }
         )
-
-        // Dein Niveau — evaluated proficiency only; never XP, minutes or completions
-        if (proficiencyProfile.validScoredSkillCount == 0 &&
-            proficiencyProfile.demonstratedCompetencies.isEmpty() &&
-            proficiencyProfile.remainingWeaknesses.isEmpty()
-        ) {
-            DsCard {
-                DsSectionHeader(title = "Dein Niveau")
-                Text(
-                    text = "Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
-        } else {
-            // Competence dashboard: one real bar per evaluated skill
-            if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
-                    DsSectionHeader(title = "Sprachprofil")
-                    // Visual anchor: weighted overall ring, then the per-skill bars
-                    val competencies = proficiencyProfile.demonstratedCompetencies
-                    val totalEvidence = competencies.sumOf { it.assessmentCount }
-                    val overall = if (totalEvidence > 0) {
-                        competencies.sumOf { it.averageScorePercent * it.assessmentCount } / totalEvidence
-                    } else {
-                        0
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                    ) {
-                        MiniRing(
-                            percent = overall,
-                            color = palette.accentFor(DsMood.PRIMARY),
-                            size = 64.dp,
-                            strokeWidth = 5.dp,
-                            centerText = "$overall"
-                        )
-                        Column {
-                            Text(
-                                text = "Gesamtniveau",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = "$totalEvidence Belege · ${competencies.size} Kompetenzen",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = palette.textSecondary
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(DsSpace.sm))
-                    proficiencyProfile.demonstratedCompetencies
-                        .sortedByDescending { it.averageScorePercent }
-                        .take(5)
-                        .forEach { comp ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = comp.skill.labelDe,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
-                                )
-                                Text(
-                                    text = "${comp.averageScorePercent}",
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.accentFor(DsMood.PRIMARY)
-                                )
-                            }
-                            DsLinearProgress(
-                                progress = (comp.averageScorePercent / 100f).coerceIn(0f, 1f),
-                                mood = DsMood.PRIMARY
-                            )
-                        }
-                }
-            }
-            if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
-                    DsSectionHeader(title = "Das kannst du schon")
-                    // Label wraps instead of clipping; evidence as quiet caption
-                    proficiencyProfile.demonstratedCompetencies.take(4).forEach { comp ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                        ) {
-                            MiniRing(
-                                percent = comp.averageScorePercent,
-                                color = palette.accentFor(DsMood.PRIMARY),
-                                size = 28.dp,
-                                strokeWidth = 3.dp
-                            )
-                            Text(
-                                text = comp.competencyLabelDe,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = palette.textPrimary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                text = "Ø ${comp.averageScorePercent}%",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY)
-                            )
-                        }
-                        Text(
-                            text = "${comp.assessmentCount} Belege",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = palette.textSecondary
-                        )
-                        Spacer(Modifier.height(DsSpace.sm))
-                    }
-                }
-            }
-            if (proficiencyProfile.remainingWeaknesses.isNotEmpty()) {
-                DsCard {
-                    DsSectionHeader(title = "Daran arbeitest du")
-                    proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = weakness.pillar.titleDe,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                            DsPill(
-                                text = "${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}",
-                                mood = DsMood.SECONDARY
-                            )
-                        }
-                        DsLinearProgress(
-                            progress = (weakness.mastery / 100f).coerceIn(0f, 1f),
-                            mood = DsMood.PRIMARY
-                        )
-                        Text(
-                            text = weakness.evidenceSummaryDe,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
-        }
-
-        // Rhythm + evaluated trend (Owner's approved Du enrichment)
-        StreakCalendarCard(streakDays = streakDays, dailyActivity = dailyActivity)
-        ProficiencyTrendCard(learningObservations = learningObservations)
 
         // Mein Wortschatz: personal saved senses. A separate list — these
         // words do NOT join the automatic lesson queue, saving creates no
