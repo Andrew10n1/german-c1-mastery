@@ -34,12 +34,14 @@ All text/UI contrast passes AA; most pass AAA. No change required for contrast.
 - Porsche 911 accent red `#D64B45` vs BVB yellow: distinguishable. ✅
 
 ## Reduced motion
-- `reducedMotion` preference exists and persists, but is **not yet consumed** by
-  `GermanC1Theme` animations or `MainActivity` transitions. GAP within row — wire
-  `target.isDark`-style gating to `reducedMotion` (owner decision on scope).
+- `reducedMotion` preference exists and persists. As of 23 Nov 2026 it IS consumed by
+  shared motion primitives (press-scale, pulse, segmented-menu, dock) and theme palette
+  interpolation (Instinct change log 15:58/16:09). **Still open:** a full audit of every
+  animation surface (e.g. NavHost transitions in `MainActivity`, story/scene motion) and
+  TalkBack/touch-target/font-scaling device QA. Do not claim §28.6 complete yet.
 
 ## Conclusion
 No palette change required. The remaining accessibility work is **functional**
-(reduced-motion wiring, TalkBack order/labels, touch targets, font scaling) and
+(full reduced-motion coverage, TalkBack order/labels, touch targets, font scaling) and
 belongs to §40 device QA, not a palette revision. Accent colors remain distinguishable
 and are never the sole carrier of meaning.

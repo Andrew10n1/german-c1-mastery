@@ -11,7 +11,7 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
 - **Vocabulary reviews (SRS)** — due-card queue + rating works fully offline. ✅
 - **Grammar / infographic lessons** — bundled, no network. ✅
 - **Saved words & reading highlights** — local Room + prefs. ✅
-- **Settings, theme, profile, notifications prefs** — SharedPreferences. ✅
+- **Settings, theme, profile, notifications prefs** — DataStore (`data/settings/AppPreferenceStores.kt`). ✅
 - **RSS/podcast cache** — `PodcastRssClient` caches feeds; cached transcripts readable. ✅
 - **Authentic article reader** — requires network to fetch the original; fails honestly
   with "Nicht als Volltext verfügbar" + external fallback link. ✅ (honest failure)
@@ -22,19 +22,20 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
   — fails with a user-facing error; progress preserved. ✅ (honest failure)
 - **TTS / Gemini Live voice** — requires network. ✅ (honest failure)
 - **Fresh podcast feed refresh** — uses cached feed when offline.
-- **Native article full-text fetch** — cached? Currently re-fetches; no offline cache
-  of article bodies. GAP.
+- **Native article full-text fetch** — now cached: Room v19 `cached_article_bodies`
+  + `CachedArticleDao` + `NativeArticleRepository.loadWithCache()` persist fetched
+  bodies and serve them offline with an "Offline gespeichert" badge. ✅
 - **Media playback** — streams; no download. Spec does NOT require media downloads
   (§37 lists reading/vocab/reviews/grammar/history/settings/exercises only).
 
 ## Gaps vs §37
-1. **Article body cache** — `NativeArticleRepository` does not persist fetched bodies;
-   offline re-open re-fetches and fails. Recommended: cache body in Room keyed by URL.
-2. **Offline state surface** — no global "offline" indicator; individual features fail
-   honestly but the app doesn't announce connectivity loss. Recommended: a small
-   connectivity banner in the session shell.
-3. **Cancellation/retry coverage** — systematic audit of in-flight AI/media jobs on
-   disconnect not done (one instance fixed: story silent-stall).
+1. **Article body cache** — CLOSED 23 Nov 2026: Room v19 table + DAO + cache-first
+   load path; migration 18→19 verified by the test suite.
+2. **Offline state surface** — CLOSED 23 Nov 2026: `ConnectivityMonitor.onlineFlow()`
+   (ConnectivityManager/NetworkCallback) drives a non-blocking global banner in
+   `MainActivity` with an honest "offline — KI functions need connection" label.
+3. **Cancellation/retry coverage** — still open: systematic audit of in-flight
+   AI/media jobs on disconnect not done (one instance fixed: story silent-stall).
 
 ## Recommendation
 Add a Room table `cached_article_bodies (url PK, body, fetchedAt)` and a connectivity

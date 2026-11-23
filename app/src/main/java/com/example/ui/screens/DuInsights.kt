@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
+import com.example.domain.engine.ProficiencyTrendEngine
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSectionHeader
@@ -41,6 +42,13 @@ import java.util.Locale
  * The calendar shows real recorded activity; the chart only ever plots
  * evaluated, valid observations — never XP, minutes or completions.
  */
+
+private fun zeroedLocalCalendar(): Calendar = Calendar.getInstance().apply {
+    set(Calendar.HOUR_OF_DAY, 0)
+    set(Calendar.MINUTE, 0)
+    set(Calendar.SECOND, 0)
+    set(Calendar.MILLISECOND, 0)
+}
 
 private val tnumLabel
     @Composable get() = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum")
@@ -189,15 +197,6 @@ fun StreakCalendarCard(
 
 private const val DAY_MS = 86_400_000L
 
-private fun zeroedLocalCalendar(): Calendar = Calendar.getInstance().apply {
-    set(Calendar.HOUR_OF_DAY, 0)
-    set(Calendar.MINUTE, 0)
-    set(Calendar.SECOND, 0)
-    set(Calendar.MILLISECOND, 0)
-}
-
-private data class WeekPoint(val label: String, val average: Int?)
-
 @Composable
 fun ProficiencyTrendCard(
     learningObservations: List<LearningObservationEntity>
@@ -206,37 +205,21 @@ fun ProficiencyTrendCard(
     val lime = palette.accentFor(DsMood.PRIMARY)
     val labelFormat = remember { SimpleDateFormat("d. MMM", Locale.GERMANY) }
 
-    val weeks = remember(learningObservations) {
-        // API-24-safe week bucketing: Monday-first, Calendar arithmetic so
-        // DST weeks stay correct, timestamps compared in millis.
-        val currentWeekStart = zeroedLocalCalendar().apply {
-            add(Calendar.DAY_OF_YEAR, -((get(Calendar.DAY_OF_WEEK) + 5) % 7))
-        }
-        (7 downTo 0).map { back ->
-            val startCal = (currentWeekStart.clone() as Calendar).apply {
-                add(Calendar.WEEK_OF_YEAR, -back)
-            }
-            val endExclusive = ((startCal.clone() as Calendar).apply {
-                add(Calendar.WEEK_OF_YEAR, 1)
-            }).timeInMillis
-            val scores = learningObservations.filter { obs ->
-                if (!obs.isValid) return@filter false
-                obs.scorePercent ?: return@filter false
-                obs.createdAt >= startCal.timeInMillis && obs.createdAt < endExclusive
-            }.mapNotNull { it.scorePercent }
-            WeekPoint(
-                label = labelFormat.format(Date(startCal.timeInMillis)),
-                average = scores.takeIf { it.isNotEmpty() }?.average()?.toInt()
-            )
-        }
+    // Week bucketing + evidence rule live in the domain engine; UI only renders.
+    val trend = remember(learningObservations) {
+        ProficiencyTrendEngine.buildTrend(
+            observations = learningObservations,
+            labelForStart = { labelFormat.format(Date(it)) }
+        )
     }
-    val evaluatedWeeks = weeks.count { it.average != null }
+    val weeks = trend.weeks
+    val evaluatedWeeks = trend.evaluatedWeeks
 
     DsCard {
         DsSectionHeader(
             title = "Dein Fortschritt",
             trailing = {
-                weeks.lastOrNull { it.average != null }?.let { latest ->
+                trend.latest?.let { latest ->
                     Text(
                         text = "Ø ${latest.average}",
                         style = MaterialTheme.typography.titleMedium.copy(

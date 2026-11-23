@@ -73,11 +73,16 @@ fun StoryRoute(
     }
 
     LaunchedEffect(audio.isPlaying) {
-        val ended = wasPlaying && !audio.isPlaying
+        val scene = currentScene as? StoryScene.Narration
+        val decision = com.example.domain.engine.StoryAdvancePolicy.onPlayingStateChanged(
+            wasPlaying = wasPlaying,
+            isPlayingNow = audio.isPlaying,
+            suppressedStops = suppressedStops,
+            canAdvance = scene != null && activeLine < scene.lines.lastIndex,
+        )
         wasPlaying = audio.isPlaying
-        if (ended) {
-            if (suppressedStops > 0) suppressedStops-- else advanceLine(autoSpeak = true)
-        }
+        suppressedStops = decision.remainingSuppressedStops
+        if (decision.shouldAdvance) advanceLine(autoSpeak = true)
     }
 
     StoryPlayerScreen(
