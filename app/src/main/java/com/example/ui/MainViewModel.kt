@@ -221,7 +221,8 @@ class MainViewModel internal constructor(
         this(application, database, initializeBackgroundTasks = true)
 
     private val geminiService = GeminiC1Service(
-        learnerProfileProvider = { currentLearnerProfile() }
+        learnerProfileProvider = { currentLearnerProfile() },
+        feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
     val diagnosticController = DiagnosticController(
         context = application,
@@ -336,6 +337,16 @@ class MainViewModel internal constructor(
     )
     val feedbackIntensity: StateFlow<String> = _feedbackIntensity.asStateFlow()
 
+    private fun practicePreferences() = com.example.domain.engine.LearnerPracticePreferences(
+        feedbackIntensity = contentPrefs.getString("feedback_intensity", "Ausgewogen") ?: "Ausgewogen",
+        speakingIntensity = contentPrefs.getString("speaking_intensity", "Ausgewogen") ?: "Ausgewogen",
+        reviewFrequencyDays = contentPrefs.getInt("review_frequency_days", 1),
+        preferredFormats = contentPrefs.getStringSet("preferred_formats", setOf("Story", "Infografik", "Medien"))
+            ?.toSet() ?: setOf("Story", "Infografik", "Medien")
+    )
+
+    private val practicePreferencesRevision = MutableStateFlow(0)
+
     fun setFeedbackIntensity(intensity: String) {
         _feedbackIntensity.value = intensity
         contentPrefs.edit().putString("feedback_intensity", intensity).apply()
@@ -349,6 +360,7 @@ class MainViewModel internal constructor(
     fun setSpeakingIntensity(intensity: String) {
         _speakingIntensity.value = intensity
         contentPrefs.edit().putString("speaking_intensity", intensity).apply()
+        practicePreferencesRevision.value++
     }
 
     private val _reviewFrequencyDays = MutableStateFlow(
@@ -359,6 +371,7 @@ class MainViewModel internal constructor(
     fun setReviewFrequencyDays(days: Int) {
         _reviewFrequencyDays.value = days
         contentPrefs.edit().putInt("review_frequency_days", days).apply()
+        practicePreferencesRevision.value++
     }
 
     private val _preferredFormats = MutableStateFlow(
@@ -375,6 +388,7 @@ class MainViewModel internal constructor(
         }
         _preferredFormats.value = updated
         contentPrefs.edit().putStringSet("preferred_formats", updated).apply()
+        practicePreferencesRevision.value++
     }
 
     private val _reducedMotion = MutableStateFlow(
@@ -512,8 +526,9 @@ class MainViewModel internal constructor(
     val controlState: StateFlow<MasterControlState?> = combine(
         debouncedControlStateSources,
         sessionDurationOverride,
-        sessionQueueOrder
-    ) { sources, durationOverride, manualOrder ->
+        sessionQueueOrder,
+        practicePreferencesRevision
+    ) { sources, durationOverride, manualOrder, _ ->
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -539,9 +554,12 @@ class MainViewModel internal constructor(
             dailyActivity = core.dailyActivity,
             authenticLessons = sources.authenticLessons,
             authenticLessonStages = sources.authenticLessonStages,
-            savedWords = sources.savedWords
+            savedWords = sources.savedWords,
+            practicePreferences = practicePreferences()
         ).let { state ->
-            if (manualOrder == null) state else {
+            if (manualOrder == null) state.copy(
+                dailySessionQueue = practicePreferences().orderOptionalPractice(state.dailySessionQueue)
+            ) else {
                 val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
                 state.copy(
                     dailySessionQueue = queue,

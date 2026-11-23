@@ -6,7 +6,7 @@ Run on at least one current Android phone and one smaller-screen device. Record 
 
 | Screen / flow | Checks to perform | Result |
 |---|---|---|
-| Onboarding | Complete onboarding; verify selected theme, context, and daily goal persist after relaunch. | PENDING-DEVICE |
+| First-run experience | No wizard per revised §41; verify the first session starts directly and theme/settings persist after relaunch. | PENDING-DEVICE |
 | Learn / Hub | Start a session at each offered duration; verify the primary action starts a non-empty controller-selected session and rationale is readable. | PENDING-DEVICE |
 | Session | Complete a scored quiz and a production task; verify only validated scores update evidence and completion alone does not. | PENDING-DEVICE |
 | Explore | Refresh on Wi-Fi and offline; verify live-feed loading, empty/error states, source title/attribution, and that source links open the intended publisher. | PENDING-DEVICE |

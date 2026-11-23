@@ -5,7 +5,7 @@ Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirem
 (including the earlier dark-only / fixed-lime design rules), this document wins.
 This file describes the DESIRED state. It is not evidence that anything is implemented.
 Implementation and verification status lives in `master-spec-traceability.md`.
-Revision 23 Nov 2026: dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). All other sections unchanged.
+Revisions by Instinct, 23 Nov 2026 (owner instruction: changes are dated and labeled "Instinct" because several tools work on this repo concurrently): dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). §41 replaced per owner decision: no entry wizard/questionnaire; progressive personalization with the retained s0-diagnose diagnostic engine. All other sections unchanged.
 The earlier 30-item FUNino pilot list stays as historical pilot scope, a subset of this standard.
 
 ---
@@ -2985,7 +2985,7 @@ Integration
 
 UI
 
-- Onboarding
+- First-run learning experience (no wizard, see 41)
 - Home
 - Session
 - Pause
@@ -3017,41 +3017,17 @@ Emulator alone is insufficient for audio, voice, media, performance, permissions
 
 ---
 
-41. ONBOARDING
+41. PROGRESSIVE PERSONALIZATION & DIAGNOSTIC SYSTEM
 
-Initial information
+The application has no mandatory onboarding questionnaire or entry wizard. Users can access the learning experience immediately without selecting their level, goals, topics or preferences in advance.
 
-- Current level
-- Goals
-- Topics
-- Available time
-- Learning preferences
-- Skill priorities
+The existing diagnostic engine (s0-diagnose) remains. Assessment is introduced progressively and may be integrated into the initial learning experience or early sessions. It establishes a baseline without creating a separate onboarding barrier.
 
-Level options
+The learner profile is populated progressively through diagnostic results, activity performance, vocabulary retention, speaking and writing output, content engagement and observed weaknesses.
 
-- B1
-- B2
-- B2+
-- C1
-- C1+
+Personalization is continuously updated as new evidence becomes available. Users retain the ability to manually customize preferences through Settings.
 
-Self-assessment is only an initial estimate.
-
-Diagnostic
-
-A short adaptive diagnostic can include:
-
-- Reading
-- Listening
-- Vocabulary
-- Grammar
-- Writing
-- Speaking
-
-It must identify initial priorities without becoming a lengthy examination.
-
-The learner should experience a meaningful activity quickly.
+Decision (owner, 23 Nov 2026): onboarding wizard removed; s0-diagnose retained and integrated; the entry wizard is replaced by progressive personalization. This resolves the conflict without deleting the diagnostic system or weakening the adaptive-learning architecture.
 
 ---
 
@@ -3173,7 +3149,7 @@ Essential MVP
 - Premium design system
 - Dark mode
 - Theme customization
-- Onboarding
+- Progressive personalization and diagnostic baseline (no entry wizard, see 41)
 - Personalized home
 - Session engine
 - Session persistence

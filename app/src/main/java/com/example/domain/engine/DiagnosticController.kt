@@ -863,7 +863,8 @@ class DiagnosticController(
         dailyActivity: List<DailyActivityEntity> = emptyList(),
         authenticLessons: List<com.example.data.local.AuthenticLessonEntity> = emptyList(),
         authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList(),
-        savedWords: List<SavedWordSenseEntity> = emptyList()
+        savedWords: List<SavedWordSenseEntity> = emptyList(),
+        practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1413,7 +1414,10 @@ class DiagnosticController(
             strategyMode = strategyMode,
             prioritizedPersonalized = prioritizedPersonalized,
             prioritizedRepoUnits = sortedRepoUnits,
-            orderedSrs = orderedSrs,
+            orderedSrs = orderedSrs.filter { entry ->
+                entry.isDue || (entry.state?.lapses ?: 0) > 0 ||
+                    practicePreferences.includeUpcomingReview(entry.state?.lastReviewedAt ?: 0L, now)
+            },
             activeQuizPool = activeQuizSync,
             footballList = curriculum.getFootballScenarios(),
             mediationList = curriculum.getMediations(),
