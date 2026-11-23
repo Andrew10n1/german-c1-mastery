@@ -1192,7 +1192,7 @@ class DiagnosticController(
 
         // Step 4: Enrich Visual Modules with AI-Synthesized Slides & Pruned Filter
         val orderedModules = snapshots.mapIndexed { index, snap ->
-            val enrichedModule = buildEnrichedModule(snap.pillar, aiSlidesByPillar[snap.pillar.id].orEmpty(), prunedIdSet)
+            val enrichedModule = buildEnrichedModule(snap.pillar, aiSlidesByPillar[snap.pillar.id].orEmpty(), prunedIdSet, snap.attemptsCount)
             val badge = when {
                 snap.isParetoVital20 -> "80/20 VITAL ROI"
                 snap.unresolvedMistakesCount > 0 -> "FIX ${snap.unresolvedMistakesCount} MISTAKES"
@@ -4263,7 +4263,8 @@ class DiagnosticController(
     private fun buildEnrichedModule(
         pillar: C1Pillar,
         aiSlides: List<AiGeneratedSlideEntity>,
-        prunedIds: Set<String>
+        prunedIds: Set<String>,
+        snapshotVisits: Int = 0
     ): VisualLessonModule {
         val base = curriculum.getModuleForPillar(pillar)
         val keptBaseSlides = base.slides.filterNot { it.id in prunedIds }.ifEmpty { base.slides }
@@ -4292,7 +4293,15 @@ class DiagnosticController(
         val allSlides = (keptBaseSlides + convertedAi).mapIndexed { i, sl ->
             sl.copy(slideIndex = i + 1, totalSlides = keptBaseSlides.size + convertedAi.size)
         }
-        return base.copy(slides = allSlides)
+        // WS08: rotate through every module mapped to this pillar (nominalisierung, relativsatz,
+        // passiv, adjektiv, …) instead of always resolving the first, so each grammar topic
+        // actually reaches the session queue across days.
+        val pillarModules = curriculum.getModulesForPillar(pillar)
+        val rotatedBase = if (pillarModules.size > 1) {
+            val visitCount = snapshotVisits
+            pillarModules[visitCount % pillarModules.size]
+        } else base
+        return rotatedBase.copy(slides = allSlides)
     }
 
     private fun synthesizeDirective(
