@@ -315,6 +315,96 @@ object C1VisualModulesData {
                     commonTrap = "Keine abstrakte Taktik-Terminologie gegenüber 8-jährigen F-Jugend-Kindern!"
                 )
             )
+        ),
+        VisualLessonModule(
+            id = "mod_relativsatz",
+            pillar = C1Pillar.SATZGEFUEGE,
+            title = "Relativsätze & Klammerbildung",
+            germanSubtitle = "Der, die, das – was … für ein eindeutiger Bezug",
+            estimatedMinutes = 5,
+            keyVisualDiagram = VisualDiagramType.SENTENCE_BRACKET_ARCH,
+            slides = listOf(
+                VisualSlide(
+                    id = "sl_rel_1",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 1,
+                    totalSlides = 2,
+                    headline = "Der Relativsatz als eingeschobene Klammer",
+                    subheadline = "Relativpronomen richtet sich nach Bezugswort, das Verb steht am Ende",
+                    diagramType = VisualDiagramType.SENTENCE_BRACKET_ARCH,
+                    formulaBefore = "Der Kollege. Er hat den Bericht geschrieben. Er ist heute da.",
+                    formulaAfter = "Der Kollege, der den Bericht geschrieben hat, ist heute da.",
+                    highlightRule = "Bezugswort, Relativpronomen … Verb am Ende, Fortsetzung",
+                    keyInsight = "Zwischen Bezugswort und Verbklammer steht der ganze Nebensatz – das Hauptsatzverb wartet.",
+                    microExampleDe = "Die Entscheidung, die wir gestern getroffen haben, bleibt gültig.",
+                    microExampleGloss = "The decision we made yesterday remains valid.",
+                    commonTrap = "Nach ‚alles / etwas / nichts‘ nur ‚was‘; nach Zahlwörtern oft ‚was … für‘.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Welche Form ist korrekt? „Die Daten, … wir gestern geprüft haben.“",
+                        options = listOf("die", "was", "dessen"),
+                        correctIndex = 0,
+                        feedback = "Bezugswort ‚die Daten‘ (Plural) → Akkusativobjekt ‚die‘. ‚dessen‘ wäre Genitiv und passt hier nicht.",
+                    )
+                ),
+                VisualSlide(
+                    id = "sl_rel_2",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 2,
+                    totalSlides = 2,
+                    headline = "Präposition + Relativpronomen",
+                    subheadline = "Worauf … / worüber … als C1-Signal",
+                    diagramType = VisualDiagramType.SENTENCE_BRACKET_ARCH,
+                    formulaBefore = "Das ist das Thema. Wir haben darüber diskutiert.",
+                    formulaAfter = "Das ist das Thema, über das wir diskutiert haben.",
+                    highlightRule = "Präposition + Relativpronomen (oder ‚worüber/worauf‘)",
+                    keyInsight = "„worüber“ klingt gehoben und fasst das ganze Bezugswort zusammen – typisch für C1-Texte.",
+                    microExampleDe = "Der Punkt, auf den ich hinauswill, ist die Haftungsfrage.",
+                    microExampleGloss = "The point I'm getting at is the liability question.",
+                    commonTrap = "„worüber“ nur mit sächlichem / undefiniertem Bezug; bei Personen: „über den/die“."
+                )
+            )
+        ),
+        VisualLessonModule(
+            id = "mod_passiv",
+            pillar = C1Pillar.SATZGEFUEGE,
+            title = "Passiv & Partizipialkonstruktionen",
+            germanSubtitle = "Vorgang und Ergebnis – werden + Partizip II, sein + Partizip II",
+            estimatedMinutes = 5,
+            keyVisualDiagram = VisualDiagramType.PARTICIPLE_UNPACK_TREE,
+            slides = listOf(
+                VisualSlide(
+                    id = "sl_pass_1",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 1,
+                    totalSlides = 2,
+                    headline = "Vorgangspassiv vs. Zustandspassiv",
+                    subheadline = "werden + Partizip II (Vorgang) · sein + Partizip II (Zustand)",
+                    diagramType = VisualDiagramType.PARTICIPLE_UNPACK_TREE,
+                    formulaBefore = "Jemand prüft die Anlage. / Die Anlage ist geprüft.",
+                    formulaAfter = "Die Anlage wird geprüft. / Die Anlage ist geprüft.",
+                    highlightRule = "werden + Partizip II = Vorgang · sein + Partizip II = Ergebnis",
+                    keyInsight = "Das Passiv rückt die Handlung oder das Ergebnis in den Vordergrund, nicht den Täter.",
+                    microExampleDe = "Der Bericht wird erstellt; die Freigabe ist bereits erteilt.",
+                    microExampleGloss = "The report is being prepared; approval has already been granted.",
+                    commonTrap = "„worden“ (Vorgang, ohne ge-) vs. „geworden“ (nur bei werden + Infinitiv/Adjektiv)."
+                ),
+                VisualSlide(
+                    id = "sl_pass_2",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 2,
+                    totalSlides = 2,
+                    headline = "Partizipialkonstruktion statt Nebensatz",
+                    subheadline = "Vom Relativsatz zur prägnanten C1-Apposition",
+                    diagramType = VisualDiagramType.PARTICIPLE_UNPACK_TREE,
+                    formulaBefore = "Die Maßnahmen, die letzte Woche beschlossen wurden, greifen.",
+                    formulaAfter = "Die letzte Woche beschlossenen Maßnahmen greifen.",
+                    highlightRule = "Partizip II + Adjektivendung vor dem Nomen",
+                    keyInsight = "Partizipialattribute verdichten – wie Nominalstil, nur mit Bezug auf ein Nomen.",
+                    microExampleDe = "Die bereits validierten Messwerte liegen vor.",
+                    microExampleGloss = "The already validated measurement values are available.",
+                    commonTrap = "Partizip mit Adjektivendung deklinieren: ‚die beschlossenen Maßnahmen‘."
+                )
+            )
         )
     )
 }

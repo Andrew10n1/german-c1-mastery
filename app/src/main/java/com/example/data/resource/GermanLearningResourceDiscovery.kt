@@ -37,6 +37,29 @@ enum class GermanResourceFormat {
 
 enum class ResourceOrigin { CURATED, LIVE_FEED, CACHED_FEED, STALE_FEED }
 
+/**
+ * §12.5 content verification lifecycle. Maps the app's existing [ResourceOrigin]
+ * signals onto the spec's explicit states so Entdecken can show honest status
+ * instead of implying every source is available.
+ */
+enum class ResourceVerificationState {
+    DISCOVERED,   // seen in a feed / catalog, not yet checked
+    VERIFIED,     // source existence + German language checked
+    AVAILABLE,    // verified and currently reachable
+    EXPIRED,      // was available, now unreachable
+    UNAVAILABLE;  // known-bad source (paywall/broken/unsupported)
+
+    companion object {
+        fun from(origin: ResourceOrigin, reachable: Boolean = true): ResourceVerificationState =
+            when (origin) {
+                ResourceOrigin.CURATED -> if (reachable) AVAILABLE else EXPIRED
+                ResourceOrigin.LIVE_FEED -> if (reachable) VERIFIED else UNAVAILABLE
+                ResourceOrigin.CACHED_FEED -> VERIFIED
+                ResourceOrigin.STALE_FEED -> EXPIRED
+            }
+    }
+}
+
 data class GermanLearningResource(
     val id: String,
     val title: String,
@@ -63,7 +86,9 @@ data class GermanLearningResource(
     // not icon bands). Curated entries may pin a known-good image; feed items
     // fill it from og:image at fetch time. No licenceUrl/credit, no render.
     val imageUrl: String? = null,
-    val imageCreditDe: String? = null
+    val imageCreditDe: String? = null,
+    /** §12.5 verification lifecycle state; derived from origin + reachability. */
+    val verificationState: ResourceVerificationState = ResourceVerificationState.from(origin)
 )
 
 data class ResourceDiscoveryReport(

@@ -30,6 +30,7 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +46,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.resource.ConnectivityMonitor
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -215,6 +217,10 @@ fun GermanC1AppRoot(
     val topDestinations = remember(palette.iconSet) {
         topDestinationsFor(palette.iconSet)
     }
+    // §37: non-blocking global offline banner.
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val online by remember(appContext) { ConnectivityMonitor.onlineFlow(appContext) }
+        .collectAsStateWithLifecycle(initialValue = ConnectivityMonitor.isOnline(appContext))
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 600.dp
 
@@ -231,11 +237,21 @@ fun GermanC1AppRoot(
                 }
             }
         ) { innerPadding ->
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-            ) {
+            Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            if (!online) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = palette.warningRed.copy(alpha = 0.14f)
+                ) {
+                    Text(
+                        text = "Offline – gespeicherte Inhalte bleiben verfügbar; KI-Funktionen brauchen Verbindung.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.warningRed,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
+            Row(modifier = Modifier.fillMaxSize().weight(1f)) {
                 if (useNavigationRail && !isFocusedSubScreen) {
                     NavigationRail(
                         containerColor = palette.dockSurface,
@@ -683,6 +699,7 @@ fun GermanC1AppRoot(
                     }
 
                 }
+            }
             }
         }
     }

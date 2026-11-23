@@ -37,15 +37,17 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WritingSubmissionEntity::class,
         AuthenticLessonEntity::class,
         AuthenticLessonStageEntity::class,
-        SavedWordSenseEntity::class
+        SavedWordSenseEntity::class,
+        CachedArticleBodyEntity::class
     ],
-    version = 18,
+    version = 19,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun diagnosticDao(): DiagnosticDao
     abstract fun authenticLessonDao(): AuthenticLessonDao
     abstract fun savedVocabularyDao(): SavedVocabularyDao
+    abstract fun cachedArticleDao(): CachedArticleDao
 
     companion object {
         @Volatile
@@ -431,6 +433,16 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_18_19 = object : Migration(18, 19) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS cached_article_bodies (
+                    url TEXT NOT NULL PRIMARY KEY, title TEXT NOT NULL, sourceName TEXT NOT NULL,
+                    body TEXT NOT NULL, noticeDe TEXT NOT NULL, imageUrl TEXT,
+                    fetchedAt INTEGER NOT NULL
+                )""".trimIndent())
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -446,7 +458,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_14_15,
             MIGRATION_15_16,
             MIGRATION_16_17,
-            MIGRATION_17_18
+            MIGRATION_17_18,
+            MIGRATION_18_19
         )
 
         fun getInstance(context: Context): AppDatabase {

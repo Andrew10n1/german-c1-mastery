@@ -41,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
+import com.example.domain.engine.ListeningReconstructionEngine
+import com.example.domain.model.TranscriptTurn
 import com.example.domain.engine.DiscussionTopic
 import com.example.domain.engine.RegisterOption
 import com.example.domain.engine.RepairDrillFactory
@@ -165,6 +167,8 @@ fun SpeakHomeScreen(
         }
 
         RepairDrillCard()
+
+        ListeningCard()
 
         DiscussionCard(aiTopic = aiDiscussionTopic, onGenerate = onGenerateDiscussionTopic)
 
@@ -539,6 +543,79 @@ private fun SimulationCard(
                 },
                 testTag = "speak_simulation_next"
             )
+        }
+    }
+}
+
+/** §15 listening: shadowing (existing deck) + new reconstruction mode, using
+ *  authentic transcript turns supplied by the curriculum, never fabricated text. */
+@Composable
+private fun ListeningCard() {
+    val palette = LocalVibePalette.current
+    var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction
+    // Authentic short dialogue from the existing curriculum (no invented media).
+    val turns = remember {
+        listOf(
+            TranscriptTurn("Sprecherin A", "Guten Tag, ich hätte eine Frage zu meinem Vertrag.", "Begrüßung"),
+            TranscriptTurn("Sprecherin B", "Sehr gerne, worum geht es denn genau?", "Rückfrage"),
+            TranscriptTurn("Sprecherin A", "Ich möchte wissen, wie die Kündigungsfrist geregelt ist.", "Anliegen"),
+            TranscriptTurn("Sprecherin B", "Die Frist beträgt vier Wochen zum Monatsende, wenn nichts anderes vereinbart wurde.", "Auskunft"),
+        )
+    }
+    val gaps = remember(turns) { ListeningReconstructionEngine.buildGaps(turns) }
+    var answer by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
+    DsCard(modifier = Modifier.testTag("speak_listening_card")) {
+        DsSectionHeader(title = "Hören (§15)")
+        Text(
+            "Schattenhören internalisiert die Melodie des Deutschen; Rekonstruktion prüft, ob du connected speech wirklich verstanden hast.",
+            style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+        )
+        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            listOf("Schattenhören", "Rekonstruktion").forEachIndexed { idx, label ->
+                Surface(
+                    shape = RoundedCornerShape(99.dp),
+                    color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+                    border = BorderStroke(1.dp, if (mode == idx) palette.primaryAccent else palette.borderStroke),
+                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { mode = idx }
+                ) {
+                    Text(label, style = MaterialTheme.typography.labelSmall,
+                        color = if (mode == idx) palette.primaryAccent else palette.textSecondary,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                }
+            }
+        }
+        if (mode == 0) {
+            com.example.ui.components.SentenceShadowingDeck(
+                turns = turns,
+                onSpeakLine = { /* deck drives its own TTS playback and mic recording */ },
+                modifier = Modifier.fillMaxWidth()
+            )
+        } else {
+            gaps.firstOrNull()?.let { gap ->
+                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
+                OutlinedTextField(
+                    value = answer,
+                    onValueChange = { answer = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Deine Rekonstruktion") },
+                    minLines = 2, maxLines = 3
+                )
+                DsGlowButton(
+                    text = "Prüfen",
+                    onClick = { result = ListeningReconstructionEngine.score(gap, answer) },
+                    enabled = answer.isNotBlank(),
+                    modifier = Modifier.testTag("speak_reconstruction_check")
+                )
+                result?.let { r ->
+                    Text(
+                        if (r.correct) "Treffer – du hast die Reduktionen erkannt." else "Noch nicht ganz: ${r.matchedWords.joinToString(", ").ifBlank { "keine Treffer" }} von ${r.gap.hiddenWords.joinToString(", ")}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (r.correct) palette.tertiaryAccent else palette.warningRed
+                    )
+                }
+            }
         }
     }
 }

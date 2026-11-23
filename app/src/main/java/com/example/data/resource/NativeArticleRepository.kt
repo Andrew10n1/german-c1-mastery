@@ -1,6 +1,8 @@
 package com.example.data.resource
 
 import android.text.Html
+import com.example.data.local.CachedArticleBodyEntity
+import com.example.data.local.CachedArticleDao
 import kotlinx.coroutines.CancellationException
 import org.json.JSONArray
 import org.json.JSONObject
@@ -23,6 +25,33 @@ object NativeArticleRepository {
         Result.success(parse(PublicLearningSourceFetch.text(resource.url), resource.url, resource.title))
     } catch (cancelled: CancellationException) { throw cancelled }
     catch (error: Exception) { Result.failure(error) }
+
+    /**
+     * §37 offline: prefer a cached body; on a successful network fetch, persist it.
+     * Returns a flag so the UI can honestly label offline vs freshly fetched content.
+     */
+    suspend fun loadWithCache(
+        resource: GermanLearningResource,
+        dao: CachedArticleDao
+    ): Result<Pair<NativeArticle, Boolean>> {
+        dao.get(resource.url)?.let { cached ->
+            return Result.success(
+                NativeArticle(cached.title, cached.body, cached.url, noticeDe = cached.noticeDe, imageUrl = cached.imageUrl) to true
+            )
+        }
+        return load(resource).also { result ->
+            result.getOrNull()?.let { article ->
+                dao.save(CachedArticleBodyEntity(
+                    url = article.sourceUrl,
+                    title = article.title,
+                    sourceName = resource.sourceName,
+                    body = article.text,
+                    noticeDe = article.noticeDe,
+                    imageUrl = article.imageUrl,
+                ))
+            }
+        }.map { it to false }
+    }
 
     fun parse(html: String, sourceUrl: String, fallbackTitle: String): NativeArticle {
         require(html.length <= 1_500_000)
