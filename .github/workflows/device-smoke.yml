@@ -76,7 +76,13 @@ jobs:
             adb exec-out screencap -p > emulator-shots/emulator_04_beat3.png
             adb shell uiautomator dump /sdcard/beat3_ui.xml
             adb pull /sdcard/beat3_ui.xml emulator-shots/beat3_ui.xml
-            adb logcat -d -t 3000 > emulator-shots/logcat_tail.txt || true
+            # Scroll probe: if body content were placed off-viewport, swiping reveals it.
+            adb shell input swipe 540 1800 540 500
+            sleep 4
+            adb exec-out screencap -p > emulator-shots/emulator_05_scrolled.png
+            adb shell uiautomator dump /sdcard/scrolled_ui.xml
+            adb pull /sdcard/scrolled_ui.xml emulator-shots/scrolled_ui.xml
+            adb logcat -d > emulator-shots/logcat_tail.txt || true
 
       - name: Upload emulator evidence
         if: always()

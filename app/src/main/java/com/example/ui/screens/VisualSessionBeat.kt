@@ -307,6 +307,7 @@ fun VisualSessionBeat(
                         }
                     }
                 }
+                android.util.Log.w("BeatDiag", "branch-done id=" + beat.id + " visual=" + visualBeatType)
 
                 // Authentic lesson stage: response + assessed advancement.
                 // Advancement happens ONLY on assessment success — never via
@@ -410,6 +411,7 @@ private fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVis
 
 @Composable
 private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
+    android.util.Log.w("BeatDiag", "empty-card id=" + beat.id)
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier
@@ -1008,7 +1010,11 @@ private fun renderVisualMemoryBeat(
         beat.srsCards.filter { it.card.pillar == beat.targetPillar }
             .ifEmpty { beat.srsCards }
     }
-    if (deck.isEmpty()) return
+    if (deck.isEmpty()) {
+        android.util.Log.w("BeatDiag", "memory-early-return id=" + beat.id + " srs=" + beat.srsCards.size)
+        return
+    }
+    android.util.Log.w("BeatDiag", "memory-render id=" + beat.id + " deck=" + deck.size)
     val palette = LocalVibePalette.current
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
