@@ -56,8 +56,9 @@ class UnitSessionContentIntegrityTest {
         val ids = (0 until eps.length()).map { eps.getJSONObject(it).getString("unitId") }.toSet()
         val units = bundle.getJSONArray("curriculumUnits")
         val missing = (0 until units.length()).map { units.getJSONObject(it).getString("id") }.filter { it !in ids }
-        assertEquals(8, missing.size)
-        assertTrue(missing.all { it.startsWith("c1x-") })
+        // WS02 overhaul (23 Nov 2026): s2-data was replaced by s2-psy-attention and all eight
+        // c1x units received real listening episodes, so listening parity is now complete.
+        assertTrue(missing.isEmpty())
     }
 
     @Test fun causalSlideChecksTheCausalTransformation() {
@@ -72,7 +73,7 @@ class UnitSessionContentIntegrityTest {
         val expectedIds = listOf(
             "s0-profile", "s0-diagnose", "s0-repair", "s0-retrieve",
             "s1-explain", "s1-justify", "s1-uncertainty", "s1-feedback",
-            "s2-data", "s2-register", "s2-summarise", "s2-mediate",
+            "s2-psy-attention", "s2-register", "s2-summarise", "s2-mediate",
             "s3-negotiate", "s3-disagree", "s3-deescalate", "s3-agree",
             "s4-argument", "s4-challenge", "s4-present", "s4-ethics",
             "s5-nuance", "s5-revise", "s5-spontaneous", "s5-facilitate",

@@ -1,0 +1,42 @@
+# Content overhaul tracker (Workstreams 01–09, start 23 Nov 2026)
+
+Source of truth: `docs/content/content-overhaul-audit.md` (WS01). Rules: document out-of-scope
+findings instead of fixing them; no fabricated sources; every change validated and committed.
+
+## WS01 — Audit
+- Status: **COMPLETE** (was already on main).
+
+## WS02 — Curriculum rebuild (assets)
+- Status: **COMPLETE (core)**. Committed on 23 Nov 2026.
+- `s2-data` (Sport · U17-Passquoten, Partizipialattribute) replaced by `s2-psy-attention`
+  (Psychologie/Arbeitswissenschaft, wer/was-Relativsätze + Gewissheitsgrade) — full schema parity
+  (contexts ×6, content ×18 fields incl. ~700-word reading, deck with pre-shuffled clause puzzle,
+  listening episode via verified DW feed). 36 units / 36 decks / 36 episodes / 27 bridges.
+- 78 context strings across all 27 remaining legacy `s*` units re-framed out of the forced
+  EV/U-Youth-football/Swabian triangle into 11 varied domains (health, university, media, municipal,
+  commerce, IT, culture, logistics, psychology, generic engineering, association work).
+- Eight `c1x-*` stub listening dialogues (121–202 chars) replaced with genuine multi-turn dialogues
+  (550–750 chars) exercising each unit's grammar target; eight listening episodes added on the
+  already-verified DW/DLF/SWR feeds → listening parity now 36/36 units.
+- **Book bridges deliberately NOT added for c1x units**: the existing bridges cite physical course
+  books whose exact lesson mapping could not be verified from here; inventing one violates the
+  no-fabrication rule. Tracked as open item (needs the physical books).
+- Full 600–1000-word reading rewrites for the REWRITE-disposition legacy units (`s0-repair`,
+  `s4-challenge`, `s4-present`, `s2-register`, `s3-deescalate`, `s3-agree`, `s2-summarise`,
+  `s2-mediate`): context frames + listening episodes are re-framed already; the readings themselves
+  remain legacy. **Tracked as open item, priority for a follow-up editorial pass.**
+- Pseudo-Swabian orthography inside legacy readings (self-disclaimed "nicht regional validiert")
+  remains where the dialect is the analytical object of the lesson; the forced framing around it is
+  gone. Native-editorial decision still needed → open item.
+- Validation: JSON parses; `UnitSessionContentIntegrityTest` (deck/check/readingQuestion integrity,
+  listening-parity test updated on purpose, clause-puzzle test updated to new unit list) — all pass,
+  gradle exit 0.
+- Known remaining refs: `MainActivity.kt:573` keeps an unused `"s2-data"` art-URI entry and lacks one
+  for `s2-psy-attention` (UI code = out of WS02 scope; wire in WS08). `DiagnosticController.kt:1238`
+  carries a stale "28 units" comment (engine = out of WS02 scope) — cosmetic only.
+
+## WS03 — Grammar rebuild
+- Status: PENDING. Note: `d9e20dd` (Windows machine) already added Relativsatz/Passiv visual
+  modules — verify against current code before re-fixing.
+## WS04 — Speaking · WS05 — Writing · WS06 — Reading · WS07 — Listening · WS08 — Integration · WS09 — Final QA
+- Status: PENDING.
