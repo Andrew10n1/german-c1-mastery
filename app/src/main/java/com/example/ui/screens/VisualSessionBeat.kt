@@ -193,11 +193,15 @@ fun VisualSessionBeat(
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
 
-    Box(modifier = modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize().let { m ->
+        if (android.util.Log.isLoggable("BeatDiag", android.util.Log.WARN)) m else m
+    }) {
         // Theme ambient backdrop
         SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().onGloballyPositioned { c ->
+            android.util.Log.w("BeatDiag", "beat-column id=" + beat.id + " size=" + c.size + " pos=" + c.boundsInRoot())
+        }) {
             // Minimal top bar
             VisualBeatTopBar(
                 beat = beat,
@@ -212,6 +216,9 @@ fun VisualSessionBeat(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .onGloballyPositioned { c ->
+                        android.util.Log.w("BeatDiag", "body-column id=" + beat.id + " size=" + c.size + " pos=" + c.boundsInRoot())
+                    }
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
