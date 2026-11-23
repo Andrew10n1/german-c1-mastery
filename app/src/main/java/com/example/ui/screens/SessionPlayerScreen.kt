@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -29,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.audio.rememberHybridC1AudioController
@@ -49,10 +51,12 @@ import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
@@ -126,6 +130,10 @@ fun SessionPlayerScreen(
     var pinnedBeat by remember(queue) { mutableStateOf(startBeat) }
     var stintCompleted by remember(queue) { mutableStateOf(restoredAllCompleted) }
     var manualLapCounter by remember(queue) { mutableIntStateOf(0) }
+    // §7.6/8 session controls: pause, hint, skip, estimated remaining time.
+    var paused by remember(queue) { mutableStateOf(false) }
+    var showHint by remember(queue) { mutableStateOf(false) }
+    val skippedBeats = remember(queue) { mutableStateListOf<String>() }
     val scrollState = rememberScrollState()
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
     val audioController = rememberHybridC1AudioController()
@@ -187,6 +195,25 @@ fun SessionPlayerScreen(
         }
     }
 
+    // §7.6 Skip: move to the next activity WITHOUT recording completion evidence.
+    // Skipped beats are excluded from progress (they are not "completed", §8.2).
+    fun skipBeat() {
+        stopAudio()
+        showHint = false
+        pinnedBeat?.let { current ->
+            if (current.id !in skippedBeats) skippedBeats.add(current.id)
+        }
+        val remaining = queue.filter { beat ->
+            completedBeats.none { it.id == beat.id } && beat.id !in skippedBeats
+        }
+        if (remaining.isEmpty()) {
+            stintCompleted = true
+            pinnedBeat = null
+        } else {
+            pinnedBeat = remaining.first()
+        }
+    }
+
     ThemedSessionWrapper(
         controlState = controlState,
         modifier = modifier,
@@ -212,6 +239,11 @@ fun SessionPlayerScreen(
                         cefrLevel = controlState.cefrLevel,
                         hasScoredEvidence = controlState.hasScoredSkillEvidence,
                         adaptationSummary = postSessionAdaptation,
+                        practicedSkills = completedBeats.map { it.targetPillar.titleDe }.distinct(),
+                        expressionsEncountered = completedBeats.sumOf { it.srsCards.size },
+                        keyCorrectionDe = controlState.dominantErrorArchetype?.labelDe
+                            ?: postSessionAdaptation?.weakestPillarLabel?.takeIf { it.isNotBlank() }
+                            ?: "",
                         onBackToHome = onExitToHome,
                         onNextStint = {
                             manualLapCounter++
@@ -233,6 +265,52 @@ fun SessionPlayerScreen(
                     }
                 } else {
                     val activeBeat = pinnedBeat!!
+                    // §7.6/8 control bar: pause / hint / skip + estimated remaining time.
+                    val completedIds = completedBeats.map { it.id }.toSet()
+                    val etaMinutes = queue
+                        .filter { it.id !in completedIds && it.id !in skippedBeats }
+                        .sumOf { it.estimatedMinutes }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        DsGhostAction(
+                            text = if (paused) "Weiter" else "Pause",
+                            onClick = {
+                                paused = !paused
+                                if (paused) stopAudio()
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsGhostAction(
+                            text = "Tipp",
+                            onClick = { showHint = !showHint },
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsGhostAction(
+                            text = "Skip",
+                            onClick = { skipBeat() },
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsPill(text = "≈ $etaMinutes′", mood = DsMood.SECONDARY)
+                    }
+                    if (showHint) {
+                        DsCard {
+                            Text(
+                                text = "HINWEIS",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.primaryAccent
+                            )
+                            Text(
+                                text = activeBeat.controllerReason.ifBlank {
+                                    "Konzentriere dich auf die markierte Struktur und produziere dann eigenständig."
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textPrimary
+                            )
+                        }
+                    }
                     val pilotUnitId = activeBeat.repoUnit?.unit?.id
                     // Tri-state resume gate: null = no checkpoint (fresh start), and the beat
                     // must not compose until the load finished, because VisualSessionBeat seeds
@@ -250,6 +328,7 @@ fun SessionPlayerScreen(
                             }
                         }
                     }
+                    Box(modifier = Modifier.fillMaxSize()) {
                     if (pilotUnitId != null && !pilotResumeLoaded) {
                         DsCard {
                             Text(
@@ -305,6 +384,38 @@ fun SessionPlayerScreen(
                         onExitToHome = onExitToHome,
                         onOpenLessonArticle = onOpenLessonArticle
                         )
+                    }
+                    // §7.6 Pause: scrim over the (state-preserving) beat; resume returns to it.
+                    if (paused) {
+                        Surface(
+                            modifier = Modifier.fillMaxSize(),
+                            color = palette.canvasBg.copy(alpha = 0.94f)
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(24.dp),
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                DsCard {
+                                    Text(
+                                        text = "Pausiert",
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.textPrimary
+                                    )
+                                    Text(
+                                        text = "Dein Fortschritt bleibt erhalten. Mach weiter, wenn du bereit bist.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textSecondary
+                                    )
+                                    DsGlowButton(
+                                        text = "Weiter lernen",
+                                        onClick = { paused = false },
+                                        mood = DsMood.PRIMARY
+                                    )
+                                }
+                            }
+                        }
+                    }
                     }
                 }
             }

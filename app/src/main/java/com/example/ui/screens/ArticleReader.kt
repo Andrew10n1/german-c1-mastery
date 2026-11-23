@@ -9,13 +9,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import android.content.Context
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,6 +66,32 @@ fun ArticleReaderOverlay(
 ) {
     if (state == ArticleReaderUiState.Idle) return
     val palette = LocalVibePalette.current
+    // §13.1: adjustable reading text size (persisted for the reader session).
+    var textScale by remember { mutableStateOf(1f) }
+    val scrollState = rememberScrollState()
+    val context = LocalContext.current
+    val readerPrefs = remember(context) {
+        context.getSharedPreferences("german_c1_reader", Context.MODE_PRIVATE)
+    }
+    // §13.1: bookmark + notes, persisted per article.
+    val articleKey = when (state) {
+        is ArticleReaderUiState.Ready -> state.article.sourceUrl
+        is ArticleReaderUiState.Failed -> state.resource.url
+        else -> ""
+    }
+    var bookmarked by remember(articleKey) {
+        mutableStateOf(readerPrefs.getBoolean("bm_$articleKey", false))
+    }
+    var notes by remember(articleKey) {
+        mutableStateOf(readerPrefs.getString("notes_$articleKey", "") ?: "")
+    }
+    var showNotes by remember { mutableStateOf(false) }
+    LaunchedEffect(notes, articleKey) {
+        if (articleKey.isNotBlank()) readerPrefs.edit().putString("notes_$articleKey", notes).apply()
+    }
+    val readingProgress = if (scrollState.maxValue > 0) {
+        (scrollState.value.toFloat() / scrollState.maxValue).coerceIn(0f, 1f)
+    } else 0f
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -80,10 +114,80 @@ fun ArticleReaderOverlay(
                     else -> Unit
                 }
             }
+            // §13.1 reader control: adjustable text size.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = DsSpace.screenX),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                Text(
+                    text = "Textgröße",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+                DsGhostAction(
+                    text = "A−",
+                    onClick = { textScale = (textScale - 0.1f).coerceAtLeast(0.8f) },
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "${(textScale * 100).toInt()}%",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                DsGhostAction(
+                    text = "A+",
+                    onClick = { textScale = (textScale + 0.1f).coerceAtMost(1.6f) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            // §13.1: reading progress + bookmark + notes controls.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = DsSpace.screenX),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                DsGhostAction(
+                    text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
+                    onClick = {
+                        bookmarked = !bookmarked
+                        readerPrefs.edit().putBoolean("bm_$articleKey", bookmarked).apply()
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                DsGhostAction(
+                    text = if (showNotes) "Notizen aus" else "Notizen",
+                    onClick = { showNotes = !showNotes },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            if (showNotes) {
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = DsSpace.screenX),
+                    label = { Text("Deine Notizen zu diesem Artikel") },
+                    minLines = 2
+                )
+            }
+            LinearProgressIndicator(
+                progress = readingProgress,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = DsSpace.screenX),
+                color = palette.accentFor(DsMood.PRIMARY),
+                trackColor = palette.elevatedSurface
+            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(horizontal = DsSpace.screenX)
                     .padding(bottom = 48.dp),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
@@ -157,8 +261,8 @@ fun ArticleReaderOverlay(
                             onWordTapped = tap,
                             titleStyle = titleStyle,
                             bodyStyle = bodyStyle.copy(
-                                fontSize = bodyStyle.fontSize * 1.18f,
-                                lineHeight = bodyStyle.lineHeight * 1.15f,
+                                fontSize = bodyStyle.fontSize * 1.18f * textScale,
+                                lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
                                 fontWeight = FontWeight.Medium
                             ),
                             wrapInStageSurface = false,
@@ -199,8 +303,8 @@ fun ArticleReaderOverlay(
                                     text = paragraph,
                                     onWordTapped = tap,
                                     style = bodyStyle.copy(
-                                        fontSize = bodyStyle.fontSize * 1.06f,
-                                        lineHeight = bodyStyle.lineHeight * 1.1f
+                                        fontSize = bodyStyle.fontSize * 1.06f * textScale,
+                                        lineHeight = bodyStyle.lineHeight * 1.1f * textScale
                                     ),
                                     color = palette.textPrimary
                                 )

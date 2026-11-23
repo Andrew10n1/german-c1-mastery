@@ -122,6 +122,9 @@ internal fun StintCompletedCard(
     cefrLevel: String = "C1.1",
     hasScoredEvidence: Boolean = false,
     adaptationSummary: PostSessionAdaptationSummary?,
+    practicedSkills: List<String> = emptyList(),
+    expressionsEncountered: Int = 0,
+    keyCorrectionDe: String = "",
     onBackToHome: () -> Unit = {},
     onNextStint: () -> Unit,
     onOpenEngine: () -> Unit
@@ -172,6 +175,39 @@ internal fun StintCompletedCard(
                                 " · nichts bewertet",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
+                    )
+                }
+            }
+        }
+
+        // §7.7: what was learned / practiced / encountered, plus the key correction.
+        if (practicedSkills.isNotEmpty() || expressionsEncountered > 0 || keyCorrectionDe.isNotBlank()) {
+            DsCard(modifier = Modifier.testTag("post_session_learned_card")) {
+                Text(
+                    text = "GELERNT & GEÜBT",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.SUCCESS)
+                )
+                if (practicedSkills.isNotEmpty()) {
+                    Text(
+                        text = "Geübt: " + practicedSkills.joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary
+                    )
+                }
+                if (expressionsEncountered > 0) {
+                    Text(
+                        text = "$expressionsEncountered Ausdrücke begegnet" +
+                            (adaptationSummary?.retentionReviewCount?.takeIf { it > 0 }?.let { " · $it aktiv wiederholt" } ?: ""),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                if (keyCorrectionDe.isNotBlank()) {
+                    Text(
+                        text = "Wichtigste Korrektur: $keyCorrectionDe",
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                        color = palette.accentFor(DsMood.GOLD)
                     )
                 }
             }

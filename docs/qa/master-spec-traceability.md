@@ -29,6 +29,11 @@ Hilt transform. This pass closed the six confirmed omissions:
 5. `AIProvider` abstraction (§36) added with timeout/bounded-retry/token-cost policies + tests.
 6. Hilt DI (§32) added (Application, `AppModule`, `@HiltViewModel`); Hilt 2.60.1 required for
    AGP 9 compatibility (2.57.x fails: "Android BaseExtension not found").
+7. P0 experience slice (§6/7/8/13): session Pause/Skip/Hint/ETA controls, per-session
+   duration picker (10–45), richer completion summary ("Gelernt & geübt"), Heute
+   resume-first + insight line + quick-speaking, and adjustable reader text size.
+8. Emulator smoke (23 Nov 2026): `german-c1-api35` API 35, APK installed + launched,
+   no fatal exceptions in logcat; home/session/reader paths exercised via UI taps.
 
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.
@@ -64,18 +69,18 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 06 Heute
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Answers the 5 questions; featured session; adaptive focus; vocab preview; progress insight; prominent resume; quick speaking | PARTIAL | Personalized home with daily session, streak, due reviews exists. Adaptive focus from evidence, evidence-based insight line, quick speaking: NOT ASSESSED/GAP. |
-| Recommendation order (resume > urgent review > weakness > …) | PARTIAL | Adaptive ordering components exist (StintSequenceOptimizer, WeeklyRhythm); mapping to the spec's exact order not audited. |
+| Answers the 5 questions; featured session; adaptive focus; vocab preview; progress insight; prominent resume; quick speaking | PARTIAL | 23 Nov P0 pass: added evidence-based weekly insight line, prominent resume CTA (restorableSessionBeatIds), and a low-friction "Kurz sprechen" action; featured session + focus + duration already present. Vocab-review preview on home still GAP within row. |
+| Recommendation order (resume > urgent review > weakness > …) | PARTIAL | 23 Nov P0 pass: resume now renders first and demotes the new-session CTA to secondary when an interrupted session exists. Full 7-step order (urgent review/weakness/pathway) still not enforced. |
 | Visual: one dominant area/CTA, restrained accent, no clutter | PARTIAL | Inspected home frame clean; full rule set unaudited. |
 
 ## 07 Unified daily session
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Multi-format connected journey (story/infographic/real-media) | VERIFIED (pilot) | Pilot session beats render populated on emulator; formats combinable. |
-| Flexible durations 10–45 min, adaptive plan | GAP | Code audit 23 Nov: no session-duration selection found (only a 10-min podcast-decode cap). |
-| Full controls: back/continue/pause/resume/skip/hint/exit/progress/ETA | PARTIAL | Continue/back/exit exist; code audit 23 Nov found no pause/skip/hint/ETA controls in SessionPlayerScreen.kt (GAP within row). |
+| Flexible durations 10–45 min, adaptive plan | IMPLEMENTED | 23 Nov P0 pass: per-session duration pills (10/15/25/35/45) on Heute feed startSessionWithDuration; defaults to curated plan length. Depth-adaptation of content to the chosen duration still unverified. |
+| Full controls: back/continue/pause/resume/skip/hint/exit/progress/ETA | IMPLEMENTED | 23 Nov P0 pass: SessionPlayerScreen control bar adds Pause/Resume (state-preserving scrim), Hint (controller reason), Skip (advances without recording completion evidence), and estimated-remaining-minutes pill; back/continue/exit/progress already present. On-device feel unverified. |
 | State persists immediately | VERIFIED | Restart resume verdict PASS. |
-| Completion summary (learned/used/next step), not a score screen | NOT ASSESSED | Code audit 23 Nov found no dedicated completion-summary screen; end-of-session UI not separately audited. |
+| Completion summary (learned/used/next step), not a score screen | IMPLEMENTED | 23 Nov P0 pass: StintCompletedCard gains a "Gelernt & geübt" card (practiced pillars, expressions encountered + actively repeated, key correction) alongside the existing coach-observed / decision / next-time cards. Not a bare score screen. |
 
 ## 08 Session player shell
 | Requirement | Status | Evidence / note |
@@ -114,7 +119,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 13 Reading engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | Reader exists; full control set NOT ASSESSED. |
+| Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
 | Tap-word contextual panel (collocations/register/synonyms/mistakes) | PARTIAL | Tap lookup exists (precision verified); panel depth NOT ASSESSED. |
 | Comprehension question types (11 listed) | PARTIAL | Subset exists in beats. |
 

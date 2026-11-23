@@ -67,11 +67,14 @@ object StintSequenceOptimizer {
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap()
     ): OptimizedStintPlan {
+        // §7.4: content depth scales with the chosen session length (10–45 min).
         val targetSectorCount = when {
             dailyGoalMinutes <= 8 -> 2
-            dailyGoalMinutes <= 15 -> 4
-            dailyGoalMinutes <= 26 -> 5
-            else -> 6
+            dailyGoalMinutes <= 12 -> 3
+            dailyGoalMinutes <= 18 -> 4
+            dailyGoalMinutes <= 28 -> 5
+            dailyGoalMinutes <= 38 -> 6
+            else -> 7
         }
 
         val activePinnedPillar = if (commanderOverride.commanderEnabled) commanderOverride.pinnedFocusPillar else null

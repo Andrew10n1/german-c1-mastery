@@ -12,7 +12,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
@@ -58,12 +62,21 @@ fun CoachHomeScreen(
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
     accentStyle: com.example.ui.theme.AccentStyle = com.example.ui.theme.AccentStyle.DEFAULT,
+    resumeAvailable: Boolean = false,
+    onResumeSession: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val queue = controlState.dailySessionQueue
     val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
         ?: controlState.directive.estimatedMinutes
+    // §7.4: flexible per-session duration; defaults to the curated plan length.
+    var selectedMinutes by remember(totalMinutes) { mutableStateOf(totalMinutes) }
+    // §6: evidence-based insight — valid scored performances in the last 7 days.
+    val weeklyScoredCount = remember(learningObservations) {
+        val cutoff = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
+        learningObservations.count { it.isValid && it.scorePercent != null && it.createdAt >= cutoff }
+    }
     val dateLabel = remember {
         SimpleDateFormat("EEEE, d. MMMM", Locale.GERMAN).format(Date())
     }
@@ -149,6 +162,77 @@ fun CoachHomeScreen(
             }
         }
 
+        // §6.2 recommendation order: an interrupted session resumes first.
+        if (resumeAvailable) {
+            DsGlowButton(
+                text = "Unterbrochene Session fortsetzen",
+                onClick = onResumeSession,
+                icon = AppIcon.PLAY,
+                testTag = "resume_session_btn"
+            )
+        }
+
+        // §6.1E: one concise, evidence-based observation (never invented).
+        if (weeklyScoredCount > 0) {
+            Text(
+                text = "Diese Woche: $weeklyScoredCount bewertete Leistungen – dein Coach plant darauf auf.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+        }
+
+        // §6.2 order 2: urgent high-value review preview (due expressions).
+        val dueCards = remember(controlState.orderedSrsCards) {
+            controlState.orderedSrsCards.filter { it.isDue }.take(3)
+        }
+        if (controlState.dueSrsCount > 0) {
+            DsCard {
+                DsSectionHeader(title = "Fällige Wiederholungen")
+                Text(
+                    text = "${controlState.dueSrsCount} Ausdrücke bereit zum Abruf.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                if (dueCards.isNotEmpty()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        dueCards.forEach { due ->
+                            DsPill(text = due.card.expression, mood = DsMood.SECONDARY)
+                        }
+                    }
+                }
+                DsGhostAction(
+                    text = "Wiederholen im Training",
+                    onClick = { onStartSession(selectedMinutes) },
+                    testTag = "home_review_btn"
+                )
+            }
+        }
+
+        // §6.2 order 3: critical weakness (open mistakes) before the daily session.
+        if (controlState.unresolvedMistakes.isNotEmpty()) {
+            DsCard {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.DANGER)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "${controlState.unresolvedMistakes.size} offene Stolpersteine",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.accentFor(DsMood.DANGER)
+                        )
+                        Text(
+                            text = "Dein Coach priorisiert sie in der nächsten Session.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+        }
+
         // Featured session — the one thing to do today. Sector list and
         // Tagesziel live fully in the Tagesplan destination so home stays light.
         val directive = controlState.directive
@@ -192,12 +276,48 @@ fun CoachHomeScreen(
             }
         }
 
-        DsGlowButton(
-            text = "Session beginnen · $totalMinutes Min",
-            onClick = { onStartSession(totalMinutes) },
-            icon = AppIcon.PLAY,
-            enabled = queue.isNotEmpty(),
-            testTag = "start_session_btn"
+        // §7.4: flexible session duration (10/15/25/35/45 min).
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            listOf(10, 15, 25, 35, 45).forEach { minutes ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(CircleShape)
+                        .clickable { selectedMinutes = minutes }
+                ) {
+                    DsPill(
+                        text = "$minutes′",
+                        mood = if (selectedMinutes == minutes) DsMood.PRIMARY else DsMood.NEUTRAL,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+        }
+
+        if (resumeAvailable) {
+            DsGhostAction(
+                text = "Neue Session beginnen · $selectedMinutes Min",
+                onClick = { onStartSession(selectedMinutes) },
+                testTag = "start_session_btn"
+            )
+        } else {
+            DsGlowButton(
+                text = "Session beginnen · $selectedMinutes Min",
+                onClick = { onStartSession(selectedMinutes) },
+                icon = AppIcon.PLAY,
+                enabled = queue.isNotEmpty(),
+                testTag = "start_session_btn"
+            )
+        }
+
+        // §6.1G: low-friction quick speaking, secondary to the featured session.
+        DsGhostAction(
+            text = "Kurz sprechen (2 Min)",
+            onClick = { openSubScreen("speak") },
+            testTag = "quick_speak_btn"
         )
 
         // Adaptive task preparation states
@@ -251,29 +371,5 @@ fun CoachHomeScreen(
             )
         }
 
-        // Open mistakes the coach will prioritize
-        if (controlState.unresolvedMistakes.isNotEmpty()) {
-            DsCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.DANGER)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "${controlState.unresolvedMistakes.size} offene Stolpersteine",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.accentFor(DsMood.DANGER)
-                        )
-                        Text(
-                            text = "Dein Coach priorisiert sie in der nächsten Session.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-            }
-        }
     }
 }

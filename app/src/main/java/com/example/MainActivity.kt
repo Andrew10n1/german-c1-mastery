@@ -317,6 +317,8 @@ fun GermanC1AppRoot(
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
                             accentStyle = accentStyle,
+                            resumeAvailable = viewModel.restorableSessionBeatIds().isNotEmpty(),
+                            onResumeSession = { openSubScreen("session?startIndex=0") },
                             onStartSession = { minutes ->
                                 viewModel.startSessionWithDuration(minutes) {
                                     openSubScreen("session?startIndex=0")
