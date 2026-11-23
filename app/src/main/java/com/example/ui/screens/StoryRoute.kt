@@ -87,6 +87,7 @@ fun StoryRoute(
         playbackPositionMs = audio.positionMs,
         playbackDurationMs = audio.durationMs,
         activeLineIndex = activeLine,
+        audioError = audio.errorMessage,
         onAdvanceLine = { advanceLine(autoSpeak = true) },
         onSceneActive = { scene ->
             stopSilently()

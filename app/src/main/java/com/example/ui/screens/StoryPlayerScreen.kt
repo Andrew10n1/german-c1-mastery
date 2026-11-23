@@ -43,6 +43,7 @@ fun StoryPlayerScreen(
     playbackPositionMs: Int = 0,
     playbackDurationMs: Int = 0,
     activeLineIndex: Int = 0,
+    audioError: String? = null,
     onAdvanceLine: (() -> Unit)? = null,
     onSceneActive: (StoryScene) -> Unit,
     onToggleAudio: (StoryScene) -> Unit,
@@ -120,6 +121,17 @@ fun StoryPlayerScreen(
                     )
                 }
             }
+        }
+
+        if (audioError != null) {
+            androidx.compose.material3.Text(
+                text = audioError,
+                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                color = palette.warningRed,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 64.dp, start = DsSpace.md, end = DsSpace.md)
+            )
         }
 
         // Top chrome: X + slim segmented scene bar
