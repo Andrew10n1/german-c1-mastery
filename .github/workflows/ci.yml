@@ -47,8 +47,10 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      - name: Run unit tests and lint
-        run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug
+      - name: Run unit tests, lint, and androidTest compile gate
+        # compileDebugAndroidTestKotlin: fast compile-only gate for instrumented
+        # tests so authoring errors fail here in minutes, not in the emulator job.
+        run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
 
       - name: Save Robolectric jar cache
         if: success() && steps.m2cache.outputs.cache-hit != 'true'
