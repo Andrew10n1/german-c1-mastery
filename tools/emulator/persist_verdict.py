@@ -23,3 +23,6 @@ else:
     lines.append('PASS: session resumed after force-stop; completed SRS beat not replayed (next pending beat pinned)')
 open('emulator-shots/persistence_verdict.txt', 'w').write('\n'.join(lines) + '\n')
 print('\n'.join(lines))
+
+if any(line.startswith('FAIL:') for line in lines):
+    sys.exit(1)

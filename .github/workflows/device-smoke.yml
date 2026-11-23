@@ -36,6 +36,11 @@ jobs:
         # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
         run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
 
+      - name: Compile instrumented tests
+        # Fast compile-only gate: test API/import mistakes fail here before an
+        # emulator is booted, rather than being mistaken for app runtime failures.
+        run: ./gradlew compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
+
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -44,6 +49,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: |
+            set -e
             adb wait-for-device
             adb shell input keyevent 82
             adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -102,11 +108,20 @@ jobs:
             adb shell uiautomator dump /sdcard/persist_session_ui.xml
             adb pull /sdcard/persist_session_ui.xml emulator-shots/persist_session_ui.xml
             python3 tools/emulator/persist_verdict.py
+            # Continue at least one control step after reopening, so this is a
+            # full interrupt -> reopen -> continue screen journey rather than
+            # merely a persistence assertion.
+            python3 tools/emulator/tap_text.py emulator-shots/persist_session_ui.xml "Weiter" persist_continue_1
+            sleep 12
+            adb exec-out screencap -p > emulator-shots/persist_02_continue.png
+            adb shell uiautomator dump /sdcard/persist_continue_ui.xml
+            adb pull /sdcard/persist_continue_ui.xml emulator-shots/persist_continue_ui.xml
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
             # decoder/player progress, not audible sound, and not generated TTS.
             # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
+            set +e
             TEST_EXIT=0; ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace; TEST_EXIT=$?; adb logcat -d > emulator-shots/logcat_tail.txt || true; exit $TEST_EXIT
 
       - name: Upload emulator evidence

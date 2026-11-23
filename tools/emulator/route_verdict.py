@@ -15,3 +15,5 @@ for name in ('player_ui.xml', 'player2_ui.xml'):
 with open('emulator-shots/route_verdict.txt', 'a') as f:
     f.write('\n'.join(verdicts) + '\n')
 print('\n'.join(verdicts))
+if any(verdict.startswith(('FAIL:', 'BUG', 'STALL')) for verdict in verdicts):
+    raise SystemExit(1)

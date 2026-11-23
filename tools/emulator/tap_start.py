@@ -15,7 +15,7 @@ for tag in re.findall(r'<node[^>]*/?>', xml):
 if not target:
     with open('emulator-shots/route_verdict.txt', 'a') as f:
         f.write('FAIL: Heute start button (Session beginnen) not found on home screen\n')
-    sys.exit(0)
+    sys.exit(1)
 x = (int(target.group(1)) + int(target.group(3))) // 2
 y = (int(target.group(2)) + int(target.group(4))) // 2
 print('tapping start button at', x, y)

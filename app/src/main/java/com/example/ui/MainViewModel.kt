@@ -1968,6 +1968,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         stintOffsetFlow.update { it + 1 }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+    }
+
     private data class CoreTelemetryBundle(
         val pillars: List<com.example.data.local.PillarMasteryEntity>,
         val errors: List<com.example.data.local.ErrorPatternEntity>,
