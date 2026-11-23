@@ -1049,7 +1049,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                     androidx.compose.runtime.key(activeIndexState.intValue) {
                     SessionPlayerScreen(
                         controlState = state,
-                        initialBeatIndex = activeIndex,
+                        initialBeatIndex = activeIndexState.intValue,
                         spontaneousEvalState = SpontaneousEvalUiState.Idle,
                         situationEvalState = SituationEvalUiState.Idle,
                         adaptiveProductionEvalState = AdaptiveProductionEvalUiState.Idle,
