@@ -196,7 +196,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. |
 | Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL | ASR (on-device whisper) + AI evaluation exist; prioritized 1–2 issue feedback and reformulation loop NOT ASSESSED. |
-| Generated voice playback (TTS) | BLOCKED | Request-shape contract risk fixed (instructions moved to style field; doc-verified). Runtime verification needs a Gemini key; none available in test install. Awaiting authorized route. |
+| Generated voice playback (TTS) | VERIFIED (runtime, key-holder) | 23 Nov runtime pass with owner-supplied Gemini key: `gemini-3.8-flash-tts` via the app's exact `/v1beta/interactions` request shape returned HTTP 200 in 3.6 s — valid `audio/wav` 261,148 bytes / 5.4 s German speech (confirmed with ffprobe). Text-model accuracy checked alongside: full DiagnosticController orchestration prompt returned contract-valid JSON (pillar tiers 1–4, valid prune IDs, 2 probes with in-range correctIndex) in 45.3 s, within the app's 90 s read timeout (GeminiApiClient.kt:45); German C1 register judgment PASS in 16.3 s. Caveat: default `TEXT_MODEL` gemini-3.8-flash was 503-capacity-throttled throughout; checks passed on fallback gemini-3.5-flash — no model fallback exists in the client (hardcoded const, GeminiApiClient.kt:38). Full conversational playback loop still needs a real device (§40). |
 
 ## 17 Writing engine
 | Requirement | Status | Evidence / note |
