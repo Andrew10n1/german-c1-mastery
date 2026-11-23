@@ -12,7 +12,7 @@ Structural tests: UnitSessionContentIntegrityTest. They do not prove semantic al
 
 ## Confirmed defects (for batch repair)
 - s2-data: episode title (Easy German 709, Aldi) does not match its task (KI-Rechenzentren). Off-subject mapping.
-- s4-argument: episode was Easy German 703 (party-ban debate), off-subject vs. the Kleinfeldspiele reading. Replaced with Spieltrieb 'Vom FUNino ins Kleinfeld' (page verified; spoken content NOT reviewed, marked metadata_only).
+- s4-argument: earlier Easy German 703 (party-ban debate) was replaced with Spieltrieb Folge 96 („Vom FUNino ins Kleinfeld“); podcast transcript reviewed (`reviewed_transcript`), `keyTerms` and 2 transcript-grounded quiz items + explanations added.
 ## Pilot review status
-- Video (Funino): spoken content reviewed via auto-transcript (reviewed_transcript). Vocab keyTerms derive from it.
-- Podcast (Spieltrieb): page/date/title verified only; content-derived exercises are NOT built from it (metadata_only).
+- Video (Funino): spoken content reviewed via auto-transcript (`reviewed_transcript`). Vocab `keyTerms` and 2 transcript-cited quiz items derive from it.
+- Podcast (Spieltrieb Ep. 96): spoken content reviewed (`reviewed_transcript`). `keyTerms` and 2 transcript-cited quiz items derive from it.

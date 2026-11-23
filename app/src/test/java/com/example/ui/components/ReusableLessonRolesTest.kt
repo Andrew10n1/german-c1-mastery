@@ -160,4 +160,49 @@ class ReusableLessonRolesTest {
         compose.onNodeWithText("Richtig · Konzessives Satzgefüge setzt obwohl + Verbendstellung.").assertExists()
         assertTrue(tappedWord == null)
     }
+
+    @Test
+    fun unitVisualAndSummaryTogglesRenderSentenceBuilderAndSentenceTransformation() {
+        val deck = funinoDeck()
+        compose.setContent {
+            GermanC1Theme {
+                val accent = LocalVibePalette.current.primaryAccent
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    UnitVisualLearningExperience(
+                        deck = deck,
+                        activeContextTrack = com.example.domain.model.ContextTrack.COACHING,
+                        accent = accent,
+                        onSpeakLine = {},
+                        onVisualStoryCompleted = {},
+                        onRecallCompleted = {}
+                    )
+                    LessonSummaryVisual(
+                        deck = deck,
+                        accent = accent
+                    )
+                }
+            }
+        }
+
+        compose.waitForIdle()
+        // Navigate Stage 0 (3 steps) -> Stage 1 -> Stage 2 inside UnitVisualLearningExperience
+        repeat(deck.steps.size) {
+            compose.onNodeWithTag("visual_next_idea").performScrollTo().performClick()
+            compose.waitForIdle()
+        }
+        compose.onNodeWithTag("visual_comparison_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("visual_to_recall").performScrollTo().performClick()
+        compose.waitForIdle()
+
+        // Second production call site for SentenceBuilder
+        compose.onNodeWithTag("visual_toggle_inline_puzzle").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("SATZKLAMMER SNAP-PUZZLE").assertExists()
+
+        // Second production call path for SentenceTransformation inside LessonSummaryVisual
+        compose.onNodeWithTag("summary_toggle_surgery").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(deck.surgery.diagnosis, substring = true).assertExists()
+    }
 }

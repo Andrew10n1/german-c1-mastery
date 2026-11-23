@@ -5,12 +5,16 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -113,7 +117,7 @@ fun TappableGermanText(
  * Editorial bottom sheet for a tapped word: model-assisted contextual gloss,
  * saved only via the explicit CTA (contract: never auto-save, never guess).
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun WordMeaningSheet(
     state: WordLookupUiState,
@@ -129,6 +133,7 @@ fun WordMeaningSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 8.dp)
                 .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
@@ -219,18 +224,20 @@ fun WordMeaningSheet(
                             color = palette.textSecondary
                         )
                     }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    Text(
+                        text = meaning.lemma,
+                        style = DsArticleTitle,
+                        color = palette.textPrimary
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                     ) {
-                        Text(
-                            text = meaning.lemma,
-                            style = DsArticleTitle,
-                            color = palette.textPrimary,
-                            modifier = Modifier.weight(1f)
-                        )
                         if (meaning.registerDe.isNotBlank()) {
                             DsPill(text = meaning.registerDe, mood = DsMood.NEUTRAL)
+                        }
+                        if (meaning.provenance.isNotBlank()) {
+                            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
                         }
                     }
                     Text(
@@ -246,7 +253,7 @@ fun WordMeaningSheet(
                     if (meaning.exampleDe.isNotBlank()) {
                         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                             Text(
-                                text = "BEISPIEL",
+                                text = "BEISPIELSATZ",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.textSecondary
                             )

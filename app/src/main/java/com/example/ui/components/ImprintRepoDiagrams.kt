@@ -75,8 +75,6 @@ import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.UnitVisualMotionSpec
 import com.example.domain.model.UnitVisualMotionStyle
-import com.example.ui.theme.CoralCrimson
-import com.example.ui.theme.EmeraldSage
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -231,14 +229,15 @@ fun InteractiveClauseSnapCard(
             // Constructed Sentence Tray
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                color = palette.elevatedSurface.copy(alpha = 0.72f),
+                border = BorderStroke(1.dp, palette.borderStroke),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 if (selectedIndices.isEmpty()) {
                     Text(
                         text = "Tippe unten auf die Satzbausteine in der korrekten C1-Reihenfolge …",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = palette.textSecondary,
                         modifier = Modifier.padding(14.dp)
                     )
                 } else {
@@ -250,6 +249,7 @@ fun InteractiveClauseSnapCard(
                         selectedIndices.forEach { tileIdx ->
                             Surface(
                                 modifier = Modifier
+                                    .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .clickable {
                                         checked = false
@@ -258,12 +258,16 @@ fun InteractiveClauseSnapCard(
                                 shape = RoundedCornerShape(10.dp),
                                 color = palette.primaryAccent
                             ) {
-                                Text(
-                                    text = puzzle.tiles[tileIdx],
-                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = contentColorOnAccent(palette.primaryAccent),
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                )
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                ) {
+                                    Text(
+                                        text = puzzle.tiles[tileIdx],
+                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                        color = contentColorOnAccent(palette.primaryAccent)
+                                    )
+                                }
                             }
                         }
                     }
@@ -280,6 +284,7 @@ fun InteractiveClauseSnapCard(
                     val used = idx in selectedIndices
                     Surface(
                         modifier = Modifier
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .clickable(enabled = !used) {
                                 checked = false
@@ -294,13 +299,17 @@ fun InteractiveClauseSnapCard(
                             if (used) palette.borderStroke.copy(alpha = 0.3f) else palette.primaryAccent.copy(alpha = 0.55f)
                         )
                     ) {
-                        Text(
-                            text = tile,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (used) palette.textSecondary.copy(alpha = 0.4f)
-                            else palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
-                        )
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = tile,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (used) palette.textSecondary.copy(alpha = 0.4f)
+                                else palette.textPrimary
+                            )
+                        }
                     }
                 }
             }
@@ -319,7 +328,7 @@ fun InteractiveClauseSnapCard(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Reset")
+                    Text("Reset", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Button(
                     onClick = {
@@ -339,7 +348,7 @@ fun InteractiveClauseSnapCard(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
                 ) {
-                    Text("Prüfen")
+                    Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
 
@@ -459,10 +468,11 @@ fun SentenceSurgeryVisualCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size) { selectedStep = if (isSelected) -1 else i }
                         .background(if (isSelected) palette.goldAccent.copy(alpha = 0.12f) else Color.Transparent)
-                        .padding(vertical = 4.dp, horizontal = 4.dp)
+                        .padding(vertical = 8.dp, horizontal = 6.dp)
                         .testTag("surgery_step_$i")
                 ) {
                     Box(

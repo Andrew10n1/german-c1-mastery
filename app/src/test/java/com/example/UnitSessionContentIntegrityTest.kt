@@ -67,4 +67,26 @@ class UnitSessionContentIntegrityTest {
         assertTrue("check must ask about the causal 'weil' form taught", cp.prompt.contains("weil"))
         assertTrue(cp.options[cp.correctIndex].startsWith("Infolge"))
     }
+
+    @Test fun clausePuzzleTilesArePreShuffledAndPreserveMultiset() {
+        val expectedIds = listOf(
+            "s0-profile", "s0-diagnose", "s0-repair", "s0-retrieve",
+            "s1-explain", "s1-justify", "s1-uncertainty", "s1-feedback",
+            "s2-data", "s2-register", "s2-summarise", "s2-mediate",
+            "s3-negotiate", "s3-disagree", "s3-deescalate", "s3-agree",
+            "s4-argument", "s4-challenge", "s4-present", "s4-ethics",
+            "s5-nuance", "s5-revise", "s5-spontaneous", "s5-facilitate",
+            "s6-general", "s6-specialist", "s6-retention", "s6-checkpoint"
+        )
+        val decks = bundle.getJSONObject("visualLessonDecks")
+        expectedIds.forEach { id ->
+            val cp = decks.getJSONObject(id).getJSONObject("clausePuzzle")
+            val tilesArr = cp.getJSONArray("tiles")
+            val targetArr = cp.getJSONArray("targetOrder")
+            val tiles = (0 until tilesArr.length()).map { tilesArr.getString(it) }
+            val target = (0 until targetArr.length()).map { targetArr.getString(it) }
+            assertTrue("$id: stored tiles must differ from solved targetOrder", tiles != target)
+            assertEquals("$id: stored tiles must preserve multiset of targetOrder", target.sorted(), tiles.sorted())
+        }
+    }
 }

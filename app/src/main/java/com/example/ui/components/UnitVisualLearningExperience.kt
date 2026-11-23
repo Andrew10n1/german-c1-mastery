@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -26,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ContextTransformPair
@@ -67,6 +69,7 @@ fun UnitVisualLearningExperience(
     var recallChoice by rememberSaveable(deck.unitId) { mutableIntStateOf(-1) }
     var recallRecorded by rememberSaveable(deck.unitId) { mutableStateOf(false) }
     var showSurgery by rememberSaveable(deck.unitId) { mutableStateOf(false) }
+    var showInlinePuzzle by rememberSaveable(deck.unitId) { mutableStateOf(false) }
     val context = deck.contextTransforms[activeContextTrack] ?: deck.contextTransforms.values.firstOrNull()
     val targetIndex = remember(deck.unitId, activeContextTrack) {
         (deck.unitId.hashCode() xor activeContextTrack.id.hashCode()) and 1
@@ -99,7 +102,10 @@ fun UnitVisualLearningExperience(
             0 -> {
                 if (steps.isEmpty()) {
                     Text("Für diese Einheit sind keine Konzeptschritte verfügbar.", color = palette.textPrimary)
-                    OutlinedButton(onClick = { stage = if (context == null) 2 else 1; onPageChanged() }) { Text("Zum Beispiel") }
+                    OutlinedButton(
+                        onClick = { stage = if (context == null) 2 else 1; onPageChanged() },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) { Text("Zum Beispiel", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
@@ -113,8 +119,12 @@ fun UnitVisualLearningExperience(
                         accent = accent
                     )
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { stepIndex = safeIndex - 1; onPageChanged() }, enabled = safeIndex > 0, modifier = Modifier.weight(1f)) {
-                            Text("Zurück")
+                        OutlinedButton(
+                            onClick = { stepIndex = safeIndex - 1; onPageChanged() },
+                            enabled = safeIndex > 0,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        ) {
+                            Text("Zurück", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Button(
                             onClick = {
@@ -130,9 +140,9 @@ fun UnitVisualLearningExperience(
                                 onPageChanged()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
-                            modifier = Modifier.weight(1.6f).testTag("visual_next_idea")
+                            modifier = Modifier.weight(1.6f).heightIn(min = 48.dp).testTag("visual_next_idea")
                         ) {
-                            Text(if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich")
+                            Text(if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -158,23 +168,36 @@ fun UnitVisualLearningExperience(
                     onSpeakLine = onSpeakLine
                 )
                 if (branchChoice != -1) {
-                    OutlinedButton(onClick = { showSurgery = !showSurgery }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (showSurgery) "Satzumbau ausblenden" else "Satzumbau genauer ansehen")
+                    OutlinedButton(
+                        onClick = { showSurgery = !showSurgery },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    ) {
+                        Text(
+                            if (showSurgery) "Satzumbau ausblenden" else "Satzumbau genauer ansehen",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                     if (showSurgery) SentenceTransformation(surgery = deck.surgery)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { stage = 0; onPageChanged() }, modifier = Modifier.weight(1f)) { Text("Zu den Ideen") }
+                    OutlinedButton(
+                        onClick = { stage = 0; onPageChanged() },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    ) { Text("Zu den Ideen", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     Button(
                         onClick = { stage = 2; onPageChanged() },
                         enabled = branchChoice != -1,
                         colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
-                        modifier = Modifier.weight(1.3f).testTag("visual_to_recall")
-                    ) { Text("Zum Abruf") }
+                        modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("visual_to_recall")
+                    ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
             } else {
                 // A missing context must not prevent the learner accessing the check.
-                OutlinedButton(onClick = { stage = 2; onPageChanged() }) { Text("Zum Abruf") }
+                OutlinedButton(
+                    onClick = { stage = 2; onPageChanged() },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
             }
             else -> {
                 val check = deck.microCheck
@@ -219,16 +242,40 @@ fun UnitVisualLearningExperience(
                         kicker = "KERNSTRUKTUR AUF EINEN BLICK"
                     )
                 }
-                OutlinedButton(onClick = { stage = if (context == null) 0 else 1; onPageChanged() }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Beispiel noch einmal ansehen")
+                if (deck.clausePuzzle.tiles.isNotEmpty()) {
+                    OutlinedButton(
+                        onClick = { showInlinePuzzle = !showInlinePuzzle },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("visual_toggle_inline_puzzle")
+                    ) {
+                        Text(
+                            text = if (showInlinePuzzle) "Satzklammer-Übung ausblenden" else "Satzklammer direkt üben",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (showInlinePuzzle) {
+                        SentenceBuilder(
+                            puzzle = deck.clausePuzzle,
+                            onSolved = {}
+                        )
+                    }
+                }
+                OutlinedButton(
+                    onClick = { stage = if (context == null) 0 else 1; onPageChanged() },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) {
+                    Text("Beispiel noch einmal ansehen", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (onProceedToPractice != null) {
                     Button(
                         onClick = { onProceedToPractice(); onPageChanged() },
                         enabled = recallChoice != -1,
                         colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
-                        modifier = Modifier.fillMaxWidth().testTag("visual_to_puzzle")
-                    ) { Text("Weiter zum Satzpuzzle") }
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("visual_to_puzzle")
+                    ) { Text("Weiter zum Satzpuzzle", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
             }
         }
@@ -258,7 +305,7 @@ private fun ContextComparison(
             phrases.forEachIndexed { index, phrase ->
                 val selected = choice == index
                 Surface(
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onChoose(index) }.testTag("visual_comparison_$index"),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable { onChoose(index) }.testTag("visual_comparison_$index"),
                     shape = RoundedCornerShape(14.dp),
                     color = palette.elevatedSurface,
                     border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
@@ -278,8 +325,11 @@ private fun ContextComparison(
                         Text("Variante $avoidLabel: ${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
                     }
                 }
-                OutlinedButton(onClick = { onSpeakLine(context.c1Phrase) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Passende Variante anhören")
+                OutlinedButton(
+                    onClick = { onSpeakLine(context.c1Phrase) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) {
+                    Text("Passende Variante anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

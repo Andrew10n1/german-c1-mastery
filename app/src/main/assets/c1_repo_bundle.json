@@ -760,7 +760,7 @@
           "Dafür spricht erstens …, zweitens …; dagegen lässt sich einwenden, dass … – Argumente ordnen und gewichten",
           "Dem lässt sich entgegenhalten, dass … / Dem steht gegenüber, dass … – einen Einwand einführen",
           "Dieser Einwand ist ernst zu nehmen, trifft aber nur zu, wenn … – ein Gegenargument begrenzen, statt es wegzuwischen",
-          "einen Einwand entkräften / ein Argument stützen / eine Behauptung belegen – feste Verbindungen der Argumentation",
+          "einen Einwand entkräften / ein Argument stützen / eine Behauptung belegen – feste Wortverbindungen der Argumentation",
           "Das ist eine Beobachtung, kein Beleg im strengen Sinn. – Evidenzgrenzen offenlegen",
           "Insgesamt spricht mehr für … als dagegen, sofern … – ein Fazit mit Bedingung formulieren",
           "etwas in Betracht ziehen / einen Gesichtspunkt gewichten / zu bedenken geben – Abwägung sprachlich sichtbar machen"
@@ -774,14 +774,14 @@
           "Er nimmt die These zurück, weil Kleinfeldspiele nachweislich zu Zufallsfußball führen."
         ],
         "correctOption": 2,
-        "explanation": "Der Text beschreibt genau diese Architektur: erst den Einwand fair darstellen, dann über die Bedingung der Anleitung einordnen; Rücknahme und Streichforderungen widersprechen dem Text.",
+        "explanation": "In Absatz 4 wird der Einwand zunächst ungeschwächt mit „Dem lässt sich entgegenhalten …“ eingeführt und erst danach über die Bedingung der Anleitung eingeordnet; Streichforderungen, ein vierter Beleg oder eine Rücknahme der These widersprechen dem Text.",
         "controlledPrompt": "Formulieren Sie vier Sätze ohne neue Fakten: (1) These: Die U13 soll überwiegend auf dem Kleinfeld spielen. (2) Beleg mit 'weil': mehr Ballkontakte je Kind. (3) Einwand mit 'zwar … allerdings': Zufallsfußball ohne Anleitung. (4) Begrenzung mit 'sofern': klarer Schwerpunkt je Einheit.",
         "controlledModel": "Die U13 sollte überwiegend auf dem Kleinfeld spielen, weil die Kinder dort mehr Ballkontakte und Entscheidungssituationen haben. Zwar kann ein Kleinfeldspiel ohne Anleitung zu Zufallsfußball werden, allerdings lässt sich dieses Risiko durch einen klaren Schwerpunkt begrenzen. Der Vorteil gilt daher, sofern jede Einheit ein erkennbares Ziel hat, etwa den Spielaufbau gegen den ersten Pressingdruck.",
         "speaking": "Begründen Sie in zwei Minuten ohne Vorlage vor dem Trainerteam, warum die U13 überwiegend Kleinfeldspiele trainieren sollte. Nennen Sie These, zwei Belege, einen ernsthaften Einwand (zum Beispiel schwächere Kinder oder Zufallsfußball) und eine Geltungsbedingung. Erwähnen Sie ein Rondo als Einstieg und das Spiel gegen Pressing als möglichen Schwerpunkt. Kennzeichnen Sie Beobachtungen ausdrücklich als Beobachtungen.",
         "interaction": "A ist Trainerin und vertritt das Kleinfeldkonzept; B ist ein Vater, der Linienübungen und Laufrunden aus der eigenen Jugend verteidigt ('Das hat uns auch nicht geschadet'). Twist: B unterbricht mehrfach und akzeptiert nur Aussagen, die überprüfbar sind. A bittet höflich darum, den Gedanken zu Ende führen zu dürfen, trennt Beobachtung von Beleg und bietet einen vierwöchigen Test mit Erfolgskriterium an. Tauschen Sie die Rollen.",
         "writing": "Schreiben Sie eine Stellungnahme von 220–260 Wörtern für den Vorstand: Sollte die U13 überwiegend Kleinfeldspiele statt Übungsreihen trainieren? Verwenden Sie These, mindestens zwei Belege (nur Beobachtungen oder klar als fiktiv gekennzeichnete Angaben), einen ernsthaften Einwand mit Einschränkung, ein Fazit und eine Überprüfungsbedingung. Bauen Sie mindestens einen Konzessivsatz und einen Satz im Nominalstil ein.",
         "transfer": "Persönliche Transferübung (nicht geschützter Test): Nehmen Sie ein anderes, selbst gewähltes fiktives EV-Beispiel, etwa höhere Rekuperation bei noch offenen Fragen zu Fahrstabilität oder Komfort. Verfassen Sie in 250–300 Wörtern oder drei Minuten eine Argumentation mit These, Belegen, Gegenargument und Geltungsgrenze. Erfinden Sie keine Sicherheitsgrenzen und behaupten Sie keine Serienfreigabe. Selbstcheck: Ist jede Schlussfolgerung durch die genannten Angaben gedeckt? Was würde Ihre Position ändern?",
-        "feedback": "Modellrückmeldung: Ihre These steht klar am Anfang, und die Belege sind getrennt nummeriert. Der Einwand 'Zufallsfußball' wird ernst genommen, was die Argumentation glaubwürdig macht. Verbesserungsfähig: 'Es ist bewiesen, dass Kleinfeld besser ist' geht über die Beobachtung hinaus; präziser wäre 'In unseren sechs protokollierten Einheiten waren die Kinder im Kleinfeld häufiger am Ball.' Prüfen Sie außerdem, ob Ihr Fazit die Bedingung (Struktur, Betreuung) wirklich wieder aufgreift. Im Automotive-Transfer gilt dieselbe Regel: Datenlage und Aussageumfang eng verknüpfen.",
+        "feedback": "Modellrückmeldung: Ihre These steht klar am Anfang, und die Belege sind getrennt nummeriert. Der Einwand 'Zufallsfußball' wird ernst genommen, was die Argumentation glaubwürdig macht. Verbesserungsfähig: 'Es ist bewiesen, dass Kleinfeld besser ist' geht über die Beobachtung hinaus; präziser wäre 'In unseren vier protokollierten Einheiten waren die Kinder im Kleinfeld häufiger am Ball.' Prüfen Sie außerdem, ob Ihr Fazit die Bedingung (Struktur, Betreuung) wirklich wieder aufgreift. Im Automotive-Transfer gilt dieselbe Regel: Datenlage und Aussageumfang eng verknüpfen.",
         "readingTitle": "Komplexe Argumentation strukturieren",
         "readingProvenance": "KI-generiert",
         "readingQuestions": [
@@ -795,7 +795,7 @@
               "Er nimmt die These zurück, weil Kleinfeldspiele nachweislich zu Zufallsfußball führen."
             ],
             "correctIndex": 2,
-            "explanation": "Der Text beschreibt genau diese Architektur: erst den Einwand fair darstellen, dann über die Bedingung der Anleitung einordnen; Rücknahme und Streichforderungen widersprechen dem Text."
+            "explanation": "In Absatz 4 wird der Einwand zunächst ungeschwächt mit „Dem lässt sich entgegenhalten …“ eingeführt und erst danach über die Bedingung der Anleitung eingeordnet; Streichforderungen, ein vierter Beleg oder eine Rücknahme der These widersprechen dem Text."
           },
           {
             "type": "Leseverstehen",
@@ -807,7 +807,7 @@
               "Weil die Ausfallquote in Wahrheit gestiegen ist und er diesen Fehler verdecken will."
             ],
             "correctIndex": 0,
-            "explanation": "Der Text nennt die alternative Erklärung selbst und benutzt die Stelle als Beispiel dafür, Beobachtung und Ursachenbehauptung sauber zu trennen."
+            "explanation": "Absatz 3 nennt ausdrücklich die beliebteren Trainer als denkbare Alternativerklärung für die niedrigere Ausfallquote und warnt deshalb davor, einen Hinweis als Ursachenbehauptung auszugeben; die übrigen Aussagen kommen im Text nicht vor."
           },
           {
             "type": "Leseverstehen",
@@ -819,7 +819,7 @@
               "Für Torhüter und seltene Techniken bleibt die Übungsreihe unverzichtbar; die These gilt nicht ausnahmslos."
             ],
             "correctIndex": 3,
-            "explanation": "Der Text begrenzt die Geltung ausdrücklich und begründet warum: Eine begrenzte These sei schwerer zu widerlegen als eine absolute; die übrigen Begrenzungen erfindet der Text nicht."
+            "explanation": "Absatz 6 nennt ausdrücklich Torhüter und seltene Schusstechniken aus dem Rückraum als Bereiche, in denen Übungsreihen unverzichtbar bleiben, weil eine begrenzte These schwerer zu widerlegen ist; die anderen Einschränkungen erfindet der Text nicht."
           },
           {
             "type": "Leseverstehen",
@@ -831,7 +831,7 @@
               "Durch den Verweis auf Studien, die die Frage nach dem besten Training bereits abschließend geklärt hätten."
             ],
             "correctIndex": 0,
-            "explanation": "Der Schluss beschreibt den kontrollierten Vergleich mit Messgrößen und die Entscheidung auf dieser Grundlage – statt einer Entscheidung aus Autorität oder Überzeugung."
+            "explanation": "Absatz 7 beschreibt einen halbjährigen Vergleich zweier Altersklassen anhand von Ballkontakten, Ausfallquote und Spielerprotokollen, auf dessen Grundlage die Jugendleitung entscheidet – statt eines Machtworts, Alleingangs, einer Mehrheitsabstimmung oder fremder Studien."
           }
         ],
         "readingGlosses": [
@@ -845,7 +845,7 @@
           },
           {
             "word": "Plädoyer",
-            "explanationDe": "Eine engagierte Rede für eine Sache; hier abwertend für einseitiges Fürsprechen ohne Bedingung."
+            "explanationDe": "Eine engagierte Rede oder Schrift für eine Sache; im Text kritisch für ein einseitiges Fürsprechen ohne Geltungsbedingung."
           },
           {
             "word": "Rückgrat",
@@ -3598,11 +3598,11 @@
       "clausePuzzle": {
         "instruction": "Bringe das C1-Ziel in die richtige Satzklammer-Ordnung:",
         "tiles": [
-          "Um Missverständnisse",
-          "zu vermeiden,",
           "halte ich",
+          "schriftlich fest.",
+          "Um Missverständnisse",
           "die Vereinbarung",
-          "schriftlich fest."
+          "zu vermeiden,"
         ],
         "targetOrder": [
           "Um Missverständnisse",
@@ -3739,11 +3739,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe Rezeption und eigene Einschätzung präzise:",
         "tiles": [
-          "Obwohl ich den Text",
-          "mühelos verstand,",
           "fiel mir die",
+          "spürbar schwer.",
+          "Obwohl ich den Text",
           "freie Zusammenfassung",
-          "spürbar schwer."
+          "mühelos verstand,"
         ],
         "targetOrder": [
           "Obwohl ich den Text",
@@ -3880,11 +3880,11 @@
       "clausePuzzle": {
         "instruction": "Baue eine höfliche Gesprächsreparatur zusammen:",
         "tiles": [
-          "Genauer gesagt",
-          "meinte ich nicht",
           "den Zeitplan,",
+          "fehlende Freigabe.",
+          "Genauer gesagt",
           "sondern die",
-          "fehlende Freigabe."
+          "meinte ich nicht"
         ],
         "targetOrder": [
           "Genauer gesagt",
@@ -4021,11 +4021,11 @@
       "clausePuzzle": {
         "instruction": "Ordne die Begründung für aktives Erinnern:",
         "tiles": [
-          "Erst wenn man",
-          "die Struktur ohne Vorlage",
           "abrufen muss,",
+          "wirklich sichtbar.",
+          "Erst wenn man",
           "werden sprachliche Lücken",
-          "wirklich sichtbar."
+          "die Struktur ohne Vorlage"
         ],
         "targetOrder": [
           "Erst wenn man",
@@ -4162,11 +4162,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe Bedingung und Hauptsatz korrekt:",
         "tiles": [
-          "Erst wenn",
-          "die nächste Station",
           "Blickkontakt aufnimmt,",
+          "weitergespielt.",
+          "Erst wenn",
           "wird der Ball",
-          "weitergespielt."
+          "die nächste Station"
         ],
         "targetOrder": [
           "Erst wenn",
@@ -4303,11 +4303,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe Zugeständnis und Einschränkung richtig:",
         "tiles": [
-          "Zwar wäre ein",
-          "eigener Bus",
           "jederzeit verfügbar,",
+          "ohne Fahrten Fixkosten an.",
+          "Zwar wäre ein",
           "allerdings fallen auch",
-          "ohne Fahrten Fixkosten an."
+          "eigener Bus"
         ],
         "targetOrder": [
           "Zwar wäre ein",
@@ -4444,11 +4444,11 @@
       "clausePuzzle": {
         "instruction": "Formuliere eine saubere Evidenzgrenze mit Verb-Endstellung:",
         "tiles": [
-          "Ob die neue Software",
-          "das Rucken tatsächlich",
           "verursacht,",
+          "noch nicht ableiten.",
+          "Ob die neue Software",
           "lässt sich aus diesen Daten",
-          "noch nicht ableiten."
+          "das Rucken tatsächlich"
         ],
         "targetOrder": [
           "Ob die neue Software",
@@ -4585,11 +4585,11 @@
       "clausePuzzle": {
         "instruction": "Setze Beobachtung, Wirkung und Bitte sauber zusammen:",
         "tiles": [
-          "Als die Annahmenfolie",
-          "ausblieb,",
           "war die Datengrundlage",
+          "nicht mehr erkennbar.",
+          "Als die Annahmenfolie",
           "für das Publikum",
-          "nicht mehr erkennbar."
+          "ausblieb,"
         ],
         "targetOrder": [
           "Als die Annahmenfolie",
@@ -4726,11 +4726,11 @@
       "clausePuzzle": {
         "instruction": "Begrenze die Aussagekraft einer Datenreihe präzise:",
         "tiles": [
-          "Da sich die Stichprobe",
-          "auf eine Gruppe",
           "beschränkt,",
+          "keine allgemeine Regel zu.",
+          "Da sich die Stichprobe",
           "lässt die Zahl",
-          "keine allgemeine Regel zu."
+          "auf eine Gruppe"
         ],
         "targetOrder": [
           "Da sich die Stichprobe",
@@ -4867,11 +4867,11 @@
       "clausePuzzle": {
         "instruction": "Formuliere eine präzise Prämissen-Prüfung:",
         "tiles": [
-          "Diese Schlussfolgerung",
-          "setzt stillschweigend voraus,",
           "dass alle anderen",
+          "konstant geblieben sind.",
+          "Diese Schlussfolgerung",
           "Einflussgrößen",
-          "konstant geblieben sind."
+          "setzt stillschweigend voraus,"
         ],
         "targetOrder": [
           "Diese Schlussfolgerung",
@@ -5008,11 +5008,11 @@
       "clausePuzzle": {
         "instruction": "Ordne den Satz zur Rolle von Modalpartikeln:",
         "tiles": [
-          "Die Partikel „doch“",
-          "ersetzt keinen Beleg,",
           "sondern unterstellt meist,",
+          "bereits zustimmen müsste.",
+          "Die Partikel „doch“",
           "dass das Gegenüber",
-          "bereits zustimmen müsste."
+          "ersetzt keinen Beleg,"
         ],
         "targetOrder": [
           "Die Partikel „doch“",
@@ -5104,8 +5104,8 @@
           "sceneLabel": "Förderantrag Verein",
           "avoidLabel": "Bauchgefühl",
           "avoidPhrase": "Wir brauchen mobile Tore, das braucht man eben.",
-          "c1Phrase": "In sechs protokollierten Einheiten bildeten sich vor großen Toren Warteschlangen; vier mobile Tore würden paralleles 4-gegen-4 ermöglichen – vorbehaltlich einer vierwöchigen Testphase.",
-          "grammarHint": "Quelle („in sechs protokollierten Einheiten“) + Konjunktiv II + Vorbehalt."
+          "c1Phrase": "In vier protokollierten Einheiten bildeten sich vor großen Toren Warteschlangen; vier mobile Tore würden paralleles 4-gegen-4 ermöglichen – vorbehaltlich einer vierwöchigen Testphase.",
+          "grammarHint": "Quelle („in vier protokollierten Einheiten“) + Konjunktiv II + Vorbehalt."
         },
         "ENGINEERING": {
           "sceneLabel": "EV-Rekuperationsstrategie",
@@ -5144,7 +5144,7 @@
           "Er berücksichtigt einen starken Einwand und begrenzt nachvollziehbar, was daraus für die These folgt."
         ],
         "correctIndex": 2,
-        "explanation": "Wer Gegenargumente selbst benennt und einordnet, erhöht die Überzeugungskraft enorm."
+        "explanation": "Die Geltungsbegrenzung trifft zu (Option C): Ein konzessiver Absatz prüft nachvollziehbar, was aus dem Einwand für die eigene These folgt. Option A verwechselt bloßes Nennen mit Widerlegen; Option B unterschlägt die nötigen Belege für die Ausgangsthese."
       },
       "clausePuzzle": {
         "instruction": "Verknüpfe Konzessivsatz und Hauptsatz in C1-Syntax.",
@@ -5410,11 +5410,11 @@
       "clausePuzzle": {
         "instruction": "Verbinde Fachbild und notwendige Grenze:",
         "tiles": [
-          "Dieses Bild hilft",
-          "für das Grundprinzip,",
           "hat allerdings",
+          "Unsere Überwachung reagiert sofort.",
+          "Dieses Bild hilft",
           "eine klare Grenze:",
-          "Unsere Überwachung reagiert sofort."
+          "für das Grundprinzip,"
         ],
         "targetOrder": [
           "Dieses Bild hilft",
@@ -5551,11 +5551,11 @@
       "clausePuzzle": {
         "instruction": "Löse eine schwerfällige Passiv-Nominalisierung aktiv auf:",
         "tiles": [
-          "Sobald die Differenz",
-          "den Schwellenwert übersteigt,",
           "bricht das System",
+          "automatisch ab.",
+          "Sobald die Differenz",
           "den aktuellen Prüflauf",
-          "automatisch ab."
+          "den Schwellenwert übersteigt,"
         ],
         "targetOrder": [
           "Sobald die Differenz",
@@ -5692,11 +5692,11 @@
       "clausePuzzle": {
         "instruction": "Übertrage eine Meldung ins formelle C1-Register:",
         "tiles": [
-          "Bezugnehmend auf",
-          "unser gestriges Telefonat",
           "übermitteln wir Ihnen",
+          "überarbeiteten Messdaten.",
+          "Bezugnehmend auf",
           "anbei die",
-          "überarbeiteten Messdaten."
+          "unser gestriges Telefonat"
         ],
         "targetOrder": [
           "Bezugnehmend auf",
@@ -5833,11 +5833,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe gegenseitiges Entgegenkommen mit „sofern“:",
         "tiles": [
-          "Wir könnten den",
-          "Prüfumfang vorziehen,",
           "sofern uns die",
+          "am Montag vorliegen.",
+          "Wir könnten den",
           "Messdaten bereits",
-          "am Montag vorliegen."
+          "Prüfumfang vorziehen,"
         ],
         "targetOrder": [
           "Wir könnten den",
@@ -5974,11 +5974,11 @@
       "clausePuzzle": {
         "instruction": "Formuliere einen sachlichen Einwand:",
         "tiles": [
-          "Bei diesem Punkt",
-          "bin ich noch nicht",
           "ganz überzeugt,",
+          "am Prüfstand fehlt.",
+          "Bei diesem Punkt",
           "weil die Gegenprobe",
-          "am Prüfstand fehlt."
+          "bin ich noch nicht"
         ],
         "targetOrder": [
           "Bei diesem Punkt",
@@ -6115,11 +6115,11 @@
       "clausePuzzle": {
         "instruction": "Trenne Empathie und Sachstatus grammatisch sauber:",
         "tiles": [
-          "Dass der Stillstand",
-          "Sie belastet,",
           "nehme ich ernst;",
+          "ursächlich ist, bleibt offen.",
+          "Dass der Stillstand",
           "ob das Gerät",
-          "ursächlich ist, bleibt offen."
+          "Sie belastet,"
         ],
         "targetOrder": [
           "Dass der Stillstand",
@@ -6256,11 +6256,11 @@
       "clausePuzzle": {
         "instruction": "Verfasse eine verbindliche Rückversicherungs-Formel:",
         "tiles": [
-          "Ich fasse unsere",
-          "Vereinbarung kurz zusammen:",
           "Frau Demir sendet",
+          "morgen um 16 Uhr.",
+          "Ich fasse unsere",
           "die Daten bis",
-          "morgen um 16 Uhr."
+          "Vereinbarung kurz zusammen:"
         ],
         "targetOrder": [
           "Ich fasse unsere",
@@ -6397,11 +6397,11 @@
       "clausePuzzle": {
         "instruction": "Verbinde spontane Selbstreparatur und klare Aussage:",
         "tiles": [
-          "Genauer gesagt",
-          "meine ich nicht",
           "einen Verzicht,",
+          "schrittweise Umstellung.",
+          "Genauer gesagt",
           "sondern eine",
-          "schrittweise Umstellung."
+          "meine ich nicht"
         ],
         "targetOrder": [
           "Genauer gesagt",
@@ -6538,11 +6538,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe zwei Quellen in einem vergleichenden Satz:",
         "tiles": [
-          "Während die",
-          "Fahrdynamik-Messung",
           "stabil ausfiel,",
+          "offene Nässetests.",
+          "Während die",
           "verweist die FMEA auf",
-          "offene Nässetests."
+          "Fahrdynamik-Messung"
         ],
         "targetOrder": [
           "Während die",
@@ -6679,11 +6679,11 @@
       "clausePuzzle": {
         "instruction": "Verbinde beide Perspektiven symmetrisch:",
         "tiles": [
-          "Während das TCU-Team",
-          "weiche Übergänge anstrebt,",
           "muss das ECU-Team",
+          "zuverlässig einhalten.",
+          "Während das TCU-Team",
           "die thermischen Grenzen",
-          "zuverlässig einhalten."
+          "weiche Übergänge anstrebt,"
         ],
         "targetOrder": [
           "Während das TCU-Team",
@@ -6820,11 +6820,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe Genitivpräposition und Geltungsgrenze:",
         "tiles": [
-          "Angesichts des",
-          "ausstehenden Nachweises",
           "ist eine Erprobung",
+          "wenn der Test vorliegt.",
+          "Angesichts des",
           "erst vertretbar,",
-          "wenn der Test vorliegt."
+          "ausstehenden Nachweises"
         ],
         "targetOrder": [
           "Angesichts des",
@@ -6961,11 +6961,11 @@
       "clausePuzzle": {
         "instruction": "Bündle verschiedene Redebeiträge in ein Zwischenfazit:",
         "tiles": [
-          "Fassen wir zusammen:",
-          "Während Punkt eins",
           "einvernehmlich geklärt ist,",
+          "bis Freitag offen.",
+          "Fassen wir zusammen:",
           "bleibt die Messfrage",
-          "bis Freitag offen."
+          "Während Punkt eins"
         ],
         "targetOrder": [
           "Fassen wir zusammen:",
@@ -7102,11 +7102,11 @@
       "clausePuzzle": {
         "instruction": "Verknüpfe den Zusammenhang mit „Je …, desto …“:",
         "tiles": [
-          "Je voller",
-          "der Akku bereits ist,",
           "desto stärker drosselt",
+          "aktuelle Ladeleistung.",
+          "Je voller",
           "das System die",
-          "aktuelle Ladeleistung."
+          "der Akku bereits ist,"
         ],
         "targetOrder": [
           "Je voller",
@@ -7243,11 +7243,11 @@
       "clausePuzzle": {
         "instruction": "Verbinde Fachterminus und Erkläreinschub:",
         "tiles": [
-          "Die dreistufige FMEA,",
-          "also die systematische",
           "Fehler- und Risikoanalyse,",
+          "Bedeutung konkrete Maßnahmen.",
+          "Die dreistufige FMEA,",
           "verlangt bei hoher",
-          "Bedeutung konkrete Maßnahmen."
+          "also die systematische"
         ],
         "targetOrder": [
           "Die dreistufige FMEA,",
@@ -7384,11 +7384,11 @@
       "clausePuzzle": {
         "instruction": "Formuliere den Abrufgrundsatz in C1-Syntax:",
         "tiles": [
-          "Gerade weil",
-          "der zeitversetzte Abruf",
           "mehr Anstrengung erfordert,",
+          "Strukturen dauerhafter.",
+          "Gerade weil",
           "verankert er die",
-          "Strukturen dauerhafter."
+          "der zeitversetzte Abruf"
         ],
         "targetOrder": [
           "Gerade weil",
@@ -7525,11 +7525,11 @@
       "clausePuzzle": {
         "instruction": "Formuliere ein ehrliches, begrenztes Lernfazit:",
         "tiles": [
-          "Zwar liegen für",
-          "das Leseverstehen bereits",
           "gute Belege vor,",
+          "fehlt jedoch noch ein Urteil.",
+          "Zwar liegen für",
           "über das spontane Sprechen",
-          "fehlt jedoch noch ein Urteil."
+          "das Leseverstehen bereits"
         ],
         "targetOrder": [
           "Zwar liegen für",
@@ -8929,7 +8929,7 @@
             "Der Torwart darf jederzeit mitspielen."
           ],
           "correctIndex": 0,
-          "explanation": "Die Folge nennt diese Regel beim Übergang vom FUNino ins Kleinfeld; sie belohnt schnelles Umschalten und das Spiel in die Tiefe."
+          "explanation": "Im Transkript von Spieltrieb Folge 96 („Vom FUNino ins Kleinfeld“) wird beim Übergang vom FUNino ins Kleinfeld ausdrücklich die Regel „Tore zählen nur aus der eigenen Hälfte“ genannt – sie belohnt schnelles Umschalten und das Laufen in die Tiefe. Abseits im Kleinfeld, reines Großfeldtraining und ein jederzeit mitspielender Torwart werden in der Folge nicht als diese Spielform-Regel beschrieben."
         },
         {
           "question": "Was bezeichnet das „Passfenster“?",
@@ -8940,7 +8940,7 @@
             "Die Anzahl erlaubter Kontakte pro Spieler."
           ],
           "correctIndex": 0,
-          "explanation": "Ein Passfenster öffnet und schließt sich in Sekunden; die Folge nutzt den Begriff für den richtigen Moment des Vertikalspiels."
+          "explanation": "Im Transkript von Spieltrieb Folge 96 („Vom FUNino ins Kleinfeld“) bezeichnet „das Passfenster“ genau das kurze Zeitfenster, in dem eine Passlinie für das Vertikalspiel in die Tiefe frei ist – es öffnet und schließt sich in Sekunden. Eine Spielpause, der Raum vor dem eigenen Tor oder eine Kontaktzahl pro Spieler sind damit nicht gemeint."
         }
       ]
     },
@@ -13107,7 +13107,7 @@
             "Acht"
           ],
           "correctIndex": 0,
-          "explanation": "Das Video erklärt die Grundform: 3-gegen-3 auf vier Minitore, zwei pro Seite."
+          "explanation": "Das Transkript des Erklärvideos („Was ist eigentlich? Funino – und warum ist das gut?“) nennt als Grundform ausdrücklich 3-gegen-3 auf vier Minitore (zwei pro Seite). Zwei, sechs oder acht Minitore entsprechen nicht der im Video erklärten Grundregel."
         },
         {
           "question": "Welche zwei Elemente führen laut Video zu mehr Ballaktionen?",
@@ -13115,10 +13115,10 @@
             "Schusszone und Rotation",
             "Abseitsfalle und Pressing",
             "Flügelspiel und Standardsituationen",
-            "Auszeiten und häufige Wechsel"
+            "Auszeiten und feste Spielpositionen"
           ],
           "correctIndex": 0,
-          "explanation": "Die Schusszone erzwingt Annäherung ans Tor, die Rotation des Rotationsspielers hält das Spiel in Bewegung – beides erhöht die Zahl der Ballaktionen."
+          "explanation": "Im Transkript des Erklärvideos werden ausdrücklich die Schusszone (sie erzwingt tororientierte Abschlüsse) und die Rotation mit dem Rotationsspieler als die beiden Elemente genannt, die zu mehr Ballaktionen führen. Abseitsfalle/Pressing, Flügelspiel/Standardsituationen sowie Auszeiten/feste Spielpositionen werden dort nicht als Ursache für mehr Ballaktionen genannt."
         }
       ]
     }

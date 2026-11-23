@@ -11,7 +11,7 @@ The single signature design ("Editorial Intelligence"), derived from the owner's
 - Obsidian canvas (`#101214`), graphite cards (`#1A1D20`), slate elevated surfaces (`#262A2E`).
 - Editorial white text (`#F2F0E9`) with silver secondary (`#9BA1A5`).
 - One signal color: acid lime (`#D5FF55`) with dark ink (`#101214`) on it. Restraint is structural: lime flows only through `DsMood.PRIMARY`, the hero card, and the primary CTA; supporting accents are silver, muted editorial green (`#7FB069`, success) and rare warm gold (`#E8C872`).
-- Editorial typography: Playfair Display serif for article surfaces (headline + reading body via `DsArticleTitle` / `DsReadingBody` in `ui/theme/Type.kt`), modern sans (Space Grotesk / Plus Jakarta Sans) for app chrome, tabular JetBrains Mono numerals for stats/timers.
+- Editorial typography: Spectral serif for article surfaces (headline + reading body via `DsArticleTitle` / `DsReadingBody` in `ui/theme/Type.kt`), modern sans (`SpaceGroteskFamily` / `PlusJakartaSansFamily`) for app chrome, tabular `JetBrainsMonoFamily` numerals for stats/timers.
 - Clean cards, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one glowing primary CTA per screen.
 - Home is one featured daily session, not a metric grid; progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
 - Navigation stays the shipped 3-destination Heute / Entdecken / Du (owner exception to the direction doc's 5-tab bar).
@@ -31,12 +31,12 @@ Visual learning is implemented in reusable components and session beats, not onl
 
 - **7 named reusable lesson component roles** (`LessonRoleComponents.kt`):
   - `ConceptVisual` — delegates to `ImprintMentalModelCanvas` (`ImprintRepoDiagrams.kt`) for unit mental models or `VisualConceptInfographic` (`VisualInfographics.kt`) for slide infographics; reused across `UnitVisualLearningExperience`, `LessonSummaryVisual`, and `VisualLessonDeck`.
-  - `SentenceBuilder` — delegates to `InteractiveClauseSnapCard` (`ImprintRepoDiagrams.kt`) for interactive clause-assembly puzzles (non-solved initial pool safeguard + unambiguous warning/success feedback icons); used in `VisualSessionBeat` (`pilotStage == 0`) and tested via `ReusableLessonRolesTest`.
-  - `SentenceTransformation` — delegates to `SentenceSurgeryVisualCard` (`ImprintRepoDiagrams.kt`) for before/after syntactic surgery with role-colored spans; used in `UnitVisualLearningExperience` and tested via `BeatCardScreenshotTest.sentenceSurgeryRoleColors`.
-  - `GrammarHighlight` + `GrammarRoleLegend` — inline grammar role/phrase highlighting (`ImprintRepoDiagrams.kt` / `LessonRoleComponents.kt`); reused across `SentenceSurgeryVisualCard` and `VisualLessonDeck` (`ExampleStage`).
+  - `SentenceBuilder` — delegates to `InteractiveClauseSnapCard` (`ImprintRepoDiagrams.kt`) for interactive clause-assembly puzzles (non-solved initial pool safeguard + unambiguous warning/success feedback icons); reused across `VisualSessionBeat` (`pilotStage == 0`) and `UnitVisualLearningExperience` (Stage 2 `visual_toggle_inline_puzzle`), and tested via `ReusableLessonRolesTest`.
+  - `SentenceTransformation` — delegates to `SentenceSurgeryVisualCard` (`ImprintRepoDiagrams.kt`) for before/after syntactic surgery with role-colored spans; reused across `UnitVisualLearningExperience` (Stage 1 surgery toggle) and `LessonSummaryVisual` (`summary_toggle_surgery` toggle rendered in `UnitVisualLearningExperience` and `VisualSessionBeat`), and tested via `BeatCardScreenshotTest.sentenceSurgeryRoleColors` and `ReusableLessonRolesTest`.
+  - `GrammarHighlight` + `GrammarRoleLegend` — inline grammar role/phrase highlighting (`ImprintRepoDiagrams.kt` / `LessonRoleComponents.kt`); reused across `SentenceSurgeryVisualCard` (`ImprintRepoDiagrams.kt`) and `VisualLessonDeck` (`ExampleStage`).
   - `InteractiveExercise` — shared multiple-choice exercise renderer supporting feedback prefixes, outcome icons, retry/lock modes, and custom footers; reused across `UnitVisualLearningExperience`, `VisualLessonDeck` (`CheckStage`), `VisualSessionBeat` reading retrieval `questionBlock`, `PilotMediaQuizCard`, and `MediaProbeCard`.
   - `ReadingContext` — shared tappable reading surface wrapping `TappableGermanText` + `ReadingHighlights`; reused across `VisualSessionBeat` (pilot/long reading beat) and `ArticleReaderOverlay` (magazine reader).
-  - `LessonSummaryVisual` — shared post-recall / summary synthesis card combining `ConceptVisual` and recall takeaways; reused across `UnitVisualLearningExperience` and `VisualSessionBeat` (`pilotStage == 5`).
+  - `LessonSummaryVisual` — shared post-recall / summary synthesis card combining `ConceptVisual`, recall takeaways, and collapsed-by-default `SentenceTransformation` toggle; reused across `UnitVisualLearningExperience` and `VisualSessionBeat` (`pilotStage == 5`).
 - Grammar diagrams and infographics: `VisualInfographics.kt`.
 - Visual memory and imprint cards: `VisualMemoryCard.kt`, `ImprintRepoDiagrams.kt`.
 - Story and unit experiences: `VisualStoryModule.kt`, `VisualStoryLearningComponents.kt`, `UnitVisualLearningExperience.kt`.

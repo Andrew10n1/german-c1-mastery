@@ -10,10 +10,13 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -726,6 +729,7 @@ fun ProfileScreen(
 
 
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SavedWordsCard(
     savedWords: List<SavedWordReviewItem>,
@@ -740,8 +744,9 @@ private fun SavedWordsCard(
             title = "Mein Wortschatz",
             trailing = {
                 if (savedWords.isNotEmpty()) {
+                    val totalLabel = if (savedWords.size == 1) "1 Wort" else "${savedWords.size} Wörter"
                     Text(
-                        text = if (dueCount > 0) "$dueCount fällig" else "${savedWords.size} Wörter",
+                        text = if (dueCount > 0) "$dueCount fällig" else totalLabel,
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             fontFeatureSettings = "tnum"
@@ -757,16 +762,20 @@ private fun SavedWordsCard(
         )
         if (savedWords.isEmpty()) {
             Text(
-                text = "Tippe beim Lesen oder Hören ein Wort an und speichere seine Erklärung — hier sammelt sich dein persönlicher Wortschatz.",
+                text = "Tippe beim Lesen oder Hören ein Wort an und speichere seine Erklärung – hier sammelt sich dein persönlicher Wortschatz.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
         } else {
             savedWords.take(5).forEach { item ->
                 val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
+                var expanded by remember(item.word.id) { mutableStateOf(false) }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
                             Text(
                                 text = item.word.lemma,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
@@ -777,39 +786,113 @@ private fun SavedWordsCard(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = palette.accentFor(DsMood.PRIMARY)
                             )
-                            if (item.word.sourceTitle.isNotBlank()) {
+                            if (item.word.registerDe.isNotBlank() || item.word.provenance.isNotBlank()) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
+                                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                                ) {
+                                    if (item.word.registerDe.isNotBlank()) {
+                                        DsPill(text = item.word.registerDe, mood = DsMood.NEUTRAL)
+                                    }
+                                    if (item.word.provenance.isNotBlank()) {
+                                        DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+                                    }
+                                }
+                            }
+                            if (item.word.meaningDe.isNotBlank()) {
                                 Text(
-                                    text = item.word.sourceTitle,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.textSecondary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    text = item.word.meaningDe,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textPrimary
                                 )
                             }
                         }
-                        Text(
-                            text = "Entfernen",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
+                        Box(
+                            contentAlignment = Alignment.Center,
                             modifier = Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .clickable { onRemove(item.word.id) }
-                                .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
-                        )
+                                .padding(horizontal = DsSpace.sm)
+                        ) {
+                            Text(
+                                text = "Entfernen",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                    }
+                    if (item.word.exampleDe.isNotBlank() || item.word.contextSentence.isNotBlank() || item.word.sourceTitle.isNotBlank()) {
+                        Box(
+                            contentAlignment = Alignment.CenterStart,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { expanded = !expanded }
+                                .padding(horizontal = DsSpace.xs)
+                        ) {
+                            Text(
+                                text = if (expanded) "Beispiel & Kontext ausblenden" else "Beispiel & Kontext zeigen",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = palette.secondaryAccent
+                            )
+                        }
+                        if (expanded) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(palette.elevatedSurface)
+                                    .padding(DsSpace.sm),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                if (item.word.exampleDe.isNotBlank()) {
+                                    Text(
+                                        text = "Beispiel: ${item.word.exampleDe}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textPrimary
+                                    )
+                                }
+                                if (item.word.contextSentence.isNotBlank()) {
+                                    Text(
+                                        text = "Fundstelle: „${item.word.contextSentence}“",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                                if (item.word.sourceTitle.isNotBlank()) {
+                                    Text(
+                                        text = "Quelle: ${item.word.sourceTitle}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
                     }
                     if (isDue) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                        ) {
                             listOf(1 to "Nochmal", 2 to "Schwer", 3 to "Gut", 4 to "Leicht").forEach { (quality, label) ->
-                                Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textSecondary,
+                                Box(
+                                    contentAlignment = Alignment.Center,
                                     modifier = Modifier
+                                        .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(50))
                                         .border(1.dp, palette.borderStroke, RoundedCornerShape(50))
                                         .clickable { onReview(item.word.id, quality) }
-                                        .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
-                                )
+                                        .padding(horizontal = DsSpace.md, vertical = DsSpace.xs)
+                                ) {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.textSecondary
+                                    )
+                                }
                             }
                         }
                     }

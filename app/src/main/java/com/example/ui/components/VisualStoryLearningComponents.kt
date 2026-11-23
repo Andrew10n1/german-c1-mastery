@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -75,10 +76,6 @@ import com.example.domain.model.RegisterAlternative
 import com.example.domain.model.TranscriptTurn
 import com.example.domain.model.UnderstandableBaseline
 import com.example.domain.model.VisualSceneType
-import com.example.ui.theme.AmberGold
-import com.example.ui.theme.CobaltBright
-import com.example.ui.theme.CoralCrimson
-import com.example.ui.theme.EmeraldSage
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.sin
@@ -199,6 +196,7 @@ fun VisualSituationStoryboardBanner(
                     }
                     Surface(
                         modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
                             .clip(RoundedCornerShape(99.dp))
                             .clickable { showDetailText = !showDetailText },
                         shape = RoundedCornerShape(99.dp),
@@ -206,7 +204,7 @@ fun VisualSituationStoryboardBanner(
                         border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -379,14 +377,20 @@ fun VisualComicDialogueStage(
     onSpeakLine: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = listOf(CobaltBright, AmberGold, EmeraldSage, CoralCrimson)
+    val vibePalette = LocalVibePalette.current
+    val speakerColors = listOf(
+        vibePalette.primaryAccent,
+        vibePalette.secondaryAccent,
+        vibePalette.tertiaryAccent,
+        vibePalette.goldAccent
+    )
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         turns.forEachIndexed { idx, turn ->
             val alignRight = idx % 2 == 1
-            val color = palette[idx % palette.size]
+            val color = speakerColors[idx % speakerColors.size]
             val initials = turn.speaker.trim().take(2).uppercase()
 
             Row(
@@ -402,6 +406,7 @@ fun VisualComicDialogueStage(
                 Surface(
                     modifier = Modifier
                         .weight(1f, fill = false)
+                        .heightIn(min = 48.dp)
                         .clip(
                             RoundedCornerShape(
                                 topStart = 18.dp,
@@ -435,7 +440,7 @@ fun VisualComicDialogueStage(
                                     Text(
                                         text = turn.cue,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = vibePalette.textSecondary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -453,7 +458,7 @@ fun VisualComicDialogueStage(
                         Text(
                             text = "„${turn.line}“",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = vibePalette.imprintStageText
                         )
                     }
                 }
@@ -513,11 +518,12 @@ fun InteractiveRegisterSpectrumDial(
         )
     }
 
+    val palette = LocalVibePalette.current
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.5.dp, EmeraldSage.copy(alpha = 0.55f))
+        color = palette.cardSurface,
+        border = BorderStroke(1.5.dp, palette.tertiaryAccent.copy(alpha = 0.55f))
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -529,21 +535,20 @@ fun InteractiveRegisterSpectrumDial(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.Rounded.Tune, contentDescription = null, tint = EmeraldSage, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Tune, contentDescription = null, tint = palette.tertiaryAccent, modifier = Modifier.size(18.dp))
                     Text(
                         text = "REGISTER-REGLER · BASIS → C1 NATÜRLICH",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = EmeraldSage
+                        color = palette.tertiaryAccent
                     )
                 }
                 Text(
                     text = "Stufe ${selectedStop + 1}/$stopsCount",
                     style = MaterialTheme.typography.labelSmall,
-                    color = AmberGold
+                    color = palette.goldAccent
                 )
             }
 
-            val palette = LocalVibePalette.current
             // Visual Gradient Dial Track
             Canvas(
                 modifier = Modifier
@@ -576,7 +581,7 @@ fun InteractiveRegisterSpectrumDial(
                     val chipColor = if (idx == 0) palette.goldAccent else palette.primaryAccent
                     Surface(
                         modifier = Modifier
-                            .defaultMinSize(minHeight = 40.dp)
+                            .defaultMinSize(minHeight = 48.dp)
                             .clip(RoundedCornerShape(99.dp))
                             .clickable { selectedStop = idx },
                         shape = RoundedCornerShape(99.dp),
@@ -727,25 +732,30 @@ fun VisualChunkBlueprintBoard(
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.primaryAccent
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         expressions.forEachIndexed { idx, _ ->
-                            Surface(
+                            Box(
+                                contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(28.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
                                     .clickable {
                                         selectedExprIdx = idx
                                         onSpeakChunk(expressions[idx])
-                                    },
-                                shape = CircleShape,
-                                color = if (selectedExprIdx == idx) palette.primaryAccent else palette.elevatedSurface.copy(alpha = 0.14f)
+                                    }
                             ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text(
-                                        text = "${idx + 1}",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = if (selectedExprIdx == idx) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary
-                                    )
+                                Surface(
+                                    modifier = Modifier.size(30.dp),
+                                    shape = CircleShape,
+                                    color = if (selectedExprIdx == idx) palette.primaryAccent else palette.elevatedSurface
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Text(
+                                            text = "${idx + 1}",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = if (selectedExprIdx == idx) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -776,18 +786,19 @@ fun VisualChunkBlueprintBoard(
                     collocations.forEach { col ->
                         Surface(
                             modifier = Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(99.dp))
                                 .clickable { onSpeakChunk(col.substringBefore("(").trim()) },
                             shape = RoundedCornerShape(99.dp),
-                            color = palette.elevatedSurface.copy(alpha = 0.09f),
-                            border = BorderStroke(1.dp, EmeraldSage.copy(alpha = 0.45f))
+                            color = palette.elevatedSurface,
+                            border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.45f))
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = EmeraldSage, modifier = Modifier.size(13.dp))
+                                Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = palette.tertiaryAccent, modifier = Modifier.size(13.dp))
                                 Text(
                                     text = col,
                                     style = MaterialTheme.typography.labelSmall,
@@ -826,6 +837,7 @@ fun VisualChunkBlueprintBoard(
                         val active = selectedParticleIdx == idx
                         Surface(
                             modifier = Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(99.dp))
                                 .clickable {
                                     selectedParticleIdx = idx
@@ -834,12 +846,16 @@ fun VisualChunkBlueprintBoard(
                             shape = RoundedCornerShape(99.dp),
                             color = if (active) palette.primaryAccent else palette.primaryAccent.copy(alpha = 0.12f)
                         ) {
-                            Text(
-                                text = item.first,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = if (active) contentColorOnAccent(palette.primaryAccent) else palette.primaryAccent,
-                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp)
-                            )
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                            ) {
+                                Text(
+                                    text = item.first,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = if (active) contentColorOnAccent(palette.primaryAccent) else palette.primaryAccent
+                                )
+                            }
                         }
                     }
                 }
@@ -914,7 +930,7 @@ private fun ToneBarRow(label: String, fraction: Float, color: Color) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalVibePalette.current.textSecondary,
             modifier = Modifier.width(108.dp)
         )
         LinearProgressIndicator(
@@ -972,12 +988,20 @@ fun VisualStoryMapFlow(
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = accent
                 )
-                Text(
-                    text = if (showRaw) "Grafik-Ansicht" else "Originaltext",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.secondaryAccent,
-                    modifier = Modifier.clickable { showRaw = !showRaw }
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { showRaw = !showRaw }
+                        .padding(horizontal = 8.dp)
+                ) {
+                    Text(
+                        text = if (showRaw) "Grafik-Ansicht" else "Originaltext",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = palette.secondaryAccent
+                    )
+                }
             }
 
             if (showRaw) {
@@ -1024,6 +1048,7 @@ fun VisualStoryMapFlow(
                                 Text(
                                     text = sentence,
                                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                                    color = palette.imprintStageText,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -1129,7 +1154,7 @@ fun InteractiveTacticalPitchCanvas(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        color = Color(0xFF0A2E1F), // TOKEN-MISSING: tactical pitch card background
+        color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.tertiaryAccent)
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1156,7 +1181,7 @@ fun InteractiveTacticalPitchCanvas(
                     .fillMaxWidth()
                     .height(126.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFF0F3D2A)) // TOKEN-MISSING: tactical pitch playing surface
+                    .background(palette.imprintStageSurface)
             ) {
                 val w = size.width
                 val h = size.height

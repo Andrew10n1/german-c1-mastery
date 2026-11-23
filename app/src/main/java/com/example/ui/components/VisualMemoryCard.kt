@@ -2,19 +2,28 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -22,10 +31,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.C1VocabCard
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.contentColorOnAccent
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VisualMemoryCard(
     card: C1VocabCard,
@@ -36,26 +48,136 @@ fun VisualMemoryCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    var showMeaning by rememberSaveable(card.id) { mutableStateOf(false) }
+    val hasDetails = card.meaningEn.isNotBlank() || card.visualHint.isNotBlank() || card.trapWarning.isNotBlank()
+
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.5f))
+        border = BorderStroke(1.dp, palette.borderStroke)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(card.grammarTag, style = MaterialTheme.typography.labelSmall, color = pillarColor)
-            Text(card.expression, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), color = pillarColor.copy(alpha = 0.08f)) {
-                Text(card.exampleDe, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyLarge)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = card.grammarTag.uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = pillarColor,
+                    modifier = Modifier.weight(1f)
+                )
+                if (card.isAiGenerated) {
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = palette.goldAccent.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, palette.goldAccent.copy(alpha = 0.45f))
+                    ) {
+                        Text(
+                            text = "KI-generiert",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.goldAccent,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+            Text(
+                text = card.expression,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText
+            )
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                color = palette.imprintStageSurface,
+                border = BorderStroke(1.dp, palette.borderStroke)
+            ) {
+                Text(
+                    text = card.exampleDe,
+                    color = palette.imprintStageText,
+                    modifier = Modifier.padding(14.dp),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+            if (hasDetails) {
+                OutlinedButton(
+                    onClick = { showMeaning = !showMeaning },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) {
+                    Text(
+                        text = if (showMeaning) "Bedeutung ausblenden" else "Bedeutung & Hinweis zeigen",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (showMeaning) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = palette.elevatedSurface
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            if (card.meaningEn.isNotBlank()) {
+                                Text(
+                                    text = card.meaningEn,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = palette.primaryAccent
+                                )
+                            }
+                            if (card.visualHint.isNotBlank()) {
+                                Text(
+                                    text = card.visualHint,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textPrimary
+                                )
+                            }
+                            if (card.trapWarning.isNotBlank()) {
+                                Text(
+                                    text = "Hinweis: ${card.trapWarning}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.goldAccent
+                                )
+                            }
+                        }
+                    }
+                }
             }
             VisualMemoryBatteryBar(stabilityDays, pillarColor, modifier = Modifier.fillMaxWidth())
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Tight content padding + single-line labels: default Button
-                // padding (24dp each side) squeezed weighted buttons until
-                // labels broke mid-word on device ("Gewuss t").
-                if (onSpeak != null) Button(onClick = onSpeak, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Anhören", maxLines = 1, softWrap = false) }
-                Button(onClick = { onRate(3) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Gewusst", maxLines = 1, softWrap = false) }
-                Button(onClick = { onRate(1) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp)) { Text("Nochmal", maxLines = 1, softWrap = false) }
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (onSpeak != null) {
+                    OutlinedButton(
+                        onClick = onSpeak,
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text("Anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                OutlinedButton(
+                    onClick = { onRate(1) },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text("Nochmal", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Button(
+                    onClick = { onRate(3) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = palette.primaryAccent,
+                        contentColor = contentColorOnAccent(palette.primaryAccent)
+                    ),
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text("Gewusst", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }

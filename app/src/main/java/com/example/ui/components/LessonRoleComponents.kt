@@ -17,7 +17,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +31,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.ClauseSnapPuzzle
@@ -89,7 +94,8 @@ fun ConceptVisual(
 
 /**
  * Reusable Role 2: SentenceBuilder
- * Interactive clause/sentence assembly component shared across unit decks and session beats.
+ * Interactive clause/sentence assembly component shared across session puzzle beats
+ * and unit review flows.
  */
 @Composable
 fun SentenceBuilder(
@@ -311,8 +317,11 @@ fun InteractiveExercise(
             )
         }
         if (answered && selectedIndex != correctIndex && onRetry != null) {
-            OutlinedButton(onClick = onRetry) {
-                Text("Noch einmal versuchen")
+            OutlinedButton(
+                onClick = onRetry,
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) {
+                Text("Noch einmal versuchen", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (footer != null) {
@@ -397,7 +406,8 @@ fun ReadingContext(
 /**
  * Reusable Role 7: LessonSummaryVisual
  * Shared end-of-unit / post-recall visual synthesis component combining the unit's
- * mental-model summary diagram ([ConceptVisual]) and structured key takeaways.
+ * mental-model summary diagram ([ConceptVisual]), structured key takeaways, and an
+ * optional on-demand [SentenceTransformation] surgery comparison.
  */
 @Composable
 fun LessonSummaryVisual(
@@ -408,12 +418,15 @@ fun LessonSummaryVisual(
     visualTestTag: String? = null
 ) {
     val palette = LocalVibePalette.current
+    var showSurgeryComparison by rememberSaveable(deck.unitId) { mutableStateOf(false) }
     val summaryNodes = remember(deck) {
         deck.summaryNodes.ifEmpty { deck.steps.lastOrNull()?.nodes.orEmpty() }
     }
     val recallPoints = remember(deck) {
         deck.recallPoints.ifEmpty { deck.steps.map { it.title } }
     }
+    val hasSurgery = deck.surgery.before.isNotBlank() && deck.surgery.after.isNotBlank()
+
     DsCard(modifier = modifier) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -449,6 +462,24 @@ fun LessonSummaryVisual(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textPrimary
                 )
+            }
+            if (hasSurgery) {
+                OutlinedButton(
+                    onClick = { showSurgeryComparison = !showSurgeryComparison },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("summary_toggle_surgery")
+                ) {
+                    Text(
+                        text = if (showSurgeryComparison) "Satz-Chirurgie ausblenden" else "Satz-Chirurgie zum Abgleich",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (showSurgeryComparison) {
+                    SentenceTransformation(surgery = deck.surgery)
+                }
             }
         }
     }

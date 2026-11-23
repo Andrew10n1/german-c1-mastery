@@ -51,20 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PillarDiagnosticSnapshot
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualDiagramType
-import com.example.ui.theme.AmberBright
-import com.example.ui.theme.AmberGold
-import com.example.ui.theme.AmberSoftContainer
-import com.example.ui.theme.CobaltBright
-import com.example.ui.theme.CobaltInk
-import com.example.ui.theme.CobaltSoftContainer
-import com.example.ui.theme.CoralCrimson
-import com.example.ui.theme.CoralSoftContainer
-import com.example.ui.theme.EmeraldBright
-import com.example.ui.theme.EmeraldSage
-import com.example.ui.theme.EmeraldSoftContainer
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.PlumIndigo
-import com.example.ui.theme.PlumSoftContainer
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.PI
 import kotlin.math.cos
@@ -85,12 +72,12 @@ fun dimensionLabelDe(id: String): String = when (id) {
 }
 
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> CobaltBright
-    C1Pillar.KONJUNKTIV -> PlumIndigo
-    C1Pillar.SATZGEFUEGE -> EmeraldSage
-    C1Pillar.NOMEN_VERB -> AmberGold
-    C1Pillar.MODALPARTIKELN -> CoralCrimson
-    C1Pillar.RHETORIK -> CobaltInk
+    C1Pillar.NOMINALISIERUNG -> Color(0xFFD5FF55)
+    C1Pillar.KONJUNKTIV -> Color(0xFFE9FFB0)
+    C1Pillar.SATZGEFUEGE -> Color(0xFF7FB069)
+    C1Pillar.NOMEN_VERB -> Color(0xFFE8C872)
+    C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)
+    C1Pillar.RHETORIK -> Color(0xFFC8D6B9)
 }
 
 @Composable
@@ -232,11 +219,12 @@ private fun RadarLabelBadge(
     modifier: Modifier = Modifier
 ) {
     if (snapshot == null) return
+    val palette = LocalVibePalette.current
     val color = pillarAccentColor(snapshot.pillar)
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f),
+        color = palette.elevatedSurface.copy(alpha = 0.9f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
         Row(
@@ -248,14 +236,14 @@ private fun RadarLabelBadge(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(if (snapshot.attemptsCount > 0) color else LocalVibePalette.current.textSecondary)
+                    .background(if (snapshot.attemptsCount > 0) color else palette.textSecondary)
             )
             Text(
                 text = "${snapshot.pillar.shortLabel} ${
                     if (snapshot.attemptsCount > 0) "${snapshot.mastery.roundToInt()}%" else "—"
                 }",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface
+                color = palette.textPrimary
             )
         }
     }
@@ -465,6 +453,7 @@ private fun KonjunktivSpectrumDiagram() {
 
 @Composable
 private fun SpectrumZone(title: String, sub: String, color: Color, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
@@ -477,7 +466,7 @@ private fun SpectrumZone(title: String, sub: String, color: Color, modifier: Mod
         ) {
             Text(title, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color, textAlign = TextAlign.Center)
             Spacer(Modifier.height(2.dp))
-            Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
+            Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = palette.textPrimary)
         }
     }
 }
@@ -497,7 +486,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
         }
         Surface(
             shape = RoundedCornerShape(10.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant
+            color = palette.elevatedSurface
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(10.dp),
@@ -507,7 +496,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
                 Text(
                     before,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
@@ -519,7 +508,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
                 Text(
                     after,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = palette.textPrimary,
                     modifier = Modifier.weight(1f)
                 )
             }

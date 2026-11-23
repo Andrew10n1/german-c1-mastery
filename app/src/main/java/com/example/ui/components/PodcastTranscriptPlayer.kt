@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -165,12 +166,20 @@ fun PodcastPlayerCard(
                 )
             }
             feedSpec?.companionUrl?.let { url ->
-                Text(
-                    text = "Offizielles Archiv / Manuskripte ↗",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.accentFor(DsMood.PRIMARY),
-                    modifier = Modifier.clickable { uriHandler.openUri(url) }
-                )
+                Box(
+                    contentAlignment = Alignment.CenterStart,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { uriHandler.openUri(url) }
+                        .padding(vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "Offizielles Archiv / Manuskripte ↗",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                }
             }
             when {
                 feedLoading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -238,7 +247,7 @@ fun PodcastPlayerCard(
                 trailing = {
                     when {
                         ready?.transcript?.provenance == "AI_GENERATED" ->
-                            DsPill(text = "KI", mood = DsMood.GOLD)
+                            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
                         ready != null -> DsPill(text = "Verlag", mood = DsMood.NEUTRAL)
                         else -> Unit
                     }
@@ -281,20 +290,26 @@ fun PodcastPlayerCard(
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             if (start != null) {
-                                Text(
-                                    text = formatMs(start.toInt()),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                                    color = if (isActiveCue) {
-                                        palette.accentFor(DsMood.PRIMARY)
-                                    } else {
-                                        palette.textSecondary
-                                    },
+                                Box(
+                                    contentAlignment = Alignment.TopCenter,
                                     modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .clip(RoundedCornerShape(6.dp))
                                         .clickable {
-                                            audioController.playPodcastFrom(episode!!, start.toInt())
+                                            episode?.let { audioController.playPodcastFrom(it, start.toInt()) }
                                         }
-                                        .padding(top = 3.dp)
-                                )
+                                        .padding(horizontal = 4.dp, vertical = 3.dp)
+                                ) {
+                                    Text(
+                                        text = formatMs(start.toInt()),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                                        color = if (isActiveCue) {
+                                            palette.accentFor(DsMood.PRIMARY)
+                                        } else {
+                                            palette.textSecondary
+                                        }
+                                    )
+                                }
                             }
                             TappableGermanText(
                                 text = cue.text,
