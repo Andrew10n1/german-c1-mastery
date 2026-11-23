@@ -60,8 +60,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
@@ -199,9 +197,7 @@ fun VisualSessionBeat(
         // Theme ambient backdrop
         SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
 
-        Column(modifier = Modifier.fillMaxSize().onGloballyPositioned { c ->
-            android.util.Log.w("BeatDiag", "beat-column id=" + beat.id + " size=" + c.size + " pos=" + c.boundsInRoot())
-        }) {
+        Column(modifier = Modifier.fillMaxSize()) {
             // Minimal top bar
             VisualBeatTopBar(
                 beat = beat,
@@ -216,9 +212,6 @@ fun VisualSessionBeat(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .onGloballyPositioned { c ->
-                        android.util.Log.w("BeatDiag", "body-column id=" + beat.id + " size=" + c.size + " pos=" + c.boundsInRoot())
-                    }
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
@@ -228,15 +221,6 @@ fun VisualSessionBeat(
                 val gatePass = beatHasRenderableContent(
                     beat,
                     moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
-                )
-                android.util.Log.w(
-                    "BeatDiag",
-                    "dispatch id=${beat.id} type=${beat.beatType} visual=$visualBeatType " +
-                        "isAuth=$isAuthenticStage gate=$gatePass srs=${beat.srsCards.size} " +
-                        "ex=${beat.personalizedExercise != null} prompts=${beat.adaptiveProductionPrompts.size} " +
-                        "repo=${beat.repoUnit?.unit?.id} reading=${beat.readingPassage != null} " +
-                        "authStage=${beat.authenticLessonStageId} media=${beat.mediaMission != null}/${beat.authenticListeningMission != null} " +
-                        "writing=${beat.writingPrompt != null}"
                 )
                 if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
@@ -314,7 +298,6 @@ fun VisualSessionBeat(
                         }
                     }
                 }
-                android.util.Log.w("BeatDiag", "branch-done id=" + beat.id + " visual=" + visualBeatType)
 
                 // Authentic lesson stage: response + assessed advancement.
                 // Advancement happens ONLY on assessment success — never via
@@ -418,7 +401,6 @@ private fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVis
 
 @Composable
 private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
-    android.util.Log.w("BeatDiag", "empty-card id=" + beat.id)
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier
@@ -1018,10 +1000,8 @@ private fun renderVisualMemoryBeat(
             .ifEmpty { beat.srsCards }
     }
     if (deck.isEmpty()) {
-        android.util.Log.w("BeatDiag", "memory-early-return id=" + beat.id + " srs=" + beat.srsCards.size)
         return
     }
-    android.util.Log.w("BeatDiag", "memory-render id=" + beat.id + " deck=" + deck.size)
     val palette = LocalVibePalette.current
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]

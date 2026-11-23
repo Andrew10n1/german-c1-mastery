@@ -180,11 +180,11 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .weight(1f)
-                    .verticalScroll(scrollState)
                     .padding(vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (stintCompleted) {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                     StintCompletedCard(
                         completedCount = completedBeats.size,
                         totalSectorsCount = queue.size,
@@ -199,7 +199,9 @@ fun SessionPlayerScreen(
                         },
                         onOpenEngine = onOpenEngineSettings
                     )
+                    }
                 } else if (pinnedBeat == null) {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                     DsCard {
                         Text(
                             text = if (queue.isEmpty()) "Für diese Sitzung sind derzeit keine Aufgaben verfügbar." else "Die Sitzung wird vorbereitet...",
@@ -208,6 +210,7 @@ fun SessionPlayerScreen(
                         )
                     }
                     DsGhostAction(text = "Zurück", onClick = onExitToHome)
+                    }
                 } else {
                     val activeBeat = pinnedBeat!!
                     val pilotUnitId = activeBeat.repoUnit?.unit?.id
@@ -237,6 +240,7 @@ fun SessionPlayerScreen(
                         }
                     } else {
                         VisualSessionBeat(
+                        modifier = Modifier.fillMaxSize(),
                         beat = activeBeat,
                         controlState = controlState,
                         pilotResumeStage = pilotResumeStage,
