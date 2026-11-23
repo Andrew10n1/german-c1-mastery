@@ -5,7 +5,11 @@ target = None
 for tag in re.findall(r'<node[^>]*/?>', xml):
     text_m = re.search(r'text="([^"]*)"', tag)
     bounds_m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
-    if text_m and bounds_m and 'Session beginnen' in text_m.group(1):
+    if text_m and bounds_m and (
+        'Session beginnen' in text_m.group(1)
+        or 'Fortsetzen' in text_m.group(1)
+        or 'Weiter' in text_m.group(1) and 'Session' in text_m.group(1)
+    ):
         target = bounds_m
         break
 if not target:
