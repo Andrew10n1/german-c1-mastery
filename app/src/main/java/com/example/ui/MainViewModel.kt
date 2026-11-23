@@ -6,6 +6,7 @@ import java.io.File
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ai.GeminiC1Service
+import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
@@ -197,7 +198,17 @@ sealed interface SpontaneousEvalUiState {
     data class Error(val message: String) : SpontaneousEvalUiState
 }
 
-class MainViewModel(application: Application) : AndroidViewModel(application) {
+class MainViewModel private constructor(
+    application: Application,
+    database: AppDatabase,
+    private val initializeBackgroundTasks: Boolean
+) : AndroidViewModel(application) {
+
+    constructor(application: Application) :
+        this(application, AppDatabase.getInstance(application), true)
+
+    internal constructor(application: Application, database: AppDatabase) :
+        this(application, database, initializeBackgroundTasks = false)
 
     private val geminiService = GeminiC1Service(
         learnerProfileProvider = { currentLearnerProfile() }
@@ -205,7 +216,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val diagnosticController = DiagnosticController(
         context = application,
         geminiService = geminiService,
-        learnerProfileProvider = { currentLearnerProfile() }
+        learnerProfileProvider = { currentLearnerProfile() },
+        database = database
     )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -434,7 +446,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val personalVocabularyRepository =
-        com.example.domain.vocabulary.PersonalVocabularyRepository(application)
+        com.example.domain.vocabulary.PersonalVocabularyRepository(database)
 
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
     val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
@@ -621,6 +633,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var creatingAdaptivePlanKey: String? = null
 
     init {
+        if (initializeBackgroundTasks) {
+            launchStartupJobs()
+        }
+    }
+
+    private fun launchStartupJobs() {
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }

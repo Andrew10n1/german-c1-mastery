@@ -2,7 +2,10 @@ package com.example
 
 import android.app.Application
 import android.content.Context
+import android.os.Looper
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.PodcastFeedSpec
@@ -50,6 +53,7 @@ import com.example.ui.MainViewModel
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.VibeVisualStyle
 import com.example.ui.theme.appVibePalette
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -62,6 +66,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -71,6 +76,32 @@ class ExampleRobolectricTest {
     private lateinit var db: AppDatabase
     private lateinit var controller: DiagnosticController
     private lateinit var curriculum: C1CurriculumRepository
+    private val viewModelStore = ViewModelStore()
+    private var nextViewModelId = 0
+    private val viewModelJobs = mutableListOf<Job>()
+
+    private fun createMainViewModel(application: Application): MainViewModel {
+        val viewModel = MainViewModel(application, db)
+        viewModelStore.put("main-view-model-${nextViewModelId++}", viewModel)
+        viewModelJobs += checkNotNull(viewModel.viewModelScope.coroutineContext[Job])
+        return viewModel
+    }
+
+    private fun awaitViewModelJobs() {
+        val mainLooper = shadowOf(Looper.getMainLooper())
+        val deadline = System.nanoTime() + 10_000_000_000L
+        while (viewModelJobs.any { !it.isCompleted }) {
+            mainLooper.idle()
+            check(System.nanoTime() < deadline) {
+                val unfinishedJobs = viewModelJobs.filterNot { it.isCompleted }
+                "MainViewModel jobs did not finish: ${unfinishedJobs.joinToString { describeJob(it) }}"
+            }
+            Thread.yield()
+        }
+    }
+
+    private fun describeJob(job: Job): String =
+        "$job children=[${job.children.joinToString { describeJob(it) }}]"
 
     @Before
     fun setUp() {
@@ -84,6 +115,9 @@ class ExampleRobolectricTest {
 
     @After
     fun tearDown() {
+        viewModelStore.clear()
+        viewModelJobs.forEach(Job::cancel)
+        awaitViewModelJobs()
         DiagnosticController.epochDayProvider = { java.time.LocalDate.now().toEpochDay() }
         db.close()
     }
@@ -738,12 +772,12 @@ class ExampleRobolectricTest {
         // 3. Verify MainViewModel Commander persistence across recreations
         val app = ApplicationProvider.getApplicationContext<Application>()
         app.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE).edit().clear().commit()
-        val vm = MainViewModel(app)
+        val vm = createMainViewModel(app)
         vm.pinFocusPillarInCommander(C1Pillar.RHETORIK)
         vm.setCommanderAudioSpeed(1.15f)
         vm.setCommanderDifficultyOffset(-1)
 
-        val vmRestored = MainViewModel(app)
+        val vmRestored = createMainViewModel(app)
         val restoredField = MainViewModel::class.java.getDeclaredField("_commanderConfig").apply {
             isAccessible = true
         }
@@ -1071,7 +1105,7 @@ class ExampleRobolectricTest {
         // Onboarding preference starts false for fresh user and flips on complete
         val app = ApplicationProvider.getApplicationContext<Application>()
         app.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE).edit().clear().commit()
-        val vm = MainViewModel(app)
+        val vm = createMainViewModel(app)
         assertFalse(vm.onboardingCompleted.value)
         vm.completeOnboarding(null, 20)
         assertTrue(vm.onboardingCompleted.value)

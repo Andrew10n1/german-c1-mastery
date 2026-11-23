@@ -220,14 +220,15 @@ class DiagnosticController(
     constructor(
         context: Context,
         geminiService: GeminiC1Service = GeminiC1Service(),
-        learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL }
+        learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
+        database: AppDatabase = AppDatabase.getInstance(context.applicationContext)
     ) : this(
-        dao = AppDatabase.getInstance(context.applicationContext).diagnosticDao(),
+        dao = database.diagnosticDao(),
         curriculum = C1CurriculumRepository(context.applicationContext),
         geminiService = geminiService,
         learnerProfileProvider = learnerProfileProvider,
-        lessonDao = AppDatabase.getInstance(context.applicationContext).authenticLessonDao(),
-        savedVocabularyDao = AppDatabase.getInstance(context.applicationContext).savedVocabularyDao(),
+        lessonDao = database.authenticLessonDao(),
+        savedVocabularyDao = database.savedVocabularyDao(),
         articleResourcesProvider = {
             com.example.data.resource.GermanLearningResourceDiscovery.curatedForExplore(context.applicationContext)
         },
