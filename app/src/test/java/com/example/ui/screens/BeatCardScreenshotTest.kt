@@ -1091,7 +1091,9 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 "SESSION", beat.targetPillar.shortLabel, beat.beatType.shortSectorLabel,
                 "~${beat.estimatedMinutes} min", "Zurück", "min"
             )
-            val texts = Regex("Text = '([^']*)'").findAll(tree).map { it.groupValues[1] }.toList()
+            // Dump renders single texts as Text = 'x' and multi-entry nodes as
+            // Text = '[x, y]'; capture the payload without the literal brackets.
+            val texts = Regex("Text = '\\[?([^'\\]]+)\\]?'").findAll(tree).map { it.groupValues[1] }.toList()
             val bodyTexts = texts.filter { t -> t.isNotBlank() && chrome.none { c -> t.contains(c) } }
             println("QUEUE-DIAG $label bodyTexts=$bodyTexts")
             assertTrue(
@@ -1103,18 +1105,23 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 // contains zero-bounds nodes, so tree existence passed while the
                 // emulator placed the beat body at 0x0 (unbounded scroll host
                 // collapsing fillMaxSize/weight). Assert real placement.
-                val longest = bodyTexts.maxByOrNull { it.length }!!
+                // Try the 3 longest body texts: some nodes split text (tappable
+                // words), so one candidate missing must not false-fail. The
+                // regression being guarded placed ALL body content at 0x0.
+                val candidates = bodyTexts.filter { it.length > 12 }.sortedByDescending { it.length }.take(3)
                 settle()
-                val matches = compose.onAllNodesWithText(
-                    longest, substring = true, useUnmergedTree = true
-                ).fetchSemanticsNodes()
-                println("QUEUE-DIAG $label boundsProbe longest='${longest.take(40)}' matches=${matches.size} " +
-                    "root=${compose.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot} " +
-                    matches.joinToString { m ->
-                        "b=${m.boundsInRoot} placed=${m.layoutInfo.isPlaced} size=${m.layoutInfo.width}x${m.layoutInfo.height}"
-                    })
-                val placed = matches.any { it.boundsInRoot.height > 0f }
-                assertTrue("$label body content composed but never placed (zero bounds)", placed)
+                var placed = false
+                var probed = 0
+                for (candidate in candidates) {
+                    val matches = compose.onAllNodesWithText(
+                        candidate, substring = true, useUnmergedTree = true
+                    ).fetchSemanticsNodes()
+                    probed = matches.size
+                    println("QUEUE-DIAG $label boundsProbe '${candidate.take(40)}' matches=${matches.size} " +
+                        matches.joinToString { m -> "b=${m.boundsInRoot} placed=${m.layoutInfo.isPlaced}" })
+                    if (matches.any { it.boundsInRoot.height > 0f }) { placed = true; break }
+                }
+                assertTrue("$label body content composed but never placed (zero bounds, ${candidates.size} candidates, last matches=$probed)", placed)
                 // Pinned control: Weiter must stay displayed under the bounded host.
                 if (beat.authenticLessonStageId == null) {
                     val weiter = compose.onAllNodesWithText("Weiter zum nächsten Schritt", substring = true)
