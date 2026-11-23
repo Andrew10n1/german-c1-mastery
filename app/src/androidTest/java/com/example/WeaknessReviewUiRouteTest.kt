@@ -44,7 +44,7 @@ class WeaknessReviewUiRouteTest {
                     taskId = "task-ui-review-1",
                     planId = "plan-ui-1",
                     skillId = "SPEAKING",
-                    targetPillarId = "GRAMMAR",
+                    targetPillarId = "nominalisierung",
                     evidenceCount = 2,
                     evidenceSummaryDe = "Zwei Fehler bei Artikelwahl.",
                     objectiveDe = objective,
@@ -56,8 +56,11 @@ class WeaknessReviewUiRouteTest {
                     retryRuleDe = "Bei Fehler erneut versuchen.",
                     delayedTransferTaskDe = "Transferaufgabe nach 24 Stunden.",
                     transferDelayHours = 24,
-                    interventionType = "REVIEW",
-                    stage = "REVIEW",
+                    // Values mirror DiagnosticController's own remediation
+                    // task rows: valid C1Pillar id, valid intervention enum
+                    // name, stage REMEDIATE. toPlan() returns null otherwise.
+                    interventionType = "VISUAL_EXPLANATION",
+                    stage = "REMEDIATE",
                     cycleNumber = 1,
                     attemptedCount = 0,
                     correctCount = 0,
