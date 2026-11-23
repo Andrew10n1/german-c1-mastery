@@ -5,6 +5,7 @@ Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirem
 (including the earlier dark-only / fixed-lime design rules), this document wins.
 This file describes the DESIRED state. It is not evidence that anything is implemented.
 Implementation and verification status lives in `master-spec-traceability.md`.
+Revision 23 Nov 2026: dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). All other sections unchanged.
 The earlier 30-item FUNino pilot list stays as historical pilot scope, a subset of this standard.
 
 ---
@@ -1952,9 +1953,9 @@ Text Secondary| "#9BA1A5"| Supporting text
 Border| Subtle neutral| Dividers and outlines
 Accent| "#D5FF55"| Standard accent
 
-27.3 Light mode palette
+27.3 Light mode palette (descoped)
 
-> Owner decision (23 Nov 2026): the product is dark-only. This section is retained for reference but is not a requirement. All four accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) use the dark palette and share the same layout, typography and component structure.
+Owner decision (23 Nov 2026): the product is dark-only. This palette is retained as reference material only and is not a requirement. All four accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) use the dark palette in 27.2 and share the same layout, typography and component structure.
 
 Token| Value| Usage
 Background| "#F4F3EE"| Main background
@@ -1976,7 +1977,7 @@ Dark mode:
 - Elevated surface
 - Interactive surface
 
-Light mode:
+Light mode (not applicable — dark-only product, see 27.3):
 
 - Background
 - Card
@@ -2071,7 +2072,7 @@ Use subtle shadows only when they materially improve depth.
 
 Dark mode should primarily use surface contrast.
 
-Light mode may use subtle elevation.
+Light mode may use subtle elevation. (Descoped — dark-only product, see 27.3.)
 
 Avoid strong floating shadows throughout the interface.
 
@@ -2281,7 +2282,6 @@ Every theme must be tested for:
 - Button contrast
 - Selection contrast
 - Dark mode
-- Light mode
 - Disabled states
 - Small text
 - Color blindness considerations
@@ -3172,7 +3172,6 @@ Essential MVP
 
 - Premium design system
 - Dark mode
-- Light mode
 - Theme customization
 - Onboarding
 - Personalized home
