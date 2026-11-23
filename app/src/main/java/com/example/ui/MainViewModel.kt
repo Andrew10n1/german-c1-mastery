@@ -995,7 +995,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _offlineAssessmentQueueError.value = null
             } catch (error: Exception) {
                 _learnerDataDeletionError.value =
-                    error.localizedMessage ?: "Learner data could not be fully deleted."
+                    error.localizedMessage ?: "Die Lerndaten konnten nicht vollständig gelöscht werden."
             }
         }
     }
@@ -1750,7 +1750,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun evaluateWriting(userText: String, topic: String) {
         val state = controlState.value ?: return
         if (userText.isBlank()) {
-            _writingState.value = WritingEvalUiState.Error("Please enter a German paragraph to diagnose.")
+            _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
             return
         }
         viewModelScope.launch {
@@ -1775,7 +1775,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         rawFailure = err.localizedMessage ?: "AI assessment failed"
                     )
                     _writingState.value = WritingEvalUiState.Error(
-                        err.localizedMessage ?: "Failed to evaluate writing with Gemini."
+                        err.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden."
                     )
                 }
             )
@@ -1870,7 +1870,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 },
                 onFailure = { err ->
                     _drillGenState.value = DrillGenUiState.Error(
-                        err.localizedMessage ?: "Failed to generate adaptive C1 drills."
+                        err.localizedMessage ?: "Die Übungen konnten gerade nicht erstellt werden."
                     )
                 }
             )
