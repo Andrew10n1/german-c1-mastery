@@ -1,0 +1,3328 @@
+# Ä German C1 Mastery — Master Specification (requirements baseline)
+
+Source: Owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
+Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirements
+(including the earlier dark-only / fixed-lime design rules), this document wins.
+This file describes the DESIRED state. It is not evidence that anything is implemented.
+Implementation and verification status lives in `master-spec-traceability.md`.
+The earlier 30-item FUNino pilot list stays as historical pilot scope, a subset of this standard.
+
+---
+
+THE COMPLETE MASTER SPECIFICATION
+
+Product Vision · Learning System · UX · Visual Design · Themes · Content · AI · Android Architecture · Engineering · Roadmap
+
+Product: Ä German C1 Mastery
+Tagline: UNDERSTAND MORE. EXPRESS BETTER.
+Platform: Native Android
+Primary stack: Kotlin · Jetpack Compose · Material 3 · MVVM · Clean Architecture principles
+
+---
+
+00. EXECUTIVE PRODUCT DEFINITION
+
+Ä is a premium, adaptive German-learning application designed to transform intermediate and advanced German learners into confident, spontaneous, natural, precise, and independent German speakers.
+
+Ä combines:
+
+- Authentic German content
+- Narrative learning
+- Visual micro-lessons
+- Real German podcasts, articles, and videos
+- Contextual vocabulary
+- Grammar learning
+- Listening comprehension
+- Speaking practice
+- Writing practice
+- Discussion and argumentation
+- Intelligent correction
+- Spaced repetition
+- Adaptive learning
+- Personalized learning pathways
+- Evidence-based progress
+
+Ä is not a collection of disconnected exercises.
+
+It is a connected learning system in which every activity contributes to the learner's development.
+
+The central objective
+
+Move the learner from:
+
+«"I understand German, but I struggle to express myself naturally."»
+
+To:
+
+«"I can understand, think, respond, argue, explain, and communicate naturally in German without constantly translating."»
+
+Product positioning
+
+Ä should feel like a combination of:
+
+- A premium German digital magazine
+- An intelligent language coach
+- A curated media platform
+- A sophisticated visual learning system
+- A personalized language-training environment
+- An editorial experience
+- A modern technology product
+
+The user should open the application because they genuinely want to discover something interesting and improve their German, not because they need to complete meaningless tasks.
+
+---
+
+01. PRODUCT PHILOSOPHY
+
+Every product decision must follow these principles.
+
+1.1 Authenticity over artificial exercises
+
+Prioritize real German.
+
+Examples:
+
+- Real podcasts
+- Real articles
+- Real interviews
+- Real videos
+- Real conversations
+- Authentic situations
+- Naturally occurring expressions
+
+Artificial exercises are still necessary, but they should reinforce skills discovered through meaningful context.
+
+1.2 Active learning over passive consumption
+
+The learner should not only read or listen.
+
+They should:
+
+- Recall
+- Explain
+- Summarize
+- Speak
+- Write
+- Reformulate
+- Argue
+- Apply
+- Reuse
+- Retrieve
+
+1.3 Naturalness over grammatical perfection alone
+
+A sentence can be grammatically correct but sound unnatural.
+
+Ä must help distinguish:
+
+- Correct
+- Understandable
+- Natural
+- Precise
+- Idiomatic
+- Appropriate to the situation
+- Professional
+- Conversational
+
+1.4 Context over memorization
+
+Expressions should be learned through:
+
+- Situations
+- Stories
+- Conversations
+- Articles
+- Podcasts
+- Arguments
+- Examples
+- Repeated contextual use
+
+1.5 Visual understanding
+
+When a concept is difficult to explain verbally, use visual learning.
+
+Examples:
+
+- Grammar diagrams
+- Sentence transformations
+- Comparisons
+- Infographics
+- Illustrated situations
+- Vocabulary maps
+- Timelines
+- Concept relationships
+
+1.6 Personalization
+
+Learning should adapt to:
+
+- Weaknesses
+- Interests
+- Performance
+- Retention
+- Confidence
+- Available time
+- Preferred formats
+- Goals
+
+1.7 Evidence-based progress
+
+Progress must reflect actual learning evidence.
+
+Do not reward the user simply for opening the app.
+
+1.8 Quality over quantity
+
+A single excellent learning activity is better than five repetitive, poorly designed exercises.
+
+---
+
+02. TARGET LEARNER
+
+Ä primarily targets B2–C1 learners, with progression toward advanced proficiency.
+
+The learner typically:
+
+- Understands German grammar but cannot always apply it spontaneously.
+- Reads German relatively comfortably.
+- Understands many conversations but struggles with natural speed.
+- Knows words but frequently cannot retrieve them.
+- Uses basic vocabulary repeatedly.
+- Translates from their native language while speaking.
+- Struggles with collocations.
+- Makes recurring grammatical errors.
+- Has difficulty using complex sentence structures naturally.
+- Struggles with nuanced expressions.
+- Wants to understand native speakers more easily.
+- Wants to speak more spontaneously.
+- Wants to sound natural rather than textbook-like.
+- Wants to communicate professionally and socially.
+- Wants to understand humor, tone, intention, and implicit meaning.
+
+Ä must target the gap between passive knowledge and active competence.
+
+---
+
+03. LEARNING OUTCOME FRAMEWORK
+
+The learner develops across multiple independent but connected dimensions.
+
+3.1 Vocabulary
+
+- Recognition
+- Recall
+- Contextual understanding
+- Collocations
+- Expression selection
+- Active usage
+- Retention
+- Transfer
+
+3.2 Grammar
+
+- Understanding
+- Recognition
+- Accuracy
+- Sentence construction
+- Complexity
+- Automaticity
+- Transfer
+
+3.3 Listening
+
+- Word recognition
+- Connected speech
+- Natural speed
+- Accent tolerance
+- Main idea
+- Detail
+- Inference
+- Tone
+- Intent
+- Argument
+
+3.4 Speaking
+
+- Fluency
+- Spontaneity
+- Comprehensibility
+- Naturalness
+- Precision
+- Vocabulary
+- Grammar
+- Sentence complexity
+- Argumentation
+- Register
+- Confidence
+
+3.5 Reading
+
+- Comprehension
+- Speed
+- Vocabulary
+- Inference
+- Argument
+- Nuance
+- Critical reading
+
+3.6 Writing
+
+- Accuracy
+- Structure
+- Cohesion
+- Naturalness
+- Precision
+- Register
+- Argumentation
+- Concision
+
+3.7 Pragmatic competence
+
+- Formality
+- Politeness
+- Humor
+- Irony
+- Social appropriateness
+- Implicit meaning
+- Conversational interaction
+- Cultural context
+
+These dimensions should be tracked independently when sufficient evidence exists.
+
+---
+
+04. THE CORE LEARNING ENGINE
+
+The entire product is built around the following learning loop:
+
+```
+DISCOVER
+    ↓
+UNDERSTAND
+    ↓
+NOTICE
+    ↓
+EXTRACT
+    ↓
+PRACTICE
+    ↓
+PRODUCE
+    ↓
+REFINE
+    ↓
+RETRIEVE
+    ↓
+REUSE
+    ↓
+TRANSFER
+    ↓
+ADAPT
+```Discover
+
+Encounter interesting German through authentic or contextual content.
+
+Understand
+
+Understand the meaning, context, situation, argument, intention, and structure.
+
+Notice
+
+Identify useful expressions, grammar patterns, collocations, tone, and linguistic features.
+
+Extract
+
+Save and contextualize valuable learning material.
+
+Practice
+
+Use guided exercises and targeted activities.
+
+Produce
+
+Speak or write independently.
+
+Refine
+
+Improve the original production.
+
+Retrieve
+
+Recall material without looking at the answer.
+
+Reuse
+
+Use the same language in different contexts.
+
+Transfer
+
+Apply learned skills to unfamiliar situations.
+
+Adapt
+
+The application changes future learning based on demonstrated performance.
+
+Every feature must connect to this loop.
+
+---
+
+05. INFORMATION ARCHITECTURE
+
+The application has five primary destinations.
+
+```
+HEUTE
+ENTDECKEN
+SPRECHEN
+FORTSCHRITT
+PROFIL
+```5.1 Heute
+
+Personalized daily learning.
+
+5.2 Entdecken
+
+Authentic content, library, independent exploration, and topic discovery.
+
+5.3 Sprechen
+
+Dedicated speaking practice, conversation, roleplay, spontaneous response, and discussion.
+
+5.4 Fortschritt
+
+Skills, evidence, trends, weaknesses, retention, and recommendations.
+
+5.5 Profil
+
+User identity, preferences, learning profile, goals, settings, personalization, theme, and privacy.
+
+Navigation requirements
+
+- Five primary destinations only.
+- Navigation must remain predictable.
+- Avoid duplicate feature destinations.
+- Features may be accessed contextually.
+- Current navigation state must be obvious.
+- Navigation must not interrupt active sessions unexpectedly.
+- The active session must survive navigation and app interruption.
+
+---
+
+06. HEUTE: THE DAILY LEARNING HOME
+
+Heute is the personalized starting point.
+
+The home screen must answer five questions immediately:
+
+1. What should I do today?
+2. What will I learn?
+3. Why is it relevant to me?
+4. How long will it take?
+5. What is the next action?
+
+6.1 Layout hierarchy
+
+A. Header
+
+Contains:
+
+- Greeting
+- Date
+- Personalized context
+- Optional small progress indicator
+
+The header must not dominate the screen.
+
+B. Featured learning session
+
+The most important element.
+
+Contains:
+
+- Session title
+- Topic
+- Short description
+- Learning objective
+- Estimated duration
+- Skill focus
+- Activity format preview
+- Start or Continue CTA
+
+C. Adaptive focus
+
+Show one or two current priorities.
+
+Examples:
+
+- Heute: natürlicher sprechen
+- Fokus: Verben mit Präpositionen
+- Hörverständnis: Umgangssprache
+- Ziel: Argumente spontan formulieren
+
+The focus must be derived from learner evidence.
+
+D. Vocabulary review
+
+A small, relevant preview of expressions due for review.
+
+E. Progress insight
+
+A concise meaningful observation.
+
+Example:
+
+«You used 8 expressions independently this week that previously required hints.»
+
+F. Resume
+
+If the learner has an interrupted session, resume must be prominent.
+
+G. Quick speaking
+
+A short, low-friction spontaneous speaking activity.
+
+6.2 Recommendation order
+
+1. Resume interrupted session.
+2. Complete urgent high-value review.
+3. Address critical weakness.
+4. Continue an unfinished learning pathway.
+5. Complete the recommended daily session.
+6. Introduce new learning.
+7. Offer optional exploration.
+
+6.3 Home screen visual requirements
+
+- One dominant featured area.
+- One dominant CTA.
+- Clear visual hierarchy.
+- Restrained accent use.
+- Limited number of visible sections.
+- No crowded dashboard.
+- No meaningless statistics.
+- No multiple competing primary buttons.
+- Sections should have distinct visual weight.
+- Scroll should reveal secondary content progressively.
+
+---
+
+07. THE UNIFIED DAILY SESSION
+
+7.1 Core concept
+
+A daily session is a flexible, connected learning journey.
+
+It can contain multiple activity types with different layouts, interactions, and objectives.
+
+The daily plan is unified.
+
+The activity formats are not.
+
+7.2 Three primary session formats
+
+FORMAT A: STORY SCENES
+
+Narrative-based learning.
+
+The learner enters an illustrated or contextualized situation and interacts with the language.
+
+Possible contexts:
+
+- Workplace
+- University
+- Social situations
+- Travel
+- Daily life
+- Negotiation
+- Conflict
+- Problem-solving
+- Cultural misunderstandings
+
+Each story may contain:
+
+- Scene
+- Characters
+- Dialogue
+- Context
+- Expressions
+- Vocabulary
+- Decisions
+- Reactions
+- Consequences
+- Comprehension
+- Production
+
+The story should feel like an actual situation, not a repetitive quiz disguised as a narrative.
+
+FORMAT B: INFOGRAPHIC LESSONS
+
+Approximately five-minute visual lessons.
+
+The format:
+
+- Swipeable
+- Visual-first
+- Editorial
+- Concise
+- Interactive
+
+Examples:
+
+- Grammar
+- Collocations
+- Idioms
+- Expressions
+- Sentence structure
+- Word order
+- Nuanced vocabulary
+- Common mistakes
+- Register
+- Professional German
+
+The style should resemble high-quality visual editorial learning, inspired by Imprint-style card experiences.
+
+Each idea should be represented visually whenever useful.
+
+FORMAT C: REAL-MEDIA SESSIONS
+
+Authentic German-language content.
+
+Examples:
+
+- Podcasts
+- Articles
+- Videos
+- Interviews
+- News
+- Documentaries
+- YouTube
+- Discussions
+
+The session integrates the original content with:
+
+- Transcript
+- Vocabulary
+- Expression analysis
+- Listening support
+- Reading
+- Comprehension
+- Inference
+- Speaking
+- Discussion
+- Retrieval
+
+Examples of source categories:
+
+- Deutschlandfunk
+- ZEIT
+- SWR Wissen
+- Quarks
+- Easy German
+- ARTE
+- Terra X
+- Tagesschau
+- fluter
+- Rasenfunk
+- Moove
+- auto motor und sport
+
+These are potential sources, not automatically verified content.
+
+7.3 Session combinations
+
+The system can combine any formats.
+
+Example:
+
+Sequence| Activity| Format| Purpose
+1| Einstieg| Story Scene| Context and exposure
+2| Sprachfokus| Infographic Lesson| Grammar or expressions
+3| Vertiefung| Real-media| Authentic listening
+4| Anwendung| Speaking| Active production
+5| Festigung| Retrieval| Retention
+
+Another session could be:
+
+- Infographic
+- Real-media article
+- Vocabulary
+- Discussion
+
+Another:
+
+- Story
+- Speaking
+- Writing
+
+The system must not force all activities into every session.
+
+7.4 Session duration
+
+Flexible duration:
+
+- 10 minutes
+- 15 minutes
+- 25 minutes
+- 35 minutes
+- 45 minutes
+- Custom/flexible
+
+The system must intelligently adjust the content and activity depth.
+
+7.5 Example 35-minute session
+
+- Story scene: 8 minutes
+- Infographic: 5 minutes
+- Real-media listening: 12 minutes
+- Speaking: 7 minutes
+- Retrieval: 3 minutes
+
+The total is illustrative.
+
+The session engine should adapt the plan according to:
+
+- Time available
+- Learning objective
+- Skill weakness
+- Content quality
+- User preference
+- Performance
+- Session history
+
+7.6 Session interaction
+
+The player must support:
+
+- Back
+- Continue
+- Pause
+- Resume
+- Skip
+- Hint
+- Exit
+- Progress
+- Current activity
+- Activity completion
+- Estimated remaining time
+
+The player must persist state immediately.
+
+7.7 Session completion
+
+At the end, provide:
+
+- What was learned
+- Expressions encountered
+- Expressions successfully used
+- Skill practiced
+- Performance
+- Important correction
+- Suggested next step
+
+The completion screen must not be a meaningless score screen.
+
+---
+
+08. SESSION PLAYER: VISUAL AND INTERACTION REQUIREMENTS
+
+8.1 Shared player shell
+
+The shell should contain only elements necessary for session continuity.
+
+Top area
+
+- Session progress
+- Current position
+- Pause or exit controls
+- Minimal context
+
+Main content
+
+The main content region is owned by the current activity renderer.
+
+It must support radically different activity layouts.
+
+Bottom interaction region
+
+Contains activity-specific actions.
+
+Examples:
+
+- Continue
+- Submit
+- Speak
+- Reveal
+- Replay
+- Skip
+- Next card
+
+Do not force every activity to use identical buttons.
+
+8.2 Progress indicator
+
+Progress may be displayed as:
+
+- Segmented progress
+- Activity progress
+- Step count
+- Subtle progress line
+
+The progress indicator must reflect the actual session state.
+
+It must not imply completion of activities that have not been completed.
+
+8.3 Transitions
+
+Activity transitions should be:
+
+- Smooth
+- Subtle
+- Fast
+- Predictable
+
+Avoid excessive animation.
+
+Animations must not interfere with accessibility or reduce responsiveness.
+
+8.4 Activity-specific layout ownership
+
+The session shell must not dictate:
+
+- Card shape
+- Content hierarchy
+- Interaction model
+- Typography scale
+- Media controls
+- Lesson navigation
+
+These are owned by each activity.
+
+---
+
+09. STORY SCENE ENGINE
+
+Story scenes provide contextual language exposure.
+
+9.1 Visual composition
+
+A scene should contain:
+
+- Illustration or visual environment
+- Context
+- Characters
+- Dialogue
+- Situation
+- Progression
+
+9.2 Interaction
+
+Possible interactions:
+
+- Read dialogue
+- Listen
+- Respond
+- Select an approach
+- Explain a choice
+- Continue conversation
+- Complete a task
+- React to unexpected events
+
+9.3 Learning content
+
+Extract:
+
+- Vocabulary
+- Collocations
+- Idioms
+- Grammar
+- Sentence patterns
+- Pragmatic expressions
+- Cultural information
+
+9.4 Narrative quality
+
+Stories must:
+
+- Be plausible
+- Be interesting
+- Have meaningful context
+- Use natural German
+- Avoid artificial textbook dialogue
+- Avoid repetitive structures
+- Maintain continuity
+- Match difficulty
+
+---
+
+10. INFOGRAPHIC LESSON ENGINE
+
+Infographic lessons are short visual learning units.
+
+10.1 Duration
+
+Approximately five minutes.
+
+The duration is flexible based on complexity.
+
+10.2 Design style
+
+Inspired by premium editorial visual education.
+
+Characteristics:
+
+- Swipeable cards
+- Strong typography
+- Visual diagrams
+- Clean illustrations
+- Concise explanations
+- Highlighted linguistic patterns
+- Comparisons
+- Minimal text density
+
+10.3 Card structure
+
+A lesson may contain:
+
+Card 1: The idea
+
+Introduce the concept.
+
+Card 2: Visual explanation
+
+Show the structure visually.
+
+Card 3: Example
+
+Present authentic or natural German.
+
+Card 4: Contrast
+
+Compare alternatives.
+
+Card 5: Application
+
+Apply the concept.
+
+Card 6: Retrieval
+
+Recall or produce independently.
+
+This sequence is flexible.
+
+Not every lesson needs six cards.
+
+10.4 Example grammar lesson
+
+Topic: expressing concessions naturally.
+
+Possible visual sequence:
+
+- What concession means.
+- Structure of the expression.
+- Example in context.
+- Comparison with a similar connector.
+- Tone and register.
+- Independent production.
+
+10.5 Visual requirements
+
+Every card must have a clear purpose.
+
+Use:
+
+- Typography
+- Illustrations
+- Diagrams
+- Sentence highlighting
+- Color coding
+- Spatial relationships
+- Comparison
+- Before/after transformation
+
+Avoid:
+
+- Text-only cards
+- Excessive decoration
+- Unnecessary gradients
+- Tiny text
+- Repetitive templates
+- Generic quiz cards
+
+10.6 Roadmap integration
+
+The same visual lesson architecture may be used for:
+
+- Grammar roadmap nodes
+- Expression chapters
+- Learning pathways
+- Topic modules
+- Chapter artwork
+- Skill explanations
+
+The visual lesson engine should be reusable.
+
+---
+
+11. REAL-MEDIA ENGINE
+
+11.1 Authentic media
+
+Use real content from external sources.
+
+Types:
+
+- Podcasts
+- Interviews
+- Articles
+- Videos
+- Documentaries
+- News
+- Discussions
+
+11.2 Media interface
+
+The listening experience must include:
+
+- Media title
+- Source
+- Duration
+- Playback
+- Pause
+- Seek
+- Replay
+- Playback speed
+- Segment navigation where available
+
+11.3 Transcript
+
+The transcript should:
+
+- Be readable
+- Be correctly associated with the media
+- Support segment navigation where feasible
+- Allow tappable words and expressions
+- Highlight useful language
+- Support comprehension
+
+11.4 Listening workflow
+
+1. Listen without transcript.
+2. Identify main idea.
+3. Answer a comprehension question.
+4. Replay a difficult segment.
+5. Open transcript if necessary.
+6. Explore expressions.
+7. Listen again.
+8. Summarize.
+9. Discuss.
+
+This workflow should be flexible.
+
+Do not force the learner to complete every step.
+
+11.5 Real-media reading
+
+For articles:
+
+- Editorial presentation
+- Source
+- Title
+- Reading time
+- Text
+- Highlighting
+- Vocabulary
+- Comprehension
+- Argument analysis
+- Discussion
+
+11.6 Authenticity requirement
+
+The original content must remain authentic.
+
+Do not:
+
+- Fabricate sources
+- Invent transcripts
+- Claim AI-generated content is original media
+- Misrepresent excerpts
+- Invent media availability
+
+---
+
+12. ENTDECKEN: CONTENT LIBRARY
+
+Entdecken is an independent exploration environment.
+
+12.1 Content categories
+
+- Society
+- Technology
+- Science
+- Culture
+- Economics
+- Politics
+- Psychology
+- Environment
+- Mobility
+- Automotive
+- Sports
+- Education
+- Professional German
+- Everyday German
+- News
+- Podcasts
+- Interviews
+- Documentaries
+- Articles
+- Videos
+- Visual lessons
+
+12.2 Content filters
+
+- Topic
+- Skill
+- Format
+- Difficulty
+- Duration
+- Source
+- New
+- Seen
+- Saved
+- Recommended
+
+12.3 Content cards
+
+Each card should contain:
+
+- Thumbnail
+- Title
+- Source
+- Topic
+- Format
+- Difficulty
+- Duration
+- Short description
+
+Optional:
+
+- Why recommended
+- Skill focus
+- Progress
+
+12.4 Content actions
+
+- Open
+- Read
+- Listen
+- Watch
+- Save
+- Bookmark
+- Extract vocabulary
+- Start practice
+- Discuss
+- Resume
+- Explore related content
+
+12.5 Content verification states
+
+DISCOVERED → VERIFIED → AVAILABLE → EXPIRED / UNAVAILABLE
+
+Verification includes:
+
+- Source
+- Existence
+- Accessibility
+- German language
+- Difficulty
+- Duration
+- Transcript
+- Media functionality
+- Usage restrictions
+
+---
+
+13. READING ENGINE
+
+13.1 Reading visual design
+
+The reading interface should feel like a premium editorial publication.
+
+Header
+
+- Source
+- Category
+- Article title
+- Subtitle
+- Reading time
+- Editorial image
+
+Body
+
+- Refined serif typography
+- Comfortable line height
+- Paragraph spacing
+- Reading progress
+- Adjustable text size
+- Clear hierarchy
+- Minimal distraction
+
+Reader controls
+
+- Highlight
+- Save expression
+- Tap vocabulary
+- Notes
+- Bookmark
+- Reading progress
+
+13.2 Contextual word interaction
+
+When a learner taps a word or expression, show a compact contextual panel.
+
+It may contain:
+
+- Expression
+- Meaning
+- Contextual meaning
+- Example
+- Collocations
+- Register
+- Synonyms
+- Usage restrictions
+- Common mistakes
+- Pronunciation
+- Save action
+
+The popup should not cover excessive content.
+
+13.3 Comprehension
+
+Question types:
+
+- Main idea
+- Specific detail
+- Argument
+- Inference
+- Intention
+- Tone
+- Implicit meaning
+- Vocabulary
+- Critical analysis
+- Summary
+- Opinion
+
+---
+
+14. VOCABULARY ENGINE
+
+14.1 Vocabulary scope
+
+The vocabulary system includes:
+
+- Individual words
+- Collocations
+- Idioms
+- Redewendungen
+- Verbs with prepositions
+- Modal particles
+- Sentence patterns
+- Connectors
+- Professional expressions
+- Nuanced synonyms
+- Register
+- Fixed expressions
+
+14.2 Vocabulary item structure
+
+- Expression
+- Meaning
+- Context
+- Original source
+- Example
+- Collocations
+- Register
+- Synonyms
+- Usage
+- Restrictions
+- Common mistakes
+- Pronunciation
+- Personal relevance
+- Review history
+- Mastery state
+
+14.3 Mastery states
+
+NEW
+↓
+RECOGNIZED
+↓
+RECALLED
+↓
+USED CORRECTLY
+↓
+USED NATURALLY
+↓
+RETAINED
+
+These states should not be treated as a simple checkbox.
+
+14.4 Review system
+
+Use adaptive spaced repetition.
+
+Consider:
+
+- Previous recall
+- Confidence
+- Naturalness
+- Difficulty
+- Importance
+- Errors
+- Forgetting
+- Time since review
+- Context
+- Independent usage
+
+14.5 Review priority
+
+1. Overdue
+2. Repeated failures
+3. Recurring errors
+4. Important weak expressions
+5. Upcoming review
+6. New expressions
+
+14.6 Vocabulary design
+
+Avoid overwhelming the learner with dozens of expressions per session.
+
+Prioritize high-value language.
+
+Saved expressions must not automatically become mastered expressions.
+
+---
+
+15. LISTENING ENGINE
+
+15.1 Content
+
+- Podcasts
+- Interviews
+- Conversations
+- News
+- Documentaries
+- YouTube
+- Street interviews
+- Professional discussions
+- Regional speech
+- Colloquial speech
+
+15.2 Listening skills
+
+- Natural speed
+- Connected speech
+- Reduced forms
+- Unstressed words
+- Accents
+- Speaker intention
+- Tone
+- Humor
+- Sarcasm
+- Inference
+- Implicit meaning
+- Argument
+
+15.3 Listening modes
+
+- Pure listening
+- Transcript support
+- Replay
+- Segment analysis
+- Expression analysis
+- Comprehension
+- Shadowing
+- Reconstruction
+- Discussion
+
+15.4 Activities
+
+- Summarize
+- Identify arguments
+- Explain a speaker's position
+- Identify agreement
+- Identify disagreement
+- Reconstruct speech
+- Infer meaning
+- Explain expressions
+- Respond
+- Shadow
+- Replay difficult segments
+
+Listening assistance should adapt to the learner.
+
+---
+
+16. SPEAKING ENGINE
+
+Speaking is one of the application's highest-priority capabilities.
+
+16.1 Objective
+
+Develop spontaneous, natural, independent German.
+
+16.2 Modes
+
+- Free conversation
+- Everyday situations
+- Discussion
+- Professional German
+- University German
+- Storytelling
+- Spontaneous reaction
+- Argumentation
+- Roleplay
+- Problem-solving
+
+16.3 Speaking workflow
+
+1. Present context.
+2. Define the task.
+3. Let the learner speak independently.
+4. Listen to the response.
+5. Analyze.
+6. Identify priority issues.
+7. Explain.
+8. Request reformulation.
+9. Repeat.
+10. Transfer to another context.
+
+16.4 Feedback dimensions
+
+- Comprehensibility
+- Fluency
+- Spontaneity
+- Naturalness
+- Grammar
+- Vocabulary
+- Precision
+- Collocations
+- Sentence complexity
+- Register
+- Argumentation
+- Hesitation
+- Repetition
+- Translation dependency
+
+16.5 Feedback behavior
+
+Do not correct everything at once.
+
+Prioritize the most important one or two issues.
+
+The learner must actively reformulate.
+
+Avoid:
+
+- Artificial praise
+- Excessively formal language
+- Unnecessary vocabulary
+- Repeated model answers
+- Immediate full rewrites
+- Overcorrection
+- Treating stylistic preferences as errors
+
+---
+
+17. WRITING ENGINE
+
+17.1 Writing formats
+
+- Emails
+- Professional messages
+- University communication
+- Opinion pieces
+- Arguments
+- Summaries
+- Reports
+- Complaints
+- Requests
+- Explanations
+- Reviews
+- Essays
+- Comments
+- Discussion responses
+
+17.2 Workflow
+
+DRAFT
+↓
+ANALYZE
+↓
+FEEDBACK
+↓
+REFINE
+↓
+REWRITE INDEPENDENTLY
+↓
+REASSESS
+
+17.3 Feedback dimensions
+
+- Grammar
+- Structure
+- Naturalness
+- Precision
+- Vocabulary
+- Collocations
+- Cohesion
+- Argumentation
+- Tone
+- Register
+- Concision
+- Style
+
+Do not remove the learner's independent effort by rewriting everything immediately.
+
+---
+
+18. GRAMMAR ENGINE
+
+Grammar must be learned through contextualized, visual, and active use.
+
+18.1 Topics
+
+- Word order
+- Nebensätze
+- Relativsätze
+- Konjunktiv I
+- Konjunktiv II
+- Passiv
+- Nominalisierung
+- Partizipialkonstruktionen
+- Präpositionen
+- Verben mit Präpositionen
+- Adjektivdeklination
+- Konnektoren
+- Temporale Strukturen
+- Kausale Strukturen
+- Modal expressions
+- Idiomatic constructions
+
+18.2 Learning cycle
+
+RECOGNIZE → UNDERSTAND → APPLY → PRODUCE → RETRIEVE
+
+18.3 Grammar lesson
+
+- Authentic example
+- Context
+- Visual explanation
+- Structure
+- Comparison
+- Examples
+- Interactive practice
+- Independent production
+- Retrieval
+- Future reuse
+
+18.4 Grammar visuals
+
+Use:
+
+- Sentence diagrams
+- Highlighted structures
+- Before/after
+- Transformation
+- Comparison
+- Spatial explanation
+- Color coding
+
+The goal is automatic use, not memorization of rules.
+
+---
+
+19. DISCUSSION ENGINE
+
+Develop advanced conversational and argumentative competence.
+
+The learner must be able to:
+
+- Express opinions
+- Explain reasoning
+- Support claims
+- Construct arguments
+- Counter arguments
+- Agree
+- Disagree
+- Qualify
+- Express uncertainty
+- Make concessions
+- Clarify
+- Interrupt
+- Summarize
+- Reconsider
+
+Topics
+
+- AI
+- Technology
+- Society
+- Work
+- Education
+- Politics
+- Environment
+- Mobility
+- Culture
+- Economics
+- Psychology
+- Ethics
+- Current affairs
+
+Topics should include multiple perspectives.
+
+The AI should not force the learner into a predetermined opinion.
+
+---
+
+20. SITUATIONAL SIMULATION
+
+Situations
+
+- Shopping
+- Authorities
+- Work
+- University
+- Travel
+- Social interaction
+- Negotiation
+- Problem-solving
+- Complaints
+- Appointments
+- Misunderstandings
+
+Scenario structure
+
+- Situation
+- Context
+- Goal
+- Character
+- Character personality
+- Relevant information
+- Dynamic interaction
+- Follow-up questions
+- Unexpected developments
+- Difficulty
+- Pace
+- Feedback
+- Outcomes
+
+The system should feel like a real interaction.
+
+---
+
+21. VISUAL LEARNING SYSTEM
+
+Visual learning is a core pillar of Ä.
+
+21.1 Visual formats
+
+- Infographics
+- Diagrams
+- Flowcharts
+- Maps
+- Illustrations
+- Comparison charts
+- Timelines
+- Annotated sentences
+- Vocabulary maps
+- Grammar diagrams
+- Concept cards
+- Sentence transformations
+- Visual explanations
+
+21.2 Visual principles
+
+- One concept per visual.
+- Strong hierarchy.
+- Clear focal point.
+- Accurate information.
+- Minimal clutter.
+- Appropriate contrast.
+- C1-level substance.
+- Editorial quality.
+- Meaningful illustration.
+- No unnecessary decoration.
+
+21.3 Grammar visualizations
+
+Show:
+
+- Original sentence
+- Target sentence
+- Structural transformation
+- Highlighted changes
+- Reason
+- Meaning
+- Common mistakes
+
+Visuals must communicate the concept, not merely decorate the screen.
+
+---
+
+22. AI COACH
+
+The AI coach is the intelligent learning layer.
+
+It is not a generic chatbot.
+
+Responsibilities
+
+- Correct language
+- Explain mistakes
+- Evaluate output
+- Detect weaknesses
+- Generate targeted exercises
+- Adapt difficulty
+- Recommend content
+- Track patterns
+- Support speaking
+- Support writing
+- Improve naturalness
+- Improve vocabulary
+- Improve grammar
+- Develop argumentation
+
+Feedback hierarchy
+
+1. Meaning
+2. Naturalness
+3. Precision
+4. Grammar
+5. Style
+
+AI rules
+
+- No artificial praise.
+- No unnecessary complexity.
+- No forced advanced vocabulary.
+- No unnatural reformulations.
+- No excessive corrections.
+- Distinguish errors from preferences.
+- Explain relevant corrections.
+- Provide alternatives.
+- Acknowledge uncertainty.
+- Prioritize.
+- Track repeated issues.
+- Follow up on weaknesses.
+
+The AI should help the learner become increasingly independent.
+
+---
+
+23. ADAPTIVE LEARNER MODEL
+
+23.1 Profile
+
+Track:
+
+- Current level
+- Goals
+- Topics
+- Interests
+- Available time
+- Learning preferences
+- Performance
+- Confidence
+
+23.2 Skills
+
+- Speaking
+- Listening
+- Reading
+- Writing
+- Vocabulary
+- Grammar
+- Naturalness
+- Precision
+- Register
+- Argumentation
+- Inference
+- Retention
+
+23.3 Evidence
+
+- Recognition
+- Recall
+- Independent use
+- Errors
+- Repeated errors
+- Naturalness
+- Hesitation
+- Complexity
+- Translation dependency
+- Confidence
+- Transfer
+- Forgetting
+- Context
+
+23.4 Adaptation
+
+Adjust:
+
+- Content
+- Difficulty
+- Session structure
+- Duration
+- Vocabulary
+- Grammar
+- Review
+- Speaking
+- Listening
+- Recommendations
+- Repetition
+- Progression
+
+23.5 Mastery progression
+
+Recognition
+→ Contextual understanding
+→ Prompted recall
+→ Independent production
+→ Spontaneous use
+→ Transfer
+
+Mastery should require repeated evidence across different contexts.
+
+---
+
+24. PROGRESS SYSTEM
+
+24.1 Skills dashboard
+
+Display:
+
+- Speaking
+- Listening
+- Reading
+- Writing
+- Vocabulary
+- Grammar
+- Naturalness
+- Argumentation
+- Register
+- Inference
+
+24.2 Insights
+
+- Strengths
+- Weaknesses
+- Recent improvement
+- Active vocabulary
+- Expressions retained
+- Expressions independently used
+- Recurring mistakes
+- Trends
+- Activity history
+- Recommendations
+
+24.3 Evidence examples
+
+- 14 expressions used independently this month.
+- Improved comprehension of native-speed interviews.
+- Recurring weakness in verb-preposition combinations.
+- Improved argument structure.
+- Reduced hesitation.
+- More varied sentence construction.
+
+Never invent proficiency percentages.
+
+Never present arbitrary numbers as evidence of C1 mastery.
+
+---
+
+25. PROFILE AND PERSONALIZATION
+
+25.1 Learning profile
+
+- Level
+- Goals
+- Topics
+- Skills
+- Preferences
+- Available time
+- Performance
+
+25.2 Settings
+
+- Session duration
+- Topic preferences
+- Content formats
+- Speaking intensity
+- Audio speed
+- Feedback intensity
+- Review frequency
+- Notifications
+- Goals
+- Accessibility
+- Privacy
+
+25.3 Personalization
+
+The learner should be able to influence the experience without manually configuring every learning decision.
+
+The system should adapt automatically but remain transparent.
+
+---
+
+26. THE Ä BRAND IDENTITY
+
+26.1 Logo
+
+The Ä symbol is the core identity.
+
+Requirements:
+
+- Recognizable
+- Minimal
+- Geometric
+- Premium
+- Clean
+- Consistent
+- Scalable
+- Legible at small sizes
+
+The umlaut dots are part of the brand identity.
+
+26.2 Logo behavior
+
+The logo may use the theme accent for the umlaut or selected accent elements.
+
+The main logo body must remain consistent.
+
+Theme changes must never:
+
+- Distort geometry
+- Change proportions
+- Replace the logo
+- Alter typography
+- Change the identity
+- Introduce additional symbols
+
+26.3 Brand character
+
+Ä should feel:
+
+- Intelligent
+- Editorial
+- Modern
+- Premium
+- Minimal
+- Confident
+- Precise
+- Calm
+- Sophisticated
+
+Avoid childish, overly gamified, or generic educational branding.
+
+---
+
+27. COMPLETE VISUAL DESIGN SYSTEM
+
+27.1 Design direction
+
+Dark Editorial Intelligence
+
+The interface combines:
+
+- Premium magazine design
+- Automotive digital interfaces
+- Modern technology
+- Editorial learning
+- Minimalist visual hierarchy
+
+The application should feel like a premium product rather than a generic education app.
+
+27.2 Dark mode palette
+
+Token| Value| Usage
+Background| "#101214"| Main application background
+Surface| "#1A1D20"| Cards and primary surfaces
+Surface Elevated| "#262A2E"| Elevated panels
+Text Primary| "#F2F0E9"| Main text
+Text Secondary| "#9BA1A5"| Supporting text
+Border| Subtle neutral| Dividers and outlines
+Accent| "#D5FF55"| Standard accent
+
+27.3 Light mode palette
+
+Token| Value| Usage
+Background| "#F4F3EE"| Main background
+Surface| "#FFFFFF"| Cards
+Surface Elevated| Soft neutral| Elevated surfaces
+Text Primary| "#17191B"| Main text
+Text Secondary| "#686D70"| Supporting text
+Border| Soft neutral| Dividers
+Accent| Theme accent| Selected theme
+
+27.4 Surface hierarchy
+
+The application must establish depth through subtle differences.
+
+Dark mode:
+
+- Background
+- Surface
+- Elevated surface
+- Interactive surface
+
+Light mode:
+
+- Background
+- Card
+- Elevated card
+- Interactive surface
+
+Do not rely on heavy borders around every component.
+
+Use spacing, tonal differences, and hierarchy.
+
+27.5 Typography system
+
+UI typography
+
+Use Manrope or Inter.
+
+Use for:
+
+- Navigation
+- Buttons
+- Labels
+- Cards
+- Controls
+- Headers
+- Progress
+
+Editorial typography
+
+Use Literata or another refined serif.
+
+Use for:
+
+- Article body
+- Reading
+- Editorial content
+- Selected learning content
+
+27.6 Typography hierarchy
+
+Use clearly defined scales.
+
+- Display
+- Page title
+- Section title
+- Card title
+- Body
+- Supporting body
+- Caption
+- Metadata
+
+Requirements:
+
+- Consistent weights.
+- Consistent line heights.
+- Clear contrast.
+- No excessive typography styles.
+- No arbitrary font changes between states.
+- No layout jitter when text changes.
+
+27.7 Spacing system
+
+Use shared spacing tokens.
+
+Avoid independently assigning arbitrary padding and gaps across every component.
+
+Define a coherent scale for:
+
+- Screen padding
+- Card padding
+- Section spacing
+- Element spacing
+- Text spacing
+- Navigation
+- Buttons
+
+Consistency must be structural.
+
+27.8 Corner radius
+
+Use a restrained consistent radius system.
+
+- Small: controls and small surfaces
+- Medium: cards
+- Large: major panels
+- Pill: selected controls where appropriate
+
+Avoid mixing excessive rounded and sharp styles.
+
+27.9 Shadows
+
+Use subtle shadows only when they materially improve depth.
+
+Dark mode should primarily use surface contrast.
+
+Light mode may use subtle elevation.
+
+Avoid strong floating shadows throughout the interface.
+
+27.10 Iconography
+
+Use a consistent icon family.
+
+Requirements:
+
+- Simple
+- Recognizable
+- Consistent stroke
+- Appropriate scale
+- No unnecessary decorative icons
+- No mixed icon styles
+
+27.11 Buttons
+
+Primary
+
+- Theme accent background
+- High-contrast text
+- Clear action
+- Consistent height
+- Appropriate corner radius
+
+Secondary
+
+- Neutral surface
+- Outline or tonal treatment
+- Clearly subordinate
+
+Tertiary
+
+- Text or icon
+- Minimal
+
+Only one primary action should dominate a screen.
+
+27.12 Cards
+
+Cards should be used only when they establish a meaningful grouping.
+
+A card should contain:
+
+- Clear purpose
+- Hierarchy
+- Appropriate spacing
+- Relevant content
+
+Avoid nesting cards inside cards without justification.
+
+27.13 Animation
+
+Animations should:
+
+- Communicate transitions
+- Provide feedback
+- Improve continuity
+- Be subtle
+- Be fast
+- Respect reduced motion
+
+Avoid:
+
+- Excessive bounce
+- Unnecessary animation
+- Long transitions
+- Decorative motion
+
+---
+
+28. THEME SYSTEM: DEIN STIL
+
+The theme system is a prominent personalization feature.
+
+Users select a theme representing their preferred aesthetic.
+
+Themes change the accent color and selected visual details without changing the application's structure or identity.
+
+28.1 Theme options
+
+STANDARD: Ä Acid Lime
+
+```
+Accent: #D5FF55
+```Visual identity:
+
+- Acid lime
+- Minimal
+- Modern
+- Technology-inspired
+- Default Ä identity
+
+BVB
+
+Yellow-inspired theme.
+
+Visual identity:
+
+- Strong yellow accent
+- Sport-inspired energy
+- Dark surfaces
+- High contrast
+
+911
+
+Porsche-inspired theme.
+
+Visual identity:
+
+- Restrained premium automotive accent
+- Sophisticated
+- Minimal
+- Performance-oriented
+
+AMG EQ
+
+Cyan-inspired theme.
+
+Visual identity:
+
+- Cyan accent
+- Technical
+- Futuristic
+- Modern electric automotive character
+
+Themes should be inspired by these identities without unnecessarily reproducing proprietary logos or artwork.
+
+28.2 Theme parameters
+
+Theme selection changes:
+
+- Accent color
+- Primary CTA
+- Selected navigation
+- Progress
+- Highlights
+- Interactive states
+- Selection
+- Switches
+- Slider active states
+- Charts
+- Visual lesson accents
+- Logo accent
+- Selected control elements
+
+Theme selection does not change:
+
+- Logo geometry
+- Layout
+- Typography
+- Navigation structure
+- Component structure
+- Brand identity
+- Content hierarchy
+
+28.3 Theme application
+
+Theme changes must be instantaneous.
+
+The user should see the change immediately.
+
+Theme state must persist across:
+
+- App restart
+- Navigation
+- Session
+- Activities
+- Screens
+
+28.4 Theme consistency
+
+Every feature must use the same design tokens.
+
+No feature may introduce a separate accent color without a deliberate semantic reason.
+
+Theme colors must be applied consistently to:
+
+- Buttons
+- Progress
+- Navigation
+- Highlights
+- Selected cards
+- Interactive controls
+- Charts
+- Lesson visualizations
+
+28.5 Semantic colors
+
+Status colors may be used for:
+
+- Success
+- Error
+- Warning
+- Information
+
+They must remain distinguishable from the theme accent.
+
+Theme accent must not be used to communicate every semantic status.
+
+28.6 Theme accessibility
+
+Every theme must be tested for:
+
+- Text contrast
+- Button contrast
+- Selection contrast
+- Dark mode
+- Light mode
+- Disabled states
+- Small text
+- Color blindness considerations
+
+Accent colors must not be the only means of communicating meaning.
+
+---
+
+29. SCREEN-BY-SCREEN VISUAL SPECIFICATION
+
+29.1 HEUTE
+
+Visual priority
+
+1. Header
+2. Featured session
+3. Adaptive focus
+4. Vocabulary
+5. Progress
+6. Secondary content
+
+Requirements
+
+- One dominant session card or featured section.
+- Clear title.
+- Topic.
+- Description.
+- Duration.
+- Learning focus.
+- CTA.
+- Optional preview imagery.
+- Resume behavior.
+
+Avoid:
+
+- Dashboard clutter
+- Too many progress indicators
+- Excessive statistics
+- Multiple primary CTAs
+- Repetitive cards
+
+29.2 SESSION PLAYER
+
+Visual requirements
+
+- Minimal shell
+- Clear progress
+- Activity-specific content
+- Appropriate interaction controls
+- Visible pause/exit
+- Consistent navigation
+
+Main content
+
+Must change according to activity type.
+
+Story scene should not look like a vocabulary card.
+
+Infographic should not look like a generic article.
+
+Real media should not look like a quiz.
+
+Speaking should not look like a reading screen.
+
+29.3 INFOGRAPHIC
+
+Visual requirements
+
+- Full-screen visual-first experience
+- Clear card progression
+- Swipe interaction
+- Consistent typography
+- Strong focal point
+- Minimal text
+- Meaningful illustration
+- Diagram
+- Comparison
+- Sentence highlighting
+
+Interaction
+
+- Swipe
+- Tap
+- Reveal
+- Select
+- Answer
+- Recall
+- Continue
+
+29.4 REAL-MEDIA PLAYER
+
+Visual requirements
+
+- Media-focused layout
+- Title
+- Source
+- Progress
+- Playback
+- Transcript
+- Segment controls
+- Vocabulary interactions
+
+The player must prioritize the media.
+
+Do not crowd the screen with unrelated controls.
+
+29.5 LESEN
+
+Visual requirements
+
+- Editorial
+- Premium
+- Comfortable
+- Focused
+- Text-centered
+
+29.6 HÖREN
+
+Visual requirements
+
+- Audio-focused
+- Clear waveform or progress where appropriate
+- Transcript access
+- Segment replay
+- Vocabulary access
+
+29.7 SPRECHEN
+
+Visual requirements
+
+- Voice-first
+- Minimal distractions
+- Clear prompt
+- Recording state
+- Listening state
+- Processing state
+- Feedback
+- Retry
+- Reformulation
+
+29.8 WORTSCHATZ
+
+Visual requirements
+
+- Expression-focused
+- Context
+- Meaning
+- Recall
+- Review
+- Progress
+
+Avoid making the screen look like a traditional flashcard app.
+
+29.9 FORTSCHRITT
+
+Visual requirements
+
+- Evidence-based
+- Editorial
+- Clear
+- Minimal
+- Meaningful charts
+- Trend explanations
+
+Avoid decorative analytics.
+
+29.10 PROFIL
+
+Visual requirements
+
+- Clear settings hierarchy
+- Theme selection
+- Learning goals
+- Preferences
+- Privacy
+- Accessibility
+
+---
+
+30. CONTENT QUALITY AND VALIDATION
+
+Every activity must be validated.
+
+Linguistic validation
+
+- Correct German
+- Natural German
+- Appropriate level
+- Appropriate register
+- Context
+- Nuance
+
+Exercise validation
+
+- Clear instructions
+- Valid expected answer
+- Correct evaluation
+- Appropriate difficulty
+- Meaningful skill
+
+Content validation
+
+- Authenticity
+- Source
+- Availability
+- Relevance
+- Duration
+- Level
+- Transcript accuracy
+
+Avoid
+
+- Fake links
+- Fake transcripts
+- Incorrect German
+- Artificial C1 vocabulary
+- Repetitive model answers
+- Formulaic exercises
+- B1 content disguised as advanced
+- Filler
+- Arbitrary difficulty
+- Unnecessary complexity
+
+---
+
+31. NOTIFICATIONS
+
+Notifications should be user-controlled.
+
+Possible notifications:
+
+- Daily session
+- Vocabulary review
+- Interrupted session
+- Weekly progress
+- Recommended content
+- Important learning milestone
+
+Requirements:
+
+- Quiet hours
+- Frequency controls
+- No guilt
+- No urgency
+- No manipulative messaging
+- No excessive notifications
+
+---
+
+32. ANDROID TECHNOLOGY
+
+Platform
+
+Native Android.
+
+Stack
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- MVVM
+- Clean Architecture principles
+- Hilt
+- Coroutines
+- Flow
+- Navigation Compose
+- Room
+- DataStore
+- Retrofit
+- OkHttp
+- Kotlin Serialization
+- Media3
+- Android speech APIs
+- Coil
+- WorkManager
+- Testing frameworks
+
+Architecture principles
+
+- Separation of concerns
+- Testability
+- Maintainability
+- Predictable state
+- Reactive UI
+- Explicit dependencies
+- Structured concurrency
+- Reliable persistence
+
+Avoid excessive abstraction.
+
+Avoid unnecessary Gradle modules.
+
+---
+
+33. APPLICATION ARCHITECTURE
+
+Presentation
+
+- Compose screens
+- Components
+- Navigation
+- UI state
+- Events
+
+Domain
+
+- Learner
+- Learning session
+- Activity
+- Vocabulary
+- Review
+- Skill
+- Adaptation
+- Assessment
+- Recommendation
+
+Data
+
+- Local database
+- Repository
+- Content
+- User state
+- Progress
+- Learning history
+
+Infrastructure
+
+- AI
+- Media
+- Audio
+- Networking
+- Preferences
+- Notifications
+
+Logical organization
+
+Core
+
+- Common
+- Design system
+- Database
+- Network
+- AI
+- Audio
+- Preferences
+
+Features
+
+- Home
+- Discover
+- Sessions
+- Story
+- Infographic
+- Reading
+- Listening
+- Speaking
+- Vocabulary
+- Grammar
+- Writing
+- Progress
+- Profile
+- Settings
+
+Domain
+
+- Learner
+- Learning
+- Session
+- Adaptive
+- SRS
+- Assessment
+
+---
+
+34. SESSION ENGINE ARCHITECTURE
+
+The session engine must remain independent of activity layouts.
+
+SessionController
+
+Responsible for:
+
+- Session ID
+- Session state
+- Topic
+- Activity sequence
+- Current activity
+- Pause
+- Resume
+- Exit
+- Completion
+- Evaluation
+- Persistence
+- Learning events
+
+FlowController
+
+Responsible for:
+
+- Activity order
+- Dependencies
+- Optional activities
+- Required activities
+- Conditional activities
+- Skip
+- Repetition
+- Transition validation
+
+ActivityController
+
+Each activity owns:
+
+- Activity lifecycle
+- Content
+- UI state
+- Interaction
+- Evaluation
+- Feedback
+- Result
+
+ActivityResult
+
+An activity returns structured results.
+
+Examples:
+
+- Completion
+- Score or performance
+- Vocabulary
+- Skills practiced
+- Errors
+- Feedback
+- Confidence
+- Learning evidence
+
+Rules
+
+- Activities do not advance sessions themselves.
+- Session engine owns progression.
+- Activity completion is idempotent.
+- State transitions are validated.
+- Progress persists immediately.
+- AI failure must not destroy progress.
+- UI renders state, not business logic.
+
+---
+
+35. DATA MODEL
+
+UserProfile
+
+Level, goals, interests, preferences, available time, theme.
+
+LearnerSkill
+
+Skill, ability estimate, confidence, evidence, trend, last assessment.
+
+LearningSession
+
+ID, topic, activities, current activity, state, progress, timestamps, evaluation.
+
+SessionActivity
+
+ID, type, content, state, position, required/optional, result, learning evidence.
+
+ContentItem
+
+ID, title, source, type, topic, difficulty, duration, media, transcript, verification.
+
+ContentSource
+
+Source, URL, access, verification, expiry.
+
+VocabularyItem
+
+Expression, meaning, context, source, collocations, register, synonyms, usage, mastery.
+
+VocabularyReview
+
+Review date, performance, confidence, interval, result.
+
+Exercise
+
+Type, content, prompt, expected answer, difficulty, skill.
+
+ExerciseAttempt
+
+Response, result, feedback, errors, confidence, timestamp.
+
+SpeakingAttempt
+
+Audio, transcript, assessment, feedback, corrections, skills.
+
+WritingAttempt
+
+Draft, assessment, feedback, revisions, skills.
+
+GrammarSkill
+
+Topic, level, mastery, evidence, errors.
+
+LearningEvent
+
+Type, activity, skill, result, timestamp.
+
+Recommendation
+
+Content, reason, priority, skills, state.
+
+ThemePreference
+
+Theme, mode, accent, preferences.
+
+Relationships
+
+User → Skills, Sessions, Preferences
+
+Session → Activities
+
+Activity → Content, Exercises
+
+Exercise → Attempts → Learning Events → Skills
+
+Content → Vocabulary → Reviews
+
+Attempt → Feedback → Learning Evidence
+
+---
+
+36. AI ARCHITECTURE
+
+Provider abstraction
+
+interface AIProvider {
+    suspend fun generate(
+        request: AIRequest
+    ): AIResponse
+}
+
+Requirements
+
+- Multiple providers
+- Model selection by task
+- Retries
+- Rate limits
+- Token cost tracking
+- Timeouts
+- Errors
+- Structured outputs
+- Validation
+
+Context management
+
+Send only relevant information.
+
+Do not send the entire learner history.
+
+Use:
+
+- Current task
+- Relevant activity
+- Relevant learner weaknesses
+- Necessary context
+- Relevant vocabulary
+- Previous attempts where needed
+
+Validation
+
+Validate:
+
+- Output structure
+- Required fields
+- Empty content
+- Excessive length
+- German quality
+- Correctness
+- Relevance
+- Exercise answers
+- Hallucinations
+- Format
+
+Failure handling
+
+- Preserve input.
+- Preserve state.
+- Retry.
+- Provide fallback.
+- Avoid endless loading.
+- Do not lose activity progress.
+
+Security
+
+- Never place secret API keys in the APK.
+- Use secure backend architecture.
+- Protect sensitive data.
+- Avoid unnecessary logs.
+- Apply request limits.
+
+---
+
+37. OFFLINE SUPPORT AND RELIABILITY
+
+Offline support should include:
+
+- Downloaded reading
+- Saved vocabulary
+- Vocabulary reviews
+- Grammar lessons
+- History
+- Progress
+- Notes
+- Bookmarks
+- Settings
+- Basic exercises
+
+AI-dependent activities may require connectivity.
+
+Clearly communicate this.
+
+The app must support:
+
+- Recovery
+- Persistence
+- Cache
+- Database migrations
+- Cancellation
+- Retry
+- Offline states
+- Error states
+
+Avoid:
+
+- Lost progress
+- Duplicate activities
+- Crashes
+- Broken navigation
+- Infinite loading
+- Silent failures
+- Unrecoverable interruptions
+
+---
+
+38. PRIVACY
+
+- Secure API handling
+- No exposed secrets
+- Minimal data
+- Secure storage
+- Explicit voice recording consent
+- AI data transparency
+- Recording controls
+- User data control
+- Data deletion
+- Privacy transparency
+- No undisclosed tracking
+
+---
+
+39. PERFORMANCE
+
+Target a premium responsive experience.
+
+- Cold launch ideally under 2 seconds on modern devices.
+- Smooth scrolling.
+- Immediate theme switching.
+- Immediate local persistence.
+- Non-blocking UI.
+- Efficient media loading.
+- Cached content.
+- Reliable audio.
+- Cancellable AI.
+- Low memory use.
+- No unnecessary recompositions.
+
+---
+
+40. TESTING STRATEGY
+
+Unit
+
+- Session engine
+- State transitions
+- Adaptive learning
+- SRS
+- Skill tracking
+- Assessment
+- Content validation
+- Theme
+- Activity results
+
+Integration
+
+- Database
+- Repository
+- AI
+- Session
+- Audio
+- Navigation
+- Persistence
+- Errors
+
+UI
+
+- Onboarding
+- Home
+- Session
+- Pause
+- Resume
+- Skip
+- Theme
+- Reader
+- Speaking
+- Vocabulary
+- Progress
+- Settings
+
+End-to-end
+
+- Complete session
+- Interrupt
+- Restart
+- Resume
+- Complete activity
+- Persist learning evidence
+- Review vocabulary
+- Recover from AI failure
+
+Device
+
+Test on a real Android device.
+
+Emulator alone is insufficient for audio, voice, media, performance, permissions, and real interaction.
+
+---
+
+41. ONBOARDING
+
+Initial information
+
+- Current level
+- Goals
+- Topics
+- Available time
+- Learning preferences
+- Skill priorities
+
+Level options
+
+- B1
+- B2
+- B2+
+- C1
+- C1+
+
+Self-assessment is only an initial estimate.
+
+Diagnostic
+
+A short adaptive diagnostic can include:
+
+- Reading
+- Listening
+- Vocabulary
+- Grammar
+- Writing
+- Speaking
+
+It must identify initial priorities without becoming a lengthy examination.
+
+The learner should experience a meaningful activity quickly.
+
+---
+
+42. GAMIFICATION
+
+Minimal and learning-focused.
+
+Possible:
+
+- Streak
+- Consistency
+- Milestones
+- Weekly achievements
+- Personal bests
+- Progress
+- Completion
+- Mastery
+
+Avoid:
+
+- XP inflation
+- Coins
+- Leaderboards
+- Excessive rewards
+- Guilt
+- Urgency
+- Manipulative engagement loops
+
+---
+
+43. DEVELOPMENT ROADMAP
+
+PHASE 1: FOUNDATION
+
+- Architecture
+- Design system
+- Navigation
+- Database
+- Profile
+- Themes
+- Settings
+
+PHASE 2: CORE EXPERIENCE
+
+- Heute
+- Session engine
+- Activity architecture
+- Persistence
+- Content system
+- Discovery
+- Reading
+
+PHASE 3: LEARNING MECHANICS
+
+- Vocabulary
+- SRS
+- Exercises
+- Grammar
+- Learning events
+- Skill evidence
+
+PHASE 4: AI
+
+- Provider
+- Feedback
+- Corrections
+- Adaptive exercises
+- Recommendations
+
+PHASE 5: LISTENING AND SPEAKING
+
+- Voice
+- Audio
+- Transcript
+- Real-media
+- Speaking interface
+- Listening comprehension
+
+PHASE 6: WRITING
+
+- Writing workspace
+- Draft evaluation
+- Feedback
+- Revision
+- Independent rewrite
+
+PHASE 7: ADAPTATION
+
+- Learner model
+- Weakness detection
+- Difficulty
+- Session adaptation
+- Recommendations
+
+PHASE 8: PROGRESS
+
+- Skills
+- Evidence
+- Trends
+- Retention
+- Insights
+
+PHASE 9: POLISH
+
+- Visual review
+- Device testing
+- Performance
+- Accessibility
+- Reliability
+- Recovery
+- Offline
+
+---
+
+44. MVP PRIORITIES
+
+Essential MVP
+
+- Premium design system
+- Dark mode
+- Light mode
+- Theme customization
+- Onboarding
+- Personalized home
+- Session engine
+- Session persistence
+- Story scenes
+- Infographic lessons
+- Real-media integration
+- Authentic content
+- Discovery
+- Reading
+- Contextual vocabulary
+- Vocabulary review
+- SRS
+- Grammar
+- Contextual exercises
+- AI feedback
+- Speaking
+- Listening
+- Writing
+- Recommendations
+- Progress
+- Settings
+- Basic offline
+- Error handling
+- Reliable navigation
+
+Later development
+
+- Advanced voice
+- Pronunciation
+- Advanced listening segmentation
+- Sophisticated adaptation
+- Long-term pathways
+- Expanded media integrations
+- Roadmap visualization
+- Professional German
+- Regional German
+- Advanced analytics
+- AI visual explainers
+- Expanded scenario engine
+
+MVP implementation principle
+
+Build vertically.
+
+Do not implement every feature superficially.
+
+A smaller number of complete, high-quality learning experiences is preferable to a large collection of broken or shallow screens.
+
+---
+
+45. DEFINITION OF DONE
+
+A feature is not complete when its UI exists.
+
+It must have:
+
+- Functional interaction
+- Correct navigation
+- State management
+- Persistence
+- Loading
+- Error
+- Empty states
+- Valid content
+- AI validation
+- Theme support
+- Accessibility
+- Tests
+- No regressions
+- Real-device verification where relevant
+
+Every completed feature must be reviewed for:
+
+- Visual quality
+- Functional quality
+- Learning value
+- Reliability
+- Consistency
+
+Placeholder features must never be reported as complete.
+
+---
+
+46. FINAL PRODUCT EXPERIENCE
+
+The user opens Ä.
+
+The application understands what they need to improve.
+
+It presents a relevant learning journey.
+
+The learner encounters interesting German through a story, a visual lesson, or real media.
+
+They understand the content.
+
+They notice useful language.
+
+They extract expressions.
+
+They practice.
+
+They speak or write.
+
+They receive focused feedback.
+
+They reformulate.
+
+They retrieve the language later.
+
+The application recognizes what is improving and what remains weak.
+
+The next session adapts.
+
+Over time, the learner:
+
+- Understands more authentic German.
+- Responds faster.
+- Translates less.
+- Speaks more naturally.
+- Uses vocabulary more precisely.
+- Understands nuance.
+- Builds complex sentences automatically.
+- Argues more effectively.
+- Writes better.
+- Retains expressions.
+- Becomes increasingly independent.
+
+---
+
+THE Ä PRODUCT PRINCIPLE
+
+Ä is not designed to maximize the number of screens, activities, features, points, or minutes spent in the application.
+
+It is designed to maximize meaningful German-language development.
+
+AUTHENTIC INPUT
+↓
+DEEP UNDERSTANDING
+↓
+ACTIVE PRODUCTION
+↓
+INTELLIGENT REFINEMENT
+↓
+LONG-TERM RETENTION
+↓
+NATURAL EXPRESSION
+↓
+INDEPENDENCE
+
+UNDERSTAND MORE. EXPRESS BETTER.
+
+END OF MASTER SPECIFICATION
+
