@@ -72,6 +72,8 @@ fun SessionPlayerScreen(
     onDismissWordSheet: () -> Unit = {},
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
+    restoredCompletedBeatIds: Set<String> = emptySet(),
+    onSessionBeatNavigated: (String) -> Unit = {},
     onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
@@ -104,10 +106,25 @@ fun SessionPlayerScreen(
 ) {
     val palette = LocalVibePalette.current
     val queue = controlState.dailySessionQueue
-    val startBeat = queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
-    val completedBeats = remember(queue) { mutableStateListOf<com.example.domain.engine.DailySessionBeat>() }
+    // Place-keeping restore (pilot item 22): beats already advanced past in
+    // this same daily queue are skipped after process death, without any
+    // replay of their evidence writes.
+    val restoredIds = remember(queue) { restoredCompletedBeatIds.intersect(queue.map { it.id }.toSet()) }
+    val restoredAllCompleted = remember(queue) { queue.isNotEmpty() && restoredIds.isNotEmpty() && queue.all { it.id in restoredIds } }
+    val startBeat = remember(queue) {
+        when {
+            queue.isEmpty() -> null
+            restoredIds.isEmpty() -> queue.getOrNull(initialBeatIndex.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
+            else -> queue.firstOrNull { it.id !in restoredIds }
+        }
+    }
+    val completedBeats = remember(queue) {
+        mutableStateListOf<com.example.domain.engine.DailySessionBeat>().apply {
+            addAll(queue.filter { it.id in restoredIds })
+        }
+    }
     var pinnedBeat by remember(queue) { mutableStateOf(startBeat) }
-    var stintCompleted by remember(queue) { mutableStateOf(false) }
+    var stintCompleted by remember(queue) { mutableStateOf(restoredAllCompleted) }
     var manualLapCounter by remember(queue) { mutableIntStateOf(0) }
     val scrollState = rememberScrollState()
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
@@ -140,7 +157,9 @@ fun SessionPlayerScreen(
     }
 
     LaunchedEffect(stintCompleted) {
-        if (stintCompleted) {
+        // A fully restored stint was already concluded before the process
+        // died; concluding again would double-count session activity.
+        if (stintCompleted && !restoredAllCompleted) {
             onConcludeStint(
                 completedBeats.size,
                 sessionStartedAtMs,
@@ -154,6 +173,7 @@ fun SessionPlayerScreen(
         pinnedBeat?.let { finished ->
             if (completedBeats.none { it.id == finished.id }) {
                 completedBeats.add(finished)
+                onSessionBeatNavigated(finished.id)
             }
         }
         val remaining = queue.filter { beat ->

@@ -24,6 +24,7 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.SessionQueueEditor
+import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
@@ -250,6 +251,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val contentPrefs = application.getSharedPreferences("german_c1_content_preferences", Context.MODE_PRIVATE)
     private val commanderPrefs = application.getSharedPreferences("german_c1_commander_prefs", Context.MODE_PRIVATE)
     private val onboardingPrefs = application.getSharedPreferences("german_c1_onboarding_prefs", Context.MODE_PRIVATE)
+    private val sessionProgressPrefs = application.getSharedPreferences("german_c1_session_progress", Context.MODE_PRIVATE)
     private val _commanderConfig = MutableStateFlow(loadCommanderConfig())
 
     // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
@@ -904,11 +906,54 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resetSessionQueue() {
         sessionQueueOrder.value = null
+        clearSessionBeatProgress()
     }
 
     fun regenerateSessionQueue() {
         sessionQueueOrder.value = null
+        clearSessionBeatProgress()
         stintOffsetFlow.update { it + 1 }
+    }
+
+    // Session place-keeping (pilot item 22): which beats of the current daily
+    // queue were already advanced past, surviving process death. Pure
+    // navigation state, scoped to the local day and the exact queue identity;
+    // it carries no mastery or activity evidence (those stay on the existing
+    // beat-completion path) and never re-awards on restore.
+    private fun localEpochDay(nowMs: Long = System.currentTimeMillis()): Long =
+        (nowMs + java.util.TimeZone.getDefault().getOffset(nowMs)) / 86_400_000L
+
+    fun restorableSessionBeatIds(): Set<String> {
+        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = sessionProgressPrefs.getLong("epoch_day", -1L),
+            queueSignature = sessionProgressPrefs.getString("queue_signature", "") ?: "",
+            completedBeatIds = sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
+        )
+        return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
+    }
+
+    fun recordSessionBeatNavigated(beatId: String) {
+        val queue = controlState.value?.dailySessionQueue ?: return
+        if (queue.none { it.id == beatId }) return
+        val signature = SessionResumePlanner.queueSignature(queue)
+        val today = localEpochDay()
+        val sameScope = sessionProgressPrefs.getLong("epoch_day", -1L) == today &&
+            sessionProgressPrefs.getString("queue_signature", "") == signature
+        val base = if (sameScope) {
+            sessionProgressPrefs.getStringSet("completed_beat_ids", emptySet())?.toSet() ?: emptySet()
+        } else {
+            emptySet()
+        }
+        sessionProgressPrefs.edit()
+            .putLong("epoch_day", today)
+            .putString("queue_signature", signature)
+            .putStringSet("completed_beat_ids", base + beatId)
+            .apply()
+    }
+
+    fun clearSessionBeatProgress() {
+        sessionProgressPrefs.edit().clear().apply()
     }
 
     fun toggleContentInterest(topic: String) {

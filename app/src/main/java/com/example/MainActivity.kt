@@ -393,6 +393,8 @@ fun GermanC1AppRoot(
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
+                            restoredCompletedBeatIds = viewModel.restorableSessionBeatIds(),
+                            onSessionBeatNavigated = viewModel::recordSessionBeatNavigated,
                             onRecordReadingResult = viewModel::recordReadingCardResult,
                             pilotResumeStageLoader = { unitId, onResult ->
                                 viewModel.loadPilotResumeStage(unitId, onResult)
