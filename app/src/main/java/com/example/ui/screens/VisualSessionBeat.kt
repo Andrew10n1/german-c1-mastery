@@ -60,6 +60,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
@@ -193,9 +194,7 @@ fun VisualSessionBeat(
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
 
-    Box(modifier = modifier.fillMaxSize().let { m ->
-        if (android.util.Log.isLoggable("BeatDiag", android.util.Log.WARN)) m else m
-    }) {
+    Box(modifier = modifier.fillMaxSize()) {
         // Theme ambient backdrop
         SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
 
