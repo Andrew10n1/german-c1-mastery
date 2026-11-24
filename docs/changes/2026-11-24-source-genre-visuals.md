@@ -21,3 +21,8 @@
 - Roadmap: opened from Fortschritt, it now keeps the Fortschritt dock tab selected (`dockRouteFor`); before, the dock fell back to Heute.
 - Roadmap art: added `res/raw/keep.xml` keeping `chapter_stage*` and `unit_*` drawables. Cause is a hypothesis (resource shrinker removes drawables only referenced by name, `isShrinkResources = true`); not verified on a release APK.
 - Tests: `ExploreTabsTest`. Not device-checked.
+
+## Follow-up (Instinct, 24 Nov)
+- Entdecken tabs now wrap (FlowRow) so every tab, including Abgeschlossen, is fully visible at phone width.
+- Render tests added: `HomeAndDockShotTest` (home tiles showing "Offen" without evidence; dock with Fortschritt selected for the roadmap route). `HomeStatRow` extracted from `CoachHomeScreen` for this.
+- Limitations kept honest: source-genre cards are generic scaffolds per source type, not topic or article diagrams; the roadmap art keep rule is an unverified fix (no release APK inspected).

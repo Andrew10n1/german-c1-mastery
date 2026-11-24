@@ -94,6 +94,7 @@ internal fun <T> filterForExploreTab(
  * Entdecken — curated authentic German media, rebuilt on the shared design
  * system (com.example.ui.ds). Filtering/sorting logic unchanged.
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun ExploreScreen(
     state: ExploreUiState,
@@ -207,16 +208,17 @@ fun ExploreScreen(
                             }
                         }
                     )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    androidx.compose.foundation.layout.FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
                         ExploreTab.entries.forEach { tab ->
-                            item {
-                                ExploreFilterPill(
-                                    label = tab.label,
-                                    selected = selectedTab == tab,
-                                    palette = palette,
-                                    onClick = { selectedTab = tab }
-                                )
-                            }
+                            ExploreFilterPill(
+                                label = tab.label,
+                                selected = selectedTab == tab,
+                                palette = palette,
+                                onClick = { selectedTab = tab }
+                            )
                         }
                     }
                     Row(

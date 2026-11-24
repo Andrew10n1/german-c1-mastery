@@ -464,22 +464,12 @@ fun CoachHomeScreen(
         // Quiet stat row: two real signals, no metric grid competing with
         // the featured session (editorial direction).
         DsSectionHeader(title = "Dein Stand")
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-            DsStatTile(
-                value = homeScoreText(controlState.hasScoredSkillEvidence, controlState.overallC1Index.toInt()),
-                label = "C1 Index",
-                mood = DsMood.PRIMARY,
-                icon = AppIcon.PROGRESS,
-                modifier = Modifier.weight(1f)
-            )
-            DsStatTile(
-                value = homeScoreText(controlState.hasFunctionalReadinessEvidence, controlState.functionalC1ReadinessPercent),
-                label = "Readiness",
-                mood = DsMood.SECONDARY,
-                icon = AppIcon.TACTICAL,
-                modifier = Modifier.weight(1f)
-            )
-        }
+        HomeStatRow(
+            c1Evidence = controlState.hasScoredSkillEvidence,
+            c1Index = controlState.overallC1Index.toInt(),
+            readinessEvidence = controlState.hasFunctionalReadinessEvidence,
+            readiness = controlState.functionalC1ReadinessPercent
+        )
 
     }
 }
@@ -487,3 +477,23 @@ fun CoachHomeScreen(
 /** Home score tiles show a number only when scored evidence backs it; otherwise "Offen" (not assessed yet). */
 internal fun homeScoreText(hasEvidence: Boolean, percent: Int): String =
     if (hasEvidence) "$percent%" else "Offen"
+
+@Composable
+internal fun HomeStatRow(c1Evidence: Boolean, c1Index: Int, readinessEvidence: Boolean, readiness: Int) {
+    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+        DsStatTile(
+            value = homeScoreText(c1Evidence, c1Index),
+            label = "C1 Index",
+            mood = DsMood.PRIMARY,
+            icon = AppIcon.PROGRESS,
+            modifier = Modifier.weight(1f)
+        )
+        DsStatTile(
+            value = homeScoreText(readinessEvidence, readiness),
+            label = "Readiness",
+            mood = DsMood.SECONDARY,
+            icon = AppIcon.TACTICAL,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
