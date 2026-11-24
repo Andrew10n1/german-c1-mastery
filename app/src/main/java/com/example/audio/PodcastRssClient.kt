@@ -69,7 +69,7 @@ object PodcastRssClient {
             id = "dlf_der_tag",
             name = "Deutschlandfunk · Der Tag",
             categoryDe = "Gesellschaft, Politik & Goethe-C1-Debatte",
-            rssUrl = "https://www.deutschlandfunk.de/der-tag-100.xml",
+            rssUrl = "https://www.deutschlandfunk.de/podcast-104.xml",  // verified live 2026-11-24; old der-tag-100.xml returns 404
             websiteUrl = "https://www.deutschlandfunk.de/der-tag-100.html"
         ),
         PodcastFeedSpec(
