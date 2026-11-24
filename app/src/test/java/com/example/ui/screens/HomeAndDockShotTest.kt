@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.example.ROUTE_FORTSCHRITT
@@ -37,7 +39,7 @@ class HomeAndDockShotTest : BeatShotTestBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Offen", substring = true, useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithText("Offen", substring = true, useUnmergedTree = true).assertCountEquals(2)
         shot("home_score_no_evidence")
     }
 
