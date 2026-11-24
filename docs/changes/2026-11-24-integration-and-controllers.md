@@ -40,9 +40,45 @@
   and `generateSpeechWithModel()`; `generateSpeech()` retries on 503/429 across the chain,
   mirroring the text fallback.
 
+### In-app study card for video / podcast / reference sources (§12)
+- `ExploreScreen` now routes VIDEO, PODCAST and LEARNING_REFERENCE resources to an in-app
+  `ResourceStudyCard` instead of only opening the browser. The curated German fields
+  (`summaryDe`, `roleDe`, `sessionUseDe`) render via `TappableGermanText` so a tap translates
+  the word and the existing `WordMeaningSheet` saves it to the vocab training list. The external
+  source stays one tap away; no video transcript is fabricated (providers expose none).
+
+### AI-voice playback for blank-feed missions (§11/§15)
+- `HybridC1AudioController.speakMissionTranscript()` synthesizes speech from a mission's
+  clearly-labelled fictional transcript in cached chunks (`playLocalWavSequence`).
+  `VisualSessionBeat.renderVisualMediaBeat` now shows a "KI-HÖRBEISPIEL" card with play/stop,
+  loading and progress for missions that have no real feed, honest about being AI-generated
+  (not authentic radio). The transcript remains tappable for translation + vocab saving.
+- Fixed DLF "Der Tag" feed URL in `PodcastRssClient` (old `der-tag-100.xml` returned 404;
+  now uses the verified `podcast-104.xml`).
+
+### Connected daily session + AI Coach Debrief (owner spec 24 Nov, MASTER-SPEC §7.8–7.20)
+- New `domain/engine/DailySessionPlanner.kt`: pure engine for the seven-phase loop
+  (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor.
+  Duration variants 15/25/35/45–60 with exact phase budgets, six session profiles with time
+  reallocation, weekly rhythm with adaptive override, and the 30/25/20/15/10 weighted selection
+  with a "do not overcorrect" rule (a single weak observation is halved).
+- `DailySessionBeat` gains `sessionPhase`, `sessionProfileId`, `sessionObjectiveDe`,
+  `sessionAnchorId`. `StintSequenceOptimizer` stamps these via the planner after EVPM ranking —
+  metadata only, ordering unchanged.
+- `domain/engine/CoachDebriefEngine.kt`: evidence-based debrief with the six feedback elements,
+  a visible "Mein Plan für dich", and `applyResponse` for Ja/Anpassen/Feedback — recalculates the
+  plan without dropping learning data and reframes disagreement as retrieval failure.
+- `PostSessionAdaptationSummary.coachDebrief`; dedicated `CoachDebriefScreen` + `ROUTE_DEBRIEF`
+  navigation, opened from a CTA on `StintCompletedCard`. `MainViewModel.recordCoachPlanResponse`
+  logs the response and rebuilds the next session on adjustment.
+- Spec added as MASTER-SPEC §7.8–7.20 and traceability rows marked NOT ASSESSED/PARTIAL pending
+  device verification.
+
 ## Verification
 - `:app:compileDebugKotlin` — BUILD SUCCESSFUL.
-- `:app:testDebugUnitTest` — BUILD SUCCESSFUL: 500 tests, 0 failures, 0 errors, 46 skipped.
+- `:app:testDebugUnitTest` — BUILD SUCCESSFUL: **518 tests, 0 failures, 0 errors, 46 skipped**
+  (added `DailySessionPlannerTest` 9 tests, `CoachDebriefEngineTest` 6 tests,
+  `ConnectedSessionMetadataTest` 3 tests).
 - `:app:assembleDebug` — reaches `:app:validateSigningDebug` then fails only because
   `debug.keystore` is absent at repo root (pre-existing signing prerequisite documented in
   README). Provide the debug/production keystore to assemble the APK.

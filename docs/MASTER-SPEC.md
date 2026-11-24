@@ -723,6 +723,138 @@ The completion screen must not be a meaningless score screen.
 
 ---
 
+## 7.8–7.14 The connected daily session (owner instruction, 24 Nov 2026; added by Instinct)
+
+The daily session is the **core learning experience of the app**, not a playlist of unrelated
+exercises. It must feel like a personalized German immersion session where one topic, one
+authentic anchor and one learning objective connect every activity. The learner finishes having
+understood something interesting, acquired useful German and used it themselves. This refines
+7.1–7.7 above; where a detail conflicts, this subsection wins.
+
+### 7.8 The seven-phase learning loop
+
+ONE TOPIC · MULTIPLE SKILLS · ONE CONNECTED EXPERIENCE. Every session is assembled around one
+topic and one authentic content anchor, then runs these phases:
+
+1. **ENTDECKEN / Discover** — visual introduction, one provocative question, 2–3 sentences of
+   context, one prediction prompt. Max 3 min. No lecture, no vocab list, no AI article, no filler.
+2. **INPUT / Lesen–Verstehen** — one authentic article, excerpt, podcast segment or interview.
+   Uninterrupted reading first; tap-to-explain, save expression, optional translation/audio.
+   A short comprehension task answered from the text, not general knowledge. Do not mine vocab
+   every 10 seconds.
+3. **SPRACHGEFÜHL / Language** — 3–5 high-value expressions from the anchor (collocations,
+   verb+preposition, idiomatic, modal particles, register) plus 2–3 previously learned ones.
+   For each: understand → recognize → retrieve (hidden) → produce in a personal sentence.
+4. **HÖREN / Listen** — real spoken German related to the same topic, not the article read aloud.
+   First listen global meaning, second listen focus (argument/attitude/implication), transcript
+   only after an attempt. Adaptive: stronger → more speed/less support; weaker → shorter chunks.
+5. **PRODUZIEREN / Produce** — learner generates language independently: spontaneous response,
+   opinion, roleplay, retelling, discussion or transfer. Prompt requires using today's language
+   and a personal example. No full model answer before the attempt. AI follow-up is based on the
+   learner's actual answer, not a fixed script.
+6. **VERBESSERN / Refine** — AI identifies the 2–3 most valuable improvements, distinguishing
+   incorrect / understandable-but-unnatural / correct-but-imprecise / stylistically weak / already
+   natural. Learner must reformulate using one improvement. Correction without reuse is passive.
+7. **RETAIN / Retrieve** — a few meaningful retrieval questions from today's expressions, recent
+   mistakes, forgotten vocab and grammar patterns. Reveal answer only after an attempt. Not 20
+   flashcards.
+
+Not every day needs seven equally sized sections; this is a framework, not a rigid checklist.
+Emphasis shifts by profile (7.10) while the structure stays familiar.
+
+### 7.9 Duration variants
+
+15 / 25 / 35 / 45–60 min selectable. Default 35 min with phase budgets: Discover 3, Read 8,
+Language 6, Listen 6, Produce 8, Refine 4. The 15-min session is its own complete loop
+(Input → Learn → Produce → Feedback → Retrieve), not a truncated 35-min session.
+
+### 7.10 Session profiles
+
+READING-FOCUSED, LISTENING-FOCUSED, SPEAKING-FOCUSED, WRITING-FOCUSED, SPRACHGEFÜHL, and
+REAL-LIFE IMMERSION. Profiles reallocate phase time (e.g. Listening-focused gives Listen 12,
+Read 5, Produce 7; Speaking-focused gives Produce 14, Read 5). Profiles are selected and blended
+by the adaptive engine, not fixed weekdays.
+
+### 7.11 Planner inputs and weights
+
+Before the session starts, a Daily Session Planner selects: topic, authentic source, primary and
+secondary skill, activity sequence, difficulty and review items from learner skill profile,
+recent performance, current weaknesses, due vocabulary, recent mistakes, preferred topics,
+previously consumed content, available authentic material, selected duration and weekly emphasis.
+Initial design weights: weaknesses 30%, recent performance/recurring mistakes 25%, spaced
+repetition due 20%, weekly skill focus 15%, interests/topic diversity 10%. Tune from observed
+outcomes. **Do not overcorrect**: a single poor listening result must not produce seven listening
+sessions; distinguish recurring weakness, hard source, unfamiliar topic, temporary dip and speech
+type, and respond proportionally.
+
+### 7.12 Weekly rhythm versus adaptation
+
+Default light preference: MO Sprachgefühl, DI Hören, MI Sprechen, DO Beruf & Studium,
+FR Schreiben & Präzision, SA Immersion, SO Review & Adapt. The weekly rhythm prevents monotony;
+**adaptive need always overrides** it — if listening is weak, train listening before Tuesday.
+
+### 7.13 Authenticity and connectedness
+
+One authentic source anchors the session. Content selection uses topic, interests, difficulty,
+length, previous exposure, weaknesses, availability and duration. Reading/listening come from real
+publishers (or honestly labelled original material) and relate to the same topic. No fabricated
+sources or transcripts; when a provider exposes no transcript, say so rather than invent one.
+
+### 7.14 Anti-patterns (explicitly forbidden)
+
+Seven unrelated mini-games; vocab lists detached from context; AI-generated texts every day;
+15 comprehension questions after a reading; listening to the same text already read; random
+grammar exercises; repetitive prompts; model answers shown before an attempt; correcting every
+sentence; repeating mastered vocab to fill time; forcing every skill equally daily; a rigid
+non-adaptive sequence; fake C1 scores and meaningless progress metrics.
+
+---
+
+## 7.15–7.20 AI Coach Debrief (owner instruction, 24 Nov 2026; added by Instinct)
+
+The daily session must not end with a score screen. It closes with a **dedicated AI Coach
+Debrief screen** after every completed session. The learner leaves with (1) a clear understanding
+of how they performed, (2) one or two specific things to improve, and (3) a transparent plan of
+exactly how the app will respond next. The coach's power move is: *"I understand where you're
+improving, where you're struggling, and what we're going to do about it next."*
+
+### 7.15 Flow
+LEARN (complete session) → ASSESS (analyze evidence) → COACH DEBRIEF (strengths/weaknesses)
+→ ADAPT (what changes) → NEXT SESSION PLAN (what comes next and why).
+
+### 7.16 Evidence-based, never generic
+The coach evaluates from the learner's actual session evidence — never "Great job, keep going."
+It assesses only skills with evidence that day: speaking (fluency, naturalness, precision, vocab,
+grammar, spontaneity), listening (main idea, details, inference, intention, connected speech),
+vocabulary (recognition, recall, contextual use, collocations), grammar (accuracy, automaticity,
+recurring errors), writing (clarity, coherence, register, precision), Sprachgefühl (idioms,
+collocations, particles). If the learner did not speak, no speaking assessment is invented.
+
+### 7.17 Six feedback elements (concise)
+Strength (with evidence) · Weakness · Pattern (recurring vs new) · Correction (1–2 examples) ·
+Retention (what to revisit) · Action (what the coach changes next).
+
+### 7.18 "Mein Plan für dich" — visible adaptation
+The coach explicitly explains its decision: more spontaneous reactions, re-train 3 expressions,
+deepen Listening with shorter/faster audio, stop re-drilling a mastered structure. The learner
+sees what was noticed, why, what will change, and what is different tomorrow. The coach must not
+silently change the curriculum.
+
+### 7.19 Learner can respond
+"Passt dieser Plan für dich?" with Ja / Anpassen / Feedback zum Feedback geben. "Anpassen" lets
+the learner request more speaking, less grammar, harder/easier content, professional vs everyday
+German, different topics, shorter sessions, or no repetition of a skill — the coach recalculates
+the next session **without losing actual learning data**. Disagreement distinguishes temporary
+retrieval failure from a genuine knowledge gap and can revise the assessment.
+
+### 7.20 Data after the session + daily vs weekly
+Evidence updates vocabulary memory, skill profile, weakness patterns and the learning plan;
+accumulate across sessions — one bad answer must not dramatically shift an estimate. Daily
+debrief = today's strengths/mistakes/vocab/plan; weekly review = trends, persistent weaknesses,
+retention, next-week strategy. Both are core, not hidden analytics pages.
+
+---
+
 08. SESSION PLAYER: VISUAL AND INTERACTION REQUIREMENTS
 
 8.1 Shared player shell

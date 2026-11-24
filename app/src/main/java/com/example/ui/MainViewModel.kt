@@ -2306,6 +2306,24 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** Learner responded to the AI Coach Debrief (§7.19). Plan changes are logged; data untouched. */
+    fun recordCoachPlanResponse(accepted: Boolean, changes: List<String>, disagreement: String?) {
+        com.example.diagnostics.FunnelLog.log(
+            java.io.File(getApplication<Application>().filesDir, "diagnostics"),
+            "coach_debrief_response",
+            mapOf(
+                "accepted" to accepted,
+                "changes" to changes.joinToString("|"),
+                "disagreement" to disagreement
+            )
+        )
+        if (!accepted) {
+            // "Anpassen" recalculates the next session WITHOUT discarding evidence:
+            // bump the stint offset so the planner rebuilds from the same learner model.
+            stintOffsetFlow.value += 1
+        }
+    }
+
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
         C1CurriculumRepository.getInstance().getGoetheSpeakingScenarios()
 

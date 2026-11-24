@@ -101,6 +101,8 @@ data class GermanLearningResource(
     val preferOriginal: Boolean = false,
     val licenceUrl: String? = null,
     val companionUrl: String? = null,
+    /** Live RSS feed id when this resource was produced from a feed; enables in-app playback. */
+    val podcastFeedId: String? = null,
     // Topic image for visual-first cards (the owner's visual rule: real imagery,
     // not icon bands). Curated entries may pin a known-good image; feed items
     // fill it from og:image at fetch time. No licenceUrl/credit, no render.
@@ -558,6 +560,7 @@ object GermanLearningResourceDiscovery {
                                 sourceTags = feed.sourceTags,
                                 practiceTier = feed.practiceTier,
                                 preferOriginal = feed.preferOriginal,
+                                podcastFeedId = com.example.audio.PodcastRssClient.feedForConfigId(feed.id)?.id,
                                 sourceTextContextDe = decodeText(sourceText.toString())
                                     .take(MAX_SOURCE_CONTEXT_CHARS)
                                     .takeIf { it.isNotBlank() }

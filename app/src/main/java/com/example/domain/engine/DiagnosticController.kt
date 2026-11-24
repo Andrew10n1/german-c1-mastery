@@ -4281,7 +4281,46 @@ class DiagnosticController(
             createdAt = now
         )
 
+        // --- AI Coach Debrief (owner spec 24 Nov, §7.15–7.20) ---
+        // Built only from this session's real scored observations. Skills with no
+        // evidence are absent — the coach never invents an assessment.
+        val coachObservations = scoredObservations
+            .mapNotNull { obs ->
+                val skill = C1SkillDomain.fromId(obs.skillId) ?: C1SkillDomain.fromId(obs.pillarId)
+                if (skill == null || obs.scorePercent == null) return@mapNotNull null
+                val recurring = dao.getPreviousComparableLearningObservation(
+                    taskType = obs.taskType, itemVersion = obs.itemVersion, beforeTime = sessionStartedAtMs
+                )?.scorePercent?.let { it < 70 } == true
+                CoachObservation(
+                    skill = skill,
+                    scorePercent = obs.scorePercent,
+                    recurring = recurring,
+                    noteDe = obs.taskType.replace('_', ' ').lowercase()
+                )
+            }
+            .groupBy { it.skill }
+            .map { (skill, list) -> CoachObservation(
+                skill = skill,
+                scorePercent = list.mapNotNull { it.scorePercent }.average().roundToInt(),
+                recurring = list.any { it.recurring },
+                noteDe = list.firstOrNull { it.noteDe.isNotBlank() }?.noteDe.orEmpty()
+            ) }
+        // Expressions that were queried in SRS recall but not scored well today.
+        val unresolvedExpressions = retentionObservations
+            .filter { (it.scorePercent ?: 0) < 70 }
+            .map { it.itemVersion }
+            .take(5)
+            .distinct()
+        val debrief = CoachDebriefEngine.build(
+            sessionTitleDe = "Session · $focusPillar",
+            durationMinutes = plannedDurationMinutes,
+            observations = coachObservations,
+            unresolvedExpressions = unresolvedExpressions,
+            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title }
+        )
+
         return PostSessionAdaptationSummary(
+            coachDebrief = debrief,
             completedSectorsCount = completedSectorsCount,
             sessionAccuracyPercent = sessionAcc,
             medianLatencySeconds = medianSec,

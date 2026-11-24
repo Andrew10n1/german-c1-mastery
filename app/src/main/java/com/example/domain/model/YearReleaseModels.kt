@@ -223,5 +223,7 @@ data class PostSessionAdaptationSummary(
     val strongestPillarLabel: String = "",
     val unresolvedMistakesCount: Int = 0,
     val automaticityVerdictDe: String = "",
-    val controllerDecisionHeadlineDe: String = ""
+    val controllerDecisionHeadlineDe: String = "",
+    /** Evidence-based AI Coach Debrief shown after the session (§7.15–7.20). */
+    val coachDebrief: com.example.domain.engine.CoachDebrief? = null
 )

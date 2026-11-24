@@ -250,6 +250,13 @@ data class DailySessionBeat(
     // Renders only with its credit line; icon band is the honest fallback.
     val anchorImageUrl: String? = null,
     val anchorImageCreditDe: String? = null,
+    // Connected daily session (owner spec 24 Nov, §7.8–7.14): each beat carries
+    // its phase in the one-topic learning loop, the session objective and the
+    // authentic anchor id that ties reading/listening/vocabulary together.
+    val sessionPhase: SessionPhase? = null,
+    val sessionProfileId: String? = null,
+    val sessionObjectiveDe: String? = null,
+    val sessionAnchorId: String? = null,
     // Truth in module offers (item 23 follow-up): an SRS beat offers the target
     // pillar's curriculum module only when a genuine curriculum or AI card of
     // that pillar drives the slice. A slice whose only targetPillar members are

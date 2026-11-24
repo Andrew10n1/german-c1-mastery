@@ -1824,18 +1824,57 @@ internal fun renderVisualMediaBeat(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-            } else when (phase) {
-                0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                else -> {
-                    TappableGermanText(
-                        text = mission.transcriptDe,
-                        onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
-                        style = DsReadingBody,
-                        color = palette.textPrimary
-                    )
-                    mission.comprehensionProbes.forEach { probe ->
-                        MediaProbeCard(probe = probe, pillarColor = pillarColor)
+            } else {
+                // No real feed: offer AI-generated speech from the (fictional)
+                // transcript so the learner can still listen, then tap words in
+                // the transcript for translation + vocab saving. Honest label.
+                if (audioController != null) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(1.dp, palette.borderStroke)
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("KI-HÖRBEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                            Text(
+                                "Dieses Hörbeispiel ist eine KI-Stimme aus einem fiktiven Übungstext – kein echter Rundfunkbeitrag.",
+                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                            )
+                            DsGlowButton(
+                                text = if (audioController.activeKey?.startsWith("mis_") == true && audioController.isPlaying)
+                                    "KI-Stimme stoppen" else "KI-Stimme abspielen",
+                                onClick = { audioController.speakMissionTranscript(mission.transcriptDe, mission.id) },
+                                mood = DsMood.PRIMARY
+                            )
+                            if (audioController.isLoading && audioController.activeKey?.startsWith("mis_") == true) {
+                                Text("KI-Stimme wird erzeugt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                            audioController.errorMessage?.takeIf { audioController.activeKey?.startsWith("mis_") == true }?.let { err ->
+                                Text(err, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                            }
+                            if (audioController.activeKey?.startsWith("mis_") == true && audioController.durationMs > 0) {
+                                LinearProgressIndicator(
+                                    progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        }
+                    }
+                }
+                when (phase) {
+                    0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    else -> {
+                        TappableGermanText(
+                            text = mission.transcriptDe,
+                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
+                            style = DsReadingBody,
+                            color = palette.textPrimary
+                        )
+                        mission.comprehensionProbes.forEach { probe ->
+                            MediaProbeCard(probe = probe, pillarColor = pillarColor)
+                        }
                     }
                 }
             }

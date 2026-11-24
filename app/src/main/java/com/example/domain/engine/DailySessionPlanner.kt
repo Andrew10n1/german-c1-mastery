@@ -1,0 +1,294 @@
+package com.example.domain.engine
+
+import com.example.domain.model.C1SkillDomain
+
+/**
+ * The connected daily session (owner spec 24 Nov 2026, MASTER-SPEC §7.8–7.14).
+ *
+ * A session is NOT a playlist of exercises. It is generated around one topic and one
+ * authentic anchor, then runs one connected learning loop:
+ * Discover → Input → Language → Listen → Produce → Refine → Retain.
+ *
+ * This is pure domain logic: it decides profile, phase budgets, and which skill to
+ * emphasize. It has no Android/Compose dependencies so it can be unit tested.
+ */
+
+enum class SessionPhase(val id: String, val labelDe: String, val purposeDe: String) {
+    DISCOVER("discover", "Entdecken", "Neugier wecken und Vorwissen aktivieren"),
+    INPUT("input", "Lesen / Verstehen", "Authentisches Deutsch verstehen"),
+    LANGUAGE("language", "Sprachgefühl", "Nutzbare Ausdrücke und Muster erwerben"),
+    LISTEN("listen", "Hören", "Echtes gesprochenes Deutsch verstehen"),
+    PRODUCE("produce", "Produzieren", "Sprache aktiv und selbstständig verwenden"),
+    REFINE("verbessern", "Verbessern", "Fehler in Lernfortschritt verwandeln"),
+    RETAIN("retain", "Behalten", "Abruf und künftige Wiederholung");
+
+    companion object {
+        val LOOP: List<SessionPhase> = entries
+    }
+}
+
+enum class SessionProfile(val id: String, val labelDe: String) {
+    BALANCED("balanced", "Ausgewogen"),
+    READING("reading", "Lesefokus"),
+    LISTENING("listening", "Hörfokus"),
+    SPEAKING("speaking", "Sprechfokus"),
+    WRITING("writing", "Schreibfokus"),
+    SPRACHGEFUEHL("sprachgefuehl", "Sprachgefühl"),
+    IMMERSION("immersion", "Real-Life Immersion");
+
+    companion object {
+        /** Light weekly rhythm (§7.12). Adaptive need always overrides it. */
+        fun forWeekday(javaDay: Int): SessionProfile = when (javaDay) {
+            java.util.Calendar.MONDAY -> SPRACHGEFUEHL
+            java.util.Calendar.TUESDAY -> LISTENING
+            java.util.Calendar.WEDNESDAY -> SPEAKING
+            java.util.Calendar.THURSDAY -> READING // Beruf & Studium
+            java.util.Calendar.FRIDAY -> WRITING
+            java.util.Calendar.SATURDAY -> IMMERSION
+            java.util.Calendar.SUNDAY -> BALANCED // Review & Adapt
+            else -> BALANCED
+        }
+
+        fun fromId(id: String?): SessionProfile = entries.find { it.id == id } ?: BALANCED
+    }
+}
+
+enum class SessionDuration(val minutes: Int) {
+    QUICK_15(15), COMPACT_25(25), STANDARD_35(35), DEEP_45(45), IMMERSION_60(60);
+
+    companion object {
+        fun fromMinutes(minutes: Int): SessionDuration = entries.minByOrNull { kotlin.math.abs(it.minutes - minutes) } ?: STANDARD_35
+    }
+}
+
+/** One phase of a generated session with its time budget and concrete objective. */
+data class SessionPhasePlan(
+    val phase: SessionPhase,
+    val minutes: Int,
+    val objectiveDe: String,
+    val anchorRef: String? = null
+)
+
+/** Evidence used to weight the planner (§7.11). Scores are 0f..1f. */
+data class PlannerInput(
+    val duration: SessionDuration = SessionDuration.STANDARD_35,
+    val weeklyProfile: SessionProfile = SessionProfile.BALANCED,
+    val weaknessScores: Map<C1SkillDomain, Float> = emptyMap(),
+    /** Number of recent observations backing each weakness. 1 = temporary dip, 2+ = recurring. */
+    val weaknessEvidenceCounts: Map<C1SkillDomain, Int> = emptyMap(),
+    val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
+    val dueSrsRatio: Float = 0f,
+    val interestScores: Map<String, Float> = emptyMap()
+)
+
+/** The generated session blueprint. */
+data class DailySessionBlueprint(
+    val topic: String,
+    val anchorId: String,
+    val anchorType: String,
+    val profile: SessionProfile,
+    val duration: SessionDuration,
+    val primarySkill: C1SkillDomain,
+    val secondarySkill: C1SkillDomain,
+    val phases: List<SessionPhasePlan>,
+    val reviewItemIds: List<String>,
+    val objectiveDe: String
+) {
+    val totalMinutes: Int get() = phases.sumOf { it.minutes }
+}
+
+object DailySessionPlanner {
+
+    /** Weights from §7.11 (design defaults, tunable from outcomes). */
+    private const val W_WEAKNESS = 0.30f
+    private const val W_RECENT = 0.25f
+    private const val W_SRS = 0.20f
+    private const val W_WEEKLY = 0.15f
+    private const val W_INTEREST = 0.10f
+
+    /** Standard 35-min phase budgets (§7.9). RETAIN is integrated (0 extra min). */
+    private val STANDARD_BUDGET = mapOf(
+        SessionPhase.DISCOVER to 3,
+        SessionPhase.INPUT to 8,
+        SessionPhase.LANGUAGE to 6,
+        SessionPhase.LISTEN to 6,
+        SessionPhase.PRODUCE to 8,
+        SessionPhase.REFINE to 4,
+        SessionPhase.RETAIN to 0
+    )
+
+    /** 15-min complete short loop: Input → Learn → Produce → Feedback → Retrieve. */
+    private val QUICK_BUDGET = mapOf(
+        SessionPhase.DISCOVER to 1,
+        SessionPhase.INPUT to 4,
+        SessionPhase.LANGUAGE to 3,
+        SessionPhase.LISTEN to 0,
+        SessionPhase.PRODUCE to 4,
+        SessionPhase.REFINE to 2,
+        SessionPhase.RETAIN to 1
+    )
+
+    /** Profile reallocations for a 35-min session; each sums to 35. */
+    private val PROFILE_BUDGETS: Map<SessionProfile, Map<SessionPhase, Int>> = mapOf(
+        SessionProfile.BALANCED to STANDARD_BUDGET,
+        SessionProfile.READING to mapOf(
+            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 12, SessionPhase.LANGUAGE to 8,
+            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 5, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+        ),
+        SessionProfile.LISTENING to mapOf(
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 5,
+            SessionPhase.LISTEN to 12, SessionPhase.PRODUCE to 7, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+        ),
+        SessionProfile.SPEAKING to mapOf(
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 5,
+            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 14, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+        ),
+        SessionProfile.WRITING to mapOf(
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 7, SessionPhase.LANGUAGE to 6,
+            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 12, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+        ),
+        SessionProfile.SPRACHGEFUEHL to mapOf(
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 6, SessionPhase.LANGUAGE to 11,
+            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 8, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+        ),
+        SessionProfile.IMMERSION to mapOf(
+            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 9, SessionPhase.LANGUAGE to 5,
+            SessionPhase.LISTEN to 9, SessionPhase.PRODUCE to 6, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+        )
+    )
+
+    /**
+     * Choose the dominant skill by weighted score. A weakness backed by only one recent
+     * observation is treated as a temporary dip (§7.11 "do not overcorrect") — its weight is
+     * halved so a single bad result cannot dominate the next sessions.
+     */
+    fun primarySkill(input: PlannerInput): C1SkillDomain {
+        val skills = C1SkillDomain.entries
+        val weeklySkill = weeklySkillFor(input.weeklyProfile)
+        fun score(skill: C1SkillDomain): Float {
+            val rawWeakness = input.weaknessScores[skill] ?: 0f
+            val evidence = input.weaknessEvidenceCounts[skill] ?: 0
+            val weakness = if (evidence >= 2) rawWeakness else rawWeakness * 0.5f
+            val recent = input.recentPerformanceScores[skill] ?: 0f
+            val srs = if (skill == C1SkillDomain.VOCABULARY) input.dueSrsRatio else 0f
+            val weekly = if (skill == weeklySkill) 1f else 0f
+            val interest = input.interestScores[skill.name] ?: 0f
+            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY + interest * W_INTEREST
+        }
+        return skills.maxByOrNull { score(it) } ?: C1SkillDomain.READING
+    }
+
+    private fun weeklySkillFor(profile: SessionProfile): C1SkillDomain = when (profile) {
+        SessionProfile.READING -> C1SkillDomain.READING
+        SessionProfile.LISTENING -> C1SkillDomain.LISTENING
+        SessionProfile.SPEAKING -> C1SkillDomain.SPEAKING
+        SessionProfile.WRITING -> C1SkillDomain.WRITING
+        SessionProfile.SPRACHGEFUEHL -> C1SkillDomain.GRAMMAR
+        SessionProfile.IMMERSION -> C1SkillDomain.PRAGMATICS
+        SessionProfile.BALANCED -> C1SkillDomain.READING
+    }
+
+    /** Profile chosen when adaptivity points to a skill: the profile that trains it hardest. */
+    fun profileForSkill(skill: C1SkillDomain, fallback: SessionProfile): SessionProfile = when (skill) {
+        C1SkillDomain.READING -> SessionProfile.READING
+        C1SkillDomain.LISTENING -> SessionProfile.LISTENING
+        C1SkillDomain.SPEAKING -> SessionProfile.SPEAKING
+        C1SkillDomain.WRITING -> SessionProfile.WRITING
+        C1SkillDomain.GRAMMAR, C1SkillDomain.VOCABULARY -> SessionProfile.SPRACHGEFUEHL
+        C1SkillDomain.PRAGMATICS, C1SkillDomain.TRANSFER -> SessionProfile.IMMERSION
+        else -> fallback
+    }
+
+    /** Phase minutes for a profile at a given duration, always summing to duration.minutes. */
+    fun phaseBudgets(profile: SessionProfile, duration: SessionDuration): Map<SessionPhase, Int> {
+        val base = PROFILE_BUDGETS[profile] ?: STANDARD_BUDGET
+        if (duration == SessionDuration.QUICK_15) {
+            // Quick session is its own loop; shift its extra minute into the profile's focus.
+            val focused = focusPhaseOf(profile)
+            return QUICK_BUDGET.toMutableMap().apply { this[focused] = (this[focused] ?: 0) }
+        }
+        if (duration == SessionDuration.STANDARD_35) return base
+        // Scale the 35-min profile budget to the requested duration, preserving proportions,
+        // then fix the remainder on the focus phase so the total is exact.
+        val target = duration.minutes
+        val baseTotal = base.values.sum().coerceAtLeast(1)
+        val scaled = base.mapValues { (phase, min) ->
+            (min.toFloat() * target / baseTotal).toInt().coerceAtLeast(if (phase == SessionPhase.RETAIN) 0 else 0)
+        }.toMutableMap()
+        var diff = target - scaled.values.sum()
+        val focus = focusPhaseOf(profile)
+        while (diff != 0) {
+            val step = if (diff > 0) 1 else -1
+            val candidate = if (step > 0) focus else SessionPhase.entries.filter { (scaled[it] ?: 0) > 0 }.maxByOrNull { scaled[it] ?: 0 } ?: focus
+            val next = (scaled[candidate] ?: 0) + step
+            if (next >= 0) {
+                scaled[candidate] = next
+                diff -= step
+            } else {
+                scaled[focus] = (scaled[focus] ?: 0) + diff
+                break
+            }
+        }
+        return scaled
+    }
+
+    private fun focusPhaseOf(profile: SessionProfile): SessionPhase = when (profile) {
+        SessionProfile.READING -> SessionPhase.INPUT
+        SessionProfile.LISTENING -> SessionPhase.LISTEN
+        SessionProfile.SPEAKING, SessionProfile.WRITING -> SessionPhase.PRODUCE
+        SessionProfile.SPRACHGEFUEHL -> SessionPhase.LANGUAGE
+        SessionProfile.IMMERSION -> SessionPhase.LISTEN
+        SessionProfile.BALANCED -> SessionPhase.PRODUCE
+    }
+
+    /**
+     * Assemble the blueprint. `anchorId`/`anchorType` tie reading, listening and vocabulary
+     * to one authentic topic so the session is one connected experience (§7.13).
+     */
+    fun build(
+        topic: String,
+        anchorId: String,
+        anchorType: String,
+        input: PlannerInput,
+        reviewItemIds: List<String> = emptyList()
+    ): DailySessionBlueprint {
+        val primary = primarySkill(input)
+        val secondary = C1SkillDomain.entries.filter { it != primary }
+            .maxByOrNull { (input.recentPerformanceScores[it] ?: 0f) + (input.weaknessScores[it] ?: 0f) }
+            ?: C1SkillDomain.VOCABULARY
+        // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
+        val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
+        else input.weeklyProfile
+        val budgets = phaseBudgets(profile, input.duration)
+        val phases = SessionPhase.LOOP.map { phase ->
+            SessionPhasePlan(
+                phase = phase,
+                minutes = budgets[phase] ?: 0,
+                objectiveDe = objectiveFor(phase, topic),
+                anchorRef = if (phase in setOf(SessionPhase.INPUT, SessionPhase.LISTEN, SessionPhase.LANGUAGE)) anchorId else null
+            )
+        }
+        return DailySessionBlueprint(
+            topic = topic,
+            anchorId = anchorId,
+            anchorType = anchorType,
+            profile = profile,
+            duration = input.duration,
+            primarySkill = primary,
+            secondarySkill = secondary,
+            phases = phases,
+            reviewItemIds = reviewItemIds,
+            objectiveDe = "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
+        )
+    }
+
+    private fun objectiveFor(phase: SessionPhase, topic: String): String = when (phase) {
+        SessionPhase.DISCOVER -> "Neugier auf „$topic“ wecken und Vorwissen aktivieren."
+        SessionPhase.INPUT -> "Einen authentischen Text zu „$topic“ verstehen."
+        SessionPhase.LANGUAGE -> "3–5 wertvolle Ausdrücke aus der Quelle aktiv aufnehmen."
+        SessionPhase.LISTEN -> "Echtes gesprochenes Deutsch zum gleichen Thema verstehen."
+        SessionPhase.PRODUCE -> "Eigene Meinung zu „$topic“ mit heute gelernten Ausdrücken formulieren."
+        SessionPhase.REFINE -> "Zwei bis drei wertvolle Verbesserungen in eine neue Fassung übernehmen."
+        SessionPhase.RETAIN -> "Ausdrücke und Muster aus dem Gedächtnis abrufen."
+    }
+}

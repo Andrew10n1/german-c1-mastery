@@ -133,6 +133,90 @@ class HybridC1AudioController(
         }
     }
 
+    /**
+     * Play a mission's (AI-fictional) transcript as synthesized speech.
+     * This is never authentic radio audio — caller labels it as KI-generiert.
+     */
+    fun speakMissionTranscript(transcript: String, missionId: String, speed: Float = playbackSpeed) {
+        val trimmed = transcript.trim()
+        if (trimmed.isEmpty()) return
+        // Chunk very long transcripts so a single TTS request stays within limits.
+        val chunks = trimmed.chunked(900)
+        val key = "mis_${sha256(missionId + "_" + chunks.hashCode().toString())}"
+        if (isPlaying && activeKey == key) {
+            stop()
+            return
+        }
+        activeJob?.cancel()
+        errorMessage = null
+        activeJob = scope.launch {
+            isLoading = true
+            isPodcastStream = false
+            activeKey = key
+            engineBadge = "KI-Stimme · fiktives Hörbeispiel"
+            try {
+                val files = chunks.map { getOrGenerateSingleVoiceWav(it) }
+                playLocalWavSequence(files, speed)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Mission transcript audio generation failed", e)
+                isPlaying = false
+                errorMessage = "KI-Stimme nicht verfügbar (${e.localizedMessage ?: "Netzwerk oder API-Key prüfen"})."
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+    /** Play several local WAV files back-to-back from the beginning. */
+    private fun playLocalWavSequence(files: List<File>, speed: Float) {
+        if (files.isEmpty()) return
+        if (files.size == 1) {
+            playLocalWavFile(files.first(), speed)
+            return
+        }
+        var index = 0
+        fun playNext() {
+            val file = files[index]
+            val player = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .build()
+                )
+                setDataSource(file.absolutePath)
+                setOnPreparedListener { mp ->
+                    runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
+                    this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
+                    this@HybridC1AudioController.isLoading = false
+                    this@HybridC1AudioController.isPlaying = true
+                    mp.start()
+                }
+                setOnCompletionListener {
+                    index++
+                    if (index < files.size) playNext()
+                    else {
+                        this@HybridC1AudioController.isPlaying = false
+                        this@HybridC1AudioController.positionMs = 0
+                        this@HybridC1AudioController.progressJob?.cancel()
+                    }
+                }
+                setOnErrorListener { _, what, extra ->
+                    Log.e(TAG, "Mission WAV sequence error what=$what extra=$extra")
+                    this@HybridC1AudioController.isPlaying = false
+                    this@HybridC1AudioController.isLoading = false
+                    this@HybridC1AudioController.errorMessage = "Audiowiedergabe fehlgeschlagen."
+                    true
+                }
+                prepareAsync()
+            }
+            mediaPlayer = player
+        }
+        playNext()
+    }
+
     fun togglePodcastStream(
         episode: PodcastEpisodeItem,
         speed: Float = 1.0f

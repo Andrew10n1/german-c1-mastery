@@ -1,0 +1,160 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ui.ds.accentFor
+import com.example.domain.engine.CoachDebrief
+import com.example.domain.engine.CoachDebriefEngine
+import com.example.domain.engine.CoachPlanItem
+import com.example.domain.engine.LearnerResponse
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
+import com.example.ui.theme.LocalVibePalette
+
+/**
+ * Dedicated AI Coach Debrief after every completed daily session (§7.15–7.20).
+ * Shows six evidence-based feedback elements, the visible "Mein Plan für dich",
+ * and lets the learner accept, adjust, or disagree — without losing data.
+ */
+@Composable
+fun CoachDebriefScreen(
+    debrief: CoachDebrief,
+    onAccept: () -> Unit,
+    onAdjust: (List<String>) -> Unit,
+    onDisagree: (String) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var current by remember { mutableStateOf(debrief) }
+    var showAdjust by remember { mutableStateOf(false) }
+    var showDisagree by remember { mutableStateOf(false) }
+    var chosenChanges by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var disagreeText by remember { mutableStateOf("") }
+
+    LaunchedEffect(debrief) { current = debrief }
+
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        // Header
+        DsCard {
+            Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
+            Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+            Text("${current.durationMinutes} Minuten · ${current.sessionTitleDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        }
+
+        // Six feedback elements, concise
+        DsCard {
+            DsSectionHeader(title = "DEIN COACH-FEEDBACK")
+            FeedbackRow("DEIN STÄRKSTER MOMENT", current.feedback.strength, DsMood.SUCCESS, palette)
+            current.feedback.weakness?.let { FeedbackRow("DARAN ARBEITEN WIR", it, DsMood.DANGER, palette) }
+            FeedbackRow("MUSTER", current.feedback.pattern, DsMood.PRIMARY, palette)
+            current.feedback.correction?.takeIf { it.isNotBlank() }?.let { FeedbackRow("KORREKTUR", it, DsMood.PRIMARY, palette) }
+            current.feedback.retention?.takeIf { it.isNotBlank() }?.let { FeedbackRow("ZUM BEHALTEN", it, DsMood.GOLD, palette) }
+            FeedbackRow("DEIN NÄCHSTER SCHRITT", current.feedback.action, DsMood.SECONDARY, palette)
+        }
+
+        // Visible adaptation plan
+        DsCard {
+            DsSectionHeader(title = "MEIN PLAN FÜR DICH")
+            Text("Auf Basis deiner heutigen Leistung", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            current.plan.forEach { item ->
+                PlanRow(item)
+            }
+        }
+
+        // Next session plan
+        DsCard {
+            DsSectionHeader(title = "NÄCHSTE SESSION")
+            Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            if (current.assessedSkills.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    current.assessedSkills.forEach { skill -> DsPill(text = skill.labelDe, mood = DsMood.SECONDARY) }
+                }
+            }
+        }
+
+        // Learner can respond (§7.19)
+        DsCard {
+            DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
+            Text("Du kannst jederzeit Einfluss auf dein Training nehmen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            if (!showAdjust && !showDisagree) {
+                DsGlowButton(text = "Ja, klingt gut", onClick = {
+                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
+                    onAccept()
+                }, mood = DsMood.SUCCESS)
+                DsGhostAction(text = "Anpassen", onClick = { showAdjust = true })
+                DsGhostAction(text = "Feedback zum Feedback geben", onClick = { showDisagree = true })
+            } else if (showAdjust) {
+                val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
+                options.forEach { option ->
+                    DsGhostAction(
+                        text = if (option in chosenChanges) "✓ $option" else "$option",
+                        onClick = { chosenChanges = if (option in chosenChanges) chosenChanges - option else chosenChanges + option }
+                    )
+                }
+                DsGlowButton(text = "Plan anpassen", onClick = {
+                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, chosenChanges.toList()))
+                    onAdjust(chosenChanges.toList())
+                    showAdjust = false
+                }, mood = DsMood.PRIMARY)
+            } else {
+                androidx.compose.material3.OutlinedTextField(
+                    value = disagreeText,
+                    onValueChange = { disagreeText = it },
+                    label = { Text("Was stimmt an der Einschätzung nicht?") },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 2
+                )
+                DsGlowButton(text = "Feedback senden", onClick = {
+                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, disagreementDe = disagreeText))
+                    onDisagree(disagreeText)
+                    showDisagree = false
+                }, enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY)
+            }
+        }
+
+        DsGlowButton(text = "Zurück zur Heute-Ansicht", onClick = onClose, mood = DsMood.NEUTRAL)
+    }
+}
+
+@Composable
+private fun FeedbackRow(kicker: String, text: String, mood: DsMood, palette: com.example.ui.theme.VibePalette) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(kicker, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(mood))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+    }
+}
+
+@Composable
+private fun PlanRow(item: CoachPlanItem) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("• ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+        Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+    }
+}

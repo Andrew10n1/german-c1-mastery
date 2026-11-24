@@ -121,6 +121,7 @@ fun SessionPlayerScreen(
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
     onOpenLessonArticle: (String) -> Unit = {},
+    onOpenCoachDebrief: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -241,7 +242,8 @@ fun SessionPlayerScreen(
                                 onNextStint = {
                                     onAdvanceStintCycle()
                                 },
-                                onOpenEngine = onOpenEngineSettings
+                                onOpenEngine = onOpenEngineSettings,
+                                onOpenCoachDebrief = onOpenCoachDebrief
                             )
                         }
                     } else if (session.activeBeat == null) {

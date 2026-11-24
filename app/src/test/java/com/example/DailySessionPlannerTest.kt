@@ -1,0 +1,106 @@
+package com.example
+
+import com.example.domain.engine.DailySessionPlanner
+import com.example.domain.engine.SessionDuration
+import com.example.domain.engine.SessionPhase
+import com.example.domain.engine.SessionProfile
+import com.example.domain.engine.PlannerInput
+import com.example.domain.model.C1SkillDomain
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class DailySessionPlannerTest {
+
+    @Test fun `seven-phase loop order is correct`() {
+        assertEquals(
+            listOf(
+                SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE,
+                SessionPhase.LISTEN, SessionPhase.PRODUCE, SessionPhase.REFINE, SessionPhase.RETAIN
+            ),
+            SessionPhase.LOOP
+        )
+    }
+
+    @Test fun `standard 35 minute session budgets sum to 35`() {
+        val budgets = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.STANDARD_35)
+        assertEquals(35, budgets.values.sum())
+        assertEquals(3, budgets[SessionPhase.DISCOVER])
+        assertEquals(8, budgets[SessionPhase.INPUT])
+        assertEquals(6, budgets[SessionPhase.LANGUAGE])
+        assertEquals(6, budgets[SessionPhase.LISTEN])
+        assertEquals(8, budgets[SessionPhase.PRODUCE])
+        assertEquals(4, budgets[SessionPhase.REFINE])
+    }
+
+    @Test fun `every profile at every duration sums exactly to its minutes`() {
+        SessionProfile.entries.forEach { profile ->
+            SessionDuration.entries.forEach { duration ->
+                val sum = DailySessionPlanner.phaseBudgets(profile, duration).values.sum()
+                assertEquals("$profile @ $duration should sum to ${duration.minutes}", duration.minutes, sum)
+            }
+        }
+    }
+
+    @Test fun `listening focused profile gives listening more time than reading`() {
+        val b = DailySessionPlanner.phaseBudgets(SessionProfile.LISTENING, SessionDuration.STANDARD_35)
+        assertTrue("listen ${b[SessionPhase.LISTEN]} > read ${b[SessionPhase.INPUT]}", (b[SessionPhase.LISTEN] ?: 0) > (b[SessionPhase.INPUT] ?: 0))
+    }
+
+    @Test fun `speaking focused profile gives production the most time`() {
+        val b = DailySessionPlanner.phaseBudgets(SessionProfile.SPEAKING, SessionDuration.STANDARD_35)
+        assertEquals(14, b[SessionPhase.PRODUCE])
+    }
+
+    @Test fun `quick 15 minute session has a complete loop`() {
+        val b = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.QUICK_15)
+        assertEquals(15, b.values.sum())
+        assertTrue("has input", (b[SessionPhase.INPUT] ?: 0) > 0)
+        assertTrue("has language", (b[SessionPhase.LANGUAGE] ?: 0) > 0)
+        assertTrue("has produce", (b[SessionPhase.PRODUCE] ?: 0) > 0)
+        assertTrue("has refine", (b[SessionPhase.REFINE] ?: 0) > 0)
+        assertTrue("has retain", (b[SessionPhase.RETAIN] ?: 0) > 0)
+    }
+
+    @Test fun `single poor listening result does not overcorrect`() {
+        // One weak observation vs recurring weak observation: recurring must win.
+        val once = PlannerInput(
+            weaknessScores = mapOf(C1SkillDomain.LISTENING to 0.4f),
+            weaknessEvidenceCounts = mapOf(C1SkillDomain.LISTENING to 1)
+        )
+        val recurring = PlannerInput(
+            weaknessScores = mapOf(C1SkillDomain.LISTENING to 1f),
+            weaknessEvidenceCounts = mapOf(C1SkillDomain.LISTENING to 3)
+        )
+        val weekly = PlannerInput(weeklyProfile = SessionProfile.SPEAKING)
+        // With one observation listening loses to a weekly speaking emphasis; with
+        // three recurring observations the adaptive override kicks in.
+        assertEquals(C1SkillDomain.SPEAKING, DailySessionPlanner.primarySkill(once.copy(weeklyProfile = SessionProfile.SPEAKING)))
+        assertEquals(C1SkillDomain.LISTENING, DailySessionPlanner.primarySkill(recurring.copy(weeklyProfile = SessionProfile.SPEAKING)))
+        // weekly variable kept for readability of the scenario
+        assertEquals(SessionProfile.SPEAKING, weekly.weeklyProfile)
+    }
+
+    @Test fun `build produces one connected blueprint with anchor`() {
+        val bp = DailySessionPlanner.build(
+            topic = "Warum vergeht die Zeit im Alter schneller?",
+            anchorId = "rp_psychology_07",
+            anchorType = "C1ReadingPassage",
+            input = PlannerInput(duration = SessionDuration.STANDARD_35),
+            reviewItemIds = listOf("w1", "w2")
+        )
+        assertEquals(7, bp.phases.size)
+        assertEquals(35, bp.totalMinutes)
+        assertEquals("rp_psychology_07", bp.anchorId)
+        assertEquals(listOf("w1", "w2"), bp.reviewItemIds)
+        assertTrue(bp.phases.any { it.anchorRef == "rp_psychology_07" })
+        assertTrue(bp.objectiveDe.contains("Zeit"))
+    }
+
+    @Test fun `weekly rhythm maps to the right profiles`() {
+        assertEquals(SessionProfile.SPRACHGEFUEHL, SessionProfile.forWeekday(java.util.Calendar.MONDAY))
+        assertEquals(SessionProfile.LISTENING, SessionProfile.forWeekday(java.util.Calendar.TUESDAY))
+        assertEquals(SessionProfile.SPEAKING, SessionProfile.forWeekday(java.util.Calendar.WEDNESDAY))
+        assertEquals(SessionProfile.WRITING, SessionProfile.forWeekday(java.util.Calendar.FRIDAY))
+    }
+}

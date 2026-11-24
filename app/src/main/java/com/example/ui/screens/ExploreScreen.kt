@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -60,6 +63,10 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
+import com.example.ui.components.TappableGermanText
+import com.example.ui.components.WordMeaningSheet
+import com.example.ui.components.PodcastPlayerCard
+import com.example.audio.rememberHybridC1AudioController
 import com.example.data.resource.ResourceFilters
 import com.example.data.resource.ResourceVerificationState
 
@@ -116,6 +123,9 @@ fun ExploreScreen(
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
     var selectedTab by remember { mutableStateOf(ExploreTab.ARTIKEL) }
+    // In-app study card for video/podcast/reference sources: the curated German
+    // description is tappable (translate + save word) without inventing a transcript.
+    var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 
@@ -150,14 +160,25 @@ fun ExploreScreen(
 
     // Native reader for article formats — but never for preferOriginal
     // cards (graphics/rights): those always open the original source.
+    // Video/podcast/reference sources open an in-app study card with the
+    // curated German description (tappable for translation + vocab), and the
+    // original source stays one tap away. No transcript is invented.
     val openResource: (GermanLearningResource) -> Unit = { resource ->
-        if (!resource.preferOriginal &&
-            (resource.format == GermanResourceFormat.ARTICLE ||
-                resource.format == GermanResourceFormat.VISUAL_MAGAZINE)
-        ) {
-            onOpenArticle(resource)
-        } else {
-            uriHandler.openUri(resource.url)
+        when {
+            resource.format == GermanResourceFormat.VIDEO ||
+                resource.format == GermanResourceFormat.PODCAST ||
+                resource.format == GermanResourceFormat.NEWS_BRIEF ||
+                resource.format == GermanResourceFormat.NEWS_ANALYSIS ||
+                resource.format == GermanResourceFormat.SCIENCE_TALK ||
+                resource.format == GermanResourceFormat.LEARNING_REFERENCE -> {
+                studyResource = resource
+            }
+            !resource.preferOriginal &&
+                (resource.format == GermanResourceFormat.ARTICLE ||
+                    resource.format == GermanResourceFormat.VISUAL_MAGAZINE) -> {
+                onOpenArticle(resource)
+            }
+            else -> uriHandler.openUri(resource.url)
         }
     }
 
@@ -373,7 +394,7 @@ fun ExploreScreen(
                         ExploreFeedCard(
                             resource = resource,
                             palette = palette,
-                            onOpen = { uriHandler.openUri(resource.url) },
+                            onOpen = { openResource(resource) },
                             showOfflineBadge = true,
                             completed = resource.url in completedUrls,
                             onToggleCompleted = { onToggleCompleted(resource) }
@@ -432,6 +453,132 @@ fun ExploreScreen(
         onDismissWordSheet = onDismissWordSheet,
         onClose = onDismissArticle,
         onOpenOriginal = { url -> uriHandler.openUri(url) }
+    )
+
+    // In-app study card for video/podcast/reference sources: curated German
+    // description is rendered tappable (translate + save word to vocab). No
+    // fake transcript — the provider's own page stays one tap away.
+    studyResource?.let { resource ->
+        ResourceStudyCard(
+            resource = resource,
+            wordLookupState = wordLookupState,
+            onWordTapped = onWordTapped,
+            onSaveTappedWord = onSaveTappedWord,
+            onDismissWordSheet = onDismissWordSheet,
+            onOpenOriginal = { uriHandler.openUri(resource.url) },
+            onClose = { studyResource = null }
+        )
+    }
+}
+
+/** In-app study surface for a source whose media itself has no usable transcript. */
+@Composable
+private fun ResourceStudyCard(
+    resource: GermanLearningResource,
+    wordLookupState: com.example.ui.WordLookupUiState,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    onSaveTappedWord: () -> Unit,
+    onDismissWordSheet: () -> Unit,
+    onOpenOriginal: () -> Unit,
+    onClose: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val audio = rememberHybridC1AudioController()
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { audio.release() }
+    }
+    val tap: (String, String) -> Unit = { word, sentence ->
+        onWordTapped(word, sentence, resource.title, resource.url)
+    }
+    androidx.compose.material3.Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = palette.canvasBg
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpace.screenX)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                DsIconChip(icon = AppIcon.CHEVRON_LEFT, mood = DsMood.NEUTRAL, size = 44.dp,
+                    modifier = Modifier.clickable(onClick = onClose))
+                DsPill(text = resource.format.name, mood = DsMood.SECONDARY)
+            }
+            Spacer(Modifier.height(DsSpace.md))
+            Text(resource.title, style = DsArticleTitle, color = palette.textPrimary)
+            Text("${resource.sourceName} · ${resource.format.name}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            Spacer(Modifier.height(DsSpace.lg))
+
+            // Real RSS audio for news/science feeds: play the live episode here,
+            // with the publisher transcript when available and tappable words.
+            resource.podcastFeedId?.takeIf { it.isNotBlank() }?.let { feedId ->
+                Text("ECHTES HÖRVERSTEHEN · LIVE-FEED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Spacer(Modifier.height(DsSpace.sm))
+                PodcastPlayerCard(
+                    mission = com.example.domain.model.MediaImmersionMission(
+                        id = "study_${resource.id}",
+                        title = resource.title,
+                        sourceName = resource.sourceName,
+                        sourceType = "PODCAST",
+                        podcastFeedId = feedId,
+                        externalUrl = resource.url,
+                        contextTrack = com.example.domain.model.ContextTrack.GENERAL,
+                        mappedPillar = com.example.domain.model.C1Pillar.KONJUNKTIV,
+                        difficulty = "C1.1",
+                        goetheExamPartTag = "",
+                        listeningMissionDe = resource.sessionUseDe ?: resource.summaryDe,
+                        keyCollocationsToCatch = emptyList(),
+                        spokenFeaturesNoteDe = "Aktuelle Folge vom Anbieter",
+                        checkQuestionDe = "",
+                        checkOptions = emptyList(),
+                        correctOptionIndex = 0,
+                        checkExplanationDe = "",
+                        activeReactionPromptDe = "",
+                        sampleSovereignReactionDe = "",
+                    ),
+                    audioController = audio,
+                    onWordTapped = onWordTapped,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(DsSpace.lg))
+            }
+
+            Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(
+                "Die folgende kuratierte Beschreibung ist kein Video-Transkript – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Spacer(Modifier.height(DsSpace.sm))
+            DsCard {
+                TappableGermanText(text = resource.summaryDe, onWordTapped = tap)
+                resource.roleDe?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(DsSpace.sm))
+                    Text("ROLLE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    TappableGermanText(text = it, onWordTapped = tap)
+                }
+                resource.sessionUseDe?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(DsSpace.sm))
+                    Text("IM SESSION EINSATZ", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    TappableGermanText(text = it, onWordTapped = tap)
+                }
+                Spacer(Modifier.height(DsSpace.sm))
+                Text("ZUGANG: ${resource.accessNoteDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            }
+            Spacer(Modifier.height(DsSpace.lg))
+            DsGlowButton(text = "Original öffnen ( extern)", onClick = onOpenOriginal, mood = DsMood.PRIMARY)
+            Spacer(Modifier.height(DsSpace.lg))
+        }
+    }
+    WordMeaningSheet(
+        state = wordLookupState,
+        onSave = onSaveTappedWord,
+        onDismiss = onDismissWordSheet
     )
 }
 

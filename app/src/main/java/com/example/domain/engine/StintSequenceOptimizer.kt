@@ -814,12 +814,120 @@ object StintSequenceOptimizer {
                 "Kontext fixiert (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
         }
 
+        // --- STEP 4: Connected-session annotation (owner spec 24 Nov, §7.8–7.14) ---
+        // The EVPM-ranked beats above are re-framed as one connected learning loop:
+        // Discover → Input → Language → Listen → Produce → Refine → Retain, around
+        // one authentic anchor. This adds metadata only — it never changes ordering.
+        val annotated = annotateConnectedSession(
+            ordered = ordered,
+            dailyGoalMinutes = dailyGoalMinutes,
+            snapshots = snapshots,
+            unresolvedMistakes = unresolvedMistakes,
+            orderedSrs = orderedSrs,
+            weekdayFocusSkills = weekdayFocusSkills,
+            skillGapBonuses = skillGapBonuses,
+            readingPassages = readingPassages,
+            authenticListeningMissions = authenticListeningMissions
+        )
+
         return OptimizedStintPlan(
-            orderedBeats = ordered,
+            orderedBeats = annotated,
             decisionHeadlineDe = reasonDe,
             modificationsCount = modCount,
             availableBeats = tunedCandidates
         )
+    }
+
+    /**
+     * Builds a DailySessionPlanner blueprint and stamps each beat with its phase,
+     * profile, objective and anchor — turning the ranked queue into one connected
+     * session. Ordered beats are kept as-is; only metadata is added.
+     */
+    private fun annotateConnectedSession(
+        ordered: List<DailySessionBeat>,
+        dailyGoalMinutes: Int,
+        snapshots: List<PillarDiagnosticSnapshot>,
+        unresolvedMistakes: List<MistakeLedgerEntity>,
+        orderedSrs: List<PrioritizedSrsCard>,
+        weekdayFocusSkills: Set<C1SkillDomain>,
+        skillGapBonuses: Map<C1SkillDomain, Float>,
+        readingPassages: List<C1ReadingPassage>,
+        authenticListeningMissions: List<AuthenticListeningMission>
+    ): List<DailySessionBeat> {
+        if (ordered.isEmpty()) return ordered
+
+        // Weakness signals: open mistakes per pillar + skill gaps.
+        val weakness = snapshots.associate { snap ->
+            val mistakes = unresolvedMistakes.count { it.pillarId == snap.pillar.id }
+            val gap = skillGapBonuses[snap.pillar.id.let { id -> C1SkillDomain.entries.find { it.id == id } }] ?: 0f
+            snap.pillar to ((mistakes * 12 + (gap * 10).toInt()).coerceAtMost(100) / 100f)
+        }.filterValues { it > 0f }
+        val evidence = snapshots.associate { snap ->
+            snap.pillar to unresolvedMistakes.count { it.pillarId == snap.pillar.id }
+        }
+        // Planner works in C1SkillDomain; map pillars to nearest skill domains.
+        fun skillFor(pillar: com.example.domain.model.C1Pillar): C1SkillDomain = when (pillar) {
+            com.example.domain.model.C1Pillar.NOMINALISIERUNG,
+            com.example.domain.model.C1Pillar.SATZGEFUEGE,
+            com.example.domain.model.C1Pillar.KONJUNKTIV -> C1SkillDomain.GRAMMAR
+            com.example.domain.model.C1Pillar.NOMEN_VERB -> C1SkillDomain.VOCABULARY
+            com.example.domain.model.C1Pillar.MODALPARTIKELN -> C1SkillDomain.PRAGMATICS
+            com.example.domain.model.C1Pillar.RHETORIK -> C1SkillDomain.SPEAKING
+        }
+        // Combine per-skill (two pillars may map to the same skill) by max.
+        val weaknessBySkill = weakness.mapKeys { skillFor(it.key) }
+            .toList().groupBy({ it.first }, { it.second }).mapValues { it.value.maxOrNull() ?: 0f }
+        val evidenceBySkill = evidence.mapKeys { skillFor(it.key) }
+            .toList().groupBy({ it.first }, { it.second }).mapValues { it.value.maxOrNull() ?: 0 }
+        val masteryGap = snapshots.filter { it.mastery < 72f }.maxByOrNull { 72f - it.mastery }
+        val recentBySkill = masteryGap?.let { mapOf(skillFor(it.pillar) to ((72f - it.mastery) / 72f)) }.orEmpty()
+        val dueRatio = orderedSrs.filter { it.isDue }.size.toFloat() / orderedSrs.size.coerceAtLeast(1)
+        val weeklyProfile = weekdayFocusSkills.firstOrNull()?.let { focus ->
+            when (focus) {
+                C1SkillDomain.READING -> SessionProfile.READING
+                C1SkillDomain.LISTENING -> SessionProfile.LISTENING
+                C1SkillDomain.SPEAKING -> SessionProfile.SPEAKING
+                C1SkillDomain.WRITING -> SessionProfile.WRITING
+                C1SkillDomain.GRAMMAR, C1SkillDomain.VOCABULARY -> SessionProfile.SPRACHGEFUEHL
+                else -> SessionProfile.IMMERSION
+            }
+        } ?: SessionProfile.BALANCED
+
+        val input = PlannerInput(
+            duration = SessionDuration.fromMinutes(dailyGoalMinutes),
+            weeklyProfile = weeklyProfile,
+            weaknessScores = weaknessBySkill,
+            weaknessEvidenceCounts = evidenceBySkill,
+            recentPerformanceScores = recentBySkill,
+            dueSrsRatio = dueRatio
+        )
+
+        // Pick one authentic anchor: prefer the first reading passage, else first mission.
+        val anchorId = readingPassages.firstOrNull()?.id
+            ?: authenticListeningMissions.firstOrNull()?.id
+            ?: "session_anchor"
+        val anchorType = if (readingPassages.isNotEmpty()) "C1ReadingPassage" else "AuthenticListeningMission"
+        val topic = readingPassages.firstOrNull()?.title
+            ?: authenticListeningMissions.firstOrNull()?.title
+            ?: ordered.first().title
+
+        val blueprint = DailySessionPlanner.build(
+            topic = topic, anchorId = anchorId, anchorType = anchorType, input = input,
+            reviewItemIds = orderedSrs.filter { it.isDue }.take(3).map { it.card.id }
+        )
+
+        // Map the 7 phases onto the ordered beats. With ≤7 beats each gets one phase;
+        // with more beats, phases repeat after the loop. Beats keep their own content.
+        val phaseSequence = blueprint.phases.map { it.phase }
+        return ordered.mapIndexed { idx, beat ->
+            val phase = phaseSequence.getOrNull(idx) ?: SessionPhase.RETAIN
+            beat.copy(
+                sessionPhase = phase,
+                sessionProfileId = blueprint.profile.id,
+                sessionObjectiveDe = blueprint.objectiveDe,
+                sessionAnchorId = anchorId
+            )
+        }
     }
 
     private fun cognitiveFitMultiplier(

@@ -91,6 +91,18 @@ object PodcastRssClient {
         )
     )
 
+    /** Config ids in c1_content_sources.json that map to a playable RSS feed id. */
+    private val CONFIG_FEED_ALIASES = mapOf(
+        "deutschland3000-feed" to "deutschland3000",
+        "swr_wissen" to "swr_wissen",
+        "tagesschau_100s" to "tagesschau_100s",
+        "dlf_der_tag" to "dlf_der_tag"
+    )
+
+    /** Resolve a catalog feed id to a playable spec, following known aliases. */
+    fun feedForConfigId(configId: String): PodcastFeedSpec? =
+        feedForId(CONFIG_FEED_ALIASES[configId] ?: configId)
+
     fun feedForId(feedId: String): PodcastFeedSpec? =
         feeds.find { it.id.equals(feedId, ignoreCase = true) }
 

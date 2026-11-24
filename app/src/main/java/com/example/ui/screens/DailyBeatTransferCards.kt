@@ -127,7 +127,8 @@ internal fun StintCompletedCard(
     keyCorrectionDe: String = "",
     onBackToHome: () -> Unit = {},
     onNextStint: () -> Unit,
-    onOpenEngine: () -> Unit
+    onOpenEngine: () -> Unit,
+    onOpenCoachDebrief: () -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
 
@@ -177,6 +178,29 @@ internal fun StintCompletedCard(
                         color = palette.textSecondary
                     )
                 }
+            }
+        }
+
+        // §7.15–7.20: dedicated AI Coach Debrief — the core closing experience.
+        if (adaptationSummary?.coachDebrief != null) {
+            DsCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+                Text(
+                    text = "SESSION DEBRIEF",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                Text(
+                    text = "Du hast Fortschritte gemacht.",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Text(
+                    text = "Sieh, was heute gut lief, woran wir arbeiten und wie die nächste Session angepasst wird.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                Spacer(Modifier.height(DsSpace.sm))
+                DsGlowButton(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
             }
         }
 

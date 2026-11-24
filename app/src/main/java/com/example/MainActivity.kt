@@ -96,6 +96,7 @@ const val ROUTE_FORTSCHRITT = "fortschritt"
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
+const val ROUTE_DEBRIEF = "debrief"
 const val ROUTE_PAYWALL = "paywall"
 const val ROUTE_LEGAL = "legal/{document}"
 
@@ -496,6 +497,7 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             postSessionAdaptation = postSessionAdaptation,
+                            onOpenCoachDebrief = { navController.navigate(ROUTE_DEBRIEF) },
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
@@ -596,6 +598,22 @@ fun GermanC1AppRoot(
                             onClose = viewModel::dismissArticleReader,
                             onOpenOriginal = { url -> uriHandler.openUri(url) }
                         )
+                        }
+                    }
+
+                    composable(ROUTE_DEBRIEF) {
+                        val debrief = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value?.coachDebrief
+                        if (debrief != null) {
+                            com.example.ui.screens.CoachDebriefScreen(
+                                debrief = debrief,
+                                onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null) },
+                                onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
+                                onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
+                                onClose = { popOrGoHome() }
+                            )
+                        } else {
+                            // No debrief evidence yet: return home honestly.
+                            LaunchedEffect(Unit) { popOrGoHome() }
                         }
                     }
 
