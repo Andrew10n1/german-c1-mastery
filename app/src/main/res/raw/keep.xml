@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roadmap art is loaded by name (android.resource URI), so the resource shrinker
+     cannot see the references. Keep it explicitly. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/chapter_stage*,@drawable/unit_*" />

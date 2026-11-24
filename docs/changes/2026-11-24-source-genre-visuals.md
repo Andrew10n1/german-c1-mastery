@@ -15,3 +15,9 @@
 
 ## Home score display (Instinct, 24 Nov, requested by Owner)
 - `CoachHomeScreen` "Dein Stand" tiles used to print `overallC1Index` (hardcoded fallback 52 in `DiagnosticController`, no evidence) and `functionalC1ReadinessPercent` (fallback 0) unconditionally. They now show "Offen" unless `hasScoredSkillEvidence` / `hasFunctionalReadinessEvidence` (same conditions the engine already uses) are true. Score formulas unchanged. Test: `HomeScoreTextTest`. Not device-checked.
+
+## Entdecken simplification, roadmap tab, roadmap art (Instinct, 24 Nov, requested by Owner)
+- Entdecken tabs are now Magazin, Artikel, Videos, Podcasts, Abgeschlossen. Removed: Alle, Lernwissen, Gemerkt, Empfohlen and the verification-status row (content kept: Lernwissen and news/science formats appear under Artikel; Merken stays a card action). Completion is explicit: "Als abgeschlossen markieren" on cards, stored as `explore_completed_resource_urls_v1` (DataStore). Opening a link does not complete anything. Completed items leave the category tabs and show only under Abgeschlossen. Limit: a completed item that later drops out of the live feed and was never saved cannot be shown (only URLs are stored).
+- Roadmap: opened from Fortschritt, it now keeps the Fortschritt dock tab selected (`dockRouteFor`); before, the dock fell back to Heute.
+- Roadmap art: added `res/raw/keep.xml` keeping `chapter_stage*` and `unit_*` drawables. Cause is a hypothesis (resource shrinker removes drawables only referenced by name, `isShrinkResources = true`); not verified on a release APK.
+- Tests: `ExploreTabsTest`. Not device-checked.

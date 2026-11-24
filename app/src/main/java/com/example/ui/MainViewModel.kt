@@ -209,7 +209,9 @@ data class ExploreUiState(
     val isLoading: Boolean = false,
     val report: ResourceDiscoveryReport? = null,
     val error: String? = null,
-    val savedResources: List<GermanLearningResource> = emptyList()
+    val savedResources: List<GermanLearningResource> = emptyList(),
+    /** URLs the learner explicitly marked as completed (never set by merely opening a link). */
+    val completedUrls: Set<String> = emptySet()
 )
 
 sealed interface AiOrchestrationUiState {
@@ -363,7 +365,10 @@ class MainViewModel internal constructor(
                 _quietHoursEnd.value = prefs[ContentPrefs.QUIET_HOURS_END] ?: 7
                 val saved = prefs[ContentPrefs.SAVED_RESOURCES]
                 _exploreState.update { state ->
-                    state.copy(savedResources = parseSavedResources(saved))
+                    state.copy(
+                        savedResources = parseSavedResources(saved),
+                        completedUrls = prefs[ContentPrefs.COMPLETED_RESOURCE_URLS].orEmpty()
+                    )
                 }
                 // Reconcile the launcher alias whenever the persisted choice differs from
                 // what the system last confirmed (also repairs a half-applied switch
@@ -1406,6 +1411,14 @@ class MainViewModel internal constructor(
         } catch (e: Exception) {
             emptyList()
         }
+    }
+
+    fun toggleResourceCompleted(resource: GermanLearningResource) {
+        val updated = _exploreState.value.completedUrls.let {
+            if (resource.url in it) it - resource.url else it + resource.url
+        }
+        _exploreState.update { it.copy(completedUrls = updated) }
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.COMPLETED_RESOURCE_URLS] = updated } }
     }
 
     fun isResourceSaved(resource: GermanLearningResource): Boolean =

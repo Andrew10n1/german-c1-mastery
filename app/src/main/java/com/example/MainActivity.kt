@@ -137,6 +137,9 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     )
 )
 
+/** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Fortschritt). */
+internal fun dockRouteFor(route: String?): String? = if (route == ROUTE_ROADMAP) ROUTE_FORTSCHRITT else route
+
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
     ROUTE_EXPLORE,
@@ -252,7 +255,7 @@ fun GermanC1AppRoot(
                 if (!useNavigationRail && !isFocusedSubScreen) {
                     FloatingDockNavigationBar(
                         destinations = topDestinations,
-                        currentRoute = currentRoute,
+                        currentRoute = dockRouteFor(currentRoute),
                         onSelect = { route -> navigateTop(route) }
                     )
                 }
@@ -390,6 +393,7 @@ fun GermanC1AppRoot(
                             onRefresh = viewModel::refreshExploreResources,
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
+                            onToggleCompleted = viewModel::toggleResourceCompleted,
                             // No generate-from-resource backend exists yet; the screen
                             // already reuses this callback as its save toggle.
                             onGenerateExercise = viewModel::toggleSaveResource,

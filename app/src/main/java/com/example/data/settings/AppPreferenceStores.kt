@@ -80,6 +80,7 @@ object ContentPrefs {
     val QUIET_HOURS_START = intPreferencesKey("quiet_hours_start")
     val QUIET_HOURS_END = intPreferencesKey("quiet_hours_end")
     val SAVED_RESOURCES = stringPreferencesKey("explore_saved_resources_v1")
+    val COMPLETED_RESOURCE_URLS = androidx.datastore.preferences.core.stringSetPreferencesKey("explore_completed_resource_urls_v1")
 }
 
 object CommanderPrefs {

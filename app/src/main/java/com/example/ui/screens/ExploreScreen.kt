@@ -63,14 +63,32 @@ import com.example.ui.components.TopicImageWithCredit
 import com.example.data.resource.ResourceFilters
 import com.example.data.resource.ResourceVerificationState
 
-private val formatFilters = listOf(
-    null to "Alle",
-    GermanResourceFormat.ARTICLE to "Artikel",
-    GermanResourceFormat.VISUAL_MAGAZINE to "Magazin",
-    GermanResourceFormat.VIDEO to "Video",
-    GermanResourceFormat.PODCAST to "Audio",
-    GermanResourceFormat.LEARNING_REFERENCE to "Lernwissen"
-)
+/** Entdecken tabs: four content categories plus the learner's completed items. */
+internal enum class ExploreTab(val label: String) {
+    MAGAZIN("Magazin"),
+    ARTIKEL("Artikel"),
+    VIDEOS("Videos"),
+    PODCASTS("Podcasts"),
+    ABGESCHLOSSEN("Abgeschlossen")
+}
+
+/** Every resource format maps to exactly one category tab (text-based formats read as Artikel). */
+internal fun exploreCategoryFor(format: GermanResourceFormat): ExploreTab = when (format) {
+    GermanResourceFormat.VISUAL_MAGAZINE -> ExploreTab.MAGAZIN
+    GermanResourceFormat.VIDEO -> ExploreTab.VIDEOS
+    GermanResourceFormat.PODCAST -> ExploreTab.PODCASTS
+    else -> ExploreTab.ARTIKEL
+}
+
+/** Completed items live only under Abgeschlossen; category tabs show the rest. */
+internal fun <T> filterForExploreTab(
+    items: List<T>,
+    tab: ExploreTab,
+    format: (T) -> GermanResourceFormat,
+    isCompleted: (T) -> Boolean
+): List<T> =
+    if (tab == ExploreTab.ABGESCHLOSSEN) items.filter(isCompleted)
+    else items.filter { !isCompleted(it) && exploreCategoryFor(format(it)) == tab }
 
 /**
  * Entdecken — curated authentic German media, rebuilt on the shared design
@@ -83,6 +101,7 @@ fun ExploreScreen(
     onRefresh: () -> Unit,
     onToggleSave: (GermanLearningResource) -> Unit,
     isSaved: (GermanLearningResource) -> Boolean,
+    onToggleCompleted: (GermanLearningResource) -> Unit = {},
     onGenerateExercise: (GermanLearningResource) -> Unit,
     articleReaderState: com.example.ui.ArticleReaderUiState = com.example.ui.ArticleReaderUiState.Idle,
     wordLookupState: com.example.ui.WordLookupUiState = com.example.ui.WordLookupUiState.Idle,
@@ -95,10 +114,8 @@ fun ExploreScreen(
 ) {
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
-    var selectedFormat by remember { mutableStateOf<GermanResourceFormat?>(null) }
-    var showSavedOnly by remember { mutableStateOf(false) }
-    var verificationFilter by remember { mutableStateOf<ResourceVerificationState?>(null) }
-    var recommendedOnly by remember { mutableStateOf(false) }
+    var selectedTab by remember { mutableStateOf(ExploreTab.ARTIKEL) }
+    val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 
     LaunchedEffect(Unit) { onRefresh() }
@@ -106,16 +123,15 @@ fun ExploreScreen(
     val allResources = state.report?.resources.orEmpty()
     val savedResourceUrls = state.savedResources.map { it.url }.toSet()
 
-    val resources = allResources
-        .filter { selectedFormat == null || it.format == selectedFormat }
-        .filter { !showSavedOnly || savedResourceUrls.contains(it.url) }
-        .filter { verificationFilter == null || it.verificationState == verificationFilter }
-        .filter { r ->
-            if (!recommendedOnly) true else {
-                val text = "${r.title} ${r.summaryDe} ${r.sourceName}".lowercase()
-                interestTopics.any { t -> text.contains(t.lowercase()) }
-            }
-        }
+    val resources = filterForExploreTab(
+        items = (allResources + state.savedResources).distinctBy { it.url },
+        tab = selectedTab,
+        format = { it.format },
+        isCompleted = { it.url in completedUrls }
+    ).let { list ->
+        // Saved-only items outside the live report appear only under Abgeschlossen.
+        if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
+    }
         .sortedByDescending { resource ->
             val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
                 .lowercase()
@@ -192,50 +208,13 @@ fun ExploreScreen(
                         }
                     )
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        formatFilters.forEach { (format, label) ->
+                        ExploreTab.entries.forEach { tab ->
                             item {
                                 ExploreFilterPill(
-                                    label = label,
-                                    selected = selectedFormat == format,
+                                    label = tab.label,
+                                    selected = selectedTab == tab,
                                     palette = palette,
-                                    onClick = { selectedFormat = format }
-                                )
-                            }
-                        }
-                        item {
-                            ExploreFilterPill(
-                                label = "Gemerkt",
-                                selected = showSavedOnly,
-                                palette = palette,
-                                onClick = { showSavedOnly = !showSavedOnly }
-                            )
-                        }
-                        item {
-                            ExploreFilterPill(
-                                label = "Empfohlen",
-                                selected = recommendedOnly,
-                                palette = palette,
-                                onClick = { recommendedOnly = !recommendedOnly }
-                            )
-                        }
-                    }
-                    // §12.5 verification-state filter (DISCOVERED→…→UNAVAILABLE).
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        item {
-                            ExploreFilterPill(
-                                label = "Status: alle",
-                                selected = verificationFilter == null,
-                                palette = palette,
-                                onClick = { verificationFilter = null }
-                            )
-                        }
-                        ResourceVerificationState.entries.forEach { state ->
-                            item {
-                                ExploreFilterPill(
-                                    label = state.name.lowercase().replaceFirstChar { it.uppercase() },
-                                    selected = verificationFilter == state,
-                                    palette = palette,
-                                    onClick = { verificationFilter = state }
+                                    onClick = { selectedTab = tab }
                                 )
                             }
                         }
@@ -298,6 +277,10 @@ fun ExploreScreen(
                             text = if (isSaved(featuredResource)) "Gemerkt ✓" else "Merken",
                             onClick = { onToggleSave(featuredResource) }
                         )
+                        DsGhostAction(
+                            text = if (featuredResource.url in completedUrls) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
+                            onClick = { onToggleCompleted(featuredResource) }
+                        )
                     }
                 }
             }
@@ -319,6 +302,8 @@ fun ExploreScreen(
                             saved = isSaved(resource),
                             onOpen = { openResource(resource) },
                             onToggleSave = { onToggleSave(resource) },
+                            completed = resource.url in completedUrls,
+                            onToggleCompleted = { onToggleCompleted(resource) },
                             isCompact = false
                         )
                     }
@@ -342,6 +327,8 @@ fun ExploreScreen(
                             saved = isSaved(resource),
                             onOpen = { openResource(resource) },
                             onToggleSave = { onToggleSave(resource) },
+                            completed = resource.url in completedUrls,
+                            onToggleCompleted = { onToggleCompleted(resource) },
                             isCompact = true
                         )
                     }
@@ -362,7 +349,9 @@ fun ExploreScreen(
                         ExploreFeedCard(
                             resource = resource,
                             palette = palette,
-                            onOpen = { openResource(resource) }
+                            onOpen = { openResource(resource) },
+                            completed = resource.url in completedUrls,
+                            onToggleCompleted = { onToggleCompleted(resource) }
                         )
                     }
                 }
@@ -370,7 +359,7 @@ fun ExploreScreen(
 
             // Cached / offline
             val cachedResources = resources.filter { it.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED) }
-            if (cachedResources.isNotEmpty() && !showSavedOnly) {
+            if (cachedResources.isNotEmpty()) {
                 item {
                     DsSectionHeader(
                         title = "Zuletzt geladen (Zwischenspeicher)",
@@ -383,7 +372,9 @@ fun ExploreScreen(
                             resource = resource,
                             palette = palette,
                             onOpen = { uriHandler.openUri(resource.url) },
-                            showOfflineBadge = true
+                            showOfflineBadge = true,
+                            completed = resource.url in completedUrls,
+                            onToggleCompleted = { onToggleCompleted(resource) }
                         )
                     }
                 }
@@ -476,7 +467,9 @@ private fun ExploreStoryCard(
     saved: Boolean,
     onOpen: () -> Unit,
     onToggleSave: () -> Unit,
-    isCompact: Boolean
+    isCompact: Boolean,
+    completed: Boolean = false,
+    onToggleCompleted: () -> Unit = {}
 ) {
     val mood = moodForFormat(resource.format)
     val accent = palette.accentFor(mood)
@@ -570,6 +563,10 @@ private fun ExploreStoryCard(
                 )
             }
         }
+        DsGhostAction(
+            text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
+            onClick = onToggleCompleted
+        )
     }
 }
 
@@ -606,7 +603,9 @@ private fun ExploreFeedCard(
     resource: GermanLearningResource,
     palette: VibePalette,
     onOpen: () -> Unit,
-    showOfflineBadge: Boolean = false
+    showOfflineBadge: Boolean = false,
+    completed: Boolean = false,
+    onToggleCompleted: () -> Unit = {}
 ) {
     val mood = moodForFormat(resource.format)
     DsCard(onClick = onOpen, contentPadding = DsSpace.md) {
@@ -651,6 +650,12 @@ private fun ExploreFeedCard(
                     color = palette.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = if (completed) palette.primaryAccent else palette.textSecondary,
+                    modifier = Modifier.clickable(onClick = onToggleCompleted).padding(vertical = 4.dp)
                 )
             }
         }

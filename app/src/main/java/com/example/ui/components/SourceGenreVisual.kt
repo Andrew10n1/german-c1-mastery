@@ -31,7 +31,7 @@ enum class SourceGenre(val titleDe: String, val subtitleDe: String) {
     ARGUMENT_MAP("Argumentationskarte", "So baut ein Meinungsbeitrag seine Position auf"),
     FIVE_W_GRID("Nachrichten-Raster", "Die fünf W-Fragen einer Meldung"),
     CAUSE_CHAIN("Ursache-Wirkung-Kette", "So erklärt ein Wissensbeitrag einen Vorgang"),
-    COLLOQUIAL_CHUNKS("Alltagssprache entschlüsseln", "Gesprochen gesagt, schriftlich gemeint")
+    COLLOQUIAL_CHUNKS("Alltagssprache entschlüsseln", "Häufige Wendungen. Die Bedeutung hängt vom Kontext ab.")
 }
 
 data class SourceVisualNode(val label: String, val hint: String)
@@ -75,9 +75,9 @@ fun sourceGenreSpec(genre: SourceGenre): SourceGenreSpec = when (genre) {
     )
     SourceGenre.COLLOQUIAL_CHUNKS -> SourceGenreSpec(
         nodes = listOf(
-            SourceVisualNode("Passt schon", "In Ordnung, kein Problem"),
-            SourceVisualNode("Das nervt", "Das stört mich"),
-            SourceVisualNode("Keine Ahnung", "Ich weiß es nicht")
+            SourceVisualNode("Passt schon", "meist: ist in Ordnung"),
+            SourceVisualNode("Das nervt", "meist: das stört mich"),
+            SourceVisualNode("Keine Ahnung", "meist: ich weiß es nicht")
         ),
         connectorsHeadingDe = "Füllwörter im Gespräch",
         connectors = listOf("halt", "eigentlich", "irgendwie", "mal", "ja")
@@ -110,7 +110,7 @@ fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
         color = palette.cardSurface,
         border = BorderStroke(1.2.dp, palette.borderStroke)
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(
                 "APP-GRAFIK · NICHT VOM ANBIETER",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -120,23 +120,19 @@ fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
             Text(genre.subtitleDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             spec.nodes.forEachIndexed { index, node ->
                 val color = colors[index % colors.size]
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    color = color.copy(alpha = 0.14f),
-                    border = BorderStroke(1.dp, color.copy(alpha = 0.5f))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("${index + 1}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = color)
-                        Column {
-                            Text(node.label, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                            Text(node.hint, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
+                    Surface(shape = RoundedCornerShape(99.dp), color = color.copy(alpha = 0.18f), border = BorderStroke(1.dp, color.copy(alpha = 0.6f))) {
+                        Text(
+                            "${index + 1} · ${node.label}",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
                     }
+                    Text(node.hint, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
             }
             Text(
