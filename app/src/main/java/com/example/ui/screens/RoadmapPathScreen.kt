@@ -55,6 +55,7 @@ import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
 
 /** A unit counts as done when all four practice steps are complete. */
 private const val UNIT_STEPS_TOTAL = 4
@@ -85,11 +86,18 @@ fun RoadmapPathScreen(
     val currentIndex = orderedUnits.indexOfFirst { it.unit.id == currentUnitId }
 
     DsScreen(modifier = modifier.testTag("roadmap_tab_screen")) {
-        DsScreenHeader(
-            kicker = "ROADMAP",
-            title = "Dein Lernweg",
-            subtitle = "Kapitel für Kapitel Richtung C1."
-        )
+        Box {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent, accentAlpha = 0.14f)
+            )
+            DsScreenHeader(
+                kicker = "ROADMAP",
+                title = "Dein Lernweg",
+                subtitle = "Kapitel für Kapitel Richtung C1."
+            )
+        }
         if (unitImageUrls.isNotEmpty()) {
             Text(
                 text = "Lektions- und Kapitelbilder sind KI-generierte Illustrationen.",

@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.example.ai.GeminiC1Service
+import com.example.diagnostics.FunnelLog
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
@@ -1720,6 +1721,11 @@ class MainViewModel internal constructor(
         customAiItems: List<C1QuizItem> = emptyList()
     ) {
         val state = controlState.value ?: return
+        FunnelLog.log(
+            File(getApplication<Application>().filesDir, "diagnostics"),
+            FunnelLog.Events.SESSION_STARTED,
+            mapOf("pillar" to pinnedPillar?.id, "mode" to mode.name)
+        )
         if (customAiItems.isNotEmpty()) {
             activeAiDrills = customAiItems
         }
@@ -1967,6 +1973,11 @@ class MainViewModel internal constructor(
     fun startSessionWithDuration(minutes: Int, onReady: () -> Unit) {
         val selectedMinutes = minutes.coerceIn(5, 60)
         sessionDurationOverride.value = selectedMinutes
+        FunnelLog.log(
+            File(getApplication<Application>().filesDir, "diagnostics"),
+            FunnelLog.Events.SESSION_STARTED,
+            mapOf("minutes" to selectedMinutes)
+        )
         viewModelScope.launch {
             diagnosticController.updateDailyGoal(selectedMinutes)
             val currentState = controlState.first { it?.dailyGoalMinutes == selectedMinutes }

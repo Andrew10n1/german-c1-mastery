@@ -92,6 +92,14 @@ fun ExamSimulationScreen(
         }
     }
 
+    val funnelDir = androidx.compose.ui.platform.LocalContext.current.filesDir.let { java.io.File(it, "diagnostics") }
+    LaunchedEffect(phase) {
+        when (phase) {
+            "running" -> com.example.diagnostics.FunnelLog.log(funnelDir, com.example.diagnostics.FunnelLog.Events.EXAM_STARTED)
+            "report" -> com.example.diagnostics.FunnelLog.log(funnelDir, com.example.diagnostics.FunnelLog.Events.EXAM_COMPLETED)
+        }
+    }
+
     when {
         phase == "intro" -> ExamIntro(
             paper = paper,

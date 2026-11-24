@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -11,6 +12,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -36,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -74,6 +77,7 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
 
 /**
  * Lesebibliothek — the Annotated Reader composition. The reading passage IS
@@ -171,10 +175,14 @@ fun ReadingLibraryScreen(
     }
 
     Surface(modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+        val scrollState = rememberScrollState()
+        // Opening a passage always starts the page at the top — the progress
+        // hairline in the reader then measures the passage itself.
+        LaunchedEffect(openPassageId) { scrollState.scrollTo(0) }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)
         ) {
@@ -236,6 +244,7 @@ fun ReadingLibraryScreen(
                         PassageReader(
                             passage = targetPassage,
                             savedWordLemmas = savedWordLemmas,
+                            scrollState = scrollState,
                             onWordTapped = onWordTapped,
                             onClose = { openPassageId = null }
                         )
@@ -256,24 +265,38 @@ fun ReadingLibraryScreen(
 @Composable
 private fun LibraryMasthead() {
     val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-        Text(
-            text = "LESEBIBLIOTHEK",
-            style = DsKickerStyle,
-            color = palette.accentFor(DsMood.PRIMARY)
+    // Full-bleed aurora plinth: the library opens as a place, not a list.
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .clip(MaterialTheme.shapes.large)
+                .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent)
         )
-        Text(
-            text = "Der Text ist die Lektion",
-            style = DsArticleTitle,
-            color = palette.textPrimary
-        )
-        Text(
-            text = "Acht kuratierte Passagen, eine pro fortgeschrittener Domäne — " +
-                "mit Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen " +
-                "direkt im Lesefluss. Kein Dashboard dazwischen.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
+            Text(
+                text = "LESEBIBLIOTHEK",
+                style = DsKickerStyle,
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            Text(
+                text = "Der Text ist die Lektion",
+                style = DsArticleTitle,
+                color = palette.textPrimary
+            )
+            Text(
+                text = "Acht kuratierte Passagen, eine pro fortgeschrittener Domäne — " +
+                    "mit Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen " +
+                    "direkt im Lesefluss. Kein Dashboard dazwischen.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+        }
     }
 }
 
@@ -416,12 +439,33 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
 private fun PassageReader(
     passage: C1ReadingPassage,
     savedWordLemmas: List<String>,
+    scrollState: ScrollState,
     onWordTapped: (String, String, String, String?) -> Unit,
     onClose: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
+    // Selected option index per question, keyed by task index.
+    val marginaleAnswers = remember(passage.id) { mutableStateMapOf<Int, Int>() }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        // Quiet progress cue: a lime hairline that fills as the page is read.
+        val readFraction = if (scrollState.maxValue > 0) {
+            scrollState.value.toFloat() / scrollState.maxValue.toFloat()
+        } else 0f
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .background(palette.textPrimary.copy(alpha = 0.08f), RoundedCornerShape(2.dp))
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(readFraction.coerceIn(0.02f, 1f))
+                    .height(3.dp)
+                    .background(palette.primaryAccent, RoundedCornerShape(2.dp))
+                    .testTag("reading_progress")
+            )
+        }
         Text(
             text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
             style = DsKickerStyle,
@@ -500,12 +544,24 @@ private fun PassageReader(
         if (passage.comprehensionTasks.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text(
-                    text = "MARGINALE · VERSTÄNDNIS",
+                    text = if (marginaleAnswers.size == passage.comprehensionTasks.size) {
+                        val correct = marginaleAnswers.entries.count {
+                            it.value == passage.comprehensionTasks[it.key].correctIndex
+                        }
+                        "MARGINALE · $correct/${passage.comprehensionTasks.size} RICHTIG"
+                    } else {
+                        "MARGINALE · VERSTÄNDNIS"
+                    },
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY)
                 )
                 passage.comprehensionTasks.forEachIndexed { index, task ->
-                    MarginQuestionCard(index = index + 1, task = task)
+                    MarginQuestionCard(
+                        index = index + 1,
+                        task = task,
+                        selectedOption = marginaleAnswers[index],
+                        onAnswered = { optionIndex -> marginaleAnswers[index] = optionIndex }
+                    )
                 }
             }
         }
@@ -518,8 +574,16 @@ private fun PassageReader(
 }
 
 @Composable
-private fun MarginQuestionCard(index: Int, task: ReadingComprehensionTask) {
+private fun MarginQuestionCard(
+    index: Int,
+    task: ReadingComprehensionTask,
+    selectedOption: Int?,
+    onAnswered: (Int) -> Unit
+) {
     val palette = LocalVibePalette.current
+    val haptics = LocalHapticFeedback.current
+    val revealed = selectedOption != null
+    val isCorrect = selectedOption == task.correctIndex
     DsCard {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
@@ -532,6 +596,64 @@ private fun MarginQuestionCard(index: Int, task: ReadingComprehensionTask) {
                 style = DsReadingBody,
                 color = palette.textPrimary
             )
+            task.options.forEachIndexed { optionIndex, option ->
+                val isAnswer = optionIndex == task.correctIndex
+                val chosen = selectedOption == optionIndex
+                val optionColor = when {
+                    revealed && isAnswer -> palette.primaryAccent
+                    revealed && chosen -> palette.errorColor
+                    revealed -> palette.textSecondary
+                    else -> palette.textPrimary
+                }
+                val washAlpha by animateFloatAsState(
+                    targetValue = if (revealed && (isAnswer || chosen)) 0.14f else 0.05f,
+                    animationSpec = tween(240, easing = FastOutSlowInEasing),
+                    label = "marginale_${index}_$optionIndex"
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.small)
+                        .background(optionColor.copy(alpha = washAlpha), MaterialTheme.shapes.small)
+                        .run {
+                            if (revealed) this else clickable {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onAnswered(optionIndex)
+                            }
+                        }
+                        .padding(horizontal = DsSpace.sm, vertical = 10.dp)
+                        .minimumInteractiveComponentSize()
+                        .testTag("marginale_${index}_opt_$optionIndex"),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Text(
+                        text = "${'A' + optionIndex}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = optionColor,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = option,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (revealed && !isAnswer && !chosen) palette.textSecondary
+                        else palette.textPrimary
+                    )
+                }
+            }
+            AnimatedVisibility(visible = revealed) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = if (isCorrect) "Richtig." else "Nicht ganz.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (isCorrect) palette.primaryAccent else palette.errorColor
+                    )
+                    Text(
+                        text = task.explanation,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
         }
     }
 }

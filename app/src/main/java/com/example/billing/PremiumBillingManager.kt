@@ -15,11 +15,13 @@ import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.example.diagnostics.FunnelLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.File
 
 /**
  * Play Billing for the premium unlock. Product ids:
@@ -52,6 +54,14 @@ class PremiumBillingManager(
     val pending: StateFlow<Boolean> = _pending.asStateFlow()
 
     val connectionError = MutableStateFlow<String?>(null)
+
+    private val funnelDir: File = File(context.filesDir, "diagnostics")
+
+    private fun logFunnel(event: String, props: Map<String, Any?> = emptyMap()) {
+        FunnelLog.log(funnelDir, event, props)
+    }
+
+    fun logPaywallShown() = logFunnel(FunnelLog.Events.PAYWALL_SHOWN)
 
     private val client: BillingClient = BillingClient.newBuilder(context)
         .setListener(this)
@@ -143,11 +153,15 @@ class PremiumBillingManager(
         }
         val previous = _premiumUnlocked.value
         _premiumUnlocked.value = owned
-        if (owned != previous) onEntitlementChanged(owned)
+        if (owned != previous) {
+            logFunnel(FunnelLog.Events.PURCHASE_UNLOCKED)
+            onEntitlementChanged(owned)
+        }
     }
 
     fun launchPurchase(activity: Activity, offer: Offer) {
         val details = detailsByProduct[offer.productId] ?: return
+        logFunnel(FunnelLog.Events.PAYWALL_CTA_TAPPED, mapOf("product" to offer.productId))
         val params = if (offer.isSubscription && offer.offerToken != null) {
             BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(

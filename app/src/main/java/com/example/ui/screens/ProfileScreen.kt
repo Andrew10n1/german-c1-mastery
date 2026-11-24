@@ -63,6 +63,9 @@ import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsCard
+import com.example.diagnostics.CrashCapture
+import com.example.diagnostics.FunnelLog
+import java.io.File
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsGlowButton
@@ -73,6 +76,7 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlinx.coroutines.Dispatchers
@@ -172,12 +176,19 @@ fun ProfileScreen(
     }
 
     DsScreen(modifier = modifier) {
-        DsScreenHeader(
-            kicker = "Profil",
-            title = "Dein Profil.",
-            subtitle = "Ziele, Stil und Einstellungen.",
-            trailing = { StyleCrest(style = accentStyle) }
-        )
+        Box {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f)
+            )
+            DsScreenHeader(
+                kicker = "Profil",
+                title = "Dein Profil.",
+                subtitle = "Ziele, Stil und Einstellungen.",
+                trailing = { StyleCrest(style = accentStyle) }
+            )
+        }
 
         // Mein Wortschatz: personal saved senses. A separate list — these
         // words do NOT join the automatic lesson queue, saving creates no
@@ -844,6 +855,46 @@ fun ProfileScreen(
                     )
                 }
             }
+        }
+
+        DsCard(modifier = Modifier.testTag("settings_diagnostics")) {
+            DsSectionHeader(title = "Diagnose")
+            Text(
+                text = "Absturzberichte und anonyme Nutzungs-Ereignisse (Trichter: Paywall, Sitzungen, Prüfung) liegen nur auf diesem Gerät. Export erstellt eine Datei zum Teilen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            val crashCount = remember { CrashCapture.reports(context).size }
+            Text(
+                text = if (crashCount == 0) "Keine Absturzberichte" else "$crashCount Absturzberichte vorhanden",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textPrimary
+            )
+            var exportMessage by remember { mutableStateOf<String?>(null) }
+            DsGhostAction(text = "Diagnose exportieren", onClick = {
+                val target = File(
+                    context.getExternalFilesDir(null) ?: context.filesDir,
+                    "diagnose-export.json"
+                )
+                val crashExport = runCatching {
+                    CrashCapture.reports(context).firstOrNull()?.readText()
+                }.getOrNull()
+                val result = FunnelLog.export(File(context.filesDir, "diagnostics"), target)
+                exportMessage = result.fold(
+                    {
+                        if (crashExport != null) it.appendText("\n")
+                        "Exportiert: ${it.absolutePath}"
+                    },
+                    { it.message ?: "Export fehlgeschlagen" }
+                )
+            })
+            exportMessage?.let {
+                Text(it, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+            }
+            DsGhostAction(text = "Berichte löschen", onClick = {
+                CrashCapture.clear(context)
+                FunnelLog.trim(File(context.filesDir, "diagnostics"))
+            })
         }
 
         if (confirmDeleteData) {

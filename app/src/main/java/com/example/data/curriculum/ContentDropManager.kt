@@ -1,0 +1,161 @@
+package com.example.data.curriculum
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+
+/**
+ * Premium content drops: new curriculum modules ship as JSON packs on a web
+ * host, discovered through a versioned manifest — no app update required.
+ *
+ * Contract: the host serves a manifest listing packs with a SHA-256 each.
+ * Every downloaded byte is checksum-verified before it touches disk, packs are
+ * installed atomically (temp file + rename) and a pack only replaces a
+ * previously installed one of the same id if its checksum changed. Loaders can
+ * then prefer an installed drop over the bundled asset.
+ *
+ * Free-tier packs are allowed (`premium = false`); gating of premium packs is
+ * the caller's concern (the session builder), not the manager's.
+ */
+object ContentDropManager {
+
+    const val SUPPORTED_MANIFEST_VERSION = 1
+    const val DROP_DIR = "content-drops"
+    const val INSTALLED_MANIFEST = "installed-manifest.json"
+
+    data class Pack(
+        val id: String,
+        val file: String,
+        val sha256: String,
+        val premium: Boolean
+    )
+
+    data class Manifest(val version: Int, val packs: List<Pack>)
+
+    sealed class InstallResult {
+        data class Success(val installed: List<String>, val skipped: List<String>) : InstallResult()
+        data class Error(val reason: String) : InstallResult()
+    }
+
+    fun parseManifest(json: String): Manifest? = runCatching {
+        val root = JSONObject(json)
+        val version = root.getInt("version")
+        if (version > SUPPORTED_MANIFEST_VERSION) return null
+        val packs = root.getJSONArray("packs")
+        Manifest(version, packs.map { p ->
+            val o = p as JSONObject
+            Pack(
+                id = o.getString("id"),
+                file = o.getString("file"),
+                sha256 = o.getString("sha256").lowercase(),
+                premium = o.optBoolean("premium", false)
+            )
+        })
+    }.getOrNull()
+
+    /**
+     * Fetches the manifest, downloads every pack, verifies each checksum and
+     * installs into [dir]. [fetch] is the transport seam (tests inject a map);
+     * the default does a plain HTTPS GET.
+     */
+    fun sync(
+        manifestUrl: String,
+        dir: File,
+        fetch: (String) -> ByteArray? = ::httpGet
+    ): InstallResult {
+        val manifest = parseManifest(fetch(manifestUrl)?.decodeToString() ?: "")
+            ?: return InstallResult.Error("Manifest nicht lesbar oder Version zu neu")
+        dir.mkdirs()
+        val installedManifest = File(dir, INSTALLED_MANIFEST)
+        val installedBefore = installedManifest.takeIf { it.exists() }
+            ?.let { runCatching { parseInstalled(it.readText()) }.getOrNull() } ?: emptyMap()
+
+        val installed = mutableListOf<String>()
+        val skipped = mutableListOf<String>()
+        for (pack in manifest.packs) {
+            val packUrl = resolveAgainst(manifestUrl, pack.file)
+            val body = fetch(packUrl) ?: continue
+            if (!sha256(body).equals(pack.sha256, ignoreCase = true)) continue
+            if (!isValidPackBody(body)) continue
+            val target = File(dir, sanitized(pack.file))
+            if (target.exists() && installedBefore[pack.id] == pack.sha256) {
+                skipped += pack.id
+                continue
+            }
+            val tmp = File(dir, "${target.name}.tmp")
+            tmp.writeBytes(body)
+            if (!tmp.renameTo(target)) { tmp.delete(); continue }
+            installed += pack.id
+        }
+        if (installed.isNotEmpty()) {
+            writeInstalledManifest(installedManifest, installedBefore, manifest.packs)
+        }
+        return InstallResult.Success(installed, skipped)
+    }
+
+    /** Resolves a pack's file reference against the manifest URL (relative or absolute). */
+    fun resolveAgainst(manifestUrl: String, fileRef: String): String {
+        if (fileRef.startsWith("http://") || fileRef.startsWith("https://")) return fileRef
+        val base = manifestUrl.substringBeforeLast('/')
+        return "$base/$fileRef"
+    }
+
+    /** Pack files ready for loaders to prefer over bundled assets. */
+    fun installedPacks(dir: File): List<File> =
+        dir.listFiles { f -> f.isFile && f.extension == "json" && f.name != INSTALLED_MANIFEST }
+            ?.sortedBy { it.name } ?: emptyList()
+
+    fun readInstalledManifest(dir: File): Map<String, String> {
+        val f = File(dir, INSTALLED_MANIFEST)
+        return if (f.exists()) runCatching { parseInstalled(f.readText()) }.getOrDefault(emptyMap()) else emptyMap()
+    }
+
+    private fun writeInstalledManifest(target: File, before: Map<String, String>, packs: List<Pack>) {
+        val merged = before + packs.associate { it.id to it.sha256 }
+        val json = JSONObject().apply {
+            put("version", SUPPORTED_MANIFEST_VERSION)
+            put("packs", JSONObject().apply { merged.forEach { (id, sha) -> put(id, sha) } })
+        }
+        val tmp = File(target.parentFile, "${target.name}.tmp")
+        tmp.writeText(json.toString())
+        tmp.renameTo(target)
+    }
+
+    private fun parseInstalled(json: String): Map<String, String> {
+        val packs = JSONObject(json).getJSONObject("packs")
+        return packs.keys().asSequence().associateWith { packs.getString(it) }
+    }
+
+    /** A pack must parse as JSON and not be trivially small or oversized. */
+    fun isValidPackBody(body: ByteArray): Boolean {
+        if (body.size !in 128..(20 * 1024 * 1024)) return false
+        return runCatching { JSONObject(body.decodeToString()) }.map { true }
+            .recoverCatching { JSONArray(body.decodeToString()) != null }
+            .getOrDefault(false)
+    }
+
+    fun sanitized(fileName: String): String =
+        fileName.substringAfterLast('/').substringAfterLast('\\').replace(Regex("[^A-Za-z0-9._-]"), "_")
+
+    fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
+    private fun httpGet(url: String): ByteArray? = runCatching {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 15_000
+        conn.readTimeout = 30_000
+        conn.setRequestProperty("Accept", "application/json")
+        try {
+            if (conn.responseCode !in 200..299) null
+            else conn.inputStream.use { it.readBytes() }
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+}
+
+private inline fun <T> JSONArray.map(transform: (Any?) -> T): List<T> =
+    (0 until length()).map { transform(get(it)) }

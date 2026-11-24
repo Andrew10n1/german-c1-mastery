@@ -1,6 +1,6 @@
 {
  "version": "1.5",
- "updated": "2026-11-23",
+ "updated": "2026-11-24",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds.",
  "feeds": [
   {
@@ -819,6 +819,120 @@
    "title": "BR Radiowissen",
    "format": "PODCAST",
    "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+  },
+  {
+   "id": "dwds-wortlexikon",
+   "title": "DWDS · Digitales Wörterbuch",
+   "url": "https://www.dwds.de/",
+   "format": "LEARNING_REFERENCE",
+   "summaryDe": "Akademisches Wortörterbuch mit Etymologie, Kollokationen, Frequenz und Zitaten aus aktuellen Medien; Genauigkeit statt Ratgeber-Niveau.",
+   "relatedSkills": [
+    "VOCABULARY",
+    "WRITING",
+    "GRAMMAR"
+   ],
+   "accessNoteDe": "Kostenfrei und werbefrei, betrieben von der Berlin-Brandenburgischen Akademie der Wissenschaften. Texte und Verweisschnipsel urheberrechtlich geschützt; nur zitieren und im Original verlinken, nichts übernehmen. Alle Angaben stammen aus der Lexikographie, keine lernfertigen Übersetzungen.",
+   "roleDe": "Präzisionsnachschlag · Register und Kollokationen",
+   "sessionUseDe": "Ein neurales Wort aus der Sitzung nachschlagen, eine typische Kollokation und ein Zitat aus der Presse extrahieren und damit einen eigenen Satz auf C1-Niveau bilden.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "ACADEMIC"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.dwds.de/impressum"
+  },
+  {
+   "id": "dlf-nova",
+   "title": "Deutschlandfunk Nova",
+   "url": "https://www.deutschlandfunknova.de/podcasts",
+   "format": "PODCAST",
+   "summaryDe": "Junge Redaktion, Featuregeschichten und Alltagsthemen in klarer Standardsprache; Brücke zwischen Lerndialog und nativer Reportage.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "PRAGMATICS",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Podcasts und Artikel der öffentlich-rechtlichen Nova-Redaktion. Audio bleibt im Anbieterplayer, kein zeitcodiertes Transkript zugesagt; Beiträge und Bilder urheberrechtlich geschützt, nur das Original öffnen.",
+   "roleDe": "Native Hörreportage · Alltagspragmatik",
+   "sessionUseDe": "Eine kurze Featurefolge hören, die Kernaussage in zwei Sätzen zusammenfassen und eine im Audio gehörte Redewendung selbst auf eine neue Situation übertragen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.deutschlandfunknova.de/impressum"
+  },
+  {
+   "id": "hoerspielpark",
+   "title": "Hörspielpark",
+   "url": "https://www.hoerspielpark.de/",
+   "format": "PODCAST",
+   "summaryDe": "Kuratiertes Portal für deutschsprachige Hörspiele und Audiofeatures; Dialogdichte, Registerwechsel und Musikeinsatz wie in echter Unterhaltung.",
+   "relatedSkills": [
+    "LISTENING",
+    "SPEAKING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfreies Kuratierungsportal; die Hörspiele selbst liegen bei ARD und anderen Sendern und öffnen im jeweiligen Player. Keine native App-Integration und keine Transkripte zugesagt; Rechte bleiben bei den Produktionsanstalten, nur verlinken, nichts übernehmen.",
+   "roleDe": "Authentisches Hörspiel · Dialog und Szene",
+   "sessionUseDe": "Die ersten zehn Minuten eines Hörspiels hören, die Szene schildern, eine Dialogstelle nachsprechen und den Ausgang selbst voraussagen oder umschreiben.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.hoerspielpark.de/impressum"
+  },
+  {
+   "id": "planet-wissen",
+   "title": "Planet Wissen",
+   "url": "https://www.planet-wissen.de/",
+   "format": "VISUAL_MAGAZINE",
+   "summaryDe": "Wissensmagazin von SWR und WDR mit bebilderten Dossiers, Clips und Quiz zu Alltag, Natur, Technik und Gesellschaft.",
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "VOCABULARY",
+    "WRITING"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Dossiers und Videos der öffentlich-rechtlichen Redaktionen. Bilder und Videorechte liegen bei SWR/WDR und Dritten; Dossiers öffnen sich im Original, keine Übernahme oder pauschale Lizenz. Umfang je Beitrag unterschiedlich, Quiz teils mit Anmeldung.",
+   "roleDe": "Visuelles Wissensdossier · Lesen mit Grafik",
+   "sessionUseDe": "Ein Dossier überfliegen, eine Grafik beschreiben und die Hauptaussage eines Clips mündlich referieren; danach fünf Fachbegriffe aus dem Dossier definieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "ILLUSTRATED_LEARNING"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.planet-wissen.de/impressum102.html"
+  },
+  {
+   "id": "deutschland-de",
+   "title": "Deutschland.de",
+   "url": "https://www.deutschland.de/",
+   "format": "ARTICLE",
+   "summaryDe": "Auswärtiges Amt Magazin zu Gesellschaft, Arbeit, Wissenschaft und Kultur in Deutschland; mehrsprachig, Deutsch in professioneller Sachtextqualität.",
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliches Magazin des Auswärtigen Amts; Sachtexte in gepflegtem offiziellem Deutsch. Alle Inhalte urheberrechtlich geschützt, nur das Original öffnen und zitieren; keine Übernahme, keine offene Lizenz zugesagt.",
+   "roleDe": "Amtlicher Sachtext · Gesellschaft und Arbeitswelt",
+   "sessionUseDe": "Einen Sachtext zur Arbeitswelt lesen, die zentrale These in drei Sätzen zusammenfassen und einen kurzen Kommentar im selben Register schreiben.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true,
+   "licenceUrl": "https://www.deutschland.de/impressum"
   }
  ]
 }

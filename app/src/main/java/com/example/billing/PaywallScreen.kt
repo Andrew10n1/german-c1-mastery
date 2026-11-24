@@ -46,6 +46,10 @@ fun PaywallScreen(
     val error by billing.connectionError.collectAsState()
     val palette = LocalVibePalette.current
 
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        billing.logPaywallShown()
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()

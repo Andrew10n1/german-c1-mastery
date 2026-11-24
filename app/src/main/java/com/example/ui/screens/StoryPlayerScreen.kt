@@ -28,6 +28,8 @@ import com.example.ui.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
+import com.example.ui.theme.particleDrift
 
 /**
  * Hybrid player, story half (Owner-approved Nov 22): narration, dialogue and
@@ -67,6 +69,11 @@ fun StoryPlayerScreen(
             modifier = modifier.fillMaxSize().background(palette.canvasBg),
             contentAlignment = Alignment.Center
         ) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f)
+            )
             androidx.compose.material3.Text(
                 text = "Diese Geschichte wird gerade vorbereitet.",
                 style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
@@ -121,6 +128,15 @@ fun StoryPlayerScreen(
                     )
                 }
             }
+        }
+
+        // Immersion layer: gold motes drift over narration scenes only.
+        if (scenes.getOrNull(pagerState.currentPage) is StoryScene.Narration) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .particleDrift(color = palette.goldAccent, seed = 131 + pagerState.currentPage)
+            )
         }
 
         if (audioError != null) {

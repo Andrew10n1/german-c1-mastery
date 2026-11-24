@@ -45,6 +45,8 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.StyleCrest
+import com.example.ui.theme.auroraWash
+import com.example.ui.theme.particleDrift
 
 /**
  * Fortschritt — one of the five primary destinations (master spec §5.4):
@@ -74,13 +76,22 @@ fun FortschrittScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
+                // Galerie light: drifting gold motes over the drawn scene.
+                .particleDrift(color = palette.goldAccent, seed = 704)
         )
-        DsScreenHeader(
-            kicker = "Fortschritt",
-            title = "Wo du gerade stehst.",
-            subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
-            trailing = { StyleCrest(style = accentStyle) }
-        )
+        Box {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f)
+            )
+            DsScreenHeader(
+                kicker = "Fortschritt",
+                title = "Wo du gerade stehst.",
+                subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
+                trailing = { StyleCrest(style = accentStyle) }
+            )
+        }
 
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
