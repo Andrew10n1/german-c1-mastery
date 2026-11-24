@@ -64,6 +64,26 @@ jobs:
       - name: Run unit tests, lint, and release assembly
         run: scripts/ci-gradle-retry.sh --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
 
+      - name: Check release APK keeps roadmap art resources
+        if: success()
+        run: |
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          AAPT2=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name aapt2 | sort | tail -1)
+          echo "apk=$APK"
+          "$AAPT2" dump resources "$APK" > /tmp/apk-resources.txt
+          for p in chapter_stage unit_; do
+            echo "$p drawables in release APK: $(grep -c "drawable/$p" /tmp/apk-resources.txt)" | tee -a /tmp/retention.txt
+          done
+          cat /tmp/retention.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload retention result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-resource-retention
+          path: /tmp/retention.txt
+          if-no-files-found: ignore
+
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4

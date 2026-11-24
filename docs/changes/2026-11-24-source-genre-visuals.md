@@ -31,3 +31,8 @@
 - Removed the owner's name, postal address and university e-mail from current files: in-app Impressum/Datenschutz text (`LegalDocumentScreen.kt`), `docs/legal-pages/impressum.html` and `privacy.html`, and the LICENSE copyright line (now "German C1 Mastery contributors"). First-name mentions in code comments, tests and docs were made neutral ("the owner").
 - The legal texts now contain explicit placeholders. A German Impressum needs real provider details before the app or pages are published; nothing was invented.
 - NOT removed: git history (earlier commits still contain these values), published release assets, any forks/clones, and the GitHub account handle in the repository URL. Removing history needs a rewrite and force push, which is not done.
+
+## Release-resource retention check (Instinct, 24 Nov)
+- Android quality workflow now runs `aapt2 dump resources` on the release APK built by `:app:assembleRelease` and records how many `chapter_stage*` and `unit_*` drawables survive shrinking (artifact `release-resource-retention`). This is the evidence for the roadmap blank-art question. Until it reports non-zero counts and the art is seen on a device, the roadmap-art fix stays UNVERIFIED.
+- Reporting semantics: "tests" counts include skipped tests. Passed = tests minus skipped minus failures minus errors.
+- Learning aids are generic per genre, not article-specific illustrations. Privacy cleanup covered text files only; binary assets were not scanned.
