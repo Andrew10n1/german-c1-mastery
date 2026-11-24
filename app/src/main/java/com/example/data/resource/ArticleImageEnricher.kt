@@ -34,7 +34,7 @@ object ArticleImageEnricher {
     suspend fun warm(
         resources: List<GermanLearningResource>,
         fetch: suspend (GermanLearningResource) -> String? = {
-            NativeArticleRepository.load(it).getOrNull()?.imageUrl
+            NativeArticleRepository.leadImage(it)
         }
     ) {
         for (resource in resources) {

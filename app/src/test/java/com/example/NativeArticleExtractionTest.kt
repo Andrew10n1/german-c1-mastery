@@ -58,4 +58,12 @@ class NativeArticleExtractionTest {
         val html = """<script type="application/ld+json">{"name":"x"}</script><article><h1>Fallback-Titel</h1><p>$body</p></article>"""
         assertEquals("Fallback-Titel", NativeArticleRepository.parse(html, "https://example.org/a", "T").title)
     }
+    @Test fun leadImageIsFoundEvenWhenArticleTextCannotBeParsed() {
+        val html = "<html><head><meta property=\"og:image\" content=\"https://img.example.org/lead.jpg\"></head><main><p>Bitte anmelden.</p></main></html>"
+        assertEquals("https://img.example.org/lead.jpg", NativeArticleRepository.leadImageFromHtml(html))
+    }
+    @Test fun leadImageSurvivesUntypedStructuredData() {
+        val html = """<script type="application/ld+json">{"@graph":[{"name":"x"},{"@type":"NewsArticle","image":"https://cdn.example.org/a.jpg"}]}</script>"""
+        assertEquals("https://cdn.example.org/a.jpg", NativeArticleRepository.leadImageFromHtml(html))
+    }
 }

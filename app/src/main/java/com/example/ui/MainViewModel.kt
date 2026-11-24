@@ -1303,6 +1303,31 @@ class MainViewModel internal constructor(
 
     private fun currentLearnerProfile(): String = _learnerProfile.value
 
+    /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
+    private fun enrichExploreImages() {
+        val articles = _exploreState.value.report?.resources.orEmpty()
+            .filter { it.imageUrl == null }.take(16)
+        if (articles.isEmpty()) return
+        viewModelScope.launch {
+            try {
+                com.example.data.resource.ArticleImageEnricher.warm(articles)
+                _exploreState.update { state ->
+                    val report = state.report ?: return@update state
+                    state.copy(report = report.copy(resources = report.resources.map { r ->
+                        if (r.imageUrl != null) r
+                        else com.example.data.resource.ArticleImageEnricher.cachedImageUrl(r.id)
+                            ?.let { url -> r.copy(imageUrl = url, imageCreditDe = r.imageCreditDe ?: r.sourceName) }
+                            ?: r
+                    }))
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Images stay on the icon band.
+            }
+        }
+    }
+
     fun refreshExploreResources() {
         if (_exploreState.value.isLoading) return
         val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
@@ -1321,6 +1346,7 @@ class MainViewModel internal constructor(
                             error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · "),
                             savedResources = currentSaved
                         )
+                        enrichExploreImages()
                     },
                     onFailure = { error ->
                         _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }

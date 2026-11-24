@@ -84,6 +84,25 @@ object NativeArticleRepository {
         return NativeArticle(title.take(250), text.take(80_000), sourceUrl, imageUrl = metaImageUrl(html))
     }
 
+    /**
+     * Lead image only: independent of whether the article body parses. A page
+     * that is paywalled, too short or odd still declares its own og:image, and
+     * topic imagery must not depend on full-text extraction succeeding.
+     */
+    suspend fun leadImage(resource: GermanLearningResource): String? = try {
+        if (resource.preferOriginal) null
+        else leadImageFromHtml(PublicLearningSourceFetch.text(resource.url))
+    } catch (cancelled: CancellationException) { throw cancelled }
+    catch (error: Exception) { null }
+
+    internal fun leadImageFromHtml(html: String): String? {
+        val structured = Regex("<script[^>]*type\\s*=\\s*[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
+            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).findAll(html).mapNotNull {
+            runCatching { org.json.JSONTokener(it.groupValues[1]).nextValue() }.getOrNull()
+        }.flatMap { articleObjects(it).asSequence() }.toList()
+        return structured.firstNotNullOfOrNull { structuredImageUrl(it) } ?: metaImageUrl(html)
+    }
+
     /** ld+json image: string, object with url, or array of either. Absolute https only, bounded. */
     internal fun structuredImageUrl(article: JSONObject): String? {
         val image = article.opt("image") ?: return null
