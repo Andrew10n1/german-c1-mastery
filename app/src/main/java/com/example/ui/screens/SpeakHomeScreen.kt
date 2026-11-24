@@ -700,7 +700,6 @@ private fun ListeningCard() {
         if (mode == 0) {
             com.example.ui.components.SentenceShadowingDeck(
                 turns = turns,
-                onSpeakLine = { /* deck drives its own TTS playback and mic recording */ },
                 modifier = Modifier.fillMaxWidth()
             )
         } else {

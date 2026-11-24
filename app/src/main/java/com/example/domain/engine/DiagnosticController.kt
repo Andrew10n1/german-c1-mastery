@@ -4348,7 +4348,13 @@ class DiagnosticController(
         prunedIds: Set<String>,
         snapshotVisits: Int = 0
     ): VisualLessonModule {
-        val base = curriculum.getModuleForPillar(pillar)
+        // WS08: rotate through every module mapped to this pillar (nominalisierung, relativsatz,
+        // passiv, adjektiv, …) instead of always resolving the first, so each grammar topic
+        // actually reaches the session queue across days. The rotated module owns the slides:
+        // rotating only the shell kept serving the first module's content.
+        val pillarModules = curriculum.getModulesForPillar(pillar)
+        val base = if (pillarModules.size > 1) pillarModules[snapshotVisits % pillarModules.size]
+        else curriculum.getModuleForPillar(pillar)
         val keptBaseSlides = base.slides.filterNot { it.id in prunedIds }.ifEmpty { base.slides }
         val convertedAi = aiSlides.mapIndexed { idx, entity ->
             val diagram = runCatching { VisualDiagramType.valueOf(entity.diagramTypeName) }
@@ -4375,15 +4381,7 @@ class DiagnosticController(
         val allSlides = (keptBaseSlides + convertedAi).mapIndexed { i, sl ->
             sl.copy(slideIndex = i + 1, totalSlides = keptBaseSlides.size + convertedAi.size)
         }
-        // WS08: rotate through every module mapped to this pillar (nominalisierung, relativsatz,
-        // passiv, adjektiv, …) instead of always resolving the first, so each grammar topic
-        // actually reaches the session queue across days.
-        val pillarModules = curriculum.getModulesForPillar(pillar)
-        val rotatedBase = if (pillarModules.size > 1) {
-            val visitCount = snapshotVisits
-            pillarModules[visitCount % pillarModules.size]
-        } else base
-        return rotatedBase.copy(slides = allSlides)
+        return base.copy(slides = allSlides)
     }
 
     private fun synthesizeDirective(

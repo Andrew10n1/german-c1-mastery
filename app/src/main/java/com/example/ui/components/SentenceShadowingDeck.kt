@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.rememberGermanSpeechRecognizerController
+import com.example.audio.rememberHybridC1AudioController
 import com.example.domain.model.TranscriptTurn
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -84,7 +85,6 @@ import kotlin.math.roundToInt
 @Composable
 fun SentenceShadowingDeck(
     turns: List<TranscriptTurn>,
-    onSpeakLine: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -101,6 +101,7 @@ fun SentenceShadowingDeck(
     var showPhonemeOverlay by remember { mutableStateOf(false) }
 
     val speechController = rememberGermanSpeechRecognizerController()
+    val audio = rememberHybridC1AudioController()
     var hasRecordPerm by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -141,6 +142,14 @@ fun SentenceShadowingDeck(
                 delay(delayPerWordMs)
             }
             delay(300L)
+            isKaraokePlaying = false
+            activeWordIndex = -1
+        }
+    }
+
+    // Real playback drives the highlight: stop the karaoke when audio ends or is toggled off.
+    LaunchedEffect(audio.isPlaying) {
+        if (!audio.isPlaying && isKaraokePlaying) {
             isKaraokePlaying = false
             activeWordIndex = -1
         }
@@ -304,7 +313,7 @@ fun SentenceShadowingDeck(
                 Button(
                     onClick = {
                         currentTurn?.let { turn ->
-                            onSpeakLine(turn.line)
+                            audio.speakPhrase(turn.line, speed = selectedSpeed)
                             isKaraokePlaying = true
                         }
                     },
@@ -421,7 +430,7 @@ fun SentenceShadowingDeck(
                 modelPhonemePreview?.let { preview ->
                     PhonemeFeedbackVisualCard(
                         report = preview,
-                        onSpeakWord = { w -> onSpeakLine(w) }
+                        onSpeakWord = { w -> audio.speakPhrase(w, speed = selectedSpeed) }
                     )
                 }
             }
@@ -433,7 +442,7 @@ fun SentenceShadowingDeck(
                 userSpokenReport?.let { spokenReport ->
                     PhonemeFeedbackVisualCard(
                         report = spokenReport,
-                        onSpeakWord = { w -> onSpeakLine(w) }
+                        onSpeakWord = { w -> audio.speakPhrase(w, speed = selectedSpeed) }
                     )
                 }
             }
