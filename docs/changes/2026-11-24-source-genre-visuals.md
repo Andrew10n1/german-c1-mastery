@@ -12,3 +12,6 @@
 - Aids are generic per genre. They do not explain or visualise a specific article or episode; article-specific visual comprehension is NOT implemented.
 - Sources outside the keyword list (other feeds, user-added sources) show no aid.
 - Video beats and the Entdecken reader are not covered. Not checked on a device.
+
+## Home score display (Instinct, 24 Nov, requested by Owner)
+- `CoachHomeScreen` "Dein Stand" tiles used to print `overallC1Index` (hardcoded fallback 52 in `DiagnosticController`, no evidence) and `functionalC1ReadinessPercent` (fallback 0) unconditionally. They now show "Offen" unless `hasScoredSkillEvidence` / `hasFunctionalReadinessEvidence` (same conditions the engine already uses) are true. Score formulas unchanged. Test: `HomeScoreTextTest`. Not device-checked.
