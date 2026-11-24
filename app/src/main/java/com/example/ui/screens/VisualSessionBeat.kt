@@ -131,6 +131,8 @@ import com.example.data.settings.draftsDataStore
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
+import com.example.ui.components.SourceGenreVisualCard
+import com.example.ui.components.sourceGenreFor
 
 /**
  * Visual-First Session Beat - Imprint/Headway Style
@@ -1229,6 +1231,9 @@ private fun AdaptiveProductionPracticeCard(
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)?.let { genre ->
+                SourceGenreVisualCard(genre)
+            }
             if (anchorImageUrl == null || anchorImageCreditDe == null) {
                 val (diagram, before, after) = practiceDiagramFor(pillar)
                 VisualConceptInfographic(
@@ -1732,6 +1737,9 @@ internal fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
+            sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
+                SourceGenreVisualCard(genre)
+            }
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
