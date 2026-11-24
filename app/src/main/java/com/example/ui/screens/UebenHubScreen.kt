@@ -12,6 +12,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -45,9 +49,14 @@ fun UebenHubScreen(
     onDialogue: () -> Unit,
     onBack: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
+    modules: List<com.example.domain.model.VisualLessonModule> = emptyList(),
+    quizPool: List<com.example.domain.model.C1QuizItem> = emptyList(),
+    onQuizAnswer: (com.example.domain.model.C1QuizItem, Int) -> Unit = { _, _ -> },
+    onCheckpointAnswer: (com.example.domain.model.C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    var checkModule by remember { mutableStateOf<com.example.domain.model.VisualLessonModule?>(null) }
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
@@ -86,6 +95,29 @@ fun UebenHubScreen(
                         Text(category.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                         Text(category.subtitle, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
+                }
+            }
+        }
+
+        // Later item 3: short module check — real ability, not exam prep.
+        if (checkModule != null) {
+            val check = remember(checkModule, quizPool) {
+                com.example.domain.engine.ModuleCheckEngine.build(checkModule!!, quizPool)
+            }
+            com.example.ui.components.ModuleCheckCard(
+                check = check,
+                onQuizAnswer = onQuizAnswer,
+                onCheckpointAnswer = onCheckpointAnswer,
+                onFinished = { checkModule = null }
+            )
+            DsGhostAction(text = "Check beenden", onClick = { checkModule = null })
+        } else if (modules.isNotEmpty()) {
+            DsCard {
+                DsSectionHeader(title = "Modul-Check")
+                Text("Kurze Aufgaben aus deinem Modul – echtes Können, kein Prüfungsergebnis.",
+                    style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                modules.take(4).forEach { module ->
+                    DsGhostAction(text = module.title, onClick = { checkModule = module })
                 }
             }
         }

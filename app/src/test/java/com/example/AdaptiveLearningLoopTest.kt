@@ -922,7 +922,10 @@ class AdaptiveLearningLoopTest {
             responseTimeMs = 5_000L
         )
 
-        val today = System.currentTimeMillis() / 86_400_000L
+        // Use the app's local-time epoch-day convention (UTC-division flakes
+        // across day boundaries for non-UTC time zones).
+        val now = System.currentTimeMillis()
+        val today = (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
         val activity = requireNotNull(dao.getDailyActivity(today))
         assertEquals(1, activity.activityCount)
 

@@ -451,7 +451,11 @@ fun GermanC1AppRoot(
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
-                            accentStyle = accentStyle
+                            accentStyle = accentStyle,
+                            modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance().getAllModules() },
+                            quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance().getAllQuizItems() },
+                            onQuizAnswer = { item, index -> viewModel.submitEmbeddedQuizProbe(item, index, 1_500L) },
+                            onCheckpointAnswer = { pillar, slideIndex, correct -> viewModel.recordSlideSeen(pillar, slideIndex, correct) }
                         )
                     }
 
@@ -465,6 +469,12 @@ fun GermanC1AppRoot(
                         val completedUnitIds = controlState?.prioritizedRepoUnits
                             ?.filter { it.completedStepsCount >= 4 }
                             ?.map { it.unit.id }?.toSet().orEmpty()
+                        val dailyActivityForForecast by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val finishEstimate = com.example.domain.engine.FinishDateEstimator.estimate(
+                            units = controlState?.prioritizedRepoUnits.orEmpty(),
+                            activeEpochDays = dailyActivityForForecast.filter { it.activityCount > 0 }.map { it.epochDay },
+                            nowMillis = System.currentTimeMillis()
+                        )
                         com.example.ui.screens.CoachHubScreen(
                             skillEvidence = skillEvidence,
                             decisionFeed = decisionFeed,
@@ -475,6 +485,7 @@ fun GermanC1AppRoot(
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
                             completedUnitIds = completedUnitIds,
+                            finishDateEstimate = finishEstimate,
                             onStartMiniPathDay = { day ->
                                 if (day.isRoleplay) openSubScreen("story/${day.contentId}")
                                 else openSubScreen(ROUTE_ROADMAP)

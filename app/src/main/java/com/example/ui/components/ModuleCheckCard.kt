@@ -1,0 +1,111 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import com.example.domain.engine.ModuleCheckEngine
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1QuizItem
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
+import com.example.ui.theme.LocalVibePalette
+
+/**
+ * Compact module check UI (feature review #15). Renders tasks from
+ * [ModuleCheckEngine] with first-tap-only evidence and routes each answer to
+ * the existing recording callbacks — no exam framing, no fake score.
+ */
+@Composable
+fun ModuleCheckCard(
+    check: ModuleCheckEngine.Check,
+    onQuizAnswer: (C1QuizItem, Int) -> Unit,
+    onCheckpointAnswer: (C1Pillar, Int, Boolean) -> Unit,
+    onFinished: (Int?) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var index by remember(check.moduleId) { mutableStateOf(0) }
+    var responseStart by remember(check.moduleId) { mutableStateOf(System.currentTimeMillis()) }
+    val firstChoice = remember(check.moduleId) { mutableStateMapOf<String, Boolean>() }
+
+    val task = check.tasks.getOrNull(index)
+    DsCard(modifier = modifier.testTag("module_check_card")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            DsSectionHeader(title = "MODUL-CHECK · ${check.titleDe}")
+            Text(check.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+
+            if (check.tasks.isEmpty()) {
+                Text(
+                    "Für dieses Modul liegen noch keine Prüfaufgaben vor.",
+                    style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                )
+            } else if (task == null) {
+                val result = ModuleCheckEngine.scorePercent(firstChoice.toMap(), check)
+                Text("Ergebnis", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text(
+                    result?.let { "$it% der Aufgaben beim ersten Versuch richtig." }
+                        ?: "Nicht alle Aufgaben wurden beantwortet – kein Ergebnis.",
+                    style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary
+                )
+                DsGhostAction(text = "Nochmal", onClick = {
+                    index = 0
+                    firstChoice.clear()
+                    responseStart = System.currentTimeMillis()
+                })
+                DsGhostAction(text = "Fertig", onClick = { onFinished(result) })
+            } else {
+                val choice = task as ModuleCheckEngine.Task.Choice
+                var selected by remember(check.moduleId, choice.id) { mutableStateOf<Int?>(null) }
+                Text("AUFGABE ${index + 1}/${check.tasks.size}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                InteractiveExercise(
+                    prompt = choice.prompt,
+                    options = choice.options,
+                    correctIndex = choice.correctIndex,
+                    selectedIndex = selected,
+                    explanation = choice.explanation.takeIf { it.isNotBlank() },
+                    kicker = null,
+                    onSelect = { picked ->
+                        if (selected == null) {
+                            val correct = picked == choice.correctIndex
+                            firstChoice[choice.id] = correct
+                            when (choice.source) {
+                                ModuleCheckEngine.Source.QUIZ_PROBE -> choice.quizItem?.let { onQuizAnswer(it, picked) }
+                                ModuleCheckEngine.Source.SLIDE_CHECKPOINT -> {
+                                    choice.slideIndex?.let { onCheckpointAnswer(choice.pillar, it, correct) }
+                                }
+                            }
+                        }
+                        selected = picked
+                    },
+                    footer = {
+                        if (selected != null) {
+                            DsGlowButton(
+                                text = if (index < check.tasks.lastIndex) "Nächste Aufgabe" else "Auswerten",
+                                onClick = {
+                                    index++
+                                    responseStart = System.currentTimeMillis()
+                                }
+                            )
+                        }
+                    }
+                )
+            }
+        }
+    }
+}

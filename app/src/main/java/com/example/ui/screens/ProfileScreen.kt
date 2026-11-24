@@ -38,6 +38,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -994,6 +995,11 @@ private fun SavedWordsCard(
     val palette = LocalVibePalette.current
     val now = System.currentTimeMillis()
     val dueCount = savedWords.count { it.nextReviewAt == null || it.nextReviewAt <= now }
+    var groupIndex by remember { mutableIntStateOf(0) }
+    val grouping = com.example.domain.vocabulary.SavedVocabularyGrouping.fromIndex(groupIndex)
+    val groups = remember(savedWords, groupIndex, now) {
+        com.example.domain.vocabulary.SavedVocabularyCollections.group(savedWords, grouping, now)
+    }
     DsCard {
         DsSectionHeader(
             title = "Mein Wortschatz",
@@ -1022,7 +1028,22 @@ private fun SavedWordsCard(
                 color = palette.textSecondary
             )
         } else {
-            savedWords.take(5).forEach { item ->
+            // Collections view (feature review #7): group the flat list by real
+            // provenance/register/practice status. Never a fake mastery stage.
+            com.example.ui.theme.SegmentedPillMenu(
+                options = com.example.domain.vocabulary.SavedVocabularyGrouping.options,
+                selectedIndex = groupIndex,
+                onSelect = { groupIndex = it },
+                testTagPrefix = "saved_words_group"
+            )
+            groups.forEach { group ->
+                if (grouping != com.example.domain.vocabulary.SavedVocabularyGrouping.NONE) {
+                    DsSectionHeader(
+                        title = "${group.labelDe} · ${group.items.size}",
+                        modifier = Modifier.padding(top = DsSpace.sm)
+                    )
+                }
+                group.items.take(5).forEach { item ->
                 val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
                 var expanded by remember(item.word.id) { mutableStateOf(false) }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -1152,6 +1173,7 @@ private fun SavedWordsCard(
                         }
                     }
                 }
+            }
             }
             if (savedWords.size > 5) {
                 Text(

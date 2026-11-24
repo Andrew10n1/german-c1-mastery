@@ -61,9 +61,25 @@ Priorities 1–5 were implemented in the owner's order:
 Verification: `:app:testDebugUnitTest` — **532 tests, 0 failures, 0 errors, 46 skipped**.
 Added `SourceInsightExtractorTest`, `FeatureReviewLogicTest`.
 
-Still open (later, per owner): finish-date estimates (predict completion, not C1 mastery by a date),
-collections (flat list → grouped), short module checks (real ability, not exam prep). Item 10
-(Busuu community corrections) remains parked.
+Later items — all implemented (25 Nov 2026, Instinct):
+
+1. **Finish-date estimate** — `FinishDateEstimator` predicts completion of the current units from
+   dated active-day evidence, with an explicit `InsufficientData` state and a basis line stating it
+   is a tempo estimate, "keine Aussage über dein Sprachniveau oder eine Prüfung". Rendered as a card
+   in Coach → Lernplan. No C1 promise, no invented percentage.
+2. **Collections** — `SavedVocabularyGrouping` groups the saved-word list by source, register or
+   practice status via `SegmentedPillMenu`; no persistence change, no fake mastery stage, and all
+   existing save/rate/remove behavior and strings preserved.
+3. **Short module checks** — `ModuleCheckEngine` assembles tasks from a module's own slide checkpoint
+   and pillar quiz probes; `ModuleCheckCard` records first-choice answers through the existing quiz/
+   checkpoint callbacks and shows neutral feedback. No Goethe/exam wording, no fake score, no repo-unit
+   step credit. Hosted inline in Üben.
+
+Verification: `:app:testDebugUnitTest` — **537 tests, 0 failures, 0 errors, 46 skipped**
+(added `LaterItemsLogicTest`; also fixed a pre-existing UTC-vs-local epoch-day test flake that
+surfaced on the 25 Nov date rollover).
+
+Item 10 (Busuu community corrections) remains parked — it needs other users.
 
 ## Guardrails the owner stated explicitly
 

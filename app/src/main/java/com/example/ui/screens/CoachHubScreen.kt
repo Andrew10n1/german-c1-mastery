@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ControllerDecisionEvent
@@ -55,6 +56,7 @@ fun CoachHubScreen(
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     completedUnitIds: Set<String> = emptySet(),
     completedStoryIds: Set<String> = emptySet(),
+    finishDateEstimate: com.example.domain.engine.FinishDateEstimate = com.example.domain.engine.FinishDateEstimate.InsufficientData,
     onStartMiniPathDay: (com.example.domain.engine.MiniPathDay) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -165,6 +167,26 @@ fun CoachHubScreen(
                         }
                     }
                     Text("Das sind Prioritäten, keine festen Termine – du kannst den Plan jederzeit anpassen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                // Later item 1: honest completion estimate (never a C1 promise).
+                DsCard(modifier = Modifier.testTag("finish_date_estimate_card")) {
+                    DsSectionHeader(title = "WANN BIST DU FERTIG?")
+                    when (val estimate = finishDateEstimate) {
+                        com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
+                            Text(
+                                "Noch zu wenig Tempo-Daten. Sobald du an mehreren Tagen Schritte abgeschlossen hast, erscheint hier eine Schätzung.",
+                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                            )
+                        }
+                        is com.example.domain.engine.FinishDateEstimate.Estimated -> {
+                            Text(
+                                "Voraussichtlich am ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)} mit den aktuellen Einheiten fertig.",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.primaryAccent
+                            )
+                            Text(estimate.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
                 }
                 // Feature review #5: short completable workplace-themed paths.
                 com.example.domain.engine.ThemedMiniPathCatalog.paths.forEach { path ->
