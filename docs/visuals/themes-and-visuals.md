@@ -45,6 +45,10 @@ Visual learning is implemented in reusable components and session beats, not onl
 
 Use the shared palette and existing component patterns rather than hard-coding colors in screens. A visual metaphor should reinforce the learning objective and must not be the only way to understand a state or instruction.
 
+## Immersive ambience
+
+`ui/theme/ImmersiveEffects.kt` provides three reusable, code-drawn ambience layers — `auroraWash` (slow color drift behind headers/heroes), `particleDrift` (floating accent motes over scenes) and a shimmer sheen for CTAs. Every primary surface (Heute, Entdecken, Lesesaal, Sprechen, Fortschritt, Profil, Roadmap, session player, story player, Wortnetz) composes them from `LocalVibePalette` tokens only; all respect `LocalReducedMotion`. The aurora paints an almost-opaque base, so it always goes in a background box behind content, never on top.
+
 ## QA and accessibility
 
 The regression matrix is a pending manual test plan, not evidence that every screen has been visually checked. Run it across all screens and record screenshots/device/build details. Also test text scaling, contrast, TalkBack order/labels, touch targets, and selected states that do not rely on color alone.
