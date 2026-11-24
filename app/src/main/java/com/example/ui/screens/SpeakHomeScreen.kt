@@ -97,10 +97,16 @@ fun SpeakHomeScreen(
     val objective = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
     }?.objectiveDe ?: "Sprich frei, reagiere auf Rückfragen und bringe deine Gedanken präzise auf den Punkt."
-    val contextHint = task?.takeIf {
+    val baseHint = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
     }?.let { "${it.objectiveDe} ${it.taskConstraintDe}" }
         ?: "Führe ein natürliches Gespräch auf C1-Niveau. Greife ein interessantes Thema auf, widersprich respektvoll und stelle Rückfragen."
+    // Feature review #3: naturally reuse the learner's saved / failed words.
+    val wordReuseHint = com.example.domain.engine.SpeakingWordReuse.buildHint(
+        savedWords = controlState.savedVocabularyWords,
+        unresolvedMistakes = controlState.unresolvedMistakes
+    )
+    val contextHint = listOfNotNull(baseHint, wordReuseHint).joinToString(" ")
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
     val drillSummary = remember(pronunciationDrills) {
@@ -698,7 +704,8 @@ private fun ListeningCard(
     onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction
+    var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction, 2 = native podcast
+    var nativeCoverage by remember { mutableStateOf<Int?>(null) }
     // Authentic short dialogue from the existing curriculum (no invented media).
     val turns = remember {
         listOf(
@@ -718,7 +725,7 @@ private fun ListeningCard(
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
         )
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-            listOf("Schattenhören", "Rekonstruktion").forEachIndexed { idx, label ->
+            listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
                 Surface(
                     shape = RoundedCornerShape(99.dp),
                     color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
@@ -737,8 +744,24 @@ private fun ListeningCard(
                 onPronunciationResult = { line, accuracy ->
                     onPronunciationResult(line, accuracy)
                 },
+                onWordFeedback = onWordFeedback,
                 modifier = Modifier.fillMaxWidth()
             )
+        } else if (mode == 2) {
+            // Feature review #2: compare against a REAL podcast segment.
+            com.example.ui.components.NativeShadowingCard(
+                feedId = "tagesschau_100s",
+                titleDe = "Native Folge: Tagesschau in 100 Sekunden",
+                onCoverageResult = { coverage -> nativeCoverage = coverage },
+                modifier = Modifier.fillMaxWidth()
+            )
+            nativeCoverage?.let { coverage ->
+                Text(
+                    "Textabdeckung $coverage% · keine Aussprachebewertung",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.primaryAccent
+                )
+            }
         } else {
             gaps.firstOrNull()?.let { gap ->
                 Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)

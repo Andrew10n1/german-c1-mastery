@@ -25,6 +25,7 @@ This folder is organized by the app's major product and engineering areas. Start
 - [Performance measurement](qa/performance-measurement.md) — cold-start timing, frame stats caveats, permission checks.
 - [23 Nov device smoke](qa/lessons-2026-11-23-device-smoke.md) — emulator walk evidence.
 - [24 Nov integration & controllers](changes/2026-11-24-integration-and-controllers.md) — controller split, writing-loop wiring, grammar-module reachability, media honesty, TTS fallback; 500 tests green.
+- [24 Nov feature review](changes/2026-11-24-feature-review.md) — 20-feature status inventory and the owner's accepted work order (teaching visuals → native shadowing → word reuse → controller transparency → themed paths), with guardrails.
 - [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.
 
 ## Maintenance

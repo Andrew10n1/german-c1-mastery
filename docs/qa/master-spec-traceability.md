@@ -355,6 +355,15 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 46 Final product experience
 Vision statement; realized through the sections above. No separate implementation claim.
 
+## 48 Feature review work order (owner 24 Nov 2026 — see docs/changes/2026-11-24-feature-review.md)
+| Accepted priority | Status | Evidence / note |
+|---|---|---|
+| 1 Source-teaching visuals: diagram must teach the actual source, not decorate | IMPLEMENTED | 24 Nov 2026 (Instinct): `SourceInsightExtractor` + `SourceInsightVisual` render labelled nodes from the real source title, source role and objective (plus verbatim first body sentence when available), with provenance and a strict no-context gate. Wired into `AdaptiveProductionPracticeCard` ahead of the generic genre template; existing genre tests untouched. 4 unit tests. |
+| 2 Native podcast segments for listen → record → compare | IMPLEMENTED | 24 Nov 2026 (Instinct): `NativeShadowingCard` fetches the real RSS episode + publisher/local transcript cue, plays native MP3 from the cue start, records via the existing recognizer and scores honest text coverage with `ShadowingCoverageScorer`. Added as "Native Folge" mode in `SpeakHomeScreen`; existing TTS deck kept as explicit fallback. No fake waveform similarity claimed. |
+| 3 Speaking conversations reuse saved / failed words | IMPLEMENTED | 24 Nov 2026 (Instinct): `SpeakingWordReuse.buildHint` builds a bounded, untrusted-data target list from `controlState.savedVocabularyWords` and unresolved saved-word mistakes (`correctForm`, never the translation); injected via the existing `scenarioContextHint` → `customContextPrompt` → system-instruction seam. 3 unit tests. |
+| 4 Controller transparency "You're practising this because…" with evidence | IMPLEMENTED | 24 Nov 2026 (Instinct): inline "Warum diese Empfehlung?" toggle on Heute renders the real `decisionFeed` (EV/min, latency, SRS due, mistakes, rotation) and an in-session "Warum dieser Schritt?" toggle renders the evidence-backed `controllerReason`. Deliberately does NOT render the three hardcoded-English `directive.rationale` branches. |
+| 5 Short workplace-themed 5-day mini-paths | IMPLEMENTED | 24 Nov 2026 (Instinct): `ThemedMiniPathCatalog` defines two 5-day paths over existing graded ids (disagree in a meeting, explain a fault); `MiniPathCard` in Coach plan shows DONE/NEXT from existing four-step repo progress and story-arc progress. No new schema, no invented scenarios, no tap-as-completion. 3 unit tests. Later: finish-date estimates, collections, short module checks. |
+
 ## 47 UX & Visual Redesign (owner 24 Nov 2026)
 | Requirement | Status | Evidence / note |
 |---|---|---|

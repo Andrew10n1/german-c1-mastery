@@ -77,6 +77,7 @@ fun CoachHomeScreen(
     // §7.9: flexible per-session duration; defaults to the curated plan length,
     // snapped to the nearest selectable option (15/25/35/45/60).
     val durationOptions = listOf(15, 25, 35, 45, 60)
+    var showWhy by remember { mutableStateOf(false) }
     var selectedMinutes by remember(totalMinutes) {
         mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
     }
@@ -326,6 +327,31 @@ fun CoachHomeScreen(
                     mood = DsMood.SECONDARY,
                     icon = AppIcon.TIMER
                 )
+            }
+            // Feature review #4: explain WHY this recommendation, from real evidence.
+            DsGhostAction(
+                text = if (showWhy) "Warum? ausblenden" else "Warum diese Empfehlung?",
+                onClick = { showWhy = !showWhy },
+                testTag = "home_why_toggle"
+            )
+            if (showWhy) {
+                val feed = controlState.decisionFeed.take(3)
+                if (feed.isEmpty()) {
+                    Text(
+                        "Für eine Begründung liegen noch keine bewerteten Daten vor.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                } else {
+                    feed.forEach { event ->
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                                DsPill(text = event.metricBadge, mood = DsMood.SECONDARY)
+                                Text(event.titleDe, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                            }
+                            Text(event.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                }
             }
         }
 

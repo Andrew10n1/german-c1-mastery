@@ -53,6 +53,9 @@ fun CoachHubScreen(
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
+    completedUnitIds: Set<String> = emptySet(),
+    completedStoryIds: Set<String> = emptySet(),
+    onStartMiniPathDay: (com.example.domain.engine.MiniPathDay) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -162,6 +165,15 @@ fun CoachHubScreen(
                         }
                     }
                     Text("Das sind Prioritäten, keine festen Termine – du kannst den Plan jederzeit anpassen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                // Feature review #5: short completable workplace-themed paths.
+                com.example.domain.engine.ThemedMiniPathCatalog.paths.forEach { path ->
+                    com.example.ui.components.MiniPathCard(
+                        path = path,
+                        completedUnitIds = completedUnitIds,
+                        completedStoryIds = completedStoryIds,
+                        onStartDay = onStartMiniPathDay
+                    )
                 }
             }
             CoachSection.GESPRÄCH -> {

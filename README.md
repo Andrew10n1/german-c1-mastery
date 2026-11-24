@@ -24,7 +24,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ### Five primary destinations (master spec)
 - **Heute · Entdecken · Sprechen · Fortschritt · Profil** — Roadmap stays contextual, not a sixth tab
 - The diagnostic controller auto-selects your next lesson; you tap one button to start
-- Inline **"Warum?"** toggle shows the controller's rationale without leaving screen
+- Inline **"Warum?"** toggle shows the controller's evidence-backed decision feed on Heute and the beat's reason in-session, without leaving screen
 - Speaking practice lives in the dedicated Sprechen destination and as session beats
 
 ### Visual-first learning experience

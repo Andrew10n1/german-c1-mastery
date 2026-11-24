@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.draw.clip
@@ -20,6 +21,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -294,6 +298,22 @@ private fun SessionHeader(
                     color = palette.imprintStageSubtext,
                     maxLines = 2
                 )
+            }
+
+            // Feature review #4: "You're practising this because…" from the
+            // evidence-backed controllerReason already authored per beat.
+            val reason = activeBeat?.controllerReason?.takeIf { it.isNotBlank() }
+            if (reason != null) {
+                val showWhyStep = remember { mutableStateOf(false) }
+                Text(
+                    text = if (showWhyStep.value) "Warum dieser Schritt? ausblenden" else "Warum dieser Schritt?",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent,
+                    modifier = Modifier.clickable { showWhyStep.value = !showWhyStep.value }
+                )
+                if (showWhyStep.value) {
+                    Text(reason, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
             }
         }
     }

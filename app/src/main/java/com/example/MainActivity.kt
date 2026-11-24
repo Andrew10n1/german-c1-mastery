@@ -462,6 +462,9 @@ fun GermanC1AppRoot(
                         val adaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val priority = controlState?.remediationPlan?.objectiveDe.orEmpty()
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val completedUnitIds = controlState?.prioritizedRepoUnits
+                            ?.filter { it.completedStepsCount >= 4 }
+                            ?.map { it.unit.id }?.toSet().orEmpty()
                         com.example.ui.screens.CoachHubScreen(
                             skillEvidence = skillEvidence,
                             decisionFeed = decisionFeed,
@@ -470,7 +473,12 @@ fun GermanC1AppRoot(
                             onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
-                            accentStyle = accentStyle
+                            accentStyle = accentStyle,
+                            completedUnitIds = completedUnitIds,
+                            onStartMiniPathDay = { day ->
+                                if (day.isRoleplay) openSubScreen("story/${day.contentId}")
+                                else openSubScreen(ROUTE_ROADMAP)
+                            }
                         )
                     }
 

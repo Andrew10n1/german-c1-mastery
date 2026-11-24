@@ -1239,9 +1239,17 @@ internal fun AdaptiveProductionPracticeCard(
             )
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val genreAid = sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)
-            genreAid?.let { SourceGenreVisualCard(it) }
-            // The pillar fallback diagram only leads when no source-genre aid is shown.
-            if (genreAid == null && (anchorImageUrl == null || anchorImageCreditDe == null)) {
+            // Feature review #1: teach the ACTUAL source with labelled, sourced
+            // lines instead of the blank-prompt genre template. Falls back to
+            // the genre card when no real source context is present.
+            val sourceInsight = com.example.domain.engine.SourceInsightExtractor.from(prompt)
+            if (sourceInsight != null) {
+                com.example.ui.components.SourceInsightVisual(insight = sourceInsight)
+            } else {
+                genreAid?.let { SourceGenreVisualCard(it) }
+            }
+            // The pillar fallback diagram only leads when no source aid is shown.
+            if (sourceInsight == null && genreAid == null && (anchorImageUrl == null || anchorImageCreditDe == null)) {
                 val (diagram, before, after) = practiceDiagramFor(pillar)
                 VisualConceptInfographic(
                     diagramType = diagram,
