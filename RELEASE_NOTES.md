@@ -1,4 +1,15 @@
-# German C1 Mastery v1.1.0 — Release Notes
+# German C1 Mastery — Release Notes
+
+## v1.2.2 (25 Nov 2026)
+- Connected seven-phase daily session (`DailySessionPlanner`) around one topic and one authentic anchor.
+- Dedicated AI Coach Debrief with six evidence-based feedback elements and a visible adaptation plan.
+- Redesigned navigation (Heute · Entdecken · Üben · Coach · Profil) and a designed light mode (Dark/Light/System).
+- Source-grounded teaching visuals, native podcast shadowing, saved/failed word reuse in speaking.
+- Two 5-day workplace mini-paths, honest finish-date estimate, saved-word collections, short module checks.
+- Premium visuals: theme-aware photography, particles, icon chips, progress graphics; reduced-motion respected.
+- Build: 537 unit tests pass (0 failures). APK built by GitHub Actions with the stable project key.
+
+## v1.1.0
 
 > **Integration pass (24 Nov 2026, Instinct):** controller split (`SessionController`/`FlowController`/`ActivityController`) with session state machine removed from `SessionPlayerScreen`; writing revision loop wired through `WritingRevisionLoop`; `mod_relativsatz`/`mod_passiv` made reachable; honest media labeling and safe feed-id handling; TTS model fallback. Build green, 500 unit tests pass (0 failures). See [change log](docs/changes/2026-11-24-integration-and-controllers.md).
 

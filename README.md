@@ -6,6 +6,23 @@
 
 An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · BVB yellow · Porsche 911 · AMG EQ cyan).
 
+## What's new in v1.2.2
+
+### Connected daily session + AI Coach Debrief
+- One topic, one authentic anchor, seven-phase loop (Discover → Input → Language → Listen → Produce → Refine → Retain), with a `DailySessionPlanner` that respects duration and learner weaknesses
+- Dedicated Coach Debrief after every session with six evidence-based feedback elements, a visible "Mein Plan für dich", and Ja/Anpassen/Feedback response
+- Inline "Warum?" rationale on Heute and in-session, built from the real decision feed and beat reasons
+
+### Redesigned navigation and light mode
+- Five destinations: **Heute · Entdecken · Üben · Coach · Profil** (Sprechen/Fortschritt replaced by Üben/Coach)
+- A genuinely designed light mode with Dark / Light / System preference, alongside the four accent themes
+- Premium visuals: theme-aware editorial photography, particle drift, icon chips and progress graphics — reduced-motion aware
+
+### Feature-review completions
+- Source-grounded teaching visuals (labelled nodes from the real source, not decoration); native podcast listen → record → compare with honest text coverage
+- Speaking conversations reuse saved/failed words; two completable 5-day workplace mini-paths
+- Honest finish-date estimate, saved-word collections, and short module checks (real ability, no exam framing)
+
 ## What's new in v1.2.1
 
 ### Immersive ambience on every screen
@@ -21,8 +38,8 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ### Earlier releases
 - v1.1.0: five primary destinations (Heute · Entdecken · Sprechen · Fortschritt · Profil), four dark accent themes, 8 interactive grammar diagrams, Bayesian diagnostic engine
 
-### Five primary destinations (master spec)
-- **Heute · Entdecken · Sprechen · Fortschritt · Profil** — Roadmap stays contextual, not a sixth tab
+### Five primary destinations (master spec §47)
+- **Heute · Entdecken · Üben · Coach · Profil** — Roadmap stays contextual, not a sixth tab
 - The diagnostic controller auto-selects your next lesson; you tap one button to start
 - Inline **"Warum?"** toggle shows the controller's evidence-backed decision feed on Heute and the beat's reason in-session, without leaving screen
 - Speaking practice lives in the dedicated Sprechen destination and as session beats
@@ -76,8 +93,8 @@ Live Gemini requests go directly from the app to Gemini API using your own key. 
 A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed:
 
 ```bash
-git tag v1.2.1
-git push origin v1.2.1
+git tag v1.2.2
+git push origin v1.2.2
 ```
 
 The release job builds `app-personal.apk` (signed with the debug key) and attaches it to the GitHub Release page.
