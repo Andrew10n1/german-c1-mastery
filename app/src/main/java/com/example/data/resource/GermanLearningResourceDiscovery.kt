@@ -24,6 +24,22 @@ import java.util.Locale
 
 private const val TAG = "GermanResourceDiscovery"
 private const val MAX_FEED_BYTES = 1_000_000
+/** Long podcast feeds are cut at a clean item boundary instead of being rejected. */
+private const val MAX_FEED_HARD_BYTES = 8_000_000
+private const val MAX_FEED_ITEMS = 60
+
+internal fun truncateFeedAtItemBoundary(xml: String, maxItems: Int = MAX_FEED_ITEMS): String {
+    var idx = -1
+    var count = 0
+    while (count < maxItems) {
+        val next = xml.indexOf("</item>", idx + 1, ignoreCase = true)
+        if (next < 0) return xml
+        idx = next
+        count++
+    }
+    return if (xml.indexOf("</item>", idx + 1, ignoreCase = true) < 0) xml
+    else xml.substring(0, idx + "</item>".length) + "</channel></rss>"
+}
 private const val MAX_SOURCE_CONTEXT_CHARS = 12_000
 private const val CACHE_TTL_MS = 6L * 60L * 60L * 1000L
 
@@ -590,10 +606,11 @@ object GermanLearningResourceDiscovery {
                         val count = input.read(buffer)
                         if (count < 0) break
                         total += count
-                        if (total > MAX_FEED_BYTES) error("RSS-Feed überschreitet das Größenlimit.")
+                        if (total > MAX_FEED_HARD_BYTES) error("RSS-Feed überschreitet das Größenlimit.")
                         output.write(buffer, 0, count)
                     }
-                    output.toString(Charsets.UTF_8.name())
+                    val raw = output.toString(Charsets.UTF_8.name())
+                    if (total > MAX_FEED_BYTES) truncateFeedAtItemBoundary(raw) else raw
                 }
                 val parsed = parseFeed(body, feed)
                 if (parsed.isEmpty()) error("RSS-Feed von ${feed.name} enthält keine nutzbaren Einträge.")

@@ -49,4 +49,13 @@ class NativeArticleExtractionTest {
         val html = "<html><article><h1>T</h1><p>$body</p></article></html>"
         assertEquals(null, NativeArticleRepository.parse(html, "https://example.org/a", "T").imageUrl)
     }
+    @Test fun structuredDataObjectWithoutTypeDoesNotCrashParsing() {
+        val html = """<script type="application/ld+json">{"@graph":[{"name":"ohne type"},{"@type":"NewsArticle","headline":"Mit Typ","articleBody":"$body"}]}</script>"""
+        val result = NativeArticleRepository.parse(html, "https://example.org/a", "T")
+        assertEquals("Mit Typ", result.title)
+    }
+    @Test fun untypedStructuredDataFallsBackToArticleMarkup() {
+        val html = """<script type="application/ld+json">{"name":"x"}</script><article><h1>Fallback-Titel</h1><p>$body</p></article>"""
+        assertEquals("Fallback-Titel", NativeArticleRepository.parse(html, "https://example.org/a", "T").title)
+    }
 }

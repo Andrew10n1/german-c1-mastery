@@ -119,7 +119,7 @@ object NativeArticleRepository {
     private fun articleObjects(value: Any?): List<JSONObject> = when (value) {
         is JSONArray -> (0 until value.length()).flatMap { articleObjects(value.opt(it)) }
         is JSONObject -> {
-            val type = value.opt("@type").toString()
+            val type = value.opt("@type")?.toString().orEmpty()
             (if (type.contains("Article", true) || type.contains("NewsArticle", true)) listOf(value) else emptyList()) +
                 articleObjects(value.opt("@graph"))
         }
