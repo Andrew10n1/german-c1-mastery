@@ -416,7 +416,7 @@ data class TrackRoleplayScenario(
 /**
  * The continuing story of one coaching track: the learner keeps one role,
  * one recurring character returns, and scenarios form an ordered arc
- * (Owner's Fluedy-style story steal, applied to the coaching tracks).
+ * (the owner's Fluedy-style story steal, applied to the coaching tracks).
  */
 data class TrackStoryArc(
     val contextTrack: ContextTrack,

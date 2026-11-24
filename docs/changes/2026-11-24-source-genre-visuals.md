@@ -13,10 +13,10 @@
 - Sources outside the keyword list (other feeds, user-added sources) show no aid.
 - Video beats and the Entdecken reader are not covered. Not checked on a device.
 
-## Home score display (Instinct, 24 Nov, requested by Owner)
+## Home score display (Instinct, 24 Nov, requested by the owner)
 - `CoachHomeScreen` "Dein Stand" tiles used to print `overallC1Index` (hardcoded fallback 52 in `DiagnosticController`, no evidence) and `functionalC1ReadinessPercent` (fallback 0) unconditionally. They now show "Offen" unless `hasScoredSkillEvidence` / `hasFunctionalReadinessEvidence` (same conditions the engine already uses) are true. Score formulas unchanged. Test: `HomeScoreTextTest`. Not device-checked.
 
-## Entdecken simplification, roadmap tab, roadmap art (Instinct, 24 Nov, requested by Owner)
+## Entdecken simplification, roadmap tab, roadmap art (Instinct, 24 Nov, requested by the owner)
 - Entdecken tabs are now Magazin, Artikel, Videos, Podcasts, Abgeschlossen. Removed: Alle, Lernwissen, Gemerkt, Empfohlen and the verification-status row (content kept: Lernwissen and news/science formats appear under Artikel; Merken stays a card action). Completion is explicit: "Als abgeschlossen markieren" on cards, stored as `explore_completed_resource_urls_v1` (DataStore). Opening a link does not complete anything. Completed items leave the category tabs and show only under Abgeschlossen. Limit: a completed item that later drops out of the live feed and was never saved cannot be shown (only URLs are stored).
 - Roadmap: opened from Fortschritt, it now keeps the Fortschritt dock tab selected (`dockRouteFor`); before, the dock fell back to Heute.
 - Roadmap art: added `res/raw/keep.xml` keeping `chapter_stage*` and `unit_*` drawables. Cause is a hypothesis (resource shrinker removes drawables only referenced by name, `isShrinkResources = true`); not verified on a release APK.
@@ -26,3 +26,8 @@
 - Entdecken tabs now wrap (FlowRow) so every tab, including Abgeschlossen, is fully visible at phone width.
 - Render tests added: `HomeAndDockShotTest` (home tiles showing "Offen" without evidence; dock with Fortschritt selected for the roadmap route). `HomeStatRow` extracted from `CoachHomeScreen` for this.
 - Limitations kept honest: source-genre cards are generic scaffolds per source type, not topic or article diagrams; the roadmap art keep rule is an unverified fix (no release APK inspected).
+
+## Personal-data cleanup (Instinct, 24 Nov, requested by the owner)
+- Removed the owner's name, postal address and university e-mail from current files: in-app Impressum/Datenschutz text (`LegalDocumentScreen.kt`), `docs/legal-pages/impressum.html` and `privacy.html`, and the LICENSE copyright line (now "German C1 Mastery contributors"). First-name mentions in code comments, tests and docs were made neutral ("the owner").
+- The legal texts now contain explicit placeholders. A German Impressum needs real provider details before the app or pages are published; nothing was invented.
+- NOT removed: git history (earlier commits still contain these values), published release assets, any forks/clones, and the GitHub account handle in the repository URL. Removing history needs a rewrite and force push, which is not done.

@@ -29,8 +29,8 @@ Stand: 24. November 2026
 Diese App verarbeitet Ihre Daten ausschließlich lokal auf Ihrem Gerät, sofern unten nichts anderes steht.
 
 1. Verantwortlicher
-[Name entfernt], [Adresse entfernt], [Ort entfernt], Deutschland
-E-Mail: [E-Mail entfernt]
+[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
+E-Mail: [E-Mail wird ergänzt]
 
 2. Welche Daten die App verarbeitet
 • Lernfortschritt, Notizen und gespeicherte Wörter: nur lokal in einer Datenbank auf Ihrem Gerät. Sie werden nicht an uns oder Dritte übertragen.
@@ -42,7 +42,7 @@ E-Mail: [E-Mail entfernt]
 Die App betreibt keinen eigenen Server und erstellt kein Benutzerkonto. Es gibt keine Analyse- oder Werbe-Tracker.
 
 4. Ihre Rechte
-Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail entfernt]
+Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail wird ergänzt]
 
 5. Rechte Dritter
 Die von der App genutzten Fotoquellen (Pixabay) und Sprachmodelle (whisper.cpp, CC0/Open Source) sind frei lizenziert; Quellenangaben finden Sie im App-Ordner „CREDITS“.
@@ -54,15 +54,12 @@ private val imprint = LegalDoc(
     body = """
 Angaben gemäß § 5 DDG
 
-[Name entfernt]
-[Adresse entfernt]
-[Ort entfernt]
-Deutschland
+[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
 
-E-Mail: [E-Mail entfernt]
+E-Mail: [E-Mail wird ergänzt]
 
 Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:
-[Name entfernt], Adresse wie oben.
+[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
 """.trim()
 )
 

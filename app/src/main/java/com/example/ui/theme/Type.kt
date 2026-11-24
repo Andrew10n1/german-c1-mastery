@@ -31,7 +31,7 @@ val JetBrainsMonoFamily = FontFamily(
 /**
  * Editorial serif (Spectral) reserved for article surfaces:
  * the piece's headline and its reading body. App chrome stays sans.
- * Owner picked Spectral over Playfair Display and Lora in the Nov 22
+ * The owner picked Spectral over Playfair Display and Lora in the Nov 22
  * render comparison. The family ships 400/500/600; Bold resolves to the
  * SemiBold cut.
  */

@@ -65,7 +65,7 @@ private fun formatMs(ms: Int): String {
 }
 
 /**
- * Podcast player with a cue-synced, tappable transcript (Owner's core loop).
+ * Podcast player with a cue-synced, tappable transcript (the owner's core loop).
  * Contract with the content backend:
  * - Transcript comes publisher-first, then the durable AI cache; nothing here
  *   ever starts ASR or a model download by itself.

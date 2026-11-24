@@ -184,7 +184,7 @@ fun GermanC1AppRoot(
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
-    // Onboarding gate removed (Owner, 22.11.): the app opens straight into
+    // Onboarding gate removed (owner, 22.11.): the app opens straight into
     // Heute. Defaults (15-min goal, auto world rotation) come from the
     // controller config; both stay editable in Einstellungen.
 

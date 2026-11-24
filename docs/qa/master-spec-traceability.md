@@ -91,7 +91,7 @@ Hilt transform. This pass closed the six confirmed omissions:
 Device/emulator verification of these changes is still pending; statuses below are bounded
 to the local build/test evidence named here.
 
-Second pass 23 Nov 2026 at `a2f07ef` (main), made by Instinct (owner instruction: Instinct changes are dated and labeled; the "Implementation pass" block above and its row updates are by Owner's other tooling, not Instinct): the five primary destinations and four dark accent themes
+Second pass 23 Nov 2026 at `a2f07ef` (main), made by Instinct (owner instruction: Instinct changes are dated and labeled; the "Implementation pass" block above and its row updates are by the owner's other tooling, not Instinct): the five primary destinations and four dark accent themes
 landed in `7b79120` + `a2f07ef`; compile and the full unit suite were reported passing by the owner on
 his machine (not log-verified here). Owner decisions 23 Nov: dark-only product (§27.3 descoped), four
 accent themes retained with shared layout/typography/component structure, five primary destinations

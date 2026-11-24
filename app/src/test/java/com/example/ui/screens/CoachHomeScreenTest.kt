@@ -50,7 +50,7 @@ class CoachHomeScreenTest {
         }
 
         compose.onNodeWithText("Willkommen").assertExists()
-        compose.onNodeWithText("Hallo, Owner").assertDoesNotExist()
+        compose.onNodeWithText("Hallo, Name").assertDoesNotExist()
         compose.onNodeWithText("Session starten", substring = true).assertExists()
         compose.onNodeWithText("Fokus", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Modul", substring = true).assertDoesNotExist()

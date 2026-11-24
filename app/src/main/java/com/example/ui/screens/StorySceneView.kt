@@ -43,7 +43,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
 
 /**
- * Scene-player groundwork (navigation model pending Owner's verdict):
+ * Scene-player groundwork (navigation model pending the owner's verdict):
  * content model + full-bleed scene rendering + tappable words + speak step.
  * The pager/shell that hosts these scenes is decided separately.
  */

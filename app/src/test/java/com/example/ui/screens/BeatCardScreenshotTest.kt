@@ -1136,7 +1136,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
     }
 
     @Test fun freshInstallSessionPlayerRendersBeatContent() = runTest {
-        // Reproduction of Owner's "sessions open empty" report via the real
+        // Reproduction of the owner's "sessions open empty" report via the real
         // Heute -> SessionPlayerScreen route: build a control state from a fresh
         // database and render the actual player, not an isolated beat harness.
         val freshDb = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)

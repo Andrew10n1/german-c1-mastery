@@ -1,6 +1,6 @@
 # Ä German C1 Mastery — Master Specification (requirements baseline)
 
-Source: Owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
+Source: owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
 Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirements
 (including the earlier dark-only / fixed-lime design rules), this document wins.
 This file describes the DESIRED state. It is not evidence that anything is implemented.

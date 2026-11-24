@@ -245,7 +245,7 @@ data class DailySessionBeat(
     val authenticLessonId: String? = null,
     val authenticLessonStageId: String? = null,
     val authenticLessonStageOrdinal: Int? = null,
-    // Topic image for the beat's visual card (Owner's visual rule). Carried
+    // Topic image for the beat's visual card (the owner's visual rule). Carried
     // from the anchor resource's own image; never stock, never off-topic.
     // Renders only with its credit line; icon band is the honest fallback.
     val anchorImageUrl: String? = null,

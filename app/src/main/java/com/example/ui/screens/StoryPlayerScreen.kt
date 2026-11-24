@@ -32,7 +32,7 @@ import com.example.ui.theme.auroraWash
 import com.example.ui.theme.particleDrift
 
 /**
- * Hybrid player, story half (Owner-approved Nov 22): narration, dialogue and
+ * Hybrid player, story half (owner-approved Nov 22): narration, dialogue and
  * listening scenes play full-screen story-style - auto-starting scene + audio,
  * vertical swipe to advance, slim segmented bar on top, X to close. Exercise
  * beats keep the structured layout in SessionPlayerScreen.
