@@ -1198,7 +1198,7 @@ private fun articlePracticeIcon(skill: com.example.domain.model.C1SkillDomain): 
 }
 
 @Composable
-private fun AdaptiveProductionPracticeCard(
+internal fun AdaptiveProductionPracticeCard(
     prompt: com.example.domain.model.AdaptiveProductionPrompt,
     pillar: C1Pillar,
     pillarColor: Color,
