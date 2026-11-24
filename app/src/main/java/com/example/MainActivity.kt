@@ -62,6 +62,7 @@ import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
+import com.example.ui.screens.ReadingLibraryScreen
 import com.example.ui.screens.FortschrittScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsGhostAction
@@ -78,6 +79,7 @@ const val ROUTE_HUB = "hub"
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
+const val ROUTE_LESESAAL = "lesesaal"
 const val ROUTE_SPEAK = "speak"
 const val ROUTE_FORTSCHRITT = "fortschritt"
 const val ROUTE_ROADMAP = "roadmap"
@@ -366,6 +368,18 @@ fun GermanC1AppRoot(
                             onWordTapped = viewModel::lookupTappedWord,
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup
+                        )
+                    }
+
+                    composable(ROUTE_LESESAAL) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        ReadingLibraryScreen(
+                            wordLookupState = wordLookupState,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onWordTapped = { word, sentence, _, _ ->
+                                viewModel.lookupTappedWord(word, sentence)
+                            }
                         )
                     }
 

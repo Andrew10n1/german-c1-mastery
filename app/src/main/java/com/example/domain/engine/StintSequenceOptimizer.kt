@@ -793,7 +793,9 @@ object StintSequenceOptimizer {
             translationRiskDetected ->
                 "Übersetzungs-Latenz erkannt → Spontan-Direktabruf (<7s) scharfgeschaltet"
             topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
-                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → Sektor 1"
+                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → Sektor 1 · " +
+                    if (isAutoRotateTrack) "Auto-Rotation (${selectedTrack.shortLabel})"
+                    else "Kontext fixiert (${selectedTrack.shortLabel})"
             isAutoRotateTrack ->
                 "Auto-Rotation (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
             else ->

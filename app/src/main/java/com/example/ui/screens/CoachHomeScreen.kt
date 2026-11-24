@@ -366,6 +366,11 @@ fun CoachHomeScreen(
             onClick = { openSubScreen("explore") },
             testTag = "home_explore_btn"
         )
+        DsGhostAction(
+            text = "Lesebibliothek öffnen — Der Text ist die Lektion",
+            onClick = { openSubScreen("lesesaal") },
+            testTag = "home_lesesaal_btn"
+        )
 
         // Adaptive task preparation states
         if (isAdaptiveTaskPreparing) {
