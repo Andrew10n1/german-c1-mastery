@@ -68,6 +68,9 @@ import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ReadingLibraryScreen
 import com.example.ui.screens.FortschrittScreen
+import com.example.billing.PaywallScreen
+import com.example.billing.rememberPremiumBilling
+import com.example.legal.LegalDocumentScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
@@ -89,6 +92,8 @@ const val ROUTE_FORTSCHRITT = "fortschritt"
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
+const val ROUTE_PAYWALL = "paywall"
+const val ROUTE_LEGAL = "legal/{document}"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
@@ -419,6 +424,7 @@ fun GermanC1AppRoot(
                                 onCoachNaturalness = viewModel::coachNaturalness,
                                 onSaveCorrection = viewModel::saveNaturalnessCorrection,
                                 onResetCoach = viewModel::resetNaturalnessCoach,
+                                onPronunciationResult = viewModel::recordPronunciationResult,
                                 speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
                                 mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
@@ -657,6 +663,29 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_PAYWALL) {
+                        val billing = rememberPremiumBilling(viewModel)
+                        val activity = LocalContext.current as? android.app.Activity
+                        PaywallScreen(
+                            billing = billing,
+                            onPurchase = { offer ->
+                                if (activity != null) billing.launchPurchase(activity, offer)
+                            },
+                            onRestore = { billing.connect() },
+                            onDismiss = { popOrGoHome() }
+                        )
+                    }
+
+                    composable(
+                        route = ROUTE_LEGAL
+                    ) { entry ->
+                        val document = entry.arguments?.getString("document") ?: "privacy"
+                        LegalDocumentScreen(
+                            documentId = document,
+                            onBack = { popOrGoHome() }
+                        )
+                    }
+
                     composable(ROUTE_PROFILE) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
@@ -675,6 +704,7 @@ fun GermanC1AppRoot(
                         val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
                         val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
+                        val premiumUnlocked by viewModel.premiumUnlocked.collectAsStateWithLifecycle()
                         val remindersEnabled by viewModel.remindersEnabled.collectAsStateWithLifecycle()
                         val reminderHour by viewModel.reminderHour.collectAsStateWithLifecycle()
                         val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
@@ -711,8 +741,7 @@ fun GermanC1AppRoot(
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,
                                 themeIconEnabled = themeIconEnabled,
-                                themeIconError = themeIconError,
-                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
+                                themeIconError = themeIconError,                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,
                                 onRemoveSavedWord = viewModel::removeSavedWord,
@@ -739,6 +768,9 @@ fun GermanC1AppRoot(
                                 quietHoursStart = quietHoursStart,
                                 quietHoursEnd = quietHoursEnd,
                                 onSetQuietHours = viewModel::setQuietHours,
+                                onOpenLegal = { doc -> openSubScreen("legal/$doc") },
+                                premiumUnlocked = premiumUnlocked,
+                                onOpenPaywall = { openSubScreen(ROUTE_PAYWALL) },
                                 modifier = Modifier.weight(1f)
                             )
                         }

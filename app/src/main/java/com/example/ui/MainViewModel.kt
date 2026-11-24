@@ -529,6 +529,15 @@ class MainViewModel internal constructor(
         updateReminderSchedule()
     }
 
+    private val _premiumUnlocked = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /** Play-Billing entitlement; pushed by PremiumBillingManager on purchase/restore. */
+    fun setPremiumUnlocked(unlocked: Boolean) {
+        _premiumUnlocked.value = unlocked
+    }
+
+    val premiumUnlocked: kotlinx.coroutines.flow.StateFlow<Boolean> = _premiumUnlocked
+
     fun setQuietHours(start: Int, end: Int) {
         _quietHoursStart.value = start
         _quietHoursEnd.value = end
@@ -551,6 +560,7 @@ class MainViewModel internal constructor(
         )
         try {
             com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)
+            com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
         } catch (_: Exception) {
             // WorkManager may be uninitialized in some test harnesses
         }
@@ -1907,6 +1917,13 @@ class MainViewModel internal constructor(
     fun rateSrsCard(card: C1VocabCard, quality: Int) {
         viewModelScope.launch {
             diagnosticController.recordSrsReview(card, quality)
+        }
+    }
+
+    /** Shadowing result below the accuracy bar lands in the SRS queue (item 6). */
+    fun recordPronunciationResult(line: String, accuracyPercent: Int) {
+        viewModelScope.launch {
+            diagnosticController.recordPronunciationReview(line, accuracyPercent)
         }
     }
 

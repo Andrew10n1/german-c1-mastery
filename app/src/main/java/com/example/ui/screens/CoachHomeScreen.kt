@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -117,8 +118,23 @@ fun CoachHomeScreen(
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
                 )
+                // One-number hero: the whole day compressed into minutes left today.
+                val minutesLeft = (controlState.dailyGoalMinutes - controlState.minutesToday)
+                    .coerceAtLeast(0)
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Text(
+                        text = if (minutesLeft == 0) "✓" else "$minutesLeft",
+                        style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.Bold),
+                        color = if (minutesLeft == 0) palette.accentFor(DsMood.GOLD) else palette.textPrimary
+                    )
+                    Text(
+                        text = if (minutesLeft == 0) "Tagesziel erreicht" else "Min. heute",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = palette.textSecondary,
+                        modifier = Modifier.padding(bottom = DsSpace.xs)
+                    )                }
                 Text(
-                    text = "Willkommen zurück. Dein Coach hat die heutige Session kuratiert · $totalMinutes Min.",
+                    text = "Session: $totalMinutes Min · davon ${queue.size} Einheiten kuratiert.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary
                 )

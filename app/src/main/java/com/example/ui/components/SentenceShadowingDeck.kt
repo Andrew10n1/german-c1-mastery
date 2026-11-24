@@ -85,6 +85,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SentenceShadowingDeck(
     turns: List<TranscriptTurn>,
+    onPronunciationResult: (line: String, accuracyPercent: Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -130,6 +131,13 @@ fun SentenceShadowingDeck(
                 durationSecOverride = speechController.prosodyMetrics?.durationSeconds
             )
         } else null
+    }
+
+    // Feed the result back to the host so weak pronunciations can enter the SRS queue.
+    LaunchedEffect(userSpokenReport?.overallAccuracyPercent, currentTurn?.line) {
+        val accuracy = userSpokenReport?.overallAccuracyPercent ?: return@LaunchedEffect
+        val line = currentTurn?.line ?: return@LaunchedEffect
+        onPronunciationResult(line, accuracy)
     }
 
     // Synchronized Karaoke Progress Simulator based on word count & speed

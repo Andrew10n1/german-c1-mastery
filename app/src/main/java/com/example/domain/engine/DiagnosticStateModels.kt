@@ -70,6 +70,18 @@ data class PillarDiagnosticSnapshot(
     val calibrationSweep: CalibrationSweep? = null
 )
 
+/**
+ * Exam-readiness forecast for one pillar: mastery discounted by the confidence
+ * interval (±2σ), so a rarely-drilled pillar does not read as exam-ready.
+ */
+data class PillarReadiness(
+    val pillar: C1Pillar,
+    val masteryPercent: Int,
+    val readinessPercent: Int,
+    val attemptsCount: Int,
+    val isWeakPoint: Boolean
+)
+
 data class ErrorArchetypeSnapshot(
     val archetype: ErrorArchetype,
     val errorCount: Int,
@@ -286,6 +298,8 @@ data class MasterControlState(
     val commanderConfig: CommanderOverrideConfig = CommanderOverrideConfig(),
     val decisionFeed: List<ControllerDecisionEvent> = emptyList(),
     val skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
+    /** Per-pillar exam-readiness forecast: mastery minus uncertainty discount. */
+    val pillarReadiness: List<PillarReadiness> = emptyList(),
     val remediationPlan: AdaptiveRemediationPlan? = null,
     val activeAdaptiveTask: AdaptiveLearningTaskEntity? = null,
     val activeAdaptiveProductionPrompts: List<AdaptiveProductionPrompt> = emptyList(),

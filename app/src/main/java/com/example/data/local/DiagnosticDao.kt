@@ -234,6 +234,12 @@ interface DiagnosticDao {
     @Query("SELECT * FROM srs_card_state WHERE cardId = :cardId")
     suspend fun getSrsState(cardId: String): SrsCardStateEntity?
 
+    @Query("SELECT COUNT(*) FROM srs_card_state WHERE nextReviewAt <= :now")
+    suspend fun getDueSrsCount(now: Long): Int
+
+    @Query("SELECT COUNT(*) FROM srs_card_state WHERE nextReviewAt <= :now")
+    fun observeDueSrsCount(now: Long): Flow<Int>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSrsState(entity: SrsCardStateEntity)
 

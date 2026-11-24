@@ -82,6 +82,7 @@ fun SpeakHomeScreen(
     onGenerateSimulationTurn: (String, String, String, Int, String) -> Unit = { _, _, _, _, _ -> },
     speakingScenarios: List<GoetheSpeakingScenario> = emptyList(),
     mediationScenarios: List<MediationScenarioItem> = emptyList(),
+    onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -280,7 +281,7 @@ fun SpeakHomeScreen(
 
         RepairDrillCard()
 
-        ListeningCard()
+        ListeningCard(onPronunciationResult = onPronunciationResult)
 
         DiscussionCard(aiTopic = aiDiscussionTopic, onGenerate = onGenerateDiscussionTopic)
 
@@ -662,7 +663,7 @@ private fun SimulationCard(
 /** §15 listening: shadowing (existing deck) + new reconstruction mode, using
  *  authentic transcript turns supplied by the curriculum, never fabricated text. */
 @Composable
-private fun ListeningCard() {
+private fun ListeningCard(onPronunciationResult: (String, Int) -> Unit = { _, _ -> }) {
     val palette = LocalVibePalette.current
     var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction
     // Authentic short dialogue from the existing curriculum (no invented media).
@@ -700,6 +701,9 @@ private fun ListeningCard() {
         if (mode == 0) {
             com.example.ui.components.SentenceShadowingDeck(
                 turns = turns,
+                onPronunciationResult = { line, accuracy ->
+                    onPronunciationResult(line, accuracy)
+                },
                 modifier = Modifier.fillMaxWidth()
             )
         } else {

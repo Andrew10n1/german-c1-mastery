@@ -145,6 +145,9 @@ fun ProfileScreen(
     quietHoursStart: Int = 22,
     quietHoursEnd: Int = 7,
     onSetQuietHours: (Int, Int) -> Unit = { _, _ -> },
+    onOpenLegal: (String) -> Unit = {},
+    premiumUnlocked: Boolean = false,
+    onOpenPaywall: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -684,6 +687,31 @@ fun ProfileScreen(
                     )
                 }
             }
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Premium")
+            Text(
+                text = if (premiumUnlocked) "Premium ist aktiv — vielen Dank!" else
+                    "Alle Lektionen und Trainer freischalten.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            if (!premiumUnlocked) {
+                DsGhostAction(text = "Premium entdecken", onClick = onOpenPaywall)
+            }
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Rechtliches")
+            Text(
+                text = "Datenschutzerklärung, Impressum und Nutzungsbedingungen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            DsGhostAction(text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
+            DsGhostAction(text = "Impressum", onClick = { onOpenLegal("imprint") })
+            DsGhostAction(text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
         }
 
         DsCard {

@@ -14,6 +14,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.example.MainActivity
 import com.example.R
+import com.example.data.local.AppDatabase
 import com.example.data.settings.contentDataStore
 import kotlinx.coroutines.flow.first
 import java.util.Calendar
@@ -44,11 +45,16 @@ class LearningReminderWorker(
             return Result.success()
         }
 
-        sendLearningReminderNotification()
+        // Real numbers, read at notification time: a stale due-count is worse than none.
+        val db = AppDatabase.getInstance(appContext)
+        val dueCount = runCatching { db.diagnosticDao().getDueSrsCount(System.currentTimeMillis()) }
+            .getOrDefault(0)
+
+        sendLearningReminderNotification(dueCount)
         return Result.success()
     }
 
-    private fun sendLearningReminderNotification() {
+    private fun sendLearningReminderNotification(dueReviews: Int) {
         val notificationManager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             ?: return
 
@@ -74,15 +80,16 @@ class LearningReminderWorker(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val bodyText = if (dueReviews > 0) {
+            "$dueReviews Wiederholungen sind fällig — heute ein Impuls, kein Druck."
+        } else {
+            "Dein täglicher Sprachfokus steht bereit. Ohne Druck, in deinem Tempo."
+        }
         val notification = NotificationCompat.Builder(appContext, channelId)
             .setSmallIcon(R.drawable.img_vibe_eq_cyan)
             .setContentTitle("Ä · Zeit für deinen C1-Impuls")
-            .setContentText("Dein täglicher Sprachfokus und fällige Wiederholungen stehen bereit.")
-            .setStyle(
-                NotificationCompat.BigTextStyle().bigText(
-                    "Dein täglicher Sprachfokus und fällige Wiederholungen stehen bereit. Ohne Druck, in deinem Tempo."
-                )
-            )
+            .setContentText(bodyText)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

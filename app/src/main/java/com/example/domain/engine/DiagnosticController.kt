@@ -1272,6 +1272,19 @@ class DiagnosticController(
                 } else {
                     append("Mastery ${snap.mastery.roundToInt()}% (±${snap.confidenceSigma.roundToInt()}%).")
                 }
+                // Surface the EVPM feedback loop to the learner: when calibration has
+                // enough evidence that a beat type over- or under-delivers, say so
+                // instead of keeping the multiplier invisible. A module is drilled
+                // through production beats, so its note uses the strongest deviation
+                // among the calibrated beat types.
+                val beatMultipliers = evpmCalibration.multipliersByBeatType
+                val multiplier = beatMultipliers.entries
+                    .maxByOrNull { kotlin.math.abs(it.value - 1f) }?.value
+                if (multiplier != null && multiplier >= 1.1f) {
+                    append(" · This drill type beats its prediction — rising in your plan.")
+                } else if (multiplier != null && multiplier <= 0.9f) {
+                    append(" · Underperforming vs. prediction — re-priced, not dropped.")
+                }
             }
             PrioritizedModule(
                 module = enrichedModule,
@@ -1633,6 +1646,18 @@ class DiagnosticController(
             calibrated = config.diagnosticCalibrated,
             paretoSummary = paretoSummary,
             pillarSnapshots = snapshots,
+            pillarReadiness = snapshots.map { snap ->
+                // Readiness = mastery minus a 2σ uncertainty discount, floored at 0.
+                // A pillar drilled once shows honest low readiness, not false confidence.
+                val discount = (2.0 * snap.confidenceSigma).roundToInt()
+                PillarReadiness(
+                    pillar = snap.pillar,
+                    masteryPercent = snap.mastery.roundToInt(),
+                    readinessPercent = (snap.mastery.roundToInt() - discount).coerceIn(0, 100),
+                    attemptsCount = snap.attemptsCount,
+                    isWeakPoint = snap.mastery.roundToInt() < 60 || snap.unresolvedMistakesCount > 3
+                )
+            },
             stagesRoadmap = stagesRoadmap,
             prioritizedRepoUnits = sortedRepoUnits,
             personalizedLibrary = personalizedLib,
@@ -3284,6 +3309,34 @@ class DiagnosticController(
         )
     }
 
+    /**
+     * Pronunciation feedback loop (item 6): a weak shadowing attempt becomes an SRS
+     * card keyed to the spoken line, so the sentence recycles like a lapsed vocab
+     * card. Quality maps from accuracy: <60% → 2 (short interval), 60–79% → 3,
+     * 80%+ → 4. Strong attempts do not create cards.
+     */
+    suspend fun recordPronunciationReview(line: String, accuracyPercent: Int) {
+        ensureInitialized()
+        if (accuracyPercent >= 80) return
+        val cardId = "pron_${line.hashCode().toUInt()}"
+        val rating = if (accuracyPercent < 60) 2 else 3
+        val now = System.currentTimeMillis()
+        val prev = dao.getSrsState(cardId)
+        val schedule = PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
+        dao.upsertSrsState(
+            SrsCardStateEntity(
+                cardId = cardId,
+                stabilityDays = schedule.stabilityDays,
+                difficulty = schedule.difficulty,
+                repetitions = (prev?.repetitions ?: 0) + 1,
+                lapses = schedule.lapses,
+                nextReviewAt = now + (schedule.optimalIntervalDays * 86_400_000f).toLong(),
+                lastQuality = rating,
+                lastReviewedAt = now
+            )
+        )
+    }
+
     suspend fun recordSrsReview(card: C1VocabCard, quality: Int) {
         ensureInitialized()
         val now = System.currentTimeMillis()
@@ -3315,8 +3368,7 @@ class DiagnosticController(
 
         // Cross-modality coupling: if a C1 collocation lapses (q == 1), log it for active structural repair!
         val vocabMistakeKey = "vocab_${card.id}"
-        if (rating == 1) {
-            val existingMistake = dao.getMistakeByKey(vocabMistakeKey)
+        if (rating == 1) {            val existingMistake = dao.getMistakeByKey(vocabMistakeKey)
             dao.upsertMistake(
                 MistakeLedgerEntity(
                     mistakeKey = vocabMistakeKey,
