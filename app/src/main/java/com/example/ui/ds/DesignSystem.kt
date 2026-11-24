@@ -62,6 +62,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.edgeVignette
 import com.example.ui.theme.MonoTelemetryStyle
+import com.example.ui.theme.shimmerSheen
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
@@ -627,6 +628,7 @@ fun DsGlowButton(
                     listOf(palette.elevatedSurface, palette.elevatedSurface)
                 )
             )
+            .then(if (enabled) Modifier.shimmerSheen(color = Color.White, alpha = 0.14f) else Modifier)
             .clickable(enabled = enabled, interactionSource = interaction, indication = null) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()

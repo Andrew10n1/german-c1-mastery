@@ -117,6 +117,49 @@ fun Modifier.particleDrift(
     }
 }
 
+/**
+ * Slow diagonal light sweep, for hero cards and the primary CTA: a soft
+ * specular band travels across the surface once per cycle. Static under
+ * reduced motion.
+ */
+fun Modifier.shimmerSheen(
+    color: Color,
+    widthFraction: Float = 0.28f,
+    durationMillis: Int = 5_200,
+    alpha: Float = 0.10f
+): Modifier = composed {
+    val reduced = LocalReducedMotion.current
+    val transition = rememberInfiniteTransition(label = "sheen")
+    val t by transition.animateFloat(
+        initialValue = -1f,
+        targetValue = 2f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = if (reduced) 0 else durationMillis, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "sheenT"
+    )
+    drawWithContent {
+        drawContent()
+        if (reduced) return@drawWithContent
+        val w = size.width
+        val h = size.height
+        val bandW = w * widthFraction
+        val x = t * (w + bandW) - bandW
+        drawRect(
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    Color.Transparent,
+                    color.copy(alpha = alpha),
+                    Color.Transparent
+                ),
+                start = Offset(x, 0f),
+                end = Offset(x + bandW, h)
+            )
+        )
+    }
+}
+
 /** Static vignette: darkens edges slightly to pull the eye to the center. */
 fun Modifier.edgeVignette(strength: Float = 0.30f): Modifier = drawWithContent {
     drawContent()
