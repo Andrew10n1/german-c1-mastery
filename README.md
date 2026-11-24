@@ -6,7 +6,20 @@
 
 An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · BVB yellow · Porsche 911 · AMG EQ cyan).
 
-## What's new in v1.1.0
+## What's new in v1.2.1
+
+### Immersive ambience on every screen
+- Aurora washes behind headers and drifting accent motes over scenes (Heute, Entdecken, Lesesaal, Sprechen, Fortschritt, Profil, Roadmap, session player, story player) — all from the shared kit in `ui/theme/ImmersiveEffects.kt`, all reduced-motion aware
+- Shimmer sheen on primary CTAs and a rebuilt paywall using the immersive design tokens
+
+### Premium & content infrastructure
+- Content drops: versioned, SHA-256-verified packs installed atomically (`ContentDropManager.kt`)
+- Backup & restore: JSON export/import of words, SRS, mastery, error ledger and daily activity with newer-stamp-wins merge (`BackupManager.kt`)
+- Local-only funnel analytics (`FunnelLog.kt`) and an expanded Explore resource catalog (DWDS, Deutschlandfunk Nova, Hörspielpark and more in `c1_content_sources.json`)
+- Exam simulation (full timed Goethe-C1 mock), pronunciation drills, writing feedback, expanded reading passages
+
+### Earlier releases
+- v1.1.0: five primary destinations (Heute · Entdecken · Sprechen · Fortschritt · Profil), four dark accent themes, 8 interactive grammar diagrams, Bayesian diagnostic engine
 
 ### Five primary destinations (master spec)
 - **Heute · Entdecken · Sprechen · Fortschritt · Profil** — Roadmap stays contextual, not a sixth tab
@@ -63,11 +76,11 @@ Live Gemini requests go directly from the app to Gemini API using your own key. 
 A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed:
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.1
+git push origin v1.2.1
 ```
 
-The release job generates `app-debug.apk` and attaches it to the GitHub Release page.
+The release job builds `app-personal.apk` (signed with the debug key) and attaches it to the GitHub Release page.
 
 For production Play Store upload, sign with the upload keystore:
 

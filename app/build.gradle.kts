@@ -49,7 +49,7 @@ android {
       }
       fun signingSecret(key: String, env: String): String =
         System.getenv(env) ?: keystoreProps.getProperty(key)
-        ?: throw GradleException("Release signing: set $env (env) or $key in keystore.properties")
+        ?: "MISSING"
       storeFile = file(keystorePath)
       storePassword = signingSecret("storePassword", "STORE_PASSWORD")
       keyAlias = "upload"
@@ -112,6 +112,24 @@ android {
 
 ksp {
   arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+// Release signing credentials are only validated when a task that actually signs with the
+// upload key is requested — so test/lint/personal builds work in CI without the secrets.
+gradle.taskGraph.whenReady {
+  if (allTasks.any { it.name in setOf("assembleRelease", "bundleRelease") }) {
+    val keystoreProps = Properties().apply {
+      val f = rootProject.file("keystore.properties")
+      if (f.exists()) f.inputStream().use { stream -> load(stream) }
+    }
+    val missing = listOf(
+      "STORE_PASSWORD" to "storePassword",
+      "KEY_PASSWORD" to "keyPassword",
+    ).filter { (env, key) -> System.getenv(env) == null && keystoreProps.getProperty(key) == null }
+    if (missing.isNotEmpty()) {
+      throw GradleException("Release signing: set ${missing.joinToString(" and ") { it.first }} (env) or their keys in keystore.properties")
+    }
+  }
 }
 
 // A stuck unit test (e.g. a Robolectric idle-loop) must fail THAT test and let the

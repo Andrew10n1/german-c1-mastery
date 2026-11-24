@@ -2,6 +2,7 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
@@ -695,7 +696,7 @@ fun GermanC1AppRoot(
                             )
                         } else {
                             // Exam simulation is the paid feature: free users see the paywall.
-                            val activity = LocalContext.current as? android.app.Activity
+                            val activity = LocalActivity.current
                             PaywallScreen(
                                 billing = billing,
                                 onPurchase = { offer ->
@@ -709,7 +710,7 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_PAYWALL) {
                         val billing = rememberPremiumBilling(viewModel)
-                        val activity = LocalContext.current as? android.app.Activity
+                        val activity = LocalActivity.current
                         PaywallScreen(
                             billing = billing,
                             onPurchase = { offer ->
