@@ -850,6 +850,13 @@ fun GermanC1AppRoot(
                                         .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
                                 },
                                 onOpenStory = { id -> openSubScreen("story/$id") },
+                                onOpenLibraryArea = { area ->
+                                    when (area) {
+                                        "Wortschatz", "Wiederholung" -> openSubScreen(ROUTE_PROFILE)
+                                        "Lesezeichen", "Verlauf", "Meine Notizen" -> openSubScreen(ROUTE_EXPLORE)
+                                        else -> openSubScreen(ROUTE_PROFILE)
+                                    }
+                                },
                                 onToggleInterest = viewModel::toggleContentInterest,
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,

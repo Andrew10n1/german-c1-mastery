@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -73,8 +74,12 @@ fun CoachHomeScreen(
     val queue = controlState.dailySessionQueue
     val totalMinutes = queue.sumOf { it.estimatedMinutes }.takeIf { it > 0 }
         ?: controlState.directive.estimatedMinutes
-    // §7.4: flexible per-session duration; defaults to the curated plan length.
-    var selectedMinutes by remember(totalMinutes) { mutableStateOf(totalMinutes) }
+    // §7.9: flexible per-session duration; defaults to the curated plan length,
+    // snapped to the nearest selectable option (15/25/35/45/60).
+    val durationOptions = listOf(15, 25, 35, 45, 60)
+    var selectedMinutes by remember(totalMinutes) {
+        mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
+    }
     // §6: evidence-based insight — valid scored performances in the last 7 days.
     val weeklyScoredCount = remember(learningObservations) {
         val cutoff = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
@@ -328,12 +333,13 @@ fun CoachHomeScreen(
             }
         }
 
-        // §7.4: flexible session duration (10/15/25/35/45 min).
+        // §7.9/§47.9: flexible session duration (15/25/35/45/60 min). The 15-min
+        // option is its own complete loop per DailySessionPlanner, not a truncation.
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            listOf(10, 15, 25, 35, 45).forEach { minutes ->
+            durationOptions.forEach { minutes ->
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -379,20 +385,49 @@ fun CoachHomeScreen(
             testTag = "exam_simulation_btn"
         )
 
-        // §6.2 step 6: introduce new learning (next untouched module).
-        val newModule = remember(controlState.orderedModules) {
-            controlState.orderedModules.firstOrNull { it.slidesCompleted == 0 }
+        // §6.2 step 6 + §47.4: "Entdecke etwas Neues" — a small editorial
+        // selection (at most two secondary cards side by side).
+        val editorialItems = remember(controlState.orderedModules) {
+            controlState.orderedModules
+                .filter { it.slidesCompleted == 0 }
+                .take(2)
+                .map { it.module.title }
         }
-        if (newModule != null) {
+        if (editorialItems.isNotEmpty()) {
             DsCard {
-                DsSectionHeader(title = "Neu entdecken")
-                Text(
-                    text = "Neues Modul: ${newModule.module.title}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                DsSectionHeader(title = "Entdecke etwas Neues")
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    editorialItems.forEach { title ->
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable { openSubScreen("explore") }
+                                .padding(DsSpace.sm)
+                                .testTag("home_editorial_item")
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.textPrimary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "Für dich ausgewählt",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.accentFor(DsMood.PRIMARY)
+                                )
+                            }
+                        }
+                    }
+                }
                 DsGhostAction(
-                    text = "In Entdecken ansehen",
+                    text = "Alle Inhalte in Entdecken",
                     onClick = { openSubScreen("explore") },
                     testTag = "home_new_learning_btn"
                 )

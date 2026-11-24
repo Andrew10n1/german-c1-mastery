@@ -114,6 +114,8 @@ fun ProfileScreen(
     /** (scenarioId, title) of the selected track's story scenes. */
     trackScenes: List<Pair<String, String>> = emptyList(),
     onOpenStory: (String) -> Unit = {},
+    /** §47.10: library areas — Wortschatz, Lesezeichen, Verlauf, Notizen, Wiederholung. */
+    onOpenLibraryArea: (String) -> Unit = {},
     onToggleInterest: (String) -> Unit,
     onSaveLearnerProfile: (String) -> Unit,
     onRetryOfflineAssessments: () -> Unit,
@@ -200,6 +202,38 @@ fun ProfileScreen(
             onReview = onReviewSavedWord,
             onRemove = onRemoveSavedWord
         )
+
+        // §47.10: My learning library — distinct from settings below.
+        DsSectionHeader(
+            title = "Meine Bibliothek",
+            modifier = Modifier.padding(top = DsSpace.md)
+        )
+        DsCard {
+            val libraryAreas = listOf(
+                "Wortschatz" to "${savedWords.size} gespeicherte Ausdrücke",
+                "Lesezeichen" to "Gespeicherte Artikel und Medien",
+                "Verlauf" to "Bereits bearbeitete Inhalte",
+                "Meine Notizen" to "Persönliche Notizen und Ausdrücke",
+                "Wiederholung" to "Gespeicherte und geplante Wiederholungen"
+            )
+            libraryAreas.forEach { (label, subtitle) ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                        .clickable { onOpenLibraryArea(label) }
+                        .padding(vertical = DsSpace.sm),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(label, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        Text(subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
+                    Text("›", style = MaterialTheme.typography.titleLarge, color = palette.textSecondary)
+                }
+            }
+        }
 
         // Einstellungen: everything below configures, nothing here is an insight
         DsSectionHeader(

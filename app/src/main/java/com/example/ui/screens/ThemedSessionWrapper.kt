@@ -29,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.MasterControlState
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -38,6 +40,7 @@ import com.example.ui.theme.LocalVibePalette
 @Composable
 fun ThemedSessionWrapper(
     controlState: MasterControlState,
+    activeBeat: com.example.domain.engine.DailySessionBeat? = null,
     content: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -61,7 +64,8 @@ fun ThemedSessionWrapper(
             SessionHeader(
                 theme = sessionTheme,
                 palette = palette,
-                controlState = controlState
+                controlState = controlState,
+                activeBeat = activeBeat
             )
 
             // Main session content
@@ -173,12 +177,20 @@ private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
 private fun SessionHeader(
     theme: SessionTheme,
     palette: com.example.ui.theme.VibePalette,
-    controlState: MasterControlState
+    controlState: MasterControlState,
+    activeBeat: com.example.domain.engine.DailySessionBeat? = null
 ) {
     val directive = controlState.directive
+    // §47.8: consistent activity header with phase and profile from the planner.
     val sessionLabel = when (theme) {
-        SessionTheme.SIGNATURE -> "SESSION"
+        SessionTheme.SIGNATURE -> "DEINE SESSION"
     }
+    val phase = activeBeat?.sessionPhase
+    val phaseLabel = phase?.labelDe
+    val profileLabel = activeBeat?.sessionProfileId?.let { id ->
+        com.example.domain.engine.SessionProfile.fromId(id).labelDe
+    }
+    val objectiveDe = activeBeat?.sessionObjectiveDe
 
     Surface(
         modifier = Modifier
@@ -209,15 +221,31 @@ private fun SessionHeader(
                         color = palette.primaryAccent
                     )
                     Text(
-                        text = directive.headline,
+                        text = phaseLabel ?: directive.headline,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.imprintStageText,
                         maxLines = 1
                     )
                 }
 
-                // Theme-specific live indicator
-                ThemeLiveIndicator(theme = theme, palette = palette)
+                // §47.8: phase position (03/07) and profile label, plus theme indicator.
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (phase != null) {
+                        val index = com.example.domain.engine.SessionPhase.LOOP.indexOf(phase) + 1
+                        Text(
+                            text = "%02d / %02d".format(index, com.example.domain.engine.SessionPhase.LOOP.size),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = palette.textSecondary
+                        )
+                    }
+                    profileLabel?.let {
+                        DsPill(text = it, mood = DsMood.SECONDARY)
+                    }
+                    ThemeLiveIndicator(theme = theme, palette = palette)
+                }
             }
 
             // Sector progress with theme metaphor
@@ -255,6 +283,16 @@ private fun SessionHeader(
                     text = "${directive.estimatedMinutes} min",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
+                )
+            }
+
+            // One learning objective for the whole session (§47.8).
+            objectiveDe?.takeIf { it.isNotBlank() }?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.imprintStageSubtext,
+                    maxLines = 2
                 )
             }
         }

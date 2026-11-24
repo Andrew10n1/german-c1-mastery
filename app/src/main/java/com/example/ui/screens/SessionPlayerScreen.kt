@@ -196,6 +196,7 @@ fun SessionPlayerScreen(
 
     ThemedSessionWrapper(
         controlState = controlState,
+        activeBeat = session.activeBeat,
         modifier = modifier,
         content = {
             // Focus theater: an ambient breathing glow behind the session content

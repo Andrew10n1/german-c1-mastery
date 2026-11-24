@@ -92,6 +92,18 @@
   System via `isSystemInDarkTheme()`; Appearance pills in Profil; accent override recomputes
   `onPrimaryAccent`. Default stays dark so existing golden images/tests are unchanged.
 
+### Immediate §47 follow-ups (same day)
+- **Session header**: `ThemedSessionWrapper` now takes `activeBeat` from `SessionPlayerScreen` and
+  renders "DEINE SESSION", phase label (e.g. "Sprachgefühl"), `NN / 07` position, profile pill
+  and the one session objective — consuming the metadata the planner stamps on beats (§47.8).
+- **Duration picker**: `CoachHomeScreen` now offers 15/25/35/45/60 (was 10/15/25/35/45), with the
+  default snapped to the nearest option. Matches `DailySessionPlanner` budgets (§7.9/§47.9).
+- **Heute editorial strip**: "Entdecke etwas Neues" now shows up to two curated module cards side
+  by side (≤2 secondary cards, one CTA) — §47.4 density rules.
+- **Profil library split**: new "Meine Bibliothek" section with Wortschatz, Lesezeichen, Verlauf,
+  Meine Notizen and Wiederholung, distinct from "Einstellungen" (§47.10); wired to existing
+  surfaces from MainActivity.
+
 ## Verification
 - `:app:compileDebugKotlin` — BUILD SUCCESSFUL.
 - `:app:testDebugUnitTest` — BUILD SUCCESSFUL: **518 tests, 0 failures, 0 errors, 46 skipped**
