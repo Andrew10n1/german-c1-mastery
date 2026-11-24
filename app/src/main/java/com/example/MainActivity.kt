@@ -90,9 +90,12 @@ const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
-const val ROUTE_SPEAK = "speak"
+// §47.1: definitive destinations Üben and Coach; old screens remain as sub-screens.
+const val ROUTE_UBEN = "uben"
+const val ROUTE_COACH = "coach"
+const val ROUTE_SPEAK = "speak"          // sub-screen: spontaneous speaking practice
 const val ROUTE_EXAM = "exam"
-const val ROUTE_FORTSCHRITT = "fortschritt"
+const val ROUTE_FORTSCHRITT = "fortschritt" // sub-screen: progress detail
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
@@ -116,15 +119,15 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
-        route = ROUTE_SPEAK,
-        label = "Sprechen",
+        route = ROUTE_UBEN,
+        label = "Üben",
         selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
         unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
-        route = ROUTE_FORTSCHRITT,
-        label = "Fortschritt",
+        route = ROUTE_COACH,
+        label = "Coach",
         selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
         unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
         testTag = "nav_fortschritt"
@@ -138,14 +141,18 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     )
 )
 
-/** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Fortschritt). */
-internal fun dockRouteFor(route: String?): String? = if (route == ROUTE_ROADMAP) ROUTE_FORTSCHRITT else route
+/** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
+internal fun dockRouteFor(route: String?): String? = when (route) {
+    ROUTE_ROADMAP, ROUTE_FORTSCHRITT -> ROUTE_COACH
+    ROUTE_SPEAK -> ROUTE_UBEN
+    else -> route
+}
 
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
     ROUTE_EXPLORE,
-    ROUTE_SPEAK,
-    ROUTE_FORTSCHRITT,
+    ROUTE_UBEN,
+    ROUTE_COACH,
     ROUTE_PROFILE,
     ROUTE_ROADMAP,
     ROUTE_SESSION
@@ -165,10 +172,21 @@ class MainActivity : ComponentActivity() {
             // Dein Stil: accent swap only, applied over the base palette
             val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
             val reducedMotion by rootViewModel.reducedMotion.collectAsStateWithLifecycle()
-            GermanC1Theme(reducedMotion = reducedMotion) {
+            val themeMode by rootViewModel.themeMode.collectAsStateWithLifecycle()
+            val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+            val useDark = when (themeMode) {
+                com.example.ui.theme.ThemeMode.DARK -> true
+                com.example.ui.theme.ThemeMode.LIGHT -> false
+                com.example.ui.theme.ThemeMode.SYSTEM -> systemDark
+            }
+            GermanC1Theme(darkTheme = useDark, reducedMotion = reducedMotion) {
                 val basePalette = LocalVibePalette.current
                 val styledPalette = remember(basePalette, accentStyle) {
-                    accentStyle.accent?.let { basePalette.copy(primaryAccent = it) } ?: basePalette
+                    val accent = accentStyle.accent
+                    if (accent != null) basePalette.copy(
+                        primaryAccent = accent,
+                        onPrimaryAccent = com.example.ui.theme.contentColorOnAccent(accent)
+                    ) else basePalette
                 }
                 CompositionLocalProvider(LocalVibePalette provides styledPalette) {
                     GermanC1AppRoot(viewModel = rootViewModel)
@@ -284,7 +302,7 @@ fun GermanC1AppRoot(
                     ) {
                         val selectedFg = contentColorOnAccent(palette.primaryAccent)
                         topDestinations.forEach { dest ->
-                            val selected = currentRoute == dest.route
+                            val selected = dockRouteFor(currentRoute) == dest.route
                             NavigationRailItem(
                                 selected = selected,
                                 onClick = { navigateTop(dest.route) },
@@ -419,6 +437,36 @@ fun GermanC1AppRoot(
                                 viewModel.lookupTappedWord(word, sentence)
                             },
                             savedWordLemmas = savedWords.map { it.word.lemma }
+                        )
+                    }
+
+                    // §47.1/§47.6: Üben practice hub — primary destination.
+                    composable(ROUTE_UBEN) {
+                        com.example.ui.screens.UebenHubScreen(
+                            onSpontaneousSpeaking = { openSubScreen(ROUTE_SPEAK) },
+                            onListening = { openSubScreen(ROUTE_SESSION) },
+                            onReading = { openSubScreen(ROUTE_LESESAAL) },
+                            onWriting = { openSubScreen(ROUTE_SESSION) },
+                            onGrammar = { openSubScreen(ROUTE_ROADMAP) },
+                            onDialogue = { openSubScreen(ROUTE_SPEAK) },
+                            onBack = { popOrGoHome() }
+                        )
+                    }
+
+                    // §47.1/§47.7: Coach adaptive intelligence center — primary destination.
+                    composable(ROUTE_COACH) {
+                        val skillEvidence = controlState?.skillEvidence.orEmpty()
+                        val decisionFeed = controlState?.decisionFeed.orEmpty()
+                        val adaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
+                        val priority = controlState?.remediationPlan?.objectiveDe.orEmpty()
+                        com.example.ui.screens.CoachHubScreen(
+                            skillEvidence = skillEvidence,
+                            decisionFeed = decisionFeed,
+                            adaptation = adaptation,
+                            currentPriorityDe = priority,
+                            onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
+                            onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
+                            onBack = { popOrGoHome() }
                         )
                     }
 
@@ -769,6 +817,7 @@ fun GermanC1AppRoot(
                         val reviewFrequencyDays by viewModel.reviewFrequencyDays.collectAsStateWithLifecycle()
                         val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
                         val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
+                        val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
                         val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
                         val premiumUnlocked by viewModel.premiumUnlocked.collectAsStateWithLifecycle()
@@ -808,7 +857,10 @@ fun GermanC1AppRoot(
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,
                                 themeIconEnabled = themeIconEnabled,
-                                themeIconError = themeIconError,                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
+                                themeIconError = themeIconError,
+                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
+                                themeMode = themeMode,
+                                onSelectThemeMode = viewModel::setThemeMode,
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,
                                 onRemoveSavedWord = viewModel::removeSavedWord,

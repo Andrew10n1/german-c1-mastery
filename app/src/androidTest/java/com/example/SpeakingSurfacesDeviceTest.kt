@@ -22,7 +22,10 @@ class SpeakingSurfacesDeviceTest {
 
     @Test
     fun speakingSurfacesRenderOnDevice() {
+        // §47.1: Üben hub is the destination; spontaneous speaking is a sub-surface.
         composeRule.onNodeWithTag("nav_speak").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("uben_spontaneous_speaking").performClick()
         composeRule.waitForIdle()
         // assertExists (not assertIsDisplayed): cards live in a scrollable column
         // and may be below the fold; existence proves the surface renders.

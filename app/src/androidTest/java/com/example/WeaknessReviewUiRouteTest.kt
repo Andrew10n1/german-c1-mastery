@@ -91,6 +91,11 @@ class WeaknessReviewUiRouteTest {
             composeRule.onAllNodesWithTag("nav_speak").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("nav_speak").performClick()
+        // §47.1: Üben hub → spontaneous speaking sub-surface.
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithTag("uben_spontaneous_speaking").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("uben_spontaneous_speaking").performClick()
         try {
             composeRule.waitUntil(timeoutMillis = 30_000) {
                 composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()

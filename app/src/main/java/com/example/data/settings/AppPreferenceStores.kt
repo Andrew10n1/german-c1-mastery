@@ -72,6 +72,7 @@ object ContentPrefs {
     val REVIEW_FREQUENCY_DAYS = intPreferencesKey("review_frequency_days")
     val PREFERRED_FORMATS = stringSetPreferencesKey("preferred_formats")
     val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
+    val THEME_MODE = stringPreferencesKey("theme_mode")
     val SAVE_RECORDINGS_LOCALLY = booleanPreferencesKey("save_recordings_locally")
     val VOICE_RECORDING_CONSENT = booleanPreferencesKey("voice_recording_consent")
     val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")

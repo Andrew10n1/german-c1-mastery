@@ -259,7 +259,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Dark palette #101214 / #D5FF55 etc. | VERIFIED | Obsidian/editorial-white/lime system in use; frames inspected. |
-| Light palette | DESCOPED | Owner decision 23 Nov: dark-only product; light palette no longer required. (A lightColorScheme definition remains in code, unreachable since Color.kt:63 hardcodes dark.) |
+| Light palette | SUPERSEDED → IMPLEMENTED | 23 Nov dark-only decision was superseded by owner 24 Nov (§47.13). `lightVibePalette()` is now reachable via `ThemeMode` Dark/Light/System; see §47 row. |
 | Typography Manrope/Inter + serif | PARTIAL | Spectral serif in use; UI family mapping NOT ASSESSED. |
 | Spacing/radius/shadow/icon/button/card/animation tokens | PARTIAL | Design system exists; token audit not done. |
 
@@ -355,6 +355,21 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 46 Final product experience
 Vision statement; realized through the sections above. No separate implementation claim.
 
+## 47 UX & Visual Redesign (owner 24 Nov 2026)
+| Requirement | Status | Evidence / note |
+|---|---|---|
+| §47.1 Five destinations: Heute, Entdecken, Üben, Coach, Profil (Sprechen/Fortschritt replaced) | IMPLEMENTED | 24 Nov 2026 (Instinct): dock labels Üben/Coach with `ROUTE_UBEN`/`ROUTE_COACH` primary destinations; new `UebenHubScreen` and `CoachHubScreen`; old speak/progress routes kept as sub-screens. `dockRouteFor` updated; device tests click through the Üben hub. |
+| §47.2–47.3 Editorial Intelligence identity + navigation behavior (scroll retention, persistent bottom nav, hidden in immersive) | NOT ASSESSED | Design rules adopted; audit pending. |
+| §47.4 Heute editorial dashboard (hero ≈40%, resume, coach insight, review, editorial, weekly) | PARTIAL | Existing CoachHomeScreen has hero/resume/review/insight/weekly; editorial selection + density rules pending. |
+| §47.5 Entdecken editorial library (categories, 3 content formats, 7 filters, save) | PARTIAL | ExploreScreen has tabs/filters/save/study cards; editorial featured/collection layout + all filters pending. |
+| §47.6 Üben practice hub | IMPLEMENTED | `UebenHubScreen`: spontaneous speaking lead + Hören/Lesen/Dialoge/Schreiben/Sprachgefühl categories, each opening the relevant surface immediately. |
+| §47.7 Coach adaptive intelligence center (Rückblick/Lernprofil/Lernplan/Gespräch) | IMPLEMENTED | `CoachHubScreen`: four sections using real `coachDebrief`, `decisionFeed`, `skillEvidence`, `nextStintPreviewTitles`; no invented assessments. |
+| §47.8–47.9 Immersive session layouts + debrief ending | IMPLEMENTED | SessionPlayerScreen/VisualSessionBeat activity layouts + CoachDebriefScreen (see §7.15–7.20); consistent header partially present. |
+| §47.10 Profil library + settings + 4 style presets | PARTIAL | ProfileScreen has themes/settings; library/history split and 4-preset parity pending. |
+| §47.11–47.12 Shared components + motion 150–250 ms, reduced motion | PARTIAL | Ds* component system + reduced-motion support exist; full token spec/audit pending. |
+| §47.13 Light mode (warm paper/ivory/charcoal, Dark/Light/System) | IMPLEMENTED | 24 Nov 2026 (Instinct): `ThemeMode` (SYSTEM/DARK/LIGHT) persisted via `ContentPrefs.THEME_MODE`; `lightVibePalette()` warm paper/ivory/charcoal + controlled accent; `GermanC1Theme(darkTheme=...)` resolves System via `isSystemInDarkTheme()`; Appearance pills in Profil. Default stays dark. 4 unit tests green. |
+| §47.14–47.15 Density rules, final menu map, 5-phase roadmap | ADOPTED | Requirements recorded; execution sequencing pending. |
+
 ---
-Prepared 23 November 2026. This document rates only what it names; "NOT ASSESSED" means
+Prepared 23 November 2026, updated 24 November 2026. This document rates only what it names; "NOT ASSESSED" means
 exactly that. Update rule: a status changes only with the proof named in the row.

@@ -123,6 +123,8 @@ fun ProfileScreen(
     themeIconEnabled: Boolean = false,
     themeIconError: Boolean = false,
     onThemeIconEnabledChange: (Boolean) -> Unit = {},
+    themeMode: com.example.ui.theme.ThemeMode = com.example.ui.theme.ThemeMode.SYSTEM,
+    onSelectThemeMode: (com.example.ui.theme.ThemeMode) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
     onRemoveSavedWord: (String) -> Unit = {},
@@ -217,6 +219,22 @@ fun ProfileScreen(
                         style = style,
                         selected = accentStyle == style,
                         onClick = { onSelectAccentStyle(style) }
+                    )
+                }
+            }
+            // Appearance (§47.13): genuinely designed dark/light, or follow System.
+            Spacer(Modifier.height(DsSpace.sm))
+            Text("Darstellung", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                com.example.ui.theme.ThemeMode.entries.forEach { mode ->
+                    SelectablePill(
+                        label = mode.labelDe,
+                        selected = themeMode == mode,
+                        palette = palette,
+                        onClick = { onSelectThemeMode(mode) }
                     )
                 }
             }

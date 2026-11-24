@@ -43,7 +43,7 @@ class HomeAndDockShotTest : BeatShotTestBase() {
         shot("home_score_no_evidence")
     }
 
-    @Test fun dockKeepsFortschrittSelectedOnRoadmap() {
+    @Test fun dockKeepsCoachSelectedOnRoadmap() {
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg), contentAlignment = Alignment.BottomCenter) {
@@ -56,7 +56,7 @@ class HomeAndDockShotTest : BeatShotTestBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Fortschritt").assertIsDisplayed()
-        shot("dock_roadmap_selects_fortschritt")
+        compose.onNodeWithText("Coach").assertIsDisplayed()
+        shot("dock_roadmap_selects_coach")
     }
 }

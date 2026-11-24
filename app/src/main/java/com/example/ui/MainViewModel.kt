@@ -332,6 +332,10 @@ class MainViewModel internal constructor(
     private val _themeIconEnabled = MutableStateFlow(false)
     val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
 
+    // Appearance (§47.13): Dark / Light / System. System follows Android.
+    private val _themeMode = MutableStateFlow(com.example.ui.theme.ThemeMode.SYSTEM)
+    val themeMode: StateFlow<com.example.ui.theme.ThemeMode> = _themeMode.asStateFlow()
+
     private fun startPreferenceHydration() {
         // Hydrate all persisted preferences from DataStore, then keep every cache in
         // step with subsequent writes (writes also re-emit here — idempotent).
@@ -357,6 +361,7 @@ class MainViewModel internal constructor(
                 _preferredFormats.value =
                     prefs[ContentPrefs.PREFERRED_FORMATS] ?: setOf("Story", "Infografik", "Medien")
                 _reducedMotion.value = prefs[ContentPrefs.REDUCED_MOTION] ?: false
+                _themeMode.value = com.example.ui.theme.ThemeMode.fromId(prefs[ContentPrefs.THEME_MODE])
                 _saveRecordingsLocally.value = prefs[ContentPrefs.SAVE_RECORDINGS_LOCALLY] ?: true
                 _voiceRecordingConsent.value = prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
                 _remindersEnabled.value = prefs[ContentPrefs.REMINDERS_ENABLED] ?: true
@@ -491,6 +496,11 @@ class MainViewModel internal constructor(
     fun setReducedMotion(enabled: Boolean) {
         _reducedMotion.value = enabled
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REDUCED_MOTION] = enabled } }
+    }
+
+    fun setThemeMode(mode: com.example.ui.theme.ThemeMode) {
+        _themeMode.value = mode
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.THEME_MODE] = mode.id } }
     }
 
     private val _saveRecordingsLocally = MutableStateFlow(true)

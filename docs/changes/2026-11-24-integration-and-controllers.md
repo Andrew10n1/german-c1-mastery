@@ -74,6 +74,24 @@
 - Spec added as MASTER-SPEC §7.8–7.20 and traceability rows marked NOT ASSESSED/PARTIAL pending
   device verification.
 
+### UX & Visual Redesign (owner 24 Nov, MASTER-SPEC §47) — requirements + applied
+- Added §47 to MASTER-SPEC as the definitive direction: five destinations **Heute · Entdecken ·
+  Üben · Coach · Profil**, Editorial Intelligence identity, navigation behavior, editorial layouts,
+  Üben practice hub, Coach intelligence center, immersive session layouts, debrief ending, Profil
+  library+settings, shared components, motion rules, light mode, density rules, menu map, roadmap.
+  Cross-references at MASTER-SPEC top, §05, §27/28, RELEASE_NOTES make superseding explicit.
+- **Navigation applied:** new `ROUTE_UBEN`/`ROUTE_COACH` primary destinations with dock labels
+  Üben/Coach; `UebenHubScreen` (spontaneous speaking lead + Hören/Lesen/Dialoge/Schreiben/
+  Sprachgefühl) and `CoachHubScreen` (Rückblick/Lernprofil/Lernplan/Gespräch, from real debrief/
+  decisionFeed/skillEvidence/nextStintPreviewTitles). Old speak/progress screens remain sub-screens;
+  `dockRouteFor` maps roadmap→coach, speak→uben; rail selection fixed; device tests click through
+  the Üben hub via tag `uben_spontaneous_speaking`.
+- **Light mode applied:** `ThemeMode` (SYSTEM/DARK/LIGHT) persisted via `ContentPrefs.THEME_MODE`;
+  `darkVibePalette()`/`lightVibePalette()` (warm paper #F7F5EE, ivory #FFFDF7, charcoal #1A1D20,
+  controlled accent) selected by `appVibePalette(isDark)`; `GermanC1Theme(darkTheme=...)` resolves
+  System via `isSystemInDarkTheme()`; Appearance pills in Profil; accent override recomputes
+  `onPrimaryAccent`. Default stays dark so existing golden images/tests are unchanged.
+
 ## Verification
 - `:app:compileDebugKotlin` — BUILD SUCCESSFUL.
 - `:app:testDebugUnitTest` — BUILD SUCCESSFUL: **518 tests, 0 failures, 0 errors, 46 skipped**

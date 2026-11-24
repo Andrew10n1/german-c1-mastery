@@ -40,10 +40,12 @@ class ExploreTabsTest {
         }
     }
 
-    @Test fun roadmapKeepsFortschrittTabSelected() {
-        assertEquals(ROUTE_FORTSCHRITT_FOR_TEST, com.example.dockRouteFor("roadmap"))
+    @Test fun roadmapKeepsCoachTabSelected() {
+        assertEquals(ROUTE_COACH_FOR_TEST, com.example.dockRouteFor("roadmap"))
+        assertEquals("coach", com.example.dockRouteFor("fortschritt"))
+        assertEquals("uben", com.example.dockRouteFor("speak"))
         assertEquals("hub", com.example.dockRouteFor("hub"))
     }
 
-    private companion object { const val ROUTE_FORTSCHRITT_FOR_TEST = "fortschritt" }
+    private companion object { const val ROUTE_COACH_FOR_TEST = "coach" }
 }

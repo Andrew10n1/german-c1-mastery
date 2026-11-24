@@ -50,10 +50,11 @@ private fun animateThemeColor(target: Color, label: String): Color {
 
 @Composable
 fun GermanC1Theme(
+    darkTheme: Boolean = true,
     reducedMotion: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val target = appVibePalette()
+    val target = appVibePalette(darkTheme)
 
     val view = LocalView.current
     if (!view.isInEditMode) {

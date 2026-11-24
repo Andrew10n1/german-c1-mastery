@@ -1,6 +1,8 @@
 # Ä German C1 Mastery — Master Specification (requirements baseline)
 
 Source: owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
+
+**Latest revision — 24 November 2026 (§47, owner instruction, added by Instinct):** full UX & visual redesign. Supersedes the dark-only decision and the earlier five destinations. Definitive navigation is HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL; a genuinely designed light mode with Dark/Light/System preference is required again. Where §47 conflicts with any earlier section (including §05, §27.3, §28, §44), §47 wins.
 Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirements
 (including the earlier dark-only / fixed-lime design rules), this document wins.
 This file describes the DESIRED state. It is not evidence that anything is implemented.
@@ -376,7 +378,12 @@ ENTDECKEN
 SPRECHEN
 FORTSCHRITT
 PROFIL
-```5.1 Heute
+```
+
+> UPDATED 24 Nov 2026 (owner, §47.1): SPRECHEN and FORTSCHRITT are replaced by **ÜBEN** and
+> **COACH**. The definitive five destinations are HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL.
+
+5.1 Heute
 
 Personalized daily learning.
 
@@ -3432,6 +3439,147 @@ NATURAL EXPRESSION
 INDEPENDENCE
 
 UNDERSTAND MORE. EXPRESS BETTER.
+
+---
+
+47. UX & VISUAL REDESIGN — THE DEFINITIVE DIRECTION (owner instruction, 24 Nov 2026; added by Instinct)
+
+This section supersedes earlier navigation, visual and theme requirements where they conflict —
+including the earlier dark-only decision (§27.3/§44) and the five destinations in §05. The app is
+one connected loop: Discover → Learn → Apply → Get coached → Adapt → Return. The daily session is
+the center; everything else supports it. Ä must feel like one intelligent learning product with
+five ways of interacting, not five menus containing features.
+
+47.1 Product architecture and five destinations
+Heute (next session + daily priorities), Entdecken (authentic content/editorial exploration),
+Üben (speaking, writing, scenarios, targeted practice), Coach (feedback, learner model,
+weaknesses, adaptive plan), Profil (vocabulary, saved content, progress, preferences/themes).
+Sprechen and Fortschritt are replaced by Üben and Coach because they group functions more clearly
+and prevent fragmentation. Heute tells you what to do; Entdecken gives something worth learning;
+Üben lets you train deliberately; Coach explains what is improving, what isn't and what comes
+next; Profil stores your learning life. Every completed session feeds the coach; every coach
+decision influences the next session.
+
+47.2 Visual identity: Editorial Intelligence
+Digital-magazine sophistication + engineering precision + premium-productivity clarity + personal
+coach intelligence. Must not resemble Duolingo, a generic AI chat app, or an LMS.
+Colors: Obsidian #101214, Graphite #1A1D20, Slate #262A2E, Warm white #F2F0E9, Acid Lime
+#D5FF55. Rules: near-black primary environment; tonal layering instead of borders everywhere;
+off-white dominant text; lime scarce and intentional; no gradients by default; no rainbow colors;
+no unnecessary colored icons; no excessive shadows; theme accents must respect contrast.
+
+47.3 Navigation behavior
+Persistent bottom nav on the four primary browsing screens; hidden during immersive activities,
+full article reading, recording and coaching detail views. Preserve each tab's scroll position;
+one consistent bottom nav component; selected tab uses theme accent, unselected muted; labels
+never disappear on selection; no oversized floating nav; no second bottom nav inside sessions;
+native Android transitions.
+
+47.4 Heute — editorial dashboard
+Order: (1) greeting + date + search, (2) large featured session card with one CTA, (3) resume
+unfinished session if applicable, (4) "Dein Coach" one actionable insight, (5) "Wiederholen"
+vocabulary due, (6) "Entdecke etwas Neues" small editorial selection, (7) "Diese Woche" compact
+weekly progress. Session hero ≈40% of initial screen; real contextual imagery, not generic AI
+decoration; ≤2 secondary cards side by side; ≤1 prominent CTA; priorities change per learner;
+"Weiterlernen" replaces "Session beginnen" when unfinished; completed → next opportunity, no fake
+urgency.
+
+47.5 Entdecken — editorial content library
+Feels like a magazine, not a database. Headline, search, topic filters, featured story, curated
+editorial sections. Categories: Wissenschaft, Gesellschaft, Technologie, Automobil, Geschichte,
+Kultur. Three content formats: featured story (large image, editorial title, source, reading
+duration), horizontal collections, compact list (podcasts/short video/new). Filters: Lesen,
+Hören, Video, Schwierigkeit, Dauer, Thema, Quelle. Any content can be saved and used later in a
+daily session or independent activity.
+
+47.6 Üben — practice hub
+Targeted practice instead of today's session. Categories: spontaneous speaking, AI conversations,
+roleplay, discussion/argumentation, listening, reading, writing, vocabulary retrieval, grammar,
+natural expression, professional German, situational German. Selecting an activity offers optional
+duration/difficulty then starts immediately — no lengthy setup screen. Independent practice still
+produces learning evidence used in future session planning.
+
+47.7 Coach — adaptive intelligence center (most important addition)
+A structured learning intelligence center, not a buried chatbot. Four sections: Rückblick
+(session debriefs/feedback history), Dein Lernprofil (strengths/weaknesses/patterns), Lernplan
+(what the AI plans next), Gespräch mit deinem Coach (free-form with learning context). Coach home
+shows current priority with "Warum das wichtig ist", strengths/focus, next session preview.
+Rückblick: timeline of completed sessions (topic/date/duration/skills/coach summary/corrections/
+learner-model changes), opening the full debrief. Lernprofil: persistent evidence-based profile
+(fluency, spontaneity, listening, lexical precision, naturalness, collocations, grammar
+automaticity, reading, writing, retention) showing "What the coach knows → Evidence → Confidence
+→ What is being trained". Lernplan: transparent adaptive priorities for the next 3 sessions —
+flexible priorities, not fixed appointments.
+
+47.8 Immersive session design
+Separate immersive product. Consistent header: × / DEINE SESSION / ••• / 03/07 / SPRACHGEFÜHL.
+Activity layouts: Discover immersive photography + editorial headline; Read serif article with
+progress and contextual phrases; Vocabulary one expression/contextual recall; Listen audio-first
+waveform/repeat segment; Speak recording-focused large mic; Grammar visual sentence diagrams;
+Write clean editor; Exercise one task one interaction; Refine original vs improved; Review
+retrieval-first minimal clues. The activity changes the layout; the design system stays the same.
+Session nav: close/exit, progress, overview, pause, previous where appropriate, continue.
+Completed activities, responses and progress auto-save.
+
+47.9 Coach debrief as session ending
+The session finishes only after the debrief and understanding of the next decision. Hierarchy:
+(1) completion understated, (2) strongest performance one observation, (3) one main improvement,
+(4) takeaways to retain, (5) "Mein Plan für dich", (6) learner control accept/adjust, (7) return
+home. Concise by default with "Details anzeigen" expansion. Interactions: Plan übernehmen,
+Anpassen, Feedback ansehen, Ausdruck wiederholen, Zurück zu Heute. Never auto-force another
+session after completion.
+
+47.10 Profil — library and settings
+Two areas. Library: Wortschatz, Lesezeichen, Verlauf, Meine Notizen, Wiederholung. Settings:
+Dein Stil, Appearance (Dark/Light/System), Accent, Learning duration (15/25/35/45/60),
+Difficulty (adaptive/user-adjustable), Interests, Audio (speed/voice/pronunciation), AI
+(provider/model/feedback), Notifications, Privacy, Language, About. Four style presets keep the
+same UI structure: Standard editorial lime, 911 performance yellow, AMG EQ electric cyan, BVB 09
+club yellow; logos/crests are theme assets; the app logo stays recognizable with theme accent.
+
+47.11 Shared design components
+One coherent component system: editorial cards, bottom sheets, audio components, progress
+components; primary/secondary buttons, icon buttons, cards, editorial hero cards, content cards,
+expression cards, progress indicators, activity headers, audio player, recording interface, text
+editor, answer input, contextual bottom sheets, dialogs, search, filter chips, feedback blocks,
+coach insight cards, session activity overview, empty/loading/error states. Every component has
+defined dimensions, padding, typography, color, corner radius, interaction behavior and
+accessibility rules.
+
+47.12 Motion and micro UX
+Premium = responsive and deliberate, not everything animating. Tab switch subtle + retain state;
+start session immersive + nav disappears; next activity smooth + preserve; reveal expression
+subtle; save vocab immediate feedback no intrusive popup; audio persistent responsive controls;
+recording dedicated state; submission clear processing; feedback progressive reveal; finish →
+debrief transition; accept plan confirmation + learner-model update; theme switch immediate
+app-wide. 150–250 ms common transitions; subtle fades/slides; no bounce; no excessive loaders;
+no decorative animation during reading; respect reduced motion; nothing blocks interaction.
+
+47.13 Light mode
+Default identity is dark editorial, but a genuinely designed light mode is required — not an
+inversion: Dark Obsidian/Graphite/Slate/warm-white text/acid lime → Light warm paper/soft ivory
+surface/warm gray elevation/deep charcoal text/same controlled accent. Preference: Dark, Light,
+System. This overrides the earlier descoping of light mode.
+
+47.14 Density and final menu map
+One dominant focus and ≤1 primary action per screen; secondary actions quieter; no card nesting,
+dashboard-grid overload, redundant labels, cramped long content, tiny hidden metadata, or
+overloaded bottom sheets. Density: Today low, Discover medium, Reading/Vocabulary/Listening/
+Speaking/Writing low (Speaking very low), Exercise low–medium, Coach/Progress medium,
+Profile/settings medium–high organized. Final menu map — HEUTE: daily session, resume, daily
+review, focus, weekly overview. ENTDECKEN: for you, articles, podcasts, videos, topics, sources,
+bookmarks. ÜBEN: spontaneous speaking, conversations, roleplay, discussion, listening, reading,
+writing, grammar & Sprachgefühl. COACH: daily debrief, feedback history, learning profile,
+weaknesses & strengths, adaptive learning plan, talk to coach. PROFIL: vocabulary, bookmarks,
+history, goals, settings, Dein Stil.
+
+47.15 Development roadmap (order matters)
+Phase 1 design foundation (tokens, colors, typography, spacing, theme architecture, dark/light,
+shared components, bottom nav, icons). Phase 2 core experience (Heute, planner, immersive player,
+activity nav, progress preservation, reading). Phase 3 learning interactions (vocab, listening,
+speaking, writing, grammar, exercises, refinement). Phase 4 adaptive coaching (analysis, debrief,
+learner model, learning plan, feedback correction, adaptation, review scheduling). Phase 5
+expansion (Discover, Üben, Coach hubs, analytics, Profil, library, settings, theme refinements).
 
 END OF MASTER SPECIFICATION
 

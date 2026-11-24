@@ -7,6 +7,17 @@ import com.example.R
 import com.example.ui.icons.VibeIconSet
 import com.example.ui.icons.appIconSet
 
+/** Appearance preference (§47.13). SYSTEM follows the Android setting. */
+enum class ThemeMode(val id: String, val labelDe: String) {
+    SYSTEM("system", "System"),
+    DARK("dark", "Dunkel"),
+    LIGHT("light", "Hell");
+
+    companion object {
+        fun fromId(id: String?): ThemeMode = entries.find { it.id == id } ?: SYSTEM
+    }
+}
+
 enum class VibeVisualStyle(
     val smallRadiusDp: Int,
     val mediumRadiusDp: Int,
@@ -53,13 +64,15 @@ data class VibePalette(
 )
 
 /**
- * The single app design ("Editorial Intelligence"): a premium German learning
- * magazine meets an intelligent coach - obsidian canvas, graphite cards,
- * editorial-white type and one acid-lime signal color used with restraint.
- * There are no switchable themes; every screen consumes these tokens via
- * LocalVibePalette.
+ * The app design ("Editorial Intelligence"): a premium German learning magazine
+ * meets an intelligent coach. Dark is the default identity; a genuinely designed
+ * light mode (§47.13) uses warm paper/ivory surfaces and charcoal type with the
+ * same controlled accent. Every screen consumes these tokens via LocalVibePalette.
  */
-fun appVibePalette(): VibePalette = VibePalette(
+fun appVibePalette(isDark: Boolean = true): VibePalette = if (isDark) darkVibePalette() else lightVibePalette()
+
+/** Default dark editorial palette — kept as the explicit default for tests/previews. */
+fun darkVibePalette(): VibePalette = VibePalette(
     isDark = true,
     canvasBg = Color(0xFF101214),           // Obsidian canvas
     cardSurface = Color(0xFF1A1D20),        // Graphite card
@@ -85,6 +98,38 @@ fun appVibePalette(): VibePalette = VibePalette(
     ambientGlow = Color(0x1AD5FF55),        // Lime glow, dialed low - restraint
     surfaceBorderRim = Color(0x14FFFFFF),
     dockSurface = Color(0xF21A1D20)
+)
+
+/**
+ * Light mode (§47.13) — not an inversion: warm paper and soft ivory surfaces,
+ * warm-gray elevation, deep-charcoal text and the same controlled acid-lime accent.
+ */
+fun lightVibePalette(): VibePalette = VibePalette(
+    isDark = false,
+    canvasBg = Color(0xFFF7F5EE),          // Warm paper
+    cardSurface = Color(0xFFFFFDF7),       // Soft ivory surface
+    elevatedSurface = Color(0xFFEFECE2),   // Warm gray elevation
+    imprintStageBg = Color(0xFFF2EFE6),    // Session stage, warm paper
+    imprintStageSurface = Color(0xFFFFFDF7),
+    imprintStageText = Color(0xFF1A1D20),  // Deep charcoal
+    imprintStageSubtext = Color(0xFF5A5F63),
+    borderStroke = Color(0xFFD8D3C7),
+    primaryAccent = Color(0xFF6E8F00),     // Darkened lime for contrast on paper; same hue family
+    onPrimaryAccent = Color(0xFFFFFFFF),
+    secondaryAccent = Color(0xFF5A5F63),
+    onSecondaryAccent = Color(0xFFFFFFFF),
+    tertiaryAccent = Color(0xFF4F7A3A),
+    goldAccent = Color(0xFF8A6A1F),
+    warningRed = Color(0xFFB3261E),
+    textPrimary = Color(0xFF1A1D20),       // Deep charcoal
+    textSecondary = Color(0xFF5A5F63),
+    heroTintTop = Color(0x20F7F5EE),
+    heroTintBottom = Color(0xECF7F5EE),
+    heroSecondaryAccent = Color(0xFF4F7A3A),
+    heroDrawableRes = R.drawable.img_vibe_eq_cyan,
+    ambientGlow = Color(0x146E8F00),
+    surfaceBorderRim = Color(0x1A000000),
+    dockSurface = Color(0xF2FFFDF7)
 )
 
 /**

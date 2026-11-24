@@ -28,7 +28,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Speaking practice lives in the dedicated Sprechen destination and as session beats
 
 ### Visual-first learning experience
-- Four **dark accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure; dark-only per owner decision (23 Nov 2026)
+- Four **accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure. Appearance preference: Dark / Light / System; a genuinely designed light mode was restored 24 Nov 2026 (MASTER-SPEC §47.13), superseding the earlier dark-only decision.
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
