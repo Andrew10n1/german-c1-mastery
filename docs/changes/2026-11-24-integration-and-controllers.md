@@ -104,6 +104,21 @@
   Meine Notizen and Wiederholung, distinct from "Einstellungen" (§47.10); wired to existing
   surfaces from MainActivity.
 
+### Premium visuals / less text (same day)
+- New `ui/theme/HeroArt.kt`: `heroArtFor(AccentStyle)` maps the four styles to real bundled
+  photography (studio / 911 cockpit / EQ cyan / BVB pitch); `categoryArtFor(topic)` maps practice
+  topics to the visual assets. No generated decoration, no stock.
+- `UebenHubScreen` and `CoachHubScreen` heroes now use `DsHeroCard(topArt = heroArtFor(style))`
+  with `particleDrift`; accent style wired from MainActivity. Coach hub section tabs are
+  icon+label pills and skill rows use `DsLinearProgress` bars instead of bare numbers.
+- `CoachDebriefScreen`: visual celebration header (progress ring + check glyph + particle drift),
+  `DsIconChip` per feedback element, and icon-bearing pills replacing text-only metadata.
+- Heute masthead: two long explanatory sentences replaced by three icon pills (TIMER / LEARN /
+  STREAK). Profil library rows gained leading `ThemeIcon` glyphs.
+- Fixed two latent visual bugs: session "theater" glow now respects reduced motion; the four
+  themed session backdrops in `VisualSessionBeat` compared against stale hard-coded colors and
+  never rendered — now matched to the real `AccentStyle` accent colors.
+
 ## Verification
 - `:app:compileDebugKotlin` — BUILD SUCCESSFUL.
 - `:app:testDebugUnitTest` — BUILD SUCCESSFUL: **518 tests, 0 failures, 0 errors, 46 skipped**

@@ -25,7 +25,10 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.heroArtFor
+import com.example.ui.theme.particleDrift
 
 /**
  * Üben — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's
@@ -41,6 +44,7 @@ fun UebenHubScreen(
     onGrammar: () -> Unit,
     onDialogue: () -> Unit,
     onBack: () -> Unit = {},
+    accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -48,7 +52,8 @@ fun UebenHubScreen(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        DsHeroCard(mood = DsMood.PRIMARY) {
+        DsHeroCard(mood = DsMood.PRIMARY, topArt = heroArtFor(accentStyle),
+            modifier = Modifier.particleDrift(color = palette.primaryAccent, count = 10, seed = 204)) {
             Text("ÜBEN", style = MaterialTheme.typography.labelSmall, color = palette.accentFor(DsMood.PRIMARY))
             Text("Woran möchtest du heute arbeiten?", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             Text("Gezielt üben, unabhängig von deiner Tages-Session. Deine Ergebnisse fließen trotzdem in deinen Coach ein.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)

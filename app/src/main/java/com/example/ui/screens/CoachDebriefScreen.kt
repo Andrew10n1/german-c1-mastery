@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -16,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,11 +29,15 @@ import com.example.domain.engine.LearnerResponse
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.particleDrift
 
 /**
  * Dedicated AI Coach Debrief after every completed daily session (§7.15–7.20).
@@ -60,11 +66,32 @@ fun CoachDebriefScreen(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        // Header
-        DsCard {
-            Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
-            Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            Text("${current.durationMinutes} Minuten · ${current.sessionTitleDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        // Visual celebration header — ring + particles instead of a text block.
+        DsCard(modifier = Modifier.particleDrift(color = palette.primaryAccent, count = 16, seed = 909)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                DsProgressRing(
+                    progress = 1f, size = 64.dp, mood = DsMood.SUCCESS,
+                    center = {
+                        com.example.ui.components.ThemeIcon(
+                            icon = AppIcon.STREAK,
+                            size = 28.dp,
+                            tint = palette.accentFor(DsMood.SUCCESS)
+                        )
+                    }
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
+                    Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        DsPill(text = "${current.durationMinutes} Min", mood = DsMood.SECONDARY, icon = AppIcon.TIMER)
+                        DsPill(text = "${current.assessedSkills.size} Bereiche", mood = DsMood.PRIMARY, icon = AppIcon.PROGRESS)
+                    }
+                }
+            }
         }
 
         // Six feedback elements, concise
@@ -144,9 +171,24 @@ fun CoachDebriefScreen(
 
 @Composable
 private fun FeedbackRow(kicker: String, text: String, mood: DsMood, palette: com.example.ui.theme.VibePalette) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(kicker, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(mood))
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+    val icon = when (kicker) {
+        "DEIN STÄRKSTER MOMENT" -> AppIcon.STREAK
+        "DARAN ARBEITEN WIR" -> AppIcon.ADAPTATION
+        "MUSTER" -> AppIcon.REPO
+        "KORREKTUR" -> AppIcon.WRITE
+        "ZUM BEHALTEN" -> AppIcon.SRS
+        else -> AppIcon.TRANSFER
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        verticalAlignment = Alignment.Top
+    ) {
+        DsIconChip(icon = icon, mood = mood, size = 34.dp)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(kicker, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(mood))
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        }
     }
 }
 

@@ -143,21 +143,17 @@ fun CoachHomeScreen(
                         color = palette.textSecondary,
                         modifier = Modifier.padding(bottom = DsSpace.xs)
                     )                }
-                Text(
-                    text = "Session: $totalMinutes Min · davon ${queue.size} Einheiten kuratiert.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textSecondary
-                )
-                // Anticipation: the daily loop spoken out loud — what today earns, what tomorrow holds.
-                Text(
-                    text = if (controlState.minutesToday >= controlState.dailyGoalMinutes) {
-                        "Tagesziel erreicht · Streak von ${controlState.streakDays} Tagen gesichert. Der Plan für morgen ist bereits bereit."
-                    } else {
-                        "Noch ${controlState.dailyGoalMinutes - controlState.minutesToday} Min. bis zum Tagesziel — danach ist der Streak von ${controlState.streakDays} Tagen gesichert."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.accentFor(DsMood.GOLD)
-                )
+                // Visual metadata instead of two paragraphs of text (§47.2).
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    DsPill(text = "$totalMinutes Min", mood = DsMood.PRIMARY, icon = AppIcon.TIMER)
+                    DsPill(text = "${queue.size} Einheiten", mood = DsMood.SECONDARY, icon = AppIcon.LEARN)
+                    if (controlState.streakDays > 0) {
+                        DsPill(text = "${controlState.streakDays} Tage", mood = DsMood.GOLD, icon = AppIcon.STREAK)
+                    }
+                }
             }
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

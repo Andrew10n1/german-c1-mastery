@@ -2033,10 +2033,12 @@ private fun SessionAmbientBackdrop(
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         when {
-            pillarColor == Color(0xFFC8102E) -> TrackTelemetryGrid(palette = palette)
-            pillarColor == Color(0xFFFF2440) -> DynoGraphBackdrop(palette = palette)
-            pillarColor == Color(0xFF2DE6D3) -> EnergyFlowBackdrop(palette = palette)
-            pillarColor == Color(0xFFFFD52A) -> PitchZonesBackdrop(palette = palette)
+            // Match the actual AccentStyle colors (set by the styled palette),
+            // not stale hard-coded values — otherwise these premium backdrops
+            // never render and every session falls back to a flat gradient.
+            pillarColor == Color(0xFFD64B45) -> TrackTelemetryGrid(palette = palette)
+            pillarColor == Color(0xFF00D2BE) -> EnergyFlowBackdrop(palette = palette)
+            pillarColor == Color(0xFFEFC93D) -> PitchZonesBackdrop(palette = palette)
             else -> {
                 Box(modifier = Modifier.fillMaxSize()) {
                     androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {

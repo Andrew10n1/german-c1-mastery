@@ -217,16 +217,24 @@ fun ProfileScreen(
                 "Wiederholung" to "Gespeicherte und geplante Wiederholungen"
             )
             libraryAreas.forEach { (label, subtitle) ->
+                val icon = when (label) {
+                    "Wortschatz" -> com.example.ui.icons.AppIcon.VOCABULARY
+                    "Lesezeichen" -> com.example.ui.icons.AppIcon.PIN
+                    "Verlauf" -> com.example.ui.icons.AppIcon.REPO
+                    "Meine Notizen" -> com.example.ui.icons.AppIcon.WRITE
+                    else -> com.example.ui.icons.AppIcon.SRS
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                         .clickable { onOpenLibraryArea(label) }
                         .padding(vertical = DsSpace.sm),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    com.example.ui.components.ThemeIcon(icon = icon, size = 22.dp, tint = palette.accentFor(com.example.ui.ds.DsMood.PRIMARY))
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(label, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                         Text(subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     }

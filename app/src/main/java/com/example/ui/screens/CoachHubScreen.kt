@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
@@ -25,12 +27,16 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
+import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.heroArtFor
+import com.example.ui.theme.particleDrift
 
 /**
  * Coach — adaptive intelligence center (MASTER-SPEC §47.7). Four sections:
@@ -46,6 +52,7 @@ fun CoachHubScreen(
     onOpenDebrief: () -> Unit = {},
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
+    accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -61,18 +68,32 @@ fun CoachHubScreen(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        DsHeroCard(mood = DsMood.PRIMARY) {
+        DsHeroCard(mood = DsMood.PRIMARY, topArt = heroArtFor(accentStyle),
+            modifier = Modifier.particleDrift(color = palette.goldAccent, count = 12, seed = 77)) {
             Text("DEIN COACH", style = MaterialTheme.typography.labelSmall, color = palette.accentFor(DsMood.PRIMARY))
             Text("Deine Entwicklung. Deine nächsten Schritte.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        // Icon-first section tabs (§47.2: less text, more glyphs).
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
             sections.forEach { (label, target) ->
-                DsPill(
-                    text = label,
-                    mood = if (section == target) DsMood.PRIMARY else DsMood.NEUTRAL,
-                    modifier = Modifier.clickable { section = target }
-                )
+                val icon = when (target) {
+                    CoachSection.RUECKBLICK -> com.example.ui.icons.AppIcon.REPO
+                    CoachSection.PROFIL -> com.example.ui.icons.AppIcon.PROGRESS
+                    CoachSection.PLAN -> com.example.ui.icons.AppIcon.COMMANDER
+                    CoachSection.GESPRÄCH -> com.example.ui.icons.AppIcon.CONVERSATION
+                }
+                Box(modifier = Modifier.weight(1f).clickable { section = target }) {
+                    DsPill(
+                        text = label,
+                        icon = icon,
+                        mood = if (section == target) DsMood.PRIMARY else DsMood.NEUTRAL,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
 
@@ -107,15 +128,22 @@ fun CoachHubScreen(
                         Text("Noch keine belastbaren Daten. Profil und Einschätzungen entstehen aus bewerteten Antworten.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     } else {
                         skillEvidence.forEach { skill ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(skill.skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                                Text(
-                                    skill.latestScorePercent?.let { "$it%" } ?: "noch keine Bewertung",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = palette.accentFor(DsMood.PRIMARY)
+                            val score = skill.latestScorePercent
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(skill.skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                                    score?.let {
+                                        Text("$it%", style = MaterialTheme.typography.labelMedium,
+                                            color = palette.accentFor(DsMood.PRIMARY))
+                                    }
+                                }
+                                DsLinearProgress(
+                                    progress = (score ?: 0) / 100f,
+                                    mood = if ((score ?: 0) >= 70) DsMood.SUCCESS else DsMood.PRIMARY,
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }

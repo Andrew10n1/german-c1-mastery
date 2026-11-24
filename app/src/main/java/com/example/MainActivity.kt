@@ -442,6 +442,7 @@ fun GermanC1AppRoot(
 
                     // §47.1/§47.6: Üben practice hub — primary destination.
                     composable(ROUTE_UBEN) {
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.UebenHubScreen(
                             onSpontaneousSpeaking = { openSubScreen(ROUTE_SPEAK) },
                             onListening = { openSubScreen(ROUTE_SESSION) },
@@ -449,7 +450,8 @@ fun GermanC1AppRoot(
                             onWriting = { openSubScreen(ROUTE_SESSION) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
-                            onBack = { popOrGoHome() }
+                            onBack = { popOrGoHome() },
+                            accentStyle = accentStyle
                         )
                     }
 
@@ -459,6 +461,7 @@ fun GermanC1AppRoot(
                         val decisionFeed = controlState?.decisionFeed.orEmpty()
                         val adaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val priority = controlState?.remediationPlan?.objectiveDe.orEmpty()
+                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.CoachHubScreen(
                             skillEvidence = skillEvidence,
                             decisionFeed = decisionFeed,
@@ -466,7 +469,8 @@ fun GermanC1AppRoot(
                             currentPriorityDe = priority,
                             onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
-                            onBack = { popOrGoHome() }
+                            onBack = { popOrGoHome() },
+                            accentStyle = accentStyle
                         )
                     }
 

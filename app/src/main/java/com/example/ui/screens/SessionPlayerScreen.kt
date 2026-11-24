@@ -206,7 +206,7 @@ fun SessionPlayerScreen(
                 initialValue = 0.10f,
                 targetValue = 0.22f,
                 animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
+                    animation = tween(durationMillis = if (reducedMotion) 0 else 2600, easing = FastOutSlowInEasing),
                     repeatMode = RepeatMode.Reverse
                 ),
                 label = "theaterGlow"
