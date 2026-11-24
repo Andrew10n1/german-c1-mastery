@@ -1,5 +1,7 @@
 # German C1 Mastery v1.1.0 — Release Notes
 
+> **Integration pass (24 Nov 2026, Instinct):** controller split (`SessionController`/`FlowController`/`ActivityController`) with session state machine removed from `SessionPlayerScreen`; writing revision loop wired through `WritingRevisionLoop`; `mod_relativsatz`/`mod_passiv` made reachable; honest media labeling and safe feed-id handling; TTS model fallback. Build green, 500 unit tests pass (0 failures). See [change log](docs/changes/2026-11-24-integration-and-controllers.md).
+
 > **Corrections (23 Nov 2026):** The navigation described below is superseded — the app now has five primary destinations (Heute, Entdecken, Sprechen, Fortschritt, Profil) per the master spec, and Roadmap is contextual, not a tab. Themes are four dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) sharing one layout, typography and component structure, not per-theme visual identities; the product is dark-only per owner decision.
 
 ## What's New

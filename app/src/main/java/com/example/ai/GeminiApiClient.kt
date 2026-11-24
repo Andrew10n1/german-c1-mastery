@@ -39,6 +39,7 @@ object GeminiApiClient {
     const val TEXT_MODEL_FALLBACK = "gemini-3.5-flash"
     const val LIVE_MODEL = "gemini-3.8-live"
     const val TTS_MODEL = "gemini-3.8-flash-tts"
+    const val TTS_MODEL_FALLBACK = "gemini-3.5-flash-tts"
 
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
     private val httpClient = OkHttpClient.Builder()
@@ -87,6 +88,9 @@ object GeminiApiClient {
     }
 
     private fun fallbackChain(): List<String> = listOf(TEXT_MODEL, TEXT_MODEL_FALLBACK)
+
+    /** TTS model chain: primary TTS model first, then fallback. */
+    private fun ttsFallbackChain(): List<String> = listOf(TTS_MODEL, TTS_MODEL_FALLBACK)
 
     internal suspend fun <T> withTextFallback(call: suspend (String) -> T): T {
         var lastError: IOException? = null
@@ -179,6 +183,23 @@ object GeminiApiClient {
         require(turns.isNotEmpty() && turns.all { it.text.isNotBlank() }) {
             "Speech generation requires at least one non-empty text turn."
         }
+        var lastError: IOException? = null
+        for (model in ttsFallbackChain()) {
+            try {
+                return@withContext generateSpeechWithModel(model, turns, voices)
+            } catch (e: GeminiApiException) {
+                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                lastError = e
+            }
+        }
+        throw lastError ?: IOException("Gemini TTS request failed.")
+    }
+
+    private suspend fun generateSpeechWithModel(
+        model: String,
+        turns: List<GeminiSpeechTurn>,
+        voices: Map<String, String>
+    ): GeminiGeneratedAudio = withContext(Dispatchers.IO) {
         val content = JSONArray()
         turns.forEach { turn ->
             val part = JSONObject().put("type", "text").put("text", turn.text)
@@ -206,7 +227,7 @@ object GeminiApiClient {
             JSONArray().put(JSONObject().put("voice", voices.values.firstOrNull() ?: "Kore"))
         }
         val requestBody = JSONObject()
-            .put("model", TTS_MODEL)
+            .put("model", model)
             .put("input", JSONArray().put(JSONObject()
                 .put("type", "user_input")
                 .put("content", content)))

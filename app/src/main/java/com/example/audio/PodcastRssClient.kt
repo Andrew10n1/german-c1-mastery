@@ -91,17 +91,19 @@ object PodcastRssClient {
         )
     )
 
-    fun feedForId(feedId: String): PodcastFeedSpec =
-        requireNotNull(feeds.find { it.id.equals(feedId, ignoreCase = true) }) {
-            "Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt."
-        }
+    fun feedForId(feedId: String): PodcastFeedSpec? =
+        feeds.find { it.id.equals(feedId, ignoreCase = true) }
+
+    /** Strict variant: throws on unknown id. Used where a missing feed is a hard error. */
+    fun requireFeedForId(feedId: String): PodcastFeedSpec =
+        feedForId(feedId) ?: throw IllegalArgumentException("Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt.")
 
     suspend fun fetchEpisodes(
         context: Context,
         feedId: String,
         forceRefresh: Boolean = false
     ): Result<List<PodcastEpisodeItem>> = withContext(Dispatchers.IO) {
-        val feed = runCatching { feedForId(feedId) }.getOrElse { return@withContext Result.failure(it) }
+        val feed = feedForId(feedId) ?: return@withContext Result.failure(IllegalArgumentException("Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt."))
         val cacheDir = File(context.cacheDir, "rss_feeds").apply { mkdirs() }
         val cacheFile = File(cacheDir, "${feed.id}.xml")
         val maxAgeMs = 6L * 3_600_000L

@@ -126,6 +126,7 @@ import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
 import kotlinx.coroutines.launch
+import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
 import androidx.compose.runtime.rememberCoroutineScope
@@ -263,9 +264,15 @@ fun VisualSessionBeat(
                         // Saved-word-only slices carry placeholder pillar taxonomy; they
                         // must not resolve that pillar's curriculum module.
                         val module = if (beat.offersCurriculumModule) {
+                            // Prefer the module from orderedModules (rotation-aware), then
+                            // fall back to rotating through ALL modules for the pillar so
+                            // mod_relativsatz / mod_passiv are not permanently shadowed.
                             controlState.orderedModules
                                 .firstOrNull { it.module.pillar == beat.targetPillar }
                                 ?.module
+                                ?: C1CurriculumRepository.getInstance()
+                                    .getModulesForPillar(beat.targetPillar)
+                                    .getOrNull(Math.abs(beat.id.hashCode()) % C1CurriculumRepository.getInstance().getModulesForPillar(beat.targetPillar).size)
                         } else {
                             null
                         }
@@ -399,7 +406,7 @@ internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: B
             beat.writingPrompt != null || beat.personalizedExercise != null ||
                 beat.adaptiveProductionPrompts.isNotEmpty()
         VisualBeatType.VISUAL_SITUATION ->
-            beat.personalizedExercise != null || beat.adaptiveProductionPrompts.isNotEmpty()
+            beat.personalizedExercise != null || beat.mediationScenario != null || beat.adaptiveProductionPrompts.isNotEmpty()
         VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
         VisualBeatType.VISUAL_TRANSFER -> true
     }
@@ -1627,7 +1634,44 @@ private fun renderVisualSituationBeat(
 ) {
     val palette = LocalVibePalette.current
 
-    // Visual mediation funnel
+    // Mediation scenario from the bundle (source text -> recipient -> reformulation)
+    beat.mediationScenario?.let { med ->
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = palette.imprintStageBg,
+                border = BorderStroke(1.5.dp, palette.borderStroke)
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text("SPRACHMITTLUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(med.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text(med.sourceMaterial, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text("Adressat: ${med.recipientContext}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+
+                    if (med.criticalPitfallsToAvoid.isNotEmpty()) {
+                        Text("Typische Fallstricke:", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        med.criticalPitfallsToAvoid.forEach { pit ->
+                            Text("· $pit", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                    Text("Musterreformulation:", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(med.targetReformulationModel, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+            }
+        }
+        return
+    }
+
+    // Personalized exercise (situational speaking)
     beat.personalizedExercise?.let { exercise ->
         Column(
             modifier = Modifier
@@ -1739,9 +1783,9 @@ internal fun renderVisualMediaBeat(
             )
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
+                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
                     Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }

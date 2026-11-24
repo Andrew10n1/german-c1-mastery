@@ -11,11 +11,11 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class LiveMediaIntegrityTest {
     @Test fun unknownFeedCannotSilentlyPlayAnUnrelatedShow() {
-        assertThrows(IllegalArgumentException::class.java) { PodcastRssClient.feedForId("not-a-feed") }
+        assertThrows(IllegalArgumentException::class.java) { PodcastRssClient.requireFeedForId("not-a-feed") }
     }
 
     @Test fun tagesschauUsesEpisodeAudioEnclosureAndMatchingTranscript() {
-        val feed = PodcastRssClient.feedForId("tagesschau_100s")
+        val feed = PodcastRssClient.requireFeedForId("tagesschau_100s")
         assertTrue(feed.rssUrl.contains("podcast-ts100-audio-100~podcast.xml"))
         val items = PodcastRssClient.parseRssXml("""
             <rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel>

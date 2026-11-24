@@ -180,7 +180,17 @@ class C1CurriculumRepository(context: Context? = null) {
         C1VisualModulesData.modules.filter { it.pillar == pillar }
 
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
-        C1VisualModulesData.modules.first { it.pillar == pillar }
+        getModulesForPillar(pillar).firstOrNull { it.id == preferredModuleIdFor(pillar) }
+            ?: getModulesForPillar(pillar).first()
+
+    /** Deterministic module rotation per pillar so mod_relativsatz / mod_passiv are not permanently shadowed by mod_satzgefuege. */
+    private fun preferredModuleIdFor(pillar: C1Pillar): String {
+        val modules = getModulesForPillar(pillar)
+        return if (modules.isEmpty()) "" else modules[Math.abs(pillar.id.hashCode()) % modules.size].id
+    }
+
+    fun getModuleByIdAndPillar(id: String, pillar: C1Pillar): VisualLessonModule? =
+        C1VisualModulesData.modules.find { it.id == id && it.pillar == pillar }
 
     fun getAllVocabCards(): List<C1VocabCard> = mergedVocab
 

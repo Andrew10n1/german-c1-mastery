@@ -705,6 +705,8 @@ class MainViewModel internal constructor(
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
     /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
     private var currentWritingPromptId: String? = null
+    /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
+    private var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
 
     private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
@@ -2177,6 +2179,8 @@ class MainViewModel internal constructor(
             _situationEvalState.value = SituationEvalUiState.Idle
             _spontaneousEvalState.value = SpontaneousEvalUiState.Idle
             _writingState.value = WritingEvalUiState.Idle
+            currentWritingPromptId = null
+            currentWritingRevisionRound = null
             _tutorState.value = TutorStreamUiState.Idle
             _drillGenState.value = DrillGenUiState.Idle
             _lastPruneCount.value = null
@@ -2193,36 +2197,42 @@ class MainViewModel internal constructor(
             _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
             return
         }
+        // Reset per-prompt state when a new topic arrives, so no stale round leaks across prompts.
+        if (currentWritingPromptId != topic) {
+            currentWritingPromptId = topic
+            currentWritingRevisionRound = null
+        }
         viewModelScope.launch {
             _writingState.value = WritingEvalUiState.Loading
-            // WS05: revision-aware path — a rewrite goes through submitWritingRevision so the
-            // previous draft, its scores and the addressedPreviousFeedback check are used (§17),
-            // instead of the blind one-shot evaluator.
+            val adaptivePrompt = com.example.domain.model.AdaptiveProductionPrompt(
+                promptId = "writing-${topic.hashCode()}",
+                promptIndex = 0,
+                skill = com.example.domain.model.C1SkillDomain.WRITING,
+                titleDe = topic,
+                contextDe = topic,
+                instructionDe = "Schreibe einen C1-Text zum Thema.",
+                targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
+            )
             if (isRevision && previousDraft != null) {
-                val adaptivePrompt = com.example.domain.model.AdaptiveProductionPrompt(
-                    promptId = "writing-revision-${topic.hashCode()}",
-                    promptIndex = 0,
-                    skill = com.example.domain.model.C1SkillDomain.WRITING,
-                    titleDe = topic,
-                    contextDe = topic,
-                    instructionDe = "Überarbeite deinen Text zum Thema. Adressiere die frühere Rückmeldung konkret.",
-                    targetObjectiveDe = "Überarbeitung mit erkennbarem Fortschritt gegenüber der ersten Fassung."
-                )
-                val firstRound = com.example.domain.engine.WritingRevisionRound(
-                    roundNumber = 1,
-                    draft = previousDraft,
-                    assessment = com.example.domain.model.AdaptiveProductionAssessment(
-                        scorePercent = 0,
-                        dimensionScores = emptyMap(), feedbackDe = "", nextStepDe = "",
-                        evaluatorVersion = "previous-session", confidence = 0f
-                    ),
-                    addressedPreviousFeedback = null,
-                    dimensionDeltas = emptyMap(),
-                    overallDelta = null
-                )
-                val result = diagnosticController.submitWritingRevision(adaptivePrompt, firstRound, userText.trim())
+                // WS05: revision-aware path — rewrite goes through submitWritingRevision so the
+                // previous round, its scores and the addressedPreviousFeedback check are used (§17).
+                val previousRound = currentWritingRevisionRound
+                    ?: com.example.domain.engine.WritingRevisionRound(
+                        roundNumber = 1,
+                        draft = previousDraft,
+                        assessment = com.example.domain.model.AdaptiveProductionAssessment(
+                            scorePercent = 0,
+                            dimensionScores = emptyMap(), feedbackDe = "", nextStepDe = "",
+                            evaluatorVersion = "previous-session", confidence = 0f
+                        ),
+                        addressedPreviousFeedback = null,
+                        dimensionDeltas = emptyMap(),
+                        overallDelta = null
+                    )
+                val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, userText.trim())
                 result.fold(
                     onSuccess = { step ->
+                        currentWritingRevisionRound = step.round
                         val a = step.round.assessment
                         _writingState.value = WritingEvalUiState.Success(
                             result = WritingDiagnosticResult(
@@ -2255,15 +2265,29 @@ class MainViewModel internal constructor(
                 )
                 return@launch
             }
-            val result = geminiService.evaluateAndUpgradeWriting(
-                userText = userText.trim(),
-                topicPrompt = topic,
-                diagnosticBriefing = state.aiDiagnosticBriefing
-            )
+            // First round: go through submitWritingDraft so WritingRevisionLoop.firstRound()
+            // creates a proper WritingRevisionRound for the revision step to reference.
+            val result = diagnosticController.submitWritingDraft(adaptivePrompt, userText.trim())
             result.fold(
-                onSuccess = { diag ->
+                onSuccess = { step ->
+                    currentWritingRevisionRound = step.round
+                    val a = step.round.assessment
+                    val diag = WritingDiagnosticResult(
+                        estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
+                        c1Score = a.scorePercent,
+                        upgradedText = a.feedbackDe.takeIf { it.isNotBlank() } ?: userText,
+                        diagnosticFeedback = a.feedbackDe,
+                        detectedArchetypes = emptyList(),
+                        transformations = emptyList(),
+                        dimensionScores = a.dimensionScores,
+                        confidence = a.confidence
+                    )
                     diagnosticController.recordWritingDiagnostic(diag)
-                    _writingState.value = WritingEvalUiState.Success(diag)
+                    _writingState.value = WritingEvalUiState.Success(
+                        result = diag,
+                        roundNumber = step.round.roundNumber,
+                        isRevision = false
+                    )
                 },
                 onFailure = { err ->
                     diagnosticController.recordInvalidEvaluation(
