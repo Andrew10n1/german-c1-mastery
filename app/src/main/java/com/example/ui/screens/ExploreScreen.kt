@@ -57,6 +57,7 @@ import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
 import com.example.data.resource.ResourceFilters
@@ -161,6 +162,8 @@ fun ExploreScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
+                            // Atelier light: slow aurora over the media collage.
+                            .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f)
                     )
                     DsScreenHeader(
                         kicker = "Entdecken",

@@ -1,0 +1,709 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.example.domain.engine.C1AssessmentRubric
+import com.example.domain.engine.ExamSimulationEngine
+import com.example.domain.engine.ListeningReconstructionEngine
+import com.example.domain.engine.WritingFeedbackEngine
+import com.example.domain.engine.PillarReadiness
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.accentFor
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsMonoValue
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsScreenHeader
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
+import kotlinx.coroutines.delay
+
+/**
+ * Exam simulation mode: one full timed Goethe-C1 mock (Lesen / Hören /
+ * Schreiben / Sprechen) in the Annotated Reader idiom — the paper itself is
+ * the page, serif long-form type, gold readiness cues, quiet chrome.
+ */
+@Composable
+fun ExamSimulationScreen(
+    assemblyInput: ExamSimulationEngine.AssemblyInput,
+    pillarReadiness: List<PillarReadiness>,
+    onRequestWritingFeedback: ((promptId: String, text: String, onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val paper = remember(assemblyInput) {
+        ExamSimulationEngine.assemble(assemblyInput)
+    }
+
+    var phase by rememberSaveable { mutableStateOf("intro") } // intro | running | report
+    var sectionIndex by rememberSaveable { mutableStateOf(0) }
+    var secondsLeft by rememberSaveable { mutableStateOf(paper.totalBudgetMinutes * 60) }
+    var showReport by rememberSaveable { mutableStateOf(false) }
+
+    var readingChoices by remember { mutableStateOf(mapOf<String, Int>()) }
+    var gapAnswers by remember { mutableStateOf(mapOf<String, String>()) }
+    var essayDrafts by remember { mutableStateOf(mapOf<String, String>()) }
+    var writingFeedback by remember { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
+    var spokenTranscripts by remember { mutableStateOf(mapOf<String, String>()) }
+
+    // Section clock: pauses automatically when the paper is handed in.
+    LaunchedEffect(phase, sectionIndex) {
+        while (phase == "running" && secondsLeft > 0) {
+            delay(1_000)
+            secondsLeft -= 1
+        }
+    }
+
+    when {
+        phase == "intro" -> ExamIntro(
+            paper = paper,
+            onStart = { phase = "running" },
+            onBack = onBack
+        )
+
+        phase == "running" && sectionIndex < paper.sections.size -> {
+            val section = paper.sections[sectionIndex]
+            val sectionBudget = section.kind.budgetMinutes * 60
+            ExamSectionRunner(
+                paper = paper,
+                sectionIndex = sectionIndex,
+                section = section,
+                secondsLeftInExam = secondsLeft,
+                sectionBudgetSeconds = sectionBudget,
+                readingChoices = readingChoices,
+                onReadingChoice = { id, choice ->
+                    readingChoices = readingChoices + (id to choice)
+                },
+                gapAnswers = gapAnswers,
+                onGapAnswer = { id, text -> gapAnswers = gapAnswers + (id to text) },
+                essayDrafts = essayDrafts,
+                onEssayChange = { id, text -> essayDrafts = essayDrafts + (id to text) },
+                writingFeedback = writingFeedback,
+                onRequestWritingFeedback = onRequestWritingFeedback,
+                onFeedbackReceived = { id, fb -> writingFeedback = writingFeedback + (id to fb) },
+                spokenTranscripts = spokenTranscripts,
+                onSpokenTranscript = { id, text -> spokenTranscripts = spokenTranscripts + (id to text) },
+                onNextSection = {
+                    sectionIndex += 1
+                    if (sectionIndex >= paper.sections.size) {
+                        phase = "report"
+                        showReport = true
+                    }
+                },
+                onHandInEarly = {
+                    phase = "report"
+                    showReport = true
+                },
+                onAbort = onBack
+            )
+        }
+
+        else -> ExamReportScreen(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                readingChoices = readingChoices,
+                gapAnswers = gapAnswers,
+                essays = essayDrafts,
+                writingFeedback = writingFeedback,
+                spokenTranscripts = spokenTranscripts
+            ),
+            pillarReadiness = pillarReadiness,
+            onBack = onBack
+        )
+    }
+}
+
+/** Lightweight UI wrapper so the screen does not import the AI layer directly. */
+@Composable
+private fun ExamIntro(
+    paper: ExamSimulationEngine.ExamPaper,
+    onStart: () -> Unit,
+    onBack: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    DsScreen(modifier = Modifier) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                
+        ) {
+            DsScreenHeader(
+                kicker = "PRÜFUSSIMULATION · GOETHE C1",
+                title = "Eine volle Probeprüfung.",
+                subtitle = "Lesen, Hören, Schreiben, Sprechen — unter echter Zeitnahme, bewertet nach der Prüfungsrubrik der App.",
+                trailing = null
+            )
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Ablauf")
+            paper.sections.forEach { section ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = section.kind.labelDe,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsMonoValue(
+                        text = "${section.taskCount} Aufgabe(n) · ${section.kind.budgetMinutes} Min",
+                        color = palette.textSecondary
+                    )
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth()) {
+                DsMonoValue(
+                    text = "Gesamt: ${paper.totalBudgetMinutes} Minuten",
+                    color = palette.accentFor(DsMood.GOLD)
+                )
+            }
+        }
+
+        DsCard {
+            Text(
+                text = "Ehrlichkeit zuerst",
+                style = MaterialTheme.typography.titleSmall,
+                color = palette.textPrimary
+            )
+            Text(
+                text = "Diese Probeprüfung wird aus den Trainingsinhalten der App zusammengesetzt und mit derselben Rubrik bewertet wie Ihr übliches Feedback. Sie ersetzt kein offizielles Goethe-Zertifikat — sie sagt Ihnen ehrlich, wie nah Sie ihm sind.",
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                color = palette.textSecondary
+            )
+        }
+
+        DsGlowButton(
+            text = "Prüfung starten",
+            onClick = onStart,
+            mood = DsMood.GOLD,
+            testTag = "exam_start"
+        )
+        DsGhostAction(text = "Zurück", onClick = onBack)
+    }
+}
+
+@Composable
+private fun ExamSectionRunner(
+    paper: ExamSimulationEngine.ExamPaper,
+    sectionIndex: Int,
+    section: ExamSimulationEngine.ExamSectionPlan,
+    secondsLeftInExam: Int,
+    sectionBudgetSeconds: Int,
+    readingChoices: Map<String, Int>,
+    onReadingChoice: (String, Int) -> Unit,
+    gapAnswers: Map<String, String>,
+    onGapAnswer: (String, String) -> Unit,
+    essayDrafts: Map<String, String>,
+    onEssayChange: (String, String) -> Unit,
+    writingFeedback: Map<String, WritingFeedbackEngine.WritingFeedback>,
+    onRequestWritingFeedback: ((String, String, (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
+    onFeedbackReceived: (String, WritingFeedbackEngine.WritingFeedback) -> Unit,
+    spokenTranscripts: Map<String, String>,
+    onSpokenTranscript: (String, String) -> Unit,
+    onNextSection: () -> Unit,
+    onHandInEarly: () -> Unit,
+    onAbort: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    var taskIndex by rememberSaveable(section.kind.name) { mutableStateOf(0) }
+    val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.first()
+
+    DsScreen(modifier = Modifier) {
+        // Quiet exam chrome: section progress + honest exam clock.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
+                style = DsKickerStyle,
+                color = palette.accentFor(DsMood.PRIMARY),
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            DsMonoValue(
+                text = formatClock(secondsLeftInExam),
+                color = if (secondsLeftInExam < 300) palette.accentFor(DsMood.DANGER) else palette.textSecondary,
+                modifier = Modifier.testTag("exam_clock")
+            )
+        }
+
+        when (task) {
+            is ExamSimulationEngine.ExamTask.ReadingProbes -> ReadingProbesTask(
+                task = task,
+                choices = readingChoices,
+                onChoice = onReadingChoice
+            )
+
+            is ExamSimulationEngine.ExamTask.ListeningGaps -> ListeningGapsTask(
+                task = task,
+                gapAnswers = gapAnswers,
+                onGapAnswer = onGapAnswer
+            )
+
+            is ExamSimulationEngine.ExamTask.ListeningProbes -> ReadingProbesTask(
+                task = ExamSimulationEngine.ExamTask.ReadingProbes(
+                    id = task.id,
+                    passageTitleDe = task.sourceTitleDe,
+                    passageTextDe = null,
+                    items = task.items
+                ),
+                choices = readingChoices,
+                onChoice = onReadingChoice
+            )
+
+            is ExamSimulationEngine.ExamTask.WritingTask -> WritingExamTask(
+                task = task,
+                draft = essayDrafts[task.id].orEmpty(),
+                onDraftChange = { onEssayChange(task.id, it) },
+                feedback = writingFeedback[task.id],
+                onRequestFeedback = onRequestWritingFeedback,
+                onFeedback = { onFeedbackReceived(task.id, it) }
+            )
+
+            is ExamSimulationEngine.ExamTask.SpeakingTask -> SpeakingExamTask(
+                task = task,
+                transcript = spokenTranscripts[task.id].orEmpty(),
+                onTranscript = { onSpokenTranscript(task.id, it) }
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (taskIndex > 0) {
+                DsGhostAction(
+                    text = "Zurück",
+                    onClick = { taskIndex -= 1 },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            DsGlowButton(
+                text = if (taskIndex < section.tasks.size - 1) "Weiter" else nextSectionLabel(paper, sectionIndex),
+                onClick = {
+                    if (taskIndex < section.tasks.size - 1) taskIndex += 1 else onNextSection()
+                },
+                mood = DsMood.GOLD,
+                enabled = true,
+                testTag = "exam_next",
+                modifier = Modifier.weight(1.4f)
+            )
+        }
+        DsGhostAction(text = "Prüfung abgeben", onClick = onHandInEarly)
+    }
+}
+
+private fun nextSectionLabel(paper: ExamSimulationEngine.ExamPaper, sectionIndex: Int): String {
+    val next = paper.sections.getOrNull(sectionIndex + 1)?.kind
+    return if (next == null) "Prüfung abgeben" else "Weiter zu ${next.labelDe}"
+}
+
+private fun formatClock(seconds: Int): String {
+    val s = seconds.coerceAtLeast(0)
+    return "%d:%02d:%02d".format(s / 3600, (s % 3600) / 60, s % 60)
+}
+
+@Composable
+private fun ReadingProbesTask(
+    task: ExamSimulationEngine.ExamTask.ReadingProbes,
+    choices: Map<String, Int>,
+    onChoice: (String, Int) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (task.passageTextDe != null) {
+            DsCard {
+                Text(
+                    text = task.passageTitleDe,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.textPrimary
+                )
+                // The passage IS the page: serif long-form, generous leading.
+                Text(
+                    text = task.passageTextDe,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = FontFamily.Serif,
+                        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.35f
+                    ),
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("exam_passage")
+                )
+            }
+        } else {
+            Text(
+                text = task.passageTitleDe,
+                style = MaterialTheme.typography.titleMedium,
+                color = palette.textPrimary
+            )
+        }
+
+        task.items.forEachIndexed { itemIndex, item ->
+            DsCard {
+                Text(
+                    text = "Aufgabe ${itemIndex + 1}",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                Text(
+                    text = item.promptDe,
+                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif),
+                    color = palette.textPrimary
+                )
+                item.options.forEachIndexed { optionIndex, option ->
+                    val selected = choices[item.id] == optionIndex
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.12f)
+                                else palette.textPrimary.copy(alpha = 0.03f)
+                            )
+                            .border(
+                                width = 1.dp,
+                                color = if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f)
+                                else palette.textSecondary.copy(alpha = 0.25f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .clickable { onChoice(item.id, optionIndex) }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${'A' + optionIndex}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (selected) palette.accentFor(DsMood.PRIMARY) else palette.textSecondary
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = option,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ListeningGapsTask(
+    task: ExamSimulationEngine.ExamTask.ListeningGaps,
+    gapAnswers: Map<String, String>,
+    onGapAnswer: (String, String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        DsCard {
+            Text(
+                text = task.sourceTitleDe,
+                style = MaterialTheme.typography.titleMedium,
+                color = palette.textPrimary
+            )
+            Text(
+                text = "Hören Sie und setzen Sie die Lücken ein. Wo kein Ton verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                color = palette.textSecondary
+            )
+        }
+        task.gaps.forEach { gap ->
+            DsCard {
+                Text(
+                    text = "Lücke ${gap.turnIndex + 1}",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                Text(
+                    text = gap.maskedLine,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Serif),
+                    color = palette.textPrimary
+                )
+                OutlinedTextField(
+                    value = gapAnswers[ExamSimulationEngine.gapKey(task.id, gap.turnIndex)].orEmpty(),
+                    onValueChange = { onGapAnswer(ExamSimulationEngine.gapKey(task.id, gap.turnIndex), it) },
+                    label = { Text("Fehlende Wörter") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("exam_gap_${gap.turnIndex}"),
+                    singleLine = true
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WritingExamTask(
+    task: ExamSimulationEngine.ExamTask.WritingTask,
+    draft: String,
+    onDraftChange: (String) -> Unit,
+    feedback: WritingFeedbackEngine.WritingFeedback?,
+    onRequestFeedback: ((String, String, (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
+    onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        DsCard {
+            Text(
+                text = "Schreiben · ${task.prompt.goethePart}",
+                style = DsKickerStyle,
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            Text(
+                text = task.prompt.topic,
+                style = MaterialTheme.typography.titleMedium,
+                color = palette.textPrimary
+            )
+            Text(
+                text = task.prompt.promptDe,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                color = palette.textSecondary
+            )
+        }
+        OutlinedTextField(
+            value = draft,
+            onValueChange = onDraftChange,
+            label = { Text("Ihr Text (mindestens 220 Wörter empfohlen)") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(220.dp)
+                .testTag("exam_essay"),
+            supportingText = {
+                val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
+                Text("$words Wörter")
+            }
+        )
+        if (onRequestFeedback != null) {
+            DsGlowButton(
+                text = if (feedback == null) "Bewerten lassen" else "Neu bewerten",
+                onClick = {
+                    onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) }
+                },
+                mood = DsMood.SECONDARY,
+                enabled = draft.split(Regex("\\s+")).count { it.isNotBlank() } >= 40,
+                testTag = "exam_writing_evaluate"
+            )
+        }
+        feedback?.let { fb ->
+            DsCard {
+                Text(
+                    text = "Rubrik-Bewertung: ${fb.overallPercent} %",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = palette.accentFor(DsMood.GOLD)
+                )
+                fb.dimensions.forEach { dim ->
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = dim.dimension,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsMonoValue(text = "${dim.score}", color = palette.textPrimary)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SpeakingExamTask(
+    task: ExamSimulationEngine.ExamTask.SpeakingTask,
+    transcript: String,
+    onTranscript: (String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        DsCard {
+            Text(
+                text = "Sprechen · ${task.scenario.format}",
+                style = DsKickerStyle,
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            Text(
+                text = task.scenario.topic,
+                style = MaterialTheme.typography.titleMedium,
+                color = palette.textPrimary
+            )
+            Text(
+                text = task.scenario.promptDe,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                color = palette.textSecondary
+            )
+        }
+        DsCard {
+            Text(
+                text = "Ihr Beitrag (Transkript)",
+                style = MaterialTheme.typography.titleSmall,
+                color = palette.textPrimary
+            )
+            Text(
+                text = "Sprechen Sie die Aufgabe laut durch und übertragen Sie anschließend Ihre Kernaussagen hier — die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            OutlinedTextField(
+                value = transcript,
+                onValueChange = onTranscript,
+                label = { Text("Was Sie gesagt haben") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(140.dp)
+                    .testTag("exam_speaking_transcript")
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExamReportScreen(
+    paper: ExamSimulationEngine.ExamPaper,
+    answers: ExamSimulationEngine.ExamAnswers,
+    pillarReadiness: List<PillarReadiness>,
+    onBack: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val report = remember(paper, answers) {
+        ExamSimulationEngine.buildReport(paper, answers, pillarReadiness)
+    }
+
+    DsScreen(modifier = Modifier) {
+        // Certificate-style header: serif readiness statement on a gold-trimmed plate.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(palette.cardSurface.copy(alpha = 0.85f))
+                    .border(
+                        width = 1.dp,
+                        color = palette.accentFor(DsMood.GOLD).copy(alpha = 0.45f),
+                        shape = RoundedCornerShape(20.dp)
+                    )
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "BEREITSCHAFTSZEUGNIS",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.GOLD)
+                )
+                Text(
+                    text = "${report.totalScorePercent} %",
+                    style = MaterialTheme.typography.displayMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("exam_total_score")
+                )
+                Text(
+                    text = "Band ${report.band} — ${report.bandDescriptor}",
+                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic),
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = report.disclaimerDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
+        DsSectionHeader(title = "Teilbewertungen")
+        report.sectionResults.forEach { result ->
+            DsCard {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = result.kind.labelDe,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsMonoValue(
+                        text = if (result.evaluated) "${result.scorePercent} %" else "—",
+                        color = if (result.evaluated) palette.accentFor(DsMood.SUCCESS) else palette.textSecondary,
+                        modifier = Modifier.testTag("exam_score_${result.kind.name.lowercase()}")
+                    )
+                }
+                Text(
+                    text = result.detailDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                if (result.weakestDimension != null) {
+                    Text(
+                        text = "Schwachdimension: ${result.weakestDimension}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.accentFor(DsMood.DANGER)
+                    )
+                }
+            }
+        }
+
+        if (report.recommendationsDe.isNotEmpty()) {
+            DsSectionHeader(title = "Nächste Schritte")
+            DsCard {
+                report.recommendationsDe.forEach { rec ->
+                    Text(
+                        text = "· $rec",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                        color = palette.textPrimary
+                    )
+                }
+            }
+        }
+
+        DsGlowButton(text = "Zurück zum Coach", onClick = onBack, mood = DsMood.GOLD)
+    }
+}

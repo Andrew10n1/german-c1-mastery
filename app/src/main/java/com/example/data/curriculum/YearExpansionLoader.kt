@@ -79,7 +79,11 @@ object YearExpansionLoader {
                     PersonalizedLibraryLoader.parseExercisesArray(pack3Root.optJSONArray("exercises")) +
                     PersonalizedLibraryLoader.parseExercisesArray(generalDomainRoot.optJSONArray("newExercises"))
                 ).distinctBy { it.id }
-            val readingPassages = parseReadingPassages(readingRoot.optJSONArray("readingPassages"))
+            val readingPassages = parseReadingPassages(readingRoot.optJSONArray("readingPassages")) +
+                parseReadingPassages(
+                    JSONObject(readAssetFile(context, "c1_reading_passages_expansion.json"))
+                        .optJSONArray("readingPassages")
+                )
 
             val missions = (
                 parseMediaMissions(auditRoot.optJSONArray("mediaImmersionMissions")) +
@@ -262,6 +266,12 @@ object YearExpansionLoader {
             )
         }
     }
+
+    /** Test hook: parse a passage asset without running the full loader pipeline. */
+    fun extractPassagesForTest(context: android.content.Context, assetName: String): List<C1ReadingPassage> =
+        parseReadingPassages(
+            org.json.JSONObject(readAssetFile(context, assetName)).optJSONArray("readingPassages")
+        )
 
     private fun parseReadingPassages(arr: JSONArray?): List<C1ReadingPassage> {
         if (arr == null) return emptyList()

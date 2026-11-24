@@ -61,8 +61,10 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
+import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.screens.SpeakHomeScreen
+import com.example.ui.screens.ExamSimulationScreen
 import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
 import com.example.ui.screens.ExploreScreen
@@ -88,6 +90,7 @@ const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
 const val ROUTE_SPEAK = "speak"
+const val ROUTE_EXAM = "exam"
 const val ROUTE_FORTSCHRITT = "fortschritt"
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
@@ -414,6 +417,7 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_SPEAK) {
+                        val pronunciationDrills by viewModel.pronunciationDrills.collectAsStateWithLifecycle()
                         val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
                         val aiDiscussionTopic by viewModel.aiDiscussionTopic.collectAsStateWithLifecycle()
                         val aiSimulationTurn by viewModel.aiSimulationTurn.collectAsStateWithLifecycle()
@@ -425,6 +429,8 @@ fun GermanC1AppRoot(
                                 onSaveCorrection = viewModel::saveNaturalnessCorrection,
                                 onResetCoach = viewModel::resetNaturalnessCoach,
                                 onPronunciationResult = viewModel::recordPronunciationResult,
+                                onWordFeedback = viewModel::recordWordFeedback,
+                                pronunciationDrills = pronunciationDrills,
                                 speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
                                 mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
@@ -661,6 +667,44 @@ fun GermanC1AppRoot(
                                 6 to artUri("chapter_stage6")
                             )
                         )
+                    }
+
+                    composable(ROUTE_EXAM) {
+                        val billing = rememberPremiumBilling(viewModel)
+                        val premiumUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
+                        if (premiumUnlocked) {
+                            val examRepo = remember {
+                                com.example.data.curriculum.C1CurriculumRepository.getInstance()
+                            }
+                            val examAssemblyInput = remember {
+                                ExamSimulationEngine.AssemblyInput.FromSessionState(
+                                    readingPassages = examRepo.getReadingPassages(),
+                                    quizProbes = examRepo.getAllQuizItems(),
+                                    listeningMissions = examRepo.getAuthenticListeningMissions(),
+                                    writingPrompts = examRepo.getWritingPrompts(),
+                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios()
+                                )
+                            }
+                            ExamSimulationScreen(
+                                assemblyInput = examAssemblyInput,
+                                pillarReadiness = state.pillarReadiness,
+                                onRequestWritingFeedback = { promptId, essay, onFeedback ->
+                                    viewModel.evaluateExamWriting(promptId, essay, onFeedback)
+                                },
+                                onBack = { popOrGoHome() }
+                            )
+                        } else {
+                            // Exam simulation is the paid feature: free users see the paywall.
+                            val activity = LocalContext.current as? android.app.Activity
+                            PaywallScreen(
+                                billing = billing,
+                                onPurchase = { offer ->
+                                    if (activity != null) billing.launchPurchase(activity, offer)
+                                },
+                                onRestore = { billing.connect() },
+                                onDismiss = { popOrGoHome() }
+                            )
+                        }
                     }
 
                     composable(ROUTE_PAYWALL) {

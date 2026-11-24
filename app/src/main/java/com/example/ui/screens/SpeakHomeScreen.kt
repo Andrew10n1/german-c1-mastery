@@ -83,6 +83,8 @@ fun SpeakHomeScreen(
     speakingScenarios: List<GoetheSpeakingScenario> = emptyList(),
     mediationScenarios: List<MediationScenarioItem> = emptyList(),
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
+    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
+    pronunciationDrills: List<com.example.domain.engine.PronunciationDrillItem> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -98,6 +100,9 @@ fun SpeakHomeScreen(
         ?: "Führe ein natürliches Gespräch auf C1-Niveau. Greife ein interessantes Thema auf, widersprich respektvoll und stelle Rückfragen."
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
+    val drillSummary = remember(pronunciationDrills) {
+        com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
+    }
 
     Column(
         modifier = modifier
@@ -115,6 +120,16 @@ fun SpeakHomeScreen(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
         )
+        // Phoneme coaching card (item 3): today's weakest word with its tip.
+        if (drillSummary != null) {
+            DsCard {
+                Text(
+                    text = drillSummary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            }
+        }
         GlowHero(
             title = "Sag es auf Deutsch.",
             subtitle = "Ein Gesprächspartner, der zuhört, nachfragt und dich nicht aus dem Gespräch reißt.",
@@ -281,7 +296,10 @@ fun SpeakHomeScreen(
 
         RepairDrillCard()
 
-        ListeningCard(onPronunciationResult = onPronunciationResult)
+        ListeningCard(
+            onPronunciationResult = onPronunciationResult,
+            onWordFeedback = onWordFeedback
+        )
 
         DiscussionCard(aiTopic = aiDiscussionTopic, onGenerate = onGenerateDiscussionTopic)
 
@@ -663,7 +681,10 @@ private fun SimulationCard(
 /** §15 listening: shadowing (existing deck) + new reconstruction mode, using
  *  authentic transcript turns supplied by the curriculum, never fabricated text. */
 @Composable
-private fun ListeningCard(onPronunciationResult: (String, Int) -> Unit = { _, _ -> }) {
+private fun ListeningCard(
+    onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
+    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {}
+) {
     val palette = LocalVibePalette.current
     var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction
     // Authentic short dialogue from the existing curriculum (no invented media).

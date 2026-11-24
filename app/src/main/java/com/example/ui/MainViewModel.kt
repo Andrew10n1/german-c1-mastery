@@ -1927,6 +1927,29 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** Phoneme-level drill state (item 3): weak words with their coaching tips. */
+    private val _pronunciationDrills =
+        kotlinx.coroutines.flow.MutableStateFlow<List<com.example.domain.engine.PronunciationDrillItem>>(emptyList())
+    val pronunciationDrills: kotlinx.coroutines.flow.StateFlow<List<com.example.domain.engine.PronunciationDrillItem>> =
+        _pronunciationDrills
+
+    fun recordWordFeedback(
+        feedback: List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>
+    ) {
+        val now = System.currentTimeMillis()
+        _pronunciationDrills.value = com.example.domain.engine.PronunciationDrillEngine.fromWordFeedback(
+            wordFeedback = feedback,
+            existing = _pronunciationDrills.value,
+            nowMs = now
+        )
+    }
+
+    fun markWordMastered(word: String, scorePercent: Int) {
+        _pronunciationDrills.value = com.example.domain.engine.PronunciationDrillEngine.markMastered(
+            _pronunciationDrills.value, word, scorePercent
+        )
+    }
+
     fun setStrategyMode(mode: ControllerStrategyMode) {
         viewModelScope.launch {
             diagnosticController.updateStrategyMode(mode)
@@ -2214,6 +2237,62 @@ class MainViewModel internal constructor(
 
     fun getMediationScenarios(): List<MediationScenarioItem> =
         C1CurriculumRepository.getInstance().getMediations()
+
+    /** AI writing feedback state (item 5). */
+    private val _writingFeedbackState = kotlinx.coroutines.flow.MutableStateFlow<
+        com.example.domain.engine.WritingFeedbackEngine.WritingFeedback?>(null)
+    val writingFeedbackState: kotlinx.coroutines.flow.StateFlow<com.example.domain.engine.WritingFeedbackEngine.WritingFeedback?> =
+        _writingFeedbackState
+
+    private val _writingFeedbackLoading = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val writingFeedbackLoading: kotlinx.coroutines.flow.StateFlow<Boolean> = _writingFeedbackLoading
+
+    /** Exam-simulation writing evaluation: same rubric, callback delivery. */
+    fun evaluateExamWriting(
+        taskPrompt: String,
+        essay: String,
+        onFeedback: (com.example.domain.engine.WritingFeedbackEngine.WritingFeedback) -> Unit
+    ) {
+        if (essay.isBlank()) return
+        viewModelScope.launch {
+            val feedback = try {
+                com.example.domain.engine.WritingFeedbackEngine.evaluate(
+                    provider = com.example.ai.GeminiAIProvider(),
+                    taskPrompt = taskPrompt,
+                    essay = essay
+                )
+            } catch (_: Exception) {
+                com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
+            }
+            onFeedback(feedback)
+        }
+    }
+
+    fun evaluateWriting(taskPrompt: String, essay: String) {
+        if (essay.isBlank()) return
+        viewModelScope.launch {
+            _writingFeedbackLoading.value = true
+            val feedback = try {
+                com.example.domain.engine.WritingFeedbackEngine.evaluate(
+                    provider = com.example.ai.GeminiAIProvider(),
+                    taskPrompt = taskPrompt,
+                    essay = essay
+                )
+            } catch (_: Exception) {
+                // No key, no network, malformed output: honest local heuristic instead.
+                com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
+            }
+            _writingFeedbackState.value = feedback
+            _writingFeedbackLoading.value = false
+            // Feed machine-readable error labels into the error-pattern engine so weak
+            // structures recycle like quiz mistakes.
+            feedback.errorLabels.forEach { label ->
+                runCatching {
+                    diagnosticController.logEssayErrorLabel(label)
+                }
+            }
+        }
+    }
 
     fun coachNaturalness(utterance: String, contextDe: String) {
         val state = controlState.value ?: return

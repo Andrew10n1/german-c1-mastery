@@ -44,6 +44,7 @@ import com.example.ui.ds.accentFor
 import com.example.R
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.auroraWash
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -92,10 +93,14 @@ fun CoachHomeScreen(
 
     DsScreen(modifier = modifier) {
         // Editorial masthead: date kicker, big greeting, one quiet line.
-        // displaySmall resolves to the serif editorial face once the theme
-        // typography lands; no font is hardcoded here.
+        // Aurora wash gives the home its immersive, slowly breathing sky.
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .auroraWash(
+                    base = palette.canvasBg,
+                    accent = palette.goldAccent
+                ),
             verticalAlignment = Alignment.Top
         ) {
             Column(
@@ -365,6 +370,13 @@ fun CoachHomeScreen(
             text = "Kurz sprechen (2 Min)",
             onClick = { openSubScreen("speak") },
             testTag = "quick_speak_btn"
+        )
+
+        // Exam simulation: the paid, exam-day rehearsal.
+        DsGhostAction(
+            text = "Probeprüfung (Goethe C1, 209 Min)",
+            onClick = { openSubScreen("exam") },
+            testTag = "exam_simulation_btn"
         )
 
         // §6.2 step 6: introduce new learning (next untouched module).

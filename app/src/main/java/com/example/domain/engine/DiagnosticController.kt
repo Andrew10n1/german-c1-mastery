@@ -3337,6 +3337,22 @@ class DiagnosticController(
         )
     }
 
+    /**
+     * Logs one machine-readable essay-error label (item 5): bumps the matching
+     * error-pattern counter so AI-reviewed writing mistakes recycle into drills.
+     */
+    suspend fun logEssayErrorLabel(label: String) {
+        ensureInitialized()
+        val now = System.currentTimeMillis()
+        val existing = dao.getErrorPatternsOnce().firstOrNull { it.archetypeId == label }
+        dao.upsertErrorPattern(
+            (existing ?: ErrorPatternEntity(label, 0, 0, 0L)).copy(
+                errorCount = (existing?.errorCount ?: 0) + 1,
+                lastTriggeredAt = now
+            )
+        )
+    }
+
     suspend fun recordSrsReview(card: C1VocabCard, quality: Int) {
         ensureInitialized()
         val now = System.currentTimeMillis()

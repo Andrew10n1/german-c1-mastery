@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +68,9 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.particleDrift
 
 @Composable
 fun SessionPlayerScreen(
@@ -232,6 +235,7 @@ fun SessionPlayerScreen(
         content = {
         // Focus theater: an ambient breathing glow behind the session content
         // pulls the eye to the stage and dims everything else perceptually.
+        val activeBeatSeed = pinnedBeat?.id?.hashCode() ?: 0
         val theaterAlpha by rememberInfiniteTransition(label = "theater").animateFloat(
             initialValue = 0.10f,
             targetValue = 0.22f,
@@ -245,6 +249,7 @@ fun SessionPlayerScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(24.dp))
+                .particleDrift(color = palette.goldAccent, count = 10, seed = activeBeatSeed)
                 .padding(12.dp)
         ) {
             // Chrome lives in the wrapper header + VisualBeatTopBar (which now
@@ -366,9 +371,27 @@ fun SessionPlayerScreen(
                             )
                         }
                     } else {
+                        val reducedMotion = LocalReducedMotion.current
+                        Crossfade(
+                            targetState = activeBeat,
+                            animationSpec = tween(
+                                durationMillis = if (reducedMotion) 0 else 420,
+                                easing = FastOutSlowInEasing
+                            ),
+                            label = "beatTransition"
+                        ) { beatForRender ->
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .particleDrift(
+                                        color = palette.goldAccent,
+                                        count = 8,
+                                        seed = beatForRender.hashCode()
+                                    )
+                            ) {
                         VisualSessionBeat(
                         modifier = Modifier.fillMaxSize(),
-                        beat = activeBeat,
+                        beat = beatForRender,
                         controlState = controlState,
                         pilotResumeStage = pilotResumeStage,
                         onPilotStageAdvanced = onPilotStageAdvanced,
@@ -414,6 +437,8 @@ fun SessionPlayerScreen(
                         onExitToHome = onExitToHome,
                         onOpenLessonArticle = onOpenLessonArticle
                         )
+                    }
+                    }
                     }
                     // §7.6 Pause: scrim over the (state-preserving) beat; resume returns to it.
                     if (paused) {

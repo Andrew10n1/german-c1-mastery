@@ -86,6 +86,7 @@ import kotlin.math.roundToInt
 fun SentenceShadowingDeck(
     turns: List<TranscriptTurn>,
     onPronunciationResult: (line: String, accuracyPercent: Int) -> Unit = { _, _ -> },
+    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -133,11 +134,15 @@ fun SentenceShadowingDeck(
         } else null
     }
 
-    // Feed the result back to the host so weak pronunciations can enter the SRS queue.
-    LaunchedEffect(userSpokenReport?.overallAccuracyPercent, currentTurn?.line) {
-        val accuracy = userSpokenReport?.overallAccuracyPercent ?: return@LaunchedEffect
+    // Feed the result back to the host so weak pronunciations can enter the SRS queue,
+    // and per-word phoneme feedback into the drill engine (item 3).
+    LaunchedEffect(userSpokenReport) {
+        val report = userSpokenReport ?: return@LaunchedEffect
         val line = currentTurn?.line ?: return@LaunchedEffect
-        onPronunciationResult(line, accuracy)
+        onPronunciationResult(line, report.overallAccuracyPercent ?: 0)
+        if (report.wordBreakdown.isNotEmpty()) {
+            onWordFeedback(report.wordBreakdown.map { com.example.domain.engine.GermanPhonemeWordFeedbackToLite(it) })
+        }
     }
 
     // Synchronized Karaoke Progress Simulator based on word count & speed

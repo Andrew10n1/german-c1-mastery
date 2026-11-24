@@ -1,0 +1,340 @@
+{
+  "readingPassages": [
+    {
+      "id": "rp_medien_01",
+      "domain": "MEDIA_DIGITAL",
+      "textType": "FEATURE_COMMENTARY",
+      "cefrLevel": "C1",
+      "wordCount": 404,
+      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+      "title": "Der algorithmische Blick: Wie Empfehlungssysteme unseren Geschmack formen",
+      "text": "KI-generierter, fiktiver Lerntext. Wer heute abends eine Dokumentation sucht, trifft seine Wahl selten allein. Empfehlungssysteme sortieren das Angebot vor, und zwar nicht neutral: Sie gewichten, was ähnliche Nutzerinnen und Nutzer angesprochen hat, und verstärken damit Muster, die sich bereits bewährt haben. Der Medienforscher Jonas Kellner spricht von einem „algorithmischen Blick“ – einer Sehweise, bei der nicht mehr die eigene Neugier, sondern die errechnete Wahrscheinlichkeit den nächsten Klick bestimmt.\n\nInteressant ist, wie subtil dieser Prozess verläuft. Empfehlungssysteme erzwingen nichts; sie führen vielmehr dazu, dass bestimmte Inhalte sichtbarer werden, während andere allmählich aus dem Blickfeld rücken. Wer mehrere Krimis hintereinander gesehen hat, dem werden weitere Krimis vorgeschlagen, und schon nach kurzer Zeit stellt sich der Eindruck ein, das Angebot bestehe überwiegend aus Krimis. Kellner nennt dies eine „self-fulfilling selection“: Die Vorhersage des Systems erzeugt genau jenes Verhalten, das sie wiederum bestätigt.\n\nKritiker wenden ein, dass auf diese Weise die gemeinsame kulturelle Referenzbasis schrumpft. Wenn jede und jeder ein hochgradig personalisiertes Programm sieht, werde das Gespräch darüber schwieriger – man schaue schlicht nicht mehr dasselbe. Dem halten Befürworter entgegen, dass Personalisierung Vielfalt im Kleinen erst ermögliche: Nischengattungen wie dokumentarische Fernsehserien oder slow fiction hätten durch präzise Empfehlungen ein Publikum gefunden, das ihnen im klassischen Linearpublikum verwehrt geblieben wäre.\n\nEmpirisch sind beide Effekte nachweisbar, nur wirken sie auf unterschiedlichen Ebenen. Auf der Ebene des Einzelnen führt die Algorithmik zu einer Verengung des Spektrums; auf der Ebene des Gesamtangebots dagegen zu einer Ausdifferenzierung. Es sind also weniger die Inhalte selbst, die sich verändern, als vielmehr ihre Verteilung und ihre Zugänglichkeit.\n\nWie eine Erhebung der fiktiven Medienkommission zeigt, empfinden die meisten Nutzerinnen und Nutzer diese Dynamik als zweischneidig. Zwei Drittel begrüßen, dass Entdeckungen leichter fallen; gut die Hälfte beklagt zugleich, dass sie seltener aus ihrer gewohnten „Sehblase“ heraustreten. Bemerkenswert ist indes, dass sich dieses Bewusstsein kaum im Verhalten niederschlägt: Wer über Filterblasen Bescheid weiß, klickt darauf kaum messbar anders.\n\nVor diesem Diskussionhintergrund zeichnen sich drei Handlungsansätze ab. Erstens Transparenz: Plattformen könnten offenlegen, warum ein bestimmter Vorschlag erscheint. Zweitens Aktive Zufallsauswahl: eine von der Empfehlung bewusst abweichende Programmspur, die systematisch Neues – und damit auch einmal Unbequemes – anbietet. Drittens Medienbildung: Wer die Logik der Systeme versteht, kann sie als Werkzeug begreifen, statt von ihr geleitet zu werden. Alle drei Ansätze setzen nicht bei der Technik an, sondern beim Umgang mit ihr; daran wird auch künftig wenig ändern, dass ihre Reichweite von der Bereitschaft der Anbieter abhängt, Komfort gegen Verantwortung einzutauschen.",
+      "comprehensionTasks": [
+        {
+          "type": "GLOBAL_UNDERSTANDING",
+          "question": "Welche These zum Einfluss von Empfehlungssystemen vertritt der Text im Ganzen?",
+          "options": [
+            "Empfehlungssysteme machen Inhaltetransparenz überflüssig.",
+            "Sie verändern vor allem die Verteilung und Zugänglichkeit von Inhalten, nicht diese selbst.",
+            "Sie erhöhen das Gesamtangebot, verringern jedoch seine Qualität.",
+            "Sie verhindern wirksam die Entstehung von Sehblasen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Der Kern liegt im vorletzten Abschnitt: Verengung beim Einzelnen, Ausdifferenzierung beim Gesamtangebot."
+        },
+        {
+          "type": "DETAIL_COMPREHENSION",
+          "question": "Was besagt der Begriff „self-fulfilling selection“ im Kontext?",
+          "options": [
+            "Nutzer wählen bewusst nach vorhergesagtem Geschmack aus.",
+            "Die Vorhersage des Systems erzeugt das Verhalten, das sie bestätigt.",
+            "Anbieter treffen ihre Programmwahl nach Nutzerprognosen.",
+            "Zufallsauswahl ersetzt zunehmend die algorithmische Kuratierung."
+          ],
+          "correctIndex": 1,
+          "explanation": "Im zweiten Abschnitt wird der Kreislauf von Vorhersage und Bestätigung beschrieben."
+        },
+        {
+          "type": "IMPLICIT_MEANING",
+          "question": "Was wird mit dem Befund nahegelegt, dass Wissen über Filterblasen das Verhalten kaum ändert?",
+          "options": [
+            "Medienbildung ist gegen technische Dynamiken machtlos.",
+            "Aufklärung allein reicht als Handlungsansatz nicht aus.",
+            "Die Befragten hielten Filterblasen für unproblematisch.",
+            "Transparenzmaßnahmen wirken nur bei Expertinnen und Experten."
+          ],
+          "correctIndex": 1,
+          "explanation": "Zwischen den Zeilen: Bewusstsein ist nötig, aber kein hinreichender Ansatz."
+        },
+        {
+          "type": "VOCABULARY_IN_CONTEXT",
+          "question": "Was bedeutet „zweischneidig“ im Satz „empfinden … diese Dynamik als zweischneidig“?",
+          "options": [
+            "irritierend widersprüchlich",
+            "hochgradig politisch",
+            "technisch schwer verständlich",
+            "ökonomisch folgenreich"
+          ],
+          "correctIndex": 0,
+          "explanation": "Zweischneidig bezeichnet hier den Doppelcharakter aus Vorteil und Nachteil."
+        },
+        {
+          "type": "TEXT_STRUCTURE",
+          "question": "Welche Funktion hat der vorletzte Abschnitt („Vor diesem Diskussionhintergrund …“)?",
+          "options": [
+            "Er widerlegt die zuvor genannten Kritikpunkte.",
+            "Er leitet aus dem Befunden Handlungsansätze ab.",
+            "Er führt ein Gegenbeispiel gegen die Erhebung an.",
+            "Er wiederholt die Anfangsthese wörtlich."
+          ],
+          "correctIndex": 1,
+          "explanation": "Der Abschnitt bündelt die Befunde und führt drei Ansätze ein."
+        },
+        {
+          "type": "CROSS_TEXT_SYNTHESIS",
+          "question": "Welche Aussage verbindet Kellners Diagnose mit den Handlungsansätzen am Textende?",
+          "options": [
+            "Weil Prognosen Verhalten erzeugen, muss Techniknutzung reflektiert statt ablösbar gestaltet werden.",
+            "Weil Systeme neutral sind, genügt es, ihre Auswahl zu dokumentieren.",
+            "Weil Sehblasen unvermeidbar sind, sollten Nutzer die Dienste meiden.",
+            "Weil Vielfalt entsteht, sind Eingriffe grundsätzlich überflüssig."
+          ],
+          "correctIndex": 0,
+          "explanation": "Nur diese Option verknüpft die Kreislaufdiagnose mit dem Schluss: reflektierter Umgang statt Ablösung."
+        }
+      ]
+    },
+    {
+      "id": "rp_gesundheit_01",
+      "domain": "HEALTH_SCIENCE",
+      "textType": "POPULAR_SCIENCE_REPORT",
+      "cefrLevel": "C1",
+      "wordCount": 340,
+      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+      "title": "Schlaf als Souverän: Warum die innere Uhr wichtiger ist als die Schlaflänge",
+      "text": "KI-generierter, fiktiver Lerntext. Über Jahrhunderte galt Schlaf als passiver Zustand, als bloße Abwesenheit von Tätigkeit. Diese Sichtweise gehört der Vergangenheit an. Die Schlafmedizin begreift die Nacht heute als hochaktive Orchestrierung: Gedächtnisinhalte werden stabilisiert, Stoffwechselprodukte abtransportiert, Immunprozesse abgestimmt. Entscheidend für die Erholsamkeit ist dabei weniger die reine Dauer als die Passung zur individuellen inneren Uhr.\n\nDiese innere Uhr sitzt im Kern des Hypothalamus und wird maßgeblich durch Licht synchronisiert. Morgenhelles Tageslicht rückt sie vor, abendliches Bildschirmlicht hält sie auf – mit der Folge, dass der Körper müde ist, während das Umfeld wach verlangt. Chronobiologen unterscheiden hierzulande rund zwei Dutzend Chronotypen, von ausgeprägten Frühaufstehern bis zu späten Eulen; die Spannbreite ist großenteils erblich und durch Willensanstrengung allein kaum überbrückbar.\n\nDaraus ergibt sich eine unbequeme Konsequenz für Schule und Arbeitswelt: Wer den Unterricht um acht beginnend plant, begünstigt strukturell den fröhlichen Chronotypen. Untersuchungen zu späteren Schulbeginnzeiten legen nahe, dass eine Verschiebung um nur eine Stunde sowohl die Konzentrationsfähigkeit als auch die Stimmungslage Jugendlicher verbessert – nicht weil sie länger träumen, sondern weil sie im Rhythmus ihrer Uhr leben dürfen.\n\nGleichwohl warnt die Forschung vor simplen Umkehrschlüssen. Schlaf nach Bedarf klingt verlockend, erweist sich in der Praxis jedoch als tückisch: Irreguläre Bettzeiten verwischen genau jene Zeitgeber, auf die die innere Uhr angewiesen ist. Die Stabilität des Rhythmus erweist sich als wichtiger als jede gelegentliche Verlängerung des Schlafenszeitraums. Wer am Wochenende bis Mittag ausschläft, erlebt am Montagabend einen miniaturisierten Jetlag.\n\nVor diesem Hintergrund rücken drei Maßnahmen in den Mittelpunkt, die sich in Studien als robust erwiesen haben: ein weitgehend konstanter Aufstehzeitpunkt, ein abendlicher Lichtreduktionszeitraum und die Trennung von Bett und wacher Tätigkeit. Keine dieser Maßnahmen erfordert Technik; sie kosten唯独 Aufmerksamkeit. Gerade deshalb gelten sie als unterschätzt – kurzfristige Hilfsmittel versprechen mehr Kontrolle, während die Rhythmusstabilität sich nur langfristig auszahlt.\n\nWie so oft in der Medizin liegt die Herausforderung also weniger im Wissen als in dessen Umsetzung. Die innere Uhr tolerant zu nehmen, statt sie zu überlisten, mag unspektakulär erscheinen. Es ist jedoch der einzige Weg, der mit der Biologie des Menschen statt gegen sie arbeitet.",
+      "comprehensionTasks": [
+        {
+          "type": "GLOBAL_UNDERSTANDING",
+          "question": "Welche Kernthese vertritt der Text?",
+          "options": [
+            "Längeres Schlafen verbessert nachweislich die Leistung.",
+            "Die Stabilität des Schlaf-Wach-Rhythmus ist entscheidender als die reine Dauer.",
+            "Technische Hilfsmittel sind der Schlüssel zu besserem Schlaf.",
+            "Chronotypen lassen sich durch Training zuverlässig verschieben."
+          ],
+          "correctIndex": 1,
+          "explanation": "Im vierten Abschnitt wird die Rhythmusstabilität ausdrücklich über die Dauer gestellt."
+        },
+        {
+          "type": "DETAIL_COMPREHENSION",
+          "question": "Wodurch wird die innere Uhr maßgeblich synchronisiert?",
+          "options": [
+            "Durch die Nahrungsaufnahme am Morgen.",
+            "Durch Licht, insbesondere den Zeitpunkt des Lichteinfalls.",
+            "Durch körperliche Anstrengung am späten Abend.",
+            "Durch den Wechsel von Wochen- und Wochenendrhythmus."
+          ],
+          "correctIndex": 1,
+          "explanation": "Abschnitt zwei: Licht, vor allem Morgenlicht und abendliches Bildschirmlicht."
+        },
+        {
+          "type": "IMPLICIT_MEANING",
+          "question": "Was legt der Hinweis nahe, ein später Schulaufstieg begünstige „strukturell“ einen Chronotypen?",
+          "options": [
+            "Der frühe Beginn diskriminiert späte Chronotypen systematisch.",
+            "Jugendliche wählen ihre Fächer nach dem Chronotypen.",
+            "Lehrkräfte bevorzugen aus eigener Erfahrung den frühen Morgen.",
+            "Der Unterrichtsbeginn hat mit Leistung nichts zu tun."
+          ],
+          "correctIndex": 0,
+          "explanation": "Strukturell meint: unabhängig von individueller Anstrengung benachteiligend."
+        },
+        {
+          "type": "VOCABULARY_IN_CONTEXT",
+          "question": "Was ist mit „miniaturisierten Jetlag“ (Abschnitt 4) gemeint?",
+          "options": [
+            "Die Verschiebung des Rhythmus durch ausschlafende Wochenenden.",
+            "Eine Erkrankung, die Fluggesellschaften betrifft.",
+            "Die Verkürzung des Schlafs durch lange Arbeitswege.",
+            "Der Zeitunterschied zwischen Sommern und Wintern."
+          ],
+          "correctIndex": 0,
+          "explanation": "Das Bild vergleicht das Wochenendausschlafen mit dem Effekt einer Zeitverschiebung."
+        },
+        {
+          "type": "TEXT_STRUCTURE",
+          "question": "Welche Rolle spielt der fünfte Abschnitt in der Argumentation?",
+          "options": [
+            "Er entkräftet die früheren Befunde.",
+            "Er stellt drei robuste Maßnahmen der Umsetzung vor.",
+            "Er leitet zur Geschichte der Schlafmedizin über.",
+            "Er relativiert die Bedeutung der inneren Uhr."
+          ],
+          "correctIndex": 1,
+          "explanation": "Dort werden die drei Maßnahmen benannt und gewichtet."
+        },
+        {
+          "type": "CROSS_TEXT_SYNTHESIS",
+          "question": "Wie verbinden sich Chronotyp-Erkenntnis und Handlungsempfehlung am Textende?",
+          "options": [
+            "Wer seine Uhr kennt, sollte sie durch Disziplin angleichen.",
+            "Wer seine Uhr akzeptiert, lebt mit der Biologie statt gegen sie.",
+            "Wer seine Uhr ignoriert, erreicht langfristig mehr.",
+            "Wer seine Uhr kennt, benötigt keine festen Aufstehzeiten."
+          ],
+          "correctIndex": 1,
+          "explanation": "Der Schlusssatz stellt Akzeptanz der Uhr gegen das Überlistenwollen."
+        }
+      ]
+    },
+    {
+      "id": "rp_wirtschaft_01",
+      "domain": "ECONOMY_FINANCE",
+      "textType": "ANALYTIC_COMMENTARY",
+      "cefrLevel": "C1",
+      "wordCount": 343,
+      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+      "title": "Preissignale der Ungewissheit: Was Branchenprognosen über sich selbst verraten",
+      "text": "KI-generierter, fiktiver Lerntext. Wer eine Branchenprognose liest, sollte zuerst ihre Form lesen, nicht ihren Inhalt. Prognosen haben Konjunkturen: In Aufschwungphasen dominieren Szenarien des kontinuierlichen Wachstums, in Abschwungphasen die Warnszenarien. Die Modelle selbst ändern sich dabei selten – wohl aber die Auswahl, welche ihrer Parameter die Öffentlichkeit zu sehen bekommt.\n\nDieses Muster ist kein Beleg für Unredlichkeit, sondern eine Folge der Auftragslage. Prognosen entstehen meist dort, wo sie benötigt werden: bei Verbänden, die ihre Interessen zu untermauern suchen, bei Beratungen, die AufträgeFollow-up benötigen, und bei Medien, die Zahlen in Geschichten übersetzen. Wer den Auftraggeber kennt, errät die Tendenz der Prognose häufig, bevor er ihre Prämissen kennt.\n\nUnter Ökonomen gilt gleichwohl ein ungeschriebener Konsens: Nicht der Punktenswert der Vorhersage zählt, sondern die Spanne. Eine Prognose, die für das kommende Jahr ein Wachstum von 1,2 Prozent ansetzt, ist ohne die Angabe ihres Vertrauensintervalls nahezu wertlos – sei es 0,3 oder 2,5 Prozent, folgt daraus eine völlig andere Politik. Dass die Spanne in öffentlichen Zusammenfassungen regelmäßig entfällt, ist deshalb kein Detail, sondern das eigentliche Problem.\n\nWie sich dies auswirkt, zeigt die Debatte um Strukturbrüche. Vorhersagen, die auf Fortschreibung beruhen, unterschätzen systematisch Umbrüche; sie sind gut im Abbilden der Fortsetzung, schlecht im Erkennen des Neuen. Als die Elektrifizierung des Verkehrs ins Rollen kam, wurden ihre Kosten jahrelang überzeichnet und ihre tempoanalytische Entwicklung unterzeichnet – nicht aus Bosheit, sondern weil die Modelle auf Beständen beruhten, die es so bald nicht mehr geben würde.\n\nGleichzeitig sollte man Prognosen nicht zum Feigenblatt erklären. Sie erfüllen eine Funktion, die keine andere Form der Wissensproduktion erfüllt: Sie zwingen dazu, Annahmen offenzulegen. Wer eine Zahl nennt, legt sich fest; wer sich festlegt, kann widerlegt werden. An dieser Falsifizierbarkeit scheiden sich Prognosen von bloßen Stimmungsbildern.\n\nDer legitime Gebrauch besteht deshalb in dreierlei: in der Nachfrage nach Prämissen (was wurde angenommen und warum?), in der Prüfung früher Prognosen gegen das eingetretene Ergebnis und in der Vorsicht gegenüber allem, was in Punktewerten daherkommt, ohne seine Bandbreite zu nennen. Prognosen sind Werkzeuge der Orientierung, keine Orakel – und wie bei jedem Werkzeug entscheidet die Handhabung über den Nutzen.",
+      "comprehensionTasks": [
+        {
+          "type": "GLOBAL_UNDERSTANDING",
+          "question": "Welches Verhältnis zu Branchenprognosen empfiehlt der Text?",
+          "options": [
+            "Ablehnung, weil sie Interessen dienstbar sind.",
+            "Gebrauch als Orientierungswerkzeug unter Prüfung von Prämissen und Bandbreite.",
+            "Vertrauen, weil sie falsifizierbar sind.",
+            "Ersetzung durch Stimmungsbilder und Expertengespräche."
+          ],
+          "correctIndex": 1,
+          "explanation": "Der Schlusssatz: Werkzeuge der Orientierung, keine Orakel – Handhabung entscheidet."
+        },
+        {
+          "type": "DETAIL_COMPREHENSION",
+          "question": "Warum ist die Spanne einer Prognose wichtiger als ihr Punktwert?",
+          "options": [
+            "Weil Spannen in Medien besser verkäuflich sind.",
+            "Weil aus der Bandbreite erst die politische Tragweite deutlich wird.",
+            "Weil Punktwerte rechnerisch ungenau sind.",
+            "Weil Spannen die Unredlichkeit der Modelle belegen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Abschnitt 3: Aus 0,3 oder 2,5 Prozent folgt eine völlig andere Politik."
+        },
+        {
+          "type": "IMPLICIT_MEANING",
+          "question": "Was wird mit der Beobachtung nahegelegt, Prognosen hätten „Konjunkturen“?",
+          "options": [
+            "Ihre Tendenz folgt der Stimmungslage ihrer Entstehungszeit.",
+            "Sie werden nur in Rezessionen erstellt.",
+            "Ihre Modelle werden regelmäßig neu entwickelt.",
+            "Ihre Qualität hängt von der Wirtschaftslage ab."
+          ],
+          "correctIndex": 0,
+          "explanation": "Abschnitt 1: In Aufschwüngen Wachstumsszenarien, in Abschwüngen Warnszenarien."
+        },
+        {
+          "type": "VOCABULARY_IN_CONTEXT",
+          "question": "Was bedeutet „Fortsetzung“ im Ausdruck „gut im Abbilden der Fortsetzung“?",
+          "options": [
+            "Die programmatische Fortschreibung bestehender Trends.",
+            "Die Wiederauflage älterer Studien.",
+            "Die Verlängerung der Prognose über mehrere Jahre.",
+            "Die Fortführung einer Debatte in den Medien."
+          ],
+          "correctIndex": 0,
+          "explanation": "Gemeint ist das Weiterdenken des Bestehenden, nicht das Erkennen von Brüchen."
+        },
+        {
+          "type": "TEXT_STRUCTURE",
+          "question": "Welche Funktion hat der vorletzte Abschnitt („Gleichzeitig sollte man …“)?",
+          "options": [
+            "Er relativiert die Kritik und benennt den eigentlichen Wert von Prognosen.",
+            "Er zitiert Gegenbeispiele erfolgreicher Vorhersagen.",
+            "Er kündigt ein Forschungsvorhaben an.",
+            "Er ergänzt die Liste der Kritikpunkte."
+          ],
+          "correctIndex": 0,
+          "explanation": "Der Abschnitt dreht die Perspektive: Prognosen zwingen zur Offenlegung von Annahmen."
+        },
+        {
+          "type": "CROSS_TEXT_SYNTHESIS",
+          "question": "Welche Aussage verknüpft Strukturbruch-Diagnose und Nutzungsregeln am Textende?",
+          "options": [
+            "Weil Fortschreibungsmodelle Brüche verfehlen, ist die Prüfung früher Prognosen gegen das Ergebnis unverzichtbar.",
+            "Weil Brüche unplannbar sind, sollte auf Prognosen verzichtet werden.",
+            "Weil Brüche selten sind, genügen Prämissenangaben.",
+            "Weil Modelle Bestände brauchen, sind Bandbreiten überflüssig."
+          ],
+          "correctIndex": 0,
+          "explanation": "Nur diese Option verbindet das Strukturbruch-Problem mit der Prüfregel im Schlussteil."
+        }
+      ]
+    },
+    {
+      "id": "rp_bildung_01",
+      "domain": "EDUCATION_SOCIETY",
+      "textType": "OPINION_ANALYSIS",
+      "cefrLevel": "C1",
+      "wordCount": 359,
+      "source": "Eigener KI-generierter, fiktiver Lerntext. Keine übernommene oder bearbeitete Veröffentlichung; kein Originaldokument.",
+      "title": "Das Ende der Wissensinseln: Warum Bildung vernetzt denken lehren muss",
+      "text": "KI-generierter, fiktiver Lerntext. Jahrzehntelang galt das Curriculum als Archipel: eine Kette von Fächerinseln, zwischen denen die Fähigkeit zur Überfahrt nicht eigens gelehrt wurde. Wer Mathematik hatte und Deutsch, Biologie und Geschichte, lernte dabei selten, das Wissen der einen Insel auf der anderen zu verwenden. Diese Struktur entsprach einer Zeit, in der Wissen knapp, Zugriff darauf teuer und die Ordnung der Fächer zugleich die Ordnung der Berufe war.\n\nBeides trifft nicht mehr zu. Wissen ist flächendeckend verfügbar, und die Berufe verändern sich schneller, als Curricula angepasst werden können. Was zunehmend knapper wird, ist etwas anderes: die Fähigkeit, Zusammenhänge über Fächergrenzen hinweg zu erkennen und zu benennen. Wer eine Statistik zur Energiewende liest, braucht dafür nicht allein Mathematik, sondern auch Physikverständnis, ökonomisches Grundwissen und die Sprachfähigkeit, beides verständlich zu vermitteln.\n\nVor diesem Diskussionhintergrund ist die Forderung nach fächerübergreifendem Unterricht so einleuchtend wie ihre Umsetzung schwierig. Der Stundenplan kennt keine Übergreifungszonen; Lehrkräfte sind für Fächer ausgebildet, nicht für ihre Schnittmengen; und die Abiturprüfung belohnt, was sich als Fachwissen abfragen lässt, kaum was sich nur im Verbund zeigen kann. Übergreifender Unterricht scheitert also selten am guten Willen, sondern an der Architektur des Systems – an Bestandsgarantien, Prüfungsordnungen und Ausbildungsromanen, die älter sind als die Geräte in den Klassenräumen.\n\nEin realistischer Weg führt deshalb nicht über die Abschaffung der Fächer, sondern über ihre bewusste Verknüpfung. In mehreren Bundesländern erprobt, zeigt der fachverknüpfte Unterricht ein doppeltes Profil: Er behält die Tiefe des Fachs bei, fügt ihr aber Kontextfragen hinzu, die nur im Verbund beantwortbar sind. Eine Geschichtsstunde über die Energiepolitik der Nachkriegszeit, die zugleich physikalische Grundgrößen einführt, lernt beides: das Fach und den Gebrauch des Fachs.\n\nDie Bedingung dafür ist unglamourös: Zeit für gemeinsame Vorbereitung der Lehrkräfte, Prüfungsformate, die Verbundwissen erfassen, und die Bereitschaft, Curricula nicht als Bestandsschutz, sondern als Arbeitshypothese zu behandeln. Wie die Schulpraxis zeigt, scheitert eine Reform oft weniger an ihrem Inhalt als an den Randstunden, die für ihre Koordination fehlen.\n\nDas Archipel wird also nicht vom Festland ersetzt, sondern durch Fähren erschlossen. Wissensinseln bleiben sinnvoll – niemand will Fachlichkeit opfern. Was sich jedoch ändern muss, ist ihre Erreichbarkeit: Bildung im einundzwanzigsten Jahrhundert misst sich daran, wie selbstverständlich zwischen ihnen übergesetzt wird.",
+      "comprehensionTasks": [
+        {
+          "type": "GLOBAL_UNDERSTANDING",
+          "question": "Welche Grundhaltung zum Fächerunterricht vertritt der Text?",
+          "options": [
+            "Fächer sollten zugunsten projektartigen Lernens verschwinden.",
+            "Fachliche Tiefe bleibt nötig; neu ist die bewusste Verknüpfung zwischen den Fächern.",
+            "Fächer sind als Struktur überholt und durch Fächerverbund zu ersetzen.",
+            "Fächerorientierung hat sich in der Praxis bewährt und sollte unverändert bleiben."
+          ],
+          "correctIndex": 1,
+          "explanation": "Abschnitt 4: Tiefe des Fachs bleibt, ergänzt um Kontextfragen im Verbund."
+        },
+        {
+          "type": "DETAIL_COMPREHENSION",
+          "question": "Was hat sich nach dem Text an der Ausgangslage von Bildung geändert?",
+          "options": [
+            "Wissen ist überall verfügbar; Berufe wechseln schneller als Curricula.",
+            "Wissen ist knapp geworden; Berufe sind stabil.",
+            "Curricula werden jährlich überarbeitet.",
+            "Lehrkräfte werden heute für Schnittmengen ausgebildet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Abschnitt 2 nennt genau diese zwei Veränderungen."
+        },
+        {
+          "type": "IMPLICIT_MEANING",
+          "question": "Was legt das Bild vom „Archipel“ und den „Fähren“ nahe?",
+          "options": [
+            "Fächer bleiben, brauchen aber verbindliche Verbindungen.",
+            "Fächer sind isolierte Inseln ohne Zukunft.",
+            "Schulen sollten als Inseln organisiert werden.",
+            "Fähren stehen metaphorisch für Digitalisierung."
+          ],
+          "correctIndex": 0,
+          "explanation": "Das Schlussbild: Inseln bleiben, ihre Erreichbarkeit ist das Entscheidende."
+        },
+        {
+          "type": "VOCABULARY_IN_CONTEXT",
+          "question": "Was heißt „Bestandsschutz“ im Satz über Curricula (Abschnitt 5)?",
+          "options": [
+            "Die unhinterfragte Erhaltung des Bestehenden.",
+            "Die finanzielle Ausstattung von Schulen.",
+            "Der Schutz von Prüfungsergebnissen.",
+            "Die Bewahrung historischer Lehrwerke."
+          ],
+          "correctIndex": 0,
+          "explanation": "Bestandsschutz ist hier ironisch: Curricula als Absicherung statt als Hypothese."
+        },
+        {
+          "type": "TEXT_STRUCTURE",
+          "question": "Welche Funktion erfüllt der dritte Abschnitt?",
+          "options": [
+            "Er benennt die strukturellen Hinderungsgründe der Umsetzung.",
+            "Er liefert empirische Belege für den Lernerfolg.",
+            "Er entkräftet Kritik am fächerübergreifenden Unterricht.",
+            "Er beschreibt die historische Entstehung des Fächerkanons."
+          ],
+          "correctIndex": 0,
+          "explanation": "Dort stehen Stundenplan, Ausbildung und Prüfungsordnung als Hindernisse."
+        },
+        {
+          "type": "CROSS_TEXT_SYNTHESIS",
+          "question": "Welche Aussage verknüpft Diagnose (Abschnitt 2) und Bedingung (Abschnitt 5)?",
+          "options": [
+            "Weil Verknüpfungsfähigkeit knapper wird als Wissen, hängt der Erfolg an Koordinationszeit und passenden Prüfungen.",
+            "Weil Wissen verfügbar ist, genügen selbstständige Lernende.",
+            "Weil Berufe wechseln, sollten Curricula jährlich entfallen.",
+            "Weil Lehrkräfte ausgebildet sind, braucht es nur Prüfungsänderungen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Nur diese Option führt die Knappheitsdiagnose mit den Randbedingungen zusammen."
+        }
+      ]
+    }
+  ]
+}

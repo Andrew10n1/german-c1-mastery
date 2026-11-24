@@ -23,6 +23,7 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import kotlin.math.cos
 import kotlin.math.sin
+import com.example.ui.theme.particleDrift
 
 /**
  * Visual Memory Wall — the recall layer (audit gap 1). Every demonstrated competency is a
@@ -36,7 +37,12 @@ fun VisualMemoryWall(
     modifier: Modifier = Modifier
 ) {
     val mastered = competencies.sortedByDescending { it.averageScorePercent }
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .particleDrift(color = accent, count = 12, seed = competencies.size),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             mastered.take(2).forEach {
                 MemoryToken(competency = it, accent = accent, modifier = Modifier.weight(1f))

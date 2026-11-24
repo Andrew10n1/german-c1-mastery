@@ -60,6 +60,7 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
+import com.example.ui.theme.edgeVignette
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -155,6 +156,8 @@ fun DsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                // Immersive depth: quiet edge vignette across every screen (kit: ImmersiveEffects).
+                .edgeVignette(strength = 0.18f)
                 .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(horizontal = DsSpace.screenX),
             horizontalAlignment = Alignment.CenterHorizontally
