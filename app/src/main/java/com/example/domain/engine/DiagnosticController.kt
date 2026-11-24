@@ -18,6 +18,7 @@ import com.example.data.local.WritingSubmissionEntity
 import com.example.data.local.ControllerConfigEntity
 import com.example.data.local.ContentGateResultEntity
 import com.example.data.local.ControllerDecisionRecordEntity
+import com.example.data.local.StoryArcProgressEntity
 import com.example.data.local.DiagnosticDao
 import com.example.data.local.DiagnosticSessionLogEntity
 import com.example.data.local.ErrorPatternEntity
@@ -67,6 +68,7 @@ import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import org.json.JSONObject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
 import kotlin.math.min
@@ -529,6 +531,54 @@ class DiagnosticController(
 
     fun observeErrorPatterns() = dao.observeErrorPatterns()
 
+    fun observeEvpmPredictions() = dao.observeEvpmPredictions()
+
+    /** Cold flow of the learner's position in each track's continuing story. */
+    fun observeStoryArcStates() = kotlinx.coroutines.flow.flow {
+        emit(storyArcStates())
+    }
+
+    /**
+     * Narrative continuity: records a completed story scenario against its track's arc and
+     * returns the learner's position ("Kapitel N"), so the recurring character's story
+     * persists across days instead of each scene standing alone.
+     */
+    suspend fun recordStoryScenarioProgress(track: String, scenarioId: String): StoryArcProgressEntity? {
+        val arc = curriculum.getTrackStoryArcs().firstOrNull { it.contextTrack.name == track }
+            ?: return null
+        val existing = dao.getStoryArcProgressOnce().firstOrNull { it.contextTrack == track }
+        val ids = existing?.completedScenarioIds?.split(",")?.filter { it.isNotBlank() }?.toMutableList()
+            ?: mutableListOf()
+        if (scenarioId !in ids) ids.add(scenarioId)
+        val updated = StoryArcProgressEntity(
+            contextTrack = track,
+            arcTitleDe = arc.arcTitleDe,
+            recurringCharacterDe = arc.recurringCharacterDe,
+            completedScenarioIds = ids.joinToString(","),
+            lastBeatAt = System.currentTimeMillis()
+        )
+        dao.upsertStoryArcProgress(updated)
+        return updated
+    }
+
+    suspend fun storyArcStates(): List<StoryArcState> {
+        val arcs = curriculum.getTrackStoryArcs()
+        if (arcs.isEmpty()) return emptyList()
+        val progress = dao.getStoryArcProgressOnce().associateBy { it.contextTrack }
+        val totalScenarios = arcs.size.coerceAtLeast(1)
+        return arcs.map { arc ->
+            val done = progress[arc.contextTrack.name]?.completedScenarioIds
+                ?.split(",")?.count { it.isNotBlank() } ?: 0
+            StoryArcState(
+                arcTitleDe = arc.arcTitleDe,
+                recurringCharacterDe = arc.recurringCharacterDe,
+                chapter = (done + 1).coerceAtMost(totalScenarios),
+                totalChapters = totalScenarios,
+                summaryDe = arc.arcSummaryDe
+            )
+        }
+    }
+
     fun observeSrsStates() = dao.observeSrsStates()
 
     fun observeRecentLogs() = dao.observeRecentLogs()
@@ -866,10 +916,23 @@ class DiagnosticController(
         authenticLessons: List<com.example.data.local.AuthenticLessonEntity> = emptyList(),
         authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList(),
         savedWords: List<SavedWordSenseEntity> = emptyList(),
-        practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences()
+        practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences(),
+        evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
+        // EVPM feedback loop: calibrate the optimizer's own predictions against realized,
+        // valid scored observations before selection (bounded multipliers, shrink to 1).
+        val evpmCalibration = EvpmCalibrationEngine.calibrate(
+            predictions = EvpmCalibrationEngine.parsePredictions(evpmPredictions),
+            outcomes = learningObservations.filter { it.isValid && it.scorePercent != null }.map {
+                EvpmCalibrationEngine.ScoredOutcome(
+                    taskType = it.taskType,
+                    scorePercent = it.scorePercent!!,
+                    createdAt = it.createdAt
+                )
+            }
+        )
         val activeEpochDays = dailyActivity.asSequence()
             .filter { it.activityCount > 0 }
             .map { it.epochDay }
@@ -1448,8 +1511,26 @@ class DiagnosticController(
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay
-            )
+            ),
+            evpmMultipliers = evpmCalibration.multipliersByBeatType
         )
+
+        // Persist each beat's predicted EVPM so a later plan build can score the
+        // prediction against realized outcomes (prediction-vs-outcome feedback loop).
+        val predictionsToRecord = stintPlan.orderedBeats.map { beat ->
+            EvpmCalibrationEngine.predictionRecord(
+                decisionId = java.util.UUID.randomUUID().toString(),
+                beatType = beat.beatType,
+                predictedEvPerMinute = beat.evPerMinute,
+                predictedAt = now,
+                controllerVersion = "adaptive-controller-v2-irt"
+            )
+        }
+        if (predictionsToRecord.isNotEmpty()) {
+            kotlinx.coroutines.MainScope().launch {
+                runCatching { dao.insertControllerDecisionRecords(predictionsToRecord) }
+            }
+        }
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(
             reorderedSectorsReason = stintPlan.decisionHeadlineDe,
@@ -4069,7 +4150,8 @@ class DiagnosticController(
             aiQuiz = dao.getAiQuizOnce(),
             unitProgress = dao.getRepoUnitProgressOnce(),
             savedWords = savedVocabularyDao?.getAllOnce().orEmpty(),
-            stintOffset = nextStintOffset
+            stintOffset = nextStintOffset,
+            evpmPredictions = dao.getControllerDecisionRecords().filter { it.decisionType == EvpmCalibrationEngine.DECISION_TYPE }
         )
 
         val focusSnap = nextControlState.pillarSnapshots.firstOrNull()

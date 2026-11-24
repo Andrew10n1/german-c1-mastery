@@ -38,9 +38,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AuthenticLessonEntity::class,
         AuthenticLessonStageEntity::class,
         SavedWordSenseEntity::class,
-        CachedArticleBodyEntity::class
+        CachedArticleBodyEntity::class,
+        StoryArcProgressEntity::class
     ],
-    version = 19,
+    version = 20,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -443,6 +444,18 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS story_arc_progress (
+                    contextTrack TEXT NOT NULL PRIMARY KEY,
+                    arcTitleDe TEXT NOT NULL,
+                    recurringCharacterDe TEXT NOT NULL,
+                    completedScenarioIds TEXT NOT NULL,
+                    lastBeatAt INTEGER NOT NULL
+                )""".trimIndent())
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -459,7 +472,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_15_16,
             MIGRATION_16_17,
             MIGRATION_17_18,
-            MIGRATION_18_19
+            MIGRATION_18_19,
+            MIGRATION_19_20
         )
 
         fun getInstance(context: Context): AppDatabase {

@@ -89,6 +89,29 @@ fun VisualMemoryCard(
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.imprintStageText
             )
+            // Drawn scene anchor: a deterministic mini-visual per word, so the recall
+            // cue is a picture, not just typography.
+            androidx.compose.foundation.Canvas(
+                modifier = Modifier.fillMaxWidth().height(56.dp)
+            ) {
+                val seed = kotlin.math.abs(card.expression.hashCode())
+                val rnd = kotlin.random.Random(seed)
+                val yBase = size.height * (0.55f + rnd.nextFloat() * 0.3f)
+                var x = 0f
+                while (x < size.width) {
+                    val seg = size.width * (0.05f + rnd.nextFloat() * 0.12f)
+                    val y = yBase - rnd.nextFloat() * size.height * 0.4f
+                    drawLine(
+                        pillarColor.copy(alpha = 0.25f + rnd.nextFloat() * 0.5f),
+                        Offset(x, yBase),
+                        Offset(x + seg, y),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    )
+                    drawCircle(pillarColor.copy(alpha = 0.5f), radius = 2.5.dp.toPx(), center = Offset(x + seg, y))
+                    x += seg + size.width * 0.04f
+                }
+            }
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),

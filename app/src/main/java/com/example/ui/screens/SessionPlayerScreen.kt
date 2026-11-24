@@ -1,6 +1,13 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -222,7 +230,23 @@ fun SessionPlayerScreen(
         controlState = controlState,
         modifier = modifier,
         content = {
-        Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+        // Focus theater: an ambient breathing glow behind the session content
+        // pulls the eye to the stage and dims everything else perceptually.
+        val theaterAlpha by rememberInfiniteTransition(label = "theater").animateFloat(
+            initialValue = 0.10f,
+            targetValue = 0.22f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "theaterGlow"
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(24.dp))
+                .padding(12.dp)
+        ) {
             // Chrome lives in the wrapper header + VisualBeatTopBar (which now
             // carries session_close_btn / session_progress_bar). A third row
             // here stacked three progress bars on device.

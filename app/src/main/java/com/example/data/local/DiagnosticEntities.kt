@@ -423,3 +423,12 @@ data class RepoUnitProgressEntity(
     val situationDone: Boolean,
     val lastPracticedAt: Long
 )
+
+@Entity(tableName = "story_arc_progress")
+data class StoryArcProgressEntity(
+    @PrimaryKey val contextTrack: String,
+    val arcTitleDe: String,
+    val recurringCharacterDe: String,
+    val completedScenarioIds: String,
+    val lastBeatAt: Long
+)

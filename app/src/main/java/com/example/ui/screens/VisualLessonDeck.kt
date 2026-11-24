@@ -52,6 +52,8 @@ import com.example.domain.model.VisualSlide
 import com.example.ui.components.ConceptVisual
 import com.example.ui.components.GrammarHighlight
 import com.example.ui.components.InteractiveExercise
+import com.example.ui.components.SuccessBurst
+import com.example.ui.components.SuccessToken
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.theme.DsArticleTitle
@@ -106,6 +108,7 @@ fun VisualLessonDeck(
     var compressed by remember(module.id, index) { mutableStateOf(false) }
     var trapShown by remember(module.id, index) { mutableStateOf(false) }
     var chosen by remember(module.id, index) { mutableStateOf<Int?>(null) }
+    var rewardTrigger by remember(module.id, index) { mutableStateOf<SuccessToken?>(null) }
     val step = steps[index]
     val slide = slides[step.slide]
     val isLast = index == steps.lastIndex
@@ -188,9 +191,10 @@ fun VisualLessonDeck(
                     Stage.VERDICHTEN -> CompressStage(sl, compressed)
                     Stage.BEISPIEL -> ExampleStage(sl)
                     Stage.FALLE -> TrapStage(sl, trapShown)
-                    Stage.CHECK -> CheckStage(sl, chosen) { picked ->
+                    Stage.CHECK -> CheckStage(sl, chosen, rewardTrigger) { picked ->
                         if (chosen == null) {
                             val ok = picked == sl.checkpoint!!.correctIndex
+                            if (ok) rewardTrigger = SuccessToken(System.nanoTime())
                             if (sl.id !in firstTap) { firstTap[sl.id] = ok; onCheckpoint(sl.id, ok) }
                         }
                         chosen = picked
@@ -339,15 +343,23 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
 }
 
 @Composable
-private fun CheckStage(slide: VisualSlide, chosen: Int?, onPick: (Int) -> Unit) {
+private fun CheckStage(slide: VisualSlide, chosen: Int?, rewardTrigger: SuccessToken?, onPick: (Int) -> Unit) {
     val cp = slide.checkpoint ?: return
-    InteractiveExercise(
-        prompt = cp.prompt,
-        options = cp.options,
-        correctIndex = cp.correctIndex,
-        selectedIndex = chosen,
-        explanation = cp.feedback,
-        lockAfterSelection = false,
-        onSelect = onPick
-    )
+    val palette = LocalVibePalette.current
+    androidx.compose.foundation.layout.Box {
+        SuccessBurst(
+            trigger = rewardTrigger,
+            accent = palette.primaryAccent,
+            modifier = Modifier.matchParentSize()
+        )
+        InteractiveExercise(
+            prompt = cp.prompt,
+            options = cp.options,
+            correctIndex = cp.correctIndex,
+            selectedIndex = chosen,
+            explanation = cp.feedback,
+            lockAfterSelection = false,
+            onSelect = onPick
+        )
+    }
 }

@@ -64,6 +64,7 @@ fun CoachHomeScreen(
     accentStyle: com.example.ui.theme.AccentStyle = com.example.ui.theme.AccentStyle.DEFAULT,
     resumeAvailable: Boolean = false,
     onResumeSession: () -> Unit = {},
+    storyArcs: List<com.example.domain.engine.StoryArcState> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -120,6 +121,16 @@ fun CoachHomeScreen(
                     text = "Willkommen zurück. Dein Coach hat die heutige Session kuratiert · $totalMinutes Min.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary
+                )
+                // Anticipation: the daily loop spoken out loud — what today earns, what tomorrow holds.
+                Text(
+                    text = if (controlState.minutesToday >= controlState.dailyGoalMinutes) {
+                        "Tagesziel erreicht · Streak von ${controlState.streakDays} Tagen gesichert. Der Plan für morgen ist bereits bereit."
+                    } else {
+                        "Noch ${controlState.dailyGoalMinutes - controlState.minutesToday} Min. bis zum Tagesziel — danach ist der Streak von ${controlState.streakDays} Tagen gesichert."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.accentFor(DsMood.GOLD)
                 )
             }
             Column(
@@ -371,6 +382,25 @@ fun CoachHomeScreen(
             onClick = { openSubScreen("lesesaal") },
             testTag = "home_lesesaal_btn"
         )
+
+        // Continuing story: where the learner stands in each track's arc ("Kapitel N").
+        if (storyArcs.isNotEmpty()) {
+            DsCard {
+                DsSectionHeader(title = "Deine Geschichte")
+                storyArcs.forEach { arc ->
+                    Text(
+                        text = "${arc.recurringCharacterDe} · Kapitel ${arc.chapter} von ${arc.totalChapters}",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = arc.arcTitleDe + " — " + arc.summaryDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+        }
 
         // Adaptive task preparation states
         if (isAdaptiveTaskPreparing) {

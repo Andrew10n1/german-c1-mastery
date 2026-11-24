@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -152,6 +153,15 @@ fun ExploreScreen(
             // Header + filters
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                    // Scene masthead: an atelier of cut-up real-world media.
+                    GeneratedSceneCanvas(
+                        contentId = "entdecken:atelier",
+                        accent = palette.goldAccent,
+                        ground = palette.canvasBg,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                    )
                     DsScreenHeader(
                         kicker = "Entdecken",
                         title = "Echtes Deutsch",

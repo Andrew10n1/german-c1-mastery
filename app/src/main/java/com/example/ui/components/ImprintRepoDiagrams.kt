@@ -193,6 +193,9 @@ fun InteractiveClauseSnapCard(
     // the target order are not fresh evidence.
     var firstWrongReported by remember(puzzle) { mutableStateOf(false) }
     val displayIndices = remember(puzzle) { stableNonSolvedTileIndices(puzzle) }
+    val rewardScope = androidx.compose.ui.platform.LocalView.current
+    var rewardTrigger by remember(puzzle) { androidx.compose.runtime.mutableStateOf<SuccessToken?>(null) }
+    val rewardAccent = palette.primaryAccent
 
     val builtPhrase = selectedIndices.mapNotNull { puzzle.tiles.getOrNull(it) }
     val isSolved = checked && builtPhrase == puzzle.targetOrder
@@ -207,6 +210,13 @@ fun InteractiveClauseSnapCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            androidx.compose.foundation.layout.Box {
+                SuccessBurst(
+                    trigger = rewardTrigger,
+                    accent = rewardAccent,
+                    modifier = Modifier.matchParentSize()
+                )
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -334,6 +344,7 @@ fun InteractiveClauseSnapCard(
                     onClick = {
                         checked = true
                         if (builtPhrase == puzzle.targetOrder) {
+                            rewardTrigger = SuccessToken(System.nanoTime())
                             onSolved()
                         } else if (!firstWrongReported) {
                             firstWrongReported = true

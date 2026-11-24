@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,6 +66,15 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
+        // Scene masthead: a code-drawn gallery room for the tokens this screen awards.
+        GeneratedSceneCanvas(
+            contentId = "fortschritt:galerie",
+            accent = palette.goldAccent,
+            ground = palette.canvasBg,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+        )
         DsScreenHeader(
             kicker = "Fortschritt",
             title = "Wo du gerade stehst.",
@@ -74,6 +85,17 @@ fun FortschrittScreen(
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
             WeeklyProgressCard(report = report)
+        }
+
+        // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)
+        if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
+            DsCard {
+                DsSectionHeader(title = "Deine Bildergalerie")
+                com.example.ui.components.VisualMemoryWall(
+                    competencies = proficiencyProfile.demonstratedCompetencies,
+                    accent = palette.accentFor(DsMood.PRIMARY)
+                )
+            }
         }
 
         // Evaluated proficiency only; never XP, minutes or completions

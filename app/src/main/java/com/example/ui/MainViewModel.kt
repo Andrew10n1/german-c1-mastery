@@ -11,6 +11,7 @@ import com.example.ai.GeminiC1Service
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.data.local.ControllerDecisionRecordEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
 import com.example.data.local.GeneratedContentVersionEntity
 import com.example.data.local.OfflineAssessmentQueueEntity
@@ -307,6 +308,19 @@ class MainViewModel internal constructor(
     )
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
+    /** Latest persisted EVPM predictions, used to calibrate stint selection (feedback loop). */
+    private val evpmPredictionState = MutableStateFlow<List<ControllerDecisionRecordEntity>>(emptyList())
+    private val _storyArcStates = MutableStateFlow<List<com.example.domain.engine.StoryArcState>>(emptyList())
+    val storyArcStates: StateFlow<List<com.example.domain.engine.StoryArcState>> = _storyArcStates
+    init {
+        viewModelScope.launch {
+            diagnosticController.observeEvpmPredictions().collect { evpmPredictionState.value = it }
+        }
+        viewModelScope.launch {
+            _storyArcStates.value = diagnosticController.storyArcStates()
+        }
+    }
+
     // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
     private val _accentStyle = MutableStateFlow(AccentStyle.fromId(null))
     val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
@@ -589,7 +603,8 @@ class MainViewModel internal constructor(
             adaptiveData.prompts,
             adaptiveData.authenticLessons,
             adaptiveData.authenticStages,
-            adaptiveData.savedWords
+            adaptiveData.savedWords,
+            evpmPredictions = evpmPredictionState.value
         )
     }
 
@@ -632,13 +647,17 @@ class MainViewModel internal constructor(
             authenticLessons = sources.authenticLessons,
             authenticLessonStages = sources.authenticLessonStages,
             savedWords = sources.savedWords,
-            practicePreferences = practicePreferences()
+            practicePreferences = practicePreferences(),
+            evpmPredictions = sources.evpmPredictions
         ).let { state ->
-            if (manualOrder == null) state.copy(
-                dailySessionQueue = practicePreferences().orderOptionalPractice(state.dailySessionQueue)
+            val withSavedGlow = state.copy(
+                savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
+            )
+            if (manualOrder == null) withSavedGlow.copy(
+                dailySessionQueue = practicePreferences().orderOptionalPractice(withSavedGlow.dailySessionQueue)
             ) else {
-                val queue = SessionQueueEditor.resolve(manualOrder, state.availableSessionBeats, state.dailySessionQueue)
-                state.copy(
+                val queue = SessionQueueEditor.resolve(manualOrder, withSavedGlow.availableSessionBeats, withSavedGlow.dailySessionQueue)
+                withSavedGlow.copy(
                     dailySessionQueue = queue,
                     manualSessionQueueActive = true,
                     precisionTelemetry = state.precisionTelemetry.copy(
@@ -652,7 +671,7 @@ class MainViewModel internal constructor(
                             metricBadge = "${queue.size} Schritte",
                             isOverride = true
                         )
-                    ) + state.decisionFeed.drop(1)
+                    ) + withSavedGlow.decisionFeed.drop(1)
                 )
             }
         }
@@ -2429,7 +2448,8 @@ class MainViewModel internal constructor(
         val adaptiveTaskPrompts: List<AdaptiveTaskPromptEntity>,
         val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
         val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>,
-        val savedWords: List<com.example.data.local.SavedWordSenseEntity> = emptyList()
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity> = emptyList(),
+        val evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList()
     )
 
     private data class CurriculumMutationBundle(

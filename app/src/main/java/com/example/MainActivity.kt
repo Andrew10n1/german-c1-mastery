@@ -23,9 +23,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -216,8 +220,14 @@ fun GermanC1AppRoot(
     }
 
     val palette = LocalVibePalette.current
-    val topDestinations = remember(palette.iconSet) {
-        topDestinationsFor(palette.iconSet)
+    val topDestinations = remember(palette.iconSet, state.dueSrsCount) {
+        val base = topDestinationsFor(palette.iconSet)
+        // Daily-return signal: the hub carries a quiet badge while reviews are due.
+        if (state.dueSrsCount > 0) {
+            base.map { if (it.route == ROUTE_HUB) it.copy(badge = true) else it }
+        } else {
+            base
+        }
     }
     // §37: non-blocking global offline banner.
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
@@ -273,10 +283,21 @@ fun GermanC1AppRoot(
                                     unselectedTextColor = palette.textSecondary
                                 ),
                                 icon = {
-                                    Icon(
-                                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = dest.label
-                                    )
+                                    Box {
+                                        Icon(
+                                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                                            contentDescription = dest.label
+                                        )
+                                        if (dest.badge) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.TopEnd)
+                                                    .size(8.dp)
+                                                    .clip(CircleShape)
+                                                    .background(palette.goldAccent)
+                                            )
+                                        }
+                                    }
                                 },
                                 label = { Text(dest.label, style = MaterialTheme.typography.labelSmall) },
                                 modifier = Modifier.testTag(dest.testTag)
@@ -329,6 +350,7 @@ fun GermanC1AppRoot(
                     composable(ROUTE_HUB) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
                         CoachHomeScreen(
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
@@ -343,7 +365,8 @@ fun GermanC1AppRoot(
                                     openSubScreen("session?startIndex=0")
                                 }
                             },
-                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
+                            storyArcs = storyArcStates
                         )
                     }
 
@@ -373,13 +396,15 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_LESESAAL) {
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         ReadingLibraryScreen(
                             wordLookupState = wordLookupState,
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onWordTapped = { word, sentence, _, _ ->
                                 viewModel.lookupTappedWord(word, sentence)
-                            }
+                            },
+                            savedWordLemmas = savedWords.map { it.word.lemma }
                         )
                     }
 

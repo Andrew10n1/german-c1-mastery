@@ -314,7 +314,9 @@ data class DockDestinationSpec(
     val label: String,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
-    val testTag: String
+    val testTag: String,
+    /** Quiet lime dot for a daily-return signal (e.g. reviews due). */
+    val badge: Boolean = false
 )
 
 /**
@@ -423,14 +425,25 @@ fun FloatingDockNavigationBar(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Icon(
-                                imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                contentDescription = dest.label,
-                                tint = itemTint,
-                                modifier = Modifier
-                                    .size(22.dp)
-                                    .scale(iconScale)
-                            )
+                            Box {
+                                Icon(
+                                    imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                                    contentDescription = dest.label,
+                                    tint = itemTint,
+                                    modifier = Modifier
+                                        .size(22.dp)
+                                        .scale(iconScale)
+                                )
+                                if (dest.badge) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .size(8.dp)
+                                            .clip(CircleShape)
+                                            .background(palette.goldAccent)
+                                    )
+                                }
+                            }
                             Text(
                                 text = dest.label,
                                 style = MaterialTheme.typography.labelSmall.copy(

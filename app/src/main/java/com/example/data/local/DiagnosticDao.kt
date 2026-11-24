@@ -343,8 +343,14 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertControllerDecisionRecord(record: ControllerDecisionRecordEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertControllerDecisionRecords(records: List<ControllerDecisionRecordEntity>)
+
     @Query("SELECT * FROM controller_decision_records ORDER BY createdAt, decisionId")
     suspend fun getControllerDecisionRecords(): List<ControllerDecisionRecordEntity>
+
+    @Query("SELECT * FROM controller_decision_records WHERE decisionType = 'EVPM_PREDICTION' ORDER BY createdAt DESC")
+    fun observeEvpmPredictions(): kotlinx.coroutines.flow.Flow<List<ControllerDecisionRecordEntity>>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertReadingMissionSteps(steps: List<ReadingMissionStepEntity>)
@@ -594,4 +600,10 @@ interface DiagnosticDao {
         clearWritingSubmissions()
         clearSavedWordSenses()
     }
+
+    @Query("SELECT * FROM story_arc_progress")
+    suspend fun getStoryArcProgressOnce(): List<StoryArcProgressEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertStoryArcProgress(progress: StoryArcProgressEntity)
 }

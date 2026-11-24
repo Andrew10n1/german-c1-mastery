@@ -1,8 +1,19 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -22,6 +33,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,9 +43,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +72,7 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -100,6 +117,23 @@ private val DOMAIN_HEROES = mapOf(
 
 private fun domainHero(domain: String): DomainHero? = DOMAIN_HEROES[domain]
 
+/** Entrance animation: cards and sections rise in, staggered by index. */
+@Composable
+private fun EntranceStagger(index: Int, content: @Composable () -> Unit) {
+    var appeared by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { appeared = true }
+    val progress by animateFloatAsState(
+        targetValue = if (appeared) 1f else 0f,
+        animationSpec = tween(durationMillis = 320, delayMillis = (index * 55).coerceAtMost(440),
+            easing = FastOutSlowInEasing),
+        label = "entrance_$index"
+    )
+    Box(modifier = Modifier.graphicsLayer {
+        alpha = progress
+        translationY = (1f - progress) * 28.dp.toPx()
+    }) { content() }
+}
+
 private sealed interface LibraryUiState {
     data object Loading : LibraryUiState
     data object Empty : LibraryUiState
@@ -113,6 +147,7 @@ fun ReadingLibraryScreen(
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
     onWordTapped: (word: String, sentence: String, sourceTitle: String, sourceUrl: String?) -> Unit,
+    savedWordLemmas: List<String> = emptyList(),
     modifier: Modifier = Modifier,
     passagesOverride: List<C1ReadingPassage>? = null
 ) {
@@ -155,7 +190,27 @@ fun ReadingLibraryScreen(
                     val filtered = state.passages.filter { selectedDomain == null || it.domain == selectedDomain }
                     val openPassage = state.passages.firstOrNull { it.id == openPassageId }
 
-                    if (openPassage == null) {
+                    val reducedMotionForContent = LocalReducedMotion.current
+                    AnimatedContent(
+                        targetState = openPassage,
+                        transitionSpec = {
+                            val reduced = reducedMotionForContent
+                            if (reduced) {
+                                fadeIn(tween(1)) togetherWith fadeOut(tween(1))
+                            } else if (targetState != null) {
+                                // Signature entry: the passage expands from the card into the full page.
+                                (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
+                                    scaleIn(initialScale = 0.94f, animationSpec = tween(320, easing = FastOutSlowInEasing))) togetherWith
+                                    fadeOut(tween(160))
+                            } else {
+                                fadeIn(tween(280, easing = FastOutSlowInEasing)) togetherWith
+                                    (fadeOut(tween(280)) +
+                                        scaleOut(targetScale = 0.96f, animationSpec = tween(280, easing = FastOutSlowInEasing)))
+                            }
+                        },
+                        label = "passage_entry"
+                    ) { targetPassage ->
+                        if (targetPassage == null) {
                         LibraryMasthead()
                         if (domains.size > 1) {
                             DomainRail(
@@ -168,19 +223,23 @@ fun ReadingLibraryScreen(
                             filtered.isEmpty() && selectedDomain != null -> LibraryEmptyFrame(
                                 hint = "Keine Passage in dieser Domäne. Wähle eine andere Spur."
                             )
-                            else -> filtered.forEach { passage ->
-                                PassageCard(
-                                    passage = passage,
-                                    onOpen = { openPassageId = passage.id }
-                                )
+                            else -> filtered.forEachIndexed { index, passage ->
+                                EntranceStagger(index = index) {
+                                    PassageCard(
+                                        passage = passage,
+                                        onOpen = { openPassageId = passage.id }
+                                    )
+                                }
                             }
                         }
                     } else {
                         PassageReader(
-                            passage = openPassage,
+                            passage = targetPassage,
+                            savedWordLemmas = savedWordLemmas,
                             onWordTapped = onWordTapped,
                             onClose = { openPassageId = null }
                         )
+                    }
                     }
                 }
             }
@@ -225,6 +284,7 @@ private fun DomainRail(
     selected: String?,
     onSelect: (String) -> Unit
 ) {
+    val haptics = LocalHapticFeedback.current
     Column(
         Modifier.semantics {
             contentDescription = "Domänen-Spuren: Passagen nach Domäne filtern"
@@ -236,14 +296,27 @@ private fun DomainRail(
         ) {
             domains.forEach { domain ->
                 val isSel = selected == domain
+                val chipAlpha by animateFloatAsState(
+                    targetValue = if (isSel) 1f else 0.6f,
+                    animationSpec = tween(180), label = "chip_$domain"
+                )
                 Box(
                     modifier = Modifier
+                        .graphicsLayer { alpha = chipAlpha }
                         .background(
                             if (isSel) LocalVibePalette.current.primaryAccent.copy(alpha = 0.16f)
                             else LocalVibePalette.current.textPrimary.copy(alpha = 0.05f)
                         )
-                        .clickable { onSelect(domain) }
+                        .selectable(
+                            selected = isSel,
+                            role = Role.Tab,
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelect(domain)
+                            }
+                        )
                         .padding(horizontal = DsSpace.sm, vertical = 6.dp)
+                        .minimumInteractiveComponentSize()
                         .testTag("domain_chip_$domain")
                 ) {
                     Text(
@@ -267,7 +340,8 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        domainHero(passage.domain)?.let { hero ->
+        if (domainHero(passage.domain) != null) {
+            domainHero(passage.domain)!!.let { hero ->
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -278,14 +352,30 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     .clip(MaterialTheme.shapes.medium)
             )
             Spacer(Modifier.height(DsSpace.md))
+            }
+        } else {
+            // No photo for this domain: deterministic generated scene as the hero.
+            com.example.ui.components.GeneratedSceneCanvas(
+                contentId = passage.id,
+                accent = palette.primaryAccent,
+                ground = palette.cardSurface
+            )
+            Spacer(Modifier.height(DsSpace.md))
         }
         Row(verticalAlignment = Alignment.Top) {
             // Margin annotation rail — the spine the composition is built on.
+            // Draws in from the top when the card appears.
+            val railProgress by animateFloatAsState(
+                targetValue = 1f,
+                animationSpec = tween(durationMillis = 520, easing = FastOutSlowInEasing),
+                label = "rail_${passage.id}"
+            )
             Box(
                 modifier = Modifier
                     .width(4.dp)
                     .height(72.dp)
-                    .background(palette.primaryAccent, RoundedCornerShape(2.dp))
+                    .graphicsLayer { alpha = railProgress }
+                    .background(palette.primaryAccent.copy(alpha = railProgress), RoundedCornerShape(2.dp))
             )
             Spacer(Modifier.width(DsSpace.md))
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -325,10 +415,12 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
 @Composable
 private fun PassageReader(
     passage: C1ReadingPassage,
+    savedWordLemmas: List<String>,
     onWordTapped: (String, String, String, String?) -> Unit,
     onClose: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    val haptics = LocalHapticFeedback.current
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         Text(
             text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
@@ -341,6 +433,19 @@ private fun PassageReader(
             color = palette.textPrimary
         )
         domainHero(passage.domain)?.let { hero ->
+            // Hero rises into place with a slow zoom settle — the editorial move.
+            var heroIn by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) { heroIn = true }
+            val heroScale by animateFloatAsState(
+                targetValue = if (heroIn) 1f else 1.06f,
+                animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+                label = "hero_${passage.id}"
+            )
+            val heroAlpha by animateFloatAsState(
+                targetValue = if (heroIn) 1f else 0f,
+                animationSpec = tween(durationMillis = 420),
+                label = "heroAlpha_${passage.id}"
+            )
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -349,11 +454,23 @@ private fun PassageReader(
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
                     .clip(MaterialTheme.shapes.medium)
+                    .graphicsLayer {
+                        scaleX = heroScale
+                        scaleY = heroScale
+                        alpha = heroAlpha
+                    }
             )
             Text(
                 text = hero.credit,
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
+            )
+        } ?: run {
+            // No photo for this domain: deterministic generated scene as the reader hero.
+            com.example.ui.components.GeneratedSceneCanvas(
+                contentId = passage.id,
+                accent = palette.primaryAccent,
+                ground = palette.cardSurface
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -371,7 +488,10 @@ private fun PassageReader(
         ReadingContext(
             title = passage.title,
             bodyParagraphs = passage.text.split(Regex("\\n\\s*\\n")).filter { it.isNotBlank() },
+            // Saved vocabulary glows with a soft lime wash — visible mastery footprint.
+            highlightedWords = savedWordLemmas,
             onWordTapped = { word, sentence ->
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onWordTapped(word, sentence, passage.title, "lesesaal://passage/${passage.id}")
             },
             wrapInStageSurface = false,

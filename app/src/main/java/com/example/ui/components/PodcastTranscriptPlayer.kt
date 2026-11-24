@@ -83,7 +83,8 @@ fun PodcastPlayerCard(
     modifier: Modifier = Modifier,
     showTranscript: Boolean = true,
     segmentStartSec: Int = -1,
-    segmentEndSec: Int = -1
+    segmentEndSec: Int = -1,
+    highlightedWords: List<String> = emptyList()
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -418,7 +419,8 @@ fun PodcastPlayerCard(
                                 },
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textPrimary
+                                color = palette.textPrimary,
+                                highlightedWords = highlightedWords
                             )
                         }
                     }

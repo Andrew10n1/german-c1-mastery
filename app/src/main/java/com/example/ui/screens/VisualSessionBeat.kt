@@ -301,7 +301,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -1717,6 +1717,7 @@ internal fun renderVisualMediaBeat(
     onRecordMission: (String, Boolean) -> Unit,
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     audioController: HybridC1AudioController? = null,
+    savedVocabularyWords: List<String> = emptyList(),
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -1763,7 +1764,8 @@ internal fun renderVisualMediaBeat(
                     mission = com.example.domain.model.asLiveMediaMission(mission),
                     audioController = audioController,
                     onWordTapped = onWordTapped,
-                    showTranscript = phase == 2
+                    showTranscript = phase == 2,
+                    highlightedWords = savedVocabularyWords
                 )
                 Text(
                     "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
@@ -1840,7 +1842,8 @@ internal fun renderVisualMediaBeat(
                     onWordTapped = onWordTapped,
                     modifier = Modifier.fillMaxWidth(),
                     segmentStartSec = mission.segmentStartSec,
-                    segmentEndSec = mission.segmentEndSec
+                    segmentEndSec = mission.segmentEndSec,
+                    highlightedWords = savedVocabularyWords
                 )
             }
         }

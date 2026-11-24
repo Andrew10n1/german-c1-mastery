@@ -296,7 +296,9 @@ data class MasterControlState(
     val hasExamReadinessEvidence: Boolean = false,
     // Current, playable candidates only; never hold a stale copy of generated content.
     val availableSessionBeats: List<DailySessionBeat> = emptyList(),
-    val manualSessionQueueActive: Boolean = false
+    val manualSessionQueueActive: Boolean = false,
+    /** Saved vocabulary words, for inline lime glow in transcripts and readers. */
+    val savedVocabularyWords: List<String> = emptyList()
 )
 
 /**
@@ -321,6 +323,15 @@ data class DemonstratedCompetency(
     val averageScorePercent: Int,
     val assessmentCount: Int,
     val lastObservedAt: Long?
+)
+
+/** Where the learner stands in a track's continuing story (narrative persistence). */
+data class StoryArcState(
+    val arcTitleDe: String,
+    val recurringCharacterDe: String,
+    val chapter: Int,
+    val totalChapters: Int,
+    val summaryDe: String
 )
 
 data class RetiredErrorPattern(

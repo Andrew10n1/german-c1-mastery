@@ -65,7 +65,8 @@ object StintSequenceOptimizer {
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
-        skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap()
+        skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
+        evpmMultipliers: Map<String, Float> = emptyMap()
     ): OptimizedStintPlan {
         // §7.4: content depth scales with the chosen session length (10–45 min).
         val targetSectorCount = when {
@@ -678,10 +679,21 @@ object StintSequenceOptimizer {
         }
 
         // --- STEP 2: Commander Filter + Decisive EVPM Selection ---
+        // EVPM feedback loop first: outcome calibration re-prices each beat's *predicted*
+        // EVPM (bounded 0.7–1.4), so a beat type that systematically over-delivers against
+        // its prediction rises in selection order and an under-deliverer falls — before
+        // any commander or diagnosis boosts are layered on top.
+        val evpmCalibrated = if (evpmMultipliers.isEmpty()) candidates else candidates.map { beat ->
+            beat.copy(
+                evPerMinute = EvpmCalibrationEngine.calibratedEvpm(
+                    beat.evPerMinute, beat.beatType.name, evpmMultipliers
+                )
+            )
+        }
         val commanderFiltered = if (commanderOverride.commanderEnabled && commanderOverride.enabledBeatTypes.isNotEmpty()) {
-            candidates.filter { it.beatType in commanderOverride.enabledBeatTypes }.ifEmpty { candidates }
+            evpmCalibrated.filter { it.beatType in commanderOverride.enabledBeatTypes }.ifEmpty { evpmCalibrated }
         } else {
-            candidates
+            evpmCalibrated
         }
 
         val tunedCandidates = if (commanderOverride.commanderEnabled) {

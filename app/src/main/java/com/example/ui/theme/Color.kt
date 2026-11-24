@@ -87,58 +87,6 @@ fun appVibePalette(): VibePalette = VibePalette(
     dockSurface = Color(0xF21A1D20)
 )
 
-// Legacy compatibility color tokens
-val ObsidianCanvas = Color(0xFF07080C)
-val MidnightCard = Color(0xFF11141C)
-val MidnightSurfaceVariant = Color(0xFF1A1F2B)
-val MidnightBorder = Color(0xFF272D3C)
-
-val IvoryText = Color(0xFFF4F6FA)
-val CoolSlateText = Color(0xFF9CA8BC)
-
-val BvbSignalYellow = Color(0xFFFFE000)
-val RacingGold = Color(0xFFE5A000)
-val AmgPetronasTeal = Color(0xFF00D2BE)
-val TelemetryElectricBlue = Color(0xFF0EA5E9)
-val TrackSectorGreen = Color(0xFF22C55E)
-val PorscheRedline = Color(0xFFFF2440)
-val UltravioletSector = Color(0xFFA855F7)
-
-val DeepInk = Color(0xFF090B0F)
-val MutedSlate = CoolSlateText
-
-val IvoryPaper = Color(0xFFF7F5F0)
-val PureCard = Color(0xFFFFFFFF)
-val WarmSurfaceVariant = Color(0xFFEDEAE1)
-val WarmStoneBorder = Color(0xFFDFDBD0)
-
-val CobaltInk = TelemetryElectricBlue
-val CobaltBright = AmgPetronasTeal
-val CobaltSoftContainer = Color(0xFF0B2E33)
-
-val AmberGold = RacingGold
-val AmberBright = BvbSignalYellow
-val AmberSoftContainer = Color(0xFF332B05)
-
-val EmeraldSage = TrackSectorGreen
-val EmeraldBright = Color(0xFF4ADE80)
-val EmeraldSoftContainer = Color(0xFF0A2E1C)
-
-val CoralCrimson = PorscheRedline
-val CoralSoftContainer = Color(0xFF380D16)
-
-val PlumIndigo = UltravioletSector
-val PlumSoftContainer = Color(0xFF27123B)
-
-val CobaltLightDark = AmgPetronasTeal
-val CobaltDarkContainer = Color(0xFF093236)
-val AmberLightDark = BvbSignalYellow
-val AmberDarkContainer = Color(0xFF3A3104)
-val EmeraldLightDark = EmeraldBright
-val EmeraldDarkContainer = Color(0xFF08331D)
-val CoralLightDark = Color(0xFFFF6B7D)
-val CoralDarkContainer = Color(0xFF420D18)
-
 /**
  * Returns high-contrast foreground color (Carbon Black vs Crisp White) for any accent pill/button.
  */
