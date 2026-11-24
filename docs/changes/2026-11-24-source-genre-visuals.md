@@ -1,0 +1,14 @@
+# Change log, 24 November 2026 (Europe/Berlin), Instinct: source-genre concept graphics
+
+## Implemented
+- `ui/components/SourceGenreVisual.kt`: app-made concept cards labelled "APP-GRAFIK · NICHT VOM ANBIETER", keyed to a source's GENRE, not to a specific article: argument map (ZEIT, Deutschlandfunk, Kommentar), 5-W grid (Tagesschau, DW, ZDFheute), cause-effect chain (Quarks, SWR Wissen, Terra X, scinexx, Einstein, Planet Wissen), colloquial chunks (Easy German, Rasenfunk, Deutschland3000, SWR Landesschau, BR Lohnt sich das). Matching is keyword based (`sourceGenreFor`); unknown sources get no graphic.
+- Placement (`VisualSessionBeat.kt`): article practice card shows the aid above the task text and instead of the generic pillar fallback diagram; listening/media beat shows it directly under the source header and above the Blindhören / Notizen / Transkript tabs.
+
+## Tests
+- Unit: `SourceGenreVisualTest` (genre mapping, unknown source gives none, every genre has nodes and connectors).
+- Render proof (CI artifact `beat-card-screenshots`): `SourceGenreVisualShotTest` (four genre cards and the article practice card), plus the existing listening-card test now shows the aid on a real Tagesschau mission.
+
+## Not done / limits
+- Aids are generic per genre. They do not explain or visualise a specific article or episode; article-specific visual comprehension is NOT implemented.
+- Sources outside the keyword list (other feeds, user-added sources) show no aid.
+- Video beats and the Entdecken reader are not covered. Not checked on a device.

@@ -1231,10 +1231,10 @@ internal fun AdaptiveProductionPracticeCard(
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)?.let { genre ->
-                SourceGenreVisualCard(genre)
-            }
-            if (anchorImageUrl == null || anchorImageCreditDe == null) {
+            val genreAid = sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)
+            genreAid?.let { SourceGenreVisualCard(it) }
+            // The pillar fallback diagram only leads when no source-genre aid is shown.
+            if (genreAid == null && (anchorImageUrl == null || anchorImageCreditDe == null)) {
                 val (diagram, before, after) = practiceDiagramFor(pillar)
                 VisualConceptInfographic(
                     diagramType = diagram,
@@ -1737,9 +1737,6 @@ internal fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
-                SourceGenreVisualCard(genre)
-            }
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("ECHTES HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -1748,6 +1745,9 @@ internal fun renderVisualMediaBeat(
                     Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
+            }
+            sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
+                SourceGenreVisualCard(genre)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Blindhören", "Notizen", "Transkript").forEachIndexed { index, label ->
