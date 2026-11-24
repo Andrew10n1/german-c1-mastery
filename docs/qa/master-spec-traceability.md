@@ -156,7 +156,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 11 Real-media engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Authentic podcasts/articles/videos | PARTIAL | 5 podcast feeds verified live 22 Nov; native article reader + article/video catalog formats exist (`GermanResourceFormat`), video opens at source via URI. A dedicated VIDEO session beat (beyond external open) still GAP within row. |
+| Authentic podcasts/articles/videos | PARTIAL | CORRECTION 24 Nov: the 22 Nov "verified live" check confirmed that feed URLs answered HTTP 200, not that the app could load them. Deutschland3000 (1.65 MB) and SWR2 Wissen (3.18 MB) were rejected by the app's 1 MB feed limit in Entdecken. Fix on branch fix/source-loading-nov24: feeds over 1 MB are cut at the 60th item (hard cap 8 MB); unit-tested and CI green, NOT yet checked on a device. Earlier text: 5 podcast feeds verified live 22 Nov; native article reader + article/video catalog formats exist (`GermanResourceFormat`), video opens at source via URI. A dedicated VIDEO session beat (beyond external open) still GAP within row. |
 | Player: title/source/duration/seek/speed/segments | PARTIAL | Player card exists with progress + speed; seekToMs/seekByMs present in HybridC1AudioController (code audit 23 Nov); segments NOT ASSESSED. |
 | Podcast stream actually plays | IMPLEMENTED | Playback probe (real fetch/decode/play, position must advance) wired into device smoke; first run failed on a harness ABI issue, re-run pending at writing. |
 | Transcript readable, tappable words | VERIFIED (pilot) | Cue-synced tappable transcript; tap precision test green. |
@@ -172,7 +172,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 13 Reading engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
+| Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 24 Nov: article parsing crashed on structured data without an @type (NullPointerException shown to the user as "Nicht als Volltext verfuegbar"); fixed in NativeArticleRepository with two regression tests, CI green, not yet checked on a device or against the specific article that failed. 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
 | Tap-word contextual panel (collocations/register/synonyms/mistakes) | PARTIAL | Tap lookup exists (precision verified); panel depth NOT ASSESSED. |
 | Comprehension question types (11 listed) | PARTIAL | Subset exists in beats. 23 Nov WS06: standalone reading library grew 6→8 passages (7 domains, new: PSYCHOLOGY_SOCIETY editorial 627 w, ENVIRONMENT_URBAN reportage 734 w), each with 6 tasks incl. IMPLICIT_MEANING, AUTHOR_TONE, VOCABULARY_IN_CONTEXT, TEXT_STRUCTURE, CROSS_TEXT_SYNTHESIS; honest KI-generiert source labels (no fabricated publishers/URLs). Library still 100% original/fictional by design — real licensed texts remain a human content decision. |
 
