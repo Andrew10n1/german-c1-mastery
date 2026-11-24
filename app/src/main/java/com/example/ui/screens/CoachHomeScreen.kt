@@ -466,14 +466,14 @@ fun CoachHomeScreen(
         DsSectionHeader(title = "Dein Stand")
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
             DsStatTile(
-                value = "${controlState.overallC1Index.toInt()}%",
+                value = homeScoreText(controlState.hasScoredSkillEvidence, controlState.overallC1Index.toInt()),
                 label = "C1 Index",
                 mood = DsMood.PRIMARY,
                 icon = AppIcon.PROGRESS,
                 modifier = Modifier.weight(1f)
             )
             DsStatTile(
-                value = "${controlState.functionalC1ReadinessPercent}%",
+                value = homeScoreText(controlState.hasFunctionalReadinessEvidence, controlState.functionalC1ReadinessPercent),
                 label = "Readiness",
                 mood = DsMood.SECONDARY,
                 icon = AppIcon.TACTICAL,
@@ -483,3 +483,7 @@ fun CoachHomeScreen(
 
     }
 }
+
+/** Home score tiles show a number only when scored evidence backs it; otherwise "Offen" (not assessed yet). */
+internal fun homeScoreText(hasEvidence: Boolean, percent: Int): String =
+    if (hasEvidence) "$percent%" else "Offen"
