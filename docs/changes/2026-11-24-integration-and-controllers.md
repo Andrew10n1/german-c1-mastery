@@ -1,5 +1,10 @@
 # Change log, 24 November 2026 (Europe/Berlin): integration gaps, controllers, TTS fallback
 
+> **Historical implementation snapshot:** the 25 Nov wiring audit removed
+> `FlowController` and `ActivityController` as unused stubs. `SessionController` remains wired;
+> some transition/lifecycle logic still belongs to `SessionPlayerScreen`. See
+> [`master-spec-traceability.md`](../qa/master-spec-traceability.md) for the reconciled status.
+
 ## Implemented, build-verified, not device-verified
 
 ### Controller split + "UI renders state, not logic" (§34/§35)

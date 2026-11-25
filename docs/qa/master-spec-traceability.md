@@ -1,7 +1,8 @@
-# Master-spec traceability (23 Nov 2026)
+# Master-spec traceability (reconciled 25 Nov 2026)
 
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
-verification state. Statuses:
+verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
+Rows retain their evidence dates; unmentioned rows are not newly verified. Statuses:
 
 - **VERIFIED** — implemented and proven by a named check (CI suite, emulator run, inspected artifact).
 - **IMPLEMENTED** — exists in code; proof pending or partial.
@@ -10,9 +11,9 @@ verification state. Statuses:
 - **NOT ASSESSED** — not yet audited; no claim either way.
 - **DESCOPED** — requirement removed by owner decision.
 
-"Automated checks" = GitHub Actions CI / quality / screenshot / device-smoke workflows on
-`review/funino-remediation` (head 1568cdf at writing). Emulator = API 34 emulator smoke,
-including inspected frames and accessibility-tree dumps.
+"Automated checks" in the historical entries below refer to the named GitHub Actions runs and
+commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
+Emulator evidence is not physical-device verification.
 
 ## Implementation pass — 23 Nov 2026 (local, `main`)
 
@@ -50,7 +51,8 @@ Hilt transform. This pass closed the six confirmed omissions:
    - Theme-switch device-timed: `ThemeSwitchDeviceTest` (connectedAndroidTest) passed on
      emulator. Honest note: measurement includes harness + 480 ms animation on swiftshader,
      not a frame-level figure. `SpeakingSurfacesDeviceTest` asserts the new cards render
-     on-device (passed). Voice INPUT remains a manual device pass (ASR not tappable).
+     on-device (passed). Voice input/recording has code paths; real-device ASR and interruption
+     behavior remain a manual QA item.
 
 11. Depth-closure pass (23 Nov 2026), 426 tests / 0 failures:
     - §11: `ResourceVerificationState` (DISCOVERED→VERIFIED→AVAILABLE→EXPIRED/UNAVAILABLE)
@@ -67,45 +69,43 @@ Hilt transform. This pass closed the six confirmed omissions:
       `NativeArticleRepository.loadWithCache` persists fetched bodies and serves them
       offline with an "Offline gespeichert" badge; `ConnectivityMonitor` flow drives a
       non-blocking offline banner in MainActivity. Migration tests pass.
-    - Still BLOCKED (not fabricated): §16 TTS runtime (needs live key; model fallback added
-      24 Nov), §40 real-device (emulator-only), authentic mock-exam audio and full semantic
-      content review.
+    - Still open (not fabricated): full conversational TTS/voice QA on a real device (§40),
+      real-device testing generally, authentic licensed reading/source decisions, and full
+      semantic review. TTS was successfully runtime-probed once with an owner-supplied key;
+      that does not establish a reliable device-level conversation loop.
 12. Architecture audit (23 Nov 2026), source-level, no code changed — honest findings:
     - §00–03 cross-activity learner model: PRESENT functionally — `LearningObservationEntity`
       (cross-session query, 200-row cap), `SkillEvidenceSnapshot` per C1SkillDomain,
       `MasterControlState.skillEvidence`, proficiency gate (count>=2, avg>=70). Caveats:
       no named `LearningEvent` type (MasteryEventEntity/LearningObservationEntity instead),
       9 of §23.2's 12 skills, 200-observation history cap, sufficiency gate in consumers.
-    - §34 controller split: IMPLEMENTED as of 25 Nov — named `SessionController`
-      (`domain/engine/SessionController.kt`), `FlowController` (validated transition
-      table via `validateTransition`) and `ActivityController` exist and are wired into
-      `SessionPlayerScreen`; unit-covered by `SessionInterruptionTest` (restore after
-      interruption is idempotent, stale ids ignored).
-    - §35 entity mapping: IMPLEMENTED as of 25 Nov — declared parent→child relations
+    - §34 controller split: PARTIAL as of 25 Nov — `SessionController`
+      (`domain/engine/SessionController.kt`) exists and is wired into `SessionPlayerScreen`.
+      The 25 Nov wiring audit removed the unused `FlowController` and `ActivityController`
+      stubs; their responsibilities were not extracted from the screen. `SessionInterruptionTest`
+      covers idempotent restore and stale ids, but does not prove a full controller split.
+    - §35 entity mapping: PARTIAL as of 25 Nov — declared parent→child relations
       replace manual joins: `data/local/EntityRelations.kt` defines `LessonWithStages`,
       `AssetWithUsages`, `AdaptiveTaskWithChildren` (@Relation, compile-validated by
       Room) with @Transaction DAO methods (`AuthenticLessonDao.withStages`,
       `ContentAssetDao.withUsages`, `DiagnosticDao.adaptiveTaskWithChildren`).
-      Remaining design note: `UserProfile`/`ThemePreference` intentionally live in
-      DataStore (owner decision 23 Nov); FK constraints deferred — SQLite cannot add
-      FKs via ALTER TABLE and a rebuild migration is not device-tested yet.
-    - "UI renders state, not business logic": MET as of 25 Nov — the session state
-      machine lives in `domain/engine/SessionController.kt` (with FlowController for
-      validated transitions and ActivityController for lifecycle side effects, all
-      wired into SessionPlayerScreen), the pilot stage flow in
-      `domain/engine/StoryAdvancePolicy.kt` (StoryRoute calls it), and week
-      bucketing + evidence rules in `domain/engine/ProficiencyTrendEngine.kt` and
-      `domain/engine/LearningEvidenceRules.kt` (DuInsights only renders).
-    These are real refactor candidates, not new features; statuses stay PARTIAL/NOT ASSESSED.
+      `UserProfile`/`ThemePreference` intentionally live in DataStore; FK constraints are
+      deferred and a rebuild migration is not device-tested.
+    - "UI renders state, not business logic": PARTIAL — `SessionController`,
+      `StoryAdvancePolicy`, `ProficiencyTrendEngine`, and `LearningEvidenceRules` move
+      selected decisions out of composables. `SessionPlayerScreen` and `VisualSessionBeat`
+      still own some state/decision logic; the removed controller stubs did not close that gap.
 
 Device/emulator verification of these changes is still pending; statuses below are bounded
-to the local build/test evidence named here.
+to the dated build/test evidence named in each row.
 
 Second pass 23 Nov 2026 at `a2f07ef` (main), made by Instinct (owner instruction: Instinct changes are dated and labeled; the "Implementation pass" block above and its row updates are by the owner's other tooling, not Instinct): the five primary destinations and four dark accent themes
 landed in `7b79120` + `a2f07ef`; compile and the full unit suite were reported passing by the owner on
 his machine (not log-verified here). Owner decisions 23 Nov: dark-only product (§27.3 descoped), four
 accent themes retained with shared layout/typography/component structure, five primary destinations
 (Roadmap contextual, not a tab). Rows updated: §05, §17, §19, §24, §25, §27, §28, §31, §32, §36, §37.
+The 24 Nov §47 revision temporarily reinstated light mode; the 25 Nov owner decision descoped it
+again. The current theme requirement is dark-only with four accent themes.
 Wording rule from this pass: a missing named class or label is not proof of missing user behavior;
 unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 
@@ -114,7 +114,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Connected learning system, not disconnected exercises | PARTIAL | Session engine connects beats within a session; cross-activity learner model not assessed. |
 | Active over passive; naturalness; context; visual; personalization; evidence; quality | PARTIAL | Principles applied in pilot unit; not yet enforced as a global bar. |
-| B2–C1 targeting | IMPLEMENTED | Content authored at C1 in pilot; 35 units not semantically reviewed. |
+| B2–C1 targeting | IMPLEMENTED | Content authored at C1 in pilot; the remaining unit corpus is not fully semantically/editorially reviewed. |
 | Skills tracked independently when evidence exists | IMPLEMENTED (25 Nov) | Cross-activity skill evidence aggregates `MasteryEventEntity` + `LearningObservationEntity` + error patterns + SRS into a per-skill model with proficiency gate (count>=2, avg>=70); pinned by `CrossActivitySkillModelTest`. |
 
 ## 04 Core learning engine (loop)
@@ -125,7 +125,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Five destinations: Heute, Entdecken, Sprechen, Fortschritt, Profil | IMPLEMENTED | Code audit 23 Nov at a2f07ef: five primary destinations in MainActivity.topDestinationsFor + DockNav (7b79120); Roadmap contextual, not a sixth tab. Owner-reported compile/unit pass; on-device behavior unverified. |
+| Five destinations: Heute, Entdecken, Üben, Coach, Profil | IMPLEMENTED | §47 destination update: `UebenHubScreen` and `CoachHubScreen` are the primary hubs; Sprechen/Fortschritt are contextual routes. Device behavior remains only partially verified. |
 | Session survives navigation/interruption | VERIFIED | Force-stop/restart resume verdict PASS in device smoke (persist_verdict). |
 | Predictable nav, no duplicates, no interruption | PARTIAL | Code audit 23 Nov at a2f07ef: single NavHost; dock has the five primary destinations; roadmap/profile routes contextual; no duplicate routes found. Interruption restore now unit-tested (`SessionInterruptionTest`, 25 Nov: resume without loss/double-count, stale ids ignored); still NOT verified on a real device. |
 
@@ -174,25 +174,25 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 11 Real-media engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Authentic podcasts/articles/videos | PARTIAL | CORRECTION 24 Nov: the 22 Nov "verified live" check confirmed that feed URLs answered HTTP 200, not that the app could load them. Deutschland3000 (1.65 MB) and SWR2 Wissen (3.18 MB) were rejected by the app's 1 MB feed limit in Entdecken. Fix on branch fix/source-loading-nov24: feeds over 1 MB are cut at the 60th item (hard cap 8 MB); unit-tested and CI green, NOT yet checked on a device. Earlier text: 5 podcast feeds verified live 22 Nov; native article reader + article/video catalog formats exist (`GermanResourceFormat`), video opens at source via URI. A dedicated VIDEO session beat (beyond external open) still GAP within row. **UPDATED 24 Nov 2026 (Instinct):** `PodcastRssClient.feedForId` now nullable with strict `requireFeedForId` variant so unknown/empty mission feed ids fail honestly instead of throwing an uncaught exception; `fetchEpisodes` returns `Result.failure` with a clear message. `VisualSessionBeat` "ECHTES HÖRVERSTEHEN" badge now appears only when `authenticityVerified && audioUrl.isNotBlank()`, otherwise "HÖRVERSTEHEN (externer Feed)" with a no-audio note. |
-| Player: title/source/duration/seek/speed/segments | PARTIAL | Player card exists with progress + speed; seekToMs/seekByMs present in HybridC1AudioController (code audit 23 Nov); segments NOT ASSESSED. |
-| Podcast stream actually plays | IMPLEMENTED | Playback probe (real fetch/decode/play, position must advance) wired into device smoke; first run failed on a harness ABI issue, re-run pending at writing. |
-| Transcript readable, tappable words | VERIFIED (pilot) | Cue-synced tappable transcript; tap precision test green. |
-| Listening workflow steps | PARTIAL | Blind/notes/transcript phases exist; full workflow flexible, NOT ASSESSED. |
+| Authentic podcasts/articles/videos | PARTIAL | Current bundle check (25 Nov): all 36 lesson entries have reviewed transcript status and `keyTerms`, but only 21/36 have direct `audioUrl`; 15 remain page-only for direct streaming. `PublisherMediaPage` embeds approved publisher pages in-app, but this does not guarantee the page contains playable audio and cannot supply audio to Whisper. Direct-audio playback/local Whisper requires an accessible audio URL; the model is consent-gated and local processing is limited to 10 minutes. Explore captions remain curated separately; lesson video pages now have an in-app publisher-player surface, but no lesson video transcript is implied. Article reader/cache exists; licensed-source breadth and end-to-end reading quality remain open. |
+| Player: title/source/duration/seek/speed/segments | PARTIAL | Direct-audio player has seek slider, ±10-second jumps, 0.75–1.45× speed, transcript-cue seek, and bounded replay for curated segment ranges. Page-only entries use embedded publisher pages; control parity depends on the publisher. Real-device playback/segment verification remains pending. |
+| Podcast stream actually plays | VERIFIED (bounded physical-device probe) | 25 Nov 2026: `PodcastPlaybackProbeTest` fetched and streamed a live Moove RSS episode on the Galaxy S23 Ultra (SM-S918B, Android 17/API 37); playback started and position advanced. Audible output was not captured. |
+| Transcript readable, tappable words | VERIFIED (bounded physical-device probe) | Existing cue/tap pilot checks plus 25 Nov `PodcastTranscriptPlayerDeviceTest`: local cached-transcript notice/provenance rendered and a word tap forwarded the expected text/source. The physical-device UI test used a synthetic local cache, not a publisher transcript or live Whisper output. |
+| Listening workflow steps | PARTIAL | Direct-episode player now offers optional Hören/Fragen/Transkript/Zusammenfassen/Argumente/Reagieren modes without enforcing an order; reviewed questions record first-choice results, while free responses are explicitly ungraded. Shadowing/reconstruction exist in SpeakHomeScreen. Page-only playback, complete source coverage, adaptive feedback, and real-device interruption/segment QA remain open. |
 | No fabricated sources/transcripts | VERIFIED (scope: podcast facts) | Quiz facts checked against own transcription of the actual episode. |
 
 ## 12 Entdecken
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Categories, filters, rich cards, actions (save/resume/discuss) | PARTIAL | Podcast discovery exists; full library GAP/NOT ASSESSED. |
-| Verification states DISCOVERED→VERIFIED→AVAILABLE→EXPIRED | PARTIAL | Feeds carry verified-live notes; formal state model GAP. |
+| Verification states DISCOVERED→VERIFIED→AVAILABLE→EXPIRED | PARTIAL | `ResourceVerificationState` exists and is tested; not every resource/source is populated and verified end-to-end. |
 
 ## 13 Reading engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 24 Nov: article parsing crashed on structured data without an @type (NullPointerException shown to the user as "Nicht als Volltext verfuegbar"); fixed in NativeArticleRepository with two regression tests, CI green, not yet checked on a device or against the specific article that failed. 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
 | Tap-word contextual panel (collocations/register/synonyms/mistakes) | PARTIAL | Tap lookup exists (precision verified); panel depth NOT ASSESSED. |
-| Comprehension question types (11 listed) | PARTIAL | Subset exists in beats. 23 Nov WS06: standalone reading library grew 6→8 passages (7 domains, new: PSYCHOLOGY_SOCIETY editorial 627 w, ENVIRONMENT_URBAN reportage 734 w), each with 6 tasks incl. IMPLICIT_MEANING, AUTHOR_TONE, VOCABULARY_IN_CONTEXT, TEXT_STRUCTURE, CROSS_TEXT_SYNTHESIS; honest KI-generiert source labels (no fabricated publishers/URLs). Library still 100% original/fictional by design — real licensed texts remain a human content decision. |
+| Comprehension question types (11 listed) | PARTIAL | Structural audit covers all 36 unit readings: 600–858 words, 3–4 questions each, valid unique options, correct-index/explanation checks, and reader/adaptive-pool mapping (`C1ContentExpansionIntegrityTest.substantialUnitReadingsAndEveryQuestionReachTheReaderAndQuizPool`). This does not certify semantic answer/evidence alignment or the full 11-type distribution. The standalone library has 8 passages across 7 domains with six task types per passage; it remains original/fictional by design, so real licensed texts remain a human content decision. |
 
 ## 14 Vocabulary engine
 | Requirement | Status | Evidence / note |
@@ -206,14 +206,14 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Content variety incl. colloquial/regional | PARTIAL | Podcast feeds (5) span categories; content audit 23 Nov found colloquial/regional coverage in units (Swabian dialogue in s2-summarise listening). |
-| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | 23 Nov depth pass: shadowing wired into `SpeakHomeScreen.ListeningCard` (`SentenceShadowingDeck` with karaoke/repeat/self-check); reconstruction added (`ListeningReconstructionEngine` gap-fill from authentic transcript turns) + 3 tests. Segment navigation still GAP within row. |
-| Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | Comprehension probes exist; full set GAP. |
+| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | `PodcastPlayerCard` now provides blind-first listening, transcript mode, cue seek, ±10-second jumps, speed control, and bounded replay for curated segment ranges. Shadowing remains in `SpeakHomeScreen.ListeningCard`; reconstruction uses authentic transcript turns via `ListeningReconstructionEngine`. Direct-audio/device reliability and parity on publisher-page fallback remain unverified. |
+| Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | The player offers optional content-grounded questions, ungraded summary/argument/response prompts, and no forced sequence; shadowing/reconstruction exist separately. Automatic evaluation, adaptive activity selection, and full activity-type coverage remain open. |
 
 ## 16 Speaking engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. |
-| Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL | ASR (on-device whisper) + AI evaluation exist; prioritized 1–2 issue feedback and reformulation loop NOT ASSESSED. |
+| Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. 25 Nov device smoke rendered discussion, simulation, and naturalness-coach surfaces; interaction depth remains unverified. |
+| Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL | On-device ASR, AI evaluation and the prioritized reformulation loop exist (`SpeakingReformulationLoop`); transfer quality, live-AI reliability, microphone permissions, and the full device journey remain unverified. |
 | Generated voice playback (TTS) | VERIFIED (runtime, key-holder) | 23 Nov runtime pass with owner-supplied Gemini key: `gemini-3.8-flash-tts` via the app's exact `/v1beta/interactions` request shape returned HTTP 200 in 3.6 s — valid `audio/wav` 261,148 bytes / 5.4 s German speech (confirmed with ffprobe). Text-model accuracy checked alongside: full DiagnosticController orchestration prompt returned contract-valid JSON (pillar tiers 1–4, valid prune IDs, 2 probes with in-range correctIndex) in 45.3 s, within the app's 90 s read timeout (GeminiApiClient.kt:45); German C1 register judgment PASS in 16.3 s. Caveat at the time: default `TEXT_MODEL` gemini-3.8-flash was 503-capacity-throttled; checks passed on gemini-3.5-flash with no client fallback. **UPDATED 24 Nov 2026 (Instinct):** `GeminiApiClient.kt` now has `withTextFallback()` for text (503/429 retry to `TEXT_MODEL_FALLBACK`) and `ttsFallbackChain()` + `generateSpeechWithModel()` so `generateSpeech()` retries TTS on the `TTS_MODEL_FALLBACK` model (`gemini-3.5-flash-tts`). Full conversational playback loop still needs a real device (§40). |
 
 ## 17 Writing engine
@@ -224,14 +224,14 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 18 Grammar engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Topic coverage (16 listed) | PARTIAL | 23 Nov depth pass: 6 visual modules now include Relativsatz + Passiv/Partizipialkonstruktionen (added to Nominalisierung, Konjunktiv, Satzklammer, Kollokationen, Modalpartikeln, Rhetorik). Asset grep finds 14/16 topics in content; Adjektivdeklination and Verben-mit-Präpositionen not distinct. **UPDATED 24 Nov 2026 (Instinct):** `C1CurriculumRepository.getModuleForPillar` now rotates deterministically across all modules of a pillar and `VisualSessionBeat` falls back to `getModulesForPillar` by beat-id hash — `mod_relativsatz` and `mod_passiv` are now reachable instead of being shadowed by `mod_satzgefuege`. Checkpoint evidence recording was already wired via `recordSlideSeen`→`recordVisualSlideProgress`. Full 16-topic coverage still PARTIAL. |
+| Topic coverage (16 listed) | PARTIAL | Distinct modules now exist for `Adjektivdeklination` and `Verben mit Präpositionen`; the latter covers verb/preposition/case pairings, da-/wo-compounds, and argument use with checkpoints. Deterministic rotation exposes modules within the pillar; `DailySessionLoopMilestoneTest` checks both topics and module rotation. Full editorial coverage and application of all 16 listed topics across the curriculum remain to be audited. |
 | Visual learning cycle RECOGNIZE→…→RETRIEVE | VERIFIED (pilot) | Diagrams, transformations, color roles green in screenshots/frames. |
 
 ## 19 Discussion engine / 20 Situational simulation
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Argumentation competence set; multi-perspective topics | PARTIAL | Argumentation/negotiation/de-escalation scenarios exist as unit beats (content audit 23 Nov); no dedicated discussion engine found — absence of the named engine is not proof of missing user behavior; coverage unverified. |
-| Scenario structure with dynamic characters | NOT ASSESSED | No ScenarioCharacter/dynamic-simulation engine found in code audit 23 Nov; likely GAP, kept as not assessed pending spec mapping. |
+| Argumentation competence set; multi-perspective topics | PARTIAL | `DiscussionEngine` provides curated topics and argument moves and is wired in `SpeakHomeScreen`; full competence coverage and learner-outcome validation remain open. |
+| Scenario structure with dynamic characters | PARTIAL | `SimulationEngine` provides curated scenarios/turn scripts; AI generation has curated fallback. Dynamic adaptation and full device interaction are not yet verified. |
 
 ## 21 Visual learning system
 | Requirement | Status | Evidence / note |
@@ -255,7 +255,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Skills dashboard (10 dimensions) | NOT ASSESSED | |
-| Insights: strengths/weaknesses/trends/recommendations | IMPLEMENTED (25 Nov) | `ProgressionReportEngine` (pure, `domain/engine/ProgressionReportEngine.kt`): confidence-weighted weekly buckets, least-squares slope with R² noise gate (UNORDERED instead of fake trends), momentum-based "was hält dich auf?" pick, effort-without-movement flag, honest German caveats for thin evidence. Room→engine bridge `ProgressionReportMapper`; windowed DAO query `getScoredLearningObservationsInWindow`; `ProfileScreen.ProgressionCard` renders it. Pinned by `ProgressionReportEngineTest` (7 tests) + `ProgressionReportMapperTest` (4 tests). Weekly report itself remains wired (see below). | 23 Nov: weekly report IS wired — MainViewModel.weeklyProgressReport (from DiagnosticController.weeklyProgressReport) is collected in MainActivity and rendered by FortschrittScreen.WeeklyProgressCard (skill deltas, valid-assessment count, transfer demonstrations, no-evidence skills, honest note). Re-confirmed in the implementation pass. Broader trends/recommendations coverage still unverified. |
+| Insights: strengths/weaknesses/trends/recommendations | IMPLEMENTED (25 Nov, code/tests) | `ProgressionReportEngine` provides confidence-weighted weekly buckets, an R² noise gate, an evidence-based focus, and thin-data caveats; `ProgressionReportMapper` and the windowed DAO feed `ProfileScreen.ProgressionCard`. `LearningInsightEngine` also feeds a separate insight card on Fortschritt. Pinned by 7 engine and 4 mapper tests; physical-device presentation remains unverified. |
 | Never invent proficiency percentages | PLANNED AUDIT | Current progress displays not yet audited against this rule. |
 
 ## 25 Profile / 26 Brand
@@ -268,16 +268,16 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Dark palette #101214 / #D5FF55 etc. | VERIFIED | Obsidian/editorial-white/lime system in use; frames inspected. |
-| Light palette | SUPERSEDED → IMPLEMENTED | 23 Nov dark-only decision was superseded by owner 24 Nov (§47.13). `lightVibePalette()` is now reachable via `ThemeMode` Dark/Light/System; see §47 row. |
+| Light palette | DESCOPED | Owner decision 25 Nov restores dark-only; §47.13 is descoped. The 24 Nov implementation note is historical, not the current requirement. |
 | Typography Manrope/Inter + serif | PARTIAL | Spectral serif in use; UI family mapping NOT ASSESSED. |
 | Spacing/radius/shadow/icon/button/card/animation tokens | PARTIAL | Design system exists; token audit not done. |
 
 ## 28 Theme system
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| 4 themes (Standard lime, Safran, Zinnober, Lagune), instant, persistent | IMPLEMENTED | Code audit 23 Nov at a2f07ef: four dark accent themes (Standard/acid-lime, Safran/saffron, Zinnober/vermilion, Lagune/cyan) sharing layout/typography/structure; accent selection in ProfileScreen. Instant switch, persistence and on-device rendering unverified. |
+| 4 themes (Standard lime, Safran, Zinnober, Lagune), instant, persistent | IMPLEMENTED | Four dark accent themes share layout/typography/structure; ProfileScreen exposes accent selection. `ThemeSwitchDeviceTest` on 25 Nov selected Lagune and confirmed UI settling under 5s; persistence after relaunch and frame-level performance remain unverified. |
 | Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
-| Theme accessibility checks | PARTIAL | 23 Nov P2 pass: contrast audit (`docs/qa/theme-accessibility-audit.md`) — all text/UI pairs pass AA (most AAA); color is never the sole carrier of meaning (icons+labels). Color-blindness review documented. Remaining: reduced-motion wiring (preference persists but isn't consumed), TalkBack order/labels, touch targets, font scaling — §40 device QA. |
+| Theme accessibility checks | PARTIAL | Contrast and color-blindness audits are documented; reduced-motion is consumed by shared animation surfaces. Full screen coverage, TalkBack order/labels, touch-target verification and large-font physical-device QA remain open. |
 
 ## 29 Screen-by-screen visuals
 | Requirement | Status | Evidence / note |
@@ -287,9 +287,9 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 30 Content quality
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Linguistic validation of all content | PARTIAL | Semantic audit 23 Nov: all 35 units reviewed (quiz grounding, German grammar, deck microCheck/puzzle); 1 numeric inconsistency found and fixed (unit s2-summarise); 3 minor style notes logged. Podcast facts verified separately. |
-| Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Pilot media quiz answers fact-checked; content audit 23 Nov: all quiz correctOptions grounded in their reading texts across 35 units; difficulty calibration not measured. |
-| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Podcast facts verified; content audit 23 Nov: all 35 units carry the KI-generiert provenance label, no external-source fabrication found; units authored at C1 register. |
+| Linguistic validation of all content | PARTIAL | The cited 23 Nov semantic audit covered a 35-unit snapshot; the current bundle has 36 units. The new/changed content needs the same audit, and native-editorial/device review remains open. |
+| Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Quiz grounding was checked in the cited 35-unit audit and media quizzes were separately curated; the current 36-unit corpus and difficulty calibration have not been fully re-audited. |
+| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded, but 15/36 lesson entries still lack direct audio and the current corpus has not had a fresh full authenticity/level audit. |
 
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
@@ -301,15 +301,15 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Kotlin/Compose/M3/MVVM/Coroutines/Flow/Room | VERIFIED | Codebase stack; builds green. |
 | Hilt, Navigation Compose, DataStore, Media3, WorkManager, Retrofit/OkHttp | PARTIAL | 23 Nov implementation pass: **Hilt 2.60.1 added** (`GermanC1App` @HiltAndroidApp, `di/AppModule` provides AppDatabase, MainViewModel @HiltViewModel, MainActivity @AndroidEntryPoint); **WorkManager added** for reminders. Navigation Compose 2.8.9 + OkHttp in use. **DataStore 1.1.7 added (23 Nov 2026 pass): all user preferences migrated to DataStore** (`data/settings/AppPreferenceStores.kt`: content/commander/onboarding/session/reader/drafts stores, each with automatic SharedPreferences migration; `gemini_credentials` stays on SharedPreferences by design — Keystore-backed, synchronous callers per §38). Media3/Retrofit remain descoped (OkHttp is the HTTP client; MediaPlayer+MediaCodec retained for PCM-level VAD/ASR/waveform) — owner decision if spec is strict. |
-| Session/Flow/Activity controller split; idempotent completion; validated transitions | IMPLEMENTED | Instinct, 24 Nov 2026: named classes now exist — `domain/engine/SessionController.kt` (active beat, completed/skipped ids, pause/hint idempotent `completeBeat()`/`skipBeat()`), `FlowController.kt` (pure `nextBeatId`/`validateTransition`/`isStintDone`/`etaMinutes`), `ActivityController.kt` (session lifecycle side-effect interface). `SessionPlayerScreen` now delegates instead of embedding a state machine. Build + 500 unit tests green. Device feel unverified. |
-| Data model entities as specified | PARTIAL | Room schema exists; entity mapping pending. |
-| UI renders state, no business logic in UI | PARTIAL | Instinct, 24 Nov 2026: session state machine removed from `SessionPlayerScreen` into `SessionController`/`FlowController`; composable renders state only. `DuInsights` delegates week bucketing to `ProficiencyTrendEngine`, `StoryRoute` delegates advance decisions to `StoryAdvancePolicy`. Residual presentation-stage state remains in `VisualSessionBeat` (lower priority). |
+| Session/Flow/Activity controller split; idempotent completion; validated transitions | PARTIAL | `SessionController` is wired and interruption behavior is unit-tested. `FlowController`/`ActivityController` were removed as unused stubs on 25 Nov; some transition/lifecycle logic remains in `SessionPlayerScreen`. |
+| Data model entities as specified | PARTIAL | Room relations (`LessonWithStages`, `AssetWithUsages`, `AdaptiveTaskWithChildren`) and transactional DAO methods exist; foreign-key constraints remain deferred and migration/device behavior is not verified. |
+| UI renders state, no business logic in UI | PARTIAL | Selected state/evidence decisions are in domain engines, but session and presentation-stage logic remains in `SessionPlayerScreen`/`VisualSessionBeat`; this is not fully achieved. |
 
 ## 36 AI architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Provider abstraction, model-per-task, retries, rate limits, cost tracking, timeouts | IMPLEMENTED | 23 Nov P2 pass: `ai/AIProvider.kt` gains **429 rate-limit handling** (Retry-After parsing, capped backoff), **structured-output validation** hook on `AIRequest.validate` (failed validation is retried, not accepted), and **multi-provider routing** via `AIProviderRegistry` (`providerId` on `AIRequest`, default "gemini"). Covered by `AIProviderTest` (5 tests). Additional providers still need to be registered. |
-| TTS request/response contract | VERIFIED (static) | Matches current Google speech-generation docs; runtime blocked (see §16). |
+| TTS request/response contract | VERIFIED (bounded runtime) | One owner-key runtime probe returned valid German WAV audio; model fallback exists. Repeated reliability and the complete conversational playback loop remain unverified on a real device (§16/§40). |
 | Validation of AI outputs | PARTIAL | Structured parsing + error surfacing exist; systematic validation NOT ASSESSED. |
 | Failure handling preserves progress | VERIFIED (one instance) | Story silent-stall fixed; systematic audit pending. |
 | No secret keys in APK; secure backend for keys | PARTIAL / OWNER DECISION | Test install carries no key; user's key encrypted on device only. Backend key holding needs research + owner approval; not started. |
@@ -333,10 +333,10 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 40 Testing strategy
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Unit tests (engine, SRS, state, validation, theme) | VERIFIED (scope: current suites) | Unit + lint green on head 1568cdf. |
-| Integration tests (DB, repo, AI, session, audio, nav, persistence) | PARTIAL | Room instrumented test + session tests; breadth pending. |
-| UI/E2E (first-run→session→interrupt→resume→review→recover) | PARTIAL | Emulator smoke walks route + restart; seeded full E2E route GAP. |
-| Real-device testing (audio, voice, media, performance, permissions) | BLOCKED | Needs an authorized device route (owner's phone pass or approved alternative). Emulator insufficient per spec. |
+| Unit tests (engine, SRS, state, validation, theme) | VERIFIED (scope: current suites) | 25 Nov 2026 worktree: `:app:testDebugUnitTest` — 653 tests, 0 failures/errors, 46 skipped; `:app:lintDebug` passed. |
+| Integration tests (DB, repo, AI, session, audio, nav, persistence) | PARTIAL | 25 Nov physical-device run: 8/8 instrumented tests passed on a Galaxy S23 Ultra (SM-S918B, Android 17/API 37), covering in-memory DAO paths, live podcast streaming, synthetic cached-audio/transcript UI, speaking-surface rendering, theme recomposition, and weakness-review UI. On-disk migrations, live AI, real Whisper, and the full persistence journey remain unverified. |
+| UI/E2E (first-run→session→interrupt→resume→review→recover) | PARTIAL | Physical smoke covers Üben navigation, speaking cards, theme recomposition, and seeded weakness-review rendering. It does not cover first-run, a complete scored session, interruption/resume, or recovery. |
+| Real-device testing (audio, voice, media, performance, permissions) | PARTIAL | Authorized physical-device evidence recorded 25 Nov 2026: live podcast playback progress and bounded UI probes passed on SM-S918B/Android 17/API 37. Voice/microphone permissions, audible output, performance targets, offline handling, and accessibility remain pending; see `device-checklist.md`. |
 
 ## 41 Progressive personalization & diagnostic system (revised per owner decision 23 Nov; section rewrite by Instinct, 23 Nov 2026)
 | Requirement | Status | Evidence / note |
@@ -379,18 +379,18 @@ Vision statement; realized through the sections above. No separate implementatio
 ## 47 UX & Visual Redesign (owner 24 Nov 2026)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| §47.1 Five destinations: Heute, Entdecken, Üben, Coach, Profil (Sprechen/Fortschritt replaced) | IMPLEMENTED | 24 Nov 2026 (Instinct): dock labels Üben/Coach with `ROUTE_UBEN`/`ROUTE_COACH` primary destinations; new `UebenHubScreen` and `CoachHubScreen`; old speak/progress routes kept as sub-screens. `dockRouteFor` updated; device tests click through the Üben hub. |
+| §47.1 Five destinations: Heute, Entdecken, Üben, Coach, Profil (Sprechen/Fortschritt replaced) | IMPLEMENTED | 24 Nov 2026 (Instinct): dock labels Üben/Coach with `ROUTE_UBEN`/`ROUTE_COACH` primary destinations; new `UebenHubScreen` and `CoachHubScreen`; old speak/progress routes kept as sub-screens. 25 Nov physical UI tests navigated Üben → spontaneous speaking and rendered the practice surfaces; the other destinations and full navigation-retention behavior were not covered by this run. |
 | §47.2–47.3 Editorial Intelligence identity + navigation behavior (scroll retention, persistent bottom nav, hidden in immersive) | NOT ASSESSED | Design rules adopted; audit pending. |
 | §47.4 Heute editorial dashboard (hero ≈40%, resume, coach insight, review, editorial, weekly) | IMPLEMENTED | 24 Nov 2026 (Instinct): hero + resume + coach insight + review + "Entdecke etwas Neues" editorial strip (≤2 cards) + weekly insight; duration picker aligned to 15/25/35/45/60. |
 | §47.5 Entdecken editorial library (categories, 3 content formats, 7 filters, save) | PARTIAL | ExploreScreen has tabs (Magazin/Artikel/Videos/Podcasts/Abgeschlossen), save, study cards, editorial featured block. 25 Nov: added §47.5-backed Thema (sourceTags) and Quelle (sourceName) filter pills (`ExploreScreen.kt`, second filter row). Schwierigkeit/Dauer filters remain unbuildable: GermanLearningResource has no difficulty or duration fields — needs content data before they can exist. |
 | §47.6 Üben practice hub | IMPLEMENTED | `UebenHubScreen`: spontaneous speaking lead + Hören/Lesen/Dialoge/Schreiben/Sprachgefühl categories, each opening the relevant surface immediately. |
 | §47.7 Coach adaptive intelligence center (Rückblick/Lernprofil/Lernplan/Gespräch) | IMPLEMENTED | `CoachHubScreen`: four sections using real `coachDebrief`, `decisionFeed`, `skillEvidence`, `nextStintPreviewTitles`; no invented assessments. |
 | §47.8–47.9 Immersive session layouts + debrief ending | IMPLEMENTED | 24 Nov 2026: `ThemedSessionWrapper.SessionHeader` now renders DEINE SESSION + phase label + NN/07 position + profile pill + session objective from beat metadata; duration picker aligned to planner budgets. |
-| §47.10 Profil library + settings + 4 style presets | IMPLEMENTED | 24 Nov 2026: "Meine Bibliothek" section (Wortschatz/Lesezeichen/Verlauf/Notizen/Wiederholung) distinct from settings; 4 accent presets + Appearance Dark/Light/System. |
+| §47.10 Profil library + settings + 4 style presets | IMPLEMENTED | "Meine Bibliothek" is distinct from settings; four accent presets share the dark-only interface. |
 | §47.11–47.12 Shared components + motion 150–250 ms, reduced motion | PARTIAL | Ds* component system + reduced-motion support exist; full token spec/audit pending. |
-| §47.13 Light mode (warm paper/ivory/charcoal, Dark/Light/System) | IMPLEMENTED | 24 Nov 2026 (Instinct): `ThemeMode` (SYSTEM/DARK/LIGHT) persisted via `ContentPrefs.THEME_MODE`; `lightVibePalette()` warm paper/ivory/charcoal + controlled accent; `GermanC1Theme(darkTheme=...)` resolves System via `isSystemInDarkTheme()`; Appearance pills in Profil. Default stays dark. 4 unit tests green. |
+| §47.13 Light mode (warm paper/ivory/charcoal, Dark/Light/System) | DESCOPED | Owner decision 25 Nov 2026 restores dark-only. The 24 Nov implementation is not a product requirement; see `docs/MASTER-SPEC.md` and `docs/README.md`. |
 | §47.14–47.15 Density rules, final menu map, 5-phase roadmap | ADOPTED | Requirements recorded; execution sequencing pending. |
 
 ---
-Prepared 23 November 2026, updated 24 November 2026. This document rates only what it names; "NOT ASSESSED" means
+Prepared 23 November 2026; reconciled 25 November 2026. This document rates only what it names; "NOT ASSESSED" means
 exactly that. Update rule: a status changes only with the proof named in the row.

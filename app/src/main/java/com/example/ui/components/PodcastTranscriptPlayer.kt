@@ -3,10 +3,13 @@ package com.example.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Slider
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,13 +21,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.audio.HybridC1AudioController
@@ -43,6 +50,7 @@ import com.example.audio.PodcastRssClient
 import com.example.audio.PublishedTranscript
 import com.example.audio.WhisperRecognizer
 import com.example.domain.model.MediaImmersionMission
+import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsLinearProgress
@@ -76,6 +84,7 @@ private fun formatMs(ms: Int): String {
  *   is stated plainly, and a refusal shows the honest reason.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun PodcastPlayerCard(
     mission: MediaImmersionMission,
     audioController: HybridC1AudioController,
@@ -85,7 +94,10 @@ fun PodcastPlayerCard(
     segmentStartSec: Int = -1,
     segmentEndSec: Int = -1,
     highlightedWords: List<String> = emptyList(),
-    episodeOverride: PodcastEpisodeItem? = null
+    episodeOverride: PodcastEpisodeItem? = null,
+    workflowQuestions: List<MediaQuizQuestion> = emptyList(),
+    onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit = {},
+    showWorkflowControls: Boolean = episodeOverride != null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -119,6 +131,28 @@ fun PodcastPlayerCard(
     val isPlaying = isActive && audioController.isPlaying
     val positionMs = if (isActive) audioController.positionMs else 0
     val durationMs = if (isActive) audioController.durationMs else 0
+    var seekPositionMs by remember(episode?.audioUrl) { mutableFloatStateOf(0f) }
+    var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
+    var segmentLoopEndMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
+    var workflowMode by remember(episode?.audioUrl) { mutableIntStateOf(0) }
+    var summaryDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    var argumentDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    var evidenceDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    var counterDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    var responseDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    val selectedAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
+    val firstAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
+    var workflowQuizReported by remember(episode?.audioUrl) { mutableStateOf(false) }
+
+    LaunchedEffect(positionMs, isSeeking) {
+        if (!isSeeking) seekPositionMs = positionMs.toFloat()
+    }
+    LaunchedEffect(isActive, isPlaying, positionMs, segmentLoopEndMs) {
+        if (segmentLoopEndMs > 0 && isActive && positionMs >= segmentLoopEndMs) {
+            segmentLoopEndMs = -1
+            audioController.pause()
+        }
+    }
 
     var transcriptState by remember(episode?.audioUrl) { mutableStateOf<TranscriptUi>(TranscriptUi.Loading) }
     var reloadTick by remember { mutableIntStateOf(0) }
@@ -245,6 +279,20 @@ fun PodcastPlayerCard(
                         progress = if (durationMs > 0) (positionMs / durationMs.toFloat()).coerceIn(0f, 1f) else 0f,
                         mood = DsMood.PRIMARY
                     )
+                    Slider(
+                        value = seekPositionMs.coerceIn(0f, durationMs.coerceAtLeast(0).toFloat()),
+                        onValueChange = {
+                            isSeeking = true
+                            segmentLoopEndMs = -1
+                            seekPositionMs = it
+                        },
+                        onValueChangeFinished = {
+                            audioController.seekToMs(seekPositionMs.toInt())
+                            isSeeking = false
+                        },
+                        valueRange = 0f..durationMs.coerceAtLeast(1).toFloat(),
+                        enabled = isActive && durationMs > 0
+                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -260,6 +308,37 @@ fun PodcastPlayerCard(
                             color = palette.textSecondary
                         )
                     }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(
+                            onClick = {
+                                segmentLoopEndMs = -1
+                                audioController.seekByMs(-10_000)
+                            },
+                            enabled = isActive && durationMs > 0
+                        ) { Text("−10 s") }
+                        TextButton(
+                            onClick = {
+                                segmentLoopEndMs = -1
+                                audioController.seekByMs(10_000)
+                            },
+                            enabled = isActive && durationMs > 0
+                        ) { Text("+10 s") }
+                        val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
+                        TextButton(
+                            onClick = {
+                                val currentIndex = speeds.indexOfFirst {
+                                    kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f
+                                }.coerceAtLeast(0)
+                                audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
+                            }
+                        ) {
+                            Text("Tempo ${"%.2f".format(audioController.playbackSpeed)}×")
+                        }
+                    }
                     DsGlowButton(
                         text = when {
                             isPlaying -> "Pause"
@@ -269,10 +348,13 @@ fun PodcastPlayerCard(
                         onClick = { audioController.togglePodcastStream(episode) },
                         mood = DsMood.PRIMARY
                     )
-                    if (segmentStartSec >= 0 && segmentEndSec > segmentStartSec && episode != null) {
+                    if (segmentStartSec >= 0 && segmentEndSec > segmentStartSec) {
                         DsGlowButton(
-                            text = "Segment erneut hören ($segmentStartSec–$segmentEndSec s)",
-                            onClick = { audioController.playPodcastFrom(episode, segmentStartSec * 1000) },
+                            text = "Ausschnitt abspielen ($segmentStartSec–$segmentEndSec s)",
+                            onClick = {
+                                segmentLoopEndMs = segmentEndSec * 1000
+                                audioController.playPodcastFrom(episode, segmentStartSec * 1000)
+                            },
                             mood = DsMood.SECONDARY
                         )
                         Text(
@@ -286,6 +368,166 @@ fun PodcastPlayerCard(
                             text = audioController.errorMessage ?: "",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.accentFor(DsMood.DANGER)
+                        )
+                    }
+                }
+            }
+        }
+
+        if (showWorkflowControls) {
+            DsCard {
+                DsSectionHeader(title = "Hörweg – frei wählbar")
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                ) {
+                    listOf("Hören", "Fragen", "Transkript", "Zusammenfassen", "Argumente", "Reagieren")
+                        .forEachIndexed { index, label ->
+                            TextButton(onClick = { workflowMode = index }) {
+                                Text(
+                                    text = label,
+                                    color = if (workflowMode == index) {
+                                        palette.accentFor(DsMood.PRIMARY)
+                                    } else {
+                                        palette.textSecondary
+                                    }
+                                )
+                            }
+                        }
+                }
+                when (workflowMode) {
+                    0 -> Text(
+                        "Höre zuerst ohne Transkript. Du kannst direkt springen, pausieren oder schwierige Ausschnitte wiederholen.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    1 -> {
+                        if (workflowQuestions.isEmpty()) {
+                            Text(
+                                "Für diese Folge liegt keine redaktionell geprüfte Frage vor.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        } else {
+                            workflowQuestions.forEachIndexed { questionIndex, question ->
+                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                    Text(
+                                        question.question,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textPrimary
+                                    )
+                                    question.options.forEachIndexed { optionIndex, option ->
+                                        val chosen = selectedAnswers[questionIndex] == optionIndex
+                                        val correct = optionIndex == question.correctIndex
+                                        Surface(
+                                            shape = RoundedCornerShape(10.dp),
+                                            color = when {
+                                                selectedAnswers[questionIndex] == null -> palette.elevatedSurface
+                                                correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
+                                                chosen -> palette.warningRed.copy(alpha = 0.14f)
+                                                else -> palette.elevatedSurface
+                                            },
+                                            border = BorderStroke(
+                                                1.dp,
+                                                when {
+                                                    selectedAnswers[questionIndex] == null -> palette.borderStroke
+                                                    correct -> palette.tertiaryAccent
+                                                    chosen -> palette.warningRed
+                                                    else -> palette.borderStroke
+                                                }
+                                            ),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .testTag("pilot_media_quiz_${questionIndex}_${optionIndex}")
+                                                .clickable {
+                                                    if (selectedAnswers[questionIndex] == null) {
+                                                        selectedAnswers[questionIndex] = optionIndex
+                                                        firstAnswers[questionIndex] = optionIndex
+                                                        if (
+                                                            !workflowQuizReported &&
+                                                            firstAnswers.size == workflowQuestions.size
+                                                        ) {
+                                                            onWorkflowQuizResult(
+                                                                firstAnswers.mapValues { (index, answer) ->
+                                                                    answer == workflowQuestions[index].correctIndex
+                                                                }
+                                                            )
+                                                            workflowQuizReported = true
+                                                        }
+                                                    }
+                                                }
+                                        ) {
+                                            Text(
+                                                text = option,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = palette.textPrimary,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                            )
+                                        }
+                                    }
+                                    if (selectedAnswers[questionIndex] != null) {
+                                        Text(
+                                            question.explanation,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = palette.textSecondary
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    3 -> {
+                        OutlinedTextField(
+                            value = summaryDraft,
+                            onValueChange = { summaryDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Kernaussage in eigenen Worten") },
+                            supportingText = {
+                                Text("Deine Zusammenfassung wird nicht automatisch bewertet.")
+                            },
+                            minLines = 3
+                        )
+                    }
+                    4 -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        Text(
+                            "Halte die Position, einen hörbaren Beleg und eine Gegenposition fest.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        OutlinedTextField(
+                            value = argumentDraft,
+                            onValueChange = { argumentDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Position oder Argument") },
+                            minLines = 2
+                        )
+                        OutlinedTextField(
+                            value = evidenceDraft,
+                            onValueChange = { evidenceDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Beleg aus dem Gehörten") },
+                            minLines = 2
+                        )
+                        OutlinedTextField(
+                            value = counterDraft,
+                            onValueChange = { counterDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Einwand oder Gegenposition") },
+                            minLines = 2
+                        )
+                    }
+                    5 -> {
+                        OutlinedTextField(
+                            value = responseDraft,
+                            onValueChange = { responseDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Haltung erschließen und selbst antworten") },
+                            supportingText = {
+                                Text("Formuliere, woran du die Haltung erkennst und wie du darauf reagierst.")
+                            },
+                            minLines = 3
                         )
                     }
                 }
@@ -371,7 +613,7 @@ fun PodcastPlayerCard(
             }
         }
 
-        if (!showTranscript) return@Column
+        if (!showTranscript || (showWorkflowControls && workflowMode != 2)) return@Column
 
         // Transcript
         DsCard {
@@ -436,6 +678,7 @@ fun PodcastPlayerCard(
                                         .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(6.dp))
                                         .clickable {
+                                            segmentLoopEndMs = -1
                                             episode?.let { audioController.playPodcastFrom(it, start.toInt()) }
                                         }
                                         .padding(horizontal = 4.dp, vertical = 3.dp)

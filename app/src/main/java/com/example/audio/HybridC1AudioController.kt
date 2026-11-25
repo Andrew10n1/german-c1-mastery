@@ -223,7 +223,11 @@ class HybridC1AudioController(
     ) {
         val key = "pod_${episode.audioUrl.hashCode()}"
         if (isPlaying && activeKey == key) {
-            stop()
+            pause()
+            return
+        }
+        if (activeKey == key && mediaPlayer != null) {
+            resume()
             return
         }
         playbackSpeed = speed
@@ -245,6 +249,35 @@ class HybridC1AudioController(
             } finally {
                 isLoading = false
             }
+        }
+    }
+
+    fun pause() {
+        val mp = mediaPlayer ?: return
+        runCatching {
+            if (mp.isPlaying) {
+                positionMs = mp.currentPosition.coerceAtLeast(0)
+                mp.pause()
+                isPlaying = false
+                progressJob?.cancel()
+            }
+        }.onFailure { error ->
+            Log.e(TAG, "Podcast pause failed", error)
+            errorMessage = "Wiedergabe konnte nicht pausiert werden."
+        }
+    }
+
+    fun resume() {
+        val mp = mediaPlayer ?: return
+        runCatching {
+            if (durationMs > 0 && positionMs == 0) mp.seekTo(0)
+            mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed.coerceIn(0.75f, 1.45f))
+            mp.start()
+            isPlaying = true
+            startProgressTicker()
+        }.onFailure { error ->
+            Log.e(TAG, "Podcast resume failed", error)
+            errorMessage = "Wiedergabe konnte nicht fortgesetzt werden."
         }
     }
 
@@ -273,8 +306,9 @@ class HybridC1AudioController(
     /** Start this episode and jump to a cue once the stream is prepared. */
     fun playPodcastFrom(episode: PodcastEpisodeItem, startAtMs: Int, speed: Float = 1.0f) {
         val key = "pod_${episode.audioUrl.hashCode()}"
-        if (activeKey == key && isPlaying) {
+        if (activeKey == key && mediaPlayer != null) {
             seekToMs(startAtMs)
+            if (!isPlaying) resume()
             return
         }
         pendingSeekMs = startAtMs
@@ -294,6 +328,7 @@ class HybridC1AudioController(
     fun stop() {
         activeJob?.cancel()
         progressJob?.cancel()
+        pendingSeekMs = null
         runCatching {
             mediaPlayer?.let { mp ->
                 if (mp.isPlaying) mp.stop()
@@ -404,7 +439,8 @@ class HybridC1AudioController(
                 mp.start()
                 startProgressTicker()
             }
-            setOnCompletionListener {
+            setOnCompletionListener { completedPlayer ->
+                runCatching { completedPlayer.seekTo(0) }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.positionMs = 0
                 progressJob?.cancel()
@@ -444,7 +480,8 @@ class HybridC1AudioController(
                 mp.start()
                 startProgressTicker()
             }
-            setOnCompletionListener {
+            setOnCompletionListener { completedPlayer ->
+                runCatching { completedPlayer.seekTo(0) }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.positionMs = 0
                 progressJob?.cancel()

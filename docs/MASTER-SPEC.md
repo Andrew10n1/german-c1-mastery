@@ -2,12 +2,13 @@
 
 Source: owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
 
-**Latest revision — 24 November 2026 (§47, owner instruction, added by Instinct):** full UX & visual redesign. Supersedes the dark-only decision and the earlier five destinations. Definitive navigation is HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL; a genuinely designed light mode with Dark/Light/System preference is required again. Where §47 conflicts with any earlier section (including §05, §27.3, §28, §44), §47 wins.
+**Revision — 24 November 2026 (§47, owner instruction, added by Instinct):** full UX & visual redesign. It sets the definitive navigation to HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL and supersedes earlier navigation requirements. **Owner decision — 25 November 2026:** the product is dark-only; §47.13's light-mode requirement is descoped. The 25 Nov decision supersedes the 24 Nov light-mode wording; the four dark accent themes remain.
 Status: REQUIREMENTS BASELINE. Where this document conflicts with older requirements
-(including the earlier dark-only / fixed-lime design rules), this document wins.
+(including the earlier fixed-lime design rules), this document wins, except where a later
+dated owner decision in this header explicitly supersedes it.
 This file describes the DESIRED state. It is not evidence that anything is implemented.
 Implementation and verification status lives in `master-spec-traceability.md`.
-Revisions by Instinct, 23 Nov 2026 (owner instruction: changes are dated and labeled "Instinct" because several tools work on this repo concurrently): dark-only per owner decision; light-mode requirements descoped (27.3, 27.4, 27.9, 28.6, 44). §41 replaced per owner decision: no entry wizard/questionnaire; progressive personalization with the retained s0-diagnose diagnostic engine. All other sections unchanged.
+Revisions by Instinct, 23 Nov 2026 (owner instruction: changes are dated and labeled "Instinct" because several tools work on this repo concurrently): dark-only per owner decision; light-mode requirements descoped; §41 replaced per owner decision: no entry wizard/questionnaire; progressive personalization with the retained s0-diagnose diagnostic engine. The 24 Nov revision temporarily reinstated light mode; the 25 Nov owner decision descoped it again.
 The earlier 30-item FUNino pilot list stays as historical pilot scope, a subset of this standard.
 
 ---
@@ -3453,11 +3454,12 @@ UNDERSTAND MORE. EXPRESS BETTER.
 
 47. UX & VISUAL REDESIGN — THE DEFINITIVE DIRECTION (owner instruction, 24 Nov 2026; added by Instinct)
 
-This section supersedes earlier navigation, visual and theme requirements where they conflict —
-including the earlier dark-only decision (§27.3/§44) and the five destinations in §05. The app is
-one connected loop: Discover → Learn → Apply → Get coached → Adapt → Return. The daily session is
-the center; everything else supports it. Ä must feel like one intelligent learning product with
-five ways of interacting, not five menus containing features.
+This section supersedes earlier navigation and visual requirements where they conflict, including
+the five destinations in §05. The 25 Nov owner decision is a later exception for theme mode:
+dark-only is restored and §47.13 is descoped. The app is one connected loop: Discover → Learn →
+Apply → Get coached → Adapt → Return. The daily session is the center; everything else supports
+it. Ä must feel like one intelligent learning product with five ways of interacting, not five
+menus containing features.
 
 47.1 Product architecture and five destinations
 Heute (next session + daily priorities), Entdecken (authentic content/editorial exploration),
@@ -3540,7 +3542,7 @@ session after completion.
 
 47.10 Profil — library and settings
 Two areas. Library: Wortschatz, Lesezeichen, Verlauf, Meine Notizen, Wiederholung. Settings:
-Dein Stil, Appearance (Dark/Light/System), Accent, Learning duration (15/25/35/45/60),
+Dein Stil, Appearance (dark-only), Accent, Learning duration (15/25/35/45/60),
 Difficulty (adaptive/user-adjustable), Interests, Audio (speed/voice/pronunciation), AI
 (provider/model/feedback), Notifications, Privacy, Language, About. Four style presets keep the
 same UI structure: Standard editorial lime, Zinnober vermilion, Lagune lagoon cyan, Safran saffron
@@ -3564,11 +3566,10 @@ debrief transition; accept plan confirmation + learner-model update; theme switc
 app-wide. 150–250 ms common transitions; subtle fades/slides; no bounce; no excessive loaders;
 no decorative animation during reading; respect reduced motion; nothing blocks interaction.
 
-47.13 Light mode
-Default identity is dark editorial, but a genuinely designed light mode is required — not an
-inversion: Dark Obsidian/Graphite/Slate/warm-white text/acid lime → Light warm paper/soft ivory
-surface/warm gray elevation/deep charcoal text/same controlled accent. Preference: Dark, Light,
-System. This overrides the earlier descoping of light mode.
+47.13 Light mode (DESCOPED — owner decision, 25 November 2026)
+The product is dark-only. Do not implement the light palette or Dark/Light/System preference.
+This later owner decision supersedes the 24 Nov light-mode requirement above; retain the four
+dark accent themes and shared layout.
 
 47.14 Density and final menu map
 One dominant focus and ≤1 primary action per screen; secondary actions quieter; no card nesting,
@@ -3583,7 +3584,7 @@ weaknesses & strengths, adaptive learning plan, talk to coach. PROFIL: vocabular
 history, goals, settings, Dein Stil.
 
 47.15 Development roadmap (order matters)
-Phase 1 design foundation (tokens, colors, typography, spacing, theme architecture, dark/light,
+Phase 1 design foundation (tokens, colors, typography, spacing, dark theme architecture,
 shared components, bottom nav, icons). Phase 2 core experience (Heute, planner, immersive player,
 activity nav, progress preservation, reading). Phase 3 learning interactions (vocab, listening,
 speaking, writing, grammar, exercises, refinement). Phase 4 adaptive coaching (analysis, debrief,

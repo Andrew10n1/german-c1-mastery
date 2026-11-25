@@ -1,7 +1,19 @@
 # Content overhaul tracker (Workstreams 01–09, start 23 Nov 2026)
 
-Source of truth: `docs/content/content-overhaul-audit.md` (WS01). Rules: document out-of-scope
-findings instead of fixing them; no fabricated sources; every change validated and committed.
+Historical baseline: `docs/content/content-overhaul-audit.md` (WS01). Current media status:
+`docs/content/media-linked-vocabulary-audit.md`; current requirements status:
+`docs/qa/master-spec-traceability.md`. Rules: document out-of-scope findings instead of fixing
+them; no fabricated sources; every change validated and committed.
+
+## Status reconciliation (25 Nov 2026)
+
+This tracker records historical workstream outcomes, not current release sign-off. Later
+media curation supersedes the earlier listening counts: all 36 lesson entries now have reviewed
+source content and `keyTerms`, but only 21/36 have direct audio URLs; 15 remain page-only for
+direct streaming. Approved publisher pages are embedded in-app, but playback and local Whisper
+access depend on the exact source. Three Explore videos have reviewed captions and embedded
+publisher pages; the lesson-video transcript remains separate. See
+`docs/content/media-linked-vocabulary-audit.md` and `docs/qa/master-spec-traceability.md`.
 
 ## WS01 — Audit
 - Status: **COMPLETE** (was already on main).
@@ -11,7 +23,7 @@ findings instead of fixing them; no fabricated sources; every change validated a
 - `s2-data` (Sport · U17-Passquoten, Partizipialattribute) replaced by `s2-psy-attention`
   (Psychologie/Arbeitswissenschaft, wer/was-Relativsätze + Gewissheitsgrade) — full schema parity
   (contexts ×6, content ×18 fields incl. ~700-word reading, deck with pre-shuffled clause puzzle,
-  listening episode via verified DW feed). 36 units / 36 decks / 36 episodes / 27 bridges.
+  curated listening reference). 36 units / 36 decks / 36 lesson-listening entries / 27 bridges.
 - 78 context strings across all 27 remaining legacy `s*` units re-framed out of the forced
   EV/U-Youth-football/Swabian triangle into 11 varied domains (health, university, media, municipal,
   commerce, IT, culture, logistics, psychology, generic engineering, association work).
@@ -46,7 +58,7 @@ findings instead of fixing them; no fabricated sources; every change validated a
 - Word counts synchronized to actual text length; JSON validated; integrity tests pass.
 
 ## WS07 — Authentic listening
-- Status: **COMPLETE (labels, URLs, feeds)**. Committed 23 Nov 2026.
+- Status: **COMPLETE for the 23 Nov mission-label/feed scope; later lesson-media curation is separate.**
 - Missions: honest provenance label on every mission ("KI-generierte Übungsaufgabe; Audio läuft
   über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript"); the two fake
   YouTube-search "externalUrl" values replaced with verified publisher landing pages
@@ -59,16 +71,35 @@ findings instead of fixing them; no fabricated sources; every change validated a
 - Per-pack documentation rule: no UI consumer exists for the immersion check fields
   (checkQuestionDe / activeReactionPromptDe / sampleSovereignReactionDe) — documented instead of
   built (UI = WS08 scope). Segment replay UI likewise deferred to WS08.
+- Playback follow-up (25 Nov): lesson curation later reached 36/36 reviewed entries, but only
+  21/36 have a direct audio URL. The direct-audio player now supports seeking, speed changes,
+  and bounded replay for curated segments; publisher pages are embedded for approved sources.
+  Page-only Whisper access and device playback verification remain open.
 
 ## WS09 — Final QA
-- Status: **COMPLETE**. See `docs/qa/ws09-final-verification.md`: full suite 426/63 failed
+- Status: **HISTORICAL AUDIT COMPLETE — NOT RELEASE SIGN-OFF**. See `docs/qa/ws09-final-verification.md`: full suite 426/63 failed
   (identical to pre-overhaul baseline — pre-existing, not overhaul-related), assembleDebug PASS
   (28.8 MB APK) after providing the missing debug.keystore, structural content checks all PASS.
-- Open: stale C1ContentExpansionIntegrityTest fixture (pre-WS02 "nodes" shape), immersion-check
-  UI, segment-replay UI, 8 legacy reading rewrites, c1x book bridges, real-device pass (§40).
+- Historical open items at audit time: stale C1ContentExpansionIntegrityTest fixture
+  (pre-WS02 "nodes" shape), immersion-check UI, segment-replay UI, 8 legacy reading rewrites,
+  c1x book bridges, and real-device pass (§40). Later player/segment changes are recorded
+  above; the remaining device and content checks are tracked in the current traceability doc.
 
-## WS03 — Grammar rebuild
-- Status: PENDING. Note: `d9e20dd` (Windows machine) already added Relativsatz/Passiv visual
-  modules — verify against current code before re-fixing.
-## WS04 — Speaking · WS05 — Writing · WS06 — Reading · WS07 — Listening · WS08 — Integration · WS09 — Final QA
-- Status: PENDING.
+## Current open work (25 Nov 2026)
+- **WS03 Grammar — PARTIAL:** Relativsatz/Passiv reachability was fixed; distinct
+  Adjektivdeklination and Verben-mit-Präpositionen modules are now available and covered by
+  the module-rotation test. A full editorial coverage audit of all 16 topics remains open.
+- **WS04 Speaking — PARTIAL:** discussion/simulation and reformulation surfaces exist; full mode
+  coverage, mediation integration, and physical-device voice QA remain open.
+- **WS05 Writing — PARTIAL:** the revision loop is wired; writing-format breadth and journeys
+  beyond two rounds remain unverified.
+- **WS06 Reading — PARTIAL:** standalone passages exist; authentic licensed publisher texts and
+  full comprehension/task coverage remain open.
+- **WS07 Listening — PARTIAL:** 15/36 entries still lack direct audio, so local Whisper cannot
+  process them. Optional listen/question/transcript/summary/argument/response modes, segment
+  seek/replay, and publisher-page embedding are implemented; end-to-end source availability,
+  adaptive feedback, and real-device playback checks remain open.
+- **WS08 Integration — PARTIAL:** some previously unreachable features are wired; full transfer
+  across reading, vocabulary, grammar, speaking and writing is not verified.
+- **WS09 QA — NOT RELEASE SIGN-OFF:** the historical test run above is not current validation;
+  full E2E and physical-device QA remain pending.

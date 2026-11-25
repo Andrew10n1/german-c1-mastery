@@ -1,10 +1,27 @@
 # Workstream 01 — Full content and curriculum audit (23 Nov 2026)
 
-Status: **AUDIT COMPLETE — no curriculum content was generated or modified in this workstream.**
+Status: **AUDIT COMPLETE — historical snapshot from 23 Nov 2026; no curriculum content was generated or modified in this workstream.**
 Method: three independent source-level audits (units/domain, grammar, skills/media) reading actual
 JSON assets, loaders, engine code and composables. Every claim below carries a file reference.
 This is an evidence-based snapshot, not a German-native-editorial sign-off and not learner testing.
-It supersedes the inventory guesses in older docs where they conflict.
+It supersedes the inventory guesses in older docs where they conflict, but later dated updates
+supersede this snapshot where noted.
+
+## Status reconciliation (25 Nov 2026)
+
+- The lesson bundle has **36/36** listening entries marked `reviewed_transcript` with non-empty
+  `keyTerms`; **21/36** have direct `audioUrl` values and **15/36** remain page-only. Reviewed
+  content does not imply in-app playability. See
+  [`media-linked-vocabulary-audit.md`](media-linked-vocabulary-audit.md).
+- The three Explore video records have reviewed caption tracks for tap-to-practice. This does not
+  add in-app video playback to lesson sessions.
+- The Relativsatz/Passiv modules became reachable after the module-selection fix; the 23 Nov
+  finding below is historical.
+- The writing beat was subsequently wired through `WritingRevisionLoop`; templated models and
+  broader format/multi-round coverage remain open.
+
+The unit-by-unit table and other counts below describe the 23 Nov audit state. Do not use them
+as a current remediation list without checking the dated updates and current assets.
 
 ## Executive summary
 
@@ -27,22 +44,24 @@ findings a serious C1 learner would notice:
    broad "everyday" grouping) — the 73–82% figure is overstated for primary topic.
    **Psychologie and Umwelt are absent (0 units)**; Kultur/Medien, Technologie, interdisciplinary
    coverage are 1 unit each.
-3. **The two grammar modules added most recently are not reachable in the UI.**
+3. **Historical finding (closed after this audit): the two grammar modules were not reachable in the UI.**
    `C1CurriculumRepository.getModuleForPillar()` (`C1CurriculumRepository.kt:172-173`) and
    `VisualSessionBeat` (`VisualSessionBeat.kt:263-265`) resolve by `first { pillar == … }`, so only
-   the first SATZGEFUEGE module (`mod_satzgefuege`) ever renders. `mod_relativsatz` and
-   `mod_passiv` have no call site outside `C1VisualModulesData.kt`.
+   the first SATZGEFUEGE module (`mod_satzgefuege`) rendered at audit time. A later selection
+   fix made `mod_relativsatz` and `mod_passiv` reachable; see the integration/controller change log.
 4. **Several high-quality assets are loaded but never shown to learners.** The 10 Goethe speaking
    scenarios (`getGoetheSpeakingScenarios()` has zero consumers), 15 mediation tasks (scheduled as
    beats but gated out at `VisualSessionBeat.kt:392-393`), the 16 immersion missions' comprehension
    fields, and all visual-module checkpoint results.
 5. **Writing quality is undercut by templating, not by incorrect German.** 15/26 writing models open
-   with "Angesichts"; 20/26 use "Zwar … allerdings". The *complete* revision loop exists in domain
-   code (`WritingRevisionLoop` → `DiagnosticController.submitWritingDraft/Revision`) but the UI
-   calls a blind two-round evaluator instead.
-6. **Listening is honest about not being authentic, but the labelling overstates it.** All 10
+   with "Angesichts"; 20/26 use "Zwar … allerdings". The blind two-round UI issue noted at audit
+   time was later closed by wiring the beat through `WritingRevisionLoop`; template repetition and
+   broader format/multi-round coverage remain open.
+6. **Historical finding for immersion missions:** all 10
    `authenticMissions` have empty `audioUrl` and self-declared AI-fictional transcripts; real audio
-   exists only via 7 live RSS feeds. Two `externalUrl`s are YouTube *search* pages, not audio.
+   existed only via 7 live RSS feeds in this audit. Two `externalUrl`s were YouTube *search* pages,
+   not audio. This concerns the immersion-mission dataset, not the subsequently curated 36 lesson
+   listening entries; see the current media audit for their playback coverage.
 7. **No incorrect German was found in the sampled prose.** The dominant defects are design,
    authenticity, integration and repetition — not linguistic correctness. This is a crucial
    distinction for remediation priority.
@@ -57,12 +76,13 @@ All 19 JSON asset files are referenced by production Kotlin — none is orphaned
 - `de_frequency_ranks.json` → `DiagnosticController.kt:240`, `VocabularyFrequencyRanker.kt:13`
 - 12 year/expansion assets → `YearExpansionLoader.kt:58-70`
 
-Counts: 36 units + 36 visual decks; 42 personalized exercises; 83 comprehension questions;
+Counts at the 23 Nov audit snapshot: 36 units + 36 visual decks; 42 personalized exercises; 83 comprehension questions;
 10 conversations; 15 mediation tasks; 12 track roleplays; 6 reading passages in
 `c1_reading_passages.json` plus 36 unit readings; 10 authentic listening missions; 16 immersion
 missions; 7 live podcast feeds; 26 writing prompts; 10 Goethe speaking scenarios; 32 pack exercises;
-10 new-domain families/exercises. See `docs/content/content-audit.md` for the baseline inventory
-and the earlier post-change inventory; where counts differ, this audit's source-read numbers win.
+10 new-domain families/exercises. See `docs/content/content-audit.md` for the baseline inventory.
+These are historical source-read counts; later dated curation notes and current assets supersede
+them for media/playback status.
 
 Dead data *inside* `c1_repo_bundle.json` (parsed nowhere): `contentProvenance` on all units,
 root `contextLabels`, `skillCategoryMeta`, `errorCategoryLabels`, root `speakingPrompts` (12 —
@@ -108,8 +128,8 @@ no `lessonListeningEpisodes` entry and no book bridge.
 | s1-justify (~2500) | 1 | Wirt · Miete vs Eigentum | Konjunktiv II hypothetical | 12 | KEEP — economic decision-making |
 | s1-uncertainty (~2580) | 1 | Auto · Hybrid-Rucken | Konjunktiv II epistemisch | 12 | REWRITE — high-value modality; evidence grid all ECU/TCU |
 | s1-feedback (~2660) | 1 | Tech · Sprintdemo | als vs immer wenn | 12 | KEEP — modern workplace, nuanced |
-| c1x-data-evidence (2799) | 2 | Wiss · Bibliotheksjahresbericht | könnte, während | 12 | KEEP — add real listening + book bridge for parity |
-| c1x-summarise-attribution (2870) | 2 | Kult · Lokalzeitung, Radstreifen | Konjunktiv I, Quellenzuordnung | 12 | KEEP — fills Media/Politics; stub listening |
+| c1x-data-evidence (2799) | 2 | Wiss · Bibliotheksjahresbericht | könnte, während | 12 | KEEP — listening was curated after this audit; book bridge remains unverified |
+| c1x-summarise-attribution (2870) | 2 | Kult · Lokalzeitung, Radstreifen | Konjunktiv I, Quellenzuordnung | 12 | KEEP — fills Media/Politics; listening was curated after this audit |
 | c1x-explain-passive (2950) | 1 | Allg · Wohngeld-Bescheid | sich lassen + Inf, sein + zu + Inf | 12 | REFINE — correct contrast; didactic reading |
 | c1x-argument-concession (3040) | 4 | Pol · Podium Tempolimit | obwohl vs trotzdem, zwar … allerdings | 12 | KEEP — politics/science debate; meta-framing textbook-like |
 | c1x-explain-participles (3120) | 2 | Allg · Bauordnungsamt | Partizip I vs II im Attribut | 12 | REFINE — extreme parsing puzzle, artificial complexity accepted as drill |
@@ -121,10 +141,10 @@ no `lessonListeningEpisodes` entry and no book bridge.
 
 Two measures, both reported (they answer different questions):
 
-**Context-framing measure — 77.8% confirmed.** All 28 legacy `s*` units carry the identical
+**Context-framing measure — 77.8% at audit time.** All 28 legacy `s*` units carry the identical
 6-track context map (ENGINEERING = EV/ECU/TCU/Fahrdynamik/FMEA; COACHING = U11–U15 football;
 SOCIAL = Swabian/Verein — e.g. bundle:19-24, `RepoBundleLoader.kt:251-254`). 28/36 = 77.8%.
-The 8 `c1x-*` units have generic placeholders in those tracks.
+The 8 `c1x-*` units had generic placeholders in those tracks at audit time.
 
 **Primary reading-topic measure — skew smaller:**
 
@@ -287,38 +307,42 @@ cross-referenced.
   `RoadmapPathScreen.kt:82-85,114-130,183-194`); unit decks/readings in `VisualSessionBeat.kt:386,586,814`;
   6 reading passages in `:814-935`; 32 pack exercises via personalized library → beats;
   RSS podcast playback; 4 writing prompt fields visible in the writing beat (`:1323-1326,1461-1465`).
-- **Loaded but unreachable / gated out:** Goethe speaking scenarios; mediation tasks;
-  Relativsatz/Passiv modules (UI-dead); visual checkpoint answers (never recorded);
+- **Loaded but unreachable / gated out at audit time:** Goethe speaking scenarios; mediation tasks;
+  Relativsatz/Passiv modules (subsequently made reachable); visual checkpoint answers (never recorded);
   immersion-mission comprehension fields; bundle `contentProvenance`/`speakingPrompts`/`assessmentBank`.
-- **Structural asymmetry:** 36/36 decks but only 28 listening episodes, 28 book bridges, 1 video
-  (`s4-argument`). The 8 `c1x-*` units render without authentic audio or textbook linkage.
+- **Structural asymmetry at audit time:** 36/36 decks but only 28 listening episodes, 28 book bridges,
+  1 video (`s4-argument`). Later curation brought lesson entries to 36/36; 15 still lack direct
+  audio and the 8 `c1x-*` units still have no verified book bridge.
 
 ## Critical quality risks (priority order)
 
-1. **P0** — High-quality assets are invisible to learners (Goethe speaking, mediation, two grammar
-   modules, checkpoint evidence). Fixing integration beats writing more content.
+1. **P0 (remaining, not re-audited here)** — High-quality assets may remain invisible to learners
+   (Goethe speaking, mediation, checkpoint evidence). The two grammar modules were made reachable
+   after this audit.
 2. **P0** — Domain framing: 77.8% automotive/football/Swabian context; Psychology and Environment
    entirely absent.
 3. **P0** — Invented Swabian orthography presented as listening input in ≥8 units, self-disclaimed
    as unvalidated. Remove or replace with genuine standard-language audio tasks.
 4. **P1** — Template duplication in speaking (Goethe T1/T2), writing ("Angesichts"/"Zwar…allerdings")
    and the repeating named-protagonist narrative template across legacy units.
-5. **P1** — Listening honesty gap: "ECHTES HÖRVERSTEHEN" cards with empty audio and fictional
-   transcripts; two YouTube search URLs masquerading as sources.
-6. **P1** — Complete writing revision loop exists in domain code but UI doesn't use it.
-7. **P2** — 8 `c1x-*` units have stub listening and no book bridge; no authentic publisher reading
-   text anywhere.
+5. **P1 (audit-time finding)** — Immersion missions had empty audio and fictional transcripts; two
+   YouTube search URLs were reported as sources. This is separate from the 36 curated lesson entries
+   and requires a fresh check before being treated as current.
+6. **P1 (remaining)** — Writing models repeat templates; the revision-loop wiring was fixed after
+   this audit, while broader format and multi-round coverage remain open.
+7. **P2 (remaining)** — 15 of 36 lesson entries are page-only without direct audio; 8 `c1x-*` units
+   still have no verified book bridge. See the current media-linked vocabulary audit.
 
 ## Prioritized remediation (maps to the execution prompts)
 
 | Workstream | Scope | Depends on |
 |---|---|---|
-| 02 Curriculum reconstruction | dispositions above; domain rebalance; integrate `c1_new_domain_scenarios.json`; fix stub listening | this audit |
-| 03 Grammar (16 modules) | add Adjektivdeklination; make Relativsatz/Passiv reachable; Passiv checkpoint; record checkpoint evidence; replace decorative diagrams with slide-driven ones | 02; loader/session UI changes |
+| 02 Curriculum reconstruction | dispositions above; domain rebalance; integrate `c1_new_domain_scenarios.json`; lesson listening was curated after this audit | this audit |
+| 03 Grammar (16 modules) | add Adjektivdeklination; add Passiv checkpoint; record checkpoint evidence; replace decorative diagrams with slide-driven ones (Relativsatz/Passiv reachability was fixed after this audit) | 02; loader/session UI changes |
 | 04 Speaking | break Goethe template duplication; make scenarios+mediation reachable in SpeakHomeScreen; add follow-ups to pack exercises | 02; UI integration |
-| 05 Writing | full genre support; replace truncated models; wire `WritingRevisionLoop` into UI; diversify openings | 02; MainViewModel/VisualSessionBeat |
+| 05 Writing | full genre support; replace truncated models; diversify openings; verify broader format and multi-round coverage (`WritingRevisionLoop` was wired after this audit) | 02; MainViewModel/VisualSessionBeat |
 | 06 Reading | diversify beyond 3 automotive passages; add authentic licensed sources where lawful; keep 600–1000 range | 02; source decisions |
-| 07 Listening | fix audioUrl/YouTube-search defects; remove false "ECHTES HÖRVERSTEHEN" label where no audio; cross-reference feed ids; use segment fields | 02; RSS client |
+| 07 Listening | verify direct URLs for the 15 page-only lesson entries; audit immersion-mission search URLs/labels separately; cross-reference feed ids; use segment fields | 02; RSS client |
 | 08 Integration | connect reading→vocab→grammar→speaking/writing transfer; verify adaptive evidence | 02–07 |
 | 09 QA | re-run this audit against final state; full tests; learner-facing verification | all |
 

@@ -69,6 +69,7 @@ import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
+import com.example.ui.components.PublisherMediaPage
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.resource.ResourceFilters
 import com.example.data.resource.ResourceVerificationState
@@ -554,6 +555,15 @@ private fun ResourceStudyCard(
             Text(resource.title, style = DsArticleTitle, color = palette.textPrimary)
             Text("${resource.sourceName} · ${resource.format.name}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             Spacer(Modifier.height(DsSpace.lg))
+
+            if (resource.format == GermanResourceFormat.VIDEO) {
+                PublisherMediaPage(
+                    url = resource.url,
+                    title = resource.title,
+                    height = 260
+                )
+                Spacer(Modifier.height(DsSpace.lg))
+            }
 
             // Real RSS audio for news/science feeds: play the live episode here,
             // with the publisher transcript when available and tappable words.

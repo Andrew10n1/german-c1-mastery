@@ -467,6 +467,94 @@ object C1VisualModulesData {
                     )
                 )
             )
+        ),
+        VisualLessonModule(
+            id = "mod_verben_praepositionen",
+            pillar = C1Pillar.SATZGEFUEGE,
+            title = "Verben mit Präpositionen",
+            germanSubtitle = "Verb, Präposition und Kasus als feste Verbindung lernen",
+            estimatedMinutes = 6,
+            keyVisualDiagram = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+            slides = listOf(
+                VisualSlide(
+                    id = "sl_vp_1",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 1,
+                    totalSlides = 3,
+                    headline = "Die Präposition gehört zum Verb",
+                    subheadline = "Lerne die Verbindung samt Kasus, nicht das Verb allein",
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "sich konzentrieren + auf + Akkusativ",
+                    formulaAfter = "Sie konzentriert sich auf die Auswertung.",
+                    highlightRule = "sich auf etwas konzentrieren · an etwas arbeiten · von etwas abhängen",
+                    keyInsight = "Die Verb-Präposition-Verbindung legt häufig fest, welcher Kasus folgt.",
+                    microExampleDe = "Das Team arbeitet an einer tragfähigen Lösung.",
+                    microExampleGloss = "The team is working on a viable solution.",
+                    commonTrap = "Nicht „an eine Lösung arbeiten“: arbeiten an + Dativ.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Welche Ergänzung ist richtig?",
+                        options = listOf(
+                            "Wir konzentrieren uns auf die entscheidende Frage.",
+                            "Wir konzentrieren uns auf der entscheidenden Frage.",
+                            "Wir konzentrieren uns an die entscheidende Frage."
+                        ),
+                        correctIndex = 0,
+                        feedback = "sich konzentrieren auf verlangt hier den Akkusativ: auf die Frage."
+                    )
+                ),
+                VisualSlide(
+                    id = "sl_vp_2",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 2,
+                    totalSlides = 3,
+                    headline = "Sache oder Person? Fragewort passend bilden",
+                    subheadline = "wo(r)+Präposition fragt nach Sachen; bei Personen steht die Präposition vor dem Fragewort",
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "auf die Entscheidung warten → Worauf wartest du?",
+                    formulaAfter = "auf den Kollegen warten → Auf wen wartest du?",
+                    highlightRule = "Sache: worauf / darauf · Person: auf wen / auf ihn",
+                    keyInsight = "da(r)+Präposition nimmt eine Sache wieder auf; Personen werden nicht mit „darauf“ ersetzt.",
+                    microExampleDe = "Worauf stützt sich die Prognose? – Sie stützt sich auf aktuelle Daten.",
+                    microExampleGloss = "What is the forecast based on? – It is based on current data.",
+                    commonTrap = "Vor Vokal steht oft ein r: worauf, darauf, worüber, darüber.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Wie fragst du nach der Person in „Sie wartet auf den Referenten“?",
+                        options = listOf(
+                            "Worauf wartet sie?",
+                            "Auf wen wartet sie?",
+                            "Worüber wartet sie?"
+                        ),
+                        correctIndex = 1,
+                        feedback = "Bei Personen bleibt die Präposition vor dem Fragewort: auf wen."
+                    )
+                ),
+                VisualSlide(
+                    id = "sl_vp_3",
+                    pillar = C1Pillar.SATZGEFUEGE,
+                    slideIndex = 3,
+                    totalSlides = 3,
+                    headline = "In Argumenten sicher verwenden",
+                    subheadline = "Verbindung, Kasus und Satzklammer gemeinsam prüfen",
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "von Daten ausgehen · für einen Vorschlag plädieren",
+                    formulaAfter = "Davon ausgehend plädiert sie für einen gestuften Versuch.",
+                    highlightRule = "Verb + Präposition + Kasus bleibt auch im Nebensatz erhalten",
+                    keyInsight = "In C1-Argumentationen machen präzise Rektion und passende Wiederaufnahme die Begründung klar.",
+                    microExampleDe = "Obwohl der Entwurf auf älteren Zahlen beruht, hält das Gremium an ihm fest.",
+                    microExampleGloss = "Although the draft is based on older figures, the committee stands by it.",
+                    commonTrap = "„beruhen auf“ verlangt Akkusativ; „an etwas festhalten“ verlangt Dativ.",
+                    checkpoint = SlideCheckpoint(
+                        prompt = "Welche Fassung ist standardsprachlich korrekt?",
+                        options = listOf(
+                            "Obwohl der Entwurf auf älteren Zahlen beruht, hält das Gremium an ihm fest.",
+                            "Obwohl der Entwurf auf älteren Zahlen beruht, hält das Gremium an ihn fest.",
+                            "Obwohl der Entwurf auf älteren Zahlen beruht, hält das Gremium an dem fest."
+                        ),
+                        correctIndex = 0,
+                        feedback = "an etwas festhalten verlangt den Dativ: an ihm."
+                    )
+                )
+            )
         )
     )
 }

@@ -73,6 +73,18 @@ class DailySessionLoopMilestoneTest {
     }
 
     @Test
+    fun `previously missing grammar topics have distinct checkpointed modules`() {
+        val modules = repo.getModulesForPillar(C1Pillar.SATZGEFUEGE)
+        val adjective = modules.firstOrNull { it.id == "mod_adjektiv" }
+        val prepositionalVerbs = modules.firstOrNull { it.id == "mod_verben_praepositionen" }
+            ?: error("Verben mit Präpositionen needs its own module")
+
+        assertTrue("Adjektivdeklination needs its own module", adjective != null)
+        assertTrue(prepositionalVerbs.slides.size >= 3)
+        assertTrue(prepositionalVerbs.slides.all { it.checkpoint != null })
+    }
+
+    @Test
     fun `completing exercises rotates the grammar module served for a pillar`() = runTest {
         val pillar = C1Pillar.SATZGEFUEGE
         val modules = repo.getModulesForPillar(pillar)

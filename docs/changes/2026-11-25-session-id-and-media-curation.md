@@ -99,3 +99,18 @@ quiz-Antworten sind im Transkript belegt. Ersetzungen dokumentiert: s4-ethics
 und s5-nuance (Easy German 701/702, Transkripte paywall-geschuetzt) durch
 themagleiche DLF-Kultur-Episoden; SWR-Eintraege verlinken Manuskript-Seiten.
 Audit-Dokument: docs/content/media-linked-vocabulary-audit.md (36/36).
+
+## Playback-Verfügbarkeit (25.11.2026, Abgleich mit aktuellem Bundle)
+
+Die 36 kuratierten Einträge sind nicht automatisch 36 direkt abspielbare Audios:
+Das aktuelle Bundle enthält bei **21/36** einen direkten `audioUrl`; **15/36**
+bleiben mit einer Quell- oder Manuskriptseite verknüpft. Diese 15 Einträge dürfen
+nicht als In-App-Audio dargestellt oder durch einen generischen Stream ersetzt werden,
+solange keine exakte Mediendatei verifiziert ist.
+
+Die Podcast-Karte spielt direkte Audios in der App ab und kann bei fehlendem
+Anbieter-Transkript ein lokales Whisper-Transkript erzeugen, wenn das Modell installiert
+ist. Der einmalige Modelldownload bleibt bestätigungspflichtig; die lokale
+Transkription ist auf Folgen bis 10 Minuten begrenzt. Ohne direkten Audio-URL hat
+Whisper keine Audiodatei zum Verarbeiten. Die drei geprüften Explore-Video-Captions
+ermöglichen antippbare Transkripte, ersetzen aber keinen In-App-Video-Player.

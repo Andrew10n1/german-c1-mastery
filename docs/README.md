@@ -4,7 +4,7 @@ This folder is organized by the app's major product and engineering areas. Start
 
 ## Baseline and status
 
-- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE (desired state per the §47 redesign). Note: §47's latest revision still requires a Dark/Light/System light mode, but the owner instruction of 25 Nov 2026 removed light mode from the product again — the app is dark-only, and the earlier dark-only sections (§27.3, §28, §44) apply. Where it conflicts with older requirements, the later owner instruction wins.
+- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
 - [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record.
 
 ## Guides

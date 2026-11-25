@@ -2,11 +2,14 @@
 
 **Date:** 25 Nov 2026  
 **Scope:** All 36 curriculum units  
-**Purpose:** Map media-linked vocabulary (`keyTerms` derived from reviewed transcripts/videos) to units, and identify the gap for derivation work.
+**Purpose:** Record reviewed media vocabulary coverage and distinguish content grounding from playable-media coverage.
 
 ## Finding
 
-**Updated 25 Nov 2026 (Instinct) after the full curation pass: all 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
+**Updated 25 Nov 2026 (Instinct): all 36 lesson-listening entries** now have
+`review: "reviewed_transcript"` and non-empty, transcript-derived `keyTerms`.
+This verifies the grounding for lesson vocabulary and quiz content; it does **not**
+mean every entry has playable audio in the app.
 
 | Unit | Media | Source | keyTerms | Transcript reviewed |
 |------|-------|--------|----------|---------------------|
@@ -50,7 +53,20 @@
 
 The 3 curated Explore videos (`assets/c1_video_transcripts.json`) were replaced 25 Nov 2026 (Instinct): the original ZDFheute short clips had no caption tracks at all (verified via the ZDF ptmd API), so they were substituted with 3 ZDF Global-Politix explainers (Zölle, China 2049, Argentinien) whose German tracks were fetched with the tier-1 tooling and reviewed; all three are now `reviewed_transcript` with `transcriptVtt` embedded and serve tap-to-practice. Note: the ZDF tracks are reviewed auto-captions (minor name-spelling noise remains, e.g. "Millet" for Milei).
 
-The other **27 units** still have no media-linked `keyTerms`: their `lessonListeningEpisodes` entries are show/outlet landing pages (loader default `review: metadata_only`), so no transcript exists and no transcript-derived terms can be extracted without fabrication (WS07 No-Fabrication Rule).
+## Curation coverage is not playback coverage
+
+The current `c1_repo_bundle.json` check has 36 lesson-listening entries, all marked
+`reviewed_transcript` with non-empty `keyTerms`. Of those, **21 have a direct `audioUrl`;
+15 are page-only for direct streaming** (including publisher pages and manuscript/PDF
+references). Lesson sessions now embed approved publisher pages in-app, but this cannot
+guarantee that a page has a working player and does not expose page audio to local Whisper.
+Do not replace missing audio with a generic stream or unrelated episode; add a direct URL
+only after matching it to the exact episode.
+
+The three Explore video records are separate from the 36 lesson entries. They have
+reviewed caption tracks for tap-to-practice. Explore and lesson sessions now embed approved
+publisher pages in-app; embedded playback is publisher-controlled and does not supply a
+lesson transcript unless a reviewed transcript is separately curated.
 
 Substitution note (25 Nov 2026, Instinct): DLF "Der Tag" publishes no transcripts for its episodes (checked episode pages and the podcast index), so `c1x-argument-concession` and `c1x-data-percent` were re-curated with DLF Kultur episodes from the same house (Deutschlandradio) that publish full texts. SWR manuscripts are licensed for personal use; the bundle stores no manuscript text, only episode URL, task, short extracted `keyTerms` and factual quiz items — same pattern as the pilot.
 
@@ -62,6 +78,7 @@ Substitution note (25 Nov 2026, Instinct): DLF "Der Tag" publishes no transcript
 
 ## Recommended next steps
 
-1. For the 9 units with reviewed media: `keyTerms` exist — no action.
-2. For the 23 units with show/outlet-page links: no transcript exists, so `keyTerms` cannot be derived unless a caption track or manuscript is fetched and reviewed via the tier-1 pipeline (`scripts/fetch_video_captions.py` + `VideoTranscriptIngestion` for video; manual curation for podcasts).
-3. Do not fabricate transcript-derived terms (WS07 No-Fabrication Rule). `keyTerms` must come from reviewed transcripts only.
+1. Keep the 36 reviewed `keyTerms` and quiz facts tied to their documented source evidence.
+2. Resolve the 15 page-only entries to exact direct media only when the publisher exposes a verifiable match; otherwise keep them honestly page-only and retain the publisher-page fallback.
+3. Keep Explore captions, embedded publisher playback, and lesson transcripts tracked separately; one does not imply the others.
+4. Do not fabricate transcript-derived terms or substitute unrelated audio (WS07 No-Fabrication Rule).

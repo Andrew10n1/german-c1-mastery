@@ -97,6 +97,7 @@ import com.example.ui.WordLookupUiState
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
 import com.example.ui.components.PodcastPlayerCard
+import com.example.ui.components.PublisherMediaPage
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
@@ -769,6 +770,22 @@ internal fun renderVisualLessonBeat(
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
+            if (episode != null && playableEpisode == null) {
+                Text(
+                    if (episode.audioUrl.isNullOrBlank()) {
+                        "Die geprüfte Publisher-Seite ist eingebettet. Eine direkte Audiodatei ist für diese Folge nicht bestätigt; lokale Whisper-Transkription ist daher nicht verfügbar."
+                    } else {
+                        "Die Publisher-Seite ist eingebettet; für direkte In-App-Audiowiedergabe fehlt hier der Player."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                PublisherMediaPage(
+                    url = episode.url,
+                    title = episode.title,
+                    height = 300
+                )
+            }
             if (episode != null && playableEpisode != null && audioController != null) {
                 PodcastPlayerCard(
                     mission = MediaImmersionMission(
@@ -795,15 +812,17 @@ internal fun renderVisualLessonBeat(
                     audioController = audioController,
                     onWordTapped = onWordTapped,
                     highlightedWords = episode.keyTerms,
-                    episodeOverride = playableEpisode
-                )
-            }
-            if (episode != null && episode.quiz.isNotEmpty()) {
-                PilotMediaQuizCard(
-                    questions = episode.quiz,
-                    pillarColor = pillarColor,
-                    onFirstChoiceComplete = { firstChoice ->
-                        unit?.id?.let { onPilotMediaQuizResult(it, PilotSessionRetention.MEDIA_KIND_LISTENING, firstChoice, episode.quiz.size) }
+                    episodeOverride = playableEpisode,
+                    workflowQuestions = episode.quiz,
+                    onWorkflowQuizResult = { firstChoice ->
+                        unit?.id?.let {
+                            onPilotMediaQuizResult(
+                                it,
+                                PilotSessionRetention.MEDIA_KIND_LISTENING,
+                                firstChoice,
+                                episode.quiz.size
+                            )
+                        }
                     }
                 )
             }
@@ -827,6 +846,13 @@ internal fun renderVisualLessonBeat(
                 } else {
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
+            }
+            video?.let {
+                PublisherMediaPage(
+                    url = it.url,
+                    title = it.title,
+                    height = 260
+                )
             }
             if (video != null && video.quiz.isNotEmpty()) {
                 PilotMediaQuizCard(

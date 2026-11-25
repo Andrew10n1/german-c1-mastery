@@ -130,7 +130,7 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 | 4.3 | Vocabulary: recall-first, context + register, scheduled reviews | VERIFIED | recall-first production practice (`ui/components/VocabularyProductionPractice.kt`); SRS scheduling in `domain/vocabulary/` |
 | 4.4 | Listening: real audio, waveform/progress, replay, transcript reveal | VERIFIED | `ui/components/PodcastTranscriptPlayer.kt`, `ui/components/VoiceWaveformVisualizer.kt` |
 | 4.5 | Speaking: low clutter, mic state, follow-ups, reformulate-and-retry | VERIFIED | `SpeakHomeScreen.kt`, roleplay decks (`LiveVoiceRoleplayDeck.kt`), naturalness coach |
-| 4.6 | Writing: draft → feedback → rewrite → reassess | PARTIAL | writing practice and feedback exist in Üben/session PRODUCE-REFINE; the explicit draft/rewrite loop is not a dedicated screen |
+| 4.6 | Writing: draft → feedback → rewrite → reassess | PARTIAL | The two-round draft/rewrite/reassess flow is wired through `WritingRevisionLoop` and `MainViewModel`; broader format coverage and journeys beyond two rounds remain unverified. A dedicated screen is not itself required by this criterion. |
 | 4.7 | Grammar: principle → contrast → test → apply with transfer | VERIFIED | grammar modules in `UebenHubScreen.kt` + `ui/components/C1RoadmapComponents.kt`; transfer questions in RETAIN |
 
 ### AI Coach (§05)
@@ -140,7 +140,7 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 | 5.1 | Mandatory evidence-based debrief (Completion/Stärke/Fokus/Pattern/Korrektur/Behalten/Transfer/Plan) | VERIFIED | `domain/engine/CoachDebriefEngine.kt:51-71` (evidence-filtered, honest "no data" fallback); screen `ui/screens/CoachDebriefScreen.kt` |
 | 5.2 | Accept / adjust / challenge plan | VERIFIED | `CoachDebriefEngine.applyResponse(LearnerResponse)` wired in `CoachDebriefScreen.kt:134-161` |
 | 5.3 | Assess only evidence-backed skills | VERIFIED | `assessedSkills` built only from valid observations (`CoachDebriefEngine.kt:70-71`) |
-| 5.4 | Weekly trend review distinct from daily debrief | PARTIAL | weekly scored-count summary on Heute (`CoachHomeScreen.kt:210-212`); a dedicated weekly trend view is not implemented |
+| 5.4 | Weekly trend review distinct from daily debrief | IMPLEMENTED (code/tests) | Weekly evidence is surfaced separately through the progression report and Lernmuster insight cards; engine/mapper tests exist. Physical-device presentation remains unverified. |
 
 ### Learner model (§06)
 
@@ -179,8 +179,8 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 
 Open items, most important first:
 
-1. **Weekly trend review (5.4)** — only a one-line weekly summary exists on Heute; the spec's weekly review of longer-term trends has no dedicated surface. Candidate: a section in `FortschrittScreen`, now reachable via the Coach's Lernprofil section (`CoachHubScreen.kt`, "Fortschritt im Detail öffnen" → `ROUTE_FORTSCHRITT`).
-2. **Writing rewrite loop (4.6)** — feedback exists, but no dedicated draft → feedback → rewrite → reassess screen.
+1. **Weekly trend presentation QA (5.4)** — weekly evidence cards now exist outside the daily debrief; their full device presentation and learner comprehension remain unverified.
+2. **Writing breadth (4.6)** — the two-round rewrite loop is implemented; broader writing formats and journeys beyond two rounds remain unverified.
 3. **Component state documentation (7.1, A8)** — DS components exist, but there is no inventory page confirming all eight states per component; would need a systematic audit.
 4. **Immersive nav hiding (2.4, A7)** — followed in the session shell, not systematically verified across hub transitions.
 5. **Typography families (1.2)** — Spectral instead of Literata, platform sans instead of Manrope/Inter. Deliberate substitution unless the owner wants the exact families.

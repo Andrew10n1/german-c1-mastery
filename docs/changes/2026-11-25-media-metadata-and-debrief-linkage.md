@@ -2,6 +2,13 @@
 
 Three confirmed gaps from the content audit are now made explicit and honest; no transcripts or captions were fabricated (WS07 No-Fabrication Rule).
 
+> **Historical intermediate state:** both the title-based debrief key and the media statuses below
+> were superseded later on 25 Nov by the unique-session-id and curation updates recorded in
+> [`2026-11-25-session-id-and-media-curation.md`](2026-11-25-session-id-and-media-curation.md).
+> Keep this entry as change history; use that later record and
+> [`media-linked-vocabulary-audit.md`](../content/media-linked-vocabulary-audit.md) for
+> current debrief-key and media-curation status.
+
 ## Saved debrief answer now belongs to its own debrief
 
 - `domain/engine/CoachFeedbackPolicy.kt`: `CoachFeedbackRequest` carries a new optional `debriefKey` (the debrief's session title). Encoding appends it as a sixth field; decoding old records without it yields `null`.

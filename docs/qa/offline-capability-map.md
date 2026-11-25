@@ -4,7 +4,7 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
 (`AppDatabase`), bundled curriculum assets, SharedPreferences, RSS cache.
 
 ## What works offline today
-- **Bundled curriculum & units** — all 35 units, quizzes, vocab, grammar decks load
+- **Bundled curriculum & units** — all 36 units, quizzes, vocab, grammar decks load
   from assets (no network). ✅
 - **Room persistence** — learner progress, SRS states, writing/speaking submissions,
   learning observations, mistake ledger, saved words. ✅
@@ -13,6 +13,9 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
 - **Saved words & reading highlights** — local Room + prefs. ✅
 - **Settings, theme, profile, notifications prefs** — DataStore (`data/settings/AppPreferenceStores.kt`). ✅
 - **RSS/podcast cache** — `PodcastRssClient` caches feeds; cached transcripts readable. ✅
+- **Whisper inference** — runs locally when the verified model is installed; generating a
+  transcript still requires fetching the episode's direct audio URL, and page-only sources
+  cannot be transcribed by this path.
 - **Authentic article reader** — requires network to fetch the original; fails honestly
   with "Nicht als Volltext verfügbar" + external fallback link. ✅ (honest failure)
 - **Offline assessment queue** — `OfflineAssessmentQueueEntity` + retry path. ✅
@@ -38,5 +41,6 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
    AI/media jobs on disconnect not done (one instance fixed: story silent-stall).
 
 ## Recommendation
-Add a Room table `cached_article_bodies (url PK, body, fetchedAt)` and a connectivity
-flow feeding a non-blocking banner. No media-download requirement exists in §37.
+No further infrastructure is recommended for the two closed items above. Continue the
+cancellation/retry audit for in-flight AI and media jobs. No media-download requirement exists
+in §37.

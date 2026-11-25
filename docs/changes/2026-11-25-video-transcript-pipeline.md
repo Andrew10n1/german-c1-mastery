@@ -1,5 +1,10 @@
 # Tier-1 video transcript pipeline (curation-time captions)
 
+> **Intermediate state:** the initial ZDFheute batch described below was later replaced on
+> 25 Nov by reviewed ZDF Global-Politix explainers. The current three records are
+> `reviewed_transcript`; see
+> [`2026-11-25-session-id-and-media-curation.md`](2026-11-25-session-id-and-media-curation.md).
+
 What: videos that arrive through the live ZDFheute feed can now carry a
 curated caption track with a review state, served through the Explore study
 card with tap-to-practice.
