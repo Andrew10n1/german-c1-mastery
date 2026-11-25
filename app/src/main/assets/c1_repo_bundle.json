@@ -8948,9 +8948,49 @@
   },
   {
    "unitId": "s2-register",
-   "title": "ARD Sounds · Zwischen Alltagston und Amts- bzw. Fachton",
-   "url": "https://www.ardsounds.de/",
-   "task": "Vergleiche einen lockeren Moderationseinstieg mit einem offiziellen O-Ton: Welche Reduktionen verschwinden im formellen Register?"
+   "title": "DLF Kultur Laenderreport: Wie Schlesier das Mecklenburgische befoerderten - Integration op Platt",
+   "url": "https://www.deutschlandfunkkultur.de/wie-schlesier-das-mecklenburgische-befoerderten-integration-100.html",
+   "task": "Hoere den Beitrag. Achte auf den Registerwechsel zwischen wissenschaftlicher Darstellung (\"These\", \"verwaessern\") und der Alltags- bzw. Regionalsprache (\"op Platt\"). Notiere, welche These der Linguist Ehlers widerlegt, und fasse den Kern einmal sachlich und einmal in lockerem Alltagston wieder.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2019/03/12/mecklenburger_plattdeutsch_wie_wirkt_zuwanderung_auf_drk_20190312_1308_b4dd3d11.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2019/03/12/mecklenburger_plattdeutsch_wie_wirkt_zuwanderung_auf_drk_20190312_1308_b4dd3d11.mp3&quot;,&quot;fileSize&quot;:10758183,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2019/03/12/mecklenburger_plattdeutsch_wie_wirkt_zuwanderung_auf_drk_20190312_1308_b4dd3d11.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Plattdeutsch",
+     "n.",
+     "Die Schlesier waren vorzuegliche Plattdeutschsprecher."
+    ],
+    [
+     "verwässern",
+     "",
+     "In der Literatur wird vertreten, Einwanderer verwässerten die Dialekte der Einheimischen."
+    ],
+    [
+     "Dialektsprecher",
+     "m.",
+     "Ehlers hat 90 Dialektsprecher im Raum Rostock interviewt."
+    ],
+    [
+     "befoerdern",
+     "",
+     "Nach 1945 befoerderten vor allem schlesische Fluechtlinge das mecklenburgische Platt."
+    ],
+    [
+     "These",
+     "f.",
+     "Nach seinen Recherchen kann die These so nicht stimmen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Welche verbreitete These widerlegt Ehlers?",
+     "Dass Einwanderer die Dialekte der Einheimischen verwässern oder bedrohen - nach seinen Recherchen war das Gegenteil der Fall."
+    ],
+    [
+     "Wie kam Ehlers zu seiner Erkenntnis?",
+     "Er interviewte 90 Dialektsprecher im Raum Rostock und wertete die Gespraeche aus."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s3-negotiate",
@@ -9285,9 +9325,49 @@
   },
   {
    "unitId": "s2-mediate",
-   "title": "DLF Kultur · Wortwechsel · Zwischen Lagern vermitteln",
-   "url": "https://www.deutschlandfunkkultur.de/",
-   "task": "Gib eine zugespitzte Aussage beider Seiten neutral in indirekter Rede (Konjunktiv I) für eine außenstehende Person wieder."
+   "title": "DLF Kultur Wortwechsel: Polarisierte Gesellschaft - Welche Streitkultur brauchen wir?",
+   "url": "https://www.deutschlandfunkkultur.de/polarisierte-gesellschaft-welche-streitkultur-brauchen-wir-100.html",
+   "task": "Hoere die Diskussion von der Leipziger Buchmesse. Gib je eine zugespitzte Aussage von zwei Beteiligten neutral in indirekter Rede wieder (Konjunktiv I): z. B. Oswalds Plaedoyer fürs In-Frage-Stellen und Pates Hinweis auf unterschiedliche Gespraechskulturen. Prüfe, was durch die Vermittlung jeweils verloren geht.",
+   "audioUrl": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Freund-Feind-Logik",
+     "f.",
+     "Die Diskussion wird oft durch eine abgrenzende Freund-Feind-Logik ersetzt."
+    ],
+    [
+     "In-Frage-Stellen",
+     "n.",
+     "Das In-Frage-Stellen ist ein ganz normaler demokratischer Akt."
+    ],
+    [
+     "Konsens",
+     "m.",
+     "Wir sind unglaublich scharf auf den Konsens."
+    ],
+    [
+     "Gesprächskultur",
+     "f.",
+     "Es gibt unterschiedliche Diskussions- und Gespraechskulturen."
+    ],
+    [
+     "aushalten",
+     "",
+     "Wir muessen es aushalten, dass manche Menschen sehr ruede reden."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie bewertet Georg Oswald das In-Frage-Stellen vieler Dinge?",
+     "Als normalen demokratischen Prozess; ein einvernehmliches Ergebnis muesse nicht das Ziel einer Demokratie sein."
+    ],
+    [
+     "Welchen Punkt macht Rebecca Pates zu Sprachkulturen?",
+     "Etwa ein Drittel der Gesellschaft ist nicht akademisiert und redet weniger abstrakt und hoeflich; das gehoere zur politischen Kultur und muesse ausgehalten werden."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s3-deescalate",
@@ -9343,9 +9423,49 @@
   },
   {
    "unitId": "s4-challenge",
-   "title": "DLF Kultur · Medienkritik & unausgesprochene Prämissen",
-   "url": "https://www.deutschlandfunkkultur.de/",
-   "task": "Identifiziere bei einer Kommentatorin zwei implizite Voraussetzungen, die nicht explizit belegt wurden."
+   "title": "DLF Kultur Breitband: David Graeber - Viele Jobs sind sinnlos und ueberfluessig",
+   "url": "https://www.deutschlandfunkkultur.de/ethnologe-david-graeber-viele-jobs-sind-sinnlos-und-100.html",
+   "task": "Hoere den Beitrag. Identifiziere zwei implizite Voraussetzungen in Graebers Argumentation (z. B. \"Arbeit muss Sinn stiften\", \"der Arbeiter selbst kann den Sinn beurteilen\") und pruefe, ob sie im Text belegt oder nur behauptet werden. Formuliere eine kritische Nachfrage an seine Definition von Bullshit-Jobs.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2019/12/28/bullshit_jobs_und_der_technologische_fortschritt_drk_20191228_1325_ddc395c0.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2019/12/28/bullshit_jobs_und_der_technologische_fortschritt_drk_20191228_1325_ddc395c0.mp3&quot;,&quot;fileSize&quot;:8648997,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2019/12/28/bullshit_jobs_und_der_technologische_fortschritt_drk_20191228_1325_ddc395c0.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Bullshit-Job",
+     "m.",
+     "Eine Arbeit, deren Existenz selbst der Mensch nicht rechtfertigen kann, der sie ausuebt."
+    ],
+    [
+     "Vordenker",
+     "m.",
+     "Graeber gilt als Vordenker der Occupy-Bewegung."
+    ],
+    [
+     "Grundeinkommen",
+     "n.",
+     "Er plaediert fuer die Einfuehrung des Grundeinkommens."
+    ],
+    [
+     "Lakai",
+     "m.",
+     "\"Flunkies\" seien Lakaien, die nur da sind, damit andere sich besser fuehlen."
+    ],
+    [
+     "Flickschuster",
+     "m.",
+     "\"Duct Tapers\" loesen Probleme, die es eigentlich gar nicht geben sollte."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie definiert Graeber einen Bullshit-Job?",
+     "Eine Arbeit, deren Existenz selbst der Mensch nicht rechtfertigen kann, der sie ausuebt."
+    ],
+    [
+     "Welche fuenf Kategorien unterscheidet er?",
+     "Flunkies, Goons, Duct Tapers, Box Tickers und Taskmasters."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s4-present",
