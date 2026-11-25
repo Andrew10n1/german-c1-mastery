@@ -83,6 +83,10 @@ object YearExpansionLoader {
                 parseReadingPassages(
                     JSONObject(readAssetFile(context, "c1_reading_passages_expansion.json"))
                         .optJSONArray("readingPassages")
+                ) +
+                parseReadingPassages(
+                    JSONObject(readAssetFile(context, "c1_reading_passages_long.json"))
+                        .optJSONArray("readingPassages")
                 )
 
             val missions = (

@@ -20,6 +20,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
+        <!-- Optional remote diagnostics endpoint (funnel events + crash reports).
+             Empty by default: with no endpoint configured the app stays local-only.
+             Values are injected by CI from secrets at build time, never committed. -->
+        <meta-data android:name="com.example.DIAGNOSTICS_ENDPOINT" android:value="" />
+        <meta-data android:name="com.example.DIAGNOSTICS_KEY" android:value="" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

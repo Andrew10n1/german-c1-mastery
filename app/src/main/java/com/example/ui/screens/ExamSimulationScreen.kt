@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -446,6 +447,15 @@ private fun ListeningGapsTask(
     onGapAnswer: (String, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
+    val audio = com.example.audio.rememberHybridC1AudioController()
+    val transcript = task.transcriptNoteDe.trim()
+    var showTranscript by remember(task.id) { mutableStateOf(false) }
+
+    // Hörbeispiel stoppen, sobald die Aufgabe verlassen wird.
+    DisposableEffect(task.id) {
+        onDispose { audio.stop() }
+    }
+
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         DsCard {
             Text(
@@ -454,10 +464,46 @@ private fun ListeningGapsTask(
                 color = palette.textPrimary
             )
             Text(
-                text = "Hören Sie und setzen Sie die Lücken ein. Wo kein Ton verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
+                text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
                 style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
                 color = palette.textSecondary
             )
+            if (transcript.isNotEmpty()) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 8.dp)
+                ) {
+                    DsGlowButton(
+                        text = when {
+                            audio.isLoading -> "Beitrag wird vorbereitet …"
+                            audio.isPlaying -> "Stopp"
+                            else -> "Beitrag abspielen"
+                        },
+                        onClick = { audio.speakMissionTranscript(transcript, task.id) },
+                        enabled = !audio.isLoading || audio.isPlaying
+                    )
+                    DsGlowButton(
+                        text = if (showTranscript) "Schriftbild ausblenden" else "Schriftbild zeigen",
+                        onClick = { showTranscript = !showTranscript },
+                        enabled = true
+                    )
+                }
+                audio.errorMessage?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.accentFor(DsMood.DANGER)
+                    )
+                }
+                if (showTranscript) {
+                    Text(
+                        text = transcript,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                        color = palette.textSecondary,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
         }
         task.gaps.forEach { gap ->
             DsCard {
