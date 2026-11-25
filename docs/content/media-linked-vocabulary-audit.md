@@ -101,3 +101,7 @@ chunk progress and supports cancellation.
 2. Resolve the 11 remaining page-only entries only when the publisher exposes a verifiable exact-episode audio match; otherwise keep them honestly page-only and retain the publisher-page fallback.
 3. Keep Explore captions, embedded publisher playback, and lesson transcripts tracked separately; one does not imply the others.
 4. Do not fabricate transcript-derived terms or substitute unrelated audio (WS07 No-Fabrication Rule).
+
+## Audio-route repair (26 Nov 2026, Instinct)
+
+Re-applied the verified replacements for the 11 units whose regenerated pages had no own episode audio (livestream-only or manuscript-only pages; verified by HTTP + page content on 25-26 Nov): s1-feedback, s2-mediate, s3-deescalate, s3-negotiate, s5-nuance, s5-facilitate, s5-spontaneous, c1x-summarise-attribution, c1x-argument-concession, c1x-revise-cohesion, c1x-data-percent. Each now points to a DLF Kultur / SWR Wissen / DW Top-Thema episode page with its own playable audio, with task, keyTerms and quiz re-derived from the episode transcript/manuscript. All 36 audioUrls re-verified HTTP 200/206 at repair time.
