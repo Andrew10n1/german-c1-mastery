@@ -8,7 +8,8 @@ for tag in re.findall(r'<node[^>]*/?>', xml):
     if text_m and bounds_m and (
         'Session beginnen' in text_m.group(1)
         or 'Fortsetzen' in text_m.group(1)
-        or 'Weiter' in text_m.group(1) and 'Session' in text_m.group(1)
+        or ('Unterbrochene Session' in text_m.group(1))
+        or ('Weiter' in text_m.group(1) and 'Session' in text_m.group(1))
     ):
         target = bounds_m
         break
