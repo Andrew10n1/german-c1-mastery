@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
+import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.model.C1SkillDomain
@@ -62,6 +63,7 @@ fun FortschrittScreen(
     dailyActivity: List<DailyActivityEntity> = emptyList(),
     learningObservations: List<LearningObservationEntity> = emptyList(),
     weeklyProgressReport: WeeklyProgressReport? = null,
+    learningInsights: LearningInsightEngine.WeeklyReport? = null,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -96,6 +98,44 @@ fun FortschrittScreen(
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
             WeeklyProgressCard(report = report)
+        }
+
+        // LearningInsightEngine (wired 25 Nov 2026): honest pattern claims with evidence.
+        val insights = learningInsights?.insights.orEmpty()
+        when {
+            insights.isNotEmpty() -> DsCard {
+                DsSectionHeader(title = "Was dein Lernmuster zeigt")
+                insights.take(3).forEach { insight ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            insight.statementDe,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            insight.evidenceDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        if (insight.suggestedActionDe.isNotBlank()) {
+                            Text(
+                                "→ ${insight.suggestedActionDe}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.accentFor(DsMood.PRIMARY)
+                            )
+                        }
+                    }
+                }
+            }
+            learningInsights?.insufficientData == true -> DsCard {
+                DsSectionHeader(title = "Was dein Lernmuster zeigt")
+                Text(
+                    "Noch nicht genug bewertete Aufgaben für ein ehrliches Muster — bitte weitere Sitzungen abschließen.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+            else -> {}
         }
 
         // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)

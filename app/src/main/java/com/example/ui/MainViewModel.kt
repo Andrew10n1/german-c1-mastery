@@ -28,6 +28,7 @@ import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.ProgressionReportEngine
 import com.example.domain.engine.ProgressionReportMapper
@@ -316,6 +317,14 @@ class MainViewModel internal constructor(
     }
 
     private val stintOffsetFlow = MutableStateFlow(0)
+
+    /** LearningInsightEngine output for the Fortschritt screen (wired 25 Nov 2026). */
+    val learningInsights: StateFlow<LearningInsightEngine.WeeklyReport> = combine(
+        learningObservations,
+        diagnosticController.observeMistakeLedger()
+    ) { observations, mistakes ->
+        LearningInsightEngine.build(observations, mistakes)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsightEngine.WeeklyReport(emptyList(), true))
     private val contentDataStore = application.contentDataStore
     private val commanderDataStore = application.commanderDataStore
     private val onboardingDataStore = application.onboardingDataStore
@@ -656,8 +665,9 @@ class MainViewModel internal constructor(
         debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder,
-        practicePreferencesRevision
-    ) { sources, durationOverride, manualOrder, _ ->
+        practicePreferencesRevision,
+        _contentInterests
+    ) { sources, durationOverride, manualOrder, _, interests ->
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -685,7 +695,8 @@ class MainViewModel internal constructor(
             authenticLessonStages = sources.authenticLessonStages,
             savedWords = sources.savedWords,
             practicePreferences = practicePreferences(),
-            evpmPredictions = sources.evpmPredictions
+            evpmPredictions = sources.evpmPredictions,
+            declaredInterestTopics = interests
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -1629,8 +1640,11 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun deleteSpeakingRecording(recordingId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+    fun dismissRecordingActionError() {
+        _recordingActionError.value = null
+    }
+
+    fun deleteSpeakingRecording(recordingId: String) {        viewModelScope.launch(Dispatchers.IO) {
             _recordingActionError.value = null
             try {
                 val recording = diagnosticController.getSpeakingRecording(recordingId) ?: return@launch
@@ -2524,6 +2538,10 @@ class MainViewModel internal constructor(
                 onSuccess = { items ->
                     activeAiDrills = items
                     _drillGenState.value = DrillGenUiState.Success(items)
+                    startArenaSession(
+                        mode = ArenaMode.AI_CUSTOM_DRILLS,
+                        customAiItems = items
+                    )
                 },
                 onFailure = { err ->
                     _drillGenState.value = DrillGenUiState.Error(

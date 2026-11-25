@@ -106,6 +106,19 @@ object DailySessionPlanner {
     private const val W_WEEKLY = 0.15f
     private const val W_INTEREST = 0.10f
 
+    /**
+     * Declared topic interests (Technologie, Kultur, …) are *content* preferences, not
+     * measured weaknesses. They enter primarySkill selection only through the two input
+     * skills — the channels themed content arrives through — and with weight W_INTEREST
+     * (0.10) they stay a tie-breaker behind real evidence (weakness, SRS, weekly focus).
+     */
+    fun interestScoresFor(declaredTopics: Set<String>): Map<String, Float> =
+        if (declaredTopics.isEmpty()) emptyMap()
+        else mapOf(
+            C1SkillDomain.READING.name to 1f,
+            C1SkillDomain.LISTENING.name to 1f
+        )
+
     /** Standard 35-min phase budgets (§7.9). RETAIN is integrated (0 extra min). */
     private val STANDARD_BUDGET = mapOf(
         SessionPhase.DISCOVER to 3,

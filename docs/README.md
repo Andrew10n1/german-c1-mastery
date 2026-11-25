@@ -27,6 +27,7 @@ This folder is organized by the app's major product and engineering areas. Start
 - [23 Nov device smoke](qa/lessons-2026-11-23-device-smoke.md) — emulator walk evidence.
 - [24 Nov integration & controllers](changes/2026-11-24-integration-and-controllers.md) — controller split, writing-loop wiring, grammar-module reachability, media honesty, TTS fallback; 500 tests green.
 - [24 Nov feature review](changes/2026-11-24-feature-review.md) — 20-feature status inventory and the owner's accepted work order (teaching visuals → native shadowing → word reuse → controller transparency → themed paths), with guardrails.
+- [25 Nov wiring audit](changes/2026-11-25-wiring-unreachable-features.md) — wired the unreachable AI drills/Socratic tutor (new KI-Training screen), recording-error banner, LearningInsightEngine into Fortschritt, and declared interests into daily sessions; removed two dead controller stubs; 609 tests green.
 - [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.
 
 ## Maintenance

@@ -36,6 +36,9 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.font.FontWeight
+import com.example.ui.ds.DsSpace
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -96,6 +99,7 @@ const val ROUTE_COACH = "coach"
 const val ROUTE_SPEAK = "speak"          // sub-screen: spontaneous speaking practice
 const val ROUTE_EXAM = "exam"
 const val ROUTE_FORTSCHRITT = "fortschritt" // sub-screen: progress detail
+const val ROUTE_AI_TRAINING = "ai_training" // sub-screen: AI drills + Socratic coach
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
@@ -143,7 +147,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 
 /** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
 internal fun dockRouteFor(route: String?): String? = when (route) {
-    ROUTE_ROADMAP, ROUTE_FORTSCHRITT -> ROUTE_COACH
+    ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_COACH
     ROUTE_SPEAK -> ROUTE_UBEN
     else -> route
 }
@@ -275,6 +279,34 @@ fun GermanC1AppRoot(
             }
         ) { innerPadding ->
             Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            // Silent-failure fix (25 Nov): recording actions reported errors only
+            // into a StateFlow no screen read; surface them as a transient banner.
+            val recordingActionError by viewModel.recordingActionError.collectAsStateWithLifecycle()
+            recordingActionError?.let { message ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = palette.warningRed.copy(alpha = 0.14f)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.md, vertical = DsSpace.xs),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.warningRed,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = "OK",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.warningRed,
+                            modifier = Modifier.clickable { viewModel.dismissRecordingActionError() }
+                        )
+                    }
+                }
+            }
             if (!online) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -486,8 +518,25 @@ fun GermanC1AppRoot(
                             onStartMiniPathDay = { day ->
                                 if (day.isRoleplay) openSubScreen("story/${day.contentId}")
                                 else openSubScreen(ROUTE_ROADMAP)
-                            }
+                            },
+                            onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) }
                         )
+                        composable(ROUTE_AI_TRAINING) {
+                            val drillGenState by viewModel.drillGenState.collectAsStateWithLifecycle()
+                            val tutorState by viewModel.tutorState.collectAsStateWithLifecycle()
+                            val arenaState by viewModel.arenaState.collectAsStateWithLifecycle()
+                            com.example.ui.screens.AiTrainingScreen(
+                                drillGenState = drillGenState,
+                                tutorState = tutorState,
+                                arenaState = arenaState,
+                                onGenerateDrills = { viewModel.generateAdaptiveAiDrills() },
+                                onAskCoach = { question -> viewModel.askSocraticCoach(question) },
+                                onSelectArenaOption = { index -> viewModel.selectArenaOption(index) },
+                                onSubmitArenaAnswer = { viewModel.submitArenaAnswer() },
+                                onAdvanceArena = { viewModel.advanceArenaQuestion() },
+                                onExit = { popOrGoHome() }
+                            )
+                        }
                     }
 
                     composable(ROUTE_SPEAK) {
@@ -522,12 +571,14 @@ fun GermanC1AppRoot(
                         val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val weeklyProgressReport by viewModel.weeklyProgressReport.collectAsStateWithLifecycle()
+                        val learningInsights by viewModel.learningInsights.collectAsStateWithLifecycle()
                         FortschrittScreen(
                             proficiencyProfile = remember(state) { state.toProficiencyProfile() },
                             streakDays = state.streakDays,
                             dailyActivity = dailyActivity,
                             learningObservations = learningObservations,
                             weeklyProgressReport = weeklyProgressReport,
+                            learningInsights = learningInsights,
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
                         )

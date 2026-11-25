@@ -969,7 +969,8 @@ class DiagnosticController(
         authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity> = emptyList(),
         savedWords: List<SavedWordSenseEntity> = emptyList(),
         practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences(),
-        evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList()
+        evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
+        declaredInterestTopics: Set<String> = emptySet()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1577,6 +1578,7 @@ class DiagnosticController(
             readingPassages = curriculum.getReadingPassages(),
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
+            declaredInterestTopics = declaredInterestTopics,
             speakingPrompts = curriculum.getSpeakingPrompts(),
             skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(

@@ -63,6 +63,7 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage> = emptyList(),
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
+        declaredInterestTopics: Set<String> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
@@ -825,6 +826,7 @@ object StintSequenceOptimizer {
             unresolvedMistakes = unresolvedMistakes,
             orderedSrs = orderedSrs,
             weekdayFocusSkills = weekdayFocusSkills,
+            declaredInterestTopics = declaredInterestTopics,
             skillGapBonuses = skillGapBonuses,
             readingPassages = readingPassages,
             authenticListeningMissions = authenticListeningMissions,
@@ -851,6 +853,7 @@ object StintSequenceOptimizer {
         unresolvedMistakes: List<MistakeLedgerEntity>,
         orderedSrs: List<PrioritizedSrsCard>,
         weekdayFocusSkills: Set<C1SkillDomain>,
+        declaredInterestTopics: Set<String>,
         skillGapBonuses: Map<C1SkillDomain, Float>,
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
@@ -901,7 +904,8 @@ object StintSequenceOptimizer {
             weaknessScores = weaknessBySkill,
             weaknessEvidenceCounts = evidenceBySkill,
             recentPerformanceScores = recentBySkill,
-            dueSrsRatio = dueRatio
+            dueSrsRatio = dueRatio,
+            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 
         // Pick one authentic anchor for the whole session, rotated by stint so consecutive

@@ -97,6 +97,19 @@ class DailySessionPlannerTest {
         assertTrue(bp.objectiveDe.contains("Zeit"))
     }
 
+    @Test fun `declared interests map to input skills and stay a tie-breaker`() {
+        assertEquals(emptyMap<String, Float>(), DailySessionPlanner.interestScoresFor(emptySet()))
+        val scores = DailySessionPlanner.interestScoresFor(setOf("Technologie", "Kultur"))
+        assertEquals(mapOf("READING" to 1f, "LISTENING" to 1f), scores)
+        // Interest alone must not beat recurring weakness evidence.
+        val input = PlannerInput(
+            weaknessScores = mapOf(C1SkillDomain.SPEAKING to 1f),
+            weaknessEvidenceCounts = mapOf(C1SkillDomain.SPEAKING to 3),
+            interestScores = scores
+        )
+        assertEquals(C1SkillDomain.SPEAKING, DailySessionPlanner.primarySkill(input))
+    }
+
     @Test fun `weekly rhythm maps to the right profiles`() {
         assertEquals(SessionProfile.SPRACHGEFUEHL, SessionProfile.forWeekday(java.util.Calendar.MONDAY))
         assertEquals(SessionProfile.LISTENING, SessionProfile.forWeekday(java.util.Calendar.TUESDAY))

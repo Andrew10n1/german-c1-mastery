@@ -14,7 +14,7 @@ Five primary destinations (`MainActivity.topDestinationsFor`):
 - **Coach** (`CoachHubScreen`) — adaptive intelligence center: skill evidence, decision feed, post-session adaptation, mini-paths, finish-date estimate; opens the Coach Debrief.
 - **Profil** (`ProfileScreen`) — appearance ("Dein Stil", accent), learner settings, reminders/quiet hours, privacy/accessibility, data controls.
 
-Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Üben and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
+Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Üben and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach, including the LearningInsightEngine pattern card "Was dein Lernmuster zeigt"), **KI-Training** (`AiTrainingScreen` — opened from Coach: AI custom drills played through the arena flow and the Socratic coach Q&A), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
 
 ## State and actions
 

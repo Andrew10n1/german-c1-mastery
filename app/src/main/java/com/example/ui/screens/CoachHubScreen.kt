@@ -56,6 +56,7 @@ fun CoachHubScreen(
     currentPriorityDe: String = "",
     onOpenDebrief: () -> Unit = {},
     onOpenProgress: () -> Unit = {},
+    onOpenAiTraining: () -> Unit = {},
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
@@ -109,6 +110,14 @@ fun CoachHubScreen(
 
         when (section) {
             CoachSection.RUECKBLICK -> {
+                DsCard {
+                    DsSectionHeader(title = "KI-TRAINING")
+                    Text(
+                        "Übungen zu deinen Fehlern und direkte Antworten vom Coach.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGlowButton(text = "KI-Training öffnen", onClick = onOpenAiTraining, mood = DsMood.PRIMARY)
+                }
                 DsCard {
                     DsSectionHeader(title = "RÜCKBLICK")
                     val debrief = adaptation?.coachDebrief
