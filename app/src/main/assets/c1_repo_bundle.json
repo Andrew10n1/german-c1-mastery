@@ -8884,9 +8884,48 @@
   },
   {
    "unitId": "s1-explain",
-   "title": "SWR Wissen · Wie komplexe Abläufe verständlich werden",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-   "task": "Achte bei einer Erklärpassage darauf, wie Zeitfolge („zunächst“, „erst wenn“) von Zweck und Bedingung sprachlich getrennt wird."
+   "title": "SWR Das Wissen: Fakt oder Fake - Wie wir Desinformation erkennen koennen",
+   "url": "https://www.swr.de/swrkultur/wissen/260505-fakt-oder-fake-100.html",
+   "task": "Hoere den Beitrag und folge dem Ablauf der Faktencheck-Redaktion: Themenfund im \"Faktenforum\", Auswahl, Ueberpruefung, Richtigstellung. Erklaere den Prozess danach in eigenen Worten mit klaren Zeitfolge-Markern (\"zunaechst\", \"erst wenn\", \"schliesslich\").",
+   "sourceLabel": "SWR Kultur Das Wissen",
+   "keyTerms": [
+    [
+     "Desinformation",
+     "f.",
+     "Desinformation begegnet uns fast taeglich, oft mit politischer Agenda."
+    ],
+    [
+     "Faktencheck",
+     "m.",
+     "Faktencheck-Redaktionen verbreiten Richtigstellungen."
+    ],
+    [
+     "Faktenforum",
+     "n.",
+     "Im Faktenforum kann jeder die Redaktion auf Themen aufmerksam machen."
+    ],
+    [
+     "Gericht",
+     "n.",
+     "Das Video naehrt das Geruecht, Deutschland bringe illegale Migranten nach Polen."
+    ],
+    [
+     "entlarven",
+     "",
+     "Auch wir selbst koennen manche Fake News entlarven."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie findet die Redaktion Themen fuer Faktenchecks?",
+     "Ueber das \"Faktenforum\" im Internet, in dem jede und jeder Hinweise geben kann."
+    ],
+    [
+     "Welches Geruecht verbreitete das Waldstueck-Video?",
+     "Dass deutsche Polizeibeamte illegale Migranten nach Polen bringen; es mobilisierte rechte Aktivisten in Polen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s1-justify",
@@ -8936,9 +8975,48 @@
   },
   {
    "unitId": "s1-uncertainty",
-   "title": "Deutschlandfunk · Forschung aktuell · Offene Ursachen",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Filtere drei Marker für Unsicherheit („dürfte“, „lässt sich noch nicht ableiten“, „deutet darauf hin“) und prüfe, ob ein Prüfschritt genannt wird."
+   "title": "SWR2 Wissen: Die Psychologie des Vergessens - Warum Nicht-Wissen schwerfaellt",
+   "url": "https://www.swr.de/swrkultur/wissen/die-psychologie-des-vergessens-warum-nicht-wissen-schwerfaellt-swr2-wissen-2023-05-25-100.html",
+   "task": "Hoere den Forschungsbericht. Filtere drei Marker fuer Unsicherheit und vorsichtige Aussagen (\"scheinbar\", \"offenbar\", \"es koennte sein, dass ...\"). Notiere, wie die Forschenden die Grenzen ihres Wissens benennen, und bilde selbst zwei vorsichtige Aussagen zu deinem Lernverhalten.",
+   "sourceLabel": "SWR2 Wissen",
+   "keyTerms": [
+    [
+     "Gedächtnis",
+     "n.",
+     "Das Gedaechtnis ist nur dann ein Segen, wenn es beides kann: Erinnern und Vergessen."
+    ],
+    [
+     "hypermestikales Syndrom",
+     "n.",
+     "Menschen mit diesem Syndrom erinnern sich an jede einzelne Situation ihres Lebens."
+    ],
+    [
+     "rekapitulieren",
+     "",
+     "Erinnern dient nicht nur dem Rekapitulieren der Vergangenheit."
+    ],
+    [
+     "unvorhersehbar",
+     "",
+     "Die Zukunft ist unvorhersehbar, Erinnerungen muessen flexibel bleiben."
+    ],
+    [
+     "Zwangsstörung",
+     "f.",
+     "Betroffene leiden oft an Depressionen, Zwangsstoerungen oder Schlaflosigkeit."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was ist das hypermestikale Syndrom?",
+     "Betroffene erinnern sich an jede einzelne Situation ihres Lebens und viele Fakten; sie schneiden in Pruefungen oft schlechter ab und leiden haeufig an Depressionen oder Schlaflosigkeit."
+    ],
+    [
+     "Wozu dient Erinnern laut Nikolai Axmacher?",
+     "Nicht nur dem Rekapitulieren der Vergangenheit, sondern primaer der Vorbereitung und dem Lernen fuer die Zukunft."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s1-feedback",
@@ -9393,9 +9471,48 @@
   },
   {
    "unitId": "s0-retrieve",
-   "title": "Deutschlandfunk · Kurz nachgefragt (Freie Wiedergabe)",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Höre zwei Minuten einmal an, pausiere und gib die Kernpunkte ohne Notizen mündlich wieder; vergleiche erst danach mit dem zweiten Durchgang."
+   "title": "SWR2 Wissen: Mit Mentoring zum Schulerfolg - Mehr Chancen fuer benachteiligte Jugendliche",
+   "url": "https://www.swr.de/swrkultur/wissen/swr2-manuskript-wissen-2022-01-15-100.html",
+   "task": "Hoere zwei Minuten einmal an, pausiere und gib die Kernpunkte ohne Notizen muendlich wieder. Pruefe am Manuskript, was haengen geblieben ist, und wiederhole den Abruf am naechsten Tag ohne Skript - das ist Abrufen statt Wiederlesen.",
+   "sourceLabel": "SWR2 Wissen",
+   "keyTerms": [
+    [
+     "Mentoring",
+     "n.",
+     "Persoenliche Mentorinnen und Mentoren helfen benachteiligten Jugendlichen."
+    ],
+    [
+     "benachteiligt",
+     "",
+     "Nur jedes vierte Kind aus einer Arbeiterfamilie studiert."
+    ],
+    [
+     "Vorbild",
+     "n.",
+     "Vielen Jugendlichen fehlt ein Vorbild und das Zutrauen, eigene Bildungswege zu gehen."
+    ],
+    [
+     "Zutrauen",
+     "n.",
+     "Mentoren staerken das Zutrauen in die eigenen Faehigkeiten."
+    ],
+    [
+     "Leseförderung",
+     "f.",
+     "Die Tandems trafen sich zunaechst ein Jahr lang zur Lesefoerderung."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie oft studiert ein Kind aus einer Arbeiterfamilie?",
+     "Nur jedes vierte Kind aus einer Arbeiterfamilie studiert."
+    ],
+    [
+     "Wie ist das Programm \"Kinderhelden\" aufgebaut?",
+     "Kein reines Nachhilfeprogramm: je 50 Prozent schulische und ausserschulische Foerderung, mit Beziehungsaufbau und gemeinsamen Zielen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s2-summarise",
@@ -9629,15 +9746,93 @@
   },
   {
    "unitId": "s4-present",
-   "title": "SWR Kultur Wissen · Komplexes verständlich vortragen",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-   "task": "Analysiere den Aufbau eines 4-Minuten-Vortrags: Einstiegsthese, zwei Begründungslinien, ausdrückliche Einschränkung."
+   "title": "SWR Das Wissen: Femizide verhindern - Maennergewalt fruehzeitig erkennen und stoppen",
+   "url": "https://www.swr.de/swrkultur/wissen/femizide-verhindern-maennergewalt-fruehzeitig-erkennen-und-stoppen-das-wissen-2026-11-25-100.html",
+   "task": "Analysiere den Aufbau des Beitrags: Einstieg mit O-Ton und Fall, Problemdefinition, Praeventionsangebot. Uebertrage die Struktur (Einstiegsthese, zwei Begruendungen, Beispiel, Schlussfolgerung) auf einen eigenen vier-minuetigen Vortrag zu einem Thema deiner Wahl.",
+   "sourceLabel": "SWR Kultur Das Wissen",
+   "keyTerms": [
+    [
+     "Femizid",
+     "m.",
+     "Der Mord an einer Frau, die nicht den Vorstellungen des Taeters entspricht."
+    ],
+    [
+     "Gewaltprävention",
+     "f.",
+     "Josephine Gabbert arbeitet in der Fachstelle Gewaltpraevention."
+    ],
+    [
+     "psycho-edukativ",
+     "",
+     "Das Gruppenprogramm ist ein psycho-edukatives Trainingsprogramm."
+    ],
+    [
+     "Täterarbeit",
+     "f.",
+     "Andreas ist Teilnehmer eines Taeterarbeit-Kurses."
+    ],
+    [
+     "sich ankündigen",
+     "",
+     "Femizide kuendigen sich haeufig durch fruehere Gewalttaten an."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wodurch kuendigen sich Femizide haeufig an?",
+     "Durch vorherige Gewalttaten oder Andeutungen; Praevention ist moeglich."
+    ],
+    [
+     "Was bietet die Cottbuser Fachstelle an?",
+     "Keine Therapie, sondern ein \"soziales\" bzw. psycho-edukatives Trainingsprogramm fuer Maenner."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s5-spontaneous",
-   "title": "Easy German · Spontane Reaktionen ohne Vorbereitung",
-   "url": "https://www.easygerman.org/podcast/episodes",
-   "task": "Pausiere nach einer unerwarteten Straßenfrage und antworte selbst 20 Sekunden laut, bevor du die echte Reaktion weiterhörst."
+   "title": "DLF Kultur Moderatoren im Profil: Korbinian Frenzel - \"Hinter allen Themen stecken Geschichten\"",
+   "url": "https://www.deutschlandfunkkultur.de/moderatoren-im-profil-hinter-allen-themen-stecken-100.html",
+   "task": "Pausiere nach einer unerwarteten Frage der Interviewerin und antworte selbst 20 Sekunden lang, bevor du Frenzels Antwort hoerst. Vergleiche danach: Wie strukturiert er seine spontane Antwort (These, Begruendung, Beispiel)?",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Einordnung",
+     "f.",
+     "Der Job der Moderatoren ist die Einordnung mit Haltung."
+    ],
+    [
+     "Haltung",
+     "f.",
+     "Eine Haltung, an der man sich reiben kann."
+    ],
+    [
+     "entschleunigt",
+     "",
+     "Die Sendungen sind im besten Sinne entschleunigt."
+    ],
+    [
+     "Lückenfüller",
+     "m.",
+     "Die Musik ist nicht mehr nur Lueckenfueller."
+    ],
+    [
+     "Substanz",
+     "f.",
+     "Weniger schnelle Info, mehr Substanz."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was ist laut Frenzel die Aufgabe der Moderatoren?",
+     "Die Einordnung - mit einer Haltung, an der man sich reiben kann."
+    ],
+    [
+     "Was macht \"Studio 9\" anders als Informationssendungen?",
+     "Es erzaehlt die Geschichten hinter den Themen: weniger schnelle Info, mehr Substanz, weniger Themen dafuer gruendlicher."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s5-revise",
@@ -9687,9 +9882,49 @@
   },
   {
    "unitId": "s6-specialist",
-   "title": "Deutschlandfunk · Forschung aktuell · Fachthema für Laien",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Übersetze einen dreiminütigen Fachbericht in klare Alltagssprache, inklusive expliziter Nennung dessen, was die Studie nicht zeigt."
+   "title": "DW Top-Thema (B1): El Nino - Was Korallen uebers Klima verraten koennen",
+   "url": "https://learngerman.dw.com/de/el-ni%C3%B1o-was-korallen-%C3%BCbers-klima-verraten-k%C3%B6nnen/l-79310826",
+   "task": "Hoere den dreiminuetigen Fachbericht und uebersetze ihn in klare Alltagssprache, inklusive einer kurzen Erklaerung, warum Korallen als \"Archive der Klimageschichte\" gelten. Achte auf die vorsichtigen Formulierungen der Forschenden (\"koennte\", \"wahrscheinlich\").",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/990DB546_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "Klimaphänomen",
+     "n.",
+     "El Nino ist ein natuerliches Klimaphaenomen."
+    ],
+    [
+     "Koralle",
+     "f.",
+     "Korallen speichern Informationen ueber fruehere Meerestemperaturen."
+    ],
+    [
+     "rekonstruieren",
+     "",
+     "Forschende konnten Temperaturaenderungen der letzten 1000 Jahre rekonstruieren."
+    ],
+    [
+     "Korallenbleiche",
+     "f.",
+     "Eine Folge koennte eine globale Korallenbleiche sein."
+    ],
+    [
+     "vorindustriell",
+     "",
+     "Ueber die vorindustrielle Zeit ist wenig bekannt."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was zeigen die Korallendaten ueber starke El-Nino-Ereignisse?",
+     "Sie sind heute deutlich haeufiger und intensiver als in vorindustrieller Zeit."
+    ],
+    [
+     "Warum ist die Interpretation vorsichtig?",
+     "Die Genauigkeit von Korallendaten haengt von lokalen Bedingungen ab, was Vergleiche erschwert."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s6-retention",
