@@ -12,16 +12,20 @@ import java.io.File
 object PrecisionTaskLoader {
     fun load(context: Context? = null): List<C1QuizItem> {
         val name = "c1_precision_tasks.json"
-        val raw = if (context != null) context.assets.open(name).bufferedReader().use { it.readText() }
-        else {
-            val candidates = listOf(
-                File("app/src/main/assets/$name"),
-                File("src/main/assets/$name"),
-                File("/app/applet/app/src/main/assets/$name")
-            )
-            candidates.firstOrNull { it.isFile }?.readText()
-                ?: error("$name not found in assets or project path")
-        }
+        val raw = if (context != null) {
+            // Assets can legitimately be absent (e.g. instrumented-test splits);
+            // fall through to the project-path fallback instead of crashing.
+            runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
+        } else null
+            ?: run {
+                val candidates = listOf(
+                    File("app/src/main/assets/$name"),
+                    File("src/main/assets/$name"),
+                    File("/app/applet/app/src/main/assets/$name")
+                )
+                candidates.firstOrNull { it.isFile }?.readText()
+                    ?: error("$name not found in assets or project path")
+            }
         return parse(JSONObject(raw))
     }
 
