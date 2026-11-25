@@ -6,7 +6,7 @@
 
 ## Finding
 
-**Updated 25 Nov 2026 (Instinct) after the c1x curation: 9 of 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
+**Updated 25 Nov 2026 (Instinct) after the c1x + stage-unit curation: 15 of 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
 
 | Unit | Media | Source | keyTerms | Transcript reviewed |
 |------|-------|--------|----------|---------------------|
@@ -20,6 +20,12 @@
 | `c1x-revise-cohesion` | Podcast | DLF Kultur · Wenn Schriftsteller KI einsetzen | `die Schattenbibliothek`, `das Sprachmodell`, `der Priming-Effekt`, `die Vorprägung`, `urheberrechtlich geschützt` | Yes (`reviewed_transcript`) |
 | `c1x-explain-participles` | Podcast | SWR2 Wissen · Neue Prüfungskultur | `die Prüfungskultur`, `das Lerntagebuch`, `die Abschlussprüfung`, `die Leistungsbewertung`, `der Flaschenhals` | Yes (`reviewed_transcript`) |
 | `c1x-mediate-health` | Podcast | SWR2 Wissen · Wer arm ist, stirbt früher | `das Gesundheitsrisiko`, `die Prävention`, `der Risikofaktor`, `die Geldsorgen`, `das kindliche Asthma` | Yes (`reviewed_transcript`) |
+| `s0-diagnose` | Podcast | DW Top-Thema · Deutschland und seine Kolonialverbrechen | `der Völkermord`, `die Enteignung`, `die Reparationen`, `die Wiedergutmachung`, `der Gedenkort` | Yes (`reviewed_transcript`) |
+| `s0-profile` | Podcast | DW Top-Thema · Wie Kathrin Marchand Sportgeschichte schrieb | `der Schlaganfall`, `die Wahrnehmungsstörung`, `sich für etwas qualifizieren`, `an den Start gehen`, `über etwas hinwegkommen` | Yes (`reviewed_transcript`) |
+| `s2-psy-attention` | Podcast | DW Top-Thema · Die schwierige Suche nach einem Endlager | `das Endlager`, `die Gesteinsschicht`, `die Wechselwirkung`, `der Atomausstieg`, `etwas nachweisen` | Yes (`reviewed_transcript`) |
+| `s6-checkpoint` | Podcast | DW Top-Thema · Erinnern an den Holocaust | `die Erinnerungskultur`, `der Zeitzeuge / die Zeitzeugin`, `die historische Quelle`, `die Ausgrenzung`, `der Antisemitismus` | Yes (`reviewed_transcript`) |
+| `s6-general` | Podcast | DW Top-Thema · Was der Dackel über deutsche Geschichte erzählt | `unverwechselbar`, `die Rasse`, `die Karikatur`, `stellvertretend`, `heiter` | Yes (`reviewed_transcript`) |
+| `s6-retention` | Podcast | DW Top-Thema · Ehrenamtliche Bürgermeister am Limit | `ehrenamtlich`, `die Anfeindung`, `die Gestaltungsmöglichkeit`, `ein Amt niederlegen`, `die Anerkennung` | Yes (`reviewed_transcript`) |
 
 The 3 curated Explore videos (`assets/c1_video_transcripts.json`) were replaced 25 Nov 2026 (Instinct): the original ZDFheute short clips had no caption tracks at all (verified via the ZDF ptmd API), so they were substituted with 3 ZDF Global-Politix explainers (Zölle, China 2049, Argentinien) whose German tracks were fetched with the tier-1 tooling and reviewed; all three are now `reviewed_transcript` with `transcriptVtt` embedded and serve tap-to-practice. Note: the ZDF tracks are reviewed auto-captions (minor name-spelling noise remains, e.g. "Millet" for Milei).
 
