@@ -13,8 +13,15 @@ object PrecisionTaskLoader {
     fun load(context: Context? = null): List<C1QuizItem> {
         val name = "c1_precision_tasks.json"
         val raw = if (context != null) context.assets.open(name).bufferedReader().use { it.readText() }
-        else listOf(File("app/src/main/assets/$name"), File("src/main/assets/$name"))
-            .first { it.isFile }.readText()
+        else {
+            val candidates = listOf(
+                File("app/src/main/assets/$name"),
+                File("src/main/assets/$name"),
+                File("/app/applet/app/src/main/assets/$name")
+            )
+            candidates.firstOrNull { it.isFile }?.readText()
+                ?: error("$name not found in assets or project path")
+        }
         return parse(JSONObject(raw))
     }
 
