@@ -8838,9 +8838,49 @@
  "lessonListeningEpisodes": [
   {
    "unitId": "s0-diagnose",
-   "title": "DW · Deutsch lernen · Aktuelle Kurzreportagen (C1)",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-   "task": "Höre einen 3-Minuten-Beitrag einmal ohne Text. Notiere zuerst nur Hauptaussage und Zahlen; prüfe beim zweiten Hören, wo Verstehen sicher war und wo Lücken blieben."
+   "title": "DW Top-Thema (B1): Deutschland und seine Kolonialverbrechen",
+   "url": "https://learngerman.dw.com/de/deutschland-und-seine-kolonialverbrechen/l-79795301",
+   "task": "Hoere den Beitrag einmal ohne Text. Notiere nur Hauptaussage und die drei wichtigsten Zahlen (Opferzahl, Zeitraum, Hoehe der Hilfsgelder). Markiere danach zwei Stellen, an denen du haengen geblieben bist, und klassifiziere das Problem: Wortschatz, Tempo oder Zahlenerfassung.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/D746B450_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "Völkermord",
+     "m.",
+     "Der Historiker fordert die Anerkennung des Völkermords an den Ovaherero und Nama."
+    ],
+    [
+     "Enteignung",
+     "f.",
+     "Viele verloren durch Enteignung ihr Land."
+    ],
+    [
+     "Reparationen",
+     "f. (Pl.)",
+     "Deutschland bietet Hilfsgelder, aber keine Reparationen an."
+    ],
+    [
+     "Wiedergutmachung",
+     "f.",
+     "Eine anerkannte Pflicht zur Wiedergutmachung wuerde hohe Kosten bedeuten."
+    ],
+    [
+     "Gedenkort",
+     "m.",
+     "An Gedenkorten wird bisher kaum an die Kolonialzeit erinnert."
+    ]
+   ],
+   "quiz": [
+    [
+     "Zwischen 1904 und 1908 fuehrte Deutschland Krieg gegen welche Volksgruppen?",
+     "Gegen die Ovaherero und Nama; mindestens 100.000 Menschen starben."
+    ],
+    [
+     "Warum erkennt die Bundesregierung den Voelkermord laut Zimmerer nicht an?",
+     "Aus finanziellen Gruenden: eine anerkannte Wiedergutmachungspflicht wuerde hohe Kosten verursachen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s1-explain",
@@ -8941,9 +8981,49 @@
   },
   {
    "unitId": "s0-profile",
-   "title": "DW · Alltagsdeutsch · Sprachziele und Gesprächserwartungen",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-   "task": "Höre einen kurzen Berufs- oder Vereinsbeitrag und formuliere daraus zwei konkrete eigene Sprachziele mit überprüfbarem Erfolgskriterium."
+   "title": "DW Top-Thema (B1): Wie Kathrin Marchand Sportgeschichte schrieb",
+   "url": "https://learngerman.dw.com/de/wie-kathrin-marchand-sportgeschichte-schrieb/l-79598025",
+   "task": "Hoere das Portraet einmal. Formuliere daraus zwei konkrete Sprachziele in der Form \"Ich kann ...\", die zu Marchands Situation passen (z. B. Einschraenkungen benennen, ueber Ziele sprechen). Halte danach deine eigene Sprachbiografie in drei Saetzen fest: Ausgangspunkt, Lernweg, naechstes Ziel.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/D58D761F_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "Schlaganfall",
+     "m.",
+     "2021 veraenderte ein Schlaganfall Marchands Leben."
+    ],
+    [
+     "Wahrnehmungsstoerung",
+     "f.",
+     "Sie lebt mit Wahrnehmungsstoerungen und Konzentrationsproblemen."
+    ],
+    [
+     "sich fuer etwas qualifizieren",
+     "",
+     "Marchand qualifizierte sich fuer die Paralympics 2024."
+    ],
+    [
+     "an den Start gehen",
+     "",
+     "Bei den Winter-Paralympics 2026 ging sie im Skilanglauf an den Start."
+    ],
+    [
+     "ueber etwas hinwegkommen",
+     "",
+     "Ihre Geschichte hilft anderen, ueber einen Schicksalsschlag hinwegzukommen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was veraenderte Marchands Leben im Jahr 2021?",
+     "Ein Schlaganfall; seither lebt sie u. a. mit Wahrnehmungsstoerungen."
+    ],
+    [
+     "Wodurch schreibt sie Sportgeschichte?",
+     "Sie ist die erste Athletin, die an olympischen und paralympischen Sommerspielen sowie an paralympischen Winterspielen teilnahm."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s0-repair",
@@ -9013,21 +9093,141 @@
   },
   {
    "unitId": "s6-retention",
-   "title": "ARD Sounds · Zweithören nach Abstand ohne Skript",
-   "url": "https://www.ardsounds.de/",
-   "task": "Höre einen Themenkomplex zu Mobilität oder Vereinsleben ohne Vorbereitung und baue deine eigene Stellungnahme frei mit C1-Konnektoren auf."
+   "title": "DW Top-Thema (B1): Ehrenamtliche Buergermeister am Limit",
+   "url": "https://learngerman.dw.com/de/ehrenamtliche-b%C3%BCrgermeister-am-limit/l-78415446",
+   "task": "Hoere den Beitrag zum kommunalen Ehrenamt einmal. Baue eine Woche spaeter ohne erneutes Hoeren eine freie Zusammenfassung (Ausgangslage, zwei Kernaussagen der Umfrage, deine Bewertung) und pruefe am Manuskript, was langfristig verfuegbar geblieben ist.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/8820700F_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "ehrenamtlich",
+     "",
+     "Ehrenamtliche Buergermeister arbeiten neben ihrem Beruf fuer die Gemeinde."
+    ],
+    [
+     "Anfeindung",
+     "f.",
+     "Viele erfahren Anfeindungen bis hin zu Beleidigungen und Drohungen."
+    ],
+    [
+     "Gestaltungsmoeglichkeit",
+     "f.",
+     "Nur ein Drittel ist mit den Gestaltungsmoeglichkeiten vor Ort zufrieden."
+    ],
+    [
+     "ein Amt niederlegen",
+     "",
+     "Manche ueberlegen, ihr Amt niederzulegen."
+    ],
+    [
+     "Anerkennung",
+     "f.",
+     "Gewuenscht wird mehr Anerkennung von den Landesregierungen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was sagen etwa 70 Prozent der Befragten ueber die Finanzlage ihrer Gemeinde?",
+     "Sie sei schlecht oder sehr schlecht; nur ein Drittel ist mit den Gestaltungsmoeglichkeiten zufrieden (2024: die Haelfte)."
+    ],
+    [
+     "Welche positive Zahl nennt der Beitrag am Ende?",
+     "92 Prozent der Befragten sind ueberzeugt, dass die meisten Buergerinnen und Buerger ihnen vertrauen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s6-checkpoint",
-   "title": "DW C1 & DLF · Selbsteinschätzung am Originalton prüfen",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-   "task": "Höre eine anspruchsvolle Passage einmal blind und markiere ehrlich zwei Stellen, an denen Detailverstehen sicher war und zwei, die vage blieben."
+   "title": "DW Top-Thema (B1): Erinnern an den Holocaust",
+   "url": "https://learngerman.dw.com/de/erinnern-an-den-holocaust/l-79906631",
+   "task": "Hoere die Passage zur Erinnerungskultur einmal blind. Markiere ehrlich zwei Stellen, an denen du nicht folgen konntest, und notiere, woran es lag (Wortschatz, Satzkomplexitaet, Hintergrundwissen). Pruefe danach am Manuskript, ob deine Selbsteinschaetzung stimmte, und leite daraus deinen naechsten Uebungsschwerpunkt ab.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/23E0A4CC_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "Erinnerungskultur",
+     "f.",
+     "Manche lehnen die deutsche Erinnerungskultur ab und sprechen von einem \"Schuldkult\"."
+    ],
+    [
+     "Zeitzeuge / Zeitzeugin",
+     "m./f.",
+     "Es gibt immer weniger Zeitzeugen, die vom Holocaust berichten koennen."
+    ],
+    [
+     "historische Quelle",
+     "f.",
+     "Jugendliche arbeiten selbst mit historischen Quellen."
+    ],
+    [
+     "Ausgrenzung",
+     "f.",
+     "Auch heute gibt es Ausgrenzung wegen der Zugehoerigkeit zu einer Gruppe."
+    ],
+    [
+     "Antisemitismus",
+     "m.",
+     "Der wachsende Antisemitismus macht der Ueberlebenden Eva Umlauf Sorgen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Welches Verhalten in der Gedenkstaette Buchenwald kritisiert Wagner?",
+     "Jugendliche machen lachende Fotos mit Hitlergruss fuer soziale Medien; ausserdem werden Gedenkbaeume zerstoert."
+    ],
+    [
+     "Welche Botschaft gibt Eva Umlauf den Jugendlichen mit?",
+     "\"Ihr muesst nicht perfekt sein. Ihr muesst nur wach sein. Achtet auf euer Land.\""
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s6-general",
-   "title": "ARD Sounds · Unvorbereitete Langform-Reportage (C1)",
-   "url": "https://www.ardsounds.de/",
-   "task": "Höre fünf Minuten zu einem neuen Thema ohne Vorwissen. Rekonstruiere danach frei Kernaussage, zwei Belege und eine offene Frage."
+   "title": "DW Top-Thema (B1): Was der Dackel ueber deutsche Geschichte erzaehlt",
+   "url": "https://learngerman.dw.com/de/was-der-dackel-%C3%BCber-deutsche-geschichte-erz%C3%A4hlt/l-79969942",
+   "task": "Hoere den Beitrag ohne Vorwissen. Rekonstruiere danach frei und zusammenhaengend die vier Rollen des Dackels in der deutschen Geschichte (Jagdhund, Symbol in Karikaturen, Olympia-Maskottchen, heutige Deutung) - ohne waehrend des Hoerens Notizen zu machen.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/9086E601_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "unverwechselbar",
+     "",
+     "Der Dackel ist durch seine Form unverwechselbar."
+    ],
+    [
+     "Rasse",
+     "f.",
+     "Der Dackel gehoert zu den aeltesten deutschen Hunderassen."
+    ],
+    [
+     "Karikatur",
+     "f.",
+     "Im Ersten Weltkrieg stand er in Karikaturen fuer Deutschland."
+    ],
+    [
+     "stellvertretend",
+     "",
+     "Der Dackel stand stellvertretend fuer Deutschland, die Bulldogge fuer Grossbritannien."
+    ],
+    [
+     "heiter",
+     "",
+     "Das Maskottchen Waldi sollte ein offenes, heiteres, demokratisches Deutschland symbolisieren."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wofuer stand der Dackel im Ersten Weltkrieg in Karikaturen?",
+     "Stellvertretend fuer Deutschland; Grossbritannien wurde als Bulldogge, Frankreich als Pudel dargestellt."
+    ],
+    [
+     "Was sollte das Maskottchen Waldi bei Olympia 1972 symbolisieren?",
+     "Ein offenes, heiteres, demokratisches und buntes Deutschland."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "c1x-data-evidence",
@@ -9335,9 +9535,49 @@
   },
   {
    "unitId": "s2-psy-attention",
-   "title": "DW · Deutsch lernen",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-   "task": "Höre eine aktuelle Kurzreportage und notiere zwei Aussagen mit unterschiedlichem Gewissheitsgrad (eine belegte Angabe, eine Vermutung des Beitrags). Formuliere beide als Satz mit „wer“ oder „was“ und prüfe, ob das Gewissheitswort die Aussage verdient."
+   "title": "DW Top-Thema (B1): Die schwierige Suche nach einem Endlager",
+   "url": "https://learngerman.dw.com/de/die-schwierige-suche-nach-einem-endlager/l-79928392",
+   "task": "Hoere den Beitrag einmal ohne Unterbrechung. Notiere zwei Aussagen, die den deutschen Suchprozess unterschiedlich bewerten (Sprecher des Umweltministers vs. BGE). Schreibe danach aus dem Gedaechtnis die genannten Zahlen auf (Sicherheitszeitraum, jaehrliche Kosten, Endlagerkosten, Kubikmeter) - das zeigt, wie du Aufmerksamkeit unter Belastung steuerst.",
+   "audioUrl": "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/dira/mp3/deutschkurse/topthema/4B6DEE18_2.mp3",
+   "sourceLabel": "DW Top-Thema mit Vokabeln (B1)",
+   "keyTerms": [
+    [
+     "Endlager",
+     "n.",
+     "Finnland hat als erstes Land ein Endlager fuer Atommuell genehmigt."
+    ],
+    [
+     "Gesteinsschicht",
+     "f.",
+     "Ein Endlager braucht eine dicke, feste Gesteinsschicht als Schutz."
+    ],
+    [
+     "Wechselwirkung",
+     "f.",
+     "Wechselwirkungen zwischen Geologie, Technik und Zerfall muessen beachtet werden."
+    ],
+    [
+     "Atomausstieg",
+     "m.",
+     "Auch nach dem Atomausstieg 2023 lagert der Muell weiter an alten Kernkraftwerken."
+    ],
+    [
+     "etwas nachweisen",
+     "",
+     "Sicherheit muss fuer einen extrem langen Zeitraum nachgewiesen werden."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie tief liegt das finnische Endlager und fuer welchen Zeitraum soll es sicher sein?",
+     "400 Meter tief unter der Erde; sicher fuer 100.000 Jahre."
+    ],
+    [
+     "Welche Kosten nennt der Beitrag?",
+     "Jaehrlich ca. 1,4 Milliarden Euro fuer Lagerung und Suche; das Endlager selbst wird auf rund 14 Milliarden Euro geschaetzt."
+    ]
+   ],
+   "review": "reviewed_transcript"
   }
  ],
  "externalListeningSources": [

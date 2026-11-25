@@ -78,3 +78,15 @@ and factual quiz items — same pattern as the s4-argument pilot.
   answers cite the reviewed text.
 - Not run locally: Android compile/unit tests (no SDK on this machine, known
   OOM). CI on GitHub is the compile/test gate for this commit.
+
+## Nachschlag (2026-11-25, Instinct): 6 weitere Hoer-Lektionen kuratiert
+Zusaetzlich zu den 4 Start-Units wurden weitere 6 Lektionen mit konkreten,
+transkriptgeprueften DW-Top-Thema-Episoden versehen (Manuskript vollstaendig
+gelesen, keyTerms aus dem DW-Glossar, quiz mit Antworten aus dem Text):
+- s0-diagnose → „Deutschland und seine Kolonialverbrechen"
+- s0-profile → „Wie Kathrin Marchand Sportgeschichte schrieb"
+- s2-psy-attention → „Die schwierige Suche nach einem Endlager"
+- s6-checkpoint → „Erinnern an den Holocaust"
+- s6-general → „Was der Dackel ueber deutsche Geschichte erzaehlt"
+- s6-retention → „Ehrenamtliche Buergermeister am Limit"
+Stand: 15 von 36 Lektionen haben gepruefte Episoden (Instinct).
