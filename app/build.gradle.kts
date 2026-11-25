@@ -99,8 +99,24 @@ android {
     includeInBundle = true
   }
 
-  // CMake configuration for whisper.cpp JNI (enabled when whisper.cpp v1.5.4 is present)
-  val whisperCppAvailable = file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()
+  // CMake configuration for whisper.cpp JNI.
+  // Pinned build-time provisioning (Instinct, 26 Nov 2026): if the v1.5.4 source is
+  // missing, clone it during configuration so local and CI builds include the native
+  // library identically. The cloned tree is gitignored; network + git are required on
+  // first configure. Set -PskipWhisperClone to configure without the native library.
+  val whisperDir = file("src/main/cpp/whisper.cpp")
+  val skipWhisperClone = providers.gradleProperty("skipWhisperClone").isPresent
+  var whisperCppAvailable = whisperDir.resolve("CMakeLists.txt").exists()
+  if (!whisperCppAvailable && !skipWhisperClone) {
+    logger.lifecycle("whisper.cpp not found; cloning v1.5.4 for the JNI build...")
+    providers.exec {
+      commandLine(
+        "git", "clone", "--branch", "v1.5.4", "--depth", "1",
+        "https://github.com/ggerganov/whisper.cpp.git", whisperDir.absolutePath
+      )
+    }.result.get()
+    whisperCppAvailable = whisperDir.resolve("CMakeLists.txt").exists()
+  }
   if (whisperCppAvailable) {
     externalNativeBuild {
       cmake {
