@@ -63,6 +63,14 @@ jobs:
             adb exec-out screencap -p > emulator-shots/emulator_00_home.png
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            # The Session-beginnen button sits below the fold on a fresh install
+            # (hero card + SRS card push it under 2200px). Scroll before the probe,
+            # otherwise tap_start fails and the whole walk is skipped.
+            adb shell input swipe 540 1800 540 700
+            sleep 4
+            adb shell uiautomator dump /sdcard/home_ui.xml
+            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            adb exec-out screencap -p > emulator-shots/emulator_00b_home_scrolled.png
             python3 tools/emulator/tap_start.py
             sleep 25
             adb exec-out screencap -p > emulator-shots/emulator_01_player.png
