@@ -22,7 +22,9 @@ attempt stopped during compilation on unresolved `dp` references in `UebenHubScr
 Subsequent validation passed all five new `UebenHubScreenTest` cases and the full unit suite
 (660 tests, 0 failures/errors, 46 skipped). The later `:app:lintDebug` attempt is currently
 blocked by an unrelated in-progress edit in `UiPolishPrimitives.kt`, where `atmospherePhase`
-is unresolved. Rerun lint after that shared edit is corrected.
+is unresolved. A later focused ASR/content test run compiled Kotlin but stopped before Java
+compilation and test execution: Android Gradle selected a JRE without `jlink` for the
+Android JDK-image transform. Rerun the focused tests after the local JDK selection is corrected.
 
 ## Implementation pass — 23 Nov 2026 (local, `main`)
 

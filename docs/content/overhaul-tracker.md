@@ -20,8 +20,9 @@ separate. See
 
 The 26 Nov pass also fixed the legacy media-quiz answer-order leak, removed the answer term
 from the `c1x-data-percent` listening task, and added an optional first-listen main-idea note.
-The focused integrity test could not execute because `:app:compileDebugKotlin` fails on
-unresolved `dp` references in `UebenHubScreen.kt`; see the traceability validation note.
+The latest focused ASR/content run compiled Kotlin but could not reach tests because Android
+Gradle selected a JRE without `jlink` for the Android JDK-image transform; see the traceability
+validation note. Earlier `UebenHubScreen.kt` `dp` failures are not reproduced in that run.
 
 ## WS01 — Audit
 - Status: **COMPLETE** (was already on main).
