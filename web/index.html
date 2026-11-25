@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesebibliothek · Design Preview</title>
+<style>
+  :root{
+    --bg:#101214; --surface:#1A1D20; --text:#DDE3E6; --heading:#F2F5F7;
+    --muted:#9AA3A9; --accent:#D5FF55; --border:rgba(221,227,230,.12);
+    --r-card:12px; --r-img:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font:16px/1.55 Georgia,'Times New Roman',serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  .eyebrow{font:600 11px/1 system-ui,sans-serif;letter-spacing:.22em;
+    color:var(--accent);text-transform:uppercase}
+  h1{color:var(--heading);font-size:clamp(28px,6vw,40px);line-height:1.12;
+    letter-spacing:-.01em;margin:10px 0 8px}
+  .lede{color:var(--muted);max-width:60ch;margin-bottom:24px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{font:500 12px/1 system-ui,sans-serif;color:var(--text);
+    border:1px solid var(--border);border-radius:999px;padding:10px 14px;
+    background:transparent;cursor:pointer;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--accent);color:#101214;border-color:var(--accent)}
+  .card{background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--r-card);padding:16px;margin-bottom:16px;cursor:pointer;
+    display:block;width:100%;text-align:left;color:inherit;font:inherit}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card img{width:100%;aspect-ratio:16/7;object-fit:cover;
+    border-radius:var(--r-img);display:block;margin-bottom:12px}
+  .domain{font:600 10px/1 system-ui,sans-serif;letter-spacing:.18em;
+    color:var(--accent);text-transform:uppercase}
+  .card h2{color:var(--heading);font-size:20px;line-height:1.25;margin:6px 0 4px;
+    letter-spacing:-.005em}
+  .meta{font:400 13px/1.4 system-ui,sans-serif;color:var(--muted)}
+  /* Reader view */
+  dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);
+    border-radius:var(--r-card);max-width:680px;width:calc(100% - 32px);
+    padding:20px;top:24px}
+  dialog::backdrop{background:rgba(16,18,20,.8)}
+  dialog img{width:100%;aspect-ratio:16/9;object-fit:cover;
+    border-radius:var(--r-img);display:block;margin:14px 0 6px}
+  .credit{font:400 11px/1.4 system-ui,sans-serif;color:var(--muted)}
+  dialog h2{color:var(--heading);font-size:24px;line-height:1.2;letter-spacing:-.01em}
+  .body p{margin:14px 0;max-width:65ch}
+  .close{margin-top:16px}
+  .hidden{display:none}
+  .empty{border:1px dashed var(--border);border-radius:var(--r-card);
+    padding:28px 16px;text-align:center;color:var(--muted)}
+  /* Aurora masthead + progress hairline + interactive Marginale */
+  .aurora{position:absolute;inset:0 0 auto 0;height:220px;z-index:-1;overflow:hidden}
+  .aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;
+    filter:blur(70px);opacity:.35}
+  .aurora::before{width:420px;height:260px;left:-120px;top:-100px;
+    background:radial-gradient(circle,#D5FF55 0%,transparent 70%);
+    animation:drift 18s ease-in-out infinite alternate}
+  .aurora::after{width:360px;height:240px;right:-100px;top:-40px;
+    background:radial-gradient(circle,#3E6B4A 0%,transparent 70%);
+    animation:drift 24s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,30px) scale(1.15)}}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;
+    background:var(--accent);border-radius:2px;z-index:10;transition:width .12s linear}
+  .marginale{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+  .marginale .score{font:600 11px/1 system-ui,sans-serif;letter-spacing:.2em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  .opt{display:flex;gap:10px;width:100%;text-align:left;color:inherit;font:inherit;
+    background:transparent;border:1px solid var(--border);border-radius:8px;
+    padding:11px 12px;margin-bottom:8px;cursor:pointer;min-height:44px}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .opt b{color:var(--accent);font:600 12px/1.6 system-ui,sans-serif}
+  .opt[data-state="correct"]{border-color:var(--accent);
+    background:rgba(213,255,85,.14);pointer-events:none}
+  .opt[data-state="wrong"]{border-color:#E5654E;
+    background:rgba(229,101,78,.14);pointer-events:none}
+  .opt[data-state="dim"]{color:var(--muted);pointer-events:none}
+  .verdict{display:none;margin-top:6px}
+  .verdict.show{display:block}
+  .verdict .v-line{font:600 13px/1.5 system-ui,sans-serif}
+  .verdict .v-yes{color:var(--accent)} .verdict .v-no{color:#E5654E}
+  .verdict .v-exp{color:var(--muted);font-size:14px}
+  @media (prefers-reduced-motion: reduce){
+    .aurora::before,.aurora::after{animation:none!important}
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<script>if(!location.pathname.endsWith("/app.html"))location.replace("app.html");</script>
+<div class="progress" id="progress"></div>
+<div class="aurora" aria-hidden="true"></div>
+<div class="wrap">
+  <p class="eyebrow">Lesebibliothek · Domäne Wissenschaft</p>
+  <h1>Der Text ist die Lektion</h1>
+  <p class="lede">Acht kuratierte Passagen, eine pro fortgeschrittenem Domäne — mit
+     Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen direkt im Lesefluss.
+     Kein Dashboard dazwischen.</p>
+  <div class="chips" id="chips">
+    <button class="chip" aria-pressed="true">Alle</button>
+    <button class="chip" aria-pressed="false">Wissenschaft</button>
+    <button class="chip" aria-pressed="false">Politik</button>
+    <button class="chip" aria-pressed="false">Kultur</button>
+  </div>
+  <div id="list" role="list" aria-live="polite"></div>
+  <p id="empty" class="empty hidden">Keine Passage für diese Domäne — wähle einen anderen Filter.</p>
+</div>
+<dialog id="reader">
+  <p class="domain" id="r-domain"></p>
+  <h2 id="r-title"></h2>
+  <img id="r-img" alt="">
+  <p class="credit" id="r-credit"></p>
+  <div class="body"><p id="r-teaser"></p></div>
+  <div class="marginale" id="r-marginale">
+    <p class="score" id="r-score">Marginale · Verständnis</p>
+    <div id="r-questions"></div>
+  </div>
+  <button class="chip close" id="r-close">Passage offen halten</button>
+</dialog>
+<script>
+const PASSAGES=[
+ {id:"academic",domain:"Wissenschaft",title:"Thermomanagement bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze",img:"stock/hero-academic.jpg",credit:"Foto: whodol · Pixabay",teaser:"Die Ladezeiten sinken, die thermische Last steigt: Warum das Wärmemanagement zum Engpass der Schnellladung wird.",tag:"wissenschaft"},
+ {id:"legal",domain:"Recht & Verwaltung",title:"Verwaltungsrecht im Wandel: Digitalisierung zwischen Aktenlauf und Datenschutz",img:"stock/hero-legal.jpg",credit:"Foto: Tama66 · Pixabay",teaser:"Das digitale Verfahren verspricht Tempo — doch der Akteneinsicht bleiben Grenzen gesetzt.",tag:"politik"},
+ {id:"business",domain:"Wirtschaft",title:"Projektgeschäfte im Ingenieurbüro: Warum Offerieren länger dauert als Planen",img:"stock/hero-business.jpg",credit:"Foto: mwitt1337 · Pixabay",teaser:"Zwischen Kalkulation, Haftungsrisiko und Fachkräftemangel entscheidet der Angebotsprozess über den Auftrag.",tag:"wissenschaft"},
+ {id:"politics",domain:"Politik & Gesellschaft",title:"Kommunalpolitik im Fokus: Rathäuser zwischen Bürgerbegehren und Haushaltszwängen",img:"stock/hero-politics.jpg",credit:"Foto: Kookay · Pixabay",teaser:"Wo die Entscheidung auf der Straße passiert und wo im Sitzungssaal — ein Blick auf kommunale Willensbildung.",tag:"politik"},
+ {id:"culture",domain:"Kultur",title:"Vorhang auf: Warum das Stadttheater um sein Publikum verhandelt",img:"stock/hero-culture.jpg",credit:"Foto: onkelglocke · Pixabay",teaser:"Zwischen Repertoirepflege und Erlebnisorientierung sucht das Haus sein Publikum von morgen.",tag:"kultur"},
+ {id:"science",domain:"Wissenschaft",title:"Forschung im Reagenzglas: Wie Labore ihre Ergebnisse reproduzierbar machen",img:"stock/hero-science.jpg",credit:"Foto: luvqs · Pixabay",teaser:"Die Reproduzierbarkeitskrise zwingt die Wissenschaft, ihre Methoden offen zu legen.",tag:"wissenschaft"},
+ {id:"psychology",domain:"Psychologie & Gesellschaft",title:"Digitale Aufmerksamkeit: Was Screens mit unserer Konzentration machen",img:"stock/hero-psychology.jpg",credit:"Foto: JESHOOTS-com · Pixabay",teaser:"Zwischen Benachrichtigungsflut und bewusstem Ausschalten: Was die Forschung über Aufmerksamkeit sagt.",tag:"politik"},
+ {id:"environment",domain:"Umwelt & Stadt",title:"Stadt am Fluss: Wie Uferpromenaden Klima und Stadtplanung neu verhandeln",img:"stock/hero-environment.jpg",credit:"Foto: Pexels · Pixabay",teaser:"Hochwasser, Hitze und Freiraum — der Fluss wird zum Prüfstein der Stadtentwicklung.",tag:"kultur"}
+];
+const list=document.getElementById("list");
+function card(p){return `<button class="card" data-id="${p.id}" aria-haspopup="dialog">
+  <img src="${p.img}" alt="Artikelbild zur Domäne ${p.domain}">
+  <span class="domain">${p.domain}</span>
+  <h2>${p.title}</h2>
+  <span class="meta">${p.credit}</span></button>`}
+list.innerHTML=PASSAGES.map(card).join("");
+const reader=document.getElementById("reader");
+list.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;
+  const p=PASSAGES.find(x=>x.id===c.dataset.id);
+  document.getElementById("r-domain").textContent=p.domain;
+  document.getElementById("r-title").textContent=p.title;
+  const im=document.getElementById("r-img");im.src=p.img;
+  im.alt="Artikelbild zur Domäne "+p.domain;
+  document.getElementById("r-credit").textContent=p.credit;
+  document.getElementById("r-teaser").textContent=p.teaser;
+  reader.showModal();
+  renderMarginale(p.id);
+  document.getElementById("r-close").focus();});
+document.getElementById("r-close").addEventListener("click",()=>reader.close());
+/* Interactive Marginale: one scored comprehension question per passage. */
+const QUESTIONS={
+ academic:{q:"Warum wird das Thermomanagement zum Engpass der Schnellladung?",
+  opts:["Weil 800-Volt-Architekturen mehr Abwärme pro Lademinute erzeugen","Weil Ladesäulen zu wenige sind","Weil Batterien im Winter nicht laden"],c:0,
+  exp:"Der Text nennt die thermische Last der Hochvoltarchitektur als zentralen Engpass."},
+ legal:{q:"Was begrenzt das digitale Verfahren laut Text?",
+  opts:["Die Druckerschwärze","Der Akteneinsicht bleiben Grenzen gesetzt","Das Papierformat der Akten"],c:1,
+  exp:"Im Text heißt es: der Akteneinsicht bleiben Grenzen gesetzt."},
+ business:{q:"Was entscheidet laut Text über den Auftrag?",
+  opts:["Der Angebotsprozess","Die Büromöbel","Die Firmenfarben"],c:0,
+  exp:"Zwischen Kalkulation, Haftung und Fachkräftemangel entscheidet der Angebotsprozess."},
+ politics:{q:"Wo passiert die Entscheidung laut Text?",
+  opts:["Nur im Sitzungssaal","Nur auf der Straße","Auf der Straße und im Sitzungssaal"],c:2,
+  exp:"Der Text untersucht kommunale Willenbildung an beiden Orten."},
+ culture:{q:"Worum verhandelt das Stadttheater?",
+  opts:["Um sein Publikum von morgen","Um die Parkplätze","Um die Beleuchtung"],c:0,
+  exp:"Zwischen Repertoirepflege und Erlebnisorientierung sucht das Haus sein Publikum."},
+ science:{q:"Was zwingt die Wissenschaft laut Text zu Offenheit?",
+  opts:["Fördergeber","Die Reproduzierbarkeitskrise","Social Media"],c:1,
+  exp:"Die Reproduzierbarkeitskrise zwingt die Wissenschaft, ihre Methoden offen zu legen."},
+ psychology:{q:"Wessen Aufmerksamkeit wird im Text verhandelt?",
+  opts:["Die der Screens","Die der Batterien","Die der Konzentrationsforschung"],c:2,
+  exp:"Der Text fragt, was die Forschung über Aufmerksamkeit sagt."},
+ environment:{q:"Was wird zum Prüfstein der Stadtentwicklung?",
+  opts:["Der Fluss","Die Uferpromenade","Der Hochwasserschutz allein"],c:0,
+  exp:"Hochwasser, Hitze und Freiraum — der Fluss wird zum Prüfstein."}};
+const scoreEl=document.getElementById("r-score"),qWrap=document.getElementById("r-questions");
+function renderMarginale(pid){
+  const q=QUESTIONS[pid];let answered=false;
+  scoreEl.textContent="Marginale · Verständnis";
+  qWrap.innerHTML="";
+  const line=document.createElement("p");line.textContent=q.q;line.style.marginBottom="10px";
+  qWrap.appendChild(line);
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.setAttribute("data-test","marginale_opt_"+i);
+    b.innerHTML=`<b>${"ABC"[i]}</b><span>${o}</span>`;
+    b.addEventListener("click",()=>{
+      if(answered)return;answered=true;
+      qWrap.querySelectorAll(".opt").forEach((el,j)=>{
+        el.dataset.state=j===q.c?"correct":(j===i?"wrong":"dim");});
+      const v=document.createElement("div");v.className="verdict show";
+      v.innerHTML=i===q.c
+        ?`<p class="v-line v-yes">Richtig.</p><p class="v-exp">${q.exp}</p>`
+        :`<p class="v-line v-no">Nicht ganz.</p><p class="v-exp">${q.exp}</p>`;
+      qWrap.appendChild(v);
+      scoreEl.textContent="Marginale · "+(i===q.c?"1/1 richtig":"0/1 richtig");
+    });
+    qWrap.appendChild(b);
+  });
+}
+/* Reading-progress hairline, measuring the whole page. */
+const bar=document.getElementById("progress");
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(max>0?Math.min(scrollY/max,1)*100:0)+"%";
+},{passive:true});
+const chips=document.querySelectorAll("#chips .chip");
+chips.forEach(ch=>ch.addEventListener("click",()=>{
+  chips.forEach(c=>c.setAttribute("aria-pressed","false"));
+  ch.setAttribute("aria-pressed","true");
+  const t=ch.textContent==="Alle"?null:ch.textContent;
+  PASSAGES.forEach(p=>{const el=list.querySelector(`[data-id="${p.id}"]`);
+    el.classList.toggle("hidden",!!t&&p.tag!==({Wissenschaft:"wissenschaft",Politik:"politik",Kultur:"kultur"})[t]);});
+  const visible=list.querySelectorAll(".card:not(.hidden)").length;
+  document.getElementById("empty").classList.toggle("hidden",visible>0);}));
+</script>
+</body>
+</html>
