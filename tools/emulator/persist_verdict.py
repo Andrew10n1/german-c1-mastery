@@ -6,11 +6,13 @@ def texts(path):
 
 # After the walk above, beats 1 (SRS burst, pillar nomen_verb) and 2 (blind
 # listening) were completed. A persisted relaunch must NOT pin beat 1 again.
-# Beat 1's body tells: the SRS deck counter "1/3" and the rating row.
+# A true replay shows the rating row ('Gewusst'/'Nochmal' buttons) and the
+# "Belegter Stand: Neu" label. '1/3' alone is the deck-position counter of the
+# current beat, not evidence of a replay (run 3: resume pinned 03/07).
 session = texts('emulator-shots/persist_session_ui.xml')
 home = texts('emulator-shots/persist_home_ui.xml')
 
-beat1_markers = {'Anhören', 'Gewusst', 'Nochmal', '1/3'}
+beat1_markers = {'Anhören', 'Gewusst', 'Nochmal'}
 replayed = beat1_markers & session
 in_session = any('Weiter' in t for t in session)
 
