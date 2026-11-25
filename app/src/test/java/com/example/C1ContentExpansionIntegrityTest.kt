@@ -62,6 +62,10 @@ class C1ContentExpansionIntegrityTest {
                 assertEquals(question.options.size, question.options.map { it.trim().lowercase(Locale.ROOT) }.toSet().size)
             }
         }
+        assertTrue(
+            "Legacy listening answers are still always presented in option 0",
+            episodes.flatMap { it.quiz }.any { it.correctIndex != 0 }
+        )
     }
 
     @Test
@@ -108,6 +112,31 @@ class C1ContentExpansionIntegrityTest {
         assertTrue(s4.task.contains("Spielform-Regel"))
         assertFalse(s4.task.contains("Tore zählen nur aus der eigenen Hälfte"))
     }
+
+    @Test
+    fun listeningTaskDoesNotGiveAwayItsQuizAnswer() {
+        val episode = objects(asset("c1_repo_bundle.json").getJSONArray("lessonListeningEpisodes"))
+            .single { it.getString("unitId") == "c1x-data-percent" }
+        val taskWords = episode.getString("task")
+            .lowercase(Locale.ROOT)
+            .split(Regex("[^\\p{L}\\p{N}]+"))
+            .toSet()
+        val quiz = episode.getJSONArray("quiz")
+        val legacyQuestion = quiz.optJSONArray(0)
+        val answer = (if (legacyQuestion != null) {
+            legacyQuestion.optString(1)
+        } else {
+            val question = quiz.getJSONObject(0)
+            question.getJSONArray("options").getString(question.getInt("correctIndex"))
+        }).lowercase(Locale.ROOT)
+            .split(Regex("[^\\p{L}\\p{N}]+"))
+            .filter { it.length > 3 && it !in setOf("eine", "einer", "eines", "diese", "dieser") }
+        assertTrue(
+            "The listening task reveals the answer to its question",
+            answer.none { it in taskWords }
+        )
+    }
+
 
     @Test
     fun sourceIdentifiersAndAnswerKeysAreSoundBeforeDeduplication() {

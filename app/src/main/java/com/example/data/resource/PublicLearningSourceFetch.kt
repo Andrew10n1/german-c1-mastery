@@ -42,7 +42,7 @@ internal object PublicLearningSourceFetch {
             require(uri.scheme == "https" && uri.userInfo == null && uri.port in listOf(-1, 443)) { "Only public HTTPS sources are supported" }
             require(uri.host != null)
             client.newBuilder().callTimeout(
-                if (deadlineMs == Long.MAX_VALUE) 30_000L else (deadlineMs - android.os.SystemClock.elapsedRealtime()).also { require(it > 0) { "Source processing deadline exceeded" } },
+                if (deadlineMs == Long.MAX_VALUE) 0L else (deadlineMs - android.os.SystemClock.elapsedRealtime()).also { require(it > 0) { "Source processing deadline exceeded" } },
                 TimeUnit.MILLISECONDS
             ).build().newCall(Request.Builder().url(next).header("User-Agent", "GermanC1MasteryApp/2.0").build()).execute().use { response ->
                 if (response.code in 300..399) next = uri.resolve(requireNotNull(response.header("Location"))).toString()

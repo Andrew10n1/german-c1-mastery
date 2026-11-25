@@ -12,8 +12,9 @@ The signature design ("Dark Editorial Intelligence"): a premium German learning 
 - Editorial white text (`#F2F0E9`) with silver secondary (`#9BA1A5`).
 - One signal color at a time: the selected accent (default acid lime `#D5FF55`) with dark ink (`#101214`) on it. Restraint is structural: the accent flows only through `DsMood.PRIMARY`, the hero card, and the primary CTA; supporting accents are silver, muted editorial green (`#7FB069`, success) and rare warm gold (`#E8C872`). See the [contrast audit](../qa/theme-accessibility-audit.md) — all pairs pass WCAG AA.
 - Editorial typography: Spectral serif for article surfaces (headline + reading body via `DsArticleTitle` / `DsReadingBody` in `ui/theme/Type.kt`), modern sans (`SpaceGroteskFamily` / `PlusJakartaSansFamily`) for app chrome, tabular `JetBrainsMonoFamily` numerals for stats/timers.
-- Clean cards, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one glowing primary CTA per screen.
-- Home is one featured daily session, not a metric grid; progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
+- Clean cards with a fine hero hairline, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one restrained glowing primary CTA per screen.
+- Home is one featured daily session, not a metric grid; secondary routes use compact icon-led actions and coach rationale stays collapsed until requested. Practice uses an icon-first activity grid; discovery leads with source imagery and keeps filters in horizontal rails.
+- Progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
 - Navigation has five primary destinations — Heute / Entdecken / Üben / Coach / Profil — matching master spec §47; Sprechen and Fortschritt are contextual sub-screens (opened from Üben/Coach).
 - Thin-line icon glyph set (`EqGlyphs`, served via `appIconSet()`).
 
@@ -47,7 +48,7 @@ Use the shared palette and existing component patterns rather than hard-coding c
 
 ## Immersive ambience
 
-`ui/theme/ImmersiveEffects.kt` provides three reusable, code-drawn ambience layers — `auroraWash` (slow color drift behind headers/heroes), `particleDrift` (floating accent motes over scenes) and a shimmer sheen for CTAs. Every primary surface (Heute, Entdecken, Lesesaal, Sprechen, Fortschritt, Profil, Roadmap, session player, story player, Wortnetz) composes them from `LocalVibePalette` tokens only; all respect `LocalReducedMotion`. The aurora paints an almost-opaque base, so it always goes in a background box behind content, never on top.
+`ui/theme/ImmersiveEffects.kt` provides three reusable, code-drawn ambience layers — `auroraWash` (slow color drift behind headers/heroes), `particleDrift` (floating accent motes over scenes) and a shimmer sheen for CTAs. `AmbientVibeBackdrop` adds a restrained, slow-moving color field to shared screen surfaces. All effects use `LocalVibePalette` tokens. Aurora and vignette effects draw beneath their content so text and controls remain crisp; the aurora uses soft radial color rather than hard-edged shapes.
 
 ## QA and accessibility
 

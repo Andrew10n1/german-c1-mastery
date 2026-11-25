@@ -5,15 +5,23 @@ Historical baseline: `docs/content/content-overhaul-audit.md` (WS01). Current me
 `docs/qa/master-spec-traceability.md`. Rules: document out-of-scope findings instead of fixing
 them; no fabricated sources; every change validated and committed.
 
-## Status reconciliation (25 Nov 2026)
+## Status reconciliation (26 Nov 2026)
 
 This tracker records historical workstream outcomes, not current release sign-off. Later
 media curation supersedes the earlier listening counts: all 36 lesson entries now have reviewed
-source content and `keyTerms`, but only 21/36 have direct audio URLs; 15 remain page-only for
-direct streaming. Approved publisher pages are embedded in-app, but playback and local Whisper
-access depend on the exact source. Three Explore videos have reviewed captions and embedded
-publisher pages; the lesson-video transcript remains separate. See
+source content and `keyTerms`; all 25 configured direct audio URLs returned HTTP 206 with an
+audio MIME type to a one-byte Range request. Four exact SWR episodes were resolved from the
+official SWR Wissen RSS feed. The remaining 11 DLF Kultur pages returned HTTP 200 but expose no
+verified exact-episode audio in the inspected markup. Approved publisher pages are embedded
+in-app, but playback and local Whisper access depend on the exact source. Three Explore videos
+have reviewed captions and embedded publisher pages; the lesson-video transcript remains
+separate. See
 `docs/content/media-linked-vocabulary-audit.md` and `docs/qa/master-spec-traceability.md`.
+
+The 26 Nov pass also fixed the legacy media-quiz answer-order leak, removed the answer term
+from the `c1x-data-percent` listening task, and added an optional first-listen main-idea note.
+The focused integrity test could not execute because `:app:compileDebugKotlin` fails on
+unresolved `dp` references in `UebenHubScreen.kt`; see the traceability validation note.
 
 ## WS01 — Audit
 - Status: **COMPLETE** (was already on main).
@@ -85,7 +93,7 @@ publisher pages; the lesson-video transcript remains separate. See
   c1x book bridges, and real-device pass (§40). Later player/segment changes are recorded
   above; the remaining device and content checks are tracked in the current traceability doc.
 
-## Current open work (25 Nov 2026)
+## Current open work (26 Nov 2026)
 - **WS03 Grammar — PARTIAL:** Relativsatz/Passiv reachability was fixed; distinct
   Adjektivdeklination and Verben-mit-Präpositionen modules are now available and covered by
   the module-rotation test. A full editorial coverage audit of all 16 topics remains open.
@@ -95,11 +103,16 @@ publisher pages; the lesson-video transcript remains separate. See
   beyond two rounds remain unverified.
 - **WS06 Reading — PARTIAL:** standalone passages exist; authentic licensed publisher texts and
   full comprehension/task coverage remain open.
-- **WS07 Listening — PARTIAL:** 15/36 entries still lack direct audio, so local Whisper cannot
-  process them. Optional listen/question/transcript/summary/argument/response modes, segment
-  seek/replay, and publisher-page embedding are implemented; end-to-end source availability,
-  adaptive feedback, and real-device playback checks remain open.
+- **WS07 Listening — PARTIAL:** 11/36 entries still lack verified direct audio, so local Whisper
+  cannot process them; page embeds do not close this gap. Optional listen/question/transcript/
+  summary/argument/response modes, first-listen main-idea note, shuffled quiz answers, segment
+  seek/replay, publisher-page embedding, and chunked local transcription with cancellation are
+  implemented. Long ASR work remains dependent on device capacity/storage; end-to-end source
+  availability, adaptive feedback, semantic quiz review, and real-device playback checks remain
+  open. A five-minute timeout still applies to each individual Whisper chunk; there is no
+  fixed per-episode duration cap.
 - **WS08 Integration — PARTIAL:** some previously unreachable features are wired; full transfer
   across reading, vocabulary, grammar, speaking and writing is not verified.
 - **WS09 QA — NOT RELEASE SIGN-OFF:** the historical test run above is not current validation;
+  the 26 Nov focused run is blocked by the `UebenHubScreen.kt` compile errors noted above;
   full E2E and physical-device QA remain pending.

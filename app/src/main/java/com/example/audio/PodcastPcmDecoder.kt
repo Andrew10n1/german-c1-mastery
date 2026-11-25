@@ -5,12 +5,21 @@ import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.os.SystemClock
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.nio.ByteOrder
 
-/** Decode a complete bounded RSS audio file, downmix and resample to Whisper's 16kHz mono input. */
+/** Decode audio into fixed-size Whisper chunks without retaining the whole episode in memory. */
 internal object PodcastPcmDecoder {
-    fun decode(file: File, deadlineMs: Long): FloatArray {
+    private const val OUTPUT_SAMPLE_RATE = WHISPER_SAMPLE_RATE
+    private const val CHUNK_SECONDS = 120
+
+    suspend fun decodeChunks(
+        file: File,
+        deadlineMs: Long = Long.MAX_VALUE,
+        onChunk: suspend (PcmChunk, totalDurationMs: Long) -> Unit
+    ): Long {
         val extractor = MediaExtractor()
         var codec: MediaCodec? = null
         try {
@@ -20,7 +29,8 @@ internal object PodcastPcmDecoder {
             } ?: error("Keine unterstützte Audiospur")
             val format = extractor.getTrackFormat(track)
             require(format.containsKey(MediaFormat.KEY_DURATION)) { "Audiodauer nicht überprüfbar" }
-            require(format.getLong(MediaFormat.KEY_DURATION) in 1..600_000_000L) { "Maximal 10 Minuten pro Folge in dieser Version" }
+            val totalDurationMs = format.getLong(MediaFormat.KEY_DURATION) / 1_000L
+            require(totalDurationMs > 0) { "Audiodauer nicht überprüfbar" }
             extractor.selectTrack(track)
             val decoder = MediaCodec.createDecoderByType(requireNotNull(format.getString(MediaFormat.KEY_MIME)))
             codec = decoder
@@ -30,15 +40,25 @@ internal object PodcastPcmDecoder {
             var encoding = AudioFormat.ENCODING_PCM_16BIT
             var inputEnded = false
             var outputEnded = false
-            val output = FloatArray(16_000 * 600 + 1)
-            var size = 0
+            val chunks = PcmChunkAccumulator(OUTPUT_SAMPLE_RATE * CHUNK_SECONDS)
+            val coroutineContext = currentCoroutineContext()
+            suspend fun emit(sample: Float) {
+                coroutineContext.ensureActive()
+                if (deadlineMs != Long.MAX_VALUE) {
+                    require(SystemClock.elapsedRealtime() < deadlineMs) { "KI-Transkription: Zeitlimit erreicht" }
+                }
+                chunks.append(sample)?.let { onChunk(it, totalDurationMs) }
+            }
             var frames = 0L
             var emitted = 0L
             var previous = 0f
             var firstSampleRate: Int? = null
             val info = MediaCodec.BufferInfo()
             while (!outputEnded) {
-                require(SystemClock.elapsedRealtime() < deadlineMs) { "KI-Transkription: Zeitlimit erreicht" }
+                coroutineContext.ensureActive()
+                if (deadlineMs != Long.MAX_VALUE) {
+                    require(SystemClock.elapsedRealtime() < deadlineMs) { "KI-Transkription: Zeitlimit erreicht" }
+                }
                 if (!inputEnded) {
                     val index = decoder.dequeueInputBuffer(10_000)
                     if (index >= 0) {
@@ -69,10 +89,12 @@ internal object PodcastPcmDecoder {
                         repeat(channels) { mono += if (bytes == 4) buffer.float else buffer.short / 32768f }
                         mono /= channels
                         val position = frames++
-                        while (emitted.toDouble() * rate / 16000.0 <= position) {
-                            require(size < 16_000 * 600) { "Audio überschreitet 10 Minuten" }
-                            val fraction = (emitted.toDouble() * rate / 16000.0 - (position - 1)).coerceIn(0.0, 1.0).toFloat()
-                            output[size++] = (previous + fraction * (mono - previous)).coerceIn(-1f, 1f); emitted++
+                        while (emitted.toDouble() * rate / OUTPUT_SAMPLE_RATE <= position) {
+                            val fraction = (
+                                emitted.toDouble() * rate / OUTPUT_SAMPLE_RATE - (position - 1)
+                            ).coerceIn(0.0, 1.0).toFloat()
+                            emit((previous + fraction * (mono - previous)).coerceIn(-1f, 1f))
+                            emitted++
                         }
                         previous = mono
                     }
@@ -80,10 +102,42 @@ internal object PodcastPcmDecoder {
                     decoder.releaseOutputBuffer(index, false)
                 }
             }
-            require(size >= 16000) { "Zu wenig Audio" }
-            return output.copyOf(size)
+            require(chunks.samplesEmitted >= OUTPUT_SAMPLE_RATE) { "Zu wenig Audio" }
+            chunks.finish()?.let { onChunk(it, totalDurationMs) }
+            return chunks.samplesEmitted * 1_000L / OUTPUT_SAMPLE_RATE
         } finally {
             runCatching { codec?.stop() }; codec?.release(); extractor.release()
         }
+    }
+}
+
+internal const val WHISPER_SAMPLE_RATE = 16_000
+
+internal data class PcmChunk(val startSample: Long, val samples: FloatArray)
+
+internal class PcmChunkAccumulator(private val chunkSize: Int) {
+    private val buffer = FloatArray(chunkSize)
+    private var size = 0
+    private var startSample = 0L
+    var samplesEmitted: Long = 0
+        private set
+
+    init {
+        require(chunkSize > 0)
+    }
+
+    fun append(sample: Float): PcmChunk? {
+        buffer[size++] = sample
+        samplesEmitted++
+        return if (size == chunkSize) takeChunk() else null
+    }
+
+    fun finish(): PcmChunk? = if (size == 0) null else takeChunk()
+
+    private fun takeChunk(): PcmChunk {
+        val chunk = PcmChunk(startSample, buffer.copyOf(size))
+        startSample += size
+        size = 0
+        return chunk
     }
 }

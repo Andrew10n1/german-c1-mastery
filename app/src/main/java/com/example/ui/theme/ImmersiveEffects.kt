@@ -15,15 +15,12 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Fill
 import kotlin.math.sin
 import kotlin.random.Random
 
 /**
  * Immersive effect kit: three reusable, code-drawn ambience layers that give
- * every screen depth without stock art. All respect LocalReducedMotion by
- * collapsing to their static state.
+ * every screen depth without stock art.
  */
 
 /** Slow aurora gradient wash for hero/masthead surfaces. */
@@ -32,52 +29,47 @@ fun Modifier.auroraWash(
     accent: Color,
     accentAlpha: Float = 0.22f
 ): Modifier = composed {
-    val reduced = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "aurora")
     val phase by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2 * Math.PI).toFloat(),
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = if (reduced) 0 else 18_000, easing = LinearEasing),
+            animation = tween(durationMillis = 18_000, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "auroraPhase"
     )
     drawWithContent {
-        drawContent()
         val w = size.width
         val h = size.height
-        val drift = if (reduced) 0f else sin(phase) * w * 0.08f
+        val drift = sin(phase) * w * 0.08f
         drawRect(
-            brush = Brush.linearGradient(
-                colors = listOf(base, base.copy(alpha = 0.96f)),
-                start = Offset.Zero,
-                end = Offset(w, h)
-            )
+            color = base
         )
-        val blob = Path().apply {
-            addOvalandroidx(
-                Offset(w * 0.62f + drift, -h * 0.25f),
-                Offset(w * 1.25f + drift, h * 0.55f)
-            )
-        }
-        drawPath(blob, accent.copy(alpha = accentAlpha), style = Fill)
-        val blob2 = Path().apply {
-            addOvalandroidx(
-                Offset(-w * 0.3f - drift, h * 0.6f),
-                Offset(w * 0.55f - drift, h * 1.35f)
-            )
-        }
-        drawPath(blob2, accent.copy(alpha = accentAlpha * 0.7f), style = Fill)
+        val firstCenter = Offset(w * 0.88f + drift, h * 0.12f)
+        val firstRadius = w * 0.72f
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(accent.copy(alpha = accentAlpha), Color.Transparent),
+                center = firstCenter,
+                radius = firstRadius
+            ),
+            radius = firstRadius,
+            center = firstCenter
+        )
+        val secondCenter = Offset(w * 0.08f - drift, h * 0.92f)
+        val secondRadius = w * 0.56f
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(accent.copy(alpha = accentAlpha * 0.7f), Color.Transparent),
+                center = secondCenter,
+                radius = secondRadius
+            ),
+            radius = secondRadius,
+            center = secondCenter
+        )
+        drawContent()
     }
-}
-
-private fun Path.addOvalandroidx(topLeft: Offset, bottomRight: Offset) {
-    addOval(
-        androidx.compose.ui.geometry.Rect(
-            topLeft.x, topLeft.y, bottomRight.x, bottomRight.y
-        )
-    )
 }
 
 /** Fine particle drift for celebration/empty-state surfaces; deterministic seed. */
@@ -86,13 +78,12 @@ fun Modifier.particleDrift(
     count: Int = 14,
     seed: Int = 42
 ): Modifier = composed {
-    val reduced = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "drift")
     val t by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = if (reduced) 1 else 24_000, easing = LinearEasing)
+            animation = tween(durationMillis = 24_000, easing = LinearEasing)
         ),
         label = "driftT"
     )
@@ -107,7 +98,7 @@ fun Modifier.particleDrift(
         val w = size.width
         val h = size.height
         pts.forEach { (fx, fy, scale) ->
-            val y = if (reduced) fy * h else ((fy + t) % 1f) * h
+            val y = ((fy + t) % 1f) * h
             drawCircle(
                 color = color.copy(alpha = 0.16f * scale),
                 radius = 2.2f * scale * (w / 400f).coerceAtLeast(1f),
@@ -119,8 +110,7 @@ fun Modifier.particleDrift(
 
 /**
  * Slow diagonal light sweep, for hero cards and the primary CTA: a soft
- * specular band travels across the surface once per cycle. Static under
- * reduced motion.
+ * specular band travels across the surface once per cycle.
  */
 fun Modifier.shimmerSheen(
     color: Color,
@@ -128,20 +118,18 @@ fun Modifier.shimmerSheen(
     durationMillis: Int = 5_200,
     alpha: Float = 0.10f
 ): Modifier = composed {
-    val reduced = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "sheen")
     val t by transition.animateFloat(
         initialValue = -1f,
         targetValue = 2f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = if (reduced) 0 else durationMillis, easing = LinearEasing),
+            animation = tween(durationMillis = durationMillis, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "sheenT"
     )
     drawWithContent {
         drawContent()
-        if (reduced) return@drawWithContent
         val w = size.width
         val h = size.height
         val bandW = w * widthFraction
@@ -162,7 +150,6 @@ fun Modifier.shimmerSheen(
 
 /** Static vignette: darkens edges slightly to pull the eye to the center. */
 fun Modifier.edgeVignette(strength: Float = 0.30f): Modifier = drawWithContent {
-    drawContent()
     val w = size.width
     val h = size.height
     drawRect(
@@ -172,4 +159,5 @@ fun Modifier.edgeVignette(strength: Float = 0.30f): Modifier = drawWithContent {
             radius = maxOf(w, h) * 0.75f
         )
     )
+    drawContent()
 }

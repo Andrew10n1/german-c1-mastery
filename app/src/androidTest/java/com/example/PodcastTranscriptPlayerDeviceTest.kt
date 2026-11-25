@@ -1,5 +1,6 @@
 package com.example
 
+import android.view.ViewGroup
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.test.assertIsDisplayed
@@ -21,7 +22,6 @@ import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.theme.GermanC1Theme
-import android.view.ViewGroup
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,37 +96,37 @@ class PodcastTranscriptPlayerDeviceTest {
                 composeView.setContent {
                     GermanC1Theme {
                         PodcastPlayerCard(
-                        mission = MediaImmersionMission(
-                            id = "device-player-probe",
-                            title = "Podcast player device probe",
-                            sourceName = episode.sourceName,
-                            sourceType = "PODCAST",
-                            podcastFeedId = "",
-                            externalUrl = episode.audioUrl,
-                            contextTrack = ContextTrack.GENERAL,
-                            mappedPillar = C1Pillar.KONJUNKTIV,
-                            difficulty = "C1",
-                            goetheExamPartTag = "",
-                            listeningMissionDe = "",
-                            keyCollocationsToCatch = emptyList(),
-                            spokenFeaturesNoteDe = "",
-                            checkQuestionDe = "",
-                            checkOptions = emptyList(),
-                            correctOptionIndex = -1,
-                            checkExplanationDe = "",
-                            activeReactionPromptDe = "",
-                            sampleSovereignReactionDe = ""
-                        ),
-                        audioController = audioController,
-                        onWordTapped = { word, sentence, title, source ->
-                            tappedWord = word
-                            tappedSentence = sentence
-                            tappedTitle = title
-                            tappedSource = source
-                        },
-                        episodeOverride = episode,
-                        workflowQuestions = listOf(question),
-                        onWorkflowQuizResult = { quizResult = it }
+                            mission = MediaImmersionMission(
+                                id = "device-player-probe",
+                                title = "Podcast player device probe",
+                                sourceName = episode.sourceName,
+                                sourceType = "PODCAST",
+                                podcastFeedId = "",
+                                externalUrl = episode.audioUrl,
+                                contextTrack = ContextTrack.GENERAL,
+                                mappedPillar = C1Pillar.KONJUNKTIV,
+                                difficulty = "C1",
+                                goetheExamPartTag = "",
+                                listeningMissionDe = "",
+                                keyCollocationsToCatch = emptyList(),
+                                spokenFeaturesNoteDe = "",
+                                checkQuestionDe = "",
+                                checkOptions = emptyList(),
+                                correctOptionIndex = -1,
+                                checkExplanationDe = "",
+                                activeReactionPromptDe = "",
+                                sampleSovereignReactionDe = ""
+                            ),
+                            audioController = audioController,
+                            onWordTapped = { word, sentence, title, source ->
+                                tappedWord = word
+                                tappedSentence = sentence
+                                tappedTitle = title
+                                tappedSource = source
+                            },
+                            episodeOverride = episode,
+                            workflowQuestions = listOf(question),
+                            onWorkflowQuizResult = { quizResult = it }
                         )
                     }
                 }
@@ -137,6 +137,7 @@ class PodcastTranscriptPlayerDeviceTest {
             composeRule.onNodeWithText("Hörweg – frei wählbar").assertIsDisplayed()
             composeRule.onNodeWithText("Zusammenfassen").assertIsDisplayed()
             composeRule.onNodeWithText("Höre zuerst ohne Transkript.", substring = true).assertIsDisplayed()
+            composeRule.onNodeWithText("Hauptaussage nach dem ersten Hören").assertIsDisplayed()
             composeRule.onNodeWithText("Fragen").performClick()
             composeRule.onNodeWithText(question.question).assertIsDisplayed()
             composeRule.onNodeWithText(question.options[0]).performClick()
@@ -169,85 +170,88 @@ class PodcastTranscriptPlayerDeviceTest {
     @Test
     fun livePodcastControlsSeekChangeSpeedAndLoopSegment() {
         runBlocking {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val episode = PodcastRssClient.fetchEpisodes(context, "ams_moove", forceRefresh = true)
-            .getOrThrow()
-            .first()
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        val audioController = HybridC1AudioController(context, scope)
-        try {
-            audioController.togglePodcastStream(episode)
-            val playbackDeadline = System.currentTimeMillis() + 60_000
-            while (!audioController.isPlaying && System.currentTimeMillis() < playbackDeadline) {
-                assertNull(audioController.errorMessage)
-                delay(250)
-            }
-            assertTrue(
-                "Live podcast did not start: ${audioController.errorMessage}",
-                audioController.isPlaying
-            )
-            assertTrue("Episode is too short to test seeking", audioController.durationMs > 10_000)
+            val context = InstrumentationRegistry.getInstrumentation().targetContext
+            val episode = PodcastRssClient.fetchEpisodes(context, "ams_moove", forceRefresh = true)
+                .getOrThrow()
+                .first()
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+            val audioController = HybridC1AudioController(context, scope)
+            try {
+                audioController.togglePodcastStream(episode)
+                val playbackDeadline = System.currentTimeMillis() + 60_000
+                while (!audioController.isPlaying && System.currentTimeMillis() < playbackDeadline) {
+                    assertNull(audioController.errorMessage)
+                    delay(250)
+                }
+                assertTrue(
+                    "Live podcast did not start: ${audioController.errorMessage}",
+                    audioController.isPlaying
+                )
+                assertTrue("Episode is too short to test seeking", audioController.durationMs > 10_000)
 
-            composeRule.activity.runOnUiThread {
-                val composeView = composeRule.activity
-                    .findViewById<ViewGroup>(android.R.id.content)
-                    .getChildAt(0) as ComposeView
-                composeView.setContent {
-                    GermanC1Theme {
-                        PodcastPlayerCard(
-                            mission = MediaImmersionMission(
-                                id = "device-player-controls",
-                                title = "Live podcast controls",
-                                sourceName = episode.sourceName,
-                                sourceType = "PODCAST",
-                                podcastFeedId = "",
-                                externalUrl = episode.audioUrl,
-                                contextTrack = ContextTrack.GENERAL,
-                                mappedPillar = C1Pillar.KONJUNKTIV,
-                                difficulty = "C1",
-                                goetheExamPartTag = "",
-                                listeningMissionDe = "",
-                                keyCollocationsToCatch = emptyList(),
-                                spokenFeaturesNoteDe = "",
-                                checkQuestionDe = "",
-                                checkOptions = emptyList(),
-                                correctOptionIndex = -1,
-                                checkExplanationDe = "",
-                                activeReactionPromptDe = "",
-                                sampleSovereignReactionDe = ""
-                            ),
-                            audioController = audioController,
-                            onWordTapped = { _, _, _, _ -> },
-                            showTranscript = false,
-                            segmentStartSec = 0,
-                            segmentEndSec = 6,
-                            episodeOverride = episode,
-                            showWorkflowControls = false
-                        )
+                composeRule.activity.runOnUiThread {
+                    val composeView = composeRule.activity
+                        .findViewById<ViewGroup>(android.R.id.content)
+                        .getChildAt(0) as ComposeView
+                    composeView.setContent {
+                        GermanC1Theme {
+                            PodcastPlayerCard(
+                                mission = MediaImmersionMission(
+                                    id = "device-player-controls",
+                                    title = "Live podcast controls",
+                                    sourceName = episode.sourceName,
+                                    sourceType = "PODCAST",
+                                    podcastFeedId = "",
+                                    externalUrl = episode.audioUrl,
+                                    contextTrack = ContextTrack.GENERAL,
+                                    mappedPillar = C1Pillar.KONJUNKTIV,
+                                    difficulty = "C1",
+                                    goetheExamPartTag = "",
+                                    listeningMissionDe = "",
+                                    keyCollocationsToCatch = emptyList(),
+                                    spokenFeaturesNoteDe = "",
+                                    checkQuestionDe = "",
+                                    checkOptions = emptyList(),
+                                    correctOptionIndex = -1,
+                                    checkExplanationDe = "",
+                                    activeReactionPromptDe = "",
+                                    sampleSovereignReactionDe = ""
+                                ),
+                                audioController = audioController,
+                                onWordTapped = { _, _, _, _ -> },
+                                showTranscript = false,
+                                segmentStartSec = 0,
+                                segmentEndSec = 6,
+                                episodeOverride = episode,
+                                showWorkflowControls = false
+                            )
+                        }
                     }
                 }
-            }
 
-            composeRule.onNodeWithText("Pause").assertIsDisplayed()
-            composeRule.onNodeWithText("−10 s").assertIsDisplayed()
-            val beforeSeek = audioController.positionMs
-            composeRule.onNodeWithText("+10 s").performClick()
-            composeRule.waitUntil(timeoutMillis = 10_000) {
-                audioController.positionMs >= beforeSeek + 6_000
-            }
-            val initialSpeed = audioController.playbackSpeed
-            composeRule.onNodeWithText("Tempo", substring = true).performClick()
-            assertEquals(1.25f, audioController.playbackSpeed, 0.001f)
-            assertTrue("Speed control did not change playback speed", audioController.playbackSpeed != initialSpeed)
+                composeRule.onNodeWithText("Pause").assertIsDisplayed()
+                composeRule.onNodeWithText("−10 s").assertIsDisplayed()
+                val beforeSeek = audioController.positionMs
+                composeRule.onNodeWithText("+10 s").performClick()
+                composeRule.waitUntil(timeoutMillis = 10_000) {
+                    audioController.positionMs >= beforeSeek + 6_000
+                }
+                val initialSpeed = audioController.playbackSpeed
+                composeRule.onNodeWithText("Tempo", substring = true).performClick()
+                assertEquals(1.25f, audioController.playbackSpeed, 0.001f)
+                assertTrue(
+                    "Speed control did not change playback speed",
+                    audioController.playbackSpeed != initialSpeed
+                )
 
-            composeRule.onNodeWithText("Ausschnitt abspielen (0–6 s)").performClick()
-            composeRule.waitUntil(timeoutMillis = 15_000) {
-                !audioController.isPlaying && audioController.positionMs >= 6_000
-            }
-            composeRule.onNodeWithText("Weiter hören").assertIsDisplayed()
-            composeRule.onNodeWithText("Weiter hören").performClick()
-            composeRule.waitUntil(timeoutMillis = 10_000) { audioController.isPlaying }
-            composeRule.onNodeWithText("Pause").assertIsDisplayed()
+                composeRule.onNodeWithText("Ausschnitt abspielen (0–6 s)").performClick()
+                composeRule.waitUntil(timeoutMillis = 15_000) {
+                    !audioController.isPlaying && audioController.positionMs >= 6_000
+                }
+                composeRule.onNodeWithText("Weiter hören").assertIsDisplayed()
+                composeRule.onNodeWithText("Weiter hören").performClick()
+                composeRule.waitUntil(timeoutMillis = 10_000) { audioController.isPlaying }
+                composeRule.onNodeWithText("Pause").assertIsDisplayed()
             } finally {
                 audioController.release()
                 scope.cancel()

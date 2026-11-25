@@ -15,6 +15,15 @@ Rows retain their evidence dates; unmentioned rows are not newly verified. Statu
 commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
 Emulator evidence is not physical-device verification.
 
+## 26 Nov 2026 validation note
+
+An earlier focused `:app:testDebugUnitTest --tests com.example.C1ContentExpansionIntegrityTest`
+attempt stopped during compilation on unresolved `dp` references in `UebenHubScreen.kt`.
+Subsequent validation passed all five new `UebenHubScreenTest` cases and the full unit suite
+(660 tests, 0 failures/errors, 46 skipped). The later `:app:lintDebug` attempt is currently
+blocked by an unrelated in-progress edit in `UiPolishPrimitives.kt`, where `atmospherePhase`
+is unresolved. Rerun lint after that shared edit is corrected.
+
 ## Implementation pass — 23 Nov 2026 (local, `main`)
 
 Evidence for the rows updated below: `:app:testDebugUnitTest` = **397 tests, 0 failures,
@@ -174,11 +183,11 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 11 Real-media engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Authentic podcasts/articles/videos | PARTIAL | Current bundle check (25 Nov): all 36 lesson entries have reviewed transcript status and `keyTerms`, but only 21/36 have direct `audioUrl`; 15 remain page-only for direct streaming. `PublisherMediaPage` embeds approved publisher pages in-app, but this does not guarantee the page contains playable audio and cannot supply audio to Whisper. Direct-audio playback/local Whisper requires an accessible audio URL; the model is consent-gated and local processing is limited to 10 minutes. Explore captions remain curated separately; lesson video pages now have an in-app publisher-player surface, but no lesson video transcript is implied. Article reader/cache exists; licensed-source breadth and end-to-end reading quality remain open. |
-| Player: title/source/duration/seek/speed/segments | PARTIAL | Direct-audio player has seek slider, ±10-second jumps, 0.75–1.45× speed, transcript-cue seek, and bounded replay for curated segment ranges. Page-only entries use embedded publisher pages; control parity depends on the publisher. Real-device playback/segment verification remains pending. |
-| Podcast stream actually plays | VERIFIED (bounded physical-device probe) | 25 Nov 2026: `PodcastPlaybackProbeTest` fetched and streamed a live Moove RSS episode on the Galaxy S23 Ultra (SM-S918B, Android 17/API 37); playback started and position advanced. Audible output was not captured. |
-| Transcript readable, tappable words | VERIFIED (bounded physical-device probe) | Existing cue/tap pilot checks plus 25 Nov `PodcastTranscriptPlayerDeviceTest`: local cached-transcript notice/provenance rendered and a word tap forwarded the expected text/source. The physical-device UI test used a synthetic local cache, not a publisher transcript or live Whisper output. |
-| Listening workflow steps | PARTIAL | Direct-episode player now offers optional Hören/Fragen/Transkript/Zusammenfassen/Argumente/Reagieren modes without enforcing an order; reviewed questions record first-choice results, while free responses are explicitly ungraded. Shadowing/reconstruction exist in SpeakHomeScreen. Page-only playback, complete source coverage, adaptive feedback, and real-device interruption/segment QA remain open. |
+| Authentic podcasts/articles/videos | PARTIAL | 26 Nov source check: all 25/36 configured lesson audio URLs returned HTTP 206 to a one-byte Range request with an audio MIME type; four were added from exact-title matches in the official SWR Wissen RSS feed. The remaining 11 DLF Kultur entries are page-only; inspected pages exposed no verified exact-episode audio, and live streams/related-episode teasers were not substituted. `PublisherMediaPage` embeds approved publisher pages in-app, but page playback is publisher-controlled and does not provide audio to Whisper. Local Whisper now decodes/transcribes in bounded chunks with no fixed duration limit; work still depends on device capacity and available download storage. Explore captions remain separate; lesson video pages have an in-app publisher-player surface, but no lesson video transcript is implied. Article reader/cache exists; licensed-source breadth and end-to-end reading quality remain open. |
+| Player: title/source/duration/seek/speed/segments | PARTIAL | Direct-audio player has seek slider, ±10-second jumps, 0.75–1.45× speed, transcript-cue seek, and bounded replay for curated segment ranges. 25 Nov 2026 physical-device probe verified +10-second seek, speed cycling to 1.25×, and 6-second segment pause/resume on a live RSS episode. Page-only entries use embedded publisher pages; control parity depends on the publisher. Slider, audible output, and publisher-page controls remain unverified. |
+| Podcast stream actually plays | VERIFIED (bounded physical-device probe) | 25 Nov 2026: `PodcastPlaybackProbeTest` fetched and streamed a live Moove RSS episode on the Galaxy S23 Ultra (SM-S918B, Android 17/API 37); playback started and position advanced. The player UI probe also verified seek, speed, and bounded segment pause/resume. Audible output was not captured. |
+| Transcript readable, tappable words | VERIFIED (bounded physical-device probe) | 25 Nov `PodcastTranscriptPlayerDeviceTest`: local cached-transcript notice/provenance rendered and a word tap forwarded the expected text/source; quiz first-answer reporting and summary mode also rendered. The physical-device UI test used a synthetic local cache, not a publisher transcript or live Whisper output. |
+| Listening workflow steps | PARTIAL | Direct-episode player offers optional Hören/Fragen/Transkript/Zusammenfassen/Argumente/Reagieren modes without enforcing an order; the first-listen mode now captures an optional main-idea note. The existing on-device test covers quiz reporting and summary rendering; its new main-idea assertion has not run. Legacy media quiz options are shuffled during loading while keeping the answer key attached. Free responses remain ungraded. Shadowing/reconstruction exist in SpeakHomeScreen. Page-only playback, complete source coverage, adaptive feedback, and real-device interruption QA remain open. |
 | No fabricated sources/transcripts | VERIFIED (scope: podcast facts) | Quiz facts checked against own transcription of the actual episode. |
 
 ## 12 Entdecken
@@ -206,8 +215,8 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Content variety incl. colloquial/regional | PARTIAL | Podcast feeds (5) span categories; content audit 23 Nov found colloquial/regional coverage in units (Swabian dialogue in s2-summarise listening). |
-| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | `PodcastPlayerCard` now provides blind-first listening, transcript mode, cue seek, ±10-second jumps, speed control, and bounded replay for curated segment ranges. Shadowing remains in `SpeakHomeScreen.ListeningCard`; reconstruction uses authentic transcript turns via `ListeningReconstructionEngine`. Direct-audio/device reliability and parity on publisher-page fallback remain unverified. |
-| Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | The player offers optional content-grounded questions, ungraded summary/argument/response prompts, and no forced sequence; shadowing/reconstruction exist separately. Automatic evaluation, adaptive activity selection, and full activity-type coverage remain open. |
+| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | `PodcastPlayerCard` provides blind-first listening with an optional main-idea note, transcript mode, cue seek, ±10-second jumps, speed control, and bounded replay for curated segment ranges. Shadowing remains in `SpeakHomeScreen.ListeningCard`; reconstruction uses authentic transcript turns via `ListeningReconstructionEngine`. Direct-audio/device reliability and parity on publisher-page fallback remain unverified. |
+| Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | The player offers optional content-grounded questions, ungraded main-idea/summary/argument/response prompts, and no forced sequence; shadowing/reconstruction exist separately. Legacy media quiz answers are now shuffled without detaching the answer key. Automatic evaluation, adaptive activity selection, semantic review of all media questions, and full activity-type coverage remain open. |
 
 ## 16 Speaking engine
 | Requirement | Status | Evidence / note |
@@ -261,7 +270,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 25 Profile / 26 Brand
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Learning profile + full settings list | PARTIAL | Instinct, 23 Nov 2026 16:33 Berlin, correcting stale status after 499b095: exposed/persisted controls retained. Feedback intensity now changes request instructions; speaking focus/formats reorder optional practice without breaking connected lessons; cadence filters early optional review only, never overdue/weak vocabulary; reduced motion suppresses shared theme/press/pulse/navigation animations. Independent compile and full local suite passed at 499b095 (403 total / 368 pass / 35 skipped); native reduced-motion component render inspected. Broader animation coverage, save-recordings behavior, text-scaling control and end-to-end/device/live-AI proof remain open. This is not full §25.2 completion. See docs/changes/2026-11-23-instinct.md. |
+| Learning profile + full settings list | PARTIAL | Instinct, 23 Nov 2026 16:33 Berlin, correcting stale status after 499b095: exposed/persisted controls retained. Feedback intensity now changes request instructions; speaking focus/formats reorder optional practice without breaking connected lessons; cadence filters early optional review only, never overdue/weak vocabulary. Independent compile and full local suite passed at 499b095 (403 total / 368 pass / 35 skipped); native motion component render inspected. Owner decision (26 Nov 2026): the app-level reduced-motion preference was removed and animations now use standard timings. Save-recordings behavior, text-scaling control and end-to-end/device/live-AI proof remain open. This is not full §25.2 completion. See docs/changes/2026-11-23-instinct.md. |
 | Ä logo rules; theme-accent umlaut; consistent body | NOT ASSESSED | |
 
 ## 27 Visual design system
@@ -277,7 +286,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | 4 themes (Standard lime, Safran, Zinnober, Lagune), instant, persistent | IMPLEMENTED | Four dark accent themes share layout/typography/structure; ProfileScreen exposes accent selection. `ThemeSwitchDeviceTest` on 25 Nov selected Lagune and confirmed UI settling under 5s; persistence after relaunch and frame-level performance remain unverified. |
 | Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
-| Theme accessibility checks | PARTIAL | Contrast and color-blindness audits are documented; reduced-motion is consumed by shared animation surfaces. Full screen coverage, TalkBack order/labels, touch-target verification and large-font physical-device QA remain open. |
+| Theme accessibility checks | PARTIAL | Contrast and color-blindness audits are documented; no app-specific reduced-motion option is provided. TalkBack order/labels, touch-target verification and large-font physical-device QA remain open. |
 
 ## 29 Screen-by-screen visuals
 | Requirement | Status | Evidence / note |
@@ -289,7 +298,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Linguistic validation of all content | PARTIAL | The cited 23 Nov semantic audit covered a 35-unit snapshot; the current bundle has 36 units. The new/changed content needs the same audit, and native-editorial/device review remains open. |
 | Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Quiz grounding was checked in the cited 35-unit audit and media quizzes were separately curated; the current 36-unit corpus and difficulty calibration have not been fully re-audited. |
-| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded, but 15/36 lesson entries still lack direct audio and the current corpus has not had a fresh full authenticity/level audit. |
+| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded, but 11/36 lesson entries still lack direct audio and the current corpus has not had a fresh full authenticity/level audit. |
 
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
@@ -333,10 +342,10 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 40 Testing strategy
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Unit tests (engine, SRS, state, validation, theme) | VERIFIED (scope: current suites) | 25 Nov 2026 worktree: `:app:testDebugUnitTest` — 653 tests, 0 failures/errors, 46 skipped; `:app:lintDebug` passed. |
-| Integration tests (DB, repo, AI, session, audio, nav, persistence) | PARTIAL | 25 Nov physical-device run: 8/8 instrumented tests passed on a Galaxy S23 Ultra (SM-S918B, Android 17/API 37), covering in-memory DAO paths, live podcast streaming, synthetic cached-audio/transcript UI, speaking-surface rendering, theme recomposition, and weakness-review UI. On-disk migrations, live AI, real Whisper, and the full persistence journey remain unverified. |
+| Unit tests (engine, SRS, state, validation, theme) | VERIFIED (scope: current suites) | 25 Nov 2026 worktree: `:app:testDebugUnitTest` — 654 tests, 0 failures/errors, 46 skipped; `:app:lintDebug` passed with 59 warnings. |
+| Integration tests (DB, repo, AI, session, audio, nav, persistence) | PARTIAL | 25 Nov physical-device run: 9/9 instrumented tests passed on a Galaxy S23 Ultra (SM-S918B, Android 17/API 37), covering in-memory DAO paths, live podcast streaming and controls, synthetic cached-audio/transcript UI, speaking-surface rendering, theme recomposition, and weakness-review UI. On-disk migrations, live AI, real Whisper, and the full persistence journey remain unverified. |
 | UI/E2E (first-run→session→interrupt→resume→review→recover) | PARTIAL | Physical smoke covers Üben navigation, speaking cards, theme recomposition, and seeded weakness-review rendering. It does not cover first-run, a complete scored session, interruption/resume, or recovery. |
-| Real-device testing (audio, voice, media, performance, permissions) | PARTIAL | Authorized physical-device evidence recorded 25 Nov 2026: live podcast playback progress and bounded UI probes passed on SM-S918B/Android 17/API 37. Voice/microphone permissions, audible output, performance targets, offline handling, and accessibility remain pending; see `device-checklist.md`. |
+| Real-device testing (audio, voice, media, performance, permissions) | PARTIAL | Authorized physical-device evidence recorded 25 Nov 2026: live podcast progress, seek/speed/segment controls, workflow quiz reporting, and bounded UI probes passed on SM-S918B/Android 17/API 37. Voice/microphone permissions, audible output, performance targets, offline handling, and accessibility remain pending; see `device-checklist.md`. |
 
 ## 41 Progressive personalization & diagnostic system (revised per owner decision 23 Nov; section rewrite by Instinct, 23 Nov 2026)
 | Requirement | Status | Evidence / note |
@@ -383,11 +392,11 @@ Vision statement; realized through the sections above. No separate implementatio
 | §47.2–47.3 Editorial Intelligence identity + navigation behavior (scroll retention, persistent bottom nav, hidden in immersive) | NOT ASSESSED | Design rules adopted; audit pending. |
 | §47.4 Heute editorial dashboard (hero ≈40%, resume, coach insight, review, editorial, weekly) | IMPLEMENTED | 24 Nov 2026 (Instinct): hero + resume + coach insight + review + "Entdecke etwas Neues" editorial strip (≤2 cards) + weekly insight; duration picker aligned to 15/25/35/45/60. |
 | §47.5 Entdecken editorial library (categories, 3 content formats, 7 filters, save) | PARTIAL | ExploreScreen has tabs (Magazin/Artikel/Videos/Podcasts/Abgeschlossen), save, study cards, editorial featured block. 25 Nov: added §47.5-backed Thema (sourceTags) and Quelle (sourceName) filter pills (`ExploreScreen.kt`, second filter row). Schwierigkeit/Dauer filters remain unbuildable: GermanLearningResource has no difficulty or duration fields — needs content data before they can exist. |
-| §47.6 Üben practice hub | IMPLEMENTED | `UebenHubScreen`: spontaneous speaking lead + Hören/Lesen/Dialoge/Schreiben/Sprachgefühl categories, each opening the relevant surface immediately. |
+| §47.6 Üben practice hub | IMPLEMENTED | `UebenHubScreen`: spontaneous speaking lead + Hören/Lesen/Dialoge/Schreiben/Grammatik categories. Five Robolectric Compose tests verify every destination/back callback, empty and >4 module-list behavior, honest empty-check state, checkpoint/quiz evidence callbacks, and completion (5/5 passed on 26 Nov 2026). |
 | §47.7 Coach adaptive intelligence center (Rückblick/Lernprofil/Lernplan/Gespräch) | IMPLEMENTED | `CoachHubScreen`: four sections using real `coachDebrief`, `decisionFeed`, `skillEvidence`, `nextStintPreviewTitles`; no invented assessments. |
 | §47.8–47.9 Immersive session layouts + debrief ending | IMPLEMENTED | 24 Nov 2026: `ThemedSessionWrapper.SessionHeader` now renders DEINE SESSION + phase label + NN/07 position + profile pill + session objective from beat metadata; duration picker aligned to planner budgets. |
 | §47.10 Profil library + settings + 4 style presets | IMPLEMENTED | "Meine Bibliothek" is distinct from settings; four accent presets share the dark-only interface. |
-| §47.11–47.12 Shared components + motion 150–250 ms, reduced motion | PARTIAL | Ds* component system + reduced-motion support exist; full token spec/audit pending. |
+| §47.11–47.12 Shared components + motion 150–250 ms | PARTIAL | Ds* component system uses standard motion timings; no app-specific reduced-motion option is provided. Full token spec/audit pending. |
 | §47.13 Light mode (warm paper/ivory/charcoal, Dark/Light/System) | DESCOPED | Owner decision 25 Nov 2026 restores dark-only. The 24 Nov implementation is not a product requirement; see `docs/MASTER-SPEC.md` and `docs/README.md`. |
 | §47.14–47.15 Density rules, final menu map, 5-phase roadmap | ADOPTED | Requirements recorded; execution sequencing pending. |
 

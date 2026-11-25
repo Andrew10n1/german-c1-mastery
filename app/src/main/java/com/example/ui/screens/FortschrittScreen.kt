@@ -110,18 +110,24 @@ fun FortschrittScreen(
                         Text(
                             insight.statementDe,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary
+                            color = palette.textPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             insight.evidenceDe,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
+                            color = palette.textSecondary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                         if (insight.suggestedActionDe.isNotBlank()) {
                             Text(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = palette.accentFor(DsMood.PRIMARY)
+                                color = palette.accentFor(DsMood.PRIMARY),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -374,7 +380,9 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
         Text(
             text = report.noteDe,
             style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
+            color = palette.textSecondary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
         Row(
             modifier = Modifier.fillMaxWidth(),

@@ -60,6 +60,7 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 private sealed interface TranscriptUi {
@@ -80,8 +81,8 @@ private fun formatMs(ms: Int): String {
  *   exists, an installed Whisper model creates a local transcript automatically.
  * - Downloading the large model still requires explicit confirmation.
  * - noticeDe is always rendered (mandatory for AI_GENERATED).
- * - Seek is only offered on real cue timestamps; the 10-minute episode limit
- *   is stated plainly, and a refusal shows the honest reason.
+ * - Seek is only offered on real cue timestamps; local transcription runs in
+ *   bounded chunks and can be cancelled.
  */
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
@@ -135,6 +136,7 @@ fun PodcastPlayerCard(
     var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
     var segmentLoopEndMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
     var workflowMode by remember(episode?.audioUrl) { mutableIntStateOf(0) }
+    var mainIdeaDraft by remember(episode?.audioUrl) { mutableStateOf("") }
     var summaryDraft by remember(episode?.audioUrl) { mutableStateOf("") }
     var argumentDraft by remember(episode?.audioUrl) { mutableStateOf("") }
     var evidenceDraft by remember(episode?.audioUrl) { mutableStateOf("") }
@@ -182,6 +184,7 @@ fun PodcastPlayerCard(
     var createErrorDe by remember(episode?.audioUrl) { mutableStateOf<String?>(null) }
     var autoTranscriptionStarted by remember(episode?.audioUrl) { mutableStateOf(false) }
     var transcriptionRetryTick by remember { mutableIntStateOf(0) }
+    var asrJob by remember { mutableStateOf<Job?>(null) }
 
     LaunchedEffect(
         episode?.audioUrl,
@@ -204,14 +207,18 @@ fun PodcastPlayerCard(
 
         autoTranscriptionStarted = true
         createErrorDe = null
-        scope.launch {
-            asr.createLocalTranscript(ep).fold(
-                onSuccess = { transcriptState = TranscriptUi.Ready(it) },
-                onFailure = {
-                    createErrorDe = it.localizedMessage
-                        ?: "Transkript konnte nicht erstellt werden."
-                }
-            )
+        asrJob = scope.launch {
+            try {
+                asr.createLocalTranscript(ep).fold(
+                    onSuccess = { transcriptState = TranscriptUi.Ready(it) },
+                    onFailure = {
+                        createErrorDe = it.localizedMessage
+                            ?: "Transkript konnte nicht erstellt werden."
+                    }
+                )
+            } finally {
+                asrJob = null
+            }
         }
     }
 
@@ -397,11 +404,21 @@ fun PodcastPlayerCard(
                         }
                 }
                 when (workflowMode) {
-                    0 -> Text(
-                        "Höre zuerst ohne Transkript. Du kannst direkt springen, pausieren oder schwierige Ausschnitte wiederholen.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
+                    0 -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        Text(
+                            "Höre zuerst ohne Transkript. Du kannst direkt springen, pausieren oder schwierige Ausschnitte wiederholen.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        OutlinedTextField(
+                            value = mainIdeaDraft,
+                            onValueChange = { mainIdeaDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Hauptaussage nach dem ersten Hören") },
+                            supportingText = { Text("Optional; wird nicht automatisch bewertet.") },
+                            minLines = 2
+                        )
+                    }
                     1 -> {
                         if (workflowQuestions.isEmpty()) {
                             Text(
@@ -725,27 +742,43 @@ fun PodcastPlayerCard(
                     if (forThisEpisode) {
                         when (asrStatus.phase) {
                             "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING" -> {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                ) {
-                                    Text(
-                                        text = when (asrStatus.phase) {
-                                            "MODEL_DOWNLOAD" -> "Sprachmodell wird geladen …"
-                                            "PUBLISHER_CHECK" -> "Verlagstranskript wird geprüft …"
-                                            "AUDIO_DOWNLOAD" -> "Audio wird geladen …"
-                                            "DECODING" -> "Audio wird vorbereitet …"
-                                            else -> "Transkript wird auf diesem Gerät erstellt …"
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textSecondary
-                                    )
+                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                    ) {
+                                        Text(
+                                            text = when (asrStatus.phase) {
+                                                "MODEL_DOWNLOAD" -> "Sprachmodell wird geladen …"
+                                                "PUBLISHER_CHECK" -> "Verlagstranskript wird geprüft …"
+                                                "AUDIO_DOWNLOAD" -> "Audio wird geladen …"
+                                                "DECODING" -> "Audio wird vorbereitet …"
+                                                else -> "Transkript wird in kurzen Abschnitten erstellt …"
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = palette.textSecondary,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        if (asrJob?.isActive == true) {
+                                            TextButton(onClick = { asrJob?.cancel() }) {
+                                                Text("Abbrechen")
+                                            }
+                                        }
+                                    }
+                                    asrStatus.progress?.let {
+                                        DsLinearProgress(progress = it, mood = DsMood.PRIMARY)
+                                    }
                                 }
                             }
                             "FAILED" -> Text(
                                 text = asrStatus.errorDe ?: "Transkript konnte nicht erstellt werden.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.DANGER)
+                            )
+                            "CANCELLED" -> Text(
+                                text = "Transkription abgebrochen.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
                             )
                             else -> Unit
                         }
@@ -780,15 +813,18 @@ fun PodcastPlayerCard(
                             )
                         } else {
                             Text(
-                                text = if (asrStatus.phase == "FAILED" && forThisEpisode) {
-                                    "Whisper-Transkription fehlgeschlagen."
-                                } else {
-                                    "Kein Anbieter-Transkript verfügbar. Whisper erstellt automatisch ein lokales Transkript (bis 10 Minuten)."
+                                text = when {
+                                    asrStatus.phase == "FAILED" && forThisEpisode ->
+                                        "Whisper-Transkription fehlgeschlagen."
+                                    asrStatus.phase == "CANCELLED" && forThisEpisode ->
+                                        "Transkription abgebrochen; du kannst sie erneut starten."
+                                    else ->
+                                        "Kein Anbieter-Transkript verfügbar. Whisper erstellt ein lokales Transkript in kurzen Abschnitten."
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = palette.textSecondary
                             )
-                            if (asrStatus.phase == "FAILED" && forThisEpisode) {
+                            if (asrStatus.phase in setOf("FAILED", "CANCELLED") && forThisEpisode) {
                                 DsGlowButton(
                                     text = "Erneut versuchen",
                                     onClick = {
@@ -819,7 +855,13 @@ fun PodcastPlayerCard(
                 TextButton(
                     onClick = {
                         showModelDownloadConfirm = false
-                        scope.launch { asr.downloadModelExplicitly() }
+                        asrJob = scope.launch {
+                            try {
+                                asr.downloadModelExplicitly()
+                            } finally {
+                                asrJob = null
+                            }
+                        }
                     }
                 ) { Text("Herunterladen") }
             },

@@ -72,7 +72,6 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.particleDrift
 
@@ -196,7 +195,6 @@ fun SessionPlayerScreen(
 
     val scrollState = rememberScrollState()
 
-    val reducedMotion = LocalReducedMotion.current
     val haptic = LocalHapticFeedback.current
 
     ThemedSessionWrapper(
@@ -211,7 +209,7 @@ fun SessionPlayerScreen(
                 initialValue = 0.10f,
                 targetValue = 0.22f,
                 animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = if (reducedMotion) 0 else 2600, easing = FastOutSlowInEasing),
+                    animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
                     repeatMode = RepeatMode.Reverse
                 ),
                 label = "theaterGlow"
@@ -335,25 +333,17 @@ fun SessionPlayerScreen(
                             } else {
                                 Crossfade(
                                     targetState = activeBeat,
-                                    animationSpec = tween(
-                                        durationMillis = if (reducedMotion) 0 else 420,
-                                        easing = FastOutSlowInEasing
-                                    ),
+                                    animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
                                     label = "beatTransition"
                                 ) { beatForRender ->
                                     // Directional read: each new phase enters from the
                                     // right and settles — the session moves forward.
-                                    // Reduced motion: no offset, straight crossfade.
-                                    val slide = remember(beatForRender) {
-                                        Animatable(if (reducedMotion) 0f else 1f)
-                                    }
+                                    val slide = remember(beatForRender) { Animatable(1f) }
                                     LaunchedEffect(beatForRender) {
-                                        if (!reducedMotion) {
-                                            slide.animateTo(
-                                                0f,
-                                                tween(durationMillis = 420, easing = FastOutSlowInEasing)
-                                            )
-                                        }
+                                        slide.animateTo(
+                                            0f,
+                                            tween(durationMillis = 420, easing = FastOutSlowInEasing)
+                                        )
                                     }
                                     Box(
                                         modifier = Modifier

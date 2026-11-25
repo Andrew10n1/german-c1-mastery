@@ -15,7 +15,7 @@ Code paths are relative to `app/src/main/java/com/example/`. Verified against co
 - Typography: strong hierarchy — large headline, concise subhead, comfortable leading, muted metadata; an editorial serif reserved for headlines and long-form reading. No dense walls of text.
 - Theme accents (Standard lime, Zinnober, Lagune, Safran) change the accent and selected component details, never the core logo geometry; only licensed brand marks.
 - Layout: one dominant focal point and one primary action per screen; no card overload, nested cards, decorative gradients or redundant icon-label pairs. Reading and speaking screens stay uncluttered.
-- Motion: subtle 150–250 ms transitions, no decorative bounce, reduced-motion respected.
+- Motion: subtle 150–250 ms transitions and no decorative bounce; no in-app motion preference is offered.
 - Components define loading, empty, error, disabled, processing, saved, completed and offline states where applicable.
 
 ## 02 · Navigation and Heute
@@ -69,7 +69,7 @@ Content quality: authentic German from credible sources with varied genres, voic
 
 Shared components have documented behavior; UI state and learner evidence stay separate from transient screen state. Inventory: buttons, navigation, progress segments, chips, cards, editorial hero, source metadata, expression/vocabulary cards, audio player, waveform, recording controls, transcript reveal, reader, editor, answer input, quiz prompt, coach insight, correction/reformulation, evidence indicator, activity overview, bottom sheet, dialog, search, toast, plus loading/empty/error/offline/disabled/recording/saved/completed states.
 
-Accessibility: comfortable touch targets, labels and screen-reader descriptions, accessible contrast in all themes, meaning never encoded by accent color alone, font scaling, reduced motion, transcripts where available, clear mic permission and recording state with cancel/retry.
+Accessibility: comfortable touch targets, labels and screen-reader descriptions, accessible contrast in all themes, meaning never encoded by accent color alone, font scaling, transcripts where available, clear mic permission and recording state with cancel/retry. No app-level motion preference is offered (owner decision, 26 Nov 2026).
 
 Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme tokens and reusable components first; session state persists through process death; session activity, evidence, coach feedback, adaptive plan and review scheduling modeled as separate data concerns; visual QA on real rendered screens and device sizes.
 

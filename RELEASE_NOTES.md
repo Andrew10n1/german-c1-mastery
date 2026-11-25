@@ -16,12 +16,15 @@
 - Build: 579 unit tests pass (0 failures).
 
 ## v1.2.2 (25 Nov 2026)
+**Current motion behavior (26 Nov 2026):** The app-level reduced-motion setting and its
+animation branches were removed by owner decision; visuals use their standard timings.
+
 - Connected seven-phase daily session (`DailySessionPlanner`) around one topic and one authentic anchor.
 - Dedicated AI Coach Debrief with six evidence-based feedback elements and a visible adaptation plan.
 - Redesigned navigation (Heute · Entdecken · Üben · Coach · Profil) and a designed light mode (Dark/Light/System).
 - Source-grounded teaching visuals, native podcast shadowing, saved/failed word reuse in speaking.
 - Two 5-day workplace mini-paths, honest finish-date estimate, saved-word collections, short module checks.
-- Premium visuals: theme-aware photography, particles, icon chips, progress graphics; reduced-motion respected.
+- Premium visuals: theme-aware photography, particles, icon chips, and progress graphics.
 - Build: 537 unit tests pass (0 failures). APK built by GitHub Actions with the stable project key.
 
 ## v1.1.0

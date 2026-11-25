@@ -18,8 +18,10 @@ to the selection, minutes in the centre. Interaction:
 - screen reader: `stateDescription` ("Tagesziel 30 Minuten") plus custom
   increase/decrease actions; the centre readout is
   `clearAndSetSemantics`-excluded so it is not read twice
-- `reducedMotion` (the existing "Animationen reduzieren" setting) skips
-  the arc animation
+- The arc animates to the selected goal using its standard 220 ms transition.
+
+The app-level reduced-motion setting and animation branches were removed on 26 Nov 2026;
+the knob now always uses its standard transition.
 
 ## Interests: `DsTopicInterestCard` (`ui/components/DsTopicInterestCard.kt`, new)
 

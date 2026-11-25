@@ -24,7 +24,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ### Redesigned navigation (dark-only)
 - Five destinations: **Heute · Entdecken · Üben · Coach · Profil** (Sprechen/Fortschritt replaced by Üben/Coach; Sprechen is a sub-screen of Üben and Coach, Fortschritt a Coach sub-screen)
 - The app is dark-only: the 24 Nov light-mode requirement (§47.13) was removed again by owner instruction on 25 Nov 2026; stored "light" preferences migrate to dark
-- Premium visuals: theme-aware editorial photography, particle drift, icon chips and progress graphics — reduced-motion aware
+- Premium visuals: theme-aware editorial photography, particle drift, icon chips and progress graphics, using standard animation timings
 
 ### Feature-review completions
 - Source-grounded teaching visuals (labelled nodes from the real source, not decoration); native podcast listen → record → compare with honest text coverage
@@ -34,7 +34,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ## What's new in v1.2.1
 
 ### Immersive ambience on every screen
-- Aurora washes behind headers and drifting accent motes over scenes (Heute, Entdecken, Lesesaal, Sprechen, Fortschritt, Profil, Roadmap, session player, story player) — all from the shared kit in `ui/theme/ImmersiveEffects.kt`, all reduced-motion aware
+- Aurora washes behind headers and drifting accent motes over scenes (Heute, Entdecken, Lesesaal, Sprechen, Fortschritt, Profil, Roadmap, session player, story player) — all from the shared kit in `ui/theme/ImmersiveEffects.kt`
 - Shimmer sheen on primary CTAs and a rebuilt paywall using the immersive design tokens
 
 ### Premium & content infrastructure

@@ -19,6 +19,7 @@ import com.example.domain.model.ListeningEpisodeInfo
 import com.example.domain.model.UnitVideoInfo
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.MediaQuizQuestion
+import com.example.domain.model.shuffledOptions
 import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.RepoCurriculumUnit
 import com.example.domain.model.RepoUnitContent
@@ -773,7 +774,7 @@ object RepoBundleLoader {
                     correctIndex = 0,
                     explanation = answer
                 )
-            }
+            }.map { it.shuffledOptions() }
         }
         return (0 until arr.length()).mapNotNull { i ->
             val q = arr.optJSONObject(i) ?: return@mapNotNull null
@@ -786,7 +787,7 @@ object RepoBundleLoader {
                 correctIndex = correct,
                 explanation = q.optString("explanation", "")
             )
-        }
+        }.map { it.shuffledOptions() }
     }
 
     private fun mediaQuizAnswers(obj: JSONObject): List<String> {

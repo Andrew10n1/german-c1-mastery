@@ -411,7 +411,6 @@ class MainViewModel internal constructor(
                 _reviewFrequencyDays.value = prefs[ContentPrefs.REVIEW_FREQUENCY_DAYS] ?: 1
                 _preferredFormats.value =
                     prefs[ContentPrefs.PREFERRED_FORMATS] ?: setOf("Story", "Infografik", "Medien")
-                _reducedMotion.value = prefs[ContentPrefs.REDUCED_MOTION] ?: false
                 _themeMode.value = com.example.ui.theme.ThemeMode.fromId(prefs[ContentPrefs.THEME_MODE])
                 _saveRecordingsLocally.value = prefs[ContentPrefs.SAVE_RECORDINGS_LOCALLY] ?: true
                 _voiceRecordingConsent.value = prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
@@ -544,14 +543,6 @@ class MainViewModel internal constructor(
         _preferredFormats.value = updated
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.PREFERRED_FORMATS] = updated } }
         practicePreferencesRevision.value++
-    }
-
-    private val _reducedMotion = MutableStateFlow(false)
-    val reducedMotion: StateFlow<Boolean> = _reducedMotion.asStateFlow()
-
-    fun setReducedMotion(enabled: Boolean) {
-        _reducedMotion.value = enabled
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REDUCED_MOTION] = enabled } }
     }
 
     private val _saveRecordingsLocally = MutableStateFlow(true)

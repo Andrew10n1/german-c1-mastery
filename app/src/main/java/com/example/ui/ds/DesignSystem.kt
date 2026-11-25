@@ -3,11 +3,12 @@ package com.example.ui.ds
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -311,11 +312,11 @@ fun DsHeroCard(
         modifier = modifier
             .fillMaxWidth()
             .shadow(
-                elevation = 22.dp,
+                elevation = 16.dp,
                 shape = shape,
                 clip = false,
-                ambientColor = accent.copy(alpha = glowAlpha),
-                spotColor = accent.copy(alpha = glowAlpha)
+                ambientColor = accent.copy(alpha = glowAlpha * 0.72f),
+                spotColor = accent.copy(alpha = glowAlpha * 0.72f)
             )
             .clip(shape)
             .background(
@@ -335,6 +336,19 @@ fun DsHeroCard(
                     center = Offset(900f, 0f),
                     radius = 900f
                 )
+            )
+            .border(
+                BorderStroke(
+                    1.dp,
+                    Brush.linearGradient(
+                        listOf(
+                            palette.surfaceBorderRim,
+                            accent.copy(alpha = if (palette.isDark) 0.18f else 0.12f),
+                            palette.borderStroke
+                        )
+                    )
+                ),
+                shape
             )
     ) {
         if (topArt != null) {
@@ -614,11 +628,11 @@ fun DsGlowButton(
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .shadow(
-                elevation = if (enabled) 18.dp else 0.dp,
+                elevation = if (enabled) 12.dp else 0.dp,
                 shape = shape,
                 clip = false,
-                ambientColor = accent.copy(alpha = if (palette.isDark) 0.45f else 0.30f),
-                spotColor = accent.copy(alpha = if (palette.isDark) 0.45f else 0.30f)
+                ambientColor = accent.copy(alpha = if (palette.isDark) 0.28f else 0.20f),
+                spotColor = accent.copy(alpha = if (palette.isDark) 0.28f else 0.20f)
             )
             .tactilePressScale(interactionSource = interaction)
             .clip(shape)
@@ -628,7 +642,7 @@ fun DsGlowButton(
                     listOf(palette.elevatedSurface, palette.elevatedSurface)
                 )
             )
-            .then(if (enabled) Modifier.shimmerSheen(color = Color.White, alpha = 0.14f) else Modifier)
+            .then(if (enabled) Modifier.shimmerSheen(color = Color.White, alpha = 0.08f) else Modifier)
             .clickable(enabled = enabled, interactionSource = interaction, indication = null) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()

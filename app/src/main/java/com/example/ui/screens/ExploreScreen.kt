@@ -262,25 +262,52 @@ fun ExploreScreen(
                         allResources.map { it.sourceName }.distinct().sorted()
                     }
                     if (topicOptions.isNotEmpty() || sourceOptions.isNotEmpty()) {
-                        androidx.compose.foundation.layout.FlowRow(
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            topicOptions.forEach { topic ->
-                                ExploreFilterPill(
-                                    label = topic,
-                                    selected = selectedTopic == topic,
-                                    palette = palette,
-                                    onClick = { selectedTopic = if (selectedTopic == topic) null else topic }
-                                )
+                            if (topicOptions.isNotEmpty()) {
+                                item {
+                                    Text(
+                                        text = "THEMA",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.textSecondary
+                                    )
+                                }
+                                items(
+                                    count = topicOptions.size,
+                                    key = { index -> "topic:${topicOptions[index]}" }
+                                ) { index ->
+                                    val topic = topicOptions[index]
+                                    ExploreFilterPill(
+                                        label = topic,
+                                        selected = selectedTopic == topic,
+                                        palette = palette,
+                                        onClick = { selectedTopic = if (selectedTopic == topic) null else topic }
+                                    )
+                                }
                             }
-                            sourceOptions.forEach { source ->
-                                ExploreFilterPill(
-                                    label = source,
-                                    selected = selectedSource == source,
-                                    palette = palette,
-                                    onClick = { selectedSource = if (selectedSource == source) null else source }
-                                )
+                            if (sourceOptions.isNotEmpty()) {
+                                item {
+                                    Text(
+                                        text = "QUELLE",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.textSecondary
+                                    )
+                                }
+                                items(
+                                    count = sourceOptions.size,
+                                    key = { index -> "source:${sourceOptions[index]}" }
+                                ) { index ->
+                                    val source = sourceOptions[index]
+                                    ExploreFilterPill(
+                                        label = source,
+                                        selected = selectedSource == source,
+                                        palette = palette,
+                                        onClick = { selectedSource = if (selectedSource == source) null else source }
+                                    )
+                                }
                             }
                         }
                     }
@@ -310,6 +337,36 @@ fun ExploreScreen(
             if (featuredResource != null) {
                 item {
                     DsHeroCard(mood = DsMood.PRIMARY) {
+                        TopicImageWithCredit(
+                            imageUrl = featuredResource.imageUrl,
+                            creditDe = featuredResource.imageCreditDe,
+                            creditUrl = featuredResource.url,
+                            imageModifier = Modifier.height(148.dp),
+                            fallback = {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(104.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(
+                                            Brush.linearGradient(
+                                                listOf(
+                                                    palette.primaryAccent.copy(alpha = 0.22f),
+                                                    palette.elevatedSurface,
+                                                    palette.cardSurface
+                                                )
+                                            )
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    DsIconChip(
+                                        icon = iconForFormat(featuredResource.format),
+                                        mood = DsMood.PRIMARY,
+                                        size = 56.dp
+                                    )
+                                }
+                            }
+                        )
                         Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                             DsPill(text = "Top-Thema", mood = DsMood.GOLD)
                             DsPill(
@@ -321,7 +378,7 @@ fun ExploreScreen(
                             text = featuredResource.title,
                             style = DsArticleTitle,
                             color = palette.textPrimary,
-                            maxLines = 3,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (featuredResource.summaryDe.isNotBlank()) {
@@ -329,7 +386,7 @@ fun ExploreScreen(
                                 text = featuredResource.summaryDe,
                                 style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp),
                                 color = palette.textSecondary,
-                                maxLines = 2,
+                                maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -338,14 +395,21 @@ fun ExploreScreen(
                             onClick = { openResource(featuredResource) },
                             icon = AppIcon.READING
                         )
-                        DsGhostAction(
-                            text = if (isSaved(featuredResource)) "Gemerkt ✓" else "Merken",
-                            onClick = { onToggleSave(featuredResource) }
-                        )
-                        DsGhostAction(
-                            text = if (featuredResource.url in completedUrls) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
-                            onClick = { onToggleCompleted(featuredResource) }
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            DsGhostAction(
+                                text = if (isSaved(featuredResource)) "Gemerkt ✓" else "Merken",
+                                onClick = { onToggleSave(featuredResource) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            DsGhostAction(
+                                text = if (featuredResource.url in completedUrls) "Erledigt ✓" else "Erledigt",
+                                onClick = { onToggleCompleted(featuredResource) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
             }

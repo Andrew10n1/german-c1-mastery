@@ -65,8 +65,7 @@ fun DsGoalKnob(
     options: List<Int>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    reducedMotion: Boolean = false
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
@@ -78,7 +77,7 @@ fun DsGoalKnob(
         animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
         label = "goalKnobFraction"
     )
-    val knobFraction = if (reducedMotion) fraction else animatedFraction
+    val knobFraction = animatedFraction
     val label = "Tagesziel ${options[safeIndex]} Minuten"
 
     Row(modifier = modifier.wrapContentSize(), verticalAlignment = Alignment.CenterVertically) {
@@ -116,7 +115,7 @@ fun DsGoalKnob(
             Canvas(
                 modifier = Modifier
                     .size(176.dp)
-                    .pointerInput(options, reducedMotion) {
+                    .pointerInput(options) {
                         detectTapGestures { position ->
                             val sizePx = size.width.toFloat()
                             val center = Offset(sizePx / 2f, sizePx / 2f)

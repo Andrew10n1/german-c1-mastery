@@ -8886,6 +8886,7 @@
    "unitId": "s1-explain",
    "title": "SWR Das Wissen: Fakt oder Fake - Wie wir Desinformation erkennen koennen",
    "url": "https://www.swr.de/swrkultur/wissen/260505-fakt-oder-fake-100.html",
+   "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/fakt-oder-fake-wie-wir-desinformation-erkennen-koennen.b78.t54.mp3",
    "task": "Hoere den Beitrag und folge dem Ablauf der Faktencheck-Redaktion: Themenfund im \"Faktenforum\", Auswahl, Ueberpruefung, Richtigstellung. Erklaere den Prozess danach in eigenen Worten mit klaren Zeitfolge-Markern (\"zunaechst\", \"erst wenn\", \"schliesslich\").",
    "sourceLabel": "SWR Kultur Das Wissen",
    "keyTerms": [
@@ -8977,6 +8978,7 @@
    "unitId": "s1-uncertainty",
    "title": "SWR2 Wissen: Die Psychologie des Vergessens - Warum Nicht-Wissen schwerfaellt",
    "url": "https://www.swr.de/swrkultur/wissen/die-psychologie-des-vergessens-warum-nicht-wissen-schwerfaellt-swr2-wissen-2023-05-25-100.html",
+   "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20230525-die-psychologie-des-vergessens-warum-nicht-wissen-schwerfaellt-neu.m.mp3",
    "task": "Hoere den Forschungsbericht. Filtere drei Marker fuer Unsicherheit und vorsichtige Aussagen (\"scheinbar\", \"offenbar\", \"es koennte sein, dass ...\"). Notiere, wie die Forschenden die Grenzen ihres Wissens benennen, und bilde selbst zwei vorsichtige Aussagen zu deinem Lernverhalten.",
    "sourceLabel": "SWR2 Wissen",
    "keyTerms": [
@@ -9470,6 +9472,7 @@
    "unitId": "s0-retrieve",
    "title": "SWR2 Wissen: Mit Mentoring zum Schulerfolg - Mehr Chancen fuer benachteiligte Jugendliche",
    "url": "https://www.swr.de/swrkultur/wissen/swr2-manuskript-wissen-2022-01-15-100.html",
+   "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20220115-mit-mentoring-zum-schulerfolg-mehr-chancen-fuer-benachteiligte-jugendliche.m.mp3",
    "task": "Hoere zwei Minuten einmal an, pausiere und gib die Kernpunkte ohne Notizen muendlich wieder. Pruefe am Manuskript, was haengen geblieben ist, und wiederhole den Abruf am naechsten Tag ohne Skript - das ist Abrufen statt Wiederlesen.",
    "sourceLabel": "SWR2 Wissen",
    "keyTerms": [
@@ -10257,6 +10260,7 @@
    "unitId": "c1x-mediate-health",
    "title": "SWR2 Wissen · Wer arm ist, stirbt früher – Wege aus dem ungleichen Gesundheitsrisiko",
    "url": "https://www.swr.de/swrkultur/wissen/wer-arm-ist-stirbt-frueher-wege-aus-dem-ungleichen-gesundheitsrisiko-das-wissen-2026-10-14-100.html",
+   "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/wer-arm-ist-stirbt-frueher-wege-aus-dem-ungleichen-gesundheitsrisiko.b78.t54.mp3",
    "review": "reviewed_transcript",
    "task": "Höre das Feature und fasse es zweimal zusammen: einmal sachlich für ein Gesundheitsteam, einmal adressatengerecht ohne Fachwörter für Angehörige. Prüfe: Bleiben Risikofaktoren und Prävention in beiden Fassungen vollständig?",
    "keyTerms": [
@@ -10334,7 +10338,7 @@
    "title": "DLF Kultur · Sinn und Unsinn von Statistik",
    "url": "https://www.deutschlandfunkkultur.de/sinn-und-unsinn-von-statistik-mit-der-schweigenden-mehrheit-100.html",
    "review": "reviewed_transcript",
-   "task": "Höre den Kommentar und notiere jedes Prozentbeispiel samt Bezugsgröße. Erkläre an einem Beispiel, warum dieselbe Zahl zwei verschiedene Aussagen stützen kann.",
+   "task": "Höre den Kommentar und notiere jedes Prozentbeispiel. Beschreibe, welche Aussage damit gestützt werden soll. Erkläre an einem Beispiel, wie dieselbe Zahl zwei verschiedene Aussagen stützen kann.",
    "keyTerms": [
     "die Bezugsgröße",
     "die Wahlprognose",

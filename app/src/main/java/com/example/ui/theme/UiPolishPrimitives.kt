@@ -9,7 +9,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -76,6 +75,16 @@ fun AmbientVibeBackdrop(
 ) {
     val palette = LocalVibePalette.current
     val glowScale = palette.visualStyle.glowAlphaScale
+    val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
+    val drift by atmosphere.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 28_000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "ambientDrift"
+    )
     val glow = accentColor?.copy(alpha = (if (palette.isDark) 0.16f else 0.08f) * glowScale)
         ?: palette.ambientGlow.copy(alpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f))
     Box(
@@ -87,6 +96,7 @@ fun AmbientVibeBackdrop(
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
+            val driftX = drift * w * 0.045f
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
@@ -94,11 +104,11 @@ fun AmbientVibeBackdrop(
                         glow.copy(alpha = 0.04f),
                         Color.Transparent
                     ),
-                    center = Offset(w * 0.85f, h * 0.06f),
+                    center = Offset(w * 0.85f + driftX, h * 0.06f),
                     radius = w * 0.95f
                 ),
                 radius = w * 0.95f,
-                center = Offset(w * 0.85f, h * 0.06f)
+                center = Offset(w * 0.85f + driftX, h * 0.06f)
             )
             drawCircle(
                 brush = Brush.radialGradient(
@@ -106,11 +116,11 @@ fun AmbientVibeBackdrop(
                         palette.secondaryAccent.copy(alpha = if (palette.isDark) 0.09f else 0.05f),
                         Color.Transparent
                     ),
-                    center = Offset(w * 0.10f, h * 0.32f),
+                    center = Offset(w * 0.10f - driftX * 0.7f, h * (0.32f + drift * 0.025f)),
                     radius = w * 0.78f
                 ),
                 radius = w * 0.78f,
-                center = Offset(w * 0.10f, h * 0.32f)
+                center = Offset(w * 0.10f - driftX * 0.7f, h * (0.32f + drift * 0.025f))
             )
         }
         content()
@@ -124,12 +134,11 @@ fun Modifier.tactilePressScale(
     pressedScale: Float = 0.972f,
     interactionSource: MutableInteractionSource? = null
 ): Modifier = composed {
-    if (LocalReducedMotion.current) return@composed this
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = if (LocalReducedMotion.current) snap() else spring(
+        animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
         ),
@@ -190,10 +199,6 @@ fun PulsingStatusDot(
     size: Dp = 8.dp,
     modifier: Modifier = Modifier
 ) {
-    if (LocalReducedMotion.current) {
-        Box(modifier.size(size).clip(CircleShape).background(color))
-        return
-    }
     val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
     val alpha by inf.animateFloat(
         initialValue = 0.45f,
@@ -255,7 +260,7 @@ fun SegmentedPillMenu(
             val segmentWidth = maxWidth / count
             val indicatorOffset by animateDpAsState(
                 targetValue = segmentWidth * safeIndex,
-                animationSpec = if (LocalReducedMotion.current) snap() else spring(
+                animationSpec = spring(
                     dampingRatio = Spring.DampingRatioNoBouncy,
                     stiffness = Spring.StiffnessMediumLow
                 ),
@@ -276,7 +281,7 @@ fun SegmentedPillMenu(
                     val selected = idx == safeIndex
                     val textColor by animateColorAsState(
                         targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
-                        animationSpec = tween(if (LocalReducedMotion.current) 0 else 220, easing = FastOutSlowInEasing),
+                        animationSpec = tween(220, easing = FastOutSlowInEasing),
                         label = "segLabel_$idx"
                     )
                     Box(
@@ -369,7 +374,7 @@ fun FloatingDockNavigationBar(
                 val itemWidth = maxWidth / count
                 val indicatorOffset by animateDpAsState(
                     targetValue = itemWidth * activeIdx,
-                    animationSpec = if (LocalReducedMotion.current) snap() else spring(
+                    animationSpec = spring(
                         dampingRatio = 0.78f,
                         stiffness = Spring.StiffnessMediumLow
                     ),
@@ -399,7 +404,7 @@ fun FloatingDockNavigationBar(
                         val selected = idx == activeIdx
                         val iconScale by animateFloatAsState(
                             targetValue = if (selected) 1.12f else 0.96f,
-                            animationSpec = if (LocalReducedMotion.current) snap() else spring(
+                            animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,
                                 stiffness = Spring.StiffnessMediumLow
                             ),
@@ -407,7 +412,7 @@ fun FloatingDockNavigationBar(
                         )
                         val itemTint by animateColorAsState(
                             targetValue = if (selected) palette.primaryAccent else palette.textSecondary,
-                            animationSpec = tween(if (LocalReducedMotion.current) 0 else 220),
+                            animationSpec = tween(220),
                             label = "dockTint_$idx"
                         )
 

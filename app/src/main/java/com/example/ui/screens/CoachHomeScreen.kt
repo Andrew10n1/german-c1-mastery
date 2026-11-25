@@ -209,10 +209,10 @@ fun CoachHomeScreen(
 
         // §6.1E: one concise, evidence-based observation (never invented).
         if (weeklyScoredCount > 0) {
-            Text(
-                text = "Diese Woche: $weeklyScoredCount bewertete Leistungen – dein Coach plant darauf auf.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+            DsPill(
+                text = "$weeklyScoredCount Leistungen diese Woche",
+                mood = DsMood.SECONDARY,
+                icon = AppIcon.PROGRESS
             )
         }
 
@@ -221,40 +221,56 @@ fun CoachHomeScreen(
         val evidenceReport = controlState.learnerEvidenceReport
         if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
             var whyExpanded by remember { mutableStateOf(false) }
-            DsCard(contentPadding = DsSpace.sm, modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.clickable { whyExpanded = !whyExpanded },
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            DsCard(
+                onClick = { whyExpanded = !whyExpanded },
+                contentPadding = DsSpace.md,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                 ) {
-                    Text(
-                        text = "DEIN HEUTIGER FOKUS",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
-                        color = palette.textSecondary
+                    DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.PRIMARY, size = 38.dp)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        Text(
+                            text = "DEIN FOKUS",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
+                            color = palette.textSecondary
+                        )
+                        Text(
+                            text = evidenceReport.todayFocusDe,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            maxLines = if (whyExpanded) 2 else 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    DsIconChip(
+                        icon = if (whyExpanded) AppIcon.CHEVRON_UP else AppIcon.CHEVRON_DOWN,
+                        mood = DsMood.NEUTRAL,
+                        size = 32.dp
                     )
-                    Text(
-                        text = evidenceReport.todayFocusDe,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary
-                    )
+                }
+                if (whyExpanded) {
                     Text(
                         text = evidenceReport.todayWhyDe,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    if (whyExpanded && evidenceReport.todayWhyEvidence.isNotEmpty()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                            Text(
-                                text = "Warum heute?",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textSecondary
-                            )
-                            evidenceReport.todayWhyEvidence.forEach { line ->
-                                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    Text(text = "·", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                                    Text(text = line, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                                }
-                            }
-                        }
+                    evidenceReport.todayWhyEvidence.take(2).forEach { line ->
+                        Text(
+                            text = line,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
@@ -438,19 +454,35 @@ fun CoachHomeScreen(
             )
         }
 
-        // §6.1G: low-friction quick speaking, secondary to the featured session.
-        DsGhostAction(
-            text = "Kurz sprechen (2 Min)",
-            onClick = { openSubScreen("speak") },
-            testTag = "quick_speak_btn"
-        )
-
-        // Exam simulation: the paid, exam-day rehearsal.
-        DsGhostAction(
-            text = "Probeprüfung (Goethe C1, 209 Min)",
-            onClick = { openSubScreen("exam") },
-            testTag = "exam_simulation_btn"
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            HomeQuickAction(
+                title = "Sprechen",
+                icon = AppIcon.SPEAK,
+                onClick = { openSubScreen("speak") },
+                modifier = Modifier.weight(1f).testTag("quick_speak_btn")
+            )
+            HomeQuickAction(
+                title = "Prüfung",
+                icon = AppIcon.QUIZ,
+                onClick = { openSubScreen("exam") },
+                modifier = Modifier.weight(1f).testTag("exam_simulation_btn")
+            )
+            HomeQuickAction(
+                title = "Entdecken",
+                icon = AppIcon.EXPLORE,
+                onClick = { openSubScreen("explore") },
+                modifier = Modifier.weight(1f).testTag("home_explore_btn")
+            )
+            HomeQuickAction(
+                title = "Lesen",
+                icon = AppIcon.READING,
+                onClick = { openSubScreen("lesesaal") },
+                modifier = Modifier.weight(1f).testTag("home_lesesaal_btn")
+            )
+        }
 
         // §6.2 step 6 + §47.4: "Entdecke etwas Neues" — a small editorial
         // selection (at most two secondary cards side by side).
@@ -493,25 +525,8 @@ fun CoachHomeScreen(
                         }
                     }
                 }
-                DsGhostAction(
-                    text = "Alle Inhalte in Entdecken",
-                    onClick = { openSubScreen("explore") },
-                    testTag = "home_new_learning_btn"
-                )
             }
         }
-
-        // §6.2 step 7: optional exploration.
-        DsGhostAction(
-            text = "Optional: Bibliothek durchstöbern",
-            onClick = { openSubScreen("explore") },
-            testTag = "home_explore_btn"
-        )
-        DsGhostAction(
-            text = "Lesebibliothek öffnen — Der Text ist die Lektion",
-            onClick = { openSubScreen("lesesaal") },
-            testTag = "home_lesesaal_btn"
-        )
 
         // Continuing story: where the learner stands in each track's arc ("Kapitel N").
         if (storyArcs.isNotEmpty()) {
@@ -573,6 +588,36 @@ fun CoachHomeScreen(
             readiness = controlState.functionalC1ReadinessPercent
         )
 
+    }
+}
+
+@Composable
+private fun HomeQuickAction(
+    title: String,
+    icon: AppIcon,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    DsCard(
+        modifier = modifier,
+        onClick = onClick,
+        contentPadding = DsSpace.sm
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
+            DsIconChip(icon = icon, mood = DsMood.SECONDARY, size = 34.dp)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 

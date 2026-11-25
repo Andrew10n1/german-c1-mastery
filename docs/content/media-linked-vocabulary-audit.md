@@ -1,6 +1,6 @@
 # Media-Linked Vocabulary Audit
 
-**Date:** 25 Nov 2026  
+**Date:** 26 Nov 2026 (updated from 25 Nov audit)
 **Scope:** All 36 curriculum units  
 **Purpose:** Record reviewed media vocabulary coverage and distinguish content grounding from playable-media coverage.
 
@@ -56,12 +56,24 @@ The 3 curated Explore videos (`assets/c1_video_transcripts.json`) were replaced 
 ## Curation coverage is not playback coverage
 
 The current `c1_repo_bundle.json` check has 36 lesson-listening entries, all marked
-`reviewed_transcript` with non-empty `keyTerms`. Of those, **21 have a direct `audioUrl`;
-15 are page-only for direct streaming** (including publisher pages and manuscript/PDF
-references). Lesson sessions now embed approved publisher pages in-app, but this cannot
-guarantee that a page has a working player and does not expose page audio to local Whisper.
-Do not replace missing audio with a generic stream or unrelated episode; add a direct URL
-only after matching it to the exact episode.
+`reviewed_transcript` with non-empty `keyTerms`. On 26 Nov, all **25 configured direct
+`audioUrl`s** returned HTTP 206 to a one-byte Range request with an audio MIME type
+(`audio/mpeg` or `audio/mp3`). Four exact SWR episodes were resolved from the official
+[SWR Wissen RSS feed](https://www.swr.de/~rss/swr2/wissen/podcast-swr2-wissen-100.xml)
+by matching the full episode titles; their enclosures also returned HTTP 206. The other
+**11 DLF Kultur entries remain page-only**: their publisher pages
+returned HTTP 200, but the inspected page markup exposed no verified exact-episode audio.
+DLF pages included the station livestream and/or related-episode teasers; neither is the
+intended episode and neither was assigned. Lesson sessions embed approved publisher pages
+in-app, but this cannot guarantee page playback or expose page audio to local Whisper. Do
+not substitute generic streams or related episodes; add a direct URL only after matching it
+to the exact episode.
+
+Local Whisper now decodes and transcribes two-minute chunks, with no fixed episode-duration
+cap and bounded PCM memory. Each Whisper call has a five-minute timeout. Audio downloads
+are capped by available app-storage space, and the learner can cancel long work. Device
+capacity, free storage, processing time, and the 11 entries without direct audio still limit
+local transcription coverage.
 
 The three Explore video records are separate from the 36 lesson entries. They have
 reviewed caption tracks for tap-to-practice. Explore and lesson sessions now embed approved
@@ -69,6 +81,13 @@ publisher pages in-app; embedded playback is publisher-controlled and does not s
 lesson transcript unless a reviewed transcript is separately curated.
 
 Substitution note (25 Nov 2026, Instinct): DLF "Der Tag" publishes no transcripts for its episodes (checked episode pages and the podcast index), so `c1x-argument-concession` and `c1x-data-percent` were re-curated with DLF Kultur episodes from the same house (Deutschlandradio) that publish full texts. SWR manuscripts are licensed for personal use; the bundle stores no manuscript text, only episode URL, task, short extracted `keyTerms` and factual quiz items — same pattern as the pilot.
+
+Listening workflow/content update (26 Nov 2026): four exact SWR enclosures were added.
+Legacy media quiz options are shuffled when loaded while retaining the correct-answer index.
+The `c1x-data-percent` task was rewritten because it named the key term asked for in its first
+quiz question; a regression test now checks that the task does not reveal that answer. The
+first-listen player mode captures an optional, ungraded main-idea note; Whisper now shows
+chunk progress and supports cancellation.
 
 ## Notes
 
@@ -79,6 +98,6 @@ Substitution note (25 Nov 2026, Instinct): DLF "Der Tag" publishes no transcript
 ## Recommended next steps
 
 1. Keep the 36 reviewed `keyTerms` and quiz facts tied to their documented source evidence.
-2. Resolve the 15 page-only entries to exact direct media only when the publisher exposes a verifiable match; otherwise keep them honestly page-only and retain the publisher-page fallback.
+2. Resolve the 11 remaining page-only entries only when the publisher exposes a verifiable exact-episode audio match; otherwise keep them honestly page-only and retain the publisher-page fallback.
 3. Keep Explore captions, embedded publisher playback, and lesson transcripts tracked separately; one does not imply the others.
 4. Do not fabricate transcript-derived terms or substitute unrelated audio (WS07 No-Fabrication Rule).

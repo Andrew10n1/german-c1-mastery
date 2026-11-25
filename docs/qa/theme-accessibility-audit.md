@@ -33,15 +33,13 @@ All text/UI contrast passes AA; most pass AAA. No change required for contrast.
   ✅
 - Zinnober accent red `#D64B45` vs Safran yellow: distinguishable. ✅
 
-## Reduced motion
-- `reducedMotion` preference exists and persists. As of 23 Nov 2026 it IS consumed by
-  shared motion primitives (press-scale, pulse, segmented-menu, dock) and theme palette
-  interpolation (Instinct change log 15:58/16:09). **Still open:** a full audit of every
-  animation surface (e.g. NavHost transitions in `MainActivity`, story/scene motion) and
-  TalkBack/touch-target/font-scaling device QA. Do not claim §28.6 complete yet.
+## Motion
+- The app-level reduced-motion preference and its setting were removed on 26 Nov 2026.
+  Shared animations use their standard timings; no in-app motion toggle is available.
+- TalkBack order/labels, touch targets, and font-scaling device QA remain open.
 
 ## Conclusion
 No palette change required. The remaining accessibility work is **functional**
-(full reduced-motion coverage, TalkBack order/labels, touch targets, font scaling) and
-belongs to §40 device QA, not a palette revision. Accent colors remain distinguishable
-and are never the sole carrier of meaning.
+(TalkBack order/labels, touch targets, font scaling) and belongs to §40 device QA,
+not a palette revision. Accent colors remain distinguishable and are never the sole
+carrier of meaning.

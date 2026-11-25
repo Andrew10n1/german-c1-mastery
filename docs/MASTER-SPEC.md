@@ -2283,7 +2283,7 @@ Animations should:
 - Improve continuity
 - Be subtle
 - Be fast
-- Respect reduced motion
+- App-specific reduced-motion behavior is descoped by owner decision (26 Nov 2026)
 
 Avoid:
 
@@ -3564,7 +3564,8 @@ subtle; save vocab immediate feedback no intrusive popup; audio persistent respo
 recording dedicated state; submission clear processing; feedback progressive reveal; finish →
 debrief transition; accept plan confirmation + learner-model update; theme switch immediate
 app-wide. 150–250 ms common transitions; subtle fades/slides; no bounce; no excessive loaders;
-no decorative animation during reading; respect reduced motion; nothing blocks interaction.
+no decorative animation during reading; app-specific reduced-motion behavior descoped by
+owner decision (26 Nov 2026); nothing blocks interaction.
 
 47.13 Light mode (DESCOPED — owner decision, 25 November 2026)
 The product is dark-only. Do not implement the light palette or Dark/Light/System preference.

@@ -1,6 +1,6 @@
 # Device QA checklist
 
-**Status: PENDING-DEVICE.** No physical-device or emulator results are claimed by this checklist.
+**Status: PARTIAL-DEVICE.** A bounded automated run was completed on one physical phone on 25 Nov 2026. Manual checks below remain pending unless explicitly noted.
 
 Run on at least one current Android phone and one smaller-screen device. Record the device model, Android version, app build, date, and pass/fail notes for every row.
 
@@ -10,13 +10,34 @@ Run on at least one current Android phone and one smaller-screen device. Record 
 | Learn / Hub | Start a session at each offered duration; verify the primary action starts a non-empty controller-selected session and rationale is readable. | PENDING-DEVICE |
 | Session | Complete a scored quiz and a production task; verify only validated scores update evidence and completion alone does not. | PENDING-DEVICE |
 | Explore | Refresh on Wi-Fi and offline; verify live-feed loading, empty/error states, source title/attribution, and that source links open the intended publisher. | PENDING-DEVICE |
-| Speak | Grant and deny microphone permission; test live voice start/stop, interruption, reconnect, timing, and graceful offline/error handling. | PENDING-DEVICE |
+| Speak | Grant and deny microphone permission; test live voice start/stop, interruption, reconnect, timing, and graceful offline/error handling. | PARTIAL-DEVICE — speaking surfaces rendered; microphone and live voice flow not tested. |
 | Learning Outcomes | Verify only observed skills appear, hypotheses are labeled, baselines compare like-for-like tasks, and no score is described as certification. | PENDING-DEVICE |
-| Profile | Change settings and optional learner context; verify persistence and visible disclosure that context is sent with AI evaluations. | PENDING-DEVICE |
+| Profile | Change settings and optional learner context; verify persistence and visible disclosure that context is sent with AI evaluations. | PARTIAL-DEVICE — Lagune accent switch rendered and settled; persistence after relaunch not tested. |
 | Offline assessments | Submit a response while AI evaluation is unavailable; verify the response is queued, does not update mastery, then retries and disappears only after a valid scored result is saved. | PENDING-DEVICE |
 | Delete learner data | Confirm deletion; verify progress, queued responses, recordings, caches, profile, and interests are removed after app relaunch. | PENDING-DEVICE |
-| Accessibility | Test TalkBack labels/order, font scaling to 200%, contrast, touch targets, and reduced-motion behavior across screens. | PENDING-DEVICE |
+| Accessibility | Test TalkBack labels/order, font scaling to 200%, contrast, touch targets, and system animation-scale behavior across screens. | PENDING-DEVICE |
 | Backup / restore | Verify the configured backup behavior on supported Android versions. `android:allowBackup` is still `true`; product owner decision is pending. | PENDING-HUMAN / PENDING-DEVICE |
+
+## Automated physical-device run — 25 Nov 2026
+
+Device: Samsung Galaxy S23 Ultra (`SM-S918B`), Android 17 (API 37). Build: `debug`, version
+`1.2.3`. Command: `connectedDebugAndroidTest -PallAbis=true`. Result: **9 tests, 0 failures,
+0 errors, 0 skipped**.
+
+| Test | Requirement mapping | Observed result and boundary |
+|---|---|---|
+| `AppDatabaseInstrumentedTest` | §32, §35, §40 | PASS — daily-activity DAO write/read in an in-memory Room database; not an on-disk migration or user-database test. |
+| `GeneratedAudioCacheProbeTest` | §16, §36, §40 | PASS — cached synthetic WAV decoded and playback position advanced; not live TTS generation or audible-output verification. |
+| `PodcastPlaybackProbeTest` | §11, §40 | PASS — live Moove RSS episode streamed and position advanced; device audio output was not captured. |
+| `PodcastTranscriptPlayerDeviceTest` | §11, §14 | PASS — local cached-transcript provenance rendered; tapping a transcript word forwarded the expected word, sentence, title, and source; quiz first-answer reporting and summary mode rendered. A live Moove stream also passed +10-second seek, speed cycling, and 6-second segment pause/resume. Uses a synthetic test cache, not a publisher transcript or a Whisper run. |
+| `SpeakingSurfacesDeviceTest` | §16, §19, §20, §47.6 | PASS — Üben → spontaneous speaking route rendered discussion, simulation, and naturalness-coach surfaces; no microphone input or live conversation was exercised. |
+| `ThemeSwitchDeviceTest` | §28, §39 | PASS — Lagune accent switch recomposed and settled under the test's 5-second ceiling; persistence after app relaunch and frame-level performance remain unverified. |
+| `WeaknessReviewRouteInstrumentedTest` | §23, §40 | PASS — due-task DAO query, ordered prompts/evidence, and completion behavior in an in-memory database. |
+| `WeaknessReviewUiRouteTest` | §23, §40, §47.6 | PASS — seeded remediation objective appeared on the Üben speaking surface. **Data effect:** test clears all rows in `adaptive_learning_tasks` and `adaptive_task_prompts` before seeding `task-ui-review-1`; pre-existing rows are not preserved by the test. |
+
+This run does not complete the manual checklist above, the #18 vocabulary walk, the first-run →
+session → interruption → resume journey, offline recovery, permission denial/grant, accessibility,
+data deletion, backup/restore, or real-device performance targets. Keep those items pending.
 
 ## In-session vocabulary device-test checklist (#18)
 

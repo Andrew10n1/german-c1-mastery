@@ -144,8 +144,6 @@ fun ProfileScreen(
     onSelectReviewFrequencyDays: (Int) -> Unit = {},
     preferredFormats: Set<String> = setOf("Story", "Infografik", "Medien"),
     onTogglePreferredFormat: (String) -> Unit = {},
-    reducedMotion: Boolean = false,
-    onToggleReducedMotion: (Boolean) -> Unit = {},
     saveRecordingsLocally: Boolean = true,
     onToggleSaveRecordingsLocally: (Boolean) -> Unit = {},
     voiceRecordingConsent: Boolean = false,
@@ -437,7 +435,6 @@ fun ProfileScreen(
                 options = goalOptions,
                 selectedIndex = goalOptions.indexOf(dailyGoalMinutes).coerceAtLeast(0),
                 onSelect = onSelectGoal,
-                reducedMotion = reducedMotion,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(top = DsSpace.md)
@@ -781,37 +778,12 @@ fun ProfileScreen(
         }
 
         DsCard {
-            DsSectionHeader(title = "Barrierefreiheit & Datenschutz")
+            DsSectionHeader(title = "Datenschutz")
             Text(
-                text = "Einstellungen für Darstellung und lokale Speicherung.",
+                text = "Einstellungen für lokale Speicherung und Sprachaufnahmen.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Animationen reduzieren",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        text = "Schont Ressourcen und minimiert Bewegungseffekte",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                }
-                SelectablePill(
-                    label = if (reducedMotion) "Aktiv" else "Inaktiv",
-                    selected = reducedMotion,
-                    palette = palette,
-                    onClick = { onToggleReducedMotion(!reducedMotion) }
-                )
-            }
-            Spacer(Modifier.height(DsSpace.xs))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

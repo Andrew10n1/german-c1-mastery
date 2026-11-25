@@ -175,9 +175,8 @@ class MainActivity : ComponentActivity() {
             val rootViewModel: MainViewModel = viewModel()
             // Dein Stil: accent swap only, applied over the base palette
             val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
-            val reducedMotion by rootViewModel.reducedMotion.collectAsStateWithLifecycle()
             // Dark-only design: system light mode never inverts the app identity.
-            GermanC1Theme(darkTheme = true, reducedMotion = reducedMotion) {
+            GermanC1Theme(darkTheme = true) {
                 val basePalette = LocalVibePalette.current
                 val styledPalette = remember(basePalette, accentStyle) {
                     val accent = accentStyle.accent
@@ -893,7 +892,6 @@ fun GermanC1AppRoot(
                         val speakingIntensity by viewModel.speakingIntensity.collectAsStateWithLifecycle()
                         val reviewFrequencyDays by viewModel.reviewFrequencyDays.collectAsStateWithLifecycle()
                         val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
-                        val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
                         val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
                         val premiumUnlocked by viewModel.premiumUnlocked.collectAsStateWithLifecycle()
@@ -956,8 +954,6 @@ fun GermanC1AppRoot(
                                 onSelectReviewFrequencyDays = viewModel::setReviewFrequencyDays,
                                 preferredFormats = preferredFormats,
                                 onTogglePreferredFormat = viewModel::togglePreferredFormat,
-                                reducedMotion = reducedMotion,
-                                onToggleReducedMotion = viewModel::setReducedMotion,
                                 saveRecordingsLocally = saveRecordingsLocally,
                                 onToggleSaveRecordingsLocally = viewModel::setSaveRecordingsLocally,
                                 voiceRecordingConsent = voiceRecordingConsent,

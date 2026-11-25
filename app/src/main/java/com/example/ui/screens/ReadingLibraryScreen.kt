@@ -76,7 +76,6 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 
@@ -202,14 +201,10 @@ fun ReadingLibraryScreen(
                     val filtered = state.passages.filter { selectedDomain == null || it.domain == selectedDomain }
                     val openPassage = state.passages.firstOrNull { it.id == openPassageId }
 
-                    val reducedMotionForContent = LocalReducedMotion.current
                     AnimatedContent(
                         targetState = openPassage,
                         transitionSpec = {
-                            val reduced = reducedMotionForContent
-                            if (reduced) {
-                                fadeIn(tween(1)) togetherWith fadeOut(tween(1))
-                            } else if (targetState != null) {
+                            if (targetState != null) {
                                 // Signature entry: the passage expands from the card into the full page.
                                 (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
                                     scaleIn(initialScale = 0.94f, animationSpec = tween(320, easing = FastOutSlowInEasing))) togetherWith
