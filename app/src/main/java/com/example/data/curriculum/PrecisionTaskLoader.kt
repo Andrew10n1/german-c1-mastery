@@ -16,6 +16,15 @@ object PrecisionTaskLoader {
             // Assets can legitimately be absent (e.g. instrumented-test splits);
             // fall through to the project-path fallback instead of crashing.
             runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
+                ?: run {
+                    // Same process usually CAN resolve via application context.
+                    runCatching {
+                        Class.forName("android.app.AppGlobals").getMethod("getInitialApplication")
+                            .invoke(null) as? android.content.Context
+                    }.getOrNull()?.let { app ->
+                        runCatching { app.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
+                    }
+                }
         } else null
             ?: run {
                 val candidates = listOf(

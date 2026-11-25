@@ -30,9 +30,9 @@ import com.example.domain.model.YearReleaseAuditReport
 class C1CurriculumRepository(context: Context? = null) {
     companion object {
         @Volatile private var instance: C1CurriculumRepository? = null
-        fun getInstance(): C1CurriculumRepository =
+        fun getInstance(context: Context? = null): C1CurriculumRepository =
             instance ?: synchronized(this) {
-                instance ?: C1CurriculumRepository().also { instance = it }
+                instance ?: C1CurriculumRepository(context).also { instance = it }
             }
     }
     private val bundle: LoadedRepoBundle by lazy { RepoBundleLoader.load(context) }
