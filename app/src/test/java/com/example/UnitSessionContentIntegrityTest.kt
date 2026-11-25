@@ -22,7 +22,7 @@ class UnitSessionContentIntegrityTest {
     @Test fun everyUnitHasADeckWithAValidCheck() {
         val units = bundle.getJSONArray("curriculumUnits")
         val decks = bundle.getJSONObject("visualLessonDecks")
-        assertEquals(36, units.length())
+        assertEquals(46, units.length())
         for (i in 0 until units.length()) {
             val id = units.getJSONObject(i).getString("id")
             val d = decks.getJSONObject(id)

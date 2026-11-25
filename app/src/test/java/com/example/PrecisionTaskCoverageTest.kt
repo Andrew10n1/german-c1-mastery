@@ -36,8 +36,9 @@ class PrecisionTaskCoverageTest {
         val root = JSONObject(context.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() })
         val decks = root.getJSONObject("visualLessonDecks")
         val checks = decks.keys().asSequence().map { decks.getJSONObject(it).getJSONObject("microCheck") }.toList()
-        assertEquals(36, checks.size)
-        (0..2).forEach { answer -> assertEquals(12, checks.count { it.getInt("correctIndex") == answer }) }
+        assertEquals(46, checks.size)
+        val positionCounts = (0..2).map { answer -> checks.count { it.getInt("correctIndex") == answer } }
+        assertTrue("Unbalanced microCheck answers: $positionCounts", positionCounts.max() - positionCounts.min() <= 1)
         val correctIsLongest = checks.count { check ->
             val options = check.getJSONArray("options")
             options.getString(check.getInt("correctIndex")).length == (0 until options.length()).maxOf { options.getString(it).length }

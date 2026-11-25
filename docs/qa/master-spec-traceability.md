@@ -411,3 +411,9 @@ exactly that. Update rule: a status changes only with the proof named in the row
 - 61a01e9 moved the listening-step quiz into the PodcastPlayerCard "Fragen" workflow tab; BeatCardScreenshotTest pilot flows now open "Fragen" before option taps, pass an audioController in renderPilot/pilotUnitSessionS4Argument so the player composes, and assert the per-question explanation instead of the retired "Richtig/Nicht ganz" labels (workflow quiz locks after first selection, shows the transcript-grounded explanation).
 
 - Content fix (0d4cada, Instinct): c1x-data-percent listening task reworded so it no longer contains the quiz-answer term (integrity test listeningTaskDoesNotGiveAwayItsQuizAnswer passes).
+
+## 2026-11-26 — Expansion units c1x-exp-01..10 integrated (Instinct)
+
+- 10 new units (SWR Kultur "Das Wissen"; pages HTTP 200, audio HTTP 206 audio/mpeg re-verified by integrator 2026-11-26): 45->46 total units/decks/episodes. Readings are original AI text; exp-10 marks its Jan-2023 source and 2021-2023 numbers as historical.
+- Answer-balance fixes by integrator: reading-question correctIndex rebalanced to exactly 41/41/41/41 (was spread 9), deck microCheck positions to 16/15/15 (was new-deck skew 1/8/1), new-unit listening-quiz positions spread 10/10 (workflow quiz does not shuffle).
+- Count tests updated: unit/deck/passage totals 36->46; microCheck per-position assertion is now a <=1 spread check.
