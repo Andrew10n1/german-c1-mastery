@@ -13,8 +13,8 @@ data class CoachFeedbackRequest(
     val accepted: Boolean,
     val requestedChanges: List<String> = emptyList(),
     val disagreementDe: String? = null,
-    /** The debrief this answer belongs to (session title), so a saved answer is never shown under the wrong debrief. */
-    val debriefKey: String? = null
+    /** Identity of the session whose debrief this answer belongs to (CoachDebrief.sessionId), so a saved answer is never shown under the wrong debrief. Titles repeat across sessions; the session id does not. */
+    val sessionId: String? = null
 ) {
     /** True when the learner agreed with the plan (no changes requested). */
     fun isPlainAccept(): Boolean = accepted && requestedChanges.isEmpty() && disagreementDe.isNullOrBlank()
@@ -25,7 +25,7 @@ data class CoachFeedbackRequest(
         if (accepted) "1" else "0",
         requestedChanges.joinToString(LIST_SEP),
         disagreementDe.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " "),
-        debriefKey.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
+        sessionId.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
     ).joinToString(FIELD_SEP)
 
     companion object {
@@ -44,7 +44,7 @@ data class CoachFeedbackRequest(
                 accepted = parts[2] == "1",
                 requestedChanges = parts[3].split(LIST_SEP).filter { it.isNotBlank() },
                 disagreementDe = parts.getOrNull(4)?.takeIf { it.isNotBlank() },
-                debriefKey = parts.getOrNull(5)?.takeIf { it.isNotBlank() }
+                sessionId = parts.getOrNull(5)?.takeIf { it.isNotBlank() }
             )
         }
 
@@ -173,7 +173,8 @@ object CoachDebriefCodec {
         d.feedback.action,
         d.plan.joinToString(LIST_SEP) { "${it.kind.name}$LIST_SEP${sanitize(it.headlineDe)}$LIST_SEP${sanitize(it.detailDe)}" },
         d.assessedSkills.joinToString(LIST_SEP) { it.id },
-        d.nextSessionSummaryDe
+        d.nextSessionSummaryDe,
+        sanitize(d.sessionId)
     ).joinToString(FIELD_SEP)
 
     fun decode(raw: String?): CoachDebrief? {
@@ -200,7 +201,8 @@ object CoachDebriefCodec {
             ),
             plan = plan,
             assessedSkills = skills,
-            nextSessionSummaryDe = f[10]
+            nextSessionSummaryDe = f[10],
+            sessionId = f.getOrNull(11).orEmpty()
         )
     }
 

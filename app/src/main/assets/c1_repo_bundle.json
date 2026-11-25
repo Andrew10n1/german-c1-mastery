@@ -9031,59 +9031,307 @@
   },
   {
    "unitId": "c1x-data-evidence",
-   "title": "DW · Deutsch lernen",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-    "review": "metadata_only",
-   "task": "Höre eine aktuelle Kurzreportage zweimal. Notiere zuerst nur belegte Angaben (Zahlen, Orte, Namen); markiere beim zweiten Hören jede Stelle, an der der Beitrag eine Deutung formuliert, und benenne das Signalwort dazu."
+   "title": "DW Top-Thema · Zukunftsangst bei der Gen Z",
+   "url": "https://learngerman.dw.com/de/zukunftsangst-bei-der-gen-z/l-80029159",
+   "review": "reviewed_transcript",
+   "task": "Höre die Folge einmal ohne Text. Notiere jede genannte Zahl (z. B. den Anteil junger Parlamentarier) und entscheide beim zweiten Hören je Stelle: belegte Angabe oder Deutung – und welches Signalwort das zeigt.",
+   "keyTerms": [
+    "die Zukunftsangst",
+    "die Jugendproteste",
+    "pauschal kriminalisieren",
+    "sich nicht gehört fühlen",
+    "die Weltbevölkerung"
+   ],
+   "quiz": [
+    {
+     "question": "Wie viel Prozent der Parlamentarierinnen und Parlamentarier weltweit sind laut UN-Jugenddelegiertem Florian Brod unter 30?",
+     "options": [
+      "2,6 Prozent",
+      "26 Prozent",
+      "12 Prozent",
+      "30 Prozent"
+     ],
+     "correctIndex": 0,
+     "explanation": "Im Manuskript der Folge „Zukunftsangst bei der Gen Z“ zitiert der Beitrag Florian Brod: „Fast die Hälfte der Weltbevölkerung ist jünger als 30 Jahre, gleichzeitig sind aber nur 2,6 Prozent der Parlamentarierinnen und Parlamentarier weltweit unter 30.“"
+    },
+    {
+     "question": "Was kritisiert Erik Sczygiol an Schlagzeilen wie „Jung, männlich, polizeibekannt“?",
+     "options": [
+      "Sie kriminalisieren die Proteste pauschal, obwohl sich die meisten Demonstrierenden friedlich verhalten",
+      "Sie nennen keine Orte der Proteste",
+      "Sie zitieren keine Politiker",
+      "Sie ignorieren die Polizei völlig"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Beitrag stellt fest, die Proteste würden von Politik und Medien oft pauschal kriminalisiert, obwohl sich die meisten Demonstrierenden friedlich verhalten; Sczygiol sagt dazu: „Junge Menschen gehen auf die Straße, weil sie sich nicht gehört fühlen.\""
+    }
+   ]
   },
   {
    "unitId": "c1x-summarise-attribution",
-   "title": "Deutschlandfunk Kultur · Wortwechsel & Thema",
-   "url": "https://www.deutschlandfunkkultur.de/",
-    "review": "metadata_only",
-   "task": "Höre einen 5-Minuten-Beitrag und notiere zu jeder Aussage die Quelle (Politiker, Verband, Institut). Fasse den Beitrag in drei Sätzen zusammen, in denen jede Behauptung ihre Quelle beim Namen nennt."
+   "title": "DLF Kultur · Geisteswissenschaften werden geschwächt (Interview mit Barbara Vinken)",
+   "url": "https://www.deutschlandfunkkultur.de/geisteswissenschaften-werden-geschwaecht-100.html",
+   "review": "reviewed_transcript",
+   "task": "Höre das Interview und notiere zu jeder zentralen Behauptung die Quelle (Interviewerin Billerbeck oder Literaturwissenschaftlerin Vinken). Fasse das Gespräch in drei Sätzen zusammen, in denen jede Behauptung ihre Quelle beim Namen nennt.",
+   "keyTerms": [
+    "die Exzellenzinitiative",
+    "das Exzellenzcluster",
+    "die Geisteswissenschaften",
+    "der Stellenumbau",
+    "die Forschungsmittel"
+   ],
+   "quiz": [
+    {
+     "question": "Was prognostiziert Barbara Vinken für Geisteswissenschaften an Universitäten ohne Exzellenzcluster?",
+     "options": [
+      "Eine Schwächung dieser Bereiche",
+      "Mehr Stellen vom Bund",
+      "Eine automatische Eliteuniversität",
+      "Keine Veränderung"
+     ],
+     "correctIndex": 0,
+     "explanation": "Vinken sagt im Interview, wenn die Geisteswissenschaften „kein Cluster gekriegt haben“, führe das „vermutlich zu einer Schwächung dieser Bereiche“."
+    },
+    {
+     "question": "Wer trägt nach der Anschubfinanzierung durch den Bund die Kosten der Exzellenzinitiative?",
+     "options": [
+      "Die Universitäten und die Länder",
+      "Die Europäische Union",
+      "Die Industrie",
+      "Die DFG allein"
+     ],
+     "correctIndex": 0,
+     "explanation": "Im Interview heißt es: „Das Geld wird zuerst vom Bund zugeschossen, und dann übernehmen die Universitäten und die Länder diese Last“ – mit Stellenumbau an den Unis als Folge."
+    }
+   ]
   },
   {
    "unitId": "c1x-explain-passive",
-   "title": "DW · Deutsch lernen",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-    "review": "metadata_only",
-   "task": "Höre eine Nachrichtensendung. Notiere jeden Passivsatz (wird/wurde + Partizip II) und entscheide: Ist der Täter wichtig oder bewusst offen gelassen? Begründe zweimal mit der Funktion."
+   "title": "DW Top-Thema · Warum Audi jetzt in die USA geht",
+   "url": "https://learngerman.dw.com/de/warum-audi-jetzt-in-die-usa-geht/l-79836372",
+   "review": "reviewed_transcript",
+   "task": "Höre den Beitrag und notiere jeden Passivsatz (wird/wurde + Partizip II, z. B. „wird kritisiert“, „eingesetzt“). Entscheide je Satz: Ist der Täter wichtig oder bewusst offen gelassen? Begründe zweimal mit der Funktion.",
+   "keyTerms": [
+    "der Stellenabbau",
+    "die Produktionskosten",
+    "staatliche Subventionen",
+    "die Verlagerung der Produktion",
+    "Zölle vermeiden"
+   ],
+   "quiz": [
+    {
+     "question": "Wie viel will Audi in das neue Werk im US-Bundesstaat Georgia investieren?",
+     "options": [
+      "Vier Milliarden US-Dollar",
+      "1,2 Milliarden Euro",
+      "4.500 Millionen Euro",
+      "100 Millionen Euro"
+     ],
+     "correctIndex": 0,
+     "explanation": "Das Manuskript nennt „vier Milliarden US-Dollar“ für das Werk in Georgia und rund 4.500 neue Arbeitsplätze; die 1,2 Milliarden Euro waren Audis Zusatzkosten durch die Zölle 2025."
+    },
+    {
+     "question": "Warum hilft Audi der Bau eines US-Werks gegen Trumps Zölle?",
+     "options": [
+      "Weil in den USA produzierte Autos die Importzölle vermeiden oder reduzieren",
+      "Weil Georgia die Zölle übernimmt",
+      "Weil die USA Audi von allen Zöllen ausnehmen",
+      "Weil Volkswagen die Zollkosten trägt"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Beitrag erklärt: „Durch den Bau eines US-Werks kann das Unternehmen die Zölle vermeiden oder reduzieren.“"
+    }
+   ]
   },
   {
    "unitId": "c1x-argument-concession",
-   "title": "Deutschlandfunk · Der Tag",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-    "review": "metadata_only",
-   "task": "Höre eine Diskussion und notiere, wer welchen Einwand zugibt (obwohl/zwar…aber/trotz). Fasse die Kernpunkte beider Seiten je in einem Satz mit einer echten Konzession zusammen."
+   "title": "DLF Kultur · Urheberrecht vs. KI: Der wachsende Konflikt um kreative Werke",
+   "url": "https://www.deutschlandfunkkultur.de/ki-urheberrecht-autoren-verlage-100.html",
+   "review": "reviewed_transcript",
+   "task": "Höre den Beitrag und notiere, wer welchen Einwand zugibt (zwar/allerdings/dennoch). Fasse die Kernpunkte von Autorenseite und KI-Unternehmen je in einem Satz mit einer echten Konzession zusammen.",
+   "keyTerms": [
+    "das Urheberrecht",
+    "die Fair-Use-Regel",
+    "der Vergleich",
+    "die Entschädigung",
+    "die Zustimmung der Urheber"
+   ],
+   "quiz": [
+    {
+     "question": "Was war im Verfahren der Autoren gegen Anthropic laut Urteil illegal?",
+     "options": [
+      "Wie das Unternehmen an die Bücher gelangt war – es hatte nicht dafür bezahlt",
+      "Das Training der KI an sich",
+      "Die Anwendung der Fair-Use-Regel",
+      "Die Klage der Autoren"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Beitrag fasst das Urteil zusammen: „Die Verwendung der Bücher selbst war legal. Illegal war jedoch, wie das KI-Unternehmen an die Bücher gelangt war, denn es hatte nicht dafür bezahlt.\""
+    },
+    {
+     "question": "Warum warnt KI-Governance-Expertin Jeannette Gorzala davor, das Anthropic-Urteil zu überbewerten?",
+     "options": [
+      "Weil es kein Blankoscheck für unendliches Auslesen von Internetinhalten ist",
+      "Weil es nur für Musik gilt",
+      "Weil es ein deutsches Urteil war",
+      "Weil die Autoren verloren haben"
+     ],
+     "correctIndex": 0,
+     "explanation": "Gorzala sagt, die Wirkung des Urteils reiche nicht so weit, „um daraus einen Blankoscheck für unendliches Auslesen von Internetinhalten zu rechtfertigen“."
+    }
+   ]
   },
   {
    "unitId": "c1x-explain-participles",
-   "title": "SWR Aktuell & SWR Kultur · Wissen",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-    "review": "metadata_only",
-   "task": "Höre einen Wissensbeitrag und notiere fünf komplexe Nominalgruppen. Löse zwei davon in Relativsätze auf und erkläre, ob Partizip I oder II vorliegt."
+   "title": "SWR2 Wissen · Neue Prüfungskultur – Wie Schule Leistung zeitgemäß bewerten kann",
+   "url": "https://www.swr.de/swrkultur/wissen/neue-pruefungskultur-wie-schule-leistung-zeitgemaess-bewerten-kann-das-wissen-2026-11-21-104.html",
+   "review": "reviewed_transcript",
+   "task": "Höre das Feature und notiere fünf komplexe Nominalgruppen (z. B. „die in der ersten Linie in den Blick genommene Lernkultur“-Strukturen). Löse zwei davon in Relativsätze auf und erkläre, ob Partizip I oder II vorliegt.",
+   "keyTerms": [
+    "die Prüfungskultur",
+    "das Lerntagebuch",
+    "die Abschlussprüfung",
+    "die Leistungsbewertung",
+    "der Flaschenhals"
+   ],
+   "quiz": [
+    {
+     "question": "Was bezeichnet Christian Albrecht vom Institut für zeitgemäße Prüfungskultur als „Flaschenhals für jede Innovation“?",
+     "options": [
+      "Die Prüfungskultur",
+      "Die Digitalisierung",
+      "Die Lehrpläne",
+      "Die Klassengrößen"
+     ],
+     "correctIndex": 0,
+     "explanation": "Im Manuskript sagt Albrecht: „Die Prüfungen sind nicht mitgezogen. Prüfungskultur hat sich als Flaschenhals für jede Innovation erwiesen.\""
+    },
+    {
+     "question": "Welches Format nennt der Beitrag als Beispiel für neue Prüfungsformen?",
+     "options": [
+      "Lerntagebücher statt veralteter Klassenarbeiten",
+      "Mündliche Abiturprüfungen für alle",
+      "Multiple-Choice-Tests per Handy",
+      "Jährliche zentrale Vergleichsarbeiten"
+     ],
+     "correctIndex": 0,
+     "explanation": "Die Einleitung des Manuskripts: „Erste Schulen setzen bereits auf eine neue Prüfungskultur: z. B. mit Lerntagebüchern statt veralteter Klassenarbeiten.\""
+    }
+   ]
   },
   {
    "unitId": "c1x-mediate-health",
-   "title": "SWR Aktuell & SWR Kultur · Wissen",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-    "review": "metadata_only",
-   "task": "Höre einen Beitrag zu einem Gesundheitsthema und fasse ihn zweimal zusammen: einmal sachlich für das Team, einmal adressatengerecht ohne Fachwörter für Angehörige. Prüfe: Ist die Information in beiden Fassungen vollständig?"
+   "title": "SWR2 Wissen · Wer arm ist, stirbt früher – Wege aus dem ungleichen Gesundheitsrisiko",
+   "url": "https://www.swr.de/swrkultur/wissen/wer-arm-ist-stirbt-frueher-wege-aus-dem-ungleichen-gesundheitsrisiko-das-wissen-2026-10-14-100.html",
+   "review": "reviewed_transcript",
+   "task": "Höre das Feature und fasse es zweimal zusammen: einmal sachlich für ein Gesundheitsteam, einmal adressatengerecht ohne Fachwörter für Angehörige. Prüfe: Bleiben Risikofaktoren und Prävention in beiden Fassungen vollständig?",
+   "keyTerms": [
+    "das Gesundheitsrisiko",
+    "die Prävention",
+    "der Risikofaktor",
+    "die Geldsorgen",
+    "das kindliche Asthma"
+   ],
+   "quiz": [
+    {
+     "question": "Wie fasst Soziologe Nico Dragano den Zusammenhang von Armut und Gesundheit zusammen?",
+     "options": [
+      "Wer arm ist, stirbt früher, wird früher krank, wird ernsthafter krank",
+      "Armut spielt nur im Alter eine Rolle",
+      "Wohlhabende leben riskanter",
+      "Gesundheit hängt allein vom Einkommen ab"
+     ],
+     "correctIndex": 0,
+     "explanation": "Das Manuskript zitiert Dragano direkt: „Wer arm ist, stirbt früher, wird früher krank, wird ernsthafter krank.\""
+    },
+    {
+     "question": "Welches Beispiel nennt der Beitrag für einen gesundheitlichen Risikofaktor in billigen Wohnungen?",
+     "options": [
+      "Feuchtigkeit im Wohnraum als Risikofaktor für kindliches Asthma",
+      "Lärm von Nachbarn",
+      "Fehlende Aufzüge",
+      "Zu wenig Tageslicht"
+     ],
+     "correctIndex": 0,
+     "explanation": "Im Manuskript heißt es: Feuchtigkeit in der Wohnung sei ein Risikofaktor für kindliches Asthma – „und das finden sie halt deutlich häufiger in den billigsten Wohnungen“."
+    }
+   ]
   },
   {
    "unitId": "c1x-revise-cohesion",
-   "title": "Deutschlandfunk Kultur · Wortwechsel & Thema",
-   "url": "https://www.deutschlandfunkkultur.de/",
-    "review": "metadata_only",
-   "task": "Höre einen Wortwechsel und achte auf Pronomen und Bezugsörter (dabei, darauf, es). Notiere eine Stelle, an der der Bezug eindeutig ist, und eine, die du klarer formulieren würdest – mit deiner Fassung."
+   "title": "DLF Kultur · Wenn Schriftsteller KI einsetzen",
+   "url": "https://www.deutschlandfunkkultur.de/olga-tokarczuk-ki-literatur-100.html",
+   "review": "reviewed_transcript",
+   "task": "Höre den Beitrag und markiere die Gliederungssignale zwischen den Positionen (Beispiel, Kritikpunkt, Parallele). Erkläre, wie der Text die Pro- und Contra-Argumente zu KI in der Literatur kohärent verknüpft.",
+   "keyTerms": [
+    "die Schattenbibliothek",
+    "das Sprachmodell",
+    "der Priming-Effekt",
+    "die Vorprägung",
+    "urheberrechtlich geschützt"
+   ],
+   "quiz": [
+    {
+     "question": "Was kritisiert Literaturübersetzerin Claudia Hamm an großen KI-Sprachmodellen?",
+     "options": [
+      "Sie wurden zu weiten Teilen mit urheberrechtlich geschützten Texten aus Schattenbibliotheken trainiert",
+      "Sie können keine Dialoge schreiben",
+      "Sie übersetzen nur ins Englische",
+      "Sie sind für Autoren kostenpflichtig"
+     ],
+     "correctIndex": 0,
+     "explanation": "Hamm nennt die Modelle „Plagiatsmaschinen“: „Es gibt sogenannte Schattenbibliotheken … und alle existierenden Sprachmodelle bedienen sich daraus und trainieren ihre Modelle mit diesen urheberrechtlich geschützten Texten.\""
+    },
+    {
+     "question": "Welche Arbeiten lagert Autor Christian Homma an KI-Tools aus?",
+     "options": [
+      "Das Plotten, die Charakterentwicklung und die erste Rohfassung",
+      "Nur die Rechtschreibprüfung",
+      "Die Vertragsverhandlungen mit dem Verlag",
+      "Das Lektorat der Druckfahne"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Beitrag beschreibt Hommas System: „An die KI lagert Homma aus, was er nicht gerne macht: das Plotten, die Charakterentwicklung, die erste Rohfassung.\""
+    }
+   ]
   },
   {
    "unitId": "c1x-data-percent",
-   "title": "Deutschlandfunk · Der Tag",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-    "review": "metadata_only",
-   "task": "Höre einen Beitrag mit Zahlen und notiere: absolute Zahl, Prozentwert, Vergleichsbasis und Zeitraum. Prüfe, ob Prozentpunkte und Prozent unterschieden werden, und formuliere eine missverständliche Stelle korrekt um."
+   "title": "DLF Kultur · Sinn und Unsinn von Statistik",
+   "url": "https://www.deutschlandfunkkultur.de/sinn-und-unsinn-von-statistik-mit-der-schweigenden-mehrheit-100.html",
+   "review": "reviewed_transcript",
+   "task": "Höre den Kommentar und notiere jedes Prozentbeispiel samt Bezugsgröße. Erkläre an einem Beispiel, warum dieselbe Zahl zwei verschiedene Aussagen stützen kann.",
+   "keyTerms": [
+    "die Bezugsgröße",
+    "die Wahlprognose",
+    "die schweigende Mehrheit",
+    "die Wahlbeteiligung",
+    "einen Trend belegen"
+   ],
+   "quiz": [
+    {
+     "question": "Was macht laut Kommentar bei Prozentangaben den entscheidenden Unterschied?",
+     "options": [
+      "Die Bezugsgröße",
+      "Die Tageszeit der Umfrage",
+      "Die Anzahl der Parteien",
+      "Die Schriftgröße der Grafik"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Kommentar betont: „Die Bezugsgröße macht den Unterschied. Denn Statistik ist immer ein Vergleich“ – etwa einer Teilgruppe mit der Gesamtmenge."
+    },
+    {
+     "question": "Warum profitieren radikale Parteien laut Beitrag von niedriger Wahlbeteiligung?",
+     "options": [
+      "Ihre Anhänger gehen eher wählen, also bekommen ihre Stimmen ein relativ höheres Gewicht",
+      "Weil die Wahlbeteiligung dann nicht veröffentlicht wird",
+      "Weil große Parteien ausgeschlossen werden",
+      "Weil ihre Stimmen doppelt zählen"
+     ],
+     "correctIndex": 0,
+     "explanation": "Der Beitrag erklärt: Wenn kaum jemand wählen geht, bekommen die wenigen Stimmen „ein relativ hohes Gewicht“; für radikale Parteien sei das immer ein Vorteil gewesen."
+    }
+   ]
   },
   {
    "unitId": "s2-psy-attention",

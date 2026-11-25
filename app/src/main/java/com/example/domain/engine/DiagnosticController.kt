@@ -4394,6 +4394,7 @@ class DiagnosticController(
             .distinct()
         val debrief = CoachDebriefEngine.build(
             sessionTitleDe = "Session · $focusPillar",
+            sessionId = "session-$sessionStartedAtMs",
             durationMinutes = plannedDurationMinutes,
             observations = coachObservations,
             unresolvedExpressions = unresolvedExpressions,

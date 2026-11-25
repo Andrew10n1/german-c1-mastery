@@ -50,6 +50,8 @@ data class LearnerResponse(
 
 data class CoachDebrief(
     val sessionTitleDe: String,
+    /** Stable identity of the completed session this debrief belongs to (e.g. "session-<startedAtMs>"). Used to attach learner answers to exactly one debrief; never the title, which repeats across sessions. Empty only for legacy records decoded from storage. */
+    val sessionId: String = "",
     val durationMinutes: Int,
     val feedback: CoachFeedback,
     val plan: List<CoachPlanItem>,
@@ -65,13 +67,15 @@ object CoachDebriefEngine {
         durationMinutes: Int,
         observations: List<CoachObservation>,
         unresolvedExpressions: List<String> = emptyList(),
-        nextSessionTitles: List<String> = emptyList()
+        nextSessionTitles: List<String> = emptyList(),
+        sessionId: String = ""
     ): CoachDebrief {
         val valid = observations.filter { it.isValid && it.scorePercent != null }
         val assessed = valid.map { it.skill }.distinct()
         if (valid.isEmpty()) {
             return CoachDebrief(
                 sessionTitleDe = sessionTitleDe,
+                sessionId = sessionId,
                 durationMinutes = durationMinutes,
                 feedback = CoachFeedback(
                     strength = "Du warst heute dabei – das zählt.",
@@ -141,6 +145,7 @@ object CoachDebriefEngine {
 
         return CoachDebrief(
             sessionTitleDe = sessionTitleDe,
+            sessionId = sessionId,
             durationMinutes = durationMinutes,
             feedback = CoachFeedback(strength, weakness, pattern, correction, retention, action),
             plan = plan,

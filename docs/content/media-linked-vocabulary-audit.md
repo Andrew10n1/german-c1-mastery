@@ -6,26 +6,35 @@
 
 ## Finding
 
-Only **1 of 36 units** has media-linked `keyTerms` derived from a reviewed transcript:
+**Updated 25 Nov 2026 (Instinct) after the c1x curation: 9 of 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
 
 | Unit | Media | Source | keyTerms | Transcript reviewed |
 |------|-------|--------|----------|---------------------|
 | `s4-argument` | Podcast | Spieltrieb · Vom FUNino ins Kleinfeld (Folge 96) | `das Passfenster`, `schnell umschalten`, `in die Tiefe laufen`, `der Abschluss` | Yes (`reviewed_transcript`) |
 | `s4-argument` | Video | Was ist eigentlich? Funino – und warum ist das gut? | `die Schusszone`, `das Minitor`, `der Rotationsspieler`, `die Ballaktion`, `das Feld in Breite und Tiefe bespielen` | Yes (`reviewed_transcript`) |
+| `c1x-data-evidence` | Podcast | DW Top-Thema · Zukunftsangst bei der Gen Z | `die Zukunftsangst`, `die Jugendproteste`, `pauschal kriminalisieren`, `sich nicht gehört fühlen`, `die Weltbevölkerung` | Yes (`reviewed_transcript`) |
+| `c1x-explain-passive` | Podcast | DW Top-Thema · Warum Audi jetzt in die USA geht | `der Stellenabbau`, `die Produktionskosten`, `staatliche Subventionen`, `die Verlagerung der Produktion`, `Zölle vermeiden` | Yes (`reviewed_transcript`) |
+| `c1x-summarise-attribution` | Podcast | DLF Kultur · Geisteswissenschaften werden geschwächt (Interview) | `die Exzellenzinitiative`, `das Exzellenzcluster`, `die Geisteswissenschaften`, `der Stellenumbau`, `die Forschungsmittel` | Yes (`reviewed_transcript`) |
+| `c1x-argument-concession` | Podcast | DLF Kultur · Urheberrecht vs. KI | `das Urheberrecht`, `die Fair-Use-Regel`, `der Vergleich`, `die Entschädigung`, `die Zustimmung der Urheber` | Yes (`reviewed_transcript`) |
+| `c1x-data-percent` | Podcast | DLF Kultur · Sinn und Unsinn von Statistik | `die Bezugsgröße`, `die Wahlprognose`, `die schweigende Mehrheit`, `die Wahlbeteiligung`, `einen Trend belegen` | Yes (`reviewed_transcript`) |
+| `c1x-revise-cohesion` | Podcast | DLF Kultur · Wenn Schriftsteller KI einsetzen | `die Schattenbibliothek`, `das Sprachmodell`, `der Priming-Effekt`, `die Vorprägung`, `urheberrechtlich geschützt` | Yes (`reviewed_transcript`) |
+| `c1x-explain-participles` | Podcast | SWR2 Wissen · Neue Prüfungskultur | `die Prüfungskultur`, `das Lerntagebuch`, `die Abschlussprüfung`, `die Leistungsbewertung`, `der Flaschenhals` | Yes (`reviewed_transcript`) |
+| `c1x-mediate-health` | Podcast | SWR2 Wissen · Wer arm ist, stirbt früher | `das Gesundheitsrisiko`, `die Prävention`, `der Risikofaktor`, `die Geldsorgen`, `das kindliche Asthma` | Yes (`reviewed_transcript`) |
 
-All other **35 units** have no media-linked `keyTerms`:
+The 3 curated Explore videos (`assets/c1_video_transcripts.json`) were replaced 25 Nov 2026 (Instinct): the original ZDFheute short clips had no caption tracks at all (verified via the ZDF ptmd API), so they were substituted with 3 ZDF Global-Politix explainers (Zölle, China 2049, Argentinien) whose German tracks were fetched with the tier-1 tooling and reviewed; all three are now `reviewed_transcript` with `transcriptVtt` embedded and serve tap-to-practice. Note: the ZDF tracks are reviewed auto-captions (minor name-spelling noise remains, e.g. "Millet" for Milei).
 
-`s0-diagnose`, `s0-profile`, `s0-repair`, `s0-retrieve`, `s1-explain`, `s1-feedback`, `s1-justify`, `s1-uncertainty`, `s2-psy-attention`, `s2-register`, `s2-summarise`, `s2-mediate`, `s3-negotiate`, `s3-disagree`, `s3-deescalate`, `s3-agree`, `s4-challenge`, `s4-ethics`, `s4-present`, `s5-nuance`, `s5-revise`, `s5-spontaneous`, `s5-facilitate`, `s6-general`, `s6-specialist`, `s6-retention`, `s6-checkpoint`, `c1x-data-evidence`, `c1x-summarise-attribution`, `c1x-explain-passive`, `c1x-argument-concession`, `c1x-explain-participles`, `c1x-mediate-health`, `c1x-revise-cohesion`, `c1x-data-percent`
+The other **27 units** still have no media-linked `keyTerms`: their `lessonListeningEpisodes` entries are show/outlet landing pages (loader default `review: metadata_only`), so no transcript exists and no transcript-derived terms can be extracted without fabrication (WS07 No-Fabrication Rule).
+
+Substitution note (25 Nov 2026, Instinct): DLF "Der Tag" publishes no transcripts for its episodes (checked episode pages and the podcast index), so `c1x-argument-concession` and `c1x-data-percent` were re-curated with DLF Kultur episodes from the same house (Deutschlandradio) that publish full texts. SWR manuscripts are licensed for personal use; the bundle stores no manuscript text, only episode URL, task, short extracted `keyTerms` and factual quiz items — same pattern as the pilot.
 
 ## Notes
 
-- `s4-argument` is the pilot unit. Its podcast (Spieltrieb Ep. 96) and video (Funino explainer) transcripts were reviewed and `keyTerms` were extracted directly from them (§see `docs/qa/pilot-reconciliation.md`).
-- The 8 `c1x-*` units have listening-episode links (`lessonListeningEpisodes`) but all are show/outlet pages with `review: "metadata_only"` — no transcript exists, so no transcript-derived terms can be extracted.
-- The 3 ZDFheute videos in `assets/c1_video_transcripts.json` are all `metadata_only` with `confirmedMetadataOnly: true` — no caption track has been fetched and reviewed, so no terms exist.
+- `s4-argument` is the pilot unit (see `docs/qa/pilot-reconciliation.md`).
+- The 8 `c1x-*` units previously linked to show/outlet pages; since 25 Nov 2026 each links to a specific episode whose spoken content was reviewed (DW manuscript embedded in page data, DLF Kultur full texts, SWR2 Wissen official manuscript PDFs).
 - Unit `expressions` (6–10 per unit) exist for every unit but are **not tied to media**; they are unit-internal vocabulary, not media-linked.
 
 ## Recommended next steps
 
-1. For units with reviewed media transcripts (only `s4-argument` today): `keyTerms` already exist — no action.
-2. For units with show/outlet-page links (`c1x-*`, most `s*` units): no transcript exists, so `keyTerms` cannot be derived unless a caption track is fetched and reviewed via the tier-1 pipeline (`scripts/fetch_video_captions.py` + `VideoTranscriptIngestion`).
+1. For the 9 units with reviewed media: `keyTerms` exist — no action.
+2. For the 23 units with show/outlet-page links: no transcript exists, so `keyTerms` cannot be derived unless a caption track or manuscript is fetched and reviewed via the tier-1 pipeline (`scripts/fetch_video_captions.py` + `VideoTranscriptIngestion` for video; manual curation for podcasts).
 3. Do not fabricate transcript-derived terms (WS07 No-Fabrication Rule). `keyTerms` must come from reviewed transcripts only.

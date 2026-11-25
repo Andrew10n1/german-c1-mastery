@@ -331,15 +331,16 @@ class MainViewModel internal constructor(
     val lastCoachDebrief: StateFlow<CoachDebrief?> = _lastCoachDebrief.asStateFlow()
 
     /**
-     * The learner's latest answer to the debrief identified by [debriefKey] (the
-     * session title). Restored with the persisted requests. Returns null when no
-     * answer exists for that debrief — a saved answer is never shown under the
-     * wrong debrief.
+     * The learner's latest answer to the debrief identified by [sessionId]
+     * (CoachDebrief.sessionId, a stable per-session identity — not the session
+     * title, which repeats across sessions). Restored with the persisted
+     * requests. Returns null when no answer exists for that debrief — a saved
+     * answer is never shown under the wrong debrief.
      */
-    fun lastCoachResponseFor(debriefKey: String?): CoachFeedbackRequest? {
-        if (debriefKey.isNullOrBlank()) return null
+    fun lastCoachResponseFor(sessionId: String?): CoachFeedbackRequest? {
+        if (sessionId.isNullOrBlank()) return null
         return _coachFeedbackRequests.value
-            .filter { it.debriefKey == debriefKey }
+            .filter { it.sessionId == sessionId }
             .maxByOrNull { it.recordedAtMs }
     }
 
@@ -2398,7 +2399,7 @@ class MainViewModel internal constructor(
             accepted = accepted,
             requestedChanges = changes,
             disagreementDe = disagreement?.takeIf { it.isNotBlank() },
-            debriefKey = debrief?.sessionTitleDe
+            sessionId = debrief?.sessionId?.ifBlank { null }
         )
         _coachFeedbackRequests.value = _coachFeedbackRequests.value + request
         debrief?.let { _lastCoachDebrief.value = it }

@@ -725,7 +725,7 @@ fun GermanC1AppRoot(
                         val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
                         val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
                         val debrief = adaptation?.coachDebrief ?: restoredDebrief
-                        val savedResponse = viewModel.lastCoachResponseFor(debrief?.sessionTitleDe)
+                        val savedResponse = viewModel.lastCoachResponseFor(debrief?.sessionId)
                         if (debrief != null) {
                             com.example.ui.screens.CoachDebriefScreen(
                                 debrief = debrief,
@@ -776,7 +776,6 @@ fun GermanC1AppRoot(
                                 "s1-justify" to artUri("unit_s1_justify"),
                                 "s1-uncertainty" to artUri("unit_s1_uncertainty"),
                                 "s1-feedback" to artUri("unit_s1_feedback"),
-                                "s2-data" to artUri("unit_s2_data"),
                                 "s2-summarise" to artUri("unit_s2_summarise"),
                                 "s2-mediate" to artUri("unit_s2_mediate"),
                                 "s2-register" to artUri("unit_s2_register"),

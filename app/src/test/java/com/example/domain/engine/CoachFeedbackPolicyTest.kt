@@ -117,22 +117,36 @@ class CoachFeedbackPolicyTest {
     }
 
     @Test
-    fun `debriefKey round-trips through encoding and is preserved`() {
+    fun `sessionId round-trips through encoding and is preserved`() {
         val request = CoachFeedbackRequest(
-            3_000L, false, listOf("mehr Sprechen"), null, "Session vom Montag"
+            3_000L, false, listOf("mehr Sprechen"), null, "session-1732550400000"
         )
         val decoded = CoachFeedbackRequest.decode(request.encode())
         assertNotNull(decoded)
-        assertEquals("Session vom Montag", decoded!!.debriefKey)
+        assertEquals("session-1732550400000", decoded!!.sessionId)
         assertEquals(listOf("mehr Sprechen"), decoded.requestedChanges)
     }
 
     @Test
-    fun `debriefKey is null for requests encoded without it`() {
+    fun `sessionId is null for requests encoded without it`() {
         val request = CoachFeedbackRequest(4_000L, true, emptyList(), null)
         val decoded = CoachFeedbackRequest.decode(request.encode())
         assertNotNull(decoded)
-        assertNull(decoded!!.debriefKey)
+        assertNull(decoded!!.sessionId)
+    }
+
+    @Test
+    fun `same-title sessions stay distinguishable by sessionId`() {
+        // Regression guard for the stale-answer bug: debrief titles repeat
+        // ("Session · Nominalstil"), so answers must key on the session id.
+        val monday = CoachFeedbackRequest(1_000L, true, emptyList(), null, "session-1000")
+        val tuesday = CoachFeedbackRequest(2_000L, false, listOf("mehr Sprechen"), null, "session-2000")
+        val decoded = CoachFeedbackRequest.decodeAll(
+            listOf(monday, tuesday).joinToString("~") { it.encode() }
+        )
+        assertEquals(2, decoded.size)
+        assertEquals(setOf("session-1000", "session-2000"), decoded.map { it.sessionId }.toSet())
+        assertNotEquals(decoded[0].sessionId, decoded[1].sessionId)
     }
 
     @Test
@@ -161,9 +175,26 @@ class CoachFeedbackPolicyTest {
                 CoachPlanItem(CoachPlanKind.SHORTER_SESSION, "Kürzere Sessions", "12 Minuten Ziel")
             ),
             assessedSkills = listOf(C1SkillDomain.SPEAKING, C1SkillDomain.GRAMMAR),
-            nextSessionSummaryDe = "Fokus Sprechen"
+            nextSessionSummaryDe = "Fokus Sprechen",
+            sessionId = "session-1732550400000"
         )
         assertEquals(debrief, CoachDebriefCodec.decode(CoachDebriefCodec.encode(debrief)))
+    }
+
+    @Test
+    fun `debrief codec decodes legacy records without sessionId as blank`() {
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Titel",
+            durationMinutes = 10,
+            feedback = CoachFeedback("stark", null, "muster", null, null, "aktion"),
+            plan = emptyList(),
+            assessedSkills = emptyList(),
+            nextSessionSummaryDe = "nächste"
+        )
+        val legacy = CoachDebriefCodec.encode(debrief).split("|").take(11).joinToString("|")
+        val decoded = CoachDebriefCodec.decode(legacy)
+        assertNotNull(decoded)
+        assertEquals("", decoded!!.sessionId)
     }
 
     @Test
