@@ -55,8 +55,8 @@ object PodcastRssClient {
             id = "swr_wissen",
             name = "SWR Kultur · Das Wissen",
             categoryDe = "Wissenschaft, Industrie & Südwest-Kontext",
-            rssUrl = "https://www.swr.de/~rss/swr2/wissen/podcast-swr2-wissen-100.xml",
-            websiteUrl = "https://www.swr.de/swrkultur/wissen/index.html"
+            rssUrl = "https://www.swr.de/~rss/swrkultur/programm/podcast-swr-das-wissen-102.xml",
+            websiteUrl = "https://www.swr.de/swrkultur/programm/podcast-swr-das-wissen-102.html"
         ),
         PodcastFeedSpec(
             id = "tagesschau_100s",

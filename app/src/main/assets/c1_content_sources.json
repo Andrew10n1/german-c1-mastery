@@ -1,7 +1,7 @@
 {
  "version": "1.5",
- "updated": "2026-11-24",
- "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds.",
+ "updated": "2026-11-26",
+ "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds. Publisher pages are linked rather than copied; transcript and caption availability is tracked per episode/video.",
  "feeds": [
   {
    "id": "quarks",
@@ -18,9 +18,16 @@
     "VOCABULARY",
     "GRAMMAR"
    ],
-   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge",
+   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge. Artikelgrafiken und interaktive Elemente bleiben auf der Originalseite; Rechte pro Beitrag beachten.",
    "roleDe": "Visueller Primäreinstieg",
-   "sessionUseDe": "Einen illustrierten Artikel lesen, das Konzept anhand der Grafiken verstehen, Redemittel extrahieren, die Wissenschaft laut erklären und die Implikationen diskutieren."
+   "sessionUseDe": "Einen illustrierten Artikel beim Anbieter öffnen, das Konzept anhand der Originalgrafiken verstehen, Redemittel extrahieren und die Implikationen diskutieren.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "INFOGRAPHIC",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
   },
   {
    "id": "zdfheute",
@@ -166,7 +173,7 @@
   {
    "id": "swr_wissen",
    "name": "SWR Wissen",
-   "feedUrl": "https://www.swr.de/~podcast/swr2/programm/podcast-swr2-wissen-100.xml",
+   "feedUrl": "https://www.swr.de/~rss/swrkultur/programm/podcast-swr-das-wissen-102.xml",
    "allowedHosts": [
     "swr.de",
     "www.swr.de",
@@ -177,7 +184,7 @@
     "LISTENING",
     "VOCABULARY"
    ],
-   "accessNoteDe": "Kostenfreier SWR2-Podcast",
+   "accessNoteDe": "Kostenloser offizieller RSS-Feed mit direkten Audio-Enclosures. Ein veröffentlichtes Transkript ist nicht für jede Folge zugesichert; Folge und Manuskript einzeln prüfen.",
    "roleDe": "Wissenschaftssprache erklärt",
    "sessionUseDe": "Beitrag global verstehen, Fachbegriffe sammeln, erklärt lautsprechen."
   },
@@ -933,6 +940,94 @@
    "practiceTier": "CORE",
    "preferOriginal": true,
    "licenceUrl": "https://www.deutschland.de/impressum"
+  },
+  {
+   "id": "swr-das-wissen",
+   "title": "SWR Kultur · Das Wissen",
+   "url": "https://www.swr.de/swrkultur/programm/podcast-swr-das-wissen-102.html",
+   "format": "PODCAST",
+   "summaryDe": "Tägliche recherchierte Beiträge zu Wissenschaft, Gesundheit, Geschichte und Gesellschaft; die offizielle RSS-Folge enthält direkte Audio-Enclosures.",
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "SPEAKING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Kostenlos. Audio über den offiziellen RSS-Feed; ein Manuskript oder Transkript muss pro Folge geprüft werden. Keine automatische Transkriptzusage.",
+   "roleDe": "Wissenschaftssprache · Hören und Einordnen",
+   "sessionUseDe": "Eine Folge zuerst ohne Text hören, Kernaussage und Belege notieren und anschließend nur ein tatsächlich veröffentlichtes Manuskript oder ein geprüftes Transkript zum Abgleich verwenden.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
+  },
+  {
+   "id": "dw-top-thema",
+   "title": "DW · Top-Thema mit Vokabeln",
+   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
+   "format": "PODCAST",
+   "summaryDe": "Kurze Lernbeiträge mit Audio, Begleittext und Wortschatz; viele Episoden sind als B1 gekennzeichnet und eignen sich als Brücke zu ungekürztem C1-Material.",
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "VOCABULARY"
+   ],
+   "accessNoteDe": "Kostenloses DW-Lernangebot. Audio und Text sind auf der jeweiligen Originalseite zu prüfen; Episoden sind nicht automatisch C1-Niveau.",
+   "roleDe": "Gestuftes Hörverstehen · Themenwortschatz",
+   "sessionUseDe": "Eine kurze Folge zunächst ohne Text hören, anschließend mit dem DW-Begleittext prüfen und die Kernaussage in anspruchsvollerem eigenen Deutsch zusammenfassen.",
+   "sourceTags": [
+    "LEARNER_ADAPTED",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
+  },
+  {
+   "id": "zdf-global-politix",
+   "title": "ZDF · Global Politix",
+   "url": "https://www.zdf.de/explainer/auslandsjournal-global-politix-100",
+   "format": "VIDEO",
+   "summaryDe": "Visuelle Erklärvideos zu internationalen politischen und wirtschaftlichen Themen. Drei Videos sind in der App bereits mit geprüften deutschen Untertiteln hinterlegt.",
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenlos beim ZDF; Verfügbarkeit ist zeitlich begrenzt und Untertitel müssen pro Video geprüft werden. Nur als reviewed_transcript kuratierte Tracks werden in der App zum Lernen ausgespielt.",
+   "roleDe": "Visueller Erklärfilm · Argumente und Fachwortschatz",
+   "sessionUseDe": "Ein Video zuerst ohne Transkript ansehen, die These und Belege notieren und anschließend die in der App verfügbare geprüfte Untertitelspur zum gezielten Wortschatztraining nutzen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL",
+    "VISUAL_EXPLAINER"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
+  },
+  {
+   "id": "dlf-kultur",
+   "title": "Deutschlandfunk Kultur · Podcasts und Sendungen",
+   "url": "https://www.deutschlandfunkkultur.de/",
+   "format": "PODCAST",
+   "summaryDe": "Anspruchsvolle Gespräche, Interviews und Debatten; ausgewählte Episodenseiten bieten begleitende Texte.",
+   "relatedSkills": [
+    "LISTENING",
+    "READING",
+    "SPEAKING",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenlos beim Anbieter. Begleittext und exakte Audiofolge müssen pro Episode geprüft werden; ein direkter Audio-Link oder Transkript ist nicht für jede Sendung bestätigt.",
+   "roleDe": "Anspruchsvolle Debatte · Positionen und Register",
+   "sessionUseDe": "Eine passende Episode beim Anbieter auswählen, Sprecherpositionen und Belege festhalten und nur dann in der App mit Audio oder Transkript verknüpfen, wenn die Folge exakt zugeordnet und geprüft wurde.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "PROVIDER_ORIGINAL"
+   ],
+   "practiceTier": "CORE",
+   "preferOriginal": true
   }
  ]
 }

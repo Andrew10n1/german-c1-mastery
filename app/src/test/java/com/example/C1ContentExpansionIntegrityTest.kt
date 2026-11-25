@@ -137,6 +137,33 @@ class C1ContentExpansionIntegrityTest {
         )
     }
 
+    @Test
+    fun publisherMediaCatalogIncludesResearchSourcesAndVerifiedSWRFeed() {
+        val catalog = asset("c1_content_sources.json")
+        val feeds = objects(catalog.getJSONArray("feeds")).associateBy { it.getString("id") }
+        val curated = objects(catalog.getJSONArray("curatedResources"))
+        val curatedById = curated.associateBy { it.getString("id") }
+
+        assertTrue(feeds.keys.containsAll(setOf(
+            "quarks", "zdfheute", "dw", "bpb-online-feed", "swr_wissen", "dlf_der_tag"
+        )))
+        assertTrue(curatedById.keys.containsAll(setOf(
+            "bpb-zahlen-fakten", "swr-das-wissen", "dw-top-thema",
+            "zdf-global-politix", "dlf-kultur"
+        )))
+        assertTrue(feeds.getValue("quarks").getBoolean("preferOriginal"))
+        assertEquals(
+            "https://www.swr.de/~rss/swrkultur/programm/podcast-swr-das-wissen-102.xml",
+            feeds.getValue("swr_wissen").getString("feedUrl")
+        )
+        assertEquals(
+            feeds.getValue("swr_wissen").getString("feedUrl"),
+            com.example.audio.PodcastRssClient.feedForId("swr_wissen")?.rssUrl
+        )
+        listOf("swr-das-wissen", "dw-top-thema", "zdf-global-politix", "dlf-kultur")
+            .forEach { id -> assertTrue("$id must open the publisher page", curatedById.getValue(id).getBoolean("preferOriginal")) }
+    }
+
 
     @Test
     fun sourceIdentifiersAndAnswerKeysAreSoundBeforeDeduplication() {

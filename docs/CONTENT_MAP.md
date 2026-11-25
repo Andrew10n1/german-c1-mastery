@@ -8,6 +8,12 @@
 | Video | One lesson-linked pilot video reference (`s4-argument`); three Explore videos with reviewed captions | Explore: publisher page and reviewed transcript are available in-app; lesson source page is embedded | `PublisherMediaPage` embeds approved publisher pages (including the pilot YouTube video via its privacy-enhanced embed). Explore caption tracks are curated at build/curation time and only `reviewed_transcript` is served. Lesson video transcripts are not added by embedding a player page. |
 | Vocabulary | 6–10 unit expressions plus episode `keyTerms` | Unit expressions are not automatically tied to media; lesson `keyTerms` are | All 36 lesson-listening entries currently have transcript-derived `keyTerms`. See `docs/content/media-linked-vocabulary-audit.md` for source mapping and playback limitations. `c1_collocations_bank.json` (25 Nov 2026, complete) contains 500 collocations across 10 domains and feeds the extra vocabulary pipeline via `YearExpansionLoader`. |
 
+## External publisher resources
+
+The Explore catalog includes Quarks and bpb visual-article feeds, SWR Das Wissen, DW Top-Thema, ZDF Global Politix, and Deutschlandfunk Kultur. Quarks and bpb items with important graphics open at the publisher so charts and interactive material are not reduced to extracted article text. The SWR feed uses its current official RSS endpoint; DW Top-Thema is learner-adapted (many entries are B1), and DLF Kultur remains a publisher-page source unless an exact episode audio URL is verified. Three ZDF Global Politix videos already have reviewed caption tracks in `c1_video_transcripts.json`; other videos are not assumed to have captions.
+
+These are publisher links, not permission to copy full articles, images, audio, or captions. Podcast transcript availability and video caption status remain episode-specific; only reviewed video tracks are enabled for transcript practice.
+
 Structural tests: UnitSessionContentIntegrityTest. They do not prove semantic alignment.
 
 ## Confirmed defects (for batch repair)
