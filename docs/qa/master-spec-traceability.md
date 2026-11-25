@@ -409,3 +409,5 @@ exactly that. Update rule: a status changes only with the proof named in the row
 ## 2026-11-26 — Screenshot-test repair after listening-quiz move (Instinct)
 
 - 61a01e9 moved the listening-step quiz into the PodcastPlayerCard "Fragen" workflow tab; BeatCardScreenshotTest pilot flows now open "Fragen" before option taps, pass an audioController in renderPilot/pilotUnitSessionS4Argument so the player composes, and assert the per-question explanation instead of the retired "Richtig/Nicht ganz" labels (workflow quiz locks after first selection, shows the transcript-grounded explanation).
+
+- Content fix (0d4cada, Instinct): c1x-data-percent listening task reworded so it no longer contains the quiz-answer term (integrity test listeningTaskDoesNotGiveAwayItsQuizAnswer passes).
