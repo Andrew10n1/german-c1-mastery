@@ -405,3 +405,7 @@ Vision statement; realized through the sections above. No separate implementatio
 ---
 Prepared 23 November 2026; reconciled 25 November 2026. This document rates only what it names; "NOT ASSESSED" means
 exactly that. Update rule: a status changes only with the proof named in the row.
+
+## 2026-11-26 — Screenshot-test repair after listening-quiz move (Instinct)
+
+- 61a01e9 moved the listening-step quiz into the PodcastPlayerCard "Fragen" workflow tab; BeatCardScreenshotTest pilot flows now open "Fragen" before option taps, pass an audioController in renderPilot/pilotUnitSessionS4Argument so the player composes, and assert the per-question explanation instead of the retired "Richtig/Nicht ganz" labels (workflow quiz locks after first selection, shows the transcript-grounded explanation).

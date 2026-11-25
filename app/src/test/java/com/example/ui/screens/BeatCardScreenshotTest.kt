@@ -391,6 +391,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         val passage = unit.asReadingPassage()
         val result = Result()
         val scroll = androidx.compose.foundation.ScrollState(0)
+        val audio = HybridC1AudioController(context, CoroutineScope(kotlinx.coroutines.Dispatchers.Main))
         lateinit var scope: CoroutineScope
         compose.setContent {
             GermanC1Theme {
@@ -400,6 +401,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
                         renderVisualLessonBeat(
                             beat = beat(null, "s4-argument"), module = null,
                             pillarColor = LocalVibePalette.current.primaryAccent,
+                            audioController = audio,
                             onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
                             onComplete = { result.completed++ }
                         )
@@ -447,17 +449,22 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         shot("pilot_04_vocab")
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
+        // The listening quiz lives behind the player's "Fragen" workflow tab.
+        tapText("Fragen")
         unit.listeningEpisode?.quiz?.forEachIndexed { qi, q ->
             if (qi == 0) {
-                // Wrong-path evidence: first choice wrong shows the correction feedback.
+                // Wrong-path evidence: a wrong first choice locks the question and reveals the explanation.
                 val wrongIndex = (q.correctIndex + 1) % q.options.size
                 revealAndClick(compose.onAllNodesWithText(q.options[wrongIndex])[0])
-                compose.onAllNodesWithText("Nicht ganz", substring = true)[0].assertExists()
                 shot("pilot_05_quiz_wrong")
+            } else {
+                revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
             }
-            revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
+            val visibleExplanations = compose
+                .onAllNodesWithText(q.explanation.take(60), substring = true)
+                .fetchSemanticsNodes().size
+            assertTrue("explanation for question $qi must be visible", visibleExplanations >= qi + 1)
         }
-        compose.onAllNodesWithText("Richtig", substring = true)[0].assertExists()
         compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
         repeat(2) { settle() }
         shot("pilot_05_listening")
@@ -660,6 +667,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> }
     ): androidx.compose.foundation.ScrollState {
         val scroll = androidx.compose.foundation.ScrollState(0)
+        val audio = HybridC1AudioController(context, CoroutineScope(kotlinx.coroutines.Dispatchers.Main))
         lateinit var scope: CoroutineScope
         hostScroll = scroll
         compose.setContent {
@@ -670,6 +678,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                         renderVisualLessonBeat(
                             beat = beat(null, "s4-argument"), module = null,
                             pillarColor = LocalVibePalette.current.primaryAccent,
+                            audioController = audio,
                             onWordTapped = onWordTapped,
                             onRecordReadingResult = { id, _, first, n -> result.recorded = Triple(id, first, n) },
                             pilotInitialStage = initialStage,
@@ -759,6 +768,8 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("pilot_vocab_step").assertExists()
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
+        // The listening quiz lives behind the player's "Fragen" workflow tab.
+        tapText("Fragen")
         unit.listeningEpisode?.quiz?.forEach { q ->
             revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
         }
