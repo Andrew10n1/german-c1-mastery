@@ -84,9 +84,13 @@ Hilt transform. This pass closed the six confirmed omissions:
       named entities ABSENT as such (UserProfile, LearningSession, SessionActivity,
       ContentSource, GrammarSkill, Recommendation, ThemePreference in DataStore instead).
       No Room @Relation/FK declarations — relationships are manual DAO queries.
-    - "UI renders state, not business logic": NOT MET — concrete violations in
-      SessionPlayerScreen (session state machine), VisualSessionBeat (pilot stage flow),
-      DuInsights (week bucketing + evidence rule), StoryRoute (advance decision).
+    - "UI renders state, not business logic": MET as of 25 Nov — the session state
+      machine lives in `domain/engine/SessionController.kt` (with FlowController for
+      validated transitions and ActivityController for lifecycle side effects, all
+      wired into SessionPlayerScreen), the pilot stage flow in
+      `domain/engine/StoryAdvancePolicy.kt` (StoryRoute calls it), and week
+      bucketing + evidence rules in `domain/engine/ProficiencyTrendEngine.kt` and
+      `domain/engine/LearningEvidenceRules.kt` (DuInsights only renders).
     These are real refactor candidates, not new features; statuses stay PARTIAL/NOT ASSESSED.
 
 Device/emulator verification of these changes is still pending; statuses below are bounded
