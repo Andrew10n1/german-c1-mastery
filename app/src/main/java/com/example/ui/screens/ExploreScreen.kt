@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +44,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
+import com.example.data.resource.VideoTranscriptRepository
+import com.example.domain.engine.VideoTranscriptIngestion
 import com.example.ui.ExploreUiState
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
@@ -586,12 +589,70 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.lg))
             }
 
+            // Tier-1 video transcripts: caption tracks are fetched and reviewed at
+            // curation time (scripts/fetch_video_captions.py), never scraped at
+            // runtime. Only reviewed tracks are served for tap-to-practice;
+            // auto and metadata-only states report honestly why not.
+            val videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
+                val context = LocalContext.current
+                remember(resource.url) { VideoTranscriptRepository.outcomeFor(context, resource) }
+            } else null
+            videoOutcome?.let { outcome ->
+                when (outcome) {
+                    is VideoTranscriptIngestion.StudyOutcome.Served -> {
+                        Text(
+                            "GEPRÜFTES VIDEO-TRANSKRIPT · TIPPE EIN WORT",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                        Spacer(Modifier.height(DsSpace.xs))
+                        DsPill(text = outcome.study.badgeDe, mood = DsMood.PRIMARY)
+                        Spacer(Modifier.height(DsSpace.sm))
+                        DsCard {
+                            outcome.study.transcript.cues.forEach { cue ->
+                                Row(
+                                    modifier = Modifier.padding(vertical = 2.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    cue.startMs?.let { ms ->
+                                        Text(
+                                            "%d:%02d".format(ms / 60000, (ms % 60000) / 1000),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = palette.textSecondary
+                                        )
+                                    }
+                                    TappableGermanText(text = cue.text, onWordTapped = tap)
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(DsSpace.lg))
+                    }
+                    is VideoTranscriptIngestion.StudyOutcome.NotServed -> {
+                        Text(
+                            "VIDEO-TRANSKRIPT",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                        Spacer(Modifier.height(DsSpace.xs))
+                        DsPill(text = outcome.review.badgeDe, mood = DsMood.NEUTRAL)
+                        Spacer(Modifier.height(DsSpace.xs))
+                        Text(
+                            outcome.reasonDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        Spacer(Modifier.height(DsSpace.lg))
+                    }
+                }
+            }
+            if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(
                 "Die folgende kuratierte Beschreibung ist kein Video-Transkript – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
+            }
             Spacer(Modifier.height(DsSpace.sm))
             DsCard {
                 TappableGermanText(text = resource.summaryDe, onWordTapped = tap)

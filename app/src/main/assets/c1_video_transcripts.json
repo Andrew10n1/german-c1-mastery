@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "note": "Tier-1 kuratierte Video-Transkripte. Untertiteltracks werden zur Kurationszeit über scripts/fetch_video_captions.py geladen und redaktionell geprüft; nie zur Laufzeit vom Player abgefragt. review: metadata_only = kein Track kuratiert, auto_transcript = roher Automatik-Track (wird nie fürs Lernen ausgespielt), reviewed_transcript = geprüfter Track in transcriptVtt.",
+  "videos": [
+    {
+      "videoId": "vid_zdfheute_usa_zoelle_eu",
+      "titleDe": "USA planen neue Zölle gegen EU",
+      "sourceName": "ZDFheute",
+      "pageUrl": "https://www.zdfheute.de/politik/ausland/usa-zoelle-eu-handel-100.html",
+      "review": "metadata_only",
+      "relatedSkills": ["LISTENING", "VOCABULARY", "PRAGMATICS"],
+      "noticeDe": "Für dieses Video ist noch kein Untertiteltrack kuratiert. Nutze die Lernkarte und den Originalton.",
+      "captionTrackUrl": null,
+      "transcriptVtt": null
+    },
+    {
+      "videoId": "vid_zdfheute_china_raumfahrt",
+      "titleDe": "China-Raumfahrt: Weltraumstation und pakistanischer Astronaut",
+      "sourceName": "ZDFheute",
+      "pageUrl": "https://www.zdfheute.de/panorama/china-raumfahrt-weltraumstation-pakistan-astronaut-100.html",
+      "review": "metadata_only",
+      "relatedSkills": ["LISTENING", "READING", "VOCABULARY"],
+      "noticeDe": "Für dieses Video ist noch kein Untertiteltrack kuratiert. Nutze die Lernkarte und den Originalton.",
+      "captionTrackUrl": null,
+      "transcriptVtt": null
+    },
+    {
+      "videoId": "vid_zdfheute_geiselnahme_kolumbien",
+      "titleDe": "Geiselnahme in Kolumbien",
+      "sourceName": "ZDFheute",
+      "pageUrl": "https://www.zdfheute.de/panorama/kriminalitaet/geiselnahme-kolumbien-100.html",
+      "review": "metadata_only",
+      "relatedSkills": ["LISTENING", "VOCABULARY"],
+      "noticeDe": "Für dieses Video ist noch kein Untertiteltrack kuratiert. Nutze die Lernkarte und den Originalton.",
+      "captionTrackUrl": null,
+      "transcriptVtt": null
+    }
+  ]
+}
