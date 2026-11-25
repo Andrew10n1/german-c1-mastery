@@ -9033,48 +9033,56 @@
    "unitId": "c1x-data-evidence",
    "title": "DW · Deutsch lernen",
    "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
+    "review": "metadata_only",
    "task": "Höre eine aktuelle Kurzreportage zweimal. Notiere zuerst nur belegte Angaben (Zahlen, Orte, Namen); markiere beim zweiten Hören jede Stelle, an der der Beitrag eine Deutung formuliert, und benenne das Signalwort dazu."
   },
   {
    "unitId": "c1x-summarise-attribution",
    "title": "Deutschlandfunk Kultur · Wortwechsel & Thema",
    "url": "https://www.deutschlandfunkkultur.de/",
+    "review": "metadata_only",
    "task": "Höre einen 5-Minuten-Beitrag und notiere zu jeder Aussage die Quelle (Politiker, Verband, Institut). Fasse den Beitrag in drei Sätzen zusammen, in denen jede Behauptung ihre Quelle beim Namen nennt."
   },
   {
    "unitId": "c1x-explain-passive",
    "title": "DW · Deutsch lernen",
    "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
+    "review": "metadata_only",
    "task": "Höre eine Nachrichtensendung. Notiere jeden Passivsatz (wird/wurde + Partizip II) und entscheide: Ist der Täter wichtig oder bewusst offen gelassen? Begründe zweimal mit der Funktion."
   },
   {
    "unitId": "c1x-argument-concession",
    "title": "Deutschlandfunk · Der Tag",
    "url": "https://www.deutschlandfunk.de/podcast-104.html",
+    "review": "metadata_only",
    "task": "Höre eine Diskussion und notiere, wer welchen Einwand zugibt (obwohl/zwar…aber/trotz). Fasse die Kernpunkte beider Seiten je in einem Satz mit einer echten Konzession zusammen."
   },
   {
    "unitId": "c1x-explain-participles",
    "title": "SWR Aktuell & SWR Kultur · Wissen",
    "url": "https://www.swr.de/swrkultur/wissen/index.html",
+    "review": "metadata_only",
    "task": "Höre einen Wissensbeitrag und notiere fünf komplexe Nominalgruppen. Löse zwei davon in Relativsätze auf und erkläre, ob Partizip I oder II vorliegt."
   },
   {
    "unitId": "c1x-mediate-health",
    "title": "SWR Aktuell & SWR Kultur · Wissen",
    "url": "https://www.swr.de/swrkultur/wissen/index.html",
+    "review": "metadata_only",
    "task": "Höre einen Beitrag zu einem Gesundheitsthema und fasse ihn zweimal zusammen: einmal sachlich für das Team, einmal adressatengerecht ohne Fachwörter für Angehörige. Prüfe: Ist die Information in beiden Fassungen vollständig?"
   },
   {
    "unitId": "c1x-revise-cohesion",
    "title": "Deutschlandfunk Kultur · Wortwechsel & Thema",
    "url": "https://www.deutschlandfunkkultur.de/",
+    "review": "metadata_only",
    "task": "Höre einen Wortwechsel und achte auf Pronomen und Bezugsörter (dabei, darauf, es). Notiere eine Stelle, an der der Bezug eindeutig ist, und eine, die du klarer formulieren würdest – mit deiner Fassung."
   },
   {
    "unitId": "c1x-data-percent",
    "title": "Deutschlandfunk · Der Tag",
    "url": "https://www.deutschlandfunk.de/podcast-104.html",
+    "review": "metadata_only",
    "task": "Höre einen Beitrag mit Zahlen und notiere: absolute Zahl, Prozentwert, Vergleichsbasis und Zeitraum. Prüfe, ob Prozentpunkte und Prozent unterschieden werden, und formuliere eine missverständliche Stelle korrekt um."
   },
   {

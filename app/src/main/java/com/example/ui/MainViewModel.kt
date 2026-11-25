@@ -330,9 +330,18 @@ class MainViewModel internal constructor(
     private val _lastCoachDebrief = MutableStateFlow<CoachDebrief?>(null)
     val lastCoachDebrief: StateFlow<CoachDebrief?> = _lastCoachDebrief.asStateFlow()
 
-    /** The learner's latest debrief answer, restored with the persisted requests. */
-    val lastCoachResponse: CoachFeedbackRequest?
-        get() = _coachFeedbackRequests.value.maxByOrNull { it.recordedAtMs }
+    /**
+     * The learner's latest answer to the debrief identified by [debriefKey] (the
+     * session title). Restored with the persisted requests. Returns null when no
+     * answer exists for that debrief — a saved answer is never shown under the
+     * wrong debrief.
+     */
+    fun lastCoachResponseFor(debriefKey: String?): CoachFeedbackRequest? {
+        if (debriefKey.isNullOrBlank()) return null
+        return _coachFeedbackRequests.value
+            .filter { it.debriefKey == debriefKey }
+            .maxByOrNull { it.recordedAtMs }
+    }
 
     /** LearningInsightEngine output for the Fortschritt screen (wired 25 Nov 2026). */
     val learningInsights: StateFlow<LearningInsightEngine.WeeklyReport> = combine(
@@ -2388,7 +2397,8 @@ class MainViewModel internal constructor(
             recordedAtMs = System.currentTimeMillis(),
             accepted = accepted,
             requestedChanges = changes,
-            disagreementDe = disagreement?.takeIf { it.isNotBlank() }
+            disagreementDe = disagreement?.takeIf { it.isNotBlank() },
+            debriefKey = debrief?.sessionTitleDe
         )
         _coachFeedbackRequests.value = _coachFeedbackRequests.value + request
         debrief?.let { _lastCoachDebrief.value = it }

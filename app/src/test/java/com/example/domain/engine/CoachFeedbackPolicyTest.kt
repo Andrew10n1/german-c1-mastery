@@ -3,6 +3,7 @@ package com.example.domain.engine
 import com.example.domain.model.C1SkillDomain
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -113,6 +114,25 @@ class CoachFeedbackPolicyTest {
         )
         val decoded = CoachFeedbackRequest.decodeAll(CoachFeedbackRequest.encodeAll(requests))
         assertEquals(requests, decoded)
+    }
+
+    @Test
+    fun `debriefKey round-trips through encoding and is preserved`() {
+        val request = CoachFeedbackRequest(
+            3_000L, false, listOf("mehr Sprechen"), null, "Session vom Montag"
+        )
+        val decoded = CoachFeedbackRequest.decode(request.encode())
+        assertNotNull(decoded)
+        assertEquals("Session vom Montag", decoded!!.debriefKey)
+        assertEquals(listOf("mehr Sprechen"), decoded.requestedChanges)
+    }
+
+    @Test
+    fun `debriefKey is null for requests encoded without it`() {
+        val request = CoachFeedbackRequest(4_000L, true, emptyList(), null)
+        val decoded = CoachFeedbackRequest.decode(request.encode())
+        assertNotNull(decoded)
+        assertNull(decoded!!.debriefKey)
     }
 
     @Test

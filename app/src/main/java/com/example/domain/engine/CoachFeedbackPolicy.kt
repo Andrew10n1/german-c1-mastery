@@ -12,7 +12,9 @@ data class CoachFeedbackRequest(
     val recordedAtMs: Long,
     val accepted: Boolean,
     val requestedChanges: List<String> = emptyList(),
-    val disagreementDe: String? = null
+    val disagreementDe: String? = null,
+    /** The debrief this answer belongs to (session title), so a saved answer is never shown under the wrong debrief. */
+    val debriefKey: String? = null
 ) {
     /** True when the learner agreed with the plan (no changes requested). */
     fun isPlainAccept(): Boolean = accepted && requestedChanges.isEmpty() && disagreementDe.isNullOrBlank()
@@ -22,7 +24,8 @@ data class CoachFeedbackRequest(
         recordedAtMs.toString(),
         if (accepted) "1" else "0",
         requestedChanges.joinToString(LIST_SEP),
-        disagreementDe.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
+        disagreementDe.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " "),
+        debriefKey.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
     ).joinToString(FIELD_SEP)
 
     companion object {
@@ -40,7 +43,8 @@ data class CoachFeedbackRequest(
                 recordedAtMs = at,
                 accepted = parts[2] == "1",
                 requestedChanges = parts[3].split(LIST_SEP).filter { it.isNotBlank() },
-                disagreementDe = parts.getOrNull(4)?.takeIf { it.isNotBlank() }
+                disagreementDe = parts.getOrNull(4)?.takeIf { it.isNotBlank() },
+                debriefKey = parts.getOrNull(5)?.takeIf { it.isNotBlank() }
             )
         }
 
