@@ -1,5 +1,13 @@
 # German C1 Mastery — Release Notes
 
+## Unreleased (25 Nov 2026)
+- Collocation bank completed: 500 entries across 10 Goethe C1 domains (Migration & Integration topped up to 30); P2 content target met.
+- Cross-activity learner model: per-skill evidence aggregation (mastery events + learning observations + error patterns + SRS) pinned by `CrossActivitySkillModelTest`.
+- Discover→Adapt loop closed: all 7 session phases reachable from real beat queues, pinned by `LoopPhaseCoverageTest`.
+- §34/§35 refactor verified: named controllers with validated transitions; Room parent→child relations declared (`EntityRelations.kt` + @Transaction DAO methods) instead of manual joins.
+- Interruption restore unit-tested (`SessionInterruptionTest`): resume after process kill without loss or double-counting; stale ids ignored. Real-device check still open.
+- Traceability report, README and content map updated to match.
+
 ## v1.2.3 (25 Nov 2026)
 - Accent themes renamed to neutral German color names: Safran (saffron yellow), Zinnober (vermilion red), Lagune (lagoon cyan); launcher icons, drawables and hero photography renamed to match.
 - UI logic moved out of composables into domain controllers; traceability report reconciled with the code.

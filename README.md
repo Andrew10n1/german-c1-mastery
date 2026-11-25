@@ -128,6 +128,6 @@ Previously listed gaps are now closed:
 - **P0** Mock exam audio — shipped (exam listening plays via cached TTS with transcript toggle)
 - **P1** Relativsatz visual module — shipped (`mod_relativsatz`)
 - **P1** Passiv/Partizipialkonstruktionen module — shipped (`mod_passiv`)
-- **P2** General C1 collocations across Goethe domains — started: 200 entries in 9 domains (`c1_collocations_bank.json`); remaining domains are still planned additions.
+- **P2** General C1 collocations across Goethe domains — shipped 25 Nov: 500 entries in 10 domains (`c1_collocations_bank.json`), wired into the vocab pipeline via `YearExpansionLoader`, pinned by `C1ContentExpansionIntegrityTest`.
 
 The [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.

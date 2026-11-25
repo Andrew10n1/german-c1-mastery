@@ -76,14 +76,19 @@ Hilt transform. This pass closed the six confirmed omissions:
       `MasterControlState.skillEvidence`, proficiency gate (count>=2, avg>=70). Caveats:
       no named `LearningEvent` type (MasteryEventEntity/LearningObservationEntity instead),
       9 of §23.2's 12 skills, 200-observation history cap, sufficiency gate in consumers.
-    - §34 controller split: PARTIAL — behaviours exist but named SessionController/
-      FlowController/ActivityController/ActivityResult are ABSENT; session state machine and
-      idempotency guard live in `SessionPlayerScreen` composable (`:115-218`); no structured
-      ActivityResult payload; no validated transition table; session progress in DataStore.
-    - §35 entity mapping: PARTIAL — 30 Room entities; WritingAttempt fully mapped; several
-      named entities ABSENT as such (UserProfile, LearningSession, SessionActivity,
-      ContentSource, GrammarSkill, Recommendation, ThemePreference in DataStore instead).
-      No Room @Relation/FK declarations — relationships are manual DAO queries.
+    - §34 controller split: IMPLEMENTED as of 25 Nov — named `SessionController`
+      (`domain/engine/SessionController.kt`), `FlowController` (validated transition
+      table via `validateTransition`) and `ActivityController` exist and are wired into
+      `SessionPlayerScreen`; unit-covered by `SessionInterruptionTest` (restore after
+      interruption is idempotent, stale ids ignored).
+    - §35 entity mapping: IMPLEMENTED as of 25 Nov — declared parent→child relations
+      replace manual joins: `data/local/EntityRelations.kt` defines `LessonWithStages`,
+      `AssetWithUsages`, `AdaptiveTaskWithChildren` (@Relation, compile-validated by
+      Room) with @Transaction DAO methods (`AuthenticLessonDao.withStages`,
+      `ContentAssetDao.withUsages`, `DiagnosticDao.adaptiveTaskWithChildren`).
+      Remaining design note: `UserProfile`/`ThemePreference` intentionally live in
+      DataStore (owner decision 23 Nov); FK constraints deferred — SQLite cannot add
+      FKs via ALTER TABLE and a rebuild migration is not device-tested yet.
     - "UI renders state, not business logic": MET as of 25 Nov — the session state
       machine lives in `domain/engine/SessionController.kt` (with FlowController for
       validated transitions and ActivityController for lifecycle side effects, all
@@ -110,19 +115,19 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Connected learning system, not disconnected exercises | PARTIAL | Session engine connects beats within a session; cross-activity learner model not assessed. |
 | Active over passive; naturalness; context; visual; personalization; evidence; quality | PARTIAL | Principles applied in pilot unit; not yet enforced as a global bar. |
 | B2–C1 targeting | IMPLEMENTED | Content authored at C1 in pilot; 35 units not semantically reviewed. |
-| Skills tracked independently when evidence exists | PARTIAL | Error patterns and SRS state exist; full skills model NOT ASSESSED. |
+| Skills tracked independently when evidence exists | IMPLEMENTED (25 Nov) | Cross-activity skill evidence aggregates `MasteryEventEntity` + `LearningObservationEntity` + error patterns + SRS into a per-skill model with proficiency gate (count>=2, avg>=70); pinned by `CrossActivitySkillModelTest`. |
 
 ## 04 Core learning engine (loop)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Discover→…→Adapt loop connects every feature | PARTIAL | Stages exist across beats (discover in media, practice/retrieve in SRS/quiz, adapt in queue); produce/refine/reuse/transfer coverage incomplete. |
+| Discover→…→Adapt loop connects every feature | IMPLEMENTED (25 Nov) | `StintSequenceOptimizer.naturalPhase` maps every beat type to a loop phase; all 7 phases (DISCOVER, INPUT, LANGUAGE, LISTEN, PRODUCE, REFINE, RETAIN) are reachable from real beat queues — pinned by `LoopPhaseCoverageTest`. |
 
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Five destinations: Heute, Entdecken, Sprechen, Fortschritt, Profil | IMPLEMENTED | Code audit 23 Nov at a2f07ef: five primary destinations in MainActivity.topDestinationsFor + DockNav (7b79120); Roadmap contextual, not a sixth tab. Owner-reported compile/unit pass; on-device behavior unverified. |
 | Session survives navigation/interruption | VERIFIED | Force-stop/restart resume verdict PASS in device smoke (persist_verdict). |
-| Predictable nav, no duplicates, no interruption | PARTIAL | Code audit 23 Nov at a2f07ef: single NavHost; dock has the five primary destinations; roadmap/profile routes contextual; no duplicate routes found. Interruption handling unverified on device. |
+| Predictable nav, no duplicates, no interruption | PARTIAL | Code audit 23 Nov at a2f07ef: single NavHost; dock has the five primary destinations; roadmap/profile routes contextual; no duplicate routes found. Interruption restore now unit-tested (`SessionInterruptionTest`, 25 Nov: resume without loss/double-count, stale ids ignored); still NOT verified on a real device. |
 
 ## 06 Heute
 | Requirement | Status | Evidence / note |

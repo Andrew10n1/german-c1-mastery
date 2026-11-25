@@ -1,0 +1,79 @@
+package com.example
+
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
+import com.example.domain.engine.SessionController
+import com.example.domain.model.C1Pillar
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Interruption handling (traceability row: session survives navigation/interruption).
+ * Simulates a process kill mid-stint: a new SessionController is rebuilt from persisted
+ * state (restored completed beat ids + beat index) and must resume without losing or
+ * double-counting progress.
+ */
+class SessionInterruptionTest {
+
+    private fun beat(index: Int) = DailySessionBeat(
+        id = "beat-$index",
+        sectorNumber = 1,
+        beatType = DailyBeatType.entries[index % DailyBeatType.entries.size],
+        title = "Beat $index",
+        controllerReason = "test",
+        estimatedMinutes = 10,
+        targetPillar = C1Pillar.RHETORIK
+    )
+
+    private fun queue(size: Int) = (0 until size).map(::beat)
+
+    @Test
+    fun resumesAfterInterruptionWithoutRepeatingCompletedBeats() {
+        val beats = queue(5)
+        val first = SessionController(beats)
+        first.completeBeat(beats[0])
+        first.completeBeat(beats[1])
+
+        // Process killed here; persisted state: completed ids {beat-0, beat-1}, next index 2.
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = 2,
+            restoredCompletedBeatIds = setOf("beat-0", "beat-1")
+        )
+
+        assertEquals(2, resumed.completedCount)
+        assertEquals("beat-2", resumed.activeBeat?.id)
+    }
+
+    @Test
+    fun restoredIdsOutsideTheQueueAreIgnored() {
+        val resumed = SessionController(
+            queue = queue(3),
+            initialBeatIndex = 0,
+            restoredCompletedBeatIds = setOf("beat-0", "stale-beat-9")
+        )
+
+        assertEquals(1, resumed.completedCount)
+        assertEquals(3, resumed.totalCount)
+    }
+
+    @Test
+    fun completedStintStaysCompletedAfterRestore() {
+        val beats = queue(2)
+        val first = SessionController(beats)
+        first.completeBeat(beats[0])
+        first.completeBeat(beats[1])
+        assertTrue(first.isStintCompleted)
+
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = beats.size,
+            restoredCompletedBeatIds = beats.map { it.id }.toSet()
+        )
+
+        assertTrue(resumed.isStintCompleted)
+        assertNull(resumed.activeBeat)
+    }
+}

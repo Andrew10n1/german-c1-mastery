@@ -71,6 +71,10 @@ interface DiagnosticDao {
     @Query("SELECT * FROM adaptive_learning_tasks WHERE taskId = :taskId LIMIT 1")
     suspend fun getAdaptiveLearningTask(taskId: String): AdaptiveLearningTaskEntity?
 
+    @androidx.room.Transaction
+    @Query("SELECT * FROM adaptive_learning_tasks WHERE taskId = :taskId LIMIT 1")
+    suspend fun adaptiveTaskWithChildren(taskId: String): AdaptiveTaskWithChildren?
+
     @Query("SELECT * FROM adaptive_learning_tasks WHERE skillId = :skillId AND status = 'PENDING' ORDER BY createdAt DESC LIMIT 1")
     suspend fun getPendingAdaptiveTaskForSkill(skillId: String): AdaptiveLearningTaskEntity?
 

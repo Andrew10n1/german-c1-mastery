@@ -924,7 +924,8 @@ object StintSequenceOptimizer {
         // Assign each beat the phase its content naturally belongs to (§7.9 activity
         // layouts): a listening beat is labeled HÖREN, a writing beat PRODUZIEREN.
         // Play order stays the optimizer's EVPM ranking — phases are metadata only and
-        // never change ordering. With one beat per natural phase this reproduces the
+        // never change ordering. Media immersion opens the loop as DISCOVER (curiosity
+        // before analysis, §7.9), so the phases reproduce the full
         // Discover → Input → Language → Listen → Produce → Refine → Retain loop.
         return ordered.map { beat ->
             beat.copy(
@@ -937,11 +938,11 @@ object StintSequenceOptimizer {
     }
 
     /** The session phase a beat's content naturally belongs to (§7.9 activity layouts). */
-    private fun naturalPhase(beat: DailySessionBeat): SessionPhase = when (beat.beatType) {
+    internal fun naturalPhase(beat: DailySessionBeat): SessionPhase = when (beat.beatType) {
         DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> SessionPhase.INPUT
         DailyBeatType.SRS_VOCAB_BURST -> SessionPhase.LANGUAGE
-        DailyBeatType.BLIND_LISTENING_SCENE,
-        DailyBeatType.NATIVE_MEDIA_IMMERSION -> SessionPhase.LISTEN
+        DailyBeatType.BLIND_LISTENING_SCENE -> SessionPhase.LISTEN
+        DailyBeatType.NATIVE_MEDIA_IMMERSION -> SessionPhase.DISCOVER
         DailyBeatType.SPONTANEOUS_SPEAKING,
         DailyBeatType.ADAPTIVE_PRODUCTION -> SessionPhase.PRODUCE
         DailyBeatType.LIVE_TACTICAL_TRANSFER,

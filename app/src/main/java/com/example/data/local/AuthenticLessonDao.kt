@@ -23,6 +23,10 @@ interface AuthenticLessonDao {
     @Query("SELECT * FROM authentic_lesson_stages WHERE lessonId = :lessonId ORDER BY ordinal")
     suspend fun stages(lessonId: String): List<AuthenticLessonStageEntity>
 
+    @androidx.room.Transaction
+    @Query("SELECT * FROM authentic_lessons WHERE lessonId = :lessonId LIMIT 1")
+    suspend fun withStages(lessonId: String): LessonWithStages?
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertLesson(lesson: AuthenticLessonEntity): Long
 

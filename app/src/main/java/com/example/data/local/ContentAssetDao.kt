@@ -17,6 +17,10 @@ interface ContentAssetDao {
     @Query("SELECT * FROM content_assets WHERE assetId = :assetId LIMIT 1")
     suspend fun byAssetId(assetId: String): ContentAssetEntity?
 
+    @androidx.room.Transaction
+    @Query("SELECT * FROM content_assets WHERE assetId = :assetId LIMIT 1")
+    suspend fun withUsages(assetId: String): AssetWithUsages?
+
     @Query("SELECT * FROM content_assets WHERE stage = 'READY' AND qualityState = 'APPROVED' ORDER BY lastUsedAt ASC, qualityScore DESC")
     suspend fun reusable(): List<ContentAssetEntity>
 
