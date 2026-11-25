@@ -77,7 +77,7 @@ import com.example.ui.theme.tactilePressScale
  * DsReadingBody in ui/theme/Type.kt); app chrome stays sans.
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
- * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / 911 / AMG EQ / BVB)
+ * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / Zinnober / Lagune / Safran)
  * swap the accent only; layout, typography, navigation and component
  * structure stay identical across themes (master spec §28.2).
  * Screens compose these primitives; they do not invent local styling.

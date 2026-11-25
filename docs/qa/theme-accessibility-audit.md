@@ -28,10 +28,10 @@ All text/UI contrast passes AA; most pass AAA. No change required for contrast.
   Mitigation already in place: success uses the muted editorial green `#7FB069` (not
   saturated) with a check glyph; danger uses red `#FF5F5F` with a distinct icon.
   Recommend keeping icon+label mandatory on every status surface. ✅
-- BVB theme accent is yellow `#EFC93D` on dark; distinguishable from the blue-ish
-  AMG EQ cyan `#00D2BE` for tritanopia? Yellow vs cyan is generally distinguishable.
+- Safran theme accent is yellow `#EFC93D` on dark; distinguishable from the blue-ish
+  Lagune cyan `#00D2BE` for tritanopia? Yellow vs cyan is generally distinguishable.
   ✅
-- Porsche 911 accent red `#D64B45` vs BVB yellow: distinguishable. ✅
+- Zinnober accent red `#D64B45` vs Safran yellow: distinguishable. ✅
 
 ## Reduced motion
 - `reducedMotion` preference exists and persists. As of 23 Nov 2026 it IS consumed by

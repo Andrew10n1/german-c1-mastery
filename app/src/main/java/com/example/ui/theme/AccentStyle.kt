@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.dp
  * monochrome line art, deliberately abstract (no actual brand logos).
  */
 enum class AccentStyle(val id: String, val labelDe: String, val accent: Color?) {
-    DEFAULT("default", "Standard", null),                  // acid lime, no crest
-    PORSCHE_911("porsche_911", "911", Color(0xFFD64B45)),  // muted guards red
-    AMG_EQ("amg_eq", "AMG EQ", Color(0xFF00D2BE)),         // cyan (spec 28.1)
-    BVB09("bvb09", "BVB 09", Color(0xFFEFC93D));           // restrained yellow
+    DEFAULT("default", "Standard", null),             // acid lime, no crest
+    ZINNOBER("zinnober", "Zinnober", Color(0xFFD64B45)), // vermilion red
+    LAGUNE("lagune", "Lagune", Color(0xFF00D2BE)),    // lagoon cyan
+    SAFRAN("safran", "Safran", Color(0xFFEFC93D));    // saffron yellow
 
     companion object {
         fun fromId(id: String?): AccentStyle = entries.firstOrNull { it.id == id } ?: DEFAULT
@@ -42,7 +42,7 @@ fun StyleCrest(
         val s = this.size.minDimension
         val stroke = Stroke(width = s * 0.07f, cap = StrokeCap.Round, join = StrokeJoin.Round)
         when (style) {
-            AccentStyle.PORSCHE_911 -> {
+            AccentStyle.ZINNOBER -> {
                 // Abstract shield with two lines
                 val shield = Path().apply {
                     moveTo(s * 0.5f, s * 0.06f)
@@ -69,7 +69,7 @@ fun StyleCrest(
                     cap = StrokeCap.Round
                 )
             }
-            AccentStyle.AMG_EQ -> {
+            AccentStyle.LAGUNE -> {
                 // Ring with a lightning stroke
                 drawCircle(tint, radius = s * 0.42f, center = center, style = stroke)
                 val bolt = Path().apply {
@@ -80,7 +80,7 @@ fun StyleCrest(
                 }
                 drawPath(bolt, tint, style = stroke)
             }
-            AccentStyle.BVB09 -> {
+            AccentStyle.SAFRAN -> {
                 // Diamond with an inner diamond
                 val diamond = Path().apply {
                     moveTo(s * 0.5f, s * 0.08f)

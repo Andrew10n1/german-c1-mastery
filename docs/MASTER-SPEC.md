@@ -2094,7 +2094,7 @@ Accent| "#D5FF55"| Standard accent
 
 27.3 Light mode palette (descoped)
 
-Owner decision (23 Nov 2026): the product is dark-only. This palette is retained as reference material only and is not a requirement. All four accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) use the dark palette in 27.2 and share the same layout, typography and component structure.
+Owner decision (23 Nov 2026): the product is dark-only. This palette is retained as reference material only and is not a requirement. All four accent themes (Standard acid lime, Safran saffron, Zinnober vermilion, Lagune cyan) use the dark palette in 27.2 and share the same layout, typography and component structure.
 
 Token| Value| Usage
 Background| "#F4F3EE"| Main background
@@ -2306,9 +2306,9 @@ Accent: #D5FF55
 - Technology-inspired
 - Default Ä identity
 
-BVB
+Safran
 
-Yellow-inspired theme.
+Saffron-yellow-inspired theme.
 
 Visual identity:
 
@@ -2317,9 +2317,9 @@ Visual identity:
 - Dark surfaces
 - High contrast
 
-911
+Zinnober
 
-Porsche-inspired theme.
+Vermilion-red-inspired theme.
 
 Visual identity:
 
@@ -2328,16 +2328,16 @@ Visual identity:
 - Minimal
 - Performance-oriented
 
-AMG EQ
+Lagune
 
-Cyan-inspired theme.
+Lagoon-cyan-inspired theme.
 
 Visual identity:
 
 - Cyan accent
 - Technical
 - Futuristic
-- Modern electric automotive character
+- Modern electric character
 
 Themes should be inspired by these identities without unnecessarily reproducing proprietary logos or artwork.
 
@@ -3534,8 +3534,8 @@ Two areas. Library: Wortschatz, Lesezeichen, Verlauf, Meine Notizen, Wiederholun
 Dein Stil, Appearance (Dark/Light/System), Accent, Learning duration (15/25/35/45/60),
 Difficulty (adaptive/user-adjustable), Interests, Audio (speed/voice/pronunciation), AI
 (provider/model/feedback), Notifications, Privacy, Language, About. Four style presets keep the
-same UI structure: Standard editorial lime, 911 performance yellow, AMG EQ electric cyan, BVB 09
-club yellow; logos/crests are theme assets; the app logo stays recognizable with theme accent.
+same UI structure: Standard editorial lime, Zinnober vermilion, Lagune lagoon cyan, Safran saffron
+yellow; the app logo stays recognizable with theme accent.
 
 47.11 Shared design components
 One coherent component system: editorial cards, bottom sheets, audio components, progress

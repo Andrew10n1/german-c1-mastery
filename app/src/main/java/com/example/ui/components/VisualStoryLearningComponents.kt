@@ -89,9 +89,9 @@ fun visualIllustrationResFor(
         return when {
             familyId.contains("kasse") || familyId.contains("alltag") -> R.drawable.img_visual_kasse_alltag
             familyId.contains("swabian") || familyId.contains("colleagues") -> R.drawable.img_visual_swabia_roundtable
-            familyId.contains("powertrain") -> R.drawable.img_amg_911_cockpit
+            familyId.contains("powertrain") -> R.drawable.img_powertrain_cockpit
             familyId.contains("fmea") || familyId.contains("eng") -> R.drawable.img_visual_powertrain_lab
-            familyId.contains("cotrainer") -> R.drawable.img_bvb_yellow_pitch
+            familyId.contains("cotrainer") -> R.drawable.img_coaching_pitch
             familyId.contains("fjugend") || familyId.contains("coach") -> R.drawable.img_visual_funino_pitch
             else -> R.drawable.img_visual_kasse_alltag
         }
@@ -101,14 +101,14 @@ fun visualIllustrationResFor(
             VisualSceneType.RECEIPT_REGISTER_MORPH -> R.drawable.img_visual_kasse_alltag
             VisualSceneType.MULTI_SPEAKER_TABLE, VisualSceneType.PARTICLE_TONE_DIAL, VisualSceneType.WAVEFORM_RADAR ->
                 R.drawable.img_visual_swabia_roundtable
-            VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_amg_911_cockpit
-            VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_bvb_yellow_pitch
+            VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_powertrain_cockpit
+            VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_coaching_pitch
             else -> R.drawable.img_visual_kasse_alltag
         }
     }
     return when (track) {
-        ContextTrack.ENGINEERING -> R.drawable.img_amg_911_cockpit
-        ContextTrack.COACHING -> R.drawable.img_bvb_yellow_pitch
+        ContextTrack.ENGINEERING -> R.drawable.img_powertrain_cockpit
+        ContextTrack.COACHING -> R.drawable.img_coaching_pitch
         ContextTrack.SOCIAL -> R.drawable.img_visual_swabia_roundtable
         else -> R.drawable.img_visual_kasse_alltag
     }

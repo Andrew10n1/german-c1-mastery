@@ -270,7 +270,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 28 Theme system
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| 4 themes (Standard lime, BVB, 911, AMG EQ), instant, persistent | IMPLEMENTED | Code audit 23 Nov at a2f07ef: four dark accent themes (Standard/acid-lime, BVB/yellow, 911, AMG-EQ/cyan) sharing layout/typography/structure; accent selection in ProfileScreen. Instant switch, persistence and on-device rendering unverified. |
+| 4 themes (Standard lime, Safran, Zinnober, Lagune), instant, persistent | IMPLEMENTED | Code audit 23 Nov at a2f07ef: four dark accent themes (Standard/acid-lime, Safran/saffron, Zinnober/vermilion, Lagune/cyan) sharing layout/typography/structure; accent selection in ProfileScreen. Instant switch, persistence and on-device rendering unverified. |
 | Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
 | Theme accessibility checks | PARTIAL | 23 Nov P2 pass: contrast audit (`docs/qa/theme-accessibility-audit.md`) — all text/UI pairs pass AA (most AAA); color is never the sole carrier of meaning (icons+labels). Color-blindness review documented. Remaining: reduced-motion wiring (preference persists but isn't consumed), TalkBack order/labels, touch targets, font scaling — §40 device QA. |
 

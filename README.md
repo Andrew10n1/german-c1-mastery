@@ -4,7 +4,15 @@
 
 # German C1 Mastery
 
-An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · BVB yellow · Porsche 911 · AMG EQ cyan).
+An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · Safran saffron · Zinnober vermilion · Lagune cyan).
+
+## What's new in v1.2.3
+
+### Theme renaming and polish
+- Accent themes renamed to neutral German color names: **Safran** (saffron yellow), **Zinnober** (vermilion red), **Lagune** (lagoon cyan) — same colors and visuals, no brand references
+- Renamed launcher-alias icons, foreground drawables and hero photography to match; users who had a themed accent selected fall back to Standard once and re-pick in Profil
+- UI logic extracted from composables into domain controllers (`SessionController` / `FlowController` / `ActivityController`); traceability report reconciled with the code
+- Build: 579 unit tests pass (0 failures)
 
 ## What's new in v1.2.2
 
@@ -45,7 +53,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Speaking practice lives as session beats and in the Sprechen sub-screen (opened from Üben and Coach)
 
 ### Visual-first learning experience
-- Four **accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
+- Four **accent themes** — Standard (acid lime), Safran (saffron yellow), Zinnober (vermilion), Lagune (lagoon cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
@@ -62,7 +70,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ## Architecture
 
 - **Navigation**: Five primary destinations — Heute, Entdecken, Üben, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
-- **Theming**: 4 dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) with shared layout, typography and component structure; the accent color differs
+- **Theming**: 4 dark accent themes (Standard acid lime, Safran saffron, Zinnober vermilion, Lagune cyan) with shared layout, typography and component structure; the accent color differs
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
 - **Data**: Room persistence with migration from schema version 3 → 10
 - **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content
@@ -93,8 +101,8 @@ Live Gemini requests go directly from the app to Gemini API using your own key. 
 A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed:
 
 ```bash
-git tag v1.2.2
-git push origin v1.2.2
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 The release job builds `app-personal.apk` (signed with the debug key) and attaches it to the GitHub Release page.

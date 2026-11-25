@@ -55,12 +55,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconPorsche911"
+            android:name=".IconZinnober"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_porsche_911"
+            android:icon="@mipmap/ic_launcher_theme_zinnober"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_porsche_911"
+            android:roundIcon="@mipmap/ic_launcher_theme_zinnober"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -68,12 +68,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconAmgEq"
+            android:name=".IconLagune"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_amg_eq"
+            android:icon="@mipmap/ic_launcher_theme_lagune"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_amg_eq"
+            android:roundIcon="@mipmap/ic_launcher_theme_lagune"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -81,12 +81,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconBvb09"
+            android:name=".IconSafran"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_bvb09"
+            android:icon="@mipmap/ic_launcher_theme_safran"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_bvb09"
+            android:roundIcon="@mipmap/ic_launcher_theme_safran"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

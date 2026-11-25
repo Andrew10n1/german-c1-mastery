@@ -32,7 +32,7 @@ class LauncherIconRenderTest {
 
     @Test fun renderAllLauncherIcons() {
         assumeTrue(System.getenv("BEAT_SCREENSHOTS") != null)
-        val names = listOf("ic_launcher", "ic_launcher_theme_porsche_911", "ic_launcher_theme_amg_eq", "ic_launcher_theme_bvb09")
+        val names = listOf("ic_launcher", "ic_launcher_theme_zinnober", "ic_launcher_theme_lagune", "ic_launcher_theme_safran")
         val size = 288 // 72dp visible window at 4x, so 108dp layer = 432px and dp insets scale correctly
         val sheet = Bitmap.createBitmap(size * names.size + 20 * (names.size + 1), size * 2 + 60, Bitmap.Config.ARGB_8888)
         val sc = Canvas(sheet)

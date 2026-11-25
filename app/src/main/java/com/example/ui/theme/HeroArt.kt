@@ -11,9 +11,9 @@ import com.example.R
 @DrawableRes
 fun heroArtFor(style: AccentStyle): Int = when (style) {
     AccentStyle.DEFAULT -> R.drawable.ctx_hero_studio
-    AccentStyle.PORSCHE_911 -> R.drawable.img_amg_911_cockpit
-    AccentStyle.AMG_EQ -> R.drawable.img_vibe_eq_cyan
-    AccentStyle.BVB09 -> R.drawable.img_bvb_yellow_pitch
+    AccentStyle.ZINNOBER -> R.drawable.img_powertrain_cockpit
+    AccentStyle.LAGUNE -> R.drawable.img_vibe_eq_cyan
+    AccentStyle.SAFRAN -> R.drawable.img_coaching_pitch
 }
 
 /** Topic art for a practice/learning category — real photography, deterministic. */

@@ -13,7 +13,7 @@ Code paths are relative to `app/src/main/java/com/example/`. Verified against co
 - Premium digital-magazine art direction with technical clarity; immersive media plus a restrained, precision-engineering interface.
 - Palette tokens: Obsidian `#101214` (canvas), Graphite `#1A1D20` (surface/card), Slate `#262A2E` (elevated), Warm White `#F2F0E9` (primary text), Silver `#9BA1A5` (secondary text), Acid Lime `#D5FF55` (the one signal color: action, focus, progress, emphasis).
 - Typography: strong hierarchy — large headline, concise subhead, comfortable leading, muted metadata; an editorial serif reserved for headlines and long-form reading. No dense walls of text.
-- Theme accents (Standard lime, 911, AMG EQ, BVB 09) change the accent and selected component details, never the core logo geometry; only licensed brand marks.
+- Theme accents (Standard lime, Zinnober, Lagune, Safran) change the accent and selected component details, never the core logo geometry; only licensed brand marks.
 - Layout: one dominant focal point and one primary action per screen; no card overload, nested cards, decorative gradients or redundant icon-label pairs. Reading and speaking screens stay uncluttered.
 - Motion: subtle 150–250 ms transitions, no decorative bounce, reduced-motion respected.
 - Components define loading, empty, error, disabled, processing, saved, completed and offline states where applicable.
@@ -94,7 +94,7 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 |---|---|---|---|
 | 1.1 | Palette tokens Obsidian/Graphite/Slate/Warm White/Silver/Acid Lime | VERIFIED | exact hex values in `ui/theme/Color.kt:79-96` |
 | 1.2 | Editorial serif for long-form reading | PARTIAL | `ui/theme/Type.kt:32` uses Spectral (spec suggests Literata); spec says "Manrope or Inter" for UI — code uses the platform sans. Same role, different families |
-| 1.3 | Theme accents Standard/911/AMG EQ/BVB 09, accent-only changes | VERIFIED | `ui/theme/AccentStyle.kt:21-25` (lime, muted guards red, cyan, yellow); logo untouched |
+| 1.3 | Theme accents Standard/Zinnober/Lagune/Safran, accent-only changes | VERIFIED | `ui/theme/AccentStyle.kt:21-25` (lime, muted guards red, cyan, yellow); logo untouched |
 | 1.4 | Dark is default; light mode as warm-paper system; System/Dark/Light setting | WAIVED | Owner instruction 25 Nov 2026 removed light mode; app is dark-only (`ui/theme/Color.kt:16`, `MainActivity.kt:176`). Supersedes this spec section — see `docs/README.md` |
 | 1.5 | Reduced-motion respected | VERIFIED | reduce-motion handling in `ProfileScreen.kt`, `SessionPlayerScreen.kt`, `ReadingLibraryScreen.kt` |
 | 1.6 | Components define loading/empty/error/disabled/processing/saved/completed/offline states | PARTIAL | states exist per feature (see `docs/qa/offline-capability-map.md`); no single audit confirms all eight states for every shared component |

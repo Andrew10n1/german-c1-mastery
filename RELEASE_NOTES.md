@@ -1,5 +1,11 @@
 # German C1 Mastery — Release Notes
 
+## v1.2.3 (25 Nov 2026)
+- Accent themes renamed to neutral German color names: Safran (saffron yellow), Zinnober (vermilion red), Lagune (lagoon cyan); launcher icons, drawables and hero photography renamed to match.
+- UI logic moved out of composables into domain controllers; traceability report reconciled with the code.
+- Shot-test fix: blank context so genre-card fallback renders.
+- Build: 579 unit tests pass (0 failures).
+
 ## v1.2.2 (25 Nov 2026)
 - Connected seven-phase daily session (`DailySessionPlanner`) around one topic and one authentic anchor.
 - Dedicated AI Coach Debrief with six evidence-based feedback elements and a visible adaptation plan.
@@ -13,7 +19,7 @@
 
 > **Integration pass (24 Nov 2026, Instinct):** controller split (`SessionController`/`FlowController`/`ActivityController`) with session state machine removed from `SessionPlayerScreen`; writing revision loop wired through `WritingRevisionLoop`; `mod_relativsatz`/`mod_passiv` made reachable; honest media labeling and safe feed-id handling; TTS model fallback. Build green, 500 unit tests pass (0 failures). See [change log](docs/changes/2026-11-24-integration-and-controllers.md).
 
-> **Corrections (23 Nov 2026, superseded by 24 Nov):** The navigation described below is superseded — the app had five primary destinations (Heute, Entdecken, Sprechen, Fortschritt, Profil) per the master spec, and Roadmap is contextual, not a tab. Themes are four dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) sharing one layout, typography and component structure, not per-theme visual identities; the product was dark-only per the 23 Nov owner decision.
+> **Corrections (23 Nov 2026, superseded by 24 Nov):** The navigation described below is superseded — the app had five primary destinations (Heute, Entdecken, Sprechen, Fortschritt, Profil) per the master spec, and Roadmap is contextual, not a tab. Themes are four dark accent themes (Standard acid lime, Safran saffron, Zinnober vermilion, Lagune cyan) sharing one layout, typography and component structure, not per-theme visual identities; the product was dark-only per the 23 Nov owner decision.
 
 > **UX redesign (24 Nov 2026, owner):** the definitive navigation is now **Heute · Entdecken · Üben · Coach · Profil** (Sprechen/Fortschritt replaced by Üben/Coach), and a genuinely designed **light mode** with Dark/Light/System preference is required again. See MASTER-SPEC §47.
 
@@ -36,10 +42,10 @@ Each session now wrapped in theme-specific visual identity:
 
 | Theme | Session Metaphor | Visual Language |
 |-------|-----------------|-----------------|
-| Porsche 911 | Track Session | Telemetry grid, sector markers, lap timing |
-| AMG Red | Performance Run | Dyno curves, performance metrics |
-| Mercedes-EQ Cyan | Electric Sprint | Energy flow lines, regeneration indicators |
-| BVB Dortmund | Training Drill | Pitch zones, tactical formation view |
+| Zinnober | Track Session | Telemetry grid, sector markers, lap timing |
+| Zinnober | Performance Run | Dyno curves, performance metrics |
+| Lagune | Electric Sprint | Energy flow lines, regeneration indicators |
+| Safran | Training Drill | Pitch zones, tactical formation view |
 
 New visual components:
 - `VisualLessonModuleScreen` — full-screen immersive lessons with animated diagrams

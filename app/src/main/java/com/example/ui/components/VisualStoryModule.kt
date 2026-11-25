@@ -129,8 +129,8 @@ fun VisualStoryModule(
 }
 
 fun visualIllustrationResFor(sceneType: VisualSceneType): Int = when (sceneType) {
-    VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_amg_911_cockpit
-    VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_bvb_yellow_pitch
+    VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_powertrain_cockpit
+    VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_coaching_pitch
     VisualSceneType.MULTI_SPEAKER_TABLE, VisualSceneType.PARTICLE_TONE_DIAL, VisualSceneType.WAVEFORM_RADAR -> R.drawable.img_visual_swabia_roundtable
     else -> R.drawable.img_visual_kasse_alltag
 }

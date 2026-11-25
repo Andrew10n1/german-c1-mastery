@@ -16,9 +16,9 @@ object ThemeAppIcon {
     /** Alias class name for [style]; DEFAULT is the install-time icon. */
     fun aliasFor(style: AccentStyle): String = "$PKG." + when (style) {
         AccentStyle.DEFAULT -> "IconDefault"
-        AccentStyle.PORSCHE_911 -> "IconPorsche911"
-        AccentStyle.AMG_EQ -> "IconAmgEq"
-        AccentStyle.BVB09 -> "IconBvb09"
+        AccentStyle.ZINNOBER -> "IconZinnober"
+        AccentStyle.LAGUNE -> "IconLagune"
+        AccentStyle.SAFRAN -> "IconSafran"
     }
 
     /** Alias that must be enabled: the theme's icon when the toggle is on, otherwise DEFAULT. */

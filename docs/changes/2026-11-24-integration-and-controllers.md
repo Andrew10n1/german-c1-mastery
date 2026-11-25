@@ -106,7 +106,7 @@
 
 ### Premium visuals / less text (same day)
 - New `ui/theme/HeroArt.kt`: `heroArtFor(AccentStyle)` maps the four styles to real bundled
-  photography (studio / 911 cockpit / EQ cyan / BVB pitch); `categoryArtFor(topic)` maps practice
+  photography (studio / vermilion cockpit / lagoon cyan / saffron pitch); `categoryArtFor(topic)` maps practice
   topics to the visual assets. No generated decoration, no stock.
 - `UebenHubScreen` and `CoachHubScreen` heroes now use `DsHeroCard(topArt = heroArtFor(style))`
   with `particleDrift`; accent style wired from MainActivity. Coach hub section tabs are

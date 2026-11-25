@@ -9,7 +9,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * On-device theme-switch smoke (§39/§40): navigates to Profil, taps the AMG EQ
+ * On-device theme-switch smoke (§39/§40): navigates to Profil, taps the Lagune
  * accent pill, and waits for the UI to settle. This asserts the switch WORKS and
  * records the observed tap→settled time as a diagnostic number.
  *
@@ -28,7 +28,7 @@ class ThemeSwitchDeviceTest {
     @Test
     fun accentSwitchRecomposesOnDevice() {
         composeRule.onNodeWithTag("nav_profile").performClick()
-        composeRule.onNodeWithTag("style_pill_amg_eq").performClick()
+        composeRule.onNodeWithTag("style_pill_lagune").performClick()
         val start = System.nanoTime()
         composeRule.waitForIdle()
         val settleMs = (System.nanoTime() - start) / 1_000_000

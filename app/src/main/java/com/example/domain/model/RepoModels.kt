@@ -33,14 +33,14 @@ enum class ContextTrack(
         shortLabel = "AMG & 911 Prüfstand",
         titleDe = "Stuttgart Powertrain, AMG & 911 Dynamik",
         subtitleDe = "ECU/TCU-Applikation, Prüfstand, FMEA & System-Reviews",
-        artworkRes = R.drawable.img_amg_911_cockpit
+        artworkRes = R.drawable.img_powertrain_cockpit
     ),
     COACHING(
         id = "COACHING",
         shortLabel = "BVB 09 & Trainer",
         titleDe = "Schwarzgelb Pressing & Jugend-Coaching",
         subtitleDe = "Gegenpressing im Halbraum, SV 1845 Training & Taktik",
-        artworkRes = R.drawable.img_bvb_yellow_pitch
+        artworkRes = R.drawable.img_coaching_pitch
     ),
     UNIVERSITY(
         id = "UNIVERSITY",
