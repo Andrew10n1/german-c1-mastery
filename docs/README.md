@@ -4,7 +4,7 @@ This folder is organized by the app's major product and engineering areas. Start
 
 ## Baseline and status
 
-- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE (desired state; dark-only per owner decision 23 Nov 2026). Where it conflicts with older requirements, this wins.
+- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE (desired state per the §47 redesign). Note: §47's latest revision still requires a Dark/Light/System light mode, but the owner instruction of 25 Nov 2026 removed light mode from the product again — the app is dark-only, and the earlier dark-only sections (§27.3, §28, §44) apply. Where it conflicts with older requirements, the later owner instruction wins.
 - [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record.
 
 ## Guides
@@ -14,6 +14,7 @@ This folder is organized by the app's major product and engineering areas. Start
 - [Content audit](content/content-audit.md) — baseline inventory, findings, and limitations of the learning material (21 Nov 2026).
 - [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Authoritative for the overhaul.
 - [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
+- [Visual + daily session spec](design/visual-and-daily-session-spec.md) — consolidated «Ä» visual-design and daily-session specification with a requirement-by-requirement traceability map to the code, genuine gaps and waived items (added 25 Nov 2026).
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
 - [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
 - [Learner data flow](data/data-flow.md) — local storage, external services, backup, and deletion behavior.

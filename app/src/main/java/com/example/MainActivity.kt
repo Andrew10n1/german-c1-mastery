@@ -475,6 +475,7 @@ fun GermanC1AppRoot(
                             adaptation = adaptation,
                             currentPriorityDe = priority,
                             onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
+                            onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,

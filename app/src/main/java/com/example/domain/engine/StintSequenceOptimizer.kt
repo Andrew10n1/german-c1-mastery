@@ -817,7 +817,7 @@ object StintSequenceOptimizer {
         // --- STEP 4: Connected-session annotation (owner spec 24 Nov, §7.8–7.14) ---
         // The EVPM-ranked beats above are re-framed as one connected learning loop:
         // Discover → Input → Language → Listen → Produce → Refine → Retain, around
-        // one authentic anchor. This adds metadata only — it never changes ordering.
+        // one authentic anchor. Beats are ordered into the phase loop by content type.
         val annotated = annotateConnectedSession(
             ordered = ordered,
             dailyGoalMinutes = dailyGoalMinutes,
@@ -827,7 +827,8 @@ object StintSequenceOptimizer {
             weekdayFocusSkills = weekdayFocusSkills,
             skillGapBonuses = skillGapBonuses,
             readingPassages = readingPassages,
-            authenticListeningMissions = authenticListeningMissions
+            authenticListeningMissions = authenticListeningMissions,
+            stintOffset = stintOffset
         )
 
         return OptimizedStintPlan(
@@ -852,7 +853,8 @@ object StintSequenceOptimizer {
         weekdayFocusSkills: Set<C1SkillDomain>,
         skillGapBonuses: Map<C1SkillDomain, Float>,
         readingPassages: List<C1ReadingPassage>,
-        authenticListeningMissions: List<AuthenticListeningMission>
+        authenticListeningMissions: List<AuthenticListeningMission>,
+        stintOffset: Int
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
@@ -902,32 +904,49 @@ object StintSequenceOptimizer {
             dueSrsRatio = dueRatio
         )
 
-        // Pick one authentic anchor: prefer the first reading passage, else first mission.
-        val anchorId = readingPassages.firstOrNull()?.id
-            ?: authenticListeningMissions.firstOrNull()?.id
-            ?: "session_anchor"
-        val anchorType = if (readingPassages.isNotEmpty()) "C1ReadingPassage" else "AuthenticListeningMission"
-        val topic = readingPassages.firstOrNull()?.title
-            ?: authenticListeningMissions.firstOrNull()?.title
-            ?: ordered.first().title
+        // Pick one authentic anchor for the whole session, rotated by stint so consecutive
+        // days see different sources (§7.8: variety across sessions, one anchor within).
+        // A listening-profile session prefers an authentic listening mission as its anchor.
+        val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
+        val rotatedPassage = readingPassages.getOrNull(stintOffset % readingPassages.size.coerceAtLeast(1))
+        val rotatedMission = authenticListeningMissions.getOrNull(stintOffset % authenticListeningMissions.size.coerceAtLeast(1))
+        val anchorPassage = if (prefersListening) readingPassages.firstOrNull() else rotatedPassage
+        val anchorMission = if (prefersListening) rotatedMission else authenticListeningMissions.firstOrNull()
+        val anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        val anchorType = if (anchorPassage != null) "C1ReadingPassage" else "AuthenticListeningMission"
+        val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
 
         val blueprint = DailySessionPlanner.build(
             topic = topic, anchorId = anchorId, anchorType = anchorType, input = input,
             reviewItemIds = orderedSrs.filter { it.isDue }.take(3).map { it.card.id }
         )
 
-        // Map the 7 phases onto the ordered beats. With ≤7 beats each gets one phase;
-        // with more beats, phases repeat after the loop. Beats keep their own content.
-        val phaseSequence = blueprint.phases.map { it.phase }
-        return ordered.mapIndexed { idx, beat ->
-            val phase = phaseSequence.getOrNull(idx) ?: SessionPhase.RETAIN
+        // Assign each beat the phase its content naturally belongs to (§7.9 activity
+        // layouts): a listening beat is labeled HÖREN, a writing beat PRODUZIEREN.
+        // Play order stays the optimizer's EVPM ranking — phases are metadata only and
+        // never change ordering. With one beat per natural phase this reproduces the
+        // Discover → Input → Language → Listen → Produce → Refine → Retain loop.
+        return ordered.map { beat ->
             beat.copy(
-                sessionPhase = phase,
+                sessionPhase = naturalPhase(beat),
                 sessionProfileId = blueprint.profile.id,
                 sessionObjectiveDe = blueprint.objectiveDe,
                 sessionAnchorId = anchorId
             )
         }
+    }
+
+    /** The session phase a beat's content naturally belongs to (§7.9 activity layouts). */
+    private fun naturalPhase(beat: DailySessionBeat): SessionPhase = when (beat.beatType) {
+        DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> SessionPhase.INPUT
+        DailyBeatType.SRS_VOCAB_BURST -> SessionPhase.LANGUAGE
+        DailyBeatType.BLIND_LISTENING_SCENE,
+        DailyBeatType.NATIVE_MEDIA_IMMERSION -> SessionPhase.LISTEN
+        DailyBeatType.SPONTANEOUS_SPEAKING,
+        DailyBeatType.ADAPTIVE_PRODUCTION -> SessionPhase.PRODUCE
+        DailyBeatType.LIVE_TACTICAL_TRANSFER,
+        DailyBeatType.DELAYED_TRANSFER -> SessionPhase.REFINE
+        DailyBeatType.ADAPTIVE_PROBE_BURST -> SessionPhase.RETAIN
     }
 
     private fun cognitiveFitMultiplier(

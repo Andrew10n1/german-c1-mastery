@@ -4,7 +4,7 @@
 
 Source paths below are relative to `app/src/main/java/com/example/`.
 
-**One dark design, four accent themes (§28).** The product is dark-only per owner decision (23 Nov 2026). "Dein Stil" offers four persisted accents — Standard (acid lime `#D5FF55`), BVB (`#EFC93D`), 911 (`#D64B45`), AMG EQ (`#00D2BE`) — that swap only the accent color and selected visual details. They share the same layout, typography, component structure and dark palette; theme changes never alter logo geometry, navigation or content hierarchy. Selection lives in `AccentStyle` (`ui/theme/AccentStyle.kt`), is persisted via SharedPreferences in `MainViewModel`, and is applied over the base palette in `MainActivity`. Optional themed launcher icons use activity aliases.
+**One dark design, four accent themes (§28).** The product is dark-only per owner decision (23 Nov 2026, re-affirmed 25 Nov 2026 when the brief-lived §47.13 light mode was removed; stored "light" preferences migrate to dark). "Dein Stil" offers four persisted accents — Standard (acid lime `#D5FF55`), BVB (`#EFC93D`), 911 (`#D64B45`), AMG EQ (`#00D2BE`) — that swap only the accent color and selected visual details. They share the same layout, typography, component structure and dark palette; theme changes never alter logo geometry, navigation or content hierarchy. Selection lives in `AccentStyle` (`ui/theme/AccentStyle.kt`), is persisted via SharedPreferences in `MainViewModel`, and is applied over the base palette in `MainActivity`. Optional themed launcher icons use activity aliases.
 
 The signature design ("Dark Editorial Intelligence"): a premium German learning magazine crossed with an intelligent coach - not a gamified language app, not a dashboard.
 
@@ -14,7 +14,7 @@ The signature design ("Dark Editorial Intelligence"): a premium German learning 
 - Editorial typography: Spectral serif for article surfaces (headline + reading body via `DsArticleTitle` / `DsReadingBody` in `ui/theme/Type.kt`), modern sans (`SpaceGroteskFamily` / `PlusJakartaSansFamily`) for app chrome, tabular `JetBrainsMonoFamily` numerals for stats/timers.
 - Clean cards, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one glowing primary CTA per screen.
 - Home is one featured daily session, not a metric grid; progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
-- Navigation has five primary destinations — Heute / Entdecken / Sprechen / Fortschritt / Profil — matching master spec §05 (updated 23 Nov 2026).
+- Navigation has five primary destinations — Heute / Entdecken / Üben / Coach / Profil — matching master spec §47; Sprechen and Fortschritt are contextual sub-screens (opened from Üben/Coach).
 - Thin-line icon glyph set (`EqGlyphs`, served via `appIconSet()`).
 
 `GermanC1Theme` provides Material colors, typography, shapes and a `LocalVibePalette` built from `appVibePalette()` in `ui/theme/Color.kt`. All tokens (colors, surfaces, radii, glow) live there; `ui/theme/Theme.kt` provides the theme to Compose. Typography is the single `Typography` in `ui/theme/Type.kt`.

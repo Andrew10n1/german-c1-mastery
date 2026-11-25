@@ -13,9 +13,9 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Dedicated Coach Debrief after every session with six evidence-based feedback elements, a visible "Mein Plan für dich", and Ja/Anpassen/Feedback response
 - Inline "Warum?" rationale on Heute and in-session, built from the real decision feed and beat reasons
 
-### Redesigned navigation and light mode
-- Five destinations: **Heute · Entdecken · Üben · Coach · Profil** (Sprechen/Fortschritt replaced by Üben/Coach)
-- A genuinely designed light mode with Dark / Light / System preference, alongside the four accent themes
+### Redesigned navigation (dark-only)
+- Five destinations: **Heute · Entdecken · Üben · Coach · Profil** (Sprechen/Fortschritt replaced by Üben/Coach; Sprechen is a sub-screen of Üben and Coach, Fortschritt a Coach sub-screen)
+- The app is dark-only: the 24 Nov light-mode requirement (§47.13) was removed again by owner instruction on 25 Nov 2026; stored "light" preferences migrate to dark
 - Premium visuals: theme-aware editorial photography, particle drift, icon chips and progress graphics — reduced-motion aware
 
 ### Feature-review completions
@@ -42,10 +42,10 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - **Heute · Entdecken · Üben · Coach · Profil** — Roadmap stays contextual, not a sixth tab
 - The diagnostic controller auto-selects your next lesson; you tap one button to start
 - Inline **"Warum?"** toggle shows the controller's evidence-backed decision feed on Heute and the beat's reason in-session, without leaving screen
-- Speaking practice lives in the dedicated Sprechen destination and as session beats
+- Speaking practice lives as session beats and in the Sprechen sub-screen (opened from Üben and Coach)
 
 ### Visual-first learning experience
-- Four **accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure. Appearance preference: Dark / Light / System; a genuinely designed light mode was restored 24 Nov 2026 (MASTER-SPEC §47.13), superseding the earlier dark-only decision.
+- Four **accent themes** — Standard (acid lime), BVB (yellow), 911, AMG EQ (cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
@@ -61,7 +61,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 
 ## Architecture
 
-- **Navigation**: Five primary destinations — Heute, Entdecken, Sprechen, Fortschritt, Profil
+- **Navigation**: Five primary destinations — Heute, Entdecken, Üben, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
 - **Theming**: 4 dark accent themes (Standard acid lime, BVB yellow, 911, AMG EQ cyan) with shared layout, typography and component structure; the accent color differs
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
 - **Data**: Room persistence with migration from schema version 3 → 10

@@ -51,6 +51,7 @@ fun CoachHubScreen(
     adaptation: PostSessionAdaptationSummary? = null,
     currentPriorityDe: String = "",
     onOpenDebrief: () -> Unit = {},
+    onOpenProgress: () -> Unit = {},
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
@@ -153,6 +154,7 @@ fun CoachHubScreen(
                             }
                         }
                     }
+                    DsGhostAction(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
                 }
             }
             CoachSection.PLAN -> {

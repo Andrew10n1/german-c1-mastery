@@ -9,12 +9,12 @@ Source paths below are relative to `app/src/main/java/com/example/`.
 Five primary destinations (`MainActivity.topDestinationsFor`):
 
 - **Heute** (`CoachHomeScreen`) — personalized daily home: featured session, adaptive focus, due-review preview, weakness, quick-speaking, prominent resume.
-- **Entdecken** (`ExploreScreen`) — authentic content, saved resources, native article reader.
-- **Sprechen** (`SpeakHomeScreen`) — live roleplay, naturalness coach with mandatory reformulation + transfer, argumentation/discussion and scenario-simulation cards.
-- **Fortschritt** (`FortschrittScreen`) — skills, evidence, weekly progress report, trends.
-- **Profil** (`ProfileScreen`) — themes ("Dein Stil"), learner settings, reminders/quiet hours, privacy/accessibility, data controls.
+- **Entdecken** (`ExploreScreen`) — authentic content, saved resources, native article reader, Thema/Quelle filters (§47.5).
+- **Üben** (`UebenHubScreen`) — skill hub: spontaneous speaking, listening, reading (Lesesaal), writing, grammar (Roadmap), dialogues, and embedded curriculum modules/quizzes.
+- **Coach** (`CoachHubScreen`) — adaptive intelligence center: skill evidence, decision feed, post-session adaptation, mini-paths, finish-date estimate; opens the Coach Debrief.
+- **Profil** (`ProfileScreen`) — appearance ("Dein Stil", accent), learner settings, reminders/quiet hours, privacy/accessibility, data controls.
 
-Contextual routes, not tabs: **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
+Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Üben and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
 
 ## State and actions
 
