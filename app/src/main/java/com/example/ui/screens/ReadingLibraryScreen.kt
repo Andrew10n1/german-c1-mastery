@@ -163,12 +163,15 @@ fun ReadingLibraryScreen(
 
     // Repository loads synchronously from bundled assets; keep honest
     // loading/error frames around it instead of assuming success.
+    // LocalContext is captured before produceState: composable calls
+    // cannot happen inside the try block below.
+    val libraryAppContext = LocalContext.current.applicationContext
     val libraryState: LibraryUiState by produceState<LibraryUiState>(
         initialValue = LibraryUiState.Loading, retryKey
     ) {
         try {
             val passages = passagesOverride
-                ?: C1CurriculumRepository.getInstance(LocalContext.current.applicationContext).getReadingPassages()
+                ?: C1CurriculumRepository.getInstance(libraryAppContext).getReadingPassages()
             value = if (passages.isEmpty()) LibraryUiState.Empty else LibraryUiState.Ready(passages)
         } catch (error: Exception) {
             value = LibraryUiState.Error(error.localizedMessage ?: "Bibliothek konnte nicht geladen werden.")

@@ -2335,10 +2335,10 @@ class MainViewModel internal constructor(
     }
 
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
-        C1CurriculumRepository.getInstance(application).getGoetheSpeakingScenarios()
+        C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios()
 
     fun getMediationScenarios(): List<MediationScenarioItem> =
-        C1CurriculumRepository.getInstance(application).getMediations()
+        C1CurriculumRepository.getInstance(getApplication()).getMediations()
 
     /** AI writing feedback state (item 5). */
     private val _writingFeedbackState = kotlinx.coroutines.flow.MutableStateFlow<
