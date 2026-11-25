@@ -8902,9 +8902,49 @@
   },
   {
    "unitId": "s1-feedback",
-   "title": "Easy German · Arbeitskultur & Rückmeldung im Alltag",
-   "url": "https://www.easygerman.org/podcast/episodes",
-   "task": "Beobachte in einem Straßeninterview oder Gespräch, wann Kritik konkretes Verhalten beschreibt und wann pauschale Urteile mitschwingen."
+   "title": "DLF Kultur Politisches Feuilleton: Feedback-Runden - Der Kult der schoenen Luegen",
+   "url": "https://www.deutschlandfunkkultur.de/feedback-runden-kult-der-schoenen-luegen-100.html",
+   "task": "Hoere den Beitrag von Anne Backhaus. Notiere, wie sie zwischen \"Feedback\" (angenehme Rückmeldung) und \"Kritik\" (sachlich fundierter Hinweis auf konkretes Verhalten) unterscheidet. Leite zwei Merkmale ab, die die Kritik ihrer Kollegin konstruktiv machten, und formuliere selbst eine rueckmeldung nach diesen Kriterien.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2019/08/05/jawohl_chef_ueber_die_kultur_der_kritik_in_deutschen_drk_20190805_1930_a251f45e.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2019/08/05/jawohl_chef_ueber_die_kultur_der_kritik_in_deutschen_drk_20190805_1930_a251f45e.mp3&quot;,&quot;fileSize&quot;:27944838,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2019/08/05/jawohl_chef_ueber_die_kultur_der_kritik_in_deutschen_drk_20190805_1930_a251f45e.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Rückmeldung",
+     "f.",
+     "Feedback ist eher eine angenehme Rueckmeldung als eine Beurteilung."
+    ],
+    [
+     "sachlich fundiert",
+     "",
+     "Die Kollegin kritisierte aufrichtig, sachlich fundiert und klug."
+    ],
+    [
+     "Missstand",
+     "m.",
+     "Kritik weist ruhig und aus gutem Grund auf einen Missstand hin."
+    ],
+    [
+     "auf etwas hinweisen",
+     "",
+     "Auch scharfe Kritik kann ein berechtigter Hinweis sein."
+    ],
+    [
+     "Fehlerkultur",
+     "f.",
+     "Eine positive Fehlerkultur kann Unvollkommenheit voranbringen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Warum war die Kritik der Kollegin fuer die Autorin trotzdem hilfreich?",
+     "Sie war freundlich vorgetragen, aufrichtig, sachlich fundiert und bezog sich auf ein konkretes Verhalten - und half langfristig."
+    ],
+    [
+     "Wie unterscheidet der Beitrag Feedback von Kritik?",
+     "Feedback soll nett sein und immer auch Positives hervorheben; Kritik wird mit Negativem assoziiert, selbst wenn sie berechtigt ist."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s2-register",
@@ -9043,9 +9083,49 @@
   },
   {
    "unitId": "s4-ethics",
-   "title": "Easy German 701 · Aktivismus in Deutschland",
-   "url": "https://www.easygerman.org/podcast/episodes/701",
-   "task": "Fasse die Perspektive des Gastes und eine im Gespräch genannte gesellschaftliche Spannung getrennt zusammen."
+   "title": "DLF Kultur Sein und Streit: Andreas Malm - Mit Sabotage gegen den Klimawandel",
+   "url": "https://www.deutschlandfunkkultur.de/aktivist-philosoph-andreas-malm-sabotage-gegen-klimawandel-100.html",
+   "task": "Hoere das Gespraech. Fasse Malms Position (Sabotage als ethisch legitimes Mittel) und das Dilemma dahinter zusammen: Klimaschutz durch Regelverstoss vs. Gewaltfreiheit und Eigentumsschutz. Nenne eine im Beitrag genannte Gegenposition und eroertere beide Seiten in drei Saetzen mit Konzessionen.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2022/10/16/aktivist_und_oekologe_andreas_malm_mit_sabotage_gegen_drk_20221016_1305_f0eebde9.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2022/10/16/aktivist_und_oekologe_andreas_malm_mit_sabotage_gegen_drk_20221016_1305_f0eebde9.mp3&quot;,&quot;fileSize&quot;:35972224,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2022/10/16/aktivist_und_oekologe_andreas_malm_mit_sabotage_gegen_drk_20221016_1305_f0eebde9.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Sabotage",
+     "f.",
+     "Malm haelt Sabotage fuer ein legitimes Mittel im Klimaschutz."
+    ],
+    [
+     "probat",
+     "",
+     "Blockaden fossiler Anlagen haelt er fuer ein probates Mittel."
+    ],
+    [
+     "Eigentum",
+     "n.",
+     "Aktionen richten sich auch gegen privates Eigentum, etwa SUV-Reifen."
+    ],
+    [
+     "Emission",
+     "f.",
+     "Das reichste Prozent verursacht mehr als doppelt so viele Emissionen wie die aermere Haelfte."
+    ],
+    [
+     "Verstaatlichung",
+     "f.",
+     "Malm fordert die Verstaatlichung von Energiekonzernen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Welche Aktionsform nennt Malm als Beispiel?",
+     "Die \"Reifenloescher\" (Tyre Extinguishers) lassen weltweit Luft aus SUV-Reifen ab, um deren Kauf unattraktiv zu machen."
+    ],
+    [
+     "Wie begruendet Malm Attacken auf fossile Infrastruktur?",
+     "Als Selbstverteidigung: Maschinen, die toeten und zerstoeren, auszuschalten; die Politik schraenke die Klimaschaedlinge nicht konsequent genug ein."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s5-nuance",
@@ -9095,9 +9175,49 @@
   },
   {
    "unitId": "s5-facilitate",
-   "title": "Deutschlandfunk · Streitkultur & Gesprächsleitung",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Beobachte, wie die Moderation unterbricht, Positionen spiegelt und leise Stimmen oder überhörte Einwände zurückholt."
+   "title": "DLF Kultur Politisches Feuilleton: Moderation und Gesprächsführung - Im Zweifel auch mal unhöflich sein",
+   "url": "https://www.deutschlandfunkkultur.de/welche-rolle-haben-moderatoren-in-diskussionen-100.html",
+   "task": "Hoere den Beitrag. Notiere die Aufgaben einer Moderation (Standard setzen, Regelverletzungen adressieren, leise Stimmen schuetzen) und das \"Paradox der Hoeflichkeit\". Uebe zwei konkrete Eingriffsformen, mit denen du eine Runde zurueck auf die Sachebene holst, ohne Vorwuerfe zu machen.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2021/07/15/wie_wir_richtig_streiten_feature_drk_20210715_1930_1a08f133.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2021/07/15/wie_wir_richtig_streiten_feature_drk_20210715_1930_1a08f133.mp3&quot;,&quot;fileSize&quot;:28279689,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2021/07/15/wie_wir_richtig_streiten_feature_drk_20210715_1930_1a08f133.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Moderation",
+     "f.",
+     "Die Instanz, die den Standard von Hoeflichkeit verteidigt, ist die Moderation."
+    ],
+    [
+     "übergriffig",
+     "",
+     "Diskussionen koennen endlos, unstrukturiert oder übergriffig werden."
+    ],
+    [
+     "Affront",
+     "m.",
+     "Das sitzen bleiben beim Totengedenken war ein Affront gegen das ganze Haus."
+    ],
+    [
+     "sich wegducken",
+     "",
+     "Die Landtagspraesidentin duckte sich bei Regelverletzungen weg."
+    ],
+    [
+     "kommunikativer Standard",
+     "m.",
+     "Die Moderation hat den kommunikativen Standard zu sichern."
+    ]
+   ],
+   "quiz": [
+    [
+     "Was ist das Paradox der Moderation laut Beitrag?",
+     "Im Interesse der Hoeflichkeit muss man im Bedarfsfall auch mal unhoeflich werden."
+    ],
+    [
+     "Welches Beispiel fuer das Wegducken einer Präsidentin nennt der Text?",
+     "Landtagspraesidentin Ilse Aigner wollte den Affront beim Totengedenken fuer Walter Luebcke uebersehen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s0-profile",
@@ -9241,9 +9361,49 @@
   },
   {
    "unitId": "s5-revise",
-   "title": "DLF Kultur · Stil, Präzision & Adressatenbezug",
-   "url": "https://www.deutschlandfunkkultur.de/",
-   "task": "Wähle drei umgangssprachliche oder vage Wendungen aus einem O-Ton und überarbeite sie für ein formelles Protokoll."
+   "title": "DLF Kultur Lakonisch Elegant #40: Gutes Reden, schlechtes Reden - ein Talkshow-Talk",
+   "url": "https://www.deutschlandfunkkultur.de/lakonisch-elegant-40-gutes-reden-schlechtes-reden-ein-100.html",
+   "task": "Hoere die Talkrunde. Waehle drei umgangssprachliche oder vage Wendungen aus dem Gespraech (z. B. \"platte Sachen hinschmeissen\", \"Trauerspiel\") und ueberarbeite sie in praezise, adressatengerechte Formulierungen. Achte auf den Registerwechsel zwischen lockerer Talkrunde und Analyse.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2019/07/11/40_gutes_reden_schlechtes_reden_ein_talkshow_talk_drk_20190711_1800_1359d58c.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2019/07/11/40_gutes_reden_schlechtes_reden_ein_talkshow_talk_drk_20190711_1800_1359d58c.mp3&quot;,&quot;fileSize&quot;:46844529,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2019/07/11/40_gutes_reden_schlechtes_reden_ein_talkshow_talk_drk_20190711_1800_1359d58c.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Trauerspiel",
+     "n.",
+     "Fuer Arno Frank war die umstrittene Sendung ein Trauerspiel."
+    ],
+    [
+     "Blattkritik",
+     "f.",
+     "Frank hat die Sendung in einer Blattkritik auseinandergenommen."
+    ],
+    [
+     "Format",
+     "n.",
+     "Das Talk-Format liegt ihm am Herzen, muss aber juengere Zuschauer begeistern."
+    ],
+    [
+     "Erregung",
+     "f.",
+     "Gute Debatten brauchen kluge Gedanken statt Erregung."
+    ],
+    [
+     "überholt",
+     "",
+     "Ferda Ataman findet klassische Talkshows langweilig und ueberholt."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie beurteilt Ferda Ataman klassische Talkshows?",
+     "Langweilig und ueberholt: Man bekommt \"fuenf platte Sachen hingeschmissen\" statt Ideen und kluger Argumente."
+    ],
+    [
+     "Was wuenscht sich Arno Frank vom Talkformat?",
+     "Mehr Experimente mit unterschiedlichen Formaten, nach denen man schlauer ist \"und nicht wuetender oder trauriger\"."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s6-specialist",
