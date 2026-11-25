@@ -123,6 +123,10 @@ fun ExploreScreen(
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
     var selectedTab by remember { mutableStateOf(ExploreTab.ARTIKEL) }
+    // §47.5 editorial filters backed by real source data: Thema (sourceTags)
+    // and Quelle (sourceName). Single-select; null = filter off.
+    var selectedTopic by remember { mutableStateOf<String?>(null) }
+    var selectedSource by remember { mutableStateOf<String?>(null) }
     // In-app study card for video/podcast/reference sources: the curated German
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
@@ -139,7 +143,9 @@ fun ExploreScreen(
         tab = selectedTab,
         format = { it.format },
         isCompleted = { it.url in completedUrls }
-    ).let { list ->
+    ).filter { r -> selectedTopic == null || r.sourceTags.contains(selectedTopic) }
+        .filter { r -> selectedSource == null || r.sourceName == selectedSource }
+        .let { list ->
         // Saved-only items outside the live report appear only under Abgeschlossen.
         if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
     }
@@ -240,6 +246,38 @@ fun ExploreScreen(
                                 palette = palette,
                                 onClick = { selectedTab = tab }
                             )
+                        }
+                    }
+                    // §47.5 second filter row: Thema and Quelle, from real
+                    // source metadata. Shown only when there is something to
+                    // filter by, so curated minimums never show empty chips.
+                    val topicOptions = remember(allResources) {
+                        allResources.flatMap { it.sourceTags }.distinct().sorted()
+                    }
+                    val sourceOptions = remember(allResources) {
+                        allResources.map { it.sourceName }.distinct().sorted()
+                    }
+                    if (topicOptions.isNotEmpty() || sourceOptions.isNotEmpty()) {
+                        androidx.compose.foundation.layout.FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            topicOptions.forEach { topic ->
+                                ExploreFilterPill(
+                                    label = topic,
+                                    selected = selectedTopic == topic,
+                                    palette = palette,
+                                    onClick = { selectedTopic = if (selectedTopic == topic) null else topic }
+                                )
+                            }
+                            sourceOptions.forEach { source ->
+                                ExploreFilterPill(
+                                    label = source,
+                                    selected = selectedSource == source,
+                                    palette = palette,
+                                    onClick = { selectedSource = if (selectedSource == source) null else source }
+                                )
+                            }
                         }
                     }
                     Row(

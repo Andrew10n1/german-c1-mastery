@@ -332,7 +332,8 @@ class MainViewModel internal constructor(
     private val _themeIconEnabled = MutableStateFlow(false)
     val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
 
-    // Appearance (§47.13): Dark / Light / System. System follows Android.
+    // Appearance (§47.13): dark-only identity. The stored preference is hydrated so a
+    // legacy "light" value migrates, but nothing in the UI reads it anymore.
     private val _themeMode = MutableStateFlow(com.example.ui.theme.ThemeMode.SYSTEM)
     val themeMode: StateFlow<com.example.ui.theme.ThemeMode> = _themeMode.asStateFlow()
 
@@ -496,11 +497,6 @@ class MainViewModel internal constructor(
     fun setReducedMotion(enabled: Boolean) {
         _reducedMotion.value = enabled
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REDUCED_MOTION] = enabled } }
-    }
-
-    fun setThemeMode(mode: com.example.ui.theme.ThemeMode) {
-        _themeMode.value = mode
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.THEME_MODE] = mode.id } }
     }
 
     private val _saveRecordingsLocally = MutableStateFlow(true)

@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
@@ -98,8 +97,7 @@ fun GermanC1Theme(
         dockSurface = animateThemeColor(target.dockSurface, "dockSurface")
     )
 
-    val colorScheme = if (target.isDark) {
-        darkColorScheme(
+    val colorScheme = darkColorScheme(
             primary = animatedPalette.primaryAccent,
             onPrimary = animatedPalette.onPrimaryAccent,
             primaryContainer = animatedPalette.primaryAccent.copy(alpha = 0.22f),
@@ -124,33 +122,6 @@ fun GermanC1Theme(
             onSurfaceVariant = animatedPalette.textSecondary,
             outline = animatedPalette.borderStroke
         )
-    } else {
-        lightColorScheme(
-            primary = animatedPalette.primaryAccent,
-            onPrimary = animatedPalette.onPrimaryAccent,
-            primaryContainer = animatedPalette.primaryAccent.copy(alpha = 0.12f),
-            onPrimaryContainer = animatedPalette.primaryAccent,
-            secondary = animatedPalette.secondaryAccent,
-            onSecondary = animatedPalette.onSecondaryAccent,
-            secondaryContainer = animatedPalette.secondaryAccent.copy(alpha = 0.12f),
-            onSecondaryContainer = animatedPalette.textPrimary,
-            tertiary = animatedPalette.tertiaryAccent,
-            onTertiary = Color.White,
-            tertiaryContainer = animatedPalette.tertiaryAccent.copy(alpha = 0.12f),
-            onTertiaryContainer = animatedPalette.textPrimary,
-            error = animatedPalette.warningRed,
-            onError = Color.White,
-            errorContainer = animatedPalette.warningRed.copy(alpha = 0.12f),
-            onErrorContainer = animatedPalette.warningRed,
-            background = animatedPalette.canvasBg,
-            onBackground = animatedPalette.textPrimary,
-            surface = animatedPalette.cardSurface,
-            onSurface = animatedPalette.textPrimary,
-            surfaceVariant = animatedPalette.elevatedSurface,
-            onSurfaceVariant = animatedPalette.textSecondary,
-            outline = animatedPalette.borderStroke
-        )
-    }
 
     CompositionLocalProvider(LocalVibePalette provides animatedPalette) {
         MaterialTheme(

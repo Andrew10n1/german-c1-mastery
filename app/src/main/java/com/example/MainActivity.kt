@@ -172,14 +172,8 @@ class MainActivity : ComponentActivity() {
             // Dein Stil: accent swap only, applied over the base palette
             val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
             val reducedMotion by rootViewModel.reducedMotion.collectAsStateWithLifecycle()
-            val themeMode by rootViewModel.themeMode.collectAsStateWithLifecycle()
-            val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
-            val useDark = when (themeMode) {
-                com.example.ui.theme.ThemeMode.DARK -> true
-                com.example.ui.theme.ThemeMode.LIGHT -> false
-                com.example.ui.theme.ThemeMode.SYSTEM -> systemDark
-            }
-            GermanC1Theme(darkTheme = useDark, reducedMotion = reducedMotion) {
+            // Dark-only design: system light mode never inverts the app identity.
+            GermanC1Theme(darkTheme = true, reducedMotion = reducedMotion) {
                 val basePalette = LocalVibePalette.current
                 val styledPalette = remember(basePalette, accentStyle) {
                     val accent = accentStyle.accent
@@ -840,7 +834,6 @@ fun GermanC1AppRoot(
                         val reviewFrequencyDays by viewModel.reviewFrequencyDays.collectAsStateWithLifecycle()
                         val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
                         val reducedMotion by viewModel.reducedMotion.collectAsStateWithLifecycle()
-                        val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
                         val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
                         val premiumUnlocked by viewModel.premiumUnlocked.collectAsStateWithLifecycle()
@@ -889,8 +882,6 @@ fun GermanC1AppRoot(
                                 themeIconEnabled = themeIconEnabled,
                                 themeIconError = themeIconError,
                                 onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
-                                themeMode = themeMode,
-                                onSelectThemeMode = viewModel::setThemeMode,
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,
                                 onRemoveSavedWord = viewModel::removeSavedWord,
