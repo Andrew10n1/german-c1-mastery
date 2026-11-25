@@ -6,7 +6,7 @@
 
 ## Finding
 
-**Updated 25 Nov 2026 (Instinct) after the c1x + stage-unit curation: 15 of 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
+**Updated 25 Nov 2026 (Instinct) after the full curation pass: all 36 units** now have media-linked `keyTerms` derived from reviewed transcripts:
 
 | Unit | Media | Source | keyTerms | Transcript reviewed |
 |------|-------|--------|----------|---------------------|
@@ -26,6 +26,27 @@
 | `s6-checkpoint` | Podcast | DW Top-Thema · Erinnern an den Holocaust | `die Erinnerungskultur`, `der Zeitzeuge / die Zeitzeugin`, `die historische Quelle`, `die Ausgrenzung`, `der Antisemitismus` | Yes (`reviewed_transcript`) |
 | `s6-general` | Podcast | DW Top-Thema · Was der Dackel über deutsche Geschichte erzählt | `unverwechselbar`, `die Rasse`, `die Karikatur`, `stellvertretend`, `heiter` | Yes (`reviewed_transcript`) |
 | `s6-retention` | Podcast | DW Top-Thema · Ehrenamtliche Bürgermeister am Limit | `ehrenamtlich`, `die Anfeindung`, `die Gestaltungsmöglichkeit`, `ein Amt niederlegen`, `die Anerkennung` | Yes (`reviewed_transcript`) |
+| `s3-disagree` | Podcast | DLF Kultur · Michel Friedman über Streitkultur | `die Konsensgesellschaft`, `der Sachstreit`, `monologisieren`, `etwas darlegen`, `Luft nach oben` | Yes (`reviewed_transcript`) |
+| `s3-deescalate` | Podcast | DLF Kultur · Streitkultur in der Krise | `die Diffamierung`, `die Empörungskultur`, `gegenhalten`, `der Niedergang`, `der Diskurs` | Yes (`reviewed_transcript`) |
+| `s3-negotiate` | Podcast | DLF Kultur · Matthias Schranner | `die Verhandlungsmacht`, `die Zielsetzung`, `der verdeckte Ermittler`, `die Geiselnahme`, `sich aus der Ruhe bringen lassen` | Yes (`reviewed_transcript`) |
+| `s5-nuance` | Podcast | DLF Kultur · Mundarten in Deutschland | `die Mundart`, `der Ortsdialekt`, `die Standardsprache`, `die Sprachvariation`, `sich annähern` | Yes (`reviewed_transcript`) |
+| `s4-ethics` | Podcast | DLF Kultur · Andreas Malm (Sabotage/Klimawandel) | `die Sabotage`, `probat`, `das Eigentum`, `die Emission`, `die Verstaatlichung` | Yes (`reviewed_transcript`) |
+| `s1-feedback` | Podcast | DLF Kultur · Feedback-Runden (Kult der schönen Lügen) | `die Rückmeldung`, `sachlich fundiert`, `der Missstand`, `auf etwas hinweisen`, `die Fehlerkultur` | Yes (`reviewed_transcript`) |
+| `s5-facilitate` | Podcast | DLF Kultur · Moderation und Gesprächsführung | `die Moderation`, `übergriffig`, `der Affront`, `sich wegducken`, `der kommunikative Standard` | Yes (`reviewed_transcript`) |
+| `s5-revise` | Podcast | DLF Kultur · Lakonisch Elegant #40 | `das Trauerspiel`, `die Blattkritik`, `das Format`, `die Erregung`, `überholt` | Yes (`reviewed_transcript`) |
+| `s2-mediate` | Podcast | DLF Kultur · Polarisierte Gesellschaft (Wortwechsel) | `die Freund-Feind-Logik`, `das In-Frage-Stellen`, `der Konsens`, `die Gesprächskultur`, `aushalten` | Yes (`reviewed_transcript`) |
+| `s4-challenge` | Podcast | DLF Kultur · David Graeber (Bullshit-Jobs) | `das Grundeinkommen`, `der Lakai`, `der Flickschuster`, `der Vordenker`, `der Bullshit-Job` | Yes (`reviewed_transcript`) |
+| `s2-register` | Podcast | DLF Kultur · Integration op Platt | `das Plattdeutsch`, `verwässern`, `der Dialektsprecher`, `befördern`, `die These` | Yes (`reviewed_transcript`) |
+| `s3-agree` | Podcast | DLF Kultur · Was macht einen guten Kompromiss aus? | `der Kompromiss`, `eskalieren`, `das Pokerface`, `strittig`, `die Zusage` | Yes (`reviewed_transcript`) |
+| `s1-justify` | Podcast | DLF Kultur · Klimaproteste (Ruf nach härteren Strafen) | `der Nachdruck`, `die Blockade`, `das Dilemma`, `der Zielkonflikt`, `die Abwägung` | Yes (`reviewed_transcript`) |
+| `s2-summarise` | Podcast | DLF Kultur · Guter Streit, schlechter Streit | `die Essenz`, `verrohen`, `der Gesichtsverlust`, `ausloten`, `der Konsens` | Yes (`reviewed_transcript`) |
+| `s0-repair` | Podcast | DLF Kultur · Ost-West-Gespräch (Streitkultur) | `ergebnisoffen`, `gekränkt`, `der Diskurs`, `deprimiert`, `ermüdet` | Yes (`reviewed_transcript`) |
+| `s1-explain` | Podcast | SWR Das Wissen · Fakt oder Fake | `die Desinformation`, `der Faktencheck`, `das Faktenforum`, `das Gerücht`, `entlarven` | Yes (`reviewed_transcript`) |
+| `s1-uncertainty` | Podcast | SWR2 Wissen · Die Psychologie des Vergessens | `das Gedächtnis`, `das hypermestikale Syndrom`, `rekapitulieren`, `unvorhersehbar`, `die Zwangsstörung` | Yes (`reviewed_transcript`) |
+| `s0-retrieve` | Podcast | SWR2 Wissen · Mit Mentoring zum Schulerfolg | `das Mentoring`, `benachteiligt`, `das Vorbild`, `das Zutrauen`, `die Leseförderung` | Yes (`reviewed_transcript`) |
+| `s4-present` | Podcast | SWR Das Wissen · Femizide verhindern | `der Femizid`, `die Gewaltprävention`, `psycho-edukativ`, `die Täterarbeit`, `sich ankündigen` | Yes (`reviewed_transcript`) |
+| `s6-specialist` | Podcast | DW Top-Thema · El Niño / Korallen | `das Klimaphänomen`, `die Koralle`, `rekonstruieren`, `die Korallenbleiche`, `vorindustriell` | Yes (`reviewed_transcript`) |
+| `s5-spontaneous` | Podcast | DLF Kultur · Korbinian Frenzel (Studio 9) | `die Einordnung`, `die Haltung`, `entschleunigt`, `der Lückenfüller`, `die Substanz` | Yes (`reviewed_transcript`) |
 
 The 3 curated Explore videos (`assets/c1_video_transcripts.json`) were replaced 25 Nov 2026 (Instinct): the original ZDFheute short clips had no caption tracks at all (verified via the ZDF ptmd API), so they were substituted with 3 ZDF Global-Politix explainers (Zölle, China 2049, Argentinien) whose German tracks were fetched with the tier-1 tooling and reviewed; all three are now `reviewed_transcript` with `transcriptVtt` embedded and serve tap-to-practice. Note: the ZDF tracks are reviewed auto-captions (minor name-spelling noise remains, e.g. "Millet" for Milei).
 

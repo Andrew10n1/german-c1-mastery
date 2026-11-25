@@ -90,3 +90,12 @@ gelesen, keyTerms aus dem DW-Glossar, quiz mit Antworten aus dem Text):
 - s6-general → „Was der Dackel ueber deutsche Geschichte erzaehlt"
 - s6-retention → „Ehrenamtliche Buergermeister am Limit"
 Stand: 15 von 36 Lektionen haben gepruefte Episoden (Instinct).
+
+## Abschluss (2026-11-25, Instinct): Alle 36 Hoer-Lektionen kuratiert
+Die verbliebenen 21 Units wurden mit konkreten, transkriptgeprueften Episoden
+versehen (DLF Kultur x12, SWR/SWR2 Wissen x4, DW Top-Thema x1, weitere 4 DLF):
+jede Episode wurde gelesen, keyTerms stammen aus dem Text bzw. dem DW-Glossar,
+quiz-Antworten sind im Transkript belegt. Ersetzungen dokumentiert: s4-ethics
+und s5-nuance (Easy German 701/702, Transkripte paywall-geschuetzt) durch
+themagleiche DLF-Kultur-Episoden; SWR-Eintraege verlinken Manuskript-Seiten.
+Audit-Dokument: docs/content/media-linked-vocabulary-audit.md (36/36).
