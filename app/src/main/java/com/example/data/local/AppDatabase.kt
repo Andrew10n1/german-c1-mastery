@@ -39,9 +39,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AuthenticLessonStageEntity::class,
         SavedWordSenseEntity::class,
         CachedArticleBodyEntity::class,
-        StoryArcProgressEntity::class
+        StoryArcProgressEntity::class,
+        ContentAssetEntity::class,
+        ContentAssetUsageEntity::class
     ],
-    version = 20,
+    version = 21,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -49,6 +51,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun authenticLessonDao(): AuthenticLessonDao
     abstract fun savedVocabularyDao(): SavedVocabularyDao
     abstract fun cachedArticleDao(): CachedArticleDao
+    abstract fun contentAssetDao(): ContentAssetDao
 
     companion object {
         @Volatile
@@ -444,6 +447,40 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_20_21 = object : Migration(20, 21) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS content_assets (
+                    sourceUrl TEXT NOT NULL PRIMARY KEY,
+                    assetId TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    sourceName TEXT NOT NULL,
+                    stage TEXT NOT NULL,
+                    extractionJson TEXT NOT NULL,
+                    objectivesJson TEXT NOT NULL,
+                    tasksJson TEXT NOT NULL,
+                    validationJson TEXT NOT NULL,
+                    qualityScore INTEGER NOT NULL,
+                    qualityState TEXT NOT NULL,
+                    usageCount INTEGER NOT NULL,
+                    lastUsedAt INTEGER NOT NULL,
+                    discoveredAt INTEGER NOT NULL,
+                    updatedAt INTEGER NOT NULL
+                )""".trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_content_assets_stage ON content_assets(stage)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_content_assets_lastUsedAt ON content_assets(lastUsedAt)")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS content_asset_usages (
+                    usageId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    assetId TEXT NOT NULL,
+                    epochDay INTEGER NOT NULL,
+                    sessionKind TEXT NOT NULL,
+                    usedAt INTEGER NOT NULL
+                )""".trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_content_asset_usages_assetId ON content_asset_usages(assetId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_content_asset_usages_epochDay ON content_asset_usages(epochDay)")
+            }
+        }
+
         private val MIGRATION_19_20 = object : Migration(19, 20) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""CREATE TABLE IF NOT EXISTS story_arc_progress (
@@ -473,7 +510,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_16_17,
             MIGRATION_17_18,
             MIGRATION_18_19,
-            MIGRATION_19_20
+            MIGRATION_19_20,
+            MIGRATION_20_21
         )
 
         fun getInstance(context: Context): AppDatabase {

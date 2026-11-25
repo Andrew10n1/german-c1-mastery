@@ -217,7 +217,9 @@ class DiagnosticController(
     private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
     private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
     private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
-    private val savedVocabularyDao: SavedVocabularyDao? = null
+    private val savedVocabularyDao: SavedVocabularyDao? = null,
+    private val contentAssetDao: com.example.data.local.ContentAssetDao? = null,
+    private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null
 ) {
     constructor(
         context: Context,
@@ -244,13 +246,19 @@ class DiagnosticController(
             )
         } catch (e: Exception) {
             null
-        }
+        },
+        contentAssetDao = database.contentAssetDao(),
+        cachedArticleDao = database.cachedArticleDao()
     )
 
     val authenticLessons = lessonDao?.observeLessons()
         ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonEntity>())
     val authenticLessonStages = lessonDao?.observeStages()
         ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonStageEntity>())
+
+    private val contentAssetStore = lazy {
+        contentAssetDao?.let { com.example.domain.engine.ContentAssetStore(it) }
+    }
 
     /** Called by the app state owner, not by synchronous queue projection. */
     suspend fun prepareAuthenticLesson(state: MasterControlState, generate: Boolean = false): com.example.data.local.AuthenticLessonEntity? {
@@ -266,6 +274,7 @@ class DiagnosticController(
                 enrichedArticleResources(), WeeklyRhythm.focusSkillsForEpochDay(day), day
             )
             if (todaysArticle != null) {
+                ingestReusableAsset(todaysArticle, day, "ARTICLE_TRACK")
                 // Warm the imagery write-back cache so the synchronous queue
                 // projection can render the publisher's own hero image with
                 // credit. Failures leave the honest icon-band fallback.
@@ -277,6 +286,9 @@ class DiagnosticController(
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
             day, brief, System.currentTimeMillis()) ?: return null
+        curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }?.let { mission ->
+            ingestMissionAsset(mission, day)
+        }
         if (!generate) return lesson
         val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId } ?: return lesson
         return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
@@ -284,6 +296,46 @@ class DiagnosticController(
 
     suspend fun beginAuthenticLessonStage(lessonId: String, stageId: String): Boolean =
         lessonDao?.activateNext(lessonId, stageId) != null
+
+    /** Content pipeline: discovery -> validation -> reusable asset, recorded as used by this day. */
+    private suspend fun ingestReusableAsset(
+        resource: com.example.data.resource.GermanLearningResource,
+        epochDay: Long,
+        sessionKind: String
+    ) {
+        val body = try { cachedArticleDao?.get(resource.url)?.body } catch (_: Exception) { null }
+        val store = contentAssetStore.value ?: return
+        val asset = try {
+            store.ingest(resource, body, WeeklyRhythm.focusSkillsForEpochDay(epochDay))
+        } catch (_: Exception) { null } ?: return
+        try { store.recordUsage(asset, epochDay, sessionKind) } catch (_: Exception) { }
+    }
+
+    /** Mission sources enter the same reusable library through their external URL. */
+    private suspend fun ingestMissionAsset(
+        mission: com.example.domain.model.AuthenticListeningMission,
+        epochDay: Long
+    ) {
+        if (!mission.authenticityVerified) return
+        val resource = com.example.data.resource.GermanLearningResource(
+            id = "mission-" + mission.id,
+            title = mission.title,
+            sourceName = mission.sourceName,
+            url = mission.externalUrl,
+            format = com.example.data.resource.GermanResourceFormat.PODCAST,
+            summaryDe = mission.listeningConditions,
+            publishedAt = null,
+            relatedSkills = setOf(
+                com.example.domain.model.C1SkillDomain.LISTENING,
+                com.example.domain.model.C1SkillDomain.SPEAKING,
+                com.example.domain.model.C1SkillDomain.WRITING
+            ),
+            accessNoteDe = mission.listeningConditions,
+            sourceTextContextDe = mission.contextTrack.name,
+            podcastFeedId = mission.podcastFeedId
+        )
+        ingestReusableAsset(resource, epochDay, "LISTENING_MISSION")
+    }
 
     private val lessonAssessmentMutex = kotlinx.coroutines.sync.Mutex()
     private val pilotRetentionLock = lessonAssessmentMutex // placeholder
@@ -964,6 +1016,12 @@ class DiagnosticController(
         val generatedPlan = AdaptiveRemediationPlanner.createPlan(skillEvidence)
         val remediationPlan = activeAdaptiveTask?.let(AdaptiveRemediationPlanner::toPlan)
             ?: generatedPlan?.takeUnless { unresolvedMistakes.isNotEmpty() && it.evidenceCount == 0 }
+        val learnerEvidenceReport = LearnerEvidenceEngine.build(
+            observations = learningObservations,
+            mistakes = mistakes,
+            nowMillis = now,
+            plannedSkillMix = remediationPlan?.skill?.let { listOf(it) } ?: emptyList()
+        )
         val activeProductionPrompts = activeAdaptiveTask?.let { task ->
             adaptiveTaskPrompts
                 .filter {
@@ -1686,6 +1744,20 @@ class DiagnosticController(
             commanderConfig = commanderOverride,
             decisionFeed = decisionFeed,
             skillEvidence = skillEvidence,
+            learnerEvidenceReport = learnerEvidenceReport,
+            contentLibrarySummary = run {
+                val dao = contentAssetDao ?: return@run null
+                val assets = try { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } } catch (_: Exception) { null } ?: return@run null
+                ContentAssetPipeline.ContentAssetLibrarySummary(
+                    readyCount = assets.size,
+                    assets = assets.take(5).map {
+                ContentAssetPipeline.ContentAssetLibrarySummary.Entry(
+                            title = it.title, sourceName = it.sourceName,
+                            qualityScore = it.qualityScore, usageCount = it.usageCount
+                        )
+                    }
+                )
+            },
             remediationPlan = remediationPlan,
             activeAdaptiveTask = activeAdaptiveTask,
             activeAdaptiveProductionPrompts = activeProductionPrompts,

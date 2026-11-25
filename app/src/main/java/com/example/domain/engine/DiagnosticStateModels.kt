@@ -305,6 +305,9 @@ data class MasterControlState(
     val commanderConfig: CommanderOverrideConfig = CommanderOverrideConfig(),
     val decisionFeed: List<ControllerDecisionEvent> = emptyList(),
     val skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
+    /** Longitudinal evidence answers for the coach's seven questions (spec 25 Nov 2026). */
+    val learnerEvidenceReport: LearnerEvidenceEngine.LearnerEvidenceReport? = null,
+    val contentLibrarySummary: ContentAssetPipeline.ContentAssetLibrarySummary? = null,
     /** Per-pillar exam-readiness forecast: mastery minus uncertainty discount. */
     val pillarReadiness: List<PillarReadiness> = emptyList(),
     val remediationPlan: AdaptiveRemediationPlan? = null,

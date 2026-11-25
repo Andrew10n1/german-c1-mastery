@@ -471,6 +471,8 @@ fun GermanC1AppRoot(
                         )
                         com.example.ui.screens.CoachHubScreen(
                             skillEvidence = skillEvidence,
+                            learnerEvidenceReport = controlState?.learnerEvidenceReport,
+                            contentLibrarySummary = controlState?.contentLibrarySummary,
                             decisionFeed = decisionFeed,
                             adaptation = adaptation,
                             currentPriorityDe = priority,

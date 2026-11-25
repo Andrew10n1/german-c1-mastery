@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -34,6 +35,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -193,6 +197,7 @@ fun SessionPlayerScreen(
     val scrollState = rememberScrollState()
 
     val reducedMotion = LocalReducedMotion.current
+    val haptic = LocalHapticFeedback.current
 
     ThemedSessionWrapper(
         controlState = controlState,
@@ -336,9 +341,27 @@ fun SessionPlayerScreen(
                                     ),
                                     label = "beatTransition"
                                 ) { beatForRender ->
+                                    // Directional read: each new phase enters from the
+                                    // right and settles — the session moves forward.
+                                    // Reduced motion: no offset, straight crossfade.
+                                    val slide = remember(beatForRender) {
+                                        Animatable(if (reducedMotion) 0f else 1f)
+                                    }
+                                    LaunchedEffect(beatForRender) {
+                                        if (!reducedMotion) {
+                                            slide.animateTo(
+                                                0f,
+                                                tween(durationMillis = 420, easing = FastOutSlowInEasing)
+                                            )
+                                        }
+                                    }
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
+                                            .graphicsLayer {
+                                                translationX = slide.value * 28.dp.toPx()
+                                                alpha = 1f - 0.3f * slide.value
+                                            }
                                             .particleDrift(
                                                 color = palette.goldAccent,
                                                 count = 8,
@@ -370,6 +393,8 @@ fun SessionPlayerScreen(
                                             postSessionAdaptation = postSessionAdaptation,
                                             onBeatCompleted = { beatId, beatType ->
                                                 onBeatCompleted(beatId, beatType)
+                                                // Tactile confirmation: the phase is done.
+                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 advanceToNextSector()
                                             },
                                             onRecordReadingResult = onRecordReadingResult,

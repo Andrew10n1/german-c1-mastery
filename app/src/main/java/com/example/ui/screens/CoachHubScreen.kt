@@ -21,7 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.domain.engine.ContentAssetPipeline
 import com.example.domain.engine.ControllerDecisionEvent
+import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.ds.DsCard
@@ -47,6 +49,8 @@ import com.example.ui.theme.particleDrift
 @Composable
 fun CoachHubScreen(
     skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
+    learnerEvidenceReport: LearnerEvidenceEngine.LearnerEvidenceReport? = null,
+    contentLibrarySummary: ContentAssetPipeline.ContentAssetLibrarySummary? = null,
     decisionFeed: List<ControllerDecisionEvent> = emptyList(),
     adaptation: PostSessionAdaptationSummary? = null,
     currentPriorityDe: String = "",
@@ -155,6 +159,64 @@ fun CoachHubScreen(
                         }
                     }
                     DsGhostAction(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
+                }
+                // Reusable content library (spec 6.5): validated authentic assets,
+                // reused across sessions instead of disposable day content.
+                contentLibrarySummary?.let { library ->
+                    if (library.readyCount > 0) {
+                        DsCard {
+                            DsSectionHeader(title = "INHALTSBIBLIOTHEK")
+                            Text(
+                                "${library.readyCount} geprüfte ${if (library.readyCount == 1) "Quelle" else "Quellen"} werden in mehreren Sitzungen wiederverwendet.",
+                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                            )
+                            library.assets.forEach { asset ->
+                                Text(
+                                    "• ${asset.title} — ${asset.sourceName} (Qualität ${asset.qualityScore}, ${asset.usageCount}× genutzt)",
+                                    style = MaterialTheme.typography.bodySmall, color = palette.textPrimary
+                                )
+                            }
+                        }
+                    }
+                }
+                // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
+                // seven questions, each with the evidence behind the claim.
+                learnerEvidenceReport?.let { report ->
+                    if (!report.insufficientData) {
+                        DsCard {
+                            DsSectionHeader(title = "WAS DIE EVIDENZ SAGT")
+                            if (report.struggles.isNotEmpty()) {
+                                Text("Womit du kämpfst", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                                report.struggles.take(2).forEach {
+                                    Text("• ${it.answerDe}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                    Text(it.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                                }
+                            }
+                            report.diagnosis?.let {
+                                Text("Wissenslücke oder Abruf?", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                                Text(it.answerDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                Text(it.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                            if (report.recurringMistakes.isNotEmpty()) {
+                                Text("Wiederkehrende Fehler", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                                report.recurringMistakes.forEach {
+                                    Text("• ${it.answerDe}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                    Text(it.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                                }
+                            }
+                            if (report.improvements.isNotEmpty()) {
+                                Text("Letzte 30 Tage besser geworden", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                                report.improvements.take(2).forEach {
+                                    Text("• ${it.answerDe}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                }
+                            }
+                            report.stopPracticing?.let {
+                                Text("Weniger üben", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                                Text(it.answerDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                Text(it.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                        }
+                    }
                 }
             }
             CoachSection.PLAN -> {

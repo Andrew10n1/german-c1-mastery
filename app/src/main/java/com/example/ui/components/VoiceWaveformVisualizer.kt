@@ -99,31 +99,42 @@ fun LiveMicrophoneWaveformCanvas(
         label = "micPhase"
     )
 
-    Canvas(modifier = modifier.fillMaxWidth().height(44.dp)) {
-        val barCount = 18
+    Canvas(modifier = modifier.fillMaxWidth().height(56.dp)) {
+        val barCount = 22
         val spacing = size.width / barCount
-        val barWidth = (spacing * 0.50f).coerceIn(4f, 10f)
+        val barWidth = (spacing * 0.46f).coerceIn(3f, 9f)
+        val centerY = size.height / 2f
 
         for (i in 0 until barCount) {
+            // Per-bar envelope keeps the silhouette organic, not a straight sine.
+            val envelope = 0.55f + 0.45f * sin(i * 1.7f)
             val wave = sin(phase + i * 0.45f)
             val baseAmp = if (isListening) {
-                0.22f + (rmsLevel * 0.70f) * abs(wave)
+                0.22f + (rmsLevel * 0.70f) * abs(wave) * envelope
             } else {
-                0.12f + 0.08f * (i % 3) / 2f
+                // Idle: a slow breathing line, clearly "ready", not "recording".
+                0.10f + 0.05f * (sin(phase * 0.6f + i * 0.8f) + 1f) / 2f
             }
-            val barHeight = (size.height * baseAmp.coerceIn(0.12f, 0.95f))
+            val barHeight = (size.height * baseAmp.coerceIn(0.06f, 0.95f))
             val x = i * spacing + spacing / 2f
-            val yStart = (size.height - barHeight) / 2f
-            val yEnd = yStart + barHeight
+            val yStart = centerY - barHeight / 2f
+            val yEnd = centerY + barHeight / 2f
 
             drawLine(
-                color = if (isListening) accentColor else accentColor.copy(alpha = 0.35f),
+                color = if (isListening) accentColor else accentColor.copy(alpha = 0.30f),
                 start = Offset(x, yStart),
                 end = Offset(x, yEnd),
                 strokeWidth = barWidth,
                 cap = StrokeCap.Round
             )
         }
+        // Center guide: the "rest line" both halves mirror around.
+        drawLine(
+            color = accentColor.copy(alpha = 0.12f),
+            start = Offset(0f, centerY),
+            end = Offset(size.width, centerY),
+            strokeWidth = 1f
+        )
     }
 }
 

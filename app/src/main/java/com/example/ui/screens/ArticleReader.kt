@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,6 +52,8 @@ import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.example.ui.components.TopicImageWithCredit
 
 /**
@@ -312,17 +316,42 @@ fun ArticleReaderOverlay(
                                 }
                             }
                         )
-                        // Every paragraph its own card: no viewport is a page of prose
-                        paragraphs.drop(1).forEach { paragraph ->
-                            DsCard {
+                        // Annotated-reader flow: continuous prose, no card chrome.
+                        // Each paragraph carries a thin margin rail (the annotation
+                        // track) so the eye reads one column, not a stack of boxes.
+                        paragraphs.drop(1).forEachIndexed { index, paragraph ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .padding(top = 8.dp)
+                                        .size(width = 3.dp, height = 44.dp)
+                                        .background(
+                                            palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f),
+                                            RoundedCornerShape(2.dp)
+                                        )
+                                )
                                 TappableGermanText(
                                     text = paragraph,
                                     onWordTapped = tap,
+                                    modifier = Modifier.weight(1f),
                                     style = bodyStyle.copy(
                                         fontSize = bodyStyle.fontSize * 1.06f * textScale,
                                         lineHeight = bodyStyle.lineHeight * 1.1f * textScale
                                     ),
                                     color = palette.textPrimary
+                                )
+                            }
+                            if (index == 0) {
+                                // Section marker between lede and body: a quiet rule,
+                                // not a heading — the text is the lesson.
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(0.28f)
+                                        .height(1.dp)
+                                        .background(palette.textSecondary.copy(alpha = 0.35f))
                                 )
                             }
                         }
