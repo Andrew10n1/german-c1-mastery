@@ -3,8 +3,10 @@ package com.example.ui.screens
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -13,6 +15,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachFeedback
+import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.CoachPlanKind
 import com.example.domain.model.C1Pillar
@@ -222,5 +225,49 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
+    }
+
+    @Test
+    fun debrief_restoredAfterRestart_showsSavedAnswer_notTheQuestionAgain() {
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Sprachgefühl · Sprechfokus",
+            durationMinutes = 14,
+            feedback = CoachFeedback(
+                strength = "Wortschatz-Nuancen sauber getroffen",
+                weakness = "Konnektoren im Schreiben",
+                pattern = "Doppelte Nominalisierungen",
+                correction = "deshalb statt aus diesem Grund",
+                retention = "stabil",
+                action = "Morgen: Konnektoren variieren"
+            ),
+            plan = listOf(CoachPlanItem(CoachPlanKind.MORE_WRITING, "Wiederholung", "12 Karten fällig")),
+            assessedSkills = listOf(C1SkillDomain.READING),
+            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus"
+        )
+        // What MainViewModel restores from DataStore after process death.
+        val saved = CoachFeedbackRequest(
+            recordedAtMs = 1_700_000_000_000L,
+            accepted = false,
+            requestedChanges = listOf("mehr Sprechen", "kürzere Sessions")
+        )
+        compose.setContent {
+            GermanC1Theme {
+                CoachDebriefScreen(
+                    debrief = debrief,
+                    onAccept = {},
+                    onAdjust = {},
+                    onDisagree = {},
+                    onClose = {},
+                    savedResponse = saved
+                )
+            }
+        }
+        compose.onNodeWithText("Anpassung gespeichert: mehr Sprechen, kürzere Sessions")
+            .performScrollTo().assertExists()
+        compose.onAllNodesWithText("Ja, klingt gut").assertCountEquals(0)
+
+        compose.onNodeWithText("Antwort ändern").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertExists()
     }
 }

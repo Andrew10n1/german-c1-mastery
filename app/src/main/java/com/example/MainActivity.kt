@@ -723,7 +723,9 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_DEBRIEF) {
                         val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
-                        val debrief = adaptation?.coachDebrief
+                        val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
+                        val debrief = adaptation?.coachDebrief ?: restoredDebrief
+                        val savedResponse = viewModel.lastCoachResponse
                         if (debrief != null) {
                             com.example.ui.screens.CoachDebriefScreen(
                                 debrief = debrief,
@@ -731,7 +733,8 @@ fun GermanC1AppRoot(
                                 onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
                                 onClose = { popOrGoHome() },
-                                adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe
+                                adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
+                                savedResponse = savedResponse
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.

@@ -330,6 +330,10 @@ class MainViewModel internal constructor(
     private val _lastCoachDebrief = MutableStateFlow<CoachDebrief?>(null)
     val lastCoachDebrief: StateFlow<CoachDebrief?> = _lastCoachDebrief.asStateFlow()
 
+    /** The learner's latest debrief answer, restored with the persisted requests. */
+    val lastCoachResponse: CoachFeedbackRequest?
+        get() = _coachFeedbackRequests.value.maxByOrNull { it.recordedAtMs }
+
     /** LearningInsightEngine output for the Fortschritt screen (wired 25 Nov 2026). */
     val learningInsights: StateFlow<LearningInsightEngine.WeeklyReport> = combine(
         learningObservations,
@@ -2663,12 +2667,19 @@ class MainViewModel internal constructor(
         plannedDurationMinutes: Int
     ) {
         viewModelScope.launch {
+            // Pillars the finished session actually drilled: they anchor the
+            // "anderes Thema" demotion for tomorrow's plan (§7.19).
+            val lastPillars = controlState.value?.dailySessionQueue
+                ?.map { it.targetPillar }
+                ?.toSet()
+                ?: emptySet()
             val summary = diagnosticController.concludeDailyStintAndAdapt(
                 completedSectorsCount = completedSectorsCount,
                 nextStintOffset = stintOffsetFlow.value + 1,
                 sessionStartedAtMs = sessionStartedAtMs,
                 plannedDurationMinutes = plannedDurationMinutes,
-                coachFeedbackRequests = _coachFeedbackRequests.value
+                coachFeedbackRequests = _coachFeedbackRequests.value,
+                lastSessionPillars = lastPillars
             )
             _postSessionAdaptation.value = summary
             summary.coachDebrief?.let { debrief ->

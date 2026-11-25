@@ -35,6 +35,11 @@ data class OptimizedStintPlan(
  */
 object StintSequenceOptimizer {
 
+    // "anderes Thema" demotion weight: large enough to push the repeated pillars'
+    // beats below fresh ones in EVPM order, small enough to never beat a hard
+    // mistake-repair boost (pillarMistakeCount * 4.0f).
+    private const val TOPIC_CHANGE_DEMOTE = 2.5f
+
     fun buildOptimalStint(
         dailyGoalMinutes: Int,
         calibrated: Boolean,
@@ -68,6 +73,7 @@ object StintSequenceOptimizer {
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
+        lastSessionPillars: Set<C1Pillar> = emptySet(),
         evpmMultipliers: Map<String, Float> = emptyMap()
     ): OptimizedStintPlan {
         // §7.19: an answered coach debrief can shrink/stretch the session and
@@ -732,7 +738,42 @@ object StintSequenceOptimizer {
         // Adaptive weighting: beats serving pillars with unresolved mistakes or low mastery
         // earn a bounded bonus, so selection follows diagnosis instead of fixed EVPM alone.
         // Weekly-rhythm focus skills earn a smaller bounded bonus on top.
-        val adaptiveWeighted = tunedCandidates.map { beat ->
+        // §7.19 difficulty intent: "leichtere Inhalte" adds scaffolding and slows audio,
+        // "schwerere Inhalte" removes scaffolding and pushes the rate — applied to every
+        // adapted beat, the same lever the Commander override uses, so the promise is real.
+        val difficultyAdjusted = if (!coachAdjustments.easierDifficulty && !coachAdjustments.harderDifficulty) {
+            tunedCandidates
+        } else {
+            // +1 = harder (less scaffolding, faster audio), -1 = easier.
+            val harderOffset = if (coachAdjustments.harderDifficulty) 1 else -1
+            tunedCandidates.map { beat ->
+                val oldAdapt = beat.adaptation ?: return@map beat
+                beat.copy(
+                    adaptation = oldAdapt.copy(
+                        scaffoldingLevel = (oldAdapt.scaffoldingLevel - harderOffset).coerceIn(0, 2),
+                        recommendedAudioRate = (oldAdapt.recommendedAudioRate + harderOffset * 0.1f).coerceIn(0.85f, 1.30f),
+                        adaptationBadge = when {
+                            coachAdjustments.harderDifficulty -> oldAdapt.adaptationBadge + " · schwerer (dein Wunsch)"
+                            else -> oldAdapt.adaptationBadge + " · leichter (dein Wunsch)"
+                        }
+                    )
+                )
+            }
+        }
+
+        // "anderes Thema": the learner wants different content, so beats from the pillars
+        // that dominated the last session are demoted and fresh pillars rise instead.
+        val topicAdjusted = if (!coachAdjustments.topicChange || lastSessionPillars.isEmpty()) {
+            difficultyAdjusted
+        } else {
+            difficultyAdjusted.map { beat ->
+                if (beat.targetPillar in lastSessionPillars) {
+                    beat.copy(evPerMinute = beat.evPerMinute - TOPIC_CHANGE_DEMOTE)
+                } else beat
+            }
+        }
+
+        val adaptiveWeighted = topicAdjusted.map { beat ->
             val pillarMistakeCount = unresolvedMistakes.count { it.pillarId == beat.targetPillar.id }
             val masteryGap = 100f - (pillarMap[beat.targetPillar]?.mastery ?: 52f)
             val srsDueBoost = if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST) {

@@ -971,7 +971,8 @@ class DiagnosticController(
         practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences(),
         evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
         declaredInterestTopics: Set<String> = emptySet(),
-        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList()
+        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
+        lastSessionPillars: Set<C1Pillar> = emptySet()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1552,6 +1553,7 @@ class DiagnosticController(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
             coachAdjustments = CoachFeedbackPolicy.adjustments(coachFeedbackRequests, now),
+            lastSessionPillars = lastSessionPillars,
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
             dominantError = dominantError,
@@ -4167,7 +4169,8 @@ class DiagnosticController(
         nextStintOffset: Int,
         sessionStartedAtMs: Long,
         plannedDurationMinutes: Int,
-        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList()
+        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
+        lastSessionPillars: Set<C1Pillar> = emptySet()
     ): PostSessionAdaptationSummary {
         ensureInitialized()
         require(sessionStartedAtMs > 0L) { "Session start time must be valid." }

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.ds.accentFor
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefEngine
+import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
 import com.example.ui.ds.DsCard
@@ -52,6 +53,7 @@ fun CoachDebriefScreen(
     onDisagree: (String) -> Unit,
     onClose: () -> Unit,
     adjustmentSummaryDe: String? = null,
+    savedResponse: CoachFeedbackRequest? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -60,6 +62,9 @@ fun CoachDebriefScreen(
     var showDisagree by remember { mutableStateOf(false) }
     var chosenChanges by remember { mutableStateOf<Set<String>>(emptySet()) }
     var disagreeText by remember { mutableStateOf("") }
+    // The learner's recorded answer to THIS debrief: survives process death, so a
+    // restart shows the saved response instead of asking the same question again.
+    var answered by remember { mutableStateOf(savedResponse != null) }
 
     LaunchedEffect(debrief) { current = debrief }
 
@@ -137,10 +142,29 @@ fun CoachDebriefScreen(
         // Learner can respond (§7.19)
         DsCard {
             DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
+            if (answered && savedResponse != null) {
+                val answerDe = when {
+                    savedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
+                    savedResponse.disagreementDe != null -> "Rückmeldung gespeichert: „${savedResponse.disagreementDe}“"
+                    else -> "Anpassung gespeichert: ${savedResponse.requestedChanges.joinToString(", ")}"
+                }
+                Text(
+                    answerDe,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.accentFor(DsMood.SUCCESS)
+                )
+                Text(
+                    "Du kannst deine Antwort jederzeit ändern.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGhostAction(text = "Antwort ändern", onClick = { answered = false })
+            } else {
             Text("Du kannst jederzeit Einfluss auf dein Training nehmen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             if (!showAdjust && !showDisagree) {
                 DsGlowButton(text = "Ja, klingt gut", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
+                    answered = true
                     onAccept()
                 }, mood = DsMood.SUCCESS)
                 DsGhostAction(text = "Anpassen", onClick = { showAdjust = true })
@@ -155,6 +179,7 @@ fun CoachDebriefScreen(
                 }
                 DsGlowButton(text = "Plan anpassen", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, chosenChanges.toList()))
+                    answered = true
                     onAdjust(chosenChanges.toList())
                     showAdjust = false
                 }, mood = DsMood.PRIMARY)
@@ -168,9 +193,11 @@ fun CoachDebriefScreen(
                 )
                 DsGlowButton(text = "Feedback senden", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, disagreementDe = disagreeText))
+                    answered = true
                     onDisagree(disagreeText)
                     showDisagree = false
                 }, enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY)
+            }
             }
         }
 

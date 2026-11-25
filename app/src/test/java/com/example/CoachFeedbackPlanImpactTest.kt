@@ -62,6 +62,23 @@ class CoachFeedbackPlanImpactTest {
         coachFeedbackRequests = requests
     )
 
+    private suspend fun buildStateWithPillars(
+        requests: List<CoachFeedbackRequest>,
+        lastSessionPillars: Set<com.example.domain.model.C1Pillar>
+    ) = controller.buildMasterControlState(
+        pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
+        errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),
+        srsStates = db.diagnosticDao().getAllSrsStatesOnce(),
+        recentLogs = db.diagnosticDao().getRecentLogsOnce(),
+        configEntity = db.diagnosticDao().getControllerConfigOnce(),
+        mistakes = db.diagnosticDao().getMistakeLedgerOnce(),
+        unitProgress = db.diagnosticDao().getRepoUnitProgressOnce(),
+        learningObservations = db.diagnosticDao().getRecentLearningObservations(100),
+        savedWords = db.savedVocabularyDao().getAllOnce(),
+        coachFeedbackRequests = requests,
+        lastSessionPillars = lastSessionPillars
+    )
+
     @Test
     fun `mehr Sprechen promotes speaking beats to the front of the next session`() = runTest {
         val none = buildState(emptyList()).dailySessionQueue
@@ -148,6 +165,89 @@ val baseline = buildState(emptyList()).dailySessionQueue
         assertTrue(a.easierDifficulty)
         assertTrue(a.topicChange)
         assertEquals(CoachAdjustments(a.skillBonuses, a.goalMinutesDelta, easierDifficulty = true, topicChange = true), a)
+    }
+
+    @Test
+    fun `leichteres Hören and schwerere Inhalte change the adapted beats`() = runTest {
+        // Same "mehr Sprechen" base in all three builds so selection is comparable;
+        // assertions match beats by id, because the flags may also re-rank selection.
+        val baseChanges = listOf("mehr Sprechen")
+        val baseline = buildState(
+            listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = baseChanges))
+        ).dailySessionQueue
+        assertTrue("baseline must have beats", baseline.isNotEmpty())
+
+        val easier = buildState(
+            listOf(
+                CoachFeedbackRequest(now(), accepted = false, requestedChanges = baseChanges + "leichteres Hören")
+            )
+        ).dailySessionQueue
+        val harder = buildState(
+            listOf(
+                CoachFeedbackRequest(now(), accepted = false, requestedChanges = baseChanges + "schwerere Inhalte")
+            )
+        ).dailySessionQueue
+
+        val byId = { beats: List<DailySessionBeat> -> beats.associateBy { it.id } }
+        val baseById = byId(baseline)
+        val matchedEasier = byId(easier).filter { (id, beat) -> beat.adaptation != null && baseById[id]?.adaptation != null }
+        val matchedHarder = byId(harder).filter { (id, beat) -> beat.adaptation != null && baseById[id]?.adaptation != null }
+        assertTrue(
+            "at least one adapted beat must survive selection in both builds (easier=${matchedEasier.size}, harder=${matchedHarder.size})",
+            matchedEasier.isNotEmpty() && matchedHarder.isNotEmpty()
+        )
+
+        val scaffoldDelta = { matched: Map<String, DailySessionBeat> ->
+            matched.entries.map { (id, beat) ->
+                beat.adaptation!!.scaffoldingLevel - baseById[id]!!.adaptation!!.scaffoldingLevel
+            }.average()
+        }
+        val rateDelta = { matched: Map<String, DailySessionBeat> ->
+            matched.entries.map { (id, beat) ->
+                beat.adaptation!!.recommendedAudioRate - baseById[id]!!.adaptation!!.recommendedAudioRate
+            }.average()
+        }
+        assertTrue(
+            "'leichteres Hören' must add scaffolding (delta=${scaffoldDelta(matchedEasier)})",
+            scaffoldDelta(matchedEasier) > 0
+        )
+        assertTrue(
+            "'leichteres Hören' must slow the audio rate (delta=${rateDelta(matchedEasier)})",
+            rateDelta(matchedEasier) < 0
+        )
+        assertTrue(
+            "'schwerere Inhalte' must reduce scaffolding (delta=${scaffoldDelta(matchedHarder)})",
+            scaffoldDelta(matchedHarder) < 0
+        )
+        assertTrue(
+            "'schwerere Inhalte' must raise the audio rate (delta=${rateDelta(matchedHarder)})",
+            rateDelta(matchedHarder) > 0
+        )
+    }
+
+    @Test
+    fun `anderes Thema demotes the pillars the last session drilled`() = runTest {
+        val baseline = buildState(emptyList()).dailySessionQueue
+        assertTrue("baseline must have beats", baseline.isNotEmpty())
+        val repeatedPillars = baseline.take(2).map { it.targetPillar }.toSet()
+
+        val withTopicChange = buildStateWithPillars(
+            requests = listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("anderes Thema"))),
+            lastSessionPillars = repeatedPillars
+        ).dailySessionQueue
+
+        // Match by id: a repeated-pillar beat that survives selection must be priced
+        // lower than before, because "anderes Thema" subtracts TOPIC_CHANGE_DEMOTE.
+        val baseById = baseline.associateBy { it.id }
+        val demoted = withTopicChange.mapNotNull { beat ->
+            baseById[beat.id]?.takeIf {
+                beat.targetPillar in repeatedPillars && beat.evPerMinute < it.evPerMinute
+            }
+        }
+        assertTrue(
+            "'anderes Thema' must price repeated-pillar beats lower (demoted=${demoted.size})",
+            demoted.isNotEmpty()
+        )
     }
 
     private fun now(): Long = System.currentTimeMillis()
