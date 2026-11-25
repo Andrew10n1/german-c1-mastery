@@ -86,6 +86,18 @@ class C1ContentExpansionIntegrityTest {
         objects(year.getJSONArray("quizProbes")).forEach { item ->
             assertChoices(item.getString("id"), strings(item.getJSONArray("options")), item.getInt("correctIndex"))
         }
+        val bank = asset("c1_collocations_bank.json").getJSONArray("collocations")
+        val bankIds = objects(bank).map { it.getString("id") }
+        assertUnique("collocation", bankIds)
+        assertTrue("Expected >=200 collocation entries, got ${bank.length()}", bank.length() >= 200)
+        assertTrue("Bank ids collide with chunk vocab ids",
+            bankIds.toSet().intersect(objects(year.getJSONArray("vocabCards")).map { it.getString("id") }.toSet()).isEmpty())
+        objects(bank).forEach { entry ->
+            assertTrue("Blank expression in ${entry.getString("id")}", entry.getString("expression").isNotBlank())
+            assertTrue("Blank example in ${entry.getString("id")}", entry.getString("exampleDe").isNotBlank())
+            assertTrue("Blank meaning in ${entry.getString("id")}", entry.getString("meaningEn").isNotBlank())
+            assertTrue("Blank register in ${entry.getString("id")}", entry.getString("register").isNotBlank())
+        }
     }
 
     @Test

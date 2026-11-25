@@ -87,12 +87,10 @@ New visual components:
 - **Min SDK:** 24
 - **Target SDK:** 36
 
+## Unreleased (25 Nov 2026)
+- P2 collocation bank started: `c1_collocations_bank.json` with 200 entries across 9 Goethe C1 domains (Bildung & Wissenschaft 50, Arbeit & Wirtschaft 50, Gesundheit & Medizin 40, plus Umwelt/Verkehr, Medien/Technik, Gesellschaft/Politik, Kultur/Medien, Alltag/Umzug, Recht/Verwaltung), wired into the vocab pipeline via `YearExpansionLoader` and pinned by `C1ContentExpansionIntegrityTest`.
+- README and content docs updated: P0 items (mediation speaking, writing templates, long reading texts, exam audio) and both P1 visual modules documented as shipped; only the remaining ~300 collocation entries are planned.
+- Build: 579 unit tests pass (0 failures, 46 skipped).
+
 ## Known Content Gaps (Planned)
-The engine pipeline is ready; content assets to add:
-1. Mediation speaking module (Goethe T2 format) — Critical P0
-2. Formal writing templates (Stellungnahme, Brief, E-Mail) — P0
-3. Long-form authentic reading texts (600–1000 words) — P0
-4. Goethe mock exam audio sets — P0
-5. Relativsatz visual module — P1
-6. Passiv/Partizipialkonstruktionen module — P1
-7. 500+ general C1 collocations across 10 domains — P2
+1. General C1 collocations — extend `c1_collocations_bank.json` from 200 to 500+ entries across the remaining domains — P2

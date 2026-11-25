@@ -60,6 +60,7 @@ object YearExpansionLoader {
             val pack2Root = JSONObject(readAssetFile(context, "c1_year_scenarios_pack2.json"))
             val pack3Root = JSONObject(readAssetFile(context, "c1_year_scenarios_pack3.json"))
             val chunksRoot = JSONObject(readAssetFile(context, "c1_year_chunks_probes.json"))
+            val collocationsRoot = JSONObject(readAssetFile(context, "c1_collocations_bank.json"))
             val missionsRoot = JSONObject(readAssetFile(context, "c1_year_authentic_missions.json"))
             val speakingRoot = JSONObject(readAssetFile(context, "c1_year_speaking_scenarios.json"))
             val writingRoot = JSONObject(readAssetFile(context, "c1_year_writing_prompts.json"))
@@ -124,7 +125,10 @@ object YearExpansionLoader {
             }
             val writingPrompts = baseWritingPrompts + assessmentWritingPrompts
 
-            val extraVocab = parseVocabCards(chunksRoot.optJSONArray("vocabCards"))
+            val extraVocab = (
+                parseVocabCards(chunksRoot.optJSONArray("vocabCards")) +
+                    parseVocabCards(collocationsRoot.optJSONArray("collocations"))
+                ).distinctBy { it.id }
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
             val scenarioDerivedProbes = deriveIrtProbesFromScenarios(extraExercises)
             val missionDerivedProbes = deriveIrtProbesFromAuthenticMissions(authenticMissions)

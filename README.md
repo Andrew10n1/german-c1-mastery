@@ -119,15 +119,15 @@ For production Play Store upload, sign with the upload keystore:
 
 Outputs: `app/build/outputs/bundle/release/app-release.aab`
 
-## Content gaps (planned additions)
+## Content status
 
-The engine is ready; these content assets remain to add:
-- **P0** Mediation speaking module (Goethe T2 format)
-- **P0** Formal writing templates (Stellungnahme, Brief)
-- **P0** Long-form authentic reading texts (600–1000 words)
-- **P0** Goethe mock exam audio sets
-- **P1** Relativsatz visual module
-- **P1** Passiv/Partizipialkonstruktionen module
-- **P2** 500+ general C1 collocations across 10 Goethe domains
+Previously listed gaps are now closed:
+- **P0** Mediation speaking module (Goethe T2 format) — shipped (15 tasks + 10 speaking scenarios)
+- **P0** Formal writing templates (Stellungnahme, Brief) — shipped (26 prompts with model answers)
+- **P0** Long-form reading texts (600–1000 words) — shipped (`c1_reading_passages_long.json`)
+- **P0** Mock exam audio — shipped (exam listening plays via cached TTS with transcript toggle)
+- **P1** Relativsatz visual module — shipped (`mod_relativsatz`)
+- **P1** Passiv/Partizipialkonstruktionen module — shipped (`mod_passiv`)
+- **P2** General C1 collocations across Goethe domains — started: 200 entries in 9 domains (`c1_collocations_bank.json`); remaining domains are still planned additions.
 
 The [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.
