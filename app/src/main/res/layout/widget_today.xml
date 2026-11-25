@@ -4,14 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#141414">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="German C1 Mastery"
+        android:text="@string/widget_title"
         android:textColor="#C8FF4D"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -21,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Lade Fortschritt …"
+        android:text="@string/widget_loading"
         android:textColor="#FFFFFF"
         android:textSize="15sp" />
 </LinearLayout>

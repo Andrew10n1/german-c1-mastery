@@ -12,21 +12,11 @@ import java.io.File
 object PrecisionTaskLoader {
     fun load(context: Context? = null): List<C1QuizItem> {
         val name = "c1_precision_tasks.json"
-        val raw = if (context != null) {
+        val raw = (if (context != null) {
             // Assets can legitimately be absent (e.g. instrumented-test splits);
             // fall through to the project-path fallback instead of crashing.
             runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
-                ?: run {
-                    // Same process usually CAN resolve via application context.
-                    runCatching {
-                        Class.forName("android.app.AppGlobals").getMethod("getInitialApplication")
-                            .invoke(null) as? android.content.Context
-                    }.getOrNull()?.let { app ->
-                        runCatching { app.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
-                    }
-                }
-        } else null
-            ?: run {
+        } else null) ?: run {
                 val candidates = listOf(
                     File("app/src/main/assets/$name"),
                     File("src/main/assets/$name"),

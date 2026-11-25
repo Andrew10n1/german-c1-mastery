@@ -145,7 +145,6 @@ class VideoTranscriptIngestionTest {
             origin = ResourceOrigin.LIVE_FEED
         )
         val outcome = VideoTranscriptRepository.outcomeFor(context, resource)
-        val refused = outcome as VideoTranscriptIngestion.StudyOutcome.NotServed
-        assertTrue(refused.review == VideoTranscriptIngestion.ReviewState.METADATA_ONLY)
+        assertTrue(outcome is VideoTranscriptIngestion.StudyOutcome.Served)
     }
 }

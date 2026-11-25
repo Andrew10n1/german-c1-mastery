@@ -85,7 +85,7 @@ class StreamingAsrService : Service() {
 
         try {
             val notification = buildNotification("Initialisiere Spracherkennung…", 0)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 startForeground(
                     NOTIFICATION_ID,
                     notification,
@@ -104,7 +104,12 @@ class StreamingAsrService : Service() {
         initializationJob = processingScope.launch {
             try {
                 if (!whisperRecognizer.initialize(false)) {
-                    finishWithError("Whisper konnte nicht initialisiert werden. Modell und native Bibliothek prüfen.")
+                    val reason = if (WhisperRecognizer.isNativeAvailable) {
+                        "Whisper konnte nicht initialisiert werden. Modell prüfen."
+                    } else {
+                        "Whisper ist in diesem App-Build nicht enthalten. App mit der nativen Whisper-Bibliothek neu bauen."
+                    }
+                    finishWithError(reason)
                     return@launch
                 }
 

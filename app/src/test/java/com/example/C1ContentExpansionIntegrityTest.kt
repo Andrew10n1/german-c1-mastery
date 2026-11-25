@@ -40,6 +40,26 @@ class C1ContentExpansionIntegrityTest {
     }
 
     @Test
+    fun legacyListeningQuizPairsLoadAsTwoChoiceQuestions() {
+        val legacyIds = objects(asset("c1_repo_bundle.json").getJSONArray("lessonListeningEpisodes"))
+            .filter { it.optJSONArray("quiz")?.optJSONArray(0) != null }
+            .map { it.getString("unitId") }
+            .toSet()
+        val episodes = C1CurriculumRepository(context).getAllRepoUnits()
+            .mapNotNull { it.listeningEpisode }
+            .filter { it.unitId in legacyIds }
+        assertEquals(legacyIds.size, episodes.size)
+        episodes.forEach { episode ->
+            assertEquals(2, episode.quiz.size)
+            episode.quiz.forEach { question ->
+                assertEquals(2, question.options.size)
+                assertTrue(question.correctIndex in question.options.indices)
+                assertTrue(question.options.all { it.isNotBlank() })
+            }
+        }
+    }
+
+    @Test
     fun sourceIdentifiersAndAnswerKeysAreSoundBeforeDeduplication() {
         val root = asset("c1_repo_bundle.json")
         listOf("curriculumUnits", "conversations", "mediationTasks", "activeVocabulary").forEach { key ->

@@ -1,10 +1,11 @@
 package com.example.ui.screens
 
 import android.Manifest
-import android.content.Intent
+import android.os.Build
 import android.content.pm.PackageManager
-import android.provider.Settings
 import androidx.core.content.ContextCompat
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -167,6 +168,11 @@ fun ProfileScreen(
     var confirmDeleteData by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) onToggleRemindersEnabled(true)
+    }
     val coroutineScope = rememberCoroutineScope()
     var geminiApiKeyDraft by remember { mutableStateOf("") }
     var hasGeminiApiKey by remember { mutableStateOf(false) }
@@ -573,19 +579,13 @@ fun ProfileScreen(
                     onClick = {
                         val enabling = !remindersEnabled
                         if (enabling &&
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                             ContextCompat.checkSelfPermission(
                                 context,
                                 Manifest.permission.POST_NOTIFICATIONS
                             ) != PackageManager.PERMISSION_GRANTED
                         ) {
-                            // Android 13+ (targetSdk 36): user-facing reminders need the runtime
-                            // notification permission. Open the app's notification settings so the
-                            // learner can grant it before reminders can fire (§31).
-                            context.startActivity(
-                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                                }
-                            )
+                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
                             onToggleRemindersEnabled(enabling)
                         }

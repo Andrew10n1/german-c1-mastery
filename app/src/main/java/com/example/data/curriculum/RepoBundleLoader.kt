@@ -731,8 +731,25 @@ object RepoBundleLoader {
 
     private fun parseMediaQuiz(obj: JSONObject): List<MediaQuizQuestion> {
         val arr = obj.optJSONArray("quiz") ?: return emptyList()
-        return (0 until arr.length()).map { i ->
-            val q = arr.getJSONObject(i)
+        val legacyQuestions = (0 until arr.length()).mapNotNull { i ->
+            val pair = arr.optJSONArray(i) ?: return@mapNotNull null
+            val question = pair.optString(0).trim()
+            val answer = pair.optString(1).trim()
+            if (question.isEmpty() || answer.isEmpty()) null else question to answer
+        }
+        if (legacyQuestions.isNotEmpty()) {
+            val options = legacyQuestions.map { it.second }.distinct()
+            return legacyQuestions.map { (question, answer) ->
+                MediaQuizQuestion(
+                    question = question,
+                    options = options,
+                    correctIndex = options.indexOf(answer),
+                    explanation = answer
+                )
+            }
+        }
+        return (0 until arr.length()).mapNotNull { i ->
+            val q = arr.optJSONObject(i) ?: return@mapNotNull null
             val opts = q.getJSONArray("options").toStringList()
             val correct = q.getInt("correctIndex")
             require(correct in opts.indices) { "Media quiz correctIndex out of range." }

@@ -41,6 +41,7 @@ import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastRssClient
 import com.example.audio.PublishedTranscript
+import com.example.audio.WhisperRecognizer
 import com.example.domain.model.MediaImmersionMission
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
@@ -479,7 +480,13 @@ fun PodcastPlayerCard(
 
                     // Explicit controls only — nothing starts on its own
                     if (episode != null) {
-                        if (!modelReady) {
+                        if (!WhisperRecognizer.isNativeAvailable) {
+                            Text(
+                                text = "Lokale Transkription ist in diesem App-Build nicht enthalten.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        } else if (!modelReady) {
                             DsGlowButton(
                                 text = "Sprachmodell herunterladen",
                                 onClick = { showModelDownloadConfirm = true },

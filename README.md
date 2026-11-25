@@ -88,10 +88,21 @@ View the app in AI Studio: https://ai.studio/apps/266e85b4-361e-499a-b485-3f4345
 
 **Prerequisites:** [Android Studio](https://developer.android.com/studio)
 
-1. Open Android Studio → **Open** → choose this project directory
-2. Launch, open **Profil → Gemini API**, create a key at https://aistudio.google.com/app/apikey
-3. Remove `signingConfig = signingConfigs.getByName("debugConfig")` from `app/build.gradle.kts`
-4. Run on emulator or device
+1. Install the Android SDK, NDK, CMake 3.22.1, and Ninja through Android Studio's SDK Manager.
+2. For on-device Whisper transcription, open Git Bash, set `ANDROID_NDK_HOME` to your installed NDK and add the SDK's CMake `3.22.1/bin` directory to `PATH`, then run:
+
+   ```bash
+   bash app/src/main/cpp/download_whisper.sh
+   ```
+
+   This fetches the pinned whisper.cpp v1.5.4 source (ignored by Git). Without it, Gradle warns that JNI transcription is omitted and the app hides local-transcription controls.
+3. Open Android Studio → **Open** → choose this project directory, then run on an emulator or device.
+4. The project uses its `debug.keystore` signing config for local installs. If the file is absent, create a standard local debug key (do not remove the signing config):
+
+   ```bash
+   keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+   ```
+
 5. Tests: `:app:testDebugUnitTest`
 
 Live Gemini requests go directly from the app to Gemini API using your own key. Firebase and App Check are not used. Users bear their own Google AI project quota.

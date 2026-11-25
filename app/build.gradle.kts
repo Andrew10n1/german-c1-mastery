@@ -100,13 +100,19 @@ android {
   }
 
   // CMake configuration for whisper.cpp JNI (enabled when whisper.cpp v1.5.4 is present)
-  if (file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()) {
+  val whisperCppAvailable = file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()
+  if (whisperCppAvailable) {
     externalNativeBuild {
       cmake {
         path("src/main/cpp/CMakeLists.txt")
         version = "3.22.1"
       }
     }
+  } else {
+    logger.warn(
+      "Whisper JNI is not included in this build. Run app/src/main/cpp/download_whisper.sh " +
+        "with ANDROID_NDK_HOME, CMake, and Ninja configured to enable local transcription."
+    )
   }
 }
 

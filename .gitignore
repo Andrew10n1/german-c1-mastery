@@ -27,3 +27,4 @@ debug.keystore
 /app/src/main/cpp/whisper_build/
 *.jks
 keystore.properties
+agents.md
