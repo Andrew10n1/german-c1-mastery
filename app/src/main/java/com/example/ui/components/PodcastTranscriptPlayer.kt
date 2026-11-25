@@ -68,10 +68,9 @@ private fun formatMs(ms: Int): String {
 /**
  * Podcast player with a cue-synced, tappable transcript (the owner's core loop).
  * Contract with the content backend:
- * - Transcript comes publisher-first, then the durable AI cache; nothing here
- *   ever starts ASR or a model download by itself.
- * - Both ASR actions are explicit and separately confirmed: model download,
- *   then "Transkript erstellen". Playback never suggests auto-transcription.
+ * - Transcript comes publisher-first, then the durable AI cache; when neither
+ *   exists, an installed Whisper model creates a local transcript automatically.
+ * - Downloading the large model still requires explicit confirmation.
  * - noticeDe is always rendered (mandatory for AI_GENERATED).
  * - Seek is only offered on real cue timestamps; the 10-minute episode limit
  *   is stated plainly, and a refusal shows the honest reason.
@@ -85,7 +84,8 @@ fun PodcastPlayerCard(
     showTranscript: Boolean = true,
     segmentStartSec: Int = -1,
     segmentEndSec: Int = -1,
-    highlightedWords: List<String> = emptyList()
+    highlightedWords: List<String> = emptyList(),
+    episodeOverride: PodcastEpisodeItem? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -97,8 +97,12 @@ fun PodcastPlayerCard(
     var feedLoading by remember(mission.id) { mutableStateOf(false) }
     var feedError by remember(mission.id) { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(mission.podcastFeedId) {
-        if (mission.podcastFeedId.isNotBlank()) {
+    LaunchedEffect(mission.podcastFeedId, episodeOverride?.audioUrl) {
+        if (episodeOverride != null) {
+            episodes = emptyList()
+            feedLoading = false
+            feedError = null
+        } else if (mission.podcastFeedId.isNotBlank()) {
             feedLoading = true
             feedError = null
             PodcastRssClient.fetchEpisodes(context, mission.podcastFeedId).fold(
@@ -109,7 +113,7 @@ fun PodcastPlayerCard(
         }
     }
 
-    val episode = episodes.firstOrNull()
+    val episode = episodeOverride ?: episodes.firstOrNull()
     val podKey = episode?.let { "pod_${it.audioUrl.hashCode()}" }
     val isActive = audioController.activeKey == podKey && podKey != null
     val isPlaying = isActive && audioController.isPlaying
@@ -141,8 +145,41 @@ fun PodcastPlayerCard(
     }
 
     var showModelDownloadConfirm by remember { mutableStateOf(false) }
-    var showCreateConfirm by remember { mutableStateOf(false) }
     var createErrorDe by remember(episode?.audioUrl) { mutableStateOf<String?>(null) }
+    var autoTranscriptionStarted by remember(episode?.audioUrl) { mutableStateOf(false) }
+    var transcriptionRetryTick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(
+        episode?.audioUrl,
+        showTranscript,
+        transcriptState,
+        modelReady,
+        asrStatus.phase,
+        transcriptionRetryTick
+    ) {
+        val ep = episode ?: return@LaunchedEffect
+        val canStart = asrStatus.phase in setOf("IDLE", "READY", "FAILED", "CANCELLED")
+        if (
+            !showTranscript ||
+            transcriptState !is TranscriptUi.Unavailable ||
+            !modelReady ||
+            !WhisperRecognizer.isNativeAvailable ||
+            !canStart ||
+            autoTranscriptionStarted
+        ) return@LaunchedEffect
+
+        autoTranscriptionStarted = true
+        createErrorDe = null
+        scope.launch {
+            asr.createLocalTranscript(ep).fold(
+                onSuccess = { transcriptState = TranscriptUi.Ready(it) },
+                onFailure = {
+                    createErrorDe = it.localizedMessage
+                        ?: "Transkript konnte nicht erstellt werden."
+                }
+            )
+        }
+    }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         // Player
@@ -156,7 +193,7 @@ fun PodcastPlayerCard(
                 }
             )
             Text(
-                text = "${mission.sourceName} · ${episode?.durationLabel ?: ""}".trimEnd(' ', '·'),
+                text = "${episode?.sourceName ?: mission.sourceName} · ${episode?.durationLabel ?: ""}".trimEnd(' ', '·'),
                 style = MaterialTheme.typography.labelMedium,
                 color = palette.textSecondary
             )
@@ -478,7 +515,7 @@ fun PodcastPlayerCard(
                         )
                     }
 
-                    // Explicit controls only — nothing starts on its own
+                    // Model downloads require consent; an installed model handles missing transcripts locally.
                     if (episode != null) {
                         if (!WhisperRecognizer.isNativeAvailable) {
                             Text(
@@ -488,7 +525,7 @@ fun PodcastPlayerCard(
                             )
                         } else if (!modelReady) {
                             DsGlowButton(
-                                text = "Sprachmodell herunterladen",
+                                text = "Whisper-Modell herunterladen",
                                 onClick = { showModelDownloadConfirm = true },
                                 mood = DsMood.PRIMARY
                             )
@@ -499,16 +536,25 @@ fun PodcastPlayerCard(
                                 color = palette.textSecondary
                             )
                         } else {
-                            DsGlowButton(
-                                text = "Transkript erstellen",
-                                onClick = { showCreateConfirm = true },
-                                mood = DsMood.PRIMARY
-                            )
                             Text(
-                                text = "Lokal auf diesem Gerät, nur für Folgen bis 10 Minuten. Längere Folgen werden ehrlich abgelehnt.",
+                                text = if (asrStatus.phase == "FAILED" && forThisEpisode) {
+                                    "Whisper-Transkription fehlgeschlagen."
+                                } else {
+                                    "Kein Anbieter-Transkript verfügbar. Whisper erstellt automatisch ein lokales Transkript (bis 10 Minuten)."
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = palette.textSecondary
                             )
+                            if (asrStatus.phase == "FAILED" && forThisEpisode) {
+                                DsGlowButton(
+                                    text = "Erneut versuchen",
+                                    onClick = {
+                                        autoTranscriptionStarted = false
+                                        transcriptionRetryTick++
+                                    },
+                                    mood = DsMood.PRIMARY
+                                )
+                            }
                         }
                     }
                 }
@@ -523,7 +569,7 @@ fun PodcastPlayerCard(
             text = {
                 Text(
                     "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, WLAN empfohlen. " +
-                        "Das Modell bleibt auf diesem Gerät und dient nur der Transkription auf deine Anfrage."
+                        "Nach dem Download erstellt Whisper automatisch ein lokales Transkript, wenn kein Anbieter-Transkript verfügbar ist."
                 )
             },
             confirmButton = {
@@ -536,39 +582,6 @@ fun PodcastPlayerCard(
             },
             dismissButton = {
                 TextButton(onClick = { showModelDownloadConfirm = false }) { Text("Abbrechen") }
-            }
-        )
-    }
-
-    if (showCreateConfirm && episode != null) {
-        AlertDialog(
-            onDismissRequest = { showCreateConfirm = false },
-            title = { Text("Transkript erstellen?") },
-            text = {
-                Text(
-                    "Das Transkript wird lokal auf diesem Gerät aus dem Audio erstellt und kann einige Minuten dauern. " +
-                        "Nur für Folgen bis 10 Minuten. KI-Transkripte können Wörter, Namen oder Dialekt falsch verstehen."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showCreateConfirm = false
-                        createErrorDe = null
-                        scope.launch {
-                            asr.createExplicitly(episode).fold(
-                                onSuccess = { transcriptState = TranscriptUi.Ready(it) },
-                                onFailure = {
-                                    createErrorDe = it.localizedMessage
-                                        ?: "Transkript konnte nicht erstellt werden."
-                                }
-                            )
-                        }
-                    }
-                ) { Text("Erstellen") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCreateConfirm = false }) { Text("Abbrechen") }
             }
         )
     }

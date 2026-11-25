@@ -9,14 +9,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +30,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
 import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastRssClient
+import com.example.audio.StreamingAsrClient
+import com.example.audio.WhisperRecognizer
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.settings.ContentPrefs
@@ -39,6 +46,7 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * Native podcast listen → record → compare (feature review #2).
@@ -60,8 +68,16 @@ fun NativeShadowingCard(
     val audio = rememberHybridC1AudioController()
     val speech = rememberGermanSpeechRecognizerController()
     val asr = remember(context) { PodcastLocalAsrRepository(context.applicationContext) }
+    val localAsr = remember(context) { StreamingAsrClient(context.applicationContext) }
+    val localAsrState by localAsr.state.collectAsState()
+    val scope = rememberCoroutineScope()
 
     var consent by remember { mutableStateOf(false) }
+    var pendingLocalStart by remember { mutableStateOf(false) }
+    var localModelReady by remember { mutableStateOf(asr.modelReady) }
+    var modelDownloading by remember { mutableStateOf(false) }
+    var modelDownloadError by remember { mutableStateOf<String?>(null) }
+    var showModelDownloadConfirmation by remember { mutableStateOf(false) }
     var hasPerm by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
@@ -72,7 +88,20 @@ fun NativeShadowingCard(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasPerm = granted
-        if (granted) speech.startListening()
+        if (granted) {
+            if (pendingLocalStart) {
+                pendingLocalStart = false
+                asr.installedModelFileOrNull()?.let(localAsr::start)
+            } else {
+                localAsr.clearTranscript()
+                speech.startListening()
+            }
+        } else {
+            pendingLocalStart = false
+        }
+    }
+    DisposableEffect(localAsr) {
+        onDispose { localAsr.close() }
     }
     LaunchedEffect(Unit) {
         consent = context.applicationContext.contentDataStore.data
@@ -119,8 +148,8 @@ fun NativeShadowingCard(
             ?.filter { it.length >= 6 && it[0].isUpperCase() }
             ?.maxByOrNull { it.length }
     }
-    val coverage = remember(speech.finalTranscription, cue?.text, attempt) {
-        val spoken = speech.finalTranscription
+    val coverage = remember(speech.finalTranscription, localAsrState.transcript, localAsrState.hasAttempted, cue?.text, attempt) {
+        val spoken = if (localAsrState.hasAttempted) localAsrState.transcript else speech.finalTranscription
         if (cue != null && spoken.isNotBlank()) ShadowingCoverageScorer.score(cue.text, spoken) else null
     }
     LaunchedEffect(coverage) {
@@ -203,7 +232,11 @@ fun NativeShadowingCard(
                         onClick = {
                             when {
                                 speech.isListening -> speech.stopListening()
-                                hasPerm -> speech.startListening()
+                                hasPerm -> {
+                                    localAsr.stop()
+                                    localAsr.clearTranscript()
+                                    speech.startListening()
+                                }
                                 consent -> permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                 else -> loadError = "Bitte zuerst in Profil → Datenschutz der Sprachaufnahme zustimmen."
                             }
@@ -211,9 +244,62 @@ fun NativeShadowingCard(
                         modifier = Modifier.weight(1f)
                     )
                 }
+                if (!WhisperRecognizer.isNativeAvailable) {
+                    Text(
+                        text = "Lokale Whisper-Spracherkennung ist in diesem App-Build nicht enthalten.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                } else if (!localModelReady) {
+                    DsGhostAction(
+                        text = if (modelDownloading) "Sprachmodell wird heruntergeladen …"
+                        else "Lokales Whisper-Modell einrichten (ca. 190 MB)",
+                        onClick = { if (!modelDownloading) showModelDownloadConfirmation = true }
+                    )
+                } else {
+                    DsGlowButton(
+                        text = if (localAsrState.isRecording) "Lokale Aufnahme stoppen" else "Lokal sprechen",
+                        icon = com.example.ui.icons.AppIcon.SPEAK,
+                        mood = DsMood.SECONDARY,
+                        onClick = {
+                            when {
+                                localAsrState.isRecording -> localAsr.stop()
+                                !consent -> loadError = "Bitte zuerst in Profil → Datenschutz der Sprachaufnahme zustimmen."
+                                hasPerm -> {
+                                    speech.cancelListening()
+                                    asr.installedModelFileOrNull()?.let(localAsr::start)
+                                }
+                                else -> {
+                                    pendingLocalStart = true
+                                    permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                }
+                            }
+                        }
+                    )
+                    Text(
+                        text = "Lokale Transkription aktualisiert sich in etwa 5-Sekunden-Fenstern.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                modelDownloadError?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                localAsrState.error?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                if (localAsrState.transcript.isNotBlank()) {
+                    Text(
+                        text = localAsrState.transcript,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary
+                    )
+                }
                 if (cues.size > 1) {
                     DsGhostAction(text = "Nächste Textstelle (${cueIndex + 1}/${cues.size})", onClick = {
                         audio.stop()
+                        localAsr.stop()
+                        speech.stopListening()
                         cueIndex = (cueIndex + 1) % cues.size
                         transcriptRevealed = false
                     })
@@ -246,6 +332,37 @@ fun NativeShadowingCard(
                 Text("Original und Transkript werden geladen …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
         }
+    }
+
+    if (showModelDownloadConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showModelDownloadConfirmation = false },
+            title = { Text("Lokales Whisper-Modell herunterladen?") },
+            text = {
+                Text(
+                    "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Der Download startet nur nach deiner Bestätigung " +
+                        "und bleibt auf diesem Gerät."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showModelDownloadConfirmation = false
+                        scope.launch {
+                            modelDownloading = true
+                            modelDownloadError = null
+                            val result = asr.downloadModelExplicitly()
+                            localModelReady = asr.modelReady
+                            modelDownloadError = result.exceptionOrNull()?.localizedMessage
+                            modelDownloading = false
+                        }
+                    }
+                ) { Text("Herunterladen") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showModelDownloadConfirmation = false }) { Text("Abbrechen") }
+            }
+        )
     }
 }
 

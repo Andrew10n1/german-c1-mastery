@@ -3,6 +3,7 @@ package com.example.audio
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.Manifest
 import android.content.pm.PackageManager
@@ -21,6 +22,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +31,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
 class StreamingAsrService : Service() {
@@ -42,6 +44,8 @@ class StreamingAsrService : Service() {
         private const val CHANNEL_CONFIG = AudioFormat.CHANNEL_IN_MONO
         private const val AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT
         private const val BUFFER_SIZE_FACTOR = 2
+        private const val AUDIO_QUEUE_TIMEOUT_MS = 1000L
+        private const val ACTION_STOP = "com.example.audio.action.STOP_STREAMING_ASR"
     }
 
     inner class LocalBinder : Binder() {
@@ -50,13 +54,16 @@ class StreamingAsrService : Service() {
 
     private val binder = LocalBinder()
     private val processingScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val audioQueue = LinkedBlockingQueue<FloatArray>()
-    private val endOfAudio = FloatArray(0)
+    private val audioQueue = StreamingAudioQueue()
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val whisperRecognizer by lazy { WhisperRecognizer(this) }
+    private val finished = AtomicBoolean(false)
 
     @Volatile
     private var isRecording = false
+    private var modelFile: File? = null
+    private var whisperRecognizer: WhisperRecognizer? = null
+    private var foregroundStartError: String? = null
+    private var stopRequested = false
     private var audioRecord: AudioRecord? = null
     private var captureThread: Thread? = null
     private var initializationJob: Job? = null
@@ -72,16 +79,75 @@ class StreamingAsrService : Service() {
 
     override fun onBind(intent: Intent?): IBinder = binder
 
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            stopRequested = true
+            if (isRecording || initializationJob?.isActive == true) {
+                stopRecording()
+            } else {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf(startId)
+            }
+            return START_NOT_STICKY
+        }
+        foregroundStartError = null
+        stopRequested = false
+        try {
+            val notification = buildNotification("Initialisiere Spracherkennung…", 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (error: SecurityException) {
+            foregroundStartError = "Mikrofonzugriff für den Aufnahmedienst fehlt."
+            Log.e(TAG, "Could not promote the service to microphone foreground", error)
+        } catch (error: IllegalArgumentException) {
+            foregroundStartError = "Der Mikrofon-Aufnahmedienst wird von Android nicht unterstützt."
+            Log.e(TAG, "Could not promote the service to microphone foreground", error)
+        }
+        return START_NOT_STICKY
+    }
+
     fun startRecording(
+        modelFile: File,
         onResult: (TranscriptionResult) -> Unit,
         onError: (String) -> Unit,
         onFinished: () -> Unit
     ) {
-        if (isRecording || initializationJob?.isActive == true) return
+        if (isRecording || initializationJob?.isActive == true) {
+            onError("Eine lokale Aufnahme läuft bereits.")
+            return
+        }
 
+        finished.set(false)
+        this.modelFile = modelFile
         resultCallback = onResult
         errorCallback = onError
         finishedCallback = onFinished
+
+        if (stopRequested) {
+            rejectStart("Aufnahme wurde beendet.")
+            return
+        }
+        foregroundStartError?.let {
+            rejectStart(it)
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            rejectStart("Mikrofonberechtigung fehlt.")
+            return
+        }
+        if (!modelFile.isFile || modelFile.length() <= 1_000_000L) {
+            rejectStart("Das lokale Whisper-Modell fehlt oder ist unvollständig.")
+            return
+        }
 
         try {
             val notification = buildNotification("Initialisiere Spracherkennung…", 0)
@@ -95,17 +161,20 @@ class StreamingAsrService : Service() {
                 startForeground(NOTIFICATION_ID, notification)
             }
         } catch (error: SecurityException) {
-            reportError("Mikrofonzugriff für den Aufnahmedienst fehlt.")
-            stopSelf()
-            mainHandler.post { finishedCallback?.invoke() }
+            rejectStart("Mikrofonzugriff für den Aufnahmedienst fehlt.")
+            return
+        } catch (error: IllegalArgumentException) {
+            rejectStart("Der Mikrofon-Aufnahmedienst wird von Android nicht unterstützt.")
             return
         }
 
         initializationJob = processingScope.launch {
             try {
-                if (!whisperRecognizer.initialize(false)) {
+                val recognizer = WhisperRecognizer(this@StreamingAsrService, modelFile)
+                whisperRecognizer = recognizer
+                if (!recognizer.initialize(false)) {
                     val reason = if (WhisperRecognizer.isNativeAvailable) {
-                        "Whisper konnte nicht initialisiert werden. Modell prüfen."
+                        "Whisper konnte nicht initialisiert werden. Modell prüfen oder eine andere lokale Transkription beenden."
                     } else {
                         "Whisper ist in diesem App-Build nicht enthalten. App mit der nativen Whisper-Bibliothek neu bauen."
                     }
@@ -173,7 +242,14 @@ class StreamingAsrService : Service() {
                         samples[index] = sample
                         sumSquares += sample * sample
                     }
-                    audioQueue.put(samples)
+                    if (!audioQueue.offer(samples, AUDIO_QUEUE_TIMEOUT_MS)) {
+                        reportError(
+                            "Die Spracherkennung kommt nicht hinterher. Aufnahme wurde beendet, " +
+                                "um Speicherverbrauch zu begrenzen; ein Teil des Audios kann fehlen."
+                        )
+                        isRecording = false
+                        break
+                    }
 
                     val now = SystemClock.elapsedRealtime()
                     if (now - lastNotificationAt >= 1000L) {
@@ -200,29 +276,20 @@ class StreamingAsrService : Service() {
                 runCatching { recorder.release() }
             }
             if (audioRecord === recorder) audioRecord = null
-            audioQueue.offer(endOfAudio)
+            runCatching { audioQueue.finish() }
         }
     }
 
     private suspend fun processAudioQueue() {
         try {
-            while (true) {
-                val chunk = audioQueue.take()
-                if (chunk.isEmpty()) break
-                val result = whisperRecognizer.transcribeStreaming(chunk, isLast = false)
-                if (!result.isSuccess) {
-                    reportError(result.error ?: "Transkription fehlgeschlagen.")
-                    continue
-                }
-                if (result.text.isNotBlank()) reportResult(result)
-            }
-
-            val finalResult = whisperRecognizer.transcribeStreaming(floatArrayOf(), isLast = true)
-            if (!finalResult.isSuccess) {
-                reportError(finalResult.error ?: "Abschließende Transkription fehlgeschlagen.")
-            } else if (finalResult.text.isNotBlank()) {
-                reportResult(finalResult)
-            }
+            processStreamingAudio(
+                queue = audioQueue,
+                transcribe = { chunk, isLast ->
+                    requireNotNull(whisperRecognizer).transcribeStreaming(chunk, isLast)
+                },
+                onResult = ::reportResult,
+                onError = ::reportError
+            )
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
@@ -239,7 +306,7 @@ class StreamingAsrService : Service() {
         if (initializationJob?.isActive == true) {
             initializationJob?.cancel()
             processingScope.launch {
-                whisperRecognizer.release()
+                whisperRecognizer?.release()
                 finishService()
             }
             return
@@ -264,17 +331,36 @@ class StreamingAsrService : Service() {
         }
         audioRecord = null
         processingJob?.cancel()
-        audioQueue.offer(endOfAudio)
-        whisperRecognizer.release()
+        audioQueue.clear()
+        audioQueue.finish()
+        whisperRecognizer?.release()
         finishService()
     }
 
     private suspend fun finishService() {
-        whisperRecognizer.release()
+        if (!finished.compareAndSet(false, true)) return
+        whisperRecognizer?.release()
+        whisperRecognizer = null
         withContext(Dispatchers.Main) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
             finishedCallback?.invoke()
+            resultCallback = null
+            errorCallback = null
+            finishedCallback = null
+        }
+    }
+
+    private fun rejectStart(message: String) {
+        finished.set(true)
+        reportError(message)
+        mainHandler.post {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            finishedCallback?.invoke()
+            resultCallback = null
+            errorCallback = null
+            finishedCallback = null
+            stopSelf()
         }
     }
 
@@ -308,6 +394,17 @@ class StreamingAsrService : Service() {
             .setProgress(100, progress, false)
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .addAction(
+                android.R.drawable.ic_media_pause,
+                "Aufnahme stoppen",
+                PendingIntent.getService(
+                    this,
+                    NOTIFICATION_ID,
+                    Intent(this, StreamingAsrService::class.java).setAction(ACTION_STOP),
+                    PendingIntent.FLAG_UPDATE_CURRENT or
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
+                )
+            )
             .build()
 
     private fun updateNotificationLevel(level: Float) {
@@ -328,6 +425,8 @@ class StreamingAsrService : Service() {
         isRecording = false
         initializationJob?.cancel()
         processingJob?.cancel()
+        audioQueue.clear()
+        runCatching { audioQueue.finish() }
         audioRecord?.let { recorder ->
             runCatching {
                 if (recorder.state == AudioRecord.STATE_INITIALIZED) recorder.stop()
@@ -335,7 +434,9 @@ class StreamingAsrService : Service() {
             }
         }
         audioRecord = null
-        whisperRecognizer.release()
+        captureThread?.interrupt()
+        whisperRecognizer?.release()
+        whisperRecognizer = null
         processingScope.cancel()
         super.onDestroy()
     }

@@ -1,6 +1,7 @@
 package com.example
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -22,9 +23,14 @@ class SpeakingSurfacesDeviceTest {
 
     @Test
     fun speakingSurfacesRenderOnDevice() {
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithTag("nav_speak").fetchSemanticsNodes().isNotEmpty()
+        }
         // §47.1: Üben hub is the destination; spontaneous speaking is a sub-surface.
         composeRule.onNodeWithTag("nav_speak").performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithTag("uben_spontaneous_speaking").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("uben_spontaneous_speaking").performClick()
         composeRule.waitForIdle()
         // assertExists (not assertIsDisplayed): cards live in a scrollable column

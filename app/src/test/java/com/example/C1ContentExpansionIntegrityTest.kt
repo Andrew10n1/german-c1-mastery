@@ -4,6 +4,8 @@ import androidx.test.core.app.ApplicationProvider
 import android.content.Context
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.MediaQuizQuestion
+import com.example.domain.model.shuffledOptions
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -40,8 +42,9 @@ class C1ContentExpansionIntegrityTest {
     }
 
     @Test
-    fun legacyListeningQuizPairsLoadAsTwoChoiceQuestions() {
-        val legacyIds = objects(asset("c1_repo_bundle.json").getJSONArray("lessonListeningEpisodes"))
+    fun legacyListeningQuizPairsLoadAsFourOptionQuestions() {
+        val source = objects(asset("c1_repo_bundle.json").getJSONArray("lessonListeningEpisodes"))
+        val legacyIds = source
             .filter { it.optJSONArray("quiz")?.optJSONArray(0) != null }
             .map { it.getString("unitId") }
             .toSet()
@@ -52,11 +55,58 @@ class C1ContentExpansionIntegrityTest {
         episodes.forEach { episode ->
             assertEquals(2, episode.quiz.size)
             episode.quiz.forEach { question ->
-                assertEquals(2, question.options.size)
+                assertEquals(4, question.options.size)
                 assertTrue(question.correctIndex in question.options.indices)
+                assertEquals(question.explanation, question.options[question.correctIndex])
                 assertTrue(question.options.all { it.isNotBlank() })
+                assertEquals(question.options.size, question.options.map { it.trim().lowercase(Locale.ROOT) }.toSet().size)
             }
         }
+    }
+
+    @Test
+    fun mediaQuizOptionShuffleKeepsTheCorrectAnswerAttached() {
+        val question = MediaQuizQuestion(
+            question = "Which claim did the speaker make?",
+            options = listOf("A", "B", "C", "D"),
+            correctIndex = 2,
+            explanation = "C is correct."
+        )
+        val shuffled = (0..20).map { question.shuffledOptions(kotlin.random.Random(it)) }
+        shuffled.forEach { result ->
+            assertEquals(question.options.toSet(), result.options.toSet())
+            assertEquals(question.options[question.correctIndex], result.options[result.correctIndex])
+        }
+        assertTrue(shuffled.any { it.options != question.options })
+    }
+
+    @Test
+    fun listeningMetadataKeepsVocabularyAndAudioUsable() {
+        val sourceEpisodes = objects(asset("c1_repo_bundle.json").getJSONArray("lessonListeningEpisodes"))
+        val episodes = C1CurriculumRepository(context).getAllRepoUnits()
+            .mapNotNull { it.listeningEpisode }
+            .associateBy { it.unitId }
+        assertEquals(sourceEpisodes.size, episodes.size)
+        sourceEpisodes.forEach { source ->
+            val episode = requireNotNull(episodes[source.getString("unitId")])
+            val terms = source.optJSONArray("keyTerms") ?: JSONArray()
+            val expectedTerms = (0 until terms.length()).map { index ->
+                terms.optJSONArray(index)?.optString(0) ?: terms.optString(index)
+            }
+            assertEquals(expectedTerms, episode.keyTerms)
+            assertTrue(episode.keyTerms.none { it.startsWith("[") })
+
+            val audioUrl = episode.audioUrl
+            if (audioUrl != null) {
+                assertTrue("Malformed audio URL for ${episode.unitId}", audioUrl.startsWith("https://"))
+                assertTrue("Non-episode stream for ${episode.unitId}", !audioUrl.contains("stream.mp3"))
+                assertTrue("Serialized audio metadata for ${episode.unitId}", !audioUrl.contains("&quot;"))
+                assertTrue("Audio URL is not an MP3 for ${episode.unitId}", audioUrl.contains(".mp3"))
+            }
+        }
+        val s4 = requireNotNull(episodes["s4-argument"])
+        assertTrue(s4.task.contains("Spielform-Regel"))
+        assertFalse(s4.task.contains("Tore zählen nur aus der eigenen Hälfte"))
     }
 
     @Test

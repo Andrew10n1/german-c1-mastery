@@ -1,6 +1,7 @@
 package com.example
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -27,6 +28,9 @@ class ThemeSwitchDeviceTest {
 
     @Test
     fun accentSwitchRecomposesOnDevice() {
+        composeRule.waitUntil(timeoutMillis = 30_000) {
+            composeRule.onAllNodesWithTag("nav_profile").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("nav_profile").performClick()
         composeRule.onNodeWithTag("style_pill_lagune").performClick()
         val start = System.nanoTime()

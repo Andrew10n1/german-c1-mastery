@@ -119,7 +119,7 @@ std::string WhisperContext::transcribeStreaming(
     streamingInitialized_ = true;
 
     constexpr size_t kSamplesPerSecond = 16000;
-    constexpr size_t kWindowSamples = kSamplesPerSecond * 10;
+    constexpr size_t kWindowSamples = kSamplesPerSecond * 5;
     if (!isLast && streamingBuffer_.size() < kWindowSamples) {
         return "{\"partial\":true,\"text\":\"\",\"segments\":[]}";
     }

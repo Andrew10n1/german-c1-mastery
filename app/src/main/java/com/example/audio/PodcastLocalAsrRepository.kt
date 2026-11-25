@@ -22,6 +22,16 @@ class PodcastLocalAsrRepository(context: Context) {
     private val model get() = File(root, "small-q5_1.bin")
     val status = current.asStateFlow()
     val modelReady: Boolean get() = model.isFile && File(root, "model.sha256").readTextOrNull() == MODEL_SHA256
+    fun installedModelFileOrNull(): File? = model.takeIf { modelReady }
+    fun capacityError(): String? {
+        val info = ActivityManager.MemoryInfo()
+        (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
+        return if (!info.lowMemory && info.availMem >= 1_000_000_000L) {
+            null
+        } else {
+            "Für Whisper Small ist derzeit nicht genug freier Arbeitsspeicher verfügbar"
+        }
+    }
 
     companion object {
         const val ENGINE_VERSION = "whisper.cpp-1.5.4-small-q5_1-de-v1"
@@ -74,8 +84,8 @@ class PodcastLocalAsrRepository(context: Context) {
         PublishedTranscript(episode.sourceUrl ?: episode.audioUrl, cues, "AI_GENERATED", NOTICE_DE)
     }.getOrNull()
 
-    /** Wire only to an explicit 'Transkript erstellen' action. Whole episodes only, no silent truncation. */
-    suspend fun createExplicitly(episode: PodcastEpisodeItem): Result<PublishedTranscript> = exclusive("PUBLISHER_CHECK", episode.audioUrl) {
+    /** Generate only after publisher transcript lookup fails; model installation requires separate user consent. */
+    suspend fun createLocalTranscript(episode: PodcastEpisodeItem): Result<PublishedTranscript> = exclusive("PUBLISHER_CHECK", episode.audioUrl) {
         val published = PodcastTranscriptRepository.load(episode)
         if (published.isSuccess) return@exclusive published.getOrThrow()
         cached(episode)?.let { return@exclusive it }
@@ -115,9 +125,8 @@ class PodcastLocalAsrRepository(context: Context) {
     }
 
     private fun requireCapacity() {
-        val info = ActivityManager.MemoryInfo()
-        (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
-        require(!info.lowMemory && info.availMem >= 1_000_000_000L) { "Für Whisper Small ist derzeit nicht genug freier Arbeitsspeicher verfügbar" }
+        val error = capacityError()
+        require(error == null) { error.orEmpty() }
     }
     private suspend fun <T> exclusive(phase: String, audioUrl: String? = null, action: suspend () -> T): Result<T> {
         if (!job.tryLock()) return Result.failure(IllegalStateException("Eine lokale Transkription oder ein Modelldownload läuft bereits"))

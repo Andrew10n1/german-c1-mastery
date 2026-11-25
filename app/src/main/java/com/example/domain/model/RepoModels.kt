@@ -218,11 +218,21 @@ data class MediaQuizQuestion(
     val explanation: String
 )
 
+fun MediaQuizQuestion.shuffledOptions(random: kotlin.random.Random = kotlin.random.Random.Default): MediaQuizQuestion {
+    require(correctIndex in options.indices) { "Media quiz correctIndex out of range." }
+    val order = options.indices.shuffled(random)
+    return copy(
+        options = order.map(options::get),
+        correctIndex = order.indexOf(correctIndex)
+    )
+}
+
 data class ListeningEpisodeInfo(
     val unitId: String,
     val title: String,
     val url: String,
     val task: String,
+    val audioUrl: String? = null,
     val keyTerms: List<String> = emptyList(),
     // metadata_only: only title/page verified; reviewed_transcript: spoken content reviewed by us.
     val review: String = "metadata_only",

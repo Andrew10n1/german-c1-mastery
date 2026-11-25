@@ -111,17 +111,26 @@ object RepoBundleLoader {
         // 2. Podcast / Broadcast Listening Episodes
         val episodesByUnit = mutableMapOf<String, ListeningEpisodeInfo>()
         val epArr = root.optJSONArray("lessonListeningEpisodes") ?: JSONArray()
-        for (i in 0 until epArr.length()) {
-            val obj = epArr.getJSONObject(i)
+        val episodeObjects = (0 until epArr.length()).map(epArr::getJSONObject)
+        val allMediaAnswers = episodeObjects.flatMap(::mediaQuizAnswers)
+        val answersByStage = episodeObjects
+            .groupBy { it.optString("unitId").substringBefore('-') }
+            .mapValues { (_, episodes) -> episodes.flatMap(::mediaQuizAnswers) }
+        for (obj in episodeObjects) {
             val unitId = obj.getString("unitId")
             episodesByUnit[unitId] = ListeningEpisodeInfo(
                 unitId = unitId,
                 title = obj.optString("title"),
                 url = obj.optString("url"),
                 task = obj.optString("task"),
-                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
+                audioUrl = obj.optString("audioUrl").takeIf { it.isNotBlank() && it != "null" },
+                keyTerms = obj.optJSONArray("keyTerms").toKeyTerms(),
                 review = obj.optString("review", "metadata_only"),
-                quiz = parseMediaQuiz(obj)
+                quiz = parseMediaQuiz(
+                    obj,
+                    (answersByStage[unitId.substringBefore('-')].orEmpty() + allMediaAnswers),
+                    unitId
+                )
             )
         }
 
@@ -136,9 +145,13 @@ object RepoBundleLoader {
                 title = obj.optString("title"),
                 url = obj.optString("url"),
                 task = obj.optString("task"),
-                keyTerms = obj.optJSONArray("keyTerms")?.toStringList().orEmpty(),
+                keyTerms = obj.optJSONArray("keyTerms").toKeyTerms(),
                 review = obj.optString("review", "metadata_only"),
-                quiz = parseMediaQuiz(obj)
+                quiz = parseMediaQuiz(
+                    obj,
+                    (answersByStage[unitId.substringBefore('-')].orEmpty() + allMediaAnswers),
+                    unitId
+                )
             )
         }
 
@@ -729,7 +742,11 @@ object RepoBundleLoader {
         }
     }
 
-    private fun parseMediaQuiz(obj: JSONObject): List<MediaQuizQuestion> {
+    private fun parseMediaQuiz(
+        obj: JSONObject,
+        distractorPool: List<String>,
+        unitId: String
+    ): List<MediaQuizQuestion> {
         val arr = obj.optJSONArray("quiz") ?: return emptyList()
         val legacyQuestions = (0 until arr.length()).mapNotNull { i ->
             val pair = arr.optJSONArray(i) ?: return@mapNotNull null
@@ -738,12 +755,22 @@ object RepoBundleLoader {
             if (question.isEmpty() || answer.isEmpty()) null else question to answer
         }
         if (legacyQuestions.isNotEmpty()) {
-            val options = legacyQuestions.map { it.second }.distinct()
             return legacyQuestions.map { (question, answer) ->
+                val usedOptions = mutableSetOf(answer.lowercase())
+                val distractors = distractorPool.asSequence()
+                    .map(String::trim)
+                    .filter(String::isNotEmpty)
+                    .filter { usedOptions.add(it.lowercase()) }
+                    .take(3)
+                    .toList()
+                require(distractors.size == 3) {
+                    "Legacy listening quiz for $unitId does not have three distinct distractors."
+                }
+                val options = listOf(answer) + distractors
                 MediaQuizQuestion(
                     question = question,
                     options = options,
-                    correctIndex = options.indexOf(answer),
+                    correctIndex = 0,
                     explanation = answer
                 )
             }
@@ -759,6 +786,39 @@ object RepoBundleLoader {
                 correctIndex = correct,
                 explanation = q.optString("explanation", "")
             )
+        }
+    }
+
+    private fun mediaQuizAnswers(obj: JSONObject): List<String> {
+        val arr = obj.optJSONArray("quiz") ?: return emptyList()
+        return buildList {
+            for (i in 0 until arr.length()) {
+                val pair = arr.optJSONArray(i)
+                if (pair != null) {
+                    pair.optString(1).trim().takeIf(String::isNotEmpty)?.let(::add)
+                    continue
+                }
+                val question = arr.optJSONObject(i) ?: continue
+                val options = question.optJSONArray("options") ?: continue
+                val correctIndex = question.optInt("correctIndex", -1)
+                if (correctIndex in 0 until options.length()) {
+                    options.optString(correctIndex).trim().takeIf(String::isNotEmpty)?.let(::add)
+                }
+            }
+        }
+    }
+
+    private fun JSONArray?.toKeyTerms(): List<String> {
+        if (this == null) return emptyList()
+        return (0 until length()).mapNotNull { index ->
+            val item = opt(index)
+            val term = when (item) {
+                is JSONArray -> item.optString(0)
+                is JSONObject -> item.optString("term")
+                null -> ""
+                else -> item.toString()
+            }.trim()
+            term.takeIf(String::isNotEmpty)
         }
     }
 

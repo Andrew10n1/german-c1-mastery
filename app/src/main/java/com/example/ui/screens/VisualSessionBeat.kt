@@ -82,7 +82,9 @@ import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
+import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
+import com.example.domain.model.shuffledOptions
 import com.example.domain.engine.PilotSessionRetention
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
@@ -93,6 +95,7 @@ import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.WordLookupUiState
 import com.example.audio.HybridC1AudioController
+import com.example.audio.PodcastEpisodeItem
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
@@ -731,6 +734,20 @@ internal fun renderVisualLessonBeat(
     }
     if (unit != null && pilotStage == 2) {
         val episode = unit.listeningEpisode
+        val playableEpisode = if (episode?.audioUrl != null && audioController != null) {
+            PodcastEpisodeItem(
+                feedId = "curated_lesson",
+                sourceName = hostOf(episode.url),
+                title = episode.title,
+                audioUrl = episode.audioUrl,
+                pubDate = "",
+                durationLabel = "Episoden-Audio",
+                summaryDe = episode.task,
+                sourceUrl = episode.url
+            )
+        } else {
+            null
+        }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             DsCard {
                 Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -738,13 +755,48 @@ internal fun renderVisualLessonBeat(
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(
-                        "Externer Link (${hostOf(episode.url)}), kein eingebettetes Audio. " + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht der Inhalt." else "Inhalt von uns per Transkript geprüft.",
+                        if (playableEpisode != null) {
+                            "In-App-Wiedergabe; verfügbare Transkripte sind antippbar und fehlende lassen sich gegebenenfalls lokal erstellen. "
+                        } else if (episode.audioUrl != null) {
+                            "Direktes Episoden-Audio ist vorhanden, aber der In-App-Player ist hier nicht verfügbar. "
+                        } else {
+                            "Kein verifiziertes direktes Episoden-Audio; Quellseite (${hostOf(episode.url)}). "
+                        } + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht den Inhalt." else "Inhalt von uns per Transkript geprüft.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    DsGhostAction(text = "Folge öffnen", onClick = { uriHandler.openUri(episode.url) })
+                    DsGhostAction(text = "Quellseite öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
+            }
+            if (episode != null && playableEpisode != null && audioController != null) {
+                PodcastPlayerCard(
+                    mission = MediaImmersionMission(
+                        id = "lesson_${episode.unitId}",
+                        title = episode.title,
+                        sourceName = playableEpisode.sourceName,
+                        sourceType = "PODCAST_EPISODE",
+                        podcastFeedId = "",
+                        externalUrl = episode.url,
+                        contextTrack = unit.subjectTrack ?: ContextTrack.GENERAL,
+                        mappedPillar = beat.targetPillar,
+                        difficulty = "C1",
+                        goetheExamPartTag = "",
+                        listeningMissionDe = episode.task,
+                        keyCollocationsToCatch = episode.keyTerms,
+                        spokenFeaturesNoteDe = "",
+                        checkQuestionDe = "",
+                        checkOptions = emptyList(),
+                        correctOptionIndex = 0,
+                        checkExplanationDe = "",
+                        activeReactionPromptDe = "",
+                        sampleSovereignReactionDe = ""
+                    ),
+                    audioController = audioController,
+                    onWordTapped = onWordTapped,
+                    highlightedWords = episode.keyTerms,
+                    episodeOverride = playableEpisode
+                )
             }
             if (episode != null && episode.quiz.isNotEmpty()) {
                 PilotMediaQuizCard(
@@ -2167,6 +2219,7 @@ private fun PilotMediaQuizCard(
     onFirstChoiceComplete: (Map<Int, Boolean>) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
+    val presentedQuestions = remember(questions) { questions.map { it.shuffledOptions() } }
     val selected = remember(questions) { mutableStateMapOf<Int, Int>() }
     // First tap per question is the comprehension evidence; later taps are practice.
     val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
@@ -2174,7 +2227,7 @@ private fun PilotMediaQuizCard(
     DsCard {
         Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-        questions.forEachIndexed { questionIndex, question ->
+        presentedQuestions.forEachIndexed { questionIndex, question ->
             InteractiveExercise(
                 prompt = question.question,
                 options = question.options,
@@ -2189,7 +2242,7 @@ private fun PilotMediaQuizCard(
                     selected[questionIndex] = optionIndex
                     if (questionIndex !in firstChoice) {
                         firstChoice[questionIndex] = (optionIndex == question.correctIndex)
-                        if (!firstChoiceReported && firstChoice.size == questions.size) {
+                        if (!firstChoiceReported && firstChoice.size == presentedQuestions.size) {
                             firstChoiceReported = true
                             onFirstChoiceComplete(firstChoice.toMap())
                         }
