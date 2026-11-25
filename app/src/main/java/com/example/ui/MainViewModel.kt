@@ -28,6 +28,9 @@ import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.CoachDebrief
+import com.example.domain.engine.CoachDebriefCodec
+import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.ProgressionReportEngine
@@ -318,6 +321,15 @@ class MainViewModel internal constructor(
 
     private val stintOffsetFlow = MutableStateFlow(0)
 
+    /** History of debrief answers (accept/adjust/disagree) — persisted, drives plan changes. */
+    private val _coachFeedbackRequests = MutableStateFlow<List<CoachFeedbackRequest>>(emptyList())
+    val coachFeedbackRequests: StateFlow<List<CoachFeedbackRequest>> =
+        _coachFeedbackRequests.asStateFlow()
+
+    /** Last shown AI Coach Debrief, restored after process death so it is not lost. */
+    private val _lastCoachDebrief = MutableStateFlow<CoachDebrief?>(null)
+    val lastCoachDebrief: StateFlow<CoachDebrief?> = _lastCoachDebrief.asStateFlow()
+
     /** LearningInsightEngine output for the Fortschritt screen (wired 25 Nov 2026). */
     val learningInsights: StateFlow<LearningInsightEngine.WeeklyReport> = combine(
         learningObservations,
@@ -399,6 +411,11 @@ class MainViewModel internal constructor(
                         savedResources = parseSavedResources(saved),
                         completedUrls = prefs[ContentPrefs.COMPLETED_RESOURCE_URLS].orEmpty()
                     )
+                }
+                _coachFeedbackRequests.value = CoachFeedbackRequest
+                    .decodeAll(prefs[ContentPrefs.COACH_FEEDBACK_REQUESTS])
+                if (_lastCoachDebrief.value == null) {
+                    _lastCoachDebrief.value = CoachDebriefCodec.decode(prefs[ContentPrefs.LAST_COACH_DEBRIEF])
                 }
                 // Reconcile the launcher alias whenever the persisted choice differs from
                 // what the system last confirmed (also repairs a half-applied switch
@@ -650,7 +667,8 @@ class MainViewModel internal constructor(
             adaptiveData.authenticLessons,
             adaptiveData.authenticStages,
             adaptiveData.savedWords,
-            evpmPredictions = evpmPredictionState.value
+            evpmPredictions = evpmPredictionState.value,
+            coachFeedbackRequests = _coachFeedbackRequests.value
         )
     }
 
@@ -696,7 +714,8 @@ class MainViewModel internal constructor(
             savedWords = sources.savedWords,
             practicePreferences = practicePreferences(),
             evpmPredictions = sources.evpmPredictions,
-            declaredInterestTopics = interests
+            declaredInterestTopics = interests,
+            coachFeedbackRequests = sources.coachFeedbackRequests
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -2341,8 +2360,17 @@ class MainViewModel internal constructor(
         }
     }
 
-    /** Learner responded to the AI Coach Debrief (§7.19). Plan changes are logged; data untouched. */
-    fun recordCoachPlanResponse(accepted: Boolean, changes: List<String>, disagreement: String?) {
+    /**
+     * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
+     * actually reshapes the next session: skill re-weighting, session length and
+     * difficulty flow through CoachFeedbackPolicy into the stint optimizer.
+     */
+    fun recordCoachPlanResponse(
+        accepted: Boolean,
+        changes: List<String>,
+        disagreement: String?,
+        debrief: CoachDebrief? = _lastCoachDebrief.value
+    ) {
         com.example.diagnostics.FunnelLog.log(
             java.io.File(getApplication<Application>().filesDir, "diagnostics"),
             "coach_debrief_response",
@@ -2352,9 +2380,25 @@ class MainViewModel internal constructor(
                 "disagreement" to disagreement
             )
         )
+        val request = CoachFeedbackRequest(
+            recordedAtMs = System.currentTimeMillis(),
+            accepted = accepted,
+            requestedChanges = changes,
+            disagreementDe = disagreement?.takeIf { it.isNotBlank() }
+        )
+        _coachFeedbackRequests.value = _coachFeedbackRequests.value + request
+        debrief?.let { _lastCoachDebrief.value = it }
+        viewModelScope.launch {
+            contentDataStore.edit { prefs ->
+                prefs[ContentPrefs.COACH_FEEDBACK_REQUESTS] = CoachFeedbackRequest
+                    .encodeAll(_coachFeedbackRequests.value)
+                debrief?.let { prefs[ContentPrefs.LAST_COACH_DEBRIEF] = CoachDebriefCodec.encode(it) }
+            }
+        }
         if (!accepted) {
-            // "Anpassen" recalculates the next session WITHOUT discarding evidence:
-            // bump the stint offset so the planner rebuilds from the same learner model.
+            // "Anpassen"/"Nicht einverstanden" rebuilds the next session WITHOUT
+            // discarding evidence: bump the stint offset so the planner re-runs on
+            // the same learner model, now including the persisted request.
             stintOffsetFlow.value += 1
         }
     }
@@ -2623,9 +2667,14 @@ class MainViewModel internal constructor(
                 completedSectorsCount = completedSectorsCount,
                 nextStintOffset = stintOffsetFlow.value + 1,
                 sessionStartedAtMs = sessionStartedAtMs,
-                plannedDurationMinutes = plannedDurationMinutes
+                plannedDurationMinutes = plannedDurationMinutes,
+                coachFeedbackRequests = _coachFeedbackRequests.value
             )
             _postSessionAdaptation.value = summary
+            summary.coachDebrief?.let { debrief ->
+                _lastCoachDebrief.value = debrief
+                contentDataStore.edit { it[ContentPrefs.LAST_COACH_DEBRIEF] = CoachDebriefCodec.encode(debrief) }
+            }
         }
     }
 
@@ -2676,7 +2725,8 @@ class MainViewModel internal constructor(
         val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
         val authenticLessonStages: List<com.example.data.local.AuthenticLessonStageEntity>,
         val savedWords: List<com.example.data.local.SavedWordSenseEntity> = emptyList(),
-        val evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList()
+        val evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
+        val coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList()
     )
 
     private data class CurriculumMutationBundle(

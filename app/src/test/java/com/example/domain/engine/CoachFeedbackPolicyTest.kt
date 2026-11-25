@@ -1,0 +1,170 @@
+package com.example.domain.engine
+
+import com.example.domain.model.C1SkillDomain
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Proves the learner's debrief answer is translated into concrete next-session
+ * changes (skill weights, session length, difficulty) and round-trips through
+ * the DataStore encoding.
+ */
+class CoachFeedbackPolicyTest {
+
+    @Test
+    fun `mehr Sprechen raises speaking beat weight`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr Sprechen"))),
+            nowMs = now()
+        )
+        assertTrue(a.skillBonuses.getValue(C1SkillDomain.SPEAKING) > 0f)
+        assertFalse(a.easierDifficulty)
+        assertEquals(0, a.goalMinutesDelta)
+    }
+
+    @Test
+    fun `weniger Grammatik lowers grammar weight below zero`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("weniger Grammatik"))),
+            nowMs = now()
+        )
+        assertTrue(a.skillBonuses.getValue(C1SkillDomain.GRAMMAR) < 0f)
+    }
+
+    @Test
+    fun `kürzere Sessions shrinks the plan by five minutes`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("kürzere Sessions"))),
+            nowMs = now()
+        )
+        assertEquals(-5, a.goalMinutesDelta)
+    }
+
+    @Test
+    fun `leichteres Hören and schwerere Inhalte set difficulty flags`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(
+                CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("leichteres Hören", "schwerere Inhalte"))
+            ),
+            nowMs = now()
+        )
+        assertTrue(a.easierDifficulty)
+        assertTrue(a.harderDifficulty)
+    }
+
+    @Test
+    fun `free-text disagreement mentioning Sprechen is honoured`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(
+                CoachFeedbackRequest(now(), accepted = false, disagreementDe = "Ich will deutlich mehr Sprechen üben")
+            ),
+            nowMs = now()
+        )
+        assertTrue(a.skillBonuses.getValue(C1SkillDomain.SPEAKING) > 0f)
+    }
+
+    @Test
+    fun `stale requests older than 14 days no longer steer the plan`() {
+        val stale = now() - 15L * 24 * 60 * 60 * 1000
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(stale, accepted = false, requestedChanges = listOf("mehr Sprechen"))),
+            nowMs = now()
+        )
+        assertTrue(a.skillBonuses.isEmpty())
+    }
+
+    @Test
+    fun `plain accept changes nothing`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(now(), accepted = true)),
+            nowMs = now()
+        )
+        assertTrue(a.skillBonuses.isEmpty())
+        assertEquals(0, a.goalMinutesDelta)
+        assertEquals("Dein Plan bleibt, wie er ist – du hast zugestimmt.", a.summaryDe(20))
+    }
+
+    @Test
+    fun `repeated requests accumulate but stay capped`() {
+        val req = CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr Sprechen"))
+        val a = CoachFeedbackPolicy.adjustments(listOf(req, req, req, req), nowMs = now())
+        assertTrue(a.skillBonuses.getValue(C1SkillDomain.SPEAKING) <= 3f)
+    }
+
+    @Test
+    fun `summary names the changed session length and skill`() {
+        val a = CoachFeedbackPolicy.adjustments(
+            listOf(CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr Sprechen", "kürzere Sessions"))),
+            nowMs = now()
+        )
+        val s = a.summaryDe(20)
+        assertTrue(s.contains("15 Min statt 20 Min"))
+        assertTrue(s.contains("mehr Sprechen"))
+    }
+
+    @Test
+    fun `request encoding round-trips including multiple requests`() {
+        val requests = listOf(
+            CoachFeedbackRequest(1_000L, true, emptyList(), null),
+            CoachFeedbackRequest(2_000L, false, listOf("mehr Sprechen", "weniger Grammatik"), "zu schwer")
+        )
+        val decoded = CoachFeedbackRequest.decodeAll(CoachFeedbackRequest.encodeAll(requests))
+        assertEquals(requests, decoded)
+    }
+
+    @Test
+    fun `decode of garbage and empty returns safe fallbacks`() {
+        assertTrue(CoachFeedbackRequest.decodeAll(null).isEmpty())
+        assertTrue(CoachFeedbackRequest.decodeAll("").isEmpty())
+        assertNull(CoachFeedbackRequest.decode("nonsense|not-a-number|1|"))
+        assertNull(CoachFeedbackRequest.decode(null))
+    }
+
+    @Test
+    fun `debrief codec round-trips plan and feedback`() {
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Session vom Montag",
+            durationMinutes = 18,
+            feedback = CoachFeedback(
+                strength = "Starke Lesegeschwindigkeit",
+                weakness = "Konjunktiv II im Hören",
+                pattern = "3 Fehler bei Nominalisierung",
+                correction = null,
+                retention = "82% nach 7 Tagen",
+                action = "Wiederhole Konjunktiv-II-Hördialoge"
+            ),
+            plan = listOf(
+                CoachPlanItem(CoachPlanKind.MORE_SPEAKING, "Mehr Sprechen", "Dialoge zuerst"),
+                CoachPlanItem(CoachPlanKind.SHORTER_SESSION, "Kürzere Sessions", "12 Minuten Ziel")
+            ),
+            assessedSkills = listOf(C1SkillDomain.SPEAKING, C1SkillDomain.GRAMMAR),
+            nextSessionSummaryDe = "Fokus Sprechen"
+        )
+        assertEquals(debrief, CoachDebriefCodec.decode(CoachDebriefCodec.encode(debrief)))
+    }
+
+    @Test
+    fun `debrief codec handles empty plan and null fields`() {
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Titel",
+            durationMinutes = 10,
+            feedback = CoachFeedback("stark", null, "muster", null, null, "aktion"),
+            plan = emptyList(),
+            assessedSkills = emptyList(),
+            nextSessionSummaryDe = "nächste"
+        )
+        assertEquals(debrief, CoachDebriefCodec.decode(CoachDebriefCodec.encode(debrief)))
+    }
+
+    @Test
+    fun `debrief codec returns null for garbage`() {
+        assertNull(CoachDebriefCodec.decode(null))
+        assertNull(CoachDebriefCodec.decode(""))
+        assertNull(CoachDebriefCodec.decode("a|b|c"))
+    }
+
+    private fun now(): Long = 1_700_000_000_000L
+}

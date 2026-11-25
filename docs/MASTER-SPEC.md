@@ -854,6 +854,15 @@ German, different topics, shorter sessions, or no repetition of a skill — the 
 the next session **without losing actual learning data**. Disagreement distinguishes temporary
 retrieval failure from a genuine knowledge gap and can revise the assessment.
 
+**Implemented (25 Nov 2026).** Every answer is persisted (DataStore `coach_feedback_requests_v1`,
+last debrief in `coach_last_debrief_v1`, both restored at app start) and applied by
+`CoachFeedbackPolicy`: "mehr Sprechen"/"mehr Schreiben" raise those beats, "weniger Grammatik"
+lowers grammar, "kürzere Sessions" shrinks the planned session length, "leichteres Hören" and
+"schwerere Inhalte" set the difficulty, "anderes Thema" rotates the topic. The debrief screen
+shows the resulting next-session change ("Nächste Session: …") from
+`coachAdjustmentSummaryDe`. Requests older than 14 days stop steering the plan. Engine-level
+proof: `CoachFeedbackPlanImpactTest`.
+
 ### 7.20 Data after the session + daily vs weekly
 Evidence updates vocabulary memory, skill profile, weakness patterns and the learning plan;
 accumulate across sessions — one bad answer must not dramatically shift an estimate. Daily

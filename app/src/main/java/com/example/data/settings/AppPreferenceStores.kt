@@ -82,6 +82,10 @@ object ContentPrefs {
     val QUIET_HOURS_END = intPreferencesKey("quiet_hours_end")
     val SAVED_RESOURCES = stringPreferencesKey("explore_saved_resources_v1")
     val COMPLETED_RESOURCE_URLS = androidx.datastore.preferences.core.stringSetPreferencesKey("explore_completed_resource_urls_v1")
+    /** Encoded history of debrief answers (accept/adjust/disagree), newest last. */
+    val COACH_FEEDBACK_REQUESTS = stringPreferencesKey("coach_feedback_requests_v1")
+    /** Encoded last AI Coach Debrief, so it survives app restarts. */
+    val LAST_COACH_DEBRIEF = stringPreferencesKey("coach_last_debrief_v1")
 }
 
 object CommanderPrefs {

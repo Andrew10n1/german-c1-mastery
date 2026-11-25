@@ -67,15 +67,19 @@ object StintSequenceOptimizer {
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
+        coachAdjustments: CoachAdjustments = CoachAdjustments(),
         evpmMultipliers: Map<String, Float> = emptyMap()
     ): OptimizedStintPlan {
+        // §7.19: an answered coach debrief can shrink/stretch the session and
+        // re-weight skills ("mehr Sprechen" really adds speaking beats).
+        val effectiveGoalMinutes = (dailyGoalMinutes + coachAdjustments.goalMinutesDelta).coerceIn(5, 45)
         // §7.4: content depth scales with the chosen session length (10–45 min).
         val targetSectorCount = when {
-            dailyGoalMinutes <= 8 -> 2
-            dailyGoalMinutes <= 12 -> 3
-            dailyGoalMinutes <= 18 -> 4
-            dailyGoalMinutes <= 28 -> 5
-            dailyGoalMinutes <= 38 -> 6
+            effectiveGoalMinutes <= 8 -> 2
+            effectiveGoalMinutes <= 12 -> 3
+            effectiveGoalMinutes <= 18 -> 4
+            effectiveGoalMinutes <= 28 -> 5
+            effectiveGoalMinutes <= 38 -> 6
             else -> 7
         }
 
@@ -748,20 +752,24 @@ object StintSequenceOptimizer {
             // Skill-level gap (weak Hören/Lesen/Sprechen/Schreiben) steers the plan even
             // when mistakes are open; bounded below the mistake-repair weight.
             val skillGapBoost = skillGapBonuses[beat.primarySkill()] ?: 0f
+            // The learner's own debrief answer overrides everything above — it is
+            // explicit intent, not a diagnosis (§7.19).
+            val coachBoost = coachAdjustments.skillBonuses[beat.primarySkill()] ?: 0f
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
                     (masteryGap.coerceAtLeast(0f) * 0.05f) +
                     srsDueBoost +
                     rhythmBoost +
-                    skillGapBoost
+                    skillGapBoost +
+                    coachBoost
             )
         }
 
         val lessonCandidates = adaptiveWeighted.filter { it.authenticLessonId != null }
         val ordinaryCandidates = adaptiveWeighted.filter { it.authenticLessonId == null }
         val lessonUnit = AuthenticLessonQueuePolicy.select(
-            ordinaryCandidates, lessonCandidates, dailyGoalMinutes, targetSectorCount,
+            ordinaryCandidates, lessonCandidates, effectiveGoalMinutes, targetSectorCount,
             acuteOverride = unresolvedMistakes.isNotEmpty() || translationRiskDetected ||
                 commanderOverride.commanderEnabled || remediationPlan != null ||
                 cognitiveLoad == CognitiveLoadLevel.FATIGUED
@@ -821,7 +829,8 @@ object StintSequenceOptimizer {
         // one authentic anchor. Beats are ordered into the phase loop by content type.
         val annotated = annotateConnectedSession(
             ordered = ordered,
-            dailyGoalMinutes = dailyGoalMinutes,
+            dailyGoalMinutes = effectiveGoalMinutes,
+            effectiveGoalMinutes = effectiveGoalMinutes,
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
             orderedSrs = orderedSrs,
@@ -857,7 +866,8 @@ object StintSequenceOptimizer {
         skillGapBonuses: Map<C1SkillDomain, Float>,
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
-        stintOffset: Int
+        stintOffset: Int,
+        effectiveGoalMinutes: Int
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
@@ -899,7 +909,7 @@ object StintSequenceOptimizer {
         } ?: SessionProfile.BALANCED
 
         val input = PlannerInput(
-            duration = SessionDuration.fromMinutes(dailyGoalMinutes),
+            duration = SessionDuration.fromMinutes(effectiveGoalMinutes),
             weeklyProfile = weeklyProfile,
             weaknessScores = weaknessBySkill,
             weaknessEvidenceCounts = evidenceBySkill,

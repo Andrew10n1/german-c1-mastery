@@ -970,7 +970,8 @@ class DiagnosticController(
         savedWords: List<SavedWordSenseEntity> = emptyList(),
         practicePreferences: LearnerPracticePreferences = LearnerPracticePreferences(),
         evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
-        declaredInterestTopics: Set<String> = emptySet()
+        declaredInterestTopics: Set<String> = emptySet(),
+        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1550,6 +1551,7 @@ class DiagnosticController(
         val stintPlan = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
+            coachAdjustments = CoachFeedbackPolicy.adjustments(coachFeedbackRequests, now),
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
             dominantError = dominantError,
@@ -4164,7 +4166,8 @@ class DiagnosticController(
         completedSectorsCount: Int,
         nextStintOffset: Int,
         sessionStartedAtMs: Long,
-        plannedDurationMinutes: Int
+        plannedDurationMinutes: Int,
+        coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList()
     ): PostSessionAdaptationSummary {
         ensureInitialized()
         require(sessionStartedAtMs > 0L) { "Session start time must be valid." }
@@ -4396,6 +4399,9 @@ class DiagnosticController(
 
         return PostSessionAdaptationSummary(
             coachDebrief = debrief,
+            coachAdjustmentSummaryDe = CoachFeedbackPolicy
+                .adjustments(coachFeedbackRequests, System.currentTimeMillis())
+                .summaryDe(plannedDurationMinutes),
             completedSectorsCount = completedSectorsCount,
             sessionAccuracyPercent = sessionAcc,
             medianLatencySeconds = medianSec,

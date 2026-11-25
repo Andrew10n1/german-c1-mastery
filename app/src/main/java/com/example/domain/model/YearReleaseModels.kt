@@ -225,5 +225,7 @@ data class PostSessionAdaptationSummary(
     val automaticityVerdictDe: String = "",
     val controllerDecisionHeadlineDe: String = "",
     /** Evidence-based AI Coach Debrief shown after the session (§7.15–7.20). */
-    val coachDebrief: com.example.domain.engine.CoachDebrief? = null
+    val coachDebrief: com.example.domain.engine.CoachDebrief? = null,
+    /** What the next session actually inherits from the learner's debrief answer (§7.19). */
+    val coachAdjustmentSummaryDe: String? = null
 )

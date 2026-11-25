@@ -51,6 +51,7 @@ fun CoachDebriefScreen(
     onAdjust: (List<String>) -> Unit,
     onDisagree: (String) -> Unit,
     onClose: () -> Unit,
+    adjustmentSummaryDe: String? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -118,6 +119,14 @@ fun CoachDebriefScreen(
         DsCard {
             DsSectionHeader(title = "NÄCHSTE SESSION")
             Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            if (!adjustmentSummaryDe.isNullOrBlank()) {
+                Text(
+                    adjustmentSummaryDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.accentFor(DsMood.PRIMARY),
+                    modifier = Modifier.padding(top = DsSpace.xs)
+                )
+            }
             if (current.assessedSkills.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     current.assessedSkills.forEach { skill -> DsPill(text = skill.labelDe, mood = DsMood.SECONDARY) }
