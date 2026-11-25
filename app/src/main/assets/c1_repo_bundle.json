@@ -8914,15 +8914,95 @@
   },
   {
    "unitId": "s3-negotiate",
-   "title": "Deutschlandfunk Kultur · Kompromiss & Interessenlage",
-   "url": "https://www.deutschlandfunkkultur.de/",
-   "task": "Unterscheide bei zwei Streitparteien die harte Forderung (Position) vom dahinterliegenden Bedürfnis (Interesse)."
+   "title": "DLF Kultur Im Gespraech: Berater Matthias Schranner - \"Man kann jeden Konflikt loesen\"",
+   "url": "https://www.deutschlandfunkkultur.de/berater-matthias-schranner-man-kann-jeden-konflikt-loesen-100.html",
+   "task": "Hoere das Gespraech. Unterscheide bei Schranners Beispielen die harte Forderung (Position) vom dahinterliegenden Interesse. Notiere ausserdem, warum Sympathie und Antipathie in Verhandlungen \"nichts verloren\" haben, und formuliere eine eigene Verhandlungseroeffnung, die Interessen statt Positionen anspricht.",
+   "audioUrl": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Verhandlungsmacht",
+     "f.",
+     "Wer sich aergern laesst, uebergibt die Verhandlungsmacht an den anderen."
+    ],
+    [
+     "Zielsetzung",
+     "f.",
+     "In einer Verhandlung verfolgt man eine bestimmte Zielsetzung."
+    ],
+    [
+     "verdeckter Ermittler",
+     "m.",
+     "Schranner war frueher verdeckter Ermittler bei der Drogenfahndung."
+    ],
+    [
+     "Geiselnahme",
+     "f.",
+     "Als Polizist verhandelte er bei Geiselnahmen."
+    ],
+    [
+     "sich aus der Ruhe bringen lassen",
+     "",
+     "Bei Verhandlungen darf man sich nicht aus der Ruhe bringen lassen."
+    ]
+   ],
+   "quiz": [
+    [
+     "Warum nennt Schranner die Einigung \"nachts um drei\" Theater?",
+     "Dieselbe Einigung haette man auch abends um 20 Uhr schliessen koennen; die Nachtsitzung soll nur Einsatz vortaeuschen."
+    ],
+    [
+     "Was passiert laut Schranner, wenn man den Verhandlungspartner unsympathisch findet?",
+     "Man uebergibt ihm die Verhandlungsmacht, laesst sich aergern, macht Fehler und verliert die Verhandlung."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s3-disagree",
-   "title": "SWR Aktuell · Höflicher Widerspruch in Regionaldebatten",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-   "task": "Notiere drei Einstiegsformeln, mit denen Gesprächspartner widersprechen, ohne die Beziehung zu beschädigen."
+   "title": "DLF Kultur Studio 9: Michel Friedman ueber Streitkultur - \"Streiten heisst lebendig sein\"",
+   "url": "https://www.deutschlandfunkkultur.de/michel-friedman-ueber-streitkultur-streiten-heisst-lebendig-100.html",
+   "task": "Hoere das Interview. Notiere drei Formulierungen, mit denen Friedman differenziert widerspricht statt pauschal abzulehnen (z. B. \"Warum?\" als Dialogoeffner). Uebe danach selbst einen Widerspruch: These benennen, Teilzustimmung, Gegenargument mit Beleg.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2021/06/14/streiten_heisst_lebendig_sein_das_neue_buch_von_michel_drk_20210614_0648_2ae4186e.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2021/06/14/streiten_heisst_lebendig_sein_das_neue_buch_von_michel_drk_20210614_0648_2ae4186e.mp3&quot;,&quot;fileSize&quot;:7269978,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2021/06/14/streiten_heisst_lebendig_sein_das_neue_buch_von_michel_drk_20210614_0648_2ae4186e.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Konsensgesellschaft",
+     "f.",
+     "Deutschland sei zu sehr Konsensgesellschaft und brauche mehr Streit."
+    ],
+    [
+     "Sachstreit",
+     "m.",
+     "Wichtig ist der Sachstreit auf dem Boden der Tatsachen."
+    ],
+    [
+     "monologisieren",
+     "",
+     "Was heute als Streiten gilt, ist oft nur eine Anzahl von Monologisierungen."
+    ],
+    [
+     "etwas darlegen",
+     "",
+     "Er legt dar, warum Streiten Lernen bedeutet."
+    ],
+    [
+     "Luft nach oben",
+     "",
+     "Bei der Streitkultur sei noch viel Luft nach oben."
+    ]
+   ],
+   "quiz": [
+    [
+     "Warum haelt Friedman Deutschland fuer eine zu starke Konsensgesellschaft?",
+     "Nach 1945 sei \"das Schweigemaentelchen\" ausgebreitet worden; die Generation der heute 60- bis 70-Jaehrigen habe das Streiten nicht gelernt."
+    ],
+    [
+     "Wie unterscheidet Friedman echten Streit vom heutigen \"Streiten\"?",
+     "Heute dominieren Monologisierungen; Streit ist ein Dialog, der Zuhoeren, Argumente und Tatsachen voraussetzt - \"Streiten bedeutet lernen\"."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s4-argument",
@@ -8969,9 +9049,49 @@
   },
   {
    "unitId": "s5-nuance",
-   "title": "Easy German 702 · Dialekt oder Akzent?",
-   "url": "https://www.easygerman.org/podcast/episodes/702",
-   "task": "Notiere, wie die Gesprächspartner Dialekt und Akzent unterscheiden. Prüfe, welche Beispiele sie tatsächlich nennen und was offenbleibt."
+   "title": "DLF Kultur Interview: Mundarten in Deutschland - Sterben unsere Dialekte aus?",
+   "url": "https://www.deutschlandfunkkultur.de/mundarten-in-deutschland-sterben-unsere-dialekte-aus-100.html",
+   "task": "Hoere das Gespraech mit dem Sprachwissenschaftler Sebastian Kuerschner. Notiere, wie er Dialekt, Ortsdialekt und Standardsprache gegeneinander abgrenzt, und pruefe, welche sozialen Bewertungen mit Dialekt verbunden werden. Formuliere den Unterschied zwischen Dialekt und Akzent in eigenen Worten.",
+   "audioUrl": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Mundart",
+     "f.",
+     "Berliner, die nicht berlinern: Gehen die Mundarten zurueck?"
+    ],
+    [
+     "Ortsdialekt",
+     "m.",
+     "Lokale Ortsdialekte naehren sich einander immer mehr an."
+    ],
+    [
+     "Standardsprache",
+     "f.",
+     "Es entsteht dabei keine einheitliche deutsche Standardsprache."
+    ],
+    [
+     "Sprachvariation",
+     "f.",
+     "Kuerschner ist Professor fuer Variationslinguistik und Sprachkontaktforschung."
+    ],
+    [
+     "sich annähern",
+     "",
+     "Die Dialekte naehren sich einander an."
+    ]
+   ],
+   "quiz": [
+    [
+     "Sterben die Dialekte in Deutschland aus?",
+     "Nein: Ortsdialekte naehren sich einander an, aber regional wird sich das Deutsche weiterhin stark unterscheiden."
+    ],
+    [
+     "Warum polarisiert Bayerisch laut Kuerschner?",
+     "Mit Dialekt werden immer auch eine ganze Region und ihre Geschichte bewertet; Bayern wird als Land \"mit vielen Eigenheiten\" wahrgenommen."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s5-facilitate",
@@ -9051,9 +9171,49 @@
   },
   {
    "unitId": "s3-deescalate",
-   "title": "SWR Aktuell · Hitzige Debatten sachlich einfangen",
-   "url": "https://www.swr.de/swrkultur/wissen/index.html",
-   "task": "Achte darauf, wie ein Moderator emotionale Zuspitzung anerkennt, ohne Vorwürfe als Tatsachen zu übernehmen."
+   "title": "DLF Kultur Studio 9: Streitkultur in der Krise - Ist die (akademische) Debatte noch zu retten?",
+   "url": "https://www.deutschlandfunkkultur.de/streitkultur-in-der-krise-ist-die-akademische-debatte-noch-100.html",
+   "task": "Hoere das Gespraech mit Matthias Kleiner. Notiere zwei Stellen, an denen er eine zugespitzte These (\"Niedergang der Debattenkultur\") anerkennt, ohne sie zu uebernehmen (\"Ich wuerde nicht so weit gehen ...\"). Uebe selbst eine Deeskalationsformel: Kritik anerkennen, Mass halten, Gegenposition benennen.",
+   "audioUrl": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Diffamierung",
+     "f.",
+     "Lehrkraefte werden diffamiert und angegriffen statt angehoert."
+    ],
+    [
+     "Empoerungskultur",
+     "f.",
+     "Kleiner spricht ueber die Empoerungskultur und was man dagegen tun kann."
+    ],
+    [
+     "gegenhalten",
+     "",
+     "Tendenzen, die das faire Streiten erschweren, muessen wir gegenhalten."
+    ],
+    [
+     "Niedergang",
+     "m.",
+     "Von einem grundlegenden Niedergang der Debattenkultur will Kleiner nicht sprechen."
+    ],
+    [
+     "Diskurs",
+     "m.",
+     "Diffamierung statt Streit gefaerdet den wissenschaftlichen Diskurs."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wie reagiert Kleiner auf die These vom Niedergang der akademischen Debattenkultur?",
+     "Er relativiert: Es gebe Tendenzen, die offenes, faires Streiten erschweren, aber keine grundlegende Krise."
+    ],
+    [
+     "Welches Beispiel fuer Diffamierung nennt er?",
+     "Die \"Muenkler-Watch\" an der Humboldt-Universitaet: Studierende beobachteten und diffamierten den Politologen Herfried Muenkler."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s3-agree",
