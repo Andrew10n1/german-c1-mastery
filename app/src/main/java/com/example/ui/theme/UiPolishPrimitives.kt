@@ -337,137 +337,102 @@ fun FloatingDockNavigationBar(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val activeIdx = destinations.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
-    val count = destinations.size.coerceAtLeast(1)
 
-    Box(
+    // Docked editorial bar (26 Nov 2026 redesign, Instinct): edge-to-edge surface,
+    // accent hairline on top, icon sits in a pill indicator, label always visible.
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
+            .background(palette.dockSurface)
     ) {
-        Surface(
+        Box(
             modifier = Modifier
-                .widthIn(max = 520.dp)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
-            color = palette.dockSurface,
-            border = BorderStroke(
-                1.dp,
-                Brush.linearGradient(
-                    listOf(
-                        palette.surfaceBorderRim,
-                        palette.borderStroke.copy(alpha = 0.85f),
-                        palette.borderStroke.copy(alpha = 0.5f)
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            palette.primaryAccent.copy(alpha = 0.45f),
+                            Color.Transparent
+                        )
                     )
                 )
-            ),
-            shadowElevation = if (palette.isDark) 8.dp else 10.dp,
-            tonalElevation = 4.dp
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 8.dp)
+                .height(60.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            BoxWithConstraints(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 6.dp)
-                    .height(58.dp)
-            ) {
-                val itemWidth = maxWidth / count
-                val indicatorOffset by animateDpAsState(
-                    targetValue = itemWidth * activeIdx,
-                    animationSpec = spring(
-                        dampingRatio = 0.78f,
-                        stiffness = Spring.StiffnessMediumLow
-                    ),
-                    label = "dockPillX"
+            destinations.forEachIndexed { idx, dest ->
+                val selected = idx == activeIdx
+                val pillAlpha by animateFloatAsState(
+                    targetValue = if (selected) 1f else 0f,
+                    animationSpec = tween(240),
+                    label = "dockPill_$idx"
                 )
-
-                // Active sliding pill capsule behind selected destination
-                Box(
+                val itemTint by animateColorAsState(
+                    targetValue = if (selected) palette.onPrimaryAccent else palette.textSecondary,
+                    animationSpec = tween(220),
+                    label = "dockTint_$idx"
+                )
+                val labelTint by animateColorAsState(
+                    targetValue = if (selected) palette.textPrimary else palette.textSecondary,
+                    animationSpec = tween(220),
+                    label = "dockLabel_$idx"
+                )
+                Column(
                     modifier = Modifier
-                        .offset(x = indicatorOffset)
-                        .width(itemWidth)
+                        .weight(1f)
                         .fillMaxHeight()
-                        .padding(horizontal = 2.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    palette.primaryAccent.copy(alpha = if (palette.isDark) 0.24f else 0.14f),
-                                    palette.primaryAccent.copy(alpha = if (palette.isDark) 0.14f else 0.08f)
-                                )
-                            )
+                        .minimumInteractiveComponentSize()
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelect(dest.route)
+                        }
+                        .testTag(dest.testTag),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(52.dp)
+                            .height(30.dp)
+                            .clip(CircleShape)
+                            .background(palette.primaryAccent.copy(alpha = pillAlpha)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                            contentDescription = dest.label,
+                            tint = itemTint,
+                            modifier = Modifier.size(22.dp)
                         )
-                )
-
-                Row(modifier = Modifier.fillMaxSize()) {
-                    destinations.forEachIndexed { idx, dest ->
-                        val selected = idx == activeIdx
-                        val iconScale by animateFloatAsState(
-                            targetValue = if (selected) 1.12f else 0.96f,
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                stiffness = Spring.StiffnessMediumLow
-                            ),
-                            label = "dockIconScale_$idx"
-                        )
-                        val itemTint by animateColorAsState(
-                            targetValue = if (selected) palette.primaryAccent else palette.textSecondary,
-                            animationSpec = tween(220),
-                            label = "dockTint_$idx"
-                        )
-
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .minimumInteractiveComponentSize()
-                                .clip(RoundedCornerShape(22.dp))
-                                .clickable {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelect(dest.route)
-                                }
-                                .testTag(dest.testTag),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Box {
-                                Icon(
-                                    imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                    contentDescription = dest.label,
-                                    tint = itemTint,
-                                    modifier = Modifier
-                                        .size(22.dp)
-                                        .scale(iconScale)
-                                )
-                                if (dest.badge) {
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .size(8.dp)
-                                            .clip(CircleShape)
-                                            .background(palette.goldAccent)
-                                    )
-                                }
-                            }
-                            Text(
-                                text = dest.label,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                                ),
-                                color = itemTint,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                        if (dest.badge) {
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 2.dp)
-                                    .width(if (selected) 16.dp else 0.dp)
-                                    .height(2.5.dp)
+                                    .align(Alignment.TopEnd)
+                                    .padding(top = 3.dp, end = 8.dp)
+                                    .size(8.dp)
                                     .clip(CircleShape)
-                                    .background(if (selected) palette.primaryAccent else Color.Transparent)
+                                    .background(palette.goldAccent)
                             )
                         }
                     }
+                    Text(
+                        text = dest.label,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        ),
+                        color = labelTint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 3.dp)
+                    )
                 }
             }
         }

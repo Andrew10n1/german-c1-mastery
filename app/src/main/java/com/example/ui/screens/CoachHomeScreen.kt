@@ -99,103 +99,17 @@ fun CoachHomeScreen(
     }
 
     DsScreen(modifier = modifier) {
-        // Editorial masthead: date kicker, big greeting, one quiet line.
-        // Aurora wash gives the home its immersive, slowly breathing sky.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .auroraWash(
-                    base = palette.canvasBg,
-                    accent = palette.goldAccent
-                ),
-            verticalAlignment = Alignment.Top
-        ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    com.example.ui.theme.StyleCrest(style = accentStyle, size = 14.dp)
-                    Text(
-                        text = dateLabel.uppercase(Locale.GERMAN),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textSecondary
-                    )
-                }
-                Text(
-                    text = greeting,
-                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-                // One-number hero: the whole day compressed into minutes left today.
-                val minutesLeft = (controlState.dailyGoalMinutes - controlState.minutesToday)
-                    .coerceAtLeast(0)
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Text(
-                        text = if (minutesLeft == 0) "✓" else "$minutesLeft",
-                        style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.Bold),
-                        color = if (minutesLeft == 0) palette.accentFor(DsMood.GOLD) else palette.textPrimary
-                    )
-                    Text(
-                        text = if (minutesLeft == 0) "Tagesziel erreicht" else "Min. heute",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(bottom = DsSpace.xs)
-                    )                }
-                // Visual metadata instead of two paragraphs of text (§47.2).
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    DsPill(text = "$totalMinutes Min", mood = DsMood.PRIMARY, icon = AppIcon.TIMER)
-                    DsPill(text = "${queue.size} Einheiten", mood = DsMood.SECONDARY, icon = AppIcon.LEARN)
-                    if (controlState.streakDays > 0) {
-                        DsPill(text = "${controlState.streakDays} Tage", mood = DsMood.GOLD, icon = AppIcon.STREAK)
-                    }
-                }
-            }
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                // Daily streak ring — same gold ring the Tagesplan carries
-                DsProgressRing(
-                    progress = (controlState.streakDays.coerceAtLeast(1) % 8) / 7f,
-                    size = DsSpace.xxxl * 2,
-                    strokeWidth = DsSpace.xs + 2.dp,
-                    mood = DsMood.GOLD
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "${controlState.streakDays}",
-                            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.goldAccent
-                        )
-                        Text(
-                            text = "Streak",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .testTag("open_profile_btn")
-                        .semantics { contentDescription = "Einstellungen öffnen" }
-                        .clip(CircleShape)
-                        .clickable(onClick = onOpenProfile)
-                ) {
-                    DsIconChip(
-                        icon = AppIcon.SETTINGS,
-                        mood = DsMood.NEUTRAL,
-                        size = 44.dp
-                    )
-                }
-            }
-        }
+        HomeMasthead(
+            dateLabel = dateLabel,
+            greeting = greeting,
+            minutesToday = controlState.minutesToday,
+            goalMinutes = controlState.dailyGoalMinutes,
+            streakDays = controlState.streakDays,
+            sessionCount = queue.size,
+            totalMinutes = totalMinutes,
+            onOpenProfile = onOpenProfile,
+            modifier = Modifier.auroraWash(base = palette.canvasBg, accent = palette.goldAccent)
+        )
 
         // §6.2 recommendation order: an interrupted session resumes first.
         if (resumeAvailable) {
@@ -348,47 +262,15 @@ fun CoachHomeScreen(
             }
         }
 
-        // Featured session — the one thing to do today. Sector list and
-        // Tagesziel live fully in the Tagesplan destination so home stays light.
+        // Featured session as a visible path (TodayJourney.kt).
         val directive = controlState.directive
-        DsHeroCard(mood = DsMood.PRIMARY, topArt = R.drawable.hero_editorial_focus) {
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                DsPill(text = directive.badgeText, mood = DsMood.PRIMARY)
-                if (directive.roiBadgeText.isNotBlank()) {
-                    DsPill(text = directive.roiBadgeText, mood = DsMood.GOLD)
-                }
-            }
-            Text(
-                text = directive.headline,
-                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-            ) {
-                DsIconChip(icon = directive.targetPillar.icon, mood = DsMood.PRIMARY)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Fokus heute",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                    Text(
-                        text = directive.targetPillar.titleDe,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                DsPill(
-                    text = "$totalMinutes Min",
-                    mood = DsMood.SECONDARY,
-                    icon = AppIcon.TIMER
-                )
-            }
+        TodayPathHero(
+            badgeText = directive.badgeText,
+            headline = directive.headline,
+            queue = queue,
+            topArt = R.drawable.hero_editorial_focus
+        )
+        DsCard(contentPadding = DsSpace.md) {
             // Feature review #4: explain WHY this recommendation, from real evidence.
             DsGhostAction(
                 text = if (showWhy) "Warum? ausblenden" else "Warum diese Empfehlung?",
@@ -416,27 +298,11 @@ fun CoachHomeScreen(
             }
         }
 
-        // §7.9/§47.9: flexible session duration (15/25/35/45/60 min). The 15-min
-        // option is its own complete loop per DailySessionPlanner, not a truncation.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            durationOptions.forEach { minutes ->
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(CircleShape)
-                        .clickable { selectedMinutes = minutes }
-                ) {
-                    DsPill(
-                        text = "$minutes′",
-                        mood = if (selectedMinutes == minutes) DsMood.PRIMARY else DsMood.NEUTRAL,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
+        DurationSegments(
+            options = durationOptions,
+            selected = selectedMinutes,
+            onSelect = { selectedMinutes = it }
+        )
 
         if (resumeAvailable) {
             DsGhostAction(
@@ -454,34 +320,19 @@ fun CoachHomeScreen(
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            HomeQuickAction(
-                title = "Sprechen",
-                icon = AppIcon.SPEAK,
-                onClick = { openSubScreen("speak") },
-                modifier = Modifier.weight(1f).testTag("quick_speak_btn")
-            )
-            HomeQuickAction(
-                title = "Prüfung",
-                icon = AppIcon.QUIZ,
-                onClick = { openSubScreen("exam") },
-                modifier = Modifier.weight(1f).testTag("exam_simulation_btn")
-            )
-            HomeQuickAction(
-                title = "Entdecken",
-                icon = AppIcon.EXPLORE,
-                onClick = { openSubScreen("explore") },
-                modifier = Modifier.weight(1f).testTag("home_explore_btn")
-            )
-            HomeQuickAction(
-                title = "Lesen",
-                icon = AppIcon.READING,
-                onClick = { openSubScreen("lesesaal") },
-                modifier = Modifier.weight(1f).testTag("home_lesesaal_btn")
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+                HomeActionTile("Sprechen", "Frei reden, Feedback", AppIcon.SPEAK, DsMood.PRIMARY,
+                    { openSubScreen("speak") }, Modifier.weight(1f).testTag("quick_speak_btn"))
+                HomeActionTile("Prüfung", "Simulation", AppIcon.QUIZ, DsMood.GOLD,
+                    { openSubScreen("exam") }, Modifier.weight(1f).testTag("exam_simulation_btn"))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+                HomeActionTile("Entdecken", "Artikel, Podcasts, Videos", AppIcon.EXPLORE, DsMood.SECONDARY,
+                    { openSubScreen("explore") }, Modifier.weight(1f).testTag("home_explore_btn"))
+                HomeActionTile("Lesen", "Lesesaal", AppIcon.READING, DsMood.SECONDARY,
+                    { openSubScreen("lesesaal") }, Modifier.weight(1f).testTag("home_lesesaal_btn"))
+            }
         }
 
         // §6.2 step 6 + §47.4: "Entdecke etwas Neues" — a small editorial
@@ -588,36 +439,6 @@ fun CoachHomeScreen(
             readiness = controlState.functionalC1ReadinessPercent
         )
 
-    }
-}
-
-@Composable
-private fun HomeQuickAction(
-    title: String,
-    icon: AppIcon,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-    DsCard(
-        modifier = modifier,
-        onClick = onClick,
-        contentPadding = DsSpace.sm
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-        ) {
-            DsIconChip(icon = icon, mood = DsMood.SECONDARY, size = 34.dp)
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
     }
 }
 

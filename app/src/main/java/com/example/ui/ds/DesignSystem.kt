@@ -231,27 +231,34 @@ fun DsSectionHeader(
     trailing: (@Composable RowScope.() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
+    // Editorial section header (26 Nov 2026 redesign, Instinct): serif-weight title,
+    // then a fading accent rule that runs to the trailing slot.
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .width(3.dp)
-                .height(16.dp)
-                .clip(CircleShape)
-                .background(dsAccentBrush())
-        )
-        Spacer(Modifier.width(DsSpace.sm))
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary,
-            modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        trailing?.invoke(this)
+        Spacer(Modifier.width(DsSpace.md))
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.5f), Color.Transparent)
+                    )
+                )
+        )
+        if (trailing != null) {
+            Spacer(Modifier.width(DsSpace.sm))
+            trailing.invoke(this)
+        }
     }
 }
 
