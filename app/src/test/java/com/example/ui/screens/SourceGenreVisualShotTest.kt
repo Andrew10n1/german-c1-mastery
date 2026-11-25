@@ -50,7 +50,9 @@ class SourceGenreVisualShotTest : BeatShotTestBase() {
             promptId = "shot_prompt", promptIndex = 0,
             skill = com.example.domain.model.C1SkillDomain.entries.first(),
             titleDe = "Meinung begründen",
-            contextDe = "Quelle: öffentlicher Artikel.",
+            // Blank context so SourceInsightExtractor returns null and the card
+            // takes the genre-card fallback this test is meant to capture.
+            contextDe = "",
             instructionDe = "Fasse die Position des Textes zusammen und nimm Stellung.",
             targetObjectiveDe = "These, Argument und Gegenargument benennen",
             sourceResourceTitle = "Deutschlandfunk Kommentar",
