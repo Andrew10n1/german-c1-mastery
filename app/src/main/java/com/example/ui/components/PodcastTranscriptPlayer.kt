@@ -369,7 +369,13 @@ fun PodcastPlayerCard(
                         color = palette.textSecondary
                     )
                     LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
-                    items(transcript.cues) { cue ->
+                    items(
+                        items = transcript.cues,
+                        // Stable keys keep scroll position and skip recomposition
+                        // of off-screen cues when the active cue changes.
+                        key = { cue -> "${cue.startMs}-${cue.text.hashCode()}" },
+                        contentType = { "transcript-cue" }
+                    ) { cue ->
                         val start = cue.startMs
                         val end = cue.endMs
                         val isActiveCue = isActive && start != null && end != null &&

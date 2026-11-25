@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import coil.compose.AsyncImage
 import com.example.ui.theme.LocalVibePalette
 
@@ -40,7 +41,15 @@ fun TopicImageWithCredit(
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         AsyncImage(
-            model = imageUrl,
+            // Explicit cache key + memory/disk policy: repeated topics reuse the
+            // decoded bitmap instead of refetching, and loading gets a crossfade.
+            model = coil.request.ImageRequest.Builder(LocalContext.current)
+                .data(imageUrl)
+                .memoryCacheKey(imageUrl)
+                .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
+                .diskCachePolicy(coil.request.CachePolicy.ENABLED)
+                .crossfade(true)
+                .build(),
             contentDescription = creditDe,
             contentScale = ContentScale.Crop,
             modifier = imageModifier

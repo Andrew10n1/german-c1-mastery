@@ -95,11 +95,15 @@ class GeminiAIProvider(
                     estimatedInputTokens = inputTokens,
                     estimatedOutputTokens = outputTokens,
                 )
+            } catch (timeout: TimeoutCancellationException) {
+                // The per-call timeout is a retriable failure, not a caller
+                // cancellation: it must be caught before the broad
+                // CancellationException branch (a TimeoutCancellationException
+                // IS a CancellationException, so branch order decides).
+                lastError = timeout
             } catch (cancellation: CancellationException) {
                 // Cooperative cancellation must never be swallowed or retried.
                 throw cancellation
-            } catch (timeout: TimeoutCancellationException) {
-                lastError = timeout
             } catch (error: Exception) {
                 lastError = error
                 // §36 rate-limit handling: honour a Retry-After hint when present.
@@ -116,7 +120,16 @@ class GeminiAIProvider(
                 delay(400L * attempt)
             }
         }
-        throw lastError ?: IOException("AI generation failed after ${request.maxRetries + 1} attempts.")
+        // A timeout exhaustion must surface as a normal failure (IOException),
+        // not as a TimeoutCancellationException: the orchestrator treats
+        // CancellationException as "stop everything" and would never fall back
+        // to the next provider in the chain.
+        throw lastError?.let { err ->
+            if (err is TimeoutCancellationException) IOException(
+                "AI generation timed out after ${request.maxRetries + 1} attempts (timeout ${request.timeoutMillis} ms).",
+                err
+            ) else err
+        } ?: IOException("AI generation failed after ${request.maxRetries + 1} attempts.")
     }
 
     private fun isRateLimit(error: Exception): Boolean {

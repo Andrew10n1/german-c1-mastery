@@ -47,12 +47,22 @@ fun interface AdaptiveGeminiJsonClient {
 }
 
 /** Routes JSON generation through the §36 provider (timeout/retry/cost policies). */
-private class DirectGeminiJsonClient(
-    private val provider: AIProvider = GeminiAIProvider(),
+/**
+ * Orchestrated client: every GeminiC1Service evaluation (speaking, writing,
+ * drills) is routed through the central [AiOrchestrator] so tier routing,
+ * provider fallback, usage tracking and the privacy-safe call log apply to all
+ * AI features — no screen or service calls a provider directly.
+ */
+private class OrchestratedAiJsonClient(
+    private val orchestrator: AiOrchestrator,
+    private val task: AiTask,
     private val feedbackInstructionProvider: () -> String = { "" },
 ) : AdaptiveGeminiJsonClient {
     override suspend fun generate(prompt: String): String =
-        provider.generate(AIRequest(prompt = prompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider())).text
+        orchestrator.run(
+            task = task,
+            prompt = prompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider(),
+        ).text
 }
 
 class GeminiC1Service(
@@ -61,7 +71,14 @@ class GeminiC1Service(
     feedbackInstructionProvider: () -> String = { "" }
 ) {
     private val adaptiveJsonClient: AdaptiveGeminiJsonClient = adaptiveJsonClient
-        ?: DirectGeminiJsonClient(feedbackInstructionProvider = feedbackInstructionProvider)
+        ?: OrchestratedAiJsonClient(
+            orchestrator = AiOrchestrator(),
+            task = AiTask.WRITING_EVALUATION,
+            feedbackInstructionProvider = feedbackInstructionProvider
+        )
+
+    /** Central AI layer (Phase 6): audio evaluations route through the orchestrator. */
+    private val orchestrator = AiOrchestrator()
 
     fun authenticLessonGenerator(): com.example.domain.engine.AuthenticLessonGenerator =
         ReviewedAuthenticLessonGenerator(adaptiveJsonClient)
@@ -1239,7 +1256,7 @@ class GeminiC1Service(
                     appendLine("Return all five category scores, nonempty model-estimated timed phoneme segments based on the supplied audio, confidence, concrete flagged words, and ONE crisp German mouth-position coaching tip. Do not infer pronunciation from transcript alone.")
                     appendLine("Return JSON with overallPronunciationPercent, flaggedWords, ichAchScore, umlautScore, rLautScore, clustersScore, stressScore, assessmentConfidence, phonemeAlignments (word, phoneme, expectedIpa, observedSound, observation, startMs, endMs, scorePercent, confidence, errorLabel), and actionableTipDe.")
                 }
-                val obj = JSONObject(GeminiApiClient.generateJson(prompt, audio = wavBytes))
+                val obj = JSONObject(orchestrator.run(AiTask.SPEAKING_EVALUATION, prompt, promptId = "pronunciation-coach-v1", audio = wavBytes).text)
                 val flaggedArr = obj.getJSONArray("flaggedWords")
                 if (flaggedArr.length() > 4) throw IllegalStateException("Pronunciation response flagged too many words.")
                 val flagged = (0 until flaggedArr.length()).map { requiredStringFromArray(flaggedArr, it) }

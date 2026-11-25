@@ -1302,7 +1302,11 @@ private fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, Stri
     C1Pillar.SATZGEFUEGE -> Triple(VisualDiagramType.TEKAMOLO_PIPELINE, "", "")
     C1Pillar.NOMEN_VERB -> Triple(VisualDiagramType.COLLOCATION_NETWORK, "", "")
     C1Pillar.MODALPARTIKELN -> Triple(VisualDiagramType.MODAL_PARTICLE_MATRIX, "", "")
-    C1Pillar.RHETORIK -> Triple(VisualDiagramType.ARGUMENT_PYRAMID, "", "")
+    C1Pillar.RHETORIK -> Triple(
+        VisualDiagramType.CONCESSION_CONTRAST,
+        "Sie hatte wenig Zeit, …",
+        "… sie half trotzdem."
+    )
 }
 
 @Composable

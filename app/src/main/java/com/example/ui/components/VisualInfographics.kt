@@ -279,6 +279,7 @@ fun VisualConceptInfographic(
                 VisualDiagramType.ARGUMENT_PYRAMID -> ArgumentPyramidDiagram()
                 VisualDiagramType.COLLOCATION_NETWORK -> CollocationNetworkDiagram()
                 VisualDiagramType.TEKAMOLO_PIPELINE -> TekamoloPipelineDiagram()
+                VisualDiagramType.CONCESSION_CONTRAST -> ConcessionContrastDiagram(formulaBefore, formulaAfter)
             }
 
             Surface(
@@ -300,9 +301,84 @@ fun VisualConceptInfographic(
     }
 }
 
+/**
+ * Concession diagram (obwohl / trotzdem family): teaches the *concept*, not the word.
+ * Four lanes: (1) expectation from fact A, (2) conflicting reality B, (3) how the
+ * connector fuses them — with the verb position that changes per connector, and
+ * (4) obwohl-vs-trotzdem contrast on the same pair of facts.
+ */
 @Composable
-private fun NominalTransformDiagram(before: String, after: String) {
+private fun ConcessionContrastDiagram(expectation: String, reality: String) {
     val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // 1 + 2: expectation and conflicting reality, side by side.
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(14.dp), color = palette.secondaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("ERWARTUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.secondaryAccent)
+                    Text(expectation, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                }
+            }
+            Surface(shape = RoundedCornerShape(14.dp), color = palette.warningRed.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("ABER: REALITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
+                    Text(reality, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                }
+            }
+        }
+
+        // Collision: the two lanes crash into the concession.
+        Box(modifier = Modifier.fillMaxWidth().height(30.dp), contentAlignment = Alignment.Center) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                drawLine(palette.secondaryAccent.copy(alpha = 0.5f), Offset(w * 0.2f, 0f), Offset(w * 0.5f, size.height * 0.6f), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+                drawLine(palette.warningRed.copy(alpha = 0.5f), Offset(w * 0.8f, 0f), Offset(w * 0.5f, size.height * 0.6f), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+                drawCircle(palette.primaryAccent, radius = 5.dp.toPx(), center = Offset(w * 0.5f, size.height * 0.65f))
+            }
+        }
+
+        Surface(shape = RoundedCornerShape(14.dp), color = palette.primaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))) {
+            Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("DIE BEZIEHUNG: EINRÄUMEN, NICHT WIDERSPRECHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text(
+                    "Beide Fakten bleiben wahr. Der Satz sagt nicht „B ist falsch“, sondern: B gilt trotzdem.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textPrimary
+                )
+            }
+        }
+
+        // 3: construction — connector choice moves the verb.
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            ConcessionFormulaRow("obwohl", "Nebensatz → Verb ans ENDE", palette)
+            ConcessionFormulaRow("trotzdem", "Hauptsatz → Position 1, Verb bleibt Position 2", palette)
+            ConcessionFormulaRow("trotz + Genitiv", "Nominalstil: trotzdem + Substantiv", palette)
+        }
+
+        // 4: same facts, three constructions.
+        Surface(shape = RoundedCornerShape(12.dp), color = palette.cardSurface, border = BorderStroke(1.dp, palette.borderStroke)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("GLEICHE FAKTEN, DREI BAUWEISEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                Text("obwohl: „…, obwohl es regnete.“", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                Text("trotzdem: „Es regnete, trotzdem gingen wir.“", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                Text("trotz: „Trotz des Regens gingen wir.“", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ConcessionFormulaRow(connector: String, rule: String, palette: com.example.ui.theme.VibePalette) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(8.dp), color = palette.primaryAccent) {
+            Text(connector, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = contentColorOnAccent(palette.primaryAccent), modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+        }
+        Text(rule, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+    }
+}
+
+@Composable
+private fun NominalTransformDiagram(before: String, after: String) {    val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "nomFlow")
     val pulseY by inf.animateFloat(
         initialValue = 0.1f,

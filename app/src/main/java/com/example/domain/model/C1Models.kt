@@ -126,7 +126,8 @@ enum class VisualDiagramType {
     COLLOCATION_NETWORK,
     MODAL_PARTICLE_MATRIX,
     ARGUMENT_PYRAMID,
-    TEKAMOLO_PIPELINE
+    TEKAMOLO_PIPELINE,
+    CONCESSION_CONTRAST
 }
 
 enum class AdaptiveInterventionType(val labelDe: String) {

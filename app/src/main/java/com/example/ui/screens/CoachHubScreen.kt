@@ -172,7 +172,7 @@ fun CoachHubScreen(
                             )
                             library.assets.forEach { asset ->
                                 Text(
-                                    "• ${asset.title} — ${asset.sourceName} (Qualität ${asset.qualityScore}, ${asset.usageCount}× genutzt)",
+                                    "• ${asset.title} — ${asset.sourceName} [${asset.origin.labelDe}] (Qualität ${asset.qualityScore}, ${asset.usageCount}× genutzt)",
                                     style = MaterialTheme.typography.bodySmall, color = palette.textPrimary
                                 )
                             }

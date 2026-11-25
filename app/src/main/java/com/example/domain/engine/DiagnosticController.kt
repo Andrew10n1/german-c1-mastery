@@ -1753,7 +1753,8 @@ class DiagnosticController(
                     assets = assets.take(5).map {
                 ContentAssetPipeline.ContentAssetLibrarySummary.Entry(
                             title = it.title, sourceName = it.sourceName,
-                            qualityScore = it.qualityScore, usageCount = it.usageCount
+                            qualityScore = it.qualityScore, usageCount = it.usageCount,
+                            origin = ContentAssetPipeline.ContentOrigin.AUTHENTIC
                         )
                     }
                 )

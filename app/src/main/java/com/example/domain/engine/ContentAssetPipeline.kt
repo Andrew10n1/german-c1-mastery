@@ -29,8 +29,21 @@ object ContentAssetPipeline {
             val title: String,
             val sourceName: String,
             val qualityScore: Int,
-            val usageCount: Int
+            val usageCount: Int,
+            /** Explicit provenance label (Phase 6): authentic source vs AI-generated. */
+            val origin: ContentOrigin = ContentOrigin.AI_GENERATED
         )
+    }
+
+    /**
+     * Clear distinction between authentic source material and AI-generated
+     * content (Phase 6). Assets from the discovery pipeline are AUTHENTIC;
+     * anything the AI produced wholesale is AI_GENERATED and must never be
+     * presented as a real-world source.
+     */
+    enum class ContentOrigin(val labelDe: String) {
+        AUTHENTIC("Echte Quelle"),
+        AI_GENERATED("KI-generiert")
     }
 
     enum class QualityState { PENDING, APPROVED, REJECTED }

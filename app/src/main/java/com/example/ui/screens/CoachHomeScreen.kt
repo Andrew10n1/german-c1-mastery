@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.DsCard
@@ -213,6 +214,50 @@ fun CoachHomeScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
+        }
+
+        // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).
+        // Shown only when the engine has enough scored evidence; never invented.
+        val evidenceReport = controlState.learnerEvidenceReport
+        if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
+            var whyExpanded by remember { mutableStateOf(false) }
+            DsCard(contentPadding = DsSpace.sm, modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.clickable { whyExpanded = !whyExpanded },
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                ) {
+                    Text(
+                        text = "DEIN HEUTIGER FOKUS",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        text = evidenceReport.todayFocusDe,
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = evidenceReport.todayWhyDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                    if (whyExpanded && evidenceReport.todayWhyEvidence.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                            Text(
+                                text = "Warum heute?",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            evidenceReport.todayWhyEvidence.forEach { line ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                    Text(text = "·", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                                    Text(text = line, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         // §6.2 order 2: urgent high-value review preview (due expressions).

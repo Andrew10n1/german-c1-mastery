@@ -1,8 +1,9 @@
 package com.example.domain.vocabulary
 
 import android.content.Context
+import com.example.ai.AiTask
+import com.example.ai.OrchestratedJsonClient
 import com.example.ai.AdaptiveGeminiJsonClient
-import com.example.ai.GeminiApiClient
 import com.example.data.local.*
 import com.example.domain.engine.AuthenticLessonStore
 import com.example.domain.engine.PsychometricMathEngine
@@ -86,7 +87,12 @@ object GermanWordTapTargets {
 
 class PersonalVocabularyRepository(
     private val db: AppDatabase,
-    private val client: AdaptiveGeminiJsonClient = AdaptiveGeminiJsonClient { GeminiApiClient.generateJson(it) }
+    // Routed through the AI orchestration layer (Phase 6): vocabulary lookups
+    // are cheap, deterministic and cacheable — not a job for a strong model.
+    private val client: AdaptiveGeminiJsonClient = OrchestratedJsonClient(
+        task = AiTask.VOCAB_EXPLANATION,
+        promptId = "vocab-contextual-meaning-v1",
+    )
 ) {
     constructor(context: Context) : this(AppDatabase.getInstance(context.applicationContext))
     private val dao = db.savedVocabularyDao()

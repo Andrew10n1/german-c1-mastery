@@ -66,6 +66,12 @@ object LearnerEvidenceEngine {
         val stopPracticing: Insight?,
         /** Q7: why is tomorrow's session designed this way? */
         val tomorrowRationaleDe: String,
+        /** Today's headline focus, from the weakest evidenced skill (empty = not enough data). */
+        val todayFocusDe: String = "",
+        /** Why today's session is designed this way, citing the actual observation counts/scores. */
+        val todayWhyDe: String = "",
+        /** The raw evidence lines behind todayWhyDe, shown verbatim in the UI. */
+        val todayWhyEvidence: List<String> = emptyList(),
         /** True when there is not yet enough evidence for most questions. */
         val insufficientData: Boolean
     )
@@ -180,6 +186,7 @@ object LearnerEvidenceEngine {
         }
 
         val tomorrowRationaleDe = buildTomorrowRationale(bySkill, struggles, overPracticed, unresolved.size, plannedSkillMix)
+        val today = buildTodayFocus(bySkill, struggles, valid.size)
 
         return LearnerEvidenceReport(
             struggles = struggles,
@@ -189,11 +196,50 @@ object LearnerEvidenceEngine {
             overPracticed = overPracticed,
             stopPracticing = stopPracticing,
             tomorrowRationaleDe = tomorrowRationaleDe,
+            todayFocusDe = today.first,
+            todayWhyDe = today.second,
+            todayWhyEvidence = today.third,
             insufficientData = valid.size < MIN_OBS_FOR_STRUGGLE
         )
     }
 
-    private fun skillOf(observation: LearningObservationEntity): C1SkillDomain =
+    /**
+     * Today's focus and its "Warum heute?" explanation (Heute surface). Every
+     * claim cites the observation counts and averages it is derived from —
+     * nothing here is generated reasoning. Returns (focus, why, evidenceLines).
+     */
+    private fun buildTodayFocus(
+        states: List<SkillState>,
+        struggles: List<Insight>,
+        totalValid: Int
+    ): Triple<String, String, List<String>> {
+        if (totalValid < MIN_OBS_FOR_STRUGGLE) return Triple("", "", emptyList())
+        val focus = struggles.firstOrNull()?.skill
+            ?: states.maxByOrNull { it.totalCount }?.skill
+            ?: return Triple("", "", emptyList())
+        val state = states.first { it.skill == focus }
+        val evidence = mutableListOf<String>()
+        if (state.recentCount > 0 && state.recentAverage != null) {
+            evidence += "${state.skill.labelDe}: ${state.recentCount} bewertete Übungen in den letzten 7 Tagen, Durchschnitt ${state.recentAverage}%."
+        }
+        if (state.monthAverage != null && state.recentAverage != null && state.changePoints != null && state.changePoints < 0) {
+            evidence += "Gegenüber dem Monatsdurchschnitt (${state.monthAverage}%) um ${-state.changePoints} Punkte schwächer geworden."
+        }
+        if (state.recentCount in 1 until MIN_OBS_FOR_STRUGGLE) {
+            evidence += "Noch nur ${state.recentCount} Beobachtung(en) – die Einordnung bleibt vorläufig."
+        }
+        val why = when {
+            struggles.any { it.skill == focus } ->
+                "Schwerpunkt ${focus.labelDe}: deine letzten ${state.recentCount} Ergebnisse liegen bei ${state.recentAverage}% – " +
+                    "die Session übt genau diese Schwäche, statt das bereits Sichere noch einmal zu wiederholen."
+            else ->
+                "Schwerpunkt ${focus.labelDe}: dort hast du am meisten bewertete Übungen (${state.totalCount}) – " +
+                    "der Plan vertieft dein aktuelles Thema, solange die Evidenz sich nicht ändert."
+        }
+        return Triple(focus.labelDe, why, evidence)
+    }
+
+        fun skillOf(observation: LearningObservationEntity): C1SkillDomain =
         observation.skillId?.let { id -> C1SkillDomain.entries.firstOrNull { it.id == id } }
             ?: C1SkillDomain.entries.firstOrNull { observation.taskType.contains(it.id, ignoreCase = true) }
             ?: C1SkillDomain.TRANSFER

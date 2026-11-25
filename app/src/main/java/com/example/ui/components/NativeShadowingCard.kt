@@ -83,6 +83,10 @@ fun NativeShadowingCard(
     var cueIndex by remember { mutableIntStateOf(0) }
     var transcript by remember { mutableStateOf<NativeTranscript?>(null) }
     var loadError by remember { mutableStateOf<String?>(null) }
+    // Staged shadowing flow (spec 25 Nov 2026, priority 2): hear the native segment
+    // WITHOUT the transcript first, then reveal, then record and compare.
+    var transcriptRevealed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(feedId) {
         PodcastRssClient.fetchEpisodes(context.applicationContext, feedId).fold(
@@ -107,7 +111,15 @@ fun NativeShadowingCard(
 
     val cues = transcript?.cues.orEmpty()
     val cue = cues.getOrNull(cueIndex.coerceIn(0, (cues.size - 1).coerceAtLeast(0)))
-    val coverage = remember(speech.finalTranscription, cue?.text) {
+    // The one expression this cue is about: the longest content word (>= 6 letters),
+    // so the listener has a concrete rhythm/pronunciation anchor after the blind listen.
+    val focusExpression = remember(cue) {
+        cue?.text
+            ?.split(Regex("[^\\p{L}\\p{Nd}-]+"))
+            ?.filter { it.length >= 6 && it[0].isUpperCase() }
+            ?.maxByOrNull { it.length }
+    }
+    val coverage = remember(speech.finalTranscription, cue?.text, attempt) {
         val spoken = speech.finalTranscription
         if (cue != null && spoken.isNotBlank()) ShadowingCoverageScorer.score(cue.text, spoken) else null
     }
@@ -126,7 +138,38 @@ fun NativeShadowingCard(
             if (loadError != null) {
                 Text(loadError!!, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
-            if (cue != null) {
+            if (cue != null && !transcriptRevealed) {
+                // Stage 1 — blind listen: no transcript, only the native audio and a
+                // focused second pass. The cue is hidden so the ear does the work.
+                Text(
+                    text = "Hör den Ausschnitt einmal an. Versuche zu verstehen, ohne zu lesen.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                Text(
+                    text = "Dann noch einmal: Achte diesmal auf Rhythmus und Betonung.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    DsGlowButton(
+                        text = "Anhören",
+                        icon = com.example.ui.icons.AppIcon.PLAY,
+                        onClick = {
+                            val startSec = (cue.startMs ?: 0L) / 1000
+                            episode?.let { audio.playPodcastFrom(it, startSec.toInt()) }
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsGlowButton(
+                        text = "Transkript zeigen",
+                        icon = com.example.ui.icons.AppIcon.LISTENING,
+                        mood = DsMood.SECONDARY,
+                        onClick = { transcriptRevealed = true },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            } else if (cue != null) {
                 Text(
                     text = cue.text,
                     style = com.example.ui.theme.DsReadingBody,
@@ -134,6 +177,14 @@ fun NativeShadowingCard(
                 )
                 transcript?.provenanceDe?.let {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                }
+                // Stage 2 — one identified pattern: an expression to own before recording.
+                if (focusExpression != null) {
+                    DsPill(
+                        text = "ACHTET AUF: $focusExpression — Aussprache, Rhythmus, Betonung",
+                        mood = DsMood.SECONDARY,
+                        icon = com.example.ui.icons.AppIcon.VOCABULARY
+                    )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     DsGlowButton(
@@ -164,6 +215,7 @@ fun NativeShadowingCard(
                     DsGhostAction(text = "Nächste Textstelle (${cueIndex + 1}/${cues.size})", onClick = {
                         audio.stop()
                         cueIndex = (cueIndex + 1) % cues.size
+                        transcriptRevealed = false
                     })
                 }
                 coverage?.let { report ->
@@ -176,6 +228,19 @@ fun NativeShadowingCard(
                         Text("Ausgelassen: ${report.missedWords.take(6).joinToString(", ")}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
                     Text(report.noteDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    // Honest comparison guidance: the app scores text coverage only.
+                    // Pronunciation/timing/rhythm are judged by the learner's own ears
+                    // against the native speaker — no acoustic similarity is claimed.
+                    DsGhostAction(text = "Nochmal hören & vergleichen", onClick = {
+                        attempt += 1
+                        val startSec = (cue.startMs ?: 0L) / 1000
+                        episode?.let { audio.playPodcastFrom(it, startSec.toInt()) }
+                    })
+                    Text(
+                        text = "Vergleiche selbst: Tempo, Betonung, Pausen. Vergiss nicht, den Ausdruck in einem eigenen Satz zu verwenden.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
                 }
             } else if (loadError == null) {
                 Text("Original und Transkript werden geladen …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
