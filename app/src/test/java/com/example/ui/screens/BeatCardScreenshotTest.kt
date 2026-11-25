@@ -730,7 +730,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             assertEquals(quiz.size, total)
         })
         compose.onNodeWithTag("pilot_listening_step").assertExists()
-        compose.onNodeWithText("Fragen").performClick()
+        tapText("Fragen")
         // Answer every question; re-tap the first one to prove only the first choice counts.
         quiz.indices.forEach { q -> tapTag("pilot_media_quiz_${q}_0") }
         tapTag("pilot_media_quiz_0_1")
