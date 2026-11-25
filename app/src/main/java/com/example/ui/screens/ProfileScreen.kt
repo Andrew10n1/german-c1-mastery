@@ -65,6 +65,8 @@ import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsCard
+import com.example.ui.components.DsGoalKnob
+import com.example.ui.components.DsTopicInterestCard
 import com.example.diagnostics.CrashCapture
 import com.example.diagnostics.FunnelLog
 import java.io.File
@@ -425,19 +427,15 @@ fun ProfileScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                goalOptions.forEach { minutes ->
-                    SelectablePill(
-                        label = "$minutes min",
-                        selected = dailyGoalMinutes == minutes,
-                        palette = palette,
-                        onClick = { onSelectGoal(minutes) }
-                    )
-                }
-            }
+            DsGoalKnob(
+                options = goalOptions,
+                selectedIndex = goalOptions.indexOf(dailyGoalMinutes).coerceAtLeast(0),
+                onSelect = onSelectGoal,
+                reducedMotion = reducedMotion,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(top = DsSpace.md)
+            )
         }
 
         DsCard {
@@ -735,18 +733,26 @@ fun ProfileScreen(
                 color = palette.textSecondary
             )
             Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 interestTopics.forEach { topic ->
-                    SelectablePill(
-                        label = topic,
+                    DsTopicInterestCard(
+                        topic = topic,
                         selected = topic in selectedInterests,
                         palette = palette,
                         onClick = { onToggleInterest(topic) }
                     )
                 }
             }
+            Text(
+                text = "Ausgewählt: ${selectedInterests.size} von ${interestTopics.size} Themen",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(top = DsSpace.xs)
+            )
         }
 
         DsCard {
