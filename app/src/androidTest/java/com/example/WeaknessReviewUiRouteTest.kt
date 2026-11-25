@@ -1,16 +1,17 @@
 package com.example
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.data.local.AdaptiveLearningTaskEntity
@@ -117,8 +118,15 @@ class WeaknessReviewUiRouteTest {
             }
             throw AssertionError("Objective not shown. dao=$daoCheck\n$tree", e)
         }
-        composeRule.onRoot(useUnmergedTree = true).performTouchInput { swipeUp() }
-        composeRule.waitForIdle()
+        // Bring the objective into view deterministically: the screen is
+        // scrollable and a blind full-screen swipe can push an already
+        // visible objective off screen (the failure mode seen on CI,
+        // where the existence wait passed but display failed after swipe).
+        if (composeRule.onAllNodes(hasScrollAction()).fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onAllNodes(hasScrollAction())[0]
+                .performScrollToNode(hasText(objective))
+            composeRule.waitForIdle()
+        }
         composeRule.onNodeWithText(objective).assertIsDisplayed()
     }
 }
