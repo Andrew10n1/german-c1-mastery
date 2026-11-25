@@ -8890,9 +8890,49 @@
   },
   {
    "unitId": "s1-justify",
-   "title": "Deutschlandfunk · Der Tag · Abwägung unter Zielkonflikten",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Notiere zu einer Kontroverse die Kriterien beider Seiten, einen echten Einwand und die Bedingung, unter der eine Empfehlung geändert werden müsste."
+   "title": "DLF Kultur Studio 9: Klimaproteste - Woher ruehrt der Ruf nach haerteren Strafen?",
+   "url": "https://www.deutschlandfunkkultur.de/klimaproteste-woher-der-ruf-nach-haerteren-strafen-100.html",
+   "task": "Hoere das Gespraech mit dem Politologen Michael Koss. Notiere zu der Kontroverse die Kriterien beider Seiten (Protestlegitimitaet vs. Rechtsstaat/Sicherheit) und einen echten Einwand gegen jede Seite. Begruende danach in vier Saetzen eine eigene Position unter Abwaegung.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2022/11/07/haertere_strafen_fuer_klimaproteste_was_rechtlich_moeglich_drk_20221107_1208_28da881a.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2022/11/07/haertere_strafen_fuer_klimaproteste_was_rechtlich_moeglich_drk_20221107_1208_28da881a.mp3&quot;,&quot;fileSize&quot;:9524224,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2022/11/07/haertere_strafen_fuer_klimaproteste_was_rechtlich_moeglich_drk_20221107_1208_28da881a.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Nachdruck",
+     "m.",
+     "Die Aktionen sollen der Forderung nach Klimaschutz Nachdruck verleihen."
+    ],
+    [
+     "Blockade",
+     "f.",
+     "Blockaden von Straßen und Flughäfen sind Teil der Protestformen."
+    ],
+    [
+     "Ausflucht",
+     "f.",
+     "Viele suchten nach Ausfluechten, sagt Politologe Koss."
+    ],
+    [
+     "ökonomischer Abstieg",
+     "m.",
+     "Richtiges Handeln in der Klimakrise bringe wohl oekonomischen Abstieg."
+    ],
+    [
+     "Dilemma",
+     "n.",
+     "Die Heftigkeit der Debatte zeige ein zentrales Dilemma."
+    ]
+   ],
+   "quiz": [
+    [
+     "Welche Protestformen der \"Letzten Generation\" nennt der Beitrag?",
+     "Blockaden von Straßen und Flughäfen sowie Attacken auf Kunstwerke; eine Ausweitung der Aktionen ist angekuendigt."
+    ],
+    [
+     "Welches Dilemma sieht Koss hinter der Debatte?",
+     "Kaum jemand bestreitet die Klimaforderungen, aber konsequentes Handeln wuerde oekonomischen Abstieg bedeuten - deshalb die Heftigkeit."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s1-uncertainty",
@@ -9307,9 +9347,49 @@
   },
   {
    "unitId": "s0-repair",
-   "title": "Easy German · Missverständnisse höflich aufklären",
-   "url": "https://www.easygerman.org/podcast/episodes",
-   "task": "Achte im Gespräch auf spontane Rückfragen („Meinst du damit…?“, „Verstehe ich richtig…?“). Notiere drei Formen, die ohne Vorwurf klären."
+   "title": "DLF Kultur Studio 9: Ost-West-Gespraech - Streitkultur ohne Kultur",
+   "url": "https://www.deutschlandfunkkultur.de/ost-west-gespraech-streitkultur-ohne-kultur-100.html",
+   "task": "Hoere das Gespraech zwischen Meredith Haaf und Lukas Rietzschel. Achte auf Stellen, an denen ein Gespraechspartner rueckfragt oder praezisiert (\"Meinst du damit ...?\", \"Verstehe ich richtig ...?\"). Uebe selbst zwei hoefliche Rueckfragen, mit denen du ein Missverstaendnis klaerst, ohne das Gegenueber zu kraenken.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2019/11/06/mauerfallreihe_wie_gut_ist_unsere_streitkultur_drk_20191106_0640_ab5c223c.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2019/11/06/mauerfallreihe_wie_gut_ist_unsere_streitkultur_drk_20191106_0640_ab5c223c.mp3&quot;,&quot;fileSize&quot;:16289271,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2019/11/06/mauerfallreihe_wie_gut_ist_unsere_streitkultur_drk_20191106_0640_ab5c223c.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "ergebnisoffen",
+     "",
+     "Gestritten wird viel, aber nicht ergebnisoffen."
+    ],
+    [
+     "gekränkt",
+     "",
+     "Wer gekraenkt ist, kann nicht gut diskutieren."
+    ],
+    [
+     "Diskurs",
+     "m.",
+     "Rietzschel sagt sich immer wieder, wie wichtig der Diskurs sei."
+    ],
+    [
+     "deprimiert",
+     "",
+     "Er geht nach Debatten oft deprimiert nach Hause."
+    ],
+    [
+     "ermüdet",
+     "",
+     "Von politischen Debatten ist er manchmal ermuedet und angestrengt."
+    ]
+   ],
+   "quiz": [
+    [
+     "Worin sind sich Haaf und Rietzschel einig?",
+     "Dass in Deutschland viel politisch gestritten wird, aber nicht ergebnisoffen - und dass Gekraenkte schlecht diskutieren koennen."
+    ],
+    [
+     "Warum ist das Gespraech nicht nur eine Ost-West-Frage?",
+     "Beide sehen die Probleme der Streitkultur als grundsätzliche, gesamtdeutsche Frage des politischen Diskurses."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s0-retrieve",
@@ -9319,9 +9399,49 @@
   },
   {
    "unitId": "s2-summarise",
-   "title": "Deutschlandfunk · Hintergrund · Mehrere Quellen bündeln",
-   "url": "https://www.deutschlandfunk.de/podcast-104.html",
-   "task": "Verdichte zwei unterschiedliche Positionen eines Beitrags auf höchstens vier Sätze, ohne Vorbehalte oder Zahlenbereiche zu glätten."
+   "title": "DLF Kultur Studio 9: Auf der Suche nach dem Wir - Guter Streit, schlechter Streit",
+   "url": "https://www.deutschlandfunkkultur.de/auf-der-suche-nach-dem-wir-guter-streit-schlechter-streit-100.html",
+   "task": "Hoere das Gespraech mit der Philosophin Sabine Doering. Verdichte ihre Position und die ihr entgegengesetzte Befuerchtung (\"Streit verroht die Debatten\") auf hoechstens vier Saetze zusammen. Prüfe, welche Kernaussage du weglassen kannst, ohne den Sinn zu verfaelschen.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2021/01/04/suche_nach_dem_wir_richtig_streiten_emotionen_und_drk_20210104_1736_5b580d10.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2021/01/04/suche_nach_dem_wir_richtig_streiten_emotionen_und_drk_20210104_1736_5b580d10.mp3&quot;,&quot;fileSize&quot;:7107765,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2021/01/04/suche_nach_dem_wir_richtig_streiten_emotionen_und_drk_20210104_1736_5b580d10.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Essenz",
+     "f.",
+     "Der Streit ist in der Demokratie essenziell."
+    ],
+    [
+     "verrohen",
+     "",
+     "Gerade im Internet verrohen Debatten immer mehr."
+    ],
+    [
+     "Gesichtsverlust",
+     "m.",
+     "Guter Streit ende mit einer Einigung ohne Gesichtsverlust."
+    ],
+    [
+     "ausloten",
+     "",
+     "Staendig wird ausgelotet, was man noch sagen darf."
+    ],
+    [
+     "Konsens",
+     "m.",
+     "Der Konflikt muss nicht zwangslaeufig zum Konsens fuehren."
+    ]
+   ],
+   "quiz": [
+    [
+     "Wann ist Streit nach Sabine Doering \"gut\"?",
+     "Wenn er mit einer Einigung ohne Gesichtsverlust fuer die streitenden Parteien endet."
+    ],
+    [
+     "Welche Gefahr benennt der Beitrag fuer Debatten im Internet?",
+     "Sie verrohen zunehmend; staendig wird ausgelotet, wie schwer man andere treffen kann."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s2-mediate",
@@ -9417,9 +9537,49 @@
   },
   {
    "unitId": "s3-agree",
-   "title": "Easy German · Verbindliche Absprachen im Alltag",
-   "url": "https://www.easygerman.org/podcast/episodes",
-   "task": "Notiere, wann ein „Schauen wir mal“ vage bleibt und durch welche Nachfrage Zuständigkeit und Termin konkret werden."
+   "title": "DLF Kultur Im Gespraech: Besser streiten - Was macht einen guten Kompromiss aus?",
+   "url": "https://www.deutschlandfunkkultur.de/besser-streiten-was-macht-einen-guten-kompromiss-aus-100.html",
+   "task": "Hoere das Gespraech. Achte darauf, wann eine Absprache vage bleibt (\"Da muessen wir nochmal drueber reden\") und durch welche Nachfrage sie verbindlich wird. Notiere zwei Kriterien eines guten Kompromisses und formuliere selbst eine Zusage mit klarer Bedingung und Zeitpunkt.",
+   "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2021/10/16/richtig_streiten_was_macht_einen_guten_kompromiss_aus_drk_20211016_0905_d553f172.mp3&quot;,&quot;downloadUrl&quot;:&quot;https://download.deutschlandfunk.de/file/dradio/2021/10/16/richtig_streiten_was_macht_einen_guten_kompromiss_aus_drk_20211016_0905_d553f172.mp3&quot;,&quot;fileSize&quot;:75878571,&quot;audioUrlPodcast&quot;:&quot;https://podcast-mp3.dradio.de/podcast/2021/10/16/richtig_streiten_was_macht_einen_guten_kompromiss_aus_drk_20211016_0905_d553f172.mp3",
+   "sourceLabel": "Deutschlandfunk Kultur",
+   "keyTerms": [
+    [
+     "Kompromiss",
+     "m.",
+     "Ein guter Kompromiss ist kein fauler, sondern eine tragfaehige Einigung."
+    ],
+    [
+     "eskalieren",
+     "",
+     "Zu oft eskalieren Konflikte, statt geloest zu werden."
+    ],
+    [
+     "Pokerface",
+     "n.",
+     "Nach draußen dringen nur Floskeln, die Politiker tragen Pokerface."
+    ],
+    [
+     "strittig",
+     "",
+     "Ueber strittige Themen wird verhandelt."
+    ],
+    [
+     "Zusage",
+     "f.",
+     "Eine vage Zusage ist noch keine verbindliche Vereinbarung."
+    ]
+   ],
+   "quiz": [
+    [
+     "Woran erkennt man laut Beitrag, dass Politiker gerade verhandeln?",
+     "Nach draußen dringen nur Floskeln; die Beteiligten tragen \"Pokerface\"."
+    ],
+    [
+     "Was macht einen guten Kompromiss aus?",
+     "Er loest den Konflikt tragfaehig statt ihn nur zu vertagen; beide Seiten koennen die Einigung vertreten."
+    ]
+   ],
+   "review": "reviewed_transcript"
   },
   {
    "unitId": "s4-challenge",
