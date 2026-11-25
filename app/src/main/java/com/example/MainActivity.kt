@@ -521,22 +521,23 @@ fun GermanC1AppRoot(
                             },
                             onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) }
                         )
-                        composable(ROUTE_AI_TRAINING) {
-                            val drillGenState by viewModel.drillGenState.collectAsStateWithLifecycle()
-                            val tutorState by viewModel.tutorState.collectAsStateWithLifecycle()
-                            val arenaState by viewModel.arenaState.collectAsStateWithLifecycle()
-                            com.example.ui.screens.AiTrainingScreen(
-                                drillGenState = drillGenState,
-                                tutorState = tutorState,
-                                arenaState = arenaState,
-                                onGenerateDrills = { viewModel.generateAdaptiveAiDrills() },
-                                onAskCoach = { question -> viewModel.askSocraticCoach(question) },
-                                onSelectArenaOption = { index -> viewModel.selectArenaOption(index) },
-                                onSubmitArenaAnswer = { viewModel.submitArenaAnswer() },
-                                onAdvanceArena = { viewModel.advanceArenaQuestion() },
-                                onExit = { popOrGoHome() }
-                            )
-                        }
+                    }
+
+                    composable(ROUTE_AI_TRAINING) {
+                        val drillGenState by viewModel.drillGenState.collectAsStateWithLifecycle()
+                        val tutorState by viewModel.tutorState.collectAsStateWithLifecycle()
+                        val arenaState by viewModel.arenaState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.AiTrainingScreen(
+                            drillGenState = drillGenState,
+                            tutorState = tutorState,
+                            arenaState = arenaState,
+                            onGenerateDrills = { viewModel.generateAdaptiveAiDrills() },
+                            onAskCoach = { question -> viewModel.askSocraticCoach(question) },
+                            onSelectArenaOption = { index -> viewModel.selectArenaOption(index) },
+                            onSubmitArenaAnswer = { viewModel.submitArenaAnswer() },
+                            onAdvanceArena = { viewModel.advanceArenaQuestion() },
+                            onExit = { popOrGoHome() }
+                        )
                     }
 
                     composable(ROUTE_SPEAK) {
