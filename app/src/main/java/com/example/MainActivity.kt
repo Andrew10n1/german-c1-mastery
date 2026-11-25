@@ -828,6 +828,7 @@ fun GermanC1AppRoot(
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
+                        val progressionReport by viewModel.progressionReport.collectAsStateWithLifecycle()
                         val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
                         val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
                         val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
@@ -858,6 +859,7 @@ fun GermanC1AppRoot(
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
                                 learnerProfile = learnerProfile,
+                                progressionReport = progressionReport,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,

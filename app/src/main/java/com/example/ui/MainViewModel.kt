@@ -29,6 +29,8 @@ import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.ProgressionReportEngine
+import com.example.domain.engine.ProgressionReportMapper
 import com.example.domain.engine.SessionQueueEditor
 import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.engine.ControllerDecisionEvent
@@ -266,6 +268,19 @@ class MainViewModel internal constructor(
     val weeklyProgressReport: StateFlow<WeeklyProgressReport?> = learningObservations
         .map { diagnosticController.weeklyProgressReport() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** §23.4 evidence-of-progression: per-skill trend + "was hält dich auf?" narrative. */
+    val progressionReport: StateFlow<ProgressionReportEngine.Report?> = combine(
+        learningObservations,
+        diagnosticController.observeErrorPatterns(),
+    ) { observations, errorPatterns ->
+        val inputs = ProgressionReportMapper.toEngineInputs(
+            observations = observations,
+            errorPatterns = errorPatterns,
+            nowMs = System.currentTimeMillis(),
+        )
+        ProgressionReportEngine.build(inputs)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val generatedContentVersions: StateFlow<List<GeneratedContentVersionEntity>> =
         diagnosticController.observeGeneratedContentVersions()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())

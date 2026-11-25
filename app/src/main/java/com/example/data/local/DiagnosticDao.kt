@@ -153,6 +153,10 @@ interface DiagnosticDao {
     @Query("SELECT * FROM learning_observations WHERE createdAt >= :startedAt AND isValid = 1 AND scorePercent IS NOT NULL ORDER BY createdAt")
     suspend fun getScoredLearningObservationsSince(startedAt: Long): List<LearningObservationEntity>
 
+    /** Progression report (§23.4): windowed, confidence-usable scored evidence. */
+    @Query("SELECT * FROM learning_observations WHERE createdAt BETWEEN :fromMs AND :toMs AND isValid = 1 AND scorePercent IS NOT NULL ORDER BY createdAt")
+    suspend fun getScoredLearningObservationsInWindow(fromMs: Long, toMs: Long): List<LearningObservationEntity>
+
     @Query("SELECT * FROM learning_observations WHERE taskType = :taskType AND itemVersion = :itemVersion AND isValid = 1 AND scorePercent IS NOT NULL AND createdAt < :beforeTime ORDER BY createdAt DESC LIMIT 1")
     suspend fun getPreviousComparableLearningObservation(
         taskType: String,

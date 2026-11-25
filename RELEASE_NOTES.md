@@ -1,6 +1,7 @@
 # German C1 Mastery — Release Notes
 
 ## Unreleased (25 Nov 2026)
+- Progression report (§23.4 evidence-of-progression): new `ProgressionReportEngine` — per-skill weekly trends with a least-squares slope and an R² noise gate (a noisy history is reported as "ungeordnet", never as a fake trend), a momentum-based "was hält dich auf?" pick, an effort-without-movement flag ("viel Aufwand, wenig Bewegung — wechsle die Methode, nicht die Menge"), and honest German caveats whenever evidence is thin. Rendered as the "Fortschritt" card on the profile screen. 11 new unit tests pin the honesty rules.
 - Collocation bank completed: 500 entries across 10 Goethe C1 domains (Migration & Integration topped up to 30); P2 content target met.
 - Cross-activity learner model: per-skill evidence aggregation (mastery events + learning observations + error patterns + SRS) pinned by `CrossActivitySkillModelTest`.
 - Discover→Adapt loop closed: all 7 session phases reachable from real beat queues, pinned by `LoopPhaseCoverageTest`.

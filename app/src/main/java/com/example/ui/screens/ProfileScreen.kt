@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
@@ -156,6 +157,7 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit = {},
     premiumUnlocked: Boolean = false,
     onOpenPaywall: () -> Unit = {},
+    progressionReport: com.example.domain.engine.ProgressionReportEngine.Report? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -193,6 +195,8 @@ fun ProfileScreen(
                 trailing = { StyleCrest(style = accentStyle) }
             )
         }
+
+        ProgressionCard(progressionReport)
 
         // Mein Wortschatz: personal saved senses. A separate list — these
         // words do NOT join the automatic lesson queue, saving creates no
@@ -1230,5 +1234,66 @@ private fun SelectablePill(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
+    }
+}
+
+/**
+ * §23.4 evidence-of-progression: "Fortschritt" card. Shows the per-skill trend,
+ * the "was hält dich auf?" pick and an honest caveat when the evidence is thin —
+ * it never shows a fabricated number.
+ */
+@Composable
+private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportEngine.Report?) {
+    if (report == null) return
+    DsCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = report.narrative.headlineDe,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
+            )
+            DsPill(text = "${report.windowWeeks} Wochen", mood = DsMood.NEUTRAL)
+        }
+        report.narrative.linesDe.forEach { line ->
+            Text(
+                text = "• $line",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        report.skills
+            .filter { it.currentLevelPercent != null }
+            .take(4)
+            .forEach { skill ->
+                val level = skill.currentLevelPercent!!
+                val arrow = when (skill.trend.direction) {
+                    com.example.domain.engine.ProgressionReportEngine.Direction.RISING -> "↑"
+                    com.example.domain.engine.ProgressionReportEngine.Direction.FALLING -> "↓"
+                    com.example.domain.engine.ProgressionReportEngine.Direction.STAGNANT -> "→"
+                    com.example.domain.engine.ProgressionReportEngine.Direction.UNORDERED -> "~"
+                }
+                val mood = when (skill.trend.direction) {
+                    com.example.domain.engine.ProgressionReportEngine.Direction.RISING -> DsMood.SUCCESS
+                    com.example.domain.engine.ProgressionReportEngine.Direction.FALLING -> DsMood.DANGER
+                    else -> DsMood.NEUTRAL
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = skill.skill.labelDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DsPill(text = "$arrow ${level}%", mood = mood)
+                }
+            }
+        report.narrative.honestCaveatDe?.let { caveat ->
+            Text(
+                text = caveat,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                fontStyle = FontStyle.Italic
+            )
+        }
     }
 }
