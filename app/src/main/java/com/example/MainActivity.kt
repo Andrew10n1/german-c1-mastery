@@ -452,8 +452,8 @@ fun GermanC1AppRoot(
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
-                            modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance().getAllModules() },
-                            quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance().getAllQuizItems() },
+                            modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
+                            quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllQuizItems() },
                             onQuizAnswer = { item, index -> viewModel.submitEmbeddedQuizProbe(item, index, 1_500L) },
                             onCheckpointAnswer = { pillar, slideIndex, correct -> viewModel.recordSlideSeen(pillar, slideIndex, correct) }
                         )
@@ -768,7 +768,7 @@ fun GermanC1AppRoot(
                         val premiumUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
                         if (premiumUnlocked) {
                             val examRepo = remember {
-                                com.example.data.curriculum.C1CurriculumRepository.getInstance()
+                                com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
                             }
                             val examAssemblyInput = remember {
                                 ExamSimulationEngine.AssemblyInput.FromSessionState(

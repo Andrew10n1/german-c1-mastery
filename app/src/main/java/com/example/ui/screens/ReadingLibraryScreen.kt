@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -167,7 +168,7 @@ fun ReadingLibraryScreen(
     ) {
         try {
             val passages = passagesOverride
-                ?: C1CurriculumRepository.getInstance().getReadingPassages()
+                ?: C1CurriculumRepository.getInstance(LocalContext.current.applicationContext).getReadingPassages()
             value = if (passages.isEmpty()) LibraryUiState.Empty else LibraryUiState.Ready(passages)
         } catch (error: Exception) {
             value = LibraryUiState.Error(error.localizedMessage ?: "Bibliothek konnte nicht geladen werden.")

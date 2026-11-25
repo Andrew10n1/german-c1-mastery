@@ -270,9 +270,9 @@ fun VisualSessionBeat(
                             controlState.orderedModules
                                 .firstOrNull { it.module.pillar == beat.targetPillar }
                                 ?.module
-                                ?: C1CurriculumRepository.getInstance()
+                                ?: C1CurriculumRepository.getInstance(androidx.compose.ui.platform.LocalContext.current.applicationContext)
                                     .getModulesForPillar(beat.targetPillar)
-                                    .getOrNull(Math.abs(beat.id.hashCode()) % C1CurriculumRepository.getInstance().getModulesForPillar(beat.targetPillar).size)
+                                    .getOrNull(Math.abs(beat.id.hashCode()) % C1CurriculumRepository.getInstance(androidx.compose.ui.platform.LocalContext.current.applicationContext).getModulesForPillar(beat.targetPillar).size)
                         } else {
                             null
                         }
