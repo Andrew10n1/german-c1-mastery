@@ -102,6 +102,8 @@ import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.WordLookupUiState
 import com.example.audio.HybridC1AudioController
+import com.example.audio.DialogueTtsController
+import com.example.audio.speedLabel
 import com.example.audio.PodcastEpisodeItem
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.PublisherMediaPage
@@ -785,6 +787,11 @@ internal fun renderVisualLessonBeat(
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val dialogueTts = remember(context) { DialogueTtsController(context) }
+            DisposableEffect(dialogueTts) {
+                onDispose { dialogueTts.release() }
+            }
             if (unit.content.listening.isNotBlank()) {
                 DsCard {
                     Text(
@@ -792,6 +799,12 @@ internal fun renderVisualLessonBeat(
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = pillarColor,
                         modifier = Modifier.testTag("unit_listening_dialogue")
+                    )
+                    Text(
+                        "Synthetische Stimme · lokale Sprachausgabe, offline und kostenlos",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("unit_listening_voice_label")
                     )
                     unit.content.listening.lines().forEach { line ->
                         if (line.isBlank()) return@forEach
@@ -812,6 +825,95 @@ internal fun renderVisualLessonBeat(
                             )
                         }
                     }
+                    DsGhostAction(
+                        text = if (dialogueTts.isSpeaking) "Vorlesen … (Stoppen)" else "Vorlesen",
+                        onClick = {
+                            if (dialogueTts.isSpeaking) dialogueTts.stop() else dialogueTts.speak(unit.content.listening)
+                        },
+                        testTag = "dialogue_play"
+                    )
+                    DsGhostAction(
+                        text = "Wiederholen",
+                        onClick = { dialogueTts.replay() },
+                        testTag = "dialogue_replay"
+                    )
+                    DsGhostAction(
+                        text = "Tempo: ${speedLabel(dialogueTts.speed)}",
+                        onClick = { dialogueTts.cycleSpeed() },
+                        testTag = "dialogue_speed"
+                    )
+                    dialogueTts.errorMessage?.let { message ->
+                        Text(
+                            message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+            if (unit.content.speaking.isNotBlank()) {
+                DsCard {
+                    Text(
+                        "SCHRITT 4/6 · SPRECHEN · LAUT AUSSPRECHEN",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor,
+                        modifier = Modifier.testTag("unit_speaking_task")
+                    )
+                    Text(
+                        "Sprich die Aufgabe laut aus, bevor du weiterliest. Deine Stimme, dein Tempo.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        unit.content.speaking,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                    DsGhostAction(
+                        text = "Vorlesen (synthetische Stimme)",
+                        onClick = { dialogueTts.speak(unit.content.speaking) },
+                        testTag = "unit_speaking_speak"
+                    )
+                }
+            }
+            if (unit.content.interaction.isNotBlank()) {
+                DsCard {
+                    Text(
+                        "SCHRITT 5/6 · INTERAKTION · ZU ZWEIT",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor,
+                        modifier = Modifier.testTag("unit_interaction_task")
+                    )
+                    Text(
+                        "Spiele die Situation mit einer Partnerin, einem Partner oder allein in beiden Rollen.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        unit.content.interaction,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                }
+            }
+            if (unit.content.transfer.isNotBlank()) {
+                DsCard {
+                    Text(
+                        "SCHRITT 6/6 · TRANSFER · NEUE SITUATION",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor,
+                        modifier = Modifier.testTag("unit_transfer_task")
+                    )
+                    Text(
+                        "Übertrage das Gelernte auf eine eigene Situation – ohne Vorlage, frei formuliert.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        unit.content.transfer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
                 }
             }
             if (episode != null && playableEpisode == null) {
@@ -1929,7 +2031,7 @@ internal fun renderVisualMediaBeat(
                 SourceGenreVisualCard(genre)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("Blindhören", "Notizen", "Transkript").forEachIndexed { index, label ->
+                listOf("Blindhören", "Notizen", "Antworten (ohne Text)", "Transkript").forEachIndexed { index, label ->
                     val active = phase == index
                     Surface(
                         shape = RoundedCornerShape(99.dp),
@@ -1946,12 +2048,45 @@ internal fun renderVisualMediaBeat(
                     }
                 }
             }
+            if (phase == 2) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = palette.elevatedSurface,
+                    border = BorderStroke(1.dp, palette.borderStroke)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            "SPRECHEN · OHNE VORLAGE",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = pillarColor
+                        )
+                        Text(
+                            mission.speakingReactionPromptDe.ifBlank {
+                                "Nimm Stellung: Was hast du verstanden, wie bewertest du es?"
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            "Das Transkript bleibt ausgeblendet, bis du im nächsten Schritt danach schaust.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        DsGhostAction(
+                            text = "Antwort als Sprachnachricht aufnehmen",
+                            onClick = { onRecordMission(mission.id, true) },
+                            testTag = "media_beat_speak_reply"
+                        )
+                    }
+                }
+            }
             if (audioController != null && mission.podcastFeedId.isNotBlank()) {
                 PodcastPlayerCard(
                     mission = com.example.domain.model.asLiveMediaMission(mission),
                     audioController = audioController,
                     onWordTapped = onWordTapped,
-                    showTranscript = phase == 2,
+                    showTranscript = phase >= 3,
                     highlightedWords = savedVocabularyWords
                 )
                 Text(
@@ -2000,6 +2135,7 @@ internal fun renderVisualMediaBeat(
                 when (phase) {
                     0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     else -> {
                         TappableGermanText(
                             text = mission.transcriptDe,

@@ -728,6 +728,19 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         compose.onNodeWithText("Marc: Ja, also, meine These ist: Ohne die Tore steht unsere U13 weiter in Warteschlangen.", substring = true).assertExists()
     }
 
+    @Test fun pilotListeningStepShowsSpeakingInteractionTransferCards() {
+        val unit = repo.getRepoUnitById("s4-argument")!!
+        val result = Result()
+        renderPilot(2, result)
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        compose.onNodeWithTag("unit_speaking_task").assertExists()
+        compose.onNodeWithText(unit.content.speaking, substring = true).assertExists()
+        compose.onNodeWithTag("unit_interaction_task").assertExists()
+        compose.onNodeWithText(unit.content.interaction, substring = true).assertExists()
+        compose.onNodeWithTag("unit_transfer_task").assertExists()
+        compose.onNodeWithText(unit.content.transfer, substring = true).assertExists()
+    }
+
     @Test fun pilotMediaQuizReportsFirstChoiceOnce() {
         val unit = repo.getRepoUnitById("s4-argument")!!
         val quiz = unit.listeningEpisode!!.quiz
