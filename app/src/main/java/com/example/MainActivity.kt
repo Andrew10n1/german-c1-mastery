@@ -801,7 +801,17 @@ fun GermanC1AppRoot(
                                 "c1x-summarise-attribution" to artUri("unit_c1x_summarise_attribution"),
                                 "c1x-argument-concession" to artUri("unit_c1x_argument_concession"),
                                 "c1x-revise-cohesion" to artUri("unit_c1x_revise_cohesion"),
-                                "c1x-mediate-health" to artUri("unit_c1x_mediate_health")
+                                "c1x-mediate-health" to artUri("unit_c1x_mediate_health"),
+                                "c1x-exp-01" to artUri("unit_c1x_exp_01"),
+                                "c1x-exp-02" to artUri("unit_c1x_exp_02"),
+                                "c1x-exp-03" to artUri("unit_c1x_exp_03"),
+                                "c1x-exp-04" to artUri("unit_c1x_exp_04"),
+                                "c1x-exp-05" to artUri("unit_c1x_exp_05"),
+                                "c1x-exp-06" to artUri("unit_c1x_exp_06"),
+                                "c1x-exp-07" to artUri("unit_c1x_exp_07"),
+                                "c1x-exp-08" to artUri("unit_c1x_exp_08"),
+                                "c1x-exp-09" to artUri("unit_c1x_exp_09"),
+                                "c1x-exp-10" to artUri("unit_c1x_exp_10")
                             ),
                             stageImageUrls = mapOf(
                                 0 to artUri("chapter_stage0"),
