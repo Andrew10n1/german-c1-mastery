@@ -3,8 +3,14 @@ name: Android CI
 on:
   push:
     branches:
-      - "**"
+      - main
   pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -48,8 +54,6 @@ jobs:
           restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Run unit tests, lint, and androidTest compile gate
-        # compileDebugAndroidTestKotlin: fast compile-only gate for instrumented
-        # tests so authoring errors fail here in minutes, not in the emulator job.
         run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
 
       - name: Save Robolectric jar cache
