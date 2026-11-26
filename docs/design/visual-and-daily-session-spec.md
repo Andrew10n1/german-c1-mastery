@@ -2,7 +2,7 @@
 
 Source: «Ä — Visual Design + Daily Learning Session» integrated product specification (PDF, owner-provided 25 Nov 2026). This page consolidates its requirements and maps each one to the implemented code. Status legend: VERIFIED (code inspected), PARTIAL (implemented with deviations noted), GAP (not implemented), WAIVED (requirement superseded by a later owner instruction).
 
-Code paths are relative to `app/src/main/java/com/example/`. Verified against commit `d9dc1b5`.
+Code paths are relative to `app/src/main/java/com/example/`. The historical visual-system inspection is from commit `d9dc1b5`; the session-composer status below is superseded by the dated implementation record at the end of this document. New tests are authored but remain unverified until a runner executes them.
 
 ## Product principle
 
@@ -115,11 +115,11 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 3.1 | 7-phase loop Discover→Input→Language→Listen→Produce→Refine→Retain + Coach & adapt | PARTIAL (26 Nov follow-up) | `AuthenticArticleLessonEngine` has a genuine pre-reading spoken-prediction task and now assigns its five actual article-track stages explicitly: DISCOVER, INPUT, LISTEN, PRODUCE and REFINE. Generic beat mapping now correctly classifies authentic media as LISTEN and preserves explicit phases. The article path still lacks separate LANGUAGE and RETAIN stages; other session paths do not guarantee all seven phases. A global composer that connects source, language focus, learner production, assessed refinement and delayed retrieval is not complete. A time cap does not backfill missing content. CI/device checks remain pending. |
-| 3.2 | Durations 15/25/35/45/60 with restructured budgets, profiles (reading/listening/speaking/writing/Sprachgefühl/immersion), weekday rhythm | PARTIAL (26 Nov follow-up) | The UI offers 15/25/35/45/60 and `StintSequenceOptimizer.resolveGoalMinutes` now honours coach-adjusted requests through 60 minutes. `DailySessionPlanner.phaseBudgets()` sums to the exact requested target. The playable queue is still only an estimate-based upper-bounded selection and may finish below the requested duration when candidate content is insufficient; actual elapsed-time reconciliation and device timing remain open. New tests await CI. |
+| 3.1 | 7-phase loop Discover→Input→Language→Listen→Produce→Refine→Retain + Coach & adapt | IMPLEMENTED (code; execution pending) | `AuthenticLessonEngine` composes seven concrete activities from one trust-gated listening mission; `AuthenticLessonStore` persists each ordered stage, `DiagnosticController` connects Refine to the scored Produce observation and keeps Retain closed-book, and `AuthenticLessonQueuePolicy` keeps a contiguous ordered prefix. `ReviewedAuthenticLessonGenerator` now generates/reviews all seven stages. When no eligible source exists or an acute override wins, this is not presented as a complete seven-phase lesson. Tests are authored in `AuthenticLessonEngineTest`, `AuthenticLessonGeneratorTest`, `AuthenticLessonPersistenceTest`, `AuthenticLessonQueuePolicyTest` and `SessionInterruptionTest`; current-HEAD execution remains pending. |
+| 3.2 | Durations 15/25/35/45/60 with restructured budgets, profiles (reading/listening/speaking/writing/Sprachgefühl/immersion), weekday rhythm | IMPLEMENTED (content estimate; execution pending) | `AuthenticLessonEngine` chooses transcript words, collocations, comprehension probes, audio replays and output depth from the requested 5–60 min target. `SessionActivityDurationEstimator` sums configured activity seconds; `AuthenticLessonQueuePolicy` selects whole activities in order and stops at the first activity that would exceed the target. The UI shows estimated available minutes and phase coverage against the selected target. Underfill is valid output, not hidden filler. This estimates configured learning work, not actual elapsed wall-clock time; device timing remains open. Tests are authored and await CI. |
 | 3.3 | Infographic lessons: swipeable frames, one idea each, retrieval at the end, 3–6 min | PARTIAL (26 Nov structural sweep) | 46 repo decks have three ordered teaching steps, six contextual transformations, a prompted micro-check, a clause puzzle and a before/diagnosis/after correction. `s2-psy-attention` had a blank prompt key, now corrected; a structural integrity test protects the loader contract. This does not prove every visual teaches one clear concept or that each rendered frame is linguistically/editorially sound. |
 | 3.4 | Session controls: pause, skip-with-reason, hints, replay, immersive header, autosave | VERIFIED | `SessionPlayerScreen.kt` (pause/skip/hint/ETA header); persistence via planner + `MainViewModel.kt` |
-| 3.5 | One topic · one authentic source · one objective per session | VERIFIED | `SessionPhasePlan.anchorRef` (`DailySessionPlanner.kt:66-71`); anchor-based composition in `AuthenticLessonEngine.kt` |
+| 3.5 | One topic · one authentic source · one objective per session | IMPLEMENTED (code; execution pending) | Every composed beat carries the same `sessionAnchorId`, lesson key and shared objective; the audio and transcript come from the same trust-gated mission. See `AuthenticLessonEngine.kt` and `AuthenticLessonEngineTest`. |
 
 ### Activity layouts (§04)
 
@@ -179,7 +179,9 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 
 Open items, most important first:
 
-1. **Weekly trend presentation QA (5.4)** — weekly evidence cards now exist outside the daily debrief; their full device presentation and learner comprehension remain unverified.
+1. **Session estimate versus observed elapsed time (3.2)** — the planner estimates duration from configured activity quantities; it does not yet record actual elapsed learner time per activity or calibrate its estimates against observed durations. The UI must keep labeling the value as an estimate.
+2. **Seven-stage execution and recovery tests (3.1/7.3)** — tests have been authored for source dependency, underfill, short/60-minute targets and interruption/resume, but they are not verified until current-HEAD Gradle/CI execution.
+3. **Weekly trend presentation QA (5.4)** — weekly evidence cards now exist outside the daily debrief; their full device presentation and learner comprehension remain unverified.
 2. **Writing breadth (4.6)** — the two-round rewrite loop is implemented; broader writing formats and journeys beyond two rounds remain unverified.
 3. **Component state documentation (7.1, A8)** — DS components exist, but there is no inventory page confirming all eight states per component; would need a systematic audit.
 4. **Immersive nav hiding (2.4, A7)** — followed in the session shell, not systematically verified across hub transitions.
@@ -189,4 +191,15 @@ Waived, not a gap: light mode (1.4) — removed by owner instruction 25 Nov 2026
 
 ## Verification note
 
-Historical VERIFIED rows were checked against the cited source at commit `d9dc1b5`; they are not proof that the current PR head builds or passes. Follow-up rows above are bounded to the current source inspection. The current seven-stage composer, content editorial review, actual duration timing and device validation remain open; see `docs/qa/master-spec-traceability.md`.
+Historical VERIFIED rows were checked against the cited source at commit `d9dc1b5`; they are not proof that the current PR head builds or passes. The dated update below records the current source-level implementation. Content editorial review, measured elapsed-time calibration and device validation remain open; see `docs/qa/master-spec-traceability.md`.
+
+
+## 26 Nov 2026 — seven-stage composer and duration reconciliation
+
+- Composition order is now explicit and concrete: Discover (prediction/activation), Input (transcript comprehension), Language (source-derived collocations and grammar noticing), Listen (verified audio and comprehension), Produce (independent response), Refine (reformulation after scored feedback), Retain (closed-book retrieval).
+- All seven tasks use one selected trusted listening mission and carry a shared lesson/anchor/objective. The source gate requires an approved HTTPS audio host, a verified mission, transcript, valid audio segment, comprehension content, and sufficient text/language targets.
+- The persisted Room lesson stores one row per stage. Existing three-stage lessons migrate to seven; completed reading/production/precision evidence maps to Input/Produce/Language respectively and remains completed. Pending stages are rebuilt under the new stage IDs. Resume continues from the first incomplete persisted stage.
+- Refinement is not exposed until the Produce-stage observation exists. Its context includes the learner response and coach feedback. Retain is projected without transcript, notes, collocations or previous response context.
+- Requested duration changes content depth: transcript excerpt length, collocation count, comprehension probes, audio replay count and production target. Activity time is estimated from configured quantities in seconds; the queue selects a complete ordered prefix that fits and does not cut an activity. An underfilled session remains underfilled and the UI shows its estimated available time and phase coverage.
+- The duration value is a content-based estimate, not observed wall-clock time. Actual elapsed-time telemetry and estimate calibration remain open.
+- Regression coverage added/updated: `AuthenticLessonEngineTest`, `AuthenticLessonGeneratorTest`, `AuthenticLessonPersistenceTest`, `AuthenticLessonQueuePolicyTest`, `SessionActivityDurationEstimatorTest`, `SessionInterruptionTest`, and `DailySessionPlannerTest`. Execution against the current head is pending; no pass is claimed.
