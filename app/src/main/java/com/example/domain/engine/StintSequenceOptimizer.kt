@@ -82,7 +82,7 @@ object StintSequenceOptimizer {
         val authenticListeningMissions = trust.passedListening
         // §7.19: an answered coach debrief can shrink/stretch the session and
         // re-weight skills ("mehr Sprechen" really adds speaking beats).
-        val effectiveGoalMinutes = (dailyGoalMinutes + coachAdjustments.goalMinutesDelta).coerceIn(5, 60)
+        val effectiveGoalMinutes = resolveGoalMinutes(dailyGoalMinutes, coachAdjustments.goalMinutesDelta)
         // §7.4: content depth scales with the chosen session length (5–60 min).
         val targetSectorCount = when {
             effectiveGoalMinutes <= 8 -> 2
@@ -894,6 +894,9 @@ object StintSequenceOptimizer {
             availableBeats = tunedCandidates
         )
     }
+
+    internal fun resolveGoalMinutes(requestedMinutes: Int, coachDeltaMinutes: Int): Int =
+        (requestedMinutes + coachDeltaMinutes).coerceIn(5, 60)
 
     /**
      * Builds a DailySessionPlanner blueprint, allocates the selected beats to its
