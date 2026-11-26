@@ -35,19 +35,19 @@ fun PlacementScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(Modifier.height(32.dp))
-            Text("Deine Einstufung", style = MaterialTheme.typography.headlineSmall)
+            Text("Dein C1-Grammatikprofil", style = MaterialTheme.typography.headlineSmall)
             Text(
-                r.cefrBandDe,
+                "Startprofil",
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                "Gesamt: ${r.overallMastery.toInt()} / 100",
+                "Grammatikprofil: ${r.overallGrammarMastery.toInt()} / 100",
                 style = MaterialTheme.typography.bodyLarge
             )
             if (!r.calibrated) {
                 Text(
-                    "Es wurden zu wenige Aufgaben beantwortet, um die Lehrpfade sicher einzustellen. Die App bleibt vorsichtig und passt sich im Lernen weiter an.",
+                    "Das Profil ist vorläufig. Jeder der sechs Grammatikbereiche braucht mindestens zwei beantwortete Aufgaben. Hören, Lesen, Sprechen und Schreiben werden dadurch nicht eingestuft.",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -109,7 +109,7 @@ fun PlacementScreen(
             ) { Text(option) }
         }
         Text(
-            "Diese Einstufung startet die Lehrpfade auf deinem echten Niveau — sie zählt nicht als Bewertung.",
+            "Diese Kurzeinstufung misst sechs deutsche C1-Grammatikbereiche. Sie ist keine allgemeine GER-Einstufung und bewertet Hören, Lesen, Sprechen oder Schreiben nicht.",
             style = MaterialTheme.typography.bodySmall
         )
     }
