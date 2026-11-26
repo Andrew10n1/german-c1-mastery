@@ -4,6 +4,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performClick
 import androidx.room.Room
 import com.example.GermanC1AppRoot
@@ -62,12 +64,34 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         shot("nav_first_install_home")
         compose.onNodeWithTag("start_session_btn").performClick()
         // startSessionWithDuration -> prepareNewSession -> onReady -> navigate("session?startIndex=0")
+        var navigated = false
         repeat(60) {
             settle()
             Thread.sleep(120)
-            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
+            if (compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()) {
+                navigated = true
+                return@repeat
+            }
         }
-        // Session wrapper header proves the destination rendered on the first beat.
+        if (!navigated) {
+            System.err.println("NAV DEBUG tree:
+" + compose.onRoot().printToString().take(4000))
+        }
+        // Destination proof: the stable session markers the worker keeps.
+        compose.onNodeWithTag("session_progress_bar").assertExists()
+        var headerFound = false
+        repeat(20) {
+            settle()
+            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) {
+                headerFound = true
+                return@repeat
+            }
+        }
+        if (!headerFound) {
+            System.err.println("HEADER DEBUG tree:
+" + compose.onRoot().printToString().take(4000))
+        }
+        // First-step label on the real destination.
         compose.onNodeWithText("TEIL 1 /", substring = true).assertExists()
         shot("nav_session_after_first_install_start")
         db.close()
