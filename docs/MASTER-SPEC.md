@@ -748,6 +748,9 @@ topic and one authentic content anchor, then runs these phases:
    context, one prediction prompt. Max 3 min. No lecture, no vocab list, no AI article, no filler.
 2. **INPUT / Lesen–Verstehen** — one authentic article, excerpt, podcast segment or interview.
    Uninterrupted reading first; tap-to-explain, save expression, optional translation/audio.
+   Immersive reader mode (distraction-free typography) is available on any article; the word
+   sheet offers whole-sentence translation and TTS pronunciation alongside the word sense; in
+   the transcript player, auto-follow scrolls the transcript to the playback position (toggleable).
    A short comprehension task answered from the text, not general knowledge. Do not mine vocab
    every 10 seconds.
 3. **SPRACHGEFÜHL / Language** — 3–5 high-value expressions from the anchor (collocations,
