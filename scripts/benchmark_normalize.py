@@ -41,7 +41,8 @@ def normalize(raw_files, device_metadata, commit, variant="benchmark"):
                 median=float(stats["median"]) if stats.get("median") is not None else percentile(values,0.5)
                 p95=percentile(values,0.95) if values else float(stats.get("maximum",median))
                 if median is None or p95 is None: continue
-                target[f"{metric}_median_ms"]=median\n                target[f"{metric}_p95_ms"]=p95
+                target[f"{metric}_median_ms"]=median
+                target[f"{metric}_p95_ms"]=p95
     if not normalized:
         raise ValueError("No timing metrics found in Macrobenchmark JSON files.")
     model,sdk,fingerprint=context
