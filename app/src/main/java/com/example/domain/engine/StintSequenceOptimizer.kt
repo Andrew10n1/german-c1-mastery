@@ -82,8 +82,8 @@ object StintSequenceOptimizer {
         val authenticListeningMissions = trust.passedListening
         // §7.19: an answered coach debrief can shrink/stretch the session and
         // re-weight skills ("mehr Sprechen" really adds speaking beats).
-        val effectiveGoalMinutes = (dailyGoalMinutes + coachAdjustments.goalMinutesDelta).coerceIn(5, 45)
-        // §7.4: content depth scales with the chosen session length (10–45 min).
+        val effectiveGoalMinutes = (dailyGoalMinutes + coachAdjustments.goalMinutesDelta).coerceIn(5, 60)
+        // §7.4: content depth scales with the chosen session length (5–60 min).
         val targetSectorCount = when {
             effectiveGoalMinutes <= 8 -> 2
             effectiveGoalMinutes <= 12 -> 3
@@ -983,7 +983,7 @@ object StintSequenceOptimizer {
         // Stamp phases, apply both per-phase and whole-session time limits, then
         // sequence the playable queue in the blueprint's actual learning-loop order.
         // EVPM/cognitive ranking is preserved within each phase.
-        val phased = ordered.map { beat -> beat.copy(sessionPhase = naturalPhase(beat)) }
+        val phased = ordered.map { beat -> beat.copy(sessionPhase = beat.sessionPhase ?: naturalPhase(beat)) }
         return applyPhaseBudgets(
             ordered = phased,
             budgets = blueprint.phases.associate { it.phase to it.minutes },
@@ -1062,7 +1062,7 @@ object StintSequenceOptimizer {
         DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> SessionPhase.INPUT
         DailyBeatType.SRS_VOCAB_BURST -> SessionPhase.LANGUAGE
         DailyBeatType.BLIND_LISTENING_SCENE -> SessionPhase.LISTEN
-        DailyBeatType.NATIVE_MEDIA_IMMERSION -> SessionPhase.DISCOVER
+        DailyBeatType.NATIVE_MEDIA_IMMERSION -> SessionPhase.LISTEN
         DailyBeatType.SPONTANEOUS_SPEAKING,
         DailyBeatType.ADAPTIVE_PRODUCTION -> SessionPhase.PRODUCE
         DailyBeatType.LIVE_TACTICAL_TRANSFER,
