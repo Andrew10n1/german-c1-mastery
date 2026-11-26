@@ -94,6 +94,10 @@ The result below belongs to the earlier initial placement/content-gate/phase-bud
 - Writing evaluation now requires the five production dimensions, including naturalness, and uses rubric version `c1-assessment-rubric-v2`. The Socratic tutor prompt separates errors from valid alternatives and limits claims to the submitted sample.
 - Tests were added/updated for the duration ceiling, generic phase mapping, explicit article-track phase assignments, debrief evidence thresholds and writing/speaking rubric dimensions. They have **not** been executed on current HEAD: GitHub Actions jobs still fail before runner assignment (zero steps), and no local Gradle runner is available in this workflow.
 
+- The article-track engine now assigns its existing prediction, reading, listening, production and refinement beats to explicit instructional phases. Its regression test asserts DISCOVER → INPUT → LISTEN → PRODUCE → REFINE; this is a five-stage track, not the global seven-stage loop.
+- The post-session controller now passes per-task observations separately to the debrief engine. Weakness/mastery actions require repeated in-session or explicitly recurring evidence. The spontaneous-speaking evaluator uses the shared five-dimension speaking contract and stores the five-dimension average rather than naturalness as a proxy.
+- Corpus repairs and the structural-only 46-unit sweep are recorded in `docs/content/german-c1-corpus-integrity-sweep-2026-11-26.md`. The content audit register remains 46 pending units; the 110 AI evaluator cases remain unreviewed.
+
 ## 6. Remaining work that this pass does not claim to complete
 
 - Build a genuine seven-stage composer with an actual Discover activity, shared source/topic, real input and language focus, learner production, evaluated refinement, and delayed retrieval. Current changes only correct the semantics of existing activities.
