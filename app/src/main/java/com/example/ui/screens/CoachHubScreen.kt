@@ -77,11 +77,11 @@ fun CoachHubScreen(
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
     DsScreen(modifier = modifier) {
-        DsHeroCard(mood = DsMood.PRIMARY, topArt = heroArtFor(accentStyle),
-            modifier = Modifier.particleDrift(color = palette.goldAccent, count = 12, seed = 77)) {
-            Text("DEIN COACH", style = MaterialTheme.typography.labelSmall, color = palette.accentFor(DsMood.PRIMARY))
-            Text("Dein nächster Schritt.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-        }
+        // Redesign 26 Nov 2026 (Instinct): compact header replaces the art hero.
+        com.example.ui.ds.DsScreenHeader(
+            kicker = "Dein Coach",
+            title = "Dein nächster Schritt."
+        )
 
         SegmentedPillMenu(
             options = sections.map { it.first },

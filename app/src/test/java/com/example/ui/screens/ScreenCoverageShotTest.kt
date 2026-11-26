@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.example.domain.engine.toProficiencyProfile
@@ -26,6 +27,50 @@ import org.robolectric.annotation.GraphicsMode
  * controllers / view-model state that these tests do not build.
  */
 abstract class ScreenCoverageBase : RealContentBase() {
+
+    protected fun checkUeben(tag: String) = runTestBlock {
+        val opened = mutableListOf<String>()
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    UebenHubScreen(
+                        onSpontaneousSpeaking = { opened.add("speak") },
+                        onListening = { opened.add("listen") },
+                        onReading = { opened.add("read") },
+                        onWriting = { opened.add("write") },
+                        onGrammar = { opened.add("grammar") },
+                        onDialogue = { opened.add("dialogue") },
+                        onBack = {},
+                        onQuizAnswer = { _, _ -> },
+                        onCheckpointAnswer = { _, _, _ -> }
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithText("Wähle deinen Fokus").assertIsDisplayed()
+        compose.onNodeWithTag("uben_spontaneous_speaking").assertIsDisplayed()
+        shot("redesign_ueben_$tag")
+        compose.onNodeWithTag("uben_listening").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("uben_spontaneous_speaking").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf("listen", "speak"), opened) }
+    }
+
+    protected fun checkCoach(tag: String) = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    CoachHubScreen()
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithText("Dein nächster Schritt.").assertIsDisplayed()
+        shot("redesign_coach_$tag")
+        compose.onNodeWithTag("coach_section_1").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        shot("redesign_coach_lernprofil_$tag")
+    }
 
     protected fun checkFortschritt(tag: String) = runTestBlock {
         val state = realState(returning = true)
@@ -84,6 +129,8 @@ abstract class ScreenCoverageBase : RealContentBase() {
 class ScreenCoverageShotTest : ScreenCoverageBase() {
     @Test fun fortschritt() = checkFortschritt("390")
     @Test fun profile() = checkProfile("390")
+    @Test fun ueben() = checkUeben("390")
+    @Test fun coach() = checkCoach("390")
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -92,4 +139,6 @@ class ScreenCoverageShotTest : ScreenCoverageBase() {
 class ScreenCoverageNarrowShotTest : ScreenCoverageBase() {
     @Test fun fortschrittNarrow() = checkFortschritt("narrow_320")
     @Test fun profileNarrow() = checkProfile("narrow_320")
+    @Test fun uebenNarrow() = checkUeben("narrow_320")
+    @Test fun coachNarrow() = checkCoach("narrow_320")
 }

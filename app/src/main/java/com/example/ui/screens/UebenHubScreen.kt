@@ -56,12 +56,13 @@ fun UebenHubScreen(
     val palette = LocalVibePalette.current
     var checkModule by remember { mutableStateOf<com.example.domain.model.VisualLessonModule?>(null) }
     DsScreen(modifier = modifier) {
-        DsHeroCard(mood = DsMood.PRIMARY, topArt = heroArtFor(accentStyle),
-            modifier = Modifier.particleDrift(color = palette.primaryAccent, count = 10, seed = 204)) {
-            Text("ÜBEN", style = MaterialTheme.typography.labelSmall, color = palette.accentFor(DsMood.PRIMARY))
-            Text("Wähle deinen Fokus", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            Text("Gezielte Impulse für dein C1.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-        }
+        // Redesign 26 Nov 2026 (Instinct): compact header instead of an art hero, so the
+        // practice choices start in the first viewport.
+        com.example.ui.ds.DsScreenHeader(
+            kicker = "Üben",
+            title = "Wähle deinen Fokus",
+            subtitle = "Gezielte Impulse für dein C1."
+        )
 
         DsCard(
             onClick = onSpontaneousSpeaking,
@@ -85,6 +86,11 @@ fun UebenHubScreen(
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = palette.textPrimary
                     )
+                    Text(
+                        "Frei antworten und Feedback bekommen",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
                 }
                 DsIconChip(icon = AppIcon.PLAY, mood = DsMood.NEUTRAL, size = 34.dp)
             }
@@ -92,11 +98,11 @@ fun UebenHubScreen(
 
         DsSectionHeader(title = "Weitere Bereiche")
         val categories = listOf(
-            Category("Hören", AppIcon.LISTENING, "uben_listening", onListening),
-            Category("Lesen", AppIcon.READING, "uben_reading", onReading),
-            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue),
-            Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting),
-            Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar)
+            Category("Hören", AppIcon.LISTENING, "uben_listening", onListening, "Szenen und Podcasts"),
+            Category("Lesen", AppIcon.READING, "uben_reading", onReading, "Texte mit Aufgaben"),
+            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue, "Gespräche durchspielen"),
+            Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur"),
+            Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben")
         )
         categories.chunked(2).forEach { rowCategories ->
             Row(
@@ -118,6 +124,12 @@ fun UebenHubScreen(
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
                             maxLines = 1
+                        )
+                        Text(
+                            text = category.caption,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 2
                         )
                     }
                 }
@@ -162,5 +174,6 @@ private data class Category(
     val title: String,
     val icon: AppIcon,
     val testTag: String,
-    val onClick: () -> Unit
+    val onClick: () -> Unit,
+    val caption: String = ""
 )
