@@ -4134,7 +4134,9 @@ class DiagnosticController(
             isValid = true,
             promptId = exercise.id
         )
-        if (eval.naturalnessPercent < 82) {
+        val hasDimensionBelowTarget = eval.dimensionScores.values.any { it < 82 } ||
+            (eval.dimensionScores.isEmpty() && eval.naturalnessPercent < 82)
+        if (hasDimensionBelowTarget) {
             val mappedArchetype = when (eval.primaryErrorCategory) {
                 PersonalizationErrorCategory11.GRAMMAR_UNDER_PRESSURE,
                 PersonalizationErrorCategory11.SENTENCE_FORMULATION -> ErrorArchetype.WORD_ORDER_KLAMMER
