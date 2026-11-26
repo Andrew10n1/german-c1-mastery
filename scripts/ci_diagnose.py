@@ -60,7 +60,7 @@ def build_report(log_text, junit, commit, workflow):
 def render(report):
     lines = ["# CI Failure Diagnostics", "", "- Workflow: " + report["workflow"],
         "- Commit: " + report["commit"], "- Classification: " + ", ".join(report["categories"]),
-        "", "## Test totals", "", json.dumps(report["junit_totals"], indent=2), "", "## Failed test cases", ""]
+        "", "## Test totals", "", json.dumps(report["junit_totals"], indent=2), "", "## Gradle attempt timing", "", json.dumps(report.get("gradle_attempt_durations", []), indent=2), "", "## Failed test cases", ""]
     if report["junit_failures"]:
         for item in report["junit_failures"]:
             lines.append("- " + item.get("class_name", "") + "." + item.get("test", "") + ": " + item.get("message", ""))
