@@ -25,6 +25,11 @@ class RepairPatchSafetyTests(unittest.TestCase):
     def test_rejects_self_modification(self):
         with self.assertRaises(ValueError):agent.validate_patch(self.patch("scripts/ai_repair.py"))
 
+
+    def test_rejects_ci_and_build_config_changes(self):
+        for p in ("scripts/ci-gradle-retry.sh","app/build.gradle.kts",".github/workflows/ci.yml"):
+            with self.assertRaises(ValueError):agent.validate_patch(self.patch(p))
+
     def test_rejects_test_assertion_removal(self):
         p="diff --git a/app/src/test/XTest.kt b/app/src/test/XTest.kt\n--- a/app/src/test/XTest.kt\n+++ b/app/src/test/XTest.kt\n@@ -1 +1 @@\n-assertEquals(1, actual)\n+# removed\n"
         with self.assertRaises(ValueError):agent.validate_patch(p)
