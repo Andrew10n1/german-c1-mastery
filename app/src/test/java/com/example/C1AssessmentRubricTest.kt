@@ -54,6 +54,10 @@ class C1AssessmentRubricTest {
             C1AssessmentRubric.productionDimensionsFor(com.example.domain.model.C1SkillDomain.WRITING)
         )
         assertTrue(C1AssessmentRubric.NATURALNESS_DESCRIPTOR.contains("idiomatic collocations"))
+        assertEquals(
+            listOf("grammar", "lexicalRange", "coherence", "communication", "naturalness"),
+            C1AssessmentRubric.productionDimensionsFor(com.example.domain.model.C1SkillDomain.SPEAKING)
+        )
         assertEquals("c1-assessment-rubric-v2", C1AssessmentRubric.VERSION)
     }
 
