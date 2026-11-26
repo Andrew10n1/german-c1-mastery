@@ -44,3 +44,14 @@ Report: task/scope; exact files changed; implementation summary; tests actually 
 
 ## Principle
 **Preserve first. Inspect second. Modify third. Validate fourth.** Repository integrity and contributors' work take priority over speed.
+
+## Failure Repair Protocol
+When a build, test, lint, screenshot, performance check, or runtime validation fails:
+1. Read the generated CI diagnostic report when present (build/ci-diagnostics/diagnostics.md, diagnostics.json, and ai-investigation-prompt.md) and inspect the full logs. Classifiers are hints, never root-cause proof.
+2. Identify the earliest causal error and reproduce on the exact commit. Separate code/test defects from runner, SDK, dependency, network, and environment failures.
+3. For a confirmed code defect, make the smallest fix and add a regression test that would fail before the fix.
+4. Run the failing test/task first, then the directly affected suite, then broader gates as feasible. Inspect the complete diff for collateral changes.
+5. Never delete, skip, weaken, quarantine, or suppress a test simply to make CI green. Never hardcode expected outputs to satisfy tests. Flaky tests require an evidence-based fix for nondeterminism.
+6. Limit repair loops to three attempts per failure. After that, stop and report evidence, attempted changes, and the unresolved blocker.
+7. Do not auto-commit or push repair changes. Report verification and leave the user in control of integration.
+8. When performance is involved, establish a repeatable baseline and compare on the same device/environment. Do not claim improvement without measurements.
