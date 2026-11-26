@@ -14,6 +14,9 @@ class ReviewedAuthenticLessonGenerator(private val client: AdaptiveGeminiJsonCli
         require(mission.transcriptDe.isNotBlank()) { "No grounding text for lesson assembly" }
         val source = JSONObject().put("title", mission.title)
             .put("publisher", mission.sourceName)
+            .put("audioUrl", mission.audioUrl)
+            .put("segmentStartSec", mission.segmentStartSec)
+            .put("segmentEndSec", mission.segmentEndSec)
             .put("repositoryContext", mission.transcriptDe.take(10000))
             .put("collocations", JSONArray(mission.keyCollocationsToCatch))
             .put("learnerContext", learnerBrief.take(4000))
