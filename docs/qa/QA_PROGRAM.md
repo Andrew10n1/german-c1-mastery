@@ -20,7 +20,7 @@ Test classes previously identified include DailySessionPlannerTest, AdaptiveLoop
 
 ## Priority Gaps
 1. **Initial calibration:** fresh learner must not be marked calibrated without measurement; progressive probes, per-skill confidence, and uncertainty.
-2. **Session cohesion:** beats should share topic/source/anchor and later production should reuse earlier input; phase coverage alone does not prove cohesion.
+2. **Session cohesion:** source inspection now shows a seven-stage persisted composition path: Discover prediction → Input transcript comprehension → Language noticing → Listen to the same verified source → independent Produce → evidence-gated Refine → closed-book Retain. All beats share a lesson/source anchor. Verify source-to-task dependencies and stage order in `AuthenticLessonEngineTest`; verify the persisted stage lifecycle and migration in `AuthenticLessonPersistenceTest`. An acute repair/override or absence of an eligible source intentionally falls back to the ordinary queue and must not be reported as a complete seven-stage session.
 3. **Content lifecycle:** discovery → provenance/source validation → extraction/transcript verification → grounded activity creation → quality gate → persistence/versioning → selection → replacement/removal safety.
 4. **AI evaluation:** fixed independently reviewed gold cases; accepted alternatives; dimension scores; model, prompt, and evaluator versions; false-correction tracking.
 5. **Learner-state safety:** low-confidence, duplicate, delayed, contradictory, or malformed assessments must not corrupt mastery. One isolated error must not create a persistent weakness.
@@ -28,8 +28,28 @@ Test classes previously identified include DailySessionPlannerTest, AdaptiveLoop
 7. **Longitudinal stability:** simulate 30+ days, recovery, review backlog, skill neglect, new-content exposure, topic diversity, and activity avoidance.
 8. **Recovery and device:** force-close, offline/online, permission denial, failed AI calls, audio interruption, pending evaluation, duplicate completion, and migration/backup recovery.
 
+## Seven-stage composer acceptance checklist (26 Nov 2026)
+
+These tests are present on PR #3 but must be executed on the exact tested SHA before any item is marked PASS:
+
+| Area | Required result | Regression coverage |
+|---|---|---|
+| Phase order and one anchor | Exactly Discover, Input, Language, Listen, Produce, Refine, Retain; one mission/source/objective | `AuthenticLessonEngineTest.sevenStagesAreComposedInPedagogicalOrderAroundOneAnchor` |
+| Real source dependencies | Input and Language use the same transcript; Listen uses the same validated audio mission; production is independent | `AuthenticLessonEngineTest` |
+| Refine dependency | Refine is not exposed until scored Produce evidence exists; rendered context carries the learner's response and coach feedback | `AuthenticLessonAssessmentTest` plus controller/UI integration test still required |
+| Closed-book Retain | No transcript, notes, collocations, source context or prior answer in the retained task payload | `AuthenticLessonPersistenceTest` and `AuthenticLessonEngineTest` |
+| Time estimate | Explicit configured seconds win over rounded display minutes; aggregate sums seconds, not rounded minutes | `SessionActivityDurationEstimatorTest` |
+| Honest underfill | Queue stops before the first complete stage that exceeds the time target; later stages remain resumable | `AuthenticLessonQueuePolicyTest` |
+| Target durations | Content depth changes for short/long targets; verify 5, 15, 25, 35, 45 and 60 minutes; 60-minute thin-source plan remains visibly underfilled | `AuthenticLessonEngineTest`, `DailySessionPlannerTest` |
+| Short planner shapes | Seven phase allocations are positive for targets ≥7 minutes; below 7 minutes they are explicitly partial | `DailySessionPlannerTest` |
+| Interruption/resume | Completed phases are not repeated; next pending phase is active after process reconstruction | `SessionInterruptionTest` and `AuthenticLessonPersistenceTest` |
+| Legacy upgrade | Three-stage records migrate to seven with completed scored evidence retained | DAO/store migration test still required |
+| AI generation | Exactly seven distinct generated tasks; independent reviewer rejects phase-order/grounding defects | `AuthenticLessonGeneratorTest` |
+
+The durations are estimates from activity configuration. Do not use these checks as evidence that real learners spend the estimated time; that requires instrumentation and observed-time analysis.
+
 ## Learner Simulation
-Use `learner-scenarios.json` (schema v2: 12 profiles, including the full 10-profile required matrix — guessing, repeated concept failure, rapid improver, multi-day skip, regression after mastery, insufficient evidence). `AdaptiveLoopSimulationTest` loads the file and asserts per-profile planner invariants; `C1ContentExpansionIntegrityTest` enforces that every profile uses only current `C1SkillDomain` ids. For every profile also test 15-, 25-, 35-, 45-, and 60-minute sessions, including coach duration adjustments and queue-underfill cases, and, where feasible, multiple random seeds and 30+ simulated days in the full planner harness. Capture selected beat IDs/types, source/anchor, skill distribution, planner rationale, expected vs actual duration, and subsequent evidence. Profiles should differ for defensible reasons without abandoning foundational skills, review, or diversity.
+Use `learner-scenarios.json` (schema v2: 12 profiles, including the full 10-profile required matrix — guessing, repeated concept failure, rapid improver, multi-day skip, regression after mastery, insufficient evidence). `AdaptiveLoopSimulationTest` loads the file and asserts per-profile planner invariants; `C1ContentExpansionIntegrityTest` enforces that every profile uses only current `C1SkillDomain` ids. For every profile also test 15-, 25-, 35-, 45-, and 60-minute sessions, including coach duration adjustments and queue-underfill cases. Additionally validate 5-minute and 7–14-minute short shapes, where seven stages may be compressed or an honest partial prefix may be returned. Use multiple random seeds and 30+ simulated days in the full planner harness where feasible. Capture selected beat IDs/types, source/anchor, skill distribution, planner rationale, expected vs actual duration, and subsequent evidence. Profiles should differ for defensible reasons without abandoning foundational skills, review, or diversity.
 
 ## AI Evaluation Benchmarks
 `ai-evaluation-cases.json` (schema v2) now holds 110 repeatable cases across writing, speaking, grammar, vocabulary/collocations, reading, listening, and mediation, each carrying an explicit rubric, expected judgment, and `reviewStatus: unreviewed`. It includes dedicated probe families: correct-sentence hallucination traps, accepted-alternative cases, ambiguity traps that must return low confidence, and false-correction probes. Until teachers review the cases they remain QA hypotheses and must not be used to claim evaluator accuracy (enforced by `C1ContentExpansionIntegrityTest`). The writing rubric is now v2 and includes naturalness; this is a contract change, not accuracy evidence. The remaining gap is independent teacher review of all 110 cases (`reviewStatus` → reviewed, with reviewer and date), followed by blind model evaluation.
