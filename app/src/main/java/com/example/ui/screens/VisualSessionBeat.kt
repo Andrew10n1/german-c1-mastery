@@ -263,6 +263,11 @@ fun VisualSessionBeat(
                                 anchorImageUrl = beat.anchorImageUrl,
                                 anchorImageCreditDe = beat.anchorImageCreditDe,
                                 badge = beat.adaptation?.adaptationBadge,
+                                expandContextInitially = beat.sessionPhase in setOf(
+                                    com.example.domain.engine.SessionPhase.INPUT,
+                                    com.example.domain.engine.SessionPhase.LANGUAGE,
+                                    com.example.domain.engine.SessionPhase.REFINE
+                                ),
                                 onOpenArticle = prompt.sourceResourceId?.let { id ->
                                     { onOpenLessonArticle(id) }
                                 }
@@ -1460,6 +1465,7 @@ internal fun AdaptiveProductionPracticeCard(
     anchorImageUrl: String? = null,
     anchorImageCreditDe: String? = null,
     badge: String? = null,
+    expandContextInitially: Boolean = false,
     onOpenArticle: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
@@ -1467,7 +1473,7 @@ internal fun AdaptiveProductionPracticeCard(
     // idea per card. Provenance notes (public-page text, missing images) stay
     // one tap away behind the Kontext toggle — accessible, never deleted.
     var contextExpanded by androidx.compose.runtime.remember(prompt.promptId) {
-        androidx.compose.runtime.mutableStateOf(false)
+        androidx.compose.runtime.mutableStateOf(expandContextInitially)
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -1852,7 +1858,12 @@ private fun renderVisualProductionBeat(
                     pillar = beat.targetPillar,
                     pillarColor = pillarColor,
                     anchorImageUrl = beat.anchorImageUrl,
-                    anchorImageCreditDe = beat.anchorImageCreditDe
+                    anchorImageCreditDe = beat.anchorImageCreditDe,
+                    expandContextInitially = beat.sessionPhase in setOf(
+                        com.example.domain.engine.SessionPhase.INPUT,
+                        com.example.domain.engine.SessionPhase.LANGUAGE,
+                        com.example.domain.engine.SessionPhase.REFINE
+                    )
                 )
             }
         }
