@@ -3,8 +3,9 @@
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified. Current
-suite baseline: `:app:testDebugUnitTest` = 746 tests, 0 failures, 0 errors, 74 skipped
-(26 Nov 2026). Statuses:
+last recorded baseline before the current PR follow-up: `:app:testDebugUnitTest` = 746 tests,
+0 failures, 0 errors, 74 skipped (26 Nov 2026). This is historical evidence, not a run of
+current branch head `feat/universal-platform-hardening`. Statuses:
 
 - **VERIFIED** — implemented and proven by a named check (CI suite, emulator run, inspected artifact).
 - **IMPLEMENTED** — exists in code; proof pending or partial.
@@ -133,7 +134,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 04 Core learning engine (loop)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Discover→…→Adapt loop connects every feature | PARTIAL (26 Nov, code path) | Eligible selected activities are now grouped in `SessionPhase.LOOP` order, preserve EVPM/cognitive priority within each phase, receive phase budgets and obey the exact total time cap. However, the optimizer can omit phases when no eligible beat exists; a fallback activity composer that guarantees a complete seven-stage journey is not implemented. Latest PR CI has not executed test steps because GitHub assigned no runner; device verification remains pending. |
+| Discover→…→Adapt loop connects every feature | PARTIAL (26 Nov follow-up) | Eligible selected activities are grouped in `SessionPhase.LOOP` order and capped by estimated time. The follow-up fixes the false mapping of `NATIVE_MEDIA_IMMERSION` to DISCOVER: it is now LISTEN, and explicit phase assignments are preserved. The current beat set has no genuine DISCOVER activity. The optimizer can also omit any other phase without an eligible beat; a composer guaranteeing seven genuine stages with shared input→production→feedback→retrieval is not implemented. Current PR CI has no runner/zero steps; device verification is pending. |
 
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
@@ -153,12 +154,12 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Multi-format connected journey (story/infographic/real-media) | VERIFIED (pilot) | Pilot session beats render populated on emulator; formats combinable. |
-| Flexible durations 10–45 min, adaptive plan | IMPLEMENTED (code) | 23 Nov P0 pass: duration pills (10/15/25/35/45). 26 Nov: exact requested minutes now scale phase budgets and select the appropriate quick/profile shape, independent of nearest preset rounding; queue is hard-capped by estimated beat time. Depth-adaptation and elapsed-time accuracy still require device verification. |
+| Flexible durations 15–60 min, adaptive plan | PARTIAL (code) | UI options are 15/25/35/45/60. Phase budgets scale to the exact requested minutes; the follow-up fixes the optimizer's former 45-minute ceiling (`resolveGoalMinutes`, now 5–60 including coach adjustments). The queue is an estimate-based hard cap, not a guarantee that enough content exists to fill the target or that observed elapsed time will match it. Timing and device validation remain open. |
 | Full controls: back/continue/pause/resume/skip/hint/exit/progress/ETA | IMPLEMENTED | 23 Nov P0 pass: SessionPlayerScreen control bar adds Pause/Resume (state-preserving scrim), Hint (controller reason), Skip (advances without recording completion evidence), and estimated-remaining-minutes pill; back/continue/exit/progress already present. On-device feel unverified. |
 | State persists immediately | VERIFIED | Restart resume verdict PASS. |
 | Completion summary (learned/used/next step), not a score screen | IMPLEMENTED | 23 Nov P0 pass: StintCompletedCard gains a "Gelernt & geübt" card (practiced pillars, expressions encountered + actively repeated, key correction) alongside the existing coach-observed / decision / next-time cards. Not a bare score screen. |
-| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | IMPLEMENTED | 24 Nov 2026 foundation; 26 Nov 2026 implementation update: `DailySessionPlanner.kt` builds the blueprint and `StintSequenceOptimizer` maps each selected beat to a phase, groups the playable queue in `SessionPhase.LOOP` order, preserves candidate priority within a phase, reserves retrieval time in every standard profile, applies per-phase allocations and enforces the exact requested total duration. Unit tests added for phase order and duration caps; latest CI has no executed test steps due runner assignment failure. |
-| §7.9 Duration variants 15/25/35/45–60 with complete short loop | IMPLEMENTED | `SessionDuration` 15/25/35/45/60 with exact phase budgets; 15-min is its own Input→Learn→Produce→Feedback→Retrieve loop. Tests confirm every profile/duration sums exactly. UI still offers 10/15/25/35/45 pills. |
+| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | PARTIAL | Blueprint and phase-ordering infrastructure exist. Authentic media is now correctly mapped to LISTEN rather than being relabeled DISCOVER. No dedicated DISCOVER activity is currently composed, and the queue does not guarantee all seven phases or a complete input-to-feedback-to-retention cycle. Phase budgets cap estimated duration but do not ensure all available minutes are filled. CI has not executed the new tests. |
+| §7.9 Duration variants 15/25/35/45–60 with complete short loop | PARTIAL | `SessionDuration` and phase budgets cover 15/25/35/45/60, and the optimizer now accepts coach-adjusted targets up to 60. Budget shares sum to the requested duration, but the selected playable queue may be shorter when content candidates are missing; the full short loop and observed-time match are not yet proven. Current UI options are 15/25/35/45/60. New tests await a working runner. |
 | §7.10 Session profiles (reading/listening/speaking/writing/Sprachgefühl/immersion) | IMPLEMENTED | `SessionProfile` 7 profiles with phase reallocation; `profileForSkill` maps adaptive need; `forWeekday` maps weekly rhythm. |
 | §7.11 Weighted planner (30/25/20/15/10) + no-overcorrect rule | IMPLEMENTED | `primarySkill()` weights weaknesses (halved when <2 observations), recent performance, SRS due, weekly focus, interests; test verifies a single dip does not override weekly focus while recurring weakness does. |
 | §7.12 Weekly rhythm with adaptive override | IMPLEMENTED | `SessionProfile.forWeekday` + planner: adaptive need overrides the weekly rhythm when weakness evidence exists. |
@@ -255,7 +256,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 22 AI coach
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Feedback hierarchy; no artificial praise; errors vs preferences; follow-ups | PARTIAL | C1AssessmentRubric exists (code audit 23 Nov); prompt/output review against the hierarchy pending. |
+| Feedback hierarchy; no artificial praise; errors vs preferences; follow-ups | PARTIAL (26 Nov follow-up) | Writing evaluation now uses rubric v2 with an explicit naturalness dimension, and the Socratic tutor prompt separates genuine errors from valid stylistic alternatives and limits claims to the submitted sample. The 110-case evaluation set remains unreviewed by independent teachers; prompt/output accuracy is not validated. |
 | German output, labeled AI content | IMPLEMENTED | "KI-generiert" badge preserved; German strings audit fixed remaining English errors. |
 
 ## 23 Adaptive learner model
@@ -300,8 +301,8 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 30 Content quality
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Linguistic validation of all content | PARTIAL | The cited 23 Nov semantic audit covered a 35-unit snapshot; the current bundle has 46 units (18 expansion units added since, plus the 26 Nov curriculum map with per-unit can-do statements). The new/changed content needs the same semantic audit, and native-editorial/device review remains open. |
-| Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Quiz grounding was checked in the cited 35-unit audit and media quizzes were separately curated; the current 36-unit corpus and difficulty calibration have not been fully re-audited. |
+| Linguistic validation of all content | PARTIAL | The current mapped corpus has 46 units. The per-unit quality audit has 46 entries, but all seven dimensions for every unit remain `unverified`/`pending`; the earlier 35-unit semantic audit is not a sign-off for the current corpus. Grammar, naturalness, redundancy, difficulty, task-answer integrity and pedagogical value still require unit-by-unit editorial review. |
+| Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Source/transcript grounding checks and structural tests exist. They do not establish linguistic accuracy or difficulty calibration for all 46 units; current per-unit answer integrity and difficulty statuses remain unverified. |
 | No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded and, as of the 26 Nov check, all 46/46 lesson entries have a verified direct audio URL and transcript-derived key terms; the corpus has still not had a fresh full authenticity/level audit. |
 
 ## 31 Notifications
