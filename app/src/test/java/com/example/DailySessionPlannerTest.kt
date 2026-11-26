@@ -26,14 +26,25 @@ class DailySessionPlannerTest {
         val budgets = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.STANDARD_35)
         assertEquals(35, budgets.values.sum())
         assertEquals(3, budgets[SessionPhase.DISCOVER])
-        assertEquals(8, budgets[SessionPhase.INPUT])
-        assertEquals(6, budgets[SessionPhase.LANGUAGE])
+        assertEquals(7, budgets[SessionPhase.INPUT])
+        assertEquals(5, budgets[SessionPhase.LANGUAGE])
         assertEquals(6, budgets[SessionPhase.LISTEN])
         assertEquals(8, budgets[SessionPhase.PRODUCE])
-        assertEquals(4, budgets[SessionPhase.REFINE])
+        assertEquals(3, budgets[SessionPhase.REFINE])
+        assertEquals(3, budgets[SessionPhase.RETAIN])
     }
 
-    @Test fun \`phase budgets honor exact target minutes between presets\`() {
+    @Test fun \`every standard profile reserves retrieval time\`() {
+        SessionProfile.entries.forEach { profile ->
+            val budgets = DailySessionPlanner.phaseBudgets(profile, SessionDuration.STANDARD_35)
+            assertEquals("$profile retrieval allocation", 3, budgets[SessionPhase.RETAIN])
+            assertEquals(35, budgets.values.sum())
+        }
+        val quick = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.QUICK_15)
+        assertEquals(1, quick[SessionPhase.RETAIN])
+    }
+
+    @Test fun `phase budgets honor exact target minutes between presets`() {
         SessionProfile.entries.forEach { profile ->
             listOf(5, 10, 12, 15, 20, 25, 35, 42, 45).forEach { target ->
                 val duration = SessionDuration.fromMinutes(target)
@@ -60,7 +71,7 @@ class DailySessionPlannerTest {
 
     @Test fun `speaking focused profile gives production the most time`() {
         val b = DailySessionPlanner.phaseBudgets(SessionProfile.SPEAKING, SessionDuration.STANDARD_35)
-        assertEquals(14, b[SessionPhase.PRODUCE])
+        assertEquals(13, b[SessionPhase.PRODUCE])
     }
 
     @Test fun `quick 15 minute session has a complete loop`() {
