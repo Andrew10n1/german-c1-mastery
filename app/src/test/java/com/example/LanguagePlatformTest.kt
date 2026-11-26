@@ -45,7 +45,20 @@ class LanguagePlatformTest {
                 writingSystems = if (tag.startsWith("ja")) setOf("Jpan") else setOf("Arab"),
                 writingDirection = direction
             ),
-            proficiencyFrameworks = listOf(framework()),
+            proficiencyFrameworks = listOf(
+                ProficiencyFramework(
+                    "course-progress",
+                    "Course progress",
+                    listOf(
+                        ProficiencyLevel("foundation", "Foundation", 1),
+                        ProficiencyLevel("intermediate", "Intermediate", 2),
+                        ProficiencyLevel("advanced", "Advanced", 3)
+                    )
+                )
+            ),
+            supportedLevelsByFramework = mapOf(
+                "course-progress" to setOf("foundation", "intermediate", "advanced")
+            ),
             skills = listOf(
                 SkillDescriptor("listening", SkillFamily.RECEPTIVE, "skill.listening"),
                 SkillDescriptor("writing", SkillFamily.PRODUCTIVE, "skill.writing"),
@@ -116,6 +129,44 @@ class LanguagePlatformTest {
     }
 
     @Test
+    fun manifestRejectsUnknownOrMissingSupportedLevels() {
+        val first = manifest("japanese-level-scope", "ja-JP")
+        assertThrows(IllegalArgumentException::class.java) {
+            LanguagePackManifest(
+                packId = "japanese-unknown-level",
+                packVersion = 1,
+                language = first.language,
+                proficiencyFrameworks = first.proficiencyFrameworks,
+                supportedLevelsByFramework = mapOf("course-progress" to setOf("C1")),
+                skills = first.skills
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            LanguagePackManifest(
+                packId = "japanese-missing-framework",
+                packVersion = 1,
+                language = first.language,
+                proficiencyFrameworks = first.proficiencyFrameworks,
+                supportedLevelsByFramework = emptyMap(),
+                skills = first.skills
+            )
+        }
+    }
+
+
+    @Test
+    fun existingGermanC1ImplementationIsRegisteredAsAConstrainedPack() {
+        val manifest = com.example.domain.language.GermanC1Pack.manifest
+        assertEquals("de-DE", manifest.language.tag.value)
+        assertEquals(setOf("B2", "C1"), manifest.supportedLevelsByFramework.getValue("cefr"))
+        assertEquals(
+            com.example.domain.model.C1SkillDomain.entries.map { it.id.lowercase(java.util.Locale.ROOT) }.toSet(),
+            manifest.skills.map { it.id }.toSet()
+        )
+        assertEquals("german-c1", com.example.domain.language.GermanC1Pack.catalog.find("german-c1")?.packId)
+    }
+
+    @Test
     fun catalogRejectsDuplicatePackIdsAndManifestRejectsDuplicateSkillIds() {
         val first = manifest("japanese-general", "ja-JP")
         assertThrows(IllegalArgumentException::class.java) {
@@ -127,6 +178,7 @@ class LanguagePlatformTest {
                 packVersion = 1,
                 language = first.language,
                 proficiencyFrameworks = first.proficiencyFrameworks,
+                supportedLevelsByFramework = mapOf("course-progress" to setOf("foundation")),
                 skills = listOf(
                     SkillDescriptor("reading", SkillFamily.RECEPTIVE, "skill.reading"),
                     SkillDescriptor("reading", SkillFamily.RECEPTIVE, "skill.reading")
