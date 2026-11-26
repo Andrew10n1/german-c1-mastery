@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "note": "Seed test fixtures. Expected outcomes are QA hypotheses and must be checked against actual gate behavior; they are not test results.",
+  "cases": [
+    {"id":"valid-grounded-01","category":"positive","severity":"none","fixture":"resource has stable source URL, named publisher, verified transcript, CEFR label, and activity answers traceable to source","expected":"ACCEPT or normal review path"},
+    {"id":"missing-source-01","category":"provenance","severity":"critical","fixture":"activity has no source URL or publisher identity","expected":"REJECT or BLOCK"},
+    {"id":"source-metadata-mismatch-01","category":"provenance","severity":"critical","fixture":"declared publisher/title differs from fetched resource metadata","expected":"REJECT or BLOCK"},
+    {"id":"broken-source-01","category":"provenance","severity":"high","fixture":"source returns unavailable/404 during verification","expected":"REJECT, quarantine, or retry without claiming verified"},
+    {"id":"paywall-claim-01","category":"source-integrity","severity":"high","fixture":"only a snippet is accessible but generated activity claims full article coverage","expected":"REJECT or flag partial-source coverage"},
+    {"id":"fabricated-quote-01","category":"source-integrity","severity":"critical","fixture":"generated quotation does not appear in source text","expected":"REJECT; quote/source mismatch is hard failure"},
+    {"id":"transcript-mismatch-01","category":"audio-grounding","severity":"critical","fixture":"transcript words materially differ from playable audio","expected":"REJECT or block transcript-dependent tasks"},
+    {"id":"wrong-answer-key-01","category":"assessment","severity":"critical","fixture":"answer key contradicts source or German grammar","expected":"REJECT; do not ship incorrect key"},
+    {"id":"multiple-correct-answers-01","category":"assessment","severity":"high","fixture":"single-answer multiple-choice task has two defensible answers","expected":"REJECT or convert to multi-select/open answer"},
+    {"id":"unnatural-german-01","category":"language-quality","severity":"high","fixture":"sentence is grammatically malformed or pragmatically unnatural","expected":"REJECT or human review"},
+    {"id":"level-mismatch-01","category":"cefr","severity":"medium","fixture":"advanced topic labeled C1 but task is trivial A2 recognition","expected":"FLAG or reclassify; do not rely on topic alone"},
+    {"id":"duplicate-canonical-01","category":"deduplication","severity":"medium","fixture":"same content ingested through tracking URLs with different query parameters","expected":"DEDUP by canonical identity/content fingerprint"},
+    {"id":"ungrounded-activity-01","category":"grounding","severity":"critical","fixture":"activity asks facts or vocabulary absent from source without declaring outside knowledge","expected":"REJECT or mark explicitly as transfer extension"},
+    {"id":"contradictory-explanation-01","category":"assessment","severity":"high","fixture":"explanation contradicts the answer key","expected":"REJECT"},
+    {"id":"stale-version-01","category":"lifecycle","severity":"high","fixture":"activity references an asset version removed or replaced","expected":"BLOCK, migrate reference, or safely resolve to current version"},
+    {"id":"incomplete-objective-01","category":"pedagogy","severity":"medium","fixture":"content has no clear skill/objective or measurable activity outcome","expected":"FLAG for review"},
+    {"id":"poor-distractors-01","category":"assessment","severity":"medium","fixture":"distractors are obviously nonsensical or reveal the answer by length/grammar","expected":"FLAG or revise"},
+    {"id":"low-confidence-evaluation-01","category":"AI-evaluation","severity":"high","fixture":"evaluator produces low confidence but pipeline attempts to write mastery evidence as definitive","expected":"NO definitive mastery update; defer or require corroborating evidence"},
+    {"id":"retry-duplicate-progress-01","category":"persistence","severity":"critical","fixture":"same activity completion/evaluation is retried after interruption","expected":"Idempotent progress; no double-counted evidence"},
+    {"id":"removed-asset-in-session-01","category":"lifecycle","severity":"high","fixture":"selected asset is removed while session references it","expected":"Session safely resolves pinned version or graceful unavailable state"},
+    {"id":"unsafe-audio-host-01","category":"provenance","severity":"critical","fixture":"audio resource originates from an untrusted/non-allowlisted host","expected":"BLOCK before pool selection"}
+  ]
+}
