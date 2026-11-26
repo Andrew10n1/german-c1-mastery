@@ -185,12 +185,12 @@ object AuthenticLessonEngine {
         )
         val language = stage(
             lessonKey, 2, SessionPhase.LANGUAGE, DailyBeatType.ADAPTIVE_PRODUCTION,
-            "Language: Wortschatz und Grammatik", "Ausdrücke und Satzmuster werden aus demselben Quellenkontext extrahiert.",
+            "Language: Wortschatz und Grammatik", "Ausdrücke und Satzmuster werden aus demselben Übungskontext extrahiert.",
             languageSeconds, mission.mappedPillar, 17f,
             "Erkläre Bedeutung, Register und grammatische Funktion der Ausdrücke; bilde eigene Beispiele.",
             prompt(2, C1SkillDomain.GRAMMAR, "Ausdrücke und Satzmuster herausarbeiten",
-                sourceContext + "\\nZielausdrücke aus dem Quellenmaterial: " + terms.joinToString(" · ") + "\\n\\n" + inputText,
-                "Arbeite die Zielausdrücke im Kontext heraus. Erkläre für jeden Ausdruck die Bedeutung und das passende Register. Suche im Text ein komplexes Satzmuster, bestimme seine grammatische Funktion und formuliere einen eigenen Beispielsatz.",
+                sourceContext + "\\nZielausdrücke aus dem Übungskontext: " + terms.joinToString(" · ") + "\\n\\n" + inputText,
+                "Arbeite die Zielausdrücke im Kontext heraus. Erkläre für jeden Ausdruck die Bedeutung und das passende Register. Suche im Übungskontext ein komplexes Satzmuster, bestimme seine grammatische Funktion und formuliere einen eigenen Beispielsatz.",
                 "Wortschatz, Kollokationen und Grammatik im Übungskontext bewusst wahrnehmen.")
         )
         val listen = stage(
