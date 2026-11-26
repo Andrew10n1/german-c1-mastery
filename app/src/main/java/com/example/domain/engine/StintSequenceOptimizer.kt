@@ -896,9 +896,8 @@ object StintSequenceOptimizer {
     }
 
     /**
-     * Builds a DailySessionPlanner blueprint and stamps each beat with its phase,
-     * profile, objective and anchor — turning the ranked queue into one connected
-     * session. Ordered beats are kept as-is; only metadata is added.
+     * Builds a DailySessionPlanner blueprint, allocates the selected beats to its
+     * phase loop, enforces the exact time limit, and stamps the shared objective/anchor.
      */
     private fun annotateConnectedSession(
         ordered: List<DailySessionBeat>,
@@ -980,19 +979,17 @@ object StintSequenceOptimizer {
             reviewItemIds = orderedSrs.filter { it.isDue }.take(3).map { it.card.id }
         )
 
-        // Assign each beat the phase its content naturally belongs to (§7.9 activity
-        // layouts), then APPLY the blueprint's phase budgets: beats of an over-budget
-        // phase are cut (each phase's first beat always stays, so the loop stays
-        // represented). The cut is a stable filter — EVPM ranking and the ascending
-        // sector (curriculum) order of the surviving beats are preserved, since
-        // curriculum coherence outranks re-sorting beats across sectors.
+        // Stamp phases, apply both per-phase and whole-session time limits, then
+        // sequence the playable queue in the blueprint's actual learning-loop order.
+        // EVPM/cognitive ranking is preserved within each phase.
         val phased = ordered.map { beat -> beat.copy(sessionPhase = naturalPhase(beat)) }
         return applyPhaseBudgets(
             ordered = phased,
             budgets = blueprint.phases.associate { it.phase to it.minutes },
             plannedMinutes = effectiveGoalMinutes
-        ).map { beat ->
+        ).mapIndexed { index, beat ->
             beat.copy(
+                sectorNumber = index + 1,
                 sessionProfileId = blueprint.profile.id,
                 sessionObjectiveDe = blueprint.objectiveDe,
                 sessionAnchorId = anchorId
@@ -1012,26 +1009,51 @@ object StintSequenceOptimizer {
         budgets: Map<SessionPhase, Int>,
         plannedMinutes: Int
     ): List<DailySessionBeat> {
-        if (budgets.isEmpty()) return ordered
-        if (budgets.values.all { it <= 0 }) return ordered
-        val spent = mutableMapOf<SessionPhase, Int>()
-        val seenPhase = mutableSetOf<SessionPhase>()
-        return ordered.filter { beat ->
-            val phase = beat.sessionPhase ?: return@filter true // unphased beats keep EVPM order
-            // Budgets from DailySessionPlanner.phaseBudgets are already in minutes for
-            // the requested session duration — no rescaling.
-            val budget = budgets[phase] ?: 0
-            val used = spent[phase] ?: 0
-            val first = seenPhase.add(phase)
-            // First beat of a phase is always kept (the phase stays represented);
-            // every following beat must fit inside the phase's minutes entirely.
-            if (first || used + beat.estimatedMinutes <= budget) {
-                spent[phase] = used + beat.estimatedMinutes
-                true
-            } else {
-                false
+        if (ordered.isEmpty() || plannedMinutes <= 0) return emptyList()
+        if (budgets.isEmpty()) {
+            var spent = 0
+            return ordered.filter { beat ->
+                val minutes = beat.estimatedMinutes.coerceAtLeast(0)
+                if (spent + minutes <= plannedMinutes) {
+                    spent += minutes
+                    true
+                } else false
             }
         }
+
+        val phaseGroups = ordered.filter { it.sessionPhase != null }.groupBy { it.sessionPhase!! }
+        val selected = mutableListOf<DailySessionBeat>()
+        val phaseSpent = mutableMapOf<SessionPhase, Int>()
+        var totalSpent = 0
+
+        // The session blueprint defines the pedagogical order. Keep candidate priority
+        // stable inside each phase, but never let a phase's first beat break the total cap.
+        SessionPhase.LOOP.forEach { phase ->
+            val budget = (budgets[phase] ?: 0).coerceAtLeast(0)
+            if (budget == 0) return@forEach
+            phaseGroups[phase].orEmpty().forEach { beat ->
+                val minutes = beat.estimatedMinutes.coerceAtLeast(0)
+                val usedInPhase = phaseSpent[phase] ?: 0
+                val isFirstInPhase = usedInPhase == 0
+                val fitsPhase = isFirstInPhase || usedInPhase + minutes <= budget
+                val fitsSession = totalSpent + minutes <= plannedMinutes
+                if (fitsPhase && fitsSession) {
+                    selected += beat
+                    phaseSpent[phase] = usedInPhase + minutes
+                    totalSpent += minutes
+                }
+            }
+        }
+
+        // Defensive fallback for future beat types not yet assigned to a session phase.
+        ordered.filter { it.sessionPhase == null }.forEach { beat ->
+            val minutes = beat.estimatedMinutes.coerceAtLeast(0)
+            if (totalSpent + minutes <= plannedMinutes) {
+                selected += beat
+                totalSpent += minutes
+            }
+        }
+        return selected
     }
 
     /** The session phase a beat's content naturally belongs to (§7.9 activity layouts). */
