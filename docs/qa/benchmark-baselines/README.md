@@ -19,3 +19,11 @@ Raw Macrobenchmark JSON and trace files are retained as workflow artifacts. The 
 
 ## Baseline status
 No physical-device baseline is committed yet. A physical device must be attached to collect valid data. The existing 3.5-second cold-start measurement is from an emulator and is not comparable.
+
+## Normalized baseline and comparison
+Copy baseline-template.json for each distinct physical device/build fingerprint. Fill the metrics using the raw Macrobenchmark artifact; report median and P95 in milliseconds. Keep at least three stable baseline runs and their commit SHAs.
+
+Compare normalized baseline and candidate reports:
+python3 scripts/benchmark_compare.py --baseline device-baseline.json --candidate device-candidate.json --threshold 0.15
+
+The comparison tool rejects cross-device keys, missing metrics, and invalid baseline values. A slowdown beyond the selected threshold returns REGRESSION and exit code 1. It does not parse raw AndroidX output automatically; normalization is a review step until the raw-result schema is validated against an actual artifact.
