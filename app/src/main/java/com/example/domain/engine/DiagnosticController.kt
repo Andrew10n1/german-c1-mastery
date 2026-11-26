@@ -4126,10 +4126,10 @@ class DiagnosticController(
             taskType = "SPONTANEOUS_SPEAKING",
             itemVersion = exercise.id,
             pillar = exercise.mappedPillar,
-            scorePercent = eval.naturalnessPercent,
+            scorePercent = eval.overallScorePercent,
             dimensionsJson = JSONObject(eval.dimensionScores).toString(),
             rawEvidenceJson = nonBinaryEvidence,
-            evaluatorVersion = "gemini-speaking-v2",
+            evaluatorVersion = "gemini-speaking-v3",
             confidence = eval.confidence,
             isValid = true,
             promptId = exercise.id
