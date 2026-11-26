@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.AppDatabase
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.engine.AuthenticLessonGenerator
+import com.example.domain.engine.AuthenticLessonEngine
 import com.example.domain.engine.AuthenticLessonStore
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -23,7 +24,9 @@ class AuthenticLessonPersistenceTest {
     private val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
     private val dao get() = db.authenticLessonDao()
     private val store get() = AuthenticLessonStore(dao)
-    private val missions get() = C1CurriculumRepository(context).getAuthenticListeningMissions()
+    private val missions get() = AuthenticLessonEngine.eligibleMissions(
+        C1CurriculumRepository(context).getAuthenticListeningMissions()
+    )
 
     @After fun close() = db.close()
 
@@ -36,7 +39,7 @@ class AuthenticLessonPersistenceTest {
         assertEquals(7, dao.stages(first.lessonId).size)
         assertEquals((0..6).toList(), dao.stages(first.lessonId).map { it.ordinal })
         assertEquals("SPEAKING", dao.stages(first.lessonId).first().skillId.uppercase())
-        assertTrue(dao.stages(first.lessonId).first().payloadJson.contains("keine verifizierte"))
+        assertTrue(dao.stages(first.lessonId)[1].payloadJson.contains("keine unabhängig verifizierte Medienabschrift"))
         val retainPayload = JSONObject(dao.stages(first.lessonId).last().payloadJson)
         assertEquals("", retainPayload.getString("contextDe"))
         assertTrue(retainPayload.getString("instructionDe").contains("frühere Antworten"))
