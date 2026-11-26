@@ -25,27 +25,31 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         weakPillars: Set<C1Pillar>,
         epochDay: Long,
         learnerBrief: String,
-        now: Long
+        now: Long,
+        requestedMinutes: Int = 35
     ): AuthenticLessonEntity? {
         // Two bounded 60-second requests cannot legitimately outlive this margin.
         // A killed process leaves a terminal fallback, never an automatic retry.
         dao.expireAbandonedGeneration(now - 5 * 60_000L)
         dao.forDay(epochDay)?.let { return it }
-        val plan = AuthenticLessonEngine.todaysLesson(missions, focusSkills, weakPillars, epochDay) ?: return null
+        require(requestedMinutes in 5..60)
+        val plan = AuthenticLessonEngine.todaysLesson(
+            missions, focusSkills, weakPillars, epochDay, requestedMinutes
+        ) ?: return null
         val mission = missions.first { it.id == plan.missionId }
         val lessonId = lessonKey(epochDay, mission.id)
         val stages = plan.beats.mapIndexed { index, beat ->
-            val skill = if (index == 0) C1SkillDomain.READING else beat.primarySkill()
+            val prompt = beat.adaptiveProductionPrompts.firstOrNull()
+            val skill = prompt?.skill ?: beat.primarySkill()
             val payload = JSONObject().apply {
-                put("titleDe", if (index == 0) "Kontext verstehen: ${mission.title}" else beat.title)
-                put("contextDe", beat.adaptiveProductionPrompts.firstOrNull()?.contextDe
-                    ?: mission.transcriptDe.ifBlank { mission.listeningMissionDe })
-                put("instructionDe", if (index == 0)
-                    "Lesen Sie den bereitgestellten Übungskontext. Fassen Sie die Kernaussage und zwei wichtige Details in eigenen Worten zusammen. Der Text ist keine verifizierte Abschrift der verlinkten Medienquelle."
-                    else beat.adaptiveProductionPrompts.firstOrNull()?.instructionDe
-                        ?: beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
-                put("objectiveDe", beat.controllerReason)
+                put("titleDe", prompt?.titleDe ?: beat.title)
+                put("contextDe", if (beat.sessionPhase == SessionPhase.RETAIN) "" else
+                    (prompt?.contextDe ?: mission.transcriptDe.ifBlank { mission.listeningMissionDe }))
+                put("instructionDe", prompt?.instructionDe
+                    ?: beat.adaptation?.modifiedConstraintDe ?: mission.listeningMissionDe)
+                put("objectiveDe", prompt?.targetObjectiveDe ?: beat.controllerReason)
                 put("provenance", "ORIGINAL_REPOSITORY_TASK")
+                put("playableDurationSeconds", beat.playableDurationSeconds ?: beat.estimatedMinutes * 60)
             }.toString()
             AuthenticLessonStageEntity(
                 stageId = "${lessonId}_stage_$index", lessonId = lessonId, ordinal = index,
@@ -57,7 +61,8 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
             AuthenticLessonEntity(lessonId, mission.id, epochDay, fingerprint(learnerBrief),
                 mission.title, mission.externalUrl,
                 "Original repository tasks. External media provenance must be checked independently.",
-                "NOT_REQUESTED", null, JSONObject().put("learnerBrief", learnerBrief).toString(), now, now),
+                "NOT_REQUESTED", null, JSONObject().put("learnerBrief", learnerBrief)
+                    .put("requestedMinutes", plan.requestedMinutes).toString(), now, now),
             stages
         )
     }
