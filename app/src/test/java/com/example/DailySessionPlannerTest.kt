@@ -34,7 +34,7 @@ class DailySessionPlannerTest {
         assertEquals(3, budgets[SessionPhase.RETAIN])
     }
 
-    @Test fun \`every standard profile reserves retrieval time\`() {
+    @Test fun `every standard profile reserves retrieval time`() {
         SessionProfile.entries.forEach { profile ->
             val budgets = DailySessionPlanner.phaseBudgets(profile, SessionDuration.STANDARD_35)
             assertEquals("$profile retrieval allocation", 3, budgets[SessionPhase.RETAIN])
