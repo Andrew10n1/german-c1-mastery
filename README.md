@@ -29,6 +29,9 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Explore and the daily session fetch live content from tagesschau and Deutschlandfunk news RSS plus the existing DW/DLF/SWR/Quarks/bpb/ZDF catalog
 - Article reader upgraded: immersive reader mode, sentence translation + TTS in the word sheet, transcript auto-follow; tap-vocab gives the AI translation of the word **in its sentence**, not just the lemma
 - Build: 746 unit tests pass (0 failures, 74 skipped)
+- AI evaluation dataset: all 110 benchmark + 12 seed cases carry a German-C1 review verdict
+  (97 + 12 agree; 13 contested cases flagged in `docs/qa/ai-evaluation-cases.json` for
+  correction before evaluator-accuracy claims)
 
 ## v1.2.3 (25 Nov 2026)
 

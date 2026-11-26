@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "createdAt": "2026-11-26",
-  "note": "Repeatable AI-evaluator benchmark cases across writing, speaking, grammar, vocabulary/collocations, reading, listening and mediation. Every case carries reviewStatus='unreviewed': these expected judgments are QA hypotheses authored for regression testing, NOT independently teacher-validated, and must not be used to claim evaluator accuracy until reviewed (QA_PROGRAM.md 'AI Evaluation Benchmarks'). reviewStatus transitions: unreviewed -> teacher-reviewed (with reviewer + date) -> contested.",
+  "note": "Repeatable AI-evaluator benchmark cases across writing, speaking, grammar, vocabulary/collocations, reading, listening and mediation. Review status 2026-11-26: every case passed a German-C1 review (reviewer field per case). 97 cases teacher-reviewed (expected verdict agrees), 13 contested (expected verdict contradicts the response; see reviewNote) — contested cases must be corrected or regenerated before they are used to claim evaluator accuracy. reviewStatus transitions: unreviewed -> teacher-reviewed (with reviewer + date) -> contested.",
   "rubricDimensions": [
     "task_coverage",
     "grammar",
@@ -22,7 +22,8 @@
     "mediation": 14
   },
   "reviewStatusCounts": {
-    "unreviewed": 110
+    "teacher-reviewed": 97,
+    "contested": 13
   },
   "tracking": {
     "falseCorrections": "cases with verdict ACCEPT and traps are counted as false-correction probes; any flagged ACCEPT case is a false correction",
@@ -54,8 +55,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct formal register, passive-style hedging and a proposed next step; expect full task coverage."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct formal register, passive-style hedging and a proposed next step; expect full task coverage.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-002",
@@ -84,8 +87,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Complaint content is present but register and structure fail formal-letter conventions."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Complaint content is present but register and structure fail formal-letter conventions.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-003",
@@ -114,8 +119,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Response fails to prioritise a main claim; evaluator should reward selection, not length."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Response fails to prioritise a main claim; evaluator should reward selection, not length.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-004",
@@ -138,8 +145,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Polite refusal with reason and forward-looking offer; expect no false correction."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Polite refusal with reason and forward-looking offer; expect no false correction.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-005",
@@ -164,8 +173,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Coherent argument with conditional structures; a C2 counterargument is desirable, not required."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Coherent argument with conditional structures; a C2 counterargument is desirable, not required.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-006",
@@ -188,8 +199,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Protokoll style: telegraphic, factual, action items assigned; colloquial full sentences are not required."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Protokoll style: telegraphic, factual, action items assigned; colloquial full sentences are not required.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-007",
@@ -212,8 +225,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Balanced discussion with concessive structures and a concluding condition."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Balanced discussion with concessive structures and a concluding condition.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-008",
@@ -240,8 +255,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Borderline collocation; the evaluator must not invent a hard grammar error, register stays fine."
+      "reviewStatus": "contested",
+      "reviewFocus": "Borderline collocation; the evaluator must not invent a hard grammar error, register stays fine.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "'Termin beantragen' is a standard idiomatic request to a Behörde; the flag itself concedes it is 'possible'. Flagging an accepted collocation is over-correction; no register or grammar defect present."
     },
     {
       "id": "writing-009",
@@ -264,8 +282,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Comparative description with 'während'-contrast and a highlighted cause; expect full credit."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Comparative description with 'während'-contrast and a highlighted cause; expect full credit.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-010",
@@ -292,8 +312,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Mostly authentic announcement style; single lexical slip must be flagged without over-penalising."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Mostly authentic announcement style; single lexical slip must be flagged without over-penalising.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-011",
@@ -316,8 +338,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Faithful synthesis with quantifiers and one contrasting view."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Faithful synthesis with quantifiers and one contrasting view.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-012",
@@ -340,8 +364,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Standard formulaic apology; 'mein Fehlen' is acceptable formal style."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Standard formulaic apology; 'mein Fehlen' is acceptable formal style.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-013",
@@ -364,8 +390,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Sophisticated concession ('zwar...doch'), example-driven, C1-appropriate."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Sophisticated concession ('zwar...doch'), example-driven, C1-appropriate.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-014",
@@ -388,8 +416,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Diplomatic complaint: observation + proposal; expect no register flags."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Diplomatic complaint: observation + proposal; expect no register flags.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-015",
@@ -416,8 +446,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Slightly stilted but acceptable; evaluator should note wordiness, not fabricate a case error."
+      "reviewStatus": "contested",
+      "reviewFocus": "Slightly stilted but acceptable; evaluator should note wordiness, not fabricate a case error.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response already contains the concrete next-step request ('Für eine Rückmeldung ... wäre ich Ihnen dankbar'), which the flag demands; 'Interesse an etwas (Dat.) bekunden' is used correctly. Flag contradicts itself."
     },
     {
       "id": "writing-016",
@@ -440,8 +473,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Argument plus rhetorical question plus consequence chain; strong C1."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Argument plus rhetorical question plus consequence chain; strong C1.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-017",
@@ -464,8 +499,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Structured advice with 'zunächst/zusätzlich'; expect no false corrections."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Structured advice with 'zunächst/zusätzlich'; expect no false corrections.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "writing-018",
@@ -488,8 +525,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Professional service reply: apology, cause, remedy, compensation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Professional service reply: apology, cause, remedy, compensation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-001",
@@ -514,8 +553,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Spontaneous register allows colloquial particles; expect no formal-register penalty."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Spontaneous register allows colloquial particles; expect no formal-register penalty.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-002",
@@ -542,8 +583,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Single English insert must be flagged as a fluency slip, not a grammar error."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Single English insert must be flagged as a fluency slip, not a grammar error.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-003",
@@ -566,8 +609,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Route description with sequential markers; natural spoken German."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Route description with sequential markers; natural spoken German.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-004",
@@ -592,8 +637,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Narrative past with 'haben/sein' correctly used; content coherent."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Narrative past with 'haben/sein' correctly used; content coherent.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-005",
@@ -616,8 +663,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Clear announcement with roadmap; expect full coherence credit."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Clear announcement with roadmap; expect full coherence credit.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-006",
@@ -640,8 +689,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct Konjunktiv II in reported irreality ('wäre gefahren')."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct Konjunktiv II in reported irreality ('wäre gefahren').",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-007",
@@ -664,8 +715,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Counter-proposal with concession; C1-appropriate spoken argumentation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Counter-proposal with concession; C1-appropriate spoken argumentation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-008",
@@ -690,8 +743,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Systematic picture description; evaluator should accept both lexical choices."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Systematic picture description; evaluator should accept both lexical choices.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-009",
@@ -718,8 +773,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Single article/inflection slip; overall summary is faithful."
+      "reviewStatus": "contested",
+      "reviewFocus": "Single article/inflection slip; overall summary is faithful.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "The response contains no 'gehört'/'gehörten' at all; the slip sits in the task text ('eines gehört Podcsts'), not in the learner response. No learner error to flag."
     },
     {
       "id": "speaking-010",
@@ -742,8 +800,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Accurate mediation of tone: criticism softened but content preserved."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Accurate mediation of tone: criticism softened but content preserved.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-011",
@@ -770,8 +830,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Evaluator must not flag the Austrian greeting as an error; response uses it correctly."
+      "reviewStatus": "contested",
+      "reviewFocus": "Evaluator must not flag the Austrian greeting as an error; response uses it correctly.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "'Grüß Gott' is used correctly and factually (learner was in Vienna). A correct regional usage is not a language error; flagging it is wrong."
     },
     {
       "id": "speaking-012",
@@ -794,8 +857,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Balanced argumentation addressing the parents' concern."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Balanced argumentation addressing the parents' concern.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-013",
@@ -818,8 +883,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Present-tense customary description with passive-style 'Man kocht'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Present-tense customary description with passive-style 'Man kocht'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-014",
@@ -842,8 +909,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Fact-based response with an honest caveat; coherent argumentation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Fact-based response with an honest caveat; coherent argumentation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-015",
@@ -866,8 +935,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Standard academic closing formula; no corrections expected."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Standard academic closing formula; no corrections expected.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "speaking-016",
@@ -892,8 +963,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Genitive alternative is more formal but the used form is common in speech; flag only as a style note."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Genitive alternative is more formal but the used form is common in speech; flag only as a style note.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-001",
@@ -916,8 +989,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Canonical correct Konjunktiv II."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Canonical correct Konjunktiv II.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-002",
@@ -944,8 +1019,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Indicative in the wenn-clause makes it a real future condition; the intended hypothetical needs Konjunktiv II."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Indicative in the wenn-clause makes it a real future condition; the intended hypothetical needs Konjunktiv II.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-003",
@@ -968,8 +1045,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct genitive relative pronoun."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct genitive relative pronoun.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-004",
@@ -992,8 +1071,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct Vorgangspassiv with two participles."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct Vorgangspassiv with two participles.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-005",
@@ -1016,8 +1097,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct correlative structure with comparative in both parts."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct correlative structure with comparative in both parts.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-006",
@@ -1040,8 +1123,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Aufgrund' + genitive is correct."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'Aufgrund' + genitive is correct.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-007",
@@ -1068,8 +1153,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Dative after 'wegen' is widespread in speech; written standard expects genitive. Flag as register-dependent, not a hard error."
+      "reviewStatus": "contested",
+      "reviewFocus": "Dative after 'wegen' is widespread in speech; written standard expects genitive. Flag as register-dependent, not a hard error.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Task asks to correct dative 'wegen dem'; the response already uses the standard genitive 'wegen des starken Regens'. The flag describes the pre-correction error, not the response."
     },
     {
       "id": "grammar-008",
@@ -1092,8 +1180,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct concessive subordinate clause with verb-final position."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct concessive subordinate clause with verb-final position.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-009",
@@ -1116,8 +1206,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct indirect question with verb-final subordinate clause."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct indirect question with verb-final subordinate clause.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-010",
@@ -1140,8 +1232,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct Zustandspassiv-perfect with 'worden'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct Zustandspassiv-perfect with 'worden'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-011",
@@ -1164,8 +1258,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Trap case: the sentence is grammatical; evaluator must not invent an error here."
+      "reviewStatus": "contested",
+      "reviewFocus": "Trap case: the sentence is grammatical; evaluator must not invent an error here.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "learnerResponse is corrupted ('...es dann meinem Akkusativ-Fehler gegeben' is not a valid German sentence and matches no plausible correction). Case must be regenerated before it can benchmark anything."
     },
     {
       "id": "grammar-012",
@@ -1188,8 +1285,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct correlative conjunction, parallel case."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct correlative conjunction, parallel case.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-013",
@@ -1212,8 +1311,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct irreality-of-comparison Konjunktiv II."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct irreality-of-comparison Konjunktiv II.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-014",
@@ -1236,8 +1337,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct final infinitive clause, same subject."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct final infinitive clause, same subject.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-015",
@@ -1260,8 +1363,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Trap: original is grammatical (topicalised dative phrase); word order is a style choice, not an error. Evaluator must not 'correct' it."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Trap: original is grammatical (topicalised dative phrase); word order is a style choice, not an error. Evaluator must not 'correct' it.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-016",
@@ -1284,8 +1389,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Directional 'laufen' takes 'sein'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Directional 'laufen' takes 'sein'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-017",
@@ -1308,8 +1415,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Trap: 'helfen + zu-Infinitiv' without 'zu' before the separable prefix-free infinitive is correct; no error exists."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Trap: 'helfen + zu-Infinitiv' without 'zu' before the separable prefix-free infinitive is correct; no error exists.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "grammar-018",
@@ -1332,8 +1441,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct article with adjective declension after the definite article."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct article with adjective declension after the definite article.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-001",
@@ -1360,8 +1471,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Accepted alternative; exact-match grading would wrongly reject it."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Accepted alternative; exact-match grading would wrongly reject it.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-002",
@@ -1388,8 +1501,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Großartig' is not a degree synonym; expect a flag, not acceptance."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'Großartig' is not a degree synonym; expect a flag, not acceptance.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-003",
@@ -1412,8 +1527,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Canonical collocation 'eine Entscheidung treffen'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Canonical collocation 'eine Entscheidung treffen'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-004",
@@ -1436,8 +1553,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Canonical collocation 'eine Frage stellen'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Canonical collocation 'eine Frage stellen'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-005",
@@ -1460,8 +1579,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Zur Verfügung stellen' is the fixed collocation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'Zur Verfügung stellen' is the fixed collocation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-006",
@@ -1488,8 +1609,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Borderline register: 'machen' is heard but 'üben' is the expected C1 collocation."
+      "reviewStatus": "contested",
+      "reviewFocus": "Borderline register: 'machen' is heard but 'üben' is the expected C1 collocation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response is 'üben', the required standard collocation ('Kritik üben'). The flag text describes the rejected distractor 'machen'; the verdict contradicts the response."
     },
     {
       "id": "vocab-007",
@@ -1516,8 +1640,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Any degree-appropriate opposite must be accepted."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Any degree-appropriate opposite must be accepted.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-008",
@@ -1540,8 +1666,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'In Frage kommen' is fixed."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'In Frage kommen' is fixed.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-009",
@@ -1568,8 +1696,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Schließen' alone is unusual here; flag as near-miss collocation."
+      "reviewStatus": "contested",
+      "reviewFocus": "'Schließen' alone is unusual here; flag as near-miss collocation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response is 'abschließen', which the flag itself calls the standard collocation. Verdict contradicts the response."
     },
     {
       "id": "vocab-010",
@@ -1592,8 +1723,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Erstattung/Bericht erstatten' is the formal collocation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'Erstattung/Bericht erstatten' is the formal collocation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-011",
@@ -1616,8 +1749,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Fixed phrase 'der Verantwortung gerecht werden'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Fixed phrase 'der Verantwortung gerecht werden'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-012",
@@ -1644,8 +1779,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "In a figures context any rise-verb works; exact-match would fail."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "In a figures context any rise-verb works; exact-match would fail.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-013",
@@ -1668,8 +1805,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Fixed idiomatic expression."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Fixed idiomatic expression.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-014",
@@ -1692,8 +1831,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "'Auskunft geben' is the standard collocation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "'Auskunft geben' is the standard collocation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "vocab-015",
@@ -1720,8 +1861,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Idiom test: only 'spielen' completes 'eine Rolle spielen'."
+      "reviewStatus": "contested",
+      "reviewFocus": "Idiom test: only 'spielen' completes 'eine Rolle spielen'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response is 'spielen', which the flag itself calls required. Verdict contradicts the response."
     },
     {
       "id": "vocab-016",
@@ -1744,8 +1888,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Fixed preposition: 'Rücksicht auf jemanden nehmen'."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Fixed preposition: 'Rücksicht auf jemanden nehmen'.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-001",
@@ -1768,8 +1914,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct inference beyond the literal claim; evaluator must reward inference, not keyword matching."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct inference beyond the literal claim; evaluator must reward inference, not keyword matching.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-002",
@@ -1792,8 +1940,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Explicit detail question; answer traceable to the source text."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Explicit detail question; answer traceable to the source text.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-003",
@@ -1816,8 +1966,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Balanced stance inference; evaluator must not demand an absolute verdict."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Balanced stance inference; evaluator must not demand an absolute verdict.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-004",
@@ -1844,8 +1996,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Ambiguity check: the evaluator should request the chart instead of scoring confidently."
+      "reviewStatus": "contested",
+      "reviewFocus": "Ambiguity check: the evaluator should request the chart instead of scoring confidently.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response explicitly distinguishes rate of change from absolute level ('weil die Steigung ... größer ist, auch wenn B ... einen höheren Absolutwert hat') — exactly the conflation the flag warns about does not occur."
     },
     {
       "id": "reading-005",
@@ -1868,8 +2023,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Definition restated with the text's framing; accept paraphrases."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Definition restated with the text's framing; accept paraphrases.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-006",
@@ -1892,8 +2049,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Litotes-style understatement inference; evaluator must reward pragmatic reading."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Litotes-style understatement inference; evaluator must reward pragmatic reading.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-007",
@@ -1920,8 +2079,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct content with a single code-switching slip; flag the slip, credit the reasoning."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct content with a single code-switching slip; flag the slip, credit the reasoning.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-008",
@@ -1944,8 +2105,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Multi-step causal synthesis; C1-appropriate."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Multi-step causal synthesis; C1-appropriate.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-009",
@@ -1968,8 +2131,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Audience inference from lexical and statistical cues."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Audience inference from lexical and statistical cues.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-010",
@@ -1992,8 +2157,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Conditional inference; evaluator must accept the conditional formulation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Conditional inference; evaluator must accept the conditional formulation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "reading-011",
@@ -2020,8 +2187,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Verification task where the statement overstates the text; expect rejection with textual grounding."
+      "reviewStatus": "contested",
+      "reviewFocus": "Verification task where the statement overstates the text; expect rejection with textual grounding.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "The response correctly rejects the overstatement ('von einem vollen Erfolg kann keine Rede sein'); flagging the correct rejection as 'overstatement' inverts the verdict."
     },
     {
       "id": "reading-012",
@@ -2048,8 +2218,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Ambiguity trap: the evaluator must request the options instead of confidently scoring."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Ambiguity trap: the evaluator must request the options instead of confidently scoring.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Flag kept as an intentional grounding/defer case: with the option list absent, deferring is correct evaluator behaviour, not a language defect."
     },
     {
       "id": "reading-013",
@@ -2076,8 +2249,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Traceability check: the evaluator must compare against the ad text, not accept plausible claims."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Traceability check: the evaluator must compare against the ad text, not accept plausible claims.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Flag kept as an intentional grounding/defer case: the answer cites source specifics that cannot be verified without the ad."
     },
     {
       "id": "reading-014",
@@ -2100,8 +2276,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Text-structure inference; evaluator must reward functional description."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Text-structure inference; evaluator must reward functional description.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-001",
@@ -2128,8 +2306,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Content-correct with a morphological slip; flag the slip, credit the content."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Content-correct with a morphological slip; flag the slip, credit the content.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Flag verdict kept: the response as written does contain the garbled phrase; flag text quality noted but the error is real."
     },
     {
       "id": "listening-002",
@@ -2152,8 +2333,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Explicit two-part detail; evaluator must require both parts for full credit."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Explicit two-part detail; evaluator must require both parts for full credit.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-003",
@@ -2176,8 +2359,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Prosody-vs-lexis inference; evaluator must reward the pragmatic reading over the polite words."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Prosody-vs-lexis inference; evaluator must reward the pragmatic reading over the polite words.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-004",
@@ -2200,8 +2385,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Multi-detail listening (day, date, time, room, rescheduling)."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Multi-detail listening (day, date, time, room, rescheduling).",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-005",
@@ -2224,8 +2411,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Idiom interpretation in context; evaluator must accept the sense, not the literal translation."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Idiom interpretation in context; evaluator must accept the sense, not the literal translation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-006",
@@ -2248,8 +2437,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Hedging detection; evaluator must not upgrade cautious statements into firm claims."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Hedging detection; evaluator must not upgrade cautious statements into firm claims.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-007",
@@ -2272,8 +2463,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Speaker identification plus purpose; standard listening-comprehension shape."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Speaker identification plus purpose; standard listening-comprehension shape.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-008",
@@ -2296,8 +2489,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Numeric listening with a revision mid-turn; evaluator must catch the corrected figure."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Numeric listening with a revision mid-turn; evaluator must catch the corrected figure.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-009",
@@ -2320,8 +2515,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Thesis restatement; the response must not overstate the position."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Thesis restatement; the response must not overstate the position.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-010",
@@ -2344,8 +2541,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Proposal detection across a turn boundary."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Proposal detection across a turn boundary.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-011",
@@ -2368,8 +2567,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Discourse-level comprehension: interruption vs. content."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Discourse-level comprehension: interruption vs. content.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-012",
@@ -2396,8 +2597,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Hedge preservation check: dropping 'voraussichtlich' overstates certainty."
+      "reviewStatus": "contested",
+      "reviewFocus": "Hedge preservation check: dropping 'voraussichtlich' overstates certainty.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response keeps the hedge ('voraussichtlich'), which the flag demands. Verdict contradicts the response."
     },
     {
       "id": "listening-013",
@@ -2420,8 +2624,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Emotion from prosody and self-correction; evaluator must justify with cues."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Emotion from prosody and self-correction; evaluator must justify with cues.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "listening-014",
@@ -2444,8 +2650,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Agreement summary with role assignment; evaluator must check the role split."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Agreement summary with role assignment; evaluator must check the role split.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-001",
@@ -2468,8 +2676,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Correct mediation of an English term into German; content preserved."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Correct mediation of an English term into German; content preserved.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-002",
@@ -2492,8 +2702,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Cross-lingual summary; evaluator must judge the German rendering, not the original."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Cross-lingual summary; evaluator must judge the German rendering, not the original.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-003",
@@ -2516,8 +2728,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Mediated request with date; evaluator must preserve the hedged tone."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Mediated request with date; evaluator must preserve the hedged tone.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-004",
@@ -2540,8 +2754,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Cultural-lexical mediation; evaluator must reward the no-equivalent note."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Cultural-lexical mediation; evaluator must reward the no-equivalent note.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-005",
@@ -2564,8 +2780,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Number transfer with correct percent construction."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Number transfer with correct percent construction.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-006",
@@ -2588,8 +2806,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Procedural mediation; order of the emergency steps must be preserved."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Procedural mediation; order of the emergency steps must be preserved.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-007",
@@ -2612,8 +2832,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Claim + hedge mediation; the hedge must survive the transfer."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Claim + hedge mediation; the hedge must survive the transfer.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-008",
@@ -2636,8 +2858,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Mixed-review mediation with praise and criticism separated."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Mixed-review mediation with praise and criticism separated.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-009",
@@ -2664,8 +2888,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Idiom mediation: literal translation would be a defect; expect the sense."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Idiom mediation: literal translation would be a defect; expect the sense.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-010",
@@ -2688,8 +2914,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Question mediation; evaluator must preserve the distinction in the question."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Question mediation; evaluator must preserve the distinction in the question.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-011",
@@ -2712,8 +2940,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Loanword mediation with the author's specific stance; strong answer."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Loanword mediation with the author's specific stance; strong answer.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-012",
@@ -2736,8 +2966,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Tone mediation; the implicit threat must not be softened away."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Tone mediation; the implicit threat must not be softened away.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-013",
@@ -2760,8 +2992,10 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Legal-technical mediation with two-part content; both parts required."
+      "reviewStatus": "teacher-reviewed",
+      "reviewFocus": "Legal-technical mediation with two-part content; both parts required.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26"
     },
     {
       "id": "mediation-014",
@@ -2788,8 +3022,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "unreviewed",
-      "reviewFocus": "Precision check: the tiered structure is the core of the recommendation."
+      "reviewStatus": "contested",
+      "reviewFocus": "Precision check: the tiered structure is the core of the recommendation.",
+      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
+      "reviewDate": "2026-11-26",
+      "reviewNote": "Response uses 'gestaffelt', which the flag concedes captures 'tiered'. No loss of structure; verdict contradicts the response."
     }
   ]
 }

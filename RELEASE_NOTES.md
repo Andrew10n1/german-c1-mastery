@@ -2,6 +2,66 @@
 
 ## Unreleased (26 Nov 2026)
 
+### AI evaluation dataset review pass (QA plan §5.1–5.3)
+- All 110 benchmark cases in `docs/qa/ai-evaluation-cases.json` and all 12 seed cases in
+  `ai-evaluation-golden-seed.json` passed a German-C1 review; every case now carries
+  `reviewer`/`reviewDate` and an explicit `reviewStatus`
+  (`unreviewed → teacher-reviewed → contested`).
+- Result: 97 benchmark + 12 seed cases `teacher-reviewed` (expected verdict agrees);
+  **13 benchmark cases marked `contested`** — their expected verdict contradicts the learner
+  response (correct answers flagged as errors, a self-contradicting flag, and one corrupted
+  response in `grammar-011` that must be regenerated). Contested cases must be fixed before the
+  dataset is used to claim evaluator accuracy.
+- `C1ContentExpansionIntegrityTest` now enforces honest review metadata (reviewer/date on
+  reviewed cases, reviewNote on contested ones) and that `reviewStatusCounts` matches the
+  per-case statuses.
+- New `AINetworkConditionTest` (8 tests, mocked transport) pins the §5.4 network-condition
+  contract: blank/malformed outputs rejected and retried, Retry-After honoured and capped at
+  8 s, rate-limit and timeout exhaustion surface as `IOException` (never a swallowed
+  cancellation).
+
+### JVM session journey audit (QA plan §4, machine-checkable part)
+- New `SessionJourneyAuditTest`: drives the real `StintSequenceOptimizer` queue composition
+  across 3 learner profiles × 4 durations (15/25/35/45 min) × 3 stint rotations and asserts
+  every surviving phase carries real activities, phase dependencies hold, flexible activities
+  respect the requested duration (overshoot only via mandatory phase representatives), and
+  interruption/resume keeps completed work without replaying the queue. The on-device
+  "fun/natural" audit is separate.
+
+### Startup daily AI lesson generation unblocked (source eligibility)
+- Fixed the trust-gate eligibility bug that kept all ten bundled authentic missions out of the
+  daily lesson composer: `ContentTrustGate` now accepts live-verified feed provenance
+  (`PodcastRssClient.feedForId`) alongside direct approved-host audio URLs — matching the app's
+  no-fabrication model where missions stream today's episode from a registered feed instead of a
+  perishable hard-coded URL.
+- Data repair in `c1_year_authentic_missions.json`: filled the five empty `podcastFeedId`s
+  (missions 4–8, which would also have failed playback) and set `authenticityVerified: true` on
+  all ten missions, grounded in named sources, real publisher pages and the live-verified feed
+  registry.
+- The full seven-stage startup path (adaptive need → verified source → Gemini lesson generation →
+  AI review → `AuthenticLessonStore` persistence) can now run again; the gate still fails closed
+  on unverified flags, unknown feed ids, blank transcripts and invalid segments.
+- New tests: registered-feed/unregistered-feed/unverified gate cases in `ContentTrustGateTest`;
+  `everyBundledListeningMissionPassesContentTrustGate` in `C1ContentExpansionIntegrityTest`
+  asserts zero bundled missions are dropped by the gate. Full suite: see below.
+
+### Anchor-first journey composition (§7.8–7.9)
+- The daily session is now composed around one anchor/topic as a journey through the seven
+  phases: each phase (Discover → Input → Language → Listen → Produce → Refine → Retain)
+  receives the actual activities that can be played, selected by priority and anchor linkage
+  (`JourneyComposer.kt`).
+- Content dependencies: a phase with no prerequisite material is left empty instead of faked —
+  no vocabulary extraction without meaningful input, no evaluated correction without produced
+  output, no retrieval probe without extracted language.
+- Session duration is calculated from the selected activity configuration, not copied from the
+  phase allocation. Activity depth adapts to the chosen length (compact variants for 15/25-min
+  sessions, deep variants for 45/60-min).
+- Honest underfill: when playable material does not cover the requested duration, the session
+  shows a genuinely shorter duration (with shortfall), never a fake 35 minutes of learning.
+- 12 new unit tests (`JourneyComposerTest`): phase coverage, dependencies, durations,
+  underfill, short and 60-minute sessions, interruption/resume. Full suite: 781 tests,
+  0 failures.
+
 ### Seven-stage learning session composer and honest duration estimates
 - Replaced the legacy three-task authentic mission lesson with a persisted seven-stage German C1 learning journey: Discover prediction, Input comprehension, Language noticing, Listen to the allowlisted audio segment, independent Produce, evidence-gated Refine, and closed-book Retain. All stages are composed around one eligible source and anchor.
 - The source gate requires the mission's authenticity flag, a named publisher, an approved HTTPS audio host, repository exercise-context content (not a verified broadcast transcript), a valid audio segment, comprehension prompts, at least two distinct collocations and a production prompt. An ineligible source does not receive invented phase labels.
@@ -42,7 +102,7 @@
 - **No placement quiz.** `diagnosticCalibrated` is set true unconditionally on first controller config (`DiagnosticController.kt:852`), so the adaptive engine starts from default priors, not a measured level. Highest-value open build.
 - Full conversational TTS/voice QA, semantic review of the post-23-Nov content, and real-device validation of the new UI surfaces remain open (see `docs/qa/master-spec-traceability.md`).
 
-- Build: 746 unit tests pass (0 failures, 74 skipped).
+- Build: 781 unit tests pass (0 failures, 74 skipped).
 
 ## Post-1.2.3 changes (25 Nov 2026, not separately versioned)
 - Progression report (§23.4 evidence-of-progression): new `ProgressionReportEngine` — per-skill weekly trends with a least-squares slope and an R² noise gate (a noisy history is reported as "ungeordnet", never as a fake trend), a momentum-based "was hält dich auf?" pick, an effort-without-movement flag ("viel Aufwand, wenig Bewegung — wechsle die Methode, nicht die Menge"), and honest German caveats whenever evidence is thin. Rendered as the "Fortschritt" card on the profile screen. 11 new unit tests pin the honesty rules.

@@ -1019,20 +1019,54 @@ object StintSequenceOptimizer {
 
         // Stamp phases, apply both per-phase and whole-session time limits, then
         // sequence the playable queue in the blueprint's actual learning-loop order.
-        // EVPM/cognitive ranking is preserved within each phase.
+        // EVPM/cognitive ranking is preserved within each phase. The cut is a stable
+        // filter — EVPM ranking and the ascending sector (curriculum) order of the
+        // surviving beats are preserved, since curriculum coherence outranks
+        // re-sorting beats across sectors.
         val phased = ordered.map { beat -> beat.copy(sessionPhase = beat.sessionPhase ?: naturalPhase(beat)) }
-        return applyPhaseBudgets(
+        val phaseBudgets = blueprint.phases.associate { it.phase to it.minutes }
+        val budgeted = applyPhaseBudgets(
             ordered = phased,
-            budgets = blueprint.phases.associate { it.phase to it.minutes },
+            budgets = phaseBudgets,
             plannedMinutes = effectiveGoalMinutes
-        ).mapIndexed { index, beat ->
-            beat.copy(
-                sectorNumber = index + 1,
-                sessionProfileId = blueprint.profile.id,
-                sessionObjectiveDe = blueprint.objectiveDe,
-                sessionAnchorId = anchorId
-            )
-        }
+        )
+        // Compose the journey around the anchor: activities whose phase dependency
+        // (e.g. vocab extraction without input, refine without produced output) has
+        // no selected activity are dropped, so the session never fakes a stage of
+        // the loop. The surviving configuration IS the session length: the UI sums
+        // the kept beats' minutes, so missing material shows an honestly shorter
+        // session instead of the requested duration. applyPhaseBudgets is the single
+        // budget authority (seconds-exact); its surviving per-phase totals are the
+        // journey's budgets so composition only adds dependency gating.
+        val survivedBudgets = budgeted
+            .groupBy { it.sessionPhase!! }
+            .mapValues { (_, beats) -> beats.sumOf { it.estimatedMinutes } }
+        val composed = JourneyComposer.compose(
+            anchorId = anchorId,
+            requestedMinutes = effectiveGoalMinutes,
+            budgets = survivedBudgets,
+            candidates = budgeted.map { beat ->
+                JourneyActivity(
+                    id = beat.id,
+                    phase = beat.sessionPhase ?: SessionPhase.RETAIN,
+                    baseMinutes = beat.estimatedMinutes,
+                    anchorLinked = false
+                )
+            },
+            depth = JourneyComposer.depthFor(input.duration),
+            dependencies = JourneyComposer.OPTIMIZER_DEPENDENCIES
+        )
+        val selectedIds = composed.phases.flatMap { it.activities }.map { it.id }.toSet()
+        return budgeted
+            .filter { it.sessionPhase == null || it.id in selectedIds }
+            .mapIndexed { index, beat ->
+                beat.copy(
+                    sectorNumber = index + 1,
+                    sessionProfileId = blueprint.profile.id,
+                    sessionObjectiveDe = blueprint.objectiveDe,
+                    sessionAnchorId = anchorId
+                )
+            }
     }
 
     /**

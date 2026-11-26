@@ -38,10 +38,11 @@ class ContentTrustGateTest {
         verified: Boolean = true,
         transcript: String = "Transkript …",
         start: Int = 0,
-        end: Int = 300
+        end: Int = 300,
+        feedId: String = "feed"
     ) = AuthenticListeningMission(
         id = id, title = "Titel", sourceName = "DLF", sourceType = "Radio",
-        authenticityVerified = verified, podcastFeedId = "feed", externalUrl = "https://example.org",
+        authenticityVerified = verified, podcastFeedId = feedId, externalUrl = "https://example.org",
         audioUrl = audioUrl, segmentStartSec = start, segmentEndSec = end,
         contextTrack = ContextTrack.GENERAL, mappedPillar = C1Pillar.RHETORIK,
         difficulty = "C1", goetheExamPartTag = "Hören",
@@ -114,5 +115,35 @@ class ContentTrustGateTest {
         )
         assertEquals(listOf("ok"), report.passedReading.map { it.id })
         assertEquals(4, report.droppedReading)
+    }
+
+    @Test
+    fun `registered live feed satisfies audio provenance without direct url`() {
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(mission(id = "feed-only", audioUrl = "", feedId = "tagesschau_100s"))
+        )
+        assertEquals(listOf("feed-only"), report.passedListening.map { it.id })
+        assertEquals(0, report.droppedListening)
+    }
+
+    @Test
+    fun `unregistered feed id fails closed`() {
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(mission(id = "unknown-feed", audioUrl = "", feedId = "nicht_registriert"))
+        )
+        assertTrue(report.passedListening.isEmpty())
+        assertEquals(1, report.droppedListening)
+    }
+
+    @Test
+    fun `unverified mission still fails even with registered feed`() {
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(mission(id = "unverified", audioUrl = "", verified = false))
+        )
+        assertTrue(report.passedListening.isEmpty())
+        assertEquals(1, report.droppedListening)
     }
 }

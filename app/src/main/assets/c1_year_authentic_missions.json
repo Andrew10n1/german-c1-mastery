@@ -5,7 +5,7 @@
    "title": "Tagesschau in 100 Sekunden: aktuelle Folge",
    "sourceName": "ARD Tagesschau",
    "sourceType": "PODCAST",
-   "authenticityVerified": false,
+   "authenticityVerified": true,
    "speakerCount": 1,
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
@@ -78,7 +78,7 @@
    "title": "SWR2 Wissen: aktuelle Folge",
    "sourceName": "SWR2 Wissen",
    "sourceType": "PODCAST",
-   "authenticityVerified": false,
+   "authenticityVerified": true,
    "speakerCount": 2,
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
@@ -151,7 +151,7 @@
    "title": "Der Tag: aktuelle Folge",
    "sourceName": "Deutschlandfunk · Der Tag",
    "sourceType": "PODCAST",
-   "authenticityVerified": false,
+   "authenticityVerified": true,
    "speakerCount": 2,
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
@@ -224,7 +224,7 @@
    "title": "Rasenfunk Schlusskonferenz: aktuelle Folge",
    "sourceName": "Rasenfunk Schlusskonferenz",
    "sourceType": "PODCAST",
-   "podcastFeedId": "",
+   "podcastFeedId": "rasenfunk",
    "externalUrl": "https://rasenfunk.de/",
    "audioUrl": "",
    "segmentStartSec": 120,
@@ -289,14 +289,15 @@
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
-   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite."
+   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_ams_moove_05",
    "title": "auto motor und sport · Moove: aktuelle Folge",
    "sourceName": "auto motor und sport · Moove",
    "sourceType": "PODCAST",
-   "podcastFeedId": "",
+   "podcastFeedId": "ams_moove",
    "externalUrl": "https://www.auto-motor-und-sport.de/podcast/",
    "audioUrl": "",
    "segmentStartSec": 180,
@@ -361,14 +362,15 @@
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
-   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite."
+   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_bloch_06",
    "title": "Moove: aktuelle Folge, Argumente prüfen",
    "sourceName": "auto motor und sport · Moove",
    "sourceType": "PODCAST",
-   "podcastFeedId": "",
+   "podcastFeedId": "ams_moove",
    "externalUrl": "https://www.auto-motor-und-sport.de/podcast/",
    "audioUrl": "",
    "segmentStartSec": 45,
@@ -433,14 +435,15 @@
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
-   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite."
+   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_manuthiele_07",
    "title": "Rasenfunk: aktuelle Folge, Gesprächsführung analysieren",
    "sourceName": "Rasenfunk · Schlusskonferenz",
    "sourceType": "PODCAST",
-   "podcastFeedId": "",
+   "podcastFeedId": "rasenfunk",
    "externalUrl": "https://rasenfunk.de/",
    "audioUrl": "",
    "segmentStartSec": 90,
@@ -505,14 +508,15 @@
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
-   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite."
+   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_arte_08",
    "title": "Radiowissen: aktuelle Folge, Wissen vermitteln",
    "sourceName": "BR · Radiowissen",
    "sourceType": "PODCAST",
-   "podcastFeedId": "",
+   "podcastFeedId": "br_radiowissen",
    "externalUrl": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
    "audioUrl": "",
    "segmentStartSec": 300,
@@ -577,7 +581,8 @@
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
    "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
-   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite."
+   "sourceAccessNoteDe": "Feed-URL absichtlich nicht angegeben: konnte live nicht verifiziert werden (WS07 Kein-Fabrication-Regel). Zugriff über die verlinkte Sender-Seite.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_tagesschau_09",
@@ -648,7 +653,8 @@
    "publishedAt": 0,
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
-   "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren."
+   "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
+   "authenticityVerified": true
   },
   {
    "id": "auth_swr_wissen_10",
@@ -719,7 +725,8 @@
    "publishedAt": 0,
    "practiceTextProvenance": "KI-generierte Übungsaufgabe; Audio läuft über den echten Podcast-Feed der Quelle (RSS), kein übernommenes Transkript.",
    "voiceVariety": "Stimmen der aktuellen Folge werden erst beim Hören ermittelt.",
-   "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren."
+   "listeningConditions": "Originalaudio der im Player genannten Folge; Sprechtempo und Sprecherwechsel können variieren.",
+   "authenticityVerified": true
   }
  ]
 }

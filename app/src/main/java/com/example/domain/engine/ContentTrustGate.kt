@@ -1,5 +1,6 @@
 package com.example.domain.engine
 
+import com.example.audio.PodcastRssClient
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
 import java.net.URI
@@ -11,8 +12,9 @@ import java.util.Locale
  *
  * Applied where the session composer builds its content pools, BEFORE selection:
  * any reading passage or listening mission without verified provenance (a real
- * named source and, for listening, a direct audio URL on an approved publisher
- * host) never reaches the selection path. The gate fails closed: items whose
+ * named source and, for listening, either a direct audio URL on an approved
+ * publisher host or a registered live-verified feed the player can resolve)
+ * never reaches the selection path. The gate fails closed: items whose
  * provenance cannot be established are dropped, not trusted by default.
  */
 object ContentTrustGate {
@@ -54,9 +56,14 @@ object ContentTrustGate {
 
         val passedListening = listeningMissions.filter { mission ->
             val host = trustedAudioHost(mission.audioUrl)
+            // Provenance is a direct vetted-host URL or a registered live-verified
+            // feed (PodcastRssClient): the bundled missions stream today's episode
+            // from the feed instead of hard-coding a perishable episode URL.
+            val audioOk = host != null ||
+                mission.podcastFeedId.isNotBlank() && PodcastRssClient.feedForId(mission.podcastFeedId) != null
             val ok = mission.authenticityVerified &&
                 mission.sourceName.isNotBlank() &&
-                host != null &&
+                audioOk &&
                 mission.transcriptDe.isNotBlank() &&
                 mission.segmentEndSec > mission.segmentStartSec
             if (!ok) {
