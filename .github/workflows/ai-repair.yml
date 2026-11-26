@@ -79,7 +79,7 @@ jobs:
           set +e
           case "$UPSTREAM_WORKFLOW" in
             "Android CI")
-              scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+              scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
               ;;
             "Android quality")
               KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
