@@ -466,8 +466,15 @@ class ExampleRobolectricTest {
                 registerAnalysisDe = "Alltagstauglich, mit Modalpartikel noch idiomatischer.",
                 naturalAlternatives = sampleEx.acceptableAlternatives.map { it.text },
                 targetedRepetitionPromptDe = "Nutzen Sie 'wohl' oder 'glaube ich' zur sanften Abtönung.",
-                liveTransferChallengeDe = sampleEx.transferTask
-            )
+                liveTransferChallengeDe = sampleEx.transferTask,
+                dimensionScores = mapOf(
+                    "grammar" to 84,
+                    "lexicalRange" to 80,
+                    "coherence" to 82,
+                    "communication" to 86,
+                    "naturalness" to 74
+                )
+            ).also { assertEquals(81, it.overallScorePercent) }
         )
 
         val state = controller.buildMasterControlState(
