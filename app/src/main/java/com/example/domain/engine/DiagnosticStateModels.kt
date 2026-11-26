@@ -257,6 +257,8 @@ data class DailySessionBeat(
     val sessionProfileId: String? = null,
     val sessionObjectiveDe: String? = null,
     val sessionAnchorId: String? = null,
+    /** Content-derived expected play time; null keeps legacy authored-minute fallback. */
+    val playableDurationSeconds: Int? = null,
     // Truth in module offers (item 23 follow-up): an SRS beat offers the target
     // pillar's curriculum module only when a genuine curriculum or AI card of
     // that pillar drives the slice. A slice whose only targetPillar members are
