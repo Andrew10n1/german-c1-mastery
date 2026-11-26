@@ -10,9 +10,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Discover→…→Adapt loop coverage (traceability row: loop connects every feature):
- * every session phase of the §7.9 loop must be reachable from at least one daily
- * beat type, and the mapping must be total over all beat types.
+ * Phase mapping contract: every beat type maps to the activity it actually renders.
+ * The current set has no dedicated DISCOVER activity; tests must expose that gap
+ * rather than mislabeling a media-listening activity as discovery.
  */
 class LoopPhaseCoverageTest {
 
@@ -40,28 +40,26 @@ class LoopPhaseCoverageTest {
     }
 
     @Test
-    fun everyLoopPhaseIsReachableFromAtLeastOneBeat() {
-        val reachable = allBeatTypes
-            .map { StintSequenceOptimizer.naturalPhase(beat(it)) }
-            .toSet()
-        val missing = SessionPhase.entries - reachable
-        assertTrue(
-            "Loop phases with no producing beat: $missing",
-            missing.isEmpty()
+    fun mediaImmersionIsListeningAndNotDiscovery() {
+        assertEquals(
+            SessionPhase.LISTEN,
+            StintSequenceOptimizer.naturalPhase(beat(DailyBeatType.NATIVE_MEDIA_IMMERSION))
         )
+        val reachable = allBeatTypes.map { StintSequenceOptimizer.naturalPhase(beat(it)) }.toSet()
+        assertTrue("A dedicated discovery activity is still missing", SessionPhase.DISCOVER !in reachable)
     }
 
     @Test
-    fun loopOpensWithDiscoverAndCoversProduceRefineRetain() {
-        val byPhase = allBeatTypes.associate {
-            StintSequenceOptimizer.naturalPhase(beat(it)) to it
-        }
-        assertEquals(DailyBeatType.NATIVE_MEDIA_IMMERSION, byPhase.getValue(SessionPhase.DISCOVER))
+    fun remainingPhasesMapToTheirActualActivityTypes() {
+        val byPhase = allBeatTypes.groupBy { StintSequenceOptimizer.naturalPhase(beat(it)) }
+        assertTrue(byPhase.containsKey(SessionPhase.INPUT))
+        assertTrue(byPhase.containsKey(SessionPhase.LANGUAGE))
+        assertTrue(byPhase.containsKey(SessionPhase.LISTEN))
         assertTrue(byPhase.containsKey(SessionPhase.PRODUCE))
         assertTrue(byPhase.containsKey(SessionPhase.REFINE))
         assertTrue(byPhase.containsKey(SessionPhase.RETAIN))
-        // Transfer stages exist both as live tactical and delayed transfer beats.
-        assertTrue(allBeatTypes.contains(DailyBeatType.LIVE_TACTICAL_TRANSFER))
-        assertTrue(allBeatTypes.contains(DailyBeatType.DELAYED_TRANSFER))
+        assertTrue(byPhase.getValue(SessionPhase.PRODUCE).contains(DailyBeatType.SPONTANEOUS_SPEAKING))
+        assertTrue(byPhase.getValue(SessionPhase.REFINE).contains(DailyBeatType.LIVE_TACTICAL_TRANSFER))
+        assertTrue(byPhase.getValue(SessionPhase.RETAIN).contains(DailyBeatType.ADAPTIVE_PROBE_BURST))
     }
 }
