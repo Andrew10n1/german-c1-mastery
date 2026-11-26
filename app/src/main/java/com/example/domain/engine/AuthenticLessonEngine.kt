@@ -191,7 +191,7 @@ object AuthenticLessonEngine {
             prompt(2, C1SkillDomain.GRAMMAR, "Ausdrücke und Satzmuster herausarbeiten",
                 sourceContext + "\\nZielausdrücke aus dem Quellenmaterial: " + terms.joinToString(" · ") + "\\n\\n" + inputText,
                 "Arbeite die Zielausdrücke im Kontext heraus. Erkläre für jeden Ausdruck die Bedeutung und das passende Register. Suche im Text ein komplexes Satzmuster, bestimme seine grammatische Funktion und formuliere einen eigenen Beispielsatz.",
-                "Wortschatz, Kollokationen und Grammatik in einem realen Kontext bewusst wahrnehmen.")
+                "Wortschatz, Kollokationen und Grammatik im Übungskontext bewusst wahrnehmen.")
         )
         val listen = stage(
             lessonKey, 3, SessionPhase.LISTEN, DailyBeatType.NATIVE_MEDIA_IMMERSION,
