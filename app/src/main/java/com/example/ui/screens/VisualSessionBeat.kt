@@ -565,7 +565,15 @@ private fun VisualBeatTopBar(
                         color = palette.textSecondary
                     )
                 }
-                Text("~${beat.estimatedMinutes} min", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                val playableSeconds = SessionActivityDurationEstimator.totalSeconds(controlState.dailySessionQueue)
+                val playableMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds)
+                val estimateLabel = when {
+                    playableSeconds <= 0 -> "Keine verfügbare Aktivität"
+                    playableSeconds < controlState.dailyGoalMinutes * 60 ->
+                        "Verfügbar ~${playableMinutes} min · Ziel ${controlState.dailyGoalMinutes} min"
+                    else -> "Aktivität ~${beat.estimatedMinutes} min · Session ~${playableMinutes} min"
+                }
+                Text(estimateLabel, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
             }
         }
     }
