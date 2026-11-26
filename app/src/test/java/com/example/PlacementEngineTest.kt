@@ -75,8 +75,13 @@ class PlacementEngineTest {
 
     @Test
     fun \`calibration requires two answers in every grammar pillar\`() {
-        val onePillarOnly = (1..8).map { tier ->
-            ans(C1Pillar.KONJUNKTIV, tier.coerceAtMost(4), true)
+        val onePillarOnly = (0..7).map { index ->
+            PlacementEngine.PlacementAnswer(
+                itemId = "focused-$index",
+                pillar = C1Pillar.KONJUNKTIV,
+                difficultyTier = 2 + (index % 3),
+                correct = index % 2 == 0
+            )
         }
         assertFalse(PlacementEngine.score(onePillarOnly).calibrated)
 
