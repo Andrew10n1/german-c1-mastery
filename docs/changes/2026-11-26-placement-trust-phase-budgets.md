@@ -63,8 +63,9 @@ beat may exceed its phase allocation only when it still fits the whole-session
 remainder. Zero-budget phases are skipped. The planner scales shares to the exact
 requested minutes, not only the nearest duration preset.
 
-Tests updated to cover phase-loop order, within-phase ordering, exact-minute scaling,
-strict whole-session cap and unphased fallback. The new tests await CI runner execution.
+Tests updated to cover phase-loop order, within-phase priority, 10/20-minute boundary
+behavior, retrieval allocation, exact-minute scaling, strict whole-session cap and
+unphased fallback. The new tests await CI runner execution.
 
 ## Follow-up implementation (26 Nov 2026, PR #3)
 
