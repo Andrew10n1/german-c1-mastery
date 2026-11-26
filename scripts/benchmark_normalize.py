@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Normalize AndroidX Macrobenchmark JSON into device-keyed, comparable metric reports."""
-import argparse, json, math, sys
+import argparse, json, math, statistics, sys
 from pathlib import Path
 
 TIME_METRIC_SUFFIXES=("ms","Ms")
@@ -38,7 +38,7 @@ def normalize(raw_files, device_metadata, commit, variant="benchmark"):
             for metric,stats in benchmark.get("metrics",{}).items():
                 if not metric.endswith(TIME_METRIC_SUFFIXES): continue
                 values=stats.get("runs") or []
-                median=float(stats["median"]) if stats.get("median") is not None else percentile(values,0.5)
+                median=float(stats["median"]) if stats.get("median") is not None else statistics.median(values) if values else None
                 p95=percentile(values,0.95) if values else float(stats.get("maximum",median))
                 if median is None or p95 is None: continue
                 target[f"{metric}_median_ms"]=median
