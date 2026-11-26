@@ -19,6 +19,8 @@ def compare(baseline, candidate, threshold=0.15):
     for journey, bvalues in bmetrics.items():
         if journey not in cmetrics:
             raise ValueError(f"Candidate missing journey: {journey}")
+        if set(cmetrics[journey]) != set(bvalues):
+            raise ValueError(f"Metric keys differ for journey: {journey}")
         for metric, bvalue in bvalues.items():
             cvalue=cmetrics[journey].get(metric)
             if not isinstance(bvalue, (int,float)) or not isinstance(cvalue, (int,float)):
