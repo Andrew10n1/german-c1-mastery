@@ -51,6 +51,16 @@ class DailySessionPlannerTest {
             assertTrue("$profile keeps a retrieval allocation at 10 minutes",
                 (tenMinute[SessionPhase.RETAIN] ?: 0) > 0)
         }
+        SessionProfile.entries.forEach { profile ->
+            (7..14).forEach { target ->
+                val short = DailySessionPlanner.phaseBudgets(
+                    profile, SessionDuration.fromMinutes(target), target
+                )
+                assertTrue("$profile @ $target includes every phase when seven minutes are available",
+                    SessionPhase.LOOP.all { (short[it] ?: 0) > 0 })
+                assertEquals(target, short.values.sum())
+            }
+        }
     }
 
     @Test fun `twenty minute session uses its chosen focus profile rather than quick loop`() {
