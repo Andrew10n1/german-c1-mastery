@@ -17,6 +17,7 @@ import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.domain.model.SkillEvidenceSnapshot
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -206,6 +207,31 @@ class ProficiencyProfileTest {
         assertEquals("falsch m9", w.openMistakeExamples.first().wrongChoice)
         assertTrue(w.evidenceSummaryDe.contains("ungelöster Fehler"))
         assertTrue(w.evidenceSummaryDe.contains("61 %"))
+    }
+
+    @Test
+    fun `zero-attempt weakness is labeled estimate not demonstrated accuracy`() {
+        val pillars = listOf(
+            snapshot(C1Pillar.MODALPARTIKELN, mastery = 52f, attempts = 0)
+        )
+        val profile = state(emptyList(), emptyList(), emptyList(), pillars).toProficiencyProfile()
+        val w = profile.remainingWeaknesses.single()
+        assertEquals(0, w.attemptsCount)
+        assertTrue(w.evidenceSummaryDe.contains("Schätzung"))
+        assertTrue(w.evidenceSummaryDe.contains("noch keine bewerteten Belege"))
+        assertFalse(w.evidenceSummaryDe.contains("Genauigkeit"))
+    }
+
+    @Test
+    fun `assessed weakness keeps demonstrated accuracy label`() {
+        val pillars = listOf(
+            snapshot(C1Pillar.MODALPARTIKELN, mastery = 52f, attempts = 4)
+        )
+        val profile = state(emptyList(), emptyList(), emptyList(), pillars).toProficiencyProfile()
+        val w = profile.remainingWeaknesses.single()
+        assertEquals(4, w.attemptsCount)
+        assertTrue(w.evidenceSummaryDe.contains("Genauigkeit 61 %"))
+        assertTrue(w.evidenceSummaryDe.contains("4 gültige Belege"))
     }
 
     @Test

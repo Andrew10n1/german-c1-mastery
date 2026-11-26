@@ -386,7 +386,10 @@ data class PillarWeaknessEvidence(
     val accuracyPercent: Int,
     val targetDifficultyTier: Int,
     val openMistakeExamples: List<MistakeExample>,
-    val evidenceSummaryDe: String
+    val evidenceSummaryDe: String,
+    // 26 Nov 2026 (Instinct): exposed so UI can label unassessed pillars as estimates.
+    // When 0, accuracyPercent is the temporal mastery prior, not measured accuracy.
+    val attemptsCount: Int = 0
 )
 
 /**
@@ -457,6 +460,8 @@ fun MasterControlState.toProficiencyProfile(
                         occurrences = m.occurrences
                     )
                 },
+                // 26 Nov 2026 (Instinct): with zero attempts the % is the mastery prior,
+                // not demonstrated accuracy, so the label must say estimate (Schätzung).
                 evidenceSummaryDe = buildString {
                     if (open.isNotEmpty()) {
                         append(open.size)
@@ -464,12 +469,19 @@ fun MasterControlState.toProficiencyProfile(
                     } else {
                         append("Keine offenen Fehler")
                     }
-                    append(" · Genauigkeit ")
-                    append(snap.accuracyPercent)
-                    append(" % · ")
-                    append(snap.attemptsCount)
-                    append(if (snap.attemptsCount == 1) " gültiger Beleg" else " gültige Belege")
-                }
+                    if (snap.attemptsCount > 0) {
+                        append(" · Genauigkeit ")
+                        append(snap.accuracyPercent)
+                        append(" % · ")
+                        append(snap.attemptsCount)
+                        append(if (snap.attemptsCount == 1) " gültiger Beleg" else " gültige Belege")
+                    } else {
+                        append(" · Schätzung ")
+                        append(snap.accuracyPercent)
+                        append(" % · noch keine bewerteten Belege")
+                    }
+                },
+                attemptsCount = snap.attemptsCount
             )
         }
 
