@@ -118,6 +118,7 @@ data class LanguagePackManifest(
     val packVersion: Int,
     val language: LanguageDefinition,
     val proficiencyFrameworks: List<ProficiencyFramework>,
+    val supportedLevelsByFramework: Map<String, Set<String>>,
     val skills: List<SkillDescriptor>,
     val minimumAppVersionCode: Long = 1L
 ) {
@@ -131,6 +132,20 @@ data class LanguagePackManifest(
         require(skills.isNotEmpty()) { "A language pack must declare at least one skill." }
         require(proficiencyFrameworks.map { it.id }.distinct().size == proficiencyFrameworks.size) {
             "Proficiency framework ids must be unique within a language pack."
+        }
+        val frameworkIds = proficiencyFrameworks.map { it.id }.toSet()
+        require(supportedLevelsByFramework.keys == frameworkIds) {
+            "Supported level declarations must exist for every framework and no others."
+        }
+        proficiencyFrameworks.forEach { framework ->
+            val supportedCodes = supportedLevelsByFramework.getValue(framework.id)
+            val declaredCodes = framework.levels.map { it.code }.toSet()
+            require(supportedCodes.isNotEmpty()) {
+                "A language pack must support at least one level in " + framework.id
+            }
+            require(declaredCodes.containsAll(supportedCodes)) {
+                "A language pack references an unknown level in " + framework.id
+            }
         }
         require(skills.map { it.id }.distinct().size == skills.size) {
             "Skill ids must be unique within a language pack."
