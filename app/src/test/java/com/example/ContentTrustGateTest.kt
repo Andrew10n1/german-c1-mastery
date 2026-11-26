@@ -76,6 +76,30 @@ class ContentTrustGateTest {
         assertTrue(report.dropReasons.any { it.startsWith("listening:unverified") })
     }
 
+
+    @Test
+    fun \`audio URLs must use HTTPS and an exact trusted host\`() {
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(
+                mission(id = "http", audioUrl = "http://podcast-mp3.dradio.de/episode.mp3"),
+                mission(id = "ftp", audioUrl = "ftp://podcast-mp3.dradio.de/episode.mp3"),
+                mission(id = "suffix", audioUrl = "https://podcast-mp3.dradio.de.attacker.example/episode.mp3"),
+                mission(id = "userinfo", audioUrl = "https://podcast-mp3.dradio.de@attacker.example/episode.mp3"),
+                mission(id = "malformed", audioUrl = "https://[invalid/episode.mp3"),
+                mission(id = "uppercase", audioUrl = "https://PODCAST-MP3.DRADIO.DE/episode.mp3"),
+                mission(id = "root-dot", audioUrl = "https://podcast-mp3.dradio.de./episode.mp3"),
+                mission(id = "default-port", audioUrl = "https://podcast-mp3.dradio.de:443/episode.mp3")
+            )
+        )
+
+        assertEquals(
+            listOf("uppercase", "root-dot", "default-port"),
+            report.passedListening.map { it.id }
+        )
+        assertEquals(5, report.droppedListening)
+    }
+
     @Test
     fun `URL as source or missing tasks or wrong CEFR drops the passage`() {
         val report = ContentTrustGate.gate(
