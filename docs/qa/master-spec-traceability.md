@@ -227,7 +227,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. 25 Nov device smoke rendered discussion, simulation, and naturalness-coach surfaces; interaction depth remains unverified. |
-| Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL | On-device ASR, AI evaluation and the prioritized reformulation loop exist (`SpeakingReformulationLoop`); transfer quality, live-AI reliability, microphone permissions, and the full device journey remain unverified. |
+| Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL (26 Nov follow-up) | Spontaneous speaking now requests the five shared production dimensions (grammar, lexical range, coherence, communication, naturalness); naturalness is retained separately, while the persisted overall score is the five-dimension mean. The controller now preserves per-task observations before debrief aggregation. A single response cannot establish a stable weakness/mastery. Prompt/rubric accuracy, live-AI reliability, microphone permissions and the full device journey remain unverified. |
 | Generated voice playback (TTS) | VERIFIED (runtime, key-holder) | 23 Nov runtime pass with owner-supplied Gemini key: `gemini-3.8-flash-tts` via the app's exact `/v1beta/interactions` request shape returned HTTP 200 in 3.6 s — valid `audio/wav` 261,148 bytes / 5.4 s German speech (confirmed with ffprobe). Text-model accuracy checked alongside: full DiagnosticController orchestration prompt returned contract-valid JSON (pillar tiers 1–4, valid prune IDs, 2 probes with in-range correctIndex) in 45.3 s, within the app's 90 s read timeout (GeminiApiClient.kt:45); German C1 register judgment PASS in 16.3 s. Caveat at the time: default `TEXT_MODEL` gemini-3.8-flash was 503-capacity-throttled; checks passed on gemini-3.5-flash with no client fallback. **UPDATED 24 Nov 2026 (Instinct):** `GeminiApiClient.kt` now has `withTextFallback()` for text (503/429 retry to `TEXT_MODEL_FALLBACK`) and `ttsFallbackChain()` + `generateSpeechWithModel()` so `generateSpeech()` retries TTS on the `TTS_MODEL_FALLBACK` model (`gemini-3.5-flash-tts`). Full conversational playback loop still needs a real device (§40). |
 
 ## 17 Writing engine
@@ -251,7 +251,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Visual formats incl. diagrams/transformations | VERIFIED (pilot) | See §18. |
-| One concept per visual, editorial quality | PARTIAL | Holds for pilot; global bar not enforced. |
+| One concept per visual, editorial quality | PARTIAL (26 Nov structural sweep) | All 46 repo decks have three ordered teaching steps, six context transforms, a prompted micro-check, a clause puzzle and a before/diagnosis/after transformation. A blank visual prompt was fixed and a structural test added. The global conceptual, linguistic and rendered-screen quality bar is not teacher/device signed off. |
 
 ## 22 AI coach
 | Requirement | Status | Evidence / note |
@@ -263,7 +263,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Profile + skills + evidence tracking; adaptation of content/difficulty/review | PARTIAL | Adaptive session queue exists and behaved correctly tonight; full model NOT ASSESSED. |
-| Mastery requires repeated evidence across contexts | NOT ASSESSED | |
+| Mastery requires repeated evidence across contexts | PARTIAL (26 Nov follow-up) | `DiagnosticController` now passes separate scored task observations into `CoachDebriefEngine`; a single observation no longer creates persistent weakness/mastery actions. Two or more observations in one skill, or an explicit recurring flag from comparable prior evidence, are required for stable planning. This is a threshold safeguard, not yet a full multi-week cross-context validation. |
 
 ## 24 Progress system
 | Requirement | Status | Evidence / note |
