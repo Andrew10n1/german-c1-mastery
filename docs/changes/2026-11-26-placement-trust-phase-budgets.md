@@ -1,6 +1,6 @@
 # 2026-11-26 — Placement quiz, content trust gating, phase budgets applied
 
-Three "missing work" items from the 26 Nov engine review, all built, tested and wired.
+Change log for the German C1 engine. The first placement/content-gate implementation had a local test result recorded below. The subsequent PR #3 changes are separate and remain unverified by CI because GitHub did not assign runners.
 
 ## 1. Placement quiz (was the top gap)
 
@@ -20,7 +20,8 @@ Now:
   sets `diagnosticCalibrated` from the measurement; `isPlacementPending()` exposes the
   gate. First-run config now writes `diagnosticCalibrated=false`.
 - `PlacementScreen.kt` + `ROUTE_PLACEMENT` + hub gate: on first run the hub shows the
-  placement; after "Lernen beginnen" the normal app starts, now calibrated.
+  placement; after "Lernen beginnen" the normal app starts when all six grammar pillars
+  meet their minimum response coverage. This does not claim full-skill CEFR calibration.
 
 Tests: `PlacementEngineTest` (6) — strong vs weak separation, prior retention, floor/
 ceiling clamps, per-pillar coverage threshold, tier-selector consistency, determinism.
@@ -45,7 +46,7 @@ a B2/C1 level; a listening mission needs `authenticityVerified`, a named source,
 direct audio URL on one of the seven vetted publisher hosts, a transcript and a valid
 segment. Untrusted items are dropped (and reported), never silently trusted.
 
-Tests: `ContentTrustGateTest` (3) — pass-through, foreign-host/unverified/no-transcript
+Tests: `ContentTrustGateTest` (4) — pass-through, foreign-host/unverified/no-transcript
 drops, URL-source/missing-tasks/wrong-CEFR drops.
 
 ## 3. Phase budgets applied (was metadata only)
@@ -73,7 +74,9 @@ strict whole-session cap and unphased fallback. The new tests await CI runner ex
 - `PhaseBudgetOrderingTest` and `DailySessionPlannerTest` were extended for the new behavior.
 - CI for the current branch is blocked before any workflow step: jobs complete in ~3 seconds with no runner assigned and no steps. No new test/build result is claimed.
 
-## Check results (this turn)
+## Historical check results for the initial implementation
+
+The result below belongs to the earlier initial placement/content-gate/phase-budget implementation and is not verification of the subsequent PR #3 edits.
 
 - `./gradlew :app:testDebugUnitTest :app:lint` → `BUILD SUCCESSFUL`,
   `tests=759 failures=0 errors=0 skipped=74`, failing: none, lint-exit=0.
