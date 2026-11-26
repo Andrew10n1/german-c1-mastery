@@ -43,8 +43,8 @@ def validate_patch(patch):
             changed.append(current)
         if line.startswith("deleted file mode ") or line.startswith("GIT binary patch") or line.startswith("new file mode 120000"):
             raise ValueError("Deletes, binary patches, and symlinks are not allowed.")
-        if current.startswith("app/src/test/") or current.startswith("app/src/androidTest/"):
-            if line.startswith("-") and not line.startswith("---") and re.search(r"@Test|assert[A-Za-z]*\s*\(|fail\s*\(",line):
+        if current.startswith("app/src/test/") or current.startswith("app/src/androidTest/") or current.startswith("scripts/test_"):
+            if line.startswith("-") and not line.startswith("---") and re.search(r"@Test|assert[A-Za-z]*\s*\(|fail\s*\(|def test_",line):
                 raise ValueError("Patch removes test/assertion logic; manual review required.")
     if not changed or len(set(changed))>12:
         raise ValueError("Empty or oversized patch.")
