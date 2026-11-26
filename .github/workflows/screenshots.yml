@@ -54,18 +54,31 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
+      - name: Prepare diagnostics directory
+        run: mkdir -p build/ci-diagnostics
+
       - name: Run pilot stage screenshot tests
         id: pilot
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatPilotStageShotTest' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' --tests 'com.example.ui.screens.SourceGenreVisualShotTest' --tests 'com.example.ui.screens.ExploreTabsShotTest' --tests 'com.example.ui.screens.HomeAndDockShotTest' --tests 'com.example.ui.screens.RedesignShotTest' --tests 'com.example.ui.screens.RealContentShotTest' --tests 'com.example.ui.screens.RealContentNarrowShotTest' --tests 'com.example.ui.screens.RealContentWideShotTest' --tests 'com.example.ui.screens.HomeToSessionNavigationTest' --tests 'com.example.ui.screens.SessionPlayerIndexLabelTest' --tests 'com.example.ui.screens.ScreenCoverageShotTest' --tests 'com.example.ui.screens.ScreenCoverageNarrowShotTest' --tests 'com.example.ui.screens.ScreenCoverageVoiceExploreTest' -i
+        env:
+          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
+        run: |
+          ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatPilotStageShotTest' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' --tests 'com.example.ui.screens.SourceGenreVisualShotTest' --tests 'com.example.ui.screens.ExploreTabsShotTest' --tests 'com.example.ui.screens.HomeAndDockShotTest' --tests 'com.example.ui.screens.RedesignShotTest' --tests 'com.example.ui.screens.RealContentShotTest' --tests 'com.example.ui.screens.RealContentNarrowShotTest' --tests 'com.example.ui.screens.RealContentWideShotTest' --tests 'com.example.ui.screens.HomeToSessionNavigationTest' --tests 'com.example.ui.screens.SessionPlayerIndexLabelTest' --tests 'com.example.ui.screens.ScreenCoverageShotTest' --tests 'com.example.ui.screens.ScreenCoverageNarrowShotTest' --tests 'com.example.ui.screens.ScreenCoverageVoiceExploreTest' -i 2>&1 | tee -a "$CI_DIAGNOSTIC_LOG"
+          status=${PIPESTATUS[0]}
+          exit "$status"
 
       - name: Run legacy beat card screenshot tests
         id: legacy
         if: always()
         env:
           BEAT_SCREENSHOTS: "1"
-        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotResumeStartsAtReachedStage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotFinishedFlowReopensAtRecall' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotStageAdvanceCheckpoints' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotMediaQuizReportsFirstChoiceOnce' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
+        env:
+          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
+        run: |
+          ./gradlew --no-daemon testDebugUnitTest --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' --tests 'com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotResumeStartsAtReachedStage' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotFinishedFlowReopensAtRecall' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotStageAdvanceCheckpoints' --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotMediaQuizReportsFirstChoiceOnce' --tests 'com.example.ui.theme.LauncherIconRenderTest' -i 2>&1 | tee -a "$CI_DIAGNOSTIC_LOG"
+          status=${PIPESTATUS[0]}
+          exit "$status"
 
       - name: Upload beat card screenshots
         if: always()
@@ -82,6 +95,18 @@ jobs:
         with:
           name: screenshot-test-results
           path: app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+
+      - name: Generate failure diagnosis
+        if: always()
+        run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
+
+      - name: Upload CI diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diagnostics
+          path: build/ci-diagnostics/
           if-no-files-found: warn
 
       - name: Enforce test outcomes
