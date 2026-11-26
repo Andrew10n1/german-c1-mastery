@@ -31,16 +31,38 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         // Two bounded 60-second requests cannot legitimately outlive this margin.
         // A killed process leaves a terminal fallback, never an automatic retry.
         dao.expireAbandonedGeneration(now - 5 * 60_000L)
-        dao.forDay(epochDay)?.let { return it }
         require(requestedMinutes in 5..60)
-        val plan = AuthenticLessonEngine.todaysLesson(
-            missions, focusSkills, weakPillars, epochDay, requestedMinutes
-        ) ?: return null
-        val mission = missions.first { it.id == plan.missionId }
-        val lessonId = lessonKey(epochDay, mission.id)
+        val existing = dao.forDay(epochDay)
+        val existingStages = existing?.let { dao.stages(it.lessonId) }.orEmpty()
+        if (existing != null && existingStages.size == SessionPhase.LOOP.size) return existing
+
+        val existingMission = existing?.let { row -> missions.firstOrNull { it.id == row.resourceId } }
+        val plan = if (existingMission != null) {
+            AuthenticLessonEngine.assembleFromMission(existingMission, epochDay, requestedMinutes)
+        } else {
+            if (existing != null) return existing
+            AuthenticLessonEngine.todaysLesson(missions, focusSkills, weakPillars, epochDay, requestedMinutes)
+                ?: return null
+        }
+        val mission = missions.firstOrNull { it.id == plan.missionId } ?: return existing
+        val lessonId = existing?.lessonId ?: lessonKey(epochDay, mission.id)
+        val frozenBrief = existing?.let {
+            runCatching { JSONObject(it.validatedPayloadJson).optString("learnerBrief", learnerBrief) }
+                .getOrDefault(learnerBrief)
+        } ?: learnerBrief
+        val completedLegacyOrdinals = mapOf(0 to 1, 1 to 4, 2 to 2)
+        val migratedProgress = existingStages.any { it.status == "COMPLETED" }
         val stages = plan.beats.mapIndexed { index, beat ->
             val prompt = beat.adaptiveProductionPrompts.firstOrNull()
-            val skill = prompt?.skill ?: beat.primarySkill()
+            val previous = existingStages.firstOrNull {
+                it.status == "COMPLETED" && completedLegacyOrdinals[it.ordinal] == index
+            }
+            val skill = previous?.skillId ?: (prompt?.skill ?: beat.primarySkill()).id
+            val stageId = previous?.stageId ?: if (existing == null) {
+                lessonId + "_stage_" + index
+            } else {
+                lessonId + "_v2_stage_" + index
+            }
             val payload = JSONObject().apply {
                 put("titleDe", prompt?.titleDe ?: beat.title)
                 put("contextDe", if (beat.sessionPhase == SessionPhase.RETAIN) "" else
@@ -50,19 +72,43 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
                 put("objectiveDe", prompt?.targetObjectiveDe ?: beat.controllerReason)
                 put("provenance", "ORIGINAL_REPOSITORY_TASK")
                 put("playableDurationSeconds", beat.playableDurationSeconds ?: beat.estimatedMinutes * 60)
+                put("journeyVersion", 2)
             }.toString()
             AuthenticLessonStageEntity(
-                stageId = "${lessonId}_stage_$index", lessonId = lessonId, ordinal = index,
-                skillId = skill.id, estimatedMinutes = beat.estimatedMinutes,
-                status = "PENDING", payloadJson = payload, evidenceObservationId = null, completedAt = null
+                stageId = stageId, lessonId = lessonId, ordinal = index,
+                skillId = skill, estimatedMinutes = beat.estimatedMinutes,
+                status = if (previous != null) "COMPLETED" else "PENDING",
+                payloadJson = payload,
+                evidenceObservationId = previous?.evidenceObservationId,
+                completedAt = previous?.completedAt
             )
         }
+        val config = JSONObject()
+            .put("learnerBrief", frozenBrief)
+            .put("requestedMinutes", requestedMinutes)
+            .put("journeyVersion", 2)
+            .toString()
+
+        if (existing != null) {
+            // Old three-step lessons used ordinal 0=reading, 1=production,
+            // 2=collocation precision. Preserve only completed evidence and map
+            // it to the equivalent new stages; an active, unscored task is retried.
+            dao.replaceStagesForJourneyVersion(
+                lessonId = lessonId,
+                replacement = stages,
+                state = if (migratedProgress) "FAILED" else "NOT_REQUESTED",
+                error = if (migratedProgress) "Journey upgraded to seven stages; scored legacy evidence retained" else null,
+                payload = config,
+                now = now
+            )
+            return dao.get(lessonId)
+        }
+
         return dao.ensureLesson(
-            AuthenticLessonEntity(lessonId, mission.id, epochDay, fingerprint(learnerBrief),
+            AuthenticLessonEntity(lessonId, mission.id, epochDay, fingerprint(frozenBrief),
                 mission.title, mission.externalUrl,
                 "Original repository tasks. External media provenance must be checked independently.",
-                "NOT_REQUESTED", null, JSONObject().put("learnerBrief", learnerBrief)
-                    .put("requestedMinutes", plan.requestedMinutes).toString(), now, now),
+                "NOT_REQUESTED", null, config, now, now),
             stages
         )
     }
