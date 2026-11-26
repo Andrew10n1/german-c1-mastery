@@ -48,6 +48,16 @@ class C1AssessmentRubricTest {
         assertTrue(C1ContrastModules.validate())
     }
     @Test
+    fun `writing production rubric includes naturalness as an explicit dimension`() {
+        assertEquals(
+            listOf("grammar", "lexicalRange", "coherence", "taskAchievement", "naturalness"),
+            C1AssessmentRubric.productionDimensionsFor(com.example.domain.model.C1SkillDomain.WRITING)
+        )
+        assertTrue(C1AssessmentRubric.NATURALNESS_DESCRIPTOR.contains("idiomatic collocations"))
+        assertEquals("c1-assessment-rubric-v2", C1AssessmentRubric.VERSION)
+    }
+
+    @Test
     fun `human rating loader and comparison report compute synthetic correlation and MAE`() {
         val header = "sample_id,rater_id,task_achievement,interaction,coherence,lexical_range,grammar,fluency,pronunciation,overall"
         val ratings = HumanC1RatingCsv.load(
@@ -66,7 +76,7 @@ class C1AssessmentRubricTest {
         assertEquals(3, report.pairedSampleCount)
         assertEquals(1.0, report.pearsonCorrelation!!, 0.0001)
         assertEquals(0.0, report.meanAbsoluteError, 0.0001)
-        assertEquals(C1AssessmentRubric.VERSION, "c1-assessment-rubric-v1")
+        assertEquals("c1-assessment-rubric-v2", C1AssessmentRubric.VERSION)
     }
 
     @Test
