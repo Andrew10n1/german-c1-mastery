@@ -43,7 +43,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Test CI diagnostics utility
-        run: python3 scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh
+        run: python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && bash -n scripts/ci-gradle-retry.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
@@ -59,7 +59,7 @@ jobs:
       - name: Run unit tests, lint, and androidTest compile gate
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
-        run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+        run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
 
       - name: Generate failure diagnosis
         if: always()
