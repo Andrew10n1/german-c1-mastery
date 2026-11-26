@@ -11,8 +11,8 @@ import org.junit.Test
 
 /**
  * Phase budgets must actually constrain session composition (not stay metadata):
- * beats of an over-budget phase are cut after the phase's first beat, while the
- * EVPM ranking and curriculum (sector) order of the surviving beats are preserved.
+ * beats respect their phase allocation and the total session cap. The playable
+ * queue follows the pedagogical phase loop while preserving priority within a phase.
  */
 class PhaseBudgetOrderingTest {
 
@@ -43,31 +43,52 @@ class PhaseBudgetOrderingTest {
     }
 
     @Test
-    fun `surviving beats keep their EVPM and sector order - stable filter`() {
+    fun \`phases follow the learning loop while preserving priority within a phase\`() {
         val ordered = listOf(
-            beat("a", SessionPhase.INPUT, 5, ev = 90f),
-            beat("b", SessionPhase.LISTEN, 4, ev = 50f),
-            beat("c", SessionPhase.INPUT, 4, ev = 40f), // fits (5+4 <= 10)
-            beat("d", SessionPhase.RETAIN, 9, ev = 10f)
+            beat("listen", SessionPhase.LISTEN, 4, ev = 50f),
+            beat("input-high", SessionPhase.INPUT, 5, ev = 90f),
+            beat("input-next", SessionPhase.INPUT, 4, ev = 40f),
+            beat("retain", SessionPhase.RETAIN, 3, ev = 10f)
         )
         val kept = StintSequenceOptimizer.applyPhaseBudgets(
             ordered = ordered,
-            budgets = mapOf(SessionPhase.INPUT to 10, SessionPhase.LISTEN to 4, SessionPhase.RETAIN to 9),
-            plannedMinutes = 20
+            budgets = mapOf(
+                SessionPhase.INPUT to 10,
+                SessionPhase.LISTEN to 4,
+                SessionPhase.RETAIN to 3
+            ),
+            plannedMinutes = 22
         )
-        assertEquals(listOf("a", "b", "c", "d"), kept.map { it.id })
+        assertEquals(listOf("input-high", "input-next", "listen", "retain"), kept.map { it.id })
     }
 
     @Test
-    fun `first beat of every phase is always kept so the loop stays complete`() {
-        val ordered = SessionPhase.entries.mapIndexed { i, phase ->
+    fun \`first phase beat cannot exceed the whole session time cap\`() {
+        val ordered = SessionPhase.LOOP.map { phase ->
             beat("only-$phase", phase, 12, ev = 5f)
         }
-        val budgets = SessionPhase.entries.associateWith { 2 }
+        val budgets = SessionPhase.LOOP.associateWith { 2 }
         val kept = StintSequenceOptimizer.applyPhaseBudgets(
             ordered = ordered, budgets = budgets, plannedMinutes = 15
         )
-        assertEquals(SessionPhase.entries.size, kept.size)
+        assertEquals(listOf("only-DISCOVER"), kept.map { it.id })
+        assertTrue(kept.sumOf { it.estimatedMinutes } <= 15)
+    }
+
+    @Test
+    fun \`smaller later phase beat can fit remaining session time\`() {
+        val ordered = listOf(
+            beat("input", SessionPhase.INPUT, 8, ev = 20f),
+            beat("language", SessionPhase.LANGUAGE, 2, ev = 10f),
+            beat("listen", SessionPhase.LISTEN, 4, ev = 5f)
+        )
+        val kept = StintSequenceOptimizer.applyPhaseBudgets(
+            ordered,
+            mapOf(SessionPhase.INPUT to 8, SessionPhase.LANGUAGE to 3, SessionPhase.LISTEN to 4),
+            plannedMinutes = 10
+        )
+        assertEquals(listOf("input", "language"), kept.map { it.id })
+        assertEquals(10, kept.sumOf { it.estimatedMinutes })
     }
 
     @Test
@@ -78,11 +99,10 @@ class PhaseBudgetOrderingTest {
             listOf("b"),
             StintSequenceOptimizer.applyPhaseBudgets(ordered, emptyMap(), 15).map { it.id }
         )
-        assertEquals(
-            ordered,
+        assertTrue(
             StintSequenceOptimizer.applyPhaseBudgets(
                 ordered, SessionPhase.entries.associateWith { 0 }, 15
-            )
+            ).isEmpty()
         )
         // An unphased beat is never cut by budgets.
         assertEquals(
