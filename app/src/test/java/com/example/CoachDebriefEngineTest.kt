@@ -68,6 +68,16 @@ class CoachDebriefEngineTest {
         assertTrue(d.plan.any { it.headlineDe.contains("nicht unnötig wiederholen") })
     }
 
+    @Test fun `repeated grammar weakness does not trigger listening remediation`() {
+        val obs = listOf(
+            CoachObservation(C1SkillDomain.GRAMMAR, 54, noteDe = "Nebensatzstellung unsicher"),
+            CoachObservation(C1SkillDomain.GRAMMAR, 59, noteDe = "Verbendstellung erneut unsicher")
+        )
+        val d = CoachDebriefEngine.build("Session", 35, obs)
+        assertTrue(d.plan.any { it.kind.name == "TARGETED_SKILL_PRACTICE" && it.headlineDe.contains("Grammatik") })
+        assertFalse(d.plan.any { it.kind.name == "DEEPEN_LISTENING" })
+    }
+
     @Test fun `learner response adjusts plan without losing data`() {
         val obs = listOf(CoachObservation(C1SkillDomain.LISTENING, 55))
         val d = CoachDebriefEngine.build("Session", 35, obs)
