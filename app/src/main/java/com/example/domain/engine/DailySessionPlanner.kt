@@ -138,13 +138,13 @@ object DailySessionPlanner {
         SessionPhase.RETAIN to 3
     )
 
-    /** 15-min complete short loop: Input → Learn → Produce → Feedback → Retrieve. */
+    /** 15-min compressed loop; every one of the seven learner actions remains present. */
     private val QUICK_BUDGET = mapOf(
         SessionPhase.DISCOVER to 1,
-        SessionPhase.INPUT to 4,
-        SessionPhase.LANGUAGE to 3,
-        SessionPhase.LISTEN to 0,
-        SessionPhase.PRODUCE to 4,
+        SessionPhase.INPUT to 3,
+        SessionPhase.LANGUAGE to 2,
+        SessionPhase.LISTEN to 3,
+        SessionPhase.PRODUCE to 3,
         SessionPhase.REFINE to 2,
         SessionPhase.RETAIN to 1
     )
@@ -237,17 +237,20 @@ object DailySessionPlanner {
             PROFILE_BUDGETS[profile] ?: STANDARD_BUDGET
         }
         if (targetMinutes == SessionDuration.QUICK_15.minutes) return QUICK_BUDGET
-        if (targetMinutes == SessionDuration.STANDARD_35.minutes) return source
-
-        // Scale the selected profile's shape to the exact requested duration.
-        // Largest fractional remainders receive the final minutes deterministically.
         val sourceTotal = source.values.sum().coerceAtLeast(1)
+
+        // Seven genuine phases need at least one minute each. Under seven minutes
+        // the planner can only report the available partial allocation honestly.
+        val minimumPerPhase = if (targetMinutes >= SessionPhase.LOOP.size) 1 else 0
+        val distributable = targetMinutes - minimumPerPhase * SessionPhase.LOOP.size
         val exact = SessionPhase.LOOP.associateWith { phase ->
-            (source.getValueOrDefault(phase).toDouble() * targetMinutes / sourceTotal)
+            source.getValueOrDefault(phase).toDouble() * distributable / sourceTotal
         }
-        val scaled = exact.mapValues { (_, value) -> kotlin.math.floor(value).toInt() }.toMutableMap()
+        val scaled = exact.mapValues { (_, value) ->
+            kotlin.math.floor(value).toInt() + minimumPerPhase
+        }.toMutableMap()
         var remaining = targetMinutes - scaled.values.sum()
-        val remainderOrder = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - scaled.getValue(it) }
+        val remainderOrder = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
         var index = 0
         while (remaining > 0) {
             val phase = remainderOrder[index % remainderOrder.size]
