@@ -5,6 +5,9 @@ import com.example.domain.language.LanguagePackCatalog
 import com.example.domain.language.LanguagePackManifest
 import com.example.domain.language.LanguageTag
 import com.example.domain.language.ProficiencyFramework
+import com.example.domain.language.PlacementAssessmentDescriptor
+import com.example.domain.language.PlacementDimensionDescriptor
+import com.example.domain.language.AssessmentMode
 import com.example.domain.language.ProficiencyLevel
 import com.example.domain.language.SkillDescriptor
 import com.example.domain.language.SkillFamily
@@ -153,6 +156,51 @@ class LanguagePlatformTest {
         }
     }
 
+
+    @Test
+    fun placementAssessmentIsPackDeclaredAndBoundToSupportedSkillsAndLevels() {
+        val assessment = requireNotNull(
+            com.example.domain.language.GermanC1Pack.manifest.placementAssessments.singleOrNull()
+        )
+        assertEquals("cefr", assessment.proficiencyFrameworkId)
+        assertEquals(setOf("B2", "C1"), assessment.targetLevelCodes)
+        assertEquals(12, assessment.minimumTotalResponses)
+        assertEquals(6, assessment.dimensions.size)
+        assertTrue(assessment.dimensions.all { it.minimumItems == 2 })
+        assertTrue(assessment.dimensions.all { it.mode == AssessmentMode.SELECTED_RESPONSE })
+    }
+
+    @Test
+    fun manifestRejectsPlacementAssessmentWithUnknownSkill() {
+        val base = manifest("japanese-assessment", "ja-JP")
+        val invalidAssessment = PlacementAssessmentDescriptor(
+            id = "invalid-placement",
+            version = 1,
+            proficiencyFrameworkId = "course-progress",
+            targetLevelCodes = setOf("foundation"),
+            dimensions = listOf(
+                PlacementDimensionDescriptor(
+                    id = "speaking",
+                    skillId = "unknown-skill",
+                    mode = AssessmentMode.SPOKEN_RESPONSE,
+                    minimumItems = 2,
+                    rubricId = "speaking-rubric-v1"
+                )
+            ),
+            minimumTotalResponses = 2
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            LanguagePackManifest(
+                packId = "japanese-invalid-assessment",
+                packVersion = 1,
+                language = base.language,
+                proficiencyFrameworks = base.proficiencyFrameworks,
+                supportedLevelsByFramework = base.supportedLevelsByFramework,
+                skills = base.skills,
+                placementAssessments = listOf(invalidAssessment)
+            )
+        }
+    }
 
     @Test
     fun existingGermanC1ImplementationIsRegisteredAsAConstrainedPack() {
