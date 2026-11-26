@@ -78,7 +78,7 @@ class ContentTrustGateTest {
 
 
     @Test
-    fun \`audio URLs must use HTTPS and an exact trusted host\`() {
+    fun `audio URLs must use HTTPS and an exact trusted host`() {
         val report = ContentTrustGate.gate(
             emptyList(),
             listOf(
