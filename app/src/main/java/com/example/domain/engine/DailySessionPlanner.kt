@@ -228,17 +228,16 @@ object DailySessionPlanner {
     ): Map<SessionPhase, Int> {
         require(targetMinutes in 1..60) { "Target session duration must be between 1 and 60 minutes." }
 
-        val source = if (duration == SessionDuration.QUICK_15) {
+        // Select the quick-session shape by the exact requested duration. The nearest
+        // named preset is only a compatibility label and must not turn a 20-minute
+        // session into a 15-minute quick loop.
+        val source = if (targetMinutes <= SessionDuration.QUICK_15.minutes) {
             QUICK_BUDGET
         } else {
             PROFILE_BUDGETS[profile] ?: STANDARD_BUDGET
         }
-        if (duration == SessionDuration.QUICK_15 && targetMinutes == SessionDuration.QUICK_15.minutes) {
-            return QUICK_BUDGET
-        }
-        if (duration == SessionDuration.STANDARD_35 && targetMinutes == SessionDuration.STANDARD_35.minutes) {
-            return source
-        }
+        if (targetMinutes == SessionDuration.QUICK_15.minutes) return QUICK_BUDGET
+        if (targetMinutes == SessionDuration.STANDARD_35.minutes) return source
 
         // Scale the selected profile's shape to the exact requested duration.
         // Largest fractional remainders receive the final minutes deterministically.
