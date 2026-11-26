@@ -9,7 +9,7 @@ The script scripts/ci_diagnose.py consumes the preserved Gradle log and JUnit XM
 - diagnostics.md: human-readable failure summary.
 - ai-investigation-prompt.md: bounded instructions for an AI coding agent to investigate the artifact and full logs.
 
-Pattern classifications are deliberately heuristic. The first matching log evidence is not automatically the root cause. Inspect complete logs and reproduce before changing source code.
+Pattern classifications are deliberately heuristic. The first matching log evidence is not automatically the root cause. Inspect complete logs and reproduce before changing source code. The Gradle wrapper records each attempt's elapsed time and exit code, and the diagnostic report extracts these timings for build-performance visibility.
 
 ## CI responsibilities
 - Android CI: unit tests, lint, Android test compilation gate.
