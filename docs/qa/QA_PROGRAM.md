@@ -1,6 +1,8 @@
 # German C1 Mastery QA Programme
 
 ## Scope
+
+Operational failure triage and bounded AI-assisted repair are defined in [RELIABILITY_SYSTEM.md](RELIABILITY_SYSTEM.md). CI workflows preserve Gradle logs and emit diagnostic JSON/Markdown plus an investigation prompt; classification is heuristic and is not root-cause proof.
 This is a verification programme, not proof that any test currently passes. Validate the Android implementation, adaptive planner, content pipeline, AI evaluations, persistence, and device experience. README counts are not execution evidence.
 
 ## Baseline Commands
