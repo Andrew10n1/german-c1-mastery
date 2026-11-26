@@ -232,8 +232,9 @@ class ExampleRobolectricTest {
         assertTrue(updatedSyntaxUnit.puzzleDone)
         assertEquals(2, updatedSyntaxUnit.completedStepsCount)
 
-        // Day-1 profile seeding skips forced RUN_CALIBRATION_SWEEP on entry
-        assertTrue(state.calibrated)
+        // Placement (26 Nov): a fresh profile is NOT calibrated — the measured
+        // placement quiz sets the flag (DiagnosticController.applyPlacementResult).
+        assertFalse(state.calibrated)
         assertEquals(ControllerStrategyMode.PARETO_80_20, state.strategyMode)
         assertNotEquals(DirectiveActionType.RUN_CALIBRATION_SWEEP, state.directive.actionType)
         assertEquals(DirectiveActionType.LAUNCH_REPO_UNIT, state.directive.actionType)

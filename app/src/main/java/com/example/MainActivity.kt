@@ -100,6 +100,7 @@ const val ROUTE_SPEAK = "speak"          // sub-screen: spontaneous speaking pra
 const val ROUTE_EXAM = "exam"
 const val ROUTE_FORTSCHRITT = "fortschritt" // sub-screen: progress detail
 const val ROUTE_AI_TRAINING = "ai_training" // sub-screen: AI drills + Socratic coach
+const val ROUTE_PLACEMENT = "placement"   // sub-screen: pre-course placement quiz
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
@@ -407,6 +408,14 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
+                        val placementPending by viewModel.placementPending.collectAsStateWithLifecycle()
+                        if (placementPending == true) {
+                            // First run: measure before the composer adapts from priors.
+                            com.example.ui.screens.PlacementScreen(
+                                viewModel = viewModel,
+                                onFinished = { /* placementPending flips false via submitPlacement */ }
+                            )
+                        } else {
                         CoachHomeScreen(
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
@@ -424,6 +433,7 @@ fun GermanC1AppRoot(
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             storyArcs = storyArcStates
                         )
+                        }
                     }
 
                     composable(ROUTE_EXPLORE) {
@@ -891,6 +901,13 @@ fun GermanC1AppRoot(
                         LegalDocumentScreen(
                             documentId = document,
                             onBack = { popOrGoHome() }
+                        )
+                    }
+
+                    composable(ROUTE_PLACEMENT) {
+                        com.example.ui.screens.PlacementScreen(
+                            viewModel = viewModel,
+                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) }
                         )
                     }
 

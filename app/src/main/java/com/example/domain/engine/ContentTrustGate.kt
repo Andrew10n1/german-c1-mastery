@@ -1,0 +1,74 @@
+package com.example.domain.engine
+
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1ReadingPassage
+
+/**
+ * Content trust gating (master-spec §2 "No fake links / B1-as-C1 / filler" and the
+ * 26 Nov review: "no provenance filter on the selection path").
+ *
+ * Applied where the session composer builds its content pools, BEFORE selection:
+ * any reading passage or listening mission without verified provenance (a real
+ * named source and, for listening, a direct audio URL on an approved publisher
+ * host) never reaches the selection path. The gate fails closed: items whose
+ * provenance cannot be established are dropped, not trusted by default.
+ */
+object ContentTrustGate {
+
+    /** Publisher hosts vetted by the media audits (25/26 Nov). */
+    private val trustedAudioHosts = setOf(
+        "swr-pd.ard-mcdn.de",
+        "podcast-mp3.dradio.de",
+        "ondemand-mp3.dradio.de",
+        "pdodswr-a.akamaihd.net",
+        "radiodownloaddw-a.akamaihd.net",
+        "download.deutschlandfunk.de",
+        "audio.podigee-cdn.net"
+    )
+
+    data class GateReport(
+        val passedReading: List<C1ReadingPassage>,
+        val passedListening: List<AuthenticListeningMission>,
+        val droppedReading: Int,
+        val droppedListening: Int,
+        val dropReasons: List<String>
+    )
+
+    fun gate(
+        readingPassages: List<C1ReadingPassage>,
+        listeningMissions: List<AuthenticListeningMission>
+    ): GateReport {
+        val reasons = mutableListOf<String>()
+
+        val passedReading = readingPassages.filter { passage ->
+            val ok = passage.source.isNotBlank() &&
+                !passage.source.startsWith("http", ignoreCase = true) &&
+                passage.text.isNotBlank() &&
+                passage.comprehensionTasks.isNotEmpty() &&
+                passage.cefrLevel in setOf("B2", "C1", "B2+", "C1+")
+            if (!ok) reasons += "reading:${passage.id}"
+            ok
+        }
+
+        val passedListening = listeningMissions.filter { mission ->
+            val host = mission.audioUrl.substringAfter("https://")
+                .substringAfter("http://").substringBefore('/')
+            val audioOk = host in trustedAudioHosts
+            val ok = mission.authenticityVerified &&
+                mission.sourceName.isNotBlank() &&
+                audioOk &&
+                mission.transcriptDe.isNotBlank() &&
+                mission.segmentEndSec > mission.segmentStartSec
+            if (!ok) reasons += "listening:${mission.id}(host=$host,verified=${mission.authenticityVerified})"
+            ok
+        }
+
+        return GateReport(
+            passedReading = passedReading,
+            passedListening = passedListening,
+            droppedReading = readingPassages.size - passedReading.size,
+            droppedListening = listeningMissions.size - passedListening.size,
+            dropReasons = reasons
+        )
+    }
+}

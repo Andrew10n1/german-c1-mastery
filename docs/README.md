@@ -12,7 +12,7 @@ This folder is organized by the app's major product and engineering areas. Start
 
 - 46 curriculum units (28 core + 18 expansion), 46 visual lesson decks, 46 listening episodes — every episode with a reviewed transcript, key terms and a live-verified direct audio URL.
 - 53 exam writing prompts, 750 collocations in 10 domains, 10 discussion tracks, roleplay branch scenes in the story player, German TTS on all unit dialogues, and `c1_curriculum_map.json` pinning every unit to C1 grammar topics, language functions and a can-do statement.
-- Known open gap: no measured placement quiz — the adaptive engine starts from default priors (`DiagnosticController.kt:852`). See the traceability row "Placement by skill".
+- Engine (26 Nov, late): measured **placement quiz** seeds per-pillar mastery and gates the first run; **content trust gating** filters unprovenanced readings/listening out of the selection path; **phase budgets** from the daily-session planner now cut over-budget phases in play order (stable EVPM filter). See [the change note](changes/2026-11-26-placement-trust-phase-budgets.md).
 
 ## Guides
 

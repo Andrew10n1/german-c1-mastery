@@ -1,0 +1,219 @@
+{
+  "provenance": {
+    "created": "2026-11-26",
+    "purpose": "Pre-course placement (master-spec §1). Items are hand-authored for this bank; each targets one C1 grammar pillar at a stated difficulty tier. Serves PlacementEngine; no external source claims.",
+    "scoring": "PlacementEngine.score; >=8 answered items set diagnosticCalibrated=true"
+  },
+  "placementItems": [
+    {
+      "id": "plc-nom-1",
+      "pillar": "NOMINALISIERUNG",
+      "difficultyTier": 2,
+      "promptDe": "„Weil man in Lindenau die Arbeitszeit verkürzen wollte, …“ — Nominalisieren Sie den Nebensatz im Stil einer Verwaltungsmitteilung.",
+      "options": [
+        "… erfolgte die Verkürzung der Arbeitszeit.",
+        "… verkürzte man die Arbeitszeit.",
+        "… war es so, dass die Arbeitszeit kürzer wurde.",
+        "… die Arbeitszeit war verkürzt worden."
+      ],
+      "correctIndex": 0,
+      "explanationDe": "C1-typisch ist die Nominalisierung mit -ung plus Passiv/Nominalstil; die anderen Varianten bleiben verbal bzw. umgangssprachlich."
+    },
+    {
+      "id": "plc-nom-2",
+      "pillar": "NOMINALISIERUNG",
+      "difficultyTier": 3,
+      "promptDe": "„Da die Personalleitung entlastet war, …“ — Welche Nominalgruppe ist am wenigsten markiert?",
+      "options": [
+        "die Entlastung der Personalleitung",
+        "das Entlastetsein der Personalleitung",
+        "die entlastete Personalleitung",
+        "Personalleitung, die entlastet war"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Genitivattribut mit -ung-Nominalisierung ist der Standard in amtlichen Texten."
+    },
+    {
+      "id": "plc-nom-3",
+      "pillar": "NOMINALISIERUNG",
+      "difficultyTier": 4,
+      "promptDe": "In einem Gutachten: „Obwohl die Ergebnisse widersprüchlich sind, …“ — hochstilgerechte Nominalisierung?",
+      "options": [
+        "… bleiben die Ergebnisse trotz ihrer Widersprüchlichkeit bestehen.",
+        "… sind die Ergebnisse trotz, dass sie widersprüchlich sind, vorhanden.",
+        "… hat man widersprüchliche Ergebnisse, trotzdem.",
+        "… die Ergebnisse bleiben, obgleich widersprüchlich, erhalten."
+      ],
+      "correctIndex": 0,
+      "explanationDe": "trotz + Nominalisierung (Widersprüchlichkeit) ist die gutachterliche Konvention."
+    },
+    {
+      "id": "plc-satz-1",
+      "pillar": "SATZGEFUEGE",
+      "difficultyTier": 2,
+      "promptDe": "„Die Stadt testet ein Modell. Die Beschäftigten arbeiten vier Tage.“ — Zusammenziehen im konzessiven Nebensatz:",
+      "options": [
+        "Obwohl die Beschäftigten nur vier Tage arbeiten, testet die Stadt ein Modell.",
+        "Während die Stadt ein Modell testet, arbeiten Beschäftigte vier Tage, sondern.",
+        "Die Stadt testet ein Modell, dabei arbeiten vier Tage die Beschäftigten.",
+        "Damit die Stadt ein Modell testet, arbeiten vier Tage."
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Konzessiver Nebensatz mit obwohl + korrekter Satzklammer; die anderen verletzen Wortstellung oder Konnektor."
+    },
+    {
+      "id": "plc-satz-2",
+      "pillar": "SATZGEFUEGE",
+      "difficultyTier": 3,
+      "promptDe": "„Die Bilanz fällt uneinheitlich aus. Die Personalleitung spricht von Entlastung.“ — welche partizipiale Verknüpfung:",
+      "options": [
+        "Die Bilanz fällt uneinheitlich aus, wobei die Personalleitung von Entlastung spricht.",
+        "Die Bilanz fällt uneinheitlich aus, sprechend die Personalleitung von Entlastung.",
+        "Die Bilanz, uneinheitlich ausfallend, spricht von Entlastung die Personalleitung.",
+        "Die Bilanz fällt aus, und zwar uneinheitlich, deshalb spricht die Personalleitung von Entlastung."
+      ],
+      "correctIndex": 0,
+      "explanationDe": "wobei leitet einen beiläufigen Nebensatz an — nur diese Variante ist korrekt verbunden."
+    },
+    {
+      "id": "plc-modal-1",
+      "pillar": "MODALPARTIKELN",
+      "difficultyTier": 2,
+      "promptDe": "„Die Einführung kommt ___ gut an.“ — Welche Modalpartikel drückt Überraschung aus?",
+      "options": [
+        "wohl",
+        "doch",
+        "ja",
+        "etwa"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "doch signalisiert (positive) Überraschung; ja bestätigt Bekanntes, etwa stellt verneinende Fragen."
+    },
+    {
+      "id": "plc-modal-2",
+      "pillar": "MODALPARTIKELN",
+      "difficultyTier": 4,
+      "promptDe": "In einer Diskussion: „Das ist ___ keine Frage der Kosten, sondern der Haltung.“ — absichernde Modalpartikel:",
+      "options": [
+        "ja",
+        "doch mal",
+        "dennoch",
+        "allerdings"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "ja markiert hier das Selbstverständliche/Gemeinsame als Diskussionsgrundlage."
+    },
+    {
+      "id": "plc-rhet-1",
+      "pillar": "RHETORIK",
+      "difficultyTier": 2,
+      "promptDe": "Ein Talkgast beginnt: „Man könnte ja meinen, vier Tage reichten. Weit gefehlt.“ — Welche Funktion hat das?",
+      "options": [
+        "Konzessive Gegenthese als Kontrastfolie",
+        "Reine Informationsfrage",
+        "Abschwächung der eigenen These",
+        "Zeitliche Einordnung"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Die vermeintliche Gegenthese wird aufgebaut, um sie zu widerlegen — klassisches konzessives Verfahren."
+    },
+    {
+      "id": "plc-rhet-2",
+      "pillar": "RHETORIK",
+      "difficultyTier": 3,
+      "promptDe": "„Je länger das Pilotprojekt läuft, desto deutlicher zeigt sich …“ — welcher stilistische Mechanismus?",
+      "options": [
+        "Korrelative Steigerung mit je … desto",
+        "Ironische Untertreibung",
+        "Metaphorischer Rückbezug",
+        "Epipher"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "je … desto ist eine Korrelation mit gesteigerter Aussage, rhetorisch ein Steigerungsmuster."
+    },
+    {
+      "id": "plc-konj-1",
+      "pillar": "KONJUNKTIV",
+      "difficultyTier": 2,
+      "promptDe": "„Die Personalleitung sagte, die Beschäftigten ___ weniger krank.“ — Indirekte Rede:",
+      "options": [
+        "sei",
+        "sind",
+        "wären gewesen",
+        "haben gewesen"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Konjunktiv I (sei) ist die Standardform der indirekten Rede in Nachrichten."
+    },
+    {
+      "id": "plc-konj-2",
+      "pillar": "KONJUNKTIV",
+      "difficultyTier": 3,
+      "promptDe": "„Wenn die Verwaltung das Personal nicht umorganisierte, ___ das Bürgerbüro schließen müssen.“ — irreale Bedingung:",
+      "options": [
+        "müsste",
+        "muss",
+        "musste",
+        "würde müssen"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Irreale Bedingung in der Vergangenheitsform verlangt Konjunktiv II (müsste)."
+    },
+    {
+      "id": "plc-konj-3",
+      "pillar": "KONJUNKTIV",
+      "difficultyTier": 4,
+      "promptDe": "„Es ___ schon sein, dass Pilotprojekte scheitern.“ — Konzessiv-Konjunktiv II mit absichernder Absicherung:",
+      "options": [
+        "möchte",
+        "könnte",
+        "mag",
+        "wollte"
+      ],
+      "correctIndex": 1,
+      "explanationDe": "könnte sein, dass … gibt ein Zugeständnis ab, ohne die eigene Position aufzugeben."
+    },
+    {
+      "id": "plc-nv-1",
+      "pillar": "NOMEN_VERB",
+      "difficultyTier": 2,
+      "promptDe": "Welche Kollokation ist korrekt?",
+      "options": [
+        "eine Entscheidung treffen",
+        "eine Entscheidung machen",
+        "eine Entscheidung nehmen",
+        "eine Entscheidung geben"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Entscheidungen trifft man; make/geben/nehmen sind Interferenzfehler."
+    },
+    {
+      "id": "plc-nv-2",
+      "pillar": "NOMEN_VERB",
+      "difficultyTier": 3,
+      "promptDe": "In einer Besprechung: „Wir ___ die Ergebnisse in Betracht.“",
+      "options": [
+        "ziehen",
+        "nehmen",
+        "setzen",
+        "stellen"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "etwas in Betracht ziehen ist die feste Verbindung."
+    },
+    {
+      "id": "plc-nv-3",
+      "pillar": "NOMEN_VERB",
+      "difficultyTier": 4,
+      "promptDe": "Amtsdeutsch: „Dem Antrag wird ___ entsprochen.“",
+      "options": [
+        "stattgebend",
+        "entsprechenden",
+        "stattgegeben",
+        "zugestimmt gebend"
+      ],
+      "correctIndex": 2,
+      "explanationDe": "Dem Antrag wird stattgegeben — festes Passiv der Verwaltungsprache."
+    }
+  ]
+}

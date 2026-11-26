@@ -76,6 +76,10 @@ object StintSequenceOptimizer {
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         evpmMultipliers: Map<String, Float> = emptyMap()
     ): OptimizedStintPlan {
+        // Content trust gating: untrusted provenance never reaches the selection path.
+        val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
+        val readingPassages = trust.passedReading
+        val authenticListeningMissions = trust.passedListening
         // §7.19: an answered coach debrief can shrink/stretch the session and
         // re-weight skills ("mehr Sprechen" really adds speaking beats).
         val effectiveGoalMinutes = (dailyGoalMinutes + coachAdjustments.goalMinutesDelta).coerceIn(5, 45)
@@ -977,18 +981,56 @@ object StintSequenceOptimizer {
         )
 
         // Assign each beat the phase its content naturally belongs to (§7.9 activity
-        // layouts): a listening beat is labeled HÖREN, a writing beat PRODUZIEREN.
-        // Play order stays the optimizer's EVPM ranking — phases are metadata only and
-        // never change ordering. Media immersion opens the loop as DISCOVER (curiosity
-        // before analysis, §7.9), so the phases reproduce the full
-        // Discover → Input → Language → Listen → Produce → Refine → Retain loop.
-        return ordered.map { beat ->
+        // layouts), then APPLY the blueprint's phase budgets: beats of an over-budget
+        // phase are cut (each phase's first beat always stays, so the loop stays
+        // represented). The cut is a stable filter — EVPM ranking and the ascending
+        // sector (curriculum) order of the surviving beats are preserved, since
+        // curriculum coherence outranks re-sorting beats across sectors.
+        val phased = ordered.map { beat -> beat.copy(sessionPhase = naturalPhase(beat)) }
+        return applyPhaseBudgets(
+            ordered = phased,
+            budgets = blueprint.phases.associate { it.phase to it.minutes },
+            plannedMinutes = effectiveGoalMinutes
+        ).map { beat ->
             beat.copy(
-                sessionPhase = naturalPhase(beat),
                 sessionProfileId = blueprint.profile.id,
                 sessionObjectiveDe = blueprint.objectiveDe,
                 sessionAnchorId = anchorId
             )
+        }
+    }
+
+    /**
+     * Enforce the planner's phase budgets on the ordered queue: keep each phase's
+     * beats while their cumulative estimatedMinutes fits the phase's budgeted share
+     * of plannedMinutes; the first beat of an over-budget phase is always kept (the
+     * phase is represented), the rest is cut. Dropped beats return the next run with
+     * fresh EVPM evidence. Pre-stamped copy fields are preserved.
+     */
+    internal fun applyPhaseBudgets(
+        ordered: List<DailySessionBeat>,
+        budgets: Map<SessionPhase, Int>,
+        plannedMinutes: Int
+    ): List<DailySessionBeat> {
+        if (budgets.isEmpty()) return ordered
+        if (budgets.values.all { it <= 0 }) return ordered
+        val spent = mutableMapOf<SessionPhase, Int>()
+        val seenPhase = mutableSetOf<SessionPhase>()
+        return ordered.filter { beat ->
+            val phase = beat.sessionPhase ?: return@filter true // unphased beats keep EVPM order
+            // Budgets from DailySessionPlanner.phaseBudgets are already in minutes for
+            // the requested session duration — no rescaling.
+            val budget = budgets[phase] ?: 0
+            val used = spent[phase] ?: 0
+            val first = seenPhase.add(phase)
+            // First beat of a phase is always kept (the phase stays represented);
+            // every following beat must fit inside the phase's minutes entirely.
+            if (first || used + beat.estimatedMinutes <= budget) {
+                spent[phase] = used + beat.estimatedMinutes
+                true
+            } else {
+                false
+            }
         }
     }
 

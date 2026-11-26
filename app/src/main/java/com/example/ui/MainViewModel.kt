@@ -33,6 +33,7 @@ import com.example.domain.engine.CoachDebriefCodec
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.PlacementEngine
 import com.example.domain.engine.ProgressionReportEngine
 import com.example.domain.engine.ProgressionReportMapper
 import com.example.domain.engine.SessionQueueEditor
@@ -373,7 +374,35 @@ class MainViewModel internal constructor(
     private val evpmPredictionState = MutableStateFlow<List<ControllerDecisionRecordEntity>>(emptyList())
     private val _storyArcStates = MutableStateFlow<List<com.example.domain.engine.StoryArcState>>(emptyList())
     val storyArcStates: StateFlow<List<com.example.domain.engine.StoryArcState>> = _storyArcStates
+
+    // Pre-course placement (§1): pending until a measured placement sets the flag.
+    private val _placementPending = MutableStateFlow<Boolean?>(null) // null = loading
+    val placementPending: StateFlow<Boolean?> = _placementPending.asStateFlow()
+    private val _placementItems = MutableStateFlow<List<PlacementEngine.PlacementItem>>(emptyList())
+    val placementItems: StateFlow<List<PlacementEngine.PlacementItem>> = _placementItems.asStateFlow()
+    private val _placementResult = MutableStateFlow<PlacementEngine.PlacementResult?>(null)
+    val placementResult: StateFlow<PlacementEngine.PlacementResult?> = _placementResult.asStateFlow()
+
+    /** Whether a measured placement has been completed (null while loading). */
+    fun isPlacementPending(): StateFlow<Boolean?> = placementPending
+
+    /** Submit the completed placement: score, persist starting mastery, set calibrated. */
+    fun submitPlacement(answers: List<PlacementEngine.PlacementAnswer>) {
+        viewModelScope.launch {
+            val result = PlacementEngine.score(answers)
+            diagnosticController.applyPlacementResult(result)
+            _placementResult.value = result
+            _placementPending.value = !result.calibrated
+        }
+    }
+
     init {
+        viewModelScope.launch {
+            _placementPending.value = diagnosticController.isPlacementPending()
+            _placementItems.value = runCatching {
+                com.example.data.curriculum.PlacementBankLoader.load(getApplication())
+            }.getOrDefault(emptyList())
+        }
         viewModelScope.launch {
             diagnosticController.observeEvpmPredictions().collect { evpmPredictionState.value = it }
         }

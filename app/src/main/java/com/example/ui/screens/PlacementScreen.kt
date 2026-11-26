@@ -1,0 +1,116 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.domain.engine.PlacementEngine
+import com.example.ui.MainViewModel
+
+/**
+ * Pre-course placement (master-spec §1). Short adaptive-feeling quiz over the six C1
+ * pillars; the result seeds real starting mastery and sets diagnosticCalibrated, so
+ * the session composer adapts from a measurement instead of fixed priors.
+ */
+@Composable
+fun PlacementScreen(
+    viewModel: MainViewModel,
+    onFinished: () -> Unit
+) {
+    val items by viewModel.placementItems.collectAsState()
+    val result by viewModel.placementResult.collectAsState()
+
+    val r = result
+    if (r != null) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(32.dp))
+            Text("Deine Einstufung", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                r.cefrBandDe,
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                "Gesamt: ${r.overallMastery.toInt()} / 100",
+                style = MaterialTheme.typography.bodyLarge
+            )
+            if (!r.calibrated) {
+                Text(
+                    "Es wurden zu wenige Aufgaben beantwortet, um die Lehrpfade sicher einzustellen. Die App bleibt vorsichtig und passt sich im Lernen weiter an.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            r.placedPillars.forEach { p ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(p.pillar.name.lowercase().replaceFirstChar { it.uppercase() })
+                    Text("${p.masteryScore.toInt()} / 100")
+                }
+            }
+            Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) {
+                Text("Lernen beginnen")
+            }
+        }
+        return
+    }
+
+    var index by remember { mutableStateOf(0) }
+    val answers = remember { mutableStateListOf<PlacementEngine.PlacementAnswer>() }
+
+    if (items.isEmpty()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    val item = items[index]
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        LinearProgressIndicator(
+            progress = { (index + 1f) / items.size },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Text(
+            "Einstufung · Aufgabe ${index + 1} von ${items.size}",
+            style = MaterialTheme.typography.labelMedium
+        )
+        Text(item.promptDe, style = MaterialTheme.typography.titleMedium)
+        item.options.forEachIndexed { i, option ->
+            OutlinedButton(
+                onClick = {
+                    answers += PlacementEngine.PlacementAnswer(
+                        itemId = item.id,
+                        pillar = item.pillar,
+                        difficultyTier = item.difficultyTier,
+                        correct = i == item.correctIndex
+                    )
+                    if (index + 1 < items.size) index++ else viewModel.submitPlacement(answers.toList())
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(option) }
+        }
+        Text(
+            "Diese Einstufung startet die Lehrpfade auf deinem echten Niveau — sie zählt nicht als Bewertung.",
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
+}

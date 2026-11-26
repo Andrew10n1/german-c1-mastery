@@ -805,7 +805,7 @@ class DiagnosticController(
         if (existingPillars.isEmpty()) {
             // Day-1 Profile Seeding (Zero Initial Assessment): initialized from known B2+->C1 learner priors
             val initialPillars = C1Pillar.entries.map { pillar ->
-                val (baseScore, initSigma) = when (pillar) {
+                val (baseScore, initSigma) = placementPriors[pillar] ?: when (pillar) {
                     C1Pillar.NOMINALISIERUNG -> 48f to 20f
                     C1Pillar.SATZGEFUEGE -> 45f to 18f
                     C1Pillar.MODALPARTIKELN -> 46f to 18f
@@ -839,6 +839,8 @@ class DiagnosticController(
         recalibrateIrt()
 
         val existingConfig = dao.getControllerConfigOnce()
+        // diagnosticCalibrated stays FALSE on first run: the placement quiz must set
+        // it after a real measurement (applyPlacementResult). No unconditional true.
         if (existingConfig == null) {
             dao.upsertControllerConfig(
                 ControllerConfigEntity(
@@ -849,14 +851,54 @@ class DiagnosticController(
                     streakDays = 0,
                     totalXp = 0,
                     lastActiveEpochDay = currentEpochDay(),
-                    diagnosticCalibrated = true,
+                    diagnosticCalibrated = false,
                     selectedContextTrackId = CONTEXT_TRACK_AUTO
                 )
             )
-        } else if (!existingConfig.diagnosticCalibrated) {
-            dao.upsertControllerConfig(existingConfig.copy(diagnosticCalibrated = true))
         }
     }
+
+    /** Same Day-1 priors the placement engine uses, shared for consistency. */
+    private val placementPriors: Map<C1Pillar, Pair<Float, Float>> = mapOf(
+        C1Pillar.NOMINALISIERUNG to (48f to 20f),
+        C1Pillar.SATZGEFUEGE to (45f to 18f),
+        C1Pillar.MODALPARTIKELN to (46f to 18f),
+        C1Pillar.RHETORIK to (49f to 17f),
+        C1Pillar.KONJUNKTIV to (54f to 16f),
+        C1Pillar.NOMEN_VERB to (56f to 15f)
+    )
+
+    /**
+     * Apply a completed placement: write the measured starting mastery per pillar
+     * and mark the controller calibrated. Called once from the placement screen
+     * after PlacementEngine.score.
+     */
+    suspend fun applyPlacementResult(result: PlacementEngine.PlacementResult) {
+        for (placed in result.placedPillars) {
+            dao.upsertPillarMastery(
+                PillarMasteryEntity(
+                    pillarId = placed.pillar.id,
+                    masteryScore = placed.masteryScore,
+                    confidenceSigma = placed.confidenceSigma,
+                    targetDifficultyTier = placed.targetDifficultyTier,
+                    attemptsCount = 0,
+                    correctCount = 0,
+                    recentStreak = 0,
+                    visualSlidesCompleted = 0,
+                    lastPracticedAt = System.currentTimeMillis()
+                )
+            )
+        }
+        recalibrateIrt()
+        val config = dao.getControllerConfigOnce()
+        if (config != null) {
+            dao.upsertControllerConfig(config.copy(diagnosticCalibrated = result.calibrated))
+        }
+    }
+
+    /** Whether a measured placement has been completed (drives the first-run gate). */
+    suspend fun isPlacementPending(): Boolean =
+        dao.getControllerConfigOnce()?.diagnosticCalibrated != true
 
     private fun C1QuizItem.toAiGeneratedQuizEntity(createdAt: Long) = AiGeneratedQuizEntity(
         id = id,
