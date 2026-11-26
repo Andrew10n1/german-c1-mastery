@@ -140,25 +140,26 @@ object CoachDebriefEngine {
 
         // Build the visible plan only from repeated/cross-session evidence.
         val plan = mutableListOf<CoachPlanItem>()
-        when (worst?.skill) {
-            C1SkillDomain.LISTENING -> plan += CoachPlanItem(
-                CoachPlanKind.DEEPEN_LISTENING, "Hörverstehen gezielt vertiefen",
-                "Kürzeren Audioausschnitt mit natürlichem Tempo wählen und erst nach einem Versuch das Transkript zeigen."
-            )
-            C1SkillDomain.SPEAKING -> plan += CoachPlanItem(
-                CoachPlanKind.MORE_SPONTANEITY, "Mehr spontane Reaktionen",
-                "Weniger vorbereitete Fragen, häufiger unerwartete Gesprächssituationen."
-            )
-            C1SkillDomain.WRITING -> plan += CoachPlanItem(
-                CoachPlanKind.MORE_WRITING, "Schreibkompetenz gezielt vertiefen",
-                "Eine neue Schreibaufgabe mit demselben belegten Schwerpunkt bearbeiten und anschließend überarbeiten."
-            )
-            null -> Unit
-            else -> plan += CoachPlanItem(
-                CoachPlanKind.TARGETED_SKILL_PRACTICE,
-                "${worst.skill.labelDe} gezielt üben",
-                "Wiederholte Beobachtungen zeigen hier einen Schwerpunkt. Die nächste Aufgabe soll genau diese Fähigkeit prüfen, ohne andere Skills daraus abzuleiten."
-            )
+        worst?.let { weak ->
+            when (weak.skill) {
+                C1SkillDomain.LISTENING -> plan += CoachPlanItem(
+                    CoachPlanKind.DEEPEN_LISTENING, "Hörverstehen gezielt vertiefen",
+                    "Kürzeren Audioausschnitt mit natürlichem Tempo wählen und erst nach einem Versuch das Transkript zeigen."
+                )
+                C1SkillDomain.SPEAKING -> plan += CoachPlanItem(
+                    CoachPlanKind.MORE_SPONTANEITY, "Mehr spontane Reaktionen",
+                    "Weniger vorbereitete Fragen, häufiger unerwartete Gesprächssituationen."
+                )
+                C1SkillDomain.WRITING -> plan += CoachPlanItem(
+                    CoachPlanKind.MORE_WRITING, "Schreibkompetenz gezielt vertiefen",
+                    "Eine neue Schreibaufgabe mit demselben belegten Schwerpunkt bearbeiten und anschließend überarbeiten."
+                )
+                else -> plan += CoachPlanItem(
+                    CoachPlanKind.TARGETED_SKILL_PRACTICE,
+                    "${weak.skill.labelDe} gezielt üben",
+                    "Wiederholte Beobachtungen zeigen hier einen Schwerpunkt. Die nächste Aufgabe soll genau diese Fähigkeit prüfen, ohne andere Skills daraus abzuleiten."
+                )
+            }
         }
         if (unresolvedExpressions.isNotEmpty()) {
             plan += CoachPlanItem(
