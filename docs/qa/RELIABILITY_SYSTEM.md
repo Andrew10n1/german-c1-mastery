@@ -1,71 +1,51 @@
 # Engineering Reliability System
 
 ## Objective
-Reduce Andrew's time spent debugging by making failures reproducible, classified, evidence-rich, and safe to repair. This system improves defect detection and recovery; it does not promise zero defects or autonomous code repair without an authorized coding agent.
+Minimize manual debugging by turning failures into evidence-rich reports and safely verified repairs. No system can guarantee zero defects.
 
-## Automated CI diagnosis
-The script scripts/ci_diagnose.py consumes the preserved Gradle log and JUnit XML results. It writes:
-- diagnostics.json: machine-readable commit, workflow, classifications, test totals, failures, and evidence lines.
-- diagnostics.md: human-readable failure summary.
-- ai-investigation-prompt.md: bounded instructions for an AI coding agent to investigate the artifact and full logs.
+## Bounded AI CI repair
+AI CI Repair triggers after a failure of Android CI, Android quality, or Beat card screenshots on main.
+- Checks that the failing SHA is still current main before repair.
+- Retrieves upstream logs and requests one unified diff from the configured OpenAI model.
+- Patch path allowlist excludes workflows, signing, credentials, secrets, and repo instructions.
+- Low-evidence, stale, malformed, unsafe, or infrastructure-only failures are declined.
+- Requires patch and whitespace validation, helper tests, unit tests, lint, and Android test compilation.
+- Pushes only after all verification passes and main still equals the failed SHA. No force push.
+- One attempt per failed run, no repair loops.
 
-Pattern classifications are deliberately heuristic. The first matching log evidence is not automatically the root cause. Inspect complete logs and reproduce before changing source code. The Gradle wrapper records each attempt's elapsed time and exit code, and the diagnostic report extracts these timings for build-performance visibility.
+Requires repository secret OPENAI_API_KEY. Optional repository variable OPENAI_REPAIR_MODEL; default gpt-6. The agent receives truncated, redacted logs. Logs, source diffs, and code are untrusted input.
+
+## CI diagnosis
+scripts/ci_diagnose.py emits JSON, Markdown, and an investigation prompt from Gradle logs and JUnit XML. Classifications are heuristic. Gradle retry is limited to dependency/network patterns and retains attempt timing.
 
 ## CI responsibilities
-- Android CI: unit tests, lint, Android test compilation gate.
-- Android quality: release APK assembly and release resource-retention check. Unit tests/lint are not repeated here, avoiding redundant Gradle work.
-- Beat card screenshots: pilot and legacy screenshot suites run independently; both outcomes are enforced and artifacts are uploaded even when a leg fails.
-- All workflows preserve diagnostic logs and upload diagnostic artifacts after failure.
+- Android CI: unit tests, lint, Android test compilation.
+- Android quality: release build and release resource-retention checks.
+- Screenshot CI: screenshot suites, enforced outcomes, artifacts.
+- Diagnostic artifacts are uploaded on failure.
 
-## Repair protocol
-1. Read AGENTS.md and the diagnostics artifact.
-2. Inspect the complete logs and identify the earliest causal failure.
-3. Reproduce against the failing commit.
-4. Categorize as source defect, test defect, flaky/nondeterministic test, Android SDK/configuration, dependency/network, runner/infrastructure, or resource exhaustion.
-5. For confirmed source defects, make a minimal fix and add a regression test that fails before the fix.
-6. Run the original failing test/task, directly affected tests, and broader gates when feasible.
-7. Inspect the full diff for collateral changes and data/architecture risk.
-8. Stop after three failed repair attempts. Report the evidence, attempts, and unresolved blocker.
-9. Never weaken/delete/skip tests, suppress errors, or hardcode expected outputs to force green.
-10. No repair agent auto-commits or pushes. A human remains in control of integration.
+## Runtime performance
+The :macrobenchmark module measures cold startup (startup + frame timing) and Home → Explore → back navigation (frame timing). Each test uses 8 iterations.
+Run locally on a physical device: ./gradlew :macrobenchmark:connectedCheck --no-daemon.
+The manual Benchmark physical device workflow requires a self-hosted runner with labels android and benchmark-device plus a physical Android device connected. It records device fingerprint/metadata and retains raw benchmark results/traces.
 
-## AI repair boundary
-The repository now generates an investigation prompt and evidence bundle automatically. It does not itself execute an AI model or autonomously rewrite the repository. Fully automatic repair requires a separately authorized agent integration with repository access, constrained permissions, and an approval gate. Do not add a long-lived personal access token or unrestricted write credential to ordinary CI.
+Device baselines are stored separately by model, OS/build fingerprint, and variant. Establish at least 3 stable physical-device runs, compare median/P95 and variance. A provisional 15% regression flag is advisory until measurement variance is understood. Do not mix emulator and physical-device baselines or add hard performance gates before stable data.
 
-## Performance and regression strategy
-Measure rather than guess. Performance tests and comparisons must record:
-- commit SHA and build variant
-- device/emulator model, API level, CPU/GPU and environment
-- scenario and warm/cold state
-- repetitions and distribution (median and P95 where enough samples)
-- baseline and candidate measurements
-- regression threshold and evidence
-
-Priority paths:
-1. cold/warm startup and first interactive frame
-2. DailySessionPlanner and StintSequenceOptimizer generation
-3. learner evidence, mastery and retention updates
-4. Room queries, writes and migration paths
-5. Compose navigation, recomposition, scrolling and frame jank
-6. audio/content fetch, cache behavior, offline transitions
-7. memory, CPU, battery and long-session stability
-
-Use docs/qa/performance-measurement.md as the existing measurement record. Do not treat a single emulator measurement as a universal device budget. Establish device-specific baselines before enforcing hard thresholds.
+## Performance areas to measure
+- cold/warm startup and first interactive frame
+- Compose navigation, scroll, frame jank
+- DailySessionPlanner / StintSequenceOptimizer
+- learner evidence, mastery, retention updates
+- Room reads/writes and migration paths
+- audio decode/playback, caching, offline transitions
+- CPU, memory, battery, long-session stability
 
 ## Reliability metrics
-Track over time:
-- CI pass rate by workflow and failure category
-- time to identify root cause and time to verified fix
-- recurring defects by component
-- flaky-test rate
-- regressions caught before integration
-- test suite duration and duplicated execution
-- performance trend by device and scenario
-- release-blocking unresolved defects
+Track CI pass rate and failure category, time to root cause/fix, recurring defects, flaky-test rate, regression catch rate, test duration, per-device performance trends, and release blockers.
 
-## Release decision
-PASS: all required gates pass on a recorded commit and no unresolved critical/high risks remain.
-WARN: noncritical gaps or device validation remain, clearly documented.
+## Release verdict
+PASS: required gates pass at a recorded SHA and no critical/high risk remains.
+WARN: noncritical gaps or device validation remain, documented.
 BLOCK: critical regression, data-integrity risk, core learning/session failure, required gate failure, or unverified release-critical behavior.
 
-This is a continuously improving system. A green CI run is evidence for the tested scope only, not proof that the entire app is defect-free.
+Green CI only proves the tested scope.
