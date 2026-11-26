@@ -133,7 +133,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 04 Core learning engine (loop)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Discover→…→Adapt loop connects every feature | IMPLEMENTED (26 Nov, code path) | `naturalPhase` maps beat types; `applyPhaseBudgets` now emits the playable queue in `SessionPhase.LOOP` order, preserves EVPM/cognitive priority within each phase, applies per-phase budgets and enforces the exact whole-session minute cap. New tests cover phase order and duration. Latest PR CI has not executed test steps because GitHub assigned no runner; device verification remains pending. |
+| Discover→…→Adapt loop connects every feature | PARTIAL (26 Nov, code path) | Eligible selected activities are now grouped in `SessionPhase.LOOP` order, preserve EVPM/cognitive priority within each phase, receive phase budgets and obey the exact total time cap. However, the optimizer can omit phases when no eligible beat exists; a fallback activity composer that guarantees a complete seven-stage journey is not implemented. Latest PR CI has not executed test steps because GitHub assigned no runner; device verification remains pending. |
 
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
