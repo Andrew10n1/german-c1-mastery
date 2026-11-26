@@ -52,6 +52,15 @@ class DailySessionPlannerTest {
         }
     }
 
+    @Test fun `twenty minute session uses its chosen focus profile rather than quick loop`() {
+        val duration = SessionDuration.fromMinutes(20)
+        val listening = DailySessionPlanner.phaseBudgets(
+            SessionProfile.LISTENING, duration, 20
+        )
+        assertTrue((listening[SessionPhase.LISTEN] ?: 0) > 0)
+        assertEquals(20, listening.values.sum())
+    }
+
     @Test fun `phase budgets honor exact target minutes between presets`() {
         SessionProfile.entries.forEach { profile ->
             listOf(5, 10, 12, 15, 20, 25, 35, 42, 45).forEach { target ->
