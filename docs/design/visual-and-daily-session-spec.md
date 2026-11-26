@@ -115,7 +115,7 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 3.1 | 7-phase loop Discover→Input→Language→Listen→Produce→Refine→Retain + Coach & adapt | IMPLEMENTED (26 Nov code path) | `SessionPhase.LOOP`, `StintSequenceOptimizer.applyPhaseBudgets` groups the actual queue by phase and enforces the whole-session limit; coach debrief is the Adapt stage (§05). Latest PR CI did not receive a runner, so new tests remain unexecuted. |
+| 3.1 | 7-phase loop Discover→Input→Language→Listen→Produce→Refine→Retain + Coach & adapt | PARTIAL (26 Nov code path) | `SessionPhase.LOOP`, `StintSequenceOptimizer.applyPhaseBudgets` groups the actual queue by phase and enforces the whole-session limit; coach debrief is the Adapt stage (§05). Latest PR CI did not receive a runner, so new tests remain unexecuted. |
 | 3.2 | Durations 15/25/35/45/60 with restructured budgets, profiles (reading/listening/speaking/writing/Sprachgefühl/immersion), weekday rhythm | IMPLEMENTED (26 Nov code path) | `SessionDuration`, `SessionProfile`, and exact-minute phase scaling in `DailySessionPlanner.phaseBudgets()` uses the requested duration rather than only the nearest preset; UI still offers 10/15/25/35/45. New tests await a runner. |
 | 3.3 | Infographic lessons: swipeable frames, one idea each, retrieval at the end, 3–6 min | VERIFIED | `ui/screens/VisualLessonDeck.kt`, `ui/components/VisualInfographics.kt` |
 | 3.4 | Session controls: pause, skip-with-reason, hints, replay, immersive header, autosave | VERIFIED | `SessionPlayerScreen.kt` (pause/skip/hint/ETA header); persistence via planner + `MainViewModel.kt` |
