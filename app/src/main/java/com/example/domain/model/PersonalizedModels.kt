@@ -216,4 +216,10 @@ data class SpontaneousCoachingEvaluation(
     val liveTransferChallengeDe: String,
     val dimensionScores: Map<String, Int> = emptyMap(),
     val confidence: Float = 0f
-)
+) {
+    /** Overall speaking evidence averages the shared five production dimensions.
+     *  naturalnessPercent remains separately available for naturalness-specific feedback. */
+    val overallScorePercent: Int
+        get() = if (dimensionScores.isEmpty()) naturalnessPercent
+        else (dimensionScores.values.average() + 0.5).toInt()
+}
