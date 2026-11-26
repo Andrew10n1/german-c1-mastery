@@ -27,10 +27,17 @@ class UnitSessionContentIntegrityTest {
             val id = units.getJSONObject(i).getString("id")
             val d = decks.getJSONObject(id)
             val mc = d.getJSONObject("microCheck")
+            assertTrue("$id: micro-check has an instructional question", mc.getString("prompt").isNotBlank())
             val n = mc.getJSONArray("options").length()
             assertTrue("$id: check needs 2+ options", n >= 2)
             assertTrue("$id: correctIndex in range", mc.getInt("correctIndex") in 0 until n)
             assertTrue("$id: explanation", mc.getString("explanation").isNotBlank())
+            assertTrue("$id: visual hook teaches a concept", d.getString("visualHook").isNotBlank())
+            assertEquals("$id: three conceptual steps", 3, d.getJSONArray("steps").length())
+            assertEquals("$id: all context tracks", 6, d.getJSONObject("contextTransforms").length())
+            val surgery = d.getJSONObject("surgery")
+            assertTrue("$id: visual includes a diagnosable before/after", surgery.getString("diagnosis").isNotBlank() &&
+                surgery.getString("before").isNotBlank() && surgery.getString("after").isNotBlank())
             val cp = d.getJSONObject("clausePuzzle")
             assertEquals("$id: puzzle tiles match target", cp.getJSONArray("tiles").length(), cp.getJSONArray("targetOrder").length())
         }
@@ -59,6 +66,25 @@ class UnitSessionContentIntegrityTest {
         // WS02 overhaul (23 Nov 2026): s2-data was replaced by s2-psy-attention and all eight
         // c1x units received real listening episodes, so listening parity is now complete.
         assertTrue(missing.isEmpty())
+    }
+
+    @Test fun everyListeningEpisodeHasSourceAttributionAndHonestLevelMetadata() {
+        val episodes = bundle.getJSONArray("lessonListeningEpisodes")
+        assertEquals(46, episodes.length())
+        for (i in 0 until episodes.length()) {
+            val ep = episodes.getJSONObject(i)
+            val id = ep.getString("unitId")
+            assertTrue("$id: publisher/source label missing", ep.optString("sourceLabel").isNotBlank())
+            assertTrue("$id: transcript was not reviewed", ep.optString("review") == "reviewed_transcript")
+            assertTrue("$id: listening task missing", ep.optString("task").isNotBlank())
+            assertTrue("$id: direct audio missing", ep.optString("audioUrl").startsWith("https://"))
+            val warmup = ep.optBoolean("optionalWarmup")
+            if (warmup) {
+                assertTrue("$id: warm-up level must be explicit", ep.optString("difficulty").contains("B1+"))
+            } else {
+                assertEquals("$id: core listening must be C1", "C1", ep.optString("difficulty"))
+            }
+        }
     }
 
     @Test fun causalSlideChecksTheCausalTransformation() {
