@@ -773,11 +773,35 @@ topic and one authentic content anchor, then runs these phases:
 Not every day needs seven equally sized sections; this is a framework, not a rigid checklist.
 Emphasis shifts by profile (7.10) while the structure stays familiar.
 
-### 7.9 Duration variants
+### 7.9 Duration variants and activity composition
 
 15 / 25 / 35 / 45–60 min selectable. Default 35 min with phase budgets: Discover 3, Read 8,
 Language 6, Listen 6, Produce 8, Refine 4. The 15-min session is its own complete loop
 (Input → Learn → Produce → Feedback → Retrieve), not a truncated 35-min session.
+
+**Activity composition (added 26 Nov 2026, `JourneyComposer.kt`).** The journey is composed
+around ONE anchor/topic: each phase of the Discover→Input→Language→Listen→Produce→Refine→Retain
+loop receives the concrete activities that can actually be played. Contracts:
+
+1. **Content dependencies** — a phase is composed only when at least one prerequisite phase
+   has selected activities: Language extraction and Produce presuppose Input, Refine
+   presupposes the produced output it reforms, Retain presupposes the extracted language it
+   retrieves. A phase whose prerequisites have no selected activity is left empty — an honest
+   gap, not filler.
+2. **Duration is calculated, not claimed** — the session length is the sum of the effective
+   minutes of the activities that survived composition, never the requested duration. Depth
+   adapts: 15/25-min sessions pick COMPACT variants, 35-min STANDARD, 45/60-min DEEP (variants
+   exist only where the content declares them).
+3. **Honest underfill** — when playable material does not cover the requested duration, the
+   journey reports a shorter actual duration (`underfilled` + `shortfallMinutes`) instead of
+   pretending a 35-minute session contains 35 minutes of learning.
+
+The strict dependency map governs anchor-first journeys; the optimizer's mixed queue uses a
+relaxed map (`OPTIMIZER_DEPENDENCIES`) because its SRS bursts, writing prompts and adaptive
+probe bursts are self-contained (they carry their own material or draw on stored evidence),
+while its refine stage presupposes any comprehension phase. Covered by
+`JourneyComposerTest` (12 tests: phase coverage, dependencies, durations, underfill, short
+sessions, 60-minute sessions, interruption/resume).
 
 ### 7.10 Session profiles
 

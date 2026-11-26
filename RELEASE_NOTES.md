@@ -2,6 +2,23 @@
 
 ## Unreleased (26 Nov 2026)
 
+### Anchor-first journey composition (§7.8–7.9)
+- The daily session is now composed around one anchor/topic as a journey through the seven
+  phases: each phase (Discover → Input → Language → Listen → Produce → Refine → Retain)
+  receives the actual activities that can be played, selected by priority and anchor linkage
+  (`JourneyComposer.kt`).
+- Content dependencies: a phase with no prerequisite material is left empty instead of faked —
+  no vocabulary extraction without meaningful input, no evaluated correction without produced
+  output, no retrieval probe without extracted language.
+- Session duration is calculated from the selected activity configuration, not copied from the
+  phase allocation. Activity depth adapts to the chosen length (compact variants for 15/25-min
+  sessions, deep variants for 45/60-min).
+- Honest underfill: when playable material does not cover the requested duration, the session
+  shows a genuinely shorter duration (with shortfall), never a fake 35 minutes of learning.
+- 12 new unit tests (`JourneyComposerTest`): phase coverage, dependencies, durations,
+  underfill, short and 60-minute sessions, interruption/resume. Full suite: 781 tests,
+  0 failures.
+
 ### Playable dialogues, listening loop, new lesson cards
 - All 46 unit dialogues playable with German TTS: play/stop, replay, three speeds, synthetic voices clearly labelled (`DialogueTtsController.kt`, commit `6c09751`).
 - Listening-to-speaking loop in every unit: Blindhören → transcript reveal → key terms → answer (`VisualSessionBeat.kt`, `6c09751`).
@@ -31,7 +48,7 @@
 - **No placement quiz.** `diagnosticCalibrated` is set true unconditionally on first controller config (`DiagnosticController.kt:852`), so the adaptive engine starts from default priors, not a measured level. Highest-value open build.
 - Full conversational TTS/voice QA, semantic review of the post-23-Nov content, and real-device validation of the new UI surfaces remain open (see `docs/qa/master-spec-traceability.md`).
 
-- Build: 746 unit tests pass (0 failures, 74 skipped).
+- Build: 781 unit tests pass (0 failures, 74 skipped).
 
 ## Post-1.2.3 changes (25 Nov 2026, not separately versioned)
 - Progression report (§23.4 evidence-of-progression): new `ProgressionReportEngine` — per-skill weekly trends with a least-squares slope and an R² noise gate (a noisy history is reported as "ungeordnet", never as a fake trend), a momentum-based "was hält dich auf?" pick, an effort-without-movement flag ("viel Aufwand, wenig Bewegung — wechsle die Methode, nicht die Menge"), and honest German caveats whenever evidence is thin. Rendered as the "Fortschritt" card on the profile screen. 11 new unit tests pin the honesty rules.

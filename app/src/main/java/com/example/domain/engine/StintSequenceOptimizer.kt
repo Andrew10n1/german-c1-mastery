@@ -987,17 +987,43 @@ object StintSequenceOptimizer {
         // sector (curriculum) order of the surviving beats are preserved, since
         // curriculum coherence outranks re-sorting beats across sectors.
         val phased = ordered.map { beat -> beat.copy(sessionPhase = naturalPhase(beat)) }
-        return applyPhaseBudgets(
+        val phaseBudgets = blueprint.phases.associate { it.phase to it.minutes }
+        val budgeted = applyPhaseBudgets(
             ordered = phased,
-            budgets = blueprint.phases.associate { it.phase to it.minutes },
+            budgets = phaseBudgets,
             plannedMinutes = effectiveGoalMinutes
-        ).map { beat ->
-            beat.copy(
-                sessionProfileId = blueprint.profile.id,
-                sessionObjectiveDe = blueprint.objectiveDe,
-                sessionAnchorId = anchorId
-            )
-        }
+        )
+        // Compose the journey around the anchor: activities whose phase dependency
+        // (e.g. vocab extraction without input, refine without produced output) has
+        // no selected activity are dropped, so the session never fakes a stage of
+        // the loop. The surviving configuration IS the session length: the UI sums
+        // the kept beats' minutes, so missing material shows an honestly shorter
+        // session instead of the requested duration.
+        val composed = JourneyComposer.compose(
+            anchorId = anchorId,
+            requestedMinutes = effectiveGoalMinutes,
+            budgets = phaseBudgets,
+            candidates = budgeted.map { beat ->
+                JourneyActivity(
+                    id = beat.id,
+                    phase = beat.sessionPhase ?: SessionPhase.RETAIN,
+                    baseMinutes = beat.estimatedMinutes,
+                    anchorLinked = false
+                )
+            },
+            depth = JourneyComposer.depthFor(input.duration),
+            dependencies = JourneyComposer.OPTIMIZER_DEPENDENCIES
+        )
+        val selectedIds = composed.phases.flatMap { it.activities }.map { it.id }.toSet()
+        return budgeted
+            .filter { it.sessionPhase == null || it.id in selectedIds }
+            .map { beat ->
+                beat.copy(
+                    sessionProfileId = blueprint.profile.id,
+                    sessionObjectiveDe = blueprint.objectiveDe,
+                    sessionAnchorId = anchorId
+                )
+            }
     }
 
     /**
