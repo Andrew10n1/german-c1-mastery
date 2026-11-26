@@ -242,13 +242,17 @@ class AiTrainingInteractionTest {
             ),
             plan = listOf(CoachPlanItem(CoachPlanKind.MORE_WRITING, "Wiederholung", "12 Karten fällig")),
             assessedSkills = listOf(C1SkillDomain.READING),
-            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus"
+            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus",
+            sessionId = "session-42"
         )
-        // What MainViewModel restores from DataStore after process death.
+        // What MainViewModel restores from DataStore after process death. The saved
+        // answer is linked to its session (CoachFeedbackRequest.sessionId), so only a
+        // debrief of the same session shows it as already answered.
         val saved = CoachFeedbackRequest(
             recordedAtMs = 1_700_000_000_000L,
             accepted = false,
-            requestedChanges = listOf("mehr Sprechen", "kürzere Sessions")
+            requestedChanges = listOf("mehr Sprechen", "kürzere Sessions"),
+            sessionId = "session-42"
         )
         compose.setContent {
             GermanC1Theme {
