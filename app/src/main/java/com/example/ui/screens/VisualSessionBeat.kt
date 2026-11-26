@@ -975,7 +975,8 @@ internal fun renderVisualLessonBeat(
         ) {
             if (retrievalMode && showText) questionBlock()
             ReadingContext(
-                kicker = "LESEN · ${passage.wordCount} WÖRTER · ${passage.textType}",
+                kicker = "LESEN · ${passage.wordCount} WÖRTER · ≈${((passage.wordCount + 119) / 120).coerceAtLeast(1)} MIN · ${passage.textType}",
+                bodyStyle = com.example.ui.theme.DsReadingBody.copy(fontSize = 16.sp, lineHeight = 26.sp),
                 kickerColor = pillarColor,
                 title = passage.title,
                 sourceLine = passage.source,
