@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Capture reproducible physical-device details for Macrobenchmark artifacts."""
+import json, os, subprocess, datetime
+
+def adb(*args):
+    try:
+        return subprocess.check_output(["adb", *args], text=True, stderr=subprocess.STDOUT, timeout=15).strip()
+    except Exception as e:
+        return "unavailable: " + str(e)
+
+record = {
+    "captured_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "commit_sha": os.getenv("GITHUB_SHA", "local"),
+    "workflow": os.getenv("GITHUB_WORKFLOW", "local"),
+    "serial": adb("get-serialno"),
+    "manufacturer": adb("shell", "getprop", "ro.product.manufacturer"),
+    "model": adb("shell", "getprop", "ro.product.model"),
+    "device": adb("shell", "getprop", "ro.product.device"),
+    "android_release": adb("shell", "getprop", "ro.build.version.release"),
+    "api_level": adb("shell", "getprop", "ro.build.version.sdk"),
+    "build_fingerprint": adb("shell", "getprop", "ro.build.fingerprint"),
+    "cpu_abi": adb("shell", "getprop", "ro.product.cpu.abi"),
+    "cpu_cores": adb("shell", "cat", "/sys/devices/system/cpu/present"),
+    "memory_kb": adb("shell", "cat", "/proc/meminfo"),
+}
+os.makedirs("benchmark-evidence", exist_ok=True)
+with open("benchmark-evidence/device.json", "w", encoding="utf-8") as f:
+    json.dump(record, f, indent=2)
+print(json.dumps(record, indent=2))
