@@ -43,7 +43,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Test CI diagnostics utility
-        run: python3 scripts/test_ci_diagnose.py
+        run: python3 scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
