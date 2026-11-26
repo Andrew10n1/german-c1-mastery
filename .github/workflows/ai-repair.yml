@@ -98,7 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          git fetch origin main
+          git -c http.extraheader="AUTHORIZATION: bearer $GH_TOKEN" fetch origin main
           REMOTE=$(git rev-parse origin/main)
           if [ "$REMOTE" != "$FAILED_SHA" ]; then
             echo "::error::main changed during repair verification. Refusing to push."
