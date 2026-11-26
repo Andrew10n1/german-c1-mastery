@@ -7,7 +7,7 @@ Minimize manual debugging by turning failures into evidence-rich reports and saf
 AI CI Repair triggers after a failure of Android CI, Android quality, or Beat card screenshots on main.
 - Checks that the failing SHA is still current main before repair.
 - Retrieves upstream logs and requests one unified diff from the configured OpenAI model.
-- Patch path allowlist excludes workflows, signing, credentials, secrets, and repo instructions.
+- Patch path allowlist is limited to app source/tests. Build configuration, CI scripts, workflows, signing, credentials, secrets, and repo instructions are excluded.
 - Low-evidence, stale, malformed, unsafe, or infrastructure-only failures are declined.
 - Requires patch and whitespace validation, helper tests, unit tests, lint, and Android test compilation.
 - Pushes only after all verification passes and main still equals the failed SHA. No force push.
