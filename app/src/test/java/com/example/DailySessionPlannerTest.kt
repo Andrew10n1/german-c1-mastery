@@ -42,6 +42,14 @@ class DailySessionPlannerTest {
         }
         val quick = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.QUICK_15)
         assertEquals(1, quick[SessionPhase.RETAIN])
+
+        SessionProfile.entries.forEach { profile ->
+            val tenMinute = DailySessionPlanner.phaseBudgets(
+                profile, SessionDuration.fromMinutes(10), 10
+            )
+            assertTrue("$profile keeps a retrieval allocation at 10 minutes",
+                (tenMinute[SessionPhase.RETAIN] ?: 0) > 0)
+        }
     }
 
     @Test fun `phase budgets honor exact target minutes between presets`() {
