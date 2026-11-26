@@ -237,7 +237,7 @@ data class WritingDiagnosticResult(
     val transformations: List<WritingTransformation>,
     val dimensionScores: Map<String, Int>,
     val confidence: Float,
-    val rubricVersion: String = "c1-assessment-rubric-v1"
+    val rubricVersion: String = "c1-assessment-rubric-v2"
 )
 
 data class SlideCheckpoint(
