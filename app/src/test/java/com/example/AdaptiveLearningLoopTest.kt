@@ -816,7 +816,7 @@ class AdaptiveLearningLoopTest {
         )
 
         val assessment = db.diagnosticDao().getRecentAssessmentResults(5).single()
-        assertEquals("c1-assessment-rubric-v1", assessment.rubricVersion)
+        assertEquals("c1-assessment-rubric-v2", assessment.rubricVersion)
         assertTrue(assessment.structuredPayload.contains("rubricVersion"))
         assertTrue(db.diagnosticDao().getMistakeLedgerOnce().isEmpty())
         val evidence = db.diagnosticDao().getValidObservationsForTask("WRITING").single()
