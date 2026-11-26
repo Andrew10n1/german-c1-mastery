@@ -1,5 +1,5 @@
 {
-  "device_key": "manufacturer-model-api-buildFingerprint",
+  "device_key": "manufacturer-model-api-buildFingerprint-benchmark",
   "device": {
     "manufacturer": "",
     "model": "",
@@ -11,18 +11,5 @@
   "app_variant": "benchmark",
   "baseline_run_count": 0,
   "captured_commits": [],
-  "metrics": {
-    "coldStartup": {
-      "startup_time_to_initial_display_median_ms": null,
-      "startup_time_to_initial_display_p95_ms": null,
-      "startup_time_to_full_display_median_ms": null,
-      "startup_time_to_full_display_p95_ms": null,
-      "frame_duration_median_ms": null,
-      "frame_duration_p95_ms": null
-    },
-    "homeToExploreAndBack": {
-      "frame_duration_median_ms": null,
-      "frame_duration_p95_ms": null
-    }
-  }
+  "metrics": {}
 }
