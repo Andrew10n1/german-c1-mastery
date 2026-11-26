@@ -156,7 +156,7 @@ class ExampleRobolectricTest {
         // Seven communicative stages, with original units and new lessons.
         assertEquals(7, curriculum.getStages().size)
         val repoUnits = curriculum.getAllRepoUnits()
-        assertEquals(36, repoUnits.size)
+        assertEquals(46, repoUnits.size)
 
         // Verify Aspekte neu C1 & Sicher! C1 Textbook Bridges + Imprint Visual Decks
         assertEquals(28, repoUnits.count { it.bookBridge != null })
@@ -164,7 +164,7 @@ class ExampleRobolectricTest {
         assertTrue(repoUnits.any { it.bookBridge?.bookReference?.contains("Sicher! C1") == true })
         assertTrue(repoUnits.all { it.visualDeck != null })
         val visualDecks = repoUnits.mapNotNull { it.visualDeck }
-        assertEquals(36, visualDecks.size)
+        assertEquals(46, visualDecks.size)
         assertTrue(visualDecks.map { it.motionSpec.style }.distinct().size > 1)
         assertTrue(visualDecks.all { deck ->
             deck.motionSpec.revealOrder.size == deck.steps.size &&
@@ -224,7 +224,7 @@ class ExampleRobolectricTest {
 
         assertEquals(ContextTrack.ENGINEERING, state.selectedContextTrack)
         assertEquals(7, state.stagesRoadmap.size)
-        assertEquals(36, state.prioritizedRepoUnits.size)
+        assertEquals(46, state.prioritizedRepoUnits.size)
         assertEquals(6, state.prioritizedRepoUnits.count { it.isParetoVital20 })
 
         val updatedSyntaxUnit = state.prioritizedRepoUnits.first { it.unit.id == "s1-explain" }
@@ -750,7 +750,7 @@ class ExampleRobolectricTest {
         assertEquals(5, autoState.decisionFeed.size)
         assertTrue(autoState.decisionFeed.any { it.titleDe == "Lebenswelt-Rotation" })
         assertFalse(autoState.decisionFeed.first().isOverride)
-        assertEquals(36, autoState.prioritizedRepoUnits.size)
+        assertEquals(46, autoState.prioritizedRepoUnits.size)
         assertEquals(7, autoState.stagesRoadmap.size)
 
         // 2. Verify Commander override pinning Konjunktiv + restricting sector types + scaling audio speed

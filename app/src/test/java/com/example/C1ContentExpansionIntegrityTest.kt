@@ -304,8 +304,8 @@ class C1ContentExpansionIntegrityTest {
     fun substantialUnitReadingsAndEveryQuestionReachTheReaderAndQuizPool() {
         val repo = C1CurriculumRepository(context)
         val units = repo.getAllRepoUnits()
-        assertEquals(36, units.size)
-        assertEquals(36, units.map { it.content.reading }.toSet().size)
+        assertEquals(46, units.size)
+        assertEquals(46, units.map { it.content.reading }.toSet().size)
         val quizzes = repo.getAllQuizItems().associateBy { it.id }
         val answers = mutableListOf<Int>()
         var longestCorrect = 0
@@ -380,7 +380,7 @@ class C1ContentExpansionIntegrityTest {
         val longSize = asset("c1_reading_passages_long.json").getJSONArray("readingPassages").length()
         assertEquals(
             "Repository must load bank, expansion, long-text and unit passages",
-            bankSize + expansionSize + longSize + 36, passages.size
+            bankSize + expansionSize + longSize + 46, passages.size
         )
         passages.forEach { passage ->
             assertTrue(passage.id.isNotBlank())
