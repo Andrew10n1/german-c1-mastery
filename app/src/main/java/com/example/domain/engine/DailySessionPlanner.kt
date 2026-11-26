@@ -72,6 +72,8 @@ data class SessionPhasePlan(
 /** Evidence used to weight the planner (§7.11). Scores are 0f..1f. */
 data class PlannerInput(
     val duration: SessionDuration = SessionDuration.STANDARD_35,
+    /** Exact requested minutes, which may fall between the named presets. */
+    val targetMinutes: Int? = null,
     val weeklyProfile: SessionProfile = SessionProfile.BALANCED,
     val weaknessScores: Map<C1SkillDomain, Float> = emptyMap(),
     /** Number of recent observations backing each weakness. 1 = temporary dip, 2+ = recurring. */
@@ -79,7 +81,13 @@ data class PlannerInput(
     val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
     val dueSrsRatio: Float = 0f,
     val interestScores: Map<String, Float> = emptyMap()
-)
+) {
+    init {
+        require(targetMinutes == null || targetMinutes in 1..60) {
+            "Target session duration must be between 1 and 60 minutes."
+        }
+    }
+}
 
 /** The generated session blueprint. */
 data class DailySessionBlueprint(
@@ -213,37 +221,45 @@ object DailySessionPlanner {
     }
 
     /** Phase minutes for a profile at a given duration, always summing to duration.minutes. */
-    fun phaseBudgets(profile: SessionProfile, duration: SessionDuration): Map<SessionPhase, Int> {
-        val base = PROFILE_BUDGETS[profile] ?: STANDARD_BUDGET
-        if (duration == SessionDuration.QUICK_15) {
-            // Quick session is its own loop; shift its extra minute into the profile's focus.
-            val focused = focusPhaseOf(profile)
-            return QUICK_BUDGET.toMutableMap().apply { this[focused] = (this[focused] ?: 0) }
+    fun phaseBudgets(
+        profile: SessionProfile,
+        duration: SessionDuration,
+        targetMinutes: Int = duration.minutes
+    ): Map<SessionPhase, Int> {
+        require(targetMinutes in 1..60) { "Target session duration must be between 1 and 60 minutes." }
+
+        val source = if (duration == SessionDuration.QUICK_15) {
+            QUICK_BUDGET
+        } else {
+            PROFILE_BUDGETS[profile] ?: STANDARD_BUDGET
         }
-        if (duration == SessionDuration.STANDARD_35) return base
-        // Scale the 35-min profile budget to the requested duration, preserving proportions,
-        // then fix the remainder on the focus phase so the total is exact.
-        val target = duration.minutes
-        val baseTotal = base.values.sum().coerceAtLeast(1)
-        val scaled = base.mapValues { (phase, min) ->
-            (min.toFloat() * target / baseTotal).toInt().coerceAtLeast(if (phase == SessionPhase.RETAIN) 0 else 0)
-        }.toMutableMap()
-        var diff = target - scaled.values.sum()
-        val focus = focusPhaseOf(profile)
-        while (diff != 0) {
-            val step = if (diff > 0) 1 else -1
-            val candidate = if (step > 0) focus else SessionPhase.entries.filter { (scaled[it] ?: 0) > 0 }.maxByOrNull { scaled[it] ?: 0 } ?: focus
-            val next = (scaled[candidate] ?: 0) + step
-            if (next >= 0) {
-                scaled[candidate] = next
-                diff -= step
-            } else {
-                scaled[focus] = (scaled[focus] ?: 0) + diff
-                break
-            }
+        if (duration == SessionDuration.QUICK_15 && targetMinutes == SessionDuration.QUICK_15.minutes) {
+            return QUICK_BUDGET
+        }
+        if (duration == SessionDuration.STANDARD_35 && targetMinutes == SessionDuration.STANDARD_35.minutes) {
+            return source
+        }
+
+        // Scale the selected profile's shape to the exact requested duration.
+        // Largest fractional remainders receive the final minutes deterministically.
+        val sourceTotal = source.values.sum().coerceAtLeast(1)
+        val exact = SessionPhase.LOOP.associateWith { phase ->
+            (source.getValueOrDefault(phase).toDouble() * targetMinutes / sourceTotal)
+        }
+        val scaled = exact.mapValues { (_, value) -> kotlin.math.floor(value).toInt() }.toMutableMap()
+        var remaining = targetMinutes - scaled.values.sum()
+        val remainderOrder = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - scaled.getValue(it) }
+        var index = 0
+        while (remaining > 0) {
+            val phase = remainderOrder[index % remainderOrder.size]
+            scaled[phase] = scaled.getValue(phase) + 1
+            remaining--
+            index++
         }
         return scaled
     }
+
+    private fun Map<SessionPhase, Int>.getValueOrDefault(phase: SessionPhase): Int = this[phase] ?: 0
 
     private fun focusPhaseOf(profile: SessionProfile): SessionPhase = when (profile) {
         SessionProfile.READING -> SessionPhase.INPUT
@@ -272,7 +288,7 @@ object DailySessionPlanner {
         // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
-        val budgets = phaseBudgets(profile, input.duration)
+        val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
                 phase = phase,
