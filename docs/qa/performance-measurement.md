@@ -7,19 +7,22 @@ The :macrobenchmark module measures:
 - coldStartup: StartupTimingMetric and FrameTimingMetric, 8 iterations
 - homeToExploreAndBack: FrameTimingMetric, 8 iterations
 
-Run on a physical device:
+Run locally on a physical device:
+adb devices
+python3 scripts/benchmark_device_metadata.py
 ./gradlew :macrobenchmark:connectedCheck --no-daemon
+python3 scripts/benchmark_normalize.py
 
-The manual GitHub Actions workflow Benchmark physical device requires a self-hosted runner labeled android and benchmark-device with a physical Android device connected. It uploads raw results/traces and benchmark-evidence/device.json. Emulators are excluded from baselines.
+The manual GitHub Actions workflow Benchmark physical device requires a self-hosted runner with labels android and benchmark-device plus a connected physical Android device. It uploads raw results/traces, device.json, and normalized candidate.json. See docs/qa/benchmark-baselines/README.md for runner setup.
 
-## Baseline protocol
-- At least 3 separate runs on the same physical device after thermal cooldown.
-- Record device model, Android version/build fingerprint, CPU ABI, commit, variant, and run count.
-- Compare median and P95; establish run-to-run variance before regression budgets.
-- An advisory 15% slowdown flag is provisional and not a hard gate until the baseline is stable.
-- Keep device and OS/build variant baselines separate.
+## Device-specific baselines
+Collect at least 3 candidate.json files from separate stable physical-device runs on the same device/build fingerprint. Aggregate:
+python3 scripts/benchmark_baseline.py --candidate run1.json --candidate run2.json --candidate run3.json --output device-baseline.json
 
-See docs/qa/benchmark-baselines/README.md.
+Compare a candidate:
+python3 scripts/benchmark_compare.py --baseline device-baseline.json --candidate benchmark-evidence/candidate.json --threshold 0.15
+
+Comparison uses median and P95 timing metrics and rejects different device fingerprints. A 15% slowdown is advisory until baseline variance is understood. No physical-device baseline is committed yet.
 
 ## Historical emulator evidence (not comparable to physical baseline)
 Measurement date: 23 Nov 2026. Emulator german-c1-api35 (API 35, x86_64, swiftshader_indirect GPU), debug build, R8 disabled.
@@ -33,4 +36,4 @@ Measurement date: 23 Nov 2026. Emulator german-c1-api35 (API 35, x86_64, swiftsh
 2. First-run seeding is one-time and should be measured separately from subsequent launch.
 3. Change the 120 ms debounce only if a trace demonstrates that it delays user-visible readiness.
 
-Physical-device baseline and scrolling/jank metrics remain pending the first benchmark run.
+Physical-device baseline and scrolling/jank measurements remain pending first benchmark run.
