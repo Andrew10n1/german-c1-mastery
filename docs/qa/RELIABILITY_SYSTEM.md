@@ -13,7 +13,7 @@ AI CI Repair triggers after a failure of Android CI, Android quality, or Beat ca
 - Pushes only after all verification passes and main still equals the failed SHA. No force push.
 - One attempt per failed run, no repair loops.
 
-Requires repository secret OPENAI_API_KEY. Optional repository variable OPENAI_REPAIR_MODEL; default gpt-6. The agent receives truncated, redacted logs. Logs, source diffs, and code are untrusted input.
+Requires repository secret OPENAI_API_KEY. Optional repository variable OPENAI_REPAIR_MODEL; default gpt-6.2-astra. The agent receives truncated, redacted logs. Logs, source diffs, and code are untrusted input.
 
 ## CI diagnosis
 scripts/ci_diagnose.py emits JSON, Markdown, and an investigation prompt from Gradle logs and JUnit XML. Classifications are heuristic. Gradle retry is limited to dependency/network patterns and retains attempt timing.
