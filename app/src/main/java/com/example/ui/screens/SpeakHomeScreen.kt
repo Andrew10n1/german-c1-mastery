@@ -239,6 +239,88 @@ fun SpeakHomeScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )
+                        // Mediation depth: free answer instead of only reading the model.
+                        var mediationAnswer by remember(med.id) { mutableStateOf("") }
+                        var mediationFeedback by remember(med.id) {
+                            mutableStateOf<com.example.domain.engine.MediationPracticeEngine.MediationFeedback?>(null)
+                        }
+                        OutlinedTextField(
+                            value = mediationAnswer,
+                            onValueChange = { mediationAnswer = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("speak_mediation_input_${med.id}"),
+                            placeholder = { Text("Deine Vermittlung für den Adressaten …") },
+                            minLines = 3
+                        )
+                        DsGhostAction(
+                            text = "Bewerten",
+                            onClick = {
+                                mediationFeedback =
+                                    com.example.domain.engine.MediationPracticeEngine.evaluate(med, mediationAnswer)
+                            }
+                        )
+                        mediationFeedback?.let { fb ->
+                            Column(Modifier.testTag("speak_mediation_feedback_${med.id}")) {
+                                Text(
+                                    "Abdeckung der Kernaussagen: ${fb.coveragePercent} %",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = if (fb.passed) palette.tertiaryAccent else palette.textPrimary
+                                )
+                                fb.checklist.forEach { (label, ok) ->
+                                    Text(
+                                        (if (ok) "✓ " else "✗ ") + label,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = if (ok) palette.tertiaryAccent else palette.textSecondary
+                                    )
+                                }
+                                Text(fb.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Quick-reply drills (§17): spontaneous, idiomatic short replies for the
+        // coworker everyday — ask to repeat, quick yes/no with a reason, small talk.
+        if (com.example.domain.engine.SimulationEngine.quickReplyDrills.isNotEmpty()) {
+            Text(
+                text = "Blitzantworten: kurze Reaktionen im Kollegenalltag",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
+                var drillAnswer by remember(drill.id) { mutableStateOf("") }
+                var drillCoverage by remember(drill.id) { mutableStateOf<Int?>(null) }
+                DsCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        OutlinedTextField(
+                            value = drillAnswer,
+                            onValueChange = { drillAnswer = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("speak_quickreply_input_${drill.id}"),
+                            placeholder = { Text("Deine spontane Kurzantwort …") },
+                            minLines = 2
+                        )
+                        DsGhostAction(
+                            text = "Antwort prüfen",
+                            onClick = {
+                                drillCoverage =
+                                    com.example.domain.engine.SimulationEngine.checkQuickReply(drill, drillAnswer)
+                            }
+                        )
+                        drillCoverage?.let { cov ->
+                            Text(
+                                if (cov >= 50) "Passt ($cov % Treffer). ${drill.registerNoteDe}"
+                                else "Noch weit von einer natürlichen Antwort entfernt ($cov %). ${drill.registerNoteDe}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.testTag("speak_quickreply_result_${drill.id}")
+                            )
+                        }
                     }
                 }
             }

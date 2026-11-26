@@ -2033,9 +2033,13 @@ class MainViewModel internal constructor(
         }
     }
 
-    /** Phoneme-level drill state (item 3): weak words with their coaching tips. */
+    /** Phoneme-level drill state (item 3): weak words with their coaching tips.
+     *  Seeded from the targeted sound catalog so drills exist from the first
+     *  session, before any shadowing feedback has arrived. */
     private val _pronunciationDrills =
-        kotlinx.coroutines.flow.MutableStateFlow<List<com.example.domain.engine.PronunciationDrillItem>>(emptyList())
+        kotlinx.coroutines.flow.MutableStateFlow<List<com.example.domain.engine.PronunciationDrillItem>>(
+            com.example.domain.engine.PronunciationDrillEngine.catalogDrills(nowMs = System.currentTimeMillis())
+        )
     val pronunciationDrills: kotlinx.coroutines.flow.StateFlow<List<com.example.domain.engine.PronunciationDrillItem>> =
         _pronunciationDrills
 

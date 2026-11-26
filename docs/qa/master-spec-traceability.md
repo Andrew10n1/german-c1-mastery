@@ -435,8 +435,30 @@ exactly that. Update rule: a status changes only with the proof named in the row
 | 11 | Demonstrated abilities vs completion | DONE | `ProficiencyTrendEngine`/`ProgressionReportEngine` in Fortschritt; no invented C1 % |
 | 12 | Curriculum map unit↔C1 abilities | DONE | `c1_curriculum_map.json`, `CurriculumCoverageTest` 46/46 |
 | 13 | Grammar/function gap fill vs syllabus | DONE | `SkillGapPlanner` wired in `StintSequenceOptimizer`; coverage analyzer reports gaps |
-| 14–17 | Reading evidence, difficulty ladder, mediation, workplace scenarios | WIRED | unit mediation/transfer cards (#3), authentic missions per C1 profiles, roleplay tracks |
-| 18–21 | Free-answer speaking, writing feedback, pronunciation, AI with fallback | WIRED | `DiscussionSimulationEngine`/speech pipeline, `WritingFeedbackEngine`+`C1AssessmentRubric`, `PronunciationDrillEngine`+`GermanPhonemeAnalyzer`, `GeminiC1Service` fallback chain |
+| 14–17 | Reading evidence, difficulty ladder, mediation, workplace scenarios | DONE (depth, 26 Nov) | 10 scenario tracks with categories incl. 4 coworker tracks (`DiscussionSimulationEngine.kt` scenarios: IT-Störung, nicht verstanden, Kaffeeküche, Zeitdruck); free-answer mediation scoring `MediationPracticeEngine.kt` + UI in `SpeakHomeScreen.kt` (11 depth tests in `DepthUpgradeTest.kt`) |
+| 18–21 | Free-answer speaking, writing feedback, pronunciation, AI with fallback | DONE (depth, 26 Nov) | 10 discussion topics with 3 perspectives each; quick-reply drill catalog with deterministic scoring (`SimulationEngine.quickReplyDrills` + `checkQuickReply`); targeted phoneme catalog seeds drills from first session (`PronunciationDrillEngine.phonemeCatalog`, `MainViewModel` seeding); existing `WritingFeedbackEngine`+rubric and `GeminiC1Service` fallback chain unchanged |
 | 22–24 | Visual polish, recurring characters, delayed recall/transfer | DONE | ui-redesign merged; `StoryAdvancePolicy`; `SavedWordSessionInjection` wired in `StintSequenceOptimizer` |
 
 Update rule: each row names the code path that proves it; on-device visual verification of the new Üben card is still open (no emulator on this machine — see memory `local-emulator-blocked`).
+
+## 2026-11-26 — Depth upgrade rows 14–21 (wired → real training material + free-answer scoring)
+
+- **Scenario tracks (17):** `SimulationEngine.scenarios` grew 2 → 10, each with a `categoryDe`
+  track chip. New coworker tracks cover explaining a problem to IT, politely not having
+  understood an instruction, coffee-machine small talk and a boundary-setting favour
+  (`it_stoerung`, `kollege_nicht_verstanden`, `kaffeekueche_smalltalk`, `kollege_zeitdruck`).
+- **Mediation (17):** new `MediationPracticeEngine` scores a learner-written mediation of each
+  `MediationScenarioItem`: key-info coverage vs the model reformulation, verbatim-translation
+  warning on content-word overlap with the source, recipient-address check, length check;
+  free-answer field + feedback checklist wired into the mediation cards in `SpeakHomeScreen.kt`.
+- **Free-answer speaking (18):** `DiscussionEngine.topics` grew 4 → 10 (media, health, climate,
+  city/country, language/identity, consumption added). New quick-reply drill catalog
+  (`SimulationEngine.quickReplyDrills`, 8 coworker situations) scores a spontaneous short reply
+  against natural reply stems via `checkQuickReply` (best stem coverage, ≥50 % = pass).
+- **Pronunciation (20):** `PronunciationDrillEngine.phonemeCatalog` adds 14 targeted-sound
+  drills (ü/ö rounding, ich/ach, uvular + vocalized r, sp/st clusters, -ig/-icht endings) with
+  IPA and articulation tips; `catalogDrills`/`mergeCatalog` seed the drill queue from the first
+  session without overwriting practiced evidence (`MainViewModel._pronunciationDrills`).
+- **Honest boundaries:** mediation/quick-reply scoring is word-coverage based, not a CEFR grade;
+  the free-answer mediation input is text-first, voice input goes through the existing speech
+  pipeline. Tests: `DepthUpgradeTest` (11 tests).
