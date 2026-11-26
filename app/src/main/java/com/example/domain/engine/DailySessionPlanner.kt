@@ -127,15 +127,15 @@ object DailySessionPlanner {
             C1SkillDomain.LISTENING.name to 1f
         )
 
-    /** Standard 35-min phase budgets (§7.9). RETAIN is integrated (0 extra min). */
+    /** Standard 35-min budgets with a dedicated retrieval slot. */
     private val STANDARD_BUDGET = mapOf(
         SessionPhase.DISCOVER to 3,
-        SessionPhase.INPUT to 8,
-        SessionPhase.LANGUAGE to 6,
+        SessionPhase.INPUT to 7,
+        SessionPhase.LANGUAGE to 5,
         SessionPhase.LISTEN to 6,
         SessionPhase.PRODUCE to 8,
-        SessionPhase.REFINE to 4,
-        SessionPhase.RETAIN to 0
+        SessionPhase.REFINE to 3,
+        SessionPhase.RETAIN to 3
     )
 
     /** 15-min complete short loop: Input → Learn → Produce → Feedback → Retrieve. */
@@ -153,28 +153,28 @@ object DailySessionPlanner {
     private val PROFILE_BUDGETS: Map<SessionProfile, Map<SessionPhase, Int>> = mapOf(
         SessionProfile.BALANCED to STANDARD_BUDGET,
         SessionProfile.READING to mapOf(
-            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 12, SessionPhase.LANGUAGE to 8,
-            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 5, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 11, SessionPhase.LANGUAGE to 7,
+            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 5, SessionPhase.REFINE to 2, SessionPhase.RETAIN to 3
         ),
         SessionProfile.LISTENING to mapOf(
-            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 5,
-            SessionPhase.LISTEN to 12, SessionPhase.PRODUCE to 7, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 4,
+            SessionPhase.LISTEN to 11, SessionPhase.PRODUCE to 7, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 3
         ),
         SessionProfile.SPEAKING to mapOf(
-            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 5,
-            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 14, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 4,
+            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 13, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 3
         ),
         SessionProfile.WRITING to mapOf(
-            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 7, SessionPhase.LANGUAGE to 6,
-            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 12, SessionPhase.REFINE to 4, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 6, SessionPhase.LANGUAGE to 5,
+            SessionPhase.LISTEN to 4, SessionPhase.PRODUCE to 12, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 3
         ),
         SessionProfile.SPRACHGEFUEHL to mapOf(
-            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 6, SessionPhase.LANGUAGE to 11,
-            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 8, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 2, SessionPhase.INPUT to 5, SessionPhase.LANGUAGE to 9,
+            SessionPhase.LISTEN to 5, SessionPhase.PRODUCE to 8, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 3
         ),
         SessionProfile.IMMERSION to mapOf(
-            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 9, SessionPhase.LANGUAGE to 5,
-            SessionPhase.LISTEN to 9, SessionPhase.PRODUCE to 6, SessionPhase.REFINE to 3, SessionPhase.RETAIN to 0
+            SessionPhase.DISCOVER to 3, SessionPhase.INPUT to 8, SessionPhase.LANGUAGE to 4,
+            SessionPhase.LISTEN to 9, SessionPhase.PRODUCE to 6, SessionPhase.REFINE to 2, SessionPhase.RETAIN to 3
         )
     )
 
