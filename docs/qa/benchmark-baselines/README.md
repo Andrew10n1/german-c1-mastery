@@ -1,0 +1,21 @@
+# Device-specific Macrobenchmark baselines
+
+## Do not invent a baseline
+The first run is a measurement, not a baseline. Emulator measurements are retained as historical context but are not mixed with physical-device results.
+
+## Journeys and metrics
+- coldStartup: cold app launch, startup timing and frame timing, 8 iterations
+- homeToExploreAndBack: UI navigation interaction, frame timing, 8 iterations
+
+Raw Macrobenchmark JSON and trace files are retained as workflow artifacts. The benchmark workflow also captures commit, device model, Android release/API, build fingerprint, CPU ABI, CPU topology, and memory.
+
+## Baseline establishment
+1. Run the manual Benchmark physical device workflow on a physical device, or execute ./gradlew :macrobenchmark:connectedCheck on a workstation with a supported attached physical device.
+2. Keep the device plugged in, cool, idle, and at a consistent brightness/refresh rate. Avoid background workloads.
+3. Collect at least 3 separate runs after cooldown on the same device and build variant.
+4. Compare medians and P95, plus the run-to-run variation. Store the baseline per device model, Android version/build fingerprint, and variant.
+5. Use a 15% slowdown as an advisory flag only after variability is understood. Do not enable a hard release gate until sufficient stable data exists.
+6. Keep old baselines and document any replacement reason.
+
+## Baseline status
+No physical-device baseline is committed yet. A physical device must be attached to collect valid data. The existing 3.5-second cold-start measurement is from an emulator and is not comparable.
