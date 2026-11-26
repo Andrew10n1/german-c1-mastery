@@ -1,5 +1,5 @@
 {
- "version": "1.5",
+ "version": "1.6",
  "updated": "2026-11-26",
  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds. Publisher pages are linked rather than copied; transcript and caption availability is tracked per episode/video.",
  "feeds": [
@@ -84,6 +84,54 @@
    "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote",
    "roleDe": "Nachrichten & Lernmedien",
    "sessionUseDe": "Aktuelle Beiträge mit Sprachfokus nutzen, zentrale Aussagen identifizieren und den Wortschatz des Themas aktivieren."
+  },
+  {
+   "id": "tagesschau",
+   "name": "tagesschau",
+   "feedUrl": "https://www.tagesschau.de/xml/rss2/",
+   "allowedHosts": [
+    "tagesschau.de",
+    "www.tagesschau.de"
+   ],
+   "format": "ARTICLE",
+   "relatedSkills": [
+    "READING",
+    "LISTENING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Nachrichten der ARD (Live-RSS, geprüft 26.11.2026)",
+   "roleDe": "Tagesaktuelle Nachrichtensprache",
+   "sessionUseDe": "Die Hauptmeldung des Tages lesen, Kernaussagen und Zitate bestimmen und dieselbe Meldung als Hörtext mit der Video-Version vergleichen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "NEWS"
+   ],
+   "practiceTier": "CORE"
+  },
+  {
+   "id": "deutschlandfunk",
+   "name": "Deutschlandfunk",
+   "feedUrl": "https://www.deutschlandfunk.de/nachrichten-100.rss",
+   "allowedHosts": [
+    "deutschlandfunk.de",
+    "www.deutschlandfunk.de"
+   ],
+   "format": "ARTICLE",
+   "relatedSkills": [
+    "READING",
+    "WRITING",
+    "VOCABULARY",
+    "PRAGMATICS"
+   ],
+   "accessNoteDe": "Kostenfrei zugängliche Hörfunknachrichten (Live-RSS, geprüft 26.11.2026)",
+   "roleDe": "Sachtext-Register & Hintergrund",
+   "sessionUseDe": "Einen Hintergrundbeitrag lesen, das Sachtext-Register mit Nachrichtensprache vergleichen und eine eigene Stellungnahme mit Redebeitrag verfassen.",
+   "sourceTags": [
+    "NATIVE_GERMAN",
+    "NEWS"
+   ],
+   "practiceTier": "CORE"
   },
   {
    "id": "deutschland3000-feed",

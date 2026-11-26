@@ -122,6 +122,9 @@ fun ExploreScreen(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    onTranslateSentence: () -> Unit = {},
+    onSpeakWord: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -548,6 +551,9 @@ fun ExploreScreen(
         onWordTapped = onWordTapped,
         onSaveTappedWord = onSaveTappedWord,
         onDismissWordSheet = onDismissWordSheet,
+        sentenceTranslationState = sentenceTranslationState,
+        onTranslateSentence = onTranslateSentence,
+        onSpeakWord = onSpeakWord,
         onClose = onDismissArticle,
         onOpenOriginal = { url -> uriHandler.openUri(url) }
     )
@@ -562,6 +568,9 @@ fun ExploreScreen(
             onWordTapped = onWordTapped,
             onSaveTappedWord = onSaveTappedWord,
             onDismissWordSheet = onDismissWordSheet,
+            sentenceTranslationState = sentenceTranslationState,
+            onTranslateSentence = onTranslateSentence,
+            onSpeakWord = onSpeakWord,
             onOpenOriginal = { uriHandler.openUri(resource.url) },
             onClose = { studyResource = null }
         )
@@ -576,6 +585,9 @@ private fun ResourceStudyCard(
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    onTranslateSentence: (() -> Unit)? = null,
+    onSpeakWord: ((String) -> Unit)? = null,
     onOpenOriginal: () -> Unit,
     onClose: () -> Unit
 ) {
@@ -742,7 +754,10 @@ private fun ResourceStudyCard(
     WordMeaningSheet(
         state = wordLookupState,
         onSave = onSaveTappedWord,
-        onDismiss = onDismissWordSheet
+        onDismiss = onDismissWordSheet,
+        sentenceTranslationState = sentenceTranslationState,
+        onTranslateSentence = onTranslateSentence,
+        onSpeakWord = onSpeakWord
     )
 }
 

@@ -428,6 +428,7 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_EXPLORE) {
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
@@ -447,7 +448,10 @@ fun GermanC1AppRoot(
                             onDismissArticle = viewModel::dismissArticleReader,
                             onWordTapped = viewModel::lookupTappedWord,
                             onSaveTappedWord = viewModel::saveTappedWord,
-                            onDismissWordSheet = viewModel::dismissWordLookup
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord
                         )
                     }
 
@@ -599,6 +603,7 @@ fun GermanC1AppRoot(
                         val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
                         val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
                         val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
@@ -714,6 +719,9 @@ fun GermanC1AppRoot(
                             onWordTapped = viewModel::lookupTappedWord,
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord,
                             onClose = viewModel::dismissArticleReader,
                             onOpenOriginal = { url -> uriHandler.openUri(url) }
                         )

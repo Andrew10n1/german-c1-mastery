@@ -147,6 +147,17 @@ class C1ContentExpansionIntegrityTest {
         assertTrue(feeds.keys.containsAll(setOf(
             "quarks", "zdfheute", "dw", "bpb-online-feed", "swr_wissen", "dlf_der_tag"
         )))
+        // Live-news feeds for the Explore tab and daily-session fetch (verified
+        // HTTP 200 XML on 2026-11-26): tagesschau ARD and Deutschlandfunk.
+        assertTrue(feeds.keys.containsAll(setOf("tagesschau", "deutschlandfunk")))
+        assertEquals(
+            "https://www.tagesschau.de/xml/rss2/",
+            feeds.getValue("tagesschau").getString("feedUrl")
+        )
+        assertEquals(
+            "https://www.deutschlandfunk.de/nachrichten-100.rss",
+            feeds.getValue("deutschlandfunk").getString("feedUrl")
+        )
         assertTrue(curatedById.keys.containsAll(setOf(
             "bpb-zahlen-fakten", "swr-das-wissen", "dw-top-thema",
             "zdf-global-politix", "dlf-kultur"

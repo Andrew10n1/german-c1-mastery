@@ -183,6 +183,30 @@ object GermanLearningResourceDiscovery {
             format = GermanResourceFormat.ARTICLE,
             relatedSkills = setOf(C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY),
             accessNoteDe = "Kostenfrei zugängliche Nachrichten und Lernangebote"
+        ),
+        ResourceFeed(
+            id = "tagesschau",
+            name = "tagesschau",
+            feedUrl = "https://www.tagesschau.de/xml/rss2/",
+            allowedHosts = setOf("tagesschau.de", "www.tagesschau.de"),
+            format = GermanResourceFormat.ARTICLE,
+            relatedSkills = setOf(
+                C1SkillDomain.READING, C1SkillDomain.LISTENING,
+                C1SkillDomain.VOCABULARY, C1SkillDomain.PRAGMATICS
+            ),
+            accessNoteDe = "Kostenfrei zugängliche Nachrichten der ARD"
+        ),
+        ResourceFeed(
+            id = "deutschlandfunk",
+            name = "Deutschlandfunk",
+            feedUrl = "https://www.deutschlandfunk.de/nachrichten-100.rss",
+            allowedHosts = setOf("deutschlandfunk.de", "www.deutschlandfunk.de"),
+            format = GermanResourceFormat.ARTICLE,
+            relatedSkills = setOf(
+                C1SkillDomain.READING, C1SkillDomain.WRITING,
+                C1SkillDomain.VOCABULARY, C1SkillDomain.PRAGMATICS
+            ),
+            accessNoteDe = "Kostenfrei zugängliche Hörfunknachrichten"
         )
     )
 

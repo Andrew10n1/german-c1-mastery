@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import com.example.data.settings.readerDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +73,9 @@ fun ArticleReaderOverlay(
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    onTranslateSentence: (() -> Unit)? = null,
+    onSpeakWord: ((String) -> Unit)? = null,
     onClose: () -> Unit,
     onOpenOriginal: (String) -> Unit
 ) {
@@ -99,6 +104,20 @@ fun ArticleReaderOverlay(
         }
     }
     var showNotes by remember { mutableStateOf(false) }
+    // Immersive reading mode (§13.2): one tap hides every control — header,
+    // text-size row, bookmark/notes — leaving only the article and the progress
+    // bar. Tap anywhere on the canvas to come back. Persisted across articles.
+    var immersive by remember {
+        mutableStateOf(
+            kotlinx.coroutines.runBlocking {
+                readerDataStore.data.first()[ReaderPrefs.immersive] ?: false
+            }
+        )
+    }
+    LaunchedEffect(immersive) {
+        val value = immersive
+        readerDataStore.edit { it[ReaderPrefs.immersive] = value }
+    }
     LaunchedEffect(notes, articleKey) {
         if (articleKey.isNotBlank()) {
             val value = notes
@@ -114,6 +133,7 @@ fun ArticleReaderOverlay(
         color = palette.canvasBg
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
+            if (!immersive) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -181,6 +201,11 @@ fun ArticleReaderOverlay(
                     onClick = { showNotes = !showNotes },
                     modifier = Modifier.weight(1f)
                 )
+                DsGhostAction(
+                    text = if (immersive) "Immersiv aus" else "Immersiv",
+                    onClick = { immersive = !immersive },
+                    modifier = Modifier.weight(1f)
+                )
             }
             if (showNotes) {
                 OutlinedTextField(
@@ -192,6 +217,7 @@ fun ArticleReaderOverlay(
                     label = { Text("Deine Notizen zu diesem Artikel") },
                     minLines = 2
                 )
+            }
             }
             LinearProgressIndicator(
                 progress = readingProgress,
@@ -206,7 +232,12 @@ fun ArticleReaderOverlay(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(horizontal = DsSpace.screenX)
-                    .padding(bottom = 48.dp),
+                    .padding(bottom = 48.dp)
+                    .let { base ->
+                        if (immersive) base.pointerInput(Unit) {
+                            detectTapGestures(onTap = { immersive = false })
+                        } else base
+                    },
                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
                 when (state) {
@@ -363,7 +394,10 @@ fun ArticleReaderOverlay(
         WordMeaningSheet(
             state = wordLookupState,
             onSave = onSaveTappedWord,
-            onDismiss = onDismissWordSheet
+            onDismiss = onDismissWordSheet,
+            sentenceTranslationState = sentenceTranslationState,
+            onTranslateSentence = onTranslateSentence,
+            onSpeakWord = onSpeakWord
         )
     }
 }

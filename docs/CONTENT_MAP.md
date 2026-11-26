@@ -10,7 +10,7 @@
 
 ## External publisher resources
 
-The Explore catalog includes Quarks and bpb visual-article feeds, SWR Das Wissen, DW Top-Thema, ZDF Global Politix, and Deutschlandfunk Kultur. Quarks and bpb items with important graphics open at the publisher so charts and interactive material are not reduced to extracted article text. The SWR feed uses its current official RSS endpoint; DW Top-Thema is learner-adapted (many entries are B1), and DLF Kultur remains a publisher-page source unless an exact episode audio URL is verified. Three ZDF Global Politix videos already have reviewed caption tracks in `c1_video_transcripts.json`; other videos are not assumed to have captions.
+The Explore catalog includes Quarks and bpb visual-article feeds, SWR Das Wissen, DW Top-Thema, ZDF Global Politix, Deutschlandfunk Kultur, and (since `c1_content_sources.json` v1.6, 26 Nov 2026) the tagesschau and Deutschlandfunk news RSS feeds, both verified live at entry; they also feed the daily-session article fetch. Quarks and bpb items with important graphics open at the publisher so charts and interactive material are not reduced to extracted article text. The SWR feed uses its current official RSS endpoint; DW Top-Thema is learner-adapted (many entries are B1), and DLF Kultur remains a publisher-page source unless an exact episode audio URL is verified. Three ZDF Global Politix videos already have reviewed caption tracks in `c1_video_transcripts.json`; other videos are not assumed to have captions.
 
 These are publisher links, not permission to copy full articles, images, audio, or captions. Podcast transcript availability and video caption status remain episode-specific; only reviewed video tracks are enabled for transcript practice.
 

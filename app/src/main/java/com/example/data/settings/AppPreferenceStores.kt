@@ -108,6 +108,7 @@ object SessionProgressPrefs {
 object ReaderPrefs {
     fun bookmark(articleKey: String) = booleanPreferencesKey("bm_$articleKey")
     fun notes(articleKey: String) = stringPreferencesKey("notes_$articleKey")
+    val immersive = booleanPreferencesKey("reader_immersive")
 }
 
 object DraftPrefs {

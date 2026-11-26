@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -122,7 +123,10 @@ fun TappableGermanText(
 fun WordMeaningSheet(
     state: WordLookupUiState,
     onSave: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    onTranslateSentence: (() -> Unit)? = null,
+    onSpeakWord: ((String) -> Unit)? = null
 ) {
     if (state == WordLookupUiState.Idle) return
     val palette = LocalVibePalette.current
@@ -283,6 +287,50 @@ fun WordMeaningSheet(
                                 style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
                                 color = palette.textPrimary
                             )
+                            // "Satz verstehen": whole-sentence translation under the
+                            // source sentence, on demand (never auto-fetched).
+                            if (sentenceTranslationState != null && onTranslateSentence != null) {
+                                when (val ts = sentenceTranslationState) {
+                                    null -> Unit
+                                    is com.example.ui.SentenceTranslationUiState.Hidden -> {
+                                        Box(Modifier.clickable { onTranslateSentence() }) {
+                                            DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
+                                        }
+                                    }
+                                    is com.example.ui.SentenceTranslationUiState.Loading -> {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                                        ) {
+                                            CircularProgressIndicator(
+                                                modifier = Modifier.size(12.dp),
+                                                color = palette.accentFor(DsMood.PRIMARY),
+                                                strokeWidth = 2.dp
+                                            )
+                                            Text(
+                                                text = "Wird übersetzt …",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = palette.textSecondary
+                                            )
+                                        }
+                                    }
+                                    is com.example.ui.SentenceTranslationUiState.Ready -> Text(
+                                        text = ts.translation,
+                                        style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                                        color = palette.accentFor(DsMood.PRIMARY)
+                                    )
+                                    is com.example.ui.SentenceTranslationUiState.Failed -> {
+                                        Text(
+                                            text = ts.messageDe,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = palette.textSecondary
+                                        )
+                                        Box(Modifier.clickable { onTranslateSentence() }) {
+                                            DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
+                                        }
+                                    }
+                                }
+                            }
                             if (meaning.sourceTitle.isNotBlank()) {
                                 Text(
                                     text = meaning.sourceTitle,
@@ -290,6 +338,12 @@ fun WordMeaningSheet(
                                     color = palette.textSecondary
                                 )
                             }
+                        }
+                    }
+                    // Hear the word: German TTS, same controller family as the dialogues
+                    if (onSpeakWord != null) {
+                        Box(Modifier.clickable { onSpeakWord(meaning.lemma) }) {
+                            DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)
                         }
                     }
                     if (state.saved) {

@@ -201,6 +201,14 @@ sealed interface WordLookupUiState {
     data class Failed(val word: String, val message: String) : WordLookupUiState
 }
 
+/** Sentence-level translation for the tap-vocab sheet ("Satz verstehen"). */
+sealed interface SentenceTranslationUiState {
+    data object Hidden : SentenceTranslationUiState
+    data class Loading(val sentence: String) : SentenceTranslationUiState
+    data class Ready(val sentence: String, val translation: String) : SentenceTranslationUiState
+    data class Failed(val sentence: String, val messageDe: String) : SentenceTranslationUiState
+}
+
 sealed interface AuthenticAssessmentUiState {
     data object Idle : AuthenticAssessmentUiState
     data class Loading(val stageId: String) : AuthenticAssessmentUiState
@@ -372,6 +380,8 @@ class MainViewModel internal constructor(
         viewModelScope.launch {
             _storyArcStates.value = diagnosticController.storyArcStates()
         }
+        // Word-lookup TTS: app-scoped so any screen's word sheet can speak.
+        attachWordTts(com.example.audio.DialogueTtsController(getApplication<Application>()))
     }
 
     // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
@@ -880,6 +890,56 @@ class MainViewModel internal constructor(
 
     fun dismissWordLookup() {
         _wordLookupState.value = WordLookupUiState.Idle
+        _sentenceTranslationState.value = SentenceTranslationUiState.Hidden
+    }
+
+    private val sentenceTranslator = com.example.domain.vocabulary.SentenceTranslator()
+
+    /** App-scoped German TTS for word lookups; the app context is injected in init. */
+    private var _wordTtsController: com.example.audio.DialogueTtsController? = null
+    fun attachWordTts(controller: com.example.audio.DialogueTtsController) { _wordTtsController = controller }
+
+    /** Speak a tapped word aloud in German (same synthetic-voice family as the dialogues). */
+    fun speakGermanWord(word: String) {
+        _wordTtsController?.speak(word)
+    }
+
+    /** Sentence under the active word sheet, cached per sentence (deterministic translation). */
+    private var lastTranslatedSentence: String? = null
+
+    private val _sentenceTranslationState =
+        MutableStateFlow<SentenceTranslationUiState>(SentenceTranslationUiState.Hidden)
+    val sentenceTranslationState: StateFlow<SentenceTranslationUiState> = _sentenceTranslationState.asStateFlow()
+
+    fun translateActiveSentence() {
+        val sentence = when (val s = _wordLookupState.value) {
+            is WordLookupUiState.Ready -> s.sentence
+            is WordLookupUiState.Loading -> s.sentence
+            else -> return
+        }
+        translateSentence(sentence)
+    }
+
+    fun translateSentence(sentence: String) {
+        if (sentence.isBlank()) return
+        if (sentence == lastTranslatedSentence) {
+            val current = _sentenceTranslationState.value
+            if (current is SentenceTranslationUiState.Ready && current.sentence == sentence) return
+        }
+        _sentenceTranslationState.value = SentenceTranslationUiState.Loading(sentence)
+        viewModelScope.launch {
+            val result = sentenceTranslator.translate(sentence)
+            lastTranslatedSentence = sentence
+            _sentenceTranslationState.value = result.fold(
+                onSuccess = { SentenceTranslationUiState.Ready(sentence, it) },
+                onFailure = {
+                    SentenceTranslationUiState.Failed(
+                        sentence,
+                        it.localizedMessage ?: "Die Übersetzung ist fehlgeschlagen. Bitte erneut versuchen."
+                    )
+                }
+            )
+        }
     }
 
     private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)

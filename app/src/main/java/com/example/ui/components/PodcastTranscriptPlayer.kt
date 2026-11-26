@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -665,7 +666,40 @@ fun PodcastPlayerCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
-                    LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
+                    // Auto-follow (§13.4): while audio plays, the transcript scrolls
+                    // the active cue into view. User-toggleable; manual scrolling in
+                    // the list pauses following until re-enabled or replay.
+                    val transcriptListState = androidx.compose.foundation.lazy.rememberLazyListState()
+                    var autoFollow by remember(mission.id) { mutableStateOf(true) }
+                    val isDraggingTranscript by transcriptListState.interactionSource
+                        .collectIsDraggedAsState()
+                    LaunchedEffect(isDraggingTranscript) {
+                        if (isDraggingTranscript) autoFollow = false
+                    }
+                    val activeCueIndex = transcript.cues.indexOfFirst { cue ->
+                        cue.startMs != null && cue.endMs != null &&
+                            isActive && positionMs >= cue.startMs && positionMs < cue.endMs
+                    }
+                    LaunchedEffect(activeCueIndex, autoFollow) {
+                        if (autoFollow && isActive && activeCueIndex >= 0) {
+                            transcriptListState.animateScrollToItem(activeCueIndex)
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        Box(Modifier.clickable { autoFollow = !autoFollow }) {
+                            DsPill(
+                                text = if (autoFollow) "Mitfolgen: an" else "Mitfolgen: aus",
+                                mood = if (autoFollow) DsMood.PRIMARY else DsMood.NEUTRAL
+                            )
+                        }
+                    }
+                    LazyColumn(
+                        state = transcriptListState,
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
+                    ) {
                     items(
                         items = transcript.cues,
                         // Stable keys keep scroll position and skip recomposition
