@@ -814,7 +814,7 @@ object StintSequenceOptimizer {
         val lessonCandidates = adaptiveWeighted.filter { it.authenticLessonId != null }
         val ordinaryCandidates = adaptiveWeighted.filter { it.authenticLessonId == null }
         val lessonUnit = AuthenticLessonQueuePolicy.select(
-            ordinaryCandidates, lessonCandidates, effectiveGoalMinutes, targetSectorCount,
+            ordinaryCandidates, lessonCandidates, effectiveGoalMinutes, SessionPhase.LOOP.size,
             acuteOverride = unresolvedMistakes.isNotEmpty() || translationRiskDetected ||
                 commanderOverride.commanderEnabled || remediationPlan != null ||
                 cognitiveLoad == CognitiveLoadLevel.FATIGUED
@@ -918,6 +918,40 @@ object StintSequenceOptimizer {
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
+        // A pre-composed source journey already has validated phase order and
+        // content-derived seconds. Re-budgeting it by generic phase shares would
+        // silently delete pedagogical stages, so preserve its ordered activities.
+        val journeyId = ordered.mapNotNull { it.authenticLessonId }.distinct().singleOrNull()
+        val journey = ordered.sortedBy { it.authenticLessonStageOrdinal ?: Int.MAX_VALUE }
+        val journeyOrdinals = journey.mapNotNull { it.authenticLessonStageOrdinal }
+        val isConnectedJourney = journeyId != null &&
+            journey.size == ordered.size &&
+            journey.all { it.authenticLessonId == journeyId && it.sessionPhase != null } &&
+            journeyOrdinals.size == journey.size &&
+            journeyOrdinals.zipWithNext().all { (a, b) -> b == a + 1 } &&
+            journey.all { beat ->
+                val ordinal = beat.authenticLessonStageOrdinal ?: -1
+                SessionPhase.LOOP.getOrNull(ordinal) == beat.sessionPhase
+            }
+        if (isConnectedJourney) {
+            val objective = journey.firstNotNullOfOrNull { it.sessionObjectiveDe }
+                ?: "Ein Thema aus einer Quelle verstehen, sprachlich analysieren und eigenständig verwenden."
+            val anchor = journey.firstNotNullOfOrNull { it.sessionAnchorId }
+            val profile = journey.firstNotNullOfOrNull { it.sessionProfileId } ?: SessionProfile.IMMERSION.id
+            return journey.mapIndexed { index, beat ->
+                val seconds = SessionActivityDurationEstimator.estimateSeconds(beat)
+                beat.copy(
+                    sectorNumber = index + 1,
+                    sessionProfileId = profile,
+                    sessionObjectiveDe = objective,
+                    sessionAnchorId = anchor,
+                    playableDurationSeconds = seconds,
+                    estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                )
+            }
+        }
+
+
         // Weakness signals: open mistakes per pillar + skill gaps.
         val weakness = snapshots.associate { snap ->
             val mistakes = unresolvedMistakes.count { it.pillarId == snap.pillar.id }
@@ -1014,47 +1048,56 @@ object StintSequenceOptimizer {
         plannedMinutes: Int
     ): List<DailySessionBeat> {
         if (ordered.isEmpty() || plannedMinutes <= 0) return emptyList()
+        val totalBudgetSeconds = plannedMinutes * 60
+        fun duration(beat: DailySessionBeat) = SessionActivityDurationEstimator.estimateSeconds(beat)
+
         if (budgets.isEmpty()) {
             var spent = 0
-            return ordered.filter { beat ->
-                val minutes = beat.estimatedMinutes.coerceAtLeast(0)
-                if (spent + minutes <= plannedMinutes) {
-                    spent += minutes
-                    true
-                } else false
+            return ordered.mapNotNull { beat ->
+                val seconds = duration(beat)
+                if (spent + seconds <= totalBudgetSeconds) {
+                    spent += seconds
+                    beat.copy(
+                        playableDurationSeconds = seconds,
+                        estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                    )
+                } else null
             }
         }
 
         val phaseGroups = ordered.filter { it.sessionPhase != null }.groupBy { it.sessionPhase!! }
         val selected = mutableListOf<DailySessionBeat>()
         val phaseSpent = mutableMapOf<SessionPhase, Int>()
-        var totalSpent = 0
+        var totalSpentSeconds = 0
 
-        // The session blueprint defines the pedagogical order. Keep candidate priority
-        // stable inside each phase, but never let a phase's first beat break the total cap.
         SessionPhase.LOOP.forEach { phase ->
-            val budget = (budgets[phase] ?: 0).coerceAtLeast(0)
-            if (budget == 0) return@forEach
+            val budgetSeconds = (budgets[phase] ?: 0).coerceAtLeast(0) * 60
+            if (budgetSeconds == 0) return@forEach
             phaseGroups[phase].orEmpty().forEach { beat ->
-                val minutes = beat.estimatedMinutes.coerceAtLeast(0)
+                val seconds = duration(beat)
                 val usedInPhase = phaseSpent[phase] ?: 0
                 val isFirstInPhase = usedInPhase == 0
-                val fitsPhase = isFirstInPhase || usedInPhase + minutes <= budget
-                val fitsSession = totalSpent + minutes <= plannedMinutes
+                val fitsPhase = isFirstInPhase || usedInPhase + seconds <= budgetSeconds
+                val fitsSession = totalSpentSeconds + seconds <= totalBudgetSeconds
                 if (fitsPhase && fitsSession) {
-                    selected += beat
-                    phaseSpent[phase] = usedInPhase + minutes
-                    totalSpent += minutes
+                    selected += beat.copy(
+                        playableDurationSeconds = seconds,
+                        estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                    )
+                    phaseSpent[phase] = usedInPhase + seconds
+                    totalSpentSeconds += seconds
                 }
             }
         }
 
-        // Defensive fallback for future beat types not yet assigned to a session phase.
         ordered.filter { it.sessionPhase == null }.forEach { beat ->
-            val minutes = beat.estimatedMinutes.coerceAtLeast(0)
-            if (totalSpent + minutes <= plannedMinutes) {
-                selected += beat
-                totalSpent += minutes
+            val seconds = duration(beat)
+            if (totalSpentSeconds + seconds <= totalBudgetSeconds) {
+                selected += beat.copy(
+                    playableDurationSeconds = seconds,
+                    estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                )
+                totalSpentSeconds += seconds
             }
         }
         return selected
