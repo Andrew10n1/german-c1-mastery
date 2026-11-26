@@ -83,6 +83,65 @@ class AuthenticLessonPersistenceTest {
         assertTrue(dao.stages(first.lessonId).all { it.payloadJson.contains("AI_GENERATED_REVIEWED_TASK") })
     }
 
+
+    @Test fun legacyCompletedEvidenceMapsToEquivalentSevenStageActivities() = runBlocking {
+        val mission = missions.first()
+        val lessonId = AuthenticLessonStore.lessonKey(20781L, mission.id)
+        val legacy = com.example.data.local.AuthenticLessonEntity(
+            lessonId = lessonId,
+            resourceId = mission.id,
+            epochDay = 20781L,
+            learnerFingerprint = "legacy",
+            sourceTitle = mission.title,
+            sourceUrl = mission.externalUrl,
+            provenance = "legacy three-stage lesson",
+            generationState = "FAILED",
+            generationError = null,
+            validatedPayloadJson = JSONObject()
+                .put("learnerBrief", "legacy brief")
+                .put("requestedMinutes", 35).toString(),
+            createdAt = 10L,
+            updatedAt = 10L
+        )
+        val oldStages = listOf(
+            com.example.data.local.AuthenticLessonStageEntity(
+                stageId = lessonId + "_stage_0", lessonId = lessonId, ordinal = 0,
+                skillId = "READING", estimatedMinutes = 6, status = "COMPLETED",
+                payloadJson = "{}", evidenceObservationId = "evidence-reading", completedAt = 100L
+            ),
+            com.example.data.local.AuthenticLessonStageEntity(
+                stageId = lessonId + "_stage_1", lessonId = lessonId, ordinal = 1,
+                skillId = "SPEAKING", estimatedMinutes = 7, status = "COMPLETED",
+                payloadJson = "{}", evidenceObservationId = "evidence-production", completedAt = 200L
+            ),
+            com.example.data.local.AuthenticLessonStageEntity(
+                stageId = lessonId + "_stage_2", lessonId = lessonId, ordinal = 2,
+                skillId = "VOCABULARY", estimatedMinutes = 5, status = "PENDING",
+                payloadJson = "{}", evidenceObservationId = null, completedAt = null
+            )
+        )
+        dao.ensureLesson(legacy, oldStages)
+
+        val upgraded = requireNotNull(
+            store.ensureDay(missions, emptySet(), emptySet(), 20781L, "new brief", 300L, 45)
+        )
+        val upgradedStages = dao.stages(lessonId)
+        assertEquals(7, upgradedStages.size)
+        assertEquals("FAILED", upgraded.generationState)
+        val input = upgradedStages[1]
+        val produce = upgradedStages[4]
+        assertEquals("COMPLETED", input.status)
+        assertEquals(lessonId + "_stage_0", input.stageId)
+        assertEquals("evidence-reading", input.evidenceObservationId)
+        assertEquals(100L, input.completedAt)
+        assertEquals("COMPLETED", produce.status)
+        assertEquals(lessonId + "_stage_1", produce.stageId)
+        assertEquals("evidence-production", produce.evidenceObservationId)
+        assertEquals(200L, produce.completedAt)
+        assertTrue(upgradedStages[0].stageId.contains("_v2_stage_0"))
+        assertEquals((0..6).toList(), upgradedStages.map { it.ordinal })
+    }
+
     @Test fun missingOrOutOfOrderEvidenceCannotCompleteStage() = runBlocking {
         val first = lesson()
         val stages = dao.stages(first.lessonId)
