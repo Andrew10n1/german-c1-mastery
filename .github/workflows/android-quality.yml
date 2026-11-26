@@ -59,7 +59,7 @@ jobs:
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
 
       - name: Test CI diagnostics utility
-        run: python3 scripts/test_ci_diagnose.py
+        run: python3 scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
