@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class AuthenticLessonGeneratorTest {
-    private fun payload() = JSONObject().put("stages", JSONArray((0..2).map { index ->
+    private fun payload() = JSONObject().put("stages", JSONArray((0..6).map { index ->
         JSONObject().put("ordinal", index).put("titleDe", "Aufgabe $index")
             .put("contextDe", "Ein eigener kurzer Lernkontext.")
             .put("instructionDe", "Begründen Sie Position $index mit einem Beispiel.")
@@ -32,7 +32,7 @@ class AuthenticLessonGeneratorTest {
         val result = generator.generate(mission, "Testprofil")
         assertTrue(result.isSuccess)
         assertEquals(2, calls)
-        assertEquals(setOf("0", "1", "2"), result.getOrThrow().keys)
+        assertEquals(setOf("0", "1", "2", "3", "4", "5", "6"), result.getOrThrow().keys)
     }
 
     @Test fun rejectedReviewDoesNotPublishTasks() = runBlocking {
