@@ -19,13 +19,17 @@ data class CoachFeedbackRequest(
     /** True when the learner agreed with the plan (no changes requested). */
     fun isPlainAccept(): Boolean = accepted && requestedChanges.isEmpty() && disagreementDe.isNullOrBlank()
 
+    /** True only when this answer was given to exactly [debrief], not to an earlier one. */
+    fun answers(debrief: CoachDebrief): Boolean =
+        !sessionId.isNullOrBlank() && sessionId == debrief.sessionId
+
     fun encode(): String = listOf(
         FORMAT_VERSION.toString(),
         recordedAtMs.toString(),
         if (accepted) "1" else "0",
         requestedChanges.joinToString(LIST_SEP),
-        disagreementDe.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " "),
-        sessionId.orEmpty().replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
+        sanitize(disagreementDe.orEmpty()),
+        sanitize(sessionId.orEmpty())
     ).joinToString(FIELD_SEP)
 
     companion object {
