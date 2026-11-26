@@ -50,13 +50,13 @@
     ],
     "correctOption": 2,
     "explanation": "Der Text stellt fest, für das Erfassen der Hauptaussage und der Positionen gebe es gute Belege. Die Alternativerklärung über die Vertrautheit und die behaupteten Verwechslungen stehen nicht im Text.",
-    "controlledPrompt": "Geben Sie das Urteil von Ines und der Kursleiterin im Konjunktiv I wieder (Ines: Text gut lesbar, Kernaussage spät; Kursleiterin: Verb im Nebensatz dreimal falsch gestellt, Hauptaussage richtig). Benutzen Sie bei 'haben' im Plural den Konjunktiv II und ein 'zwar … aber'.",
-    "controlledModel": "Ines sagt, der Text sei gut lesbar gewesen, sie habe die Kernaussage aber erst spät gefunden. Die Kursleiterin meint, Marek habe die Hauptaussage richtig erfasst; zwar seien die Zahlen vertauscht worden, aber vor allem hätten die Nebensätze dreimal die falsche Verbstellung gehabt.",
+    "controlledPrompt": "Geben Sie das Urteil von Ines und der Kursleiterin im Konjunktiv I wieder (Ines: Text gut lesbar, Kernaussage spät; Kursleiterin: Der Beispielsatz hatte eine falsche Verbstellung, die Hauptaussage war richtig). Kennzeichnen Sie klar, wer welche Beobachtung äußert.",
+    "controlledModel": "Ines sagt, der Text sei gut lesbar gewesen, sie habe die Kernaussage aber erst spät gefunden. Die Kursleiterin meint, Marek habe die Hauptaussage richtig erfasst; der Beispielsatz habe jedoch eine falsche Verbstellung aufgewiesen.",
     "speaking": "Hören oder lesen Sie eine kurze Taktikansage (zum Beispiel: 'Wir pressen heute früh, nach Ballgewinn spielen wir sofort in die Tiefe, und die Viererkette schiebt nach.'). Geben Sie in 90 Sekunden getrennt wieder, was Sie sicher verstanden haben, was Sie nicht sicher verstanden haben und was Sie bei der Wiedergabe sprachlich noch unsicher macht.",
     "interaction": "A ist Elternteil und fragt: 'Warum spielt mein Sohn in der U15 nur zwanzig Minuten?' B ist Trainer/in und antwortet in zwei Sätzen mit sportlichen Kriterien. A paraphrasiert die Antwort im Konjunktiv I ('Sie sagen, er habe …'). Twist: A paraphrasiert absichtlich ein Detail falsch; B bemerkt die Abweichung und korrigiert freundlich. Danach schätzen beide ein, ob das Verstehen oder die Wiedergabe das Problem war.",
     "writing": "Schreiben Sie einen Diagnosebericht von 140–180 Wörtern über Ihr Verstehen und Ihre Wiedergabe eines kurzen Hörtexts (Radiobeitrag oder Taktikansage). Trennen Sie Verstehen und Produktion, geben Sie Ines' fiktives Urteil aus dem Beispiel im Konjunktiv I wieder und leiten Sie ein Übungsziel für zwei Wochen ab. Kennzeichnen Sie, was Sie selbst prüfen können und was eine Textaufgabe nicht zeigt.",
     "transfer": "Persönliche Transferübung: Ein fiktiver Prüfbericht hält fest, dass die TCU bei drei von elf Wiederholungen eines Schaltszenarios einen Fehlerspeichereintrag angelegt hat; auf der ECU-Seite fehlt ein Eintrag, die Ursache wurde nicht untersucht. Ein Kollege fasst zusammen: 'Die TCU ist kaputt.' Trennen Sie schriftlich, was der Bericht belegt, was offenbleibt und wie Sie es erklären würden. Prüfen Sie danach: Haben Sie Befund und Ursache getrennt, Details nicht erfunden und eine passende Rückfrage formuliert? Wiederholen Sie die Übung nach einer Woche mit einem anderen selbst gewählten Thema. Dies ist Übung, keine unabhängige Bewertung.",
-    "feedback": "Modellrückmeldung: Sie trennen Verstehen und Wiedergabe sauber und nennen konkrete Stellen. 'Alles gut' ist dagegen kein Befund; besser: 'Ich habe die Hauptaussage verstanden, bei den Zahlen war ich unsicher.' Beim Konjunktiv I achten Sie auf 'haben' im Plural, dort ist 'hätten' nötig. Ihre Deutung des Fehlerspeichereintrags bleibt vorsichtig: Ein Befund ist noch keine Ursache. Wiederholen Sie den Selbstcheck nach zwei Wochen mit einem neuen Text; eine einzelne eigene Einschätzung ist keine validierte Diagnose.",
+    "feedback": "Modellrückmeldung: Sie trennen Verstehen und Wiedergabe sauber und nennen konkrete Stellen. „Alles gut“ ist dagegen kein Befund; besser: „Ich habe die Hauptaussage verstanden, bei den Zahlen war ich unsicher.“ Im dass-Satz steht das finite Verb am Ende: „Der Moderator sagt, dass die Stadt mehr Geld bekommen hat.“ Bei der indirekten Wiedergabe markieren Sie die Quelle, etwa: „Die Kursleiterin meint, Marek habe die Hauptaussage richtig erfasst.“ Ihre Deutung des Fehlerspeichereintrags bleibt vorsichtig: Ein Befund ist noch keine Ursache. Wiederholen Sie den Selbstcheck nach zwei Wochen mit einem neuen Text; eine einzelne eigene Einschätzung ist keine validierte Diagnose.",
     "readingTitle": "Verstehen und Produzieren diagnostizieren",
     "readingProvenance": "Autor (KI-generiert, redaktionell geprüft) · kein Verlagstext",
     "readingQuestions": [
@@ -1240,10 +1240,10 @@
     "WORKPLACE": "Im Team konzentriertes Arbeiten einführen, ohne Messergebnisse zu überdehnen"
    },
    "content": {
-    "reading": "Der Preis der ständigen Erreichbarkeit\n\nWer heute in einem Büro arbeitet, kennt das Bild: ein Bildschirm mit einem Dutzend offener Fenster, ein Telefon, das nebenbei mitläuft, eine Chatliste, die alle paar Minuten aufblinkt. Wer so arbeitet, hat trotzdem das Gefühl, den ganzen Tag beschäftigt zu sein – und fragt sich am Abend, wofür eigentlich. Die Aufmerksamkeitsforschung, die sich seit Jahrzehnten mit Konzentration und Unterbrechung beschäftigt, liefert eine unbequeme Erklärung: Beschäftigt und konzentriert sind nicht dasselbe, und wer ständig erreichbar ist, arbeitet häufig ohne Tiefe.\n\nZunächst eine Unterscheidung, ohne die alles Weitere unklar bleibt. Konzentration ist die Fähigkeit, die Aufmerksamkeit über längere Zeit auf eine einzige Aufgabe zu richten. Aufmerksamkeit dagegen ist ein begrenzter Vorrat, den das Gehirn verteilt. Was die Forschung als „Selektion“ bezeichnet, geschieht nicht nach Lust und Laune, sondern unter harten Bedingungen: Jede Reizquelle, die um Aufmerksamkeit wettet, erhält einen Teil davon, und wer zehn Quellen gleichzeitig bedient, kann keine einzige mit voller Tiefe bedienen. Vielfache Aufgaben nebeneinander heißen in der Fachsprache Multitasking – und genau dieser vielfach gepriesene Modus ist, vorsichtig formuliert, keineswegs eine Leistungstechnik für alle. Was vielmehr gut belegt ist, sind die Kosten des Wechsels: Nach Untersuchungen zum Unterbrechungsverhalten braucht ein Mensch nach einer tiefen Störung im Schnitt mehrere Minuten, bis er die verlassene Aufgabe mit derselben Tiefe fortsetzt wie zuvor. Wer also dreimal pro Stunde unterbrochen wird, verliert nicht die Unterbrechung selbst – er verliert den Wiedereinstieg.\n\nBemerkenswert an diesen Befunden ist, wie gut sie sich beobachten lassen, wer nur will. Wer eine Aufgabe hat, die Schreiben erfordert, bemerkt den Effekt sofort: Mit jedem Blick auf das blinkende Fenster bricht der Gedankengang ab, und was danach folgt, ist Flickarbeit. Was viele dagegen nicht bemerken, ist die Verlockung, die von kleinen Erledigungen ausgeht. Eine kurze Nachricht zu beantworten fühlt sich wie Arbeit an – sie ist einfach, sie bringt Fortschritt, sie belohnt sofort. Eine schwierige Analyse dagegen belohnt zunächst gar nichts: Sie kostet Kraft, sie liefert erst nach einer Stunde etwas Sichtbares, und wer sich dazwischen stört, muss neu anfangen. Die Psychologie nennt dieses Verhalten „Aufgabenumweg“, und genau darin liegt die eigentliche Gefahr: Was die Aufmerksamkeit zerstreut, muss nicht das Handy sein – es kann die eigene Lust auf die leichtere Aufgabe sein.\n\nAus diesen Erkenntnissen folgen die Regeln, die heute in vielen Betrieben gelten, meist freilich ohne dass jemand die Forschung dazu gelesen hätte. Fokusrzeiten – feste Blöcke, in denen Kommunikation pausiert – wirken genau deshalb, weil sie die Entscheidungsarbeit wegnehmen, wer wann unterbrochen wird. Wer die Regeln dagegen nur einzeln befolgt, gewinnt wenig: Ein schöner Kalender ohne richtige Absprache hilft niemandem, wer den Kollegen die Regel nicht erklärt, erzeugt Kummer statt Ruhe, und was der Chefin nicht gemeldet wurde, wird spätestens dann Problem, wenn sie in den Fokustagen niemanden erreicht. Wichtig ist vor allem eins: Fokusrzeiten sind eine Vereinbarung, keine Verordnung. Wer sie verordnet, ohne die Erreichbarkeit für Notfälle zu regeln, erzeugt gerade das Gegenteil – denn wer eine Katastrophe befürchtet, arbeitet trotzdem ohne Tiefe, nur eben mit schlechterem Gewissen.\n\nWas die Forschung zuletzt prüft, betrifft die Erholung. Konzentration ist nach heutigem Verständnis keine Eigenschaft, sondern ein Zustand mit Verbrauch; wer sich zwischen zwei schweren Aufgaben keine echte Pause gönnt, arbeitet im zweiten Teil deutlich schlechter, auch wenn er es nicht merkt. Bemerkenswert ist dabei die Rolle des Weggehens: Ein Spaziergang ohne Bildschirm erholt nachweislich besser als der Blick auf ein Unterhaltungsangebot, weil die Aufmerksamkeit in der Natur ohne Anstrengung ruhen kann, während ein Bildschirm neue Reize liefert. Wer dagegen glaubt, Pause und Videoclip seien dasselbe, verwechselt Ablenkung mit Erholung – und genau wer das begriffen hat, plant Pausen so ernst wie Termine.\n\nAm Ende bleibt eine nüchterne Bilanz. Keineswegs ist jede Unterbrechung schädlich; manche unterbricht bewusst, um den Blick zu wechseln. Aber wer dauerhaft in Ausschnitten arbeitet, bezieht seine Arbeitszeit aus einer Quelle, die erschöpft ist, bevor der Tag es ist. Die folgenden Aufgaben zeichnen dieses Bild nach – in Sätzen, in denen man für Verallgemeinerungen die Relativpronomen „wer“ und „was“ braucht, und in denen Gewissheitsgrade wie „nachweislich“, „vermutlich“ und „keineswegs“ den Unterschied zwischen Befund und Meinung tragen.",
+    "reading": "Der Preis der ständigen Erreichbarkeit\n\nWer heute in einem Büro arbeitet, kennt das Bild: ein Bildschirm mit einem Dutzend offener Fenster, ein Telefon, das nebenbei mitläuft, eine Chatliste, die alle paar Minuten aufblinkt. Wer so arbeitet, hat trotzdem das Gefühl, den ganzen Tag beschäftigt zu sein – und fragt sich am Abend, wofür eigentlich. Die Aufmerksamkeitsforschung, die sich seit Jahrzehnten mit Konzentration und Unterbrechung beschäftigt, liefert eine unbequeme Erklärung: Beschäftigt und konzentriert sind nicht dasselbe, und wer ständig erreichbar ist, arbeitet häufig ohne Tiefe.\n\nZunächst eine Unterscheidung, ohne die alles Weitere unklar bleibt. Konzentration ist die Fähigkeit, die Aufmerksamkeit über längere Zeit auf eine einzige Aufgabe zu richten. Aufmerksamkeit dagegen ist ein begrenzter Vorrat, den das Gehirn verteilt. Was die Forschung als „Selektion“ bezeichnet, geschieht nicht nach Lust und Laune, sondern unter harten Bedingungen: Jede Reizquelle, die um Aufmerksamkeit wettet, erhält einen Teil davon, und wer zehn Quellen gleichzeitig bedient, kann keine einzige mit voller Tiefe bedienen. Vielfache Aufgaben nebeneinander heißen in der Fachsprache Multitasking – und genau dieser vielfach gepriesene Modus ist, vorsichtig formuliert, keineswegs eine Leistungstechnik für alle. Was vielmehr gut belegt ist, sind die Kosten des Wechsels: Nach Untersuchungen zum Unterbrechungsverhalten braucht ein Mensch nach einer tiefen Störung im Schnitt mehrere Minuten, bis er die verlassene Aufgabe mit derselben Tiefe fortsetzt wie zuvor. Wer also dreimal pro Stunde unterbrochen wird, verliert nicht die Unterbrechung selbst – er verliert den Wiedereinstieg.\n\nBemerkenswert an diesen Befunden ist, wie gut sie sich beobachten lassen, wer nur will. Wer eine Aufgabe hat, die Schreiben erfordert, bemerkt den Effekt sofort: Mit jedem Blick auf das blinkende Fenster bricht der Gedankengang ab, und was danach folgt, ist Flickarbeit. Was viele dagegen nicht bemerken, ist die Verlockung, die von kleinen Erledigungen ausgeht. Eine kurze Nachricht zu beantworten fühlt sich wie Arbeit an – sie ist einfach, sie bringt Fortschritt, sie belohnt sofort. Eine schwierige Analyse dagegen belohnt zunächst gar nichts: Sie kostet Kraft, sie liefert erst nach einer Stunde etwas Sichtbares, und wer sich dazwischen stört, muss neu anfangen. Die Psychologie nennt dieses Verhalten „Aufgabenumweg“, und genau darin liegt die eigentliche Gefahr: Was die Aufmerksamkeit zerstreut, muss nicht das Handy sein – es kann die eigene Lust auf die leichtere Aufgabe sein.\n\nAus diesen Erkenntnissen folgen die Regeln, die heute in vielen Betrieben gelten, meist freilich ohne dass jemand die Forschung dazu gelesen hätte. Fokuszeiten – feste Blöcke, in denen Kommunikation pausiert – wirken genau deshalb, weil sie die Entscheidungsarbeit wegnehmen, wer wann unterbrochen wird. Wer die Regeln dagegen nur einzeln befolgt, gewinnt wenig: Ein schöner Kalender ohne richtige Absprache hilft niemandem, wer den Kollegen die Regel nicht erklärt, erzeugt Kummer statt Ruhe, und was der Chefin nicht gemeldet wurde, wird spätestens dann Problem, wenn sie in den Fokustagen niemanden erreicht. Wichtig ist vor allem eins: Fokuszeiten sind eine Vereinbarung, keine Verordnung. Wer sie verordnet, ohne die Erreichbarkeit für Notfälle zu regeln, erzeugt gerade das Gegenteil – denn wer eine Katastrophe befürchtet, arbeitet trotzdem ohne Tiefe, nur eben mit schlechterem Gewissen.\n\nWas die Forschung zuletzt prüft, betrifft die Erholung. Konzentration ist nach heutigem Verständnis keine Eigenschaft, sondern ein Zustand mit Verbrauch; wer sich zwischen zwei schweren Aufgaben keine echte Pause gönnt, arbeitet im zweiten Teil deutlich schlechter, auch wenn er es nicht merkt. Bemerkenswert ist dabei die Rolle des Weggehens: Ein Spaziergang ohne Bildschirm erholt nachweislich besser als der Blick auf ein Unterhaltungsangebot, weil die Aufmerksamkeit in der Natur ohne Anstrengung ruhen kann, während ein Bildschirm neue Reize liefert. Wer dagegen glaubt, Pause und Videoclip seien dasselbe, verwechselt Ablenkung mit Erholung – und genau wer das begriffen hat, plant Pausen so ernst wie Termine.\n\nAm Ende bleibt eine nüchterne Bilanz. Keineswegs ist jede Unterbrechung schädlich; manche unterbricht bewusst, um den Blick zu wechseln. Aber wer dauerhaft in Ausschnitten arbeitet, bezieht seine Arbeitszeit aus einer Quelle, die erschöpft ist, bevor der Tag es ist. Die folgenden Aufgaben zeichnen dieses Bild nach – in Sätzen, in denen man für Verallgemeinerungen die Relativpronomen „wer“ und „was“ braucht, und in denen Gewissheitsgrade wie „nachweislich“, „vermutlich“ und „keineswegs“ den Unterschied zwischen Befund und Meinung tragen.",
     "readingTitle": "Der Preis der ständigen Erreichbarkeit: Wie Aufmerksamkeit funktioniert – und was sie erschöpft",
     "readingProvenance": "KI-generiert; eigenständiger Originaltext für dieses Modul, beschreibt allgemein bekannte Befunde der Aufmerksamkeitsforschung ohne Zitation einzelner Studien; kein Verlagstext.",
-    "listening": "Mitarbeiter: Herr Sengül, ich verstehe die neue Regel nicht ganz – von 9 bis 12 soll niemand uns ansprechen?\nSengül: Wer die Regel so liest, hat recht – und wer sie so liest, hat leider nur die Hälfte. Die Fokusrzeit bedeutet: In dieser Zeit stören wir uns gegenseitig nicht für normale Angelegenheiten.\nMitarbeiter: Und was passiert, wenn etwas dringend ist?\nSengül: Dafür gibt es den Notfallweg. Wer einen echten Notfall hat, ruft direkt durch – Notfall bedeutet: außer Betrieb, betroffene Kunden, Frist heute.\nMitarbeiter: Also ist es eigentlich eine Absprache, keine Sperre?\nSengül: Genau das ist der Kern. Was wir vereinbart haben, ist eine Vereinbarung, keine Verordnung. Und was die Auswertung zeigen wird, ist noch keineswegs klar – vermutlich sinkt die Zahl der Unterbrechungen, aber messen werden wir es erst nach vier Wochen.\nMitarbeiter: Wer die Regel nicht einhält?\nSengül: Wer sie bricht, ohne es zu müssen, dem erkläre ich noch einmal den Notfallweg. Nachweislich hilft es schon, wenn alle denselben Wortlaut benutzen: normal drüber schreiben, Notfall anrufen.",
+    "listening": "Mitarbeiter: Herr Sengül, ich verstehe die neue Regel nicht ganz – von 9 bis 12 soll niemand uns ansprechen?\nSengül: Wer die Regel so liest, hat recht – und wer sie so liest, hat leider nur die Hälfte. Die Fokuszeit bedeutet: In dieser Zeit stören wir uns gegenseitig nicht für normale Angelegenheiten.\nMitarbeiter: Und was passiert, wenn etwas dringend ist?\nSengül: Dafür gibt es den Notfallweg. Wer einen echten Notfall hat, ruft direkt durch – Notfall bedeutet: außer Betrieb, betroffene Kunden, Frist heute.\nMitarbeiter: Also ist es eigentlich eine Absprache, keine Sperre?\nSengül: Genau das ist der Kern. Was wir vereinbart haben, ist eine Vereinbarung, keine Verordnung. Und was die Auswertung zeigen wird, ist noch keineswegs klar – vermutlich sinkt die Zahl der Unterbrechungen, aber messen werden wir es erst nach vier Wochen.\nMitarbeiter: Wer die Regel nicht einhält?\nSengül: Wer sie bricht, ohne es zu müssen, dem erkläre ich noch einmal den Notfallweg. Nachweislich hilft es schon, wenn alle denselben Wortlaut benutzen: normal drüber schreiben, Notfall anrufen.",
     "expressions": [
      "Wer den Vorteil haben will, muss auch die Nebenwirkung einkalkulieren.",
      "Was die Messung zeigt, ist ein Hinweis – kein Beweis.",
@@ -1262,9 +1262,9 @@
     "explanation": "Der 2. Absatz führt beide Begriffe genau so ein; alle anderen Optionen verdrehen oder verwischen die Unterscheidung.",
     "controlledPrompt": "Schreiben Sie drei Sätze über Ihr eigenes Arbeitsumfeld: einen mit „Wer …“, einen mit „Was …“ (Bezug auf einen Sachverhalt) und einen, der einen Befund mit „vermutlich“ und einen mit „nachweislich“ voneinander abgrenzt.",
     "controlledModel": "Wer in offenen Büros arbeitet, kennt die ständigen Unterbrechungen. Was das Team in den Fokustagen geschafft hat, überzeugt auch Skeptiker. Nachweislich gesunken ist die Zahl der Störungen; vermutlich steigt auch die Qualität der Berichte, das zeigen die Daten aber erst ansatzweise.",
-    "speaking": "Erklären Sie einem neuen Kollegen in 60 Sekunden die Fokusrzeit: Zweck, Notfallweg und eine Grenze der Erwartungen. Benutzen Sie mindestens einmal „wer“, einmal „was“ und zwei verschiedene Gewissheitswörter.",
-    "interaction": "Ihr Gegenüber findet Fokusrzeiten überflüssig („Wer richtig arbeitet, wird ja nicht gestört“). Reagieren Sie ohne Belehrung: erkennen Sie den berechtigten Kern an, benennen Sie den Unterschied zwischen Unterbrechung und Wiedereinstieg, und schlagen Sie eine Prüfung von vier Wochen vor.",
-    "writing": "Verfassen Sie eine Kurznachricht (80–120 Wörter) an Ihre Abteilung zur Einführung von Fokusrzeiten: Zweck, Zeitfenster, Notfallweg, was nachweislich bekannt ist und was vermutlich erwartet wird. Vermeiden Sie es, Vermutungen als Befunde zu formulieren.",
+    "speaking": "Erklären Sie einem neuen Kollegen in 60 Sekunden die Fokuszeit: Zweck, Notfallweg und eine Grenze der Erwartungen. Benutzen Sie mindestens einmal „wer“, einmal „was“ und zwei verschiedene Gewissheitswörter.",
+    "interaction": "Ihr Gegenüber findet Fokuszeiten überflüssig („Wer richtig arbeitet, wird ja nicht gestört“). Reagieren Sie ohne Belehrung: erkennen Sie den berechtigten Kern an, benennen Sie den Unterschied zwischen Unterbrechung und Wiedereinstieg, und schlagen Sie eine Prüfung von vier Wochen vor.",
+    "writing": "Verfassen Sie eine Kurznachricht (80–120 Wörter) an Ihre Abteilung zur Einführung von Fokuszeiten: Zweck, Zeitfenster, Notfallweg, was nachweislich bekannt ist und was vermutlich erwartet wird. Vermeiden Sie es, Vermutungen als Befunde zu formulieren.",
     "transfer": "Übertragen Sie das Muster auf eine andere Grenze: Wo in Ihrem Alltag wird eine Vermutung wie ein Befund verkauft (Werbung, Schlagzeile, Gruppenchat)? Formulieren Sie die Aussage in beiden Fassungen – einmal mit dem Gewissheitswort, das sie verdient, einmal so, wie sie verkauft wurde.",
     "feedback": "Achten Sie nicht auf Floskeln, sondern auf drei Dinge: Bezieht sich „wer/was“ tatsächlich verallgemeinernd? Trägt jedes Gewissheitswort die Aussage, die dahintersteht? Und bleibt die Vereinbarung eine Vereinbarung (mit Ausnahmeweg) statt zur Verordnung zu werden? Wiederholen Sie die Übung mit einem anderen Sachverhalt, bis alle drei ohne Nachdenken sitzen.",
     "readingQuestions": [
@@ -9504,12 +9504,12 @@
   "s2-psy-attention": {
    "modelTitle": "Fokus unter Druck",
    "diagramType": "PIPELINE",
-   "visualHook": "Ein Aufgabenblock wird von drei Pfeilen durchbrochen: Klingeln, Fenster, Chat – was unten ankommt, ist ein Drittel des Blocks.",
+   "visualHook": "Drei Störimpulse unterbrechen einen Aufgabenblock: Klingeln, Fenster und Chat. Entscheidend ist, wie lange der Wiedereinstieg dauert.",
    "steps": [
     {
      "tag": "1 · ABSICHT",
      "title": "Was willst du erreichen?",
-     "caption": "Eine Aufgabe, ein Ziel, eine volle Aufmerksamkeitsmenge.",
+     "caption": "Eine Aufgabe, ein Ziel und ausreichend ungeteilte Aufmerksamkeit.",
      "nodes": [
       "ABSICHT",
       "STÖRUNG",
@@ -9521,7 +9521,7 @@
     {
      "tag": "2 · STÖRUNG",
      "title": "Was zieht dich raus?",
-     "caption": "Jede Reizquelle zieht Aufmerksamkeit ab – auch die Lust auf die leichtere Aufgabe.",
+     "caption": "Jede Reizquelle kann Aufmerksamkeit abziehen – auch der Wechsel zu einer vermeintlich leichteren Aufgabe.",
      "nodes": [
       "ABSICHT",
       "STÖRUNG",
@@ -9533,7 +9533,7 @@
     {
      "tag": "3 · WIEDERBEITRITT",
      "title": "Was kostet der Wiedereinstieg – und was bleibt messbar?",
-     "caption": "Nach einer tiefen Störung dauert der Rückstand Minuten, nicht Sekunden. Vermutlich hilft die Fokusrzeit; gemessen wird erst nach vier Wochen.",
+     "caption": "Nach einer tiefen Störung dauert es im Schnitt mehrere Minuten, bis die vorherige Arbeitstiefe wieder erreicht ist. Vermutlich helfen Fokuszeiten; gemessen wird das erst nach vier Wochen.",
      "nodes": [
       "ABSICHT",
       "STÖRUNG",
@@ -9545,10 +9545,10 @@
    ],
    "contextTransforms": {
     "GENERAL": {
-     "sceneLabel": "Fokusrzeiten und Konzentration",
+     "sceneLabel": "Fokuszeiten und Konzentration",
      "avoidLabel": "Verweildauer als Erfolg",
      "avoidPhrase": "Die App hat die Aufmerksamkeit nachweislich verbessert.",
-     "c1Phrase": "Vermutlich hilft die Fokusrzeit; gemessen wird das erst nach vier Wochen.",
+     "c1Phrase": "Vermutlich helfen Fokuszeiten; gemessen wird das erst nach vier Wochen.",
      "grammarHint": "Gewissheitsgrade: nachweislich > vermutlich > möglich"
     },
     "SOCIAL": {
@@ -9562,15 +9562,15 @@
      "sceneLabel": "Auswertungstag mit Notfallregelung",
      "avoidLabel": "Pauschales Verbot",
      "avoidPhrase": "Während der Auswertung ist niemand erreichbar.",
-     "c1Phrase": "Während der Auswertung sind wir nur für Notfälle erreichbar – so ist definiert.",
+     "c1Phrase": "Während der Auswertung sind wir nur in Notfällen erreichbar; der Meldeweg ist klar festgelegt.",
      "grammarHint": "Relativsatz mit wer: Wer Notfälle meldet, ruft direkt durch."
     },
     "COACHING": {
      "sceneLabel": "Kursvorbereitung",
-     "avoidLabel": "Kreationismus der Ausreden",
+     "avoidLabel": "Pauschale Ausrede",
      "avoidPhrase": "Es gab einfach keine Zeit.",
      "c1Phrase": "Die Vorbereitung ist vormittags blockiert; Ansagen folgen danach – so war der Plan.",
-     "grammarHint": "Nominalstil auflösen: erst Plan, dann Pflege"
+     "grammarHint": "Nominalstil auflösen: erst den Plan nennen, dann die Handlung erklären."
     },
     "UNIVERSITY": {
      "sceneLabel": "Selbstversuch fürs Seminar",
@@ -9580,23 +9580,23 @@
      "grammarHint": "Indirekte Frage als Subjekt: Ob… lässt sich prüfen."
     },
     "WORKPLACE": {
-     "sceneLabel": "Fokusrzeit im Team",
+     "sceneLabel": "Fokuszeiten im Team",
      "avoidLabel": "Verordnung ohne Ausnahme",
-     "avoidPhrase": "Ab heute gilt absolutes Funkstille.",
-     "c1Phrase": "Wir führen Fokusrzeiten ein; der Notfallweg bleibt offen – wer ihn braucht, ruft durch.",
+     "avoidPhrase": "Ab heute herrscht absolute Funkstille.",
+     "c1Phrase": "Wir führen Fokuszeiten ein; der Notfallweg bleibt offen – wer ihn braucht, ruft durch.",
      "grammarHint": "wer-Relativsatz für Ausnahmen"
     }
    },
    "microCheck": {
-    "question": "Welcher Satz stuft die Aussage am verantwortungsvollsten ein?",
     "options": [
-     "Die Fokusrzeit senkt nachweislich alle Fehler.",
-     "Vermutlich senkt die Fokusrzeit die Störungen; gemessen wird das erst nach vier Wochen.",
-     "Die Fokusrzeit ist keineswegs sinnvoll.",
-     "Was die Fokusrzeit bringt, ist garantiert."
+     "Die Fokuszeit senkt nachweislich alle Fehler.",
+     "Vermutlich senkt die Fokuszeit die Störungen; gemessen wird das erst nach vier Wochen.",
+     "Die Fokuszeit ist keineswegs sinnvoll.",
+     "Was die Fokuszeit bringt, ist garantiert."
     ],
     "correctIndex": 1,
-    "explanation": "Vermutung bleibt Vermutung, Prüfung wird benannt – genau die Differenz, die der Text fordert."
+    "explanation": "Vermutung bleibt Vermutung, Prüfung wird benannt – genau die Differenz, die der Text fordert.",
+    "prompt": "Welcher Satz stuft die Aussage am verantwortungsvollsten ein?"
    },
    "clausePuzzle": {
     "instruction": "Bringen Sie die Bausteine in die richtige Reihenfolge – Verallgemeinerung mit „wer“.",
@@ -9616,9 +9616,9 @@
    },
    "surgery": {
     "label": "Diagnose des Ausgangssatzes",
-    "before": "Die Fokusrzeit verbessert nachweislich die Konzentration aller.",
-    "diagnosis": "„Nachweislich“ + „aller“ behauptet einen Befund, der im Text so nicht gezogen wird.",
-    "after": "Vermutlich verbessert die Fokusrzeit die Konzentration; belegt ist bisher nur der Rückgang der Störungen.",
+    "before": "Die Fokuszeit verbessert nachweislich die Konzentration aller.",
+    "diagnosis": "„Nachweislich“ und „aller“ behaupten einen Befund, den die vorliegenden Beobachtungen noch nicht belegen.",
+    "after": "Vermutlich helfen Fokuszeiten; ob sie die Unterbrechungen senken, wird erst nach vier Wochen gemessen.",
     "steps": [
      "Gewissheitswort prüfen",
      "Universalquantifier suchen",
@@ -11264,31 +11264,31 @@
  "lessonListeningEpisodes": [
   {
    "unitId": "s0-diagnose",
-   "title": "Deutschlandfunk Kultur: Deutsche Kolonialverbrechen in Namibia – Herero fordern Entschaedigung",
+   "title": "Deutschlandfunk Kultur: Deutsche Kolonialverbrechen in Namibia – Herero fordern Entschädigung",
    "url": "https://www.deutschlandfunkkultur.de/kolonialverbrechen-deutschland-herero-entschaedigung-100.html",
-   "task": "Hoere den Beitrag einmal ohne Text. Notiere nur Hauptaussage und die drei wichtigsten Zahlen (Opferzahl, Zeitraum, Hoehe der Hilfsgelder). Markiere danach zwei Stellen, an denen du den Sprechregister wechseln hoerst (Zitat vs. Moderation).",
+   "task": "Hören Sie den Beitrag einmal ohne Text. Notieren Sie nur die Hauptaussage und die drei wichtigsten Zahlen (Opferzahl, Zeitraum, Höhe der Hilfsgelder). Markieren Sie danach zwei Stellen, an denen Sie einen Wechsel des Sprechregisters hören (Zitat versus Moderation).",
    "audioUrl": "https://download.deutschlandfunk.de/file/dradio/2022/11/05/deutschlands_genozid_in_namibia_internationale_konferenz_in_drk_20221105_2325_e1e85e66.mp3",
    "sourceLabel": "Deutschlandfunk Kultur (authentisch)",
    "keyTerms": [
     [
      "Völkermord",
      "m.",
-     "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen einen Grossteil der Herero und Nama."
+     "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen einen Großteil der Herero und Nama."
     ],
     [
      "Entschädigung",
      "f.",
-     "Noch heute fordern Nachkommen die Rueckgabe von Land und Entschäadigung von Deutschland."
+     "Noch heute fordern Nachkommen die Rückgabe von Land und Entschädigung von Deutschland."
     ],
     [
      "Landraub",
      "m.",
-     "Knapp die Haelfte Namibias gehoert europaeisch-staemmigen Saedlern - geraubtes Land bleibt das zentrale Streitthema."
+     "Knapp die Hälfte Namibias gehört Siedlern europäischer Abstammung; geraubtes Land bleibt das zentrale Streitthema."
     ],
     [
      "Omaheke",
      "f.",
-     "Auf der Flucht in die Wueste verdursteten Zehntausende; Schaedel und Skelette werden bis heute aus dem Sand getragen."
+     "Auf der Flucht in die Wüste verdursteten Zehntausende; Schädel und Skelette werden bis heute aus dem Sand getragen."
     ],
     [
      "Weltzeit",
@@ -11298,12 +11298,12 @@
    ],
    "quiz": [
     [
-     "Warum bleibt die Landfrage nach ueber 100 Jahren ungelöst?",
-     "Weil Landraub die Grundlage des Völkermords war und Nachkommen bis heute Rueckgabe und Entschädigung fordern."
+     "Warum bleibt die Landfrage nach über 100 Jahren ungelöst?",
+     "Weil Landraub die Grundlage des Völkermords war und Nachkommen bis heute Rückgabe und Entschädigung fordern."
     ],
     [
      "Was macht der Ort der Gräber so traumatisch?",
-     "Teils wurden Schaedel und Skelette aus dem Sand getragen, Gräber von Fahrzeugen zerstoert und Haeuser darauf gebaut."
+     "Teils wurden Schädel und Skelette aus dem Sand getragen, Gräber von Fahrzeugen zerstört und Häuser darauf gebaut."
     ]
    ],
    "review": "reviewed_transcript",
@@ -12590,7 +12590,8 @@
    ],
    "difficulty": "B1+ (adaptiert, optionaler Warm-up)",
    "speechType": "adaptiert",
-   "optionalWarmup": true
+   "optionalWarmup": true,
+   "sourceLabel": "DW Top-Thema"
   },
   {
    "unitId": "c1x-summarise-attribution",
@@ -12677,7 +12678,8 @@
    ],
    "difficulty": "B1+ (adaptiert, optionaler Warm-up)",
    "speechType": "adaptiert",
-   "optionalWarmup": true
+   "optionalWarmup": true,
+   "sourceLabel": "DW Top-Thema"
   },
   {
    "unitId": "c1x-argument-concession",
@@ -12764,7 +12766,8 @@
    ],
    "difficulty": "B1+ (adaptiert, optionaler Warm-up)",
    "speechType": "adaptiert",
-   "optionalWarmup": true
+   "optionalWarmup": true,
+   "sourceLabel": "SWR2 Wissen"
   },
   {
    "unitId": "c1x-mediate-health",
@@ -12806,7 +12809,8 @@
    ],
    "difficulty": "B1+ (adaptiert, optionaler Warm-up)",
    "speechType": "adaptiert",
-   "optionalWarmup": true
+   "optionalWarmup": true,
+   "sourceLabel": "SWR2 Wissen"
   },
   {
    "unitId": "c1x-revise-cohesion",
