@@ -4,6 +4,7 @@ import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.domain.engine.AuthenticArticleLessonEngine
 import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.SessionPhase
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -144,6 +145,16 @@ class AuthenticArticleLessonEngineTest {
         assertEquals(5, plan.beats.map { it.authenticLessonStageId }.toSet().size)
         assertEquals(36, plan.beats.sumOf { it.estimatedMinutes })
         assertTrue(plan.beats.all { it.authenticLessonId == plan.beats.first().authenticLessonId })
+        assertEquals(
+            listOf(
+                SessionPhase.DISCOVER,
+                SessionPhase.INPUT,
+                SessionPhase.LISTEN,
+                SessionPhase.PRODUCE,
+                SessionPhase.REFINE
+            ),
+            plan.beats.map { it.sessionPhase }
+        )
         val types = plan.beats.map { it.beatType }
         assertTrue(DailyBeatType.NATIVE_MEDIA_IMMERSION in types)
         assertEquals(2, types.count { it == DailyBeatType.SPONTANEOUS_SPEAKING })
