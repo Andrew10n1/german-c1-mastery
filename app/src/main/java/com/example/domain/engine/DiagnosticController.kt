@@ -4427,13 +4427,8 @@ class DiagnosticController(
                     noteDe = obs.taskType.replace('_', ' ').lowercase()
                 )
             }
-            .groupBy { it.skill }
-            .map { (skill, list) -> CoachObservation(
-                skill = skill,
-                scorePercent = list.mapNotNull { it.scorePercent }.average().roundToInt(),
-                recurring = list.any { it.recurring },
-                noteDe = list.firstOrNull { it.noteDe.isNotBlank() }?.noteDe.orEmpty()
-            ) }
+        // Keep separate observations: CoachDebriefEngine aggregates per skill only after
+        // it can distinguish repeated evidence in this session from a single task result.
         // Expressions that were queried in SRS recall but not scored well today.
         val unresolvedExpressions = retentionObservations
             .filter { (it.scorePercent ?: 0) < 70 }
