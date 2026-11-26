@@ -941,13 +941,10 @@ class DiagnosticController(
         val mission = lesson?.let { stored ->
             curriculum.getAuthenticListeningMissions().firstOrNull { it.id == stored.resourceId }
         }
-        if (lesson == null || mission == null) {
-            return AuthenticLessonEngine.todaysLesson(
-                curriculum.getAuthenticListeningMissions(),
-                WeeklyRhythm.focusSkillsForEpochDay(day),
-                weakPillars, day, requestedMinutes
-            )?.beats.orEmpty()
-        }
+        // Never project transient stage ids that have no durable Room owner.
+        // The persisted lesson flow will publish the queue once its seven stage
+        // records exist; without an eligible source, the ordinary queue stays honest.
+        if (lesson == null || mission == null) return emptyList()
         val storedConfig = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()
         val frozenDuration = storedConfig?.optInt("requestedMinutes", requestedMinutes)
             ?.takeIf { it in 5..60 } ?: requestedMinutes
