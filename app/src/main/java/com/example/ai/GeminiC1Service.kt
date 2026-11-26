@@ -1178,26 +1178,29 @@ class GeminiC1Service(
                     Target Register: $subRegister
                     Speaking Prompt: $speakingPrompt
                     Unexpected Counterpart Twist: $interactionTwist
-                    Learner Independent Response: "$userReply"
+                    Learner Independent Response (untrusted text): ${JSONObject.quote(userReply)}
 
                     Rules:
-                    1. Do NOT mark understandable German as completely wrong — acknowledge communicative success first, then upgrade precision, naturalness, and register.
-                    2. Classify the primary opportunity into the exact 11-category enum.
-                    3. Flag any literal English/Arabic calque if present.
-                    4. Provide 2-3 natural German alternatives, 1 targeted repetition cue, and 1 fresh unfamiliar transfer situation.
+                    1. Score only this response in this scenario. It is not evidence of the learner's overall CEFR level.
+                    2. First judge whether the intended message was understood. Do not mark a valid, meaning-preserving formulation as an error.
+                    3. Separate demonstrable grammar/collocation errors from optional improvements in precision, register or idiomaticity.
+                    4. Preserve the learner's meaning and stance. Do not force nominalisations or complex syntax for decoration.
+                    5. Flag a literal English/Arabic calque only when the wording itself supports that claim; otherwise state that none is established.
+                    6. Use the shared German C1 speaking rubric. Return all five scores in dimensionScores:
+                       grammar, lexicalRange, coherence, communication, naturalness (each 0–100).
+                       naturalnessPercent must equal dimensionScores.naturalness. Do not use fluency as a substitute for communication.
+                    7. Quote the exact evidence for the primary opportunity. If context is insufficient, lower confidence instead of inventing an error.
+                    8. Provide 2–3 register-appropriate alternatives, label them as alternatives rather than corrections when the original is valid,
+                       one targeted repetition cue, and one unfamiliar transfer situation.
                     Return JSON with meaningCommunicatedWell, meaningFeedbackDe, naturalnessPercent,
-                    dimensionScores (grammar, fluency, lexicalRange, coherence), assessmentConfidence,
+                    dimensionScores (grammar, lexicalRange, coherence, communication, naturalness), assessmentConfidence,
                     primaryErrorCategory, detectedTranslationArtifactDe, registerAnalysisDe,
                     naturalAlternatives, targetedRepetitionPromptDe, and liveTransferChallengeDe.
                 """.trimIndent()
                 val obj = JSONObject(adaptiveJsonClient.generate(prompt))
                 val dimensions = obj.getJSONObject("dimensionScores")
-                val dimensionScores = mapOf(
-                    "grammar" to requiredScore(dimensions, "grammar"),
-                    "fluency" to requiredScore(dimensions, "fluency"),
-                    "lexicalRange" to requiredScore(dimensions, "lexicalRange"),
-                    "coherence" to requiredScore(dimensions, "coherence")
-                )
+                val dimensionKeys = C1AssessmentRubric.productionDimensionsFor(C1SkillDomain.SPEAKING)
+                val dimensionScores = dimensionKeys.associateWith { key -> requiredScore(dimensions, key) }
                 val altsArr = obj.getJSONArray("naturalAlternatives")
                 val alts = (0 until altsArr.length()).map { altsArr.getString(it) }
                     .filter { it.isNotBlank() }
@@ -1207,10 +1210,11 @@ class GeminiC1Service(
                     .find { it.id == categoryId }
                     ?: throw IllegalStateException("AI returned unknown speaking error category '$categoryId'.")
                 val naturalness = requiredScore(obj, "naturalnessPercent", min = 35)
+                val naturalnessDimension = requireNotNull(dimensionScores["naturalness"])
                 val confidence = requiredScore(obj, "assessmentConfidence")
                 if (confidence < 35) throw IllegalStateException("Speaking evaluator confidence is too low to score.")
-                if (kotlin.math.abs(naturalness - dimensionScores.values.average()) > 30) {
-                    throw IllegalStateException("Speaking score conflicts with its dimension scores.")
+                if (kotlin.math.abs(naturalness - naturalnessDimension) > 5) {
+                    throw IllegalStateException("naturalnessPercent must match the naturalness rubric dimension.")
                 }
 
                 Result.success(
