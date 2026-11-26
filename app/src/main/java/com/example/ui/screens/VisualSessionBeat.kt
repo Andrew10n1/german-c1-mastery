@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
+import com.example.domain.engine.SessionActivityDurationEstimator
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.asReadingPassage
@@ -567,11 +568,13 @@ private fun VisualBeatTopBar(
                 }
                 val playableSeconds = SessionActivityDurationEstimator.totalSeconds(controlState.dailySessionQueue)
                 val playableMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds)
+                val phaseCount = controlState.dailySessionQueue.mapNotNull { it.sessionPhase }.distinct().size
+                val phaseLabel = if (phaseCount > 0) "$phaseCount/7 Phasen · " else ""
                 val estimateLabel = when {
                     playableSeconds <= 0 -> "Keine verfügbare Aktivität"
                     playableSeconds < controlState.dailyGoalMinutes * 60 ->
-                        "Verfügbar ~${playableMinutes} min · Ziel ${controlState.dailyGoalMinutes} min"
-                    else -> "Aktivität ~${beat.estimatedMinutes} min · Session ~${playableMinutes} min"
+                        phaseLabel + "verfügbar ~${playableMinutes} min · Ziel ${controlState.dailyGoalMinutes} min"
+                    else -> phaseLabel + "Aktivität ~${beat.estimatedMinutes} min · Session ~${playableMinutes} min"
                 }
                 Text(estimateLabel, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
             }
