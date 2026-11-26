@@ -84,3 +84,22 @@ The result below belongs to the earlier initial placement/content-gate/phase-bud
 - One old assertion changed: `ExampleRobolectricTest` asserted
   `state.calibrated == true` on a fresh profile — the exact unconditional-true
   behavior this build removes. It now asserts `assertFalse(state.calibrated)`.
+
+## 5. Follow-up engine, tutor and evidence corrections (26 Nov 2026)
+
+- Corrected the activity semantics: `NATIVE_MEDIA_IMMERSION` is a LISTEN activity, not DISCOVER. Explicitly preassigned phase values are retained rather than overwritten by the generic type map.
+- The current activity enum now correctly reveals that no dedicated DISCOVER activity is composed. The old coverage test incorrectly inferred seven-stage reachability by calling media listening discovery; it has been replaced with assertions that expose the missing stage. This is a correction of the acceptance test, not completion of the seven-phase composer.
+- Fixed the optimizer's former 45-minute ceiling. `resolveGoalMinutes` now honours the UI's 15/25/35/45/60 choices, with coach adjustments clamped to 5–60 minutes. Phase allocations still sum to the exact target, but the playable queue may be shorter where eligible content is absent; observed elapsed time is not yet reconciled.
+- Coach debriefs now aggregate evidence by skill and require at least two observations in the current evidence set or an explicit cross-session recurring flag before issuing a persistent weakness/mastery plan. A single result is reported as today's observation, not a stable proficiency judgment.
+- Writing evaluation now requires the five production dimensions, including naturalness, and uses rubric version `c1-assessment-rubric-v2`. The Socratic tutor prompt separates errors from valid alternatives and limits claims to the submitted sample.
+- Tests were added/updated for the duration ceiling, corrected phase mapping, debrief evidence thresholds and writing-rubric dimensions. They have **not** been executed on current HEAD: GitHub Actions jobs still fail before runner assignment (zero steps), and no local Gradle runner is available in this workflow.
+
+## 6. Remaining work that this pass does not claim to complete
+
+- Build a genuine seven-stage composer with an actual Discover activity, shared source/topic, real input and language focus, learner production, evaluated refinement, and delayed retrieval. Current changes only correct the semantics of existing activities.
+- Reconcile target duration with actual playable content and measured elapsed time. Current estimates remain heuristics; no timer/device study proves exact duration.
+- Complete editorial review of all 46 German C1 units across linguistic accuracy, idiomatic naturalness, difficulty, redundancy, source integrity, answer validity and pedagogical value. The audit register still marks the units/dimensions unverified.
+- Independently review the 110 AI-evaluation cases and benchmark model output against human ratings. Prompt/rubric changes alone do not validate evaluator accuracy.
+- Upgrade and inspect every visual lesson for concept-teaching value, perform the full dark-mode UI audit, test adaptivity across long-term learner histories, and complete physical-device, performance, accessibility, persistence and recovery testing.
+- Resolve the GitHub Actions runner-assignment failure and rerun unit, integration, lint, instrumentation and screenshot checks. Keep PR #3 in draft until required checks execute and pass.
+
