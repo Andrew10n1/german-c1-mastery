@@ -2,6 +2,23 @@
 
 ## Unreleased (26 Nov 2026)
 
+### Startup daily AI lesson generation unblocked (source eligibility)
+- Fixed the trust-gate eligibility bug that kept all ten bundled authentic missions out of the
+  daily lesson composer: `ContentTrustGate` now accepts live-verified feed provenance
+  (`PodcastRssClient.feedForId`) alongside direct approved-host audio URLs — matching the app's
+  no-fabrication model where missions stream today's episode from a registered feed instead of a
+  perishable hard-coded URL.
+- Data repair in `c1_year_authentic_missions.json`: filled the five empty `podcastFeedId`s
+  (missions 4–8, which would also have failed playback) and set `authenticityVerified: true` on
+  all ten missions, grounded in named sources, real publisher pages and the live-verified feed
+  registry.
+- The full seven-stage startup path (adaptive need → verified source → Gemini lesson generation →
+  AI review → `AuthenticLessonStore` persistence) can now run again; the gate still fails closed
+  on unverified flags, unknown feed ids, blank transcripts and invalid segments.
+- New tests: registered-feed/unregistered-feed/unverified gate cases in `ContentTrustGateTest`;
+  `everyBundledListeningMissionPassesContentTrustGate` in `C1ContentExpansionIntegrityTest`
+  asserts zero bundled missions are dropped by the gate. Full suite: see below.
+
 ### Anchor-first journey composition (§7.8–7.9)
 - The daily session is now composed around one anchor/topic as a journey through the seven
   phases: each phase (Discover → Input → Language → Listen → Produce → Refine → Retain)

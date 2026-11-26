@@ -3,6 +3,7 @@ package com.example
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
 import com.example.data.curriculum.C1CurriculumRepository
+import com.example.domain.engine.ContentTrustGate
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.model.shuffledOptions
@@ -463,6 +464,23 @@ class C1ContentExpansionIntegrityTest {
             assertTrue(mission.comprehensionProbes.isNotEmpty())
             assertTrue(mission.voiceVariety.isNotBlank())
             assertTrue(mission.listeningConditions.isNotBlank())
+        }
+    }
+
+    @Test
+    fun everyBundledListeningMissionPassesContentTrustGate() {
+        val repo = C1CurriculumRepository(context)
+        val missions = repo.getAuthenticListeningMissions()
+        assertTrue(missions.isNotEmpty())
+        val report = ContentTrustGate.gate(emptyList(), missions)
+        assertTrue(
+            "Missions dropped by trust gate: ${report.dropReasons.joinToString()}",
+            report.droppedListening == 0
+        )
+        assertEquals(missions.size, report.passedListening.size)
+        missions.forEach { mission ->
+            assertTrue(mission.authenticityVerified)
+            assertTrue(mission.podcastFeedId.isNotBlank())
         }
     }
 

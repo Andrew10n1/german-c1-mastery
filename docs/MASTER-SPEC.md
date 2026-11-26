@@ -835,6 +835,13 @@ length, previous exposure, weaknesses, availability and duration. Reading/listen
 publishers (or honestly labelled original material) and relate to the same topic. No fabricated
 sources or transcripts; when a provider exposes no transcript, say so rather than invent one.
 
+**Provenance for listening (26 Nov 2026).** `ContentTrustGate` verifies each mission before it
+may enter the daily lesson composer: audio provenance is a direct URL on an approved publisher
+host **or** a registered live-verified RSS feed (`PodcastRssClient.feedForId`) — bundled missions
+stream the current episode from the feed, so no perishable hard-coded episode URL is fabricated.
+A mission must also carry `authenticityVerified`, a named source, a real transcript and a valid
+segment; the gate fails closed on all of these.
+
 ### 7.14 Anti-patterns (explicitly forbidden)
 
 Seven unrelated mini-games; vocab lists detached from context; AI-generated texts every day;
