@@ -944,14 +944,18 @@ class DiagnosticController(
         // Never project transient stage ids that have no durable Room owner.
         // The persisted lesson flow will publish the queue once its seven stage
         // records exist; without an eligible source, the ordinary queue stays honest.
-        if (lesson == null || mission == null) return emptyList()
+        if (lesson == null || mission == null ||
+            AuthenticLessonEngine.eligibleMissions(listOf(mission)).isEmpty()
+        ) return emptyList()
         val storedConfig = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()
         val frozenDuration = storedConfig?.optInt("requestedMinutes", requestedMinutes)
             ?.takeIf { it in 5..60 } ?: requestedMinutes
         val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay, frozenDuration).beats
-        val produceStageId = lesson.lessonId + "_stage_4"
+        val persistedProduceStageId = stages.firstOrNull {
+            it.lessonId == lesson.lessonId && it.ordinal == SessionPhase.PRODUCE.ordinal
+        }?.stageId ?: lesson.lessonId + "_stage_4"
         val produceEvidence = learningObservations.firstOrNull {
-            it.observationId == "lesson-evidence:" + produceStageId && it.isValid
+            it.observationId == "lesson-evidence:" + persistedProduceStageId && it.isValid
         }?.let { observation ->
             runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
         }
@@ -986,18 +990,21 @@ class DiagnosticController(
                     stage.ordinal == SessionPhase.DISCOVER.ordinal ||
                         stage.ordinal == SessionPhase.LISTEN.ordinal -> templatePrompt.contextDe
                     stage.ordinal == SessionPhase.INPUT.ordinal ||
-                        stage.ordinal == SessionPhase.LANGUAGE.ordinal -> templatePrompt.contextDe
+                        stage.ordinal == SessionPhase.LANGUAGE.ordinal ||
+                        stage.ordinal == SessionPhase.PRODUCE.ordinal -> templatePrompt.contextDe
                     else -> payload.optString("contextDe").ifBlank { templatePrompt.contextDe }
                 }
                 val instruction = when {
                     stage.ordinal == SessionPhase.DISCOVER.ordinal ||
                         stage.ordinal == SessionPhase.LISTEN.ordinal ||
+                        stage.ordinal == SessionPhase.PRODUCE.ordinal ||
                         isRefine || isRetain -> templatePrompt.instructionDe
                     else -> payload.getString("instructionDe")
                 }
                 val displayTitle = if (isRetain || isRefine ||
                     stage.ordinal == SessionPhase.DISCOVER.ordinal ||
-                    stage.ordinal == SessionPhase.LISTEN.ordinal
+                    stage.ordinal == SessionPhase.LISTEN.ordinal ||
+                    stage.ordinal == SessionPhase.PRODUCE.ordinal
                 ) template.title else payload.optString("titleDe", template.title)
                 template.copy(
                     title = displayTitle,
