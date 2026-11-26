@@ -3,6 +3,7 @@ package com.example
 import com.example.ai.AdaptiveGeminiJsonClient
 import com.example.ai.ReviewedAuthenticLessonGenerator
 import com.example.data.curriculum.C1CurriculumRepository
+import com.example.domain.engine.AuthenticLessonEngine
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -28,7 +29,9 @@ class AuthenticLessonGeneratorTest {
             calls++
             if (calls == 1) payload() else """{"approved":true,"issues":[]}"""
         })
-        val mission = C1CurriculumRepository().getAuthenticListeningMissions().first()
+        val mission = C1CurriculumRepository().getAuthenticListeningMissions().first {
+            AuthenticLessonEngine.eligibleMissions(listOf(it)).isNotEmpty()
+        }
         val result = generator.generate(mission, "Testprofil")
         assertTrue(result.isSuccess)
         assertEquals(2, calls)
