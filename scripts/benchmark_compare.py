@@ -19,7 +19,9 @@ def compare(baseline, candidate, threshold=0.15):
             cvalue=cmetrics[journey].get(metric)
             if not isinstance(bvalue, (int,float)) or not isinstance(cvalue, (int,float)):
                 raise ValueError(f"Metric {journey}.{metric} must have numeric baseline and candidate values.")
-            delta=(cvalue-bvalue)/bvalue if bvalue else 0.0
+            if bvalue <= 0:
+                raise ValueError(f"Baseline metric {journey}.{metric} must be positive.")
+            delta=(cvalue-bvalue)/bvalue
             item={"journey":journey,"metric":metric,"baseline":bvalue,"candidate":cvalue,"delta_percent":round(delta*100,2)}
             comparisons.append(item)
             if delta>threshold: regressions.append(item)
