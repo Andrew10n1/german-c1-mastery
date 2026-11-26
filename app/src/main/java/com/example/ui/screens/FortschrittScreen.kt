@@ -70,17 +70,8 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        // Scene masthead: a code-drawn gallery room for the tokens this screen awards.
-        GeneratedSceneCanvas(
-            contentId = "fortschritt:galerie",
-            accent = palette.goldAccent,
-            ground = palette.canvasBg,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                // Galerie light: drifting gold motes over the drawn scene.
-                .particleDrift(color = palette.goldAccent, seed = 704)
-        )
+        // Redesign 26 Nov 2026 (Instinct): decorative gallery scene removed from the top;
+        // status content leads the first viewport.
         Box {
             Box(
                 modifier = Modifier

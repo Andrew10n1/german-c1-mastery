@@ -120,17 +120,8 @@ fun SpeakHomeScreen(
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Scene masthead: a code-drawn stage for the live conversation below.
-        GeneratedSceneCanvas(
-            contentId = "sprechen:buehne",
-            accent = palette.goldAccent,
-            ground = palette.canvasBg,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                // Bühnenlicht: drifting motes over the stage scene.
-                .particleDrift(color = palette.goldAccent, seed = 511)
-        )
+        // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
+        // coaching content start in the first viewport.
         // Phoneme coaching card (item 3): today's weakest word with its tip.
         if (drillSummary != null) {
             DsCard {
