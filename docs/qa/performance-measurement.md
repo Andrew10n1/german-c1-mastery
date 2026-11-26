@@ -1,34 +1,36 @@
-# Performance measurement (§39/40)
+# Runtime performance measurement
 
-Measurement date: 23 Nov 2026. Device: emulator `german-c1-api35` (API 35, x86_64,
-swiftshader_indirect GPU). APK: debug build (R8/minify disabled, debug signing).
+Historical emulator measurements are not physical-device baselines.
 
-## Cold start
-- `adb shell am start -W` → **TotalTime 3501 ms**, **WaitTime 3503 ms**.
-- Logcat `Displayed ... +3s501ms`.
-- Breakdown: `GermanC1App` (Hilt) init + `MainViewModel.launchStartupJobs` (Room open,
-  `ensureInitialized` pillar seeding on first run, `warmUpCurriculum` 3 parallel asset
-  loaders joined) + first `controlState` emission (debounced 120 ms).
-- Mitigation already in place: `AppStartupSkeleton` renders immediately while
-  `controlState == null` (MainActivity.kt:206-212), so the user sees content, not a
-  blank screen, during the wait.
-- **Target <2 s is for real devices**; emulator cold start is 2–5 s typical. A real
-  device measurement is still required (§40).
+## Macrobenchmark coverage
+The :macrobenchmark module measures:
+- coldStartup: StartupTimingMetric and FrameTimingMetric, 8 iterations
+- homeToExploreAndBack: FrameTimingMetric, 8 iterations
 
-## Optimization opportunities (not yet applied)
-1. Defer `warmUpCurriculum()` (asset pre-parse) until after first frame — currently
-   blocks the IO dispatcher but not the main thread; still competes for CPU.
-2. `ensureInitialized()` seeds 6 pillars in one transaction on first run only; subsequent
-   launches return immediately. First-run cold start will always be slower.
-3. Reduce the 120 ms debounce only if it measurably delays first emission.
+Run on a physical device:
+./gradlew :macrobenchmark:connectedCheck --no-daemon
 
-## Scrolling / theme switch
-- Not measured (no frame-stats capture yet). Recommended: `adb shell dumpsys gfxinfo
-  com.aistudio.germanc1.vxmqpl framestats` during a scroll + theme toggle, check
-  90th-percentile frame time < 16.7 ms (60 fps) and jank count.
-- Theme switch uses `animateColorAsState` (480 ms) — within §27.13 (subtle, fast).
+The manual GitHub Actions workflow Benchmark physical device requires a self-hosted runner labeled android and benchmark-device with a physical Android device connected. It uploads raw results/traces and benchmark-evidence/device.json. Emulators are excluded from baselines.
 
-## Verdict
-- Cold start: 3.5 s on emulator (acceptable for emulator; real-device target pending).
-- No jank observed qualitatively during the P0 smoke (home → session → reader).
-- Full §39/40 verification requires a physical device (§40).
+## Baseline protocol
+- At least 3 separate runs on the same physical device after thermal cooldown.
+- Record device model, Android version/build fingerprint, CPU ABI, commit, variant, and run count.
+- Compare median and P95; establish run-to-run variance before regression budgets.
+- An advisory 15% slowdown flag is provisional and not a hard gate until the baseline is stable.
+- Keep device and OS/build variant baselines separate.
+
+See docs/qa/benchmark-baselines/README.md.
+
+## Historical emulator evidence (not comparable to physical baseline)
+Measurement date: 23 Nov 2026. Emulator german-c1-api35 (API 35, x86_64, swiftshader_indirect GPU), debug build, R8 disabled.
+- adb shell am start -W: TotalTime 3501 ms, WaitTime 3503 ms.
+- Logcat Displayed +3s501ms.
+- Startup includes Hilt initialization, MainViewModel startup, Room opening/first-run pillar seed, curriculum warm-up, and first controlState emission.
+- AppStartupSkeleton already renders while controlState is null.
+
+## Optimization hypotheses to test, not presumed fixes
+1. Defer warmUpCurriculum asset parsing until after first frame if traces confirm it competes with startup.
+2. First-run seeding is one-time and should be measured separately from subsequent launch.
+3. Change the 120 ms debounce only if a trace demonstrates that it delays user-visible readiness.
+
+Physical-device baseline and scrolling/jank metrics remain pending the first benchmark run.
