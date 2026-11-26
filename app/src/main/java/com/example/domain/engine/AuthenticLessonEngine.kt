@@ -136,7 +136,7 @@ object AuthenticLessonEngine {
             "Erkläre Bedeutung, Register und grammatische Funktion der Ausdrücke; bilde eigene Beispiele.",
             prompt(2, C1SkillDomain.GRAMMAR, "Ausdrücke und Satzmuster herausarbeiten",
                 sourceContext + "\\nZielausdrücke aus dem Quellenmaterial: " + terms.joinToString(" · ") + "\\n\\n" + inputText,
-                "Arbeite die Zielausdrücke im Kontext heraus. Erkläre für jeden Ausdruck die Bedeutung und das passende Register. Suche im Text ein komplexes Satzmuster, beschreibe seine Funktion und formuliere einen eigenen Beispielsatz.",
+                "Arbeite die Zielausdrücke im Kontext heraus. Erkläre für jeden Ausdruck die Bedeutung und das passende Register. Suche im Text ein komplexes Satzmuster, bestimme seine grammatische Funktion und formuliere einen eigenen Beispielsatz.",
                 "Wortschatz, Kollokationen und Grammatik in einem realen Kontext bewusst wahrnehmen.")
         )
         val listen = stage(
