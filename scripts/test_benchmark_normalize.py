@@ -20,6 +20,14 @@ class BenchmarkNormalizeTests(unittest.TestCase):
             self.assertIn("Pixel|api36|fp|benchmark",result["device_key"])
             self.assertEqual(130,result["metrics"]["coldStartup"]["timeToInitialDisplayMs_median_ms"])
             self.assertEqual(160,result["metrics"]["coldStartup"]["timeToInitialDisplayMs_p95_ms"])
+
+    def test_fallback_uses_true_median_for_even_sample_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"fallback-benchmarkData.json"
+            p.write_text(json.dumps({"context":{"build":{"model":"Pixel","fingerprint":"fp","version":{"sdk":36}}},"benchmarks":[{"name":"startup","metrics":{"timeToInitialDisplayMs":{"runs":[1,3,5,7]}}}]}))
+            result=normalize.normalize([p],self.metadata(),"sha")
+            self.assertEqual(4,result["metrics"]["startup"]["timeToInitialDisplayMs_median_ms")
+
     def test_rejects_emulator_or_unverified_device(self):
         with tempfile.TemporaryDirectory() as d:
             p=self.raw(pathlib.Path(d),[1,2,3])
