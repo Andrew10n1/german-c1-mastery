@@ -8,6 +8,7 @@ def adb(*args):
     except Exception as e:
         return "unavailable: " + str(e)
 
+qemu = adb("shell", "getprop", "ro.kernel.qemu")
 record = {
     "captured_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "commit_sha": os.getenv("GITHUB_SHA", "local"),
@@ -20,7 +21,8 @@ record = {
     "api_level": adb("shell", "getprop", "ro.build.version.sdk"),
     "build_fingerprint": adb("shell", "getprop", "ro.build.fingerprint"),
     "cpu_abi": adb("shell", "getprop", "ro.product.cpu.abi"),
-    "is_physical": adb("shell", "getprop", "ro.kernel.qemu") != "1",
+    "is_physical": qemu == "0",
+    "qemu_property": qemu,
     "cpu_cores": adb("shell", "cat", "/sys/devices/system/cpu/present"),
     "memory_kb": adb("shell", "cat", "/proc/meminfo"),
 }
