@@ -1,0 +1,83 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.ResourceDiscoveryReport
+import com.example.ui.ExploreUiState
+import com.example.ui.NaturalnessCoachUiState
+import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.LocalVibePalette
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Real-state coverage for Sprechen and Entdecken (26 Nov 2026, Instinct),
+ * closing the gap the worker flagged: SpeakHomeScreen needs only
+ * NaturalnessCoachUiState.Idle (the voice controllers are remembered lazily
+ * and safe under Robolectric, as in the SessionPlayerScreen renders), and
+ * ExploreScreen takes a plain ExploreUiState fixture (same pattern as
+ * ExploreTabsShotTest).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+class ScreenCoverageVoiceExploreTest : RealContentBase() {
+
+    @Test fun sprechenRealState() = runTestBlock {
+        val state = realState(returning = true)
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    SpeakHomeScreen(
+                        controlState = state,
+                        naturalnessState = NaturalnessCoachUiState.Idle,
+                        onCoachNaturalness = { _, _ -> },
+                        onSaveCorrection = {},
+                        onResetCoach = {}
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithText("Szenarien", substring = true).assertIsDisplayed()
+        shot("redesign_sprechen_real_390")
+    }
+
+    @Test fun entdeckenRealState() = runTestBlock {
+        val state = ExploreUiState(
+            report = ResourceDiscoveryReport(
+                resources = listOf(
+                    GermanLearningResource(
+                        id = "a1", title = "Offener Artikel", sourceName = "Testquelle",
+                        url = "https://example.org/a1", format = GermanResourceFormat.ARTICLE,
+                        summaryDe = "Kurzbeschreibung zum Inhalt.", publishedAt = null,
+                        relatedSkills = emptySet(), accessNoteDe = ""
+                    )
+                ),
+                feedFailures = emptyList()
+            )
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    ExploreScreen(
+                        state = state, interestTopics = emptySet(), onRefresh = {},
+                        onToggleSave = {}, isSaved = { false }, onGenerateExercise = {}
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithText("Offener Artikel", substring = true).assertIsDisplayed()
+        shot("redesign_entdecken_real_390")
+    }
+}
