@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.domain.engine.DailySessionPlanner
+import com.example.domain.engine.StintSequenceOptimizer
 import com.example.domain.engine.SessionDuration
 import com.example.domain.engine.SessionPhase
 import com.example.domain.engine.SessionProfile
@@ -63,13 +64,20 @@ class DailySessionPlannerTest {
 
     @Test fun `phase budgets honor exact target minutes between presets`() {
         SessionProfile.entries.forEach { profile ->
-            listOf(5, 10, 12, 15, 20, 25, 35, 42, 45).forEach { target ->
+            listOf(5, 10, 12, 15, 20, 25, 35, 42, 45, 60).forEach { target ->
                 val duration = SessionDuration.fromMinutes(target)
                 val budgets = DailySessionPlanner.phaseBudgets(profile, duration, target)
                 assertEquals("$profile @ $target minutes", target, budgets.values.sum())
                 assertTrue(budgets.values.all { it >= 0 })
             }
         }
+    }
+
+    @Test fun `optimizer respects 60-minute requests and coach adjustments within supported bounds`() {
+        assertEquals(60, StintSequenceOptimizer.resolveGoalMinutes(60, 0))
+        assertEquals(60, StintSequenceOptimizer.resolveGoalMinutes(55, 10))
+        assertEquals(45, StintSequenceOptimizer.resolveGoalMinutes(35, 10))
+        assertEquals(5, StintSequenceOptimizer.resolveGoalMinutes(10, -20))
     }
 
     @Test fun `every profile at every duration sums exactly to its minutes`() {
