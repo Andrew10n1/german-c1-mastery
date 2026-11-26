@@ -74,7 +74,7 @@ class PlacementEngineTest {
     }
 
     @Test
-    fun \`calibration requires two answers in every grammar pillar\`() {
+    fun `calibration requires two answers in every grammar pillar`() {
         val onePillarOnly = (0..7).map { index ->
             PlacementEngine.PlacementAnswer(
                 itemId = "focused-$index",
