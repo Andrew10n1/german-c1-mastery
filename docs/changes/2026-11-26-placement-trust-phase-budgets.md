@@ -45,15 +45,24 @@ Before: `DailySessionPlanner`'s immersive phase shares were stamped as metadata;
 play order was purely EVPM (the code comment admitted "phases are metadata only and
 never change ordering").
 
-Now: `annotateConnectedSession` stamps each beat's natural phase (`naturalPhase`) and
-`applyPhaseBudgets` enforces the blueprint's per-phase minutes: a phase's first beat
-always stays (the loop stays represented), following beats are kept only while they
-fit the phase's budget; the cut is a stable filter preserving EVPM and curriculum
-sector order (coherence beats re-sorting across sectors). Unphased beats and zero
-budgets keep the queue untouched.
+Original implementation: phases were stamped as metadata and budgets were per-phase
+only. 26 Nov implementation update: the playable queue is now grouped in
+`SessionPhase.LOOP` order, preserving EVPM/cognitive priority inside each phase.
+Per-phase allocations are enforced and the exact total session cap is hard: a first
+beat may exceed its phase allocation only when it still fits the whole-session
+remainder. Zero-budget phases are skipped. The planner scales shares to the exact
+requested minutes, not only the nearest duration preset.
 
-Tests: `PhaseBudgetOrderingTest` (4) — over-budget cut, order stability, loop
-completeness, unphased/zero-budget pass-through.
+Tests updated to cover phase-loop order, within-phase ordering, exact-minute scaling,
+strict whole-session cap and unphased fallback. The new tests await CI runner execution.
+
+## Follow-up implementation (26 Nov 2026, PR #3)
+
+- `DailySessionPlanner.PlannerInput.targetMinutes` carries the exact requested duration, including values between presets.
+- `phaseBudgets` scales deterministic phase allocations to that exact target.
+- `StintSequenceOptimizer` now emits the playable queue in the session's pedagogical phase order, preserves priority within a phase, and drops beats that would exceed the total cap. Sector numbers are reassigned after sequencing.
+- `PhaseBudgetOrderingTest` and `DailySessionPlannerTest` were extended for the new behavior.
+- CI for the current branch is blocked before any workflow step: jobs complete in ~3 seconds with no runner assigned and no steps. No new test/build result is claimed.
 
 ## Check results (this turn)
 
