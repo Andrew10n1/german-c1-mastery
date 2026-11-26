@@ -66,7 +66,7 @@ fun CoachDebriefScreen(
     // so a restart shows it instead of asking again, while a new session's debrief
     // never inherits the answer to an earlier one.
     val linkedResponse = savedResponse?.takeIf { it.answers(debrief) }
-    var editingAnswer by remember(debrief.sessionId) { mutableStateOf(false) }
+    var answered by remember(debrief.sessionId) { mutableStateOf(linkedResponse != null) }
 
     LaunchedEffect(debrief) { current = debrief }
 
@@ -144,11 +144,11 @@ fun CoachDebriefScreen(
         // Learner can respond (§7.19)
         DsCard {
             DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
-            if (answered && savedResponse != null) {
+            if (answered && linkedResponse != null) {
                 val answerDe = when {
-                    savedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
-                    savedResponse.disagreementDe != null -> "Rückmeldung gespeichert: „${savedResponse.disagreementDe}“"
-                    else -> "Anpassung gespeichert: ${savedResponse.requestedChanges.joinToString(", ")}"
+                    linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
+                    linkedResponse.disagreementDe != null -> "Rückmeldung gespeichert: „${linkedResponse.disagreementDe}“"
+                    else -> "Anpassung gespeichert: ${linkedResponse.requestedChanges.joinToString(", ")}"
                 }
                 Text(
                     answerDe,

@@ -32,6 +32,9 @@ data class CoachFeedbackRequest(
         sanitize(sessionId.orEmpty())
     ).joinToString(FIELD_SEP)
 
+    private fun sanitize(text: String) =
+        text.replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
+
     companion object {
         private const val FORMAT_VERSION = 1
         private const val FIELD_SEP = "|"
