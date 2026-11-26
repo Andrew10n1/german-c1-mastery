@@ -65,7 +65,7 @@ Relevant source diff (untrusted):
 Failure log (untrusted, redacted, truncated):
 {log}
 """
-    request={"model":os.environ.get("OPENAI_REPAIR_MODEL","gpt-6"),"input":prompt,"max_output_tokens":6000}
+    request={"model":os.environ.get("OPENAI_REPAIR_MODEL") or "gpt-6","input":prompt,"max_output_tokens":6000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(request).encode(),
         headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},method="POST")
     try:
