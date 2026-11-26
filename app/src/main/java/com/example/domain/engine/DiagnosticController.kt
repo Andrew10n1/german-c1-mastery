@@ -267,25 +267,12 @@ class DiagnosticController(
         val day = currentEpochDay()
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
-        // Article-track days have no persisted mission lesson: the deterministic
-        // article plan owns the queue projection, and generation stays mission-only.
-        if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
-            val todaysArticle = AuthenticArticleLessonEngine.selectArticle(
-                enrichedArticleResources(), WeeklyRhythm.focusSkillsForEpochDay(day), day
-            )
-            if (todaysArticle != null) {
-                ingestReusableAsset(todaysArticle, day, "ARTICLE_TRACK")
-                // Warm the imagery write-back cache so the synchronous queue
-                // projection can render the publisher's own hero image with
-                // credit. Failures leave the honest icon-band fallback.
-                com.example.data.resource.ArticleImageEnricher.warm(listOf(todaysArticle))
-                return null
-            }
-        }
+        // Daily sessions now use one persisted seven-stage journey on every day;
+        // article discovery remains available in Entdecken and the reader.
         val lesson = store.ensureDay(curriculum.getAuthenticListeningMissions(),
             WeeklyRhythm.focusSkillsForEpochDay(day),
             state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(),
-            day, brief, System.currentTimeMillis()) ?: return null
+            day, brief, System.currentTimeMillis(), state.dailyGoalMinutes) ?: return null
         curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }?.let { mission ->
             ingestMissionAsset(mission, day)
         }
@@ -946,44 +933,80 @@ class DiagnosticController(
     private fun projectAuthenticLesson(
         lesson: com.example.data.local.AuthenticLessonEntity?,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
-        weakPillars: Set<C1Pillar>, day: Long
+        weakPillars: Set<C1Pillar>,
+        day: Long,
+        requestedMinutes: Int,
+        learningObservations: List<LearningObservationEntity>
     ): List<DailySessionBeat> {
-        if (lesson == null) {
-            val focus = WeeklyRhythm.focusSkillsForEpochDay(day)
-            if (AuthenticArticleLessonEngine.articleTrackOwnsDay(day)) {
-                AuthenticArticleLessonEngine.todaysLesson(
-                    enrichedArticleResources(), curriculum.getAuthenticListeningMissions(),
-                    focus, weakPillars, day
-                )?.let { return it.beats }
-            }
+        val mission = lesson?.let { stored ->
+            curriculum.getAuthenticListeningMissions().firstOrNull { it.id == stored.resourceId }
+        }
+        if (lesson == null || mission == null) {
             return AuthenticLessonEngine.todaysLesson(
-                curriculum.getAuthenticListeningMissions(), focus, weakPillars, day
+                curriculum.getAuthenticListeningMissions(),
+                WeeklyRhythm.focusSkillsForEpochDay(day),
+                weakPillars, day, requestedMinutes
             )?.beats.orEmpty()
         }
-        val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
-            ?: return emptyList()
-        val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay).beats
+        val storedConfig = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()
+        val frozenDuration = storedConfig?.optInt("requestedMinutes", requestedMinutes)
+            ?.takeIf { it in 15..60 } ?: requestedMinutes
+        val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay, frozenDuration).beats
+        val produceStageId = lesson.lessonId + "_stage_4"
+        val produceEvidence = learningObservations.firstOrNull {
+            it.observationId == "lesson-evidence:" + produceStageId && it.isValid
+        }?.let { observation ->
+            runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
+        }
+        val originalResponse = produceEvidence?.optString("response").orEmpty()
+        val originalFeedback = produceEvidence?.optString("feedbackDe").orEmpty()
+        val originalNextStep = produceEvidence?.optString("nextStepDe").orEmpty()
+
         return stages.filter { it.lessonId == lesson.lessonId && it.status != "COMPLETED" }
             .sortedBy { it.ordinal }.mapNotNull { stage ->
                 val template = templates.getOrNull(stage.ordinal) ?: return@mapNotNull null
                 val payload = runCatching { JSONObject(stage.payloadJson) }.getOrNull() ?: return@mapNotNull null
                 val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
+                val isListen = stage.ordinal == SessionPhase.LISTEN.ordinal
+                val isRefine = stage.ordinal == SessionPhase.REFINE.ordinal
+                val isRetain = stage.ordinal == SessionPhase.RETAIN.ordinal
+                val context = when {
+                    isRetain -> ""
+                    isRefine && originalResponse.isNotBlank() -> buildString {
+                        append("DEINE ERSTFASSUNG AUS SCHRITT 5:\\n")
+                        append(originalResponse.take(4000))
+                        if (originalFeedback.isNotBlank()) {
+                            append("\\n\\nBEWERTUNG DES COACHS:\\n")
+                            append(originalFeedback.take(2000))
+                        }
+                        if (originalNextStep.isNotBlank()) {
+                            append("\\n\\nNÄCHSTER SCHRITT:\\n")
+                            append(originalNextStep.take(1000))
+                        }
+                    }
+                    else -> payload.optString("contextDe")
+                }
                 template.copy(
                     title = payload.optString("titleDe", template.title),
-                    controllerReason = "Geordnete Lernaufgabe auf Basis eines Repository-Übungskontexts · keine verifizierte Medienabschrift",
-                    authenticListeningMission = null,
-                    quizProbes = emptyList(),
+                    controllerReason = when {
+                        isRetain -> "Geschlossener Abruf ohne vorherige Antworten oder Quellmaterial"
+                        else -> "Geordnete, bewertete Lernaufgabe aus einer gemeinsamen authentischen Audioquelle"
+                    },
+                    authenticListeningMission = if (isListen) mission else null,
+                    quizProbes = if (isListen) template.quizProbes else emptyList(),
+                    playableDurationSeconds = template.playableDurationSeconds,
+                    estimatedMinutes = template.estimatedMinutes,
                     adaptation = template.adaptation?.copy(
                         modifiedConstraintDe = payload.getString("instructionDe"),
-                        adaptationBadge = if (lesson.generationState == "READY") "AI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
+                        adaptationBadge = if (lesson.generationState == "READY") "KI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
                     ),
                     authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
                     authenticLessonStageOrdinal = stage.ordinal,
                     adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
                         stage.stageId, stage.ordinal, skill, payload.getString("titleDe"),
-                        payload.getString("contextDe"), payload.getString("instructionDe"),
+                        context, payload.getString("instructionDe"),
                         payload.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl,
-                        sourceResourceAccessNote = "Lernaufgabe: ${payload.optString("provenance")}. Externe Medienquelle separat prüfen."
+                        sourceResourceAccessNote = "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
                     ))
                 )
             }
@@ -1633,7 +1656,8 @@ class DiagnosticController(
             skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
-                snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay
+                snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
+                config.dailyGoalMinutes, learningObservations
             ),
             evpmMultipliers = evpmCalibration.multipliersByBeatType
         )
