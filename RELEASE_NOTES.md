@@ -2,6 +2,17 @@
 
 ## Unreleased (26 Nov 2026)
 
+### Seven-stage learning session composer and honest duration estimates
+- Replaced the legacy three-task authentic mission lesson with a persisted seven-stage German C1 learning journey: Discover prediction, Input comprehension, Language noticing, Listen to the verified audio, independent Produce, evidence-gated Refine, and closed-book Retain. All stages are composed around one eligible source and anchor.
+- The source gate requires verified provenance, an approved HTTPS audio host, transcript content, a valid audio segment, comprehension prompts, at least two distinct collocations and a production prompt. An ineligible source does not receive invented phase labels.
+- Session length now changes the configured work: transcript excerpt length, collocations, comprehension probes, audio replays, and production/revision depth. A seconds-based estimator sums configured activity quantities.
+- The session queue keeps only a contiguous prefix of whole activities that fits the selected time target. Remaining stages stay persisted for resume. The UI displays estimated available minutes and phase coverage against the requested target; an underfilled 35- or 60-minute selection is not padded with filler.
+- Refine waits for valid scored Produce evidence and receives the learner's original response plus coach feedback. Retain receives no source, notes, collocations or previous answer context.
+- Existing three-stage lesson records have a transactional seven-stage migration that maps completed reading, production and precision evidence to Input, Produce and Language without discarding the scored evidence.
+- Regression tests added/updated: `AuthenticLessonEngineTest`, `AuthenticLessonGeneratorTest`, `AuthenticLessonPersistenceTest`, `AuthenticLessonQueuePolicyTest`, `SessionActivityDurationEstimatorTest`, `SessionInterruptionTest` and `DailySessionPlannerTest`.
+- Verification limitation: tests are authored but have not been executed on the current PR head. CI must run the new suite before this is treated as release-verified. Estimated duration is based on configured work, not measured wall-clock time; device timing and estimate calibration remain open.
+
+
 ### Playable dialogues, listening loop, new lesson cards
 - All 46 unit dialogues playable with German TTS: play/stop, replay, three speeds, synthetic voices clearly labelled (`DialogueTtsController.kt`, commit `6c09751`).
 - Listening-to-speaking loop in every unit: Blindhören → transcript reveal → key terms → answer (`VisualSessionBeat.kt`, `6c09751`).
