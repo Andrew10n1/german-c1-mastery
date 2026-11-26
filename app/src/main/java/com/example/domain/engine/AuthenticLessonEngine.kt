@@ -25,12 +25,64 @@ data class AuthenticLessonPlan(
 
 object AuthenticLessonEngine {
 
+    private data class CollocationHit(val term: String, val start: Int, val endExclusive: Int)
+
+    private fun collocationHits(mission: AuthenticListeningMission): List<CollocationHit> {
+        val words = mission.transcriptDe.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        val normalized = words.map { it.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "") }
+        return mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().flatMap { term ->
+            val phrase = term.lowercase()
+                .split(Regex("[^\\p{L}\\p{N}]+"))
+                .filter { it.isNotBlank() }
+            if (phrase.isEmpty() || phrase.size > normalized.size) emptyList()
+            else normalized.windowed(phrase.size).mapIndexedNotNull { index, window ->
+                if (window == phrase) CollocationHit(term, index, index + phrase.size) else null
+            }
+        }
+    }
+
+    private fun transcriptExcerpt(
+        mission: AuthenticListeningMission,
+        maximumWords: Int
+    ): Pair<String, List<String>>? {
+        val words = mission.transcriptDe.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        val hits = collocationHits(mission)
+        val pair = hits.asSequence().flatMap { first ->
+            hits.asSequence().filter { second ->
+                second.term != first.term && second.start >= first.start
+            }.map { second ->
+                first to second
+            }
+        }.minByOrNull { (first, second) -> second.endExclusive - first.start } ?: return null
+
+        val first = pair.first
+        val second = pair.second
+        val requiredStart = minOf(first.start, second.start)
+        val requiredEnd = maxOf(first.endExclusive, second.endExclusive)
+        val requiredSpan = requiredEnd - requiredStart
+        val extra = (maximumWords - requiredSpan).coerceAtLeast(0)
+        var start = (requiredStart - extra / 2).coerceAtLeast(0)
+        var end = (requiredEnd + (extra - extra / 2)).coerceAtMost(words.size)
+        val missing = (maximumWords - (end - start)).coerceAtLeast(0)
+        if (missing > 0) {
+            val extendLeft = minOf(start, missing)
+            start -= extendLeft
+            end = (end + (missing - extendLeft)).coerceAtMost(words.size)
+        }
+        val excerpt = words.subList(start, end).joinToString(" ")
+        val selectedTerms = hits.filter {
+            it.start >= start && it.endExclusive <= end
+        }.map { it.term }.distinct()
+        if (selectedTerms.size < 2) return null
+        return excerpt to selectedTerms
+    }
+
     fun eligibleMissions(missions: List<AuthenticListeningMission>): List<AuthenticListeningMission> {
         val trusted = ContentTrustGate.gate(emptyList(), missions).passedListening
         return trusted.filter { mission ->
             mission.transcriptDe.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= 80 &&
                 mission.comprehensionProbes.isNotEmpty() &&
-                mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().size >= 2 &&
+                collocationHits(mission).map { it.term }.distinct().size >= 2 &&
                 mission.speakingReactionPromptDe.isNotBlank()
         }
     }
@@ -84,10 +136,12 @@ object AuthenticLessonEngine {
             else -> Depth(900, 6, mission.comprehensionProbes.size.coerceIn(1, 6), 3, 120)
         }
 
-        val transcriptWords = mission.transcriptDe.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-        val inputText = transcriptWords.take(depth.transcriptWords).joinToString(" ")
+        val excerpt = requireNotNull(transcriptExcerpt(mission, depth.transcriptWords)) {
+            "The selected source no longer contains two usable collocations in one transcript excerpt."
+        }
+        val inputText = excerpt.first
         val inputWordCount = inputText.split(Regex("\\s+")).count { it.isNotBlank() }
-        val terms = mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().take(depth.collocations)
+        val terms = excerpt.second.take(depth.collocations)
         val probes = mission.comprehensionProbes.take(depth.probes)
         val audioSeconds = (mission.segmentEndSec - mission.segmentStartSec).coerceAtLeast(1)
         val discoverSeconds = if (duration <= 10) 20 else 35
