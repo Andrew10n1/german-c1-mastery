@@ -30,15 +30,40 @@ class CoachDebriefEngineTest {
         assertTrue(d.feedback.pattern.contains("Wiederkehrend"))
     }
 
-    @Test fun `plan includes deepen listening and retrain expressions when evidenced`() {
+    @Test fun `one weak task is not promoted to a persistent skill weakness`() {
         val obs = listOf(CoachObservation(C1SkillDomain.LISTENING, 55, noteDe = "Hauptidee verpasst"))
-        val d = CoachDebriefEngine.build("Session", 35, obs, unresolvedExpressions = listOf("sich einprägen", "den Eindruck haben"))
+        val d = CoachDebriefEngine.build("Session", 35, obs)
+        assertEquals(null, d.feedback.weakness)
+        assertTrue(d.feedback.pattern.contains("Einzelbeobachtungen"))
+        assertTrue(d.plan.isEmpty())
+        assertTrue(d.nextSessionSummaryDe.contains("weitere Belege"))
+    }
+
+    @Test fun `repeated or cross-session weak evidence can drive a targeted plan`() {
+        val repeated = listOf(
+            CoachObservation(C1SkillDomain.LISTENING, 55, noteDe = "Hauptidee verpasst"),
+            CoachObservation(C1SkillDomain.LISTENING, 62, noteDe = "Beleg nicht erkannt")
+        )
+        val d = CoachDebriefEngine.build("Session", 35, repeated, unresolvedExpressions = listOf("sich einprägen"))
+        assertTrue(d.feedback.weakness!!.contains("Hörverstehen"))
+        assertTrue(d.feedback.pattern.contains("Heute mehrfach beobachtet"))
         assertTrue(d.plan.any { it.headlineDe.contains("Hörverstehen") })
         assertTrue(d.plan.any { it.headlineDe.contains("Ausdrücke") })
     }
 
-    @Test fun `mastered skill is not re-drilled`() {
-        val obs = listOf(CoachObservation(C1SkillDomain.GRAMMAR, 92, noteDe = "sicher"))
+    @Test fun `one strong response does not establish mastery`() {
+        val d = CoachDebriefEngine.build(
+            "Session", 35, listOf(CoachObservation(C1SkillDomain.GRAMMAR, 92, noteDe = "sicher"))
+        )
+        assertTrue(d.plan.isEmpty())
+        assertTrue(d.feedback.pattern.contains("Einzelbeobachtungen"))
+    }
+
+    @Test fun `repeated strong evidence can reduce unnecessary practice`() {
+        val obs = listOf(
+            CoachObservation(C1SkillDomain.GRAMMAR, 92, noteDe = "sicher"),
+            CoachObservation(C1SkillDomain.GRAMMAR, 88, noteDe = "stabil")
+        )
         val d = CoachDebriefEngine.build("Session", 35, obs)
         assertTrue(d.plan.any { it.headlineDe.contains("nicht unnötig wiederholen") })
     }
