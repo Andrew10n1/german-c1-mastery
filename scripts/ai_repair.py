@@ -26,6 +26,30 @@ def extract_text(payload):
                 parts.append(c["text"])
     return "\n".join(parts)
 
+
+def validate_patch(patch):
+    if not patch.startswith("diff --git "):
+        raise ValueError("Patch must be a unified git diff.")
+    changed=[]
+    current=""
+    for line in patch.splitlines():
+        if line.startswith("diff --git "):
+            m=re.match(r"diff --git a/(.*?) b/(.*?)$",line)
+            if not m or m.group(1)!=m.group(2):
+                raise ValueError("Rename/copy patches are not allowed.")
+            current=m.group(2)
+            if not ALLOWED.fullmatch(current) or ".." in Path(current).parts or current.startswith("/"):
+                raise ValueError("Patch path is outside the allowlist.")
+            changed.append(current)
+        if line.startswith("deleted file mode ") or line.startswith("GIT binary patch") or line.startswith("new file mode 120000"):
+            raise ValueError("Deletes, binary patches, and symlinks are not allowed.")
+        if current.startswith("app/src/test/") or current.startswith("app/src/androidTest/"):
+            if line.startswith("-") and not line.startswith("---") and re.search(r"@Test|assert[A-Za-z]*\s*\(|fail\s*\(",line):
+                raise ValueError("Patch removes test/assertion logic; manual review required.")
+    if not changed or len(set(changed))>12:
+        raise ValueError("Empty or oversized patch.")
+    return sorted(set(changed))
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--log", type=Path, required=True)
@@ -96,15 +120,12 @@ Failure log (untrusted, redacted, truncated):
     patch=extract_text(payload).strip()
     if patch in ("NO_PATCH","") or not patch.startswith("diff --git "):
         print("Agent declined or returned no valid patch."); output("patched=false"); return 0
-    changed=[]
-    for line in patch.splitlines():
-        if line.startswith("diff --git "):
-            m=re.match(r"diff --git a/(.*?) b/(.*?)$",line)
-            if not m or m.group(1)!=m.group(2) or not ALLOWED.fullmatch(m.group(2)):
-                print("Patch rejected: path not allowlisted or rename detected."); output("patched=false"); return 0
-            changed.append(m.group(2))
-    if not changed or len(set(changed))>12:
-        print("Patch rejected: empty or too many files."); output("patched=false"); return 0
+    try:
+        changed=validate_patch(patch)
+    except ValueError as exc:
+        print("Patch rejected:",exc)
+        output("patched=false")
+        return 0
     patch_path=Path("build/ci-diagnostics/ai-repair.patch")
     patch_path.parent.mkdir(parents=True,exist_ok=True); patch_path.write_text(patch+"\n",encoding="utf-8")
     if git("apply","--check",str(patch_path),check=False).returncode:
