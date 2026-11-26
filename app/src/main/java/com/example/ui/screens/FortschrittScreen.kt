@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -24,12 +25,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
+import com.example.domain.engine.CurriculumCoverageAnalyzer
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
@@ -135,6 +138,73 @@ fun FortschrittScreen(
                 )
             }
             else -> {}
+        }
+
+        // Curriculum coverage (spec items 12–13): syllabus linked to units, gaps explicit,
+        // authored can-do statements — no invented percentage.
+        val coverageContext = LocalContext.current
+        val curriculumCoverage = remember(coverageContext) {
+            runCatching {
+                val mapJson = coverageContext.assets.open("c1_curriculum_map.json").bufferedReader().use { it.readText() }
+                val bundleJson = coverageContext.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() }
+                val start = bundleJson.indexOf("\"curriculumUnits\"")
+                val section = bundleJson.substring(start, bundleJson.indexOf("visualLessonDecks", start))
+                val unitIds = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").findAll(section).map { it.groupValues[1] }.toList()
+                CurriculumCoverageAnalyzer.analyze(mapJson, unitIds)
+            }.getOrNull()
+        }
+        curriculumCoverage?.let { coverage ->
+            DsCard {
+                DsSectionHeader(title = "Lehrplan-Abdeckung")
+                Text(
+                    text = "${coverage.grammarCoverage.size} Grammatikthemen und ${coverage.functionCoverage.size} " +
+                        "Sprachhandlungen sind mit den 46 Einheiten verknüpft. Jede Verknüpfung nennt, was du konkret können kannst.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                if (!coverage.isComplete) {
+                    Spacer(modifier = Modifier.height(DsSpace.sm))
+                    if (coverage.grammarGapIds.isNotEmpty() || coverage.functionGapIds.isNotEmpty()) {
+                        Text(
+                            text = "Offen im Lehrplan: " +
+                                (coverage.grammarGapIds + coverage.functionGapIds).joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                    if (coverage.unmappedUnitIds.isNotEmpty()) {
+                        Text(
+                            text = "Noch nicht zugeordnet: " + coverage.unmappedUnitIds.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(DsSpace.sm))
+                coverage.mappings.take(3).forEach { mapping ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            mapping.ability,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            mapping.unitId + " · " + mapping.grammarTopicIds.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                Text(
+                    text = "Alle ${coverage.mappings.size} Einheiten mit ihren Kann-Beschreibungen stehen im Lehrplan.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
         }
 
         // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)

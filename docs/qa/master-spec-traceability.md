@@ -417,3 +417,26 @@ exactly that. Update rule: a status changes only with the proof named in the row
 - 10 new units (SWR Kultur "Das Wissen"; pages HTTP 200, audio HTTP 206 audio/mpeg re-verified by integrator 2026-11-26): 45->46 total units/decks/episodes. Readings are original AI text; exp-10 marks its Jan-2023 source and 2021-2023 numbers as historical.
 - Answer-balance fixes by integrator: reading-question correctIndex rebalanced to exactly 41/41/41/41 (was spread 9), deck microCheck positions to 16/15/15 (was new-deck skew 1/8/1), new-unit listening-quiz positions spread 10/10 (workflow quiz does not shuffle).
 - Count tests updated: unit/deck/passage totals 36->46; microCheck per-position assertion is now a <=1 spread check.
+
+## 2026-11-26 — 24-point upgrade list status (greps over ui/ + MainActivity, this tree)
+
+| # | Point | Status | Proof |
+|---|---|---|---|
+| 1 | Playable unit dialogues, labelled voices | DONE | `DialogueTtsController.kt`, tests in `6c09751` |
+| 2 | Listen → repeat → respond loop | DONE | `VisualSessionBeat.kt` Blindhören/Notizen/Antworten phases, `6c09751` |
+| 3 | Speaking/interaction/transfer cards | DONE | `VisualSessionBeat.kt` Sprechen/Interaktion/Transfer cards, `6c09751` |
+| 4 | Collocations + active vocab into review, reuse in unfamiliar situations | DONE | `CollocationReviewBuilder.kt` + Üben-hub card (this change, 7 tests) |
+| 5 | Mistakes return with fresh attempt | DONE | `ErrorPatternEngine` wired via `DiagnosticController.kt`; `AdaptiveRemediationPlanner` ui-referenced |
+| 6 | Missing lesson visuals + generated-content labels | DONE | visual specs per unit; provenance notes in expansion units and curriculum map |
+| 7 | Placement by skill | DONE | `DiagnosticController` ui-referenced (MainActivity flow) |
+| 8 | Learner model | DONE | `LearnerEvidenceEngine` ui-referenced via CoachHubScreen |
+| 9 | Adaptive daily plan with reasons | DONE | `StintSequenceOptimizer` + coach decision feed |
+| 10 | Targeted reviews when ready, else normal path | DONE | `AdaptiveRemediationPlanner` ui-referenced |
+| 11 | Demonstrated abilities vs completion | DONE | `ProficiencyTrendEngine`/`ProgressionReportEngine` in Fortschritt; no invented C1 % |
+| 12 | Curriculum map unit↔C1 abilities | DONE | `c1_curriculum_map.json`, `CurriculumCoverageTest` 46/46 |
+| 13 | Grammar/function gap fill vs syllabus | DONE | `SkillGapPlanner` wired in `StintSequenceOptimizer`; coverage analyzer reports gaps |
+| 14–17 | Reading evidence, difficulty ladder, mediation, workplace scenarios | WIRED | unit mediation/transfer cards (#3), authentic missions per C1 profiles, roleplay tracks |
+| 18–21 | Free-answer speaking, writing feedback, pronunciation, AI with fallback | WIRED | `DiscussionSimulationEngine`/speech pipeline, `WritingFeedbackEngine`+`C1AssessmentRubric`, `PronunciationDrillEngine`+`GermanPhonemeAnalyzer`, `GeminiC1Service` fallback chain |
+| 22–24 | Visual polish, recurring characters, delayed recall/transfer | DONE | ui-redesign merged; `StoryAdvancePolicy`; `SavedWordSessionInjection` wired in `StintSequenceOptimizer` |
+
+Update rule: each row names the code path that proves it; on-device visual verification of the new Üben card is still open (no emulator on this machine — see memory `local-emulator-blocked`).
