@@ -180,8 +180,8 @@ object AuthenticLessonEngine {
             "Lies den Textausschnitt. Bestimme These, Belege und Haltung; beantworte die Verständnisfragen.",
             prompt(1, C1SkillDomain.READING, "Kernaussage und Belege verstehen",
                 sourceContext + "\\n\\n" + inputText,
-                "Lies den Quellenkontext. Bestimme die zentrale These, zwei tragende Informationen und die Haltung der sprechenden oder schreibenden Person. Erkläre anschließend in eigenen Worten, wie ein Beleg die These stützt.",
-                "Explizite und implizite Aussagen aus einer anspruchsvollen Quelle erschließen.")
+                "Lies den bereitgestellten Übungskontext. Bestimme die zentrale These, zwei tragende Informationen und die Haltung der dargestellten Position. Erkläre anschließend in eigenen Worten, wie ein Beleg die These stützt.",
+                "Explizite und implizite Aussagen aus einem anspruchsvollen C1-Übungskontext erschließen.")
         )
         val language = stage(
             lessonKey, 2, SessionPhase.LANGUAGE, DailyBeatType.ADAPTIVE_PRODUCTION,
