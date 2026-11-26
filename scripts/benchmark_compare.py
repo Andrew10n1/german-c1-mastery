@@ -4,6 +4,10 @@ import argparse, json, sys
 from pathlib import Path
 
 def compare(baseline, candidate, threshold=0.15):
+    if threshold < 0:
+        raise ValueError("Threshold must be non-negative.")
+    if int(baseline.get("baseline_run_count", 0)) < 3:
+        raise ValueError("Require at least three stable baseline runs before comparison.")
     if baseline.get("device_key") != candidate.get("device_key"):
         raise ValueError("Device keys differ; cross-device comparison is invalid.")
     bmetrics=baseline.get("metrics", {})
@@ -19,8 +23,8 @@ def compare(baseline, candidate, threshold=0.15):
             cvalue=cmetrics[journey].get(metric)
             if not isinstance(bvalue, (int,float)) or not isinstance(cvalue, (int,float)):
                 raise ValueError(f"Metric {journey}.{metric} must have numeric baseline and candidate values.")
-            if bvalue <= 0:
-                raise ValueError(f"Baseline metric {journey}.{metric} must be positive.")
+            if bvalue <= 0 or cvalue <= 0:
+                raise ValueError(f"Metrics {journey}.{metric} must be positive.")
             delta=(cvalue-bvalue)/bvalue
             item={"journey":journey,"metric":metric,"baseline":bvalue,"candidate":cvalue,"delta_percent":round(delta*100,2)}
             comparisons.append(item)
