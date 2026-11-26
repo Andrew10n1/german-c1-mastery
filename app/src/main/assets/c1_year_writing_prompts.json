@@ -679,6 +679,167 @@
    "contextTrack": "GENERAL",
    "difficulty": "C1",
    "provenance": "KI-generiert"
+  },
+  {
+   "id": "w_schreiben_t2_grafik_01",
+   "goethePart": "Schreiben T2",
+   "writingType": "GRAFIKBESCHREIBUNG",
+   "topic": "Grafikbeschreibung: Studienzeit und Abschlussquoten in Deutschland",
+   "promptDe": "Beschreiben und interpretieren Sie die folgende Grafik: Sie zeigt die durchschnittliche Studiendauer (in Semestern) und den Anteil der Abschlüsse innerhalb der Regelstudienzeit (in Prozent) für drei Fächergruppen — Ingenieurwissenschaften (12,9 Semester, 41 %), Sprach- und Kulturwissenschaften (10,4 Semester, 68 %) sowie Medizin (12,7 Semester, 87 %). Struktur: (1) Einleitung mit Thema und Art der Grafik, (2) Übersicht der auffälligsten Werte, (3) Vergleich der Fächergruppen mit zwei erkennbaren Gegensätzen, (4) Deutung möglicher Ursachen, (5) kurze Schlussbetrachtung. Geben Sie die Zahlen nicht isoliert wieder, sondern deuten Sie sie. (ca. 180–220 Wörter)",
+   "requiredRegister": "Formell-sachlich, Nominalstil, Trendverben (ansteigen, sinken, stagnieren, schwanken), Vergleichspartikeln (doppelt so hoch wie, deutlich unter), keine Wertung ohne Beleg",
+   "minWords": 180,
+   "targetCollocations": [
+    "Die Grafik veranschaulicht…",
+    "Auffällig ist, dass…",
+    "im Vergleich zu … liegt … deutlich höher",
+    "auf einem Höchststand von … %",
+    "rückläufig / stagnierend sein",
+    "eine mögliche Erklärung dafür liegt in…"
+   ],
+   "trapCollocations": [
+    "Die Grafik sagt…",
+    "Es ist schön, dass die Medizin so schnell ist"
+   ],
+   "modelResponse": "Die vorliegende Grafik veranschaulicht die durchschnittliche Studiendauer und den Anteil fristgerechter Abschlüsse in drei Fächergruppen. Auffällig ist, dass die Ingenieurwissenschaften sowohl die längste Studiendauer (12,9 Semester) als auch den mit Abstand niedrigsten Anteil regelgerechter Abschlüsse (41 %) aufweisen. Im Vergleich dazu studieren die Sprach- und Kulturwissenschaften zwar deutlich zügiger (10,4 Semester), liegen bei der Erfolgsquote jedoch mit 68 % im Mittelfeld. Spitzenreiter ist die Medizin: Trotz einer ebenso langen Regelstudienzeit wie im Ingenieurwesen schließen 87 % fristgerecht ab. Eine mögliche Erklärung dafür liegt in den stark reglementierten, prüfungsorientierten Studiengängen mit festen Curricula, während ingenieurwissenschaftliche Arbeiten häufig an der betreuungsabhängigen Abschlussarbeit scheitern. Unter dem Strich zeigt die Grafik, dass längeres Studieren nicht automatisch ineffizientes Studieren bedeutet — entscheidend ist die Verbindlichkeit der Studienstruktur.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "UNIVERSITY",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t2_grafik_02",
+   "goethePart": "Schreiben T2",
+   "writingType": "GRAFIKBESCHREIBUNG",
+   "topic": "Grafikbeschreibung: Kommunikation im Homeoffice",
+   "promptDe": "Beschreiben und interpretieren Sie die folgende Grafik: Eine Umfrage unter 1.200 Beschäftigten zeigt, welches Kommunikationsmedium im Homeoffice am häufigsten genutzt wird: Videokonferenzen 46 %, E-Mail 27 %, Telefon 15 %, Chat/Kurznachrichten 12 % — und wie sich diese Verteilung seit 2019 verschoben hat (2019: E-Mail 41 %, Telefon 28 %, Videokonferenz 12 %, Chat 19 %). Struktur wie üblich: Einleitung, Übersicht, Vergleich der Entwicklung, Deutung der Verschiebung, Schluss. (ca. 180–220 Wörter)",
+   "requiredRegister": "Formell-sachlich, Trend- und Anteilsausdrücke (auf … % ansteigen, um … Prozentpunkte zurückgehen, den größten Zuwachs verzeichnen), Vergleiche mit während/seit + Zeitpunkt",
+   "minWords": 180,
+   "targetCollocations": [
+    "einen deutlichen Anstieg verzeichnen",
+    "um 29 Prozentpunkte zulegen",
+    "den größten Anteil ausmachen",
+    "rückläufig sein",
+    "seit 2019 hat sich … verschoben",
+    "diese Entwicklung lässt sich darauf zurückführen, dass…"
+   ],
+   "trapCollocations": [
+    "Die Grafik will sagen…",
+    "Videokonferenz ist am schönsten"
+   ],
+   "modelResponse": "Die Grafik stellt die im Homeoffice genutzten Kommunikationsmedien 2019 und im Erhebungsjahr gegenüber. Deutlich wird eine Verschiebung: Den größten Zuwachs verzeichnen Videokonferenzen, deren Anteil von 12 % auf 46 % gestiegen ist — ein Plus von 34 Prozentpunkten. E-Mail hingegen ist von 41 % auf 27 % zurückgegangen, das Telefon von 28 % auf 15 %. Lediglich der Chat-Bereich blieb mit rund einem Sechstel annähernd stabil. Diese Entwicklung lässt sich darauf zurückführen, dass hybride Teams synchronen Austausch mit Kamera bevorzugen, während die einst dominante Schriftform auf kurze, dokumentierende Nachrichten reduziert wird. Unter dem Strich zeigt sich: Synchron Medien haben den Alltag im Homeoffice umgekehrt — ein Trend, der vermutlich mit der Verbreitung hybrider Arbeitsmodelle weiter anhält.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_schreiben_t1_forum_02",
+   "goethePart": "Schreiben T1",
+   "writingType": "FORUMSBEITRAG",
+   "topic": "Forum: Soziale Medien und Jugendliche — Sprechstunde im Elternforum",
+   "promptDe": "In einem Elternforum diskutiert ein Beitrag: „Unsere 14-Jährige verbringt täglich vier Stunden auf Social Media. Wir wollen verbieten, unsere Tochter tobt. Was ist richtig?“ Verfassen Sie einen Forumsbeitrag: Nehmen Sie Stellung zum Verbotsansatz, benennen Sie Chancen und Risiken sozialer Mediennutzung für Jugendliche und schlagen Sie einen ausgewogenen Umgang vor. Reagieren Sie dabei ausdrücklich auf die Situation der Familie. (ca. 150–180 Wörter)",
+   "requiredRegister": "Halbformell-diskutierend, direkte Ansprache möglich, Konzessivstrukturen (zwar…allerdings), Modifikation (relativieren, abschwächen), appellierte Schlussformel",
+   "minWords": 150,
+   "targetCollocations": [
+    "Es hängt weniger an … als an…",
+    "das Kind mit dem Bade ausschütten",
+    "Regeln aushandeln statt verhängen",
+    "sich an … orientieren",
+    "Ich kann nachvollziehen, dass…",
+    "eine sinnvolle Mittellinie wäre…"
+   ],
+   "trapCollocations": [
+    "Handys sind dumm",
+    "Einfach ganz verbieten!"
+   ],
+   "modelResponse": "Ich kann nachvollziehen, dass die Sorge groß ist — vier Stunden täglich sind viel. Ein pauschales Verbot greift allerdings meiner Einschätzung nach zu kurz: Es verhindert nicht die Nutzung, sondern nur die Offenheit im Elternhaus. Zwar schützt eine klare Grenze vor den schlimmsten Folgen, allerdings hängt es weniger an der Bildschirmzeit als an dem, was in dieser Zeit passiert. Sinnvoller als Verbieten wäre ein ausgehandelter Rahmen: Geräte nicht ins Schlafzimmer, gemeinsame Gespräche über Inhalte, und Eltern, die sich selbst an die Regeln halten. Wer das Kind mit dem Bade ausschüttet, verliert den Einfluss, der im Gespräch entsteht. Kurz: nicht die App ist das Problem, sondern die Begleitung.",
+   "rubricVersion": "goethe-c1-schreiben-v1",
+   "contextTrack": "SOCIAL",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_sb_drill_nominal_01",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "SPRACHBAUSTEINEN_DRILL",
+   "topic": "Sprachbausteine: Nominalisierung und Genitiv-Präpositionen",
+   "promptDe": "telc-Hochschule-Schreibbausteine: Formulieren Sie die Sätze mit Nominalstil um und wählen Sie die korrekte Genitiv-Präposition. (1) „Weil die Messwerte stark abgewichen sind, wurde der Prüfstand außer Betrieb gesetzt.“ → __________ stark abweichender Messwerte wurde der Prüfstand außer Betrieb gesetzt. (2) „______ der aktuellen Rechtslage ist ein Vertragsschluss nicht möglich.“ (trotz / mangels / infolge) — Begründen Sie kurz Ihre Wahl in einem Satz.",
+   "requiredRegister": "Schriftlich-formell, Nominalstil, Genitiv-Präpositionen mit Bedeutungsnuance",
+   "minWords": 40,
+   "targetCollocations": [
+    "infolge stark abweichender Messwerte",
+    "mangels der aktuellen Rechtslage ist hier falsch — infolge verweist auf einen tatsächlichen Zustand",
+    "trotz entgegenstehender Rechtslage"
+   ],
+   "trapCollocations": [
+    "trotz der aktuellen Rechtslage ist hier unpassend",
+    "wegen dem"
+   ],
+   "modelResponse": "Infolge stark abweichender Messwerte wurde der Prüfstand außer Betrieb gesetzt. (2) „Mangels“ ist hier nicht korrekt, weil die Rechtslage ja vorliegt; korrekt ist „infolge der aktuellen Rechtslage“, da der Zustand die Ursache ist.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_sb_drill_verben_01",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "SPRACHBAUSTEINEN_DRILL",
+   "topic": "Sprachbausteine: Funktionsverbgefüge und Rektion",
+   "promptDe": "telc-Hochschule-Schreibbausteine: Ersetzen Sie die Vollverben durch passende Funktionsverbgefüge und wählen Sie den richtigen Kasus. (1) „Die Firma entschied die Frage.“ → Die Firma ______ ______ ______ (eine Entscheidung treffen, Akk.). (2) „Wir berücksichtigen die Belastungssteuerung.“ → Wir tragen ______ ______ ______ (Rechnung tragen + Dativ). Begründen Sie kurz den Kasus.",
+   "requiredRegister": "Schriftlich-formell, Funktionsverbgefüge, feste Kasuszuweisung",
+   "minWords": 40,
+   "targetCollocations": [
+    "eine Entscheidung treffen",
+    "einer Belastungssteuerung Rechnung tragen",
+    "etwas einer Sache Rechnung tragen"
+   ],
+   "trapCollocations": [
+    "die Entscheidung machen",
+    "die Rechnung tragen"
+   ],
+   "modelResponse": "Die Firma trifft eine Entscheidung. Wir tragen der Belastungssteuerung Rechnung. „Rechnung tragen“ verlangt den Dativ: einer Belastungssteuerung.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_sb_drill_konnektoren_01",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "SPRACHBAUSTEINEN_DRILL",
+   "topic": "Sprachbausteine: Textkonnektoren der Gegenüberstellung",
+   "promptDe": "telc-Hochschule-Schreibbausteine: Verbinden Sie die Satzhälften mit dem passenden zweiteiligen Konnektor. (1) „______ ist der Wirkungsgrad gestiegen, ______ sank die Abgastemperatur.“ (zwar … jedoch / sowohl … als auch) (2) „______ der Klimaziele ______ muss der Primärenergieverbrauch sinken.“ (im Hinblick auf / ungeachtet). Begründen Sie jeweils kurz.",
+   "requiredRegister": "Schriftlich-formell, zweiteilige Konnektoren, Verbposition beachten",
+   "minWords": 40,
+   "targetCollocations": [
+    "Zwar ist der Wirkungsgrad gestiegen, jedoch sank die Abgastemperatur",
+    "Im Hinblick auf die Klimaziele"
+   ],
+   "trapCollocations": [
+    "Sowohl ist der Wirkungsgrad gestiegen",
+    "Ungeachtet die Klimaziele"
+   ],
+   "modelResponse": "„Zwar … jedoch“: Die erste Hälfte räumt ein, die zweite grenzt ein — der Konnektor muss die Gegensätzlichkeit markieren, nicht die Zusammenordnung. (2) „Im Hinblick auf“ + Genitiv bzw. Akkusativ ist hier korrekt; „ungeachtet“ würde bedeuten, dass die Klimaziele ignoriert werden.",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
+  },
+  {
+   "id": "w_sb_drill_partizip_01",
+   "goethePart": "Freies C1-Textsortentraining, keine Prüfungssimulation",
+   "writingType": "SPRACHBAUSTEINEN_DRILL",
+   "topic": "Sprachbausteine: Erweiterte Partizipialattribute",
+   "promptDe": "telc-Hochschule-Schreibbausteine: Bilden Sie aus dem Satz ein erweitertes Partizipialattribut und setzen Sie die Endungen. (1) „Die Abweichung wurde im Fahrversuch ermittelt. Sie wird heute analysiert.“ → Die ______ ______ ______ ______ Abweichung wird heute analysiert. (2) „Das Verfahren, das seit 2021 gilt, wurde geprüft.“ → Das ______ 2021 ______ Verfahren wurde geprüft. Begründen Sie die Endungen.",
+   "requiredRegister": "Schriftlich-technisch, Partizip I/II im Attribut, Kongruenz",
+   "minWords": 40,
+   "targetCollocations": [
+    "die im Fahrversuch ermittelte Abweichung",
+    "das seit 2021 geltende Verfahren"
+   ],
+   "trapCollocations": [
+    "die ermittelte im Fahrversuch Abweichung",
+    "das geltende seit 2021 Verfahren ohne Kongruenz"
+   ],
+   "modelResponse": "Die im Fahrversuch ermittelte Abweichung wird heute analysiert. Das seit 2021 geltende Verfahren wurde geprüft. Die Endungen richten sich nach Genus, Kasus und Numerus des Bezugsworts (die → feminine Nominativ-Akkusativ ‚-e‘; das → neutrum Nominativ ‚-e‘).",
+   "rubricVersion": "functional-c1-texttypes-v1",
+   "contextTrack": "ENGINEERING",
+   "difficulty": "C1"
   }
  ]
 }

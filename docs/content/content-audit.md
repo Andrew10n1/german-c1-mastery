@@ -66,3 +66,18 @@ The final Android compile succeeds. The full unit-test task reaches execution, b
 [4]: https://www.goethe.de/ins/us/en/spr/prf/ueb/pc1.html "Goethe C1 official exam training and accessibility"
 [5]: https://www.duden.de/sprachwissen/sprachratgeber/Partizipien-als-Attribute "Duden participles used as attributes"
 [6]: https://www.duden.de/sprachwissen/sprachratgeber/konjunktiv-1-oder-2 "Duden on Konjunktiv I and II"
+
+## C1 exam-format audit (26 Nov 2026)
+
+Audited against the official exam scopes (Goethe-Zertifikat C1: Lesen 4 parts, Hören 4 parts incl. Vortrag/note-taking, Schreiben = Forumsbeitrag + formelle Nachricht, Sprechen = Präsentation + Diskussion; telc C1 Hochschule: Sprachbausteine, global/detail listening, Informationstransfer note-taking, grafikgestützte Erörterung) and paid-course syllabi (Babbel/Busuu/Goethe-Institut C1 tracks).
+
+Covered before this change: all 6 skills in the assessment bank, formelle Nachricht (15 tasks), Informationstransfer/Mitschrift (38 mentions), Goethe Sprechen T1 simulation, free-text off-script conversation with rubric feedback, 46 listening episodes incl. unscripted authentic broadcasts.
+
+Gaps found and filled in this change (c1_year_writing_prompts.json, 26 → 33 prompts):
+- GRAFIKBESCHREIBUNG ×2 (telc C1 Hochschule + Goethe Schreiben T2 style: chart description with trend verbs, comparison, interpretation) — none existed before.
+- FORUMSBEITRAG explicit exam task ×1 (Goethe Schreiben T1 style, reacting to a forum scenario) — only 1 non-exam-style existed.
+- SPRACHBAUSTEINEN_DRILL ×4 (telc-style grammar-in-context: Nominalisierung/Genitiv-Präpositionen, Funktionsverbgefüge/Rektion, zweiteilige Konnektoren, erweiterte Partizipialattribute) — Sprachbausteine had zero coverage.
+
+Each new prompt ships with requiredRegister, target/trap collocations, model response, rubric version and context track, matching the existing schema; the existing writing-feedback rubric applies to them unchanged.
+
+Still open (needs audio sources, not schema work): correct-episode replacement for s6-checkpoint's wrong audio (see CONTENT_MAP.md).
