@@ -43,6 +43,37 @@ object GermanC1Pack {
                 requiredForCompletion = domain != C1SkillDomain.TRANSFER &&
                     domain != C1SkillDomain.RETENTION
             )
+        },
+        placementAssessments = listOf(placementAssessment)
+    )
+
+    val placementAssessment = PlacementAssessmentDescriptor(
+        id = "german-c1-grammar-placement",
+        version = 1,
+        proficiencyFrameworkId = "cefr",
+        targetLevelCodes = setOf("B2", "C1"),
+        minimumTotalResponses = 12,
+        dimensions = listOf(
+            "nominalisierung",
+            "satzgefuege",
+            "modalpartikeln",
+            "rhetorik",
+            "konjunktiv",
+            "nomen-verb"
+        ).mapIndexed { index, id ->
+            val skillId = when (id) {
+                "nominalisierung", "satzgefuege", "konjunktiv" -> "grammar"
+                "modalpartikeln" -> "pragmatics"
+                "rhetorik" -> "speaking"
+                else -> "vocabulary"
+            }
+            PlacementDimensionDescriptor(
+                id = "pillar." + id,
+                skillId = skillId,
+                mode = AssessmentMode.SELECTED_RESPONSE,
+                minimumItems = 2,
+                rubricId = "german-c1-grammar." + id + ".v1"
+            )
         }
     )
 
