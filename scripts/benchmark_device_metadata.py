@@ -20,6 +20,7 @@ record = {
     "api_level": adb("shell", "getprop", "ro.build.version.sdk"),
     "build_fingerprint": adb("shell", "getprop", "ro.build.fingerprint"),
     "cpu_abi": adb("shell", "getprop", "ro.product.cpu.abi"),
+    "is_physical": adb("shell", "getprop", "ro.kernel.qemu") != "1",
     "cpu_cores": adb("shell", "cat", "/sys/devices/system/cpu/present"),
     "memory_kb": adb("shell", "cat", "/proc/meminfo"),
 }
