@@ -60,6 +60,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :macrobenchmark:connectedCheck --no-daemon --stacktrace
+      - name: Normalize results for device baseline comparison
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: python3 scripts/benchmark_normalize.py --search-root macrobenchmark/build/outputs --device-metadata benchmark-evidence/device.json --output benchmark-evidence/candidate.json
 
       - name: Upload benchmark outputs and metadata
         if: always()
