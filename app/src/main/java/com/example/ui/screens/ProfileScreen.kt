@@ -218,37 +218,33 @@ fun ProfileScreen(
             title = "Meine Bibliothek",
             modifier = Modifier.padding(top = DsSpace.md)
         )
-        DsCard {
+        // Redesign 26 Nov 2026 (Instinct): library as a tile grid instead of a text list.
+        run {
             val libraryAreas = listOf(
-                "Wortschatz" to "${savedWords.size} gespeicherte Ausdrücke",
-                "Lesezeichen" to "Gespeicherte Artikel und Medien",
-                "Verlauf" to "Bereits bearbeitete Inhalte",
-                "Meine Notizen" to "Persönliche Notizen und Ausdrücke",
-                "Wiederholung" to "Gespeicherte und geplante Wiederholungen"
+                Triple("Wortschatz", "${savedWords.size} gespeichert", com.example.ui.icons.AppIcon.VOCABULARY),
+                Triple("Lesezeichen", "Artikel und Medien", com.example.ui.icons.AppIcon.PIN),
+                Triple("Verlauf", "Bearbeitete Inhalte", com.example.ui.icons.AppIcon.REPO),
+                Triple("Meine Notizen", "Eigene Notizen", com.example.ui.icons.AppIcon.WRITE),
+                Triple("Wiederholung", "Geplante Wiederholungen", com.example.ui.icons.AppIcon.SRS)
             )
-            libraryAreas.forEach { (label, subtitle) ->
-                val icon = when (label) {
-                    "Wortschatz" -> com.example.ui.icons.AppIcon.VOCABULARY
-                    "Lesezeichen" -> com.example.ui.icons.AppIcon.PIN
-                    "Verlauf" -> com.example.ui.icons.AppIcon.REPO
-                    "Meine Notizen" -> com.example.ui.icons.AppIcon.WRITE
-                    else -> com.example.ui.icons.AppIcon.SRS
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-                        .clickable { onOpenLibraryArea(label) }
-                        .padding(vertical = DsSpace.sm),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    com.example.ui.components.ThemeIcon(icon = icon, size = 22.dp, tint = palette.accentFor(com.example.ui.ds.DsMood.PRIMARY))
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(label, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        Text(subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+                libraryAreas.chunked(2).forEach { pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
+                        pair.forEach { (label, subtitle, icon) ->
+                            com.example.ui.ds.DsCard(
+                                modifier = Modifier.weight(1f),
+                                onClick = { onOpenLibraryArea(label) },
+                                contentPadding = DsSpace.md
+                            ) {
+                                com.example.ui.ds.DsIconChip(icon = icon, mood = com.example.ui.ds.DsMood.PRIMARY, size = 40.dp)
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 1)
+                                    Text(subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
-                    Text("›", style = MaterialTheme.typography.titleLarge, color = palette.textSecondary)
                 }
             }
         }
