@@ -4007,6 +4007,2022 @@
       "meaningEn": "to gain recognition",
       "exampleDe": "Ihre im Ausland erworbenen Abschlüsse erlangen im Inland zunehmend Anerkennung.",
       "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_bild_080",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine These begründen",
+      "meaningEn": "to substantiate a thesis",
+      "exampleDe": "Im Aufsatz soll die These anhand von drei Argumenten begründet werden.",
+      "register": "Goethe C1 / Bildung & Wissenschaft",
+      "trapWarning": "nicht: eine These beweisen (Beweis ist stärker als Begründung)"
+    },
+    {
+      "id": "col_bild_081",
+      "pillar": "NOMEN_VERB",
+      "expression": "Erkenntnisse gewinnen",
+      "meaningEn": "to gain insights",
+      "exampleDe": "Aus der Langzeitstudie lassen sich neue Erkenntnisse über Lernverhalten gewinnen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_082",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Hypothese prüfen",
+      "meaningEn": "to test a hypothesis",
+      "exampleDe": "Die Studie wurde entworfen, um die Hypothese empirisch zu prüfen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_083",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kritik üben",
+      "meaningEn": "to voice criticism",
+      "exampleDe": "Der Rezensent übte scharfe Kritik an der Methodik der Untersuchung.",
+      "register": "Goethe C1 / Bildung & Wissenschaft",
+      "trapWarning": "nicht: Kritik machen"
+    },
+    {
+      "id": "col_bild_084",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Forschungslücke schließen",
+      "meaningEn": "to close a research gap",
+      "exampleDe": "Mit dieser Arbeit wird eine zentrale Forschungslücke der Migrationsforschung geschlossen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_085",
+      "pillar": "NOMEN_VERB",
+      "expression": "Einblick gewähren",
+      "meaningEn": "to grant an insight",
+      "exampleDe": "Der Projektbericht gewährt Einblick in die praktische Umsetzung.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_086",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Aussage belegen",
+      "meaningEn": "to substantiate a statement with sources",
+      "exampleDe": "Jede Aussage im Literaturteil ist durch Quellen zu belegen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft",
+      "trapWarning": "nicht: eine Aussage beweisen (Beweis bleibt der Mathematik/Justiz vorbehalten)"
+    },
+    {
+      "id": "col_bild_087",
+      "pillar": "NOMEN_VERB",
+      "expression": "Abstand nehmen",
+      "meaningEn": "to refrain from",
+      "exampleDe": "Von einer Verallgemeinerung der Ergebnisse ist Abstand zu nehmen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_088",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Diskussion anstoßen",
+      "meaningEn": "to spark a debate",
+      "exampleDe": "Der Vortrag stieß eine lebhafte Diskussion über KI-Ethik an.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_089",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "eine fundierte Ausbildung",
+      "meaningEn": "a sound, thorough education",
+      "exampleDe": "Ohne eine fundierte Ausbildung sind Aufstiegschancen gering.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_090",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "schlagende Argumente",
+      "meaningEn": "conclusive arguments",
+      "exampleDe": "Gegen diese Position lassen sich schlagende Argumente anführen.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_091",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "eine repräsentative Umfrage",
+      "meaningEn": "a representative survey",
+      "exampleDe": "Die Aussage stützt sich auf eine repräsentative Umfrage unter 2.000 Studierenden.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_092",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "brennende Fragen",
+      "meaningEn": "pressing questions",
+      "exampleDe": "Das Symposium widmete sich den brennenden Fragen der Energiewende.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_093",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "vertiefte Kenntnisse",
+      "meaningEn": "in-depth knowledge",
+      "exampleDe": "Der Kurs vermittelt vertiefte Kenntnisse der Fachsprache.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_094",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein weites Feld",
+      "meaningEn": "a vast, complex topic",
+      "exampleDe": "Die Geschichte der Sprachpolitik ist ein weites Feld – hier nur ein Überblick.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_095",
+      "pillar": "VERB_ADVERB",
+      "expression": "nachdrücklich darauf hinweisen",
+      "meaningEn": "to point out emphatically",
+      "exampleDe": "Die Autoren weisen nachdrücklich auf die Grenzen ihrer Studie hin.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_096",
+      "pillar": "VERB_ADVERB",
+      "expression": "kritisch Stellung nehmen",
+      "meaningEn": "to take a critical stance",
+      "exampleDe": "Der Fachbeirat nahm kritisch Stellung zum neuen Curricula-Entwurf.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_097",
+      "pillar": "VERB_ADVERB",
+      "expression": "maßgeblich beteiligt sein",
+      "meaningEn": "to be substantially involved",
+      "exampleDe": "Zwei Institute waren maßgeblich an der Erhebung beteiligt.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_098",
+      "pillar": "NOMEN_VERB",
+      "expression": "den Vorsitz führen",
+      "meaningEn": "to chair a meeting/body",
+      "exampleDe": "Professorin Haas führte den Vorsitz der Prüfungskommission.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_099",
+      "pillar": "NOMEN_VERB",
+      "expression": "Anspruch erheben",
+      "meaningEn": "to claim, lay claim to",
+      "exampleDe": "Die Studie erhebt nicht den Anspruch, alle Faktoren zu erklären.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_100",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beispielhaftes leisten",
+      "meaningEn": "to achieve exemplary results",
+      "exampleDe": "Die Graduiertenschule leistet Beispielhaftes bei der Promotionsbetreuung.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_101",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein zulässiges Argument",
+      "meaningEn": "a permissible, valid argument",
+      "exampleDe": "Auch wenn man widerspricht, ist das ein zulässiges Argument.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_102",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "zwingende Gründe",
+      "meaningEn": "compelling reasons",
+      "exampleDe": "Es gibt zwingende Gründe, die Zulassungsvoraussetzungen zu überdenken.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_103",
+      "pillar": "VERB_ADVERB",
+      "expression": "erheblich voneinander abweichen",
+      "meaningEn": "to deviate substantially from each other",
+      "exampleDe": "Die Resultate beider Messreihen weichen erheblich voneinander ab.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_bild_104",
+      "pillar": "VERB_ADVERB",
+      "expression": "explizit unterscheiden",
+      "meaningEn": "to explicitly distinguish",
+      "exampleDe": "Im Aufsatz wird explizit zwischen Spracherwerb und Sprachwissen unterschieden.",
+      "register": "Goethe C1 / Bildung & Wissenschaft"
+    },
+    {
+      "id": "col_arb_081",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Vereinbarung treffen",
+      "meaningEn": "to reach an agreement",
+      "exampleDe": "Beide Seiten trafen eine schriftliche Vereinbarung über die Gleitzeit.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_082",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verantwortung übernehmen",
+      "meaningEn": "to take on responsibility",
+      "exampleDe": "Führungskräfte müssen Verantwortung für ihr Team übernehmen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft",
+      "trapWarning": "nicht: Verantwortung nehmen"
+    },
+    {
+      "id": "col_arb_083",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verluste ausweisen",
+      "meaningEn": "to report losses",
+      "exampleDe": "Im zweiten Quartal wies der Konzern erneut Verluste aus.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_084",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Vertrag kündigen",
+      "meaningEn": "to terminate a contract",
+      "exampleDe": "Der Lieferant kündigte den Vertrag zum Jahresende ordentlich.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_085",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kapital beschaffen",
+      "meaningEn": "to raise capital",
+      "exampleDe": "Für die Expansion musste das Start-up neues Kapital beschaffen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_086",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Lackmustest durchführen",
+      "meaningEn": "to run a litmus test",
+      "exampleDe": "Der Kundenrat fungiert als Lackmustest für neue Produkte.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft",
+      "trapWarning": "der Lackmustest (mask.); häufig falsch: „die Lackmusprobe“"
+    },
+    {
+      "id": "col_arb_087",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beschäftigte entlassen",
+      "meaningEn": "to lay off employees",
+      "exampleDe": "Wegen der Auftragsflaute mussten 300 Beschäftigte entlassen werden.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_088",
+      "pillar": "NOMEN_VERB",
+      "expression": "Druck aufbauen",
+      "meaningEn": "to build up pressure",
+      "exampleDe": "Die Gewerkschaft baute Druck auf, bevor Verhandlungen begannen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_089",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein nachhaltiges Geschäftsmodell",
+      "meaningEn": "a sustainable business model",
+      "exampleDe": "Investoren achten zunehmend auf ein nachhaltiges Geschäftsmodell.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_090",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "feste Anstellung",
+      "meaningEn": "permanent employment",
+      "exampleDe": "Nach zwei Jahren Befristung erhielt sie eine feste Anstellung.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_091",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "geregelte Arbeitszeiten",
+      "meaningEn": "regular working hours",
+      "exampleDe": "Viele Pflegekräfte wünschen sich geregelte Arbeitszeiten.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_092",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ausschlaggebend für etwas",
+      "meaningEn": "decisive for something",
+      "exampleDe": "Die Referenzprojekte waren ausschlaggebend für die Auftragsvergabe.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_093",
+      "pillar": "VERB_ADVERB",
+      "expression": "erfolgreich abschließen",
+      "meaningEn": "to conclude successfully",
+      "exampleDe": "Die Verhandlungen über Tariferhöhungen wurden erfolgreich abgeschlossen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_094",
+      "pillar": "VERB_ADVERB",
+      "expression": "spürbar entlasten",
+      "meaningEn": "to noticeably relieve",
+      "exampleDe": "Die neue Software entlastet die Sachbearbeiter spürbar.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_095",
+      "pillar": "NOMEN_VERB",
+      "expression": "Insolvenz anmelden",
+      "meaningEn": "to file for insolvency",
+      "exampleDe": "Die Kette musste im März Insolvenz anmelden.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_096",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kritik einstecken",
+      "meaningEn": "to take criticism",
+      "exampleDe": "Der Vorstand musste nach dem Rückruf viel Kritik einstecken.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_097",
+      "pillar": "NOMEN_VERB",
+      "expression": "Personal einstellen",
+      "meaningEn": "to hire staff",
+      "exampleDe": "Das Unternehmen stellt im laufenden Jahr erneut Personal ein.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_098",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "lange Warteschlangen",
+      "meaningEn": "long queues",
+      "exampleDe": "Am Schalter bildeten sich lange Warteschlangen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft",
+      "trapWarning": "nicht: „schlange Warteschlangen“"
+    },
+    {
+      "id": "col_arb_099",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein aussichtsreicher Kandidat",
+      "meaningEn": "a promising candidate",
+      "exampleDe": "Er galt von Anfang an als aussichtsreicher Kandidat für die Position.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_100",
+      "pillar": "VERB_ADVERB",
+      "expression": "Kosten deutlich senken",
+      "meaningEn": "to reduce costs significantly",
+      "exampleDe": "Durch Automatisierung ließen sich die Stückkosten deutlich senken.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_101",
+      "pillar": "VERB_ADVERB",
+      "expression": "eng verzahnt sein",
+      "meaningEn": "to be closely interlinked",
+      "exampleDe": "Produktion und Logistik sind bei uns eng verzahnt.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_102",
+      "pillar": "NOMEN_VERB",
+      "expression": "Abstand halten",
+      "meaningEn": "to keep one's distance",
+      "exampleDe": "Vom Austritt aus dem Verband hielt der Vorstand bewusst Abstand.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_103",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beweise sammeln",
+      "meaningEn": "to gather evidence",
+      "exampleDe": "Die Compliance-Abteilung sammelte Beweise für Unregelmäßigkeiten.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_104",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "knappe Ressourcen",
+      "meaningEn": "scarce resources",
+      "exampleDe": "Mit knappen Ressourcen muss man Prioritäten setzen.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_arb_105",
+      "pillar": "VERB_ADVERB",
+      "expression": "reibungslos verlaufen",
+      "meaningEn": "to run smoothly",
+      "exampleDe": "Die Umstellung auf das neue System verlief reibungslos.",
+      "register": "Goethe C1 / Arbeit & Wirtschaft"
+    },
+    {
+      "id": "col_ges_089",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beschwerden verringern",
+      "meaningEn": "to alleviate symptoms",
+      "exampleDe": "Das Medikament verringert die Beschwerden innerhalb weniger Tage.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_090",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Diagnose stellen",
+      "meaningEn": "to make a diagnosis",
+      "exampleDe": "Erst nach der Biopsie konnte eine sichere Diagnose gestellt werden.",
+      "register": "Goethe C1 / Gesundheit & Medizin",
+      "trapWarning": "nicht: eine Diagnose machen"
+    },
+    {
+      "id": "col_ges_091",
+      "pillar": "NOMEN_VERB",
+      "expression": "Vorsorge leisten",
+      "meaningEn": "to provide preventive care",
+      "exampleDe": "Kassenärzte leisten Vorsorge in Form von Früherkennungsuntersuchungen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_092",
+      "pillar": "NOMEN_VERB",
+      "expression": "Risikofaktoren ausmerzen",
+      "meaningEn": "to eliminate risk factors",
+      "exampleDe": "Rauchstopp und Bewegung helfen, Risikofaktoren auszumerzen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_093",
+      "pillar": "NOMEN_VERB",
+      "expression": "Impfschutz aufbauen",
+      "meaningEn": "to build up vaccination protection",
+      "exampleDe": "Nach der Grundimmunisierung ist ein vollständiger Impfschutz aufgebaut.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_094",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Therapie ausschöpfen",
+      "meaningEn": "to exhaust all therapeutic options",
+      "exampleDe": "Bevor operiert wird, sollen konservative Methoden ausgeschöpft werden.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_095",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "eine gründliche Untersuchung",
+      "meaningEn": "a thorough examination",
+      "exampleDe": "Nach einer gründlichen Untersuchung war der Verdacht ausgeräumt.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_096",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "chronische Beschwerden",
+      "meaningEn": "chronic complaints",
+      "exampleDe": "Chronische Beschwerden erfordern ein langfristiges Therapiekonzept.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_097",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein akuter Notfall",
+      "meaningEn": "an acute emergency",
+      "exampleDe": "Der Rettungsdienst wurde zu einem akuten Notfall gerufen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_098",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "fortgeschrittenes Alter",
+      "meaningEn": "advanced age",
+      "exampleDe": "Aufgrund des fortgeschrittenen Alters wurde auf OP verzichtet.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_099",
+      "pillar": "VERB_ADVERB",
+      "expression": "rasch genesen",
+      "meaningEn": "to recover quickly",
+      "exampleDe": "Nach der Operation ist die Patientin rasch genesen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_100",
+      "pillar": "VERB_ADVERB",
+      "expression": "vorbeugend wirken",
+      "meaningEn": "to act preventively",
+      "exampleDe": "Regelmäßige Bewegung wirkt nachweislich vorbeugend.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_101",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Termin wahrnehmen",
+      "meaningEn": "to keep an appointment",
+      "exampleDe": "Rund 8 % der Patienten nehmen ihren Termin nicht wahr.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_102",
+      "pillar": "NOMEN_VERB",
+      "expression": "Gesundheitsschäden verursachen",
+      "meaningEn": "to cause damage to health",
+      "exampleDe": "Lärmbelastung kann bleibende Gesundheitsschäden verursachen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_103",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "spürbare Besserung",
+      "meaningEn": "noticeable improvement",
+      "exampleDe": "Nach zwei Wochen zeigte sich eine spürbare Besserung.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_104",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erhebliche Risiken",
+      "meaningEn": "considerable risks",
+      "exampleDe": "Die Operation birgt erhebliche Risiken, ist aber alternativlos.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_105",
+      "pillar": "VERB_ADVERB",
+      "expression": "regelmäßig kontrollieren lassen",
+      "meaningEn": "to have something checked regularly",
+      "exampleDe": "Diabetiker sollten ihren Blutzucker regelmäßig kontrollieren lassen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_106",
+      "pillar": "VERB_ADVERB",
+      "expression": "schwerwiegend sein",
+      "meaningEn": "to be serious (of findings)",
+      "exampleDe": "Der Befund ist nicht schwerwiegend, aber beobachtenswert.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_107",
+      "pillar": "NOMEN_VERB",
+      "expression": "Krankheitssymptome lindern",
+      "meaningEn": "to relieve symptoms of illness",
+      "exampleDe": "Die Pflanze kann Krankheitssymptome lindern, nicht heilen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_108",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beratung in Anspruch nehmen",
+      "meaningEn": "to make use of counselling",
+      "exampleDe": "Schwangere sollten die kostenlose Hebammenberatung in Anspruch nehmen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_109",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein umfassender Check-up",
+      "meaningEn": "a comprehensive check-up",
+      "exampleDe": "Ab 50 wird ein umfassender Check-up alle drei Jahre empfohlen.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_110",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erhöhter Blutdruck",
+      "meaningEn": "elevated blood pressure",
+      "exampleDe": "Erhöhter Blutdruck bleibt oft jahrelang unbemerkt.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_111",
+      "pillar": "VERB_ADVERB",
+      "expression": "alternativlos sein",
+      "meaningEn": "to be without alternative",
+      "exampleDe": "Bei diesem Befund ist die Operation alternativlos.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_112",
+      "pillar": "VERB_ADVERB",
+      "expression": "vorsorglich untersuchen",
+      "meaningEn": "to examine as a precaution",
+      "exampleDe": "Zur Sicherheit wurde das Kind vorsorglich untersucht.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_ges_113",
+      "pillar": "NOMEN_VERB",
+      "expression": "Patienten aufklären",
+      "meaningEn": "to inform the patient",
+      "exampleDe": "Vor jeder OP ist der Patient über Risiken aufzuklären.",
+      "register": "Goethe C1 / Gesundheit & Medizin"
+    },
+    {
+      "id": "col_rec_051",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Strafe verhängen",
+      "meaningEn": "to impose a penalty",
+      "exampleDe": "Das Gericht verhängte eine Geldstrafe von 90 Tagessätzen.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_052",
+      "pillar": "NOMEN_VERB",
+      "expression": "Anzeige erstatten",
+      "meaningEn": "to file a criminal complaint",
+      "exampleDe": "Der Geschädigte erstattete Anzeige gegen Unbekannt.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "Einspruch erheben",
+      "meaningEn": "to lodge an objection",
+      "exampleDe": "Gegen den Bescheid kann binnen eines Monats Einspruch erhoben werden.",
+      "register": "Goethe C1 / Recht & Verwaltung",
+      "trapWarning": "nicht: Einspruch machen"
+    },
+    {
+      "id": "col_rec_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Urkunde fälschen",
+      "meaningEn": "to forge a document",
+      "exampleDe": "Wer Urkunden fälscht, macht sich strafbar.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_055",
+      "pillar": "NOMEN_VERB",
+      "expression": "Rechtsmittel einlegen",
+      "meaningEn": "to file an appeal",
+      "exampleDe": "Die Verteidigung kündigte an, Rechtsmittel einzulegen.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_056",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Bescheid zustellen",
+      "meaningEn": "to serve an official notice",
+      "exampleDe": "Der Bescheid gilt drei Tage nach Zustellung als bekannt gegeben.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_057",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein rechtskräftiges Urteil",
+      "meaningEn": "a final, legally binding judgment",
+      "exampleDe": "Das rechtskräftige Urteil wurde im Januar verkündet.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_058",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein schriftliches Verfahren",
+      "meaningEn": "a written (paper-only) procedure",
+      "exampleDe": "Bei kleinen Verstößen genügt ein schriftliches Verfahren.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_059",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "unbefristete Aufenthaltserlaubnis",
+      "meaningEn": "indefinite residence permit",
+      "exampleDe": "Nach fünf Jahren besteht Anspruch auf eine unbefristete Aufenthaltserlaubnis.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_060",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "amtliche Bekanntmachung",
+      "meaningEn": "official announcement",
+      "exampleDe": "Die Änderung wurde durch amtliche Bekanntmachung wirksam.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_061",
+      "pillar": "VERB_ADVERB",
+      "expression": "gerichtlich feststellen lassen",
+      "meaningEn": "to have declared by a court",
+      "exampleDe": "Die Eigentumsverhältnisse mussten gerichtlich festgestellt werden.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_062",
+      "pillar": "VERB_ADVERB",
+      "expression": "fristgerecht einreichen",
+      "meaningEn": "to submit within the deadline",
+      "exampleDe": "Der Widerspruch wurde fristgerecht eingereicht.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_063",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Haftstrafe antreten",
+      "meaningEn": "to begin serving a prison sentence",
+      "exampleDe": "Der Verurteilte trat die Haftstrafe im April an.",
+      "register": "Goethe C1 / Recht & Verwaltung",
+      "trapWarning": "nicht: „Vollzug antreten“"
+    },
+    {
+      "id": "col_rec_064",
+      "pillar": "NOMEN_VERB",
+      "expression": "Nachweise vorlegen",
+      "meaningEn": "to submit supporting documents",
+      "exampleDe": "Zur Verlängerung sind aktuelle Nachweise vorzulegen.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_065",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erhebliche Zweifel",
+      "meaningEn": "serious doubts",
+      "exampleDe": "An der Glaubwürdigkeit des Zeugen bestehen erhebliche Zweifel.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_066",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "förmliche Zustellung",
+      "meaningEn": "formal service (of documents)",
+      "exampleDe": "Die förmliche Zustellung erfolgte durch den Gerichtsvollzieher.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_067",
+      "pillar": "VERB_ADVERB",
+      "expression": "ausdrücklich genehmigen",
+      "meaningEn": "to explicitly approve",
+      "exampleDe": "Die Nebentätigkeit wurde ausdrücklich genehmigt.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_068",
+      "pillar": "VERB_ADVERB",
+      "expression": "rechtsverbindlich erklären",
+      "meaningEn": "to declare legally binding",
+      "exampleDe": "Die Satzung wurde vom Amtsgericht rechtsverbindlich erklärt.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "Beweise verwerten",
+      "meaningEn": "to admit/use evidence",
+      "exampleDe": "Das Gericht durfte die abgefangenen Nachrichten verwerten.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_070",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Frist wahren",
+      "meaningEn": "to meet a deadline",
+      "exampleDe": "Wer die Frist nicht wahrt, verliert seinen Anspruch.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_071",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "substantielle Beschwerden",
+      "meaningEn": "substantial grounds for appeal",
+      "exampleDe": "Die Verfassungsbeschwerde hat keine substantiellen Beschwerden aufgezeigt.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_072",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "zwingende Vorschriften",
+      "meaningEn": "mandatory provisions",
+      "exampleDe": "Zwingende Vorschriften des Arbeitsschutzes dürfen nicht umgangen werden.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_073",
+      "pillar": "VERB_ADVERB",
+      "expression": "wirksam widerrufen",
+      "meaningEn": "to revoke validly",
+      "exampleDe": "Der Vertrag kann binnen 14 Tagen wirksam widerrufen werden.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_074",
+      "pillar": "VERB_ADVERB",
+      "expression": "schuldig sprechen",
+      "meaningEn": "to find guilty",
+      "exampleDe": "Das Landgericht sprach den Angeklagten in allen Punkten schuldig.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_rec_075",
+      "pillar": "NOMEN_VERB",
+      "expression": "Ermittlungen einstellen",
+      "meaningEn": "to drop investigations",
+      "exampleDe": "Die Staatsanwaltschaft stellte die Ermittlungen mangels Tatverdacht ein.",
+      "register": "Goethe C1 / Recht & Verwaltung"
+    },
+    {
+      "id": "col_kul_050",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Aufführung besuchen",
+      "meaningEn": "to attend a performance",
+      "exampleDe": "Die Uraufführung wurde von 2.000 Gästen besucht.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_051",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kritik spalten",
+      "meaningEn": "to divide critics",
+      "exampleDe": "Der Film spaltete die Kritik: Lob für die Kamera, Hohn für das Drehbuch.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_052",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Debatte lostreten",
+      "meaningEn": "to trigger a debate",
+      "exampleDe": "Der Roman lostrete eine Debatte über kollektive Schuld aus.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Preis verleihen",
+      "meaningEn": "to award a prize",
+      "exampleDe": "Die Jury verleiht den Preis alle zwei Jahre.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "Traditionen pflegen",
+      "meaningEn": "to cultivate traditions",
+      "exampleDe": "Der Verein pflegt alte Handwerkstraditionen.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_055",
+      "pillar": "NOMEN_VERB",
+      "expression": "in Zugzwang geraten",
+      "meaningEn": "to come under pressure to act",
+      "exampleDe": "Durch den Skandal geriet die Intendanz in Zugzwang.",
+      "register": "Goethe C1 / Kultur & Medien",
+      "trapWarning": "in Zugzwang geraten; nicht: „einen Zugzwang geraten“"
+    },
+    {
+      "id": "col_kul_056",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ein gefeierter Roman",
+      "meaningEn": "an acclaimed novel",
+      "exampleDe": "Ihr gefeierter Roman wurde in zwölf Sprachen übersetzt.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_057",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "umstrittene Werke",
+      "meaningEn": "controversial works",
+      "exampleDe": "Die Ausstellung zeigt auch die umstrittenen Werke seiner mittleren Phase.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_058",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "eigens für etwas komponierte Musik",
+      "meaningEn": "music composed especially for something",
+      "exampleDe": "Zur Eröffnung erklang eigens komponierte Musik.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_059",
+      "pillar": "VERB_ADVERB",
+      "expression": "beifällig aufgenommen werden",
+      "meaningEn": "to be favourably received",
+      "exampleDe": "Das Stück wurde beim Festival beifällig aufgenommen.",
+      "register": "Goethe C1 / Kultur & Medien",
+      "trapWarning": "Adjektiv heißt beifällig; nicht „beifallig“"
+    },
+    {
+      "id": "col_kul_060",
+      "pillar": "VERB_ADVERB",
+      "expression": "begeistert applaudieren",
+      "meaningEn": "to applaud enthusiastically",
+      "exampleDe": "Das Publikum applaudierte zwölf Minuten lang begeistert.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_061",
+      "pillar": "NOMEN_VERB",
+      "expression": "Einfluss ausüben",
+      "meaningEn": "to exert influence",
+      "exampleDe": "Förderer üben oft stillen Einfluss auf Programmentscheidungen aus.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_062",
+      "pillar": "NOMEN_VERB",
+      "expression": "Aufsehen erregen",
+      "meaningEn": "to cause a stir",
+      "exampleDe": "Ihr Debüt erregte in der Literaturszene großes Aufsehen.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_063",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Rolle interpretieren",
+      "meaningEn": "to interpret a role",
+      "exampleDe": "Sie interpretiert die Titelfigur ungewöhnlich nüchtern.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_064",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "beeindruckende Kulisse",
+      "meaningEn": "impressive backdrop",
+      "exampleDe": "Die Oper nutzt die beeindruckende Kulisse des Industriedenkmals.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_065",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "knapper Haushalt",
+      "meaningEn": "tight budget",
+      "exampleDe": "Trotz knappen Haushalts blieb das Ensemble bestehen.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_066",
+      "pillar": "VERB_ADVERB",
+      "expression": "kontrovers diskutieren",
+      "meaningEn": "to discuss controversially",
+      "exampleDe": "Über das Denkmal wurde monatelang kontrovers diskutiert.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_067",
+      "pillar": "VERB_ADVERB",
+      "expression": "hochkarätig besetzt sein",
+      "meaningEn": "to have a star-studded cast",
+      "exampleDe": "Die Inszenierung ist hochkarätig besetzt.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_068",
+      "pillar": "NOMEN_VERB",
+      "expression": "Begeisterung auslösen",
+      "meaningEn": "to spark enthusiasm",
+      "exampleDe": "Die Restaurierung löste bei Fachleuten Begeisterung aus.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "Publikum anziehen",
+      "meaningEn": "to draw an audience",
+      "exampleDe": "Das Festival zieht jährlich 80.000 Besucher an.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_070",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ausverkaufte Häuser",
+      "meaningEn": "sold-out houses",
+      "exampleDe": "Die Tournee spielte vor ausverkauften Häusern.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_071",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "weitreichende Folgen",
+      "meaningEn": "far-reaching consequences",
+      "exampleDe": "Die Schließung des Theaters hat weitreichende Folgen für die Szene.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_072",
+      "pillar": "VERB_ADVERB",
+      "expression": "hervorragend rezensieren",
+      "meaningEn": "to be excellently reviewed",
+      "exampleDe": "Der Band wurde überall hervorragend rezensiert.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_073",
+      "pillar": "VERB_ADVERB",
+      "expression": "stilbildend wirken",
+      "meaningEn": "to set a stylistic standard",
+      "exampleDe": "Ihre Frühwerke wirkten auf eine ganze Generation stilbildend.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_kul_074",
+      "pillar": "NOMEN_VERB",
+      "expression": "den Nerv der Zeit treffen",
+      "meaningEn": "to capture the spirit of the age",
+      "exampleDe": "Der Film traf den Nerv der Zeit.",
+      "register": "Goethe C1 / Kultur & Medien"
+    },
+    {
+      "id": "col_umz_051",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Wohnung beziehen",
+      "meaningEn": "to move into a flat",
+      "exampleDe": "Zum 1. März beziehen wir die neue Wohnung.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_052",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Kaution zahlen",
+      "meaningEn": "to pay a security deposit",
+      "exampleDe": "Der Vermieter darf höchstens drei Nettokaltmieten als Kaution verlangen.",
+      "register": "Goethe C1 / Alltag & Umzug",
+      "trapWarning": "nicht: „eine Kaution hinterlegen verlangen“"
+    },
+    {
+      "id": "col_umz_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "Nachbarschaftsstreit schlichten",
+      "meaningEn": "to mediate a neighbour dispute",
+      "exampleDe": "Der Mieterverein schlichtete den Nachbarschaftsstreit.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "Strom anmelden",
+      "meaningEn": "to register for electricity",
+      "exampleDe": "Zwei Wochen vor dem Umzug sollte man Strom anmelden.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_055",
+      "pillar": "NOMEN_VERB",
+      "expression": "Ummeldung vornehmen",
+      "meaningEn": "to re-register one's address",
+      "exampleDe": "Die Ummeldung ist innerhalb von zwei Wochen vorzunehmen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_056",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "zentrale Lage",
+      "meaningEn": "central location",
+      "exampleDe": "Die zentrale Lage rechtfertigt die höhere Miete.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_057",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "renovierte Altbauwohnung",
+      "meaningEn": "renovated period flat",
+      "exampleDe": "Gesucht wird eine renovierte Altbauwohnung mit Balkon.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_058",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "unbefristeter Mietvertrag",
+      "meaningEn": "unlimited lease",
+      "exampleDe": "Vermieter bieten zunehmend befristete statt unbefristeter Mietverträge.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_059",
+      "pillar": "VERB_ADVERB",
+      "expression": "pünktlich überweisen",
+      "meaningEn": "to transfer on time",
+      "exampleDe": "Die Miete ist jeweils zum Ersten pünktlich zu überweisen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_060",
+      "pillar": "VERB_ADVERB",
+      "expression": "fristgerecht kündigen",
+      "meaningEn": "to give notice in due time",
+      "exampleDe": "Der Mieter hat fristgerecht zum Monatsende gekündigt.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_061",
+      "pillar": "NOMEN_VERB",
+      "expression": "Besichtigung vereinbaren",
+      "meaningEn": "to arrange a viewing",
+      "exampleDe": "Über das Portal lassen sich Besichtigungen vereinbaren.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_062",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Auskunft einholen",
+      "meaningEn": "to obtain information",
+      "exampleDe": "Vor der Unterschrift habe ich eine Auskunft bei der Schufa eingeholt.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_063",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verträge unterzeichnen",
+      "meaningEn": "to sign contracts",
+      "exampleDe": "Beide Parteien unterzeichneten den Mietvertrag am selben Tag.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_064",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ausreichend Stauraum",
+      "meaningEn": "sufficient storage space",
+      "exampleDe": "Familien achten vor allem auf ausreichend Stauraum.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_065",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "gute Verkehrsanbindung",
+      "meaningEn": "good transport links",
+      "exampleDe": "Die gute Verkehrsanbindung macht den Vorort attraktiv.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_066",
+      "pillar": "VERB_ADVERB",
+      "expression": "sorgfältig planen",
+      "meaningEn": "to plan carefully",
+      "exampleDe": "Ein Umzug sollte mindestens drei Monate im Voraus sorgfältig geplant werden.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_067",
+      "pillar": "VERB_ADVERB",
+      "expression": "kostengünstig umziehen",
+      "meaningEn": "to move house cost-effectively",
+      "exampleDe": "Mit einer Umzugsbox lässt sich kostengünstig umziehen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_068",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Nebenkostenabrechnung prüfen",
+      "meaningEn": "to check a utility bill statement",
+      "exampleDe": "Mieter sollten die Nebenkostenabrechnung innerhalb der Frist prüfen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "Schäden anzeigen",
+      "meaningEn": "to report damage",
+      "exampleDe": "Wasserschäden sind umgehend dem Vermieter anzuzeigen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_070",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "moderate Mieten",
+      "meaningEn": "moderate rents",
+      "exampleDe": "Im Bestand findet man noch moderate Mieten.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_071",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "schließende Fenster",
+      "meaningEn": "windows that close properly",
+      "exampleDe": "Sanierter Bestand hat dicht schließende Fenster.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_072",
+      "pillar": "VERB_ADVERB",
+      "expression": "ordentlich zurücklassen",
+      "meaningEn": "to leave in good order",
+      "exampleDe": "Beim Auszug ist die Wohnung besenrein und ordentlich zu hinterlassen.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_073",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Bestätigung erhalten",
+      "meaningEn": "to receive confirmation",
+      "exampleDe": "Nach der Ummeldung erhält man eine schriftliche Bestätigung.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_074",
+      "pillar": "NOMEN_VERB",
+      "expression": "Einzug feiern",
+      "meaningEn": "to celebrate moving in",
+      "exampleDe": "Mit Freunden wurde der Einzug gefeiert.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umz_075",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "helle Räume",
+      "meaningEn": "bright rooms",
+      "exampleDe": "Die Wohnung besticht durch helle Räume und hohe Decken.",
+      "register": "Goethe C1 / Alltag & Umzug"
+    },
+    {
+      "id": "col_umw_050",
+      "pillar": "NOMEN_VERB",
+      "expression": "Emissionen mindern",
+      "meaningEn": "to reduce emissions",
+      "exampleDe": "Die Schifffahrt muss bis 2050 ihre Emissionen halbieren.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_051",
+      "pillar": "NOMEN_VERB",
+      "expression": "Ressourcen schonen",
+      "meaningEn": "to conserve resources",
+      "exampleDe": "Kreislaufwirtschaft hilft, Ressourcen zu schonen.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_052",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Beitrag leisten zum Klimaschutz",
+      "meaningEn": "to contribute to climate protection",
+      "exampleDe": "Jeder Betrieb kann einen Beitrag zum Klimaschutz leisten.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verkehr vermeiden",
+      "meaningEn": "to avoid traffic/travel",
+      "exampleDe": "Homeoffice hilft, Pendelverkehr zu vermeiden.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "Flächen versiegeln",
+      "meaningEn": "to seal surfaces",
+      "exampleDe": "Jeden Tag werden in Deutschland rund 50 Hektar Flächen versiegelt.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_055",
+      "pillar": "NOMEN_VERB",
+      "expression": "Treibhausgase einsparen",
+      "meaningEn": "to save greenhouse gases",
+      "exampleDe": "Der Umstieg auf die Bahn spart pro Jahr vier Tonnen CO2 ein.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_056",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erhebliche Umweltschäden",
+      "meaningEn": "considerable environmental damage",
+      "exampleDe": "Der Unfall richtete erhebliche Umweltschäden im Fluss an.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_057",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erneuerbare Energien",
+      "meaningEn": "renewable energies",
+      "exampleDe": "Bis 2030 sollen erneuerbare Energien 80 % des Stroms liefern.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_058",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "dichter Verkehr",
+      "meaningEn": "heavy traffic",
+      "exampleDe": "Bei dichtem Verkehr stockt der Pendelstrom in die Innenstadt.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_059",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "sparsamer Umgang",
+      "meaningEn": "economical use",
+      "exampleDe": "Ein sparsamer Umgang mit Wasser gehört zur Gebührenpflicht.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_060",
+      "pillar": "VERB_ADVERB",
+      "expression": "nachhaltig produzieren",
+      "meaningEn": "to produce sustainably",
+      "exampleDe": "Immer mehr Firmen produzieren nachhaltig und stellen um.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_061",
+      "pillar": "NOMEN_VERB",
+      "expression": "Böden ausbeuten",
+      "meaningEn": "to exploit soils",
+      "exampleDe": "Der Tagebau nutzt seit Jahren rücksichtslos die Böden aus.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_062",
+      "pillar": "NOMEN_VERB",
+      "expression": "Umweltverschmutzung verursachen",
+      "meaningEn": "to cause pollution",
+      "exampleDe": "Der Schiffsverkehr verursacht erhebliche Umweltverschmutzung.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_063",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verhalten ändern",
+      "meaningEn": "to change behaviour",
+      "exampleDe": "Appellkampagnen ändern Verhalten selten dauerhaft.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_064",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "steigender Verbrauch",
+      "meaningEn": "rising consumption",
+      "exampleDe": "Dem steigenden Verbrauch steht ein begrenztes Angebot gegenüber.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_065",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "umweltschonende Alternative",
+      "meaningEn": "environmentally friendly alternative",
+      "exampleDe": "Der Bus ist eine umweltschonende Alternative zum Flug.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_066",
+      "pillar": "VERB_ADVERB",
+      "expression": "messbar reduzieren",
+      "meaningEn": "to reduce measurably",
+      "exampleDe": "Tempo 30 reduziert Lärm messbar.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_067",
+      "pillar": "VERB_ADVERB",
+      "expression": "konsequent trennen",
+      "meaningEn": "to separate consistently",
+      "exampleDe": "Abfall sollte konsequent nach Stoffkreisläufen getrennt werden.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_068",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Initiative ergreifen",
+      "meaningEn": "to take an initiative",
+      "exampleDe": "Die Stadt ergriff die Initiative und baute Radwege.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "Umweltbewusstsein stärken",
+      "meaningEn": "to strengthen environmental awareness",
+      "exampleDe": "Schulprojekte stärken das Umweltbewusstsein von Kindern.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_070",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "begrenzte Ressourcen",
+      "meaningEn": "limited resources",
+      "exampleDe": "Mit begrenzten Ressourcen ist sparsam umzugehen.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_071",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "zunehmende Verschmutzung",
+      "meaningEn": "increasing pollution",
+      "exampleDe": "Der See leidet unter zunehmender Verschmutzung durch Dünger.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_072",
+      "pillar": "VERB_ADVERB",
+      "expression": "nachweislich schaden",
+      "meaningEn": "to demonstrably harm",
+      "exampleDe": "Feinstaub schadet nachweislich der Lunge.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_073",
+      "pillar": "VERB_ADVERB",
+      "expression": "langfristig denken",
+      "meaningEn": "to think long-term",
+      "exampleDe": "Klimapolitik verlangt, langfristig zu denken.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_umw_074",
+      "pillar": "NOMEN_VERB",
+      "expression": "Maßnahmen ergreifen",
+      "meaningEn": "to take measures",
+      "exampleDe": "Die EU ergreift härtere Maßnahmen gegen Plastikmüll.",
+      "register": "Goethe C1 / Umwelt & Verkehr"
+    },
+    {
+      "id": "col_ges2_068",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Entscheidung treffen",
+      "meaningEn": "to make a decision",
+      "exampleDe": "Das Parlament trifft eine Grundsatzentscheidung über die Reform.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "Protest anmelden",
+      "meaningEn": "to register protest",
+      "exampleDe": "Gegen die Schließung wurde Widerspruch angemeldet.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_070",
+      "pillar": "NOMEN_VERB",
+      "expression": "Vertrauen genießen",
+      "meaningEn": "to enjoy trust",
+      "exampleDe": "Die Kommission genießt in der Bevölkerung hohes Vertrauen.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_071",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Wahl gewinnen",
+      "meaningEn": "to win an election",
+      "exampleDe": "Die Partei gewann die Wahl mit knapper Mehrheit.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_072",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kompromisse schließen",
+      "meaningEn": "to reach compromises",
+      "exampleDe": "Ohne Kompromisse zu schließen, bleibt die Reform blockiert.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_073",
+      "pillar": "NOMEN_VERB",
+      "expression": "Druck ausüben",
+      "meaningEn": "to exert pressure",
+      "exampleDe": "Lobbyverbände übten Druck auf die Ministerien aus.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_074",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Debatte führen",
+      "meaningEn": "to conduct a debate",
+      "exampleDe": "Im Bundestag wird über die Wehrpflicht debattiert.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_075",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "eine knappe Mehrheit",
+      "meaningEn": "a slim majority",
+      "exampleDe": "Die Vorlage passierte mit einer knappen Mehrheit.",
+      "register": "Goethe C1 / Gesellschaft & Politik",
+      "trapWarning": "nicht: „knapp Mehrheit“"
+    },
+    {
+      "id": "col_ges2_076",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "weitreichende Befugnisse",
+      "meaningEn": "far-reaching powers",
+      "exampleDe": "Der Ausschuss erhielt weitreichende Befugnisse.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_077",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "soziale Spannungen",
+      "meaningEn": "social tensions",
+      "exampleDe": "Wohnungsnot verstärkt soziale Spannungen.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_078",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "gerechter Ausgleich",
+      "meaningEn": "fair balance",
+      "exampleDe": "Zwischen Freiheit und Sicherheit braucht es einen gerechten Ausgleich.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_079",
+      "pillar": "VERB_ADVERB",
+      "expression": "scharf kritisieren",
+      "meaningEn": "to criticise sharply",
+      "exampleDe": "Die Opposition kritisierte den Entwurf scharf.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_080",
+      "pillar": "VERB_ADVERB",
+      "expression": "einstimmig beschließen",
+      "meaningEn": "to resolve unanimously",
+      "exampleDe": "Der Rat beschloss die Maßnahme einstimmig.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_081",
+      "pillar": "VERB_ADVERB",
+      "expression": "öffentlich vertreten",
+      "meaningEn": "to advocate publicly",
+      "exampleDe": "Sie vertritt öffentlich die Position der Gewerkschaft.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_082",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verantwortung tragen",
+      "meaningEn": "to bear responsibility",
+      "exampleDe": "Minister tragen die politische Verantwortung für ihr Ressort.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_083",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Beitrag leisten",
+      "meaningEn": "to make a contribution",
+      "exampleDe": "Zivilgesellschaft leistet einen wichtigen Beitrag zur Integration.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_084",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "tiefgreifende Reform",
+      "meaningEn": "far-reaching reform",
+      "exampleDe": "Das Rentensystem braucht eine tiefgreifende Reform.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_085",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "feste Bürgerrechte",
+      "meaningEn": "firm civil rights",
+      "exampleDe": "Die Verfassung garantiert feste Bürgerrechte.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_086",
+      "pillar": "VERB_ADVERB",
+      "expression": "konstruktiv mitarbeiten",
+      "meaningEn": "to cooperate constructively",
+      "exampleDe": "Die Opposition arbeitet im Ausschuss konstruktiv mit.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_087",
+      "pillar": "VERB_ADVERB",
+      "expression": "loyal sein",
+      "meaningEn": "to be loyal",
+      "exampleDe": "Gegenüber Koalitionsbeschlüssen erwies sich die Fraktion als loyal.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_088",
+      "pillar": "NOMEN_VERB",
+      "expression": "Widerstand leisten",
+      "meaningEn": "to offer resistance",
+      "exampleDe": "Den Plänen leisteten die Kommunen erbitterten Widerstand.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_089",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Abstimmung verlieren",
+      "meaningEn": "to lose a vote",
+      "exampleDe": "Die Regierung verlor die Abstimmung knapp.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_090",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "erhebliche Kritik",
+      "meaningEn": "considerable criticism",
+      "exampleDe": "Der Gesetzentwurf stieß auf erhebliche Kritik.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_091",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "spürbare Verbesserungen",
+      "meaningEn": "noticeable improvements",
+      "exampleDe": "Die Reform brachte spürbare Verbesserungen im Alltag.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_ges2_092",
+      "pillar": "VERB_ADVERB",
+      "expression": "verantwortungsvoll umgehen mit",
+      "meaningEn": "to handle responsibly",
+      "exampleDe": "Mit persönlichen Daten ist verantwortungsvoll umzugehen.",
+      "register": "Goethe C1 / Gesellschaft & Politik"
+    },
+    {
+      "id": "col_med_051",
+      "pillar": "NOMEN_VERB",
+      "expression": "Daten speichern",
+      "meaningEn": "to store data",
+      "exampleDe": "Die App speichert Daten nur lokal auf dem Gerät.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_052",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Software entwickeln",
+      "meaningEn": "to develop software",
+      "exampleDe": "Das Team entwickelt Software für Medizinprodukte.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "Fehler beheben",
+      "meaningEn": "to fix errors",
+      "exampleDe": "Das Update behebt mehrere kritische Fehler.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "Nachrichten verbreiten",
+      "meaningEn": "to spread news",
+      "exampleDe": "Über soziale Medien verbreiten sich Nachrichten in Sekunden.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_055",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Plattform nutzen",
+      "meaningEn": "to use a platform",
+      "exampleDe": "Rund 30 Millionen Deutsche nutzen die Plattform täglich.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_056",
+      "pillar": "NOMEN_VERB",
+      "expression": "Datenschutz gewährleisten",
+      "meaningEn": "to ensure data protection",
+      "exampleDe": "Der Anbieter muss Datenschutz technisch gewährleisten.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_057",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "zuverlässige Quellen",
+      "meaningEn": "reliable sources",
+      "exampleDe": "Für wissenschaftliches Arbeiten braucht man zuverlässige Quellen.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_058",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "veraltete Hardware",
+      "meaningEn": "outdated hardware",
+      "exampleDe": "Veraltete Hardware bekommt keine Sicherheitsupdates mehr.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_059",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "umfangreiche Datensätze",
+      "meaningEn": "extensive data sets",
+      "exampleDe": "KI-Modelle lernen aus umfangreichen Datensätzen.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_060",
+      "pillar": "VERB_ADVERB",
+      "expression": "regelmäßig aktualisieren",
+      "meaningEn": "to update regularly",
+      "exampleDe": "Das Betriebssystem sollte regelmäßig aktualisiert werden.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_061",
+      "pillar": "VERB_ADVERB",
+      "expression": "kritisch hinterfragen",
+      "meaningEn": "to question critically",
+      "exampleDe": "KI-Ergebnisse sollten kritisch hinterfragt werden.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_062",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Beitrag leisten zur Digitalisierung",
+      "meaningEn": "to contribute to digitalisation",
+      "exampleDe": "Cloud-Dienste leisten einen Beitrag zur Digitalisierung von Mittelstand.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_063",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verbindungen herstellen",
+      "meaningEn": "to establish connections",
+      "exampleDe": "Der Router stellt Verbindungen zu 30 Geräten her.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_064",
+      "pillar": "NOMEN_VERB",
+      "expression": "Sicherheit erhöhen",
+      "meaningEn": "to increase security",
+      "exampleDe": "Zwei-Faktor-Authentifizierung erhöht die Sicherheit erheblich.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_065",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "umfassende Kontrolle",
+      "meaningEn": "comprehensive control",
+      "exampleDe": "Der Staat beansprucht umfassende Kontrolle über die Infrastruktur.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_066",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "grenzenlose Vernetzung",
+      "meaningEn": "limitless connectivity",
+      "exampleDe": "Grenzenlose Vernetzung bringt auch neue Risiken mit sich.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_067",
+      "pillar": "VERB_ADVERB",
+      "expression": "sichtbar machen",
+      "meaningEn": "to make visible",
+      "exampleDe": "Die Analyse macht Zusammenhänge sichtbar.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_068",
+      "pillar": "VERB_ADVERB",
+      "expression": "zuverlässig funktionieren",
+      "meaningEn": "to work reliably",
+      "exampleDe": "Nach dem Update funktioniert die App wieder zuverlässig.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_069",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Anfrage stellen",
+      "meaningEn": "to submit a request",
+      "exampleDe": "Über das Kontaktformular lassen sich Anfragen stellen.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_070",
+      "pillar": "NOMEN_VERB",
+      "expression": "Betrug verüben",
+      "meaningEn": "to commit fraud",
+      "exampleDe": "Über gefälschte Profile wurde massenhaft Betrug verübt.",
+      "register": "Goethe C1 / Medien & Technik",
+      "trapWarning": "Betrug begehen oder verüben; nicht: „Betrug machen“"
+    },
+    {
+      "id": "col_med_071",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "verdächtige Aktivitäten",
+      "meaningEn": "suspicious activities",
+      "exampleDe": "Melden Sie verdächtige Aktivitäten umgehend dem Support.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_072",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "klare Regeln",
+      "meaningEn": "clear rules",
+      "exampleDe": "Plattformen brauchen klare Regeln für Moderation.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_073",
+      "pillar": "VERB_ADVERB",
+      "expression": "konsequent verfolgen",
+      "meaningEn": "to pursue consistently",
+      "exampleDe": "Ziel ist es, Falschmeldungen konsequent zu verfolgen.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_074",
+      "pillar": "VERB_ADVERB",
+      "expression": "transparent kommunizieren",
+      "meaningEn": "to communicate transparently",
+      "exampleDe": "Unternehmen sollten Datennutzung transparent kommunizieren.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_med_075",
+      "pillar": "NOMEN_VERB",
+      "expression": "Fortschritte erzielen",
+      "meaningEn": "to make progress",
+      "exampleDe": "Bei der Spracherkennung wurden große Fortschritte erzielt.",
+      "register": "Goethe C1 / Medien & Technik"
+    },
+    {
+      "id": "col_mig_042",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Sprache erlernen",
+      "meaningEn": "to learn a language",
+      "exampleDe": "Er hat Deutsch innerhalb von zwei Jahren erlernt.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_043",
+      "pillar": "NOMEN_VERB",
+      "expression": "einen Kurs absolvieren",
+      "meaningEn": "to complete a course",
+      "exampleDe": "Alle Teilnehmenden absolvierten den Integrationskurs erfolgreich.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_044",
+      "pillar": "NOMEN_VERB",
+      "expression": "Anerkennung beantragen",
+      "meaningEn": "to apply for recognition",
+      "exampleDe": "Ausländische Abschlüsse müssen Anerkennung beantragen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_045",
+      "pillar": "NOMEN_VERB",
+      "expression": "Kontakt knüpfen",
+      "meaningEn": "to make contacts",
+      "exampleDe": "Über Vereine lässt sich leicht Kontakt knüpfen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_046",
+      "pillar": "NOMEN_VERB",
+      "expression": "Vorurteile abbauen",
+      "meaningEn": "to reduce prejudices",
+      "exampleDe": "Gemeinsame Projekte helfen, Vorurteile abzubauen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_047",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Prüfung ablegen",
+      "meaningEn": "to take an exam",
+      "exampleDe": "Im Juni legt sie die B2-Prüfung ab.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_048",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "ausreichende Sprachkenntnisse",
+      "meaningEn": "sufficient language skills",
+      "exampleDe": "Für die Staatsbürgerschaft sind ausreichende Sprachkenntnisse nötig.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_049",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "anerkannter Abschluss",
+      "meaningEn": "recognised qualification",
+      "exampleDe": "Ohne anerkannten Abschluss arbeitet man unter seiner Qualifikation.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_050",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "gegenseitiger Respekt",
+      "meaningEn": "mutual respect",
+      "exampleDe": "Zusammenleben gelingt nur mit gegenseitigem Respekt.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_051",
+      "pillar": "VERB_ADVERB",
+      "expression": "erfolgreich integrieren",
+      "meaningEn": "to integrate successfully",
+      "exampleDe": "Gelungene Sprachförderung integriert Menschen erfolgreich.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_052",
+      "pillar": "VERB_ADVERB",
+      "expression": "aktiv teilnehmen",
+      "meaningEn": "to participate actively",
+      "exampleDe": "Neugekommene sollten aktiv am Vereinsleben teilnehmen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_053",
+      "pillar": "NOMEN_VERB",
+      "expression": "Unterstützung bieten",
+      "meaningEn": "to offer support",
+      "exampleDe": "Mentorenprogramme bieten Unterstützung beim Berufseinstieg.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_054",
+      "pillar": "NOMEN_VERB",
+      "expression": "Erfahrungen austauschen",
+      "meaningEn": "to exchange experiences",
+      "exampleDe": "Im Netzwerk tauschen sich Neuzugezogene regelmäßig aus.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_055",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "beeindruckende Fortschritte",
+      "meaningEn": "impressive progress",
+      "exampleDe": "Die Klasse macht beeindruckende Fortschritte im Hörverstehen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_056",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "gute Chancen",
+      "meaningEn": "good opportunities",
+      "exampleDe": "Zweisprachigkeit eröffnet gute Chancen auf dem Arbeitsmarkt.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_057",
+      "pillar": "VERB_ADVERB",
+      "expression": "selbstständig meistern",
+      "meaningEn": "to master independently",
+      "exampleDe": "Alltagssituationen lassen sich mit B1 schon selbstständig meistern.",
+      "register": "Goethe C1 / Migration & Integration",
+      "trapWarning": "Alltagssituationen (Kompositum); nicht „Alltags Situationen“"
+    },
+    {
+      "id": "col_mig_058",
+      "pillar": "VERB_ADVERB",
+      "expression": "motiviert bleiben",
+      "meaningEn": "to stay motivated",
+      "exampleDe": "Lerngruppen helfen, über Monate motiviert zu bleiben.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_059",
+      "pillar": "NOMEN_VERB",
+      "expression": "eine Prüfung ablegen",
+      "meaningEn": "to sit an exam",
+      "exampleDe": "Im Herbst legt er zwei Prüfungen ab.",
+      "register": "Goethe C1 / Migration & Integration",
+      "trapWarning": "Singular: eine Prüfung ablegen; Plural: Prüfungen ablegen"
+    },
+    {
+      "id": "col_mig_060",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verständnis zeigen",
+      "meaningEn": "to show understanding",
+      "exampleDe": "Die Lehrkraft zeigte Verständnis für die Situation.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_061",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "wirtschaftliche Unabhängigkeit",
+      "meaningEn": "economic independence",
+      "exampleDe": "Sprache ist der Schlüssel zu wirtschaftlicher Unabhängigkeit.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_062",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "tief verwurzelte Traditionen",
+      "meaningEn": "deeply rooted traditions",
+      "exampleDe": "Migrantenvereine pflegen tief verwurzelte Traditionen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_063",
+      "pillar": "VERB_ADVERB",
+      "expression": "respektvoll begegnen",
+      "meaningEn": "to treat with respect",
+      "exampleDe": "Andersgläubigen ist respektvoll zu begegnen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_064",
+      "pillar": "VERB_ADVERB",
+      "expression": "gezielt fördern",
+      "meaningEn": "to promote specifically",
+      "exampleDe": "Begabte Kinder sollten gezielt gefördert werden.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_065",
+      "pillar": "NOMEN_VERB",
+      "expression": "Verantwortung übernehmen",
+      "meaningEn": "to take on responsibility",
+      "exampleDe": "Auch Zugewanderte übernehmen Verantwortung in Kommunen.",
+      "register": "Goethe C1 / Migration & Integration"
+    },
+    {
+      "id": "col_mig_066",
+      "pillar": "ADJEKTIV_NOMEN",
+      "expression": "lebendige Nachbarschaft",
+      "meaningEn": "vibrant neighbourhood",
+      "exampleDe": "Der Stadtteil profitiert von einer lebendigen Nachbarschaft.",
+      "register": "Goethe C1 / Migration & Integration"
     }
   ]
 }

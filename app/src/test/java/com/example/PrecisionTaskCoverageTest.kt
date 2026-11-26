@@ -49,7 +49,7 @@ class PrecisionTaskCoverageTest {
     @Test fun newWritingTextTypesReachTheActualWritingPool() {
         val context: Context = ApplicationProvider.getApplicationContext()
         val prompts = C1CurriculumRepository(context).getWritingPrompts().filter { it.id.startsWith("c1_texttype_") }
-        assertEquals(6, prompts.size)
+        assertEquals(11, prompts.size)
         assertTrue(prompts.any { it.writingType == "FORUMSBEITRAG" })
         assertTrue(prompts.any { it.writingType == "EROERTERUNG" })
         assertTrue(prompts.any { it.writingType == "KOMMENTAR" })

@@ -33,7 +33,7 @@ class RegeneratedBanksIntegrityTest {
 
     @Test fun assessmentsHaveActualSourcesAndBothProductionModes() {
         val tasks = repo().getAssessmentTasks()
-        assertEquals(12, tasks.size)
+        assertEquals(18, tasks.size)
         assertEquals(tasks.size, tasks.map { it.taskId }.toSet().size)
         tasks.forEach { t ->
             assertTrue(t.sourceReading.length > 200)

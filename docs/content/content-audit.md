@@ -80,4 +80,12 @@ Gaps found and filled in this change (c1_year_writing_prompts.json, 26 → 33 pr
 
 Each new prompt ships with requiredRegister, target/trap collocations, model response, rubric version and context track, matching the existing schema; the existing writing-feedback rubric applies to them unchanged.
 
-Still open (needs audio sources, not schema work): correct-episode replacement for s6-checkpoint's wrong audio (see CONTENT_MAP.md).
+Still open (needs audio sources, not schema work): correct-episode replacement for s6-checkpoint's wrong audio (see CONTENT_MAP.md). — Resolved 26 Nov: replaced with the episode the unit page embeds, transcript-verified (see CONTENT_MAP.md).
+
+## Content extension (26 Nov 2026, second pass)
+
+- Writing prompts: 33 → 53 in `c1_year_writing_prompts.json`. +20: 5 T1 Erörterungen, 3 GRAFIKBESCHREIBUNG (ÖPNV-Anteil, erneuerbare Energien, Homeoffice-Quote), 2 FORUMSBEITRAG, 4 SPRACHBAUSTEINEN_DRILL (Nominalisierung, Funktionsverbgefüge, Genitiv-Präpositionen, Konjunktiv II), 6 additional Textsorten (Beschwerde Betriebsrat, Gastbeitrag Umwelt, Blog Integration, wissenschaftliche Stellungnahme, formelle Anfrage Hochschule) as `c1_texttype_*` in the house format (minWords 300, "KI-generiert · Fiktive Situation:", Musterabschnitt disclaimer).
+- Collocations bank: 500 → 750 in `c1_collocations_bank.json`. +250 across all 10 register domains (Bildung, Arbeit, Gesundheit, Recht, Kultur, Alltag/Umzug, Umwelt, Gesellschaft, Medien, Migration) in the three pillars NOMEN_VERB / ADJEKTIV_NOMEN / VERB_ADVERB, with examples, register labels and trap warnings where relevant.
+- Assessment bank: 12 → 18 in `c1_assessment_bank.json`. +6 integrated tasks (ab_13–ab_18, 2× BERUF, 2× STUDIUM, 1× ALLTAG_AMT, 1× DISKUSSION) with source reading/listening, WRITING+SPEAKING parts, rubric descriptors and model responses, matching the existing schema and thresholds.
+- Tests updated for the deliberate expansions: PrecisionTaskCoverageTest expects 11 `c1_texttype_*` prompts (was 6); RegeneratedBanksIntegrityTest expects 18 assessment tasks (was 12). All other integrity assertions (schema, id uniqueness, balance, thresholds) pass unchanged.
+- All 46 listening episodes' direct audio URLs re-verified live: HTTP 200/206, audio content type, Range requests OK.
