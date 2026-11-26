@@ -33,6 +33,17 @@ class DailySessionPlannerTest {
         assertEquals(4, budgets[SessionPhase.REFINE])
     }
 
+    @Test fun \`phase budgets honor exact target minutes between presets\`() {
+        SessionProfile.entries.forEach { profile ->
+            listOf(5, 10, 12, 15, 20, 25, 35, 42, 45).forEach { target ->
+                val duration = SessionDuration.fromMinutes(target)
+                val budgets = DailySessionPlanner.phaseBudgets(profile, duration, target)
+                assertEquals("$profile @ $target minutes", target, budgets.values.sum())
+                assertTrue(budgets.values.all { it >= 0 })
+            }
+        }
+    }
+
     @Test fun `every profile at every duration sums exactly to its minutes`() {
         SessionProfile.entries.forEach { profile ->
             SessionDuration.entries.forEach { duration ->
