@@ -202,21 +202,12 @@ fun ExploreScreen(
             // Header + filters
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                    // Scene masthead: an atelier of cut-up real-world media.
-                    GeneratedSceneCanvas(
-                        contentId = "entdecken:atelier",
-                        accent = palette.goldAccent,
-                        ground = palette.canvasBg,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            // Atelier light: slow aurora over the media collage.
-                            .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f)
-                    )
+                    // Redesign 26 Nov 2026 (Instinct): decorative atelier scene removed so
+                    // the first viewport shows content, not an empty hero.
                     DsScreenHeader(
                         kicker = "Entdecken",
                         title = "Echtes Deutsch",
-                        subtitle = "Artikel, Podcasts, Videos — nach Interessen kuratiert",
+                        subtitle = "Artikel, Podcasts, Videos",
                         trailing = {
                             Box(
                                 modifier = Modifier
@@ -803,12 +794,12 @@ private fun ExploreStoryCard(
                 imageUrl = resource.imageUrl,
                 creditDe = resource.imageCreditDe,
                 creditUrl = resource.url,
-                imageModifier = Modifier.height(72.dp)
+                imageModifier = Modifier.height(132.dp)
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(72.dp)
+                        .height(96.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(
                             Brush.verticalGradient(

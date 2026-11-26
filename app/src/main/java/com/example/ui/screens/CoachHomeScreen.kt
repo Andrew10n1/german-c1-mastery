@@ -268,7 +268,7 @@ fun CoachHomeScreen(
             badgeText = directive.badgeText,
             headline = directive.headline,
             queue = queue,
-            topArt = R.drawable.hero_editorial_focus
+            topArt = null
         )
         DsCard(contentPadding = DsSpace.md) {
             // Feature review #4: explain WHY this recommendation, from real evidence.

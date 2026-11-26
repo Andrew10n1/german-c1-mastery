@@ -65,8 +65,9 @@ internal fun HomeMasthead(
 ) {
     val palette = LocalVibePalette.current
     val left = (goalMinutes - minutesToday).coerceAtLeast(0)
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
@@ -77,11 +78,6 @@ internal fun HomeMasthead(
                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                DsPill(text = "$totalMinutes Min", mood = DsMood.PRIMARY, icon = AppIcon.TIMER)
-                DsPill(text = "$sessionCount Einheiten", mood = DsMood.SECONDARY, icon = AppIcon.LEARN)
-                if (streakDays > 0) DsPill(text = "$streakDays Tage", mood = DsMood.GOLD, icon = AppIcon.STREAK)
-            }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Box(
@@ -91,7 +87,7 @@ internal fun HomeMasthead(
             ) {
                 DsProgressRing(
                     progress = dailyGoalFraction(minutesToday, goalMinutes),
-                    size = 96.dp,
+                    size = 108.dp,
                     strokeWidth = 7.dp,
                     mood = if (left == 0) DsMood.GOLD else DsMood.PRIMARY
                 ) {
@@ -119,6 +115,12 @@ internal fun HomeMasthead(
                 DsIconChip(icon = AppIcon.SETTINGS, mood = DsMood.NEUTRAL, size = 36.dp)
             }
         }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
+        DsPill(text = "$totalMinutes Min", mood = DsMood.PRIMARY, icon = AppIcon.TIMER)
+        DsPill(text = "$sessionCount Einheiten", mood = DsMood.SECONDARY, icon = AppIcon.LEARN)
+        if (streakDays > 0) DsPill(text = "$streakDays Tage Serie", mood = DsMood.GOLD, icon = AppIcon.STREAK)
+    }
     }
 }
 
