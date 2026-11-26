@@ -10,9 +10,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Phase mapping contract: every beat type maps to the activity it actually renders.
- * The current set has no dedicated DISCOVER activity; tests must expose that gap
- * rather than mislabeling a media-listening activity as discovery.
+ * Default beat-type mapping contract. The article lesson's pre-reading prediction
+ * beat assigns DISCOVER explicitly; the generic DailyBeatType mapping still has
+ * no DISCOVER type and must never mislabel authentic media listening as discovery.
+ * The global seven-stage composer is not yet guaranteed across session paths.
  */
 class LoopPhaseCoverageTest {
 
@@ -46,7 +47,7 @@ class LoopPhaseCoverageTest {
             StintSequenceOptimizer.naturalPhase(beat(DailyBeatType.NATIVE_MEDIA_IMMERSION))
         )
         val reachable = allBeatTypes.map { StintSequenceOptimizer.naturalPhase(beat(it)) }.toSet()
-        assertTrue("A dedicated discovery activity is still missing", SessionPhase.DISCOVER !in reachable)
+        assertTrue("The default beat-type map has no dedicated Discover type; article lessons assign it explicitly", SessionPhase.DISCOVER !in reachable)
     }
 
     @Test
