@@ -26,7 +26,7 @@ class BenchmarkNormalizeTests(unittest.TestCase):
             p=pathlib.Path(d)/"fallback-benchmarkData.json"
             p.write_text(json.dumps({"context":{"build":{"model":"Pixel","fingerprint":"fp","version":{"sdk":36}}},"benchmarks":[{"name":"startup","metrics":{"timeToInitialDisplayMs":{"runs":[1,3,5,7]}}}]}))
             result=normalize.normalize([p],self.metadata(),"sha")
-            self.assertEqual(4,result["metrics"]["startup"]["timeToInitialDisplayMs_median_ms")
+            self.assertEqual(4,result["metrics"]["startup"]["timeToInitialDisplayMs_median_ms"])
 
     def test_rejects_emulator_or_unverified_device(self):
         with tempfile.TemporaryDirectory() as d:
