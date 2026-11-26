@@ -54,7 +54,13 @@ data class CoachDebrief(
     val feedback: CoachFeedback,
     val plan: List<CoachPlanItem>,
     val assessedSkills: List<C1SkillDomain>,
-    val nextSessionSummaryDe: String
+    val nextSessionSummaryDe: String,
+    /**
+     * Identifies the session this debrief belongs to, so a saved answer is shown only
+     * on the debrief it was given to. Blank means "not linkable" (built without a
+     * session, or stored before ids existed) and never matches a saved answer.
+     */
+    val debriefId: String = ""
 )
 
 object CoachDebriefEngine {
@@ -65,12 +71,14 @@ object CoachDebriefEngine {
         durationMinutes: Int,
         observations: List<CoachObservation>,
         unresolvedExpressions: List<String> = emptyList(),
-        nextSessionTitles: List<String> = emptyList()
+        nextSessionTitles: List<String> = emptyList(),
+        debriefId: String = ""
     ): CoachDebrief {
         val valid = observations.filter { it.isValid && it.scorePercent != null }
         val assessed = valid.map { it.skill }.distinct()
         if (valid.isEmpty()) {
             return CoachDebrief(
+                debriefId = debriefId,
                 sessionTitleDe = sessionTitleDe,
                 durationMinutes = durationMinutes,
                 feedback = CoachFeedback(

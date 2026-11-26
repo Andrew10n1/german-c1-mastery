@@ -4397,7 +4397,8 @@ class DiagnosticController(
             durationMinutes = plannedDurationMinutes,
             observations = coachObservations,
             unresolvedExpressions = unresolvedExpressions,
-            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title }
+            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title },
+            debriefId = sessionStartedAtMs.toString()
         )
 
         return PostSessionAdaptationSummary(

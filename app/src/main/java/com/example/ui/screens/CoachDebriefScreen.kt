@@ -62,9 +62,11 @@ fun CoachDebriefScreen(
     var showDisagree by remember { mutableStateOf(false) }
     var chosenChanges by remember { mutableStateOf<Set<String>>(emptySet()) }
     var disagreeText by remember { mutableStateOf("") }
-    // The learner's recorded answer to THIS debrief: survives process death, so a
-    // restart shows the saved response instead of asking the same question again.
-    var answered by remember { mutableStateOf(savedResponse != null) }
+    // Only an answer given to THIS debrief counts as saved: it survives process death,
+    // so a restart shows it instead of asking again, while a new session's debrief
+    // never inherits the answer to an earlier one.
+    val linkedResponse = savedResponse?.takeIf { it.answers(debrief) }
+    var editingAnswer by remember(debrief.debriefId) { mutableStateOf(false) }
 
     LaunchedEffect(debrief) { current = debrief }
 
