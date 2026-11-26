@@ -118,6 +118,24 @@ class AuthenticLessonEngineTest {
         assertTrue("quick plan should fit its 15-minute budget", quick.playableSeconds <= 15 * 60)
     }
 
+    @Test fun everyStandardDurationBuildsSevenStagesAndChangesTheConfiguredWork() {
+        val source = missions.first()
+        val durations = listOf(15, 25, 35, 45, 60)
+        val plans = durations.map { AuthenticLessonEngine.assembleFromMission(source, 20780L, it) }
+        plans.forEachIndexed { index, plan ->
+            assertEquals(durations[index], plan.requestedMinutes)
+            assertEquals(SessionPhase.LOOP, plan.beats.map { it.sessionPhase })
+            assertEquals(7, plan.beats.size)
+        }
+        assertTrue(plans.zipWithNext().all { (shorter, longer) ->
+            longer.beats[1].adaptiveProductionPrompts.single().contextDe.length >=
+                shorter.beats[1].adaptiveProductionPrompts.single().contextDe.length
+        })
+        assertTrue(plans.zipWithNext().all { (shorter, longer) ->
+            longer.playableSeconds >= shorter.playableSeconds
+        })
+    }
+
     @Test fun longTargetReportsRealUnderfillWhenTheSourceCannotSupplySixtyMinutes() {
         val plan = AuthenticLessonEngine.assembleFromMission(missions.first(), 20780L, 60)
         assertTrue(plan.playableMinutes < plan.requestedMinutes)
