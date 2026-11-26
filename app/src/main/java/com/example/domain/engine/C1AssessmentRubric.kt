@@ -5,7 +5,7 @@ import com.example.domain.model.WritingOriginalValidity
 import kotlin.math.sqrt
 
 object C1AssessmentRubric {
-    const val VERSION = "c1-assessment-rubric-v1"
+    const val VERSION = "c1-assessment-rubric-v2"
     const val SPEAKING_VERSION = "c1-speaking-mediation-rubric-v2"
     const val MEDIATION_VERSION = "c1-mediation-rubric-v2"
     const val CONTRAST_VERSION = "c1-contrast-modules-v1"
