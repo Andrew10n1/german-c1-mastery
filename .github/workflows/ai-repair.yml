@@ -145,10 +145,11 @@ jobs:
       - name: Verify repair helper and patch safety
         if: steps.repair.outputs.patched == 'true'
         run: |
-          python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py
+          python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py
           python3 scripts/test_ai_repair.py
           python3 scripts/test_ci_diagnose.py
           python3 scripts/test_benchmark_compare.py
+          python3 scripts/test_benchmark_normalize.py
 
       - name: Create temporary release signing key
         if: steps.repair.outputs.patched == 'true'
