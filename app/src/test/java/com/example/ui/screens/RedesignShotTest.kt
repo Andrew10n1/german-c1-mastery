@@ -107,7 +107,10 @@ class RedesignShotTest : BeatShotTestBase() {
     }
 
     @Test fun homeSessionPathInProgress() {
-        showHome(controlState(queue6, 8, 20, 4))
+        // 26 Nov 2026 (Instinct): production sizes the plan to the daily goal
+        // (StintSequenceOptimizer.buildOptimalStint), so fixture goal 37 matches the
+        // 37-minute queue; 8 done leaves 29 on the ring, preset rounds to 35.
+        showHome(controlState(queue6, 8, 37, 4))
         compose.onNodeWithTag("today_path_node_0").assertIsDisplayed()
         compose.onNodeWithTag("today_path_more").assertExists()
         compose.onNodeWithTag("duration_25").assertExists()
@@ -169,8 +172,8 @@ class RedesignShotTest : BeatShotTestBase() {
         prunedItems = emptyList(),
         directive = ControllerDirective(
             actionType = DirectiveActionType.LAUNCH_TARGETED_DRILL,
-            headline = "Controller title",
-            rationale = "Controller reason.",
+            headline = "Heute: Abwägen und Argumentieren",
+            rationale = "Deine letzten Antworten zeigen Lücken bei Nebensatzverbindungen.",
             badgeText = "",
             roiBadgeText = "",
             targetPillar = C1Pillar.RHETORIK,
