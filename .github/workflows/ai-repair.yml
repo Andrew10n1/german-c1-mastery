@@ -10,7 +10,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ai-repair-\${{ github.event.workflow_run.head_sha }}
+  group: ai-repair-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: false
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
 
       - name: Verify main still equals failed commit
         env:
-          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           CURRENT=$(git rev-parse HEAD)
           if [ "$CURRENT" != "$FAILED_SHA" ]; then
@@ -41,8 +41,8 @@ jobs:
 
       - name: Collect upstream failure logs
         env:
-          GH_TOKEN: \${{ github.token }}
-          RUN_ID: \${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           mkdir -p build/ci-diagnostics
           gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
@@ -51,9 +51,9 @@ jobs:
       - name: Generate one bounded repair patch
         id: repair
         env:
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          OPENAI_REPAIR_MODEL: \${{ vars.OPENAI_REPAIR_MODEL }}
-          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_REPAIR_MODEL: ${{ vars.OPENAI_REPAIR_MODEL }}
+          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python3 scripts/ai_repair.py --log build/ci-diagnostics/upstream.log --expected-sha "$FAILED_SHA"
 
       - name: Set up Java 17
@@ -94,7 +94,7 @@ jobs:
       - name: Commit and push verified repair
         if: steps.repair.outputs.patched == 'true'
         env:
-          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           git fetch origin main
           REMOTE=$(git rev-parse origin/main)
@@ -111,6 +111,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ai-repair-evidence-\${{ github.event.workflow_run.id }}
+          name: ai-repair-evidence-${{ github.event.workflow_run.id }}
           path: build/ci-diagnostics/
           if-no-files-found: warn
