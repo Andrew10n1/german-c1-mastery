@@ -43,7 +43,7 @@ class PhaseBudgetOrderingTest {
     }
 
     @Test
-    fun \`phases follow the learning loop while preserving priority within a phase\`() {
+    fun `phases follow the learning loop while preserving priority within a phase`() {
         val ordered = listOf(
             beat("listen", SessionPhase.LISTEN, 4, ev = 50f),
             beat("input-high", SessionPhase.INPUT, 5, ev = 90f),
@@ -63,7 +63,7 @@ class PhaseBudgetOrderingTest {
     }
 
     @Test
-    fun \`first phase beat cannot exceed the whole session time cap\`() {
+    fun `first phase beat cannot exceed the whole session time cap`() {
         val ordered = SessionPhase.LOOP.map { phase ->
             beat("only-$phase", phase, 12, ev = 5f)
         }
@@ -76,7 +76,7 @@ class PhaseBudgetOrderingTest {
     }
 
     @Test
-    fun \`smaller later phase beat can fit remaining session time\`() {
+    fun `smaller later phase beat can fit remaining session time`() {
         val ordered = listOf(
             beat("input", SessionPhase.INPUT, 8, ev = 20f),
             beat("language", SessionPhase.LANGUAGE, 2, ev = 10f),
