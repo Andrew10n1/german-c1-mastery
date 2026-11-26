@@ -1,8 +1,10 @@
-# Master-spec traceability (reconciled 25 Nov 2026)
+# Master-spec traceability (reconciled 26 Nov 2026)
 
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
-Rows retain their evidence dates; unmentioned rows are not newly verified. Statuses:
+Rows retain their evidence dates; unmentioned rows are not newly verified. Current
+suite baseline: `:app:testDebugUnitTest` = 746 tests, 0 failures, 0 errors, 74 skipped
+(26 Nov 2026). Statuses:
 
 - **VERIFIED** — implemented and proven by a named check (CI suite, emulator run, inspected artifact).
 - **IMPLEMENTED** — exists in code; proof pending or partial.
@@ -185,7 +187,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 11 Real-media engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Authentic podcasts/articles/videos | PARTIAL | 26 Nov source check: all 36/36 configured lesson audio URLs returned HTTP 200/206 to a one-byte Range request with an audio MIME type (Instinct re-check). The 11 entries whose pages exposed no verified exact-episode audio (livestream-only or manuscript-only DLF/SWR pages) were replaced with DLF Kultur / SWR Wissen / DW Top-Thema episodes that carry their own playable audio and a reviewed transcript (Instinct, a553a7c). `PublisherMediaPage` embeds approved publisher pages in-app, but page playback is publisher-controlled and does not provide audio to Whisper. Local Whisper now decodes/transcribes in bounded chunks with no fixed duration limit; work still depends on device capacity and available download storage. Explore captions remain separate; lesson video pages have an in-app publisher-player surface, but no lesson video transcript is implied. Article reader/cache exists; licensed-source breadth and end-to-end reading quality remain open. |
+| Authentic podcasts/articles/videos | PARTIAL | 26 Nov source check: all 46/46 configured lesson audio URLs returned HTTP 200/206 to a one-byte Range request with an audio MIME type. The entries whose pages exposed no verified exact-episode audio (livestream-only or manuscript-only DLF/SWR pages) were replaced with DLF Kultur / SWR Wissen / DW Top-Thema episodes that carry their own playable audio and a reviewed transcript (Instinct, a553a7c). `PublisherMediaPage` embeds approved publisher pages in-app, but page playback is publisher-controlled and does not provide audio to Whisper. Local Whisper now decodes/transcribes in bounded chunks with no fixed duration limit; work still depends on device capacity and available download storage. Explore captions remain separate; lesson video pages have an in-app publisher-player surface, but no lesson video transcript is implied. Article reader/cache exists; licensed-source breadth and end-to-end reading quality remain open. |
 | Player: title/source/duration/seek/speed/segments | PARTIAL | Direct-audio player has seek slider, ±10-second jumps, 0.75–1.45× speed, transcript-cue seek, and bounded replay for curated segment ranges. 25 Nov 2026 physical-device probe verified +10-second seek, speed cycling to 1.25×, and 6-second segment pause/resume on a live RSS episode. Page-only entries use embedded publisher pages; control parity depends on the publisher. Slider, audible output, and publisher-page controls remain unverified. |
 | Podcast stream actually plays | VERIFIED (bounded physical-device probe) | 25 Nov 2026: `PodcastPlaybackProbeTest` fetched and streamed a live Moove RSS episode on the Galaxy S23 Ultra (SM-S918B, Android 17/API 37); playback started and position advanced. The player UI probe also verified seek, speed, and bounded segment pause/resume. Audible output was not captured. |
 | Transcript readable, tappable words | VERIFIED (bounded physical-device probe) | 25 Nov `PodcastTranscriptPlayerDeviceTest`: local cached-transcript notice/provenance rendered and a word tap forwarded the expected text/source; quiz first-answer reporting and summary mode also rendered. The physical-device UI test used a synthetic local cache, not a publisher transcript or live Whisper output. |
@@ -298,9 +300,9 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 30 Content quality
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Linguistic validation of all content | PARTIAL | The cited 23 Nov semantic audit covered a 35-unit snapshot; the current bundle has 36 units. The new/changed content needs the same audit, and native-editorial/device review remains open. |
+| Linguistic validation of all content | PARTIAL | The cited 23 Nov semantic audit covered a 35-unit snapshot; the current bundle has 46 units (18 expansion units added since, plus the 26 Nov curriculum map with per-unit can-do statements). The new/changed content needs the same semantic audit, and native-editorial/device review remains open. |
 | Exercise validation (clear instructions, valid answers, difficulty) | PARTIAL | Quiz grounding was checked in the cited 35-unit audit and media quizzes were separately curated; the current 36-unit corpus and difficulty calibration have not been fully re-audited. |
-| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded, but 11/36 lesson entries still lack direct audio and the current corpus has not had a fresh full authenticity/level audit. |
+| No fake links/transcripts/B1-as-C1/filler | PARTIAL | Reviewed-source provenance is recorded and, as of the 26 Nov check, all 46/46 lesson entries have a verified direct audio URL and transcript-derived key terms; the corpus has still not had a fresh full authenticity/level audit. |
 
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
@@ -428,7 +430,7 @@ exactly that. Update rule: a status changes only with the proof named in the row
 | 4 | Collocations + active vocab into review, reuse in unfamiliar situations | DONE | `CollocationReviewBuilder.kt` + Üben-hub card (this change, 7 tests) |
 | 5 | Mistakes return with fresh attempt | DONE | `ErrorPatternEngine` wired via `DiagnosticController.kt`; `AdaptiveRemediationPlanner` ui-referenced |
 | 6 | Missing lesson visuals + generated-content labels | DONE | visual specs per unit; provenance notes in expansion units and curriculum map |
-| 7 | Placement by skill | DONE | `DiagnosticController` ui-referenced (MainActivity flow) |
+| 7 | Placement by skill | PARTIAL | No placement quiz exists. `diagnosticCalibrated` is set true unconditionally when the controller config is first created (`DiagnosticController.kt:852`), so every learner starts from the engine's default priors; skill-level evidence then accumulates from activity. A measured pre-course placement (the master-spec §1 intent) is the highest-value open build. |
 | 8 | Learner model | DONE | `LearnerEvidenceEngine` ui-referenced via CoachHubScreen |
 | 9 | Adaptive daily plan with reasons | DONE | `StintSequenceOptimizer` + coach decision feed |
 | 10 | Targeted reviews when ready, else normal path | DONE | `AdaptiveRemediationPlanner` ui-referenced |

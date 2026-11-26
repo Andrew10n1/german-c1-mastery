@@ -6,13 +6,36 @@
 
 An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · Safran saffron · Zinnober vermilion · Lagune cyan).
 
-## What's new in v1.2.3
+## What's new (26 Nov 2026)
+
+### Playable dialogues, listening loop, new lesson cards
+- **All 46 unit dialogues playable** with German TTS: play/stop, replay, three speeds, synthetic voices clearly labelled (`DialogueTtsController.kt`)
+- **Listening-to-speaking loop**: Blindhören → transcript reveal → key terms → answer, wired into the listening step of every unit
+- The existing **Sprechen / Interaktion / Transfer** activities now render as session cards (they were authored but never displayed)
+
+### Deeper speaking, mediation and pronunciation training
+- 10 discussion-simulation tracks with category chips, including four coworker situations (IT-Störung, nicht verstanden, Kaffeeküche, Zeitdruck)
+- `MediationPracticeEngine` scores your written mediation against the model reformulation: key-info coverage, verbatim-translation warning, recipient address, length
+- Quick-reply drill catalog for spontaneous replies with deterministic scoring, plus 14 targeted pronunciation drills (ü/ö, ich/ach, sp/st, -ig) seeded from your first session
+- Story player renders **roleplay branch scenes**: pre-written quick replies plus a free-text own answer with deterministic feedback
+
+### Curriculum map and content expansion
+- `c1_curriculum_map.json`: all 46 units mapped to 18 C1 grammar topics and 25 CEFR language functions, each with a can-do statement written from the unit's real content; coverage pinned by `CurriculumCoverageTest` (46/46)
+- Writing prompts 26 → **53** (Erörterungen, Grafikbeschreibung, Forumsbeitrag, Sprachbausteine, and more); collocation bank 500 → **750** entries across 10 Goethe domains
+- All 7 thin listening episodes finished: reviewed transcripts, key terms, transcript-grounded quizzes; two dead/wrong audio links fixed and re-verified
+- Roadmap images for the 10 expansion units; source citations on adapted readings
+
+### Media and immersive reading (v1.6 content sources)
+- Explore and the daily session fetch live content from tagesschau and Deutschlandfunk news RSS plus the existing DW/DLF/SWR/Quarks/bpb/ZDF catalog
+- Article reader upgraded: immersive reader mode, sentence translation + TTS in the word sheet, transcript auto-follow; tap-vocab gives the AI translation of the word **in its sentence**, not just the lemma
+- Build: 746 unit tests pass (0 failures, 74 skipped)
+
+## v1.2.3 (25 Nov 2026)
 
 ### Theme renaming and polish
 - Accent themes renamed to neutral German color names: **Safran** (saffron yellow), **Zinnober** (vermilion red), **Lagune** (lagoon cyan) — same colors and visuals, no brand references
 - Renamed launcher-alias icons, foreground drawables and hero photography to match; users who had a themed accent selected fall back to Standard once and re-pick in Profil
 - UI logic extracted from composables into domain controllers (`SessionController` / `FlowController` / `ActivityController`); traceability report reconciled with the code
-- Build: 579 unit tests pass (0 failures)
 
 ## What's new in v1.2.2
 
@@ -134,11 +157,11 @@ Outputs: `app/build/outputs/bundle/release/app-release.aab`
 
 Previously listed gaps are now closed:
 - **P0** Mediation speaking module (Goethe T2 format) — shipped (15 tasks + 10 speaking scenarios)
-- **P0** Formal writing templates (Stellungnahme, Brief) — shipped (26 prompts with model answers)
+- **P0** Formal writing templates (Stellungnahme, Brief) — shipped (53 prompts with model answers, 26 Nov 2026)
 - **P0** Long-form reading texts (600–1000 words) — shipped (`c1_reading_passages_long.json`)
 - **P0** Mock exam audio — shipped (exam listening plays via cached TTS with transcript toggle)
 - **P1** Relativsatz visual module — shipped (`mod_relativsatz`)
 - **P1** Passiv/Partizipialkonstruktionen module — shipped (`mod_passiv`)
-- **P2** General C1 collocations across Goethe domains — shipped 25 Nov: 500 entries in 10 domains (`c1_collocations_bank.json`), wired into the vocab pipeline via `YearExpansionLoader`, pinned by `C1ContentExpansionIntegrityTest`.
+- **P2** General C1 collocations across Goethe domains — shipped, extended 26 Nov to 750 entries in 10 domains (`c1_collocations_bank.json`), wired into the vocab pipeline via `YearExpansionLoader`, pinned by `C1ContentExpansionIntegrityTest`.
 
 The [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.

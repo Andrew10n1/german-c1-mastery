@@ -1,6 +1,39 @@
 # German C1 Mastery — Release Notes
 
-## Unreleased (25 Nov 2026)
+## Unreleased (26 Nov 2026)
+
+### Playable dialogues, listening loop, new lesson cards
+- All 46 unit dialogues playable with German TTS: play/stop, replay, three speeds, synthetic voices clearly labelled (`DialogueTtsController.kt`, commit `6c09751`).
+- Listening-to-speaking loop in every unit: Blindhören → transcript reveal → key terms → answer (`VisualSessionBeat.kt`, `6c09751`).
+- The authored Sprechen / Interaktion / Transfer activities now render as session cards (previously never displayed).
+- Story player renders roleplay branch scenes: pre-written quick replies plus a free-text off-script answer with deterministic feedback and arc-aware transitions (`96fef6a`).
+
+### Deeper speaking, mediation and pronunciation
+- Discussion scenarios 4 → 10 tracks with category chips, including four coworker situations (IT-Störung, nicht verstanden, Kaffeeküche, Zeitdruck).
+- New `MediationPracticeEngine`: scores a learner-written mediation against the model reformulation (key-info coverage, verbatim-translation warning, recipient address, length), wired into the mediation cards in `SpeakHomeScreen`.
+- Quick-reply drill catalog (8 coworker situations) with deterministic scoring (`checkQuickReply`, ≥50 % stem coverage = pass).
+- 14 targeted pronunciation drills (ü/ö rounding, ich/ach, uvular r, sp/st, -ig/-icht) with IPA and articulation tips, seeded from the first session without overwriting practiced evidence.
+
+### Curriculum map and content completion
+- `c1_curriculum_map.json`: all 46 units mapped to 18 C1 grammar topics and 25 CEFR-tied language functions with can-do statements from real unit content; provenance recorded; pinned by `CurriculumCoverageTest` (46/46).
+- Listening lessons finished: all 7 thin episodes have reviewed transcripts, key terms and transcript-grounded quizzes; the s2-psy-attention dead link and the s6-checkpoint wrong-audio link were fixed and re-verified by HTTP audio Range check and local Whisper transcription.
+- Roadmap images for the 10 expansion units; source citations added to adapted readings.
+
+### Content expansion
+- Writing prompts 26 → 53: +20 exam-format prompts (Erörterungen, Grafikbeschreibung, Forumsbeitrag, Sprachbausteine-Drills, six new domains).
+- Collocation bank 500 → 750 entries across 10 Goethe domains; 6 new assessment-bank items.
+
+### Media and immersive reading (v1.6 sources)
+- Explore and the daily session fetch live content from tagesschau and Deutschlandfunk news RSS plus the existing DW/DLF/SWR/Quarks/bpb/ZDF catalog.
+- Article reader: immersive reader mode, sentence translation + TTS in the word sheet, transcript auto-follow; tap-vocab returns the AI translation of the tapped word in its sentence context plus a German explanation, register and an original example.
+
+### Known content gaps (open, not fabricated)
+- **No placement quiz.** `diagnosticCalibrated` is set true unconditionally on first controller config (`DiagnosticController.kt:852`), so the adaptive engine starts from default priors, not a measured level. Highest-value open build.
+- Full conversational TTS/voice QA, semantic review of the post-23-Nov content, and real-device validation of the new UI surfaces remain open (see `docs/qa/master-spec-traceability.md`).
+
+- Build: 746 unit tests pass (0 failures, 74 skipped).
+
+## Post-1.2.3 changes (25 Nov 2026, not separately versioned)
 - Progression report (§23.4 evidence-of-progression): new `ProgressionReportEngine` — per-skill weekly trends with a least-squares slope and an R² noise gate (a noisy history is reported as "ungeordnet", never as a fake trend), a momentum-based "was hält dich auf?" pick, an effort-without-movement flag ("viel Aufwand, wenig Bewegung — wechsle die Methode, nicht die Menge"), and honest German caveats whenever evidence is thin. Rendered as the "Fortschritt" card on the profile screen. 11 new unit tests pin the honesty rules.
 - Collocation bank completed: 500 entries across 10 Goethe C1 domains (Migration & Integration topped up to 30); P2 content target met.
 - Cross-activity learner model: per-skill evidence aggregation (mastery events + learning observations + error patterns + SRS) pinned by `CrossActivitySkillModelTest`.
@@ -92,17 +125,11 @@ New visual components:
 - Dynamic evidence weight calculation
 - Translation risk detection from long RT + low automaticity
 
-## Version
-- **Version Code:** 3
-- **Version Name:** 1.1.0
+## Current build identity (from `app/build.gradle.kts`)
+- **Version Code:** 7
+- **Version Name:** 1.2.3
 - **Application ID:** com.aistudio.germanc1.vxmqpl
 - **Min SDK:** 24
 - **Target SDK:** 36
 
-## Unreleased (25 Nov 2026)
-- P2 collocation bank started: `c1_collocations_bank.json` with 200 entries across 9 Goethe C1 domains (Bildung & Wissenschaft 50, Arbeit & Wirtschaft 50, Gesundheit & Medizin 40, plus Umwelt/Verkehr, Medien/Technik, Gesellschaft/Politik, Kultur/Medien, Alltag/Umzug, Recht/Verwaltung), wired into the vocab pipeline via `YearExpansionLoader` and pinned by `C1ContentExpansionIntegrityTest`.
-- README and content docs updated: P0 items (mediation speaking, writing templates, long reading texts, exam audio) and both P1 visual modules documented as shipped; only the remaining ~300 collocation entries are planned.
-- Build: 579 unit tests pass (0 failures, 46 skipped).
-
-## Known Content Gaps (Planned)
-1. General C1 collocations — extend `c1_collocations_bank.json` from 200 to 500+ entries across the remaining domains — P2
+The collocation-bank target (P2) is met: 200 entries (first pass) → 500 (25 Nov) → 750 (26 Nov). Open gaps are listed under "Known content gaps" in the newest release above.

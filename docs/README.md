@@ -5,14 +5,21 @@ This folder is organized by the app's major product and engineering areas. Start
 ## Baseline and status
 
 - [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
-- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record.
+- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026; suite baseline 746 tests / 0 failures).
+- [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
+
+## Current state (26 Nov 2026)
+
+- 46 curriculum units (28 core + 18 expansion), 46 visual lesson decks, 46 listening episodes — every episode with a reviewed transcript, key terms and a live-verified direct audio URL.
+- 53 exam writing prompts, 750 collocations in 10 domains, 10 discussion tracks, roleplay branch scenes in the story player, German TTS on all unit dialogues, and `c1_curriculum_map.json` pinning every unit to C1 grammar topics, language functions and a can-do statement.
+- Known open gap: no measured placement quiz — the adaptive engine starts from default priors (`DiagnosticController.kt:852`). See the traceability row "Placement by skill".
 
 ## Guides
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
 - [Content audit](content/content-audit.md) — baseline inventory, findings, and limitations of the learning material (21 Nov 2026).
-- [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Authoritative for the overhaul.
+- [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 core units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Historical: the bundle has since grown to 46 units; counts here describe the audit snapshot, not the current bundle.
 - [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
 - [Visual + daily session spec](design/visual-and-daily-session-spec.md) — consolidated «Ä» visual-design and daily-session specification with a requirement-by-requirement traceability map to the code, genuine gaps and waived items (added 25 Nov 2026).
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
@@ -25,11 +32,27 @@ This folder is organized by the app's major product and engineering areas. Start
 - [Offline capability map](qa/offline-capability-map.md) — what works offline, what fails honestly, and remaining gaps.
 - [Performance measurement](qa/performance-measurement.md) — cold-start timing, frame stats caveats, permission checks.
 - [23 Nov device smoke](qa/lessons-2026-11-23-device-smoke.md) — emulator walk evidence.
-- [24 Nov integration & controllers](changes/2026-11-24-integration-and-controllers.md) — controller split, writing-loop wiring, grammar-module reachability, media honesty, TTS fallback; 500 tests green.
-- [24 Nov feature review](changes/2026-11-24-feature-review.md) — 20-feature status inventory and the owner's accepted work order (teaching visuals → native shadowing → word reuse → controller transparency → themed paths), with guardrails.
-- [25 Nov wiring audit](changes/2026-11-25-wiring-unreachable-features.md) — wired the unreachable AI drills/Socratic tutor (new KI-Training screen), recording-error banner, LearningInsightEngine into Fortschritt, and declared interests into daily sessions; removed two dead controller stubs; 609 tests green.
 - [Human speaking-rating template](qa/human-rating-template.csv) — CSV fields for recording independent ratings.
+
+## Change log (changes/, dated snapshots)
+
+One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
+
+26 Nov 2026:
+- [Media & immersion](changes/2026-11-26-media-immersion.md) — tagesschau/Deutschlandfunk feeds for Explore + daily session, immersive reader, sentence translation + TTS, transcript auto-follow (commits `67f1091`…`bba2bca`).
+- [Expansion exp01–05](changes/2026-11-26-expansion-exp01-05.md), [exp06–09](changes/2026-11-26-expansion-exp06-09.md), [exp10](changes/2026-11-26-expansion-exp10.md) — the 10 expansion units: content, roadmap images, listening.
+- [Redesign part1 (heute)](changes/2026-11-26-redesign-part1-heute.md) — Heute masthead: daily-goal ring, visible session path with per-unit nodes.
+- [Redesign part11](changes/2026-11-26-redesign-part11.md) — honesty and hierarchy pass, per-pillar estimate gating.
+- [Redesign part12–14](changes/2026-11-26-redesign-part12-14.md) — fixture and copy truthfulness.
+- [Collocation review](changes/2026-11-26-collocation-review.md) — bank 500 → 750 entries across 10 domains.
+- [Fortschritt estimate labels](changes/2026-11-26-fortschritt-estimate-labels.md) — honest trend/noise labelling in the progress report.
+
+25 Nov 2026: [wiring audit](changes/2026-11-25-wiring-unreachable-features.md) (KI-Training screen, recording-error banner, LearningInsightEngine into Fortschritt, declared interests in daily sessions; 609 tests green at the time), [coach feedback drives plan](changes/2026-11-25-coach-feedback-drives-plan.md), [goal knob & interest image cards](changes/2026-11-25-goal-knob-interest-image-cards.md), [media metadata & debrief linkage](changes/2026-11-25-media-metadata-and-debrief-linkage.md), [session id & media curation](changes/2026-11-25-session-id-and-media-curation.md), [video transcript pipeline](changes/2026-11-25-video-transcript-pipeline.md).
+
+24 Nov 2026: [feature review](changes/2026-11-24-feature-review.md) (20-feature status inventory and the owner's accepted work order, with guardrails), [integration & controllers](changes/2026-11-24-integration-and-controllers.md) (controller split, writing-loop wiring, grammar-module reachability, media honesty, TTS fallback; 500 tests green), [source genre visuals](changes/2026-11-24-source-genre-visuals.md), [source loading](changes/2026-11-24-source-loading.md).
+
+23 Nov 2026: [instinct](changes/2026-11-23-instinct.md).
 
 ## Maintenance
 
-Keep guides aligned with the implementation and label unverified behavior as unverified. When a change crosses a product area, update the relevant guide and this index. The content audit is an evidence-based snapshot and should be revisited when curriculum assets, loaders, or rendered learning flows change.
+Keep guides aligned with the implementation and label unverified behavior as unverified. When a change crosses a product area, update the relevant guide and this index. Dated audits and change files are snapshots — fix their claims only by adding a dated correction, never by silently rewriting history. The content audit is an evidence-based snapshot and should be revisited when curriculum assets, loaders, or rendered learning flows change.

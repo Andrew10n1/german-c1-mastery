@@ -1,5 +1,10 @@
 # German C1 Mastery App – Architecture Update: Closing the Gaps
 
+> **Historical snapshot (23 Nov 2026 baseline; counts reflect that date, e.g. 20 writing
+> prompts — now 53, 500 collocations — now 750, 46 units).** Kept as the design rationale
+> for the gap-closing work. For current status read `docs/README.md` (Current state) and
+> `docs/qa/master-spec-traceability.md`.
+
 ## Summary
 This update implements the **complete adaptive loop** for C1 mastery by hydrating the existing control engine with authentic content across all four skills. No external dependencies — everything runs inside the app's existing schemas.
 

@@ -4,7 +4,7 @@ Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
 (`AppDatabase`), bundled curriculum assets, SharedPreferences, RSS cache.
 
 ## What works offline today
-- **Bundled curriculum & units** — all 36 units, quizzes, vocab, grammar decks load
+- **Bundled curriculum & units** — all 46 units, quizzes, vocab, grammar decks load
   from assets (no network). ✅
 - **Room persistence** — learner progress, SRS states, writing/speaking submissions,
   learning observations, mistake ledger, saved words. ✅

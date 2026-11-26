@@ -1,5 +1,10 @@
 # German C1 Mastery Curriculum - Critical Analysis & Remediation Plan
 
+> **Historical analysis (21 Nov 2026).** Describes the pre-expansion bundle (78 exercises,
+> 36 vocab/quiz probes across 5 JSON files). The curriculum has since grown to 46 units
+> with the 26 Nov curriculum map. Kept for its severity findings and remediation plan;
+> do not read its counts as current.
+
 ## Executive Summary
 
 After thorough analysis of all exercise content across 5 JSON files (78 total exercises + 36 vocab/quiz probes + 16 media missions), I've confirmed both issues you identified and quantified their severity:
