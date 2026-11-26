@@ -40,8 +40,8 @@ jobs:
 
       - name: Capture device metadata
         env:
-          GITHUB_SHA: \${{ github.sha }}
-          GITHUB_WORKFLOW: \${{ github.workflow }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
         run: python3 scripts/benchmark_device_metadata.py
 
       - name: Run Macrobenchmarks
@@ -53,7 +53,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: physical-device-benchmark-\${{ github.sha }}
+          name: physical-device-benchmark-${{ github.sha }}
           path: |
             macrobenchmark/build/outputs/
             macrobenchmark/build/reports/
