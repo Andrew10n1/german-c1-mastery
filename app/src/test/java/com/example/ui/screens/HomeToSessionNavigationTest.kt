@@ -74,8 +74,7 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
             }
         }
         if (!navigated) {
-            System.err.println("NAV DEBUG tree:
-" + compose.onRoot().printToString().take(4000))
+            System.err.println("NAV DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
         // Destination proof: the stable session markers the worker keeps.
         compose.onNodeWithTag("session_progress_bar").assertExists()
@@ -88,8 +87,7 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
             }
         }
         if (!headerFound) {
-            System.err.println("HEADER DEBUG tree:
-" + compose.onRoot().printToString().take(4000))
+            System.err.println("HEADER DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
         // First-step label on the real destination.
         compose.onNodeWithText("TEIL 1 /", substring = true).assertExists()
