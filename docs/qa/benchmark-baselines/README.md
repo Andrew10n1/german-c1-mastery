@@ -33,3 +33,15 @@ A slowdown beyond the threshold returns REGRESSION and exit code 1. The default 
 
 ## Current status
 No physical-device baseline is committed. The first three successful physical runs are still required to populate a baseline. The historical 3.5-second startup measurement is emulator-only and is not comparable.
+
+
+## Runner setup
+For the GitHub workflow, register a self-hosted runner from repository Settings → Actions → Runners and assign labels android and benchmark-device. The runner needs Java 17, Android SDK (ANDROID_HOME), sdkmanager, adb, and USB access to a physical Android device. Enable USB debugging and accept the device's RSA prompt while logged into the runner machine. Keep the device unlocked/idle and attach only one device. The workflow rejects emulator devices and requires exactly one connected device.
+
+Local workstation alternative:
+adb devices
+python3 scripts/benchmark_device_metadata.py
+./gradlew :macrobenchmark:connectedCheck --no-daemon
+python3 scripts/benchmark_normalize.py
+
+After each successful run, retain benchmark-evidence/candidate.json. Do not create a baseline from emulator results.
