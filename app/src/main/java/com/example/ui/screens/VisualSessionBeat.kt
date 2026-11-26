@@ -61,6 +61,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -488,24 +492,32 @@ private fun VisualBeatTopBar(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // Compact 36dp visual, full 48dp hit area (accessibility minimum).
+                // 26 Nov 2026 (Instinct): labelled button semantics for the back target.
                 Box(
                     modifier = Modifier
                         .testTag("session_close_btn")
+                        .size(48.dp)
+                        .semantics {
+                            contentDescription = "Zurück"
+                            role = Role.Button
+                        }
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable(onClick = onClose)
+                        .clickable(onClick = onClose),
+                    contentAlignment = Alignment.Center
                 ) {
                     DsIconChip(
                         icon = AppIcon.CHEVRON_LEFT,
                         mood = DsMood.NEUTRAL,
-                        size = 44.dp
+                        size = 36.dp
                     )
                 }
 

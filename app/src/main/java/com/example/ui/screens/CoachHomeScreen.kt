@@ -328,6 +328,15 @@ fun CoachHomeScreen(
             selected = selectedMinutes,
             onSelect = { selectedMinutes = it }
         )
+        // Budget vs plan, stated without promising retiming: the path above is the CURRENT plan.
+        if (selectedMinutes != totalMinutes) {
+            Text(
+                text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.testTag("duration_plan_note")
+            )
+        }
 
         if (resumeAvailable) {
             DsGhostAction(
