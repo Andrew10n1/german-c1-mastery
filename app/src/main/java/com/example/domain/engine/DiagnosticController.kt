@@ -950,7 +950,7 @@ class DiagnosticController(
         }
         val storedConfig = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()
         val frozenDuration = storedConfig?.optInt("requestedMinutes", requestedMinutes)
-            ?.takeIf { it in 15..60 } ?: requestedMinutes
+            ?.takeIf { it in 5..60 } ?: requestedMinutes
         val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay, frozenDuration).beats
         val produceStageId = lesson.lessonId + "_stage_4"
         val produceEvidence = learningObservations.firstOrNull {
@@ -970,24 +970,40 @@ class DiagnosticController(
                 val isListen = stage.ordinal == SessionPhase.LISTEN.ordinal
                 val isRefine = stage.ordinal == SessionPhase.REFINE.ordinal
                 val isRetain = stage.ordinal == SessionPhase.RETAIN.ordinal
+                if (isRefine && originalResponse.isBlank()) return@mapNotNull null
+                val templatePrompt = template.adaptiveProductionPrompts.first()
                 val context = when {
                     isRetain -> ""
-                    isRefine && originalResponse.isNotBlank() -> buildString {
-                        append("DEINE ERSTFASSUNG AUS SCHRITT 5:\\n")
+                    isRefine -> buildString {
+                        append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\\n")
                         append(originalResponse.take(4000))
                         if (originalFeedback.isNotBlank()) {
                             append("\\n\\nBEWERTUNG DES COACHS:\\n")
                             append(originalFeedback.take(2000))
                         }
                         if (originalNextStep.isNotBlank()) {
-                            append("\\n\\nNÄCHSTER SCHRITT:\\n")
+                            append("\\n\\nKONKRETER NÄCHSTER SCHRITT:\\n")
                             append(originalNextStep.take(1000))
                         }
                     }
-                    else -> payload.optString("contextDe")
+                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
+                        stage.ordinal == SessionPhase.LISTEN.ordinal -> templatePrompt.contextDe
+                    stage.ordinal == SessionPhase.INPUT.ordinal ||
+                        stage.ordinal == SessionPhase.LANGUAGE.ordinal -> templatePrompt.contextDe
+                    else -> payload.optString("contextDe").ifBlank { templatePrompt.contextDe }
                 }
+                val instruction = when {
+                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
+                        stage.ordinal == SessionPhase.LISTEN.ordinal ||
+                        isRefine || isRetain -> templatePrompt.instructionDe
+                    else -> payload.getString("instructionDe")
+                }
+                val displayTitle = if (isRetain || isRefine ||
+                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
+                    stage.ordinal == SessionPhase.LISTEN.ordinal
+                ) template.title else payload.optString("titleDe", template.title)
                 template.copy(
-                    title = payload.optString("titleDe", template.title),
+                    title = displayTitle,
                     controllerReason = when {
                         isRetain -> "Geschlossener Abruf ohne vorherige Antworten oder Quellmaterial"
                         else -> "Geordnete, bewertete Lernaufgabe aus einer gemeinsamen authentischen Audioquelle"
@@ -997,15 +1013,15 @@ class DiagnosticController(
                     playableDurationSeconds = template.playableDurationSeconds,
                     estimatedMinutes = template.estimatedMinutes,
                     adaptation = template.adaptation?.copy(
-                        modifiedConstraintDe = payload.getString("instructionDe"),
+                        modifiedConstraintDe = instruction,
                         adaptationBadge = if (lesson.generationState == "READY") "KI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
                     ),
                     authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
                     authenticLessonStageOrdinal = stage.ordinal,
                     adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
-                        stage.stageId, stage.ordinal, skill, payload.getString("titleDe"),
-                        context, payload.getString("instructionDe"),
-                        payload.getString("objectiveDe"), lesson.sourceTitle, lesson.sourceUrl,
+                        stage.stageId, stage.ordinal, skill, displayTitle,
+                        context, instruction,
+                        payload.optString("objectiveDe", templatePrompt.targetObjectiveDe), lesson.sourceTitle, lesson.sourceUrl,
                         sourceResourceAccessNote = "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
                     ))
                 )
