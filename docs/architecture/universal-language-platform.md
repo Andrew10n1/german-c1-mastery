@@ -4,7 +4,7 @@
 
 The domain package \`domain/language\` now provides canonical BCP-47 language tags, language metadata including native name, writing systems and text direction, pack-defined skill identifiers, configurable proficiency frameworks, versioned language-pack manifests and an immutable pack catalog.
 
-These types are deliberately independent of German C1 curriculum classes. They are the first migration boundary, not a claim that the current Android app already supports arbitrary languages.
+These types are deliberately independent of German C1 curriculum classes. The German C1 pack now declares its existing six-pillar grammar placement as a 12-response minimum across all six dimensions. This still does not add a universal assessment runtime: the current Android quiz and scorer remain German-specific.
 
 ## Remaining migration gates
 
