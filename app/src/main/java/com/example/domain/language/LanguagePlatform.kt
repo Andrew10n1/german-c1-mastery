@@ -70,6 +70,75 @@ data class SkillDescriptor(
     }
 }
 
+
+enum class AssessmentMode {
+    SELECTED_RESPONSE,
+    SHORT_TEXT_RESPONSE,
+    SPOKEN_RESPONSE,
+    WRITTEN_PERFORMANCE,
+    LISTENING_COMPREHENSION,
+    READING_COMPREHENSION,
+    INTERACTIVE_DIALOGUE,
+    PRONUNCIATION
+}
+
+/** One independently scored dimension in a pack-defined placement assessment. */
+data class PlacementDimensionDescriptor(
+    val id: String,
+    val skillId: String,
+    val mode: AssessmentMode,
+    val minimumItems: Int,
+    val rubricId: String
+) {
+    init {
+        require(STABLE_ID.matches(id)) { "Invalid placement dimension id: $id" }
+        require(STABLE_ID.matches(skillId)) { "Invalid placement skill id: $skillId" }
+        require(minimumItems > 0) { "Each placement dimension needs at least one item." }
+        require(rubricId.isNotBlank()) { "A placement dimension must identify its scoring rubric." }
+    }
+
+    private companion object {
+        val STABLE_ID = Regex("[a-z][a-z0-9._-]{0,63}")
+    }
+}
+
+/**
+ * Assessment coverage is declared by the language pack. This avoids assuming that
+ * every language uses the same skills, task types, rubric or proficiency framework.
+ */
+data class PlacementAssessmentDescriptor(
+    val id: String,
+    val version: Int,
+    val proficiencyFrameworkId: String,
+    val targetLevelCodes: Set<String>,
+    val dimensions: List<PlacementDimensionDescriptor>,
+    val minimumTotalResponses: Int
+) {
+    init {
+        require(STABLE_ID.matches(id)) { "Invalid placement assessment id: $id" }
+        require(version > 0) { "Placement assessment version must be positive." }
+        require(STABLE_ID.matches(proficiencyFrameworkId)) {
+            "Invalid proficiency framework id: $proficiencyFrameworkId"
+        }
+        require(targetLevelCodes.isNotEmpty()) { "A placement assessment must declare its target levels." }
+        require(targetLevelCodes.all { LEVEL_CODE.matches(it) }) {
+            "Invalid target proficiency level code."
+        }
+        require(dimensions.isNotEmpty()) { "A placement assessment must define at least one dimension." }
+        require(dimensions.map { it.id }.distinct().size == dimensions.size) {
+            "Placement dimension ids must be unique within an assessment."
+        }
+        require(minimumTotalResponses >= dimensions.sumOf { it.minimumItems }) {
+            "The total response minimum cannot be below the sum of dimension minimums."
+        }
+    }
+
+    private companion object {
+        val STABLE_ID = Regex("[a-z][a-z0-9._-]{0,63}")
+        val LEVEL_CODE = Regex("[A-Za-z0-9][A-Za-z0-9._+-]{0,31}")
+    }
+}
+
 data class ProficiencyLevel(
     val code: String,
     val displayName: String,
@@ -120,6 +189,7 @@ data class LanguagePackManifest(
     val proficiencyFrameworks: List<ProficiencyFramework>,
     val supportedLevelsByFramework: Map<String, Set<String>>,
     val skills: List<SkillDescriptor>,
+    val placementAssessments: List<PlacementAssessmentDescriptor> = emptyList(),
     val minimumAppVersionCode: Long = 1L
 ) {
     init {
@@ -149,6 +219,22 @@ data class LanguagePackManifest(
         }
         require(skills.map { it.id }.distinct().size == skills.size) {
             "Skill ids must be unique within a language pack."
+        }
+        require(placementAssessments.map { it.id }.distinct().size == placementAssessments.size) {
+            "Placement assessment ids must be unique within a language pack."
+        }
+        val skillIds = skills.map { it.id }.toSet()
+        placementAssessments.forEach { assessment ->
+            require(assessment.proficiencyFrameworkId in frameworkIds) {
+                "Placement assessment references an unknown proficiency framework."
+            }
+            val supportedCodes = supportedLevelsByFramework.getValue(assessment.proficiencyFrameworkId)
+            require(supportedCodes.containsAll(assessment.targetLevelCodes)) {
+                "Placement assessment references a level not supported by this language pack."
+            }
+            require(assessment.dimensions.all { it.skillId in skillIds }) {
+                "Placement assessment references a skill not declared by this language pack."
+            }
         }
     }
 
