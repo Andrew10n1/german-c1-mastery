@@ -22,12 +22,24 @@ jobs:
       - name: Verify connected physical device
         run: |
           adb devices
-          DEVICE=$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')
-          test -n "$DEVICE"
+          mapfile -t DEVICES < <(adb devices | awk 'NR>1 && $2=="device" {print $1}')
+          test "${#DEVICES[@]}" -eq 1
+          DEVICE="${DEVICES[0]}"
           MODEL=$(adb shell getprop ro.product.model)
-          echo "Device: $MODEL ($DEVICE)"
+          EMULATOR=$(adb shell getprop ro.kernel.qemu)
+          test "$EMULATOR" != "1"
+          echo "Physical device: $MODEL ($DEVICE)"
           echo "## Benchmark device" >> "$GITHUB_STEP_SUMMARY"
           echo "- Model: $MODEL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Android SDK benchmark packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMAN" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
