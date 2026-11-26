@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "createdAt": "2026-11-26",
-  "note": "Systematic 46-unit content-quality audit scaffold. Generated from c1_curriculum_map.json (46 units) so every unit is covered. dimensionStatus values: unverified | pass | fail | quarantined; auditStatus values: pending | in-review | signed-off. Expected outcomes are QA hypotheses and must be checked against actual gate behaviour; they are not test results.",
+  "note": "Systematic 46-unit audit scaffold. A repository source-level structural sweep on 2026-11-26 confirmed 46 unique units, complete required content sections, 46 visual decks with three teaching steps/six context transforms/valid micro-checks, 46 reviewed-transcript listening entries with source labels and direct HTTPS audio, 42 unique vocabulary entries with examples, and 12 six-part assessment tasks. This sweep found and repaired a blank visual micro-check prompt, four missing episode source labels, malformed German in s0-diagnose/s2-psy-attention and a mismatched controlled grammar task. This is structural evidence only. All seven editorial dimensions remain unverified; all 46 units remain pending. Do not treat this sweep as proof of German correctness, C1 fit, naturalness, answer validity, source semantics or pedagogical value.",
   "auditDimensions": [
     "provenance",
     "cefr-alignment",
