@@ -74,8 +74,9 @@ object AuthenticLessonEngine {
         require(eligibleMissions(listOf(mission)).isNotEmpty()) {
             "A seven-stage session requires a trusted transcript/audio source, comprehension task and language targets."
         }
-        val duration = requestedMinutes.coerceIn(15, 60)
+        val duration = requestedMinutes.coerceIn(5, 60)
         val depth = when {
+            duration <= 10 -> Depth(80, 2, 1, 1, 12)
             duration <= 20 -> Depth(220, 2, 1, 1, 35)
             duration <= 30 -> Depth(360, 3, 2, 2, 55)
             duration <= 40 -> Depth(520, 4, 3, 2, 75)
@@ -89,13 +90,13 @@ object AuthenticLessonEngine {
         val terms = mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().take(depth.collocations)
         val probes = mission.comprehensionProbes.take(depth.probes)
         val audioSeconds = (mission.segmentEndSec - mission.segmentStartSec).coerceAtLeast(1)
-        val discoverSeconds = 60
-        val inputSeconds = (inputWordCount * 60.0 / 210.0).toInt() + probes.size * 35 + 30
-        val languageSeconds = 120 + terms.size * 28
-        val listeningSeconds = audioSeconds * depth.audioPlays + probes.size * 32 + 45
-        val produceSeconds = 55 + (depth.outputWords * 60.0 / 115.0).toInt()
-        val refineSeconds = 75 + (depth.outputWords * 60.0 / 24.0).toInt()
-        val retainSeconds = 35 + (terms.size + 2) * 22
+        val discoverSeconds = if (duration <= 10) 20 else 35
+        val inputSeconds = (inputWordCount * 60.0 / 250.0).toInt() + probes.size * 25 + 20
+        val languageSeconds = 70 + terms.size * 20
+        val listeningSeconds = audioSeconds * depth.audioPlays + probes.size * 25 + 20
+        val produceSeconds = 45 + (depth.outputWords * 60.0 / 120.0).toInt()
+        val refineSeconds = 40 + (depth.outputWords * 60.0 / 35.0).toInt()
+        val retainSeconds = 20 + (terms.size + 1) * 12
         val lessonKey = AuthenticLessonStore.lessonKey(epochDay, mission.id)
 
         fun prompt(ordinal: Int, skill: C1SkillDomain, title: String, context: String, instruction: String, objective: String) =
@@ -125,7 +126,7 @@ object AuthenticLessonEngine {
             "Lies den Textausschnitt. Bestimme These, Belege und Haltung; beantworte die Verständnisfragen.",
             prompt(1, C1SkillDomain.READING, "Kernaussage und Belege verstehen",
                 sourceContext + "\\n\\n" + inputText,
-                "Lies den Quellenkontext. Bestimme die zentrale These, zwei tragende Informationen und die Haltung der sprechenden oder schreibenden Person. Beantworte danach die Verständnisfragen ohne den Text abzuschreiben.",
+                "Lies den Quellenkontext. Bestimme die zentrale These, zwei tragende Informationen und die Haltung der sprechenden oder schreibenden Person. Erkläre anschließend in eigenen Worten, wie ein Beleg die These stützt.",
                 "Explizite und implizite Aussagen aus einer anspruchsvollen Quelle erschließen.")
         )
         val language = stage(
@@ -179,9 +180,16 @@ object AuthenticLessonEngine {
                 "Inhalte zeitversetzt und ohne Hinweisreiz aus dem Gedächtnis abrufen.")
         )
 
+        val objective = "Ein Thema aus einer Quelle verstehen, sprachlich analysieren, eigenständig beurteilen und ohne Vorlage abrufen."
+        val ordered = listOf(discover, input, language, listen, produce, refine, retain).map { beat ->
+            beat.copy(
+                sessionProfileId = SessionProfile.IMMERSION.id,
+                sessionObjectiveDe = objective,
+                sessionAnchorId = mission.id
+            )
+        }
         return AuthenticLessonPlan(
-            mission.id, epochDay, mission.title, mission.sourceName, duration,
-            listOf(discover, input, language, listen, produce, refine, retain)
+            mission.id, epochDay, mission.title, mission.sourceName, duration, ordered
         )
     }
 
