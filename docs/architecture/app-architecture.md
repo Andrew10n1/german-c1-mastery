@@ -32,7 +32,3 @@ The navigation graph is defined in `MainActivity.kt`. Its five primary destinati
 ## Source of truth
 
 This is a map, not a promise that every optional pathway is enabled in every build. Confirm behavior in the source files linked above and use [Learner data flow](../data/data-flow.md) for privacy/storage details.
-
-## Language platform boundary
-
-The initial language-neutral contract lives in \`domain/language/LanguagePlatform.kt\`: BCP-47 language identity, script and direction metadata, open skill descriptors, configurable proficiency frameworks, versioned pack manifests and an immutable pack catalog. The active curriculum and adaptive engine remain German C1-specific. The migration gates and required compatibility strategy are documented in [Universal language platform migration](universal-language-platform.md). Do not treat the manifest contract alone as multi-language product support.
