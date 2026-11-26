@@ -48,11 +48,11 @@ def validate_patch(patch):
                 raise ValueError("Patch removes test/assertion logic; manual review required.")
     if not changed or len(set(changed))>12:
         raise ValueError("Empty or oversized patch.")
-    return sorted(set(changed))
     production_changed=any(p.startswith("app/src/main/") for p in changed)
     test_changed=any(p.startswith("app/src/test/") or p.startswith("app/src/androidTest/") for p in changed)
     if production_changed and not test_changed:
         raise ValueError("Production changes require a regression test change in the same patch.")
+    return sorted(set(changed))
 
 def main():
     p=argparse.ArgumentParser()
