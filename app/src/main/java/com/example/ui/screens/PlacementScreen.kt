@@ -37,13 +37,13 @@ fun PlacementScreen(
             Spacer(Modifier.height(32.dp))
             Text("Dein C1-Grammatikprofil", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Startprofil",
+                "${r.overallGrammarMastery.toInt()} / 100",
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                "Grammatikprofil: ${r.overallGrammarMastery.toInt()} / 100",
-                style = MaterialTheme.typography.bodyLarge
+                "Orientierungsindex der sechs geprüften Grammatikbereiche. Keine GER-Gesamteinstufung.",
+                style = MaterialTheme.typography.bodyMedium
             )
             if (!r.calibrated) {
                 Text(
@@ -109,7 +109,7 @@ fun PlacementScreen(
             ) { Text(option) }
         }
         Text(
-            "Diese Kurzeinstufung misst sechs deutsche C1-Grammatikbereiche. Sie ist keine allgemeine GER-Einstufung und bewertet Hören, Lesen, Sprechen oder Schreiben nicht.",
+            "Diese Kurzeinstufung prüft sechs deutsche C1-Grammatikbereiche im Multiple-Choice-Format. Sie misst keine produktive Grammatik und bewertet Hören, Lesen, Sprechen oder Schreiben nicht.",
             style = MaterialTheme.typography.bodySmall
         )
     }
