@@ -79,6 +79,12 @@ android {
       signingConfig = signingConfigs.getByName("debugConfig")
       matchingFallbacks += listOf("release")
     }
+    create("benchmark") {
+      initWith(getByName("release"))
+      signingConfig = signingConfigs.getByName("debugConfig")
+      isDebuggable = false
+      matchingFallbacks += listOf("release")
+    }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
