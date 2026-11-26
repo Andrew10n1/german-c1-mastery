@@ -133,7 +133,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 04 Core learning engine (loop)
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Discover→…→Adapt loop connects every feature | IMPLEMENTED (25 Nov) | `StintSequenceOptimizer.naturalPhase` maps every beat type to a loop phase; all 7 phases (DISCOVER, INPUT, LANGUAGE, LISTEN, PRODUCE, REFINE, RETAIN) are reachable from real beat queues — pinned by `LoopPhaseCoverageTest`. |
+| Discover→…→Adapt loop connects every feature | IMPLEMENTED (26 Nov, code path) | `naturalPhase` maps beat types; `applyPhaseBudgets` now emits the playable queue in `SessionPhase.LOOP` order, preserves EVPM/cognitive priority within each phase, applies per-phase budgets and enforces the exact whole-session minute cap. New tests cover phase order and duration. Latest PR CI has not executed test steps because GitHub assigned no runner; device verification remains pending. |
 
 ## 05 Information architecture
 | Requirement | Status | Evidence / note |
@@ -153,11 +153,11 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Multi-format connected journey (story/infographic/real-media) | VERIFIED (pilot) | Pilot session beats render populated on emulator; formats combinable. |
-| Flexible durations 10–45 min, adaptive plan | IMPLEMENTED | 23 Nov P0 pass: per-session duration pills (10/15/25/35/45) on Heute feed startSessionWithDuration; defaults to curated plan length. Depth-adaptation of content to the chosen duration still unverified. |
+| Flexible durations 10–45 min, adaptive plan | IMPLEMENTED (code) | 23 Nov P0 pass: duration pills (10/15/25/35/45). 26 Nov: exact requested minutes now scale phase budgets and the selected queue is hard-capped by estimated beat time. Depth-adaptation and elapsed-time accuracy still require device verification. |
 | Full controls: back/continue/pause/resume/skip/hint/exit/progress/ETA | IMPLEMENTED | 23 Nov P0 pass: SessionPlayerScreen control bar adds Pause/Resume (state-preserving scrim), Hint (controller reason), Skip (advances without recording completion evidence), and estimated-remaining-minutes pill; back/continue/exit/progress already present. On-device feel unverified. |
 | State persists immediately | VERIFIED | Restart resume verdict PASS. |
 | Completion summary (learned/used/next step), not a score screen | IMPLEMENTED | 23 Nov P0 pass: StintCompletedCard gains a "Gelernt & geübt" card (practiced pillars, expressions encountered + actively repeated, key correction) alongside the existing coach-observed / decision / next-time cards. Not a bare score screen. |
-| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | IMPLEMENTED | 24 Nov 2026 (Instinct): `DailySessionPlanner.kt` builds the 7-phase blueprint; `StintSequenceOptimizer` stamps phase/profile/objective/anchor onto beats as metadata after EVPM ranking (ordering unchanged). 9 unit tests green. |
+| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | IMPLEMENTED | 24 Nov 2026 foundation; 26 Nov 2026 implementation update: `DailySessionPlanner.kt` builds the blueprint and `StintSequenceOptimizer` maps each selected beat to a phase, groups the playable queue in `SessionPhase.LOOP` order, preserves candidate priority within a phase, applies per-phase allocations and enforces the exact requested total duration. Unit tests added for phase order and duration caps; latest CI has no executed test steps due runner assignment failure. |
 | §7.9 Duration variants 15/25/35/45–60 with complete short loop | IMPLEMENTED | `SessionDuration` 15/25/35/45/60 with exact phase budgets; 15-min is its own Input→Learn→Produce→Feedback→Retrieve loop. Tests confirm every profile/duration sums exactly. UI still offers 10/15/25/35/45 pills. |
 | §7.10 Session profiles (reading/listening/speaking/writing/Sprachgefühl/immersion) | IMPLEMENTED | `SessionProfile` 7 profiles with phase reallocation; `profileForSkill` maps adaptive need; `forWeekday` maps weekly rhythm. |
 | §7.11 Weighted planner (30/25/20/15/10) + no-overcorrect rule | IMPLEMENTED | `primarySkill()` weights weaknesses (halved when <2 observations), recent performance, SRS due, weekly focus, interests; test verifies a single dip does not override weekly focus while recurring weakness does. |
