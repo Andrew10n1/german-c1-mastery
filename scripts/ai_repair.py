@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
-ALLOWED = re.compile(r"^(app/src/|app/build\.gradle\.kts$|gradle/libs\.versions\.toml$|build\.gradle\.kts$|settings\.gradle\.kts$|scripts/)")
+ALLOWED = re.compile(r"^(app/src/.*|app/build\.gradle\.kts$|gradle/libs\.versions\.toml$|build\.gradle\.kts$|settings\.gradle\.kts$|scripts/.*)$")
 MAX_LOG = 60000
 MAX_DIFF = 35000
 
