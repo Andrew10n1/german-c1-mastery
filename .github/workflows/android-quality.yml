@@ -2,7 +2,15 @@ name: Android quality
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: android-quality-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
