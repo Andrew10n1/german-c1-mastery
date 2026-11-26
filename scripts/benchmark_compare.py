@@ -26,7 +26,7 @@ def compare(baseline, candidate, threshold=0.15):
             if bvalue <= 0 or cvalue <= 0:
                 raise ValueError(f"Metrics {journey}.{metric} must be positive.")
             delta=(cvalue-bvalue)/bvalue
-            item={"journey":journey,"metric":metric,"baseline":bvalue,"candidate":cvalue,"delta_percent":round(delta*100,2)}
+            item={"journey":journey,"metric":metric,"baseline":bvalue,"candidate":cvalue,"delta_percent":round(delta*100,2)}}
             comparisons.append(item)
             if delta>threshold: regressions.append(item)
     if set(cmetrics)-set(bmetrics):
