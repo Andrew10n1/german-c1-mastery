@@ -33,6 +33,32 @@ interface AuthenticLessonDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertStages(stages: List<AuthenticLessonStageEntity>)
 
+    @Query("DELETE FROM authentic_lesson_stages WHERE lessonId = :lessonId")
+    suspend fun deleteStagesForLesson(lessonId: String)
+
+    @Query("UPDATE authentic_lessons SET generationState = :state, generationError = :error, validatedPayloadJson = :payload, updatedAt = :now WHERE lessonId = :lessonId")
+    suspend fun updateJourneyVersion(
+        lessonId: String,
+        state: String,
+        error: String?,
+        payload: String,
+        now: Long
+    )
+
+    @Transaction
+    suspend fun replaceStagesForJourneyVersion(
+        lessonId: String,
+        replacement: List<AuthenticLessonStageEntity>,
+        state: String,
+        error: String?,
+        payload: String,
+        now: Long
+    ) {
+        deleteStagesForLesson(lessonId)
+        insertStages(replacement)
+        updateJourneyVersion(lessonId, state, error, payload, now)
+    }
+
     @Transaction
     suspend fun ensureLesson(lesson: AuthenticLessonEntity, stages: List<AuthenticLessonStageEntity>): AuthenticLessonEntity {
         if (insertLesson(lesson) != -1L) insertStages(stages)
