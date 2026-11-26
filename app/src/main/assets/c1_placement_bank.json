@@ -2,7 +2,7 @@
   "provenance": {
     "created": "2026-11-26",
     "purpose": "Pre-course placement (master-spec §1). Items are hand-authored for this bank; each targets one C1 grammar pillar at a stated difficulty tier. Serves PlacementEngine; no external source claims.",
-    "scoring": "PlacementEngine.score; >=8 answered items set diagnosticCalibrated=true"
+    "scoring": "Initial calibration requires at least two answered items in each of the six C1 grammar pillars. The result is a grammar starting profile, not a general CEFR placement."
   },
   "placementItems": [
     {
