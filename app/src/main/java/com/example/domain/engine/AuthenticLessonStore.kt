@@ -36,15 +36,18 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         val existingStages = existing?.let { dao.stages(it.lessonId) }.orEmpty()
         if (existing != null && existingStages.size == SessionPhase.LOOP.size) return existing
 
-        val existingMission = existing?.let { row -> missions.firstOrNull { it.id == row.resourceId } }
+        val eligibleMissions = AuthenticLessonEngine.eligibleMissions(missions)
+        val existingMission = existing?.let { row ->
+            eligibleMissions.firstOrNull { it.id == row.resourceId }
+        }
         val plan = if (existingMission != null) {
             AuthenticLessonEngine.assembleFromMission(existingMission, epochDay, requestedMinutes)
         } else {
             if (existing != null) return existing
-            AuthenticLessonEngine.todaysLesson(missions, focusSkills, weakPillars, epochDay, requestedMinutes)
+            AuthenticLessonEngine.todaysLesson(eligibleMissions, focusSkills, weakPillars, epochDay, requestedMinutes)
                 ?: return null
         }
-        val mission = missions.firstOrNull { it.id == plan.missionId } ?: return existing
+        val mission = eligibleMissions.firstOrNull { it.id == plan.missionId } ?: return existing
         val lessonId = existing?.lessonId ?: lessonKey(epochDay, mission.id)
         val frozenBrief = existing?.let {
             runCatching { JSONObject(it.validatedPayloadJson).optString("learnerBrief", learnerBrief) }
