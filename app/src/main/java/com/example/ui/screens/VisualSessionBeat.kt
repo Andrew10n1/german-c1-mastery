@@ -75,7 +75,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -780,6 +783,35 @@ internal fun renderVisualLessonBeat(
                     DsGhostAction(text = "Quellseite öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                }
+            }
+            if (unit.content.listening.isNotBlank()) {
+                DsCard {
+                    Text(
+                        "DIALOG DER EINHEIT · MITLESEN",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = pillarColor,
+                        modifier = Modifier.testTag("unit_listening_dialogue")
+                    )
+                    unit.content.listening.lines().forEach { line ->
+                        if (line.isBlank()) return@forEach
+                        val speaker = line.substringBefore(": ", missingDelimiterValue = "")
+                        if (speaker.isBlank() || speaker == line) {
+                            Text(line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        } else {
+                            Text(
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = palette.textPrimary)) {
+                                        append("$speaker: ")
+                                    }
+                                    withStyle(SpanStyle(color = palette.textSecondary)) {
+                                        append(line.substringAfter(": "))
+                                    }
+                                },
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
                 }
             }
             if (episode != null && playableEpisode == null) {

@@ -719,6 +719,15 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         assertEquals(listOf("s4-argument" to 2), advanced)
     }
 
+    @Test fun pilotListeningStepShowsUnitDialogue() {
+        val result = Result()
+        renderPilot(2, result)
+        compose.onNodeWithTag("pilot_listening_step").assertExists()
+        compose.onNodeWithTag("unit_listening_dialogue").assertExists()
+        compose.onNodeWithText("Sabine: Gut, dann zum Förderantrag. Marc, du wolltest begründen, warum wir vier mobile Kleinfeldtore brauchen.", substring = true).assertExists()
+        compose.onNodeWithText("Marc: Ja, also, meine These ist: Ohne die Tore steht unsere U13 weiter in Warteschlangen.", substring = true).assertExists()
+    }
+
     @Test fun pilotMediaQuizReportsFirstChoiceOnce() {
         val unit = repo.getRepoUnitById("s4-argument")!!
         val quiz = unit.listeningEpisode!!.quiz
