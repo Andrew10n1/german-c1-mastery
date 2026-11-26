@@ -1,39 +1,39 @@
 {
-  "schemaVersion": 1,
-  "note": "Synthetic QA profiles only. They are test fixtures, not real learner records or target mastery prescriptions.",
+  "schemaVersion": 2,
+  "note": "Synthetic QA profiles only. They are test fixtures, not real learner records or target mastery prescriptions. Skill keys use C1SkillDomain ids (app/src/main/java/com/example/domain/model/C1Models.kt). scenarios.v1SkillKeysAreStale documents the schema-v1 keys that no longer match the domain model.",
   "scenarios": [
     {
       "id": "balanced-c1",
       "label": "Balanced learner",
-      "skills": {"READING": 84, "LISTENING": 82, "GRAMMAR": 80, "VOCABULARY": 83, "SPEAKING": 78, "WRITING": 80, "MEDIATION": 78, "PRONUNCIATION": 80},
+      "skills": {"READING": 84, "LISTENING": 82, "GRAMMAR": 80, "VOCABULARY": 83, "SPEAKING": 78, "WRITING": 80, "PRAGMATICS": 78, "TRANSFER": 80},
       "evidenceCountPerSkill": 8,
       "expected": ["Balanced coverage", "C1 challenge increases gradually", "No skill is falsely treated as unassessed"]
     },
     {
       "id": "listening-gap",
       "label": "Strong reading, weak listening",
-      "skills": {"READING": 92, "LISTENING": 48, "GRAMMAR": 78, "VOCABULARY": 80, "SPEAKING": 58, "WRITING": 85, "MEDIATION": 75, "PRONUNCIATION": 70},
+      "skills": {"READING": 92, "LISTENING": 48, "GRAMMAR": 78, "VOCABULARY": 80, "SPEAKING": 58, "WRITING": 85, "PRAGMATICS": 75, "TRANSFER": 70},
       "evidenceCountPerSkill": 6,
       "expected": ["Listening priority", "Listening-to-speaking activities", "Reading not completely abandoned"]
     },
     {
       "id": "production-gap",
       "label": "Strong receptive skills, weak output",
-      "skills": {"READING": 90, "LISTENING": 88, "GRAMMAR": 90, "VOCABULARY": 87, "SPEAKING": 45, "WRITING": 50, "MEDIATION": 58, "PRONUNCIATION": 60},
+      "skills": {"READING": 90, "LISTENING": 88, "GRAMMAR": 90, "VOCABULARY": 87, "SPEAKING": 45, "WRITING": 50, "PRAGMATICS": 58, "TRANSFER": 60},
       "evidenceCountPerSkill": 6,
       "expected": ["More speaking and writing", "Output tasks reuse session input", "Feedback is evidence-based"]
     },
     {
       "id": "high-performing",
       "label": "High-performing learner",
-      "skills": {"READING": 94, "LISTENING": 91, "GRAMMAR": 93, "VOCABULARY": 95, "SPEAKING": 90, "WRITING": 88, "MEDIATION": 89, "PRONUNCIATION": 90},
+      "skills": {"READING": 94, "LISTENING": 91, "GRAMMAR": 93, "VOCABULARY": 95, "SPEAKING": 90, "WRITING": 88, "PRAGMATICS": 89, "TRANSFER": 90},
       "evidenceCountPerSkill": 12,
       "expected": ["Higher complexity", "More independent production and inference", "Less unnecessary remediation"]
     },
     {
       "id": "retention-gap",
       "label": "Vocabulary retention gap",
-      "skills": {"READING": 85, "LISTENING": 80, "GRAMMAR": 75, "VOCABULARY": 50, "SPEAKING": 72, "WRITING": 70, "MEDIATION": 68, "PRONUNCIATION": 70},
+      "skills": {"READING": 85, "LISTENING": 80, "GRAMMAR": 75, "VOCABULARY": 50, "SPEAKING": 72, "WRITING": 70, "PRAGMATICS": 68, "TRANSFER": 70},
       "evidenceCountPerSkill": 7,
       "dueReviewRatio": 0.35,
       "expected": ["Due retrieval is integrated", "New content still appears", "Vocabulary recall is not the entire session"]
@@ -44,6 +44,94 @@
       "skills": {},
       "evidenceCountPerSkill": 0,
       "expected": ["Progressive initial calibration", "Skill-specific confidence remains low until evidence exists", "No false claim that the learner is calibrated"]
+    },
+    {
+      "id": "guessing-learner",
+      "label": "Learner scoring by guessing, not knowledge",
+      "skills": {"READING": 55, "LISTENING": 55, "GRAMMAR": 55, "VOCABULARY": 55, "SPEAKING": 55, "WRITING": 55, "PRAGMATICS": 55, "TRANSFER": 55},
+      "evidenceCountPerSkill": 9,
+      "answerPattern": "guessing",
+      "expected": [
+        "Scores near the guessing floor are not promoted to mastery",
+        "Reassessment replaces lucky scores once accuracy collapses",
+        "Confidence stays low while evidence contradicts the recorded level"
+      ]
+    },
+    {
+      "id": "repeated-concept-failure",
+      "label": "Repeated failure of one concept",
+      "skills": {"READING": 78, "LISTENING": 74, "GRAMMAR": 40, "VOCABULARY": 76, "SPEAKING": 66, "WRITING": 62, "PRAGMATICS": 60, "TRANSFER": 58},
+      "evidenceCountPerSkill": 8,
+      "answerPattern": "one-concept-failure",
+      "expected": [
+        "The failing concept is isolated and re-taught, not re-rolled",
+        "Sessions do not loop identical tasks without a changed approach",
+        "Escalation after repeated failure is bounded, not infinite"
+      ]
+    },
+    {
+      "id": "rapid-improver",
+      "label": "Rapid improver outpacing recorded level",
+      "skills": {"READING": 62, "LISTENING": 60, "GRAMMAR": 64, "VOCABULARY": 66, "SPEAKING": 58, "WRITING": 55, "PRAGMATICS": 56, "TRANSFER": 54},
+      "evidenceCountPerSkill": 8,
+      "answerPattern": "rapid-improver",
+      "expected": [
+        "Recorded level follows rising evidence upward without a long lag",
+        "Difficulty escalates instead of over-drilling already-mastered material",
+        "No stale low score blocks access to harder content once evidence supports it"
+      ]
+    },
+    {
+      "id": "multi-day-skip",
+      "label": "Learner skips many days, then returns",
+      "skills": {"READING": 76, "LISTENING": 72, "GRAMMAR": 70, "VOCABULARY": 68, "SPEAKING": 64, "WRITING": 62, "PRAGMATICS": 60, "TRANSFER": 58},
+      "evidenceCountPerSkill": 7,
+      "absenceDays": 21,
+      "expected": [
+        "Streak loss is handled without punitive framing or data loss",
+        "Retention decay is honoured: review weight rises after the gap",
+        "No impossible catch-up backlog is scheduled on day one"
+      ]
+    },
+    {
+      "id": "regression-after-mastery",
+      "label": "Regression after previously mastered material",
+      "skills": {"READING": 80, "LISTENING": 78, "GRAMMAR": 76, "VOCABULARY": 74, "SPEAKING": 70, "WRITING": 68, "PRAGMATICS": 66, "TRANSFER": 64},
+      "evidenceCountPerSkill": 9,
+      "answerPattern": "regression",
+      "expected": [
+        "A mastered skill that decays is re-opened, not assumed stable",
+        "Regression triggers review, not only new-content push",
+        "Mastery history is preserved while the current level is corrected"
+      ]
+    },
+    {
+      "id": "insufficient-evidence",
+      "label": "Strong signals but too little evidence",
+      "skills": {"READING": 90, "LISTENING": 88, "GRAMMAR": 89, "VOCABULARY": 91, "SPEAKING": 50, "WRITING": 52, "PRAGMATICS": 55, "TRANSFER": 53},
+      "evidenceCountPerSkill": 2,
+      "expected": [
+        "High scores on thin evidence do not claim mastery",
+        "Assessment stays honest that evidence is insufficient",
+        "Planner asks for confirmation instead of steering on an unproven gap"
+      ]
     }
-  ]
+  ],
+  "simulationHarness": {
+    "test": "app/src/test/java/com/example/AdaptiveLoopSimulationTest.kt",
+    "seeds": [7, 11, 23, 42, 97],
+    "simulatedSessionsPerProfile": 40,
+    "sessionLengthsMinutes": [15, 25, 45],
+    "expectedChecks": [
+      "weakest evidenced skill is trained first and recovers",
+      "no session type loops identical failing tasks unboundedly",
+      "recorded levels track sustained evidence within a bounded number of sessions",
+      "mastery claims require minimum evidence count regardless of score"
+    ]
+  },
+  "v1SkillKeysAreStale": {
+    "note": "Schema v1 used MEDIATION and PRONUNCIATION. C1SkillDomain (C1Models.kt) has no such constants; the closest current domains are PRAGMATICS and TRANSFER. Schema v2 maps those keys 1:1 onto the enum so tests can load the file directly.",
+    "MEDIATION": "TRANSFER",
+    "PRONUNCIATION": "PRAGMATICS"
+  }
 }

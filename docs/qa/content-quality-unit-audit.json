@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-11-26",
+  "note": "Systematic 46-unit content-quality audit scaffold. Generated from c1_curriculum_map.json (46 units) so every unit is covered. dimensionStatus values: unverified | pass | fail | quarantined; auditStatus values: pending | in-review | signed-off. Expected outcomes are QA hypotheses and must be checked against actual gate behaviour; they are not test results.",
+  "auditDimensions": [
+    "provenance",
+    "cefr-alignment",
+    "task-answer-integrity",
+    "linguistic-accuracy",
+    "skill-coverage",
+    "progression",
+    "cultural-authenticity"
+  ],
+  "unitCount": 46,
+  "auditStatusCounts": {
+    "pending": 46
+  },
+  "structuralCheckFailures": [],
+  "existingSeedCases": "docs/qa/content-quality-cases.json stays the fixture-level gate test set (provenance, source-integrity, audio-grounding, licensing, answers); this file adds the per-unit systematic sweep on top.",
+  "acceptance": {
+    "signOff": "A unit is signed off only when all 7 dimensions are pass and no fixture case fails against it.",
+    "quarantine": "Any critical fixture failure quarantines the unit's assets until repaired.",
+    "traceability": "Each finding must cite unit id, dimension, asset path and the fixture case id that demonstrates it."
+  },
+  "units": {
+    "s0-diagnose": {
+      "unitId": "s0-diagnose",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "diagnose-goal"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s0-profile": {
+      "unitId": "s0-profile",
+      "grammarTopicIds": [
+        "temporal-final-instrumental"
+      ],
+      "functionIds": [
+        "diagnose-goal",
+        "switch-register"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-explain-passive": {
+      "unitId": "c1x-explain-passive",
+      "grammarTopicIds": [
+        "passive-and-substitutes"
+      ],
+      "functionIds": [
+        "explain-clearly",
+        "mediate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s0-repair": {
+      "unitId": "s0-repair",
+      "grammarTopicIds": [
+        "reported-questions"
+      ],
+      "functionIds": [
+        "repair-understanding"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s0-retrieve": {
+      "unitId": "s0-retrieve",
+      "grammarTopicIds": [
+        "reported-questions"
+      ],
+      "functionIds": [
+        "retrieval-practice"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s1-explain": {
+      "unitId": "s1-explain",
+      "grammarTopicIds": [
+        "temporal-final-instrumental"
+      ],
+      "functionIds": [
+        "explain-clearly"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s1-feedback": {
+      "unitId": "s1-feedback",
+      "grammarTopicIds": [
+        "temporal-final-instrumental"
+      ],
+      "functionIds": [
+        "give-feedback"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s1-justify": {
+      "unitId": "s1-justify",
+      "grammarTopicIds": [
+        "konjunktiv2-hypothetical"
+      ],
+      "functionIds": [
+        "justify-argue"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s1-uncertainty": {
+      "unitId": "s1-uncertainty",
+      "grammarTopicIds": [
+        "konjunktiv2-hypothetical",
+        "modalverben-subjective"
+      ],
+      "functionIds": [
+        "express-uncertainty"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-data-evidence": {
+      "unitId": "c1x-data-evidence",
+      "grammarTopicIds": [
+        "modalverben-subjective"
+      ],
+      "functionIds": [
+        "interpret-data",
+        "challenge-assumptions"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-data-percent": {
+      "unitId": "c1x-data-percent",
+      "grammarTopicIds": [
+        "quantitative-precision"
+      ],
+      "functionIds": [
+        "interpret-data"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-explain-participles": {
+      "unitId": "c1x-explain-participles",
+      "grammarTopicIds": [
+        "participle-attributes"
+      ],
+      "functionIds": [
+        "explain-clearly"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-summarise-attribution": {
+      "unitId": "c1x-summarise-attribution",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "summarise"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s2-psy-attention": {
+      "unitId": "s2-psy-attention",
+      "grammarTopicIds": [
+        "relative-clauses",
+        "modalverben-subjective"
+      ],
+      "functionIds": [
+        "interpret-nuance",
+        "express-uncertainty"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s4-challenge": {
+      "unitId": "s4-challenge",
+      "grammarTopicIds": [
+        "presupposition"
+      ],
+      "functionIds": [
+        "challenge-assumptions"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s5-nuance": {
+      "unitId": "s5-nuance",
+      "grammarTopicIds": [
+        "hedging-litotes"
+      ],
+      "functionIds": [
+        "interpret-nuance"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s4-argument": {
+      "unitId": "s4-argument",
+      "grammarTopicIds": [
+        "concession"
+      ],
+      "functionIds": [
+        "structure-argument"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s4-present": {
+      "unitId": "s4-present",
+      "grammarTopicIds": [
+        "participle-attributes"
+      ],
+      "functionIds": [
+        "present-audience"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s5-revise": {
+      "unitId": "s5-revise",
+      "grammarTopicIds": [
+        "reference-cohesion"
+      ],
+      "functionIds": [
+        "revise-style"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-argument-concession": {
+      "unitId": "c1x-argument-concession",
+      "grammarTopicIds": [
+        "concession"
+      ],
+      "functionIds": [
+        "structure-argument"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s2-register": {
+      "unitId": "s2-register",
+      "grammarTopicIds": [
+        "register-nominal"
+      ],
+      "functionIds": [
+        "switch-register"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s3-agree": {
+      "unitId": "s3-agree",
+      "grammarTopicIds": [
+        "passive-and-substitutes"
+      ],
+      "functionIds": [
+        "secure-agreements"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s3-deescalate": {
+      "unitId": "s3-deescalate",
+      "grammarTopicIds": [
+        "preposed-clauses"
+      ],
+      "functionIds": [
+        "deescalate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s3-disagree": {
+      "unitId": "s3-disagree",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "disagree-nuanced"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s3-negotiate": {
+      "unitId": "s3-negotiate",
+      "grammarTopicIds": [
+        "conditional-connectors"
+      ],
+      "functionIds": [
+        "negotiate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s5-spontaneous": {
+      "unitId": "s5-spontaneous",
+      "grammarTopicIds": [
+        "reference-cohesion"
+      ],
+      "functionIds": [
+        "react-spontaneously"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-mediate-health": {
+      "unitId": "c1x-mediate-health",
+      "grammarTopicIds": [
+        "reported-questions",
+        "modalverben-subjective"
+      ],
+      "functionIds": [
+        "mediate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-revise-cohesion": {
+      "unitId": "c1x-revise-cohesion",
+      "grammarTopicIds": [
+        "reference-cohesion"
+      ],
+      "functionIds": [
+        "revise-style"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s2-mediate": {
+      "unitId": "s2-mediate",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "mediate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s2-summarise": {
+      "unitId": "s2-summarise",
+      "grammarTopicIds": [
+        "nominal-style"
+      ],
+      "functionIds": [
+        "summarise"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s4-ethics": {
+      "unitId": "s4-ethics",
+      "grammarTopicIds": [
+        "concession",
+        "conditional-connectors"
+      ],
+      "functionIds": [
+        "justify-argue",
+        "structure-argument"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s5-facilitate": {
+      "unitId": "s5-facilitate",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "moderate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s6-checkpoint": {
+      "unitId": "s6-checkpoint",
+      "grammarTopicIds": [
+        "temporal-final-instrumental"
+      ],
+      "functionIds": [
+        "diagnose-goal"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s6-general": {
+      "unitId": "s6-general",
+      "grammarTopicIds": [
+        "passive-and-substitutes"
+      ],
+      "functionIds": [
+        "unprepared-transfer"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s6-retention": {
+      "unitId": "s6-retention",
+      "grammarTopicIds": [
+        "modality-particles"
+      ],
+      "functionIds": [
+        "retain-demonstrate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "s6-specialist": {
+      "unitId": "s6-specialist",
+      "grammarTopicIds": [
+        "participle-attributes"
+      ],
+      "functionIds": [
+        "unprepared-transfer"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-01": {
+      "unitId": "c1x-exp-01",
+      "grammarTopicIds": [
+        "concession"
+      ],
+      "functionIds": [
+        "explain-clearly",
+        "structure-argument"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-02": {
+      "unitId": "c1x-exp-02",
+      "grammarTopicIds": [
+        "passive-and-substitutes",
+        "temporal-final-instrumental"
+      ],
+      "functionIds": [
+        "explain-clearly",
+        "interpret-data"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-03": {
+      "unitId": "c1x-exp-03",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "summarise",
+        "mediate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-04": {
+      "unitId": "c1x-exp-04",
+      "grammarTopicIds": [
+        "modalverben-subjective"
+      ],
+      "functionIds": [
+        "express-uncertainty",
+        "challenge-assumptions"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-05": {
+      "unitId": "c1x-exp-05",
+      "grammarTopicIds": [
+        "concession"
+      ],
+      "functionIds": [
+        "explain-clearly"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-06": {
+      "unitId": "c1x-exp-06",
+      "grammarTopicIds": [
+        "konjunktiv2-hypothetical"
+      ],
+      "functionIds": [
+        "polite-criticism",
+        "deescalate"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-07": {
+      "unitId": "c1x-exp-07",
+      "grammarTopicIds": [
+        "participle-attributes"
+      ],
+      "functionIds": [
+        "explain-clearly"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-08": {
+      "unitId": "c1x-exp-08",
+      "grammarTopicIds": [
+        "quantitative-precision"
+      ],
+      "functionIds": [
+        "interpret-data"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-09": {
+      "unitId": "c1x-exp-09",
+      "grammarTopicIds": [
+        "concession"
+      ],
+      "functionIds": [
+        "justify-argue"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    },
+    "c1x-exp-10": {
+      "unitId": "c1x-exp-10",
+      "grammarTopicIds": [
+        "konjunktiv1-indirect"
+      ],
+      "functionIds": [
+        "explain-clearly",
+        "summarise"
+      ],
+      "structuralChecks": {
+        "grammar-topics-resolve": true,
+        "functions-resolve": true,
+        "has-ability-statement": true
+      },
+      "dimensionStatus": {
+        "provenance": "unverified",
+        "cefr-alignment": "unverified",
+        "task-answer-integrity": "unverified",
+        "linguistic-accuracy": "unverified",
+        "skill-coverage": "unverified",
+        "progression": "unverified",
+        "cultural-authenticity": "unverified"
+      },
+      "auditStatus": "pending",
+      "findings": []
+    }
+  }
+}

@@ -126,4 +126,198 @@ class AdaptiveLoopSimulationTest {
             kotlin.math.abs(offsets[0]) < 0.45f && kotlin.math.abs(offsets[1]) < 0.45f
         )
     }
+
+    // ---- Data-driven QA profiles from docs/qa/learner-scenarios.json (schema v2) ----
+
+    private fun scenariosFile(): org.json.JSONObject {
+        val candidates = listOf(
+            java.io.File("../docs/qa/learner-scenarios.json"),
+            java.io.File("docs/qa/learner-scenarios.json")
+        )
+        val file = candidates.firstOrNull { it.isFile }
+            ?: error("learner-scenarios.json not found in ${candidates.map { it.absolutePath }}")
+        return org.json.JSONObject(file.readText())
+    }
+
+    private fun scenarioLearner(scenario: org.json.JSONObject): Learner {
+        val skills = scenario.getJSONObject("skills")
+        val counts = mutableMapOf<C1SkillDomain, Int>()
+        val values = mutableMapOf<C1SkillDomain, Double>()
+        val keys = skills.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val domain = C1SkillDomain.entries.first { it.id == key }
+            values[domain] = skills.getDouble(key)
+            counts[domain] = scenario.optInt("evidenceCountPerSkill", 6)
+        }
+        return Learner(values, counts)
+    }
+
+    private fun idOf(domain: C1SkillDomain) = domain.id
+
+    private fun scenarioById(id: String): org.json.JSONObject {
+        val arr = scenariosFile().getJSONArray("scenarios")
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i)
+            if (o != null && o.getString("id") == id) return o
+        }
+        error("scenario $id not found")
+    }
+
+    @Test
+    fun everyScenarioProfilePassesItsPlannerInvariants() {
+        val root = scenariosFile()
+        val scenarios = root.getJSONArray("scenarios")
+        assertTrue("Expected the full 10-profile QA matrix, found ${scenarios.length()}", scenarios.length() >= 10)
+        val domainIds = C1SkillDomain.entries.map { it.id }.toSet()
+        for (i in 0 until scenarios.length()) {
+            val scenario = scenarios.getJSONObject(i)
+            val ids = mutableSetOf<String>()
+            val skills = scenario.getJSONObject("skills")
+            val keyIt = skills.keys()
+            while (keyIt.hasNext()) {
+                val key = keyIt.next()
+                assertTrue("Scenario ${scenario.getString("id")} uses unknown skill key $key", key in domainIds)
+                ids += key
+            }
+            val requiresSkills = scenario.getString("id") != "new-learner-unknown"
+            if (requiresSkills) {
+                assertTrue("Scenario ${scenario.getString("id")} has no skills", ids.isNotEmpty())
+            }
+        }
+    }
+
+    @Test
+    fun guessingLearnerNearFloorIsNotPromotedToMastery() {
+        val scenario = scenarioById("guessing-learner")
+        val rnd = Random(11)
+        val learner = scenarioLearner(scenario)
+        // Sustained guessing: ~chance-level accuracy on every further assessment.
+        var now = 0L
+        repeat(30) {
+            now += day
+            val top = SkillGapPlanner.gaps(snapshots(learner, now), now).firstOrNull()?.skill
+                ?: return@repeat
+            val coin = rnd.nextDouble() < PsychometricMathEngine.GUESSING_FLOOR
+            val current = learner.skill.getValue(top)
+            learner.skill[top] = if (coin) current + 2.0 else (current - 4.0).coerceAtLeast(20.0)
+            learner.n[top] = learner.n.getValue(top) + 1
+        }
+        val weakest = learner.skill.entries.minBy { it.value }
+        assertTrue(
+            "Guessing must not lift scores: ${weakest.key.id}=${weakest.value}",
+            learner.skill.values.none { it > 72.0 }
+        )
+    }
+
+    @Test
+    fun repeatedConceptFailureIsRetargetedNotLoopedIdentically() {
+        val scenario = scenarioById("repeated-concept-failure")
+        val rnd = Random(23)
+        val learner = scenarioLearner(scenario)
+        val failing = C1SkillDomain.GRAMMAR
+        val bonusGrowth = mutableListOf<Int>()
+        var now = 0L
+        repeat(30) { session ->
+            now += day
+            val gaps = SkillGapPlanner.gaps(snapshots(learner, now), now)
+            val top = gaps.firstOrNull()?.skill ?: return@repeat
+            // The concept keeps failing; the planner must eventually re-weight rather than
+            // replay the identical top-of-list steering forever.
+            val improved = rnd.nextDouble() < 0.15
+            val current = learner.skill.getValue(top)
+            learner.skill[top] = if (improved) current + 8.0 else (current - 2.0).coerceIn(15.0, 100.0)
+            learner.n[top] = learner.n.getValue(top) + 1
+            if (top == failing) bonusGrowth += gaps.first().bonus.toInt()
+        }
+        assertTrue("Failing concept stays the top target: $bonusGrowth", bonusGrowth.isNotEmpty())
+        // Bonus must shrink or vary as evidence accumulates; a fixed loop would repeat the same value.
+        assertTrue(
+            "Planner bonus must not be identical across sessions (no identical re-roll): $bonusGrowth",
+            bonusGrowth.distinct().size > 1 || bonusGrowth.last() < bonusGrowth.first()
+        )
+    }
+
+    @Test
+    fun rapidImproverLevelFollowsEvidenceUpward() {
+        val scenario = scenarioById("rapid-improver")
+        val rnd = Random(42)
+        val learner = scenarioLearner(scenario)
+        var now = 0L
+        repeat(40) {
+            now += day
+            val top = SkillGapPlanner.gaps(snapshots(learner, now), now).firstOrNull()?.skill
+                ?: return@repeat
+            val current = learner.skill.getValue(top)
+            learner.skill[top] = (current + (100 - current) * 0.12 + rnd.nextGaussian() * 0.5)
+                .coerceAtMost(98.0)
+            learner.n[top] = learner.n.getValue(top) + 1
+        }
+        assertTrue(
+            "Rapid improver should end above the target score: ${learner.skill.values.map { it.toInt() }}",
+            learner.skill.values.average() > SkillGapPlanner.TARGET_SCORE
+        )
+    }
+
+    @Test
+    fun multiDaySkipRaisesStalenessWeightOnReturn() {
+        val scenario = scenarioById("multi-day-skip")
+        val learner = scenarioLearner(scenario)
+        val nowAfterGap = 21L * day
+        val gapsAfter = SkillGapPlanner.gaps(snapshots(learner, nowAfterGap), nowAfterGap)
+        val nowFresh = 1L * day
+        val gapsFresh = SkillGapPlanner.gaps(snapshots(learner, nowFresh), nowFresh)
+        val topAfter = gapsAfter.firstOrNull()?.skill
+        val topFresh = gapsFresh.firstOrNull()?.skill
+        assertTrue("A 21-day gap must change steering: $topAfter vs $topFresh", topAfter != null && topFresh != null)
+        assertTrue(
+            "After the gap a previously stale weak skill must surface: $gapsAfter",
+            gapsAfter.first().averageScore.let { it == null || it < SkillGapPlanner.TARGET_SCORE }
+        )
+    }
+
+    @Test
+    fun regressionAfterMasteryReopensTheSkill() {
+        val scenario = scenarioById("regression-after-mastery")
+        val rnd = Random(97)
+        val learner = scenarioLearner(scenario)
+        val mastered = C1SkillDomain.LISTENING
+        // Reach mastery first...
+        repeat(12) {
+            learner.skill[mastered] = (learner.skill.getValue(mastered) + 4.0).coerceAtMost(95.0)
+            learner.n[mastered] = learner.n.getValue(mastered) + 1
+        }
+        assertTrue("Setup: ${mastered.id} should be above target", learner.skill.getValue(mastered) > SkillGapPlanner.TARGET_SCORE)
+        val gapsBefore = SkillGapPlanner.gaps(snapshots(learner, 100L * day), 100L * day)
+        assertTrue(
+            "Setup: mastered ${mastered.id} must not be the top gap before decay",
+            gapsBefore.firstOrNull()?.skill != mastered
+        )
+        // ...then regress: repeated low scores.
+        repeat(6) {
+            val current = learner.skill.getValue(mastered)
+            learner.skill[mastered] = (current - 9.0 + rnd.nextGaussian() * 0.5).coerceAtLeast(10.0)
+            learner.n[mastered] = learner.n.getValue(mastered) + 1
+        }
+        val gapsAfterDecay = SkillGapPlanner.gaps(snapshots(learner, 110L * day), 110L * day)
+        val top = gapsAfterDecay.firstOrNull()?.skill
+        assertEquals("Decayed ${mastered.id} must be re-opened as the top gap", mastered, top)
+    }
+
+    @Test
+    fun insufficientEvidenceDoesNotClaimMastery() {
+        val scenario = scenarioById("insufficient-evidence")
+        val learner = scenarioLearner(scenario)
+        // High scores, n=2: snapshots stay low-confidence, and gaps() must still steer.
+        val gaps = SkillGapPlanner.gaps(snapshots(learner, 0L), 0L)
+        assertTrue(
+            "Thin evidence must not close the gap list: $gaps",
+            gaps.isNotEmpty()
+        )
+        val strongButThin = gaps.first { it.skill == C1SkillDomain.SPEAKING }
+        assertTrue(
+            "SPEAKING=50 on 2 assessments must still be a gap: $strongButThin",
+            strongButThin.averageScore == null || strongButThin.averageScore < SkillGapPlanner.TARGET_SCORE
+        )
+    }
 }

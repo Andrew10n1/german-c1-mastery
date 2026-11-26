@@ -2,6 +2,21 @@
 
 **Status: PARTIAL-DEVICE.** A bounded automated run was completed on one physical phone on 25 Nov 2026. Manual checks below remain pending unless explicitly noted.
 
+## Workspace verification status — 26 Nov 2026
+
+This repo's QA gates were executed in a headless Linux workspace (no display, no physical or
+emulated device): SDK 36, build-tools 36.0.0, NDK, CMake 3.22.1 installed from scratch;
+Gradle 9.3.1 wrapper; JVM toolchain provisioned. In this environment:
+
+- `:app:testDebugUnitTest` is runnable and green (769 tests, 0 failures).
+  `:macrobenchmark:assembleBenchmark` is runnable but still fails at R8 (missing classes in
+  the minified benchmark variant; see `docs/changes/2026-11-26-qa-roadmap-execution.md` §5).
+- `connectedDebugAndroidTest`, `:app:connectedBenchmarkAndroidTest` (the macrobenchmark
+  measurement itself) and every `PENDING-DEVICE` row below require hardware/emulator and
+  remain pending. No device row above was silently marked done.
+- Baseline benchmark collection (`docs/qa/benchmark-baselines/`) still needs a real device run
+  of the macrobenchmark module, which first needs its R8 gate fixed.
+
 Run on at least one current Android phone and one smaller-screen device. Record the device model, Android version, app build, date, and pass/fail notes for every row.
 
 | Screen / flow | Checks to perform | Result |

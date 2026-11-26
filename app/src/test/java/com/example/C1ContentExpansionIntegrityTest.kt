@@ -565,4 +565,83 @@ class C1ContentExpansionIntegrityTest {
         val ext = bundle.getJSONArray("externalListeningSources")
         assertTrue("externalListeningSources must stay available for source merging", ext.length() >= 1)
     }
+
+    private fun repoDoc(path: String): org.json.JSONObject {
+        val candidates = listOf(java.io.File("../$path"), java.io.File(path))
+        val file = candidates.firstOrNull { it.isFile }
+            ?: error("$path not found in ${candidates.map { it.absolutePath }}")
+        return org.json.JSONObject(file.readText())
+    }
+
+    /** The 46-unit audit sweep must stay complete: one record per curriculum unit, all 7 dimensions. */
+    @Test
+    fun contentQualityUnitAuditCoversEveryCurriculumUnit() {
+        val curriculum = asset("c1_curriculum_map.json")
+        val unitIds = curriculum.getJSONObject("units").keys().asSequence().toSet()
+        assertTrue("Curriculum map must have 46 units", unitIds.size == 46)
+        val audit = repoDoc("docs/qa/content-quality-unit-audit.json")
+        val audited = audit.getJSONObject("units").keys().asSequence().toSet()
+        assertEquals("Audit must cover exactly the curriculum units", unitIds, audited)
+        val dims = audit.getJSONArray("auditDimensions")
+        assertTrue("Audit must check all 7 quality dimensions", dims.length() >= 7)
+        for (unitId in audited) {
+            val record = audit.getJSONObject("units").getJSONObject(unitId)
+            val status = record.getJSONObject("dimensionStatus")
+            assertEquals("All dimensions must be present for $unitId", dims.length(), status.length())
+            for (dimKey in status.keys()) {
+                val value = status.getString(dimKey)
+                assertTrue(
+                    "Unknown status '$value' on $unitId/$dimKey",
+                    value in setOf("unverified", "pass", "fail", "quarantined")
+                )
+            }
+            assertTrue("No structural check may fail on $unitId", record.getJSONObject("structuralChecks").let { sc ->
+                sc.keys().asSequence().all { sc.getBoolean(it) }
+            })
+        }
+        assertEquals("structuraCheckFailures list must match records", 0, audit.getJSONArray("structuralCheckFailures").length())
+    }
+
+    /** Schema-v2 learner scenarios must stay loadable and use only real C1SkillDomain ids. */
+    @Test
+    fun learnerScenarioProfilesUseCurrentSkillDomainIds() {
+        val domains = com.example.domain.model.C1SkillDomain.entries.map { it.id }.toSet()
+        val root = repoDoc("docs/qa/learner-scenarios.json")
+        assertTrue("Schema v2 required for the 10-profile matrix", root.getInt("schemaVersion") >= 2)
+        val scenarios = root.getJSONArray("scenarios")
+        assertTrue("QA_PROGRAM.md requires 10+ profiles, found ${scenarios.length()}", scenarios.length() >= 10)
+        for (i in 0 until scenarios.length()) {
+            val scenario = scenarios.getJSONObject(i)
+            val skills = scenario.getJSONObject("skills")
+            val keys = skills.keys().asSequence().toSet()
+            val requiresSkills = scenario.getString("id") != "new-learner-unknown"
+            if (requiresSkills) {
+                assertTrue("Profile ${scenario.getString("id")} has no skills", keys.isNotEmpty())
+            }
+            keys.forEach { key ->
+                assertTrue("Profile ${scenario.getString("id")} uses unknown skill '$key'", key in domains)
+            }
+        }
+    }
+
+    /** The AI evaluator benchmark must stay at scale with every case marked unreviewed until a teacher signs it. */
+    @Test
+    fun aiEvaluationCasesStayScaledAndHonestAboutReviewStatus() {
+        val root = repoDoc("docs/qa/ai-evaluation-cases.json")
+        val cases = root.getJSONArray("cases")
+        assertTrue("QA_PROGRAM.md requires 100+ cases, found ${cases.length()}", cases.length() >= 100)
+        val categories = root.getJSONObject("categories")
+        assertEquals("7 skill categories required", 7, categories.length())
+        for (categoryKey in categories.keys()) {
+            assertTrue("Category $categoryKey must keep at least 10 cases", categories.getInt(categoryKey) >= 10)
+        }
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            assertTrue("Case ${c.getString("id")} missing reviewFocus", c.optString("reviewFocus").isNotBlank())
+            assertTrue(
+                "Case ${c.getString("id")} must stay unreviewed until a teacher signs it",
+                c.getString("reviewStatus") == "unreviewed"
+            )
+        }
+    }
 }

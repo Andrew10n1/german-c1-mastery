@@ -17,10 +17,13 @@ android {
   buildTypes {
     create("benchmark") {
       isDebuggable = true
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     }
   }
 }
 
 dependencies {
-  androidTestImplementation("androidx.benchmark:benchmark-macro-junit4:1.5.0")
+  implementation("androidx.benchmark:benchmark-macro-junit4:1.5.0")
 }

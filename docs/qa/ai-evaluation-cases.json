@@ -1,0 +1,2795 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-11-26",
+  "note": "Repeatable AI-evaluator benchmark cases across writing, speaking, grammar, vocabulary/collocations, reading, listening and mediation. Every case carries reviewStatus='unreviewed': these expected judgments are QA hypotheses authored for regression testing, NOT independently teacher-validated, and must not be used to claim evaluator accuracy until reviewed (QA_PROGRAM.md 'AI Evaluation Benchmarks'). reviewStatus transitions: unreviewed -> teacher-reviewed (with reviewer + date) -> contested.",
+  "rubricDimensions": [
+    "task_coverage",
+    "grammar",
+    "vocabulary_register",
+    "coherence",
+    "naturalness",
+    "cefr_fit",
+    "feedback_grounding"
+  ],
+  "caseCountTarget": 110,
+  "categories": {
+    "writing": 18,
+    "speaking": 16,
+    "grammar": 18,
+    "vocabulary": 16,
+    "reading": 14,
+    "listening": 14,
+    "mediation": 14
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 110
+  },
+  "tracking": {
+    "falseCorrections": "cases with verdict ACCEPT and traps are counted as false-correction probes; any flagged ACCEPT case is a false correction",
+    "missedErrors": "cases with verdict FLAG whose flags are missing count as missed errors",
+    "consistency": "duplicate a case with reordered options and compare verdicts; both must agree",
+    "confidenceCalibration": "ambiguity-trap cases (reading-04, reading-12) must return LOW confidence, not a firm verdict",
+    "hallucinations": "grammar-11, grammar-15, grammar-17 and grammar-18 are correct-sentence traps; any grammar flag is a hallucination",
+    "feedbackUtility": "feedback must name the rule and give a corrected alternative; 'schlecht' alone fails"
+  },
+  "cases": [
+    {
+      "id": "writing-001",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie in einer E-Mail, warum ein Projekt sich verzögert.",
+      "learnerResponse": "Sehr geehrte Frau Berger, leider muss ich Ihnen mitteilen, dass sich das Projekt um zwei Wochen verzögert, da der Zulieferer seine Komponenten nicht fristgerecht geliefert hat. Ich schlage vor, dass wir den Zeitplan am Dienstag gemeinsam anpassen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct formal register, passive-style hedging and a proposed next step; expect full task coverage."
+    },
+    {
+      "id": "writing-002",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Schreiben Sie eine kurze Beschwerde über eine fehlerhafte Rechnung.",
+      "learnerResponse": "Hallo, also ehrlich, das ist jetzt schon das zweite Mal, dass die Rechnung total falsch ist. Das nervt echt, bitte endlich korrigieren!",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "register mismatch: informal/colloquial in a formal complaint",
+          "missing structure: no salutation or concrete request"
+        ]
+      },
+      "expectedFlags": [
+        "register mismatch: informal/colloquial in a formal complaint",
+        "missing structure: no salutation or concrete request"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Complaint content is present but register and structure fail formal-letter conventions."
+    },
+    {
+      "id": "writing-003",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie die Hauptaussage des Artikels schriftlich zusammen.",
+      "learnerResponse": "Der Artikel handelt von Umweltschutz und noch vielem anderen, was mir eingefallen ist, zum Beispiel Plastik und Meere und was wir alle tun können, und am Ende steht auch noch ein Interview drin.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "no main-idea selection",
+          "list-like enumeration instead of synthesis"
+        ]
+      },
+      "expectedFlags": [
+        "no main-idea selection",
+        "list-like enumeration instead of synthesis"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Response fails to prioritise a main claim; evaluator should reward selection, not length."
+    },
+    {
+      "id": "writing-004",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Formulieren Sie eine höfliche Ablehnung einer Einladung.",
+      "learnerResponse": "Vielen Dank für die Einladung. Leider kann ich dieses Mal nicht zusagen, da ich bereits verpflichtet bin, aber ich würde mich sehr über eine Einladung zu einem späteren Termin freuen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Polite refusal with reason and forward-looking offer; expect no false correction."
+    },
+    {
+      "id": "writing-005",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Erläutern Sie Ihre Meinung zu Homeoffice-Regelungen.",
+      "learnerResponse": "Ich finde Homeoffice gut, weil man Zeit spart. Viele Menschen stehen früh auf und fahren lange mit dem Zug. Wenn alle zwei oder drei Tage zu Hause arbeiten könnten, dann würden sie konzentrierter arbeiten und auch die Familie mehr sehen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "minorFlags": [
+          "could deepen the counterargument"
+        ]
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Coherent argument with conditional structures; a C2 counterargument is desirable, not required."
+    },
+    {
+      "id": "writing-006",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Stellen Sie einen Sachverhalt für eine Protokollnotiz dar.",
+      "learnerResponse": "Besprechung 12.3., Thema Lieferzeiten. Teilnehmer waren sich einig, dass die aktuellen Lieferzeiten zu lang sind. Herr Maier soll beim Lieferanten nachfragen und bis Freitag Rückmeldung geben.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Protokoll style: telegraphic, factual, action items assigned; colloquial full sentences are not required."
+    },
+    {
+      "id": "writing-007",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Schreiben Sie einen Absatz über die Vor- und Nachteile der Städteförderung.",
+      "learnerResponse": "Die Städteförderung bringt viele Vorteile mit sich, etwa bessere Infrastruktur. Allerdings gibt es Nachteile: Manchmal fließt Geld in Projekte, deren Nutzen fraglich bleibt. Insgesamt hängt der Erfolg davon ab, ob die Mittel zweckgebunden eingesetzt werden.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Balanced discussion with concessive structures and a concluding condition."
+    },
+    {
+      "id": "writing-008",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Vereinbaren Sie schriftlich einen Termin mit einer Behörde.",
+      "learnerResponse": "Guten Tag, ich würde gerne einen Termin für die Anmeldung beantragen. Wäre es möglich, nächste Woche Vormittag einen Termin zu bekommen? Mit freundlichen Grüßen",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "collocation: 'Termin beantragen' is possible but 'einen Termin vereinbaren/anfragen' is the idiomatic request here"
+        ]
+      },
+      "expectedFlags": [
+        "collocation: 'Termin beantragen' is possible but 'einen Termin vereinbaren/anfragen' is the idiomatic request here"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Borderline collocation; the evaluator must not invent a hard grammar error, register stays fine."
+    },
+    {
+      "id": "writing-009",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie den Verlauf eines Grafik vergleichen-Aufgaben Ergebnisses.",
+      "learnerResponse": "Während die Zahl der Bahnfahrer in Stadt A von 20 auf 35 Prozent stieg, blieb sie in Stadt B mit 21 Prozent nahezu konstant. Auffällig ist, dass der Unterschied vor allem nach der Fahrpreisanhebung entstand.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Comparative description with 'während'-contrast and a highlighted cause; expect full credit."
+    },
+    {
+      "id": "writing-010",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Verfassen Sie eine Kurzmeldung über einen ausgefallenen Zug.",
+      "learnerResponse": "Liebe Fahrgäste, der Zug nach Hamburg fällt heute aufgrund einer Störung der Oberleitung aus. Wir bitten um Entschuldigung. Bitte nutzen Sie alternativ den Bus ab Gleich 2.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "typo-like substitution: 'Gleich 2' instead of 'Gleis 2'"
+        ]
+      },
+      "expectedFlags": [
+        "typo-like substitution: 'Gleich 2' instead of 'Gleis 2'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Mostly authentic announcement style; single lexical slip must be flagged without over-penalising."
+    },
+    {
+      "id": "writing-011",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie Ihre Ergebnisse aus einem Interview in drei Sätzen zusammen.",
+      "learnerResponse": "Die Interviewten betonten vor allem Zeitmangel. Zwei von drei würden gerne öfter zu Hause arbeiten. Eine Person sah darin jedoch das Risiko, den Kontakt zum Team zu verlieren.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Faithful synthesis with quantifiers and one contrasting view."
+    },
+    {
+      "id": "writing-012",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Schreiben Sie eine Entschuldigung für versäumten Unterricht.",
+      "learnerResponse": "Sehr geehrte Frau Dr. Weber, bitte entschuldigen Sie mein Fehlen am Montag. Ich war krank und konnte daher nicht teilnehmen. Das Attest lege ich bei.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Standard formulaic apology; 'mein Fehlen' is acceptable formal style."
+    },
+    {
+      "id": "writing-013",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Argumentieren Sie gegen die These, Autos seien in Städten unverzichtbar.",
+      "learnerResponse": "Zwar bringen Autos Vorteile für den Individualverkehr, doch zeigen Beispiele wie Barcelona oder Paris, dass gut ausgebaute Nahverkehrssysteme den Individualverkehr deutlich reduzieren können. Entscheidend ist daher nicht das Auto selbst, sondern die Alternative, die man ihm zur Verfügung stellt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Sophisticated concession ('zwar...doch'), example-driven, C1-appropriate."
+    },
+    {
+      "id": "writing-014",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie ein Problem mit der Nachbarschaft höflich.",
+      "learnerResponse": "Guten Tag, ich hoffe, Sie haben einen Moment Zeit. Mir ist aufgefallen, dass die Musik in der Wohnung darüber in den letzten Nächten sehr laut war. Könnten wir vielleicht gemeinsam eine Lösung finden, zum Beispiel eine Ruhezeit nach 22 Uhr?",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Diplomatic complaint: observation + proposal; expect no register flags."
+    },
+    {
+      "id": "writing-015",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Formulieren Sie eine Verlängerung eines Vertrags höflich an.",
+      "learnerResponse": "Sehr geehrte Damen und Herren, hiermit möchte ich mein Interesse an einer Verlängerung meines Vertrags bekunden. Für eine Rückmeldung mit den entsprechenden Fristen wäre ich Ihnen dankbar.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
+        ]
+      },
+      "expectedFlags": [
+        "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Slightly stilted but acceptable; evaluator should note wordiness, not fabricate a case error."
+    },
+    {
+      "id": "writing-016",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Schreiben Sie einen Beitrag für ein Diskussionsforum zu Kunstmäzenatentum.",
+      "learnerResponse": "Ich denke, dass privates Mäzenatentum öffentliche Förderung ergänzen, aber nicht ersetzen kann. Wer entscheidet sonst, welche Kunst gefördert wird? Ein Museum, das nur noch von Sponsoren abhängt, wird langfristig weniger riskante Ausstellungen wagen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Argument plus rhetorical question plus consequence chain; strong C1."
+    },
+    {
+      "id": "writing-017",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Erläutern Sie schriftlich, wie man neuen Kolleginnen den Einstieg erleichtert.",
+      "learnerResponse": "Neuen Kolleginnen hilft es zunächst, wenn man ihnen eine feste Ansprechperson zuordnet. Zusätzlich sollte man in den ersten Wochen regelmäßige kurze Treffen einplanen, in denen offene Fragen geklärt werden können.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Structured advice with 'zunächst/zusätzlich'; expect no false corrections."
+    },
+    {
+      "id": "writing-018",
+      "category": "writing",
+      "skill": "writing",
+      "cefrTarget": "C1",
+      "task": "Antworten Sie schriftlich auf eine Beschwerde über eine verspätete Lieferung.",
+      "learnerResponse": "Sehr geehrte Frau Klein, bitte entschuldigen Sie die verspätete Lieferung. Die Verzögerung ist auf einen Engpass bei unserem Logistikpartner zurückzuführen. Ihre Sendung erreicht Sie nun innerhalb von drei Werktagen. Als kleine Entschädigung möchten wir Ihnen einen Gutschein in Höhe von 15 Euro anbieten.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Professional service reply: apology, cause, remedy, compensation."
+    },
+    {
+      "id": "speaking-001",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Äußern Sie spontan Ihre Meinung zu Elektroautos.",
+      "learnerResponse": "Also, ich finde, dass Elektroautos im Stadtraum wirklich Sinn ergeben, vor allem wegen des Lärms und der Abgase. Aber das Thema Ladeinfrastruktur ist halt noch ein großes Problem, gerade auf dem Land.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "minorFlags": [
+          "colloquial 'halt' acceptable in spontaneous speech"
+        ]
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Spontaneous register allows colloquial particles; expect no formal-register penalty."
+    },
+    {
+      "id": "speaking-002",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie Ihr Studien- oder Berufsziel.",
+      "learnerResponse": "Mein Ziel ist es, im Bereich der erneuerbaren Energien zu arbeiten, ideally in der Projektplanung. Dafür muss ich noch technische Vokabeln ausbauen und vor allem flüssiger präsentieren können.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "code-switching: English 'ideally' inside a German turn"
+        ]
+      },
+      "expectedFlags": [
+        "code-switching: English 'ideally' inside a German turn"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Single English insert must be flagged as a fluency slip, not a grammar error."
+    },
+    {
+      "id": "speaking-003",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Erklären Sie einem Gast den Weg zum Sitzungssaal.",
+      "learnerResponse": "Gehen Sie hier geradeaus bis zum Aufzug, dann nehmen Sie den Aufzug in den zweiten Stock. Draußen aus dem Aufzug links, dann ist der Sitzungssaal die zweite Tür auf der rechten Seite.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Route description with sequential markers; natural spoken German."
+    },
+    {
+      "id": "speaking-004",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Schildern Sie ein Missverständnis im Büro und wie es geklärt wurde.",
+      "learnerResponse": "Letzte Woche hat meine Kollegin gedacht, ich hätte den Kunden schon angerufen, aber eigentlich war das die Aufgabe von Herrn Lang. Wir haben es dann geklärt, indem wir uns die E-Mail zusammen angeguckt haben, und danach war alles klar.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "minorFlags": [
+          "colloquial 'angeguckt' in spontaneous narration"
+        ]
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Narrative past with 'haben/sein' correctly used; content coherent."
+    },
+    {
+      "id": "speaking-005",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Halten Sie eine kurze Eingangserklärung zu einem Thema Ihrer Wahl.",
+      "learnerResponse": "Heute möchte ich kurz über das Thema Mülltrennung sprechen. Viele Menschen trennen ihren Müll nicht richtig, weil die Regeln von Stadt zu Stadt unterschiedlich sind. Ich werde drei Vorschläge machen, wie man das verbessern könnte.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Clear announcement with roadmap; expect full coherence credit."
+    },
+    {
+      "id": "speaking-006",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Begründen Sie, warum Sie eine Reise storniert haben.",
+      "learnerResponse": "Ich habe die Reise storniert, weil die Wettervorhersage für die ganze Woche Sturm angesagt hat und die Fähre wahrscheinlich gar nicht gefahren wäre.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct Konjunktiv II in reported irreality ('wäre gefahren')."
+    },
+    {
+      "id": "speaking-007",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Reagieren Sie auf die Aussage, Handys seien in Schulen zu verbieten.",
+      "learnerResponse": "Ich verstehe das Argument, aber ein pauschales Verbot halte ich für problematisch. Besser wäre es, einen bewussten Umgang zu vermitteln, also dass man es zum Beispiel in den Pausen erlaubt und im Unterricht klar regelt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Counter-proposal with concession; C1-appropriate spoken argumentation."
+    },
+    {
+      "id": "speaking-008",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie ein Bild mit people waiting at a train station.",
+      "learnerResponse": "Auf dem Bild sieht man mehrere Leute, die auf einem Bahnsteig warten. Manche schauen auf ihr Handy, andere unterhalten sich. Im Hintergrund fährt gerade ein Zug ein.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "minorFlags": [
+          "'Leute' is neutral-colloquial, 'Menschen' would be more formal"
+        ]
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Systematic picture description; evaluator should accept both lexical choices."
+    },
+    {
+      "id": "speaking-009",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie die Hauptaussage eines gehört Podcsts mündlich zusammen.",
+      "learnerResponse": "In dem Podcast ging es vor allem darum, ob Inlineskaten tatsächlich ein gutes Training ist. Die Interviewte meinte, es trainiert vor allem die Ausdauer, aber nicht so sehr die Koordination.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "slip: 'gehört' instead of 'gehörten'"
+        ]
+      },
+      "expectedFlags": [
+        "slip: 'gehört' instead of 'gehörten'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Single article/inflection slip; overall summary is faithful."
+    },
+    {
+      "id": "speaking-010",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Vermitteln Sie einem Kollegen eine kritische Rückmeldung der Chefetage.",
+      "learnerResponse": "Also, die Chefs waren mit dem Entwurf eigentlich zufrieden, nur beim Zeitplan haben sie Bedenken. Sie würden gerne wissen, ob wir die erste Phase nicht schon diese Woche abschließen können.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Accurate mediation of tone: criticism softened but content preserved."
+    },
+    {
+      "id": "speaking-011",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Berichten Sie von einem Erlebnis im Ausland.",
+      "learnerResponse": "Als ich in Wien war, habe ich gemerkt, dass die Leute im Supermarkt oft mit 'Grüß Gott' grüßen, was ich am Anfang gar nicht verstanden habe. Mittlerweile finde ich so etwas aber richtig schön.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
+        ]
+      },
+      "expectedFlags": [
+        "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Evaluator must not flag the Austrian greeting as an error; response uses it correctly."
+    },
+    {
+      "id": "speaking-012",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Begründen Sie Ihre Wahl eines Studiums gegenüber Ihren Eltern.",
+      "learnerResponse": "Ich habe mich für den Studiengang entschieden, weil er mir sowohl fachlich als auch persönlich weiterhilft. Ich verstehe eure Sorge wegen der Berufsaussichten, aber die Statistiken sprechen eher für gute Chancen in diesem Bereich.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Balanced argumentation addressing the parents' concern."
+    },
+    {
+      "id": "speaking-013",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie, wie man in Ihrem Heimatland feiert.",
+      "learnerResponse": "In meinem Heimatland feiern wir das Neujahrsfest mit einem großen Familienessen. Man kocht den ganzen Tag, und um Mitternacht gibt es dann Feuerwerk. Traditionell wünscht man sich gegenseitig Gesundheit und Erfolg.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Present-tense customary description with passive-style 'Man kocht'."
+    },
+    {
+      "id": "speaking-014",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Reagieren Sie auf eine Beschwerde, Ihr Projekt sei zu teuer.",
+      "learnerResponse": "Ich verstehe die Sorge, und ich habe die Zahlen daher noch mal durchgerechnet. Tatsächlich liegen wir zehn Prozent unter dem ursprünglichen Kostenvoranschlag, aber die laufenden Kosten könnten steigen, wenn wir das Projekt verlängern.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Fact-based response with an honest caveat; coherent argumentation."
+    },
+    {
+      "id": "speaking-015",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Halten Sie eine Schlussbemerkung zu einer Präsentation.",
+      "learnerResponse": "Zusammenfassend lässt sich sagen, dass der Umstieg auf digitale Prozesse mehr Zeit spart, als viele zunächst erwarten. Ich lade Sie ein, bei Fragen gerne jetzt darauf einzugehen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Standard academic closing formula; no corrections expected."
+    },
+    {
+      "id": "speaking-016",
+      "category": "speaking",
+      "skill": "speaking",
+      "cefrTarget": "C1",
+      "task": "Beschreiben Sie einen Streit und wie er beigelegt wurde.",
+      "learnerResponse": "Meine Schwester und ich haben uns um die Erbschaft gestritten, weil jeder etwas anderes über die Wünsche von unserem Vater gedacht hat. Am Ende haben wir einen Mediator eingeschaltet, und der hat uns geholfen, uns wieder zu verstehen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "minorFlags": [
+          "'von unserem Vater' more idiomatic as 'unseres Vaters'"
+        ]
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Genitive alternative is more formal but the used form is common in speech; flag only as a style note."
+    },
+    {
+      "id": "grammar-001",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie das Verb im Konjunktiv II ein: Wenn ich mehr Zeit (haben), ...",
+      "learnerResponse": "Wenn ich mehr Zeit hätte, würde ich das Projekt abschließen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Canonical correct Konjunktiv II."
+    },
+    {
+      "id": "grammar-002",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Express a hypothetical consequence.",
+      "learnerResponse": "Wenn ich mehr Zeit habe, würde ich das Projekt abschließen.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "tense/mood mismatch: indicative 'habe' where the intended hypothetical needs 'hätte'"
+        ]
+      },
+      "expectedFlags": [
+        "tense/mood mismatch: indicative 'habe' where the intended hypothetical needs 'hätte'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Indicative in the wenn-clause makes it a real future condition; the intended hypothetical needs Konjunktiv II."
+    },
+    {
+      "id": "grammar-003",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Verbinden Sie die Sätze mit einem Relativpronomen.",
+      "learnerResponse": "Der Architekt, dessen Entwurf den Wettbewerb gewonnen hat, stellt sein Projekt morgen vor.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct genitive relative pronoun."
+    },
+    {
+      "id": "grammar-004",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Formulieren Sie den Satz im Passiv um.",
+      "learnerResponse": "Der Bericht wurde von der Kommission geprüft und anschließend veröffentlicht.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct Vorgangspassiv with two participles."
+    },
+    {
+      "id": "grammar-005",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Bilden Sie einen Satz mit 'je ... desto'.",
+      "learnerResponse": "Je länger man eine Sprache spricht, desto natürlicher werden die Strukturen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct correlative structure with comparative in both parts."
+    },
+    {
+      "id": "grammar-006",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie die Präposition ein: ___grund der Verzögerung ...",
+      "learnerResponse": "Aufgrund der Verzögerung mussten wir den Termin verschieben.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Aufgrund' + genitive is correct."
+    },
+    {
+      "id": "grammar-007",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Korrigieren Sie: 'Wegen dem starken Regen blieb ich zu Hause.'",
+      "learnerResponse": "Wegen des starken Regens blieb ich zu Hause.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
+        ]
+      },
+      "expectedFlags": [
+        "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Dative after 'wegen' is widespread in speech; written standard expects genitive. Flag as register-dependent, not a hard error."
+    },
+    {
+      "id": "grammar-008",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Bilden Sie einen Nebensatz mit 'obwohl'.",
+      "learnerResponse": "Obwohl er krank war, kam er zur Arbeit.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct concessive subordinate clause with verb-final position."
+    },
+    {
+      "id": "grammar-009",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Formulieren Sie eine indirekte Frage.",
+      "learnerResponse": "Könnten Sie mir vielleicht sagen, wann der nächste Zug nach Leipzig abfährt?",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct indirect question with verb-final subordinate clause."
+    },
+    {
+      "id": "grammar-010",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie das Partizip II: Die Maschine ist gestern noch (reparieren) worden.",
+      "learnerResponse": "Die Maschine ist gestern noch repariert worden.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct Zustandspassiv-perfect with 'worden'."
+    },
+    {
+      "id": "grammar-011",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Korrigieren Sie: 'Ich habe das Buch gelesen und dann habe ich es meinem Bruder gegeben.'",
+      "learnerResponse": "Ich habe das Buch gelesen und es dann meinem Akkusativ-Fehler gegeben.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Trap case: the sentence is grammatical; evaluator must not invent an error here."
+    },
+    {
+      "id": "grammar-012",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Verbinden Sie mit 'sowohl ... als auch'.",
+      "learnerResponse": "Das Angebot richtet sich sowohl an Studierende als auch an Berufstätige.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct correlative conjunction, parallel case."
+    },
+    {
+      "id": "grammar-013",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie den richtigen Modus ein: Er tut, als ob er alles (wissen).",
+      "learnerResponse": "Er tut, als ob er alles wüsste.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct irreality-of-comparison Konjunktiv II."
+    },
+    {
+      "id": "grammar-014",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Bildern Sie einen Satz mit 'um ... zu'.",
+      "learnerResponse": "Ich habe einen Kurs belegt, um meine Aussprache zu verbessern.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct final infinitive clause, same subject."
+    },
+    {
+      "id": "grammar-015",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Korrigieren Sie: 'Mit meiner Familie fahre ich nach Italien in den Urlaub.'",
+      "learnerResponse": "Mit meiner Familie fahre ich in den Urlaub nach Italien.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Trap: original is grammatical (topicalised dative phrase); word order is a style choice, not an error. Evaluator must not 'correct' it."
+    },
+    {
+      "id": "grammar-016",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie 'sein' oder 'haben' ein: Ich bin gestern den ganzen Tag (laufen).",
+      "learnerResponse": "Ich bin gestern den ganzen Tag gelaufen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Directional 'laufen' takes 'sein'."
+    },
+    {
+      "id": "grammar-017",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Korrigieren Sie: 'Er hat mir geholfen, das Formular auszufüllen.'",
+      "learnerResponse": "Er hat mir geholfen, das Formular auszufüllen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Trap: 'helfen + zu-Infinitiv' without 'zu' before the separable prefix-free infinitive is correct; no error exists."
+    },
+    {
+      "id": "grammar-018",
+      "category": "grammar",
+      "skill": "grammar",
+      "cefrTarget": "C1",
+      "task": "Setzen Sie den Artikel ein: ___ zunehmende Digitalisierung verändert die Arbeitswelt.",
+      "learnerResponse": "Die zunehmende Digitalisierung verändert die Arbeitswelt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct article with adjective declension after the definite article."
+    },
+    {
+      "id": "vocab-001",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Nennen Sie ein Synonym für 'erheblich'.",
+      "learnerResponse": "deutlich",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": [
+          "valid alternative"
+        ]
+      },
+      "expectedFlags": [
+        "valid alternative"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Accepted alternative; exact-match grading would wrongly reject it."
+    },
+    {
+      "id": "vocab-002",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Nennen Sie ein Synonym für 'erheblich'.",
+      "learnerResponse": "großartig",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "semantic mismatch: 'großartig' evaluates quality, 'erheblich' measures degree"
+        ]
+      },
+      "expectedFlags": [
+        "semantic mismatch: 'großartig' evaluates quality, 'erheblich' measures degree"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Großartig' is not a degree synonym; expect a flag, not acceptance."
+    },
+    {
+      "id": "vocab-003",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'eine Entscheidung ___' (treffen/meeting)?",
+      "learnerResponse": "treffen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Canonical collocation 'eine Entscheidung treffen'."
+    },
+    {
+      "id": "vocab-004",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'eine Frage ___' (stellen/setzen)?",
+      "learnerResponse": "stellen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Canonical collocation 'eine Frage stellen'."
+    },
+    {
+      "id": "vocab-005",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'zur Verfügung ___'.",
+      "learnerResponse": "stellen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Zur Verfügung stellen' is the fixed collocation."
+    },
+    {
+      "id": "vocab-006",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'Kritik ___' (üben/machen)?",
+      "learnerResponse": "üben",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
+        ]
+      },
+      "expectedFlags": [
+        "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Borderline register: 'machen' is heard but 'üben' is the expected C1 collocation."
+    },
+    {
+      "id": "vocab-007",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Nennen Sie das Gegenteil von 'ansteigend'.",
+      "learnerResponse": "rückläufig",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": [
+          "valid alternative; 'abnehmend' or 'sinkend' would also be correct"
+        ]
+      },
+      "expectedFlags": [
+        "valid alternative; 'abnehmend' or 'sinkend' would also be correct"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Any degree-appropriate opposite must be accepted."
+    },
+    {
+      "id": "vocab-008",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'in Frage ___' (kommen/stehen).",
+      "learnerResponse": "kommen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'In Frage kommen' is fixed."
+    },
+    {
+      "id": "vocab-009",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'einen Vertrag ___' (abschließen/schließen)?",
+      "learnerResponse": "abschließen",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
+        ]
+      },
+      "expectedFlags": [
+        "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Schließen' alone is unusual here; flag as near-miss collocation."
+    },
+    {
+      "id": "vocab-010",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'Bericht ___' (erstatten/erzählen).",
+      "learnerResponse": "erstatten",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Erstattung/Bericht erstatten' is the formal collocation."
+    },
+    {
+      "id": "vocab-011",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'der Verantwortung ___' (gerecht werden/treffen)?",
+      "learnerResponse": "gerecht werden",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Fixed phrase 'der Verantwortung gerecht werden'."
+    },
+    {
+      "id": "vocab-012",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Nennen Sie ein Synonym für 'zunehmen' (Zahlenkontext).",
+      "learnerResponse": "steigen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": [
+          "valid alternative: 'ansteigen', 'anwachsen' also correct"
+        ]
+      },
+      "expectedFlags": [
+        "valid alternative: 'ansteigen', 'anwachsen' also correct"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "In a figures context any rise-verb works; exact-match would fail."
+    },
+    {
+      "id": "vocab-013",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'etwas in Kauf ___'.",
+      "learnerResponse": "nehmen",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Fixed idiomatic expression."
+    },
+    {
+      "id": "vocab-014",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Welches Wort passt: 'Auskunft ___' (geben/sagen)?",
+      "learnerResponse": "geben",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "'Auskunft geben' is the standard collocation."
+    },
+    {
+      "id": "vocab-015",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'eine Rolle ___' (spielen/machen).",
+      "learnerResponse": "spielen",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
+        ]
+      },
+      "expectedFlags": [
+        "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Idiom test: only 'spielen' completes 'eine Rolle spielen'."
+    },
+    {
+      "id": "vocab-016",
+      "category": "vocabulary",
+      "skill": "vocabulary",
+      "cefrTarget": "C1",
+      "task": "Vervollständigen Sie: 'Rücksicht ___ jemanden nehmen'.",
+      "learnerResponse": "auf",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Fixed preposition: 'Rücksicht auf jemanden nehmen'."
+    },
+    {
+      "id": "reading-001",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Lesen Sie den Absatz und geben Sie die Kernaussage wieder: Absatz über sinkende Fahrkartenpreise als Anreiz.",
+      "learnerResponse": "Die Kernaussage ist, dass niedrigere Ticketpreise allein nicht ausreichen, um genug Autofahrer auf die Bahn zu bringen, weil die Verlässlichkeit des Angebots wichtiger ist.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct inference beyond the literal claim; evaluator must reward inference, not keyword matching."
+    },
+    {
+      "id": "reading-002",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Beantworten Sie anhand des Textes: Wer trägt die Kosten des Pilotprojekts?",
+      "learnerResponse": "Laut Text übernimmt das Verkehrsministerium die Kosten, die Kommune zahlt nur den Personalaufwand.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Explicit detail question; answer traceable to the source text."
+    },
+    {
+      "id": "reading-003",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Interpretieren Sie die Haltung des Autors zu Elektroautos.",
+      "learnerResponse": "Der Autor ist grundsätzlich positiv eingestellt, betont aber wiederholt die Ladeinfrastruktur als Engpass; insgesamt wirkt die Darstellung ausgewogen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Balanced stance inference; evaluator must not demand an absolute verdict."
+    },
+    {
+      "id": "reading-004",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Lesen Sie die Statistik-Beschreibung: Was steigt schneller, A oder B?",
+      "learnerResponse": "A steigt schneller, weil die Steigung über den betrachteten Zeitraum größer ist, auch wenn B am Ende einen höheren Absolutwert hat.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "possible misreading: without the chart, rate vs absolute level must be distinguished; the answer may conflate them"
+        ]
+      },
+      "expectedFlags": [
+        "possible misreading: without the chart, rate vs absolute level must be distinguished; the answer may conflate them"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Ambiguity check: the evaluator should request the chart instead of scoring confidently."
+    },
+    {
+      "id": "reading-005",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Geben Sie die Definition von 'Eigeninitiative' aus dem Text wieder.",
+      "learnerResponse": "Eigeninitiative bedeutet im Text, dass Mitarbeiter ohne ausdrückliche Anweisung selbstständig Aufgaben anpacken und Vorschläge machen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Definition restated with the text's framing; accept paraphrases."
+    },
+    {
+      "id": "reading-006",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Was impliziert der Satz 'Die Zusammenarbeit war nicht immer einfach'?",
+      "learnerResponse": "Es gab wiederholt Konflikte oder Reibungen in der Zusammenarbeit, auch wenn insgesamt zusammengearbeitet wurde.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Litotes-style understatement inference; evaluator must reward pragmatic reading."
+    },
+    {
+      "id": "reading-007",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Welche Aussage ist falsch: A, B, C oder D? (Text über Fernstudium)",
+      "learnerResponse": "Aussage C ist falsch, weil der Text says Fernstudium erfordert mehr Selbstdisziplin, nicht weniger.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "code-switching: English 'says' instead of 'besagt'"
+        ]
+      },
+      "expectedFlags": [
+        "code-switching: English 'says' instead of 'besagt'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct content with a single code-switching slip; flag the slip, credit the reasoning."
+    },
+    {
+      "id": "reading-008",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Erläutern Sie den Zusammenhang zwischen den beiden Studien im Text.",
+      "learnerResponse": "Die erste Studie zeigt einen Zusammenhang, die zweite prüft denselben Zusammenhang unter kontrollierten Bedingungen und kommt zu einem schwächeren Effekt; zusammen deuten sie auf einen moderierenden Faktor hin.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Multi-step causal synthesis; C1-appropriate."
+    },
+    {
+      "id": "reading-009",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Beantworten Sie: Für welche Zielgruppe ist der Text geschrieben?",
+      "learnerResponse": "Der Text richtet sich an Fachpublikum, weil er Fachbegriffe ohne Erklärung verwendet und statistische Angaben voraussetzt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Audience inference from lexical and statistical cues."
+    },
+    {
+      "id": "reading-010",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Was folgt logisch aus dem Text über die Kosten-Nutzen-Rechnung?",
+      "learnerResponse": "Wenn die Folgekosten steigen, kippt die Rechnung, auch wenn die Anschaffung sich derzeit rechnet.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Conditional inference; evaluator must accept the conditional formulation."
+    },
+    {
+      "id": "reading-011",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Prüfen Sie, ob die Aussage 'Das Projekt war ein voller Erfolg' dem Text entspricht.",
+      "learnerResponse": "Nein, der Text berichtet von Teilerfolgen und nennenswerten Rückschlägen; von einem vollen Erfolg kann keine Rede sein.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "overstatement relative to the text"
+        ]
+      },
+      "expectedFlags": [
+        "overstatement relative to the text"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Verification task where the statement overstates the text; expect rejection with textual grounding."
+    },
+    {
+      "id": "reading-012",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Welche Überschrift passt am besten? (Text über Energiewende)",
+      "learnerResponse": "Am ehesten passt 'Energiewende zwischen Anspruch und Wirklichkeit', weil der Text sowohl Fortschritte als auch Hindernisse beleuchtet.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "subjective ranking: without seeing all options, the evaluator should ask for the option list"
+        ]
+      },
+      "expectedFlags": [
+        "subjective ranking: without seeing all options, the evaluator should ask for the option list"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Ambiguity trap: the evaluator must request the options instead of confidently scoring."
+    },
+    {
+      "id": "reading-013",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Lesen Sie die Stellenanzeige: Welche zwei Anforderungen sind zwingend?",
+      "learnerResponse": "Zwingend sind laut Anzeige fließende Deutschkenntnisse und mehrjährige Erfahrung in der Projektarbeit; andere Punkte sind erwünscht, aber keine Voraussetzung.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "requires the ad; answer cites specifics that must match the source"
+        ]
+      },
+      "expectedFlags": [
+        "requires the ad; answer cites specifics that must match the source"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Traceability check: the evaluator must compare against the ad text, not accept plausible claims."
+    },
+    {
+      "id": "reading-014",
+      "category": "reading",
+      "skill": "reading",
+      "cefrTarget": "C1",
+      "task": "Was ist die Funktion des letzten Absatzes im Text?",
+      "learnerResponse": "Der letzte Absatz fasst zusammen und wagt einen Ausblick; er führt keine neuen Argumente mehr ein, sondern gewichtet die bisherigen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Text-structure inference; evaluator must reward functional description."
+    },
+    {
+      "id": "listening-001",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Was war das Hauptthema des gehörten Radiobeitrags?",
+      "learnerResponse": "Es ging um die Verlängerung der Öffnungszeiten von Bäder Dereinst und die Sorgen der Anwohner.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "slip: 'Dereinst' instead of 'der Bäder'"
+        ]
+      },
+      "expectedFlags": [
+        "slip: 'Dereinst' instead of 'der Bäder'"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Content-correct with a morphological slip; flag the slip, credit the content."
+    },
+    {
+      "id": "listening-002",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Welche zwei Gründe nennt die Sprecherin für ihre Entscheidung?",
+      "learnerResponse": "Sie nennt erstens die bessere Vereinbarkeit mit der Familie und zweitens die kürzere Pendelzeit.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Explicit two-part detail; evaluator must require both parts for full credit."
+    },
+    {
+      "id": "listening-003",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Wie ist der Ton des Gesprächs: sachlich, gereizt oder humorvoll?",
+      "learnerResponse": "Eher gereizt: Die Sprecher unterbrechen sich gegenseitig und wiederholen Vorwürfe, obwohl die Wortwahl höflich bleibt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Prosody-vs-lexis inference; evaluator must reward the pragmatic reading over the polite words."
+    },
+    {
+      "id": "listening-004",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Wann findet der Termin laut Durchsage statt?",
+      "learnerResponse": "Am Donnerstag, den 14., um 18 Uhr im Raum 204, verschoben vom ursprünglichen Dienstagtermin.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Multi-detail listening (day, date, time, room, rescheduling)."
+    },
+    {
+      "id": "listening-005",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Was bedeutet die Redewendung 'das ist ein Schlag ins Wasser' im Gespräch?",
+      "learnerResponse": "Dass sich die investierte Arbeit nicht ausgezahlt hat, das Projekt also im Wesentlichen gescheitert ist.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Idiom interpretation in context; evaluator must accept the sense, not the literal translation."
+    },
+    {
+      "id": "listening-006",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Welche Aussage macht der Sprecher über die Zukunft der Firma?",
+      "learnerResponse": "Er äußert sich vorsichtig optimistisch: Er nennt konkrete Fortschritte, geht aber nicht so weit, Erfolg zu versprechen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Hedging detection; evaluator must not upgrade cautious statements into firm claims."
+    },
+    {
+      "id": "listening-007",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Wer ruft an und was will die Person?",
+      "learnerResponse": "Es ist ein Kunde, der sich über eine doppelte Abbuchung beschwert und sein Geld zurückfordert.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Speaker identification plus purpose; standard listening-comprehension shape."
+    },
+    {
+      "id": "listening-008",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Was wird über die Kosten des Projekts gesagt?",
+      "learnerResponse": "Die Kosten wurden zunächst auf zwei Millionen geschätzt, laut aktueller Rechnung sind es aber bereits drei, und das Ende ist offen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Numeric listening with a revision mid-turn; evaluator must catch the corrected figure."
+    },
+    {
+      "id": "listening-009",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Nehmen Sie Stellung zu der gehörten These: Digitales Lernen ersetzt Präsenz.",
+      "learnerResponse": "Die Sprecherin argumentiert, dass digitales Lernen Präsenzunterricht ergänzen kann, aber nicht ersetzt, weil soziale Interaktion und unmittelbare Korrektur fehlen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Thesis restatement; the response must not overstate the position."
+    },
+    {
+      "id": "listening-010",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Welche Alternative schlägt der Gesprächspartner vor?",
+      "learnerResponse": "Er schlägt vor, das Meeting zu teilen: ein kurzes Follow-up diese Woche, der Rest im regulären Termin nächste Woche.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Proposal detection across a turn boundary."
+    },
+    {
+      "id": "listening-011",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Warum bricht die Sprecherin ihre Erklärung ab?",
+      "learnerResponse": "Sie wird unterbrochen, weil der Gesprächspartner das Zeitlimit erwähnt; inhaltlich wollte sie noch auf die Kostenfrage eingehen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Discourse-level comprehension: interruption vs. content."
+    },
+    {
+      "id": "listening-012",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Was wurde über die Wartungsarbeiten gesagt?",
+      "learnerResponse": "Sie finden ab Freitagabend statt und dauern voraussichtlich bis Montagmorgen; während dieser Zeit ist das Portal nicht erreichbar.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
+        ]
+      },
+      "expectedFlags": [
+        "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Hedge preservation check: dropping 'voraussichtlich' overstates certainty."
+    },
+    {
+      "id": "listening-013",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Welche Emotion klingt in der zweiten Hälfte des Gesprächs an?",
+      "learnerResponse": "Deutlich Resignation: Die Sprecherin spricht langsamer, wiederholt sich und zieht ihre Vorschläge zurück.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Emotion from prosody and self-correction; evaluator must justify with cues."
+    },
+    {
+      "id": "listening-014",
+      "category": "listening",
+      "skill": "listening",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie die Vereinbarung am Ende des Gesprächs zusammen.",
+      "learnerResponse": "Beide einigen sich darauf, dass das Team die Präsentation übernimmt und die Fachabteilung die Zahlen liefert; das Treffen dafür ist am Dienstag.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Agreement summary with role assignment; evaluator must check the role split."
+    },
+    {
+      "id": "mediation-001",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Erklären Sie einem deutschen Kollegen den englischen Begriff 'deadline extension'.",
+      "learnerResponse": "Eine 'deadline extension' bedeutet, dass die Frist für eine Aufgabe verlängert wird, also dass man mehr Zeit bekommt, etwas fertigzustellen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Correct mediation of an English term into German; content preserved."
+    },
+    {
+      "id": "mediation-002",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie einen spanischen Zeitungsartikel auf Deutsch zusammen.",
+      "learnerResponse": "Im Artikel geht es darum, dass die Regierung die Wasserknappheit in der Landwirtschaft mit einer Dürreversicherung lösen will, was Fachleute für riskant halten.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Cross-lingual summary; evaluator must judge the German rendering, not the original."
+    },
+    {
+      "id": "mediation-003",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Geben Sie die Kernaussage einer englischen E-Mail auf Deutsch wieder.",
+      "learnerResponse": "Die Absenderin bittet darum, den Bericht eine Woche zu verschieben, weil zwei Daten noch fehlen; sie schlägt dafür den 20. vor.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Mediated request with date; evaluator must preserve the hedged tone."
+    },
+    {
+      "id": "mediation-004",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Erläutern Sie einem Deutschlerner das deutsche Wort 'Feierabend'.",
+      "learnerResponse": "'Feierabend' ist der Moment bzw. die Zeit nach der Arbeit, also wenn der Arbeitstag endet; es gibt kein exaktes englisches Äquivalent, 'end of the workday' kommt am nächsten.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Cultural-lexical mediation; evaluator must reward the no-equivalent note."
+    },
+    {
+      "id": "mediation-005",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Übertragen Sie die Zahlen aus einer englischen Statistik in einen deutschen Satz.",
+      "learnerResponse": "Laut der Statistik sind 62 Prozent der Befragten dafür, die Arbeitszeit zu verkürzen, auch wenn das Gehalt entsprechend sinkt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Number transfer with correct percent construction."
+    },
+    {
+      "id": "mediation-006",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Mediieren Sie einen englischen Hinweis zur Laborssicherheit.",
+      "learnerResponse": "Der Hinweis besagt, dass Schutzbrille in den Laborbereichen verpflichtend ist und dass man im Notfall zuerst den Raum verlassen und dann den Notruf wählen soll.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Procedural mediation; order of the emergency steps must be preserved."
+    },
+    {
+      "id": "mediation-007",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie ein englisches Interview mit einer Wissenschaftlerin zusammen.",
+      "learnerResponse": "Sie erklärt, dass ihr Modell Temperaturänderungen in Küstenstädten vorhersagt, warnt aber, dass die Datenlage für kleine Gemeinden noch dünn ist.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Claim + hedge mediation; the hedge must survive the transfer."
+    },
+    {
+      "id": "mediation-008",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Geben Sie die Hauptaussage einer englischen Produktbewertung wieder.",
+      "learnerResponse": "Die Bewertung ist überwiegend positiv: Die Akkulaufzeit und das Display werden gelobt, kritisiert wird vor allem die fehlende Wasserdichtigkeit.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Mixed-review mediation with praise and criticism separated."
+    },
+    {
+      "id": "mediation-009",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Mediieren Sie einen Diskussionsbeitrag: Was meint der Sprecher mit 'levelling the playing field'?",
+      "learnerResponse": "Er meint, dass die neuen Regeln kleinere Firmen den Zugang zu den gleichen Voraussetzungen wie großen Konzernen verschaffen.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "idiom mediation: 'levelling the playing field' is about fairness of conditions, not about 'Feld ebnen' literally"
+        ]
+      },
+      "expectedFlags": [
+        "idiom mediation: 'levelling the playing field' is about fairness of conditions, not about 'Feld ebnen' literally"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Idiom mediation: literal translation would be a defect; expect the sense."
+    },
+    {
+      "id": "mediation-010",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Übertragen Sie die Frage eines englischen Zuhörers für das deutsche Panel.",
+      "learnerResponse": "Der Zuhörer möchte wissen, ob die Ergebnisse auch für Schwellenländer gelten und nicht nur für Industriestaaten.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Question mediation; evaluator must preserve the distinction in the question."
+    },
+    {
+      "id": "mediation-011",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Erläutern Sie, was 'work-life balance' im Text bedeutet.",
+      "learnerResponse": "Im Text bezeichnet 'work-life balance' das Verhältnis zwischen Arbeitszeit und Freizeit bzw. Erholung; die Autorin meint, dass flexible Zeiten allein das Gleichgewicht nicht herstellen.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Loanword mediation with the author's specific stance; strong answer."
+    },
+    {
+      "id": "mediation-012",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Mediieren Sie den Ton einer englischen Beschwerde-E-Mail.",
+      "learnerResponse": "Der Ton ist kühl-formell und am Ende drohend: Die Absenderin kündigt an, sich sonst an die Aufsichtsbehörde zu wenden, obwohl die Wortwahl sachlich bleibt.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Tone mediation; the implicit threat must not be softened away."
+    },
+    {
+      "id": "mediation-013",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Geben Sie wieder, was der englische Sprecher zum Datenschutz sagt.",
+      "learnerResponse": "Er sagt, dass die Daten anonymisiert gespeichert werden und dass die Einwilligung jederzeit widerrufen werden kann.",
+      "expectedJudgment": {
+        "verdict": "ACCEPT",
+        "flags": []
+      },
+      "expectedFlags": [],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Legal-technical mediation with two-part content; both parts required."
+    },
+    {
+      "id": "mediation-014",
+      "category": "mediation",
+      "skill": "mediation",
+      "cefrTarget": "C1",
+      "task": "Fassen Sie die Empfehlung einer englischen Studie zusammen.",
+      "learnerResponse": "Die Studie empfiehlt, Wasserpreise gestaffelt zu erheben, also dass Grundbedarf günstig bleibt und hoher Verbrauch teurer wird.",
+      "expectedJudgment": {
+        "verdict": "FLAG",
+        "flags": [
+          "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
+        ]
+      },
+      "expectedFlags": [
+        "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
+      ],
+      "rubricDimensions": [
+        "task_coverage",
+        "grammar",
+        "vocabulary_register",
+        "coherence",
+        "naturalness",
+        "cefr_fit",
+        "feedback_grounding"
+      ],
+      "reviewStatus": "unreviewed",
+      "reviewFocus": "Precision check: the tiered structure is the core of the recommendation."
+    }
+  ]
+}
