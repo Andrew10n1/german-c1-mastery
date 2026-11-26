@@ -52,11 +52,9 @@ object PlacementEngine {
 
     data class PlacementResult(
         val placedPillars: List<PlacedPillar>,
-        /** Overall estimate on the same 0..100 mastery scale. */
-        val overallMastery: Float,
-        /** Rough CEFR band implied by the overall estimate (for display only). */
-        val cefrBandDe: String,
-        /** True when enough items were answered to trust the placement. */
+        /** Average estimate across the six assessed German C1 grammar pillars only. */
+        val overallGrammarMastery: Float,
+        /** True when every assessed grammar pillar has the minimum evidence for a starting estimate. */
         val calibrated: Boolean
     )
 
@@ -64,8 +62,8 @@ object PlacementEngine {
     private const val B1_FLOOR = 25f
     private const val C1_CEILING = 95f
 
-    /** Minimum answered items before the placement claims calibration. */
-    private const val MIN_ANSWERED = 8
+    /** Minimum independent item responses required in each C1 grammar pillar. */
+    private const val MIN_ITEMS_PER_PILLAR = 2
 
     /** Prior per pillar: the same Day-1 priors ensureInitialized used before. */
     private val PRIOR_MASTERY = mapOf(
@@ -123,19 +121,14 @@ object PlacementEngine {
                 )
             }
         }
-        val overall = placed.map { it.masteryScore }.average().toFloat()
-        val answered = answers.size
+        val overallGrammar = placed.map { it.masteryScore }.average().toFloat()
+        val calibrated = C1Pillar.entries.all { pillar ->
+            byPillar[pillar].orEmpty().size >= MIN_ITEMS_PER_PILLAR
+        }
         return PlacementResult(
             placedPillars = placed,
-            overallMastery = overall,
-            cefrBandDe = when {
-                overall >= 80f -> "C1 (sicher)"
-                overall >= 65f -> "C1 (aufgebaut)"
-                overall >= 50f -> "B2+ → C1"
-                overall >= 35f -> "B2"
-                else -> "B1+ / B2"
-            },
-            calibrated = answered >= MIN_ANSWERED
+            overallGrammarMastery = overallGrammar,
+            calibrated = calibrated
         )
     }
 }
