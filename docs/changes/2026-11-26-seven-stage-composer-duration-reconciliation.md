@@ -24,8 +24,8 @@ The canonical order is `SessionPhase.LOOP`. Each stage has a persisted `Authenti
 
 `ContentTrustGate` is applied before mission selection. The current lesson composer requires:
 
-- verified authenticity flag and a named publisher;
-- HTTPS audio on the exact approved host list, without user-info, malformed authority or disallowed port;
+- the mission's `authenticityVerified` flag and a named publisher;
+- an HTTPS audio URL whose hostname exactly matches the approved host list, without user-info, malformed authority or disallowed port; this is URL gating, not a fresh live network or transcript audit.
 - a valid positive-length audio segment;
 - non-empty transcript of at least 80 words;
 - at least one comprehension probe;
