@@ -11,7 +11,6 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:profileable="true"
         android:name=".GermanC1App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -21,6 +20,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
+        <profileable android:shell="true" />
         <!-- Optional remote diagnostics endpoint (funnel events + crash reports).
              Empty by default: with no endpoint configured the app stays local-only.
              Values are injected by CI from secrets at build time, never committed. -->
