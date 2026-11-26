@@ -207,8 +207,8 @@ fun SessionPlayerScreen(
             // pulls the eye to the stage and dims everything else perceptually.
             val activeBeatSeed = session.activeBeat?.id?.hashCode() ?: 0
             val theaterAlpha by rememberInfiniteTransition(label = "theater").animateFloat(
-                initialValue = 0.10f,
-                targetValue = 0.22f,
+                initialValue = 0.03f,
+                targetValue = 0.07f,
                 animationSpec = infiniteRepeatable(
                     animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
                     repeatMode = RepeatMode.Reverse
@@ -264,32 +264,6 @@ fun SessionPlayerScreen(
                         }
                     } else {
                         val activeBeat = session.activeBeat!!
-                        // Redesign 26 Nov 2026 (Instinct): where am I in today's path.
-                        Column(
-                            modifier = Modifier.fillMaxWidth().testTag("session_progress_header"),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = "EINHEIT ${(session.completedCount + 1).coerceAtMost(session.totalCount.coerceAtLeast(1))} VON ${session.totalCount}",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp),
-                                    color = palette.textSecondary
-                                )
-                                Text(
-                                    text = activeBeat.beatType.shortSectorLabel.uppercase(),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp),
-                                    color = palette.primaryAccent
-                                )
-                            }
-                            DsLinearProgress(
-                                progress = if (session.totalCount > 0) session.completedCount.toFloat() / session.totalCount else 0f,
-                                height = 6.dp
-                            )
-                        }
                         // §7.6/8 control bar: pause / hint / skip + estimated remaining time.
                         Row(
                             modifier = Modifier.fillMaxWidth(),

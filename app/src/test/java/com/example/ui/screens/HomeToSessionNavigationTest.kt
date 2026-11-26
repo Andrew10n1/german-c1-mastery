@@ -22,6 +22,9 @@ import org.robolectric.annotation.GraphicsMode
  * (initializeBackgroundTasks=true), so the real startup path runs:
  * ensureInitialized() seeds baseline pillars/config -> controlState emits ->
  * home renders -> start button -> real NavHost -> session screen.
+ * Destination proof uses the session wrapper's stable markers
+ * (session_progress_bar tag, "TEIL 1 / N" first-step label), not temporary
+ * redesign chrome (part4 header was removed again in part6).
  *
  * This is deliberately NOT a seeded-calibrated render: it verifies that a
  * first-install user can leave the startup skeleton and reach a session
@@ -62,10 +65,10 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         repeat(60) {
             settle()
             Thread.sleep(120)
-            if (compose.onAllNodesWithText("EINHEIT 1 VON", substring = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
+            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
         }
-        // Part4 progress chrome proves the session screen rendered: unit 1 of N.
-        compose.onNodeWithText("EINHEIT 1 VON", substring = true).assertExists()
+        // Session wrapper header proves the destination rendered on the first beat.
+        compose.onNodeWithText("TEIL 1 /", substring = true).assertExists()
         shot("nav_session_after_first_install_start")
         db.close()
     }

@@ -296,7 +296,13 @@ data class MasterControlState(
     val dailySessionQueue: List<DailySessionBeat> = emptyList(),
     val orderedModules: List<PrioritizedModule>,
     val orderedSrsCards: List<PrioritizedSrsCard>,
+    /** Cards available for recall practice, INCLUDING first-time introductions
+     * (no SRS row counts as due). Queue scheduling semantics; unchanged. */
     val dueSrsCount: Int,
+    /** Genuinely due reviews: has SRS state AND is due now / retrievability <= 90%. */
+    val reviewDueSrsCount: Int = 0,
+    /** First-time introductions available now (never studied, no SRS row). */
+    val newSrsCount: Int = 0,
     val dailyGoalMinutes: Int,
     val minutesToday: Int,
     val streakDays: Int,

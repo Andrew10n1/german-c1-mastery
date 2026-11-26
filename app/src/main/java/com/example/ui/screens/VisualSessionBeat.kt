@@ -521,7 +521,7 @@ private fun VisualBeatTopBar(
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
                     Text(
-                        text = "${controlState.minutesToday}' / ${controlState.dailyGoalMinutes}'",
+                        text = "Tag ${controlState.minutesToday}' / ${controlState.dailyGoalMinutes}'",
                         style = MonoTelemetryStyle.copy(fontWeight = FontWeight.Bold),
                         color = pillarColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)

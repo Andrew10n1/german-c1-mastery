@@ -260,9 +260,11 @@ private fun SessionHeader(
             ) {
                 // Current sector
                 val queue = controlState.dailySessionQueue
-                val completedCount = controlState.minutesToday // proxy
+                // Redesign 26 Nov 2026 (Instinct): the old value used minutesToday as a proxy,
+                // so "TEIL k / n" did not follow the active unit. Use the active beat's real position.
                 val totalSectors = queue.size.coerceAtLeast(1)
-                val currentSector = (completedCount % totalSectors) + 1
+                val activeIdx = queue.indexOfFirst { it.id == activeBeat?.id }
+                val currentSector = if (activeIdx >= 0) activeIdx + 1 else 1
 
                 Text(
                     text = sectorLabel(theme, currentSector, totalSectors),

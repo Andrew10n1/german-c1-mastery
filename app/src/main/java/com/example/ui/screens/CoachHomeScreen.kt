@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -190,23 +192,29 @@ fun CoachHomeScreen(
             }
         }
 
-        // §6.2 order 2: urgent high-value review preview (due expressions).
-        val dueCards = remember(controlState.orderedSrsCards) {
-            controlState.orderedSrsCards.filter { it.isDue }.take(3)
+        // §6.2 order 2: review preview. Redesign 26 Nov 2026 (Instinct): separate genuinely
+        // due reviews (seen before, SRS state exists) from new expressions that were never
+        // studied, so a fresh install does not show its whole pool as overdue.
+        val dueReviewCards = remember(controlState.orderedSrsCards) {
+            controlState.orderedSrsCards.filter { it.isDue && it.state != null }
         }
-        if (controlState.dueSrsCount > 0) {
+        val newExpressionCards = remember(controlState.orderedSrsCards) {
+            controlState.orderedSrsCards.filter { it.isDue && it.state == null }
+        }
+        if (dueReviewCards.isNotEmpty()) {
             DsCard {
                 DsSectionHeader(title = "Fällige Wiederholungen")
                 Text(
-                    text = "${controlState.dueSrsCount} Ausdrücke bereit zum Abruf.",
+                    text = "${dueReviewCards.size} Ausdrücke bereit zum Abruf.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                if (dueCards.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        dueCards.forEach { due ->
-                            DsPill(text = due.card.expression, mood = DsMood.SECONDARY)
-                        }
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    dueReviewCards.take(3).forEach { due ->
+                        DsPill(text = due.card.expression, mood = DsMood.SECONDARY)
                     }
                 }
                 DsGhostAction(
@@ -214,6 +222,23 @@ fun CoachHomeScreen(
                     onClick = { onStartSession(selectedMinutes) },
                     testTag = "home_review_btn"
                 )
+            }
+        } else if (newExpressionCards.isNotEmpty()) {
+            DsCard {
+                DsSectionHeader(title = "Neue Ausdrücke")
+                Text(
+                    text = "${newExpressionCards.size} Ausdrücke warten darauf, entdeckt zu werden. Noch nichts überfällig.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    newExpressionCards.take(3).forEach { fresh ->
+                        DsPill(text = fresh.card.expression, mood = DsMood.SECONDARY)
+                    }
+                }
             }
         }
 

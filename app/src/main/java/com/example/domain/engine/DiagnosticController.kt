@@ -1305,6 +1305,10 @@ class DiagnosticController(
         }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
 
         val dueCount = orderedSrs.count { it.isDue }
+        // Display split (26 Nov 2026): genuinely due reviews (SRS row exists) vs
+        // first-time introductions, so fresh profiles do not surface as overdue.
+        val reviewDueCount = orderedSrs.count { it.isDue && it.state != null }
+        val newCardsCount = orderedSrs.count { it.isDue && it.state == null }
 
         // Step 3: Multi-Signal Drift-Diffusion Cognitive Load & Precision Diagnostics
         val trackedRetrievabilities = srsStates.map { PsychometricMathEngine.computeCustomSrsRetrievability(it, now) }
@@ -1742,6 +1746,8 @@ class DiagnosticController(
             orderedModules = orderedModules,
             orderedSrsCards = orderedSrs,
             dueSrsCount = dueCount,
+            reviewDueSrsCount = reviewDueCount,
+            newSrsCount = newCardsCount,
             dailyGoalMinutes = config.dailyGoalMinutes,
             minutesToday = config.minutesToday,
             streakDays = config.streakDays,
