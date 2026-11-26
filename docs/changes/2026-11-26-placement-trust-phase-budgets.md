@@ -11,10 +11,10 @@ same fixed priors and the adaptive composer adapted from a guess.
 Now:
 - `PlacementEngine.kt` — pure, deterministic scoring: per-pillar starting mastery and
   confidence sigma from answered items, Day-1 prior kept for unanswered pillars,
-  clamped to a B1 floor / C1 ceiling, calibrated only at ≥8 answered items, target
+  clamped to a B1 floor / C1 ceiling, calibrated only when every grammar pillar has at least two answered items, target
   difficulty tier via the same `PsychometricMathEngine.selectDifficultyTier` the
   practice engine uses.
-- `c1_placement_bank.json` — 16 hand-authored items (2–4 per pillar, tiers 2–4) with
+- `c1_placement_bank.json` — 15 hand-authored items (2–3 per pillar, tiers 2–4) with
   provenance header; loaded by `PlacementBankLoader.kt`.
 - `DiagnosticController.applyPlacementResult` — persists placed mastery per pillar and
   sets `diagnosticCalibrated` from the measurement; `isPlacementPending()` exposes the
@@ -23,7 +23,16 @@ Now:
   placement; after "Lernen beginnen" the normal app starts, now calibrated.
 
 Tests: `PlacementEngineTest` (6) — strong vs weak separation, prior retention, floor/
-ceiling clamps, calibration threshold, tier-selector consistency, determinism.
+ceiling clamps, per-pillar coverage threshold, tier-selector consistency, determinism.
+
+Now:
+- The result is explicitly labeled a **German C1 grammar profile**, not a general CEFR placement.
+- Calibration requires at least two answers in **each** of the six grammar pillars. A large number of answers concentrated in one area cannot unlock calibrated planning.
+- The profile score is labeled as a grammar estimate; it does not claim to measure listening, reading, speaking or writing.
+
+The current bank contains 15 items (2–3 per pillar). Its six-domain coverage satisfies the new minimum when all bank questions are completed.
+
+Tests: `PlacementEngineTest` covers concentrated-answer rejection, incomplete pillar coverage and complete 2-item coverage for all six pillars.
 
 ## 2. Content trust gating (was missing on the selection path)
 
