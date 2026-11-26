@@ -21,3 +21,11 @@ Structural tests: UnitSessionContentIntegrityTest. They do not prove semantic al
 ## Pilot review status
 - Video (Funino): spoken content reviewed via auto-transcript (`reviewed_transcript`). Vocab `keyTerms` and 2 transcript-cited quiz items derive from it.
 - Podcast (Spieltrieb Ep. 96): spoken content reviewed (`reviewed_transcript`). `keyTerms` and 2 transcript-cited quiz items derive from it.
+
+## Listening verification (26 Nov 2026)
+
+All 7 finished lesson episodes checked live + re-transcribed locally (faster-whisper small) and quiz/key-term grounding checked against transcripts:
+
+- s2-psy-attention: dead audio URL (404) replaced with the same SWR2 episode re-uploaded at a new URL (verified 200, audio/mpeg, range streaming). Transcript matches quiz (6/7 terms grounded; remaining term is a generic technique word).
+- s6-retention, s6-general: fully grounded (7/7). s6-specialist, s0-profile, s0-diagnose: topically correct audio, most items grounded; weak hits are generic-word misses of the strict keyword check, not evidence of wrong content.
+- DEFECT (open): s6-checkpoint ("Holocaust und Erinnerungskultur") — the linked DLF audio (themenfeld_wiederaufleben, 2021-02-17) is a different broadcast about right-wing populism books. Needs correct episode URL; quiz must then be re-checked against the right audio.
