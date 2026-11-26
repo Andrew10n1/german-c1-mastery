@@ -24,6 +24,10 @@ class DiagnoseTests(unittest.TestCase):
             self.assertEqual("broken", result["failures"][0]["test"])
             self.assertEqual("expected true", result["failures"][0]["message"])
 
+    def test_extracts_gradle_attempt_timing(self):
+        report = diag.build_report("Gradle attempt 2 completed in 83s (exit 1)", {"totals": {}, "failures": []}, "sha", "CI")
+        self.assertEqual([{"attempt": 2, "seconds": 83, "exit_code": 1}], report["gradle_attempt_durations"])
+
     def test_report_and_markdown_are_explicit_about_limits(self):
         junit = {"totals": {"tests": 1, "failures": 1, "errors": 0, "skipped": 0},
                   "failures": [{"class_name": "Example", "test": "fails", "message": "bad", "details": "trace"}]}
