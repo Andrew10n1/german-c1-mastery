@@ -10,7 +10,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ai-repair-${{ github.event.workflow_run.head_sha }}
+  group: ai-repair-\${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: false
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
   repair:
     if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - name: Check out main at failed commit
         uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
 
       - name: Verify main still equals failed commit
         env:
-          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
         run: |
           CURRENT=$(git rev-parse HEAD)
           if [ "$CURRENT" != "$FAILED_SHA" ]; then
@@ -40,32 +40,13 @@ jobs:
             exit 1
           fi
 
-      - name: Collect upstream failure logs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          mkdir -p build/ci-diagnostics
-          gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
-          test -f build/ci-diagnostics/upstream.log
-
-      - name: Generate one bounded repair patch
-        id: repair
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_REPAIR_MODEL: ${{ vars.OPENAI_REPAIR_MODEL }}
-          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: python3 scripts/ai_repair.py --log build/ci-diagnostics/upstream.log --expected-sha "$FAILED_SHA"
-
       - name: Set up Java 17
-        if: steps.repair.outputs.patched == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Install Android SDK
-        if: steps.repair.outputs.patched == 'true'
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
@@ -75,28 +56,123 @@ jobs:
           "$SDKMAN" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
 
       - name: Set up Gradle 9.3.1
-        if: steps.repair.outputs.patched == 'true'
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.3.1"
 
-      - name: Verify repair helper
-        if: steps.repair.outputs.patched == 'true'
-        run: python3 -m py_compile scripts/ai_repair.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py
+      - name: Collect upstream failure logs
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RUN_ID: \${{ github.event.workflow_run.id }}
+        run: |
+          mkdir -p build/ci-diagnostics
+          gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
 
-      - name: Run regression gates
+      - name: Reproduce failure on exact main commit
+        id: reproduce
+        env:
+          UPSTREAM_WORKFLOW: \${{ github.event.workflow_run.name }}
+          BEAT_SCREENSHOTS: "1"
+        run: |
+          chmod +x gradlew scripts/ci-gradle-retry.sh
+          set +e
+          case "$UPSTREAM_WORKFLOW" in
+            "Android CI")
+              scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+              ;;
+            "Android quality")
+              KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
+              STORE_PASSWORD="$(openssl rand -hex 24)"
+              export KEYSTORE_PATH STORE_PASSWORD KEY_PASSWORD="$STORE_PASSWORD"
+              keytool -genkeypair -noprompt -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -keypass "$STORE_PASSWORD" -alias upload -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Temporary Verification Key"
+              scripts/ci-gradle-retry.sh --no-daemon :app:assembleRelease
+              ;;
+            "Beat card screenshots")
+              scripts/ci-gradle-retry.sh --no-daemon testDebugUnitTest \
+                --tests 'com.example.ui.screens.BeatPilotStageShotTest' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' \
+                --tests 'com.example.ui.screens.SourceGenreVisualShotTest' \
+                --tests 'com.example.ui.screens.ExploreTabsShotTest' \
+                --tests 'com.example.ui.screens.HomeAndDockShotTest' \
+                --tests 'com.example.ui.screens.RedesignShotTest' \
+                --tests 'com.example.ui.screens.RealContentShotTest' \
+                --tests 'com.example.ui.screens.RealContentNarrowShotTest' \
+                --tests 'com.example.ui.screens.RealContentWideShotTest' \
+                --tests 'com.example.ui.screens.HomeToSessionNavigationTest' \
+                --tests 'com.example.ui.screens.SessionPlayerIndexLabelTest' \
+                --tests 'com.example.ui.screens.ScreenCoverageShotTest' \
+                --tests 'com.example.ui.screens.ScreenCoverageNarrowShotTest' \
+                --tests 'com.example.ui.screens.ScreenCoverageVoiceExploreTest' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotResumeStartsAtReachedStage' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotFinishedFlowReopensAtRecall' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotStageAdvanceCheckpoints' \
+                --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotMediaQuizReportsFirstChoiceOnce' \
+                --tests 'com.example.ui.theme.LauncherIconRenderTest' -i
+              ;;
+            *)
+              echo "Unsupported upstream workflow; repair skipped."
+              echo "reproduced=false" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          status=$?
+          set -e
+          echo "reproduce_exit=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -eq 0 ]; then
+            echo "reproduced=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream failure did not reproduce. No AI repair will be attempted."
+          else
+            echo "reproduced=true" >> "$GITHUB_OUTPUT"
+            echo "Failure reproduced. AI repair may now inspect evidence."
+          fi
+
+      - name: Generate one bounded repair patch
+        id: repair
+        if: steps.reproduce.outputs.reproduced == 'true'
+        env:
+          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+          OPENAI_REPAIR_MODEL: \${{ vars.OPENAI_REPAIR_MODEL }}
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: |
+          cat build/ci-diagnostics/upstream.log build/ci-diagnostics/repro.log 2>/dev/null > build/ci-diagnostics/combined.log || true
+          python3 scripts/ai_repair.py --log build/ci-diagnostics/combined.log --expected-sha "$FAILED_SHA"
+
+      - name: Verify repair helper and patch safety
+        if: steps.repair.outputs.patched == 'true'
+        run: |
+          python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py
+          python3 scripts/test_ai_repair.py
+          python3 scripts/test_ci_diagnose.py
+          python3 scripts/test_benchmark_compare.py
+
+      - name: Create temporary release signing key
+        if: steps.repair.outputs.patched == 'true'
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
+          STORE_PASSWORD="$(openssl rand -hex 24)"
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          keytool -genkeypair -noprompt -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -keypass "$STORE_PASSWORD" -alias upload -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Temporary Verification Key"
+
+      - name: Run regression and release gates
         if: steps.repair.outputs.patched == 'true'
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/repair-verification.log
+          BEAT_SCREENSHOTS: "1"
         run: |
           chmod +x gradlew scripts/ci-gradle-retry.sh
-          scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+          scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark :app:assembleRelease
 
       - name: Commit and push verified repair
         if: steps.repair.outputs.patched == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: \${{ github.token }}
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
         run: |
           git -c http.extraheader="AUTHORIZATION: bearer $GH_TOKEN" fetch origin main
           REMOTE=$(git rev-parse origin/main)
@@ -113,6 +189,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ai-repair-evidence-${{ github.event.workflow_run.id }}
+          name: ai-repair-evidence-\${{ github.event.workflow_run.id }}
           path: build/ci-diagnostics/
           if-no-files-found: warn
