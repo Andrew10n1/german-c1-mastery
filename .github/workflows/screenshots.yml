@@ -3,8 +3,14 @@ name: Beat card screenshots
 on:
   push:
     branches:
-      - "**"
+      - main
   pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: beat-screenshots-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -48,9 +54,6 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      # Pilot stage evidence runs FIRST and in its own Gradle execution, so a hang or
-      # failure in the legacy walks below can never suppress the pilot frames again
-      # (run 45046532827 lost every pilot-stage result to a legacy-walk JVM halt).
       - name: Run pilot stage screenshot tests
         id: pilot
         env:
@@ -81,7 +84,6 @@ jobs:
           path: app/build/test-results/testDebugUnitTest/
           if-no-files-found: warn
 
-      # Both legs ran under if: always(), so the job outcome is decided here.
       - name: Enforce test outcomes
         if: always()
         run: |
