@@ -3699,12 +3699,12 @@
     "grammar": "Der Konjunktiv I gibt fremde Rede wieder, ohne sie zu übernehmen: „Rohkrämer sagt, Heidegger habe versucht, mit der Subjektphilosophie zu brechen.“ Typische Formen: er sei, er habe, er komme, sie gingen. Gleicht eine Form dem Indikativ (zum Beispiel „sie haben“), nehmen Sie den Konjunktiv II („sie hätten“) oder „würde“ + Infinitiv. Sachliche Verben des Sagens (erklären, behaupten, betonen) färben die Wiedergabe unterschiedlich. Trennen Sie das Referat von Ihrer Einschätzung: „Heidegger zufolge …“ und danach „Meiner Ansicht nach …“.",
     "question": "Warum verwendet Samira in ihrem Referat den Konjunktiv I?",
     "options": [
-     "Sie hält die Aussagen für falsch und will sich scharf abgrenzen",
      "Sie will zeigen, dass sie eine fremde Position wiedergibt",
+     "Sie hält die Aussagen für falsch und will sich scharf abgrenzen",
      "Der Konjunktiv I ist in jedem Referat zwingend vorgeschrieben",
      "Heidegger hat seine Vorträge selbst im Konjunktiv gehalten"
     ],
-    "correctOption": 1,
+    "correctOption": 0,
     "explanation": "Der Text erklärt, dass „Der Mensch stehe …“ eine fremde Position kenntlich macht, während der Indikativ wie eine eigene Behauptung klänge.",
     "controlledPrompt": "Geben Sie in zwei Sätzen mit Konjunktiv I wieder: (1) Heideggers Kernsatz zur Technik; (2) was am Gestell die Gefahr sei.",
     "controlledModel": "Heidegger zufolge sei das Wesen der modernen Technik nichts Technisches. Die Gefahr bestehe darin, dass die Welt nur noch als Bestand gesehen werde.",
@@ -3800,11 +3800,11 @@
     "question": "Was sagte Terence Tao laut Text über ein mögliches Szenario?",
     "options": [
      "Ein großer Satz sei längst von einer KI bewiesen und geheim gehalten worden",
-     "Man sei einem Szenario nahe, in dem niemand einen Beweis versteht",
      "Die KI werde die Mathematik innerhalb eines Jahres abschaffen",
+     "Man sei einem Szenario nahe, in dem niemand einen Beweis versteht",
      "Die Riemannsche Vermutung sei inzwischen von Chatbots gelöst worden"
     ],
-    "correctOption": 1,
+    "correctOption": 2,
     "explanation": "Der Text gibt Tao als Warnung vor einem möglichen Szenario wieder und nicht als Feststellung, dass es schon eingetreten sei.",
     "controlledPrompt": "Formulieren Sie drei Sätze: (1) ein Zitat mit Konjunktiv I; (2) eine Vermutung mit könnte; (3) eine offene Frage mit ob.",
     "controlledModel": "Tao zufolge sei die Mathematik in der größten Krise seit 100 Jahren. Es könnte sein, dass KI bald größere Sätze beweist. Ob Menschen solche Beweise noch verstehen, bleibt offen.",
@@ -4000,11 +4000,11 @@
     "question": "Wie definiert der Professor psychologische Sicherheit in der Sendung?",
     "options": [
      "Als Wohlbefinden, bei dem Kritik im Team nicht mehr nötig ist",
-     "Als Überzeugung, dass man Fragen stellen und Fehler zugeben kann",
      "Als Regel, nach der Vorgesetzte jede Entscheidung erklären müssen",
-     "Als Methode, mit der Unternehmen Krankmeldungen zählen können"
+     "Als Methode, mit der Unternehmen Krankmeldungen zählen können",
+     "Als Überzeugung, dass man Fragen stellen und Fehler zugeben kann"
     ],
-    "correctOption": 1,
+    "correctOption": 3,
     "explanation": "Nach Hüttermann ist es die gemeinsame Überzeugung, Fragen stellen, Fehler zugeben, Kritik äußern und Ideen einbringen zu können, ohne negative Konsequenzen zu fürchten.",
     "controlledPrompt": "Formulieren Sie zwei Sätze: (1) eine höfliche Kritik mit Konjunktiv II; (2) ein Fehlereingeständnis mit Problem, Lösung und Lernpunkt.",
     "controlledModel": "Könnten wir den Wert noch einmal gemeinsam prüfen? Mir ist bei der Auswertung ein Fehler unterlaufen; ich würde ihn gern heute korrigieren und künftig die Werte gegenlesen lassen.",
