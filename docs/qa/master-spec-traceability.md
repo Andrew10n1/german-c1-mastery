@@ -430,7 +430,7 @@ exactly that. Update rule: a status changes only with the proof named in the row
 | 4 | Collocations + active vocab into review, reuse in unfamiliar situations | DONE | `CollocationReviewBuilder.kt` + Üben-hub card (this change, 7 tests) |
 | 5 | Mistakes return with fresh attempt | DONE | `ErrorPatternEngine` wired via `DiagnosticController.kt`; `AdaptiveRemediationPlanner` ui-referenced |
 | 6 | Missing lesson visuals + generated-content labels | DONE | visual specs per unit; provenance notes in expansion units and curriculum map |
-| 7 | Placement by skill | DONE | `PlacementEngine` + 16-item `c1_placement_bank.json`; first run gates the hub on the placement (`PlacementScreen`), `applyPlacementResult` writes measured per-pillar mastery and sets `diagnosticCalibrated` (previously unconditional true, `DiagnosticController.ensureInitialized`). 6 engine tests pin scoring, clamps and calibration threshold. |
+| 7 | Placement by skill | DONE | `PlacementEngine` + 15-item `c1_placement_bank.json`; first run gates the hub on the placement (`PlacementScreen`), `applyPlacementResult` writes measured per-pillar mastery and sets `diagnosticCalibrated` (previously unconditional true, `DiagnosticController.ensureInitialized`). 6 engine tests pin scoring, clamps and calibration threshold. |
 | 8 | Learner model | DONE | `LearnerEvidenceEngine` ui-referenced via CoachHubScreen |
 | 9 | Adaptive daily plan with reasons | DONE | `StintSequenceOptimizer` + coach decision feed |
 | 10 | Targeted reviews when ready, else normal path | DONE | `AdaptiveRemediationPlanner` ui-referenced |
