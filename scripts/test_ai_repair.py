@@ -7,8 +7,13 @@ class RepairPatchSafetyTests(unittest.TestCase):
         return f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -1 +1 @@\n-old\n{body}\n"
 
     def test_allows_app_source_and_tests(self):
-        self.assertEqual(["app/src/main/X.kt"],agent.validate_patch(self.patch("app/src/main/X.kt")))
+        combined=self.patch("app/src/main/X.kt")+self.patch("app/src/test/XTest.kt")
+        self.assertEqual(["app/src/main/X.kt","app/src/test/XTest.kt"],agent.validate_patch(combined))
         self.assertEqual(["app/src/test/XTest.kt"],agent.validate_patch(self.patch("app/src/test/XTest.kt")))
+
+
+    def test_rejects_production_without_regression_test(self):
+        with self.assertRaises(ValueError):agent.validate_patch(self.patch("app/src/main/X.kt"))
 
     def test_rejects_workflow_paths(self):
         with self.assertRaises(ValueError):agent.validate_patch(self.patch(".github/workflows/ci.yml"))
