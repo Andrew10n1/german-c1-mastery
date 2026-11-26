@@ -27,7 +27,7 @@ class ReviewedAuthenticLessonGenerator(private val client: AdaptiveGeminiJsonCli
                 "instructionDe":"...","objectiveDe":"..."}, ...]}.
                 0 DISCOVER: prediction and prior-knowledge activation before revealing source content.
                 1 INPUT: meaningful comprehension of the supplied repository exercise context, including its thesis, evidence and stance. Do not call it a verified media transcript.
-                2 LANGUAGE: explicitly extract source-grounded collocations and one real grammar pattern from the transcript.
+                2 LANGUAGE: explicitly extract collocations that occur in the supplied exercise context and one real grammar pattern from that same context.
                 3 LISTEN: authentic audio comprehension using the supplied audio segment; never invent details absent from the source.
                 4 PRODUCE: independent learner argument or response, not a copied summary.
                 5 REFINE: explicitly request a corrected reformulation after the app has evaluated stage 4; do not supply a model answer.
