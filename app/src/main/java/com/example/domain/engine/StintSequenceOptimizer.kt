@@ -954,6 +954,7 @@ object StintSequenceOptimizer {
 
         val input = PlannerInput(
             duration = SessionDuration.fromMinutes(effectiveGoalMinutes),
+            targetMinutes = effectiveGoalMinutes,
             weeklyProfile = weeklyProfile,
             weaknessScores = weaknessBySkill,
             weaknessEvidenceCounts = evidenceBySkill,
