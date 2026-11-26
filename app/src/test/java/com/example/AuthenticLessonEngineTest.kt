@@ -38,7 +38,9 @@ class AuthenticLessonEngineTest {
         comprehensionProbes = listOf(probe("${id}_q1"), probe("${id}_q2")),
         speakingReactionPromptDe = "Reagieren Sie auf den Beitrag $id.",
         writingTransferPromptDe = "Übertragen Sie $id schriftlich.",
-        transcriptDe = List(120) { "Der Beitrag beleuchtet die gesellschaftlichen Auswirkungen." }.joinToString(" "),
+        transcriptDe = List(120) {
+            "Der Beitrag beleuchtet die gesellschaftlichen Auswirkungen. Wir sollten in Betracht ziehen, der Entwicklung Rechnung tragen zu müssen."
+        }.joinToString(" "),
         transcriptEn = "Transcript $id", publishedAt = 0L
     )
 
@@ -89,6 +91,7 @@ class AuthenticLessonEngineTest {
         assertEquals(C1SkillDomain.READING, input.skill)
         assertTrue(input.contextDe.contains("Der Beitrag beleuchtet"))
         assertTrue(language.contextDe.contains("in Betracht ziehen"))
+        assertTrue(language.contextDe.contains("Rechnung tragen"))
         assertTrue(language.instructionDe.contains("grammatische Funktion"))
         assertEquals(DailyBeatType.NATIVE_MEDIA_IMMERSION, listening.beatType)
         assertEquals(anchor.id, listening.authenticListeningMission?.id)
