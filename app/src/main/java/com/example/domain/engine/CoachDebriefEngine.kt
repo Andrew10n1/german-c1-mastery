@@ -93,32 +93,60 @@ object CoachDebriefEngine {
             )
         }
 
-        val best = valid.maxByOrNull { it.scorePercent!! }!!
-        val worst = valid.minByOrNull { it.scorePercent!! }!!
-        val recurring = valid.filter { it.recurring && it.scorePercent!! < 70 }
+        val observationsBySkill = valid.groupBy { it.skill }
+        val aggregated = observationsBySkill.map { (skill, items) ->
+            val average = items.mapNotNull { it.scorePercent }.average().toInt()
+            val note = items.lastOrNull { it.noteDe.isNotBlank() }?.noteDe.orEmpty()
+            CoachObservation(
+                skill = skill,
+                scorePercent = average,
+                noteDe = note,
+                recurring = items.any { it.recurring }
+            )
+        }
+        val best = aggregated.maxByOrNull { it.scorePercent!! }!!
+        val stableEvidence = aggregated.filter { item ->
+            val source = observationsBySkill[item.skill].orEmpty()
+            source.size >= 2 || source.any { it.recurring }
+        }
+        val worst = stableEvidence.minByOrNull { it.scorePercent!! }
+        val recurringAcrossSessions = stableEvidence.filter {
+            it.recurring && it.scorePercent!! < 70
+        }
+        val repeatedToday = stableEvidence.filter {
+            !it.recurring && it.scorePercent!! < 70
+        }
 
-        val strength = "${best.skill.labelDe}: ${best.noteDe.ifBlank { "solide Leistung" }} (${best.scorePercent}%)."
-        val weakness = worst.takeIf { it.scorePercent!! < best.scorePercent!! - 5 || it.scorePercent!! < 70 }
-            ?.let { "${it.skill.labelDe}: ${it.noteDe.ifBlank { "hier gibt es Luft nach oben" }} (${it.scorePercent}%)." }
-        val pattern = if (recurring.isNotEmpty()) {
-            "Wiederkehrend: ${recurring.map { it.skill.labelDe }.distinct().joinToString(", ")} – das ist ein Muster, kein einzelner Ausrutscher."
-        } else {
-            "Heute neu aufgefallen, noch kein wiederkehrendes Muster. Ein einzelnes Ergebnis ändert dein Profil nicht stark."
+        // A single task can describe today's performance, but it must not be
+        // promoted to a persistent skill weakness or mastery decision.
+        val strength = "Heute stärkste beobachtete Leistung: ${best.skill.labelDe}: ${best.noteDe.ifBlank { "solide Leistung" }} (${best.scorePercent}%)."
+        val weakness = worst?.takeIf {
+            it.scorePercent!! < 70 || it.scorePercent!! < best.scorePercent!! - 5
+        }?.let {
+            "${it.skill.labelDe}: ${it.noteDe.ifBlank { "hier gibt es Luft nach oben" }} (${it.scorePercent}%, mehrfach belegt)."
+        }
+        val pattern = when {
+            recurringAcrossSessions.isNotEmpty() ->
+                "Über mehrere Sessions wiederkehrend: ${recurringAcrossSessions.map { it.skill.labelDe }.distinct().joinToString(", ")}."
+            repeatedToday.isNotEmpty() ->
+                "Heute mehrfach beobachtet: ${repeatedToday.map { it.skill.labelDe }.distinct().joinToString(", ")}. Noch kein sessionübergreifender Trend."
+            else ->
+                "Bisher nur Einzelbeobachtungen. Daraus leite ich noch keine dauerhafte Stärke oder Schwäche ab."
         }
         val correction = valid.firstOrNull { it.noteDe.isNotBlank() }?.noteDe
         val retention = unresolvedExpressions.takeIf { it.isNotEmpty() }?.let {
             "Zum Wiederholen: ${it.take(3).joinToString(", ")}."
         }
 
-        // Build the visible plan from evidence — never silently.
+        // Build the visible plan only from repeated/cross-session evidence.
         val plan = mutableListOf<CoachPlanItem>()
-        if (worst.skill == C1SkillDomain.LISTENING || worst.scorePercent!! < 70) {
+        if (worst != null && (worst.skill == C1SkillDomain.LISTENING || worst.scorePercent!! < 70)) {
             plan += CoachPlanItem(
                 CoachPlanKind.DEEPEN_LISTENING, "Hörverstehen gezielt vertiefen",
                 "Kürzeren Audioausschnitt mit natürlichem Tempo wählen und erst nach einem Versuch das Transkript zeigen."
             )
         }
-        if (worst.skill == C1SkillDomain.SPEAKING || worst.scorePercent!! < 70) {
+        if (worst != null && (worst.skill == C1SkillDomain.SPEAKING || worst.scorePercent!! < 70)) {
             plan += CoachPlanItem(
                 CoachPlanKind.MORE_SPONTANEITY, "Mehr spontane Reaktionen",
                 "Weniger vorbereitete Fragen, häufiger unerwartete Gesprächssituationen."
@@ -130,18 +158,28 @@ object CoachDebriefEngine {
                 "Diese Wendungen waren heute unsicher oder konnten nicht aktiv abgerufen werden."
             )
         }
-        if (best.scorePercent!! >= 80) {
+        val bestSkillEvidenceCount = observationsBySkill[best.skill].orEmpty().size
+        if (bestSkillEvidenceCount >= 2 && best.scorePercent!! >= 80) {
             plan += CoachPlanItem(
                 CoachPlanKind.SKIP_MASTERED, "${best.skill.labelDe} nicht unnötig wiederholen",
-                "Heute sicher – ich lasse es vorerst aus."
+                "Mehrfach sicher beobachtet – ich reduziere die Wiederholung vorläufig."
             )
         }
-        if (plan.isEmpty()) {
-            plan += CoachPlanItem(CoachPlanKind.HARDER_CONTENT, "Etwas anspruchsvolleres Material", "Deine Ergebnisse erlauben einen kleinen Sprung nach oben.")
+        if (plan.isEmpty() && stableEvidence.isNotEmpty() && worst == null) {
+            plan += CoachPlanItem(
+                CoachPlanKind.HARDER_CONTENT, "Schwierigkeit beibehalten",
+                "Die vorliegenden wiederholten Beobachtungen zeigen keinen belastbaren Grund für eine gezielte Korrektur."
+            )
         }
 
-        val action = plan.first().headlineDe
-        val next = if (nextSessionTitles.isNotEmpty()) "Als Nächstes: ${nextSessionTitles.first()}" else "Die nächste Session wird nach diesem Plan aufgebaut."
+        val action = plan.firstOrNull()?.headlineDe ?: "Weitere Evidenz sammeln"
+        val next = if (nextSessionTitles.isNotEmpty()) {
+            "Als Nächstes: ${nextSessionTitles.first()}"
+        } else if (plan.isEmpty()) {
+            "Die nächste Session sammelt weitere Belege, bevor ich dein Skillprofil dauerhaft anpasse."
+        } else {
+            "Die nächste Session wird nach diesem Plan aufgebaut."
+        }
 
         return CoachDebrief(
             sessionTitleDe = sessionTitleDe,
