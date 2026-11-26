@@ -26,7 +26,7 @@ class DiagnoseTests(unittest.TestCase):
 
     def test_report_and_markdown_are_explicit_about_limits(self):
         junit = {"totals": {"tests": 1, "failures": 1, "errors": 0, "skipped": 0},
-                  "failures": [{"class_name": "Example", "test": "fails", "message": "bad", "details": "trace"}}
+                  "failures": [{"class_name": "Example", "test": "fails", "message": "bad", "details": "trace"}]}
         report = diag.build_report("Assertion failed", junit, "sha", "CI")
         md = diag.render(report)
         self.assertIn("test_report_failures", report["categories"])
