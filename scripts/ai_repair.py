@@ -38,7 +38,7 @@ def validate_patch(patch):
             if not m or m.group(1)!=m.group(2):
                 raise ValueError("Rename/copy patches are not allowed.")
             current=m.group(2)
-            if not ALLOWED.fullmatch(current) or ".." in Path(current).parts or current.startswith("/"):
+            if current == "scripts/ai_repair.py" or not ALLOWED.fullmatch(current) or ".." in Path(current).parts or current.startswith("/"):
                 raise ValueError("Patch path is outside the allowlist.")
             changed.append(current)
         if line.startswith("deleted file mode ") or line.startswith("GIT binary patch") or line.startswith("new file mode 120000"):
