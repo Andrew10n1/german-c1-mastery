@@ -18,9 +18,9 @@ object AuthenticLessonQueuePolicy {
         val limit = minutes * 60
         val selected = mutableListOf<DailySessionBeat>()
         var spent = 0
-        ordered.take(maxBeats).forEach { beat ->
+        for (beat in ordered.take(maxBeats)) {
             val seconds = SessionActivityDurationEstimator.estimateSeconds(beat)
-            if (spent + seconds > limit) return@forEach
+            if (spent + seconds > limit) break
             selected += beat
             spent += seconds
         }
