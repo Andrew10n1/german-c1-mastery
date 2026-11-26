@@ -363,3 +363,14 @@ A workstream is complete only when: (a) assets are modified in the repo, (b) sch
 (e) the remediation tracker records what remains. No workstream may declare COMPLETE on asset
 counts alone. See `docs/qa/master-spec-traceability.md` for spec-level status and
 `docs/content/content-audit.md` for the pre-overhaul baseline inventory.
+
+## Current-state reconciliation — 26 Nov 2026 corpus sweep
+
+The unit-by-unit tables and findings above are a **23 Nov 2026 snapshot of a 36-unit corpus**, not a review of today's 46-unit bundle. The later asset now contains 46 unique units and 46 unique reading texts, 46 linked visual decks, 46 listening entries, 42 active vocabulary expressions and 12 six-part assessment tasks.
+
+The 26 Nov structural sweep is recorded separately in `docs/content/german-c1-corpus-integrity-sweep-2026-11-26.md`. It repaired missing source labels, a mismatched controlled grammar exercise, obvious German spelling errors, a misspelled attention-lesson term and a visual micro-check whose field name did not match the loader. It also validates structural completeness of the three-step visual decks. These repairs do not retrospectively validate every unit.
+
+The 46 reading passages are declared in the asset provenance fields to be AI-generated original text. Thirty-six are described as not externally certified; ten are described as original AI-generated text based on facts from an SWR programme and also not externally certified. They should not be presented as publisher-authored articles. Source pairing for podcasts does not change the provenance of a reading passage.
+
+**Current editorial status remains open:** all 46 units are pending across seven audit dimensions. Grammar, idiomatic naturalness, difficulty calibration, redundancy, factual/source semantics, answer validity, progression and pedagogical value need a named reviewer and evidence per unit. The earlier 36-unit audit cannot serve as sign-off for the 46-unit corpus. The 110 AI-evaluation cases remain unreviewed. Do not convert the structural checks into a claim of linguistic or educational validation.
+
