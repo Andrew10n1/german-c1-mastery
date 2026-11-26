@@ -49,9 +49,12 @@ def build_report(log_text, junit, commit, workflow):
         if re.search(r"(?i)(error|failed|exception|timeout|timed out|could not resolve|unresolved reference|assertion)", line)][-40:]
     if junit.get("failures"):
         categories = sorted(set(categories + ["test_report_failures"]))
+    durations = []
+    for match in re.finditer(r"Gradle attempt (\\d+) completed in (\\d+)s \\(exit (-?\\d+)\\)", log_text):
+        durations.append({"attempt": int(match.group(1)), "seconds": int(match.group(2)), "exit_code": int(match.group(3))})
     return dict(workflow=workflow or "unknown", commit=commit or "unknown", categories=categories,
         junit_totals=junit.get("totals", {}), junit_failures=junit.get("failures", [])[:100],
-        log_evidence=evidence,
+        gradle_attempt_durations=durations, log_evidence=evidence,
         limits="Pattern-based triage only, not verified root-cause analysis. Inspect full logs and reproduce before changing code.")
 
 def render(report):
