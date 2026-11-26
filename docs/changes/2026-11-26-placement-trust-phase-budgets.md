@@ -100,10 +100,10 @@ The result below belongs to the earlier initial placement/content-gate/phase-bud
 
 ## 6. Remaining work that this pass does not claim to complete
 
-- Build a genuine seven-stage composer with an actual Discover activity, shared source/topic, real input and language focus, learner production, evaluated refinement, and delayed retrieval. Current changes only correct the semantics of existing activities.
+- Complete the global seven-stage composer so every eligible session has one shared source/topic, genuine Discover and Input, a distinct Language activity, listening where the source supports it, learner production, evaluated refinement, and delayed Retain retrieval. The article track currently provides five explicit stages; the missing Language/Retain stages and consistent coverage across other session paths remain open.
 - Reconcile target duration with actual playable content and measured elapsed time. Current estimates remain heuristics; no timer/device study proves exact duration.
 - Complete editorial review of all 46 German C1 units across linguistic accuracy, idiomatic naturalness, difficulty, redundancy, source integrity, answer validity and pedagogical value. The audit register still marks the units/dimensions unverified.
-- Independently review the 110 AI-evaluation cases and benchmark model output against human ratings. Prompt/rubric changes alone do not validate evaluator accuracy.
+- Independently review the 110 AI-evaluation cases and benchmark model output against human ratings. Prompt/rubric changes and JSON-quoting of untrusted learner/scenario strings alone do not validate evaluator accuracy.
 - Upgrade and inspect every visual lesson for concept-teaching value, perform the full dark-mode UI audit, test adaptivity across long-term learner histories, and complete physical-device, performance, accessibility, persistence and recovery testing.
 - Resolve the GitHub Actions runner-assignment failure and rerun unit, integration, lint, instrumentation and screenshot checks. Keep PR #3 in draft until required checks execute and pass.
 
