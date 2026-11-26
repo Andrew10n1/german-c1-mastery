@@ -1,0 +1,116 @@
+name: AI CI Repair
+
+on:
+  workflow_run:
+    workflows:
+      - Android CI
+      - Android quality
+      - Beat card screenshots
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: ai-repair-\${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  repair:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out main at failed commit
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Verify main still equals failed commit
+        env:
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: |
+          CURRENT=$(git rev-parse HEAD)
+          if [ "$CURRENT" != "$FAILED_SHA" ]; then
+            echo "main moved since failure; refusing to repair."
+            exit 1
+          fi
+
+      - name: Collect upstream failure logs
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RUN_ID: \${{ github.event.workflow_run.id }}
+        run: |
+          mkdir -p build/ci-diagnostics
+          gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
+          test -f build/ci-diagnostics/upstream.log
+
+      - name: Generate one bounded repair patch
+        id: repair
+        env:
+          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+          OPENAI_REPAIR_MODEL: \${{ vars.OPENAI_REPAIR_MODEL }}
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: python3 scripts/ai_repair.py --log build/ci-diagnostics/upstream.log --expected-sha "$FAILED_SHA"
+
+      - name: Set up Java 17
+        if: steps.repair.outputs.patched == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK
+        if: steps.repair.outputs.patched == 'true'
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMAN" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+
+      - name: Set up Gradle 9.3.1
+        if: steps.repair.outputs.patched == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Verify repair helper
+        if: steps.repair.outputs.patched == 'true'
+        run: python3 -m py_compile scripts/ai_repair.py && python3 scripts/test_ci_diagnose.py
+
+      - name: Run regression gates
+        if: steps.repair.outputs.patched == 'true'
+        env:
+          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/repair-verification.log
+        run: |
+          chmod +x gradlew scripts/ci-gradle-retry.sh
+          scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+
+      - name: Commit and push verified repair
+        if: steps.repair.outputs.patched == 'true'
+        env:
+          FAILED_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: |
+          git fetch origin main
+          REMOTE=$(git rev-parse origin/main)
+          if [ "$REMOTE" != "$FAILED_SHA" ]; then
+            echo "::error::main changed during repair verification. Refusing to push."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[AI repair] Verified CI failure fix"
+          git push origin HEAD:main
+
+      - name: Upload repair evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-repair-evidence-\${{ github.event.workflow_run.id }}
+          path: build/ci-diagnostics/
+          if-no-files-found: warn
