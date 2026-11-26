@@ -11,9 +11,9 @@ The daily mission lesson is composed as a learning journey before it is offered 
 | Order | Phase | Activity contract | Dependency |
 |---:|---|---|---|
 | 1 | Discover | Predict the likely thesis, activate prior knowledge and define a listening question before source exposure | Topic/source identity only; no transcript reveal |
-| 2 | Input | Read a bounded transcript excerpt, identify thesis, evidence and stance, then explain how evidence supports the thesis | Same mission transcript |
-| 3 | Language | Notice source-grounded collocations and a complex grammatical construction; explain meaning, register and grammatical function; create an original example | Same transcript excerpt and selected collocations |
-| 4 | Listen | Listen to the authentic audio segment, take notes without transcript support initially, and answer comprehension probes | Same mission's verified audio URL and bounded segment |
+| 2 | Input | Read a bounded repository exercise-context excerpt, identify its thesis, evidence and stance, then explain how evidence supports the thesis | Same mission exercise context; explicitly not a verified broadcast transcript |
+| 3 | Language | Notice collocations present in the displayed exercise context and a complex grammatical construction; explain meaning, register and grammatical function; create an original example | Same selected exercise-context excerpt and the collocations appearing inside it |
+| 4 | Listen | Listen to the authentic audio segment, take notes without transcript support initially, and answer comprehension probes | Same mission's allowlisted audio URL and bounded segment |
 | 5 | Produce | State an independent position with reasons and an example; do not reproduce the source | Topic and source, without a copyable model answer |
 | 6 | Refine | Reformulate the original response while preserving the learner's position and addressing the coach's highest-impact feedback | Does not appear until valid scored Produce evidence exists |
 | 7 | Retain | Recall the central claim, details and target expressions without source, notes or earlier answers | Closed-book prompt; payload context is empty |
@@ -27,7 +27,7 @@ The canonical order is `SessionPhase.LOOP`. Each stage has a persisted `Authenti
 - the mission's `authenticityVerified` flag and a named publisher;
 - an HTTPS audio URL whose hostname exactly matches the approved host list, without user-info, malformed authority or disallowed port; this is URL gating, not a fresh live network or transcript audit.
 - a valid positive-length audio segment;
-- non-empty transcript of at least 80 words;
+- non-empty repository exercise context of at least 80 words;
 - at least one comprehension probe;
 - at least two distinct non-empty collocations and a production prompt.
 
@@ -37,13 +37,13 @@ An ineligible source is omitted. If no eligible mission exists, the persisted le
 
 The requested duration changes the content configuration rather than distributing minutes across empty phase labels. The current depth tiers alter:
 
-- transcript excerpt word count;
+- exercise-context excerpt word count;
 - number of collocations to inspect and retrieve;
 - comprehension probes;
 - authentic audio replay count;
 - expected independent production and revision depth.
 
-`SessionActivityDurationEstimator` totals per-beat seconds. The composer derives time from the quantities it actually configured: transcript reading rate plus question work, language noticing and retrieval items, audio segment seconds multiplied by replay count plus comprehension work, and expected response/revision work.
+`SessionActivityDurationEstimator` totals per-beat seconds. The composer derives time from the quantities it actually configured: exercise-context reading rate plus question work, language noticing and retrieval items, audio segment seconds multiplied by replay count plus comprehension work, and expected response/revision work.
 
 The value is an expected activity duration, not a measured elapsed-time value. It does not currently include AI network wait, setup time, pauses, unusually slow/fast learner pacing, or actual device-observed activity time.
 
