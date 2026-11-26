@@ -38,7 +38,7 @@ class PlacementEngineTest {
         )
         val s = PlacementEngine.score(strong)
         val w = PlacementEngine.score(weak)
-        assertTrue(s.overallMastery > w.overallMastery)
+        assertTrue(s.overallGrammarMastery > w.overallGrammarMastery)
         val sKonj = s.placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }
         val wKonj = w.placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }
         assertTrue(sKonj.masteryScore > wKonj.masteryScore)
@@ -74,13 +74,22 @@ class PlacementEngineTest {
     }
 
     @Test
-    fun `calibrated only when enough items answered`() {
-        val few = listOf(ans(C1Pillar.KONJUNKTIV, 3, true))
-        assertFalse(PlacementEngine.score(few).calibrated)
-        val enough = (1..4).flatMap { t ->
-            C1Pillar.entries.take(3).map { p -> ans(p, t, true) }
-        } // 12 answers
-        assertTrue(PlacementEngine.score(enough).calibrated)
+    fun \`calibration requires two answers in every grammar pillar\`() {
+        val onePillarOnly = (1..8).map { tier ->
+            ans(C1Pillar.KONJUNKTIV, tier.coerceAtMost(4), true)
+        }
+        assertFalse(PlacementEngine.score(onePillarOnly).calibrated)
+
+        val missingOneResponse = C1Pillar.entries.flatMap { pillar ->
+            val count = if (pillar == C1Pillar.NOMINALISIERUNG) 1 else 2
+            (1..count).map { tier -> ans(pillar, tier + 1, true) }
+        }
+        assertFalse(PlacementEngine.score(missingOneResponse).calibrated)
+
+        val covered = C1Pillar.entries.flatMap { pillar ->
+            listOf(ans(pillar, 2, true), ans(pillar, 3, true))
+        }
+        assertTrue(PlacementEngine.score(covered).calibrated)
     }
 
     @Test
@@ -100,7 +109,7 @@ class PlacementEngineTest {
         }
         val a = PlacementEngine.score(answers)
         val b = PlacementEngine.score(answers)
-        assertEquals(a.overallMastery, b.overallMastery, 0.0001f)
-        assertEquals(a.cefrBandDe, b.cefrBandDe)
+        assertEquals(a.overallGrammarMastery, b.overallGrammarMastery, 0.0001f)
+        assertEquals(a.calibrated, b.calibrated)
     }
 }
