@@ -32,13 +32,22 @@ object CurriculumCoverageAnalyzer {
         val invalidGrammarRefs: Map<String, List<String>>,
         val invalidFunctionRefs: Map<String, List<String>>,
         val unitsWithoutAbility: List<String>,
+        /**
+         * Published reference syllabus (e.g. the Goethe-Zertifikat C1 grammar
+         * canon) topics not covered by any authored grammar topic, so a gap
+         * against a published syllabus cannot hide behind internal consistency.
+         */
+        val publishedReferenceGapIds: List<String>,
+        /** Published reference entries whose authoredRefs point to unknown grammar topics. */
+        val invalidPublishedRefs: Map<String, List<String>>,
         val mappings: List<UnitMapping>
     ) {
         val isComplete: Boolean
             get() = grammarGapIds.isEmpty() && functionGapIds.isEmpty() &&
                 unmappedUnitIds.isEmpty() && orphanMappingIds.isEmpty() &&
                 invalidGrammarRefs.isEmpty() && invalidFunctionRefs.isEmpty() &&
-                unitsWithoutAbility.isEmpty()
+                unitsWithoutAbility.isEmpty() &&
+                publishedReferenceGapIds.isEmpty() && invalidPublishedRefs.isEmpty()
     }
 
     fun analyze(mapJson: String, bundleUnitIds: List<String>): Report {
@@ -85,6 +94,23 @@ object CurriculumCoverageAnalyzer {
                 if (bad.isEmpty()) null else m.unitId to bad
             }.toMap()
 
+        val published = if (map.has("publishedReferenceSyllabus")) {
+            map.getJSONArray("publishedReferenceSyllabus").let { arr ->
+                (0 until arr.length()).map { i ->
+                    arr.getJSONObject(i).let { o ->
+                        o.getString("id") to o.getJSONArray("authoredRefs").toStringList()
+                    }
+                }
+            }
+        } else emptyList()
+        val publishedGaps = published.filter { (_, refs) ->
+            refs.none { it in grammarDe.keys }
+        }.map { (id, _) -> id }
+        val invalidPublished = published.mapNotNull { (id, refs) ->
+            val bad = refs.filter { it !in grammarDe.keys }
+            if (bad.isEmpty()) null else id to bad
+        }.toMap()
+
         return Report(
             grammarCoverage = grammarCoverage,
             functionCoverage = functionCoverage,
@@ -95,6 +121,8 @@ object CurriculumCoverageAnalyzer {
             invalidGrammarRefs = invalidRefs({ it.grammarTopicIds }, grammarDe.keys),
             invalidFunctionRefs = invalidRefs({ it.functionIds }, functionDe.keys),
             unitsWithoutAbility = mappings.filter { it.ability.isBlank() }.map { it.unitId },
+            publishedReferenceGapIds = publishedGaps,
+            invalidPublishedRefs = invalidPublished,
             mappings = mappings
         )
     }

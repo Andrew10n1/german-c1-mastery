@@ -38,8 +38,11 @@ fun StoryRoute(
         repo.getTrackRoleplayScenarios().firstOrNull { it.id == scenarioId }
     }
     val characters = remember(repo) { repo.getTrackCharacters() }
+    val arc = remember(scenario) {
+        scenario?.let { repo.getTrackStoryArc(it.contextTrack) }
+    }
     val scenes = remember(scenario) {
-        scenario?.let { trackScenarioToStoryScenes(it) } ?: emptyList()
+        scenario?.let { trackScenarioToStoryScenes(it, arc = arc) } ?: emptyList()
     }
     val audio = rememberHybridC1AudioController()
 
@@ -61,6 +64,9 @@ fun StoryRoute(
                 audio.speakPhrase(line.text, voice = voiceForSpeaker(line.speakerId, characters))
             }
             is StoryScene.SpeakPrompt -> audio.speakPhrase(scene.targetSentence)
+            // Interaction scene: the learner composes the reply, nothing to
+            // auto-speak here.
+            is StoryScene.BranchPrompt -> Unit
         }
     }
 

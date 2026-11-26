@@ -234,8 +234,18 @@ data class ListeningEpisodeInfo(
     val task: String,
     val audioUrl: String? = null,
     val keyTerms: List<String> = emptyList(),
+    // Source shown to the learner, e.g. "SWR2 Wissen (authentisch)".
+    val sourceLabel: String? = null,
     // metadata_only: only title/page verified; reviewed_transcript: spoken content reviewed by us.
     val review: String = "metadata_only",
+    // Difficulty as shown to the learner. "C1" for authentic sources; adapted DW
+    // material is labelled with its real level and flagged optional (never counted
+    // as C1 listening coverage without evidence).
+    val difficulty: String = "C1",
+    // "authentisch" (unscripted broadcast speech) vs "adaptiert" (learner-adapted DW).
+    val speechType: String = "authentisch",
+    // Optional warm-up episodes are outside the required C1 listening path.
+    val optionalWarmup: Boolean = false,
     // Content-grounded questions, only authored from reviewed material.
     val quiz: List<MediaQuizQuestion> = emptyList()
 )
@@ -327,7 +337,13 @@ data class MediationScenarioItem(
     val sourceMaterial: String,
     val recipientContext: String,
     val criticalPitfallsToAvoid: List<String>,
-    val targetReformulationModel: String
+    val targetReformulationModel: String,
+    // CEFR Companion Volume mediation descriptor this task trains (authored
+    // mapping, not a certified alignment — see docs/qa/master-spec-traceability.md).
+    val cefrDescriptor: String = "",
+    // Register the recipient situation demands: "neutral", "informell",
+    // "formell", "empathisch" or "fachlich-verständlich".
+    val targetRegister: String = "neutral"
 )
 
 data class FootballTacticalScenario(

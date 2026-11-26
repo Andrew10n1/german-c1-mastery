@@ -771,6 +771,18 @@ internal fun renderVisualLessonBeat(
                 Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    // Difficulty + speech-type provenance: authentic broadcast speech vs
+                    // learner-adapted material, and optional warm-ups outside the C1 path.
+                    Text(
+                        buildString {
+                            append("Schwierigkeit: ${episode.difficulty}")
+                            if (episode.optionalWarmup) append(" · optionaler Warm-up (zählt nicht zur C1-Pflicht)")
+                            append(" · Sprechweise: ${episode.speechType}")
+                            append(" · Quelle: ${episode.sourceLabel ?: hostOf(episode.url)}")
+                        },
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = if (episode.optionalWarmup) palette.textSecondary else pillarColor
+                    )
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(
                         if (playableEpisode != null) {

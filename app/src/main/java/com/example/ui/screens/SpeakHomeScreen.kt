@@ -262,8 +262,15 @@ fun SpeakHomeScreen(
                         )
                         mediationFeedback?.let { fb ->
                             Column(Modifier.testTag("speak_mediation_feedback_${med.id}")) {
+                                if (fb.descriptorDe.isNotBlank()) {
+                                    Text(
+                                        fb.descriptorDe,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary
+                                    )
+                                }
                                 Text(
-                                    "Abdeckung der Kernaussagen: ${fb.coveragePercent} %",
+                                    "Abdeckung der Kernaussagen: ${fb.coveragePercent} % (Einschätzung, keine CEFR-Note)",
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = if (fb.passed) palette.tertiaryAccent else palette.textPrimary
                                 )

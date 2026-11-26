@@ -125,8 +125,12 @@ object RepoBundleLoader {
                 url = obj.optString("url"),
                 task = obj.optString("task"),
                 audioUrl = obj.optString("audioUrl").takeIf { it.isNotBlank() && it != "null" },
+                sourceLabel = obj.optString("sourceLabel").takeIf { it.isNotBlank() && it != "null" },
                 keyTerms = obj.optJSONArray("keyTerms").toKeyTerms(),
                 review = obj.optString("review", "metadata_only"),
+                difficulty = obj.optString("difficulty", "C1"),
+                speechType = obj.optString("speechType", "authentisch"),
+                optionalWarmup = obj.optBoolean("optionalWarmup", false),
                 quiz = parseMediaQuiz(
                     obj,
                     (answersByStage[unitId.substringBefore('-')].orEmpty() + allMediaAnswers),
@@ -597,7 +601,9 @@ object RepoBundleLoader {
                     sourceMaterial = m.optString("sourceMaterial"),
                     recipientContext = m.optString("recipientContext"),
                     criticalPitfallsToAvoid = m.optJSONArray("criticalPitfallsToAvoid").toStringList(),
-                    targetReformulationModel = m.optString("targetReformulationModel")
+                    targetReformulationModel = m.optString("targetReformulationModel"),
+                    cefrDescriptor = m.optString("cefrDescriptor"),
+                    targetRegister = m.optString("targetRegister", "neutral")
                 )
             )
         }

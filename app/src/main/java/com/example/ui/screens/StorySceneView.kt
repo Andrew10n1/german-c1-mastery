@@ -20,8 +20,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.domain.engine.BranchReplyPolicy
+import com.example.domain.model.TrackBranchQuality
+import com.example.ui.ds.DsGhostAction
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -140,7 +149,32 @@ sealed interface StoryScene {
         val verdict: List<StoryWordVerdict>?,
         val verdictSummaryDe: String?
     ) : StoryScene
+
+    /**
+     * Branching reply point in a coaching-track roleplay: the pre-written
+     * quick replies (each with the counterpart's reaction), plus the free
+     * off-script answer checked by BranchReplyPolicy. Interaction scene: no
+     * auto-advance audio.
+     */
+    data class BranchPrompt(
+        override val id: String,
+        override val imageUrl: String?,
+        val promptDe: String,
+        val interlocutorName: String,
+        /** True when the relationship calls for the formal "Sie". */
+        val formalRegister: Boolean,
+        val options: List<StoryBranchOption>
+    ) : StoryScene
 }
+
+/** One pre-written quick reply and what the counterpart answers to it. */
+data class StoryBranchOption(
+    val id: String,
+    val textDe: String,
+    val quality: TrackBranchQuality,
+    val reactionDe: String,
+    val rationaleDe: String
+)
 
 /** Every word underlined and tappable, serif reading type. */
 @Composable
@@ -396,6 +430,118 @@ fun SpeakSceneContent(
             }
             Text(
                 "KI-Einschätzung, kein Muttersprachler-Urteil.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+        }
+    }
+}
+
+/** Quality tier of a quick reply, shown only after it is chosen. */
+private fun qualityLabelDe(quality: TrackBranchQuality): String = when (quality) {
+    TrackBranchQuality.EXECUTIVE_C1 -> "Stark – C1-Niveau"
+    TrackBranchQuality.DEFENSIVE -> "Verteidigend – okay, aber es entsteht wenig Gespräch"
+    TrackBranchQuality.INFORMAL_WEAK -> "Zu locker für die Situation"
+}
+
+/**
+ * Branching reply scene (quick replies + own off-script answer): tappable
+ * pre-written replies, the counterpart's scripted reaction, and a free answer
+ * checked deterministically by BranchReplyPolicy. Interaction scene: no
+ * auto-advance audio, so the learner can think.
+ */
+@Composable
+fun BranchSceneContent(
+    scene: StoryScene.BranchPrompt,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var chosen by remember(scene.id) { mutableStateOf<StoryBranchOption?>(null) }
+    var ownReply by remember(scene.id) { mutableStateOf("") }
+    var ownFeedback by remember(scene.id) { mutableStateOf<BranchReplyPolicy.ReplyFeedback?>(null) }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(DsSpace.md)
+            .testTag("story_branch_${scene.id}")
+    ) {
+        StorySpeakerChip(scene.interlocutorName, null)
+        TappableStoryText(text = scene.promptDe, onWordTapped = onWordTapped)
+
+        Text(
+            "Wie antwortest du?",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
+        )
+        scene.options.forEach { option ->
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = if (chosen?.id == option.id) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
+                onClick = { chosen = option; ownFeedback = null },
+                modifier = Modifier.fillMaxWidth().testTag("story_branch_option_${option.id}")
+            ) {
+                Text(
+                    option.textDe,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                )
+            }
+        }
+
+        chosen?.let { option ->
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Text(
+                    "${scene.interlocutorName}: ${option.reactionDe}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                Text(
+                    qualityLabelDe(option.quality) + " · " + option.rationaleDe,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
+        Text(
+            "Oder in eigenen Worten (ohne Skript):",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent,
+            modifier = Modifier.padding(top = DsSpace.xs)
+        )
+        OutlinedTextField(
+            value = ownReply,
+            onValueChange = { ownReply = it },
+            placeholder = { Text("Deine Antwort an ${scene.interlocutorName} …") },
+            minLines = 2,
+            modifier = Modifier.fillMaxWidth().testTag("story_branch_own_input")
+        )
+        DsGhostAction(
+            text = "Antwort prüfen",
+            testTag = "story_branch_own_check",
+            onClick = {
+                ownFeedback = BranchReplyPolicy.evaluate(
+                    reply = ownReply,
+                    partnerName = scene.interlocutorName,
+                    formalRegister = scene.formalRegister,
+                    scriptedReplies = scene.options.map { it.textDe }
+                )
+            }
+        )
+        ownFeedback?.let { feedback ->
+            Text(
+                feedback.noteDe,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = if (feedback.passed) palette.tertiaryAccent else palette.warningRed,
+                modifier = Modifier.testTag("story_branch_own_feedback")
+            )
+            Text(
+                "Deterministische Textprüfung, keine CEFR-Einschätzung.",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )

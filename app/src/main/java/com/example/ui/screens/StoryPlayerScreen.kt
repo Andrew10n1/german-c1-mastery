@@ -127,6 +127,20 @@ fun StoryPlayerScreen(
                         modifier = Modifier.align(Alignment.BottomStart)
                     )
                 }
+                is StoryScene.BranchPrompt -> Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent, accentAlpha = 0.10f)
+                    )
+                    BranchSceneContent(
+                        scene = scene,
+                        onWordTapped = onWordTapped,
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(top = 96.dp)
+                    )
+                }
             }
         }
 

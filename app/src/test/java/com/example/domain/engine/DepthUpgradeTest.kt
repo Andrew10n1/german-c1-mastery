@@ -151,4 +151,48 @@ class DepthUpgradeTest {
         assertFalse(fb.addressesRecipient)
         assertFalse(fb.passed)
     }
+
+    @Test
+    fun registerMismatchIsFlaggedAndMatchPasses() {
+        val good = "Morgen um zehn Uhr ist Betriebsversammlung im Saal B. " +
+            "Du kommst am besten durch den Eingang Nord, weil Ost wegen Bauarbeiten gesperrt ist. " +
+            "Der Chef stellt sich danach für Fragen."
+        val fbGood = MediationPracticeEngine.evaluate(scenario(), good)
+        assertTrue("informal register must pass", fbGood.registerOk)
+
+        val formal = MediationPracticeEngine.evaluate(
+            scenario().copy(targetRegister = "formell"),
+            "Sehr geehrte Frau Weber, morgen um zehn Uhr findet die Betriebsversammlung im Saal B statt. " +
+                "Der Eingang Ost ist wegen Bauarbeiten gesperrt, bitte nutzen Sie den Eingang Nord."
+        )
+        assertTrue("formal register must pass", formal.registerOk)
+
+        val mismatch = MediationPracticeEngine.evaluate(
+            scenario().copy(targetRegister = "formell"),
+            good
+        )
+        assertFalse("du-Form must fail a formal task", mismatch.registerOk)
+        assertFalse(mismatch.passed)
+    }
+
+    @Test
+    fun nestedRunOnSentenceIsFlaggedUnclear() {
+        val answer = "Morgen findet im Saal B die Betriebsversammlung statt, zu der der Geschäftsführer " +
+            "über die Zahlen des vergangenen Jahres sprechen und anschließend Fragen beantworten wird, " +
+            "wobei der Eingang Ost wegen Bauarbeiten gesperrt bleibt, sodass du bitte den Eingang Nord " +
+            "nutzt, der ausgeschildert und für Besucher gut erreichbar ist, was dir den Weg erleichtert."
+        val fb = MediationPracticeEngine.evaluate(scenario(), answer)
+        assertFalse("single 60+ word sentence must fail clarity", fb.clarityOk)
+        assertFalse(fb.passed)
+    }
+
+    @Test
+    fun feedbackCarriesTheCefrDescriptorAndEstimateFlag() {
+        val fb = MediationPracticeEngine.evaluate(
+            scenario().copy(cefrDescriptor = "Testdeskriptor"),
+            "Morgen um zehn Uhr ist Betriebsversammlung im Saal B."
+        )
+        assertEquals("Testdeskriptor", fb.descriptorDe)
+        assertTrue("deterministic scoring is an estimate, never a CEFR grade", fb.isEstimate)
+    }
 }

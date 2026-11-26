@@ -1,98 +1,709 @@
 {
-  "provenance": "Authored curriculum map (26 Nov 2026). Syllabus items follow the standard CEFR C1 grammar and language-function inventory (Goethe-Zertifikat C1 scope: indirekte Rede, Konjunktiv II, Passiversatz, Partizipialattribute, Nominalstil, Registerwechsel, Sprachmittlung). Unit mappings were authored from each unit's actual title, objectives and content.grammar field in c1_repo_bundle.json and are not externally certified. Real-life tasks (contexts) are joined from the bundle, not duplicated here.",
-  "grammarSyllabus": [
-    {"id": "konjunktiv1-indirect", "de": "Konjunktiv I in der indirekten Rede: fremde Aussagen und Urteile distanziert und quellentreu wiedergeben; Indikativ-Formen bei Zusammenfall."},
-    {"id": "konjunktiv2-hypothetical", "de": "Konjunktiv II für Hypothetisches, Höfliches und vorsichtige Behauptungen."},
-    {"id": "modalverben-subjective", "de": "Epistemische Modalverben (muss, dürfte, könnte, mag) für Grade von Sicherheit und Vermutung."},
-    {"id": "passive-and-substitutes", "de": "Passiv und Passiversatz (sein + zu + Infinitiv, sich lassen + Infinitiv, -bar/-lich) und was sie über Zuständigkeit verschweigen."},
-    {"id": "participle-attributes", "de": "Erweiterte Partizipialattribute (Partizip I und II) als Verdichtung von Relativsätzen, aktiv und passiv gelesen."},
-    {"id": "nominal-style", "de": "Nominalstil und Nominalisierung: Nebensätze in Nominalgruppen verdichten und zurückverbalisieren."},
-    {"id": "concession", "de": "Konzessive Strukturen (obwohl, zwar … aber, trotzdem, trotz + Genitiv): Zugestehen und Einschränken in einem Zug."},
-    {"id": "conditional-connectors", "de": "Konditionale und Bedingungen (falls, sofern, vorausgesetzt, dass, es sei denn, wenn)."},
-    {"id": "relative-clauses", "de": "Relativsätze, einschließlich verallgemeinerndem wer/was."},
-    {"id": "temporal-final-instrumental", "de": "Temporal-, Final- und Instrumentalsätze: erst wenn, als/wenn, um … zu, damit, indem."},
-    {"id": "preposed-clauses", "de": "Vorangestellte dass-/ob-Sätze als Objekt und ihre Trennung von Anerkennung und Offenlassen."},
-    {"id": "reference-cohesion", "de": "Referenz und Kohäsion: Pronomen und Demonstrativa eindeutig beziehen, Bezüge bei mehreren Kandidaten sichern."},
-    {"id": "modality-particles", "de": "Modalpartikeln (ja, doch, mal, wohl) als Steuerung von Ton und Beziehung in der gesprochenen Sprache."},
-    {"id": "hedging-litotes", "de": "Litotes und vorsichtige Aussagen (nicht unerheblich, nicht schlecht): was weniger sagt, als es meint, oder genau das."},
-    {"id": "presupposition", "de": "Präsuppositionen in Fragen und Behauptungen erkennen und benennen, was als gegeben unterstellt wird."},
-    {"id": "quantitative-precision", "de": "Zahlenpräzision: Prozent versus Prozentpunkte, Anteile (jeder Dritte), Vergleichsgrößen (halb so viele)."},
-    {"id": "register-nominal", "de": "Registerwechsel: formelle Sprache mit Nebensätzen und Nominalstil versus gesprochene Nähe."},
-    {"id": "reported-questions", "de": "Indirekte Fragen mit ob und W-Wort sowie dass-Sätze mit Verbendstellung, auch vorangestellt."}
-  ],
-  "functionSyllabus": [
-    {"id": "explain-clearly", "de": "Einen Sachverhalt, Ablauf oder Begriff adressatengerecht und vollständig erklären (CEFR: klar, detaillierte Beschreibungen und Darstellungen)."},
-    {"id": "give-feedback", "de": "Konstruktiv und gesichtswahrend Rückmeldung geben (CEFR: Kritik und Lob situationsangemessen formulieren)."},
-    {"id": "justify-argue", "de": "Eine Entscheidung oder Position nachvollziehbar begründen und Argumente gewichten (CEFR: Argumentation entwickeln)."},
-    {"id": "express-uncertainty", "de": "Unsicherheit, Vermutung und Sicherheit sprachlich genau abstufen (CEFR: Grad der Gewissheit ausdrücken)."},
-    {"id": "challenge-assumptions", "de": "Annahmen, Präsuppositionen und Schlussfolgerungen kritisch prüfen (CEFR: Standpunkte prüfend nachfragen)."},
-    {"id": "structure-argument", "de": "Komplexe Argumentation strukturieren und Einwände aufnehmen, ohne die eigene Linie zu verlieren."},
-    {"id": "present-audience", "de": "Adressatengerecht präsentieren: Sprache, Verdichtung und Beispiele an Zuhörende anpassen."},
-    {"id": "revise-style", "de": "Texte stilistisch überarbeiten: Bezüge, Perspektiven und Kohärenz sichern."},
-    {"id": "switch-register", "de": "Register bewusst wechseln und formelle von gesprochener Nähe trennen (CEFR: stilistisches Register wählen)."},
-    {"id": "secure-agreements", "de": "Vereinbarungen absichern: Zuständigkeiten, Termine und Prüfbedingungen explizit machen."},
-    {"id": "deescalate", "de": "Konflikte deeskalieren: Belastung anerkennen, eigenen Anteil benennen, ohne Schuld zuzuweisen."},
-    {"id": "disagree-nuanced", "de": "Differenziert widersprechen: Position korrekt wiedergeben, dann eigenen Vorbehalt markieren."},
-    {"id": "negotiate", "de": "Interessen aushandeln: Optionen entwickeln, Bedingungen und Überprüfungstermine festhalten."},
-    {"id": "mediate", "de": "Sprachmittlung: Informationen für Personen und Situationen verständlich weitergeben, ohne zu garantieren (CEFR 2020: Mediation)."},
-    {"id": "summarise", "de": "Kernaussagen verdichten und fremde Aussagen mit sauberer Attribution wiedergeben."},
-    {"id": "moderate", "de": "Mehrparteiengespräche moderieren: zusammenfassen, Beiträge trennen, Ergebnisse protokollieren."},
-    {"id": "react-spontaneously", "de": "Spontan und zusammenhängend reagieren mit gliedernder Kohäsion."},
-    {"id": "diagnose-goal", "de": "Die eigene Sprachleistung diagnostizieren und ein überprüfbares Übungziel ableiten."},
-    {"id": "unprepared-transfer", "de": "Unvorbereitet über allgemeine und fachliche Themen transferieren (CEFR: klare, gegliederte Beschreibung auch außerhalb des eigenen Gebiets)."},
-    {"id": "retain-demonstrate", "de": "Langfristige Verfügbarkeit von Sprache nachweisen (Abruf nach Pause, ohne Vorbereitung)."},
-    {"id": "interpret-data", "de": "Daten präzise lesen und berichten: Zusammenhang von Ursache trennen, Größenordnungen korrekt benennen."},
-    {"id": "repair-understanding", "de": "Verständnisprobleme sichtbar machen und gezielt nachfragen (CEFR: um Klärung bitten und nachfragen)."},
-    {"id": "retrieval-practice", "de": "Abrufen statt Wiederlesen als Lernstrategie bewusst einsetzen."},
-    {"id": "polite-criticism", "de": "Kritik höflich und lösungsorientiert äußern (CEFR: Kritik so formulieren, dass die Beziehung hält)."},
-    {"id": "interpret-nuance", "de": "Implizite Bedeutung und Bedeutungsnuancen in Ironie, Litotes und Untertreibung erkennen und deuten."}
-  ],
-  "units": {
-    "s0-diagnose": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["diagnose-goal"], "ability": "Kann Verstehens- und Produktionsleistung getrennt belegen und daraus ein überprüfbares Übungziel ableiten."},
-    "s0-profile": {"grammarTopicIds": ["temporal-final-instrumental"], "functionIds": ["diagnose-goal", "switch-register"], "ability": "Kann kommunikative Ziele an konkreten Situationen festmachen und Anrede sowie Direktheit höflich klären."},
-    "c1x-explain-passive": {"grammarTopicIds": ["passive-and-substitutes"], "functionIds": ["explain-clearly", "mediate"], "ability": "Kann Möglichkeit und Notwendigkeit in Passivumschreibungen unterscheiden und einen unklaren Auftrag präzise wiedergeben."},
-    "s0-repair": {"grammarTopicIds": ["reported-questions"], "functionIds": ["repair-understanding"], "ability": "Kann Verständnisprobleme benennen und mit indirekten Fragen gezielt nachfragen."},
-    "s0-retrieve": {"grammarTopicIds": ["reported-questions"], "functionIds": ["retrieval-practice"], "ability": "Kann Gelerntes aktiv abrufen statt erneut zu lesen und den Abruf als Übungsform nutzen."},
-    "s1-explain": {"grammarTopicIds": ["temporal-final-instrumental"], "functionIds": ["explain-clearly"], "ability": "Kann einen Ablauf mit klaren Bedingungen und Reihenfolge verständlich erklären."},
-    "s1-feedback": {"grammarTopicIds": ["temporal-final-instrumental"], "functionIds": ["give-feedback"], "ability": "Kann konstruktive Rückmeldung zu einem konkreten Vorfall geben, ohne zu bewerten."},
-    "s1-justify": {"grammarTopicIds": ["konjunktiv2-hypothetical"], "functionIds": ["justify-argue"], "ability": "Kann eine Entscheidung mit Vorteilen, Kosten und Einwänden nachvollziehbar begründen."},
-    "s1-uncertainty": {"grammarTopicIds": ["konjunktiv2-hypothetical", "modalverben-subjective"], "functionIds": ["express-uncertainty"], "ability": "Kann Unsicherheit stufenweise ausdrücken und Vermutung von Behauptung trennen."},
-    "c1x-data-evidence": {"grammarTopicIds": ["modalverben-subjective"], "functionIds": ["interpret-data", "challenge-assumptions"], "ability": "Kann Zusammenhang von Ursache trennen und Vermutung klar als Vermutung markieren."},
-    "c1x-data-percent": {"grammarTopicIds": ["quantitative-precision"], "functionIds": ["interpret-data"], "ability": "Kann Prozent und Prozentpunkte unterscheiden und Entwicklungen mit Anfangs- und Endwert korrekt benennen."},
-    "c1x-explain-participles": {"grammarTopicIds": ["participle-attributes"], "functionIds": ["explain-clearly"], "ability": "Kann Partizipialattribute entpacken und aktiv wie passiv gelesene Bedeutungen unterscheiden."},
-    "c1x-summarise-attribution": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["summarise"], "ability": "Kann fremde Aussagen in indirekter Rede mit klarer Attribution zusammenfassen."},
-    "s2-psy-attention": {"grammarTopicIds": ["relative-clauses", "modalverben-subjective"], "functionIds": ["interpret-nuance", "express-uncertainty"], "ability": "Kann Fokus und Unterbrechung beschreiben und die Sprache der Gewissheit in Aussagen von anderen deuten."},
-    "s4-challenge": {"grammarTopicIds": ["presupposition"], "functionIds": ["challenge-assumptions"], "ability": "Kann Präsuppositionen in Fragen und Behauptungen erkennen und gezielt prüfend nachfragen."},
-    "s5-nuance": {"grammarTopicIds": ["hedging-litotes"], "functionIds": ["interpret-nuance"], "ability": "Kann Litotes und Untertreibung deuten und zwischen wörtlichem und gemeintem Gehalt unterscheiden."},
-    "s4-argument": {"grammarTopicIds": ["concession"], "functionIds": ["structure-argument"], "ability": "Kann eine komplexe Argumentation mit Gewichtung und Konzessivsätzen strukturieren."},
-    "s4-present": {"grammarTopicIds": ["participle-attributes"], "functionIds": ["present-audience"], "ability": "Kann eine Präsentation adressatengerecht verdichten und schriftliche Stützen für Zuhörende nutzen."},
-    "s5-revise": {"grammarTopicIds": ["reference-cohesion"], "functionIds": ["revise-style"], "ability": "Kann einen Text stilistisch überarbeiten und alle Bezüge eindeutig machen."},
-    "c1x-argument-concession": {"grammarTopicIds": ["concession"], "functionIds": ["structure-argument"], "ability": "Kann Einwände aufnehmen und trotzdem die eigene Argumentationslinie halten."},
-    "s2-register": {"grammarTopicIds": ["register-nominal"], "functionIds": ["switch-register"], "ability": "Kann zwischen formeller Nominalsprache und gesprochener Nähe bewusst wechseln."},
-    "s3-agree": {"grammarTopicIds": ["passive-and-substitutes"], "functionIds": ["secure-agreements"], "ability": "Kann eine Vereinbarung mit Zuständigkeit, Termin und Prüfkriterium absichern."},
-    "s3-deescalate": {"grammarTopicIds": ["preposed-clauses"], "functionIds": ["deescalate"], "ability": "Kann Belastung anerkennen und einen Konflikt deeskalieren, ohne Schuld zuzuweisen."},
-    "s3-disagree": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["disagree-nuanced"], "ability": "Kann die Position des Gegenübers distanziert wiedergeben und differenziert widersprechen."},
-    "s3-negotiate": {"grammarTopicIds": ["conditional-connectors"], "functionIds": ["negotiate"], "ability": "Kann Interessen von Positionen trennen, Optionen bewerten und Bedingungen mit Prüfterminen aushandeln."},
-    "s5-spontaneous": {"grammarTopicIds": ["reference-cohesion"], "functionIds": ["react-spontaneously"], "ability": "Kann spontan zusammenhängend reagieren und die Antwort mit Kohäsionspartikeln gliedern."},
-    "c1x-mediate-health": {"grammarTopicIds": ["reported-questions", "modalverben-subjective"], "functionIds": ["mediate"], "ability": "Kann Gesundheitsinformationen verständlich weitergeben, ohne Zuzusichern, was nicht sicher ist."},
-    "c1x-revise-cohesion": {"grammarTopicIds": ["reference-cohesion"], "functionIds": ["revise-style"], "ability": "Kann mehrdeutige Bezüge in einem Text erkennen und durch Umbau oder Wiederholung sichern."},
-    "s2-mediate": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["mediate"], "ability": "Kann zwischen Perspektiven vermitteln und beide Positionen neutral wiedergeben."},
-    "s2-summarise": {"grammarTopicIds": ["nominal-style"], "functionIds": ["summarise"], "ability": "Kann Kernaussagen durch Nominalisierung verdichten und denselben Gehalt verbal wie nominal formulieren."},
-    "s4-ethics": {"grammarTopicIds": ["concession", "conditional-connectors"], "functionIds": ["justify-argue", "structure-argument"], "ability": "Kann ein Dilemma erörtern und Zielkonflikte mit konzessiven und konditionalen Strukturen darstellen."},
-    "s5-facilitate": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["moderate"], "ability": "Kann ein Mehrparteiengespräch moderieren und Beiträge mit sauberer Attribution zusammenfassen."},
-    "s6-checkpoint": {"grammarTopicIds": ["temporal-final-instrumental"], "functionIds": ["diagnose-goal"], "ability": "Kann das eigene Übungsprofil auswerten und einen Maßnahmenplan mit instrumentalen Strukturen formulieren."},
-    "s6-general": {"grammarTopicIds": ["passive-and-substitutes"], "functionIds": ["unprepared-transfer"], "ability": "Kann unvorbereitet über ein allgemeines Thema sachlich erklären und dabei Passiversatz nutzen."},
-    "s6-retention": {"grammarTopicIds": ["modality-particles"], "functionIds": ["retain-demonstrate"], "ability": "Kann nach einer Pause ohne Vorbereitung zeigen, was verfügbar geblieben ist, und Modalpartikeln gezielt einsetzen."},
-    "s6-specialist": {"grammarTopicIds": ["participle-attributes"], "functionIds": ["unprepared-transfer"], "ability": "Kann unvorbereitet über ein fachliches Thema sprechen und Fachinhalte mit Partizipialattributen verdichten."},
-    "c1x-exp-01": {"grammarTopicIds": ["concession"], "functionIds": ["explain-clearly", "structure-argument"], "ability": "Kann Wissenstransfer an Hochschulen erklären und Zugestandenes mit Zwar-aber-Strukturen gewichten."},
-    "c1x-exp-02": {"grammarTopicIds": ["passive-and-substitutes", "temporal-final-instrumental"], "functionIds": ["explain-clearly", "interpret-data"], "ability": "Kann Messergebnisse mit Passiv, Zweck und Ursache sachlich erklären."},
-    "c1x-exp-03": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["summarise", "mediate"], "ability": "Kann philosophische Positionen in indirekter Rede wiedergeben, ohne sie zu übernehmen."},
-    "c1x-exp-04": {"grammarTopicIds": ["modalverben-subjective"], "functionIds": ["express-uncertainty", "challenge-assumptions"], "ability": "Kann Vermutung von Beleg trennen und epistemische Modalverben nach Grad der Sicherheit wählen."},
-    "c1x-exp-05": {"grammarTopicIds": ["concession"], "functionIds": ["explain-clearly"], "ability": "Kann Gegensätze und Erklärungen darstellen und konzessive Ausdrücke mit Genitiv korrekt verwenden."},
-    "c1x-exp-06": {"grammarTopicIds": ["konjunktiv2-hypothetical"], "functionIds": ["polite-criticism", "deescalate"], "ability": "Kann Fehler zugeben und Kritik höflich mit Konjunktiv II und Fragen äußern."},
-    "c1x-exp-07": {"grammarTopicIds": ["participle-attributes"], "functionIds": ["explain-clearly"], "ability": "Kann Techniken und Abläufe beschreiben und Relativsätze in Partizipialattribute verdichten."},
-    "c1x-exp-08": {"grammarTopicIds": ["quantitative-precision"], "functionIds": ["interpret-data"], "ability": "Kann Belastung und Erholung mit Anteilen und Vergleichen exakt beschreiben."},
-    "c1x-exp-09": {"grammarTopicIds": ["concession"], "functionIds": ["justify-argue"], "ability": "Kann hybrides Arbeiten sachlich abwägen und Gegensätze, die trotzdem gelten, mit Konzessivsätzen darstellen."},
-    "c1x-exp-10": {"grammarTopicIds": ["konjunktiv1-indirect"], "functionIds": ["explain-clearly", "summarise"], "ability": "Kann die Personalnot im Handwerk erklären und Aussagen Dritter im Konjunktiv I wiedergeben."}
+ "provenance": "Authored curriculum map (26 Nov 2026). Syllabus items follow the standard CEFR C1 grammar and language-function inventory (Goethe-Zertifikat C1 scope: indirekte Rede, Konjunktiv II, Passiversatz, Partizipialattribute, Nominalstil, Registerwechsel, Sprachmittlung). Unit mappings were authored from each unit's actual title, objectives and content.grammar field in c1_repo_bundle.json and are not externally certified. Real-life tasks (contexts) are joined from the bundle, not duplicated here. Verweissyllabus 'publishedReferenceSyllabus' nach dem veröffentlichten grammatischen Prüfungskanon des Goethe-Zertifikats C1; Zuordnung zu den eigenen Themen autoren erstellt, keine offizielle Zertifizierung.",
+ "grammarSyllabus": [
+  {
+   "id": "konjunktiv1-indirect",
+   "de": "Konjunktiv I in der indirekten Rede: fremde Aussagen und Urteile distanziert und quellentreu wiedergeben; Indikativ-Formen bei Zusammenfall."
+  },
+  {
+   "id": "konjunktiv2-hypothetical",
+   "de": "Konjunktiv II für Hypothetisches, Höfliches und vorsichtige Behauptungen."
+  },
+  {
+   "id": "modalverben-subjective",
+   "de": "Epistemische Modalverben (muss, dürfte, könnte, mag) für Grade von Sicherheit und Vermutung."
+  },
+  {
+   "id": "passive-and-substitutes",
+   "de": "Passiv und Passiversatz (sein + zu + Infinitiv, sich lassen + Infinitiv, -bar/-lich) und was sie über Zuständigkeit verschweigen."
+  },
+  {
+   "id": "participle-attributes",
+   "de": "Erweiterte Partizipialattribute (Partizip I und II) als Verdichtung von Relativsätzen, aktiv und passiv gelesen."
+  },
+  {
+   "id": "nominal-style",
+   "de": "Nominalstil und Nominalisierung: Nebensätze in Nominalgruppen verdichten und zurückverbalisieren."
+  },
+  {
+   "id": "concession",
+   "de": "Konzessive Strukturen (obwohl, zwar … aber, trotzdem, trotz + Genitiv): Zugestehen und Einschränken in einem Zug."
+  },
+  {
+   "id": "conditional-connectors",
+   "de": "Konditionale und Bedingungen (falls, sofern, vorausgesetzt, dass, es sei denn, wenn)."
+  },
+  {
+   "id": "relative-clauses",
+   "de": "Relativsätze, einschließlich verallgemeinerndem wer/was."
+  },
+  {
+   "id": "temporal-final-instrumental",
+   "de": "Temporal-, Final- und Instrumentalsätze: erst wenn, als/wenn, um … zu, damit, indem."
+  },
+  {
+   "id": "preposed-clauses",
+   "de": "Vorangestellte dass-/ob-Sätze als Objekt und ihre Trennung von Anerkennung und Offenlassen."
+  },
+  {
+   "id": "reference-cohesion",
+   "de": "Referenz und Kohäsion: Pronomen und Demonstrativa eindeutig beziehen, Bezüge bei mehreren Kandidaten sichern."
+  },
+  {
+   "id": "modality-particles",
+   "de": "Modalpartikeln (ja, doch, mal, wohl) als Steuerung von Ton und Beziehung in der gesprochenen Sprache."
+  },
+  {
+   "id": "hedging-litotes",
+   "de": "Litotes und vorsichtige Aussagen (nicht unerheblich, nicht schlecht): was weniger sagt, als es meint, oder genau das."
+  },
+  {
+   "id": "presupposition",
+   "de": "Präsuppositionen in Fragen und Behauptungen erkennen und benennen, was als gegeben unterstellt wird."
+  },
+  {
+   "id": "quantitative-precision",
+   "de": "Zahlenpräzision: Prozent versus Prozentpunkte, Anteile (jeder Dritte), Vergleichsgrößen (halb so viele)."
+  },
+  {
+   "id": "register-nominal",
+   "de": "Registerwechsel: formelle Sprache mit Nebensätzen und Nominalstil versus gesprochene Nähe."
+  },
+  {
+   "id": "reported-questions",
+   "de": "Indirekte Fragen mit ob und W-Wort sowie dass-Sätze mit Verbendstellung, auch vorangestellt."
   }
+ ],
+ "functionSyllabus": [
+  {
+   "id": "explain-clearly",
+   "de": "Einen Sachverhalt, Ablauf oder Begriff adressatengerecht und vollständig erklären (CEFR: klar, detaillierte Beschreibungen und Darstellungen)."
+  },
+  {
+   "id": "give-feedback",
+   "de": "Konstruktiv und gesichtswahrend Rückmeldung geben (CEFR: Kritik und Lob situationsangemessen formulieren)."
+  },
+  {
+   "id": "justify-argue",
+   "de": "Eine Entscheidung oder Position nachvollziehbar begründen und Argumente gewichten (CEFR: Argumentation entwickeln)."
+  },
+  {
+   "id": "express-uncertainty",
+   "de": "Unsicherheit, Vermutung und Sicherheit sprachlich genau abstufen (CEFR: Grad der Gewissheit ausdrücken)."
+  },
+  {
+   "id": "challenge-assumptions",
+   "de": "Annahmen, Präsuppositionen und Schlussfolgerungen kritisch prüfen (CEFR: Standpunkte prüfend nachfragen)."
+  },
+  {
+   "id": "structure-argument",
+   "de": "Komplexe Argumentation strukturieren und Einwände aufnehmen, ohne die eigene Linie zu verlieren."
+  },
+  {
+   "id": "present-audience",
+   "de": "Adressatengerecht präsentieren: Sprache, Verdichtung und Beispiele an Zuhörende anpassen."
+  },
+  {
+   "id": "revise-style",
+   "de": "Texte stilistisch überarbeiten: Bezüge, Perspektiven und Kohärenz sichern."
+  },
+  {
+   "id": "switch-register",
+   "de": "Register bewusst wechseln und formelle von gesprochener Nähe trennen (CEFR: stilistisches Register wählen)."
+  },
+  {
+   "id": "secure-agreements",
+   "de": "Vereinbarungen absichern: Zuständigkeiten, Termine und Prüfbedingungen explizit machen."
+  },
+  {
+   "id": "deescalate",
+   "de": "Konflikte deeskalieren: Belastung anerkennen, eigenen Anteil benennen, ohne Schuld zuzuweisen."
+  },
+  {
+   "id": "disagree-nuanced",
+   "de": "Differenziert widersprechen: Position korrekt wiedergeben, dann eigenen Vorbehalt markieren."
+  },
+  {
+   "id": "negotiate",
+   "de": "Interessen aushandeln: Optionen entwickeln, Bedingungen und Überprüfungstermine festhalten."
+  },
+  {
+   "id": "mediate",
+   "de": "Sprachmittlung: Informationen für Personen und Situationen verständlich weitergeben, ohne zu garantieren (CEFR 2020: Mediation)."
+  },
+  {
+   "id": "summarise",
+   "de": "Kernaussagen verdichten und fremde Aussagen mit sauberer Attribution wiedergeben."
+  },
+  {
+   "id": "moderate",
+   "de": "Mehrparteiengespräche moderieren: zusammenfassen, Beiträge trennen, Ergebnisse protokollieren."
+  },
+  {
+   "id": "react-spontaneously",
+   "de": "Spontan und zusammenhängend reagieren mit gliedernder Kohäsion."
+  },
+  {
+   "id": "diagnose-goal",
+   "de": "Die eigene Sprachleistung diagnostizieren und ein überprüfbares Übungziel ableiten."
+  },
+  {
+   "id": "unprepared-transfer",
+   "de": "Unvorbereitet über allgemeine und fachliche Themen transferieren (CEFR: klare, gegliederte Beschreibung auch außerhalb des eigenen Gebiets)."
+  },
+  {
+   "id": "retain-demonstrate",
+   "de": "Langfristige Verfügbarkeit von Sprache nachweisen (Abruf nach Pause, ohne Vorbereitung)."
+  },
+  {
+   "id": "interpret-data",
+   "de": "Daten präzise lesen und berichten: Zusammenhang von Ursache trennen, Größenordnungen korrekt benennen."
+  },
+  {
+   "id": "repair-understanding",
+   "de": "Verständnisprobleme sichtbar machen und gezielt nachfragen (CEFR: um Klärung bitten und nachfragen)."
+  },
+  {
+   "id": "retrieval-practice",
+   "de": "Abrufen statt Wiederlesen als Lernstrategie bewusst einsetzen."
+  },
+  {
+   "id": "polite-criticism",
+   "de": "Kritik höflich und lösungsorientiert äußern (CEFR: Kritik so formulieren, dass die Beziehung hält)."
+  },
+  {
+   "id": "interpret-nuance",
+   "de": "Implizite Bedeutung und Bedeutungsnuancen in Ironie, Litotes und Untertreibung erkennen und deuten."
+  }
+ ],
+ "units": {
+  "s0-diagnose": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "diagnose-goal"
+   ],
+   "ability": "Kann Verstehens- und Produktionsleistung getrennt belegen und daraus ein überprüfbares Übungziel ableiten."
+  },
+  "s0-profile": {
+   "grammarTopicIds": [
+    "temporal-final-instrumental"
+   ],
+   "functionIds": [
+    "diagnose-goal",
+    "switch-register"
+   ],
+   "ability": "Kann kommunikative Ziele an konkreten Situationen festmachen und Anrede sowie Direktheit höflich klären."
+  },
+  "c1x-explain-passive": {
+   "grammarTopicIds": [
+    "passive-and-substitutes"
+   ],
+   "functionIds": [
+    "explain-clearly",
+    "mediate"
+   ],
+   "ability": "Kann Möglichkeit und Notwendigkeit in Passivumschreibungen unterscheiden und einen unklaren Auftrag präzise wiedergeben."
+  },
+  "s0-repair": {
+   "grammarTopicIds": [
+    "reported-questions"
+   ],
+   "functionIds": [
+    "repair-understanding"
+   ],
+   "ability": "Kann Verständnisprobleme benennen und mit indirekten Fragen gezielt nachfragen."
+  },
+  "s0-retrieve": {
+   "grammarTopicIds": [
+    "reported-questions"
+   ],
+   "functionIds": [
+    "retrieval-practice"
+   ],
+   "ability": "Kann Gelerntes aktiv abrufen statt erneut zu lesen und den Abruf als Übungsform nutzen."
+  },
+  "s1-explain": {
+   "grammarTopicIds": [
+    "temporal-final-instrumental"
+   ],
+   "functionIds": [
+    "explain-clearly"
+   ],
+   "ability": "Kann einen Ablauf mit klaren Bedingungen und Reihenfolge verständlich erklären."
+  },
+  "s1-feedback": {
+   "grammarTopicIds": [
+    "temporal-final-instrumental"
+   ],
+   "functionIds": [
+    "give-feedback"
+   ],
+   "ability": "Kann konstruktive Rückmeldung zu einem konkreten Vorfall geben, ohne zu bewerten."
+  },
+  "s1-justify": {
+   "grammarTopicIds": [
+    "konjunktiv2-hypothetical"
+   ],
+   "functionIds": [
+    "justify-argue"
+   ],
+   "ability": "Kann eine Entscheidung mit Vorteilen, Kosten und Einwänden nachvollziehbar begründen."
+  },
+  "s1-uncertainty": {
+   "grammarTopicIds": [
+    "konjunktiv2-hypothetical",
+    "modalverben-subjective"
+   ],
+   "functionIds": [
+    "express-uncertainty"
+   ],
+   "ability": "Kann Unsicherheit stufenweise ausdrücken und Vermutung von Behauptung trennen."
+  },
+  "c1x-data-evidence": {
+   "grammarTopicIds": [
+    "modalverben-subjective"
+   ],
+   "functionIds": [
+    "interpret-data",
+    "challenge-assumptions"
+   ],
+   "ability": "Kann Zusammenhang von Ursache trennen und Vermutung klar als Vermutung markieren."
+  },
+  "c1x-data-percent": {
+   "grammarTopicIds": [
+    "quantitative-precision"
+   ],
+   "functionIds": [
+    "interpret-data"
+   ],
+   "ability": "Kann Prozent und Prozentpunkte unterscheiden und Entwicklungen mit Anfangs- und Endwert korrekt benennen."
+  },
+  "c1x-explain-participles": {
+   "grammarTopicIds": [
+    "participle-attributes"
+   ],
+   "functionIds": [
+    "explain-clearly"
+   ],
+   "ability": "Kann Partizipialattribute entpacken und aktiv wie passiv gelesene Bedeutungen unterscheiden."
+  },
+  "c1x-summarise-attribution": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "summarise"
+   ],
+   "ability": "Kann fremde Aussagen in indirekter Rede mit klarer Attribution zusammenfassen."
+  },
+  "s2-psy-attention": {
+   "grammarTopicIds": [
+    "relative-clauses",
+    "modalverben-subjective"
+   ],
+   "functionIds": [
+    "interpret-nuance",
+    "express-uncertainty"
+   ],
+   "ability": "Kann Fokus und Unterbrechung beschreiben und die Sprache der Gewissheit in Aussagen von anderen deuten."
+  },
+  "s4-challenge": {
+   "grammarTopicIds": [
+    "presupposition"
+   ],
+   "functionIds": [
+    "challenge-assumptions"
+   ],
+   "ability": "Kann Präsuppositionen in Fragen und Behauptungen erkennen und gezielt prüfend nachfragen."
+  },
+  "s5-nuance": {
+   "grammarTopicIds": [
+    "hedging-litotes"
+   ],
+   "functionIds": [
+    "interpret-nuance"
+   ],
+   "ability": "Kann Litotes und Untertreibung deuten und zwischen wörtlichem und gemeintem Gehalt unterscheiden."
+  },
+  "s4-argument": {
+   "grammarTopicIds": [
+    "concession"
+   ],
+   "functionIds": [
+    "structure-argument"
+   ],
+   "ability": "Kann eine komplexe Argumentation mit Gewichtung und Konzessivsätzen strukturieren."
+  },
+  "s4-present": {
+   "grammarTopicIds": [
+    "participle-attributes"
+   ],
+   "functionIds": [
+    "present-audience"
+   ],
+   "ability": "Kann eine Präsentation adressatengerecht verdichten und schriftliche Stützen für Zuhörende nutzen."
+  },
+  "s5-revise": {
+   "grammarTopicIds": [
+    "reference-cohesion"
+   ],
+   "functionIds": [
+    "revise-style"
+   ],
+   "ability": "Kann einen Text stilistisch überarbeiten und alle Bezüge eindeutig machen."
+  },
+  "c1x-argument-concession": {
+   "grammarTopicIds": [
+    "concession"
+   ],
+   "functionIds": [
+    "structure-argument"
+   ],
+   "ability": "Kann Einwände aufnehmen und trotzdem die eigene Argumentationslinie halten."
+  },
+  "s2-register": {
+   "grammarTopicIds": [
+    "register-nominal"
+   ],
+   "functionIds": [
+    "switch-register"
+   ],
+   "ability": "Kann zwischen formeller Nominalsprache und gesprochener Nähe bewusst wechseln."
+  },
+  "s3-agree": {
+   "grammarTopicIds": [
+    "passive-and-substitutes"
+   ],
+   "functionIds": [
+    "secure-agreements"
+   ],
+   "ability": "Kann eine Vereinbarung mit Zuständigkeit, Termin und Prüfkriterium absichern."
+  },
+  "s3-deescalate": {
+   "grammarTopicIds": [
+    "preposed-clauses"
+   ],
+   "functionIds": [
+    "deescalate"
+   ],
+   "ability": "Kann Belastung anerkennen und einen Konflikt deeskalieren, ohne Schuld zuzuweisen."
+  },
+  "s3-disagree": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "disagree-nuanced"
+   ],
+   "ability": "Kann die Position des Gegenübers distanziert wiedergeben und differenziert widersprechen."
+  },
+  "s3-negotiate": {
+   "grammarTopicIds": [
+    "conditional-connectors"
+   ],
+   "functionIds": [
+    "negotiate"
+   ],
+   "ability": "Kann Interessen von Positionen trennen, Optionen bewerten und Bedingungen mit Prüfterminen aushandeln."
+  },
+  "s5-spontaneous": {
+   "grammarTopicIds": [
+    "reference-cohesion"
+   ],
+   "functionIds": [
+    "react-spontaneously"
+   ],
+   "ability": "Kann spontan zusammenhängend reagieren und die Antwort mit Kohäsionspartikeln gliedern."
+  },
+  "c1x-mediate-health": {
+   "grammarTopicIds": [
+    "reported-questions",
+    "modalverben-subjective"
+   ],
+   "functionIds": [
+    "mediate"
+   ],
+   "ability": "Kann Gesundheitsinformationen verständlich weitergeben, ohne Zuzusichern, was nicht sicher ist."
+  },
+  "c1x-revise-cohesion": {
+   "grammarTopicIds": [
+    "reference-cohesion"
+   ],
+   "functionIds": [
+    "revise-style"
+   ],
+   "ability": "Kann mehrdeutige Bezüge in einem Text erkennen und durch Umbau oder Wiederholung sichern."
+  },
+  "s2-mediate": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "mediate"
+   ],
+   "ability": "Kann zwischen Perspektiven vermitteln und beide Positionen neutral wiedergeben."
+  },
+  "s2-summarise": {
+   "grammarTopicIds": [
+    "nominal-style"
+   ],
+   "functionIds": [
+    "summarise"
+   ],
+   "ability": "Kann Kernaussagen durch Nominalisierung verdichten und denselben Gehalt verbal wie nominal formulieren."
+  },
+  "s4-ethics": {
+   "grammarTopicIds": [
+    "concession",
+    "conditional-connectors"
+   ],
+   "functionIds": [
+    "justify-argue",
+    "structure-argument"
+   ],
+   "ability": "Kann ein Dilemma erörtern und Zielkonflikte mit konzessiven und konditionalen Strukturen darstellen."
+  },
+  "s5-facilitate": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "moderate"
+   ],
+   "ability": "Kann ein Mehrparteiengespräch moderieren und Beiträge mit sauberer Attribution zusammenfassen."
+  },
+  "s6-checkpoint": {
+   "grammarTopicIds": [
+    "temporal-final-instrumental"
+   ],
+   "functionIds": [
+    "diagnose-goal"
+   ],
+   "ability": "Kann das eigene Übungsprofil auswerten und einen Maßnahmenplan mit instrumentalen Strukturen formulieren."
+  },
+  "s6-general": {
+   "grammarTopicIds": [
+    "passive-and-substitutes"
+   ],
+   "functionIds": [
+    "unprepared-transfer"
+   ],
+   "ability": "Kann unvorbereitet über ein allgemeines Thema sachlich erklären und dabei Passiversatz nutzen."
+  },
+  "s6-retention": {
+   "grammarTopicIds": [
+    "modality-particles"
+   ],
+   "functionIds": [
+    "retain-demonstrate"
+   ],
+   "ability": "Kann nach einer Pause ohne Vorbereitung zeigen, was verfügbar geblieben ist, und Modalpartikeln gezielt einsetzen."
+  },
+  "s6-specialist": {
+   "grammarTopicIds": [
+    "participle-attributes"
+   ],
+   "functionIds": [
+    "unprepared-transfer"
+   ],
+   "ability": "Kann unvorbereitet über ein fachliches Thema sprechen und Fachinhalte mit Partizipialattributen verdichten."
+  },
+  "c1x-exp-01": {
+   "grammarTopicIds": [
+    "concession"
+   ],
+   "functionIds": [
+    "explain-clearly",
+    "structure-argument"
+   ],
+   "ability": "Kann Wissenstransfer an Hochschulen erklären und Zugestandenes mit Zwar-aber-Strukturen gewichten."
+  },
+  "c1x-exp-02": {
+   "grammarTopicIds": [
+    "passive-and-substitutes",
+    "temporal-final-instrumental"
+   ],
+   "functionIds": [
+    "explain-clearly",
+    "interpret-data"
+   ],
+   "ability": "Kann Messergebnisse mit Passiv, Zweck und Ursache sachlich erklären."
+  },
+  "c1x-exp-03": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "summarise",
+    "mediate"
+   ],
+   "ability": "Kann philosophische Positionen in indirekter Rede wiedergeben, ohne sie zu übernehmen."
+  },
+  "c1x-exp-04": {
+   "grammarTopicIds": [
+    "modalverben-subjective"
+   ],
+   "functionIds": [
+    "express-uncertainty",
+    "challenge-assumptions"
+   ],
+   "ability": "Kann Vermutung von Beleg trennen und epistemische Modalverben nach Grad der Sicherheit wählen."
+  },
+  "c1x-exp-05": {
+   "grammarTopicIds": [
+    "concession"
+   ],
+   "functionIds": [
+    "explain-clearly"
+   ],
+   "ability": "Kann Gegensätze und Erklärungen darstellen und konzessive Ausdrücke mit Genitiv korrekt verwenden."
+  },
+  "c1x-exp-06": {
+   "grammarTopicIds": [
+    "konjunktiv2-hypothetical"
+   ],
+   "functionIds": [
+    "polite-criticism",
+    "deescalate"
+   ],
+   "ability": "Kann Fehler zugeben und Kritik höflich mit Konjunktiv II und Fragen äußern."
+  },
+  "c1x-exp-07": {
+   "grammarTopicIds": [
+    "participle-attributes"
+   ],
+   "functionIds": [
+    "explain-clearly"
+   ],
+   "ability": "Kann Techniken und Abläufe beschreiben und Relativsätze in Partizipialattribute verdichten."
+  },
+  "c1x-exp-08": {
+   "grammarTopicIds": [
+    "quantitative-precision"
+   ],
+   "functionIds": [
+    "interpret-data"
+   ],
+   "ability": "Kann Belastung und Erholung mit Anteilen und Vergleichen exakt beschreiben."
+  },
+  "c1x-exp-09": {
+   "grammarTopicIds": [
+    "concession"
+   ],
+   "functionIds": [
+    "justify-argue"
+   ],
+   "ability": "Kann hybrides Arbeiten sachlich abwägen und Gegensätze, die trotzdem gelten, mit Konzessivsätzen darstellen."
+  },
+  "c1x-exp-10": {
+   "grammarTopicIds": [
+    "konjunktiv1-indirect"
+   ],
+   "functionIds": [
+    "explain-clearly",
+    "summarise"
+   ],
+   "ability": "Kann die Personalnot im Handwerk erklären und Aussagen Dritter im Konjunktiv I wiedergeben."
+  }
+ },
+ "publishedReferenceSyllabus": [
+  {
+   "id": "pub-passiv",
+   "de": "Passiv und Passiversatzformen (zustandspassiv, sich-lassen, -bar/-lich)",
+   "authoredRefs": [
+    "passive-and-substitutes"
+   ]
+  },
+  {
+   "id": "pub-konjunktiv2",
+   "de": "Konjunktiv II für hypothetisches Sprechen, Höflichkeit und vorsichtige Behauptungen",
+   "authoredRefs": [
+    "konjunktiv2-hypothetical",
+    "hedging-litotes"
+   ]
+  },
+  {
+   "id": "pub-konjunktiv1",
+   "de": "Konjunktiv I in der indirekten Rede, Ersatzformen des Konjunktivs I",
+   "authoredRefs": [
+    "konjunktiv1-indirect",
+    "reported-questions"
+   ]
+  },
+  {
+   "id": "pub-modalverben",
+   "de": "Modalverben zur subjektiven Aussage (soll, will, mag, dürfte …)",
+   "authoredRefs": [
+    "modalverben-subjective",
+    "presupposition"
+   ]
+  },
+  {
+   "id": "pub-nominalstil",
+   "de": "Nominalstil und Verbalstil: Umformungen zwischen Nominalisierungen und Verbgefügen",
+   "authoredRefs": [
+    "nominal-style",
+    "register-nominal"
+   ]
+  },
+  {
+   "id": "pub-partizipialattribute",
+   "de": "Partizipialattribute und erweiterte Attribute (vorangestellt und nachgestellt)",
+   "authoredRefs": [
+    "participle-attributes"
+   ]
+  },
+  {
+   "id": "pub-funktionsverbgefuege",
+   "de": "Funktionsverbgefüge und typische C1-Wortverbindungen",
+   "authoredRefs": [
+    "quantitative-precision",
+    "reference-cohesion"
+   ]
+  },
+  {
+   "id": "pub-konnektoren",
+   "de": "Argumentationskonnektoren: konzessiv, konditional, konsekutiv, final, instrumental",
+   "authoredRefs": [
+    "concession",
+    "conditional-connectors",
+    "temporal-final-instrumental",
+    "preposed-clauses"
+   ]
+  },
+  {
+   "id": "pub-pronomen",
+   "de": "Pronominaladverbien und Präpositionalobjekte (woran/daran, Verben mit Präpositionen)",
+   "authoredRefs": [
+    "reference-cohesion",
+    "temporal-final-instrumental"
+   ]
+  },
+  {
+   "id": "pub-relativsaetze",
+   "de": "Relativsätze, auch mit Präpositionen und bezogen auf ganze Aussagen",
+   "authoredRefs": [
+    "relative-clauses",
+    "reference-cohesion"
+   ]
+  },
+  {
+   "id": "pub-modalpartikeln",
+   "de": "Modalpartikeln und ihre funktionale Verwendung im Diskurs",
+   "authoredRefs": [
+    "modality-particles"
+   ]
+  },
+  {
+   "id": "pub-register",
+   "de": "Registerwechsel und Stilangemessenheit (formell/informell, Schriftlichkeit)",
+   "authoredRefs": [
+    "register-nominal",
+    "nominal-style",
+    "hedging-litotes"
+   ]
+  }
+ ]
 }

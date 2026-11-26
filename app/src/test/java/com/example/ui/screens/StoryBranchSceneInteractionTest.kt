@@ -1,0 +1,129 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import com.example.data.curriculum.C1CurriculumRepository
+import com.example.domain.engine.BranchReplyPolicy
+import com.example.domain.model.TrackBranchQuality
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Branching roleplay scenes (quick replies + off-script own answer + arc
+ * recap) actually render and interact, built from the REAL bundle data via
+ * trackScenarioToStoryScenes.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class StoryBranchSceneInteractionTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private fun firstBranchScenes(): Pair<List<StoryScene>, Int> {
+        val repo = C1CurriculumRepository(ApplicationProvider.getApplicationContext())
+        val scenario = repo.getTrackRoleplayScenarios().first { it.options.isNotEmpty() }
+        val scenes = trackScenarioToStoryScenes(scenario)
+        val branchIndex = scenes.indexOfFirst { it is StoryScene.BranchPrompt }
+        return scenes to branchIndex
+    }
+
+    private fun qualityLabelDe(quality: TrackBranchQuality): String = when (quality) {
+        TrackBranchQuality.EXECUTIVE_C1 -> "Stark – C1-Niveau"
+        TrackBranchQuality.DEFENSIVE -> "Verteidigend"
+        TrackBranchQuality.INFORMAL_WEAK -> "Zu locker"
+    }
+
+    @Test
+    fun branchSceneRendersQuickRepliesAndShowsReactionAndQuality() {
+        val (scenes, index) = firstBranchScenes()
+        val branch = scenes[index] as StoryScene.BranchPrompt
+        val option = branch.options.first()
+        var tappedWords = mutableListOf<Pair<String, String>>()
+
+        compose.setContent {
+            GermanC1Theme {
+                BranchSceneContent(
+                    scene = branch,
+                    onWordTapped = { word, sentence -> tappedWords.add(word to sentence) }
+                )
+            }
+        }
+
+        compose.onNodeWithText("Wie antwortest du?").assertIsDisplayed()
+        compose.onNodeWithTag("story_branch_option_${option.id}")
+            .assertIsDisplayed()
+            .performClick()
+        compose.onNodeWithText(option.reactionDe, substring = true).assertIsDisplayed()
+        compose.onNodeWithText(qualityLabelDe(option.quality), substring = true).assertIsDisplayed()
+        compose.onNodeWithText(option.rationaleDe, substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun offScriptReplyGivesDeterministicFeedback() {
+        val (scenes, index) = firstBranchScenes()
+        val branch = scenes[index] as StoryScene.BranchPrompt
+
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize()) {
+                    BranchSceneContent(
+                        scene = branch,
+                        onWordTapped = { _, _ -> },
+                        modifier = Modifier.align(Alignment.BottomStart).padding(top = 96.dp)
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithTag("story_branch_own_input").performTextInput(
+            "Guten Tag, ich bitte Sie um eine kurze Erklärung und schlage einen Termin vor."
+        )
+        // The check action sits below the fold of the scrollable scene column.
+        compose.onNodeWithTag("story_branch_${branch.id}")
+            .performScrollToNode(hasTestTag("story_branch_own_check"))
+        compose.onNodeWithTag("story_branch_own_check").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Antwort prüfen").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("story_branch_own_feedback").assertExists()
+        compose.onNodeWithText("keine CEFR-Einschätzung", substring = true).assertExists()
+    }
+
+    @Test
+    fun secondArcBeatPrependsRecapScene() {
+        val repo = C1CurriculumRepository(ApplicationProvider.getApplicationContext())
+        val arc = repo.getTrackStoryArcs().firstOrNull { it.beats.size >= 2 }
+        if (arc == null) {
+            // Arc data absent: the recap feature must degrade to plain scenes.
+            val scenario = repo.getTrackRoleplayScenarios().first { it.options.isNotEmpty() }
+            assertTrue(
+                trackScenarioToStoryScenes(scenario)
+                    .none { (it as? StoryScene.Narration)?.id?.endsWith("_arc_recap") == true }
+            )
+            return
+        }
+        val beats = repo.getTrackRoleplayScenarios().filter { it.id in arc.beats }
+        val scenes = trackScenarioToStoryScenes(beats[1], arc = arc)
+        val recap = scenes.first() as StoryScene.Narration
+        assertTrue(recap.id.endsWith("_arc_recap"))
+        assertTrue(recap.lines.first().text.contains("Szene 2 von"))
+    }
+}

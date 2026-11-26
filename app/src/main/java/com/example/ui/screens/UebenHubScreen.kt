@@ -81,7 +81,14 @@ fun UebenHubScreen(
                 val entries = com.example.domain.vocabulary.CollocationRegistry.fromSources(
                     bundle.repoVocabCards, expansion.authenticListeningMissions
                 )
-                val epochDay = java.time.LocalDate.now().toEpochDay()
+                // API-24-safe local-midnight epoch day (no java.time: minSdk 24, no desugaring)
+                val epochDay = java.util.Calendar.getInstance().run {
+                    set(java.util.Calendar.HOUR_OF_DAY, 0)
+                    set(java.util.Calendar.MINUTE, 0)
+                    set(java.util.Calendar.SECOND, 0)
+                    set(java.util.Calendar.MILLISECOND, 0)
+                    timeInMillis / 86_400_000L
+                }
                 val reviewSet = com.example.domain.vocabulary.CollocationReviewBuilder.dailyReview(entries, ranker, epochDay)
                 val transfer = com.example.domain.vocabulary.CollocationReviewBuilder.transferTask(reviewSet, epochDay)
                 reviewSet to transfer

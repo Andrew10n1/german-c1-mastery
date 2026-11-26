@@ -81,4 +81,16 @@ class CurriculumCoverageTest {
             report.grammarCoverage.first { it.id == "g1" }.coveringUnitIds
         )
     }
+
+    @Test fun authoredGrammarSyllabusCoversThePublishedReferenceCanon() {
+        val report = CurriculumCoverageAnalyzer.analyze(mapJson, bundleUnitIds)
+        assertTrue(
+            "published reference topics with no authored topic: ${report.publishedReferenceGapIds}",
+            report.publishedReferenceGapIds.isEmpty()
+        )
+        assertTrue(
+            "published reference entries with bad refs: ${report.invalidPublishedRefs}",
+            report.invalidPublishedRefs.isEmpty()
+        )
+    }
 }
