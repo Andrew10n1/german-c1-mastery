@@ -36,7 +36,7 @@ def normalize(raw_files, device_metadata, commit, variant="benchmark"):
             if not journey: continue
             target=normalized.setdefault(journey,{})
             for metric,stats in benchmark.get("metrics",{}).items():
-                if not metric.endswith(TIME_METRIC_SUFFIXES): continue
+                if not metric.endswith(TIME_METRIC_SUFFIXES) or "overrun" in metric.lower(): continue
                 values=stats.get("runs") or []
                 median=float(stats["median"]) if stats.get("median") is not None else statistics.median(values) if values else None
                 p95=percentile(values,0.95) if values else float(stats.get("maximum",median))
