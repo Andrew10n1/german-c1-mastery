@@ -3,6 +3,7 @@ package com.example
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.SessionController
+import com.example.domain.engine.SessionPhase
 import com.example.domain.model.C1Pillar
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -45,6 +46,37 @@ class SessionInterruptionTest {
 
         assertEquals(2, resumed.completedCount)
         assertEquals("beat-2", resumed.activeBeat?.id)
+    }
+
+
+    @Test
+    fun resumesInsideTheSevenStageJourneyWithoutRepeatingCompletedPhases() {
+        val beats = SessionPhase.LOOP.mapIndexed { index, phase ->
+            beat(index).copy(
+                sessionPhase = phase,
+                authenticLessonId = "lesson-seven-stage",
+                authenticLessonStageId = "lesson-seven-stage-stage-$index",
+                authenticLessonStageOrdinal = index,
+                playableDurationSeconds = 45
+            )
+        }
+        val first = SessionController(beats)
+        beats.take(4).forEach(first::completeBeat)
+
+        // Persisted progress after a process interruption: Discover through Listen are done.
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = 4,
+            restoredCompletedBeatIds = beats.take(4).map { it.id }.toSet()
+        )
+
+        assertEquals(4, resumed.completedCount)
+        assertEquals("beat-4", resumed.activeBeat?.id)
+        assertEquals(SessionPhase.PRODUCE, resumed.activeBeat?.sessionPhase)
+        assertEquals(
+            SessionPhase.LOOP.drop(4),
+            beats.drop(4).mapNotNull { it.sessionPhase }
+        )
     }
 
     @Test
