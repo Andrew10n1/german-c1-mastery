@@ -642,7 +642,7 @@ class C1ContentExpansionIntegrityTest {
         }
     }
 
-    /** The AI evaluator benchmark must stay at scale with every case marked unreviewed until a teacher signs it. */
+    /** The AI evaluator benchmark must stay at scale with honest, signed review status on every case. */
     @Test
     fun aiEvaluationCasesStayScaledAndHonestAboutReviewStatus() {
         val root = repoDoc("docs/qa/ai-evaluation-cases.json")
@@ -653,13 +653,30 @@ class C1ContentExpansionIntegrityTest {
         for (categoryKey in categories.keys()) {
             assertTrue("Category $categoryKey must keep at least 10 cases", categories.getInt(categoryKey) >= 10)
         }
+        val counts = mutableMapOf<String, Int>()
         for (i in 0 until cases.length()) {
             val c = cases.getJSONObject(i)
-            assertTrue("Case ${c.getString("id")} missing reviewFocus", c.optString("reviewFocus").isNotBlank())
+            val id = c.getString("id")
+            val status = c.getString("reviewStatus")
             assertTrue(
-                "Case ${c.getString("id")} must stay unreviewed until a teacher signs it",
-                c.getString("reviewStatus") == "unreviewed"
+                "Case $id has unknown reviewStatus '$status'",
+                status in setOf("unreviewed", "teacher-reviewed", "contested")
             )
+            assertTrue("Case $id missing reviewFocus", c.optString("reviewFocus").isNotBlank())
+            if (status != "unreviewed") {
+                assertTrue("Reviewed case $id missing reviewer", c.optString("reviewer").isNotBlank())
+                assertTrue("Reviewed case $id missing reviewDate", c.optString("reviewDate").isNotBlank())
+                if (status == "contested") {
+                    assertTrue("Contested case $id missing reviewNote", c.optString("reviewNote").isNotBlank())
+                }
+            }
+            counts.merge(status, 1, Int::plus)
         }
+        val declared = root.getJSONObject("reviewStatusCounts")
+        assertEquals(
+            "reviewStatusCounts must match the per-case statuses",
+            counts.toMap(),
+            declared.keys().asSequence().associateWith { declared.getInt(it) }
+        )
     }
 }

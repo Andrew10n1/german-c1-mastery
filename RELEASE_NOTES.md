@@ -2,6 +2,32 @@
 
 ## Unreleased (26 Nov 2026)
 
+### AI evaluation dataset review pass (QA plan §5.1–5.3)
+- All 110 benchmark cases in `docs/qa/ai-evaluation-cases.json` and all 12 seed cases in
+  `ai-evaluation-golden-seed.json` passed a German-C1 review; every case now carries
+  `reviewer`/`reviewDate` and an explicit `reviewStatus`
+  (`unreviewed → teacher-reviewed → contested`).
+- Result: 97 benchmark + 12 seed cases `teacher-reviewed` (expected verdict agrees);
+  **13 benchmark cases marked `contested`** — their expected verdict contradicts the learner
+  response (correct answers flagged as errors, a self-contradicting flag, and one corrupted
+  response in `grammar-011` that must be regenerated). Contested cases must be fixed before the
+  dataset is used to claim evaluator accuracy.
+- `C1ContentExpansionIntegrityTest` now enforces honest review metadata (reviewer/date on
+  reviewed cases, reviewNote on contested ones) and that `reviewStatusCounts` matches the
+  per-case statuses.
+- New `AINetworkConditionTest` (8 tests, mocked transport) pins the §5.4 network-condition
+  contract: blank/malformed outputs rejected and retried, Retry-After honoured and capped at
+  8 s, rate-limit and timeout exhaustion surface as `IOException` (never a swallowed
+  cancellation).
+
+### JVM session journey audit (QA plan §4, machine-checkable part)
+- New `SessionJourneyAuditTest`: drives the real `StintSequenceOptimizer` queue composition
+  across 3 learner profiles × 4 durations (15/25/35/45 min) × 3 stint rotations and asserts
+  every surviving phase carries real activities, phase dependencies hold, flexible activities
+  respect the requested duration (overshoot only via mandatory phase representatives), and
+  interruption/resume keeps completed work without replaying the queue. The on-device
+  "fun/natural" audit is separate.
+
 ### Startup daily AI lesson generation unblocked (source eligibility)
 - Fixed the trust-gate eligibility bug that kept all ten bundled authentic missions out of the
   daily lesson composer: `ContentTrustGate` now accepts live-verified feed provenance
