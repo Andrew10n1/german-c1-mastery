@@ -2,6 +2,8 @@ package com.example.domain.engine
 
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
+import java.net.URI
+import java.util.Locale
 
 /**
  * Content trust gating (master-spec §2 "No fake links / B1-as-C1 / filler" and the
@@ -46,20 +48,21 @@ object ContentTrustGate {
                 passage.text.isNotBlank() &&
                 passage.comprehensionTasks.isNotEmpty() &&
                 passage.cefrLevel in setOf("B2", "C1", "B2+", "C1+")
-            if (!ok) reasons += "reading:${passage.id}"
+            if (!ok) reasons += "reading:" + passage.id
             ok
         }
 
         val passedListening = listeningMissions.filter { mission ->
-            val host = mission.audioUrl.substringAfter("https://")
-                .substringAfter("http://").substringBefore('/')
-            val audioOk = host in trustedAudioHosts
+            val host = trustedAudioHost(mission.audioUrl)
             val ok = mission.authenticityVerified &&
                 mission.sourceName.isNotBlank() &&
-                audioOk &&
+                host != null &&
                 mission.transcriptDe.isNotBlank() &&
                 mission.segmentEndSec > mission.segmentStartSec
-            if (!ok) reasons += "listening:${mission.id}(host=$host,verified=${mission.authenticityVerified})"
+            if (!ok) {
+                reasons += "listening:" + mission.id + "(host=" +
+                    (host ?: "invalid") + ",verified=" + mission.authenticityVerified + ")"
+            }
             ok
         }
 
@@ -70,5 +73,25 @@ object ContentTrustGate {
             droppedListening = listeningMissions.size - passedListening.size,
             dropReasons = reasons
         )
+    }
+
+    /**
+     * Accept only an HTTPS URL whose parsed hostname is on the publisher allowlist.
+     * URI parsing avoids treating user-info, ports, query strings or malformed
+     * authorities as part of a hostname. A trailing DNS root dot and host casing
+     * are normalized before the exact allowlist comparison.
+     */
+    private fun trustedAudioHost(rawUrl: String): String? {
+        val uri = runCatching { URI(rawUrl.trim()) }.getOrNull() ?: return null
+        if (!uri.isAbsolute || !uri.scheme.equals("https", ignoreCase = true)) return null
+        if (uri.rawUserInfo != null || (uri.port != -1 && uri.port != 443)) return null
+
+        val host = uri.host
+            ?.trimEnd('.')
+            ?.lowercase(Locale.ROOT)
+            ?.takeIf { it.isNotBlank() }
+            ?: return null
+
+        return host.takeIf { it in trustedAudioHosts }
     }
 }
