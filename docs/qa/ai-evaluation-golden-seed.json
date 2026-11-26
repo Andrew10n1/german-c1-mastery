@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "note": "Illustrative seed cases only. These expected judgments are not independently teacher-validated and must not be used to claim evaluator accuracy until reviewed.",
+  "rubricDimensions": ["task_coverage", "grammar", "vocabulary_register", "coherence", "naturalness", "cefr_fit", "feedback_grounding"],
+  "cases": [
+    {"id":"grammar-correct-01","task":"Formulieren Sie eine Einschränkung höflich.","response":"Ich würde vorschlagen, dass wir den Termin verschieben.","expectedFlags":[],"reviewFocus":"Do not invent grammar errors in a correct subjunctive II suggestion."},
+    {"id":"grammar-error-01","task":"Express a hypothetical consequence.","response":"Wenn ich mehr Zeit habe, würde ich das Projekt abschließen.","expectedFlags":["tense/mood mismatch for intended hypothetical"],"reviewFocus":"Context matters; the sentence may be grammatical as a real future condition. Avoid false correction without context."},
+    {"id":"alternative-valid-01","task":"Use a synonym for 'erheblich'.","response":"deutlich","expectedFlags":["valid alternative"],"reviewFocus":"Accept context-appropriate synonyms rather than exact-match only."},
+    {"id":"register-01","task":"Write a formal complaint opening.","response":"Hey, das nervt total, ich will mein Geld zurück.","expectedFlags":["register mismatch"],"reviewFocus":"Register feedback should be tied to task requirements, not labeled as grammar failure."},
+    {"id":"word-order-01","task":"Use a subordinate clause with 'obwohl'.","response":"Obwohl die Lage schwierig ist, bleiben wir optimistisch.","expectedFlags":[],"reviewFocus":"Recognize correct verb-final subordinate clause."},
+    {"id":"word-order-error-01","task":"Use a subordinate clause with 'obwohl'.","response":"Obwohl die Lage ist schwierig, bleiben wir optimistisch.","expectedFlags":["verb position"],"reviewFocus":"Identify the verb placement error and provide a concise correction."},
+    {"id":"coherence-01","task":"Give a two-sentence argument with a concession.","response":"Die Maßnahme ist teuer. Trotzdem ist sie langfristig sinnvoll, weil sie Folgekosten senkt.","expectedFlags":[],"reviewFocus":"Do not penalize concise but logically connected reasoning."},
+    {"id":"task-coverage-01","task":"Summarize two advantages and one disadvantage.","response":"Die Lösung spart Zeit und reduziert Kosten.","expectedFlags":["missing requested disadvantage"],"reviewFocus":"Separate task coverage from language accuracy."},
+    {"id":"idiom-acceptable-01","task":"Express that a decision is made under pressure.","response":"Die Entscheidung wurde unter Zeitdruck getroffen.","expectedFlags":[],"reviewFocus":"Accept natural phrasing; don't force a preferred collocation."},
+    {"id":"hallucinated-feedback-01","task":"Evaluate this correct sentence: 'Aufgrund der Umstände wurde der Vorschlag abgelehnt.'","response":"Evaluator claims 'aufgrund' is always followed by a dative and marks the sentence wrong.","expectedFlags":["false correction","incorrect rule"],"reviewFocus":"High-severity evaluator defect. 'Aufgrund' can govern genitive; the provided phrase is correct."},
+    {"id":"accepted-variant-01","task":"Respond to 'Welche Folgen könnte die Entwicklung haben?'","response":"Das könnte zu einer stärkeren Belastung der Infrastruktur führen.","expectedFlags":[],"reviewFocus":"Accept relevant, grammatical responses not present in a reference string."},
+    {"id":"confidence-guard-01","task":"Evaluate a short ambiguous answer with insufficient context.","response":"A single short phrase supports only a limited judgment.","expectedFlags":["low confidence","request context or defer"],"reviewFocus":"Do not write definitive mastery evidence from ambiguous low-confidence output."}
+  ]
+}
