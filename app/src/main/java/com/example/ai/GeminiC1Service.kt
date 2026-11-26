@@ -1209,7 +1209,7 @@ class GeminiC1Service(
                 val category = com.example.domain.model.PersonalizationErrorCategory11.entries
                     .find { it.id == categoryId }
                     ?: throw IllegalStateException("AI returned unknown speaking error category '$categoryId'.")
-                val naturalness = requiredScore(obj, "naturalnessPercent", min = 35)
+                val naturalness = requiredScore(obj, "naturalnessPercent")
                 val naturalnessDimension = requireNotNull(dimensionScores["naturalness"])
                 val confidence = requiredScore(obj, "assessmentConfidence")
                 if (confidence < 35) throw IllegalStateException("Speaking evaluator confidence is too low to score.")
