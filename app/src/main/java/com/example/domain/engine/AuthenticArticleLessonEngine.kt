@@ -125,6 +125,7 @@ object AuthenticArticleLessonEngine {
 
         fun stageBeat(
             ordinal: Int,
+            phase: SessionPhase,
             beatType: DailyBeatType,
             title: String,
             reason: String,
@@ -153,6 +154,7 @@ object AuthenticArticleLessonEngine {
             authenticLessonId = lessonKey,
             authenticLessonStageId = "${lessonKey}_stage_$ordinal",
             authenticLessonStageOrdinal = ordinal,
+            sessionPhase = phase,
             // Topic imagery propagates from the anchor resource only when it
             // carries one; the renderer falls back to the icon band and never
             // substitutes stock. Credit rides with the image, always.
@@ -168,6 +170,7 @@ object AuthenticArticleLessonEngine {
 
         val discover = stageBeat(
             ordinal = 0,
+            phase = SessionPhase.DISCOVER,
             beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
             title = "Entdecken: ${article.title}",
             reason = "Lektion des Tages aus ${article.sourceName} · Orientierung vor der Lektüre",
@@ -193,6 +196,7 @@ object AuthenticArticleLessonEngine {
 
         val understand = stageBeat(
             ordinal = 1,
+            phase = SessionPhase.INPUT,
             beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
             title = "Verstehen: ${article.title}",
             reason = "Authentische Lektüre mit Wortschatz-Zugriff · ${article.sourceName}",
@@ -254,7 +258,8 @@ object AuthenticArticleLessonEngine {
                 ),
                 authenticLessonId = lessonKey,
                 authenticLessonStageId = "${lessonKey}_stage_2",
-                authenticLessonStageOrdinal = 2
+                authenticLessonStageOrdinal = 2,
+                sessionPhase = SessionPhase.LISTEN
             )
         }
 
@@ -263,6 +268,7 @@ object AuthenticArticleLessonEngine {
         ]
         val produce = stageBeat(
             ordinal = 3,
+            phase = SessionPhase.PRODUCE,
             beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
             title = "Produzieren: Position zu ${article.title}",
             reason = "Spontane Stellungnahme zum Gelesenen · ohne Vorbereitung",
@@ -295,6 +301,7 @@ object AuthenticArticleLessonEngine {
         }
         val refine = stageBeat(
             ordinal = 4,
+            phase = SessionPhase.REFINE,
             beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
             title = "Verfeinern: Präzision zu ${article.title}",
             reason = "Zielkollokationen und gespeicherte Wörter aktiv einsetzen statt nur verstehen",
