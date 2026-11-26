@@ -50,7 +50,7 @@ def build_report(log_text, junit, commit, workflow):
     if junit.get("failures"):
         categories = sorted(set(categories + ["test_report_failures"]))
     durations = []
-    for match in re.finditer(r"Gradle attempt (\d+) completed in (\d+)s \\(exit (-?\d+)\\)", log_text):
+    for match in re.finditer(r"Gradle attempt (\\d+) completed in (\\d+)s \\(exit (-?\\d+)\\)", log_text):
         durations.append({"attempt": int(match.group(1)), "seconds": int(match.group(2)), "exit_code": int(match.group(3))})
     return dict(workflow=workflow or "unknown", commit=commit or "unknown", categories=categories,
         junit_totals=junit.get("totals", {}), junit_failures=junit.get("failures", [])[:100],
