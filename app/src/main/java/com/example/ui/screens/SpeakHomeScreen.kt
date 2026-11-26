@@ -3,7 +3,6 @@ package com.example.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -55,7 +54,6 @@ import com.example.domain.engine.SimulationEngine
 import com.example.domain.engine.SimulationTurn
 import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
-import com.example.ui.components.GlowHero
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -68,8 +66,6 @@ import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
-import com.example.ui.theme.particleDrift
 import kotlinx.coroutines.launch
 
 @Composable
@@ -132,21 +128,18 @@ fun SpeakHomeScreen(
                 )
             }
         }
-        Box {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent, accentAlpha = 0.18f)
-            )
-            GlowHero(
-                title = "Sag es auf Deutsch.",
-                subtitle = "Ein Gesprächspartner, der zuhört, nachfragt und dich nicht aus dem Gespräch reißt.",
-                primaryLabel = "Zum Live-Gespräch",
-                onPrimary = {
-                    coroutineScope.launch { scrollState.animateScrollTo(scrollState.maxValue) }
-                }
-            )
-        }
+        // Redesign 26 Nov 2026 (Instinct): the 240dp artwork hero is replaced by a compact
+        // header + one primary action, so the action is visible without scrolling.
+        com.example.ui.ds.DsScreenHeader(
+            kicker = "Sprechen",
+            title = "Sag es auf Deutsch.",
+            subtitle = "Ein Gesprächspartner, der zuhört, nachfragt und dich nicht aus dem Gespräch reißt."
+        )
+        DsGlowButton(
+            text = "Zum Live-Gespräch",
+            onClick = { coroutineScope.launch { scrollState.animateScrollTo(scrollState.maxValue) } },
+            modifier = Modifier.fillMaxWidth()
+        )
 
         Text(
             text = "Szenarien",

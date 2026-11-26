@@ -307,7 +307,7 @@ fun ExploreScreen(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
                         DsPill(
-                            text = "${resources.size} Ressourcen",
+                            text = if (resources.size == 1) "1 Ressource" else "${resources.size} Ressourcen",
                             mood = DsMood.PRIMARY,
                             icon = AppIcon.SEARCH
                         )
@@ -795,22 +795,9 @@ private fun ExploreStoryCard(
                 creditDe = resource.imageCreditDe,
                 creditUrl = resource.url,
                 imageModifier = Modifier.height(132.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(96.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(accent.copy(alpha = 0.30f), palette.canvasBg)
-                            )
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 48.dp)
-                }
-            }
+            )
+            // Redesign 26 Nov 2026 (Instinct): no icon-only art band when the source has no image;
+            // the format icon in the meta row below is enough.
         }
         Row(
             modifier = Modifier.fillMaxWidth(),

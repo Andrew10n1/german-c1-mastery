@@ -192,7 +192,7 @@ fun ProfileScreen(
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f)
+                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f, fillBase = false)
             )
             DsScreenHeader(
                 kicker = "Profil",

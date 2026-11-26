@@ -27,7 +27,8 @@ import kotlin.random.Random
 fun Modifier.auroraWash(
     base: Color,
     accent: Color,
-    accentAlpha: Float = 0.22f
+    accentAlpha: Float = 0.22f,
+    fillBase: Boolean = true
 ): Modifier = composed {
     val transition = rememberInfiniteTransition(label = "aurora")
     val phase by transition.animateFloat(
@@ -43,7 +44,7 @@ fun Modifier.auroraWash(
         val w = size.width
         val h = size.height
         val drift = sin(phase) * w * 0.08f
-        drawRect(
+        if (fillBase) drawRect(
             color = base
         )
         val firstCenter = Offset(w * 0.88f + drift, h * 0.12f)

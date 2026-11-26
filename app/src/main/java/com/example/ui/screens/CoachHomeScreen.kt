@@ -110,7 +110,7 @@ fun CoachHomeScreen(
             sessionCount = queue.size,
             totalMinutes = totalMinutes,
             onOpenProfile = onOpenProfile,
-            modifier = Modifier.auroraWash(base = palette.canvasBg, accent = palette.goldAccent)
+            modifier = Modifier.auroraWash(base = palette.canvasBg, accent = palette.goldAccent, fillBase = false)
         )
 
         // §6.2 recommendation order: an interrupted session resumes first.

@@ -76,12 +76,14 @@ fun FortschrittScreen(
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f)
+                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f, fillBase = false)
             )
             DsScreenHeader(
                 kicker = "Fortschritt",
                 title = "Wo du gerade stehst.",
-                subtitle = "Dein echtes Niveau aus bewerteten Antworten.",
+                subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
+                    "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
+                else "Dein echtes Niveau aus bewerteten Antworten.",
                 trailing = { StyleCrest(style = accentStyle) }
             )
         }
@@ -275,8 +277,13 @@ fun FortschrittScreen(
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                 color = palette.textPrimary
                             )
+                            // 26 Nov 2026 (Instinct): per-pillar gate. A zero-attempt pillar shows
+                            // a labeled prior estimate, never measured accuracy; one scored pillar
+                            // must not make every unassessed pillar look proven.
                             DsPill(
-                                text = "${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}",
+                                text = if (weakness.attemptsCount == 0)
+                                    "Schätzung ${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}"
+                                else "${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}",
                                 mood = DsMood.SECONDARY
                             )
                         }
@@ -284,6 +291,7 @@ fun FortschrittScreen(
                             progress = (weakness.mastery / 100f).coerceIn(0f, 1f),
                             mood = DsMood.PRIMARY
                         )
+                        // Per-pillar honest summary (Schätzung/Belege) from the domain projection.
                         Text(
                             text = weakness.evidenceSummaryDe,
                             style = MaterialTheme.typography.bodySmall,

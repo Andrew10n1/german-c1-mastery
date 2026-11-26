@@ -292,20 +292,11 @@ private fun SessionHeader(
                 )
             }
 
-            // One learning objective for the whole session (§47.8).
-            objectiveDe?.takeIf { it.isNotBlank() }?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.imprintStageSubtext,
-                    maxLines = 2
-                )
-            }
-
-            // Feature review #4: "You're practising this because…" from the
-            // evidence-backed controllerReason already authored per beat.
+            // Redesign 26 Nov 2026 (Instinct): the objective and the controller reason now share
+            // one collapsed "Warum dieser Schritt?" disclosure, so the lesson starts higher.
             val reason = activeBeat?.controllerReason?.takeIf { it.isNotBlank() }
-            if (reason != null) {
+            val objective = objectiveDe?.takeIf { it.isNotBlank() }
+            if (reason != null || objective != null) {
                 val showWhyStep = remember { mutableStateOf(false) }
                 Text(
                     text = if (showWhyStep.value) "Warum dieser Schritt? ausblenden" else "Warum dieser Schritt?",
@@ -314,7 +305,12 @@ private fun SessionHeader(
                     modifier = Modifier.clickable { showWhyStep.value = !showWhyStep.value }
                 )
                 if (showWhyStep.value) {
-                    Text(reason, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    objective?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = palette.imprintStageSubtext)
+                    }
+                    reason?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
                 }
             }
         }
