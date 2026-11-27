@@ -96,6 +96,20 @@ object JourneyComposer {
         )
     )
 
+    /**
+     * A phase may proceed when any one of its listed prerequisites is covered.
+     * Multiple entries represent alternative source/context phases, not an
+     * AND-requirement. Keep this rule shared with optimizer backfill.
+     */
+    internal fun dependenciesSatisfied(
+        phase: SessionPhase,
+        coveredPhases: Set<SessionPhase>,
+        dependencies: Map<SessionPhase, List<SessionPhase>>
+    ): Boolean {
+        val required = dependencies[phase].orEmpty()
+        return required.isEmpty() || required.any { it in coveredPhases }
+    }
+
     fun depthFor(duration: SessionDuration): JourneyDepth = when (duration) {
         SessionDuration.QUICK_15, SessionDuration.COMPACT_25 -> JourneyDepth.COMPACT
         SessionDuration.STANDARD_35 -> JourneyDepth.STANDARD
@@ -120,10 +134,8 @@ object JourneyComposer {
     ): ComposedJourney {
         val composed = mutableListOf<ComposedPhase>()
         for (phase in SessionPhase.LOOP) {
-            val dependenciesMet = dependencies[phase].isNullOrEmpty() ||
-                dependencies[phase]!!.any { prerequisite ->
-                    composed.any { it.phase == prerequisite && it.covered }
-                }
+            val coveredPhases = composed.filter { it.covered }.map { it.phase }.toSet()
+            val dependenciesMet = dependenciesSatisfied(phase, coveredPhases, dependencies)
             val activities = if (dependenciesMet) {
                 selectPhaseActivities(
                     pool = candidates.filter { it.phase == phase },
