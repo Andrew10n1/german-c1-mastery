@@ -99,7 +99,9 @@ fun SessionPlayerScreen(
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     restoredCompletedBeatIds: Set<String> = emptySet(),
+    restoredSkippedBeatIds: Set<String> = emptySet(),
     onSessionBeatNavigated: (String) -> Unit = {},
+    onSessionBeatSkipped: (String) -> Unit = {},
     onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
@@ -142,7 +144,7 @@ fun SessionPlayerScreen(
 
     // --- Controller layer (state machine moved out of UI) ---
     val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds) {
-        SessionController(queue, initialBeatIndex, restoredCompletedBeatIds)
+        SessionController(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds)
     }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
 
@@ -243,7 +245,7 @@ fun SessionPlayerScreen(
     fun skipBeat() {
         stopAudio()
         session.setHint(false)
-        session.skipBeat()
+        session.skipBeat()?.let { skipped -> onSessionBeatSkipped(skipped.id) }
     }
 
     val scrollState = rememberScrollState()
