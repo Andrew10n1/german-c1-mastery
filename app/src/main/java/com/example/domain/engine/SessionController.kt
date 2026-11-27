@@ -14,7 +14,8 @@ import com.example.domain.model.C1Pillar
 class SessionController(
     private val queue: List<DailySessionBeat>,
     private val initialBeatIndex: Int = 0,
-    private val restoredCompletedBeatIds: Set<String> = emptySet()
+    private val restoredCompletedBeatIds: Set<String> = emptySet(),
+    private val restoredSkippedBeatIds: Set<String> = emptySet()
 ) {
     /** Beats already completed in this session (restored + newly completed). */
     private val completedIds = mutableSetOf<String>()
@@ -24,6 +25,7 @@ class SessionController(
     init {
         val validRestored = restoredCompletedBeatIds.intersect(queue.map { it.id }.toSet())
         completedIds.addAll(validRestored)
+        skippedIds.addAll(restoredSkippedBeatIds.intersect(queue.map { it.id }.toSet()) - completedIds
     }
 
     /** The beat that should be active right now, or null if none. */
