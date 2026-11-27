@@ -7,6 +7,7 @@ These instructions are mandatory for every coding agent, IDE assistant, automati
 - Do not silently omit, reinterpret, downgrade, or replace requirements. When a requirement is ambiguous or conflicts with another, stop in the affected area and report the conflict with options.
 - The product is not complete merely because a screen, class, API, or architecture exists. Completion requires observable behavior and verification evidence.
 - **Visual design is a core requirement, not optional polish.** Read `docs/quality/VISUAL_ACCEPTANCE.md` and the visual-design requirements in `docs/MASTER-SPEC.md`. A feature is not product-complete until it passes both functional and visual/interaction acceptance. Do not default to generic card layouts or Material components as the final art direction.
+- **Protect the existing engine and Coach.** Treat them as advanced existing investments. Do not rewrite, replace, simplify, duplicate, or add algorithmic subsystems without first tracing the current implementation and identifying a concrete evidence-backed gap. Validate end-to-end evidence → learner model → adaptation/planning → activity → outcome/persistence → next decision. Prioritize learner-visible value and learning activities over speculative engine expansion. See §47.18 in the master spec.
 
 ## Mandatory Workflow
 1. **Inspect:** Read this file, relevant specs and subsystem instructions, current Git state/branch/HEAD, recent history, target files, and existing tests. Check for concurrent edits.
