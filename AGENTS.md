@@ -6,6 +6,7 @@ These instructions are mandatory for every coding agent, IDE assistant, automati
 - Treat `MASTER-SPEC.md` and approved requirements as authoritative. Search for the actual specification path if the name differs; never assume.
 - Do not silently omit, reinterpret, downgrade, or replace requirements. When a requirement is ambiguous or conflicts with another, stop in the affected area and report the conflict with options.
 - The product is not complete merely because a screen, class, API, or architecture exists. Completion requires observable behavior and verification evidence.
+- **Visual design is a core requirement, not optional polish.** Read `docs/quality/VISUAL_ACCEPTANCE.md` and the visual-design requirements in `docs/MASTER-SPEC.md`. A feature is not product-complete until it passes both functional and visual/interaction acceptance. Do not default to generic card layouts or Material components as the final art direction.
 
 ## Mandatory Workflow
 1. **Inspect:** Read this file, relevant specs and subsystem instructions, current Git state/branch/HEAD, recent history, target files, and existing tests. Check for concurrent edits.
@@ -24,6 +25,7 @@ These instructions are mandatory for every coding agent, IDE assistant, automati
 - If a file changes during work, re-read and incorporate it. If ownership/conflict is unclear, stop and preserve all contributions.
 
 ## Completion Is Evidence-Based
+- **Visual acceptance:** review screens at realistic sizes, inspect actual rendered evidence where feasible, and assess hierarchy, composition, activity-specific UX, meaningful graphics, typography, spacing, interaction states, motion, theme consistency, accessibility, and polish. Report functional status separately from visual acceptance. See `docs/quality/VISUAL_ACCEPTANCE.md`.
 A feature is **not complete** because it compiles, renders, has a test, or is described as implemented. Use the project's `docs/quality/DEFINITION_OF_DONE.md` and `docs/quality/FEATURE_ACCEPTANCE.md`. Mark each criterion as implemented, tested, end-to-end verified, blocked, or not implemented. Never label unverified behavior as verified.
 
 ## High-Risk Areas
