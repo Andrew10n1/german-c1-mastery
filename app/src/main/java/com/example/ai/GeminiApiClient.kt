@@ -422,8 +422,8 @@ object GeminiApiClient {
 
 class GeminiApiException(val statusCode: Int, message: String) : IOException(message)
 
-class GeminiLiveSession internal constructor() {
-    private val incoming = Channel<JSONObject>(Channel.UNLIMITED)
+class GeminiLiveSession internal constructor(queueCapacity: Int = 64) {
+    private val incoming = Channel<JSONObject>(capacity = queueCapacity)
 
     @Volatile
     private var socket: WebSocket? = null
@@ -433,7 +433,11 @@ class GeminiLiveSession internal constructor() {
     }
 
     internal fun emit(message: JSONObject) {
-        incoming.trySend(message)
+        if (!incoming.trySend(message).isSuccess) {
+            val error = IOException("Gemini Live response queue is full; session closed to bound memory use.")
+            socket?.cancel()
+            incoming.close(error)
+        }
     }
 
     internal fun fail(error: Throwable) {
