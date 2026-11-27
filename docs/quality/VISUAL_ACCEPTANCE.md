@@ -57,3 +57,13 @@ A screen that works but fails visual acceptance is not product-complete. Never m
 - [ ] Audio/video controls, captions/transcripts, synchronization (when supported), buffering, interruption, recovery, and fallback behaviors are tested.
 - [ ] Accessibility and reduced-motion behavior are reviewed.
 - [ ] Rendered evidence is inspected. A default web view/player or static mock does not pass.
+ 
+## Product-Wide Premium Experience Review
+- [ ] Ä has a distinctive recognizable visual/interaction identity; this does not look like a generic Android/Material template or clone.
+- [ ] Premium craft: typography, hierarchy, composition, spacing, color, imagery, motion, micro-interactions, control feedback, and state transitions are intentional and refined.
+- [ ] Visuals teach when used: diagrams, sentence architecture, grammar transformations, maps, comparisons, illustrations, and interactive models improve comprehension rather than decorate.
+- [ ] Immersive learning: reading, audio, video, transcripts, conversation, and practice flow together without fragmented feature feel.
+- [ ] UX is intuitive, low-friction, accessible, responsive, and resilient; unnecessary taps, clutter, repetition, dead ends, interruptions, and state loss are eliminated.
+- [ ] Adaptation is visibly relevant and grounded in learner evidence, not a generic claim of AI personalization.
+- [ ] Whole-app review covers all navigation hubs and core learning journeys; the weakest experience is identified and improved.
+- [ ] Actual rendered evidence is inspected. Code review or static mockups alone are insufficient.
