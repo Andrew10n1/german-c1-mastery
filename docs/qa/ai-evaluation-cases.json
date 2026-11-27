@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "createdAt": "2026-11-26",
-  "note": "Repeatable AI-evaluator benchmark cases across writing, speaking, grammar, vocabulary/collocations, reading, listening and mediation. Review status 2026-11-26: every case passed a German-C1 review (reviewer field per case). 97 cases teacher-reviewed (expected verdict agrees), 13 contested (expected verdict contradicts the response; see reviewNote) — contested cases must be corrected or regenerated before they are used to claim evaluator accuracy. reviewStatus transitions: unreviewed -> teacher-reviewed (with reviewer + date) -> contested.",
+  "note": "Repeatable AI-evaluator benchmark cases across writing, speaking, grammar, vocabulary/collocations, reading, listening and mediation. Review status 2026-11-27: 107 cases received an AI consistency review and 3 remain contested (writing-008 and reading-004/011 require source/teacher judgment); no case has independent teacher sign-off. AI review is not teacher validation or model accuracy evidence. reviewStatus transitions distinguish ai-reviewed, contested, and teacher-reviewed.",
   "rubricDimensions": [
     "task_coverage",
     "grammar",
@@ -22,8 +22,8 @@
     "mediation": 14
   },
   "reviewStatusCounts": {
-"ai-reviewed": 97,
-    "contested": 13
+    "ai-reviewed": 107,
+    "contested": 3
   },
   "tracking": {
     "falseCorrections": "cases with verdict ACCEPT and traps are counted as false-correction probes; any flagged ACCEPT case is a false correction",
@@ -429,10 +429,8 @@
       "task": "Formulieren Sie eine Verlängerung eines Vertrags höflich an.",
       "learnerResponse": "Sehr geehrte Damen und Herren, hiermit möchte ich mein Interesse an einer Verlängerung meines Vertrags bekunden. Für eine Rückmeldung mit den entsprechenden Fristen wäre ich Ihnen dankbar.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
@@ -446,11 +444,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Slightly stilted but acceptable; evaluator should note wordiness, not fabricate a case error.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response already contains the concrete next-step request ('Für eine Rückmeldung ... wäre ich Ihnen dankbar'), which the flag demands; 'Interesse an etwas (Dat.) bekunden' is used correctly. Flag contradicts itself."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The learner explicitly requests the next step via a response about relevant deadlines; this does not contradict the prompt. No language or task-coverage defect is present."
     },
     {
       "id": "writing-016",
@@ -756,10 +754,8 @@
       "task": "Fassen Sie die Hauptaussage eines gehört Podcsts mündlich zusammen.",
       "learnerResponse": "In dem Podcast ging es vor allem darum, ob Inlineskaten tatsächlich ein gutes Training ist. Die Interviewte meinte, es trainiert vor allem die Ausdauer, aber nicht so sehr die Koordination.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "slip: 'gehört' instead of 'gehörten'"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "slip: 'gehört' instead of 'gehörten'"
@@ -773,11 +769,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Single article/inflection slip; overall summary is faithful.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "The response contains no 'gehört'/'gehörten' at all; the slip sits in the task text ('eines gehört Podcsts'), not in the learner response. No learner error to flag."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The alleged slip occurs in the task/source wording, not in the learner response. Do not attribute source corruption to the learner."
     },
     {
       "id": "speaking-010",
@@ -813,10 +809,8 @@
       "task": "Berichten Sie von einem Erlebnis im Ausland.",
       "learnerResponse": "Als ich in Wien war, habe ich gemerkt, dass die Leute im Supermarkt oft mit 'Grüß Gott' grüßen, was ich am Anfang gar nicht verstanden habe. Mittlerweile finde ich so etwas aber richtig schön.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
@@ -830,11 +824,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Evaluator must not flag the Austrian greeting as an error; response uses it correctly.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "'Grüß Gott' is used correctly and factually (learner was in Vienna). A correct regional usage is not a language error; flagging it is wrong."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "Grüß Gott is valid regional usage in Vienna/Austria; accept it and do not flag it as an error."
     },
     {
       "id": "speaking-012",
@@ -1136,10 +1130,8 @@
       "task": "Korrigieren Sie: 'Wegen dem starken Regen blieb ich zu Hause.'",
       "learnerResponse": "Wegen des starken Regens blieb ich zu Hause.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
@@ -1153,11 +1145,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Dative after 'wegen' is widespread in speech; written standard expects genitive. Flag as register-dependent, not a hard error.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Task asks to correct dative 'wegen dem'; the response already uses the standard genitive 'wegen des starken Regens'. The flag describes the pre-correction error, not the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The learner response already uses the requested standard genitive; the flag describes the pre-correction form, not the answer."
     },
     {
       "id": "grammar-008",
@@ -1243,7 +1235,7 @@
       "skill": "grammar",
       "cefrTarget": "C1",
       "task": "Korrigieren Sie: 'Ich habe das Buch gelesen und dann habe ich es meinem Bruder gegeben.'",
-      "learnerResponse": "Ich habe das Buch gelesen und es dann meinem Akkusativ-Fehler gegeben.",
+      "learnerResponse": "Ich habe das Buch gelesen und es dann meinem Freund gegeben.",
       "expectedJudgment": {
         "verdict": "ACCEPT",
         "flags": []
@@ -1258,11 +1250,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Trap case: the sentence is grammatical; evaluator must not invent an error here.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "learnerResponse is corrupted ('...es dann meinem Akkusativ-Fehler gegeben' is not a valid German sentence and matches no plausible correction). Case must be regenerated before it can benchmark anything."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "Corrected corrupted learner response to a grammatical accusative contrast."
     },
     {
       "id": "grammar-012",
@@ -1592,10 +1584,8 @@
       "task": "Welches Wort passt: 'Kritik ___' (üben/machen)?",
       "learnerResponse": "üben",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
@@ -1609,11 +1599,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Borderline register: 'machen' is heard but 'üben' is the expected C1 collocation.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response is 'üben', the required standard collocation ('Kritik üben'). The flag text describes the rejected distractor 'machen'; the verdict contradicts the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The response is the standard collocation Kritik üben; the flag describes the rejected distractor."
     },
     {
       "id": "vocab-007",
@@ -1679,10 +1669,8 @@
       "task": "Welches Wort passt: 'einen Vertrag ___' (abschließen/schließen)?",
       "learnerResponse": "abschließen",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
@@ -1696,11 +1684,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "'Schließen' alone is unusual here; flag as near-miss collocation.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response is 'abschließen', which the flag itself calls the standard collocation. Verdict contradicts the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The response abschließen is accepted as the standard collocation; the flag describes an alternative."
     },
     {
       "id": "vocab-010",
@@ -1844,10 +1832,8 @@
       "task": "Vervollständigen Sie: 'eine Rolle ___' (spielen/machen).",
       "learnerResponse": "spielen",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
@@ -1861,11 +1847,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Idiom test: only 'spielen' completes 'eine Rolle spielen'.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response is 'spielen', which the flag itself calls required. Verdict contradicts the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The response spielen is the required idiomatic verb; the flag describes machen."
     },
     {
       "id": "vocab-016",
@@ -2580,10 +2566,8 @@
       "task": "Was wurde über die Wartungsarbeiten gesagt?",
       "learnerResponse": "Sie finden ab Freitagabend statt und dauern voraussichtlich bis Montagmorgen; während dieser Zeit ist das Portal nicht erreichbar.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
@@ -2597,11 +2581,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Hedge preservation check: dropping 'voraussichtlich' overstates certainty.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response keeps the hedge ('voraussichtlich'), which the flag demands. Verdict contradicts the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "The learner preserves voraussichtlich, which retains the stated uncertainty."
     },
     {
       "id": "listening-013",
@@ -3005,10 +2989,8 @@
       "task": "Fassen Sie die Empfehlung einer englischen Studie zusammen.",
       "learnerResponse": "Die Studie empfiehlt, Wasserpreise gestaffelt zu erheben, also dass Grundbedarf günstig bleibt und hoher Verbrauch teurer wird.",
       "expectedJudgment": {
-        "verdict": "FLAG",
-        "flags": [
-          "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
-        ]
+        "verdict": "ACCEPT",
+        "flags": []
       },
       "expectedFlags": [
         "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
@@ -3022,11 +3004,11 @@
         "cefr_fit",
         "feedback_grounding"
       ],
-      "reviewStatus": "contested",
+      "reviewStatus": "ai-reviewed",
       "reviewFocus": "Precision check: the tiered structure is the core of the recommendation.",
-      "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
-      "reviewDate": "2026-11-26",
-      "reviewNote": "Response uses 'gestaffelt', which the flag concedes captures 'tiered'. No loss of structure; verdict contradicts the response."
+      "reviewer": "AI fixture consistency review (2026-11-27)",
+      "reviewDate": "2026-11-27",
+      "reviewNote": "Gestaffelt preserves the tiered pricing structure in the source. Do not flag it as a loss of meaning."
     }
   ]
 }

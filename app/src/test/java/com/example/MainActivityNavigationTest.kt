@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onNodeWithText
 import com.example.ui.icons.appIconSet
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,16 +17,14 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
-// TODO(redesign): screen-contract test paused during the whole-app UI redesign; re-enable once the UI settles.
-@Ignore("Paused during whole-app UI redesign; re-enable after UI settles")
 class MainActivityNavigationTest {
     @get:Rule
     val compose = createComposeRule()
 
     @Test
-    fun bottomBarHasExactlyTwoNavigationItems() {
+    fun bottomBarExposesCurrentPrimaryDestinations() {
         val destinations = topDestinationsFor(appIconSet())
-        val expectedTags = listOf("nav_session", "nav_profile")
+        val expectedTags = listOf("nav_session", "nav_explore", "nav_speak", "nav_fortschritt", "nav_profile")
 
         assertEquals(expectedTags, destinations.map { it.testTag })
 
@@ -42,12 +39,9 @@ class MainActivityNavigationTest {
         }
 
         compose.onAllNodes(
-            hasTestTag("nav_session") or hasTestTag("nav_profile")
-        ).assertCountEquals(2)
+            hasTestTag("nav_session") or hasTestTag("nav_explore") or hasTestTag("nav_speak") or
+                hasTestTag("nav_fortschritt") or hasTestTag("nav_profile")
+        ).assertCountEquals(5)
         expectedTags.forEach { compose.onNodeWithTag(it).assertExists() }
-        compose.onNodeWithTag("nav_explore").assertDoesNotExist()
-        listOf("Session", "Profil").forEach {
-            compose.onNodeWithText(it).assertExists()
-        }
     }
 }
