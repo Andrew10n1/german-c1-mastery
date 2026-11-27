@@ -76,8 +76,21 @@ object RemoteDiagnostics {
     }
 
     /** Read crash files without loading arbitrarily large local files into memory. */
-    internal fun readBounded(file: File, maxBytes: Int): String =
-        file.inputStream().use { input -> input.readNBytes(maxBytes).toString(Charsets.UTF_8) }
+    internal fun readBounded(file: File, maxBytes: Int): String {
+        require(maxBytes >= 0)
+        val output = java.io.ByteArrayOutputStream(maxBytes.coerceAtMost(8192))
+        file.inputStream().use { input ->
+            val buffer = ByteArray(8192)
+            var remaining = maxBytes
+            while (remaining > 0) {
+                val count = input.read(buffer, 0, minOf(buffer.size, remaining))
+                if (count < 0) break
+                output.write(buffer, 0, count)
+                remaining -= count
+            }
+        }
+        return output.toByteArray().toString(Charsets.UTF_8)
+    }
 
     /** Enforce the upload cap in UTF-8 bytes after JSON escaping, not character count. */
     internal fun trimPayloadToLimit(body: JSONObject): JSONObject? {
