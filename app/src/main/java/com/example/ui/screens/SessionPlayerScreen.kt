@@ -73,7 +73,10 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
+import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.particleDrift
 
 @Composable
@@ -129,6 +132,7 @@ fun SessionPlayerScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
     val queue = controlState.dailySessionQueue
 
     // --- Controller layer (state machine moved out of UI) ---
@@ -146,7 +150,26 @@ fun SessionPlayerScreen(
     }
 
     DisposableEffect(Unit) {
-        onDispose { stopAudio() }
+        // Sound language (item 2): the session's world ambience starts with the
+        // session and stops with it; muted in Profil, silent when the mute is on.
+        val ambienceCue = when (session.activeBeat?.personalizedExercise?.visualSceneType) {
+            com.example.domain.model.VisualSceneType.FUNINO_PITCH_SPLIT,
+            com.example.domain.model.VisualSceneType.TOWN_HALL ->
+                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_PLATZ
+            com.example.domain.model.VisualSceneType.ACADEMIC_PODIUM,
+            com.example.domain.model.VisualSceneType.LITERATURHAUS ->
+                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_UNI
+            com.example.domain.model.VisualSceneType.RECEIPT_REGISTER_MORPH,
+            com.example.domain.model.VisualSceneType.MULTI_SPEAKER_TABLE ->
+                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_KANTINE
+            null -> null
+            else -> com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_BUERO
+        }
+        ambienceCue?.let { com.example.ui.sound.FocusStageSoundManager.startAmbience(it) }
+        onDispose {
+            stopAudio()
+            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+        }
     }
 
     BackHandler {
@@ -334,16 +357,19 @@ fun SessionPlayerScreen(
                             } else {
                                 Crossfade(
                                     targetState = activeBeat,
-                                    animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
+                                    animationSpec = tween(
+                                        durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS),
+                                        easing = Motion.easeEnter
+                                    ),
                                     label = "beatTransition"
                                 ) { beatForRender ->
                                     // Directional read: each new phase enters from the
                                     // right and settles — the session moves forward.
-                                    val slide = remember(beatForRender) { Animatable(1f) }
+                                    val slide = remember(beatForRender) { Animatable(if (reducedMotion) 0f else 1f) }
                                     LaunchedEffect(beatForRender) {
                                         slide.animateTo(
                                             0f,
-                                            tween(durationMillis = 420, easing = FastOutSlowInEasing)
+                                            tween(durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS), easing = Motion.easeEnter)
                                         )
                                     }
                                     Box(

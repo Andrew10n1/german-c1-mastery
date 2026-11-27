@@ -2728,11 +2728,16 @@ class MainViewModel internal constructor(
         responseTimeMs: Long,
         markCalibrated: Boolean = false
     ) {
+        val correct = selectedIndex == item.correctIndex
+        com.example.ui.sound.FocusStageSoundManager.play(
+            if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
+            else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
+        )
         viewModelScope.launch {
             val shouldMutate = diagnosticController.recordQuizAnswer(
                 item = item,
                 selectedIndex = selectedIndex,
-                isCorrect = selectedIndex == item.correctIndex,
+                isCorrect = correct,
                 responseTimeMs = responseTimeMs.coerceIn(500L, 60_000L),
                 markCalibrated = markCalibrated
             )
@@ -2761,6 +2766,9 @@ class MainViewModel internal constructor(
         sessionStartedAtMs: Long,
         plannedDurationMinutes: Int
     ) {
+        com.example.ui.sound.FocusStageSoundManager.play(
+            com.example.ui.sound.FocusStageSoundManager.Cue.SESSION_COMPLETE
+        )
         viewModelScope.launch {
             // Pillars the finished session actually drilled: they anchor the
             // "anderes Thema" demotion for tomorrow's plan (§7.19).

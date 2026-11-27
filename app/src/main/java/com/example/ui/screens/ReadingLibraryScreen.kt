@@ -684,11 +684,11 @@ private fun LibraryLoadingFrame() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        CircularProgressIndicator(
+        com.example.ui.ds.DsSkeletonLines(
             modifier = Modifier
-                .size(32.dp)
+                .fillMaxWidth(0.7f)
                 .testTag("library_loading"),
-            color = LocalVibePalette.current.primaryAccent
+            lineCount = 3
         )
         Text(
             text = "Passagen werden geladen …",

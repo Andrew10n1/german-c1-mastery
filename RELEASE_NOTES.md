@@ -2,6 +2,36 @@
 
 ## Unreleased (27 Nov 2026)
 
+### Focus Stage immersion pass (premium visual/immersion batch)
+Built on the stage-night design language from `1ef2099`; all changes token-driven and
+reduced-motion aware (`LocalReducedMotion`, provided app-wide in `Theme.kt`).
+
+- **Motion tokens** (`ui/theme/Motion.kt`): one source of truth for durations (120–400 ms)
+  and easings; screens read specs from it instead of ad-hoc values; global reduced-motion
+  switch honoured by aurora/particles (static render) and sheen (off).
+- **Phase ribbon animation** (`ui/ds/FocusStage.kt`): the Discover→Retain ribbon now sweeps
+  its amber segment and crossfades the label on phase change, with a static fallback when
+  reduced motion is on.
+- **Scene stages** (`ui/ds/SceneStage.kt`): all 16 scene types mapped onto the 14 existing
+  chapter paintings — parallax stage, scrim and a per-scene code-drawn motif sit behind the
+  beats in `VisualSessionBeat`. No new artwork; existing illustrations restaged.
+- **Stage sound** (`res/raw/*.ogg`, `ui/sound/FocusStageSoundManager.kt`): seven synthesized
+  cues (confirm, miss, phase tick, session complete + four world ambiences) paired with
+  haptics, mute persisted via DataStore; wired into the ribbon, `SessionPlayerScreen` and a
+  "Klang der Bühne" mute card in Profil.
+- **Coach debrief bars** (`CoachDebriefScreen` + `CoachDebriefEngine`): animated
+  "Heute bewiesen" skill bars driven by real per-skill scores.
+- **Reminder deep link** (`ic_reminder_mask.xml` + `LearningReminderWorker`): notification
+  opens directly in Übungen with coach-voice copy; the extra is read once in `onCreate`
+  and fixes the start destination.
+- **System surface**: predictive-back enabled; system bars tinted from the canvas color.
+- **Loading states** (`ui/ds/DsSkeleton.kt`): branded skeletons replace raw spinners in
+  three screens.
+
+Verification: `:app:compileDebugKotlin` BUILD SUCCESSFUL; full
+`:app:testDebugUnitTest --rerun-tasks` = **148 classes, 822 tests, 0 failures, 0 errors,
+74 skipped**.
+
 ### Post-merge session-composition repairs (after `feat/universal-platform-hardening` merge)
 - **§7.4 minimum beat-count floor restored** in `StintSequenceOptimizer`: the seconds-exact
   budget cut could shrink a session below its tier's minimum activity count (a 5-minute

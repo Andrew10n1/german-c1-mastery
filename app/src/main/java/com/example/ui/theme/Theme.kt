@@ -118,7 +118,12 @@ fun GermanC1Theme(
             outline = animatedPalette.borderStroke
         )
 
-    CompositionLocalProvider(LocalVibePalette provides animatedPalette) {
+    val reducedMotion = rememberReducedMotion()
+
+    CompositionLocalProvider(
+        LocalVibePalette provides animatedPalette,
+        LocalReducedMotion provides reducedMotion.value
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,

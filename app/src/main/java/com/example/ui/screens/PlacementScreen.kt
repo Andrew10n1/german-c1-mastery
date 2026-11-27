@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
+import com.example.ui.ds.DsSpace
 
 /**
  * Pre-course placement (master-spec §1). Short adaptive-feeling quiz over the six C1
@@ -71,8 +72,8 @@ fun PlacementScreen(
     val answers = remember { mutableStateListOf<PlacementEngine.PlacementAnswer>() }
 
     if (items.isEmpty()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+        Box(Modifier.fillMaxSize().padding(DsSpace.xxl), contentAlignment = Alignment.Center) {
+            com.example.ui.ds.DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
         }
         return
     }

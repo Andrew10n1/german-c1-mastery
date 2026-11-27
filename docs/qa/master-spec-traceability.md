@@ -18,6 +18,16 @@ current branch head `feat/universal-platform-hardening`. Statuses:
 commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
 Emulator evidence is not physical-device verification.
 
+## 27 Nov 2026 — Focus Stage immersion pass
+
+Evidence: `:app:compileDebugKotlin` BUILD SUCCESSFUL after the batch; full
+`:app:testDebugUnitTest --rerun-tasks` run recorded in RELEASE_NOTES (27 Nov 2026 section).
+Immersive additions are presentation-layer (Motion.kt tokens, ribbon animation, SceneStage
+restaging of existing artwork, stage sounds, debrief bars, reminder deep link, predictive
+back, skeletons); they touch no engine logic. Verification status of the immersive
+components themselves is IMPLEMENTED — sounds, notification icon and bar tint need
+on-device confirmation, which this workspace cannot run.
+
 ## 26 Nov 2026 validation note
 
 An earlier focused `:app:testDebugUnitTest --tests com.example.C1ContentExpansionIntegrityTest`

@@ -72,6 +72,9 @@ class LearningReminderWorker(
 
         val launchIntent = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            // Item 11: a tap lands in the due reviews, not at the app root.
+            action = com.example.NavRoutes.ACTION_OPEN_REVIEWS
+            putExtra(com.example.EXTRA_OPEN_DESTINATION, com.example.DEST_REVIEWS)
         }
         val pendingIntent = PendingIntent.getActivity(
             appContext,
@@ -86,8 +89,8 @@ class LearningReminderWorker(
             "Dein täglicher Sprachfokus steht bereit. Ohne Druck, in deinem Tempo."
         }
         val notification = NotificationCompat.Builder(appContext, channelId)
-            .setSmallIcon(R.drawable.img_vibe_eq_cyan)
-            .setContentTitle("Ä · Zeit für deinen C1-Impuls")
+            .setSmallIcon(R.drawable.ic_reminder_mask)
+            .setContentTitle(if (dueReviews > 0) "Ä · $dueReviews Wiederholungen warten" else "Ä · Dein Tag auf der Bühne")
             .setContentText(bodyText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
             .setContentIntent(pendingIntent)

@@ -37,6 +37,7 @@ import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.DsSpace
 import androidx.compose.material3.Text
@@ -89,6 +90,13 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 const val ROUTE_HUB = "hub"
+
+/** Deep link from the learning reminder (item 11): open the due reviews directly. */
+const val EXTRA_OPEN_DESTINATION = "open_destination"
+const val DEST_REVIEWS = "uben"
+object NavRoutes {
+    const val ACTION_OPEN_REVIEWS = "com.example.OPEN_REVIEWS"
+}
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
@@ -169,8 +177,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         GeminiApiKeyStore.initialize(this)
+        com.example.ui.sound.FocusStageSoundManager.init(this)
 
         enableEdgeToEdge()
+
+        // Item 11: read the reminder deep-link extra outside composition, once,
+        // so the start destination is fixed from the launch intent.
+        val openDestinationExtra = intent?.getStringExtra(EXTRA_OPEN_DESTINATION)
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
@@ -186,8 +199,15 @@ class MainActivity : ComponentActivity() {
                         onPrimaryAccent = com.example.ui.theme.contentColorOnAccent(accent)
                     ) else basePalette
                 }
+                // Item 24: system bars take the canvas colour so they never
+                // flash a foreign surface over the stage.
+                val canvasColor = styledPalette.canvasBg
+                androidx.compose.runtime.LaunchedEffect(canvasColor) {
+                    window.statusBarColor = canvasColor.toArgb()
+                    window.navigationBarColor = canvasColor.toArgb()
+                }
                 CompositionLocalProvider(LocalVibePalette provides styledPalette) {
-                    GermanC1AppRoot(viewModel = rootViewModel)
+                    GermanC1AppRoot(viewModel = rootViewModel, openDestination = openDestinationExtra)
                 }
             }
         }
@@ -196,7 +216,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun GermanC1AppRoot(
-    viewModel: MainViewModel = viewModel()
+    viewModel: MainViewModel = viewModel(),
+    openDestination: String? = null
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
@@ -365,7 +386,9 @@ fun GermanC1AppRoot(
 
                 NavHost(
                     navController = navController,
-                    startDestination = ROUTE_HUB,
+                    // Item 11: a reminder tap deep-links into the due reviews
+                    // (Üben) instead of dropping the learner at the app root.
+                    startDestination = if (openDestination == DEST_REVIEWS) ROUTE_UBEN else ROUTE_HUB,
                     enterTransition = {
                         val targetRoute = targetState.destination.route
                         if (targetRoute in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {

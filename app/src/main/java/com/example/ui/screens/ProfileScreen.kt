@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -417,6 +418,29 @@ fun ProfileScreen(
             DsGhostAction(
                 text = "Eigenen Gemini-Key bei Google erstellen",
                 onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
+            )
+        }
+
+        DsCard {
+            DsSectionHeader(title = "Klang der Bühne")
+            val soundMuted by com.example.ui.sound.FocusStageSoundManager.muted
+                .collectAsState(initial = false)
+            Text(
+                text = if (soundMuted) {
+                    "Klang und Vibration aus. Die Lektionen selbst (Audio, Stimmen) bleiben unverändert."
+                } else {
+                    "Leise Bestätigungen, Phasen-Ticks und Welt-Ambiente begleiten die Sitzung. Stumm schaltbar, offline, gepaart mit Vibration."
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            SelectablePill(
+                label = if (soundMuted) "Stumm — wieder einschalten" else "Stumm schalten",
+                selected = false,
+                palette = palette,
+                onClick = {
+                    com.example.ui.sound.FocusStageSoundManager.setMuted(context, !soundMuted)
+                }
             )
         }
 

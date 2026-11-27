@@ -246,10 +246,9 @@ fun ArticleReaderOverlay(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                         ) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(22.dp),
-                                color = palette.accentFor(DsMood.PRIMARY),
-                                strokeWidth = 2.dp
+                            com.example.ui.ds.DsSkeletonBox(
+                                modifier = Modifier.size(width = 64.dp, height = 22.dp),
+                                radiusDp = 6
                             )
                             Text(
                                 text = "Artikel wird geladen …",

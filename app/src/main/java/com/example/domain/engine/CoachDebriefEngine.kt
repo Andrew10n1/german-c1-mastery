@@ -56,6 +56,8 @@ data class CoachDebrief(
     val feedback: CoachFeedback,
     val plan: List<CoachPlanItem>,
     val assessedSkills: List<C1SkillDomain>,
+    /** Real per-skill score from today's observations (best evidence per skill, percent). */
+    val skillScores: Map<C1SkillDomain, Int> = emptyMap(),
     val nextSessionSummaryDe: String
 )
 
@@ -89,6 +91,7 @@ object CoachDebriefEngine {
                     CoachPlanItem(CoachPlanKind.MORE_SPEAKING, "Mehr Gelegenheit zum Sprechen", "Damit ich deine Stärken und Baustellen konkreter sehe.")
                 ),
                 assessedSkills = emptyList(),
+                skillScores = emptyMap(),
                 nextSessionSummaryDe = "Die nächste Session wird auf neue Evidenz aufbauen."
             )
         }
@@ -197,6 +200,9 @@ object CoachDebriefEngine {
             feedback = CoachFeedback(strength, weakness, pattern, correction, retention, action),
             plan = plan,
             assessedSkills = assessed,
+            skillScores = observationsBySkill.mapValues { (_, items) ->
+                items.mapNotNull { it.scorePercent }.average().toInt()
+            },
             nextSessionSummaryDe = next
         )
     }

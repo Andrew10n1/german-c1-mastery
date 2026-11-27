@@ -117,6 +117,7 @@ import com.example.ui.components.VisualConceptInfographic
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.SceneStageBackdrop
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.InteractiveExercise
 import com.example.ui.components.LessonSummaryVisual
@@ -220,6 +221,15 @@ fun VisualSessionBeat(
     Box(modifier = modifier.fillMaxSize()) {
         // Theme ambient backdrop
         SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
+        // Focus Stage scene stage (item 1): full-bleed key art for this beat's
+        // scene type, drifting slowly behind the content, scrimmed for readability.
+        val stageSceneType = beat.personalizedExercise?.visualSceneType
+        if (stageSceneType != null) {
+            SceneStageBackdrop(
+                sceneType = stageSceneType,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
 
         Column(modifier = Modifier.fillMaxSize()) {
             // Minimal top bar
