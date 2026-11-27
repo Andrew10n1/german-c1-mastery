@@ -48,3 +48,12 @@ Report visual acceptance independently of functional acceptance:
 - **Blocked:** state the blocker and what remains unverified.
 
 A screen that works but fails visual acceptance is not product-complete. Never mark it done based only on compilation, tests, source inspection, or the existence of UI components.
+
+## Immersive Media Player and Reader Acceptance
+- [ ] Article, audio/podcast, video, and transcript experiences each have distinct, purpose-built UX rather than one generic player shell.
+- [ ] Media/content is the visual hero; controls and learning tools are unobtrusive but discoverable.
+- [ ] Typography, artwork, motion, hierarchy, spacing, states, and responsive behavior are visually reviewed at realistic sizes.
+- [ ] Contextual learning tools preserve playback/reading position, selection context, and continuity.
+- [ ] Audio/video controls, captions/transcripts, synchronization (when supported), buffering, interruption, recovery, and fallback behaviors are tested.
+- [ ] Accessibility and reduced-motion behavior are reviewed.
+- [ ] Rendered evidence is inspected. A default web view/player or static mock does not pass.
