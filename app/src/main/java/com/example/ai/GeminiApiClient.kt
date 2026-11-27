@@ -2,6 +2,9 @@ package com.example.ai
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.coroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
@@ -47,6 +50,22 @@ object GeminiApiClient {
         .readTimeout(90, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .build()
+
+    /** Cancel the underlying OkHttp call when its owning coroutine is cancelled. */
+    private suspend fun <T> executeCancellable(
+        request: Request,
+        consume: (Response) -> T
+    ): T = withContext(Dispatchers.IO) {
+        val call = httpClient.newCall(request)
+        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
+            if (cause is CancellationException) call.cancel()
+        }
+        try {
+            call.execute().use(consume)
+        } finally {
+            cancellationHandle?.dispose()
+        }
+    }
 
     suspend fun generateJson(
         prompt: String,
@@ -118,7 +137,7 @@ object GeminiApiClient {
                 .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
                 .post(payload.toString().toRequestBody(jsonMediaType))
                 .build()
-            httpClient.newCall(request).execute().use { response ->
+            executeCancellable(request) { response ->
                 val responseBody = response.body?.string().orEmpty()
                 if (!response.isSuccessful) throw apiError(response.code, responseBody)
                 extractText(JSONObject(responseBody))
