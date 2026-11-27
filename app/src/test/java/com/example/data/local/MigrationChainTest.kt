@@ -25,6 +25,31 @@ class MigrationChainTest {
     }
 
     @Test
+    fun migration_15_to_23_preserves_all_existing_rows_through_full_chain() {
+        val databaseName = "migration-chain-15-23"
+        val oldDatabase = helper.createDatabase(databaseName, 15)
+        val originalRows = try {
+            insertAndSnapshotEveryUserTable(oldDatabase)
+        } finally {
+            oldDatabase.close()
+        }
+
+        val migratedDatabase = helper.runMigrationsAndValidate(
+            databaseName,
+            23,
+            true,
+            *AppDatabase.migrations.toTypedArray()
+        )
+        try {
+            originalRows.forEach { row ->
+                assertRowUnchanged(migratedDatabase, row)
+            }
+        } finally {
+            migratedDatabase.close()
+        }
+    }
+
+    @Test
     @Ignore("needs canonical schema export for version 3")
     fun migration_3_to_4_preserves_all_existing_rows() {
         // assessment_results and speaking_benchmark_ratings are created by this migration.

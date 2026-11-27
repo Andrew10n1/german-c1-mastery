@@ -2,6 +2,9 @@ package com.example.ai
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
@@ -47,6 +50,22 @@ object GeminiApiClient {
         .readTimeout(90, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .build()
+
+    /** Cancel the underlying OkHttp call when its owning coroutine is cancelled. */
+    private suspend fun <T> executeCancellable(
+        request: Request,
+        consume: (Response) -> T
+    ): T = withContext(Dispatchers.IO) {
+        val call = httpClient.newCall(request)
+        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
+            if (cause is CancellationException) call.cancel()
+        }
+        try {
+            call.execute().use(consume)
+        } finally {
+            cancellationHandle?.dispose()
+        }
+    }
 
     suspend fun generateJson(
         prompt: String,
@@ -118,7 +137,7 @@ object GeminiApiClient {
                 .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
                 .post(payload.toString().toRequestBody(jsonMediaType))
                 .build()
-            httpClient.newCall(request).execute().use { response ->
+            executeCancellable(request) { response ->
                 val responseBody = response.body?.string().orEmpty()
                 if (!response.isSuccessful) throw apiError(response.code, responseBody)
                 extractText(JSONObject(responseBody))
@@ -166,13 +185,21 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(body.toString().toRequestBody(jsonMediaType))
             .build()
-        httpClient.newCall(request).execute().use { response ->
-            val responseBody = response.body
-                ?: throw IOException("Gemini returned an empty streaming response.")
-            if (!response.isSuccessful) {
-                throw apiError(response.code, responseBody.string())
+        val call = httpClient.newCall(request)
+        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
+            if (cause is CancellationException) call.cancel()
+        }
+        try {
+            call.execute().use { response ->
+                val responseBody = response.body
+                    ?: throw IOException("Gemini returned an empty streaming response.")
+                if (!response.isSuccessful) {
+                    throw apiError(response.code, responseBody.string())
+                }
+                emitSseText(responseBody.source()) { chunk -> emit(chunk) }
             }
-            emitSseText(responseBody.source()) { chunk -> emit(chunk) }
+        } finally {
+            cancellationHandle?.dispose()
         }
     }
 
@@ -239,7 +266,7 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(requestBody.toString().toRequestBody(jsonMediaType))
             .build()
-        httpClient.newCall(request).execute().use { response ->
+        executeCancellable(request) { response ->
             val responseText = response.body?.string().orEmpty()
             if (!response.isSuccessful) throw apiError(response.code, responseText)
             val root = JSONObject(responseText)
@@ -395,8 +422,8 @@ object GeminiApiClient {
 
 class GeminiApiException(val statusCode: Int, message: String) : IOException(message)
 
-class GeminiLiveSession internal constructor() {
-    private val incoming = Channel<JSONObject>(Channel.UNLIMITED)
+class GeminiLiveSession internal constructor(queueCapacity: Int = 64) {
+    private val incoming = Channel<JSONObject>(capacity = queueCapacity)
 
     @Volatile
     private var socket: WebSocket? = null
@@ -406,7 +433,11 @@ class GeminiLiveSession internal constructor() {
     }
 
     internal fun emit(message: JSONObject) {
-        incoming.trySend(message)
+        if (!incoming.trySend(message).isSuccess) {
+            val error = IOException("Gemini Live response queue is full; session closed to bound memory use.")
+            socket?.cancel()
+            incoming.close(error)
+        }
     }
 
     internal fun fail(error: Throwable) {

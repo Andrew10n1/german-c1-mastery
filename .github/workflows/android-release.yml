@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 # Tests are gated by ci.yml; only push release tags from commits that passed CI.
 jobs:
@@ -17,6 +18,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Require successful Android CI for this release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          runs="$(gh run list --workflow ci.yml --commit "$RELEASE_SHA" --json headSha,status,conclusion --limit 20)"
+          if ! echo "$runs" | jq -e --arg sha "$RELEASE_SHA" 'any(.[]; .headSha == $sha and .status == "completed" and .conclusion == "success")' >/dev/null; then
+            echo "::error::No successful Android CI run exists for release commit $RELEASE_SHA. Refusing to build a release."
+            echo "$runs" | jq .
+            exit 1
+          fi
+          echo "Android CI passed for release commit $RELEASE_SHA."
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -53,8 +67,11 @@ jobs:
           test -s "$GITHUB_WORKSPACE/debug.keystore"
           keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android | grep -i "sha-256\|androiddebugkey"
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
       - name: Build APK
-        run: gradle --no-daemon assemblePersonal
+        run: ./gradlew --no-daemon assemblePersonal
 
       - name: Verify APK exists
         run: test -s app/build/outputs/apk/personal/app-personal.apk

@@ -63,7 +63,7 @@ class AiOrchestrator(
             return runChain(task, prompt, promptId, schema, audio, temperature, cacheKey)
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (failure: Throwable) {
+        } catch (failure: Exception) {
             failure
         }
         // Every provider/model failed: the offline fallback is the caller's job,
@@ -114,7 +114,7 @@ class AiOrchestrator(
                 return response
             } catch (cancellation: CancellationException) {
                 throw cancellation
-            } catch (failure: Throwable) {
+            } catch (failure: Exception) {
                 lastError = failure
                 log.record(
                     AiCallLogEntry(
