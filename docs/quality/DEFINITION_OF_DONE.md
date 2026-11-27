@@ -37,3 +37,11 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Behavior regression tests added/updated for affected engine/Coach capabilities.
 - [ ] Learner-facing Coach claims/recommendations are grounded in real evidence and actionable.
 - [ ] Capability maturity reported separately as implemented, isolated-tested, integrated, end-to-end verified, or learning-impact validated. Do not overclaim.
+
+## Authentic Resources and Vocabulary Capture
+- [ ] Resource-specific internal article/audio/video/transcript experience implemented where permitted, with honest fallback and provenance.
+- [ ] Contextual translation/explanation works on selected text/expressions.
+- [ ] Tap-to-add vocabulary creates a deduplicated, persisted, reviewable training item with context.
+- [ ] Authentic content is connected to adaptive daily session planning/controller.
+- [ ] Source-grounded activities, resource validation, rights/access restrictions, and fallback paths are tested.
+- [ ] End-to-end resource → learner evidence → next daily-session adaptation is demonstrated for supported formats.
