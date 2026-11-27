@@ -333,7 +333,21 @@ fun SessionPlayerScreen(
                         }
                     } else {
                         val activeBeat = session.activeBeat!!
-                        // §7.6/8 control bar: pause / hint / skip + estimated remaining time.
+                        // §7.6/8 control bar: meta line, then pause / hint / skip
+                        // evenly — the ETA no longer competes with three actions
+                        // in one row on a 320 dp phone.
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "Schritt ${session.completedCount + 1} von ${session.totalCount}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
+                            DsPill(text = "≈ ${session.etaMinutes}′", mood = DsMood.SECONDARY)
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -357,7 +371,6 @@ fun SessionPlayerScreen(
                                 onClick = { skipBeat() },
                                 modifier = Modifier.weight(1.2f)
                             )
-                            DsPill(text = "≈ ${session.etaMinutes}′", mood = DsMood.SECONDARY)
                         }
                         // Item 5: the anchor's audio as the focal visual — the
                         // hero waveform follows the real playback amplitude.
@@ -405,10 +418,13 @@ fun SessionPlayerScreen(
                             if (pilotUnitId != null && !pilotResumeLoaded) {
                                 DsCard {
                                     Text(
-                                        text = "Der gespeicherte Lernstand wird geladen...",
-                                        style = MaterialTheme.typography.bodyMedium,
+                                        text = "Gespeicherter Lernstand wird geladen",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = palette.textSecondary
                                     )
+                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.85f)
+                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.6f)
+                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.4f)
                                 }
                             } else {
                                 Crossfade(

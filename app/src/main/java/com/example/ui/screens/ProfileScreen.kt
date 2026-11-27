@@ -222,30 +222,42 @@ fun ProfileScreen(
         // Redesign 26 Nov 2026 (Instinct): library as a tile grid instead of a text list.
         run {
             val libraryAreas = listOf(
-                Triple("Wortschatz", "${savedWords.size} gespeichert", com.example.ui.icons.AppIcon.VOCABULARY),
-                Triple("Verlauf", "Bearbeitete Inhalte", com.example.ui.icons.AppIcon.REPO),
-                Triple("Meine Notizen", "Eigene Notizen", com.example.ui.icons.AppIcon.WRITE),
-                Triple("Wiederholung", "Geplante Wiederholungen", com.example.ui.icons.AppIcon.SRS)
+                LibraryArea("Wortschatz", "${savedWords.size} gespeichert", com.example.ui.icons.AppIcon.VOCABULARY, "BUSINESS_CORPORATE", "Besprechungstisch mit Notizen und Papieren"),
+                LibraryArea("Verlauf", "Bearbeitete Inhalte", com.example.ui.icons.AppIcon.REPO, "ACADEMIC_RESEARCH", "Stoppuhr auf dunklem Hintergrund"),
+                LibraryArea("Meine Notizen", "Eigene Notizen", com.example.ui.icons.AppIcon.WRITE, "LEGAL_ADMINISTRATIVE", "Säulen eines klassischen Gebäudes"),
+                LibraryArea("Wiederholung", "Geplante Wiederholungen", com.example.ui.icons.AppIcon.SRS, "PSYCHOLOGY_SOCIETY", "Hand mit Smartphone")
             )
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
                 libraryAreas.chunked(2).forEach { pair ->
                     Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                        pair.forEach { (label, subtitle, icon) ->
+                        pair.forEach { area ->
                             com.example.ui.ds.DsCard(
                                 modifier = Modifier.weight(1f),
-                                onClick = { onOpenLibraryArea(label) },
+                                onClick = { onOpenLibraryArea(area.label) },
                                 contentPadding = DsSpace.md
                             ) {
-                                com.example.ui.ds.DsIconChip(icon = icon, mood = com.example.ui.ds.DsMood.PRIMARY, size = 40.dp)
+                                com.example.ui.components.domainHero(area.heroDomain)?.let { hero ->
+                                    com.example.ui.components.DsPhotoThumb(
+                                        hero = hero,
+                                        contentDescription = area.description,
+                                        height = 64.dp
+                                    )
+                                }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 1)
-                                    Text(subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                    Text(area.label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 1)
+                                    Text(area.subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                 }
                             }
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
+                Text(
+                    text = "Fotos: mwitt1337, whodol, Tama66, JESHOOTS-com · Pixabay",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("profile_library_credits")
+                )
             }
         }
 
@@ -944,6 +956,14 @@ fun ProfileScreen(
 }
 
 
+
+private data class LibraryArea(
+    val label: String,
+    val subtitle: String,
+    val icon: com.example.ui.icons.AppIcon,
+    val heroDomain: String,
+    val description: String
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

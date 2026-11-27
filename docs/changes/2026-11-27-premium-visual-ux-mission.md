@@ -59,8 +59,33 @@ state system, honest a11y, no clipped text, and rendered evidence at 320/390/840
 - Suite result for the tree at this head is recorded in [docs/README](../README.md) and in the
   audit status block.
 
+## Batch 6 (this pass) — checklist items from the review
+
+- **Üben opener finished.** The review block is a `DomainHeroBand` cover ("Kollokationen", business
+  meeting photo) with a full-width "Drill starten · N Min" `DsGlowButton` inside the cover
+  (`testTag "uben_drill_start"`), N derived from the review-set size (4–15 min). The action opens
+  the AI training drills (`ROUTE_AI_TRAINING`) — a real destination, not a dead control. The full
+  collocation list and the transfer prompt stay behind "Alle Wendungen & Transferaufgabe".
+- **One credit component.** `ImageCredit` and `DsPhotoThumb` in `DomainHeroes.kt`; band credits
+  now render compact so the badge and the credit no longer collide at 320 dp.
+- **Profile visuals.** Library tiles carry photographs (`DsPhotoThumb` 64 dp) with factual
+  descriptions and one section credit line (`testTag "profile_library_credits"`) instead of a chip
+  caption on each thumb.
+- **States.** New `DsSkeletonLine` (pulses only when motion is allowed) replaces the session's
+  raw "Lernstand wird geladen…" text; the Fortschritt insight fallback is `DsStateView`
+  (`testTag "fortschritt_insights_empty"`).
+- **Session chrome.** The control bar is now a meta row ("Schritt 3 von 6" · "≈ 8′") plus a row
+  of pause / Tipp / Überspringen, so the ETA no longer squeezes three actions at 320 dp.
+- **Automated contrast.** `ThemeContrastTest` computes WCAG ratios for the Focus Stage tokens:
+  body text on every surface, accent and status colours, ink on filled buttons. All pairs pass AA
+  (textSecondary on elevatedSurface is the tightest at 5.53:1). The decorative border is asserted
+  separately at 1.2:1.
+- **Evidence.** `ScreenCoverageShotTest` / `NarrowShotTest` / new `WideShotTest` render Fortschritt,
+  Profil, Üben and Coach at 320/390/840 dp under `BEAT_SCREENSHOTS=1`.
+
 ## Still open
 
-Native audio/video programme, unified credit component, second hero set, computed contrast
-check, Coach/Heute/Fortschritt/Üben skeletons, remaining icon-only controls outside Explore, and
-the whole on-device pass (no emulator or phone in this workspace).
+Native audio/video programme (video path is still a WebView), a second photo set (none was added —
+the four library tiles reuse existing heroes), skeletons on Heute/Fortschritt/Üben/Coach beyond the
+session player, remaining icon-only controls outside Explore, and the whole on-device pass (no
+emulator or phone in this workspace).

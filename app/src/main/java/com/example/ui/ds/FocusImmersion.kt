@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -449,4 +450,41 @@ fun FocusCelebration(
                 .padding(DsSpace.lg)
         )
     }
+}
+
+/**
+ * Skeleton placeholder for content that is still being assembled. Pulses only
+ * when motion is allowed, so it never becomes the one animation that ignores
+ * the reduced-motion setting.
+ */
+@Composable
+fun DsSkeletonLine(
+    modifier: Modifier = Modifier,
+    height: androidx.compose.ui.unit.Dp = 14.dp,
+    widthFraction: Float = 1f,
+    corner: androidx.compose.ui.unit.Dp = 6.dp
+) {
+    val palette = com.example.ui.theme.LocalVibePalette.current
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+    val alpha = if (reducedMotion) {
+        0.4f
+    } else {
+        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
+        val pulse by transition.animateFloat(
+            initialValue = 0.25f,
+            targetValue = 0.5f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                animation = tween(durationMillis = 900),
+                repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+            ),
+            label = "skeletonPulse"
+        )
+        pulse
+    }
+    Box(
+        modifier = modifier
+            .fillMaxWidth(widthFraction.coerceIn(0.05f, 1f))
+            .height(height)
+            .background(palette.elevatedSurface.copy(alpha = alpha), RoundedCornerShape(corner))
+    )
 }

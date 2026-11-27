@@ -40,6 +40,7 @@ abstract class ScreenCoverageBase : RealContentBase() {
                         onWriting = { opened.add("write") },
                         onGrammar = { opened.add("grammar") },
                         onDialogue = { opened.add("dialogue") },
+                        onStartDrill = { opened.add("drill") },
                         onBack = {},
                         onQuizAnswer = { _, _ -> },
                         onCheckpointAnswer = { _, _, _ -> }
@@ -141,4 +142,14 @@ class ScreenCoverageNarrowShotTest : ScreenCoverageBase() {
     @Test fun profileNarrow() = checkProfile("narrow_320")
     @Test fun uebenNarrow() = checkUeben("narrow_320")
     @Test fun coachNarrow() = checkCoach("narrow_320")
+}
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w840dp-h1000dp-xxhdpi")
+class ScreenCoverageWideShotTest : ScreenCoverageBase() {
+    @Test fun fortschrittWide() = checkFortschritt("wide_840")
+    @Test fun profileWide() = checkProfile("wide_840")
+    @Test fun uebenWide() = checkUeben("wide_840")
+    @Test fun coachWide() = checkCoach("wide_840")
 }

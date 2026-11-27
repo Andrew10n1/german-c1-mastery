@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -130,14 +131,12 @@ fun FortschrittScreen(
                     }
                 }
             }
-            learningInsights?.insufficientData == true -> DsCard {
-                DsSectionHeader(title = "Was dein Lernmuster zeigt")
-                Text(
-                    "Noch nicht genug bewertete Aufgaben für ein ehrliches Muster — bitte weitere Sitzungen abschließen.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
+            learningInsights?.insufficientData == true -> com.example.ui.ds.DsStateView(
+                kind = com.example.ui.ds.DsStateKind.EMPTY,
+                title = "Noch kein Lernmuster",
+                body = "Noch nicht genug bewertete Aufgaben für ein ehrliches Muster — bitte weitere Sitzungen abschließen.",
+                modifier = Modifier.testTag("fortschritt_insights_empty")
+            )
             else -> {}
         }
 
