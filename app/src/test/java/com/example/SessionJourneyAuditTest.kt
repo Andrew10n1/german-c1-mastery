@@ -126,7 +126,7 @@ class SessionJourneyAuditTest {
         listeningMissionDe = "Mission", keyCollocationsToCatch = emptyList(),
         spokenFeaturesNoteDe = "Note", comprehensionProbes = emptyList<C1QuizItem>(),
         speakingReactionPromptDe = "Sprechen", writingTransferPromptDe = "Schreiben",
-        transcriptDe = "Transkript …", transcriptEn = "Transcript", publishedAt = 0L
+        transcriptDe = "Transkript …", transcriptEn = "Transcript", transcriptOrigin = "PUBLISHER", publishedAt = 0L
     )
 
     private val quizPool = listOf(

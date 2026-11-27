@@ -214,6 +214,22 @@ class ContentTrustGateTest {
     }
 
     @Test
+    fun `unknown or missing transcript provenance fails closed`() {
+        // A mission with a non-blank transcript but no recognised origin must
+        // never pass as authentic. Every accepted mission declares its origin.
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(
+                mission(id = "unknown", transcript = "Irgendein Text …", transcriptOrigin = "UNKNOWN"),
+                mission(id = "blank-origin", transcript = "Irgendein Text …", transcriptOrigin = ""),
+                mission(id = "typo-origin", transcript = "Irgendein Text …", transcriptOrigin = "PUBLISHERX")
+            )
+        )
+        assertTrue("Unrecognised provenance must be dropped", report.passedListening.isEmpty())
+        assertEquals(3, report.droppedListening)
+    }
+
+    @Test
     fun `declared transcript origin is preserved so UI can label synthetic content`() {
         // The model carries provenance unchanged; downstream renderers can label
         // AI_GENERATED content as synthetic rather than presenting it as authentic.

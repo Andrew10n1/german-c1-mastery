@@ -171,7 +171,7 @@ class ExamSimulationEngineTest {
                 speakingReactionPromptDe = "Reagieren Sie.",
                 writingTransferPromptDe = "Fassen Sie zusammen.",
                 transcriptDe = "Moderator: Herr Professor, danke für das Gespräch.\nGast: Sehr gerne, ich erkläre die Ergebnisse der Studie.",
-                transcriptEn = "", publishedAt = 0L
+                transcriptEn = "", transcriptOrigin = "PUBLISHER", publishedAt = 0L
             )
         ),
         writingPrompts = listOf(

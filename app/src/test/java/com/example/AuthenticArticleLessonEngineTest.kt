@@ -84,6 +84,7 @@ class AuthenticArticleLessonEngineTest {
         writingTransferPromptDe = "Übertragen Sie schriftlich.",
         transcriptDe = "Transkript $id",
         transcriptEn = "Transcript $id",
+        transcriptOrigin = "PUBLISHER",
         publishedAt = 0L
     )
 

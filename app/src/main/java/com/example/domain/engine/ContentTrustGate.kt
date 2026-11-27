@@ -66,9 +66,11 @@ object ContentTrustGate {
             // real episode's transcript). NONE means "listen without transcript"
             // — an honest alternative when no real transcript exists.
             val transcriptOk = when (mission.transcriptOrigin) {
-                "AI_GENERATED" -> false
                 "NONE" -> true
-                else -> mission.transcriptDe.isNotBlank()
+                "PUBLISHER" -> mission.transcriptDe.isNotBlank()
+                // AI_GENERATED, UNKNOWN, blank, or any unrecognized value:
+                // fail closed — never treat unverified provenance as authentic.
+                else -> false
             }
             val ok = mission.authenticityVerified &&
                 mission.sourceName.isNotBlank() &&

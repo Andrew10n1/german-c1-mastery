@@ -77,8 +77,13 @@ data class AuthenticListeningMission(
     val writingTransferPromptDe: String,
     val transcriptDe: String,
     val transcriptEn: String,
-    /** Provenance of the transcript: PUBLISHER (real provider transcript), AI_GENERATED (synthetic practice, never represents the authentic episode), NONE (no transcript — listen without transcript). */ 
-    val transcriptOrigin: String = "PUBLISHER",
+    /**
+     * Provenance of the transcript: PUBLISHER (real provider transcript),
+     * AI_GENERATED (synthetic practice, never the authentic episode), NONE
+     * (no transcript — listen without one). Defaults to UNKNOWN so missing
+     * provenance fails closed at ContentTrustGate instead of being trusted.
+     */
+    val transcriptOrigin: String = "UNKNOWN",
     val publishedAt: Long
 )
 

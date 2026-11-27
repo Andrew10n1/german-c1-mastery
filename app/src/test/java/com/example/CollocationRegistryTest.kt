@@ -48,6 +48,7 @@ class CollocationRegistryTest {
         writingTransferPromptDe = "Übertragen Sie.",
         transcriptDe = "Transkript",
         transcriptEn = "Transcript",
+        transcriptOrigin = "PUBLISHER",
         publishedAt = 0L
     )
 

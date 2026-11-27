@@ -41,7 +41,7 @@ class AuthenticLessonEngineTest {
         transcriptDe = List(120) {
             "Der Beitrag beleuchtet die gesellschaftlichen Auswirkungen. Wir sollten in Betracht ziehen, der Entwicklung Rechnung tragen zu müssen."
         }.joinToString(" "),
-        transcriptEn = "Transcript $id", publishedAt = 0L
+        transcriptEn = "Transcript $id", transcriptOrigin = "PUBLISHER", publishedAt = 0L
     )
 
     private val missions = listOf(

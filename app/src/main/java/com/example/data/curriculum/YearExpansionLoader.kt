@@ -486,7 +486,9 @@ object YearExpansionLoader {
                 writingTransferPromptDe = m.optString("writingTransferPromptDe"),
                 transcriptDe = m.optString("transcriptDe"),
                 transcriptEn = m.optString("transcriptEn"),
-                transcriptOrigin = m.optString("transcriptOrigin", "PUBLISHER"),
+                // Fail closed: a bundled mission missing explicit provenance is
+                // UNKNOWN and will be dropped by ContentTrustGate.
+                transcriptOrigin = m.optString("transcriptOrigin", "UNKNOWN"),
                 publishedAt = m.optLong("publishedAt", System.currentTimeMillis())
             )
         }
