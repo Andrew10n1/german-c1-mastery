@@ -3818,5 +3818,48 @@ F. Acceptance and implementation sequence
 - Tests must verify the real integration path, persistence, failure/fallback behavior, duplicate handling, source-grounded activities, and adaptive selection. Isolated mock tests alone do not prove the full feature.
 - Report source-specific limitations clearly. If internal retrieval/playback is prohibited or unavailable for a source, use the best permitted in-app learning experience and an honest fallback; never promise universal download/playback.
 
+47.20 Premium immersive media players and reader experiences (owner requirement)
+
+Internal content players/readers are signature product experiences, not commodity playback controls or generic embedded web views. They must feel outstanding, distinctive, immersive, polished, and purpose-built for learning. Premium visual/interaction quality is a mandatory acceptance criterion, not optional styling.
+
+A. Shared design principles
+- Give articles, audio, video, and transcript experiences distinct art direction and interaction patterns suited to each medium; do not force them into one generic player template.
+- Establish a coherent Ä visual identity through typography, composition, motion, spacing, imagery, color, hierarchy, and sound/haptic feedback where appropriate and user-controlled.
+- The content is the hero. Controls, metadata, learning overlays, and recommendations must support immersion rather than compete with it.
+- Avoid default web-view appearance, generic media-player chrome, card stacks, clutter, unnecessary controls, and decorative visual effects that do not improve comprehension or experience.
+- Motion and transitions should be purposeful, smooth, restrained, responsive, and accessible; honor reduced-motion preferences and avoid blocking playback or reading.
+- Deliver high-quality responsive layouts for phone and larger screens, readable typography, strong contrast, accessible control targets, keyboard/screen-reader support where applicable, and proper loading/error/offline/empty states.
+
+B. Article reader: editorial immersion
+- Create a premium editorial reading environment with excellent typography, line length, rhythm, paragraph spacing, hierarchy, inline media, section structure, and reading progress.
+- Support adjustable text size, comfortable reading settings, and focus/distraction-reduction options.
+- Contextual word/expression selection should appear naturally and without disrupting reading; translation, explanation, grammar insight, and vocabulary-save actions must preserve the reading position and context.
+- Provide content-specific visualizations or learning overlays only when they genuinely improve understanding.
+
+C. Audio/podcast player: immersive listening
+- Design an expressive listening screen with media artwork/identity, clear playback state, elegant progress/waveform visualization where available, seek, play/pause, skip, speed, elapsed/remaining time, and transcript access.
+- Playback controls must be reliable, discoverable, and usable without visual distraction. Do not fabricate waveforms or metadata.
+- Transcript interaction, contextual vocabulary, and learning prompts should not unexpectedly interrupt audio; support synchronized transcript highlighting when reliable timestamps exist.
+- Handle audio focus, interruptions, background playback expectations, buffering, errors, and resumption gracefully.
+
+D. Video experience: cinema-like, learning-aware
+- Provide a polished in-app or permitted embedded viewing experience with responsive aspect ratio, unobtrusive controls, captions/subtitles, playback progress, and appropriate fullscreen behavior.
+- Keep learning overlays, transcript, translation, vocabulary actions, and comprehension prompts accessible without obstructing or repeatedly interrupting the video.
+- Respect the source's playback/embedding restrictions and never simulate unavailable playback.
+
+E. Transcript experience: connected and synchronized
+- Present transcripts as thoughtfully typeset, navigable content with timestamps/speaker cues when available, clear current-segment state, and synchronized audio/video seeking/highlighting when synchronization data is trustworthy.
+- Transcript text supports contextual selection, translation/explanation, vocabulary capture, and content-grounded activities.
+
+F. Learning interactions and player continuity
+- Make contextual translation, explanation, grammar insight, save-to-vocabulary, bookmarks, and comprehension activities feel integrated into the player/reader rather than separate clunky dialogs.
+- Preserve playback/reading position, selection context, and activity state when learners open/close learning tools, navigate to transcript, or return from an activity.
+- Controls and gestures must have clear feedback and avoid conflicting actions; provide appropriate undo/recovery for vocabulary capture where feasible.
+
+G. Visual acceptance and evidence
+- Inspect actual rendered player/reader screens on realistic devices/sizes, including the full interaction flow, not just component code or screenshots of static states.
+- Review visual hierarchy, immersion, control discoverability, motion quality, typography, responsiveness, accessibility, performance, and continuity.
+- A generic player, default web view, unfinished mock, static screenshot, or functional but visually ordinary media surface does not satisfy this requirement.
+- Report each media experience as **Visual verified**, **Implemented but not visually verified**, **Visual issues found**, or **Blocked**. Do not claim "premium", "immersive", or complete without inspected evidence.
 END OF MASTER SPECIFICATION
 
