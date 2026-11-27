@@ -423,13 +423,14 @@ class AdaptiveLoopSimulationTest {
             lastTier = tier
 
             val acc = window.count { it }.toFloat() / window.size
-            val d = StrategyModePolicy.next(mode, 0, acc, window.size, mastery * 100f, modeState)
+            // mastery is already on the 0-100 scale (updateFromScoredEvidence posterior).
+            val d = StrategyModePolicy.next(mode, 0, acc, window.size, mastery, modeState)
             mode = d.mode; modeState = d.state
         }
         assertTrue("a strong scored-evidence learner must climb above tier 2, got $lastTier", lastTier > 2)
         assertTrue(
             "sustained scored evidence at 88% must reach EXAM_SPRINT, got $mode " +
-                "(mastery=${mastery * 100f})",
+                "(mastery=$mastery)",
             mode == ControllerStrategyMode.EXAM_SPRINT
         )
     }
