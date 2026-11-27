@@ -2199,30 +2199,45 @@ class MainViewModel internal constructor(
             mapOf("minutes" to selectedMinutes)
         )
         viewModelScope.launch {
-            diagnosticController.updateDailyGoal(selectedMinutes)
-            val currentState = controlState.first { it?.dailyGoalMinutes == selectedMinutes }
-                ?: return@launch
-            val task = currentState.activeAdaptiveTask
-            val skill = C1SkillDomain.fromId(task?.skillId)
-            if (task != null && (skill == C1SkillDomain.SPEAKING || skill == C1SkillDomain.WRITING)) {
-                if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
-                    val plan = AdaptiveRemediationPlanner.toPlan(task)
-                        ?: return@launch
-                    prepareAdaptiveProductionTask(currentState, task, plan)
-                    if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
-                        return@launch
+            // onReady must run on EVERY path out of this launch: the session screen is
+            // built to render chrome over not-yet-loaded content, so a slow AI prompt
+            // warm-up or its timeout must never swallow the navigation (the dead tap on
+            // "Sitzung beginnen"). Failures only skip prompt pre-warming.
+            try {
+                diagnosticController.updateDailyGoal(selectedMinutes)
+                val currentState = controlState.first { it?.dailyGoalMinutes == selectedMinutes }
+                    ?: return@launch
+                val task = currentState.activeAdaptiveTask
+                val skill = C1SkillDomain.fromId(task?.skillId)
+                if (task != null && (skill == C1SkillDomain.SPEAKING || skill == C1SkillDomain.WRITING)) {
+                    try {
+                        if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                            val plan = AdaptiveRemediationPlanner.toPlan(task)
+                                ?: return@launch
+                            prepareAdaptiveProductionTask(currentState, task, plan)
+                            if (diagnosticController.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber).size != 3) {
+                                return@launch
+                            }
+                        }
+                        withTimeout(5_000L) {
+                            controlState.first {
+                                it != null &&
+                                    it.activeAdaptiveTask?.taskId == task.taskId &&
+                                    it.activeAdaptiveProductionPrompts.size == 3
+                            }
+                        }
+                    } catch (cancelled: CancellationException) {
+                        if (cancelled is kotlinx.coroutines.TimeoutCancellationException) {
+                            // Warm-up timed out — start anyway; prompts generate lazily in-session.
+                        } else {
+                            throw cancelled
+                        }
                     }
                 }
-                withTimeout(5_000L) {
-                    controlState.first {
-                        it != null &&
-                            it.activeAdaptiveTask?.taskId == task.taskId &&
-                            it.activeAdaptiveProductionPrompts.size == 3
-                    }
-                }
+            } finally {
+                prepareNewSession()
+                onReady()
             }
-            prepareNewSession()
-            onReady()
         }
     }
 
