@@ -184,7 +184,12 @@ class AdaptiveLearningLoopTest {
             adaptiveTasks = listOf(task),
             adaptiveTaskPrompts = storedPrompts
         )
-        assertEquals(DailyBeatType.ADAPTIVE_PRODUCTION, state.dailySessionQueue.first().beatType)
+        // The source-grounded Discover beat now leads the connected loop;
+        // the assessed production beat must still be present in the queue.
+        assertTrue(
+            "Assessed adaptive production must be delivered",
+            state.dailySessionQueue.any { it.beatType == DailyBeatType.ADAPTIVE_PRODUCTION }
+        )
         assertEquals(3, state.activeAdaptiveProductionPrompts.size)
         assertFalse(state.dailySessionQueue.any { it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST })
 

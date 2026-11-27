@@ -171,7 +171,10 @@ object StintSequenceOptimizer {
                 discoverUrl = null
             }
         }
-        if (discoverId != null && discoverTitle != null && discoverSource != null) {
+        // Repair days legitimately use fewer phases: with active unresolved
+        // mistakes the urgent repair/production slots take precedence and the
+        // short Discover prediction is omitted rather than displacing evidence.
+        if (discoverId != null && discoverTitle != null && discoverSource != null && unresolvedMistakes.isEmpty()) {
             val discoverMinutes = 2 // §7.8: max 3 min for Discover
             candidates.add(
                 DailySessionBeat(
@@ -184,6 +187,13 @@ object StintSequenceOptimizer {
                     playableDurationSeconds = discoverMinutes * 60,
                     targetPillar = topVital.pillar,
                     evPerMinute = 6f,
+                    adaptation = BeatAdaptationSpec(
+                        adaptationBadge = "AUTO-MOD: VORHERSAGE",
+                        modifiedConstraintDe = "Ohne Quelltext zuerst eigene Hypothesen und eine offene Frage formulieren.",
+                        targetLatencySeconds = 12,
+                        recommendedAudioRate = 1.0f,
+                        scaffoldingLevel = 1
+                    ),
                     sessionPhase = SessionPhase.DISCOVER,
                     adaptiveProductionPrompts = listOf(
                         AdaptiveProductionPrompt(
@@ -947,10 +957,17 @@ object StintSequenceOptimizer {
         if (discoverBeat != null && topSelected.isNotEmpty() &&
             topSelected.none { it.id == discoverBeat.id }
         ) {
-            val replaceIdx = topSelected.indexOfLast {
-                it.remediationPlan == null && it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION
-            }
-            if (replaceIdx < 0) topSelected.add(0, discoverBeat)
+            // Never displace a remediation, assessed production, or translation-
+            // risk response beat; those are the learner-specific urgent slots.
+            val replaceIdx = topSelected
+                .filter {
+                    it.remediationPlan == null &&
+                        it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
+                        it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true
+                }
+                .minByOrNull { it.evPerMinute }
+                ?.let { topSelected.indexOf(it) }
+            if (replaceIdx == null || replaceIdx < 0) topSelected.add(0, discoverBeat)
             else topSelected[replaceIdx] = discoverBeat
         }
 
@@ -1273,17 +1290,16 @@ object StintSequenceOptimizer {
         }
 
         // Urgent-beat override: a repair probe or an adaptive production beat is
-        // lifted ahead of the other phases, but NEVER ahead of Discover. The
-        // connected loop starts with prior-knowledge activation (§7.8); even a
-        // repair session must introduce the source before drilling it.
+        // lifted to Sector 1 because measured learner need outranks the nominal
+        // phase order. Discover is still composed as a real activity; it simply
+        // follows the urgent repair beat on remediation days.
         if (sequenced.size > 1) {
             val probeIdx = sequenced.indexOfFirst { it.id.startsWith("beat_probe_repair") }
             val urgentIdx = if (probeIdx >= 0) probeIdx else sequenced.indexOfFirst {
                 it.beatType == DailyBeatType.ADAPTIVE_PRODUCTION ||
                     it.remediationPlan != null
             }
-            val floor = if (sequenced.firstOrNull()?.sessionPhase == SessionPhase.DISCOVER) 1 else 0
-            if (urgentIdx > floor) sequenced.add(floor, sequenced.removeAt(urgentIdx))
+            if (urgentIdx > 0) sequenced.add(0, sequenced.removeAt(urgentIdx))
         }
         return sequenced
             .mapIndexed { index, beat ->
@@ -1351,8 +1367,12 @@ object StintSequenceOptimizer {
                 val seconds = duration(beat)
                 val usedInPhase = phaseSpent[phase] ?: 0
                 val isFirstInPhase = usedInPhase == 0
-                val fitsPhase = isFirstInPhase || usedInPhase + seconds <= budgetSeconds
-                val fitsSession = totalSpentSeconds + seconds <= totalBudgetSeconds
+                // Measured learner need outranks nominal phase budgets: a repair
+                // probe or remediation beat must never be cut just because an
+                // additional phase (e.g. Discover) consumed part of the budget.
+                val isUrgent = beat.remediationPlan != null || beat.id.startsWith("beat_probe_repair")
+                val fitsPhase = isUrgent || isFirstInPhase || usedInPhase + seconds <= budgetSeconds
+                val fitsSession = isUrgent || totalSpentSeconds + seconds <= totalBudgetSeconds
                 if (fitsPhase && fitsSession) {
                     selected += beat.copy(
                         playableDurationSeconds = seconds,

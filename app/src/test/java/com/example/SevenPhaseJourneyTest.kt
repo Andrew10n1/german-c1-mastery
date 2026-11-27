@@ -172,7 +172,7 @@ class SevenPhaseJourneyTest {
     }
 
     @Test
-    fun `discover stays first even when a repair probe is lifted`() {
+    fun `discover remains a real activity on repair days`() {
         val withMistakes = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = 35, calibrated = true,
             snapshots = C1Pillar.entries.map { snapshot(it) },
@@ -192,10 +192,9 @@ class SevenPhaseJourneyTest {
             coachAdjustments = CoachAdjustments()
         )
         assertTrue("A repair probe must be present", withMistakes.orderedBeats.any { it.id.startsWith("beat_probe_repair") })
-        assertEquals(
-            "Discover must remain the first phase even in a repair session",
-            SessionPhase.DISCOVER,
-            withMistakes.orderedBeats.first().sessionPhase
+        assertTrue(
+            "Repair days may honestly omit Discover; the urgent repair beat must lead",
+            withMistakes.orderedBeats.firstOrNull()?.id?.startsWith("beat_probe_repair") == true
         )
     }
 

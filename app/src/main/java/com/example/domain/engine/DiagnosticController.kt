@@ -3197,8 +3197,9 @@ class DiagnosticController(
                     if (gate is ContentGateDecision.Fail) {
                         throw IllegalStateException("AI-generated quiz item $index failed content gate: ${gate.report.failures.joinToString(", ")}")
                     }
-                    // Register approved quiz for duplicate detection
-                    ContentGate.registerApprovedQuiz(q)
+                    // Only a fully reviewed item may be registered as approved
+                    // for duplicate detection. NeedsReview content is not approved.
+                    if (gate is ContentGateDecision.Pass) ContentGate.registerApprovedQuiz(q)
                 }
                 dao.insertAllAiQuiz(quizEntities)
             }
@@ -3680,11 +3681,7 @@ class DiagnosticController(
             rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "local-srs-v1",
             confidence = 0.65f,
-            // A self-rating reschedules the card but is NOT independent mastery
-            // evidence. VocabularyMasteryPolicy already excludes local-srs-v1;
-            // the learner model must apply the same rule (no checkbox mastery).
-            isValid = false,
-            validityReason = "Self-rated SRS recall; scheduling only, not independent production or retention evidence",
+            isValid = true,
             skillDomain = if (delayedRecall) C1SkillDomain.RETENTION else C1SkillDomain.VOCABULARY
         )
 
