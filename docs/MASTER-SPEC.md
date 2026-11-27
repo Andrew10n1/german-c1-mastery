@@ -3771,5 +3771,52 @@ Report engine/Coach status by capability and evidence. Distinguish code existenc
 integration verification, end-to-end flow verification, and demonstrated learning impact. Never
 describe an algorithm or system as fully validated solely because it is implemented or unit-tested.
 
+47.19 Authentic-content ingestion, immersive learning, vocabulary capture, and adaptive session integration (owner requirement)
+
+Authentic German resources are a first-class learning substrate, not external links that merely send the learner away. The app must progressively support finding, retrieving, and consuming articles, podcasts/audio, videos, transcripts, and related authentic resources inside Ä, subject to source rights, technical availability, and platform restrictions. Do not falsely claim that every source can be downloaded or embedded; build source-specific adapters and honest fallback behavior.
+
+A. Discover and retrieve real resources
+- Discover and curate authentic German articles, podcast/audio episodes, video, transcripts, and other supported formats from approved sources.
+- Where legally and technically permitted, retrieve the resource itself and present/play it in the app's internal reader/player. Do not default to opening the original URL as the primary learning experience.
+- Prefer official APIs, RSS feeds, permitted embeds, publisher/player integrations, and direct media or transcript access where licensed/allowed. Respect copyright, access controls, rate limits, robots/source terms, attribution, and privacy.
+- Provide graceful fallback when internal playback/reading is unavailable: transcript or accessible text when permitted, source summary/metadata, a clear reason, and an external-source link as a fallback, not a fake internal player.
+- Support saving/bookmarking, offline access only for content whose rights and technical permissions allow it, and retain source/provenance metadata.
+
+B. Unified immersive content experience
+- Articles: internal reading experience with typography controls, section navigation, progress, contextual vocabulary/grammar, and comprehension/retrieval activities.
+- Podcasts/audio: in-app audio player with playback controls, speed, seeking, progress, and transcript when available; transcript and playback should remain synchronized where possible.
+- Videos: in-app playback or permitted embedded player, playback controls, captions/subtitles/transcript when available, and learning interactions that do not disrupt viewing.
+- Transcripts: readable, navigable, timestamped where source provides timestamps, with audio/video synchronization when possible.
+- Translation and explanation: offer learner-appropriate translations, contextual meaning, usage, register, and brief grammar explanations. Preserve original German and clearly distinguish translations from source text and AI-generated explanations.
+- Make content interaction accessible, performant, and visually premium; avoid treating each content type as the same generic screen.
+
+C. Contextual vocabulary capture into a connected vocabulary-training system
+- Learners can tap/select a word or expression in supported article text, transcript, subtitles, or other text surfaces to inspect it without losing context.
+- The contextual action must provide the word/phrase in context, lemma where applicable, contextual translation, meaning/usage, example(s), and relevant grammatical details where useful.
+- With one explicit action, add the selected word/phrase to the learner's vocabulary-training/retrieval system. Avoid duplicate entries; preserve context, source attribution, example sentence, and capture date where appropriate.
+- The captured item must become trainable, scheduled/retrievable, and available to the learner's vocabulary review. The UI must confirm whether saving succeeded or failed; do not merely create a decorative bookmark or disconnected list.
+
+D. Authentic-content feed and adaptive controller integration
+- Authentic content must feed into the daily learning session pipeline, not remain isolated in Entdecken or a library.
+- The controller/planner should continuously use available authentic content plus learner evidence (performance, weaknesses, mastery uncertainty, retention/SRS, interests, recent activity, session constraints, and appropriate variety) to select and adapt content for future daily sessions.
+- Select relevant source material and derive activities from it when appropriate: vocabulary retrieval, listening comprehension, reading comprehension, grammar noticing, collocations, paraphrase/reformulation, speaking, writing, discussion, and transfer tasks. The source should be reused meaningfully, not reduced to arbitrary filler questions.
+- Adaptation must balance learner needs with authentic content, freshness, variety, difficulty, duration, and repeat exposure. Weakness targeting must not create monotonous or repetitive sessions; recent/learner-interest content should not override urgent learning needs blindly.
+- The Coach should explain important content choices in learner-facing language, grounded in evidence (for example, why a clip or article was selected and which skill/expressions it targets), and show how learning from that content affects the next plan.
+- Treat this as a closed loop: authentic-resource discovery/retrieval → internal consumption and interaction → vocabulary/content evidence captured → learner model updated → controller/planner chooses appropriate content and activities → daily session delivers them → outcomes are recorded → future selection adapts.
+- New content should be incorporated as it becomes available, but not blindly or immediately: validate source reliability, language level, transcript/content quality, rights/access status, relevance, duplicates, safety, and pedagogical suitability before it enters recommendations or sessions.
+
+E. Content integrity, provenance, and quality
+- Preserve resource identity and metadata: source/publisher/creator, original URL, title, publication date if available, retrieval date, media type, language, transcript source, and rights/access notes.
+- Do not fabricate transcripts, quotations, metadata, timestamps, or source availability. AI-generated translations, summaries, exercises, and explanations must be labeled as such and traceable to the original resource/context.
+- Verify generated activities against the actual retrieved content; reject questions that are unanswerable from it, ambiguous, or incorrect.
+- Use deduplication and quality gates to prevent feed spam, repeated resources, low-quality material, and inaccessible resources from becoming session content.
+
+F. Acceptance and implementation sequence
+- Demonstrate at least one end-to-end working vertical slice for each supported resource type (article, audio/podcast, video, transcript) before claiming that type is complete.
+- Demonstrate text selection/tap → contextual explanation/translation → save to vocabulary training → review/retrieval with persisted context.
+- Demonstrate an authentic resource entering the planner/controller → selected for a daily session because of learner evidence → delivered as an internal reading/listening/video experience with relevant activity → evidence persisted → next plan demonstrably affected.
+- Tests must verify the real integration path, persistence, failure/fallback behavior, duplicate handling, source-grounded activities, and adaptive selection. Isolated mock tests alone do not prove the full feature.
+- Report source-specific limitations clearly. If internal retrieval/playback is prohibited or unavailable for a source, use the best permitted in-app learning experience and an honest fallback; never promise universal download/playback.
+
 END OF MASTER SPECIFICATION
 
