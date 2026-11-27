@@ -1054,10 +1054,21 @@ object StintSequenceOptimizer {
         // Choose one anchor by the session focus. A listening-focused session uses
         // authentic audio; otherwise the reading source leads, with honest fallback.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
-        val anchorPassage = if (prefersListening) null else selectedPassage
-        val anchorMission = if (prefersListening) selectedMission else selectedMission?.takeIf { anchorPassage == null }
+        val anchorPassage = when {
+            prefersListening && selectedMission != null -> null
+            else -> selectedPassage
+        }
+        val anchorMission = when {
+            prefersListening -> selectedMission ?: selectedMission?.takeIf { anchorPassage == null }
+            anchorPassage == null -> selectedMission
+            else -> null
+        }
         val anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
-        val anchorType = if (anchorPassage != null) "C1ReadingPassage" else "AuthenticListeningMission"
+        val anchorType = when {
+            anchorPassage != null -> "C1ReadingPassage"
+            anchorMission != null -> "AuthenticListeningMission"
+            else -> "UnanchoredSession"
+        }
         val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
 
         val blueprint = DailySessionPlanner.build(
