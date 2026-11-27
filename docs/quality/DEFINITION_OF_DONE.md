@@ -52,3 +52,12 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Controls, gestures, state feedback, playback/reading continuity, overlays and contextual vocabulary interactions verified.
 - [ ] Accessibility, responsiveness, motion, buffering/interruption/error states and source limitations verified as applicable.
 - [ ] Visual status reported honestly; "immersive" or "premium" is not claimed without inspected evidence.
+
+## Core Product Experience Acceptance (Non-Negotiable)
+- [ ] Feature has clear learner value and completes the end-to-end learner journey, not merely a functional screen.
+- [ ] UI/UX is distinctive, premium, coherent, intuitive, fluid, and free of generic-template feel, unnecessary clutter, friction, dead ends, and state loss.
+- [ ] Visual teaching is used where it materially improves comprehension; diagrams/illustrations/models are purposeful and accurate, not decoration.
+- [ ] Immersive/authentic learning is integrated naturally rather than reduced to repetitive worksheet-like interactions.
+- [ ] Personalization/adaptation is grounded in actual learner evidence and delivers a relevant next experience.
+- [ ] Rendered screens and important states are visually inspected at realistic sizes.
+- [ ] A feature that is technically functional but generic, ordinary, fragmented, frustrating, or not visually verified is not considered complete.
