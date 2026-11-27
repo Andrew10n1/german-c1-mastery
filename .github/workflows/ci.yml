@@ -69,7 +69,7 @@ jobs:
       - name: Run unit tests, lint, and androidTest compile gate
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
-        run: scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
 
       - name: Generate failure diagnosis
         if: always()
