@@ -143,7 +143,7 @@ fun SessionPlayerScreen(
     val queue = controlState.dailySessionQueue
 
     // --- Controller layer (state machine moved out of UI) ---
-    val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds) {
+    val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
         SessionController(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds)
     }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
