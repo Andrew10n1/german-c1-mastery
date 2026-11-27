@@ -10,6 +10,18 @@
 
 ## Unreleased (27 Nov 2026, seventh batch)
 
+### Checklist pass after the mission audit
+
+- Üben's review block is a photo cover with a full-width "Drill starten · N Min" action that opens
+  the AI drills; the collocation list stays behind the expander.
+- Profile library tiles carry photographs with descriptions and one section credit line; new
+  `ImageCredit` / `DsPhotoThumb` components, compact credits so a badge never collides with a credit
+  at 320 dp.
+- `DsSkeletonLine` (reduced-motion aware) replaces the session's loading text; Fortschritt's
+  insight fallback uses `DsStateView`.
+- Session control bar split into a meta row plus pause / Tipp / Überspringen.
+- `ThemeContrastTest` checks WCAG ratios for the token set; all pairs pass AA.
+
 ### Premium visual & UX mission — hubs lead with photography and one action
 
 - **Heute starts from the cover.** `TodayPathHero` carries an in-cover start action

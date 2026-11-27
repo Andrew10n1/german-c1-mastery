@@ -193,7 +193,7 @@ rendered it is marked partial.
 
 | # | Item | Status | What exists now |
 |---|---|---|---|
-| 1 | Üben opener | Partial | First block is "HEUTE IM REVIEW": icon cover (`DsIconChip`), collocation count, first expression always visible, rest behind "Alle Wendungen & Transferaufgabe" (`UebenHubScreen.kt`). "Spontan sprechen" carries a 132 dp photo band. No photo and no "Drill starten · N Min" CTA inside the opener itself. |
+| 1 | Üben opener | Done | Photo cover (`DomainHeroBand`, meeting photo) with "Kollokationen" over the scrim and a full-width "Drill starten · N Min" `DsGlowButton` (`testTag "uben_drill_start"`) opening the AI drills; collocations and transfer stay behind "Alle Wendungen & Transferaufgabe". |
 | 2 | One-tap Heute | Done | `HeroStartAction` inside the cover (`testTag "start_session_btn"`), existing button kept as secondary below the timeline; hero 264 dp when the CTA is present so the path stays in the first viewport at 320 dp. |
 | 3 | Player programme | Partial | Video card has a "Wiedergabe beim Anbieter" header, "Im Browser öffnen", rights caption and description. Still a WebView: no native controls, scrub, transcript or theatre layout, and no native audio sheet. |
 | 4 | State system | Partial | `DsStateView` in Coach Lernprofil, Explore, the reader (2 sites) and the session player. Heute, Fortschritt and Üben keep their own patterns; skeletons exist in Explore only. |
@@ -201,8 +201,8 @@ rendered it is marked partial.
 | 6 | A11y sweep | Partial | `DsIconAction` 48 dp on Explore back/save; descriptions on hero bands, topic imagery and the media page; reduced-motion guards on stage glow and anchor morphs. Profil library tiles and several icon-only controls are unchanged. |
 | 7 | Truncation pass | Done | Fortschritt tier moves to a caption line with uncut values; Heute review chips and session meta no longer clip. |
 | 8 | Session chrome | Partial | "Überspringen" instead of "Skip", designed empty/retry state, glow honours reduced motion. Chrome density and the 44 dp back chip are unchanged. |
-| 9 | Credits + second hero set | Not started | Credits still live inside the hero band only; the 8 shipped heroes are the only set. |
-| 10 | Contrast measurement | Not started | No computed WCAG check for token pairs. |
+| 9 | Credits + second hero set | Partial | One `ImageCredit` component (compact variant) plus a section credit line on the profile; no second photo set was added. |
+| 10 | Contrast measurement | Done | `ThemeContrastTest` checks WCAG 2.1 ratios for body text on every surface, accents, status colours and ink on buttons. |
 
 Open from the findings above that were not in the change list: Coach/Heute/Fortschritt skeletons,
 coverage visualisation on Fortschritt, a first-class podcast entry, and one earned celebration

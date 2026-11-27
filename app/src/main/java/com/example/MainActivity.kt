@@ -503,6 +503,7 @@ fun GermanC1AppRoot(
                             onWriting = { openSubScreen(ROUTE_SESSION) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
+                            onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },

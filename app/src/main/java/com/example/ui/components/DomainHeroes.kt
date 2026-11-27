@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -63,6 +64,64 @@ fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (
 }
 
 /**
+ * The credit line for any photograph in the product: one component, quiet by
+ * default, readable on bright photos and on card surfaces alike.
+ */
+@Composable
+fun ImageCredit(
+    credit: String,
+    modifier: Modifier = Modifier,
+    onPhoto: Boolean = true,
+    compact: Boolean = false
+) {
+    val palette = com.example.ui.theme.LocalVibePalette.current
+    Text(
+        text = credit,
+        style = MaterialTheme.typography.labelSmall.copy(
+            fontSize = if (compact) 8.sp else MaterialTheme.typography.labelSmall.fontSize
+        ),
+        color = if (onPhoto) Color.White.copy(alpha = 0.92f) else palette.textSecondary,
+        maxLines = if (compact) 1 else 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
+            .background(
+                color = if (onPhoto) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
+            )
+            .padding(horizontal = if (compact) 4.dp else 6.dp, vertical = if (compact) 2.dp else 3.dp)
+    )
+}
+
+/**
+ * Compact photograph for tile grids: the image, a light bottom scrim and the
+ * mandatory credit. Description is required so TalkBack never meets a bare image.
+ */
+@Composable
+fun DsPhotoThumb(
+    hero: DomainHero,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    height: Dp = 96.dp,
+    corner: Dp = 10.dp
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(corner))
+        ) {
+            Image(
+                painter = painterResource(hero.resId),
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    }
+}
+
+/**
  * Full-bleed hero photograph with the editorial headline set over a bottom
  * scrim, and the mandatory credit as a quiet badge. The photograph is the
  * focal point; the scrim is only as tall as the text needs.
@@ -101,18 +160,10 @@ fun DomainHeroBand(
                     )
                 }
         )
-        Text(
-            text = hero.credit,
-            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
-            color = Color.White.copy(alpha = 0.85f),
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(8.dp)
-                .background(
-                    color = Color.Black.copy(alpha = 0.45f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
-                )
-                .padding(horizontal = 6.dp, vertical = 3.dp)
+        ImageCredit(
+            credit = hero.credit,
+            compact = true,
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
         )
         if (badge != null) {
             val heroPalette = com.example.ui.theme.LocalVibePalette.current
@@ -137,7 +188,7 @@ fun DomainHeroBand(
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .padding(horizontal = 18.dp, vertical = 16.dp),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp)
         ) {
             Text(
                 text = title,

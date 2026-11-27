@@ -49,6 +49,7 @@ fun UebenHubScreen(
     onWriting: () -> Unit,
     onGrammar: () -> Unit,
     onDialogue: () -> Unit,
+    onStartDrill: () -> Unit,
     onBack: () -> Unit,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modules: List<com.example.domain.model.VisualLessonModule> = emptyList(),
@@ -96,76 +97,78 @@ fun UebenHubScreen(
         }
         collocationReview?.takeIf { it.first.isNotEmpty() }?.let { (reviewSet, transfer) ->
             var reviewOpen by remember { mutableStateOf(false) }
-            DsCard(modifier = Modifier.testTag("uben_collocation_review")) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                    verticalAlignment = Alignment.CenterVertically
+            val drillMinutes = (3 + (reviewSet.size * 3 + 1) / 2).coerceIn(4, 15)
+            DsCard(modifier = Modifier.testTag("uben_collocation_review"), contentPadding = 0.dp) {
+                com.example.ui.components.DOMAIN_HEROES["BUSINESS_CORPORATE"]?.let { hero ->
+                    com.example.ui.components.DomainHeroBand(
+                        hero = hero,
+                        title = "Kollokationen",
+                        height = 212.dp,
+                        badge = "HEUTE IM REVIEW",
+                        contentDescription = "Team am Besprechungstisch – Wendungen wiederholen",
+                        action = {
+                            com.example.ui.ds.DsGlowButton(
+                                text = "Drill starten · $drillMinutes Min",
+                                onClick = onStartDrill,
+                                icon = AppIcon.PLAY,
+                                testTag = "uben_drill_start"
+                            )
+                        }
+                    )
+                }
+                Column(
+                    modifier = Modifier.padding(DsSpace.md),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    DsIconChip(icon = AppIcon.GRAMMAR, mood = DsMood.PRIMARY, size = 44.dp)
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "${reviewSet.size} Wendungen · erst abrufen, dann selbst anwenden",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    if (!reviewOpen) {
                         Text(
-                            "HEUTE IM REVIEW",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.accentFor(DsMood.PRIMARY)
-                        )
-                        Text(
-                            "Kollokationen",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            reviewSet.first().expression,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary
                         )
+                    } else {
                         Text(
-                            "${reviewSet.size} Wendungen · erst abrufen, dann selbst anwenden",
+                            "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )
-                    }
-                }
-                if (!reviewOpen) {
-                    Spacer(modifier = Modifier.height(DsSpace.sm))
-                    Text(
-                        reviewSet.first().expression,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary
-                    )
-                } else {
-                    Text(
-                        "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(top = DsSpace.sm)
-                    )
-                    reviewSet.forEach { entry ->
-                        Column(modifier = Modifier.padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                entry.expression,
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                            val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
-                            if (meta.isNotBlank()) {
-                                Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                            }
-                            entry.naturalExampleDe?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        reviewSet.forEach { entry ->
+                            Column(modifier = Modifier.padding(top = DsSpace.xs), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    entry.expression,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.textPrimary
+                                )
+                                val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
+                                if (meta.isNotBlank()) {
+                                    Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                                }
+                                entry.naturalExampleDe?.let {
+                                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                                }
                             }
                         }
+                        transfer?.let { task ->
+                            Spacer(modifier = Modifier.height(DsSpace.xs))
+                            Text(
+                                task.promptDe,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("uben_collocation_transfer")
+                            )
+                        }
                     }
-                    transfer?.let { task ->
-                        Spacer(modifier = Modifier.height(DsSpace.sm))
-                        Text(
-                            task.promptDe,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary,
-                            modifier = Modifier.testTag("uben_collocation_transfer")
-                        )
-                    }
+                    DsGhostAction(
+                        text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
+                        onClick = { reviewOpen = !reviewOpen },
+                        testTag = "uben_collocation_toggle"
+                    )
                 }
-                DsGhostAction(
-                    text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
-                    onClick = { reviewOpen = !reviewOpen },
-                    testTag = "uben_collocation_toggle"
-                )
             }
         }
 
