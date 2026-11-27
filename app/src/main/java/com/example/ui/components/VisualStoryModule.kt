@@ -64,12 +64,13 @@ fun VisualStoryModule(
 ) {
     val palette = LocalVibePalette.current
     val transition = rememberInfiniteTransition(label = "storyPulse")
-    val pulse by transition.animateFloat(
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+    val pulse = if (reducedMotion) 1f else transition.animateFloat(
         initialValue = 0.82f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "storyPulse"
-    )
+    ).value
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),

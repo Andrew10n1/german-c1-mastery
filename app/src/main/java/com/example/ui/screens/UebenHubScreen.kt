@@ -95,80 +95,124 @@ fun UebenHubScreen(
             }.getOrNull()
         }
         collocationReview?.takeIf { it.first.isNotEmpty() }?.let { (reviewSet, transfer) ->
+            var reviewOpen by remember { mutableStateOf(false) }
             DsCard(modifier = Modifier.testTag("uben_collocation_review")) {
-                DsSectionHeader(title = "Kollokationen im Review")
-                Text(
-                    "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                reviewSet.forEach { entry ->
-                    Column(modifier = Modifier.padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    DsIconChip(icon = AppIcon.GRAMMAR, mood = DsMood.PRIMARY, size = 44.dp)
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            entry.expression,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            "HEUTE IM REVIEW",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.accentFor(DsMood.PRIMARY)
+                        )
+                        Text(
+                            "Kollokationen",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary
                         )
-                        val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
-                        if (meta.isNotBlank()) {
-                            Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                        }
-                        entry.naturalExampleDe?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
+                        Text(
+                            "${reviewSet.size} Wendungen · erst abrufen, dann selbst anwenden",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
                     }
                 }
-                transfer?.let { task ->
+                if (!reviewOpen) {
                     Spacer(modifier = Modifier.height(DsSpace.sm))
                     Text(
-                        task.promptDe,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary,
-                        modifier = Modifier.testTag("uben_collocation_transfer")
+                        reviewSet.first().expression,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
                     )
+                } else {
+                    Text(
+                        "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.padding(top = DsSpace.sm)
+                    )
+                    reviewSet.forEach { entry ->
+                        Column(modifier = Modifier.padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                entry.expression,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
+                            if (meta.isNotBlank()) {
+                                Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            }
+                            entry.naturalExampleDe?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
+                        }
+                    }
+                    transfer?.let { task ->
+                        Spacer(modifier = Modifier.height(DsSpace.sm))
+                        Text(
+                            task.promptDe,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("uben_collocation_transfer")
+                        )
+                    }
                 }
+                DsGhostAction(
+                    text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
+                    onClick = { reviewOpen = !reviewOpen },
+                    testTag = "uben_collocation_toggle"
+                )
             }
         }
 
         DsCard(
             onClick = onSpontaneousSpeaking,
-            contentPadding = DsSpace.md,
+            contentPadding = 0.dp,
             modifier = Modifier.testTag("uben_spontaneous_speaking")
         ) {
+            com.example.ui.components.DOMAIN_HEROES["CULTURE_ARTS"]?.let { hero ->
+                com.example.ui.components.DomainHeroBand(
+                    hero = hero,
+                    title = "Spontan sprechen",
+                    height = 132.dp,
+                    badge = "HEUTE IM FOKUS",
+                    contentDescription = "Gesprächsszene – spontan sprechen"
+                )
+            }
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(DsSpace.md),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                DsIconChip(icon = AppIcon.SPEAK, mood = DsMood.PRIMARY, size = 48.dp)
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        "SPOTLIGHT",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.PRIMARY)
-                    )
-                    Text(
-                        "Spontan sprechen",
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        "Frei antworten und Feedback bekommen",
+                        style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary
                     )
                     Text(
-                        "Frei antworten und Feedback bekommen",
-                        style = MaterialTheme.typography.bodySmall,
+                        "Ohne Vorbereitung · C1",
+                        style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
                 }
-                DsIconChip(icon = AppIcon.PLAY, mood = DsMood.NEUTRAL, size = 34.dp)
+                DsIconChip(icon = AppIcon.PLAY, mood = DsMood.PRIMARY, size = 48.dp)
             }
         }
 
         DsSectionHeader(title = "Weitere Bereiche")
         val categories = listOf(
-            Category("Hören", AppIcon.LISTENING, "uben_listening", onListening, "Szenen und Podcasts"),
-            Category("Lesen", AppIcon.READING, "uben_reading", onReading, "Texte mit Aufgaben"),
-            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue, "Gespräche durchspielen"),
-            Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur"),
-            Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben")
+            Category("Hören", AppIcon.LISTENING, "uben_listening", onListening, "Szenen und Podcasts", "PSYCHOLOGY_SOCIETY"),
+            Category("Lesen", AppIcon.READING, "uben_reading", onReading, "Texte mit Aufgaben", "ACADEMIC_RESEARCH"),
+            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue, "Gespräche durchspielen", "POLITICS_SOCIETY"),
+            Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur", "LEGAL_ADMINISTRATIVE"),
+            Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben", "SCIENCE_TECHNOLOGY")
         )
         categories.chunked(2).forEach { rowCategories ->
             Row(
@@ -179,24 +223,39 @@ fun UebenHubScreen(
                     DsCard(
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 112.dp)
+                            .heightIn(min = 132.dp)
                             .testTag(category.testTag),
                         onClick = category.onClick,
-                        contentPadding = DsSpace.md
+                        contentPadding = 0.dp
                     ) {
-                        DsIconChip(icon = category.icon, mood = DsMood.SECONDARY, size = 42.dp)
-                        Text(
-                            text = category.title,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            maxLines = 1
-                        )
-                        Text(
-                            text = category.caption,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            maxLines = 2
-                        )
+                        com.example.ui.components.DOMAIN_HEROES[category.heroKey]?.let { hero ->
+                            androidx.compose.foundation.Image(
+                                painter = androidx.compose.ui.res.painterResource(hero.resId),
+                                contentDescription = null,
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(52.dp)
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.padding(DsSpace.md),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            DsIconChip(icon = category.icon, mood = DsMood.SECONDARY, size = 36.dp)
+                            Text(
+                                text = category.title,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = category.caption,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary,
+                                maxLines = 2
+                            )
+                        }
                     }
                 }
                 if (rowCategories.size == 1) {
@@ -241,5 +300,6 @@ private data class Category(
     val icon: AppIcon,
     val testTag: String,
     val onClick: () -> Unit,
-    val caption: String = ""
+    val caption: String = "",
+    val heroKey: String = ""
 )

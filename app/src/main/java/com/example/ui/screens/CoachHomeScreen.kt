@@ -113,6 +113,39 @@ fun CoachHomeScreen(
             modifier = Modifier.auroraWash(base = palette.canvasBg, accent = palette.goldAccent, fillBase = false)
         )
 
+        // Focal cover: photograph, today's headline, and the primary start action in the
+        // first viewport (audit 27 Nov 2026 — the CTA must not sit below the fold).
+        // Session length is adjustable directly under the cover, before starting.
+        val directive = controlState.directive
+        TodayPathHero(
+            badgeText = directive.badgeText,
+            headline = directive.headline,
+            queue = queue,
+            topArt = null,
+            anchorKey = queue.firstOrNull()?.authenticLessonId ?: queue.firstOrNull()?.id,
+            onStart = if (queue.isNotEmpty()) {
+                { onStartSession(selectedMinutes) }
+            } else null,
+            startLabel = "Session beginnen · $selectedMinutes Min",
+            underCover = {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    DurationSegments(
+                        options = durationOptions,
+                        selected = selectedMinutes,
+                        onSelect = { selectedMinutes = it }
+                    )
+                    if (selectedMinutes != totalMinutes) {
+                        Text(
+                            text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("duration_plan_note")
+                        )
+                    }
+                }
+            }
+        )
+
         // §6.2 recommendation order: an interrupted session resumes first.
         if (resumeAvailable) {
             DsGlowButton(
@@ -287,15 +320,6 @@ fun CoachHomeScreen(
             }
         }
 
-        // Featured session as a visible path (TodayJourney.kt).
-        val directive = controlState.directive
-        TodayPathHero(
-            badgeText = directive.badgeText,
-            headline = directive.headline,
-            queue = queue,
-            topArt = null,
-            anchorKey = queue.firstOrNull()?.authenticLessonId ?: queue.firstOrNull()?.id
-        )
         DsCard(contentPadding = DsSpace.md) {
             // Feature review #4: explain WHY this recommendation, from real evidence.
             DsGhostAction(
@@ -322,37 +346,6 @@ fun CoachHomeScreen(
                     }
                 }
             }
-        }
-
-        DurationSegments(
-            options = durationOptions,
-            selected = selectedMinutes,
-            onSelect = { selectedMinutes = it }
-        )
-        // Budget vs plan, stated without promising retiming: the path above is the CURRENT plan.
-        if (selectedMinutes != totalMinutes) {
-            Text(
-                text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                modifier = Modifier.testTag("duration_plan_note")
-            )
-        }
-
-        if (resumeAvailable) {
-            DsGhostAction(
-                text = "Neue Session beginnen · $selectedMinutes Min",
-                onClick = { onStartSession(selectedMinutes) },
-                testTag = "start_session_btn"
-            )
-        } else {
-            DsGlowButton(
-                text = "Session beginnen · $selectedMinutes Min",
-                onClick = { onStartSession(selectedMinutes) },
-                icon = AppIcon.PLAY,
-                enabled = queue.isNotEmpty(),
-                testTag = "start_session_btn"
-            )
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {

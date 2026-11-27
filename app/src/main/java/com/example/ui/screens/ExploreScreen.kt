@@ -54,6 +54,7 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -623,8 +624,7 @@ private fun ResourceStudyCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                DsIconChip(icon = AppIcon.CHEVRON_LEFT, mood = DsMood.NEUTRAL, size = 44.dp,
-                    modifier = Modifier.clickable(onClick = onClose))
+                DsIconAction(icon = AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", onClick = onClose, size = 44.dp)
                 DsPill(text = resource.format.name, mood = DsMood.SECONDARY)
             }
             Spacer(Modifier.height(DsSpace.md))
@@ -930,17 +930,13 @@ private fun ExploreCardBody(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .clickable(onClick = onToggleSave)
-            ) {
-                DsIconChip(
-                    icon = AppIcon.PIN,
-                    mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
-                    size = 32.dp
-                )
-            }
+            DsIconAction(
+                icon = AppIcon.PIN,
+                contentDescription = if (saved) "Gespeichert – nicht mehr merken" else "Für später merken",
+                onClick = onToggleSave,
+                mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
+                size = 32.dp
+            )
         }
         DsGhostAction(
             text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",

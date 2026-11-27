@@ -3,6 +3,8 @@ package com.example.ui.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -72,7 +74,8 @@ fun DomainHeroBand(
     modifier: Modifier = Modifier,
     height: Dp = 190.dp,
     badge: String? = null,
-    contentDescription: String = title
+    contentDescription: String = title,
+    action: (@Composable () -> Unit)? = null
 ) {
     Box(modifier = modifier.fillMaxWidth().height(height)) {
         Image(
@@ -129,14 +132,21 @@ fun DomainHeroBand(
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )
         }
-        Text(
-            text = title,
-            style = DsArticleTitle.copy(color = Color.White),
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
+        Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(horizontal = 18.dp, vertical = 16.dp)
-        )
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                text = title,
+                style = DsArticleTitle.copy(color = Color.White),
+                maxLines = if (action != null) 2 else 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            action?.invoke()
+        }
     }
 }
+
