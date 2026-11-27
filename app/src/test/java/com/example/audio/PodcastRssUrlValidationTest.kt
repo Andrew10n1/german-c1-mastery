@@ -32,6 +32,13 @@ class PodcastRssUrlValidationTest {
     }
 
     @Test
+    fun rejectsPrivateIpv4AndIpv6LiteralMediaHosts() {
+        assertNull(PodcastRssClient.validHttpsUrl("https://127.0.0.1/audio.mp3"))
+        assertNull(PodcastRssClient.validHttpsUrl("https://192.168.1.10/audio.mp3"))
+        assertNull(PodcastRssClient.validHttpsUrl("https://[::1]/audio.mp3"))
+    }
+
+    @Test
     fun feedParserSkipsEpisodeWithInsecureEnclosure() {
         val feed = PodcastRssClient.feeds.first()
         val xml = """<rss><channel><item><title>Episode</title><enclosure url="http://example.org/audio.mp3" type="audio/mpeg"/></item></channel></rss>"""
