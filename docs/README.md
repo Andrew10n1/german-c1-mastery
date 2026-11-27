@@ -31,6 +31,7 @@ stored outside the repo).
 ## Guides
 - [Visual learning and premium UX acceptance](quality/VISUAL_ACCEPTANCE.md) — mandatory visual, graphics, interaction, and rendered-evidence gate for user-facing features.
 - [Engine and Coach protection/validation requirements](MASTER-SPEC.md#4718-existing-engine-and-coach-protect-validate-and-leverage) — preserve advanced existing systems, validate end-to-end learning flow, and prioritize learner value.
+- [Authentic-resource learning requirements](MASTER-SPEC.md#4719-authentic-content-ingestion-immersive-learning-vocabulary-capture-and-adaptive-session-integration) — internal resource experiences, contextual vocabulary capture, and adaptive feed-to-session integration.
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
