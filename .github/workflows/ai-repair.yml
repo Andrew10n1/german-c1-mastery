@@ -145,9 +145,8 @@ jobs:
           fi
 
       - name: Generate one bounded repair patch
-        if: steps.freshness.outputs.fresh == 'true'
         id: repair
-        if: steps.reproduce.outputs.reproduced == 'true'
+        if: steps.freshness.outputs.fresh == 'true' && steps.reproduce.outputs.reproduced == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_REPAIR_MODEL: ${{ vars.OPENAI_REPAIR_MODEL }}
@@ -157,8 +156,7 @@ jobs:
           python3 scripts/ai_repair.py --log build/ci-diagnostics/combined.log --expected-sha "$FAILED_SHA"
 
       - name: Verify repair helper and patch safety
-        if: steps.freshness.outputs.fresh == 'true'
-        if: steps.repair.outputs.patched == 'true'
+        if: steps.freshness.outputs.fresh == 'true' && steps.repair.outputs.patched == 'true'
         run: |
           python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py
           python3 scripts/test_ai_repair.py
@@ -167,8 +165,7 @@ jobs:
           python3 scripts/test_benchmark_normalize.py
 
       - name: Create temporary release signing key
-        if: steps.freshness.outputs.fresh == 'true'
-        if: steps.repair.outputs.patched == 'true'
+        if: steps.freshness.outputs.fresh == 'true' && steps.repair.outputs.patched == 'true'
         run: |
           KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
           STORE_PASSWORD="$(openssl rand -hex 24)"
@@ -178,8 +175,7 @@ jobs:
           keytool -genkeypair -noprompt -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -keypass "$STORE_PASSWORD" -alias upload -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Temporary Verification Key"
 
       - name: Run regression and release gates
-        if: steps.freshness.outputs.fresh == 'true'
-        if: steps.repair.outputs.patched == 'true'
+        if: steps.freshness.outputs.fresh == 'true' && steps.repair.outputs.patched == 'true'
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/repair-verification.log
           BEAT_SCREENSHOTS: "1"
@@ -188,8 +184,7 @@ jobs:
           scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark :app:assembleRelease
 
       - name: Commit and push verified repair
-        if: steps.freshness.outputs.fresh == 'true'
-        if: steps.repair.outputs.patched == 'true'
+        if: steps.freshness.outputs.fresh == 'true' && steps.repair.outputs.patched == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -206,8 +201,7 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:main
 
       - name: Upload repair evidence
-        if: always() && steps.freshness.outputs.fresh == 'true'
-        if: always()
+        if: always() && steps.freshness.outputs.fresh == 'true
         uses: actions/upload-artifact@v4
         with:
           name: ai-repair-evidence-${{ github.event.workflow_run.id }}
