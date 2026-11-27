@@ -7,13 +7,14 @@ them; no fabricated sources; every change validated and committed.
 
 ## Status reconciliation (27 Nov 2026)
 
-Current repo state: `main` @ `9659fd4`, in sync with GitHub; suite 915 tests / 0 failures /
-0 errors / 79 skipped. Since the 26 Nov reconciliation, the work has been engine-side
+Current repo state: `main` @ `291f323`; suite 159 classes / 929 tests / 0 failures /
+0 errors / 79 skipped (`--rerun-tasks`, 27 Nov 2026 evening). Since the 26 Nov reconciliation, the work has been engine-side
 (ultra-precision calibration `a39b898`, tier-gate enforcement `205ead4`, reliability pass
 `8be3e7c`), diagnostics-side (session-start crash fix `d8aa421`, crash-report export `9659fd4`),
-visual-side (Focus Stage batches `5ef748c`/`04564c5`) and a §47.7 Coach-hub + photography batch
-that is **still uncommitted** on top of the head. Curriculum content itself did not change in
-this window; the counts in the 26 Nov reconciliation below still describe the bundle.
+visual-side (Focus Stage batches `5ef748c`/`04564c5`, the §47.7 Coach-hub + photography batch,
+then the premium visual/UX mission `a60263c`/`3f8ba4b`/`291f323` — all committed on `main`).
+Curriculum content itself did not change in this window; the counts in the 26 Nov reconciliation
+below still describe the bundle.
 Releases v1.2.4 and v1.2.5 (signed `app-release.apk`) are on GitHub Releases.
 
 ## Status reconciliation (26 Nov 2026)

@@ -1,7 +1,8 @@
 # German C1 Mastery QA Programme
 
-> **Last status (27 Nov 2026):** unit/integration suite green — `:app:testDebugUnitTest`
-> 157 classes, 915 tests, 0 failures, 0 errors, 79 skipped (screenshot-workflow tests).
+> **Last status (27 Nov 2026, evening):** unit/integration suite green —
+> `:app:testDebugUnitTest` 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped
+> (screenshot-workflow tests), `main` @ `291f323`, `--rerun-tasks`.
 > Robolectric visual shot tests render and are inspected (`FocusStageVisualShotTest`,
 > `DomainHeroShotTest`, `DomainHeroWideShotTest`, `QuellenKarteShotTest`). Still not covered:
 > any on-device pass newer than the 25 Nov run on build 1.2.3 (releases v1.2.4/v1.2.5 are

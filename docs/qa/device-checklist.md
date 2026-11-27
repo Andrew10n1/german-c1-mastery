@@ -4,8 +4,9 @@
 
 ## Workspace verification status — 27 Nov 2026
 
-- Latest full suite: `:app:testDebugUnitTest` = 157 classes, 915 tests, 0 failures, 0 errors,
-  79 skipped (27 Nov 2026, `main` @ `9659fd4`). The older 769-test figure below is the 26 Nov state.
+- Latest full suite: `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
+  79 skipped (27 Nov 2026 evening, `main` @ `291f323`, `--rerun-tasks`). The older 769- and
+  915-test figures below are earlier states.
 - Releases **v1.2.4** and **v1.2.5** are published on GitHub Releases with a signed, R8-minified
   `app-release.apk` (12.8 MB, upload keystore generated 27 Nov 2026). **v1.2.5 contains the fix
   for the session-start crash** the user hit on v1.2.4 (`d8aa421`: `onReady` runs on every path;
@@ -17,6 +18,12 @@
   the rebuilt Coach hub — is still outstanding. No row was marked done.
 - `:macrobenchmark:assembleBenchmark` still fails at R8; baseline benchmark collection still
   needs hardware.
+- **Evening of 27 Nov:** the workspace rows below still hold, but the build under test moved on
+  again — the visual/UX mission (`a60263c`, `3f8ba4b`, `291f323`) changed the Heute cover, Üben
+  opener, Entdecken fallback covers, media page header and session skip label. The device pass
+  owed for v1.2.5 must now also cover the in-cover start action on a 320 dp phone (does the CTA
+  stay reachable next to the path?) and the Üben expander with TalkBack. Still no emulator or
+  phone here; nothing device-side was re-marked.
 
 ## Workspace verification status — 26 Nov 2026
 

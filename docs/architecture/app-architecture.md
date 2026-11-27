@@ -1,8 +1,9 @@
 # App architecture
 
 > **Last status (27 Nov 2026):** the layering below is unchanged. Additions: `PrecisionCalibration.kt`
-> and `SessionPriorityPlanner.kt` (uncommitted) in the domain engine; `DomainHeroes.kt` and the
-> Focus Stage components in the UI layer; `MainViewModel.startSessionWithDuration` now has an
+> and `SessionPriorityPlanner.kt` (committed) in the domain engine; `DomainHeroes.kt` and the
+> Focus Stage components in the UI layer; `MainViewModel.restorableSessionSkippedBeatIds()` passes
+> restored skipped beats through `SessionResumePlanner`; `MainViewModel.startSessionWithDuration` has an
 > overall 8 s warm-up timeout and a catch-all so the session screen always opens (`d8aa421`,
 > fixes the v1.2.4 start crash); main-thread `runBlocking` sites removed and StrictMode enabled
 > in debug (`8be3e7c`).

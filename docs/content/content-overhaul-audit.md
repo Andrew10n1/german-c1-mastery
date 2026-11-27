@@ -3,7 +3,7 @@
 Status: **AUDIT COMPLETE — historical snapshot from 23 Nov 2026; no curriculum content was generated or modified in this workstream.**
 Last status: 27 Nov 2026 — still true: no curriculum content changed since this snapshot (the
 27 Nov work touched engine calibration, reliability, diagnostics and UI visuals; one added
-presentation-level skill domain, `COLLOCATIONS`, in the uncommitted Coach-hub batch).
+presentation-level skill domain, `COLLOCATIONS`, in the committed Coach-hub batch).
 Method: three independent source-level audits (units/domain, grammar, skills/media) reading actual
 JSON assets, loaders, engine code and composables. Every claim below carries a file reference.
 This is an evidence-based snapshot, not a German-native-editorial sign-off and not learner testing.

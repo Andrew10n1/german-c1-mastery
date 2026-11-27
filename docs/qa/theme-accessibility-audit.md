@@ -2,9 +2,10 @@
 
 > **Last status (27 Nov 2026):** no palette or accent colour has changed since this audit; the
 > contrast findings below still apply. New UI since the audit (photo heroes with scrim overlays,
-> amber badges on photography) got contrast fixes in the uncommitted batch — credit-chip contrast
-> on bright photos and no doubled "Bild: Foto:" prefix — but no fresh WCAG pass has been run on
-> those composites.
+> amber badges on photography) got contrast fixes in the committed batch — credit-chip contrast
+> on bright photos and no doubled "Bild: Foto:" prefix — and the visual/UX mission added scrims as
+> the default behind cover headlines, but no fresh WCAG pass has been run on those composites and
+> no computed contrast check exists in the pipeline.
 
 Audit date: 23 Nov 2026. Scope: the single dark palette in `ui/theme/Color.kt`
 (`appVibePalette()`) plus the four `AccentStyle` accents. WCAG 2.1 AA targets:

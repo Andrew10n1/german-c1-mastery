@@ -4,11 +4,13 @@ Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and 
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.
 
-**Last status (27 Nov 2026):** latest recorded baseline `:app:testDebugUnitTest` =
-157 classes, 915 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `9659fd4`).
-The §47.7 section at the bottom of this file describes the Coach-hub batch that is still
-**uncommitted** on top of `9659fd4`; its numbers (912 tests) reflect the tree at the time it
-was written, not the later head. Older rows below were verified against earlier commits and
+**Last status (27 Nov 2026, evening):** latest recorded baseline `:app:testDebugUnitTest` =
+159 classes, 929 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `291f323`,
+`--rerun-tasks`). The §47.7 section at the bottom describes the Coach-hub batch, which is now
+committed; the premium visual/UX mission that followed it (`a60263c`, `3f8ba4b`, `291f323`) has
+its per-item status in
+[product-visual-ux-audit](audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
+Numbers quoted in older entries (912, 915 tests) reflect their own trees, not this head. Older rows below were verified against earlier commits and
 are historical evidence for those exact states. Statuses:
 
 - **VERIFIED** — implemented and proven by a named check (CI suite, emulator run, inspected artifact).
@@ -20,6 +22,16 @@ are historical evidence for those exact states. Statuses:
 
 "Automated checks" in the historical entries below refer to the named GitHub Actions runs and
 commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
+
+**Visual/UX mission (27 Nov 2026, evening, `a60263c`, `3f8ba4b`, `291f323`):** the hub-level
+visual requirements that were PARTIAL/GAP in the audit now have code and renders — Heute cover
+start action, Üben review opener, Entdecken typographic fallback, `DsStateView` on Coach /
+Explore / reader / player, `DsIconAction` 48 dp on icon-only controls, German skip label. Rows in
+this file that talk about "photo heroes only on the roadmap" or "the start button below the
+fold" describe the pre-mission state; the per-item status is in
+[product-visual-ux-audit](audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
+Native video theatre, one credit component, a second hero set and a computed contrast check
+remain GAP.
 Emulator evidence is not physical-device verification.
 
 ## 27 Nov 2026 — Reliability, threading and data-integrity hardening

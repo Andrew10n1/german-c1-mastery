@@ -74,3 +74,25 @@ A screen that works but fails visual acceptance is not product-complete. Never m
 - [ ] Each surface has its own purpose-built layout and personality while remaining unmistakably part of Ä. No one-size-fits-all layout, generic Material/card stack or copied reference screen.
 - [ ] Visuals are instructional and accurate where they teach; visual decoration, fake data and meaningless charts are rejected.
 - [ ] Whole-app journey review identifies and fixes the weakest visual/UX surface; evidence includes realistic rendered states, not code-only inspection.
+
+## Current status — 27 Nov 2026 (evening)
+
+The matrix above is the gate, not a record of passing it. Current state by the status vocabulary
+in "Status reporting":
+
+- **Visual verified (rendered and inspected at 320/390/840 dp):** Heute cover with in-cover start
+  action and the 264 dp fold, Entdecken hero cards and the typographic fallback cover, Üben
+  opener and scenario photo bands, Coach Lernprofil rows and its empty state, Fortschritt
+  values without clipping, the session stage and the session empty/retry state.
+- **Implemented, not visually verified:** the video card's provider header / external-open /
+  rights caption (WebView surface not rendered), Profil settings hierarchy, reduced-motion
+  variants (source-guarded, not captured frame by frame).
+- **Visual issues found:** none open from this pass at the three widths; the earlier list is in
+  [the audit](../qa/audits/product-visual-ux-audit.md) with a per-item implementation status.
+- **Blocked:** device rendering, performance, TalkBack traversal, measured contrast and real
+  video playback — no emulator or phone in this workspace, so those rows stay unchecked on
+  purpose.
+
+Rows still unchecked by design: immersive player distinctness (video path is still a WebView),
+second hero set, one credit component, and a computed contrast check. Do not mark the
+product-wide premium review complete until those and a device pass are in.

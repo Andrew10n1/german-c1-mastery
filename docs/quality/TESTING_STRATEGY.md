@@ -3,6 +3,12 @@
 ## Test the user-visible outcome
 Prefer behavior tests that trace real flow: entry point → state/action → domain logic → callback/navigation → persistence or final outcome. A test that only instantiates a class, renders a screen, checks metadata, or verifies a mocked call may be useful but is not end-to-end proof.
 
+> **Current state (27 Nov 2026, evening):** `:app:testDebugUnitTest --rerun-tasks` on `main` @
+> `291f323` = 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped. Screenshot-workflow tests
+> are skipped by default and run with `BEAT_SCREENSHOTS=1` and the `RealContent*ShotTest` /
+> `FocusStageVisualShotTest` filters; renders land in `app/build/screenshots/` (gitignored).
+> Device tests and benchmarks are not runnable in this workspace — they stay unchecked.
+
 ## Test layers
 1. **Unit:** deterministic domain logic, boundaries, scoring, answer validation, planning, state transitions.
 2. **Integration:** connected components, repositories, state, persistence, and callback wiring.

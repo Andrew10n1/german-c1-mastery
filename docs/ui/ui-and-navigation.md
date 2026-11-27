@@ -7,7 +7,15 @@
 > Sessions" plan, "Warum das wichtig ist" priority) via `SessionPriorityPlanner`; and the main
 > surfaces lead with photography (Entdecken full-bleed card heroes, Heute visual session cover,
 > Üben scenario artwork) through the new `ui/components/DomainHeroes.kt`. The §47.7 and
-> photography parts are uncommitted on `main` @ `9659fd4`.
+> photography parts landed on `main` (`a60263c`, `3f8ba4b`).
+>
+> **Later on 27 Nov (visual/UX mission):** the cover itself is now the start action on Heute
+> (`HeroStartAction`, 264 dp hero so the path stays visible at 320 dp); Üben opens with
+> "HEUTE IM REVIEW" behind a `DsIconChip` cover and an expander; Entdecken renders a
+> `TypographicCover` when a source has no photo; icon-only controls use `DsIconAction` (48 dp);
+> the session skip label is "Überspringen". Details and remaining gaps:
+> [visual/UX audit](../qa/audits/product-visual-ux-audit.md) and
+> [change note](../changes/2026-11-27-premium-visual-ux-mission.md).
 
 ## Entry and primary flow
 

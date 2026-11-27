@@ -10,13 +10,14 @@ This folder is organized by the app's major product and engineering areas. Start
 
 ## Current state (27 Nov 2026)
 
-Repo status: `main` @ `9659fd4`, in sync with GitHub `origin/main`; the §47.7 Coach-hub and
-photography batch (DomainHeroes, CoachHubScreen, ExploreScreen, TodayJourney, SpeakHomeScreen,
-SessionPriorityPlanner + tests) is **uncommitted on top of it**. Latest full suite:
-`:app:testDebugUnitTest` = **157 classes, 915 tests, 0 failures, 0 errors, 79 skipped**
-(27 Nov 2026). Releases **v1.2.4** and **v1.2.5** are published on GitHub Releases with an
-R8-minified, upload-key-signed `app-release.apk` (12.8 MB; keystore generated 27 Nov 2026,
-stored outside the repo).
+Repo status: `main` @ `291f323`; the §47.7 Coach-hub and photography batch (DomainHeroes,
+CoachHubScreen, ExploreScreen, TodayJourney, SpeakHomeScreen, SessionPriorityPlanner + tests) is
+committed, and the premium visual/UX mission (`a60263c`, `3f8ba4b`, `291f323`) sits on top of
+it. Latest full suite: `:app:testDebugUnitTest` = **159 classes, 929 tests, 0 failures,
+0 errors, 79 skipped** (27 Nov 2026, `--rerun-tasks`). Releases **v1.2.4** and **v1.2.5** are
+published on GitHub Releases with an R8-minified, upload-key-signed `app-release.apk` (12.8 MB;
+keystore generated 27 Nov 2026, stored outside the repo). One visual item from the last pass is
+unproven: nothing here was rendered on a device, so device rows stay open.
 
 - Content: 46 curriculum units (28 core + 18 expansion), 46 visual lesson decks, 46 listening episodes — every episode with a reviewed transcript, key terms and a live-verified direct audio URL.
 - Content: 53 exam writing prompts, 750 collocations in 10 domains, 10 discussion tracks, roleplay branch scenes in the story player, German TTS on all unit dialogues, and `c1_curriculum_map.json` pinning every unit to C1 grammar topics, language functions and a can-do statement.
@@ -24,9 +25,10 @@ stored outside the repo).
 - Engine (27 Nov): **ultra-precision calibration batch** `a39b898` (per-item IRT with fitted discriminations, likelihood mastery updates, Fisher-information probe selection, personal RT baseline, CUSUM drift detection, EVPM v2, learned gap weights, per-archetype difficulty — `PrecisionCalibration.kt`); the **3-answer tier gate** is enforced on every promotion path including the `adaptedTier` fallback, with regression tests (`205ead4`); **reliability pass** `8be3e7c` (main-thread `runBlocking` removed, StrictMode in debug, AI-eval retry keeps the draft, migration 21→23 preservation test); scored-evidence simulation test scale fixed (`d3fe12e`).
 - Diagnostics: the session-start crash reported on v1.2.4 was root-caused (`onReady` skipped on warm-up timeout / early-return paths) and fixed in `d8aa421` (every path opens the session; 8 s overall warm-up timeout) plus `9659fd4` (diagnostics export now includes the crash report text and a `session_screen_shown` checkpoint). **v1.2.5 ships the fix**; on-device confirmation on the user's phone is still pending.
 - Visuals: **Focus Stage immersion batches 1–2** (`5ef748c`, `04564c5`) — scene stages behind session beats, stage sounds with paired haptics and mute, coach debrief skill bars, waveform hero, anchor morph, glass backdrop, launch frame, drop-cap reader, draw-on weekly chart, themed empty states, two-column stage, reduced-motion support; rendered and inspected via Robolectric shot tests (`FocusStageVisualShotTest`).
-- Photography (uncommitted batch): `DomainHeroes.kt` maps the 8 shipped hero photos to domains; Entdecken cards render full-bleed topic photography under the editorial headline, Heute leads with one visual session cover, Üben scenario cards carry their context artwork, Top-Thema opens with a full-bleed band.
-- §47.7 Coach hub (uncommitted batch): Lernprofil rows show knowledge → evidence → confidence → training over **ten** dimensions (`COLLOCATIONS` added); Lernplan shows the next 3 session priorities from `SessionPriorityPlanner`; the coach priority carries "Warum das wichtig ist".
-- Still open: `:macrobenchmark:assembleBenchmark` R8 gate; every `PENDING-DEVICE` row in [the device checklist](qa/device-checklist.md) (only one bounded phone run, 25 Nov 2026, on build 1.2.3 — it predates all of the above); a second device pass on the v1.2.5 build.
+- Photography (committed): `DomainHeroes.kt` maps the 8 shipped hero photos to domains; Entdecken cards render full-bleed topic photography under the editorial headline, Heute leads with one visual session cover, Üben scenario cards carry their context artwork, Top-Thema opens with a full-bleed band.
+- §47.7 Coach hub (committed): Lernprofil rows show knowledge → evidence → confidence → training over **ten** dimensions (`COLLOCATIONS` added); Lernplan shows the next 3 session priorities from `SessionPriorityPlanner`; the coach priority carries "Warum das wichtig ist".
+- Visual/UX mission (27 Nov evening, `a60263c`, `3f8ba4b`, `291f323`): Heute starts from inside the cover (`HeroStartAction`, 264 dp hero so the path stays in the 320 dp viewport); Üben opens on "HEUTE IM REVIEW" with an expander and a photo band on "Spontan sprechen"; Entdecken renders `TypographicCover` when a source has no photograph; `DsStateView` replaces raw empty/error text (Coach, Explore, reader, player); `DsIconAction` gives icon-only controls 48 dp; session skip label is German; `MainViewModel.restorableSessionSkippedBeatIds()` restores skipped beats on resume. Per-item status and gaps: [audit](qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening) · [change note](changes/2026-11-27-premium-visual-ux-mission.md). One test assertion was corrected, not a behaviour: `SessionInterruptionTest.completedIdsTakePrecedenceOverRestoredSkippedIds` now expects no active beat, matching `SessionController`.
+- Still open: `:macrobenchmark:assembleBenchmark` R8 gate; native video/audio player (video path is still a WebView); one credit component; a second hero set; a computed contrast check; skeletons on Coach/Heute/Fortschritt/Üben; every `PENDING-DEVICE` row in [the device checklist](qa/device-checklist.md) (only one bounded phone run, 25 Nov 2026, on build 1.2.3 — it predates all of the above); a second device pass on the v1.2.5 build.
 
 ## Guides
 - [Visual learning and premium UX acceptance](quality/VISUAL_ACCEPTANCE.md) — mandatory visual, graphics, interaction, and rendered-evidence gate for user-facing features.

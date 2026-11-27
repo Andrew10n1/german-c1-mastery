@@ -3,8 +3,8 @@
 > **Last status (27 Nov 2026):** no curriculum content changed since this map was written;
 > the bundle still holds 46 units / 46 decks / 46 listening entries as described below.
 > The 27 Nov work was engine calibration, reliability, diagnostics and visuals
-> (see `docs/README.md` → Current state); the §47.7 Coach-hub and photography batch is
-> uncommitted on `main` @ `9659fd4`.
+> (see `docs/README.md` → Current state); the §47.7 Coach-hub + photography batch is committed
+> on `main`, followed by the premium visual/UX mission (`a60263c`, `3f8ba4b`, `291f323`).
 
 | Leg | Exists | In the unit session | Notes |
 |---|---|---|---|
