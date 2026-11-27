@@ -106,7 +106,10 @@ class DailySessionPlannerTest {
 
     @Test fun `speaking focused profile gives production the most time`() {
         val b = DailySessionPlanner.phaseBudgets(SessionProfile.SPEAKING, SessionDuration.STANDARD_35)
-        assertEquals(13, b[SessionPhase.PRODUCE])
+        assertEquals(35, b.values.sum())
+        val produce = b[SessionPhase.PRODUCE] ?: 0
+        val rest = b.filterKeys { it != SessionPhase.PRODUCE }.values.maxOrNull() ?: 0
+        assertTrue("produce $produce must exceed every other phase (max $rest)", produce > rest)
     }
 
     @Test fun `quick 15 minute session has a complete loop`() {

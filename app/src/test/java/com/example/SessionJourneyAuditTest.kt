@@ -299,7 +299,9 @@ class SessionJourneyAuditTest {
     @Test
     fun `interruption and resume keep completed work and never replay the queue`() {
         for ((label, _, beats) in auditedQueues()) {
-            if (beats.size < 2) continue
+            // Two beats are marked complete and resume is asserted at queue[2]:
+            // the scenario needs at least three beats to be expressible.
+            if (beats.size < 3) continue
             val queue = beats
             val today = 20_000L
             val completed = queue.take(2).map { it.id }.toSet()

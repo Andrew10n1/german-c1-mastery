@@ -482,3 +482,28 @@ Update rule: each row names the code path that proves it; on-device visual verif
 - **Honest boundaries:** mediation/quick-reply scoring is word-coverage based, not a CEFR grade;
   the free-answer mediation input is text-first, voice input goes through the existing speech
   pipeline. Tests: `DepthUpgradeTest` (11 tests).
+
+## 2026-11-27 — Post-merge session-composition repairs (after feat/universal-platform-hardening merge)
+
+- **§7.4 session depth vs duration:** restored the minimum beat-count tier in
+  `StintSequenceOptimizer` (≤8 min → 2 beats, ≤12 → 3, ≤18 → 4, ≤28 → 5, ≤38 → 6, else 7), lost
+  when the seconds-exact `applyPhaseBudgets` became the single budget authority in the merge.
+  Backfill joins a beat only when its phase dependencies are already covered
+  (`JourneyComposer.OPTIMIZER_DEPENDENCIES`), so the honest-short-session contract still holds.
+  Tests: 5/15/35-minute stint sizes in `ExampleRobolectricTest`.
+- **Repair vs consolidation differentiation:** the urgent-beat lift prefers
+  `beat_probe_repair_*` (mistake-driven probes carry no `remediationPlan`; their id is the
+  marker) and also lifts `ADAPTIVE_PRODUCTION` beats. Tests: `ThreeLearnerProfileAdaptationTest`.
+- **§6 speaking-stage evaluation:** the authentic-lesson stage routes through the SPEAKING
+  production rubric (`C1AssessmentRubric.productionDimensionsFor`), which requires
+  `communication`; the assessment mock now supplies it. Tests: `AuthenticLessonAssessmentTest`.
+- **§7.19 debrief requests:** "mehr Sprechen" & co. are explicit learner intent and are now
+  guaranteed a queue slot after sequencing (`buildOptimalStint`, both the ordinary and the
+  connected-lesson-journey path; journeys insert after the Produce stage). Reason: the EV bonus
+  (MAX_BONUS = 2.5) cannot overcome the ~26 EV/m candidate spread, and journey queues contain
+  no adaptive beats to boost.
+- **Test repair per spec:** `CoachFeedbackPlanImpactTest` no longer requires a speaking beat in
+  every baseline session (contradicted MASTER-SPEC §7.3 "must not force all activities into
+  every session"); it asserts the request introduces or promotes a speaking beat instead.
+- **Verification:** `./gradlew :app:testDebugUnitTest --rerun-tasks` — 148 classes, 816 tests,
+  0 failures, 0 errors.

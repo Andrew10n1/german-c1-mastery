@@ -27,7 +27,7 @@ class AuthenticLessonAssessmentTest {
     private val service = GeminiC1Service(AdaptiveGeminiJsonClient {
         calls++
         """{"assessmentStatus":"complete","scorePercent":75,
-        "dimensionScores":{"grammar":75,"lexicalRange":75,"coherence":75,"taskAchievement":75,"communication":75},
+        "dimensionScores":{"grammar":75,"lexicalRange":75,"coherence":75,"communication":75,"naturalness":75},
         "assessmentConfidence":80,"feedbackDe":"Die Antwort ist klar strukturiert.","nextStepDe":"Begründen Sie genauer."}"""
     })
     private val controller = DiagnosticController(db.diagnosticDao(), curriculum, service, lessonDao = db.authenticLessonDao())

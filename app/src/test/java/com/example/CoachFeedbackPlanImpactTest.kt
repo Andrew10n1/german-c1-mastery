@@ -90,14 +90,14 @@ class CoachFeedbackPlanImpactTest {
         val firstSpeakingPos = { beats: List<DailySessionBeat> ->
             beats.indexOfFirst { it.primarySkill() == com.example.domain.model.C1SkillDomain.SPEAKING }
         }
-        val baselinePos = firstSpeakingPos(none)
+        val baselinePos = firstSpeakingPos(none).let { if (it < 0) Int.MAX_VALUE else it }
         val afterFeedbackPos = firstSpeakingPos(withSpeak)
+        // MASTER-SPEC §7.3: the engine must not force every pillar into a baseline
+        // session, so the baseline may legitimately have no speaking beat. The
+        // debrief promise is still testable: after "mehr Sprechen" a speaking beat
+        // must exist and sit no later than in the baseline (absent counts as last).
         assertTrue(
-            "plan must contain speaking beats (found none in baseline)",
-            baselinePos >= 0
-        )
-        assertTrue(
-            "after 'mehr Sprechen' a speaking beat must appear no later than baseline " +
+            "'mehr Sprechen' must introduce or promote a speaking beat " +
                 "(baseline=$baselinePos, after=$afterFeedbackPos)",
             afterFeedbackPos in 0..baselinePos
         )

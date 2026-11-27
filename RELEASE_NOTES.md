@@ -1,5 +1,31 @@
 # German C1 Mastery — Release Notes
 
+## Unreleased (27 Nov 2026)
+
+### Post-merge session-composition repairs (after `feat/universal-platform-hardening` merge)
+- **§7.4 minimum beat-count floor restored** in `StintSequenceOptimizer`: the seconds-exact
+  budget cut could shrink a session below its tier's minimum activity count (a 5-minute
+  session planned 1 beat instead of 2, 15-minute planned 3 instead of 4). Content depth now
+  scales with the chosen duration again; backfilled beats join only when their phase
+  dependencies are covered.
+- **Urgent-beat lift**: the mistake-repair probe (`beat_probe_repair_*`) is pulled to the front
+  of the queue for repair-heavy learners (outranking production/remediation beats), and the
+  adaptive production beat is lifted for consolidation learners — three learner profiles no
+  longer start identically.
+- **Assessment rubric key fix** in the authentic-lesson stage evaluation mock: the stage routes
+  through the SPEAKING rubric, which requires the `communication` dimension score.
+- **Coach debrief requests now change the queue** (§7.19 explicit learner intent): the EV bonus
+  (MAX_BONUS = 2.5) alone drowned in the ~26 EV/m spread between candidates, and the
+  connected-lesson journey path never contained adaptive beats at all. The requested skill is
+  now guaranteed a slot after sequencing: swapped in for ordinary queues, inserted after the
+  journey's Produce stage for single-lesson journeys.
+- `CoachFeedbackPlanImpactTest`'s baseline assertion was repaired: it demanded a speaking beat
+  in every *baseline* session, contradicting MASTER-SPEC §7.3 ("The system must not force all
+  activities into every session"); it now asserts the actual promise — the request must
+  introduce or promote a speaking beat.
+- Verification: full unit-test suite `./gradlew :app:testDebugUnitTest --rerun-tasks` —
+  148 classes, 816 tests, 0 failures, 0 errors.
+
 ## Unreleased (26 Nov 2026)
 
 ### AI evaluation dataset review pass (QA plan §5.1–5.3)

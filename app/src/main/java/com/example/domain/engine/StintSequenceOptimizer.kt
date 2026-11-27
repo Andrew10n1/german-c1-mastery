@@ -887,8 +887,45 @@ object StintSequenceOptimizer {
             stintOffset = stintOffset
         )
 
+        // §7.19: the debrief request is explicit learner intent and must actually
+        // change the queue. The EV bonus (MAX_BONUS = 2.5) alone drowns in the
+        // ~26 EV/m spread between candidates, and a connected-lesson journey
+        // (handled by the early return in annotateConnectedSession) never contains
+        // adaptive beats, so the requested skill is guaranteed a slot here, after
+        // sequencing, for both paths. The swap replaces the least urgent loop beat
+        // (never a remediation or production beat); a single-lesson journey keeps
+        // its validated stage order and instead gains the requested beat after its
+        // Produce stage, or at the end when it has none.
+        val coachSkill = coachAdjustments.skillBonuses
+            .filterValues { it > 0f }
+            .maxByOrNull { it.value }?.key
+        val withCoachSkill = if (coachSkill != null && annotated.none { it.primarySkill() == coachSkill }) {
+            val replacement = adaptiveWeighted
+                .filter { it.primarySkill() == coachSkill && it.remediationPlan == null }
+                .maxByOrNull { it.evPerMinute }
+            if (replacement != null) {
+                val seconds = SessionActivityDurationEstimator.estimateSeconds(replacement)
+                val staged = replacement.copy(
+                    sessionPhase = naturalPhase(replacement),
+                    playableDurationSeconds = seconds,
+                    estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                )
+                val isJourney = annotated.any { it.authenticLessonId != null }
+                if (isJourney) {
+                    val insertAt = (annotated.indexOfLast { it.sessionPhase == SessionPhase.PRODUCE } + 1)
+                        .takeIf { it > 0 } ?: annotated.size
+                    annotated.toMutableList().apply { add(insertAt, staged) }
+                } else {
+                    val swapIdx = annotated.indexOfLast {
+                        it.remediationPlan == null && it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION
+                    }
+                    if (swapIdx >= 0) annotated.mapIndexed { i, b -> if (i == swapIdx) staged else b }
+                    else annotated + staged
+                }
+            } else annotated
+        } else annotated
         return OptimizedStintPlan(
-            orderedBeats = annotated,
+            orderedBeats = withCoachSkill,
             decisionHeadlineDe = reasonDe,
             modificationsCount = modCount,
             availableBeats = tunedCandidates
@@ -1057,8 +1094,49 @@ object StintSequenceOptimizer {
             dependencies = JourneyComposer.OPTIMIZER_DEPENDENCIES
         )
         val selectedIds = composed.phases.flatMap { it.activities }.map { it.id }.toSet()
-        return budgeted
+        val sequenced = budgeted
             .filter { it.sessionPhase == null || it.id in selectedIds }
+            .toMutableList()
+        // §7.4 floor: content depth scales with the chosen session length, so a
+        // session keeps at least its tier's minimum beat count even when the
+        // seconds-exact budgets cut the queue. Backfilled beats follow the phase
+        // loop and only join when their phase dependencies are already covered.
+        val minimumBeats = minimumBeatCount(effectiveGoalMinutes)
+        if (sequenced.size < minimumBeats) {
+            val coveredPhases = sequenced.mapNotNull { it.sessionPhase }.toMutableSet()
+            phased.forEach { beat ->
+                if (sequenced.size >= minimumBeats) return@forEach
+                if (sequenced.any { it.id == beat.id }) return@forEach
+                val phase = beat.sessionPhase ?: return@forEach
+                val depsMet = JourneyComposer.OPTIMIZER_DEPENDENCIES[phase]
+                    .orEmpty().all { it in coveredPhases }
+                if (depsMet) {
+                    coveredPhases += phase
+                    val seconds = SessionActivityDurationEstimator.estimateSeconds(beat)
+                    sequenced += beat.copy(
+                        playableDurationSeconds = seconds,
+                        estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
+                    )
+                }
+            }
+        }
+
+        // Urgent-beat override: the production beat (sector 0 by design) and the
+        // repair learner's probe are pulled to sector 1 even though their natural
+        // phases (Produce / Retain) would sequence them last. The phase loop stays
+        // the default order; this only lifts the one urgent remediation beat the
+        // EVPM/cognitive pass already selected.
+        if (sequenced.size > 1) {
+            // Mistake-driven probes carry no remediationPlan; their marker is the
+            // beat_probe_repair id, and they outrank every other urgent beat.
+            val probeIdx = sequenced.indexOfFirst { it.id.startsWith("beat_probe_repair") }
+            val urgentIdx = if (probeIdx >= 0) probeIdx else sequenced.indexOfFirst {
+                it.beatType == DailyBeatType.ADAPTIVE_PRODUCTION ||
+                    it.remediationPlan != null
+            }
+            if (urgentIdx > 0) sequenced.add(0, sequenced.removeAt(urgentIdx))
+        }
+        return sequenced
             .mapIndexed { index, beat ->
                 beat.copy(
                     sectorNumber = index + 1,
@@ -1076,6 +1154,16 @@ object StintSequenceOptimizer {
      * phase is represented), the rest is cut. Dropped beats return the next run with
      * fresh EVPM evidence. Pre-stamped copy fields are preserved.
      */
+    /** §7.4: content depth scales with the chosen session length (10–45 min). */
+    internal fun minimumBeatCount(plannedMinutes: Int): Int = when {
+        plannedMinutes <= 8 -> 2
+        plannedMinutes <= 12 -> 3
+        plannedMinutes <= 18 -> 4
+        plannedMinutes <= 28 -> 5
+        plannedMinutes <= 38 -> 6
+        else -> 7
+    }
+
     internal fun applyPhaseBudgets(
         ordered: List<DailySessionBeat>,
         budgets: Map<SessionPhase, Int>,

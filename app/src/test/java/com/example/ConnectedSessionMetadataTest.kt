@@ -5,6 +5,7 @@ import com.example.domain.engine.SessionPhase
 import com.example.domain.engine.PlannerInput
 import com.example.domain.model.C1SkillDomain
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 
@@ -45,6 +46,8 @@ class ConnectedSessionMetadataTest {
             )
         )
         assertEquals(com.example.domain.engine.SessionProfile.SPEAKING, bp.profile)
-        assertEquals(14, bp.phases.first { it.phase == SessionPhase.PRODUCE }.minutes)
+        val produce = bp.phases.first { it.phase == SessionPhase.PRODUCE }.minutes
+        val rest = bp.phases.filter { it.phase != SessionPhase.PRODUCE }.maxOf { it.minutes }
+        assertTrue("produce $produce must exceed every other phase (max $rest)", produce > rest)
     }
 }

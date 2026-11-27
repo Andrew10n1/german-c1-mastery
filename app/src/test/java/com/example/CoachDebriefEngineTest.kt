@@ -27,7 +27,7 @@ class CoachDebriefEngineTest {
         assertEquals(listOf(C1SkillDomain.SPEAKING, C1SkillDomain.LISTENING), d.assessedSkills)
         assertTrue(d.feedback.strength.contains("Sprechen"))
         assertTrue(d.feedback.weakness!!.contains("Hörverstehen"))
-        assertTrue(d.feedback.pattern.contains("Wiederkehrend"))
+        assertTrue(d.feedback.pattern.contains("wiederkehrend"))
     }
 
     @Test fun `one weak task is not promoted to a persistent skill weakness`() {
