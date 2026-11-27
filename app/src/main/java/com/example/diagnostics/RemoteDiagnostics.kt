@@ -22,6 +22,14 @@ import java.net.URL
  */
 object RemoteDiagnostics {
 
+    /** Diagnostics must never be sent over cleartext HTTP or credential-bearing URLs. */
+    internal fun isSecureEndpoint(endpoint: String): Boolean {
+        val parsed = runCatching { URL(endpoint) }.getOrNull() ?: return false
+        return parsed.protocol.equals("https", ignoreCase = true) &&
+            parsed.host.isNotBlank() &&
+            parsed.userInfo == null
+    }
+
     /** Reads configuration; overridable for tests. */
     @Volatile
     var configProvider: (Context) -> Config = { RemoteDiagnosticsConfig.load(it) }
@@ -69,8 +77,10 @@ object RemoteDiagnostics {
     }
 
     private fun post(endpoint: String, apiKey: String?, body: JSONObject): Boolean = runCatching {
+        check(isSecureEndpoint(endpoint)) { "Remote diagnostics endpoint must be a valid HTTPS URL without embedded credentials." }
         val conn = URL(endpoint).openConnection() as HttpURLConnection
         try {
+            conn.instanceFollowRedirects = false
             conn.requestMethod = "POST"
             conn.connectTimeout = CONNECT_TIMEOUT_MS
             conn.readTimeout = READ_TIMEOUT_MS
