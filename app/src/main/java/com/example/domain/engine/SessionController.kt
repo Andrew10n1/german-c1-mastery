@@ -27,14 +27,9 @@ class SessionController(
         val validIds = queue.map { it.id }.toSet()
         val validCompleted = restoredCompletedBeatIds.intersect(validIds)
         completedIds.addAll(validCompleted)
-        val restoredSkipped = restoredSkippedBeatIds.intersect(validIds)
-        // Defensive consistency: if the persisted completed and skipped sets
-        // overlap, the skip snapshot is stale (a beat was revisited and
-        // completed). Completion always wins and the entire skip snapshot is
-        // discarded rather than silently skipping other learning.
-        if (restoredSkipped.none { it in validCompleted }) {
-            skippedIds.addAll(restoredSkipped)
-        }
+        // Completion always wins over a restored skip for the same beat;
+        // other restored skips remain navigation-only (no evidence awarded).
+        skippedIds.addAll(restoredSkippedBeatIds.intersect(validIds) - validCompleted)
     }
 
     /** The beat that should be active right now, or null if none. */
