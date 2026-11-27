@@ -3624,13 +3624,103 @@ writing, grammar & Sprachgefühl. COACH: daily debrief, feedback history, learni
 weaknesses & strengths, adaptive learning plan, talk to coach. PROFIL: vocabulary, bookmarks,
 history, goals, settings, Dein Stil.
 
-47.15 Development roadmap (order matters)
-Phase 1 design foundation (tokens, colors, typography, spacing, dark theme architecture,
-shared components, bottom nav, icons). Phase 2 core experience (Heute, planner, immersive player,
-activity nav, progress preservation, reading). Phase 3 learning interactions (vocab, listening,
-speaking, writing, grammar, exercises, refinement). Phase 4 adaptive coaching (analysis, debrief,
-learner model, learning plan, feedback correction, adaptation, review scheduling). Phase 5
-expansion (Discover, Üben, Coach hubs, analytics, Profil, library, settings, theme refinements).
+47.15 Development roadmap (order matters; quality gates apply at every phase)
+
+Phase 1 — Product art direction and visual-learning foundation. Establish and document Ä's
+distinctive design language: design tokens, typography system, composition/grid, spacing, dark
+palette and four accent themes, visual hierarchy, illustration/photography direction, graphic
+grammar, motion principles, interaction states, accessibility, and reusable components.
+Build representative high-fidelity prototypes for the core learning formats before mass screen
+implementation. This is not merely a token/component setup phase.
+
+Phase 2 — Core experience with premium execution. Build Heute, session planning, immersive
+player, activity navigation, progress preservation, and reading. Each screen must have a
+purposeful composition, a dominant focus, activity-specific layout, and complete states. Validate
+the complete learner journey, not isolated screens.
+
+Phase 3 — Visual-first learning and learning interactions. Vocab, listening, speaking, writing,
+grammar, exercises, refinement, and retrieval must use activity-appropriate interaction and
+visualization. When graphics improve understanding, they are part of the lesson, not decoration
+or optional polish.
+
+Phase 4 — Adaptive coaching. Analysis, debrief, learner model, learning plan, feedback
+correction, adaptation, and review scheduling must be understandable to the learner through clear
+visual evidence and actionable explanations, not opaque scores or decorative charts.
+
+Phase 5 — Expansion. Discover, Üben, Coach hubs, analytics, Profil, library, settings, and theme
+refinements. Expansion cannot bypass the visual, usability, learning-quality, and verification
+gates of the core product.
+
+No phase is considered complete because screens exist or the app compiles. Each phase must meet
+functional acceptance, visual/interaction acceptance, content/pedagogy acceptance where relevant,
+and evidence-based verification.
+
+47.16 Visual-first pedagogy and premium experience (non-negotiable product requirement)
+
+The visual learning system and premium user experience are core product capabilities, not a
+decorative skin or post-launch polish. Ä must combine serious learning effectiveness with
+exceptional art direction, visual explanation, interface design, interaction, and feel.
+
+A. Visual-first teaching
+- Prefer visual representation when it materially improves understanding, memory, comparison,
+  pattern recognition, or application. Do not default to long explanatory text when a clearer visual
+  teaching model is possible.
+- Use purpose-built diagrams, sentence architecture, grammar transformations, timelines,
+  comparisons, semantic maps, concept relationships, illustrated situations, infographics, charts,
+  audio-linked graphics, and interactive visual models as pedagogically appropriate.
+- Visuals must communicate a specific learning point, be accurate, legible, accessible, and
+  integrated with the lesson. Decorative graphics without learning value do not count.
+- Visual learning must support—not replace—authentic context, learner retrieval, independent
+  production, feedback, and transfer.
+
+B. Premium and distinctive design
+- Ä must have recognizable art direction and visual identity. Screens must not look like generic
+  AI-generated app templates or default component-library compositions.
+- Composition, typography, spacing, contrast, hierarchy, image/illustration treatment, color,
+  density, transitions, and micro-interactions are deliberate design decisions.
+- Use a restrained, cohesive dark design system with the four supported accent themes; theme
+  changes must remain consistent across screens and activity formats.
+- Avoid repetitive card grids, nested cards, dashboard clutter, meaningless statistics, arbitrary
+  gradients, filler graphics, excessive decoration, and identical layouts for different learning
+  activities.
+- Material 3 may provide implementation primitives but does not define or limit the product's
+  art direction.
+
+C. Activity-specific UX
+- Each learning format must have a UI/interaction model suited to its educational purpose.
+  Reading, listening, grammar, vocabulary, speaking, writing, story scenes, retrieval, feedback,
+  and visual lessons must not be forced into one generic template.
+- Interaction states must be designed: idle, selected, correct/incorrect, hint, reveal, loading,
+  processing, success, empty, error, disabled, resume, and interruption as applicable.
+- Motion is purposeful, responsive, polished, and restrained. It must clarify state or hierarchy,
+  never obstruct learning, and respect system accessibility settings.
+- Reading and focused learning must remain distraction-free. Premium does not mean animation or
+  decoration everywhere.
+
+D. Visual quality acceptance gate
+Every feature/screen is evaluated on both behavior and presentation. Before acceptance, review:
+1. Does the screen have a clear purpose and hierarchy, with one dominant focus and at most one
+   primary action?
+2. Does its visual design feel intentional, distinctive, and consistent with Ä rather than generic?
+3. Is the layout appropriate for this activity instead of a recycled template?
+4. Are graphics/illustrations/visualizations meaningful, accurate, and high quality where needed?
+5. Are typography, spacing, alignment, contrast, density, and readability excellent?
+6. Are interaction states, feedback, transitions, and motion polished and coherent?
+7. Does it work across supported screen sizes, font scaling, themes, and accessibility needs?
+8. Does the complete user journey feel cohesive, premium, and effortless?
+9. Is the design free of visual bugs, clipping, awkward empty space, overflow, and accidental
+   complexity?
+10. Has visual evidence been inspected at realistic sizes, rather than relying only on code review?
+
+A functional feature that fails this gate is not product-complete. Report it as implemented but
+not visually accepted, and do not silently mark it done.
+
+47.17 Product quality bar
+The target is not simply a language-learning app with a good-looking interface. Ä is a premium,
+visual-first German learning experience: compelling enough to create a strong first impression,
+distinctive enough to be recognizable, and educationally useful enough that visual design and
+learning substance reinforce each other over long-term use. The premium experience must be
+sustained, not limited to screenshots or onboarding.
 
 END OF MASTER SPECIFICATION
 
