@@ -99,7 +99,11 @@ fun SessionPlayerScreen(
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     restoredCompletedBeatIds: Set<String> = emptySet(),
+    /** Restored deliberate skips (Task 5), distinct from completions. */
+    restoredSkippedBeatIds: Set<String> = emptySet(),
     onSessionBeatNavigated: (String) -> Unit = {},
+    /** Persist a deliberate skip — never awards completion evidence. */
+    onSessionBeatSkipped: (String) -> Unit = {},
     onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
@@ -141,8 +145,8 @@ fun SessionPlayerScreen(
     val queue = controlState.dailySessionQueue
 
     // --- Controller layer (state machine moved out of UI) ---
-    val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds) {
-        SessionController(queue, initialBeatIndex, restoredCompletedBeatIds)
+    val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        SessionController(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds)
     }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
 
@@ -240,10 +244,11 @@ fun SessionPlayerScreen(
     }
 
     // Skip: move to the next activity WITHOUT recording completion evidence.
+    // The skip is persisted distinctly (Task 5) so it survives interruption.
     fun skipBeat() {
         stopAudio()
         session.setHint(false)
-        session.skipBeat()
+        session.skipBeat()?.let { onSessionBeatSkipped(it.id) }
     }
 
     val scrollState = rememberScrollState()

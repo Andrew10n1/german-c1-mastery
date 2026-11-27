@@ -83,4 +83,75 @@ class SessionResumePlannerTest {
         assertEquals(-1, plan.pinnedBeatIndex)
         assertFalse(plan.allCompleted)
     }
+
+    // --- Task 5: skipped/completed/unfinished persistence ---
+
+    @Test
+    fun `skipped beat is restored as skipped, not completed`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today, queueSignature = signature,
+            completedBeatIds = emptySet(), skippedBeatIds = setOf("b1")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(setOf("b1"), plan.skippedBeatIds)
+        assertEquals(emptySet<String>(), plan.completedBeatIds)
+        // b1 skipped -> next unfinished beat is b2
+        assertEquals(1, plan.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `completion wins over a prior skip for the same beat`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today, queueSignature = signature,
+            completedBeatIds = setOf("b1"), skippedBeatIds = setOf("b1")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(setOf("b1"), plan.completedBeatIds)
+        assertEquals(emptySet<String>(), plan.skippedBeatIds)
+    }
+
+    @Test
+    fun `skipped and completed beats are both excluded from unfinished recovery`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today, queueSignature = signature,
+            completedBeatIds = setOf("b1"), skippedBeatIds = setOf("b2")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(setOf("b1"), plan.completedBeatIds)
+        assertEquals(setOf("b2"), plan.skippedBeatIds)
+        assertEquals(2, plan.pinnedBeatIndex) // b3 is the only unfinished beat
+    }
+
+    @Test
+    fun `skips from a stale day are ignored`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today - 1, queueSignature = signature,
+            completedBeatIds = emptySet(), skippedBeatIds = setOf("b1")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(emptySet<String>(), plan.skippedBeatIds)
+        assertEquals(0, plan.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `skips from a regenerated queue are ignored`() {
+        val regenerated = listOf(beat("b4"), beat("b5"))
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today, queueSignature = signature,
+            completedBeatIds = emptySet(), skippedBeatIds = setOf("b1")
+        )
+        val plan = SessionResumePlanner.plan(stored, regenerated, today)
+        assertEquals(emptySet<String>(), plan.skippedBeatIds)
+        assertEquals(0, plan.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `skipped ids not in the current queue are dropped`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today, queueSignature = signature,
+            completedBeatIds = emptySet(), skippedBeatIds = setOf("b1", "stale")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(setOf("b1"), plan.skippedBeatIds)
+    }
 }

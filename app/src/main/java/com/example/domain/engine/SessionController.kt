@@ -14,7 +14,9 @@ import com.example.domain.model.C1Pillar
 class SessionController(
     private val queue: List<DailySessionBeat>,
     private val initialBeatIndex: Int = 0,
-    private val restoredCompletedBeatIds: Set<String> = emptySet()
+    private val restoredCompletedBeatIds: Set<String> = emptySet(),
+    /** Restored deliberate skips (Task 5) — never converted into completion/evidence. */
+    private val restoredSkippedBeatIds: Set<String> = emptySet()
 ) {
     /** Beats already completed in this session (restored + newly completed). */
     private val completedIds = mutableSetOf<String>()
@@ -22,8 +24,11 @@ class SessionController(
     private val skippedIds = mutableSetOf<String>()
 
     init {
-        val validRestored = restoredCompletedBeatIds.intersect(queue.map { it.id }.toSet())
-        completedIds.addAll(validRestored)
+        val validIds = queue.map { it.id }.toSet()
+        val validCompleted = restoredCompletedBeatIds.intersect(validIds)
+        completedIds.addAll(validCompleted)
+        // Skips restored only for beats that were not later completed.
+        skippedIds.addAll(restoredSkippedBeatIds.intersect(validIds) - validCompleted)
     }
 
     /** The beat that should be active right now, or null if none. */
@@ -40,6 +45,9 @@ class SessionController(
 
     /** Number of beats completed (evidence recorded). */
     val completedCount: Int get() = completedIds.size
+
+    /** Beats deliberately skipped (exposed for persistence; never counted as completed). */
+    val skippedBeatIds: Set<String> get() = skippedIds.toSet()
 
     /** Total beats in the queue. */
     val totalCount: Int get() = queue.size
@@ -90,6 +98,12 @@ class SessionController(
         skippedIds.add(current.id)
         return current
     }
+
+    /**
+     * Intentionally revisit a skipped beat so the learner can choose to do it
+     * later. Returns true when the beat was skipped and is now eligible again.
+     */
+    fun revisitSkippedBeat(id: String): Boolean = skippedIds.remove(id)
 
     /** The controller reason (hint text) for the active beat, if any. */
     fun activeBeatHint(): String? = activeBeat?.controllerReason?.takeIf { it.isNotBlank() }

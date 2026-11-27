@@ -369,7 +369,9 @@ class MainViewModel internal constructor(
     private val sessionProgressDataStore = application.sessionProgressDataStore
     private val draftsDataStore = application.draftsDataStore
     private val _sessionProgress = MutableStateFlow(
-        SessionResumePlanner.StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet())
+        SessionResumePlanner.StoredProgress(
+            epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet()
+        )
     )
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
@@ -495,7 +497,8 @@ class MainViewModel internal constructor(
                 _sessionProgress.value = SessionResumePlanner.StoredProgress(
                     epochDay = prefs[SessionProgressPrefs.EPOCH_DAY] ?: -1L,
                     queueSignature = prefs[SessionProgressPrefs.QUEUE_SIGNATURE] ?: "",
-                    completedBeatIds = prefs[SessionProgressPrefs.COMPLETED_BEAT_IDS].orEmpty().toSet()
+                    completedBeatIds = prefs[SessionProgressPrefs.COMPLETED_BEAT_IDS].orEmpty().toSet(),
+                    skippedBeatIds = prefs[SessionProgressPrefs.SKIPPED_BEAT_IDS].orEmpty().toSet()
                 )
             }
         }
@@ -1385,28 +1388,55 @@ class MainViewModel internal constructor(
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
     }
 
+    /** Skipped beats restored for the same day/queue (navigation only, no evidence). */
+    fun restorableSkippedBeatIds(): Set<String> {
+        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
+        val stored = _sessionProgress.value
+        return SessionResumePlanner.plan(stored, queue, localEpochDay()).skippedBeatIds
+    }
+
+    /** Persist a completed beat. Completion always clears any prior skip. */
     fun recordSessionBeatNavigated(beatId: String) {
+        persistSessionProgress(beatId = beatId, skipped = false)
+    }
+
+    /**
+     * Persist a deliberate skip (Task 5). Distinct from completion and never
+     * awards evidence. Stored under the same day/queue signature as completion.
+     */
+    fun recordSessionBeatSkipped(beatId: String) {
+        persistSessionProgress(beatId = beatId, skipped = true)
+    }
+
+    private fun persistSessionProgress(beatId: String, skipped: Boolean) {
         val queue = controlState.value?.dailySessionQueue ?: return
         if (queue.none { it.id == beatId }) return
         val signature = SessionResumePlanner.queueSignature(queue)
         val today = localEpochDay()
         val stored = _sessionProgress.value
-        val base = if (stored.epochDay == today && stored.queueSignature == signature) {
-            stored.completedBeatIds
+        val sameScope = stored.epochDay == today && stored.queueSignature == signature
+        val baseCompleted = if (sameScope) stored.completedBeatIds else emptySet()
+        val baseSkipped = if (sameScope) stored.skippedBeatIds else emptySet()
+        val updated = if (skipped) {
+            SessionResumePlanner.StoredProgress(
+                epochDay = today, queueSignature = signature,
+                completedBeatIds = baseCompleted - beatId,
+                skippedBeatIds = baseSkipped + beatId
+            )
         } else {
-            emptySet()
+            SessionResumePlanner.StoredProgress(
+                epochDay = today, queueSignature = signature,
+                completedBeatIds = baseCompleted + beatId,
+                skippedBeatIds = baseSkipped - beatId
+            )
         }
-        val updated = SessionResumePlanner.StoredProgress(
-            epochDay = today,
-            queueSignature = signature,
-            completedBeatIds = base + beatId
-        )
         _sessionProgress.value = updated
         viewModelScope.launch {
             sessionProgressDataStore.edit {
                 it[SessionProgressPrefs.EPOCH_DAY] = updated.epochDay
                 it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
                 it[SessionProgressPrefs.COMPLETED_BEAT_IDS] = updated.completedBeatIds
+                it[SessionProgressPrefs.SKIPPED_BEAT_IDS] = updated.skippedBeatIds
                 it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queue.size}"
             }
             com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
