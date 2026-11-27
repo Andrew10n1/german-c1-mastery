@@ -11,13 +11,25 @@ import org.json.JSONObject
 /** One assembly job consists of generation and an independent review request. */
 class ReviewedAuthenticLessonGenerator(private val client: AdaptiveGeminiJsonClient) : AuthenticLessonGenerator {
     override suspend fun generate(mission: AuthenticListeningMission, learnerBrief: String): Result<Map<String, String>> = try {
-        require(mission.transcriptDe.isNotBlank()) { "No grounding text for lesson assembly" }
+        // Honest listen-only grounding (Task 1): with no transcript, the
+        // repository supplies verified source metadata, curated listening tasks
+        // and collocation targets — never a fabricated episode transcript.
+        val groundingText = if (mission.transcriptOrigin == "NONE") {
+            listOfNotNull(
+                "Quelle: " + mission.sourceName + " · " + mission.title,
+                mission.listeningMissionDe.takeIf { it.isNotBlank() },
+                "Hörziele: " + mission.keyCollocationsToCatch.joinToString("; "),
+                "Verständnisaufgaben: " + mission.comprehensionProbes.joinToString("; ") { it.promptDe }
+            ).joinToString("\n")
+        } else mission.transcriptDe
+        require(groundingText.isNotBlank()) { "No grounding text for lesson assembly" }
         val source = JSONObject().put("title", mission.title)
             .put("publisher", mission.sourceName)
             .put("audioUrl", mission.audioUrl)
             .put("segmentStartSec", mission.segmentStartSec)
             .put("segmentEndSec", mission.segmentEndSec)
-            .put("repositoryContext", mission.transcriptDe.take(10000))
+            .put("transcriptOrigin", mission.transcriptOrigin)
+            .put("repositoryContext", groundingText.take(10000))
             .put("collocations", JSONArray(mission.keyCollocationsToCatch))
             .put("learnerContext", learnerBrief.take(4000))
         val raw = withTimeout(60_000L) {

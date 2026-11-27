@@ -39,7 +39,12 @@ class AuthenticLessonPersistenceTest {
         assertEquals(7, dao.stages(first.lessonId).size)
         assertEquals((0..6).toList(), dao.stages(first.lessonId).map { it.ordinal })
         assertEquals("SPEAKING", dao.stages(first.lessonId).first().skillId.uppercase())
-        assertTrue(dao.stages(first.lessonId)[1].payloadJson.contains("keine unabhängig verifizierte Medienabschrift"))
+        val inputPayload = dao.stages(first.lessonId)[1].payloadJson
+        assertTrue(
+            "Input stage must honestly label the source context (transcript vs listen-only metadata)",
+            inputPayload.contains("keine unabhängig verifizierte Medienabschrift") ||
+                inputPayload.contains("Kein Transkript verfügbar")
+        )
         val retainPayload = JSONObject(dao.stages(first.lessonId).last().payloadJson)
         assertEquals("", retainPayload.getString("contextDe"))
         assertTrue(retainPayload.getString("instructionDe").contains("frühere Antworten"))
