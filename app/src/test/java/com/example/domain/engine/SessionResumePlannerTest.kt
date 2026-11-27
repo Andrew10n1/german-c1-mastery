@@ -40,6 +40,36 @@ class SessionResumePlannerTest {
     }
 
     @Test
+    fun `same day and queue restores skipped beats without completion credit`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today,
+            queueSignature = signature,
+            completedBeatIds = setOf("b1"),
+            skippedBeatIds = setOf("b2", "stale")
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(setOf("b1"), plan.completedBeatIds)
+        assertEquals(setOf("b2"), plan.skippedBeatIds)
+        assertEquals(2, plan.pinnedBeatIndex)
+        assertFalse(plan.allCompleted)
+    }
+
+    @Test
+    fun `all skipped queue restores no active beat but not all completed`() {
+        val stored = SessionResumePlanner.StoredProgress(
+            epochDay = today,
+            queueSignature = signature,
+            completedBeatIds = emptySet(),
+            skippedBeatIds = queue.map { it.id }.toSet()
+        )
+        val plan = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(emptySet<String>(), plan.completedBeatIds)
+        assertEquals(setOf("b1", "b2", "b3"), plan.skippedBeatIds)
+        assertEquals(-1, plan.pinnedBeatIndex)
+        assertFalse(plan.allCompleted)
+    }
+
+    @Test
     fun `yesterdays progress is ignored even with same signature`() {
         val stored = SessionResumePlanner.StoredProgress(today - 1, signature, setOf("b1", "b2"))
         val plan = SessionResumePlanner.plan(stored, queue, today)
