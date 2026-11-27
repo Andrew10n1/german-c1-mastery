@@ -928,9 +928,13 @@ fun ProfileScreen(
                 }.getOrNull()
                 val result = FunnelLog.export(File(context.filesDir, "diagnostics"), target)
                 exportMessage = result.fold(
-                    {
-                        if (crashExport != null) it.appendText("\n")
-                        "Exportiert: ${it.absolutePath}"
+                    { exported ->
+                        // The crash report is part of the diagnostic evidence: append it
+                        // verbatim, not just a blank line (a previous version dropped it).
+                        if (crashExport != null) {
+                            exported.appendText("\n---\n" + crashExport)
+                        }
+                        "Exportiert: ${exported.absolutePath}"
                     },
                     { it.message ?: "Export fehlgeschlagen" }
                 )

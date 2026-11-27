@@ -152,6 +152,17 @@ fun SessionPlayerScreen(
     // Item 5: the audio is the hero — meter the real playback RMS from the
     // active MediaPlayer session while it plays, release with the screen.
     val context = LocalContext.current
+
+    // Diagnostic checkpoint: proves the session screen actually entered composition,
+    // so an export shows whether a reported "start closes the app" failure happens
+    // before or after navigation.
+    LaunchedEffect(Unit) {
+        com.example.diagnostics.FunnelLog.log(
+            java.io.File(context.filesDir, "diagnostics"),
+            com.example.diagnostics.FunnelLog.Events.SESSION_SCREEN_SHOWN,
+            mapOf("beats" to queue.size, "startIndex" to initialBeatIndex)
+        )
+    }
     DisposableEffect(audioController.audioSessionId) {
         val sessionId = audioController.audioSessionId
         if (sessionId != 0) {

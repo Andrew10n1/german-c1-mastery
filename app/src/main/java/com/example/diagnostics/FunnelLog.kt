@@ -22,6 +22,7 @@ object FunnelLog {
     object Events {
         const val APP_OPEN = "app_open"
         const val SESSION_STARTED = "session_started"
+        const val SESSION_SCREEN_SHOWN = "session_screen_shown"
         const val SESSION_COMPLETED = "session_completed"
         const val PAYWALL_SHOWN = "paywall_shown"
         const val PAYWALL_CTA_TAPPED = "paywall_cta_tapped"
