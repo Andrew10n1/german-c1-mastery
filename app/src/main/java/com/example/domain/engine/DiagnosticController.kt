@@ -3319,15 +3319,26 @@ class DiagnosticController(
                 scorePercent = score,
                 evidenceReliability = observation.confidence.coerceAtLeast(0.1f)
             )
+            val targetTier = PsychometricMathEngine.selectDifficultyTier(
+                mastery, sigma, existing.targetDifficultyTier
+            )
+            val sessionStreak = if (score >= 70) existing.recentStreak + 1 else 0
+            val correctEvidence = score >= 70
             existing.copy(
                 masteryScore = mastery,
                 confidenceSigma = sigma,
-                targetDifficultyTier = PsychometricMathEngine.selectDifficultyTier(
-                    mastery, sigma, existing.targetDifficultyTier
+                // Same challenge gate as the quiz path: a scored evidence session promotes the
+                // tier only after CHALLENGE_CHECK_STREAK consecutive strong sessions, at most
+                // one tier, and never demotes on strong evidence.
+                targetDifficultyTier = PsychometricMathEngine.gateTierMovement(
+                    currentTier = existing.targetDifficultyTier,
+                    targetTier = targetTier,
+                    recentStreak = sessionStreak,
+                    correctEvidence = correctEvidence
                 ),
                 attemptsCount = existing.attemptsCount + 1,
-                correctCount = existing.correctCount + if (score >= 70) 1 else 0,
-                recentStreak = if (score >= 70) existing.recentStreak + 1 else 0,
+                correctCount = existing.correctCount + if (correctEvidence) 1 else 0,
+                recentStreak = sessionStreak,
                 lastPracticedAt = now
             )
         }
@@ -4371,10 +4382,23 @@ class DiagnosticController(
             overallMastery = overallAvg,
             state = StrategyModePolicy.ModeState(
                 repairRequestSessions = oldConfig?.repairRequestSessions ?: 0,
-                recoverySessions = oldConfig?.recoverySessions ?: 0
+                recoverySessions = oldConfig?.recoverySessions ?: 0,
+                repairStuckSessions = oldConfig?.repairStuckSessions ?: 0
             )
         )
         val nextMode = modeDecision.mode
+        recordControllerDecision(
+            decisionType = "STRATEGY_MODE_EVALUATION",
+            selectedAction = nextMode.id,
+            rationale = "mastery=${modeDecision.diagnostics.masteryEstimate} " +
+                "accuracy=${modeDecision.diagnostics.observedAccuracy} " +
+                "windowAnswers=${modeDecision.diagnostics.windowAnswers} " +
+                "unresolvedMistakes=${modeDecision.diagnostics.unresolvedMistakes} " +
+                "requestsRepair=${modeDecision.diagnostics.requestsRepair} " +
+                "requestsSprint=${modeDecision.diagnostics.requestsSprint} " +
+                "requiresReassessment=${modeDecision.diagnostics.requiresReassessment}",
+            observationIds = emptyList()
+        )
 
         oldConfig?.let { cfg ->
             dao.upsertControllerConfig(
@@ -4382,7 +4406,8 @@ class DiagnosticController(
                     cfg.copy(
                         strategyModeId = nextMode.id,
                         repairRequestSessions = modeDecision.state.repairRequestSessions,
-                        recoverySessions = modeDecision.state.recoverySessions
+                        recoverySessions = modeDecision.state.recoverySessions,
+                        repairStuckSessions = modeDecision.state.repairStuckSessions
                     ),
                     xpGain = 35,
                     minutesGain = 2,

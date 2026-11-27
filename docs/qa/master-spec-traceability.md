@@ -529,3 +529,31 @@ Update rule: each row names the code path that proves it; on-device visual verif
   every session"); it asserts the request introduces or promotes a speaking beat instead.
 - **Verification:** `./gradlew :app:testDebugUnitTest --rerun-tasks` — 148 classes, 816 tests,
   0 failures, 0 errors.
+
+## 2026-11-27 — Challenge-gate bypass fix + repair-mode recalibration (Instinct)
+
+- **Tier challenge gate:** `computeBayesian3PlUpdate`'s `else -> targetTier` fallback let one
+  correct answer jump two tiers (2 → 4) below the 3-streak requirement, and could demote a
+  learner on a correct answer; the scored-evidence tier path (`DiagnosticController`) had no
+  gate at all. Both paths now route through `PsychometricMathEngine.gateTierMovement`
+  (streak ≥ 3 to promote, one tier max, no demotion on correct, ≤ one-tier drop on wrong).
+  Response speed is not an input to the gate.
+- **Repair recalibration (`StrategyModePolicy`):** entry is accuracy-led (window < 0.60) with
+  a two-signal mistake-list trigger (window < `ACCURACY_REPAIR_VETO` = 0.75 AND mastery <
+  `MASTERY_REPAIR_CEILING` = 72). Recovery: empty ledger earns 2 points/evaluation,
+  strong accuracy 1, mid-band holds; exit still needs 3 points (LEAVE_REPAIR_SESSIONS), so
+  persistence is kept. After 8 unrecovered evaluations `requiresReassessment` flags the plan
+  for difficulty/support re-grading instead of trapping the learner in the same loop.
+- **Diagnostics:** every evaluation persists a `STRATEGY_MODE_EVALUATION` decision record
+  (mastery, observed accuracy, window, unresolved mistakes, repair/sprint requests,
+  requiresReassessment) — the evidence base required before touching mastery or
+  `EXAM_SPRINT` thresholds, which are deliberately unchanged in this pass.
+- **Simulations extended to the AI/scored-evidence path:** `scoredEvidencePathClimbsGatedAndReachesExamSprint`
+  drives 40 scored sessions (no quiz answers) through `updateFromScoredEvidence` →
+  `gateTierMovement` and asserts gated climbing + EXAM_SPRINT arrival;
+  `highAccuracyLearnersSpendNoSessionsInRepair` guards the 83-95% profiles (4 × 5 seeds × 40
+  sessions) against whole-plan repair.
+- **Persistence:** Room schema 22 → 23 (`repairStuckSessions`), `MIGRATION_22_23`.
+- **Tests:** new `TierGateRegressionTest` (streaks 0-3, high-mastery/no-streak, speed
+  invariance, one-tier cap, scored grid); `StrategyModePolicyTest` updated to the
+  recalibrated semantics + 5 new cases.

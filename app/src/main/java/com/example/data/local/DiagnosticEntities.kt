@@ -237,7 +237,11 @@ data class ControllerConfigEntity(
     // consecutive recovered evaluations while in repair. Kept here so the mode survives
     // process death mid-gate instead of resetting the oscillation guard.
     val repairRequestSessions: Int = 0,
-    val recoverySessions: Int = 0
+    val recoverySessions: Int = 0,
+    // Consecutive evaluations in repair without a recovered one. At STUCK_REASSESS_SESSIONS
+    // the controller flags difficulty/support for reassessment instead of holding the same
+    // repair loop indefinitely.
+    val repairStuckSessions: Int = 0
 )
 
 @Entity(tableName = "daily_activity")

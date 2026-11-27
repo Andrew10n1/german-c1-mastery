@@ -11,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Random
+import kotlin.math.roundToInt
 
 /**
  * Robolectric-free simulations of the controller's pure decision pieces over many sessions.
@@ -377,6 +378,97 @@ class AdaptiveLoopSimulationTest {
         assertTrue(
             "SPEAKING=50 on 2 assessments must still be a gap: $strongButThin",
             strongButThin.averageScore == null || strongButThin.averageScore < SkillGapPlanner.TARGET_SCORE
+        )
+    }
+
+    /**
+     * The AI/scored-evidence path (updateFromScoredEvidence -> gateTierMovement), simulated
+     * over many sessions: a strong learner must climb, but only one tier per 3 consecutive
+     * strong sessions, never on speed, and the same evidence stream must carry the strategy
+     * mode to EXAM_SPRINT — the path quiz-only runs never exercised.
+     */
+    @Test
+    fun scoredEvidencePathClimbsGatedAndReachesExamSprint() {
+        val rnd = Random(13)
+        var mastery = 55f
+        var sigma = 0.55f
+        var tier = 2
+        var streak = 0
+        var mode = ControllerStrategyMode.PARETO_80_20
+        var modeState = StrategyModePolicy.ModeState()
+        var window = ArrayDeque<Boolean>()
+        var lastTier = tier
+        repeat(40) {
+            // A strong scored-evidence session (AI-graded at ~88%).
+            val correct = List(12) { rnd.nextDouble() < 0.88 }
+            window.addAll(correct); repeat(12) { if (window.size > 30) window.removeFirst() }
+            val score = (correct.count { it } * 100f / correct.size).roundToInt()
+            val (m, s) = PsychometricMathEngine.updateFromScoredEvidence(mastery, sigma, score, 0.9f)
+            mastery = m; sigma = s
+            streak = if (score >= 70) streak + 1 else 0
+            val rawTarget = PsychometricMathEngine.selectDifficultyTier(mastery, sigma, tier)
+            val before = tier
+            tier = PsychometricMathEngine.gateTierMovement(tier, rawTarget, streak, score >= 70)
+            assertTrue(
+                "tier jump $before -> $tier violates the one-tier cap",
+                tier in (before - 1)..(before + 1)
+            )
+            if (tier > before) {
+                assertTrue(
+                    "promotion needs 3 consecutive strong sessions, got $streak",
+                    streak >= PsychometricMathEngine.CHALLENGE_CHECK_STREAK
+                )
+            }
+            if (tier < before) assertEquals("strong evidence must not demote", true, score < 70)
+            lastTier = tier
+
+            val acc = window.count { it }.toFloat() / window.size
+            val d = StrategyModePolicy.next(mode, 0, acc, window.size, mastery * 100f, modeState)
+            mode = d.mode; modeState = d.state
+        }
+        assertTrue("a strong scored-evidence learner must climb above tier 2, got $lastTier", lastTier > 2)
+        assertTrue(
+            "sustained scored evidence at 88% must reach EXAM_SPRINT, got $mode " +
+                "(mastery=${mastery * 100f})",
+            mode == ControllerStrategyMode.EXAM_SPRINT
+        )
+    }
+
+    /**
+     * Tuning guard for the repair recalibration: synthetic learners with 83-95% accuracy
+     * (the profile that spent 50-65% of sessions in repair before) must now stay out of
+     * whole-plan repair entirely — their mistakes stay in normal review.
+     */
+    @Test
+    fun highAccuracyLearnersSpendNoSessionsInRepair() {
+        val failures = mutableListOf<String>()
+        for (trueAccuracy in listOf(0.83, 0.88, 0.92, 0.95)) {
+            for (seed in listOf(7L, 11L, 23L, 42L, 97L)) {
+                val rnd = Random(seed)
+                var mode = ControllerStrategyMode.PARETO_80_20
+                var state = StrategyModePolicy.ModeState()
+                val window = ArrayDeque<Boolean>()
+                var unresolved = 3
+                var repairSessions = 0
+                repeat(40) {
+                    val answers = List(12) { rnd.nextDouble() < trueAccuracy }
+                    answers.forEach { window.addLast(it); if (window.size > 30) window.removeFirst() }
+                    if (rnd.nextDouble() < 0.3) {
+                        unresolved = (unresolved + if (rnd.nextBoolean()) 1 else -1).coerceIn(3, 5)
+                    }
+                    val acc = window.count { it }.toFloat() / window.size
+                    val d = StrategyModePolicy.next(mode, unresolved, acc, window.size, 78f, state)
+                    mode = d.mode; state = d.state
+                    if (mode == ControllerStrategyMode.INTENSIVE_REPAIR) repairSessions++
+                }
+                if (repairSessions > 0) {
+                    failures += "accuracy=${trueAccuracy * 100}% (seed=$seed): $repairSessions/40 sessions in repair"
+                }
+            }
+        }
+        assertTrue(
+            "High-accuracy learners must not be trapped in repair:\n" + failures.joinToString("\n"),
+            failures.isEmpty()
         )
     }
 }

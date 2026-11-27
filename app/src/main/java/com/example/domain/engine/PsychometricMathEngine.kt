@@ -225,6 +225,31 @@ object PsychometricMathEngine {
      * Computes a full Bayesian 3PL + Response-Time IRT posterior update.
      * Uses response time as a secondary signal; it cannot establish automaticity on its own.
      */
+    /**
+     * The single tier-movement policy every promotion path must go through:
+     *  - Promotion requires [CHALLENGE_CHECK_STREAK] consecutive correct responses (challenge
+     *    check) and moves at most one tier — never a multi-tier jump, never on one lucky answer.
+     *  - A correct response is never demoted; an incorrect response drops at most one tier
+     *    toward the target.
+     *  - Response speed never grants or blocks promotion; only correctness, the streak and the
+     *    speed-invariant mastery target enter this decision.
+     */
+    fun gateTierMovement(
+        currentTier: Int,
+        targetTier: Int,
+        recentStreak: Int,
+        correctEvidence: Boolean
+    ): Int {
+        val current = currentTier.coerceIn(1, 4)
+        val target = targetTier.coerceIn(1, 4)
+        return when {
+            target > current ->
+                if (correctEvidence && recentStreak >= CHALLENGE_CHECK_STREAK) min(4, current + 1) else current
+            target < current && !correctEvidence -> max(1, current - 1)
+            else -> current
+        }
+    }
+
     fun computeBayesian3PlUpdate(
         priorMastery: Float,
         priorSigma: Float,
@@ -282,12 +307,7 @@ object PsychometricMathEngine {
         // CHALLENGE_CHECK_STREAK consecutive correct answers at the current tier (no single
         // lucky answer promotes). Response time never blocks or grants promotion; hesitant
         // correct answers surface through fluencySignal instead.
-        val challengeCheckPassed = isCorrect && recentStreak >= CHALLENGE_CHECK_STREAK
-        val adaptedTier = when {
-            challengeCheckPassed && targetTier > currentTier -> min(4, currentTier + 1)
-            !isCorrect && targetTier < currentTier -> max(1, currentTier - 1)
-            else -> targetTier
-        }
+        val adaptedTier = gateTierMovement(currentTier, targetTier, recentStreak, isCorrect)
 
         val fluencySignal = when (autoClass) {
             AutomaticityClassification.FAST_CORRECT_RESPONSE -> 1

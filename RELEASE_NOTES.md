@@ -1,5 +1,58 @@
 # German C1 Mastery — Release Notes
 
+## Unreleased (27 Nov 2026, third batch)
+
+### Challenge-gate bypass fixed + repair-mode recalibration
+
+**Tier challenge gate (`PsychometricMathEngine`):**
+- Fixed a bypass found at `46dcafc`: `computeBayesian3PlUpdate`'s fallback branch returned
+  `selectDifficultyTier`'s raw target whenever the challenge check failed, so one correct
+  answer could jump two tiers (2 → 4) with fewer than 3 consecutive correct answers — and
+  could even demote a learner who had just answered correctly. The scored-evidence path
+  (`DiagnosticController`, AI-evaluated sessions) had no gate at all.
+- New `gateTierMovement(currentTier, targetTier, recentStreak, correctEvidence)` is the
+  single tier-movement policy: promotion needs `CHALLENGE_CHECK_STREAK` (3) consecutive
+  correct responses and moves at most one tier; a correct answer is never demoted; an
+  incorrect answer drops at most one tier. Both promotion paths (quiz and scored evidence)
+  go through it; speed is not part of the gate signature and cannot grant or block
+  promotion (hesitant correct answers surface through `fluencySignal` only).
+
+**Repair-mode recalibration (`StrategyModePolicy`):**
+- Repair entry now uses accuracy as the primary signal: a rolling window below 60% requests
+  repair on its own; the open-mistake list can only pull the whole plan into repair when
+  the same window is below `ACCURACY_REPAIR_VETO` (0.75, one window-sd under the 83%
+  band) **and** the mastery estimate is below `MASTERY_REPAIR_CEILING` (72). The 83-95%
+  synthetic profiles that previously spent 50-65% of sessions in repair now stay in
+  normal review; their mistakes stay in individual review, not whole-plan repair.
+- Quicker, evidence-led recovery: a clean evaluation with an **empty** mistake ledger earns
+  2 recovery points (`EMPTY_LEDGER_RECOVERY_STEP`), so exit takes two clean evaluations;
+  strong accuracy (≥70%) earns a point even while a stale ledger is catching up; mid-band
+  holds. Persistence is kept — 3 recovery points (or 2 empty-ledger evaluations) are still
+  required, and one good session is never enough.
+- Stuck-learner reassessment: after 8 consecutive unrecovered evaluations in repair the
+  decision sets `requiresReassessment` (difficulty/support must be re-graded) instead of
+  holding the same repair loop indefinitely. The plan still holds repair for a genuinely
+  struggling learner — the flag is a signal to change the material, not an exit.
+- Every evaluation records a `STRATEGY_MODE_EVALUATION` controller decision (mastery,
+  observed accuracy, window size, unresolved mistakes, repair/sprint requests,
+  requiresReassessment) so future threshold changes to mastery or `EXAM_SPRINT` are made
+  against evidence, not intuition. The `EXAM_SPRINT` thresholds themselves are unchanged
+  pending that data.
+
+**Persistence:** Room schema 22 → 23 (`controller_config.repairStuckSessions`,
+`MIGRATION_22_23`).
+
+**Regression tests (permanent):**
+- `TierGateRegressionTest` — streaks 0/1/2/3, one-tier cap, no demotion on correct,
+  high-mastery/no-streak, speed invariance (identical answers at different speeds give
+  identical tier and mastery), scored-evidence grid over mastery × sigma × tier.
+- `StrategyModePolicyTest` — new: high-accuracy veto, mid-band requests, low-accuracy entry
+  with empty ledger, stuck-reassessment flag, diagnostics record; updated to the
+  recalibrated recovery semantics.
+- `AdaptiveLoopSimulationTest` — new: `scoredEvidencePathClimbsGatedAndReachesExamSprint`
+  (the AI/scored-evidence path, quiz-free, must climb gated and reach EXAM_SPRINT) and
+  `highAccuracyLearnersSpendNoSessionsInRepair` (4 accuracies × 5 seeds, 40 sessions each).
+
 ## Unreleased (27 Nov 2026, second batch)
 
 ### Focus Stage immersion — remaining premium items (of the 24-item list)

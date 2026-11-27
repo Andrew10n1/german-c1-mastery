@@ -61,27 +61,42 @@ class StrategyModePolicyTest {
     }
 
     @Test fun singleGoodSessionDoesNotExitRepair() {
-        val d = next(repair, 0, 0.85f)
+        // One recovery point (a non-empty ledger cleared at strong accuracy) is never
+        // enough to leave repair. An EMPTY ledger earns 2 points per clean evaluation —
+        // see emptyLedgerRecoversInTwoCleanEvaluations.
+        val d = next(repair, 1, 0.85f)
         assertEquals("One good session is never enough to leave repair", repair, d.mode)
         assertEquals(1, d.state.recoverySessions)
     }
 
-    @Test fun sustainedRecoveryExitsRepair() {
+    @Test fun emptyLedgerRecoversInTwoCleanEvaluations() {
+        // Quicker recovery when the mistake list is fully empty: each clean evaluation
+        // earns EMPTY_LEDGER_RECOVERY_STEP (2) points, so LEAVE_REPAIR_SESSIONS (3) is
+        // reached on the second one.
         val s1 = next(repair, 0, 0.85f)
+        assertEquals(repair, s1.mode)
         val s2 = next(repair, 0, 0.85f, state = s1.state)
-        val s3 = next(repair, 0, 0.85f, state = s2.state)
+        assertEquals(pareto, s2.mode)
+    }
+
+    @Test fun sustainedRecoveryExitsRepair() {
+        // A stale ledger (still 1 open mistake) earns 1 point per evaluation, so recovery
+        // takes the full LEAVE_REPAIR_SESSIONS evaluations.
+        val s1 = next(repair, 1, 0.85f)
+        val s2 = next(repair, 1, 0.85f, state = s1.state)
+        val s3 = next(repair, 1, 0.85f, state = s2.state)
         assertEquals(repair, s2.mode)
         assertEquals("Recovery must be sustained, not a single good session", pareto, s3.mode)
         assertEquals(ModeState(), s3.state)
     }
 
     @Test fun relapseDuringRecoveryResetsTheCounter() {
-        val s1 = next(repair, 0, 0.85f)
+        val s1 = next(repair, 1, 0.85f)
         // Relapse: mistakes spike again while recovering.
         val s2 = next(repair, 4, 0.55f, state = s1.state)
         assertEquals(repair, s2.mode)
         assertEquals("Recovery counter must restart after a relapse", 0, s2.state.recoverySessions)
-        val s3 = next(repair, 0, 0.85f, state = s2.state)
+        val s3 = next(repair, 1, 0.85f, state = s2.state)
         assertEquals(repair, s3.mode)
         assertEquals(1, s3.state.recoverySessions)
     }
@@ -105,5 +120,57 @@ class StrategyModePolicyTest {
         assertEquals(pareto, next(pareto, 0, 0.85f, answers = 10, mastery = 76f).mode)
         assertEquals(sprint, next(sprint, 0, 0.78f, mastery = 71f).mode)
         assertEquals(pareto, next(sprint, 0, 0.70f, mastery = 71f).mode)
+    }
+
+    @Test fun highAccuracyVetoesMistakeListRepair() {
+        // The recalibration: 83-95% accuracy learners with 3-5 open mistakes must stay in
+        // normal review — the open list is handled by review, not whole-plan repair.
+        for (acc in listOf(0.83f, 0.90f, 0.95f)) {
+            for (m in 3..5) {
+                val d = next(pareto, m, acc)
+                assertEquals("acc=$acc mistakes=$m must stay in normal review", pareto, d.mode)
+                assertEquals(0, d.state.repairRequestSessions)
+            }
+        }
+    }
+
+    @Test fun midAccuracyWithMistakesStillRequestsRepair() {
+        val d = next(pareto, 4, 0.70f)
+        assertEquals(pareto, d.mode)
+        assertEquals("mid-band accuracy cannot veto the mistake list", 1, d.state.repairRequestSessions)
+    }
+
+    @Test fun lowAccuracyRequestsRepairEvenWithEmptyMistakeList() {
+        val d = next(pareto, 0, 0.45f)
+        assertEquals(1, d.state.repairRequestSessions)
+        val second = next(pareto, 0, 0.45f, state = d.state)
+        assertEquals("persistent low accuracy is repair, mistakes or not", repair, second.mode)
+    }
+
+    @Test fun stuckLearnerIsFlaggedForReassessmentNotTrappedSilently() {
+        // A learner in repair who keeps failing: after STUCK_REASSESS_SESSIONS unrecovered
+        // evaluations the decision flags reassessment while the plan holds repair.
+        var state = next(pareto, 4, 0.55f).state
+        state = next(pareto, 4, 0.55f, state = state).state
+        var d = next(repair, 4, 0.55f, state = state)
+        repeat(StrategyModePolicy.STUCK_REASSESS_SESSIONS - 1) { i ->
+            d = next(repair, 4, 0.55f, state = d.state)
+            assertEquals(repair, d.mode)
+            assertEquals("flag must stay off before the threshold", false, d.diagnostics.requiresReassessment)
+        }
+        d = next(repair, 4, 0.55f, state = d.state)
+        assertEquals("plan holds repair for a genuinely struggling learner", repair, d.mode)
+        assertEquals(true, d.diagnostics.requiresReassessment)
+    }
+
+    @Test fun diagnosticsRecordTheDecisionInputs() {
+        val d = next(pareto, 3, 0.72f, answers = 25, mastery = 64f)
+        assertEquals(64f, d.diagnostics.masteryEstimate, 0.001f)
+        assertEquals(0.72f, d.diagnostics.observedAccuracy!!, 0.001f)
+        assertEquals(25, d.diagnostics.windowAnswers)
+        assertEquals(3, d.diagnostics.unresolvedMistakes)
+        assertEquals(true, d.diagnostics.requestsRepair)
+        assertEquals(false, d.diagnostics.requestsSprint)
+        assertEquals(false, d.diagnostics.requiresReassessment)
     }
 }
