@@ -24,7 +24,12 @@ data class Bayesian3PlPosterior(
     val updatedTier: Int,
     val fisherInformation: Float,
     val surpriseResidual: Float,
-    val automaticity: AutomaticityClassification
+    val automaticity: AutomaticityClassification,
+    /**
+     * Speed/hesitation signal decoupled from mastery: +1 fluent (fast correct), 0 moderate,
+     * -1 hesitant or impulsive. Drives fluency practice selection; never the mastery estimate.
+     */
+    val fluencySignal: Int
 )
 
 data class CustomSrsNextSchedule(
@@ -46,6 +51,9 @@ object PsychometricMathEngine {
 
     /** Chance level of a 4-option multiple-choice item (all banked quiz items have 4 options). */
     const val GUESSING_FLOOR = 0.25f
+
+    /** Consecutive correct answers at a tier required before difficulty is promoted. */
+    const val CHALLENGE_CHECK_STREAK = 3
 
     /**
      * Per-tier difficulty shifts (tiers 1..4) fitted from the learner's own answer log by
@@ -240,15 +248,17 @@ object PsychometricMathEngine {
         val sigmaTheta = (priorSigma / 22f).coerceIn(0.20f, 1.30f)
         val priorPrecision = 1f / (sigmaTheta * sigmaTheta)
 
-        // Response time is a secondary signal, not proof of automaticity or translation.
-        val rtWeight = when (autoClass) {
-            AutomaticityClassification.FAST_CORRECT_RESPONSE -> 1.24f
+        // Response time sharpens or softens confidence only. It never changes the mastery
+        // point estimate: a slow correct answer is still a correct answer and builds the
+        // same accuracy mastery as a fast one. Hesitation is routed to the fluency signal.
+        val precisionWeight = when (autoClass) {
+            AutomaticityClassification.FAST_CORRECT_RESPONSE -> 1.10f
             AutomaticityClassification.MODERATE_RESPONSE_TIME -> 1.00f
-            AutomaticityClassification.LONG_RESPONSE_TIME -> if (isCorrect) 0.62f else 1.12f
-            AutomaticityClassification.RAPID_INCORRECT_RESPONSE -> 0.72f
+            AutomaticityClassification.LONG_RESPONSE_TIME -> if (isCorrect) 0.92f else 1.00f
+            AutomaticityClassification.RAPID_INCORRECT_RESPONSE -> 0.90f
         }
 
-        val posteriorPrecision = priorPrecision + info * rtWeight
+        val posteriorPrecision = priorPrecision + info * precisionWeight
         val posteriorSigmaTheta = sqrt(1f / posteriorPrecision).coerceIn(0.20f, 1.25f)
 
         // Score gradient of 3PL log-likelihood: d/dtheta log L
@@ -258,18 +268,32 @@ object PsychometricMathEngine {
             -a * ((p - guessingFloorC) / (1f - guessingFloorC))
         }
 
-        val deltaTheta = (gradient / posteriorPrecision) * rtWeight
+        // Mastery update from correctness only: the point estimate is exactly
+        // speed-invariant — divide by the unweighted precision, not the RT-sharpened one.
+        // Speed only narrows/widens the reported uncertainty band.
+        val deltaTheta = gradient / (priorPrecision + info)
         val updatedTheta = (theta + deltaTheta).coerceIn(-1.6f, 2.25f)
         val updatedMastery = thetaToMastery(updatedTheta)
         val updatedSigma = (posteriorSigmaTheta * 22f).coerceIn(4.5f, 26f)
 
         val targetTier = selectDifficultyTier(updatedMastery, updatedSigma, currentTier)
+
+        // Difficulty promotion is a challenge check, not a speed contest: it needs
+        // CHALLENGE_CHECK_STREAK consecutive correct answers at the current tier (no single
+        // lucky answer promotes). Response time never blocks or grants promotion; hesitant
+        // correct answers surface through fluencySignal instead.
+        val challengeCheckPassed = isCorrect && recentStreak >= CHALLENGE_CHECK_STREAK
         val adaptedTier = when {
-            isCorrect && autoClass == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
-                recentStreak >= 1 && targetTier > currentTier -> min(4, currentTier + 1)
-            isCorrect && autoClass == AutomaticityClassification.LONG_RESPONSE_TIME -> currentTier
+            challengeCheckPassed && targetTier > currentTier -> min(4, currentTier + 1)
             !isCorrect && targetTier < currentTier -> max(1, currentTier - 1)
             else -> targetTier
+        }
+
+        val fluencySignal = when (autoClass) {
+            AutomaticityClassification.FAST_CORRECT_RESPONSE -> 1
+            AutomaticityClassification.MODERATE_RESPONSE_TIME -> 0
+            AutomaticityClassification.LONG_RESPONSE_TIME -> -1
+            AutomaticityClassification.RAPID_INCORRECT_RESPONSE -> -1
         }
 
         val actual = if (isCorrect) 1f else 0f
@@ -279,7 +303,8 @@ object PsychometricMathEngine {
             updatedTier = adaptedTier,
             fisherInformation = info,
             surpriseResidual = actual - p,
-            automaticity = autoClass
+            automaticity = autoClass,
+            fluencySignal = fluencySignal
         )
     }
 

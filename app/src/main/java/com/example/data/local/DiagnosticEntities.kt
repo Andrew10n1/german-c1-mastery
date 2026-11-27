@@ -232,7 +232,12 @@ data class ControllerConfigEntity(
     val totalXp: Int,
     val lastActiveEpochDay: Long,
     val diagnosticCalibrated: Boolean,
-    val selectedContextTrackId: String = "GENERAL"
+    val selectedContextTrackId: String = "GENERAL",
+    // StrategyModePolicy persistence counters: consecutive evaluations requesting repair /
+    // consecutive recovered evaluations while in repair. Kept here so the mode survives
+    // process death mid-gate instead of resetting the oscillation guard.
+    val repairRequestSessions: Int = 0,
+    val recoverySessions: Int = 0
 )
 
 @Entity(tableName = "daily_activity")

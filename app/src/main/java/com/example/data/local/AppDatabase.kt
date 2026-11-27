@@ -43,7 +43,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ContentAssetEntity::class,
         ContentAssetUsageEntity::class
     ],
-    version = 21,
+    version = 22,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -493,6 +493,13 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_21_22 = object : Migration(21, 22) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE controller_config ADD COLUMN repairRequestSessions INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE controller_config ADD COLUMN recoverySessions INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -511,7 +518,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_17_18,
             MIGRATION_18_19,
             MIGRATION_19_20,
-            MIGRATION_20_21
+            MIGRATION_20_21,
+            MIGRATION_21_22
         )
 
         fun getInstance(context: Context): AppDatabase {

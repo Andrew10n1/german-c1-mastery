@@ -58,51 +58,110 @@ class AdaptiveLoopSimulationTest {
         assertTrue("Steering stops once no skill is meaningfully behind (no endless drilling)", trained.size < 30)
     }
 
-    private fun naiveMode(unresolved: Int, sessionAcc: Float): ControllerStrategyMode =
-        if (unresolved >= 2 || sessionAcc < 0.62f) ControllerStrategyMode.INTENSIVE_REPAIR
-        else ControllerStrategyMode.PARETO_80_20
+    /**
+     * Repeatable multi-profile regression suite for strategy-mode stability. Each profile is
+     * a learner story run over several seeds and 40 simulated evaluations; failures are
+     * collected and reported per profile. Expectations are written here, independent of
+     * whatever the engine currently does.
+     */
+    private data class ModeProfile(
+        val id: String,
+        val trueAccuracy: Double,
+        val mistakeRange: IntRange,
+        val mastery: Float,
+        val expectRepair: Boolean,
+        val maxModeFlips: Int
+    )
 
-    @Test
-    fun strategyModeIsFarMoreStableThanTheOldSessionRule() {
-        var newFlips = 0
-        var oldFlips = 0
-        for (seed in 1..60) {
-            val rnd = Random(seed.toLong())
-            var mode = ControllerStrategyMode.PARETO_80_20
-            var oldMode = ControllerStrategyMode.PARETO_80_20
-            val window = ArrayDeque<Boolean>()
-            var unresolved = 1
-            // True ability ~70% correct with session-to-session noise (12 answers per session);
-            // open mistakes drift slowly between 0 and 2.
-            repeat(60) {
-                val sessionAnswers = List(12) { rnd.nextDouble() < 0.70 }
-                sessionAnswers.forEach { window.addLast(it); if (window.size > 30) window.removeFirst() }
-                if (rnd.nextDouble() < 0.3) unresolved = (unresolved + if (rnd.nextBoolean()) 1 else -1).coerceIn(0, 2)
-                val sessionAcc = sessionAnswers.count { it }.toFloat() / sessionAnswers.size
+    private val modeProfiles = listOf(
+        // Healthy learner who still makes mistakes: normal review, plan essentially static.
+        ModeProfile("healthy-with-mistakes", 0.78, 0..2, 68f, expectRepair = false, maxModeFlips = 1),
+        // Genuinely struggling: must end up in intensive repair, not oscillate.
+        ModeProfile("genuinely-struggling", 0.48, 2..4, 45f, expectRepair = true, maxModeFlips = 3),
+        // Relapse and recovery: repair, sustained recovery leaves it, relapse resets the counter.
+        ModeProfile("relapse-and-recovery", 0.72, 0..2, 62f, expectRepair = false, maxModeFlips = 4)
+    )
 
-                val old = naiveMode(unresolved, sessionAcc)
-                if (old != oldMode) oldFlips++
-                oldMode = old
-
-                val next = StrategyModePolicy.next(
-                    mode, unresolved, window.count { it }.toFloat() / window.size, window.size, 66f
+    private fun simulateProfile(profile: ModeProfile, seed: Long): Pair<Int, ControllerStrategyMode> {
+        val rnd = Random(seed)
+        var mode = ControllerStrategyMode.PARETO_80_20
+        var state = StrategyModePolicy.ModeState()
+        var flips = 0
+        val window = ArrayDeque<Boolean>()
+        var unresolved = 1
+        repeat(40) { i ->
+            val sessionAnswers = List(12) { rnd.nextDouble() < profile.trueAccuracy }
+            sessionAnswers.forEach { window.addLast(it); if (window.size > 30) window.removeFirst() }
+            if (rnd.nextDouble() < 0.3) {
+                unresolved = (unresolved + if (rnd.nextBoolean()) 1 else -1).coerceIn(
+                    profile.mistakeRange.first, profile.mistakeRange.last
                 )
-                if (next != mode) newFlips++
-                mode = next
             }
+            // The relapse profile turns genuinely bad in the middle third...
+            val trueAcc = if (profile.id == "relapse-and-recovery" && i in 12..24) 0.42 else profile.trueAccuracy
+            val relapseAnswers = if (trueAcc != profile.trueAccuracy) {
+                List(12) { rnd.nextDouble() < trueAcc }.also { window.addAll(it); repeat(12) { if (window.size > 30) window.removeFirst() } }
+            } else sessionAnswers
+
+            val decision = StrategyModePolicy.next(
+                mode, unresolved, relapseAnswers.count { it }.toFloat() / relapseAnswers.size,
+                relapseAnswers.size, profile.mastery, state
+            )
+            if (decision.mode != mode) flips++
+            mode = decision.mode
+            state = decision.state
         }
-        assertTrue("old=$oldFlips new=$newFlips", newFlips * 3 <= oldFlips)
+        return flips to mode
     }
 
     @Test
-    fun genuineDeclineStillTriggersRepairAndRecoveryLeavesIt() {
+    fun multiProfileModeSimulationMatchesExpectations() {
+        val failures = mutableListOf<String>()
+        for (profile in modeProfiles) {
+            for (seed in listOf(7L, 11L, 23L, 42L, 97L)) {
+                val (flips, finalMode) = simulateProfile(profile, seed)
+                val inRepairAtEnd = finalMode == ControllerStrategyMode.INTENSIVE_REPAIR
+                if (flips > profile.maxModeFlips) {
+                    failures += "${profile.id}(seed=$seed): $flips mode flips in 40 sessions (max ${profile.maxModeFlips}) — rapid switching"
+                }
+                if (profile.expectRepair && !inRepairAtEnd) {
+                    failures += "${profile.id}(seed=$seed): ended in $finalMode but sustained difficulty must hold repair"
+                }
+                if (!profile.expectRepair && inRepairAtEnd) {
+                    failures += "${profile.id}(seed=$seed): healthy learner ended in intensive repair"
+                }
+            }
+        }
+        assertTrue(
+            "Mode-stability failures:\n" + failures.joinToString("\n"),
+            failures.isEmpty()
+        )
+    }
+
+    @Test
+    fun strugglingLearnerEntersRepairAndSustainedRecoveryLeavesIt() {
+        // Persistence gate in: two consecutive requesting evaluations.
+        var state = StrategyModePolicy.ModeState()
         var mode = ControllerStrategyMode.PARETO_80_20
-        mode = StrategyModePolicy.next(mode, 1, 0.50f, 30, 60f)
+        val d1 = StrategyModePolicy.next(mode, 4, 0.48f, 30, 45f, state)
+        mode = d1.mode; state = d1.state
+        assertEquals("First bad evaluation alone must not enter repair", ControllerStrategyMode.PARETO_80_20, mode)
+        val d2 = StrategyModePolicy.next(mode, 4, 0.48f, 30, 45f, state)
+        mode = d2.mode; state = d2.state
         assertEquals(ControllerStrategyMode.INTENSIVE_REPAIR, mode)
-        mode = StrategyModePolicy.next(mode, 1, 0.66f, 30, 60f)
+
+        // Recovery gate out: 0.66 is not yet recovered, one good session is not enough...
+        val d3 = StrategyModePolicy.next(mode, 1, 0.66f, 30, 55f, state)
+        mode = d3.mode; state = d3.state
         assertEquals("66% is not yet recovered", ControllerStrategyMode.INTENSIVE_REPAIR, mode)
-        mode = StrategyModePolicy.next(mode, 0, 0.78f, 30, 62f)
-        assertEquals(ControllerStrategyMode.PARETO_80_20, mode)
+        val d4 = StrategyModePolicy.next(mode, 0, 0.78f, 30, 58f, state)
+        mode = d4.mode; state = d4.state
+        assertEquals("One good session must not exit repair", ControllerStrategyMode.INTENSIVE_REPAIR, mode)
+        // ...but sustained recovery does.
+        val d5 = StrategyModePolicy.next(mode, 0, 0.78f, 30, 62f, state)
+        mode = d5.mode; state = d5.state
+        val d6 = StrategyModePolicy.next(mode, 0, 0.80f, 30, 64f, state)
+        assertEquals("Sustained recovery must exit repair", ControllerStrategyMode.PARETO_80_20, d6.mode)
     }
 
     @Test

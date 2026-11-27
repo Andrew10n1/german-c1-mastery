@@ -3017,7 +3017,11 @@ class DiagnosticController(
             dao.getControllerConfigOnce()?.let { cfg ->
                 dao.upsertControllerConfig(
                     // Generating content is not practice or assessment evidence.
-                    cfg.copy(strategyModeId = plan.recommendedStrategy.id)
+                    cfg.copy(
+                        strategyModeId = plan.recommendedStrategy.id,
+                        repairRequestSessions = 0,
+                        recoverySessions = 0
+                    )
                 )
             }
 
@@ -4359,18 +4363,27 @@ class DiagnosticController(
         val rollingLogs = dao.getRecentLogsOnce().take(30)
         val rollingAcc = rollingLogs.takeIf { it.isNotEmpty() }
             ?.let { l -> l.count { it.isCorrect }.toFloat() / l.size }
-        val nextMode = StrategyModePolicy.next(
+        val modeDecision = StrategyModePolicy.next(
             previous = prevMode,
             unresolvedMistakes = unresolvedCount,
             rollingAccuracy = rollingAcc,
             rollingAnswers = rollingLogs.size,
-            overallMastery = overallAvg
+            overallMastery = overallAvg,
+            state = StrategyModePolicy.ModeState(
+                repairRequestSessions = oldConfig?.repairRequestSessions ?: 0,
+                recoverySessions = oldConfig?.recoverySessions ?: 0
+            )
         )
+        val nextMode = modeDecision.mode
 
         oldConfig?.let { cfg ->
             dao.upsertControllerConfig(
                 updateDailyActivity(
-                    cfg.copy(strategyModeId = nextMode.id),
+                    cfg.copy(
+                        strategyModeId = nextMode.id,
+                        repairRequestSessions = modeDecision.state.repairRequestSessions,
+                        recoverySessions = modeDecision.state.recoverySessions
+                    ),
                     xpGain = 35,
                     minutesGain = 2,
                     calibrated = true
@@ -4529,7 +4542,15 @@ class DiagnosticController(
 
     suspend fun updateStrategyMode(mode: ControllerStrategyMode) {
         ensureInitialized()
-        dao.getControllerConfigOnce()?.let { dao.upsertControllerConfig(it.copy(strategyModeId = mode.id)) }
+        dao.getControllerConfigOnce()?.let {
+            dao.upsertControllerConfig(
+                it.copy(
+                    strategyModeId = mode.id,
+                    repairRequestSessions = 0,
+                    recoverySessions = 0
+                )
+            )
+        }
     }
 
     suspend fun updateDailyGoal(minutes: Int) {

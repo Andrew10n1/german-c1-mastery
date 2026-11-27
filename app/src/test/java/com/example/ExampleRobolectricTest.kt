@@ -563,8 +563,19 @@ class ExampleRobolectricTest {
         )
         assertEquals(AutomaticityClassification.FAST_CORRECT_RESPONSE, fastPosterior.automaticity)
         assertEquals(AutomaticityClassification.LONG_RESPONSE_TIME, slowTranslatedPosterior.automaticity)
-        assertTrue(fastPosterior.updatedMastery > slowTranslatedPosterior.updatedMastery)
-        assertTrue(fastPosterior.updatedSigma < slowTranslatedPosterior.updatedSigma)
+        // Correctness and speed are decoupled: a slow correct answer is the same accuracy
+        // evidence as a fast one. Speed only changes confidence and the fluency signal.
+        assertEquals(
+            "Slow correct answers must build the same accuracy mastery as fast ones",
+            fastPosterior.updatedMastery,
+            slowTranslatedPosterior.updatedMastery
+        )
+        assertTrue(
+            "Speed still sharpens confidence",
+            fastPosterior.updatedSigma < slowTranslatedPosterior.updatedSigma
+        )
+        assertEquals(1, fastPosterior.fluencySignal)
+        assertEquals(-1, slowTranslatedPosterior.fluencySignal)
 
         // 2. Verify the local power-law scheduler's retention at its stability parameter.
         val now = System.currentTimeMillis()
