@@ -100,6 +100,20 @@ object StintSequenceOptimizer {
         val pillarMap = snapshots.associateBy { it.pillar }
         val candidates = mutableListOf<DailySessionBeat>()
 
+        // Interest-aware content selection is separate from the skill-adaptation
+        // inputs above. Trusted sources are ranked by learner topics, then rotated
+        // deterministically among equally scored candidates.
+        val topicEngine = TopicInterestEngine()
+        val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
+        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
+        val listeningCandidateTexts = authenticListeningMissions.map {
+            "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
+        }
+        val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
+            ?.let { readingPassages[it] }
+        val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
+            ?.let { authenticListeningMissions[it] }
+
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
         val productionTask = adaptiveTask?.takeIf {
             it.skillId == C1SkillDomain.SPEAKING.id || it.skillId == C1SkillDomain.WRITING.id
@@ -1037,20 +1051,11 @@ object StintSequenceOptimizer {
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 
-        // Select authentic source candidates by declared topic interests, while preserving
-        // rotation among ties and an exploration floor when no interest matches.
-        // Interests influence content selection only, never learner-skill diagnosis.
-        val topicEngine = TopicInterestEngine()
-        val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
-        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
-        val listeningCandidateTexts = authenticListeningMissions.map {
-            "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
-        }
-        val selectedPassageIndex = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
-        val selectedMissionIndex = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
-        val selectedPassage = selectedPassageIndex?.let { readingPassages[it] }
-        val selectedMission = selectedMissionIndex?.let { authenticListeningMissions[it] }
-
+        // Candidate beats already carry the interest-ranked sources chosen above.
+        // Resolve the anchor from those concrete sources rather than inventing a
+        // separate source identity that the player queue cannot actually contain.
+        val selectedPassage = ordered.firstNotNullOfOrNull { it.readingPassage }
+        val selectedMission = ordered.firstNotNullOfOrNull { it.authenticListeningMission }
         // Choose one anchor by the session focus. A listening-focused session uses
         // authentic audio; otherwise the reading source leads, with honest fallback.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
@@ -1059,7 +1064,7 @@ object StintSequenceOptimizer {
             else -> selectedPassage
         }
         val anchorMission = when {
-            prefersListening -> selectedMission ?: selectedMission?.takeIf { anchorPassage == null }
+            prefersListening -> selectedMission
             anchorPassage == null -> selectedMission
             else -> null
         }
