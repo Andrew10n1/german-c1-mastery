@@ -42,7 +42,9 @@ object VideoTranscriptIngestion {
         val relatedSkills: Set<C1SkillDomain>,
         val noticeDe: String?,
         val captionTrackUrl: String?,
-        val transcriptVtt: String?
+        val transcriptVtt: String?,
+        /** Optional permitted direct media URL for native playback; null when only a page exists. */
+        val directVideoUrl: String? = null
     ) {
         companion object {
             fun fromJson(o: JSONObject): CuratedVideoEntry = CuratedVideoEntry(
@@ -59,7 +61,9 @@ object VideoTranscriptIngestion {
                 captionTrackUrl = if (o.isNull("captionTrackUrl")) null
                     else o.optString("captionTrackUrl").takeIf { it.isNotBlank() },
                 transcriptVtt = if (o.isNull("transcriptVtt")) null
-                    else o.optString("transcriptVtt").takeIf { it.isNotBlank() }
+                    else o.optString("transcriptVtt").takeIf { it.isNotBlank() },
+                directVideoUrl = if (o.isNull("directVideoUrl")) null
+                    else o.optString("directVideoUrl").takeIf { it.isNotBlank() }
             )
         }
     }

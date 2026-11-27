@@ -1,0 +1,107 @@
+package com.example.domain.engine
+
+import java.net.URI
+
+/**
+ * Source-specific video playback policy (Task 3).
+ *
+ * We never fabricate media availability. A provider either exposes a direct,
+ * permitted HTTPS media URL (native playback), an authorised embeddable page
+ * (publisher-controlled playback inside the app), or nothing we may play
+ * (honest external fallback). Caption/transcript availability is a separate,
+ * explicitly reported signal — the abridged study transcript comes only from
+ * the reviewed curated bank, never from scraping a player.
+ *
+ * Pure JVM logic (no Android types) so the full source matrix is unit-testable.
+ */
+object VideoSourcePolicy {
+
+    enum class PlaybackMode {
+        /** Direct permitted HTTPS media; in-app native player. */
+        NATIVE_DIRECT,
+        /** Approved publisher page; playback controlled by the provider embed. */
+        PUBLISHER_EMBED,
+        /** No permitted in-app playback; external source link only. */
+        EXTERNAL_FALLBACK
+    }
+
+    data class Decision(
+        val mode: PlaybackMode,
+        val playbackUrl: String?,
+        val reasonDe: String,
+        val nativeControlsAvailable: Boolean
+    )
+
+    private val APPROVED_EMBED_HOSTS = setOf(
+        "deutschlandfunkkultur.de", "swr.de", "dw.com", "zdf.de",
+        "podigee.io", "youtube-nocookie.com", "ardmediathek.de", "srf.ch"
+    )
+
+    private val APPROVED_DIRECT_MEDIA_HOSTS = setOf(
+        "zdf.de", "utstreaming.zdf.de", "ard-mcdn.de", "swr.de",
+        "dw.com", "podigee-cdn.net", "deutschlandfunk.de"
+    )
+
+    private fun parseHttps(raw: String): URI? {
+        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
+        if (!uri.scheme.equals("https", ignoreCase = true)) return null
+        if (uri.rawUserInfo != null || (uri.port != -1 && uri.port != 443)) return null
+        return uri.takeIf { !it.host.isNullOrBlank() }
+    }
+
+    private fun hostMatches(host: String?, allowed: Set<String>): Boolean {
+        if (host.isNullOrBlank()) return false
+        val normalized = host.lowercase().trimEnd('.')
+        return allowed.any { normalized == it || normalized.endsWith(".$it") }
+    }
+
+    /** Decide how a video resource may be played, with an honest reason. */
+    fun decide(
+        resourceUrl: String,
+        directVideoUrl: String? = null,
+        allowEmbed: Boolean = true
+    ): Decision {
+        val direct = directVideoUrl?.takeIf { it.isNotBlank() }?.let { parseHttps(it) }
+        if (direct != null && direct.path?.endsWithMediaPath() == true &&
+            hostMatches(direct.host, APPROVED_DIRECT_MEDIA_HOSTS)
+        ) {
+            return Decision(
+                PlaybackMode.NATIVE_DIRECT, direct.toString(),
+                "Direktes, freigegebenes Medienfile – Wiedergabe mit nativen Steuerungen in der App.",
+                nativeControlsAvailable = true
+            )
+        }
+        val page = parseHttps(resourceUrl)
+        if (allowEmbed && page != null && hostMatches(page.host, APPROVED_EMBED_HOSTS)) {
+            return Decision(
+                PlaybackMode.PUBLISHER_EMBED, page.toString(),
+                "Wiedergabe im eingebetteten Anbieter-Player. Steuerungen und Untertitel liegen beim Anbieter; die App bietet Vollbild und Quellenlink.",
+                nativeControlsAvailable = false
+            )
+        }
+        return Decision(
+            PlaybackMode.EXTERNAL_FALLBACK, null,
+            "Für diese Quelle ist keine erlaubte In-App-Wiedergabe verfügbar. Bitte beim Anbieter öffnen.",
+            nativeControlsAvailable = false
+        )
+    }
+
+    private fun String.endsWithMediaPath(): Boolean =
+        substringBefore('?').substringBefore('#').lowercase().let { path ->
+            path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".m4v") || path.endsWith(".mp3")
+        }
+
+    /**
+     * Truthful caption label. Only a served, reviewed study transcript may be
+     * described as available for tap-to-practice; auto or metadata-only tracks
+     * are explicitly not study captions.
+     */
+    fun captionLabel(outcome: VideoTranscriptIngestion.StudyOutcome): String = when (outcome) {
+        is VideoTranscriptIngestion.StudyOutcome.Served -> "Geprüftes Transkript · Wörter antippbar"
+        is VideoTranscriptIngestion.StudyOutcome.NotServed -> when (outcome.review) {
+            VideoTranscriptIngestion.ReviewState.AUTO_FETCHED -> "Auto-Untertitel ungeprüft · nicht als Lerntext"
+            VideoTranscriptIngestion.ReviewState.METADATA_ONLY -> "Kein geprüftes Transkript verfügbar"
+            VideoTranscriptIngestion.ReviewState.REVIEWED -> "Transkript in dieser Version nicht lesbar"
+        }
+    }
+}

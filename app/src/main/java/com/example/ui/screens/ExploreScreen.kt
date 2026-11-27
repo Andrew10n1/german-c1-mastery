@@ -77,6 +77,7 @@ import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.PublisherMediaPage
+import com.example.ui.components.VideoLearningPlayer
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.resource.ResourceFilters
 import com.example.data.resource.ResourceVerificationState
@@ -633,11 +634,22 @@ private fun ResourceStudyCard(
             Text("${resource.sourceName} · ${resource.format.name}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             Spacer(Modifier.height(DsSpace.lg))
 
+            // Tier-1 video transcripts are curated and reviewed at curation time,
+            // never scraped at runtime. The immersive player reports caption
+            // availability truthfully and offers tap-to-vocabulary only for a
+            // reviewed track.
+            val videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
+                val context = LocalContext.current
+                remember(resource.url) { VideoTranscriptRepository.outcomeFor(context, resource) }
+            } else null
             if (resource.format == GermanResourceFormat.VIDEO) {
-                PublisherMediaPage(
-                    url = resource.url,
+                VideoLearningPlayer(
+                    resourceUrl = resource.url,
                     title = resource.title,
-                    height = 260
+                    transcriptOutcome = videoOutcome,
+                    onWordTapped = { word, sentence -> onWordTapped(word, sentence, resource.title, resource.url) },
+                    onOpenOriginal = onOpenOriginal,
+                    modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(DsSpace.lg))
             }
@@ -676,62 +688,6 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.lg))
             }
 
-            // Tier-1 video transcripts: caption tracks are fetched and reviewed at
-            // curation time (scripts/fetch_video_captions.py), never scraped at
-            // runtime. Only reviewed tracks are served for tap-to-practice;
-            // auto and metadata-only states report honestly why not.
-            val videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
-                val context = LocalContext.current
-                remember(resource.url) { VideoTranscriptRepository.outcomeFor(context, resource) }
-            } else null
-            videoOutcome?.let { outcome ->
-                when (outcome) {
-                    is VideoTranscriptIngestion.StudyOutcome.Served -> {
-                        Text(
-                            "GEPRÜFTES VIDEO-TRANSKRIPT · TIPPE EIN WORT",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
-                        )
-                        Spacer(Modifier.height(DsSpace.xs))
-                        DsPill(text = outcome.study.badgeDe, mood = DsMood.PRIMARY)
-                        Spacer(Modifier.height(DsSpace.sm))
-                        DsCard {
-                            outcome.study.transcript.cues.forEach { cue ->
-                                Row(
-                                    modifier = Modifier.padding(vertical = 2.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    cue.startMs?.let { ms ->
-                                        Text(
-                                            "%d:%02d".format(ms / 60000, (ms % 60000) / 1000),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = palette.textSecondary
-                                        )
-                                    }
-                                    TappableGermanText(text = cue.text, onWordTapped = tap)
-                                }
-                            }
-                        }
-                        Spacer(Modifier.height(DsSpace.lg))
-                    }
-                    is VideoTranscriptIngestion.StudyOutcome.NotServed -> {
-                        Text(
-                            "VIDEO-TRANSKRIPT",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
-                        )
-                        Spacer(Modifier.height(DsSpace.xs))
-                        DsPill(text = outcome.review.badgeDe, mood = DsMood.NEUTRAL)
-                        Spacer(Modifier.height(DsSpace.xs))
-                        Text(
-                            outcome.reasonDe,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                        Spacer(Modifier.height(DsSpace.lg))
-                    }
-                }
-            }
             if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(

@@ -1033,10 +1033,14 @@ internal fun renderVisualLessonBeat(
                 }
             }
             video?.let {
-                PublisherMediaPage(
-                    url = it.url,
+                com.example.ui.components.VideoLearningPlayer(
+                    resourceUrl = it.url,
                     title = it.title,
-                    height = 260
+                    onWordTapped = { word, sentence ->
+                        onWordTapped(word, sentence, it.title, it.url)
+                    },
+                    onOpenOriginal = { uriHandler.openUri(it.url) },
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
             if (video != null && video.quiz.isNotEmpty()) {
