@@ -1,0 +1,50 @@
+# Visual Learning and Premium UX Acceptance
+
+This is a mandatory acceptance gate for every user-facing learning screen, activity, and significant UI change. It supplements—not replaces—behavioral acceptance and test evidence.
+
+## Product requirement
+
+Ä is a **premium, visual-first German learning experience**. Visual teaching, distinctive art direction, graphics, interaction, motion, and feel are product capabilities, not decorative polish. The visual quality must be sustained in actual use, not limited to showcase screenshots.
+
+## Visual learning
+
+- Use visual representations when they materially improve understanding, recall, comparison, pattern recognition, or application.
+- Select the right graphic for the learning objective: grammar diagrams, sentence architecture, transformations, timelines, comparison layouts, semantic maps, concept relationships, illustrated situations, infographics, charts, audio-linked graphics, or interactive models.
+- Every graphic has a clear learning purpose, is accurate and readable, and is integrated into the lesson. Decorative filler does not count.
+- Visuals complement authentic context, retrieval, independent production, feedback, and transfer; they do not replace them.
+
+## Art direction and UI
+
+- Use Ä's documented design system and four dark accent themes consistently.
+- Material 3 is a technical component foundation, not the final art direction.
+- Screen composition, hierarchy, typography, spacing, density, imagery, contrast, iconography, and color must be deliberate and recognizable.
+- Each activity has its own interface and interaction model. Do not force reading, listening, speaking, writing, grammar, vocabulary, story, retrieval, and feedback into a single generic template.
+- Avoid repetitive card grids, nested cards, dashboard overload, arbitrary gradients, meaningless stats, filler graphics, generic AI-app layouts, and unnecessary decoration.
+- One dominant focus and at most one primary action per screen, unless the task's interaction model genuinely requires otherwise.
+- Motion is purposeful, restrained, responsive, and non-obstructive. Respect accessibility and avoid animation during focused reading unless explicitly needed.
+- Include and inspect relevant states: default, selection, reveal, correct/incorrect, hint, loading, processing, success, empty, error, disabled, resume, and interruption.
+
+## Acceptance checklist
+
+- [ ] Clear purpose and visual hierarchy; dominant focus is obvious.
+- [ ] Design is distinctive, intentional, and aligned with Ä's identity, not generic.
+- [ ] Layout is designed for this activity, not copied without justification.
+- [ ] Meaningful, accurate, high-quality visual teaching is used where it adds value.
+- [ ] Typography, spacing, alignment, contrast, density, and readability are reviewed.
+- [ ] Interaction states and feedback are complete and coherent.
+- [ ] Transitions and motion feel polished and purposeful.
+- [ ] Supported screen sizes, font scaling, dark themes, and accessibility are considered.
+- [ ] No clipping, overflow, awkward whitespace, or visual clutter.
+- [ ] Rendered screenshots/visual evidence at realistic dimensions have been inspected where feasible.
+- [ ] The complete user journey is cohesive, not just isolated screens.
+
+## Status reporting
+
+Report visual acceptance independently of functional acceptance:
+
+- **Visual verified:** rendered evidence inspected and checklist passed.
+- **Implemented, not visually verified:** code exists but realistic rendered evidence was not inspected.
+- **Visual issues found:** list concrete defects and remediation.
+- **Blocked:** state the blocker and what remains unverified.
+
+A screen that works but fails visual acceptance is not product-complete. Never mark it done based only on compilation, tests, source inspection, or the existence of UI components.
