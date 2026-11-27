@@ -5,6 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 
 /**
@@ -24,8 +25,8 @@ object RemoteDiagnostics {
 
     /** Diagnostics must never be sent over cleartext HTTP or credential-bearing URLs. */
     internal fun isSecureEndpoint(endpoint: String): Boolean {
-        val parsed = runCatching { URL(endpoint) }.getOrNull() ?: return false
-        return parsed.protocol.equals("https", ignoreCase = true) &&
+        val parsed = runCatching { URI(endpoint) }.getOrNull() ?: return false
+        return parsed.scheme.equals("https", ignoreCase = true) &&
             parsed.host.isNotBlank() &&
             parsed.userInfo == null
     }
