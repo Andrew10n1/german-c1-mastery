@@ -729,6 +729,11 @@ fun GermanC1AppRoot(
                             onEvaluateWriting = { text, topic, isRevision, previous ->
                                 viewModel.evaluateWriting(text, topic, isRevision, previous)
                             },
+                            onRetryWriting = { topic ->
+                                // Re-evaluate the kept draft: the ViewModel holds the last
+                                // submitted text for exactly this retry path.
+                                viewModel.retryLastWritingEvaluation(topic ?: "")
+                            },
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {

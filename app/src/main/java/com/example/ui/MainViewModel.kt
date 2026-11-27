@@ -132,7 +132,9 @@ sealed interface WritingEvalUiState {
         val roundNumber: Int = 1,
         val isRevision: Boolean = false
     ) : WritingEvalUiState
-    data class Error(val message: String) : WritingEvalUiState
+    /** Assessment failed and the learner's text was NOT lost: the draft is kept so
+     *  the same text can be resubmitted without retyping (AI-failure surfacing, §17). */
+    data class Error(val message: String, val canRetry: Boolean = false, val retryTopic: String? = null) : WritingEvalUiState
 }
 
 sealed interface NaturalnessCoachUiState {
@@ -800,6 +802,10 @@ class MainViewModel internal constructor(
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
     /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
     private var currentWritingPromptId: String? = null
+
+    /** Last submitted writing draft and its topic, kept so a failed AI
+     *  evaluation can be retried without the learner retyping the text. */
+    private var lastWritingDraft: Pair<String, String>? = null
     /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
     private var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
 
@@ -1816,24 +1822,37 @@ class MainViewModel internal constructor(
         response: String,
         onResult: (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit
     ) {
+        val delayedRecall = contextId == "vocab-delayed-recall"
+        val recall = contextId == "vocab-recall" || delayedRecall
+        if (delayedRecall) {
+            val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
+            viewModelScope.launch {
+                val lastSeen = draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
+                if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
+                        maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
+                    onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
+                    return@launch
+                }
+                runVocabularyAssessment(card, contextId, response, recall = recall, delayedRecall = delayedRecall, onResult = onResult)
+            }
+            return
+        }
+        runVocabularyAssessment(card, contextId, response, recall = recall, delayedRecall = false, onResult = onResult)
+    }
+
+    private fun runVocabularyAssessment(
+        card: C1VocabCard,
+        contextId: String,
+        response: String,
+        recall: Boolean,
+        delayedRecall: Boolean,
+        onResult: (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit
+    ) {
         val contexts = mapOf(
             "vocab-context-0" to "Erkläre einem Kollegen eine begründete Entscheidung im Arbeitsalltag.",
             "vocab-context-1" to "Widersprich in einer öffentlichen Diskussion höflich einer verallgemeinerten Behauptung.",
             "vocab-context-2" to "Erkläre einem Freund eine unerwartete Änderung eines gemeinsamen Plans."
         )
-        val delayedRecall = contextId == "vocab-delayed-recall"
-        val recall = contextId == "vocab-recall" || delayedRecall
-        if (delayedRecall) {
-            val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
-            val lastSeen = kotlinx.coroutines.runBlocking {
-                draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
-            }
-            if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
-                    maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
-                onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
-                return
-            }
-        }
         val context = if (recall) "Verdeckter Abruf aus der Bedeutung: " + card.meaningEn else contexts[contextId]
         if (context == null || response.isBlank()) {
             onResult(Result.failure(IllegalArgumentException("Keine bewertbare Antwort oder ungültiger Kontext.")))
@@ -2351,6 +2370,16 @@ class MainViewModel internal constructor(
         }
     }
 
+    /**
+     * Retry path for a failed AI writing evaluation: re-runs assessment on the
+     * kept draft so the learner does not retype their text. No-op when there is
+     * nothing to retry (e.g. process death).
+     */
+    fun retryLastWritingEvaluation(topic: String) {
+        val draft = lastWritingDraft ?: return
+        evaluateWriting(draft.first, topic.ifBlank { draft.second }, isRevision = false, previousDraft = null)
+    }
+
     fun evaluateWriting(userText: String, topic: String, isRevision: Boolean = false, previousDraft: String? = null) {
         val state = controlState.value ?: return
         if (userText.isBlank()) {
@@ -2362,6 +2391,7 @@ class MainViewModel internal constructor(
             currentWritingPromptId = topic
             currentWritingRevisionRound = null
         }
+        lastWritingDraft = userText.trim() to topic
         viewModelScope.launch {
             _writingState.value = WritingEvalUiState.Loading
             val adaptivePrompt = com.example.domain.model.AdaptiveProductionPrompt(
@@ -2419,7 +2449,9 @@ class MainViewModel internal constructor(
                             rawFailure = err.localizedMessage ?: "AI revision assessment failed"
                         )
                         _writingState.value = WritingEvalUiState.Error(
-                            err.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden."
+                            err.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
+                            canRetry = true,
+                            retryTopic = topic
                         )
                     }
                 )
@@ -2459,7 +2491,9 @@ class MainViewModel internal constructor(
                         rawFailure = err.localizedMessage ?: "AI assessment failed"
                     )
                     _writingState.value = WritingEvalUiState.Error(
-                        err.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden."
+                        err.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                        canRetry = true,
+                        retryTopic = topic
                     )
                 }
             )

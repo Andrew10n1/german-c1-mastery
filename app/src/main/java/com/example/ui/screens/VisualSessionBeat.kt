@@ -1584,6 +1584,7 @@ private fun renderVisualProductionBeat(
     onComplete: () -> Unit,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
+    onRetryWriting: ((String?) -> Unit)? = null,
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
 ) {
     val palette = LocalVibePalette.current
@@ -1683,7 +1684,18 @@ private fun renderVisualProductionBeat(
 
             when (writingEvalState) {
                 is WritingEvalUiState.Loading -> CircularProgressIndicator()
-                is WritingEvalUiState.Error -> Text(writingEvalState.message, color = palette.warningRed)
+                is WritingEvalUiState.Error -> {
+                    Text(writingEvalState.message, color = palette.warningRed)
+                    // The draft was kept — offer to resubmit the same text instead of retyping.
+                    if (writingEvalState.canRetry) {
+                        val retryTopic = writingEvalState.retryTopic
+                        androidx.compose.material3.TextButton(
+                            onClick = {
+                                onRetryWriting?.invoke(retryTopic)
+                            }
+                        ) { Text("Erneut bewerten") }
+                    }
+                }
                 is WritingEvalUiState.Success -> {
                     val result = writingEvalState.result
                     if (!rewriteMode) {

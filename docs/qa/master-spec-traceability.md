@@ -18,7 +18,26 @@ current branch head `feat/universal-platform-hardening`. Statuses:
 commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
 Emulator evidence is not physical-device verification.
 
+## 27 Nov 2026 — Reliability, threading and data-integrity hardening
+
+Evidence: full `:app:testDebugUnitTest --rerun-tasks` after this pass (see commit for
+the run summary); new suites `CrashCaptureAndBackupManagerTest` (6 cases),
+`AppDatabaseMigrationTest` 21→23 data-preservation case, 5 tier-gate regression cases in
+`PsychometricMathEngineTest`, 2 threshold-sweep cases in `PrecisionCalibrationTest`.
+
+- §17 AI evaluation failure handling — writing-evaluation failures keep the draft and
+  expose a retry affordance ("Erneut bewerten") instead of a dead end
+  (`MainViewModel.retryLastWritingEvaluation`, `WritingEvalUiState.Error(canRetry)`).
+- §32 diagnostics — `CrashCapture` report write/trim/clear now under test.
+- §30 backup/restore — `BackupManager` Room bridge under test: roundtrip into a fresh
+  database, newer-wins merge, malformed-input failure leaves data intact.
+- §04 strategy modes — decision logic extracted to `StrategyModeEvaluator`
+  (pure, DAO-free); controller call site reduced to load/persist.
+- Threading hygiene — no `runBlocking` on the main thread anywhere in `app/src/main`
+  (5 sites removed); StrictMode enabled in debug builds.
+
 ## 27 Nov 2026 — Ultra-precision calibration pass
+
 
 Evidence: full `:app:testDebugUnitTest --rerun-tasks` after the pass = **150 classes,
 877 tests, 0 failures, 0 errors** (`gradle_exit=0`); new `PrecisionCalibrationTest`

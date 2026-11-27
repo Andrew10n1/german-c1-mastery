@@ -1874,7 +1874,7 @@ class DiagnosticController(
             learnerEvidenceReport = learnerEvidenceReport,
             contentLibrarySummary = run {
                 val dao = contentAssetDao ?: return@run null
-                val assets = try { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } } catch (_: Exception) { null } ?: return@run null
+                val assets = try { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } catch (_: Exception) { null } ?: return@run null
                 ContentAssetPipeline.ContentAssetLibrarySummary(
                     readyCount = assets.size,
                     assets = assets.take(5).map {
@@ -4429,37 +4429,29 @@ class DiagnosticController(
         // so the plan does not flip on a single bad day. A CUSUM change-point on the same
         // stream flags a real drop in ~5-8 answers (surfaced in diagnostics; used by the
         // threshold replay harness) without widening the policy's window.
+        // Decision logic lives in StrategyModeEvaluator (extracted seam); this call site
+        // only loads the data and persists the outcome.
         val rollingLogs = dao.getRecentLogsOnce().take(30)
-        val rollingAcc = rollingLogs.takeIf { it.isNotEmpty() }
-            ?.let { l -> l.count { it.isCorrect }.toFloat() / l.size }
-        val changePoint = ChangePointDetector.evaluate(rollingLogs.map { it.isCorrect })
-        val modeDecision = StrategyModePolicy.next(
-            previous = prevMode,
-            unresolvedMistakes = unresolvedCount,
-            rollingAccuracy = rollingAcc,
-            rollingAnswers = rollingLogs.size,
-            overallMastery = overallAvg,
-            masterySigma = projectedMasterySigma,
-            state = StrategyModePolicy.ModeState(
-                repairRequestSessions = oldConfig?.repairRequestSessions ?: 0,
-                recoverySessions = oldConfig?.recoverySessions ?: 0,
-                repairStuckSessions = oldConfig?.repairStuckSessions ?: 0
+        val modeDecision = StrategyModeEvaluator.evaluate(
+            StrategyModeEvaluator.Inputs(
+                previousMode = prevMode,
+                config = StrategyModeEvaluator.ControllerSnapshot(
+                    strategyModeId = oldConfig?.strategyModeId,
+                    repairRequestSessions = oldConfig?.repairRequestSessions ?: 0,
+                    recoverySessions = oldConfig?.recoverySessions ?: 0,
+                    repairStuckSessions = oldConfig?.repairStuckSessions ?: 0
+                ),
+                recentAnswerCorrectness = rollingLogs.map { it.isCorrect },
+                unresolvedMistakes = unresolvedCount,
+                overallMastery = overallAvg,
+                masterySigma = projectedMasterySigma
             )
         )
-        val nextMode = modeDecision.mode
+        val nextMode = modeDecision.nextMode
         recordControllerDecision(
             decisionType = "STRATEGY_MODE_EVALUATION",
             selectedAction = nextMode.id,
-            rationale = "mastery=${modeDecision.diagnostics.masteryEstimate} " +
-                "masterySigma=$projectedMasterySigma " +
-                "accuracy=${modeDecision.diagnostics.observedAccuracy} " +
-                "windowAnswers=${modeDecision.diagnostics.windowAnswers} " +
-                "unresolvedMistakes=${modeDecision.diagnostics.unresolvedMistakes} " +
-                "requestsRepair=${modeDecision.diagnostics.requestsRepair} " +
-                "requestsSprint=${modeDecision.diagnostics.requestsSprint} " +
-                "requiresReassessment=${modeDecision.diagnostics.requiresReassessment} " +
-                "changePointDrop=${changePoint.dropDetected} " +
-                "changePointCumulative=${changePoint.state.cumulative}",
+            rationale = modeDecision.rationale,
             observationIds = emptyList()
         )
 
@@ -4468,9 +4460,9 @@ class DiagnosticController(
                 updateDailyActivity(
                     cfg.copy(
                         strategyModeId = nextMode.id,
-                        repairRequestSessions = modeDecision.state.repairRequestSessions,
-                        recoverySessions = modeDecision.state.recoverySessions,
-                        repairStuckSessions = modeDecision.state.repairStuckSessions
+                        repairRequestSessions = modeDecision.newState.repairRequestSessions,
+                        recoverySessions = modeDecision.newState.recoverySessions,
+                        repairStuckSessions = modeDecision.newState.repairStuckSessions
                     ),
                     xpGain = 35,
                     minutesGain = 2,

@@ -510,4 +510,48 @@ class PrecisionCalibrationTest {
         val w = GapWeightLearner.learn(extreme)
         assertTrue(w in 0.05f..0.30f)
     }
+
+    // ---- Threshold retune sweep -------------------------------------------------
+    // Pins the defaults against the known calibration failure mode: synthetic strong
+    // learners (83–95% accuracy) once spent 50–65% of sessions in repair. With the
+    // shipped defaults, a high-accuracy, low-mistake learner must never be flagged for
+    // repair at ANY of the plausible neighbouring threshold sets, and must reach
+    // EXAM_SPRINT once their average crosses the sprint gate.
+
+    @Test
+    fun `strong learners are never sent to repair across plausible threshold variants`() {
+        // Records spanning the observed strong-learner band: accuracy 0.83–0.95,
+        // mastery 78–95, small unresolved ledgers, healthy sigma.
+        val strong = listOf(
+            ThresholdReplay.EvaluationRecord(95f, 5f, 0.95f, 20, 0),
+            ThresholdReplay.EvaluationRecord(88f, 6f, 0.90f, 20, 1),
+            ThresholdReplay.EvaluationRecord(83f, 7f, 0.86f, 25, 2),
+            ThresholdReplay.EvaluationRecord(79f, 6f, 0.83f, 15, 2)
+        )
+        val variants = listOf(
+            ThresholdReplay.Thresholds(),
+            ThresholdReplay.Thresholds(uncertaintyAware = true),
+            ThresholdReplay.Thresholds(enterRepairAcc = 0.62f, masteryRepairCeiling = 70f),
+            ThresholdReplay.Thresholds(enterRepairAcc = 0.58f, enterRepairMistakes = 4),
+            ThresholdReplay.Thresholds(enterSprintAvg = 76f, enterSprintAcc = 0.84f)
+        )
+        for ((vi, thresholds) in variants.withIndex()) {
+            val report = ThresholdReplay.replay(strong, thresholds)
+            assertEquals(
+                "variant $vi sent a strong learner to repair (repairRequests=${report.repairRequests})",
+                0, report.repairRequests
+            )
+        }
+    }
+
+    @Test
+    fun `weak learners still reach repair and sprint gates stay closed for them`() {
+        val weak = listOf(
+            ThresholdReplay.EvaluationRecord(55f, 9f, 0.50f, 20, 5),
+            ThresholdReplay.EvaluationRecord(60f, 8f, 0.55f, 20, 4)
+        )
+        val report = ThresholdReplay.replay(weak, ThresholdReplay.Thresholds())
+        assertEquals(2, report.repairRequests)
+        assertEquals(0, report.sprintRequests)
+    }
 }

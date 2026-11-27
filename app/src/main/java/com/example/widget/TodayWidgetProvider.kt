@@ -56,10 +56,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
                     null
                 }
                 val phaseProgress = try {
-                    kotlinx.coroutines.runBlocking {
-                        appContext.sessionProgressDataStore
-                            .data.first()[SessionProgressPrefs.TODAY_PHASE_PROGRESS]
-                    }
+                    appContext.sessionProgressDataStore
+                        .data.first()[SessionProgressPrefs.TODAY_PHASE_PROGRESS]
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {

@@ -31,3 +31,4 @@ agents.md
 
 __pycache__/
 *.pyc
+macrobenchmark/build/

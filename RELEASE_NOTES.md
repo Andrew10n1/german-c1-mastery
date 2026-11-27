@@ -1,5 +1,52 @@
 # German C1 Mastery — Release Notes
 
+## Unreleased (27 Nov 2026, fifth batch)
+
+### Reliability, threading and data-integrity hardening
+
+**Threading (ANR prevention):**
+- Removed all five main-thread `runBlocking` sites: widget phase progress
+  (`TodayWidgetProvider`), the scored-evidence asset probe in
+  `DiagnosticController.buildMasterControlState` (was blocking inside a `suspend`
+  function), the delayed-recall eligibility check in `MainViewModel` (now async on
+  `viewModelScope`, callback delivered when the DataStore read completes), the reader's
+  immersive-mode seed (`ArticleReader`, loaded on the first frame) and the sound
+  manager's mute check (`FocusStageSoundManager`, trusts the preloaded mute state).
+- `StrictMode` (thread + VM policies, logging) enabled in debug builds — the class of
+  jank these fixes remove is now caught at development time.
+
+**AI-failure surfacing (§17):**
+- A failed AI writing evaluation no longer dead-ends: the draft is kept
+  (`lastWritingDraft`) and the error state carries `canRetry`/`retryTopic`; the
+  debrief shows "Erneut bewerten", which resubmits the kept text via
+  `MainViewModel.retryLastWritingEvaluation`.
+
+**Data integrity (new test coverage):**
+- `CrashCaptureAndBackupManagerTest` (6 tests): crash-report writing/trimming/clearing,
+  and the `BackupManager` Room bridge — export→restore roundtrip into a fresh database,
+  newer-wins merge against an older backup, malformed-file failure leaves data intact,
+  reproducible tables stay excluded from snapshots.
+- `AppDatabaseMigrationTest` gains a 21→23 data-preservation test: pre-existing
+  `controller_config` rows survive with the repair-stability columns defaulted to 0 and
+  `content_assets` rows pass through untouched.
+
+**Engine maintainability:**
+- `StrategyModeEvaluator` (new): the strategy-mode decision logic (policy call,
+  change-point input, STRATEGY_MODE_EVALUATION rationale text) extracted from
+  `DiagnosticController` as pure, DAO-free logic; the controller now only loads data
+  and persists the outcome. First step of the god-class reduction.
+
+**Tier-gate regression tests (`PsychometricMathEngineTest`, 5 new):** streaks 0–2 can
+never promote, promotion is one tier max, correct answers never demote, high mastery
+without the streak cannot promote, and identical answers at different speeds produce
+identical tier decisions.
+
+**Threshold retune sweep (`PrecisionCalibrationTest`, 2 new):** across plausible
+neighbouring threshold variants, strong learners (83–95% accuracy, small ledgers) are
+never sent to repair, while weak learners still reach repair and never reach
+EXAM_SPRINT. The shipped constants survive the sweep; the replay against real device
+logs remains the final calibration step.
+
 ## Unreleased (27 Nov 2026, fourth batch)
 
 ### Ultra-precision calibration pass (measurement, memory, fluency, policy, self-calibration)

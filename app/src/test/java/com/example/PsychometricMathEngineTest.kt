@@ -102,4 +102,100 @@ class PsychometricMathEngineTest {
         assertTrue(luckyHardCorrect.updatedMastery < expectedEasyCorrect.updatedMastery)
         assertTrue(luckyHardCorrect.updatedMastery - 25f < 5f)
     }
+
+    // ── Tier-movement choke point (challenge gate) ──────────────────────────
+    //
+    // Every promotion path must route through PsychometricMathEngine.gateTierMovement.
+    // These tests pin the policy contract itself: streaks 0..3, high mastery with no
+    // streak, and speed invariance (identical answers at different speeds).
+
+    @Test
+    fun promotion_requires_three_consecutive_correct_answers() {
+        // A streak of 0, 1 or 2 can never promote — no matter how high the target tier.
+        for (streak in 0..PsychometricMathEngine.CHALLENGE_CHECK_STREAK - 1) {
+            for (target in 1..4) {
+                assertEquals(
+                    "streak=$streak must not promote toward tier $target",
+                    2,
+                    PsychometricMathEngine.gateTierMovement(
+                        currentTier = 2, targetTier = target, recentStreak = streak, correctEvidence = true
+                    )
+                )
+            }
+        }
+        // Reaching the streak promotes exactly one tier.
+        assertEquals(
+            3,
+            PsychometricMathEngine.gateTierMovement(
+                currentTier = 2, targetTier = 4, recentStreak = PsychometricMathEngine.CHALLENGE_CHECK_STREAK, correctEvidence = true
+            )
+        )
+    }
+
+    @Test
+    fun promotion_moves_at_most_one_tier_per_decision() {
+        for (target in 3..4) {
+            assertEquals(
+                "target=$target must promote at most one tier above current",
+                3,
+                PsychometricMathEngine.gateTierMovement(
+                    currentTier = 2, targetTier = target, recentStreak = PsychometricMathEngine.CHALLENGE_CHECK_STREAK, correctEvidence = true
+                )
+            )
+        }
+        // A target at or below the current tier never moves the tier on a correct answer.
+        for (target in 1..2) {
+            assertEquals(
+                2,
+                PsychometricMathEngine.gateTierMovement(
+                    currentTier = 2, targetTier = target, recentStreak = PsychometricMathEngine.CHALLENGE_CHECK_STREAK, correctEvidence = true
+                )
+            )
+        }
+    }
+
+    @Test
+    fun correct_answer_is_never_demoted() {
+        for (streak in 0..PsychometricMathEngine.CHALLENGE_CHECK_STREAK + 2) {
+            for (target in 1..4) {
+                val result = PsychometricMathEngine.gateTierMovement(
+                    currentTier = 3, targetTier = target, recentStreak = streak, correctEvidence = true
+                )
+                assertTrue("correct answer must not demote: streak=$streak target=$target -> $result", result >= 3)
+            }
+        }
+    }
+
+    @Test
+    fun high_mastery_without_streak_cannot_promote() {
+        // selectDifficultyTier may want tier 4 for a high-mastery, low-sigma learner,
+        // but without CHALLENGE_CHECK_STREAK consecutive correct answers the gate holds.
+        val target = PsychometricMathEngine.selectDifficultyTier(
+            mastery = 96f, sigma = 5f, currentTier = 2
+        )
+        assertEquals(4, target)
+        assertEquals(
+            2,
+            PsychometricMathEngine.gateTierMovement(
+                currentTier = 2, targetTier = target, recentStreak = 0, correctEvidence = true
+            )
+        )
+    }
+
+    @Test
+    fun response_speed_never_grants_or_blocks_promotion() {
+        // Identical answers at very different speeds must produce identical tiers:
+        // mastery, sigma and the tier decision are speed-invariant; only fluencySignal
+        // may differ.
+        val fast = PsychometricMathEngine.computeBayesian3PlUpdate(
+            priorMastery = 88f, priorSigma = 8f, currentTier = 2, recentStreak = 0,
+            itemDifficulty = 2, isAiSurgical = false, isCorrect = true, responseTimeMs = 2_000L
+        )
+        val slow = PsychometricMathEngine.computeBayesian3PlUpdate(
+            priorMastery = 88f, priorSigma = 8f, currentTier = 2, recentStreak = 0,
+            itemDifficulty = 2, isAiSurgical = false, isCorrect = true, responseTimeMs = 60_000L
+        )
+        assertEquals("tier decision must be speed-invariant", fast.updatedTier, slow.updatedTier)
+        assertEquals("mastery point estimate must be speed-invariant", fast.updatedMastery, slow.updatedMastery, 0.0001f)
+    }
 }

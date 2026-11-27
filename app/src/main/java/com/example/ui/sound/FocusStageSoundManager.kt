@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.map
 
 /**
  * Focus Stage sound language (item 2 of the immersion delta): short bundled
@@ -140,8 +140,6 @@ object FocusStageSoundManager {
         mutedFlow.emit(readMuted())
     }
 
-    private fun readMutedBlocking(): Boolean = runBlocking { readMuted() }
-
     private suspend fun readMuted(): Boolean =
         dataStore.data.map { prefs -> prefs[MUTED_KEY] ?: false }.first()
 
@@ -206,6 +204,5 @@ object FocusStageSoundManager {
         ambiencePlayer = null
     }
 
-    private fun isMuted(): Boolean =
-        mutedFlow.value ?: readMutedBlocking()
+    private fun isMuted(): Boolean = mutedFlow.value ?: false
 }

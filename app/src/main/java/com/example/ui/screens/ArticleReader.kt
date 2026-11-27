@@ -107,16 +107,19 @@ fun ArticleReaderOverlay(
     // Immersive reading mode (§13.2): one tap hides every control — header,
     // text-size row, bookmark/notes — leaving only the article and the progress
     // bar. Tap anywhere on the canvas to come back. Persisted across articles.
-    var immersive by remember {
-        mutableStateOf(
-            kotlinx.coroutines.runBlocking {
-                readerDataStore.data.first()[ReaderPrefs.immersive] ?: false
-            }
-        )
+    // Seeded off the main thread: the saved value arrives on the first frame
+    // via the load effect below, so nothing blocks composition.
+    var immersive by remember { mutableStateOf(false) }
+    var immersiveLoaded by remember { mutableStateOf(false) }
+    LaunchedEffect(articleKey) {
+        immersive = readerDataStore.data.first()[ReaderPrefs.immersive] ?: false
+        immersiveLoaded = true
     }
-    LaunchedEffect(immersive) {
-        val value = immersive
-        readerDataStore.edit { it[ReaderPrefs.immersive] = value }
+    LaunchedEffect(immersive, immersiveLoaded) {
+        if (immersiveLoaded) {
+            val value = immersive
+            readerDataStore.edit { it[ReaderPrefs.immersive] = value }
+        }
     }
     LaunchedEffect(notes, articleKey) {
         if (articleKey.isNotBlank()) {

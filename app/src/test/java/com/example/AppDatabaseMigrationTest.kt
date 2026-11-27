@@ -121,4 +121,85 @@ class AppDatabaseMigrationTest {
             assertTrue("Expected table $table after migration.", cursor.moveToFirst())
         }
     }
+
+    @Test
+    fun `shipped versions 21 to 23 preserve controller_config and content_assets data`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        // Schema as it existed at version 21: content_assets just introduced
+        // (MIGRATION_20_21), controller_config pre-repair-stability columns.
+        val callback = object : SupportSQLiteOpenHelper.Callback(21) {
+            override fun onCreate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE controller_config (
+                        id INTEGER NOT NULL PRIMARY KEY,
+                        planMode TEXT NOT NULL,
+                        sessionsInMode INTEGER NOT NULL DEFAULT 0
+                    )"""
+                )
+                db.execSQL("INSERT INTO controller_config (id, planMode, sessionsInMode) VALUES (1, 'NORMAL', 7)")
+                db.execSQL(
+                    """CREATE TABLE content_assets (
+                        sourceUrl TEXT NOT NULL PRIMARY KEY,
+                        assetId TEXT NOT NULL,
+                        kind TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        sourceName TEXT NOT NULL,
+                        stage TEXT NOT NULL,
+                        extractionJson TEXT NOT NULL,
+                        objectivesJson TEXT NOT NULL,
+                        tasksJson TEXT NOT NULL,
+                        validationJson TEXT NOT NULL,
+                        qualityScore INTEGER NOT NULL,
+                        qualityState TEXT NOT NULL,
+                        usageCount INTEGER NOT NULL,
+                        lastUsedAt INTEGER NOT NULL,
+                        discoveredAt INTEGER NOT NULL,
+                        updatedAt INTEGER NOT NULL
+                    )"""
+                )
+                db.execSQL(
+                    """INSERT INTO content_assets (sourceUrl, assetId, kind, title, sourceName, stage,
+                        extractionJson, objectivesJson, tasksJson, validationJson, qualityScore, qualityState,
+                        usageCount, lastUsedAt, discoveredAt, updatedAt)
+                        VALUES ('https://example.org/a', 'a1', 'AUDIO', 'Titel', 'Quelle', 'INPUT',
+                        '{}', '[]', '[]', '{}', 80, 'VERIFIED', 2, 1000, 900, 1000)"""
+                )
+            }
+
+            override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {
+                error("Unexpected upgrade from $oldVersion to $newVersion.")
+            }
+        }
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration.builder(context)
+                .name(null)
+                .callback(callback)
+                .build()
+        )
+        try {
+            val db = helper.writableDatabase
+            // Run only the 21→23 chain.
+            for (version in 21..22) {
+                AppDatabase.migrations.single { it.startVersion == version }.migrate(db)
+            }
+
+            // Pre-existing controller_config row survived with the new columns defaulted to 0.
+            db.query("SELECT planMode, sessionsInMode, repairRequestSessions, recoverySessions, repairStuckSessions FROM controller_config WHERE id = 1").use { cursor ->
+                assertTrue("controller_config row lost in 21→23", cursor.moveToFirst())
+                assertEquals("NORMAL", cursor.getString(0))
+                assertEquals(7, cursor.getInt(1))
+                assertEquals(0, cursor.getInt(2))
+                assertEquals(0, cursor.getInt(3))
+                assertEquals(0, cursor.getInt(4))
+            }
+            // content_assets row survived untouched (21→22/22→23 never touch it).
+            db.query("SELECT assetId, qualityState FROM content_assets WHERE sourceUrl = 'https://example.org/a'").use { cursor ->
+                assertTrue("content_assets row lost in 21→23", cursor.moveToFirst())
+                assertEquals("a1", cursor.getString(0))
+                assertEquals("VERIFIED", cursor.getString(1))
+            }
+        } finally {
+            helper.close()
+        }
+    }
 }
