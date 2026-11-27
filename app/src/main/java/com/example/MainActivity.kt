@@ -431,24 +431,9 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
-                        val placementPending by viewModel.placementPending.collectAsStateWithLifecycle()
-                        val onboardingDone by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
-                        if (!onboardingDone) {
-                            // Item 18: the three-screen intro gates the hub on
-                            // first run; skip and finish both mark it done.
-                            com.example.ui.screens.OnboardingIntroScreen(
-                                onFinish = { skipped ->
-                                    if (skipped) viewModel.skipOnboarding()
-                                    else viewModel.completeOnboarding(dailyGoalMinutes = 20)
-                                }
-                            )
-                        } else if (placementPending == true) {
-                            // First run: measure before the composer adapts from priors.
-                            com.example.ui.screens.PlacementScreen(
-                                viewModel = viewModel,
-                                onFinished = { /* placementPending flips false via submitPlacement */ }
-                            )
-                        } else {
+                        // Master spec §41: no mandatory first-run wizard or placement
+                        // barrier. Start at Heute; personalization progresses from learner
+                        // evidence and remains available through the app.
                         CoachHomeScreen(
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
@@ -466,7 +451,6 @@ fun GermanC1AppRoot(
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             storyArcs = storyArcStates
                         )
-                        }
                     }
 
                     composable(ROUTE_EXPLORE) {
@@ -482,9 +466,6 @@ fun GermanC1AppRoot(
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
                             onToggleCompleted = viewModel::toggleResourceCompleted,
-                            // No generate-from-resource backend exists yet; the screen
-                            // already reuses this callback as its save toggle.
-                            onGenerateExercise = viewModel::toggleSaveResource,
                             articleReaderState = articleReaderState,
                             wordLookupState = wordLookupState,
                             onOpenArticle = viewModel::openNativeArticle,
