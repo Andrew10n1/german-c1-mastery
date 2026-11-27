@@ -1,7 +1,8 @@
 # Product visual & UX audit — Ä German C1 Mastery
 
-Audit date: 27 Nov 2026 · Code: `main` @ `572a363` · Rendering evidence: screen-level
-Robolectric renders regenerated for this audit at 390 dp, 320 dp and 840 dp
+Audit date: 27 Nov 2026 · Code: `main` @ `5069b49` (screens rendered on `572a363`; only a
+one-line `ExploreScreen.kt` change landed between the two heads) · Rendering evidence:
+screen-level Robolectric renders regenerated for this audit at 390 dp, 320 dp and 840 dp
 (`BEAT_SCREENSHOTS=1`, `ScreenCoverageShotTest`, `RealContentShotTest`, `ExploreTabsShotTest`,
 `HomeAndDockShotTest` — BUILD SUCCESSFUL) plus the persisted component shots.
 Full suite on the same tree: 915 tests, 0 failures.
