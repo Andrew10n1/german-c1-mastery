@@ -185,13 +185,21 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(body.toString().toRequestBody(jsonMediaType))
             .build()
-        httpClient.newCall(request).execute().use { response ->
-            val responseBody = response.body
-                ?: throw IOException("Gemini returned an empty streaming response.")
-            if (!response.isSuccessful) {
-                throw apiError(response.code, responseBody.string())
+        val call = httpClient.newCall(request)
+        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
+            if (cause is CancellationException) call.cancel()
+        }
+        try {
+            call.execute().use { response ->
+                val responseBody = response.body
+                    ?: throw IOException("Gemini returned an empty streaming response.")
+                if (!response.isSuccessful) {
+                    throw apiError(response.code, responseBody.string())
+                }
+                emitSseText(responseBody.source()) { chunk -> emit(chunk) }
             }
-            emitSseText(responseBody.source()) { chunk -> emit(chunk) }
+        } finally {
+            cancellationHandle?.dispose()
         }
     }
 
@@ -258,7 +266,7 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(requestBody.toString().toRequestBody(jsonMediaType))
             .build()
-        httpClient.newCall(request).execute().use { response ->
+        executeCancellable(request) { response ->
             val responseText = response.body?.string().orEmpty()
             if (!response.isSuccessful) throw apiError(response.code, responseText)
             val root = JSONObject(responseText)
