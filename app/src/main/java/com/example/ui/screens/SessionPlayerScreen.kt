@@ -146,6 +146,12 @@ fun SessionPlayerScreen(
     val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
         SessionController(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds)
     }
+    // SessionController is a plain mutable state machine. Skipping changes its
+    // activeBeat without Compose observing that mutation, so explicitly invalidate
+    // this screen after a skip to render the next activity (or completion state).
+    var sessionSkipRevision by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        mutableStateOf(0)
+    }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
 
     val audioController = rememberHybridC1AudioController()
@@ -245,7 +251,10 @@ fun SessionPlayerScreen(
     fun skipBeat() {
         stopAudio()
         session.setHint(false)
-        session.skipBeat()?.let { skipped -> onSessionBeatSkipped(skipped.id) }
+        session.skipBeat()?.let { skipped ->
+            onSessionBeatSkipped(skipped.id)
+            sessionSkipRevision += 1
+        }
     }
 
     val scrollState = rememberScrollState()
@@ -259,7 +268,7 @@ fun SessionPlayerScreen(
         content = {
             // Focus theater: an ambient breathing glow behind the session content
             // pulls the eye to the stage and dims everything else perceptually.
-            val activeBeatSeed = session.activeBeat?.id?.hashCode() ?: 0
+            val activeBeatSeed = (session.activeBeat?.id?.hashCode() ?: 0) xor sessionSkipRevision
             val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
             val theaterGlow = rememberInfiniteTransition(label = "theater").animateFloat(
                 initialValue = 0.03f,
