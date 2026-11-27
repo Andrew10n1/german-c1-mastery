@@ -3722,5 +3722,54 @@ distinctive enough to be recognizable, and educationally useful enough that visu
 learning substance reinforce each other over long-term use. The premium experience must be
 sustained, not limited to screenshots or onboarding.
 
+47.18 Existing engine and Coach: protect, validate, and leverage (owner requirement)
+
+Ä already has a sophisticated learning-engine and Coach foundation. The product strategy is
+not to repeatedly rebuild these systems or accumulate advanced algorithms for their own sake.
+Treat the existing learner model, calibration, mastery estimation, adaptive planning, session
+optimization, retention/retrieval scheduling, and Coach/debrief/adaptation capabilities as
+established architectural investments. Their presence in source is not proof that their end-to-end
+learning impact is validated; the requirements below govern how to work on them.
+
+A. Protect existing intelligence
+- Inspect and understand existing engine/Coach implementation before proposing a replacement,
+  simplification, parallel subsystem, or rewrite.
+- Preserve mature behavior and interfaces unless a concrete defect, evidence-backed limitation,
+  or requirement change justifies altering them.
+- No speculative rewrites, feature duplication, or algorithm accumulation for novelty.
+- Improvements must be scoped to a demonstrated gap, have explicit acceptance criteria, and include
+  regression tests for affected behavior.
+
+B. Validate the complete evidence-to-learning loop
+Trace real learner evidence through the pipeline: response/activity evidence → learner-state and
+mastery updates → uncertainty/weakness/retention signals → planning and selection → actual
+activity delivered → learner feedback and outcome → persisted evidence → next decision.
+Verify that the data and decisions flow through the real production path. Unit tests for isolated
+algorithms are not sufficient evidence of end-to-end adaptation.
+
+C. Advanced capability must create visible learner value
+The engine's complexity is justified only when it produces better activity selection, difficulty,
+timing, variety, targeted repair, retention, transfer, or learner understanding. Do not expose
+opaque scores, decorative analytics, or unexplained algorithmic terminology. The app and Coach
+should translate evidence into clear, accurate, actionable learner-facing insights.
+
+D. Coach is a tutor, not a generic chatbot or praise screen
+The Coach should explain what evidence it noticed, what the learner is improving at, what needs
+attention, why a recommendation was made, what action the learner can take, and how the plan will
+change. Avoid generic encouragement, unsupported diagnoses, invented progress, and
+recommendations disconnected from actual learner evidence. Coach statements must be traceable to
+available data and clearly distinguish observations from inference.
+
+E. Priority over further engine expansion
+Unless an audit identifies a confirmed gap, prioritize the quality of activities, visual-first
+teaching, authentic content, learner-facing feedback, premium UX, and end-to-end reliability over
+adding another engine subsystem. Advanced engine and Coach work remains allowed and necessary
+when it fixes a verified issue or measurably improves learning outcomes.
+
+F. Honest maturity reporting
+Report engine/Coach status by capability and evidence. Distinguish code existence, isolated tests,
+integration verification, end-to-end flow verification, and demonstrated learning impact. Never
+describe an algorithm or system as fully validated solely because it is implemented or unit-tested.
+
 END OF MASTER SPECIFICATION
 
