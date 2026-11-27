@@ -83,6 +83,41 @@ class TopicInterestEngineTest {
     }
 
     @Test
+    fun `source selection prefers a source matching declared interests`() {
+        val profile = engine.buildProfile(setOf("Technologie"), emptyList())
+        val sources = listOf(
+            "Kultur und gesellschaftliche Debatten",
+            "Technologische Entwicklungen in der Mobilität",
+            "Sport und Gesundheit"
+        )
+        assertEquals(1, engine.selectIndex(sources, profile, rotationOffset = 0))
+        assertEquals(1, engine.selectIndex(sources, profile, rotationOffset = 2))
+    }
+
+    @Test
+    fun `matching sources rotate deterministically when scores tie`() {
+        val profile = engine.buildProfile(setOf("Technologie"), emptyList())
+        val sources = listOf(
+            "Technologie in der Schule",
+            "Technologie in der Arbeitswelt",
+            "Technologie und Gesellschaft"
+        )
+        assertEquals(0, engine.selectIndex(sources, profile, rotationOffset = 0))
+        assertEquals(1, engine.selectIndex(sources, profile, rotationOffset = 1))
+        assertEquals(2, engine.selectIndex(sources, profile, rotationOffset = 2))
+    }
+
+    @Test
+    fun `unmatched interests preserve exploration rotation`() {
+        val profile = engine.buildProfile(setOf("Technologie"), emptyList())
+        val sources = listOf("Kultur und Kunst", "Sport", "Umweltpolitik")
+        assertEquals(0, engine.selectIndex(sources, profile, rotationOffset = 0))
+        assertEquals(1, engine.selectIndex(sources, profile, rotationOffset = 1))
+        assertEquals(2, engine.selectIndex(sources, profile, rotationOffset = 2))
+        assertEquals(1, engine.selectIndex(sources, null, rotationOffset = 1))
+    }
+
+    @Test
     fun `discovery scale keeps a declared topic comparable to a skill match`() {
         val profile = engine.buildProfile(setOf("Gesellschaft"), emptyList())
 
