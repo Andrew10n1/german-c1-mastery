@@ -281,6 +281,13 @@ object YearExpansionLoader {
             org.json.JSONObject(readAssetFile(context, assetName)).optJSONArray("readingPassages")
         )
 
+    /** Test hook: parse the authentic listening missions asset with its real parser. */
+    fun extractAuthenticListeningMissionsForTest(context: android.content.Context): List<AuthenticListeningMission> =
+        parseAuthenticMissions(
+            org.json.JSONObject(readAssetFile(context, "c1_year_authentic_missions.json"))
+                .optJSONArray("authenticMissions")
+        )
+
     private fun parseReadingPassages(arr: JSONArray?): List<C1ReadingPassage> {
         if (arr == null) return emptyList()
         return (0 until arr.length()).map { i ->

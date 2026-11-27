@@ -39,7 +39,8 @@ class ContentTrustGateTest {
         transcript: String = "Transkript …",
         start: Int = 0,
         end: Int = 300,
-        feedId: String = "feed"
+        feedId: String = "feed",
+        transcriptOrigin: String = "PUBLISHER"
     ) = AuthenticListeningMission(
         id = id, title = "Titel", sourceName = "DLF", sourceType = "Radio",
         authenticityVerified = verified, podcastFeedId = feedId, externalUrl = "https://example.org",
@@ -49,7 +50,8 @@ class ContentTrustGateTest {
         listeningMissionDe = "Mission", keyCollocationsToCatch = emptyList(),
         spokenFeaturesNoteDe = "Note", comprehensionProbes = emptyList<C1QuizItem>(),
         speakingReactionPromptDe = "Sprechen", writingTransferPromptDe = "Schreiben",
-        transcriptDe = transcript, transcriptEn = "Transcript", publishedAt = 0L
+        transcriptDe = transcript, transcriptEn = "Transcript",
+        transcriptOrigin = transcriptOrigin, publishedAt = 0L
     )
 
     @Test
@@ -145,5 +147,81 @@ class ContentTrustGateTest {
         )
         assertTrue(report.passedListening.isEmpty())
         assertEquals(1, report.droppedListening)
+    }
+
+    // --- Task 1: synthetic transcript integrity ---
+
+    @Test
+    fun `AI_GENERATED transcript cannot pass as authentic episode material`() {
+        // Even with verified provenance, a registered feed and a non-blank
+        // transcript, a mission whose transcript is declared AI_GENERATED is
+        // rejected from the authentic listening pathway.
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(
+                mission(
+                    id = "synthetic",
+                    audioUrl = "",
+                    feedId = "tagesschau_100s",
+                    transcript = "KI-generierter, fiktiver Übungskontext …",
+                    transcriptOrigin = "AI_GENERATED"
+                )
+            )
+        )
+        assertTrue("Synthetic transcript must not enter the authentic pathway", report.passedListening.isEmpty())
+        assertEquals(1, report.droppedListening)
+        assertTrue(
+            "Drop reason must identify the synthetic transcript",
+            report.dropReasons.any { it.contains("synthetic transcript") }
+        )
+    }
+
+    @Test
+    fun `NONE origin mission passes without transcript as honest listen-only practice`() {
+        // When no authentic transcript exists, the mission is honest about it:
+        // transcriptOrigin=NONE and blank transcript, so it remains usable as
+        // "listen without transcript" practice rather than being dropped or
+        // silently substituted with fabricated content.
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(
+                mission(
+                    id = "listen-only",
+                    audioUrl = "",
+                    feedId = "tagesschau_100s",
+                    transcript = "",
+                    transcriptOrigin = "NONE"
+                )
+            )
+        )
+        assertEquals(listOf("listen-only"), report.passedListening.map { it.id })
+        assertEquals(0, report.droppedListening)
+    }
+
+    @Test
+    fun `PUBLISHER transcript still passes and synthetic is correctly labeled`() {
+        val report = ContentTrustGate.gate(
+            emptyList(),
+            listOf(
+                mission(id = "real", transcript = "Echtes Verlagstranskript …", transcriptOrigin = "PUBLISHER"),
+                mission(id = "synthetic", transcript = "Fiktiv …", transcriptOrigin = "AI_GENERATED")
+            )
+        )
+        assertEquals(listOf("real"), report.passedListening.map { it.id })
+        assertEquals("real", report.passedListening.first().id)
+        assertEquals("PUBLISHER", report.passedListening.first().transcriptOrigin)
+        assertEquals(1, report.droppedListening)
+    }
+
+    @Test
+    fun `declared transcript origin is preserved so UI can label synthetic content`() {
+        // The model carries provenance unchanged; downstream renderers can label
+        // AI_GENERATED content as synthetic rather than presenting it as authentic.
+        val synthetic = mission(id = "s", transcriptOrigin = "AI_GENERATED")
+        val none = mission(id = "n", transcript = "", transcriptOrigin = "NONE")
+        val publisher = mission(id = "p", transcriptOrigin = "PUBLISHER")
+        assertEquals("AI_GENERATED", synthetic.transcriptOrigin)
+        assertEquals("NONE", none.transcriptOrigin)
+        assertEquals("PUBLISHER", publisher.transcriptOrigin)
     }
 }
