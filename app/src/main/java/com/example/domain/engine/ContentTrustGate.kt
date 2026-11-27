@@ -61,14 +61,29 @@ object ContentTrustGate {
             // from the feed instead of hard-coding a perishable episode URL.
             val audioOk = host != null ||
                 mission.podcastFeedId.isNotBlank() && PodcastRssClient.feedForId(mission.podcastFeedId) != null
+            // Transcript provenance: AI-generated transcripts never count as
+            // authentic episode material (they are synthetic practice, not the
+            // real episode's transcript). NONE means "listen without transcript"
+            // — an honest alternative when no real transcript exists.
+            val transcriptOk = when (mission.transcriptOrigin) {
+                "AI_GENERATED" -> false
+                "NONE" -> true
+                else -> mission.transcriptDe.isNotBlank()
+            }
             val ok = mission.authenticityVerified &&
                 mission.sourceName.isNotBlank() &&
                 audioOk &&
-                mission.transcriptDe.isNotBlank() &&
+                transcriptOk &&
                 mission.segmentEndSec > mission.segmentStartSec
             if (!ok) {
+                val dropReason = when {
+                    mission.transcriptOrigin == "AI_GENERATED" -> "synthetic transcript (AI_GENERATED)"
+                    !transcriptOk -> "missing transcript"
+                    else -> ""
+                }
                 reasons += "listening:" + mission.id + "(host=" +
-                    (host ?: "invalid") + ",verified=" + mission.authenticityVerified + ")"
+                    (host ?: "invalid") + ",verified=" + mission.authenticityVerified +
+                    (if (dropReason.isNotBlank()) ", " + dropReason else "") + ")"
             }
             ok
         }

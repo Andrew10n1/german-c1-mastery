@@ -479,6 +479,7 @@ object YearExpansionLoader {
                 writingTransferPromptDe = m.optString("writingTransferPromptDe"),
                 transcriptDe = m.optString("transcriptDe"),
                 transcriptEn = m.optString("transcriptEn"),
+                transcriptOrigin = m.optString("transcriptOrigin", "PUBLISHER"),
                 publishedAt = m.optLong("publishedAt", System.currentTimeMillis())
             )
         }

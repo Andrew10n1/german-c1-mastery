@@ -77,6 +77,8 @@ data class AuthenticListeningMission(
     val writingTransferPromptDe: String,
     val transcriptDe: String,
     val transcriptEn: String,
+    /** Provenance of the transcript: PUBLISHER (real provider transcript), AI_GENERATED (synthetic practice, never represents the authentic episode), NONE (no transcript — listen without transcript). */ 
+    val transcriptOrigin: String = "PUBLISHER",
     val publishedAt: Long
 )
 
