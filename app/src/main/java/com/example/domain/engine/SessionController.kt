@@ -27,8 +27,11 @@ class SessionController(
         val validIds = queue.map { it.id }.toSet()
         val validCompleted = restoredCompletedBeatIds.intersect(validIds)
         completedIds.addAll(validCompleted)
-        // Completion always wins over a restored skip for the same beat;
-        // other restored skips remain navigation-only (no evidence awarded).
+        // Mixed restoration contract: completion wins for a beat that appears
+        // in BOTH restored sets (it was revisited and done — never re-presented
+        // as a skip, and no evidence is awarded twice). Unrelated restored
+        // skips remain navigation-only and are preserved. The two sets are
+        // therefore disjoint after restore and must stay disjoint at runtime.
         skippedIds.addAll(restoredSkippedBeatIds.intersect(validIds) - validCompleted)
     }
 
@@ -36,13 +39,14 @@ class SessionController(
     val activeBeat: DailySessionBeat?
         get() {
             if (queue.isEmpty()) return null
-            if (completedIds.size == queue.size) return null
-            return queue.firstOrNull { it.id !in completedIds && it.id !in skippedIds }
+            val resolved = completedIds + skippedIds
+            if (resolved.size == queue.size) return null
+            return queue.firstOrNull { it.id !in resolved }
         }
 
-    /** Whether the full stint is complete. */
+    /** Whether the full stint is complete (skip-safe: a beat counts once). */
     val isStintCompleted: Boolean
-        get() = queue.isNotEmpty() && completedIds.size + skippedIds.size == queue.size
+        get() = queue.isNotEmpty() && (completedIds + skippedIds).size == queue.size
 
     /** Number of beats completed (evidence recorded). */
     val completedCount: Int get() = completedIds.size
