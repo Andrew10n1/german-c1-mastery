@@ -24,7 +24,7 @@ class SourceConnectedSessionIntegrationTest {
     )
 
     private fun passage(id: String, title: String, source: String) = C1ReadingPassage(
-        id = id, domain = "Wissenschaft", textType = "Kommentar", cefrLevel = "C1",
+        id = id, domain = source, textType = "Kommentar", cefrLevel = "C1",
         wordCount = 420, source = source, title = title, text = "Ausführlicher Text zu $title mit genügend Inhalt für eine C1-Lektüre und Verstehen." ,
         comprehensionTasks = listOf(
             ReadingComprehensionTask("MC", "Was ist die Hauptaussage?", listOf("A", "B", "C", "D"), 0, "Erklärung")
