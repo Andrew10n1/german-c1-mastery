@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -156,6 +157,8 @@ fun FortschrittScreen(
         curriculumCoverage?.let { coverage ->
             DsCard {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
+                CurriculumCoverageMeter(coverage = coverage)
+                Spacer(modifier = Modifier.height(DsSpace.sm))
                 Text(
                     text = "${coverage.grammarCoverage.size} Grammatikthemen und ${coverage.functionCoverage.size} " +
                         "Sprachhandlungen sind mit den 46 Einheiten verknüpft. Jede Verknüpfung nennt, was du konkret können kannst.",
@@ -575,5 +578,70 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
                 )
             }
         }
+    }
+}
+
+/**
+ * Syllabus coverage at a glance: one tick per curriculum unit, filled when a can-do
+ * statement is attached to it, plus the grammar and function ratios. Static on purpose —
+ * the numbers are evidence, not a bar that fills while you wait.
+ */
+@Composable
+private fun CurriculumCoverageMeter(
+    coverage: CurriculumCoverageAnalyzer.Report,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    val unlinked = palette.textSecondary.copy(alpha = 0.35f)
+    val unmapped = coverage.unmappedUnitIds.toSet()
+    val units = coverage.mappings.map { it.unitId } + coverage.unmappedUnitIds
+    val grammarTotal = coverage.grammarCoverage.size + coverage.grammarGapIds.size
+    val functionTotal = coverage.functionCoverage.size + coverage.functionGapIds.size
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
+    ) {
+        CoverageRatio(label = "Grammatik", covered = coverage.grammarCoverage.size, total = grammarTotal)
+        CoverageRatio(label = "Sprachhandlungen", covered = coverage.functionCoverage.size, total = functionTotal)
+    }
+    Spacer(modifier = Modifier.height(DsSpace.sm))
+    if (units.isNotEmpty()) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(12.dp)
+                .testTag("coverage_unit_strip")
+        ) {
+            val gap = 2.dp.toPx()
+            val cell = ((size.width - gap * (units.size - 1)) / units.size).coerceAtLeast(1f)
+            val corner = CornerRadius(2.dp.toPx())
+            units.forEachIndexed { index, unitId ->
+                drawRoundRect(
+                    color = if (unitId in unmapped) unlinked else accent,
+                    topLeft = Offset(index * (cell + gap), 0f),
+                    size = Size(cell, size.height),
+                    cornerRadius = corner
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CoverageRatio(label: String, covered: Int, total: Int) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = if (total > 0) "$covered/$total" else "–",
+            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+            color = palette.textPrimary
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary
+        )
     }
 }
