@@ -117,7 +117,7 @@ accessibility polish**.
 | Coach | Segment control + cards read cleanly; §47.7 rows now carry evidence/confidence | Empty state sparse; section area blank without data |
 | Profil | Strong editorial structure; library tiles consistent | Settings list is long prose; icon-only affordances small; one image in the whole screen |
 | Fortschritt | Honest, well-labelled evidence | Chip truncation; long can-do sentences clipped; no coverage visualisation |
-| Session | The product's best surface — cinematic, focused, one primary action | Density in the chrome; small uppercase links; back chip 44 dp |
+| Session | The product's best surface — cinematic, focused, one primary action | Density in the chrome (improved 27 Nov: exit on the eyebrow row, title on its own row); small uppercase links |
 | Reader overlay | Excellent: word lookup, drop cap, save | Next/back affordance small; no progress within article visible in render |
 
 ## Visual-language review
@@ -196,11 +196,11 @@ rendered it is marked partial.
 | 1 | Üben opener | Done | Photo cover (`DomainHeroBand`, meeting photo) with "Kollokationen" over the scrim and a full-width "Drill starten · N Min" `DsGlowButton` (`testTag "uben_drill_start"`) opening the AI drills; collocations and transfer stay behind "Alle Wendungen & Transferaufgabe". |
 | 2 | One-tap Heute | Done | `HeroStartAction` inside the cover (`testTag "start_session_btn"`), existing button kept as secondary below the timeline; hero 264 dp when the CTA is present so the path stays in the first viewport at 320 dp. |
 | 3 | Player programme | Partial | Video card has a "Wiedergabe beim Anbieter" header, "Im Browser öffnen", rights caption and description. Still a WebView: no native controls, scrub, transcript or theatre layout, and no native audio sheet. |
-| 4 | State system | Partial | `DsStateView` in Coach Lernprofil, Explore, the reader (2 sites) and the session player. Heute, Fortschritt and Üben keep their own patterns; skeletons exist in Explore only. |
+| 4 | State system | Partial | `DsStateView` in Coach Lernprofil, Explore, the reader (2 sites) and the session player. First paint is covered app-wide by `AppStartupSkeleton` (any screen while `controlState` is null); per-screen skeletons exist in Explore only. Heute, Fortschritt and Üben keep their own empty/error patterns. The skeleton's pulse now holds still under reduced motion (`StartupSkeletonMotionTest`). |
 | 5 | Explore fallback cover | Done | `TypographicCover` for hero-less sources (`ExploreScreen.kt:774`, used at 876–878) — format-led cover instead of the icon block. |
 | 6 | A11y sweep | Partial | `DsIconAction` 48 dp on Explore back/save; descriptions on hero bands, topic imagery and the media page; reduced-motion guards on stage glow and anchor morphs. Profil library tiles and several icon-only controls are unchanged. |
 | 7 | Truncation pass | Done | Fortschritt tier moves to a caption line with uncut values; Heute review chips and session meta no longer clip. |
-| 8 | Session chrome | Partial | "Überspringen" instead of "Skip", designed empty/retry state, glow honours reduced motion. Chrome density and the 44 dp back chip are unchanged. |
+| 8 | Session chrome | Partial | "Überspringen" instead of "Skip", designed empty/retry state, glow honours reduced motion. Done 27 Nov: a named 40 dp "Sitzung verlassen" `DsIconAction` (48 dp target) sits on the eyebrow row and the phase title moved to its own row, so the eyebrow, exit, title and `nn / 07` counter no longer compete for one line (`SessionExitControlTest`, 390 dp and 320 dp). Small uppercase links unchanged. |
 | 9 | Credits + second hero set | Partial | One `ImageCredit` component (compact variant) plus a section credit line on the profile; no second photo set was added. |
 | 10 | Contrast measurement | Done | `ThemeContrastTest` checks WCAG 2.1 ratios for body text on every surface, accents, status colours and ink on buttons. |
 

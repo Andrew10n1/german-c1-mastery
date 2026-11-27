@@ -266,6 +266,11 @@ fun SessionPlayerScreen(
         controlState = controlState,
         activeBeat = session.activeBeat,
         modifier = modifier,
+        onExit = {
+            stopAudio()
+            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+            onExitToHome()
+        },
         content = {
             // Focus theater: an ambient breathing glow behind the session content
             // pulls the eye to the stage and dims everything else perceptually.

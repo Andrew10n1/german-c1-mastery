@@ -33,12 +33,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.MasterControlState
+import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPhaseRibbon
 import com.example.ui.ds.DsPill
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -50,7 +53,8 @@ fun ThemedSessionWrapper(
     controlState: MasterControlState,
     activeBeat: com.example.domain.engine.DailySessionBeat? = null,
     content: @Composable () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onExit: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     // Single signature session identity (no switchable themes).
@@ -99,7 +103,8 @@ fun ThemedSessionWrapper(
                         theme = sessionTheme,
                         palette = palette,
                         controlState = controlState,
-                        activeBeat = activeBeat
+                        activeBeat = activeBeat,
+                        onExit = onExit
                     )
                     SessionFooter(
                         theme = sessionTheme,
@@ -119,7 +124,8 @@ fun ThemedSessionWrapper(
                     theme = sessionTheme,
                     palette = palette,
                     controlState = controlState,
-                    activeBeat = activeBeat
+                    activeBeat = activeBeat,
+                    onExit = onExit
                 )
 
                 // Main session content
@@ -233,7 +239,8 @@ private fun SessionHeader(
     theme: SessionTheme,
     palette: com.example.ui.theme.VibePalette,
     controlState: MasterControlState,
-    activeBeat: com.example.domain.engine.DailySessionBeat? = null
+    activeBeat: com.example.domain.engine.DailySessionBeat? = null,
+    onExit: (() -> Unit)? = null
 ) {
     val directive = controlState.directive
     // §47.8: consistent activity header with phase and profile from the planner.
@@ -266,22 +273,39 @@ private fun SessionHeader(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = sessionLabel,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp
-                        ),
-                        color = palette.primaryAccent
-                    )
-                    Text(
-                        text = phaseLabel ?: directive.headline,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.imprintStageText,
-                        maxLines = 1
+                Text(
+                    text = sessionLabel,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.2.sp
+                    ),
+                    color = palette.primaryAccent
+                )
+                // Visible exit: the session is immersive, so the only way out used to be
+                // the system back gesture. A quiet 48 dp chevron keeps it discoverable.
+                onExit?.let { exit ->
+                    DsIconAction(
+                        icon = AppIcon.CHEVRON_LEFT,
+                        contentDescription = "Sitzung verlassen",
+                        onClick = exit,
+                        size = 40.dp
                     )
                 }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = phaseLabel ?: directive.headline,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.imprintStageText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
 
                 // §47.8: phase position (03/07) and profile label, plus theme indicator.
                 Row(

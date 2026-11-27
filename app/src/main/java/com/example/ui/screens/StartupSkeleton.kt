@@ -33,13 +33,17 @@ import com.example.ui.theme.LocalVibePalette
 @Composable
 fun AppStartupSkeleton(modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "startupSkeleton")
-    val pulse by transition.animateFloat(
+    val animatedPulse by transition.animateFloat(
         initialValue = 0.45f,
         targetValue = 0.9f,
         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
         label = "pulse"
     )
+    // The first frame in the app is decorative motion; under reduced motion the
+    // bars hold one readable alpha instead of breathing.
+    val pulse = if (reducedMotion) 0.7f else animatedPulse
 
     @Composable
     fun Bar(fraction: Float, height: Dp, radius: Dp = 8.dp) {
