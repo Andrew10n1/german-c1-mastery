@@ -1,0 +1,33 @@
+# Testing Strategy
+
+## Test the user-visible outcome
+Prefer behavior tests that trace real flow: entry point → state/action → domain logic → callback/navigation → persistence or final outcome. A test that only instantiates a class, renders a screen, checks metadata, or verifies a mocked call may be useful but is not end-to-end proof.
+
+## Test layers
+1. **Unit:** deterministic domain logic, boundaries, scoring, answer validation, planning, state transitions.
+2. **Integration:** connected components, repositories, state, persistence, and callback wiring.
+3. **UI journey:** user actions through actual navigation and rendered feedback.
+4. **Regression:** every confirmed defect gets a test that would fail before the fix.
+5. **Content quality:** structural/grounding checks plus separate human editorial assessment for German accuracy, level, naturalness, and pedagogy.
+
+## Critical learner journeys
+Maintain automated coverage for journeys applicable to the app:
+- Fresh install → access Heute without mandatory onboarding gate → start a session.
+- Start session → receive meaningful activity content → interact/submit.
+- Incorrect answer → specific correction/explanation.
+- Correct answer → validation and progression.
+- Activity completion/skip → correct next activity and session state.
+- Session finish → outcomes (progress, XP/streak/etc.) recorded as intended.
+- Interrupt/reopen → progress resumes or resets according to documented rules.
+- Error/empty/unavailable content → recoverable user state, no silent dead end.
+
+## Test integrity
+- Assert outcomes and important state changes, not just screen existence or invocation.
+- Include edge cases and alternate routes to the shared invariant boundary.
+- Do not weaken, delete, skip, quarantine, or suppress a failing test to make CI green.
+- Do not hardcode test-only outputs that bypass real behavior.
+- Avoid screenshot-only gating for critical functional journeys.
+- Use fresh test results for the exact source commit. Report commands and environment.
+
+## CI
+Critical checks should run automatically and block promotion/merge when configured. Verify actual repository settings before claiming protections exist. If CI or local testing is unavailable, report it as **Blocked/Unverified**, never passed.
