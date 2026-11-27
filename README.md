@@ -21,10 +21,14 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
   reliability pass (`8be3e7c`) removed main-thread blocking and added migration/crash tests.
 - **Visuals:** Focus Stage immersion batches (`5ef748c`, `04564c5`); photography-first surfaces
   (Entdecken card heroes, Heute visual session cover, Üben scenario artwork) and the §47.7
-  Coach-hub compliance are **uncommitted on `main` @ `9659fd4`**.
-- **Verified:** `:app:testDebugUnitTest` = 157 classes, 915 tests, 0 failures, 0 errors,
-  79 skipped (27 Nov 2026). Not verified on hardware: no emulator/phone is attached to this
-  workspace; the only device run was 25 Nov on build 1.2.3.
+  Coach-hub compliance are on `main`. **Premium visual/UX mission** (`a60263c`, `3f8ba4b`,
+  `291f323`): Heute starts from the cover, Üben opens on an actionable review block, Entdecken
+  has a designed fallback cover, `DsStateView`/`DsIconAction` carry states and 48 dp targets,
+  German session labels. Per-item status:
+  [visual/UX audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
+- **Verified:** `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
+  79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`). Not verified on hardware: no
+  emulator/phone is attached to this workspace; the only device run was 25 Nov on build 1.2.3.
 
 ## What's new (26 Nov 2026)
 
@@ -48,7 +52,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ### Media and immersive reading (v1.6 content sources)
 - Explore and the daily session fetch live content from tagesschau and Deutschlandfunk news RSS plus the existing DW/DLF/SWR/Quarks/bpb/ZDF catalog
 - Article reader upgraded: immersive reader mode, sentence translation + TTS in the word sheet, transcript auto-follow; tap-vocab gives the AI translation of the word **in its sentence**, not just the lemma
-- Build: 915 unit tests pass (0 failures, 0 errors, 79 skipped) — updated 27 Nov 2026 from
+- Build: 929 unit tests pass (0 failures, 0 errors, 79 skipped) — updated 27 Nov 2026 evening from
   746 tests (74 skipped) at the time this 26 Nov section was written
 - AI evaluation dataset: all 110 benchmark + 12 seed cases carry a German-C1 review verdict
   (97 + 12 agree; 13 contested cases flagged in `docs/qa/ai-evaluation-cases.json` for

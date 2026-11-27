@@ -4,7 +4,8 @@
 > commit. Implementation status against it is tracked in
 > [qa/master-spec-traceability.md](qa/master-spec-traceability.md) (reconciled 26 Nov, updated
 > 27 Nov) and summarised in [README.md](README.md) → Current state; the §47.7 Coach-hub and
-> photography batch is uncommitted on `main` @ `9659fd4` as of this date.
+> photography batch is committed on `main`, as is the premium visual/UX mission (`a60263c`,
+> `3f8ba4b`, `291f323`).
 
 Source: owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
 

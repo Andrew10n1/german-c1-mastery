@@ -5,8 +5,39 @@
 > crash fix (`d8aa421`, `9659fd4`). The signing upload keystore was generated 27 Nov 2026 and
 > lives outside the repo — keep it safe; losing it ends update capability under this signing
 > identity. `app/build.gradle.kts` still reads versionName 1.2.3 / versionCode 7; bump it before
-> the next release tag. Everything below under "Unreleased" is committed-or-uncommitted work
-> newer than the last published APK.
+> the next release tag. Everything below under "Unreleased" is committed work newer than the last
+> published APK (all of it is pushed to `main` as of `291f323`).
+
+## Unreleased (27 Nov 2026, seventh batch)
+
+### Premium visual & UX mission — hubs lead with photography and one action
+
+- **Heute starts from the cover.** `TodayPathHero` carries an in-cover start action
+  (`HeroStartAction`, `testTag "start_session_btn"`); the below-fold button remains as the
+  secondary path. Hero is 264 dp when the CTA is present so the path node stays in the first
+  viewport on a 320 dp phone.
+- **Üben opens on review you can act on.** First block is "HEUTE IM REVIEW" with an icon cover,
+  collocation count and the first expression always visible; the full reference list and
+  transfer prompt sit behind "Alle Wendungen & Transferaufgabe". "Spontan sprechen" gained a
+  132 dp photo band.
+- **Entdecken never shows a bare icon block.** Sources without a photograph render
+  `TypographicCover` (format-led, accent-ruled) instead of an empty slot.
+- **Designed states, not paragraphs.** `DsStateView` replaces raw empty/error text on the Coach
+  profile, Explore, the reader (two sites) and the session player.
+- **Touch targets and labels.** `DsIconAction` gives icon-only controls a 48 dp target (Explore
+  back/save); `DsIconChip` takes `contentDescription`; hero bands, topic imagery and the media
+  page carry descriptions; the session skip label is "Überspringen".
+- **Media honesty.** The publisher video card says where playback happens, offers "Im Browser
+  öffnen", states the rights position and describes itself to TalkBack — it is still a WebView.
+- **Session resume.** `MainViewModel.restorableSessionSkippedBeatIds()` restores skipped ids via
+  `SessionResumePlanner`, so a resumed session keeps both its completed and skipped beats.
+- **Test correction:** `SessionInterruptionTest.completedIdsTakePrecedenceOverRestoredSkippedIds`
+  now expects no active beat and a completed stint; the old expectation contradicted
+  `SessionController` (skipped ids stay skipped).
+
+Rendered at 320/390/840 dp (`RealContent{Narrow,}Wide?ShotTest`); per-item status and open gaps
+in [the audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening)
+and [the change note](docs/changes/2026-11-27-premium-visual-ux-mission.md).
 
 ## Unreleased (27 Nov 2026, sixth batch)
 

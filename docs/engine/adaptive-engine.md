@@ -7,7 +7,7 @@
 > The 3-answer tier gate is enforced at the `PsychometricMathEngine.gateTierMovement` boundary on
 > **every** promotion path including the `adaptedTier` fallback (`205ead4`, regression-tested);
 > response speed never grants or blocks promotion. The coach-hub priority logic lives in the new
-> `domain/engine/SessionPriorityPlanner.kt` (uncommitted batch). This page still describes the
+> `domain/engine/SessionPriorityPlanner.kt` (committed batch). This page still describes the
 > controller/repository architecture correctly; read it together with these additions.
 
 ## Responsibility

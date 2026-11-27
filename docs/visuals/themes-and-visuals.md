@@ -8,6 +8,12 @@
 > render-verified by Robolectric shot tests (`FocusStageVisualShotTest`, `DomainHeroShotTest`,
 > `DomainHeroWideShotTest`, `QuellenKarteShotTest`). The `DsHeroCard` component gained a
 > `contentPadding` parameter for edge-to-edge photo bands.
+>
+> Evening of 27 Nov (visual/UX mission): photography is now the structure of the daily loop, not
+> only the roadmap — Heute's cover holds the start action (`HeroStartAction`), Üben scenario and
+> review surfaces carry photo/icon covers, Entdecken falls back to `TypographicCover` when a
+> source has no photograph, and every image path gained a description. Touch targets: `DsIconAction`
+> (48 dp) for icon-only controls, `DsIconChip` with `contentDescription`.
 
 ## Design system
 

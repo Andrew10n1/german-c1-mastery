@@ -2,8 +2,8 @@
 
 > **Last status (27 Nov 2026):** historical lessons record — still accurate as lessons; the
 > device-instrumented route it discusses has not been re-run since (no device attached to this
-> workspace). Latest verification remains unit/Robolectric suites: 915 tests, 0 failures
-> (27 Nov 2026).
+> workspace). Latest verification remains unit/Robolectric suites: 159 classes, 929 tests,
+> 0 failures (27 Nov 2026 evening).
 
 Adding the first on-screen instrumented UI test (`WeaknessReviewUiRouteTest`)
 to the emulator smoke workflow took several runs to pass. Most failures were

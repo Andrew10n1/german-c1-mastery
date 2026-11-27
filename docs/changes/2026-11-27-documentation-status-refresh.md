@@ -3,10 +3,15 @@
 Deep status pass over every document. No product code changed in this pass; the docs now carry
 a dated status block reflecting the repo as of 27 Nov 2026.
 
+> **Superseded later the same day** by
+> [2026-11-27-premium-visual-ux-mission](2026-11-27-premium-visual-ux-mission.md): the §47.7
+> batch and the visual/UX mission that followed are committed, and the suite is now 159 classes /
+> 929 tests / 0 failures (`main` @ `291f323`). Figures below are this pass's snapshot.
+
 ## Current repo state recorded in the docs
 
-- `main` @ `9659fd4`, in sync with GitHub `origin/main`; the §47.7 Coach-hub + photography batch
-  is uncommitted on top.
+- `main` @ `9659fd4` (as recorded by that pass), the §47.7 Coach-hub + photography batch
+  uncommitted on top — both have since been committed.
 - Suite: `:app:testDebugUnitTest` = 157 classes, 915 tests, 0 failures, 0 errors, 79 skipped.
 - Releases v1.2.4 and v1.2.5 on GitHub Releases with signed R8 `app-release.apk` (12.8 MB);
   upload keystore generated 27 Nov 2026, stored outside the repo.

@@ -6,6 +6,13 @@
 > launch frame, drop-cap reader, draw-on charts and themed empty states. The per-row statuses
 > below were reconciled before those batches; re-check a row against the code before relying on
 > a GAP/PARTIAL verdict about session visuals.
+>
+> **Evening of 27 Nov (visual/UX mission `a60263c`, `3f8ba4b`, `291f323`):** the hub surfaces the
+> spec calls for now lead with a start action inside the Heute cover; Üben opens with a
+> review-reference cover plus expander; Entdecken has a designed typographic cover when no photo
+> exists; `DsStateView` and `DsIconAction` carry the state and touch-target requirements on Coach,
+> Explore, the reader and the session player. Still GAP per the audit: native video theatre, one
+> credit component, second hero set, computed contrast check.
 
 Source: «Ä — Visual Design + Daily Learning Session» integrated product specification (PDF, owner-provided 25 Nov 2026). This page consolidates its requirements and maps each one to the implemented code. Status legend: VERIFIED (code inspected), PARTIAL (implemented with deviations noted), GAP (not implemented), WAIVED (requirement superseded by a later owner instruction).
 

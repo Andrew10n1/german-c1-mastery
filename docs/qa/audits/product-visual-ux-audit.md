@@ -5,7 +5,9 @@ one-line `ExploreScreen.kt` change landed between the two heads) · Rendering ev
 screen-level Robolectric renders regenerated for this audit at 390 dp, 320 dp and 840 dp
 (`BEAT_SCREENSHOTS=1`, `ScreenCoverageShotTest`, `RealContentShotTest`, `ExploreTabsShotTest`,
 `HomeAndDockShotTest` — BUILD SUCCESSFUL) plus the persisted component shots.
-Full suite on the same tree: 915 tests, 0 failures.
+Full suite on the same tree: 915 tests, 0 failures. Later the same day the premium visual/UX
+mission (`a60263c`, `3f8ba4b`, `291f323`) took the suite to 159 classes, 929 tests, 0 failures,
+0 errors, 79 skipped (`--rerun-tasks`).
 
 ## Verdict — what it feels like now
 
@@ -182,3 +184,27 @@ accessibility polish**.
 - Claims about visual quality are based on the rendered PNGs listed above, not on source alone;
   where a state was not rendered (e.g. Coach with data, article reader in-flow), the report
   says so instead of assuming.
+
+## Implementation status — 27 Nov 2026 (evening)
+
+Batches `a60263c` and `3f8ba4b`, follow-up `291f323`. Code references are to the current tree.
+"Done" means the change exists in code and was seen in a render; where a state was not
+rendered it is marked partial.
+
+| # | Item | Status | What exists now |
+|---|---|---|---|
+| 1 | Üben opener | Partial | First block is "HEUTE IM REVIEW": icon cover (`DsIconChip`), collocation count, first expression always visible, rest behind "Alle Wendungen & Transferaufgabe" (`UebenHubScreen.kt`). "Spontan sprechen" carries a 132 dp photo band. No photo and no "Drill starten · N Min" CTA inside the opener itself. |
+| 2 | One-tap Heute | Done | `HeroStartAction` inside the cover (`testTag "start_session_btn"`), existing button kept as secondary below the timeline; hero 264 dp when the CTA is present so the path stays in the first viewport at 320 dp. |
+| 3 | Player programme | Partial | Video card has a "Wiedergabe beim Anbieter" header, "Im Browser öffnen", rights caption and description. Still a WebView: no native controls, scrub, transcript or theatre layout, and no native audio sheet. |
+| 4 | State system | Partial | `DsStateView` in Coach Lernprofil, Explore, the reader (2 sites) and the session player. Heute, Fortschritt and Üben keep their own patterns; skeletons exist in Explore only. |
+| 5 | Explore fallback cover | Done | `TypographicCover` for hero-less sources (`ExploreScreen.kt:774`, used at 876–878) — format-led cover instead of the icon block. |
+| 6 | A11y sweep | Partial | `DsIconAction` 48 dp on Explore back/save; descriptions on hero bands, topic imagery and the media page; reduced-motion guards on stage glow and anchor morphs. Profil library tiles and several icon-only controls are unchanged. |
+| 7 | Truncation pass | Done | Fortschritt tier moves to a caption line with uncut values; Heute review chips and session meta no longer clip. |
+| 8 | Session chrome | Partial | "Überspringen" instead of "Skip", designed empty/retry state, glow honours reduced motion. Chrome density and the 44 dp back chip are unchanged. |
+| 9 | Credits + second hero set | Not started | Credits still live inside the hero band only; the 8 shipped heroes are the only set. |
+| 10 | Contrast measurement | Not started | No computed WCAG check for token pairs. |
+
+Open from the findings above that were not in the change list: Coach/Heute/Fortschritt skeletons,
+coverage visualisation on Fortschritt, a first-class podcast entry, and one earned celebration
+moment in the debrief.
+
