@@ -113,13 +113,16 @@ object StintSequenceOptimizer {
         val topicEngine = TopicInterestEngine()
         val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
         val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
-        val listeningCandidateTexts = authenticListeningMissions.map {
+        // Listening sources need the richer transcript/probe/collocation contract
+        // before they can serve as a coherent learning anchor.
+        val eligibleListeningMissions = AuthenticLessonEngine.eligibleMissions(authenticListeningMissions)
+        val listeningCandidateTexts = eligibleListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
         }
         val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
             ?.let { readingPassages[it] }
         val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
-            ?.let { authenticListeningMissions[it] }
+            ?.let { eligibleListeningMissions[it] }
 
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
         val productionTask = adaptiveTask?.takeIf {
