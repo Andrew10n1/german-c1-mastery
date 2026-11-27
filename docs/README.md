@@ -29,6 +29,7 @@ stored outside the repo).
 - Still open: `:macrobenchmark:assembleBenchmark` R8 gate; every `PENDING-DEVICE` row in [the device checklist](qa/device-checklist.md) (only one bounded phone run, 25 Nov 2026, on build 1.2.3 — it predates all of the above); a second device pass on the v1.2.5 build.
 
 ## Guides
+- [Visual learning and premium UX acceptance](quality/VISUAL_ACCEPTANCE.md) — mandatory visual, graphics, interaction, and rendered-evidence gate for user-facing features.
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
