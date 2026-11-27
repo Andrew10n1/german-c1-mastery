@@ -157,15 +157,18 @@ class DailySessionPlannerTest {
         assertTrue(bp.objectiveDe.contains("Zeit"))
     }
 
-    @Test fun `declared interests map to input skills and stay a tie-breaker`() {
+    @Test fun `declared topic interests do not masquerade as reading or listening skill evidence`() {
         assertEquals(emptyMap<String, Float>(), DailySessionPlanner.interestScoresFor(emptySet()))
-        val scores = DailySessionPlanner.interestScoresFor(setOf("Technologie", "Kultur"))
-        assertEquals(mapOf("READING" to 1f, "LISTENING" to 1f), scores)
-        // Interest alone must not beat recurring weakness evidence.
+        // Any declared topic is a content preference. It must not create generic
+        // Reading/Listening skill scores; those are measured from learner evidence.
+        assertEquals(
+            emptyMap<String, Float>(),
+            DailySessionPlanner.interestScoresFor(setOf("Technologie", "Kultur", "Motorsport"))
+        )
         val input = PlannerInput(
             weaknessScores = mapOf(C1SkillDomain.SPEAKING to 1f),
             weaknessEvidenceCounts = mapOf(C1SkillDomain.SPEAKING to 3),
-            interestScores = scores
+            interestScores = DailySessionPlanner.interestScoresFor(setOf("Technologie"))
         )
         assertEquals(C1SkillDomain.SPEAKING, DailySessionPlanner.primarySkill(input))
     }
