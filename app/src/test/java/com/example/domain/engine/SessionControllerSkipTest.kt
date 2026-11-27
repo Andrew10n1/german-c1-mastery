@@ -80,4 +80,37 @@ class SessionControllerSkipTest {
         assertEquals(1, controller.completedCount)
         assertEquals(setOf("b2"), controller.skippedBeatIds)
     }
+
+    /**
+     * Regression for mixed restoration: b1 is BOTH completed and skipped,
+     * b2 is only skipped, b3 is untouched. Completion must win for b1 while
+     * b2's skip is preserved, and no skipped beat may ever award evidence.
+     */
+    @Test
+    fun `mixed completion and skip restoration keeps completion and unrelated skips`() {
+        val controller = SessionController(
+            queue,
+            restoredCompletedBeatIds = setOf("b1", "stale-not-in-queue"),
+            restoredSkippedBeatIds = setOf("b1", "b2", "stale-not-in-queue")
+        )
+        // Completion wins for the overlapping beat; only evidence-backed b1 counts.
+        assertEquals(1, controller.completedCount)
+        assertFalse("b1 must be classified completed, not skipped", "b1" in controller.skippedBeatIds)
+        // Unrelated restored skip survives; invalid ids are ignored.
+        assertEquals(setOf("b2"), controller.skippedBeatIds)
+        // b3 is the only unresolved beat and is presented again.
+        assertEquals("b3", controller.activeBeat?.id)
+        assertFalse(controller.isStintCompleted)
+
+        // A skipped beat cannot be completed directly — no duplicate evidence.
+        assertNull("b2 must not be completable while skipped", controller.completeBeat(beat("b2")))
+        assertEquals(1, controller.completedCount)
+
+        // Skipping the last beat finishes the stint without completion credit.
+        assertEquals("b3", controller.skipBeat()?.id)
+        assertNull(controller.activeBeat)
+        assertTrue(controller.isStintCompleted)
+        assertEquals("Only b1 may carry completion evidence", 1, controller.completedCount)
+        assertEquals(setOf("b2", "b3"), controller.skippedBeatIds)
+    }
 }
