@@ -11,6 +11,11 @@ These instructions are mandatory for every coding agent, IDE assistant, automati
 - **Authentic resources must become in-app learning, not link-outs.** Implement supported articles, podcasts/audio, video and transcripts with source-appropriate internal reader/player/embedded experience, contextual translation/explanation, tap-to-save vocabulary that actually enters retrieval training, and verified feed-to-controller-to-daily-session integration. Respect source rights/access; external URLs are fallbacks when internal access is unavailable. See §47.19 in the master spec.
 - **Media readers/players must be signature-quality experiences.** Article reader, podcast/audio player, video player and transcript UI must be distinct, immersive, polished, purpose-built and visually verified on realistic screens. Generic web views/players, commodity controls, clutter, or merely functional screens do not pass visual acceptance. See §47.20 and `docs/quality/VISUAL_ACCEPTANCE.md`.
 
+## Core Product Experience
+- **Premium, visual-first product quality is non-negotiable.** Ä must be distinctive and premium, with visual-based teaching, immersive learning, exceptional UX, and evidence-based personalization. It must not be a generic language-learning app/template. Features that are merely functional or visually ordinary are not complete. See §47.16–§47.21 and quality acceptance documents.
+- **Review the whole product, not just the touched screen.** Before major milestones/releases, inspect coherence across navigation and learning journeys, identify the weakest experience, and fix it. Favor a few complete exceptional experiences over feature quantity.
+
+
 ## Mandatory Workflow
 1. **Inspect:** Read this file, relevant specs and subsystem instructions, current Git state/branch/HEAD, recent history, target files, and existing tests. Check for concurrent edits.
 2. **Trace:** Follow the feature from user entry point through state, logic, callbacks, data, persistence, errors, and final outcome. Search for existing implementation before adding another.
