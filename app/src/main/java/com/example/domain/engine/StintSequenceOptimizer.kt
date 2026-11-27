@@ -264,8 +264,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (readingPassages.isNotEmpty()) {
-            val passage = readingPassages[stintOffset % readingPassages.size]
+        if (selectedPassage != null) {
+            val passage = selectedPassage
             candidates.add(
                 DailySessionBeat(
                     id = "beat_reading_${passage.id}_$stintOffset",
@@ -281,8 +281,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (authenticListeningMissions.isNotEmpty()) {
-            val mission = authenticListeningMissions[stintOffset % authenticListeningMissions.size]
+        if (selectedMission != null) {
+            val mission = selectedMission
             candidates.add(
                 DailySessionBeat(
                     id = "beat_auth_listening_${mission.id}_$stintOffset",
@@ -1037,14 +1037,25 @@ object StintSequenceOptimizer {
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 
-        // Pick one authentic anchor for the whole session, rotated by stint so consecutive
-        // days see different sources (§7.8: variety across sessions, one anchor within).
-        // A listening-profile session prefers an authentic listening mission as its anchor.
+        // Select authentic source candidates by declared topic interests, while preserving
+        // rotation among ties and an exploration floor when no interest matches.
+        // Interests influence content selection only, never learner-skill diagnosis.
+        val topicEngine = TopicInterestEngine()
+        val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
+        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
+        val listeningCandidateTexts = authenticListeningMissions.map {
+            "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
+        }
+        val selectedPassageIndex = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
+        val selectedMissionIndex = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
+        val selectedPassage = selectedPassageIndex?.let { readingPassages[it] }
+        val selectedMission = selectedMissionIndex?.let { authenticListeningMissions[it] }
+
+        // Choose one anchor by the session focus. A listening-focused session uses
+        // authentic audio; otherwise the reading source leads, with honest fallback.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
-        val rotatedPassage = readingPassages.getOrNull(stintOffset % readingPassages.size.coerceAtLeast(1))
-        val rotatedMission = authenticListeningMissions.getOrNull(stintOffset % authenticListeningMissions.size.coerceAtLeast(1))
-        val anchorPassage = if (prefersListening) readingPassages.firstOrNull() else rotatedPassage
-        val anchorMission = if (prefersListening) rotatedMission else authenticListeningMissions.firstOrNull()
+        val anchorPassage = if (prefersListening) null else selectedPassage
+        val anchorMission = if (prefersListening) selectedMission else selectedMission?.takeIf { anchorPassage == null }
         val anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
         val anchorType = if (anchorPassage != null) "C1ReadingPassage" else "AuthenticListeningMission"
         val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
