@@ -16,7 +16,6 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.ui.theme.GermanC1Theme
-import org.junit.Ignore
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,14 +25,12 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
-// TODO(redesign): screen-contract test paused during the whole-app UI redesign; re-enable once the UI settles.
-@Ignore("Paused during whole-app UI redesign; re-enable after UI settles")
 class CoachHomeScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
     @Test
-    fun showsGreetingAndStartButtonWithoutFocusOrModuleChoicesAndOpensPlan() {
+    fun showsGreetingAndPrimaryActionsAndOpensSpeaking() {
         val controlState = controlState()
         val openedRoutes = mutableListOf<String>()
 
@@ -49,13 +46,11 @@ class CoachHomeScreenTest {
             }
         }
 
-        compose.onNodeWithText("Willkommen").assertExists()
+        compose.onNodeWithText("Guten", substring = true).assertExists()
         compose.onNodeWithText("Hallo, Name").assertDoesNotExist()
-        compose.onNodeWithText("Session starten", substring = true).assertExists()
-        compose.onNodeWithText("Fokus", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Modul", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Session starten", substring = true).performClick()
-        compose.runOnIdle { assertEquals(listOf(ROUTE_PLAN), openedRoutes) }
+        compose.onNodeWithText("Sprechen").assertExists()
+        compose.onNodeWithText("Sprechen").performClick()
+        compose.runOnIdle { assertEquals(listOf("speak"), openedRoutes) }
     }
 
     private fun controlState() = MasterControlState(

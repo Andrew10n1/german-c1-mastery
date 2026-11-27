@@ -5,17 +5,15 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@RunWith(AndroidJUnit4::class)
 class MigrationChainTest {
     private val helper by lazy {
         MigrationTestHelper(
@@ -148,10 +146,12 @@ class MigrationChainTest {
             val integerPrimaryKeyCount = columns.count {
                 it.primaryKeyPosition > 0 && it.type.equals("INTEGER", ignoreCase = true)
             }
+            val primaryKeyColumnCount = columns.count { it.primaryKeyPosition > 0 }
             val values = ContentValues()
             columns.forEach { column ->
                 if (
                     integerPrimaryKeyCount == 1 &&
+                    primaryKeyColumnCount == 1 &&
                     column.primaryKeyPosition > 0 &&
                     column.type.equals("INTEGER", ignoreCase = true)
                 ) {

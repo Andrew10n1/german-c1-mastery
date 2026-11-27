@@ -1,11 +1,8 @@
 package com.example.ui.icons
 
-import org.junit.Ignore
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-// TODO(redesign): screen-contract test paused during the whole-app UI redesign; re-enable once the UI settles.
-@Ignore("Paused during whole-app UI redesign; re-enable after UI settles")
 class VibeIconSetTest {
     @Test
     fun appIconSetProvidesEveryAppIcon() {
@@ -17,6 +14,6 @@ class VibeIconSetTest {
 
     @Test
     fun appIconCountMatchesCurrentSet() {
-        assertEquals(31, AppIcon.entries.size)
+        assertEquals(AppIcon.entries.size, appIconSet().icons.size)
     }
 }

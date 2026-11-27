@@ -670,12 +670,18 @@ class C1ContentExpansionIntegrityTest {
             val status = c.getString("reviewStatus")
             assertTrue(
                 "Case $id has unknown reviewStatus '$status'",
-                status in setOf("unreviewed", "teacher-reviewed", "contested")
+                status in setOf("unreviewed", "ai-reviewed", "teacher-reviewed", "contested")
             )
             assertTrue("Case $id missing reviewFocus", c.optString("reviewFocus").isNotBlank())
             if (status != "unreviewed") {
                 assertTrue("Reviewed case $id missing reviewer", c.optString("reviewer").isNotBlank())
                 assertTrue("Reviewed case $id missing reviewDate", c.optString("reviewDate").isNotBlank())
+                if (status == "teacher-reviewed") {
+                    assertFalse(
+                        "Case $id cannot claim teacher review when its reviewer is the AI review pass",
+                        c.optString("reviewer").contains("AI German-C1 review pass", ignoreCase = true)
+                    )
+                }
                 if (status == "contested") {
                     assertTrue("Contested case $id missing reviewNote", c.optString("reviewNote").isNotBlank())
                 }
@@ -688,5 +694,17 @@ class C1ContentExpansionIntegrityTest {
             counts.toMap(),
             declared.keys().asSequence().associateWith { declared.getInt(it) }
         )
+
+        val seedCases = repoDoc("docs/qa/ai-evaluation-golden-seed.json").getJSONArray("cases")
+        for (i in 0 until seedCases.length()) {
+            val seed = seedCases.getJSONObject(i)
+            if (seed.optString("reviewer").contains("AI German-C1 review pass", ignoreCase = true)) {
+                assertEquals(
+                    "Seed ${seed.getString("id")} must not label AI review as teacher review",
+                    "ai-reviewed",
+                    seed.getString("reviewStatus")
+                )
+            }
+        }
     }
 }
