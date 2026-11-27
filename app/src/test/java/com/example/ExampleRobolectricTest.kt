@@ -640,18 +640,65 @@ class ExampleRobolectricTest {
             mistakes = dao.getMistakeLedgerOnce(),
             unitProgress = dao.getRepoUnitProgressOnce()
         )
-        // A short source-grounded Discover beat may lead the connected loop;
-        // the decisive requirement is that surgical repair is at the front of
-        // the learning beats immediately after it, not buried in the queue.
+        // Once a mistake is open the Discover prediction is intentionally omitted;
+        // the decisive requirement is that surgical repair leads the queue.
         val repairBeat = stateAfterMistake.dailySessionQueue.firstOrNull {
             it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST
         }
         assertNotNull("Surgical repair beat must be present after a logged mistake", repairBeat)
-        assertTrue(
-            "Repair must be near the start of the queue",
-            stateAfterMistake.dailySessionQueue.indexOf(repairBeat) <= 1
+        assertEquals(
+            "Urgent repair must be lifted to Sector 1",
+            0,
+            stateAfterMistake.dailySessionQueue.indexOf(repairBeat)
         )
         assertEquals("AUTO-MOD: MINIMALPAAR-REPARATUR", repairBeat?.adaptation?.adaptationBadge)
+    }
+
+    @Test
+    fun `third consecutive correct quiz answer promotes one tier`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        // Three distinct templates: repeated answers to the same item are deduplicated
+        // by quizTemplateVersion and would not persist a fresh mastery update.
+        val items = curriculum.getAllQuizItems()
+            .filter { it.difficulty == 3 }
+            .groupBy { it.pillar.id }
+            .values.first { it.size >= 3 }
+            .take(3)
+        val pillarId = items.first().pillar.id
+        dao.upsertPillarMastery(
+            PillarMasteryEntity(
+                pillarId = pillarId,
+                masteryScore = 99f,
+                confidenceSigma = 4.5f,
+                attemptsCount = 10,
+                correctCount = 10,
+                recentStreak = 0,
+                targetDifficultyTier = 2,
+                visualSlidesCompleted = 0,
+                lastPracticedAt = System.currentTimeMillis()
+            )
+        )
+        suspend fun tier() = dao.getAllPillarMasteryOnce().first { it.pillarId == pillarId }.targetDifficultyTier
+
+        repeat(2) { attempt ->
+            val item = items[attempt]
+            controller.recordQuizAnswer(
+                item = item,
+                selectedIndex = item.correctIndex,
+                isCorrect = true,
+                responseTimeMs = 4_000L
+            )
+            assertEquals("streak ${attempt + 1} must not promote", 2, tier())
+        }
+        val third = items[2]
+        controller.recordQuizAnswer(
+            item = third,
+            selectedIndex = third.correctIndex,
+            isCorrect = true,
+            responseTimeMs = 4_000L
+        )
+        assertEquals("the third consecutive correct answer must promote exactly one tier", 3, tier())
     }
 
     @Test

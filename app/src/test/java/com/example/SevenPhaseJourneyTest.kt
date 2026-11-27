@@ -172,7 +172,7 @@ class SevenPhaseJourneyTest {
     }
 
     @Test
-    fun `discover remains a real activity on repair days`() {
+    fun `urgent repair leads on repair days and Discover is intentionally omitted`() {
         val withMistakes = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = 35, calibrated = true,
             snapshots = C1Pillar.entries.map { snapshot(it) },
@@ -195,6 +195,10 @@ class SevenPhaseJourneyTest {
         assertTrue(
             "Repair days may honestly omit Discover; the urgent repair beat must lead",
             withMistakes.orderedBeats.firstOrNull()?.id?.startsWith("beat_probe_repair") == true
+        )
+        assertFalse(
+            "Discover prediction is deliberately skipped while mistakes are open",
+            withMistakes.coveredPhases.contains(SessionPhase.DISCOVER)
         )
     }
 

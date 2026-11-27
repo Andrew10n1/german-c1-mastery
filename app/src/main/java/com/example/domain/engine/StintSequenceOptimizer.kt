@@ -1322,7 +1322,7 @@ object StintSequenceOptimizer {
      * phase is represented), the rest is cut. Dropped beats return the next run with
      * fresh EVPM evidence. Pre-stamped copy fields are preserved.
      */
-    /** §7.4: content depth scales with the chosen session length (10–45 min). */
+    /** §7.4: content depth scales with the chosen session length (5–60 min). */
     internal fun minimumBeatCount(plannedMinutes: Int): Int = when {
         plannedMinutes <= 8 -> 2
         plannedMinutes <= 12 -> 3

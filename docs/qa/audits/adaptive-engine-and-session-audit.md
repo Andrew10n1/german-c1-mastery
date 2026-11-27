@@ -8,6 +8,16 @@
 **Audited head:** `891e60b14d56f6886d5cdddb6144acb874eb6349` (documentation-only product requirements commits after the code baseline)  
 **Method:** read-only source inspection and cross-check of existing QA documents. This is not a fresh build, test execution, emulator, or device verification.
 
+> **Resolution note (27 Nov 2026, branch `agent1/domain-learning-engine`):** the findings below
+> are a snapshot of `main` at `891e60b`. Later commits on this branch changed the code they
+> describe. `StintSequenceOptimizer` now derives `anchorLinked` from each beat's actual source
+> via `SourceLinkage.isLinkedTo` (P1 anchor metadata), composes a real source-grounded Discover
+> beat and verifies all seven phases with sufficient content while reporting omissions on
+> repair/short days (P2 phases), and ranks sources with `TopicInterestEngine` (P2 interests).
+> The planner's `interestScoresFor` helper is still generic, multi-mission anchor alignment and
+> device verification remain open, so these items are not marked fully closed here. See
+> `docs/qa/master-spec-traceability.md` and `docs/design/visual-and-daily-session-spec.md`
+
 ## Executive verdict
 
 **Mixed.** The project has unusually substantial adaptive-engine foundations, evidence models, trust-gated content, session composition, and resumption logic. The risk is not an absence of architecture. The gap is whether those components produce a genuinely connected, personalized learner journey and whether the lifecycle reliably preserves what the learner did.

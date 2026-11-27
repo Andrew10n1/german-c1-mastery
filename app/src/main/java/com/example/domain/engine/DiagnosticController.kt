@@ -2669,7 +2669,9 @@ class DiagnosticController(
             priorMastery = projectedMastery,
             priorSigma = projectedSigma,
             currentTier = existing.targetDifficultyTier,
-            recentStreak = existing.recentStreak,
+            // Challenge check is inclusive: the third consecutive correct answer is the
+            // one that may promote. Mirrors the scored-evidence path below (sessionStreak).
+            recentStreak = if (isCorrect) existing.recentStreak + 1 else 0,
             itemDifficulty = item.difficulty,
             isAiSurgical = item.isAiGenerated,
             isCorrect = isCorrect,

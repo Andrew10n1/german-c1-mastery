@@ -407,8 +407,11 @@ class PrecisionCalibrationTest {
         val borderline = ThresholdReplay.EvaluationRecord(71f, 6f, 0.70f, 20, 2)
         val point = ThresholdReplay.replay(listOf(borderline), ThresholdReplay.Thresholds(uncertaintyAware = false))
         val aware = ThresholdReplay.replay(listOf(borderline), ThresholdReplay.Thresholds(uncertaintyAware = true))
-        // awareness pushes the repair-side mastery up (71 + 3 = 74 < ceiling, same result here)
-        // but the sprint-side down: with accuracy just at the sprint floor, awareness blocks it.
+        // Awareness lifts the repair-side bound to 71 + 3 = 74, above the 72 ceiling;
+        // with only 2 open mistakes neither replay requests repair, so the meaningful
+        // difference here is the sprint side: the lower bound misses the sprint entry.
+        assertEquals(0, point.repairRequests)
+        assertEquals(0, aware.repairRequests)
         assertTrue(point.sprintRequests >= aware.sprintRequests)
     }
 

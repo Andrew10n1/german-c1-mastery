@@ -133,7 +133,9 @@ object StrategyModePolicy {
             }
         }
 
-        val requiresReassessment = state.repairStuckSessions >= STUCK_REASSESS_SESSIONS
+        // requiresReassessment is derived from the RETURNED counter below, so the
+        // evaluation that reaches STUCK_REASSESS_SESSIONS is flagged in that same
+        // evaluation (and the flag clears on the evaluation that recovers).
         val diagnostics = ModeDiagnostics(
             masteryEstimate = overallMastery,
             observedAccuracy = acc,
@@ -141,12 +143,15 @@ object StrategyModePolicy {
             unresolvedMistakes = unresolvedMistakes,
             requestsRepair = requestsRepair,
             requestsSprint = requestsSprint,
-            requiresReassessment = requiresReassessment
+            requiresReassessment = false
         )
 
-        return when (previous) {
+        val decision = when (previous) {
             ControllerStrategyMode.INTENSIVE_REPAIR -> {
-                val relapse = shouldRepair(unresolvedMistakes, acc, overallMastery)
+                // Relapse must use the same uncertainty-aware repair signal as entry:
+                // otherwise a noisy mastery estimate could make the logged rationale
+                // say "no repair requested" while the mode silently stays in repair.
+                val relapse = shouldRepair(unresolvedMistakes, acc, masteryForRepair)
                 if (relapse) {
                     // Relapse: the recovery clock restarts and the stuck clock keeps
                     // counting — this evaluation still gave no sign of recovery.
@@ -209,6 +214,11 @@ object StrategyModePolicy {
                 }
             }
         }
+        return decision.copy(
+            diagnostics = decision.diagnostics.copy(
+                requiresReassessment = decision.state.repairStuckSessions >= STUCK_REASSESS_SESSIONS
+            )
+        )
     }
 
     private fun shouldRepair(unresolved: Int, acc: Float?, overallMastery: Float): Boolean {

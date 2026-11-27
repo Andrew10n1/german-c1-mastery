@@ -24,8 +24,9 @@ class StrategyModePolicyTest {
         acc: Float?,
         answers: Int = 30,
         mastery: Float = 60f,
-        state: ModeState = ModeState()
-    ) = StrategyModePolicy.next(previous, mistakes, acc, answers, mastery, state)
+        state: ModeState = ModeState(),
+        sigma: Float? = null
+    ) = StrategyModePolicy.next(previous, mistakes, acc, answers, mastery, state, sigma)
 
     @Test fun oneBadSessionWithFewAnswersDoesNotSwitchMode() {
         val d = next(pareto, 2, 0.4f, answers = 6)
@@ -148,19 +149,44 @@ class StrategyModePolicyTest {
     }
 
     @Test fun stuckLearnerIsFlaggedForReassessmentNotTrappedSilently() {
-        // A learner in repair who keeps failing: after STUCK_REASSESS_SESSIONS unrecovered
-        // evaluations the decision flags reassessment while the plan holds repair.
+        // A learner in repair who keeps failing: the EIGHTH unrecovered evaluation
+        // itself must set the flag, not the ninth one. The flag is diagnostic only;
+        // the plan still holds repair for a genuinely struggling learner.
         var state = next(pareto, 4, 0.55f).state
         state = next(pareto, 4, 0.55f, state = state).state
+        var evaluationsInRepair = 1
         var d = next(repair, 4, 0.55f, state = state)
-        repeat(StrategyModePolicy.STUCK_REASSESS_SESSIONS - 1) { i ->
-            d = next(repair, 4, 0.55f, state = d.state)
+        while (!d.diagnostics.requiresReassessment) {
             assertEquals(repair, d.mode)
-            assertEquals("flag must stay off before the threshold", false, d.diagnostics.requiresReassessment)
+            d = next(repair, 4, 0.55f, state = d.state)
+            evaluationsInRepair++
+            assertTrue(
+                "flag must appear by evaluation ${StrategyModePolicy.STUCK_REASSESS_SESSIONS}",
+                evaluationsInRepair <= StrategyModePolicy.STUCK_REASSESS_SESSIONS
+            )
         }
-        d = next(repair, 4, 0.55f, state = d.state)
-        assertEquals("plan holds repair for a genuinely struggling learner", repair, d.mode)
-        assertEquals(true, d.diagnostics.requiresReassessment)
+        assertEquals(
+            "the evaluation reaching the stuck threshold must be flagged",
+            StrategyModePolicy.STUCK_REASSESS_SESSIONS,
+            evaluationsInRepair
+        )
+        assertEquals(StrategyModePolicy.STUCK_REASSESS_SESSIONS, d.state.repairStuckSessions)
+
+        // A recovery signal clears the flag on that same evaluation, not one later.
+        val recovering = next(repair, 0, 0.85f, state = d.state)
+        assertEquals(false, recovering.diagnostics.requiresReassessment)
+        assertEquals(0, recovering.state.repairStuckSessions)
+    }
+
+    @Test fun uncertainMasteryDoesNotSilentlyRelapseWhileRepair() {
+        // mastery=70 with sigma=8 gives the optimistic bound 74 >= the repair ceiling (72),
+        // so the recorded repair request is false. Relapse must use that same bound:
+        // a stale mistake list alone must count as recovery when accuracy is strong.
+        val d = next(repair, 4, 0.70f, mastery = 70f, sigma = 8f)
+        assertEquals(false, d.diagnostics.requestsRepair)
+        assertEquals("no relapse under an optimistic-but-uncertain estimate", repair, d.mode)
+        assertEquals(1, d.state.recoverySessions)
+        assertEquals(0, d.state.repairStuckSessions)
     }
 
     @Test fun diagnosticsRecordTheDecisionInputs() {
