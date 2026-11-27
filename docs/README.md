@@ -33,6 +33,7 @@ stored outside the repo).
 - [Engine and Coach protection/validation requirements](MASTER-SPEC.md#4718-existing-engine-and-coach-protect-validate-and-leverage) — preserve advanced existing systems, validate end-to-end learning flow, and prioritize learner value.
 - [Authentic-resource learning requirements](MASTER-SPEC.md#4719-authentic-content-ingestion-immersive-learning-vocabulary-capture-and-adaptive-session-integration) — internal resource experiences, contextual vocabulary capture, and adaptive feed-to-session integration.
 - [Premium immersive player/reader requirements](MASTER-SPEC.md#4720-premium-immersive-media-players-and-reader-experiences-owner-requirement) — signature-quality article, audio, video, and transcript experiences.
+- [Core product experience requirements](MASTER-SPEC.md#4721-product-experience-is-a-core-differentiator-and-non-negotiable-quality-bar) — premium UI/UX, visual-based and immersive learning, personalization, and product-wide acceptance gates.
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
