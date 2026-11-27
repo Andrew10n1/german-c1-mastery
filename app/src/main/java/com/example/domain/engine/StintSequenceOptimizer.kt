@@ -35,6 +35,13 @@ data class OptimizedStintPlan(
  */
 object StintSequenceOptimizer {
 
+    /** True only when the beat carries the selected authentic source itself. */
+    internal fun isAnchorLinkedTo(beat: DailySessionBeat, anchorId: String): Boolean =
+        anchorId.isNotBlank() && (
+            beat.readingPassage?.id == anchorId ||
+                beat.authenticListeningMission?.id == anchorId
+            )
+
     // "anderes Thema" demotion weight: large enough to push the repeated pillars'
     // beats below fresh ones in EVPM order, small enough to never beat a hard
     // mistake-repair boost (pillarMistakeCount * 4.0f).
@@ -1114,8 +1121,7 @@ object StintSequenceOptimizer {
                     id = beat.id,
                     phase = beat.sessionPhase ?: SessionPhase.RETAIN,
                     baseMinutes = beat.estimatedMinutes,
-                    anchorLinked = beat.readingPassage?.id == anchorId ||
-                        beat.authenticListeningMission?.id == anchorId
+                    anchorLinked = isAnchorLinkedTo(beat, anchorId)
                 )
             },
             depth = JourneyComposer.depthFor(input.duration),
