@@ -25,7 +25,7 @@ class SessionController(
     init {
         val validRestored = restoredCompletedBeatIds.intersect(queue.map { it.id }.toSet())
         completedIds.addAll(validRestored)
-        skippedIds.addAll(restoredSkippedBeatIds.intersect(queue.map { it.id }.toSet()) - completedIds
+        skippedIds.addAll(restoredSkippedBeatIds.intersect(queue.map { it.id }.toSet()) - completedIds)
     }
 
     /** The beat that should be active right now, or null if none. */
