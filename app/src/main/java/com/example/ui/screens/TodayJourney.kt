@@ -185,12 +185,13 @@ internal fun TodayPathHero(
     queue: List<DailySessionBeat>,
     topArt: Int?,
     modifier: Modifier = Modifier,
+    anchorKey: String? = null,
     maxNodes: Int = 5
 ) {
     val palette = LocalVibePalette.current
     val shown = queue.take(maxNodes)
     val hidden = queue.size - shown.size
-    DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt) {
+    DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt, anchorKey = anchorKey) {
         if (badgeText.isNotBlank()) DsPill(text = badgeText, mood = DsMood.PRIMARY)
         Text(
             text = headline,

@@ -71,7 +71,7 @@ fun PaywallScreen(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .shimmerSheen(color = palette.goldAccent, alpha = 0.35f, durationMillis = 4_000)
+                    .shimmerSheen(color = palette.primaryAccent, alpha = 0.35f, durationMillis = 4_000)
                     .background(palette.goldAccent.copy(alpha = 0.18f))
                     .border(1.dp, palette.goldAccent.copy(alpha = 0.5f), CircleShape),
                 contentAlignment = Alignment.Center

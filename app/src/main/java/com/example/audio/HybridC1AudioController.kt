@@ -57,6 +57,10 @@ class HybridC1AudioController(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    /** Current audio session id for the platform Visualizer meter, 0 when idle. */
+    var audioSessionId by mutableIntStateOf(0)
+        private set
+
     private var mediaPlayer: MediaPlayer? = null
     private var activeJob: Job? = null
     private var progressJob: Job? = null
@@ -213,6 +217,7 @@ class HybridC1AudioController(
                 prepareAsync()
             }
             mediaPlayer = player
+            audioSessionId = player.audioSessionId
         }
         playNext()
     }
@@ -337,6 +342,7 @@ class HybridC1AudioController(
             }
         }
         mediaPlayer = null
+        audioSessionId = 0
         isPlaying = false
         isLoading = false
         positionMs = 0
@@ -455,6 +461,7 @@ class HybridC1AudioController(
             prepareAsync()
         }
         mediaPlayer = player
+        audioSessionId = player.audioSessionId
     }
 
     private fun streamRemoteMp3(url: String, speed: Float) {
@@ -496,6 +503,7 @@ class HybridC1AudioController(
             prepareAsync()
         }
         mediaPlayer = player
+        audioSessionId = player.audioSessionId
     }
 
     private fun startProgressTicker() {
@@ -526,6 +534,7 @@ class HybridC1AudioController(
             }
         }
         mediaPlayer = null
+        audioSessionId = 0
     }
 
     private fun pickVoiceForSpeaker(name: String, isFirst: Boolean): String {

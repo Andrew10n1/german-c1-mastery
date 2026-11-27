@@ -1400,12 +1400,20 @@ class MainViewModel internal constructor(
                 it[SessionProgressPrefs.EPOCH_DAY] = updated.epochDay
                 it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
                 it[SessionProgressPrefs.COMPLETED_BEAT_IDS] = updated.completedBeatIds
+                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queue.size}"
             }
+            com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
         }
     }
 
     fun clearSessionBeatProgress() {
-        viewModelScope.launch { sessionProgressDataStore.edit { it.clear() } }
+        viewModelScope.launch {
+            sessionProgressDataStore.edit {
+                it.clear()
+                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "0/0"
+            }
+            com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
+        }
     }
 
     fun toggleContentInterest(topic: String) {

@@ -38,6 +38,7 @@ import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsDrawOnBars
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -496,6 +497,16 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
         }
 
         if (report.skills.isNotEmpty()) {
+            Spacer(Modifier.height(DsSpace.xs))
+            // Draw-on evidence chart: one bar per skill with valid scored
+            // evidence this week, rising once to its real average. Skills
+            // without evidence are named below, never zero-filled here.
+            DsDrawOnBars(
+                values = report.skills.map { skillSummary -> skillSummary.averageScorePercent.toFloat() },
+                labels = report.skills.map { skillSummary ->
+                    C1SkillDomain.fromId(skillSummary.skillId)?.labelDe?.take(4) ?: skillSummary.skillId.take(4)
+                }
+            )
             Spacer(Modifier.height(DsSpace.xs))
             report.skills.forEach { skillSummary ->
                 val skillName = C1SkillDomain.fromId(skillSummary.skillId)?.labelDe ?: skillSummary.skillId

@@ -37,6 +37,7 @@ import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -47,7 +48,6 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.particleDrift
 
 /**
  * Dedicated AI Coach Debrief after every completed daily session (§7.15–7.20).
@@ -83,29 +83,38 @@ fun CoachDebriefScreen(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        // Visual celebration header — ring + particles instead of a text block.
-        DsCard(modifier = Modifier.particleDrift(color = palette.primaryAccent, count = 16, seed = 909)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                DsProgressRing(
-                    progress = 1f, size = 64.dp, mood = DsMood.SUCCESS,
-                    center = {
-                        com.example.ui.components.ThemeIcon(
-                            icon = AppIcon.STREAK,
-                            size = 28.dp,
-                            tint = palette.accentFor(DsMood.SUCCESS)
-                        )
-                    }
+        // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
+        // instead of the old ring-plus-particle-drift block. Reduced motion
+        // keeps the verdict only.
+        DsCard {
+            Box {
+                FocusCelebration(
+                    headline = "Du hast Fortschritte gemacht.",
+                    modifier = Modifier.matchParentSize(),
+                    onFinished = { /* bloom is one-shot; the card remains */ }
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
-                    Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                        DsPill(text = "${current.durationMinutes} Min", mood = DsMood.SECONDARY, icon = AppIcon.TIMER)
-                        DsPill(text = "${current.assessedSkills.size} Bereiche", mood = DsMood.PRIMARY, icon = AppIcon.PROGRESS)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    DsProgressRing(
+                        progress = 1f, size = 64.dp, mood = DsMood.SUCCESS,
+                        center = {
+                            com.example.ui.components.ThemeIcon(
+                                icon = AppIcon.STREAK,
+                                size = 28.dp,
+                                tint = palette.accentFor(DsMood.SUCCESS)
+                            )
+                        }
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
+                        Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                            DsPill(text = "${current.durationMinutes} Min", mood = DsMood.SECONDARY, icon = AppIcon.TIMER)
+                            DsPill(text = "${current.assessedSkills.size} Bereiche", mood = DsMood.PRIMARY, icon = AppIcon.PROGRESS)
+                        }
                     }
                 }
             }

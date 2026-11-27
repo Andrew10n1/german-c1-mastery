@@ -21,7 +21,19 @@ Emulator evidence is not physical-device verification.
 ## 27 Nov 2026 — Focus Stage immersion pass
 
 Evidence: `:app:compileDebugKotlin` BUILD SUCCESSFUL after the batch; full
-`:app:testDebugUnitTest --rerun-tasks` run recorded in RELEASE_NOTES (27 Nov 2026 section).
+`:app:testDebugUnitTest --rerun-tasks` = **148 classes, 822 tests, 0 failures, 0 errors,
+74 skipped**.
+
+Second batch (same day) added the remaining premium items: real waveform hero
+(`WaveformMeter` over `android.media.audiofx.Visualizer`), anchor-morph scopes,
+`StageBackdrop` glass, quiet `FocusCelebration` debrief, stage launch frame
+(`launch_stage.xml`), serif drop-cap lede in the reader, `DsDrawOnBars` weekly evidence
+chart, per-anchor `duotoneMatrix` art grading, widget phase ribbon
+(`SessionProgressPrefs.TODAY_PHASE_PROGRESS`), `DsStateView` empty/error/offline states,
+power-save static fallbacks in `Motion.kt`, two-column session stage at ≥600 dp, and the
+3-screen `OnboardingIntroScreen` (first UI caller for `completeOnboarding`). Immersive
+components are presentation-layer; sounds, notification icon, bar tint and widget
+rendering still need on-device confirmation.
 Immersive additions are presentation-layer (Motion.kt tokens, ribbon animation, SceneStage
 restaging of existing artwork, stage sounds, debrief bars, reminder deep link, predictive
 back, skeletons); they touch no engine logic. Verification status of the immersive

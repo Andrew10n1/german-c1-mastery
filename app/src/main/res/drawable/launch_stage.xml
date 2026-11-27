@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cold-start stage: canvas colour with the amber signal bar and the day's
+     eyebrow tone; drawn once by the window, never animated. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/stage_night" />
+    <item android:top="96dp" android:left="24dp" android:right="24dp" android:bottom="96dp" android:gravity="center">
+        <shape android:shape="rectangle">
+            <size android:width="48dp" android:height="3dp" />
+            <solid android:color="#E8A33D" />
+        </shape>
+    </item>
+</layer-list>

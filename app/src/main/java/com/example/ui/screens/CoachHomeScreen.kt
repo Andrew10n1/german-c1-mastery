@@ -293,7 +293,8 @@ fun CoachHomeScreen(
             badgeText = directive.badgeText,
             headline = directive.headline,
             queue = queue,
-            topArt = null
+            topArt = null,
+            anchorKey = queue.firstOrNull()?.authenticLessonId ?: queue.firstOrNull()?.id
         )
         DsCard(contentPadding = DsSpace.md) {
             // Feature review #4: explain WHY this recommendation, from real evidence.

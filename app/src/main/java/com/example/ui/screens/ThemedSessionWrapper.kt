@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.platform.LocalConfiguration
+import com.example.ui.ds.DsSpace
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,34 +63,81 @@ fun ThemedSessionWrapper(
         // Theme-specific ambient backdrop
         SessionAmbientBackdrop(palette = palette)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 620.dp)
-        ) {
-            // Theme-specific session header
-            SessionHeader(
-                theme = sessionTheme,
-                palette = palette,
-                controlState = controlState,
-                activeBeat = activeBeat
-            )
+        // Item 17: on wide viewports (tablet/landscape) the session becomes a
+        // two-column stage — the beat content keeps the left column and the
+        // phase rail (header + footer) sits beside it instead of stacking.
+        val viewportWidth = LocalConfiguration.current.screenWidthDp
+        val twoColumn = viewportWidth >= 600
 
-            // Main session content
+        if (twoColumn) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 980.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(0.62f)
+                        .fillMaxHeight()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
+                        content()
+                    }
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(0.38f)
+                        .fillMaxHeight()
+                        .padding(top = DsSpace.lg, end = DsSpace.lg),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    SessionHeader(
+                        theme = sessionTheme,
+                        palette = palette,
+                        controlState = controlState,
+                        activeBeat = activeBeat
+                    )
+                    SessionFooter(
+                        theme = sessionTheme,
+                        palette = palette,
+                        controlState = controlState
+                    )
+                }
+            }
+        } else {
             Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
+                    .fillMaxSize()
+                    .widthIn(max = 620.dp)
             ) {
-                content()
-            }
+                // Theme-specific session header
+                SessionHeader(
+                    theme = sessionTheme,
+                    palette = palette,
+                    controlState = controlState,
+                    activeBeat = activeBeat
+                )
 
-            // Theme-specific session footer indicators
-            SessionFooter(
-                theme = sessionTheme,
-                palette = palette,
-                controlState = controlState
-            )
+                // Main session content
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                ) {
+                    content()
+                }
+
+                // Theme-specific session footer indicators
+                SessionFooter(
+                    theme = sessionTheme,
+                    palette = palette,
+                    controlState = controlState
+                )
+            }
         }
     }
 }

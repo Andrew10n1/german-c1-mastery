@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +65,9 @@ import com.example.ui.SituationEvalUiState
 import com.example.ui.WordLookupUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
+import com.example.ui.ds.AnchorWaveformHero
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.WaveformMeter
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -143,6 +147,19 @@ fun SessionPlayerScreen(
 
     val audioController = rememberHybridC1AudioController()
     val liveVoiceController = rememberGeminiLiveVoiceController()
+
+    // Item 5: the audio is the hero — meter the real playback RMS from the
+    // active MediaPlayer session while it plays, release with the screen.
+    val context = LocalContext.current
+    DisposableEffect(audioController.audioSessionId) {
+        val sessionId = audioController.audioSessionId
+        if (sessionId != 0) {
+            WaveformMeter.attach(context, sessionId)
+        } else {
+            WaveformMeter.release()
+        }
+        onDispose { WaveformMeter.release() }
+    }
 
     fun stopAudio() {
         audioController.stop()
@@ -313,6 +330,16 @@ fun SessionPlayerScreen(
                             )
                             DsPill(text = "≈ ${session.etaMinutes}′", mood = DsMood.SECONDARY)
                         }
+                        // Item 5: the anchor's audio as the focal visual — the
+                        // hero waveform follows the real playback amplitude.
+                        AnchorWaveformHero(
+                            seed = activeBeat.id.hashCode(),
+                            playing = audioController.isPlaying,
+                            metering = WaveformMeter.active,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(56.dp)
+                        )
                         if (session.showHint) {
                             DsCard {
                                 Text(

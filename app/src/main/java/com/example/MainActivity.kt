@@ -432,7 +432,17 @@ fun GermanC1AppRoot(
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
                         val placementPending by viewModel.placementPending.collectAsStateWithLifecycle()
-                        if (placementPending == true) {
+                        val onboardingDone by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
+                        if (!onboardingDone) {
+                            // Item 18: the three-screen intro gates the hub on
+                            // first run; skip and finish both mark it done.
+                            com.example.ui.screens.OnboardingIntroScreen(
+                                onFinish = { skipped ->
+                                    if (skipped) viewModel.skipOnboarding()
+                                    else viewModel.completeOnboarding(dailyGoalMinutes = 20)
+                                }
+                            )
+                        } else if (placementPending == true) {
                             // First run: measure before the composer adapts from priors.
                             com.example.ui.screens.PlacementScreen(
                                 viewModel = viewModel,

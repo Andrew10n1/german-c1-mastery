@@ -309,6 +309,8 @@ fun DsHeroCard(
     mood: DsMood = DsMood.PRIMARY,
     /** Optional editorial art band across the top of the card (120dp, cropped). */
     @DrawableRes topArt: Int? = null,
+    /** Optional anchor key: when set, the art band is graded into that anchor's duotone. */
+    anchorKey: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -362,6 +364,7 @@ fun DsHeroCard(
             Image(
                 painter = painterResource(topArt),
                 contentDescription = null,
+                colorFilter = if (anchorKey != null) duotoneMatrix(anchorKey) else null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),

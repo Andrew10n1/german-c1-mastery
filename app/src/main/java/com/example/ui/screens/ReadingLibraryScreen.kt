@@ -67,6 +67,8 @@ import com.example.ui.WordLookupUiState
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
@@ -700,51 +702,24 @@ private fun LibraryLoadingFrame() {
 
 @Composable
 private fun LibraryEmptyFrame(hint: String = "Noch keine Passagen in der Bibliothek.") {
-    val palette = LocalVibePalette.current
     DsCard(modifier = Modifier.testTag("library_empty")) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = DsSpace.lg),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-        ) {
-            Text(
-                text = "Die Bibliothek ist leer",
-                style = DsArticleTitle,
-                color = palette.textPrimary
-            )
-            Text(
-                text = hint,
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-        }
+        DsStateView(
+            kind = DsStateKind.EMPTY,
+            title = "Die Bibliothek ist leer",
+            body = hint
+        )
     }
 }
 
 @Composable
 private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
-    val palette = LocalVibePalette.current
     DsCard(modifier = Modifier.testTag("library_error")) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = DsSpace.lg),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-        ) {
-            Text(
-                text = "Bibliothek nicht geladen",
-                style = DsArticleTitle,
-                color = palette.textPrimary
-            )
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-            DsGlowButton(text = "Erneut versuchen", onClick = onRetry, testTag = "library_retry_btn")
-        }
+        DsStateView(
+            kind = DsStateKind.ERROR,
+            title = "Bibliothek nicht geladen",
+            body = message,
+            actionLabel = "Erneut versuchen",
+            onAction = onRetry
+        )
     }
 }

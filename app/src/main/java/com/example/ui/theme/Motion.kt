@@ -89,7 +89,12 @@ private fun readReducedMotion(context: android.content.Context): Boolean {
     val resolver = context.contentResolver
     val animator = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
     val transition = Settings.Global.getFloat(resolver, Settings.Global.TRANSITION_ANIMATION_SCALE, 1f)
-    return animator == 0f || transition == 0f
+    if (animator == 0f || transition == 0f) return true
+    // Low-power mode gets the same static treatment: ambient loops and
+    // decorative motion drop to their still fallbacks while it is on.
+    val powerManager = context.getSystemService(android.content.Context.POWER_SERVICE)
+        as? android.os.PowerManager
+    return powerManager?.isPowerSaveMode ?: false
 }
 
 /** CompositionLocal provided by [GermanC1Theme]; defaults to false in previews/tests. */

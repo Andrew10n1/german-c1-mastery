@@ -53,6 +53,8 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
@@ -507,32 +509,13 @@ fun ExploreScreen(
             if (resources.isEmpty() && !state.isLoading) {
                 item {
                     DsCard {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            DsIconChip(
-                            icon = AppIcon.SEARCH,
-                            mood = DsMood.NEUTRAL,
-                            size = 56.dp
+                        DsStateView(
+                            kind = if (state.error != null) DsStateKind.ERROR else DsStateKind.EMPTY,
+                            title = "Nichts gefunden",
+                            body = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
+                            actionLabel = "Erneut laden",
+                            onAction = onRefresh
                         )
-                        Text(
-                            text = "Nichts gefunden",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            textAlign = TextAlign.Center
-                        )
-                            Text(
-                                text = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary,
-                                textAlign = TextAlign.Center,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        DsGlowButton(text = "Erneut laden", onClick = onRefresh)
                     }
                 }
             }

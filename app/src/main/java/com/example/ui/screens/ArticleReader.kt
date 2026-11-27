@@ -302,9 +302,45 @@ fun ArticleReaderOverlay(
                         val tap: (String, String) -> Unit = { word, sentence ->
                             onWordTapped(word, sentence, article.title, article.sourceUrl)
                         }
+                        // Immersion detail: the lede opens with a serif drop cap
+                        // (3-line initial in the amber signal), the editorial
+                        // signature of the reading stage. The lede is rendered
+                        // here rather than inside ReadingContext so the initial
+                        // can share the paragraph's first lines.
+                        val lede = paragraphs.firstOrNull()
+                        val ledeBody = lede?.drop(1).orEmpty()
+                        if (lede != null && ledeBody.isNotEmpty()) {
+                            Row(verticalAlignment = Alignment.Top) {
+                                Text(
+                                    text = lede.first().uppercase(),
+                                    style = bodyStyle.copy(
+                                        fontSize = bodyStyle.fontSize * 3.2f * textScale,
+                                        fontWeight = FontWeight.Bold,
+                                        lineHeight = bodyStyle.fontSize * 3.2f * textScale
+                                    ),
+                                    color = palette.accentFor(DsMood.PRIMARY),
+                                    modifier = Modifier.padding(end = DsSpace.sm)
+                                )
+                                TappableGermanText(
+                                    text = ledeBody,
+                                    onWordTapped = tap,
+                                    modifier = Modifier.weight(1f),
+                                    style = bodyStyle.copy(
+                                        fontSize = bodyStyle.fontSize * 1.18f * textScale,
+                                        lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
+                                        fontWeight = FontWeight.Medium
+                                    ),
+                                    color = palette.textPrimary
+                                )
+                            }
+                        }
                         ReadingContext(
                             title = article.title,
-                            bodyParagraphs = listOfNotNull(paragraphs.firstOrNull()),
+                            bodyParagraphs = if (lede != null && lede.drop(1).isNotEmpty()) {
+                                emptyList()
+                            } else {
+                                listOfNotNull(lede)
+                            },
                             onWordTapped = tap,
                             titleStyle = titleStyle,
                             bodyStyle = bodyStyle.copy(

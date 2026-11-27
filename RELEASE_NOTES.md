@@ -1,6 +1,50 @@
 # German C1 Mastery — Release Notes
 
-## Unreleased (27 Nov 2026)
+## Unreleased (27 Nov 2026, second batch)
+
+### Focus Stage immersion — remaining premium items (of the 24-item list)
+Continues the first immersion batch; everything token-driven, reduced-motion aware.
+
+- **Real waveform hero** (`FocusImmersion.kt` `AnchorWaveformHero` + `WaveformMeter`):
+  the session header now meters actual playback RMS from the active MediaPlayer session
+  (platform `android.media.audiofx.Visualizer`, the mic permission the speech flows already
+  declare). When the meter cannot attach, the hero holds the mission's static silhouette —
+  it never fakes animation. Wired into `SessionPlayerScreen`; `HybridC1AudioController`
+  exposes `audioSessionId`.
+- **Anchor morph scopes** (`FocusMorphHost`, `Modifier.anchorMorph`): shared-element
+  plumbing for artwork that grows from the daily card into the session header; no-ops
+  gracefully under reduced motion or absent scopes.
+- **Depth & glass** (`StageBackdrop`): blurred art backdrop under a warm scrim on API 31+,
+  denser scrim on older devices so contrast is guaranteed.
+- **Quiet celebration** (`FocusCelebration`): the debrief's particle-drift header is
+  replaced by one amber bloom + serif verdict, fired once; reduced motion keeps the
+  verdict only. In-lesson micro-rewards keep the existing `SuccessBurst`.
+- **Launch frame** (`launch_stage.xml`, `themes.xml`): cold-start window sits on the
+  stage-night canvas with the amber signal bar; system bars tinted from first paint.
+  Paywall shimmer rethemed to the amber signal (`primaryAccent`).
+- **Reading immersion** (`ArticleReader`): the lede opens with a 3-line serif drop cap
+  in the amber signal, flowed around the existing tappable-word gloss.
+- **Draw-on evidence chart** (`DsDrawOnBars` in `FortschrittScreen`): weekly report bars
+  rise once to their real per-skill averages (no zero-filling); static under reduced motion.
+- **Per-anchor duotone** (`duotoneMatrix`): `DsHeroCard` grades its art band into a warm
+  amber or cool slate duotone keyed by the anchor id — each mission owns its stage without
+  new artwork.
+- **Widget phase ribbon** (`TodayWidgetProvider` + `widget_today.xml`): 7 static segments
+  filled amber by today's completed-beat fraction, persisted via
+  `SessionProgressPrefs.TODAY_PHASE_PROGRESS` and refreshed on beat completion.
+- **Themed states** (`DsStateView`): library empty/error and Explore "nichts gefunden"
+  now use the stage's own state art with retry actions.
+- **Low-power fallbacks** (`Motion.kt`): power-save mode now gets the same static
+  treatment as reduced motion (ambient loops drop to stills).
+- **Two-column stage** (`ThemedSessionWrapper`): ≥600 dp viewports put the phase rail
+  beside the beat content instead of stacking.
+- **Onboarding intro** (`OnboardingIntroScreen`): three screens — situation, seven phases,
+  daily evidence — gate the hub on first run; `completeOnboarding`/`skipOnboarding` had
+  no UI callers before this.
+
+Verification: `:app:compileDebugKotlin` BUILD SUCCESSFUL after each item; full
+`:app:testDebugUnitTest --rerun-tasks` = **148 classes, 822 tests, 0 failures, 0 errors,
+74 skipped**.
 
 ### Focus Stage immersion pass (premium visual/immersion batch)
 Built on the stage-night design language from `1ef2099`; all changes token-driven and

@@ -3,6 +3,7 @@ package com.example.widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -10,11 +11,28 @@ import android.widget.RemoteViews
 import com.example.MainActivity
 import com.example.R
 import com.example.data.local.AppDatabase
+import com.example.data.settings.SessionProgressPrefs
+import com.example.data.settings.sessionProgressDataStore
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+
+/** One-shot widget refresh request from in-app session progress changes. */
+object TodayWidgetRefresher {
+    fun requestRefresh(context: Context) {
+        val manager = AppWidgetManager.getInstance(context)
+        val ids = manager.getAppWidgetIds(ComponentName(context, TodayWidgetProvider::class.java))
+        if (ids.isNotEmpty()) {
+            context.sendBroadcast(
+                Intent(context, TodayWidgetProvider::class.java).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+            )
+        }
+    }
+}
 
 /**
  * Home-screen widget: today's due review count and a one-tap entry into the
@@ -37,8 +55,19 @@ class TodayWidgetProvider : AppWidgetProvider() {
                     Log.e(TAG, "Could not load due review count for widget", error)
                     null
                 }
+                val phaseProgress = try {
+                    kotlinx.coroutines.runBlocking {
+                        appContext.sessionProgressDataStore
+                            .data.first()[SessionProgressPrefs.TODAY_PHASE_PROGRESS]
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Log.e(TAG, "Could not read phase progress for widget", error)
+                    null
+                }
                 appWidgetIds.forEach { id ->
-                    appWidgetManager.updateAppWidget(id, buildViews(appContext, due))
+                    appWidgetManager.updateAppWidget(id, buildViews(appContext, due, phaseProgress))
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -50,7 +79,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    private fun buildViews(context: Context, dueCount: Int?): RemoteViews {
+    private fun buildViews(context: Context, dueCount: Int?, phaseProgress: String?): RemoteViews {
         val launch = PendingIntent.getActivity(
             context, 0,
             Intent(context, MainActivity::class.java),
@@ -66,6 +95,20 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 }
             )
             setOnClickPendingIntent(R.id.widget_root, launch)
+            // Phase ribbon: 7 static segments, amber up to the session's
+            // completed-beat fraction, dim afterwards. Widget RemoteViews
+            // cannot animate — this is the quiet, always-correct version.
+            val (done, total) = phaseProgress?.split("/")?.mapNotNull { it.toIntOrNull() }?.let { it.getOrNull(0) to it.getOrNull(1) } ?: (null to null)
+            val segments = listOf(
+                R.id.widget_phase_1, R.id.widget_phase_2, R.id.widget_phase_3, R.id.widget_phase_4,
+                R.id.widget_phase_5, R.id.widget_phase_6, R.id.widget_phase_7
+            )
+            val filled = if (done != null && total != null && total > 0) {
+                ((done.toFloat() / total) * segments.size).toInt().coerceIn(0, segments.size)
+            } else 0
+            segments.forEachIndexed { index, segId ->
+                setInt(segId, "setBackgroundColor", if (index < filled) 0xFFE8A33D.toInt() else 0x33E8A33D.toInt())
+            }
         }
     }
 

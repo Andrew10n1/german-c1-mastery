@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Focus Stage launch frame: the cold-start window already sits on the
+         stage-night canvas with the amber signal, so first paint matches the
+         app instead of flashing platform grey. -->
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_stage</item>
+        <item name="android:statusBarColor">@color/stage_night</item>
+        <item name="android:navigationBarColor">@color/stage_night</item>
+    </style>
 
-    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+    <color name="stage_night">#0E1116</color>
 </resources>
