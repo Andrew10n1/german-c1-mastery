@@ -1,6 +1,7 @@
 name: Android CI
 
-# Everyday gate. Docs-only changes skip it to save the free Actions allowance;
+# Everyday gate. Markdown-only changes skip it (docs/qa/*.json and other data files
+# that unit tests read are NOT ignored) to save the free Actions allowance;
 # any code, resource, build, script or workflow change still runs it.
 # Superseded runs on the same ref are cancelled (see concurrency below).
 on:
@@ -9,13 +10,11 @@ on:
       - main
     paths-ignore:
       - '**/*.md'
-      - 'docs/**'
   pull_request:
     branches:
       - main
     paths-ignore:
       - '**/*.md'
-      - 'docs/**'
   workflow_dispatch:
 
 concurrency:

@@ -19,7 +19,7 @@ Requires repository secret OPENAI_API_KEY. Optional repository variable OPENAI_R
 scripts/ci_diagnose.py emits JSON, Markdown, and an investigation prompt from Gradle logs and JUnit XML. Classifications are heuristic. Gradle retry is limited to dependency/network patterns and retains attempt timing.
 
 ## CI responsibilities
-- Android CI (everyday gate): unit tests, lint, Android test compilation. Runs on pull requests to main and pushes to main; skipped for docs-only changes (`*.md`, `docs/**`); superseded runs on the same ref are cancelled.
+- Android CI (everyday gate): unit tests, lint, Android test compilation. Runs on pull requests to main and pushes to main; skipped only for markdown-only changes (`**/*.md`; `docs/qa/*.json` and other data files that unit tests read still trigger it). If branch protection ever requires this check, a skipped workflow leaves the required check pending, so add an always-running lightweight gate job first; superseded runs on the same ref are cancelled.
 - Android quality (release-candidate gate): release build and release resource-retention checks. Runs on `release/**` branches, `v*` tags, or manually.
 - Screenshot CI (release-candidate gate): screenshot suites, enforced outcomes, artifacts. Same triggers as Android quality.
 - Diagnostic artifacts are uploaded on failure.
