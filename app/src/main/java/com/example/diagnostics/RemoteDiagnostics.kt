@@ -40,6 +40,7 @@ object RemoteDiagnostics {
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 20_000
     private const val MAX_UPLOAD_BYTES = 512 * 1024
+    private const val MAX_CRASH_BODY_BYTES = 64 * 1024
 
     /** Returns true when anything was uploaded; for tests and diagnostics UI. */
     fun uploadPending(context: Context): Boolean {
@@ -68,13 +69,27 @@ object RemoteDiagnostics {
             put("version", version)
             put("events", JSONArray().apply { events.takeLast(500).forEach { put(it) } })
             put("crashes", JSONArray().apply {
-                crashes.forEach { put(JSONObject().put("file", it.name).put("body", it.readText().take(MAX_UPLOAD_BYTES))) }
+                crashes.forEach { put(JSONObject().put("file", it.name).put("body", readBounded(it, MAX_CRASH_BODY_BYTES))) }
             })
         }
-        // Cap total payload; drop oldest events first if a single crash body is huge.
-        return if (body.toString().length > MAX_UPLOAD_BYTES) {
-            body.put("events", JSONArray()) // too large: send crashes only
-        } else body
+        return trimPayloadToLimit(body)
+    }
+
+    /** Read crash files without loading arbitrarily large local files into memory. */
+    internal fun readBounded(file: File, maxBytes: Int): String =
+        file.inputStream().use { input -> input.readNBytes(maxBytes).toString(Charsets.UTF_8) }
+
+    /** Enforce the upload cap in UTF-8 bytes after JSON escaping, not character count. */
+    internal fun trimPayloadToLimit(body: JSONObject): JSONObject? {
+        fun byteSize() = body.toString().toByteArray(Charsets.UTF_8).size
+        if (byteSize() > MAX_UPLOAD_BYTES) body.put("events", JSONArray())
+        val crashes = body.optJSONArray("crashes")
+        while (byteSize() > MAX_UPLOAD_BYTES && crashes != null && crashes.length() > 0) {
+            crashes.remove(crashes.length() - 1)
+        }
+        if (byteSize() > MAX_UPLOAD_BYTES) return null
+        if (body.optJSONArray("events")?.length() == 0 && crashes?.length() == 0) return null
+        return body
     }
 
     private fun post(endpoint: String, apiKey: String?, body: JSONObject): Boolean = runCatching {
