@@ -4,7 +4,7 @@
 Minimize manual debugging by turning failures into evidence-rich reports and safely verified repairs. No system can guarantee zero defects.
 
 ## Bounded AI CI repair
-AI CI Repair triggers after a failure of Android CI, Android quality, or Beat card screenshots on main.
+AI CI Repair triggers after a failure of Android CI, Android quality, or Beat card screenshots on main. Android quality and screenshots now run only for release candidates (see CI responsibilities), so in practice repair mostly reacts to Android CI.
 - Checks that the failing SHA is still current main before repair.
 - Retrieves upstream logs and requests one unified diff from the configured OpenAI model.
 - Patch path allowlist is limited to app source/tests. Build configuration, CI scripts, workflows, signing, credentials, secrets, and repo instructions are excluded.
@@ -19,10 +19,18 @@ Requires repository secret OPENAI_API_KEY. Optional repository variable OPENAI_R
 scripts/ci_diagnose.py emits JSON, Markdown, and an investigation prompt from Gradle logs and JUnit XML. Classifications are heuristic. Gradle retry is limited to dependency/network patterns and retains attempt timing.
 
 ## CI responsibilities
-- Android CI: unit tests, lint, Android test compilation.
-- Android quality: release build and release resource-retention checks.
-- Screenshot CI: screenshot suites, enforced outcomes, artifacts.
+- Android CI (everyday gate): unit tests, lint, Android test compilation. Runs on pull requests to main and pushes to main; skipped for docs-only changes (`*.md`, `docs/**`); superseded runs on the same ref are cancelled.
+- Android quality (release-candidate gate): release build and release resource-retention checks. Runs on `release/**` branches, `v*` tags, or manually.
+- Screenshot CI (release-candidate gate): screenshot suites, enforced outcomes, artifacts. Same triggers as Android quality.
 - Diagnostic artifacts are uploaded on failure.
+
+## Free-allowance policy (added 2026-11-27, Instinct)
+GitHub Actions minutes for this private repo are a limited free allowance; the project does not spend money on CI. Do not infer unlimited minutes from a Student Developer Pack.
+- Everyday changes get one run of Android CI, not three heavy workflows.
+- Push work to a task branch and open a pull request: one PR run, cancelled and replaced when new commits arrive. Avoid pushing the same commit to several triggers.
+- Before tagging or cutting a `release/**` branch, run Android quality and Screenshot CI on that exact commit (push to `release/**` or run them manually). A release candidate with those gates skipped, blocked, or run on a different commit is unverified, not passed.
+- If the allowance is exhausted, runs fail before executing. Report that as blocked/unverified, run what can be run locally, and do not call it passed. Do not change billing or spending settings without explicit approval.
+- The manual workflows (device smoke, benchmark device, dev APK) stay manual.
 
 ## Runtime performance
 The :macrobenchmark module measures cold startup (startup + frame timing) and Home → Explore → back navigation (frame timing). Each test uses 8 iterations.

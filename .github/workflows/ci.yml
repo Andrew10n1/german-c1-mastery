@@ -1,12 +1,22 @@
 name: Android CI
 
+# Everyday gate. Docs-only changes skip it to save the free Actions allowance;
+# any code, resource, build, script or workflow change still runs it.
+# Superseded runs on the same ref are cancelled (see concurrency below).
 on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  workflow_dispatch:
 
 concurrency:
   group: android-ci-${{ github.ref }}
@@ -18,6 +28,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4

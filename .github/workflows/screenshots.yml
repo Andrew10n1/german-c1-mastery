@@ -1,12 +1,16 @@
 name: Beat card screenshots
 
+# Heavy gate: runs for release candidates only (release/** branches, v* tags) or
+# manually, to save the free Actions allowance. Everyday changes are covered by
+# Android CI. A release candidate is NOT ready until this workflow has passed
+# on the exact commit being released; skipped is not passed.
 on:
   push:
     branches:
-      - main
-  pull_request:
-    branches:
-      - main
+      - 'release/**'
+    tags:
+      - 'v*'
+  workflow_dispatch:
 
 concurrency:
   group: beat-screenshots-${{ github.ref }}
