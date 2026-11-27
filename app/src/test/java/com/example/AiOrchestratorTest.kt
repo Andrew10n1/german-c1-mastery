@@ -165,6 +165,18 @@ class AiOrchestratorTest {
     }
 
     @Test
+    fun `fatal JVM errors are not converted into provider fallback failures`() = runTest {
+        val fatal = AssertionError("fatal JVM error")
+        val provider = FakeProvider(failure = fatal)
+        val orch = AiOrchestrator(providers = mapOf("gemini" to provider))
+
+        val thrown = runCatching { orch.run(AiTask.SESSION_PLANNING, "p") }.exceptionOrNull()
+
+        assertTrue(thrown === fatal)
+        assertEquals(1, provider.calls.size)
+    }
+
+    @Test
     fun `response cache is bounded to capacity`() {
         val cache = AiResponseCache(capacity = 2)
         repeat(4) { i ->
