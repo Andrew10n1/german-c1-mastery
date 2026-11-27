@@ -53,7 +53,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Test CI diagnostics utility
-        run: python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && python3 scripts/test_benchmark_normalize.py && bash -n scripts/ci-gradle-retry.sh
+        run: python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && python3 scripts/test_benchmark_normalize.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
