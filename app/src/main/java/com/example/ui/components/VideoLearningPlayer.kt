@@ -49,6 +49,7 @@ import com.example.ui.theme.LocalVibePalette
  * only from the reviewed curated transcript bank — never fabricated.
  */
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun VideoLearningPlayer(
     resourceUrl: String,
     title: String,
@@ -80,10 +81,10 @@ fun VideoLearningPlayer(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(
+        androidx.compose.foundation.layout.FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             DsPill(
                 text = when (decision.mode) {
@@ -170,7 +171,9 @@ fun VideoLearningPlayer(
             Text(transcriptOutcome.reasonDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         }
 
-        Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+        if (decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) {
+            Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+        }
     }
 
     if (showFullscreen) {
