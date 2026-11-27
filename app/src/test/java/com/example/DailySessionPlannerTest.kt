@@ -173,6 +173,19 @@ class DailySessionPlannerTest {
         assertEquals(C1SkillDomain.SPEAKING, DailySessionPlanner.primarySkill(input))
     }
 
+    @Test fun `unanchored blueprint does not claim authentic source material`() {
+        val bp = DailySessionPlanner.build(
+            topic = "Verfügbare C1-Materialien",
+            anchorId = "session_anchor",
+            anchorType = "UnanchoredSession",
+            input = PlannerInput(duration = SessionDuration.STANDARD_35)
+        )
+        assertTrue(bp.phases.all { it.anchorRef == null })
+        assertTrue(bp.objectiveDe.contains("verfügbaren C1-Materialien"))
+        assertTrue(bp.phases.first { it.phase == SessionPhase.INPUT }.objectiveDe.contains("Verfügbares C1-Material"))
+        assertTrue(bp.phases.first { it.phase == SessionPhase.LISTEN }.objectiveDe.contains("Verfügbare Hörmaterialien"))
+    }
+
     @Test fun `weekly rhythm maps to the right profiles`() {
         assertEquals(SessionProfile.SPRACHGEFUEHL, SessionProfile.forWeekday(java.util.Calendar.MONDAY))
         assertEquals(SessionProfile.LISTENING, SessionProfile.forWeekday(java.util.Calendar.TUESDAY))
