@@ -67,3 +67,10 @@ A screen that works but fails visual acceptance is not product-complete. Never m
 - [ ] Adaptation is visibly relevant and grounded in learner evidence, not a generic claim of AI personalization.
 - [ ] Whole-app review covers all navigation hubs and core learning journeys; the weakest experience is identified and improved.
 - [ ] Actual rendered evidence is inspected. Code review or static mockups alone are insufficient.
+
+## Owner Reference: Premium Cinematic Editorial Direction Across Ä
+- [ ] The reference's visual principles are applied app-wide: premium cinematic editorial composition, dark foundations, sophisticated typography, atmospheric but purposeful imagery, controlled accents, depth, polished motion and intentional spacing.
+- [ ] Coverage includes HEUTE, ENTDECKEN, ÜBEN, COACH, PROFIL, activities, navigation, onboarding, dialogs, supporting flows and all meaningful states, not only article/audio/video players.
+- [ ] Each surface has its own purpose-built layout and personality while remaining unmistakably part of Ä. No one-size-fits-all layout, generic Material/card stack or copied reference screen.
+- [ ] Visuals are instructional and accurate where they teach; visual decoration, fake data and meaningless charts are rejected.
+- [ ] Whole-app journey review identifies and fixes the weakest visual/UX surface; evidence includes realistic rendered states, not code-only inspection.

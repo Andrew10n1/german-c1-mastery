@@ -61,3 +61,10 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Personalization/adaptation is grounded in actual learner evidence and delivers a relevant next experience.
 - [ ] Rendered screens and important states are visually inspected at realistic sizes.
 - [ ] A feature that is technically functional but generic, ordinary, fragmented, frustrating, or not visually verified is not considered complete.
+
+## Product-Wide Art Direction Acceptance (Owner Visual Reference)
+- [ ] Premium cinematic/editorial visual direction is consistently present across all major app hubs, activities, readers/players, dialogs, and states, not just showcase media screens.
+- [ ] Dark foundation, accents, typography, imagery, composition, depth, motion and spacing form a coherent Ä identity without copying the reference or forcing identical layouts.
+- [ ] Screens are purpose-built. Generic Material/card/dashboard templates are not the final art direction.
+- [ ] Visual learning graphics are accurate and instructional; no decorative filler or fake data visualizations.
+- [ ] Complete journeys across HEUTE, ENTDECKEN, ÜBEN, COACH and PROFIL have been visually inspected, with the weakest surface identified and improved.

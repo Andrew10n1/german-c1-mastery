@@ -3891,5 +3891,42 @@ D. Release and acceptance gate
 - Identify the weakest experience and fix it; do not only polish the most attractive screen.
 - A functional but generic, visually ordinary, fragmented, frustrating, or non-immersive implementation does not meet the product quality bar.
 - Product acceptance must include actual rendered inspection and learner-journey evidence. Clearly distinguish implemented, tested, integrated, visually verified, and user-impact validated.
+47.22 Owner visual direction reference: premium cinematic editorial, across the entire app
+
+The user-provided visual reference (27 Nov 2026) establishes the desired direction for Ä. It is a product-wide art-direction reference, not a requirement to copy individual screens or confine the aesthetic to article/audio/video players. Target this direction or exceed it, while preserving Ä's own distinct identity.
+
+A. Visual character
+- Premium, cinematic, editorial, immersive, composed, sophisticated and deliberately art-directed.
+- Dark visual foundations with carefully controlled accent lighting/color, depth, atmospheric photography/artwork, elegant typography, high contrast, and generous intentional spacing. The existing four accent themes remain supported and must not become arbitrary color overlays.
+- Use imagery, texture, subtle gradients, shadows, depth and visual framing selectively and purposefully. They should enhance mood and meaning, not create decoration or visual noise.
+- Typography is a core part of the visual identity: strong editorial hierarchy, beautiful display/heading treatment, highly readable body text, intentional line length and rhythm, and nuanced type scale/weight.
+- Interfaces should feel composed and crafted, not assembled from stock Material cards, standard app bars, grids, generic buttons, dashboard tiles, or repetitive containers.
+- Use restrained, high-quality transitions and micro-interactions to convey continuity, state, focus and feedback. No animation spectacle or effects that impede usability.
+
+B. Applies everywhere
+This art direction applies across **every major surface and state**, not only the media players:
+- HEUTE and daily session opening, transitions, activity screens, feedback, completion and debrief.
+- ENTDECKEN and content discovery, resource detail, editorial reader, audio/podcast, video, captions and transcript.
+- ÜBEN and vocabulary, grammar, retrieval, writing, speaking, roleplay and visual lessons.
+- COACH and diagnostics, recommendations, explanation, conversation and learning-plan surfaces.
+- PROFIL, progress, settings, history, goals and supporting flows.
+- Onboarding/placement where present, dialogs, sheets, menus, notifications, empty/loading/error states, permission flows, and small supporting surfaces.
+Do not force one identical layout or one visual gimmick everywhere. Keep the shared Ä design language coherent while each surface has its own purpose-built composition and visual personality.
+
+C. Visual learning craft
+- When teaching, prioritize visually meaningful explanations: sentence architecture, grammar transformations, semantic maps, comparisons, timelines, contextual annotation, illustrated concepts and interactive models.
+- Visuals must be accurate, legible and directly connected to the learning objective. Do not use decorative graphics, generic AI imagery, or meaningless charts to simulate sophistication.
+- Reading/listening/viewing should have clear immersive focus; practice should be expressive and activity-specific; progress should communicate real learning evidence rather than vanity metrics.
+
+D. Premium feel must be earned
+- Premium is not simply dark mode, gradients, rounded corners, large typography or expensive-looking artwork. It is the combination of original art direction, composition, content quality, interaction craft, accessibility, reliability, performance and a coherent end-to-end journey.
+- Do not clone the reference. Extract its principles and create a recognizable Ä product identity that is more refined, more usable and more pedagogically effective.
+- Avoid generic templates, repetitive card stacks, excessive chrome, clutter, gratuitous glow, fake depth, ungrounded visualizations, awkward empty space, inconsistent typography, and fragmented navigation.
+
+E. Product-wide visual acceptance
+- Review all major navigation hubs and their complete journeys, not just the touched feature or showcase screen.
+- Inspect actual rendered screens at realistic sizes and states; verify typography scaling, accessibility, contrast, touch targets, motion/reduced-motion, loading, empty, error, success, interruption and recovery as relevant.
+- Identify and fix the weakest visual/UX surface rather than repeatedly polishing already-strong screens.
+- Report evidence and status honestly. Code-only review does not establish that the reference direction has been achieved.
 END OF MASTER SPECIFICATION
 
