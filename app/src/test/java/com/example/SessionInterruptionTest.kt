@@ -76,6 +76,30 @@ class SessionInterruptionTest {
     }
 
     @Test
+    fun mixedRestoreKeepsUnrelatedSkipsWhenCompletionWinsConflict() {
+        val beats = queue(5)
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = 0,
+            restoredCompletedBeatIds = setOf("beat-1"),
+            restoredSkippedBeatIds = setOf("beat-1", "beat-2", "beat-3")
+        )
+
+        // Completion wins for beat-1, but the two unrelated skips are preserved.
+        assertEquals(1, resumed.completedCount)
+        assertEquals(setOf("beat-2", "beat-3"), resumed.skippedBeatIds)
+        assertEquals("beat-0", resumed.activeBeat?.id)
+        assertTrue(resumed.isStintCompleted.not())
+
+        // Navigation-only skips must not award evidence. Skipping the remaining
+        // active beat still leaves beat-4 available, because it was not skipped.
+        resumed.skipBeat()
+        assertEquals(1, resumed.completedCount)
+        assertEquals(setOf("beat-0", "beat-2", "beat-3"), resumed.skippedBeatIds)
+        assertEquals("beat-4", resumed.activeBeat?.id)
+    }
+
+    @Test
     fun resumesAfterInterruptionWithoutRepeatingCompletedBeats() {
         val beats = queue(5)
         val first = SessionController(beats)
