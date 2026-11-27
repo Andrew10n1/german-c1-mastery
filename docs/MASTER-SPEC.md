@@ -3861,5 +3861,35 @@ G. Visual acceptance and evidence
 - Review visual hierarchy, immersion, control discoverability, motion quality, typography, responsiveness, accessibility, performance, and continuity.
 - A generic player, default web view, unfinished mock, static screenshot, or functional but visually ordinary media surface does not satisfy this requirement.
 - Report each media experience as **Visual verified**, **Implemented but not visually verified**, **Visual issues found**, or **Blocked**. Do not claim "premium", "immersive", or complete without inspected evidence.
+47.21 Product experience is a core differentiator and non-negotiable quality bar
+
+Ä must not become merely another German-learning app with familiar exercises, streaks, vocabulary lists, AI chat, progress bars, and a generic dashboard. Functional correctness and learning-engine sophistication are necessary, but they are not sufficient. The product's UI, UX, immersive learning, visual teaching, distinctive art direction, craft, and premium feel are central reasons people should choose Ä, willingly pay for it, and continue using it.
+
+A. Product aspiration
+- Create a distinctive, recognizable Ä experience with its own visual identity and interaction language. It must not feel like a template, a reskinned Material app, a collection of feature screens, or a clone of existing language-learning products.
+- Every important surface should feel intentional, coherent, refined, and worthy of a premium product. The user's emotional response and ease of use are part of product quality.
+- Design for genuine learner value and sustained voluntary use, not engagement gimmicks, manipulative streak pressure, filler rewards, or vanity metrics.
+
+B. Five product experience pillars (all required)
+1. Premium UI and art direction: exceptional hierarchy, typography, composition, spacing, visual consistency, meaningful imagery, restrained color, purposeful motion, micro-interactions, and polish. Establish distinctive visual character and do not default to generic cards, dashboards, or standard component layouts.
+2. Visual-based learning: teach difficult concepts through purpose-built visual explanations, sentence architecture, grammar transformations, diagrams, semantic maps, comparisons, timelines, illustrations, contextual annotation, and interactive visual models when they materially improve comprehension. Visuals must teach, not decorate.
+3. Immersive learning: integrate authentic German content, editorial reading, audio/podcasts, video, transcripts, conversation, roleplay, and contextual learning. Avoid making the learner feel they are merely completing repetitive worksheets or navigating disconnected features.
+4. Exceptional UX: make journeys intuitive, responsive, fluid, accessible, coherent, and low-friction. Remove unnecessary taps, interruptions, clutter, repetitive layouts, dead ends, awkward transitions, confusing controls, and loss of state/context. Every interaction must provide understandable feedback and graceful recovery.
+5. Adaptive personalization: make the experience demonstrably relevant to the learner's goals, interests, performance, errors, retention, uncertainty, skill and context. Adapt content, difficulty, activity type, pacing and session composition based on credible learner evidence; explain important decisions through Coach without generic or unsupported claims.
+
+C. Product-wide quality rules
+- Quality is end-to-end: requirements, learning value, content accuracy, interaction behavior, visual design, accessibility, performance, reliability, and persistence all matter.
+- A screen or feature is not finished merely because it compiles, exists, or passes unit tests. Evaluate its complete learner journey and actual rendered states.
+- Each feature must have a clear learner purpose and measurable or observable outcome. Avoid feature accumulation, decorative visuals, empty dashboards, arbitrary gamification, generic AI wrappers, and duplicated controls.
+- Maintain consistency in the system while allowing activity-specific experiences. Reuse foundations, not generic shells that erase the identity of each learning activity.
+- Prioritize a smaller number of exceptional, complete, reliable experiences over a large number of mediocre or unfinished screens.
+- Inspect and validate the actual experience on realistic device sizes, including loading, empty, error, success, interruption, and recovery states where applicable. Record visual evidence and report status honestly.
+
+D. Release and acceptance gate
+- Before calling a meaningful feature complete, assess it against all five pillars and the feature's own requirements.
+- Before a release or major milestone, review the app as a coherent product: navigation, Today/session flow, Explore/authentic content, Practice, Coach, Progress/profile, activities, readers/players, transitions, and visual consistency.
+- Identify the weakest experience and fix it; do not only polish the most attractive screen.
+- A functional but generic, visually ordinary, fragmented, frustrating, or non-immersive implementation does not meet the product quality bar.
+- Product acceptance must include actual rendered inspection and learner-journey evidence. Clearly distinguish implemented, tested, integrated, visually verified, and user-impact validated.
 END OF MASTER SPECIFICATION
 
