@@ -1145,8 +1145,11 @@ object StintSequenceOptimizer {
                 if (sequenced.size >= minimumBeats) return@forEach
                 if (sequenced.any { it.id == beat.id }) return@forEach
                 val phase = beat.sessionPhase ?: return@forEach
-                val depsMet = JourneyComposer.OPTIMIZER_DEPENDENCIES[phase]
-                    .orEmpty().all { it in coveredPhases }
+                val depsMet = JourneyComposer.dependenciesSatisfied(
+                    phase = phase,
+                    coveredPhases = coveredPhases,
+                    dependencies = JourneyComposer.OPTIMIZER_DEPENDENCIES
+                )
                 if (depsMet) {
                     coveredPhases += phase
                     val seconds = SessionActivityDurationEstimator.estimateSeconds(beat)
