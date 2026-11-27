@@ -8,6 +8,7 @@ import org.xmlpull.v1.XmlPullParserFactory
 import java.io.File
 import java.io.StringReader
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 
 data class PodcastFeedSpec(
@@ -35,6 +36,15 @@ data class PodcastEpisodeItem(
 )
 
 object PodcastRssClient {
+
+    /** Only allow secure public-looking media/transcript links from podcast feeds. */
+    internal fun validHttpsUrl(raw: String): String? {
+        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
+        val host = uri.host?.takeIf { it.isNotBlank() } ?: return null
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.userInfo != null || uri.port !in listOf(-1, 443)) return null
+        if (host.equals("localhost", true) || host.endsWith(".local", true)) return null
+        return uri.toString()
+    }
 
     val feeds: List<PodcastFeedSpec> = listOf(
         PodcastFeedSpec(
@@ -233,15 +243,15 @@ object PodcastRssClient {
                     } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
                         val url = parser.getAttributeValue(null, "url").orEmpty()
                         val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
-                        if (url.startsWith("https://") && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
-                            transcriptUrl = url
+                        if (validHttpsUrl(url) != null && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
+                            transcriptUrl = validHttpsUrl(url)
                             transcriptMimeType = type
                         }
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()
                         val encType = parser.getAttributeValue(null, "type").orEmpty()
-                        if (encUrl.isNotBlank() && (encType.contains("audio", true) || encUrl.contains(".mp3", true) || encUrl.contains(".m4a", true) || encType.isBlank())) {
-                            audioUrl = encUrl
+                        if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || encUrl.contains(".mp3", true) || encUrl.contains(".m4a", true) || encType.isBlank())) {
+                            audioUrl = validHttpsUrl(encUrl).orEmpty()
                         }
                     }
                 }
@@ -277,7 +287,7 @@ object PodcastRssClient {
                                 pubDate = pubDate.take(16).trim(),
                                 durationLabel = duration.ifBlank { "Live-MP3" },
                                 summaryDe = cleanDesc,
-                                sourceUrl = sourceUrl.trim().takeIf { it.startsWith("https://") },
+                                sourceUrl = validHttpsUrl(sourceUrl),
                                 transcriptUrl = transcriptUrl,
                                 transcriptMimeType = transcriptMimeType
                             )
