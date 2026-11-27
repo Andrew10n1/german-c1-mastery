@@ -732,10 +732,11 @@ class ExampleRobolectricTest {
         val palette = appVibePalette()
 
         assertTrue(palette.isDark)
-        assertEquals(Color(0xFF101214), palette.canvasBg)
-        assertEquals(Color(0xFFD5FF55), palette.primaryAccent)
+        assertEquals(Color(0xFF0E1116), palette.canvasBg)
+        assertEquals(Color(0xFFE8A33D), palette.primaryAccent)
         assertEquals(Color(0xFF090B0F), contentColorOnAccent(palette.primaryAccent))
-        assertEquals(Color(0xFFF2F0E9), palette.textPrimary)
+        assertEquals(Color(0xFFECEFF3), palette.textPrimary)
+        assertEquals(Color(0xFFF5F2EA), palette.imprintStageText)
         assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
         assertTrue(palette.heroDrawableRes != 0)
     }

@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPhaseRibbon
 import com.example.ui.ds.DsPill
 import com.example.ui.theme.LocalVibePalette
 
@@ -251,6 +252,9 @@ private fun SessionHeader(
                     ThemeLiveIndicator(theme = theme, palette = palette)
                 }
             }
+
+            // Focus Stage: the Discover→Retain phase ribbon — where you are, nothing else.
+            DsPhaseRibbon(phase = phase)
 
             // Sector progress with theme metaphor
             Row(

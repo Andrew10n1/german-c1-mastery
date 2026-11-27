@@ -98,6 +98,7 @@ import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.visualIllustrationResFor
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsAmberAnnotation
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsKickerStyle
@@ -260,10 +261,10 @@ internal fun StintCompletedCard(
 
             if (adaptationSummary != null) {
                 if (adaptationSummary.automaticityVerdictDe.isNotBlank()) {
-                    Text(
-                        text = adaptationSummary.automaticityVerdictDe,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = palette.textPrimary
+                    // Focus Stage: the verdict arrives as a quiet amber annotation, never a popup.
+                    DsAmberAnnotation(
+                        verdict = "Einschätzung des Coaches",
+                        detail = adaptationSummary.automaticityVerdictDe
                     )
                 }
 

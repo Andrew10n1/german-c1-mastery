@@ -29,8 +29,8 @@ val JetBrainsMonoFamily = FontFamily(
 )
 
 /**
- * Editorial serif (Spectral) reserved for article surfaces:
- * the piece's headline and its reading body. App chrome stays sans.
+ * Editorial serif (Spectral) — the Focus Stage display face: every screen
+ * headline and the reading body sit on the serif; app chrome stays sans.
  * The owner picked Spectral over Playfair Display and Lora in the Nov 22
  * render comparison. The family ships 400/500/600; Bold resolves to the
  * SemiBold cut.
@@ -73,35 +73,35 @@ val MonoTelemetryStyle = TextStyle(
 
 val Typography = Typography(
     displaySmall = TextStyle(
-        fontFamily = SpaceGroteskFamily,
+        fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 31.sp,
         lineHeight = 36.sp,
         letterSpacing = (-0.6).sp
     ),
     headlineLarge = TextStyle(
-        fontFamily = SpaceGroteskFamily,
+        fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 26.sp,
         lineHeight = 32.sp,
         letterSpacing = (-0.45).sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = SpaceGroteskFamily,
+        fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = (-0.25).sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = SpaceGroteskFamily,
+        fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
         letterSpacing = (-0.15).sp
     ),
     titleLarge = TextStyle(
-        fontFamily = SpaceGroteskFamily,
+        fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 18.sp,
         lineHeight = 24.sp,

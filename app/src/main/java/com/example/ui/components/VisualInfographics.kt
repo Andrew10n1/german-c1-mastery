@@ -72,8 +72,8 @@ fun dimensionLabelDe(id: String): String = when (id) {
 }
 
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> Color(0xFFD5FF55)
-    C1Pillar.KONJUNKTIV -> Color(0xFFE9FFB0)
+    C1Pillar.NOMINALISIERUNG -> Color(0xFFE8A33D)
+    C1Pillar.KONJUNKTIV -> Color(0xFFF5D9A8)
     C1Pillar.SATZGEFUEGE -> Color(0xFF7FB069)
     C1Pillar.NOMEN_VERB -> Color(0xFFE8C872)
     C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)

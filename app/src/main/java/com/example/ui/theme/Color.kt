@@ -29,8 +29,8 @@ enum class VibeVisualStyle(
     /** Ambient glow alpha multiplier for the single signature style. */
     val glowAlphaScale: Float
 ) {
-    /** The one app design: dark canvas, violet glow, clean rounded cards. */
-    SIGNATURE(14, 18, 24, 30, 1.2f)
+    /** The one app design: dark stage canvas, warm amber signal, quiet rounded surfaces. */
+    SIGNATURE(8, 12, 16, 22, 1.2f)
 }
 
 @Immutable
@@ -67,37 +67,38 @@ data class VibePalette(
 )
 
 /**
- * The app design ("Editorial Intelligence"): a premium German learning magazine
- * meets an intelligent coach. Dark-only identity (§47.13). Every screen consumes
- * these tokens via LocalVibePalette.
+ * The app design ("Focus Stage"): a C1 learner's daily session is a performance
+ * on a dark, cinematic stage — one anchor topic, seven phases, deep attention.
+ * The stage amber is the single signal color, used with restraint. Dark-only
+ * identity (§47.13). Every screen consumes these tokens via LocalVibePalette.
  */
 fun appVibePalette(isDark: Boolean = true): VibePalette = darkVibePalette()
 
-/** Default dark editorial palette — kept as the explicit default for tests/previews. */
+/** Default dark stage palette — kept as the explicit default for tests/previews. */
 fun darkVibePalette(): VibePalette = VibePalette(
     isDark = true,
-    canvasBg = Color(0xFF101214),           // Obsidian canvas
+    canvasBg = Color(0xFF0E1116),           // Stage night canvas
     cardSurface = Color(0xFF1A1D20),        // Graphite card
     elevatedSurface = Color(0xFF262A2E),    // Slate elevated container
     imprintStageBg = Color(0xFF0C0E10),     // Session stage, near-black
     imprintStageSurface = Color(0xFF171A1D),
-    imprintStageText = Color(0xFFF2F0E9),
+    imprintStageText = Color(0xFFF5F2EA),   // Warm stage headline
     imprintStageSubtext = Color(0xFF9BA1A5),
     borderStroke = Color(0xFF2E3236),
-    primaryAccent = Color(0xFFD5FF55),      // Acid lime - the one signal color, used with restraint
-    onPrimaryAccent = Color(0xFF101214),    // Dark ink on lime
+    primaryAccent = Color(0xFFE8A33D),      // Stage amber - the one signal color, used with restraint
+    onPrimaryAccent = Color(0xFF0E1116),    // Dark ink on amber
     secondaryAccent = Color(0xFF9BA1A5),    // Silver supporting accent
     onSecondaryAccent = Color(0xFF101214),
     tertiaryAccent = Color(0xFF7FB069),     // Muted editorial green (success states)
     goldAccent = Color(0xFFE8C872),         // Warm editorial gold (rare highlights)
     warningRed = Color(0xFFFF5F5F),
-    textPrimary = Color(0xFFF2F0E9),        // Editorial white
+    textPrimary = Color(0xFFECEFF3),        // Stage white
     textSecondary = Color(0xFF9BA1A5),      // Silver
-    heroTintTop = Color(0x30101214),
-    heroTintBottom = Color(0xEC101214),
-    heroSecondaryAccent = Color(0xFFE9FFB0),      // Pale lime highlight for gradients
+    heroTintTop = Color(0x300E1116),
+    heroTintBottom = Color(0xEC0E1116),
+    heroSecondaryAccent = Color(0xFFF5D9A8),      // Pale amber highlight for gradients
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x1AD5FF55),        // Lime glow, dialed low - restraint
+    ambientGlow = Color(0x1AE8A33D),        // Amber glow, dialed low - restraint
     surfaceBorderRim = Color(0x14FFFFFF),
     dockSurface = Color(0xF21A1D20)
 )

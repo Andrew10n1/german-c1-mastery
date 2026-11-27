@@ -534,7 +534,7 @@ fun SentenceSurgeryVisualCard(
 /** Fixed muted role colors for the grammar legend; readable on the dark canvas. */
 fun grammarRoleColor(role: GrammarRole): Color = when (role) {
     GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
-    GrammarRole.PRAEDIKAT -> Color(0xFFD5FF55)
+    GrammarRole.PRAEDIKAT -> Color(0xFFE8A33D)
     GrammarRole.OBJEKT -> Color(0xFFFFB4A2)
     GrammarRole.ANGABE -> Color(0xFF8FE3B0)
     GrammarRole.KONNEKTOR -> Color(0xFFFFD479)
