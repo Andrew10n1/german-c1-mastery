@@ -30,23 +30,33 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verify main still equals failed commit
+      - name: Check whether failed commit is still current
+        id: freshness
         env:
           FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           CURRENT=$(git rev-parse HEAD)
           if [ "$CURRENT" != "$FAILED_SHA" ]; then
-            echo "main moved since failure; refusing to repair."
-            exit 1
+            echo "fresh=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main moved since the upstream failure; AI repair is safely skipped."
+            {
+              echo "## AI CI Repair skipped"
+              echo ""
+              echo "The failed commit is no longer the current `main` head. No repair was attempted to avoid applying a patch to stale code."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up Java 17
+        if: steps.freshness.outputs.fresh == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Install Android SDK
+        if: steps.freshness.outputs.fresh == 'true'
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
@@ -56,11 +66,13 @@ jobs:
           "$SDKMAN" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
 
       - name: Set up Gradle 9.3.1
+        if: steps.freshness.outputs.fresh == 'true'
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.3.1"
 
       - name: Collect upstream failure logs
+        if: steps.freshness.outputs.fresh == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
@@ -69,6 +81,7 @@ jobs:
           gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
 
       - name: Reproduce failure on exact main commit
+        if: steps.freshness.outputs.fresh == 'true'
         id: reproduce
         env:
           UPSTREAM_WORKFLOW: ${{ github.event.workflow_run.name }}
@@ -132,6 +145,7 @@ jobs:
           fi
 
       - name: Generate one bounded repair patch
+        if: steps.freshness.outputs.fresh == 'true'
         id: repair
         if: steps.reproduce.outputs.reproduced == 'true'
         env:
@@ -143,6 +157,7 @@ jobs:
           python3 scripts/ai_repair.py --log build/ci-diagnostics/combined.log --expected-sha "$FAILED_SHA"
 
       - name: Verify repair helper and patch safety
+        if: steps.freshness.outputs.fresh == 'true'
         if: steps.repair.outputs.patched == 'true'
         run: |
           python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py
@@ -152,6 +167,7 @@ jobs:
           python3 scripts/test_benchmark_normalize.py
 
       - name: Create temporary release signing key
+        if: steps.freshness.outputs.fresh == 'true'
         if: steps.repair.outputs.patched == 'true'
         run: |
           KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
@@ -162,6 +178,7 @@ jobs:
           keytool -genkeypair -noprompt -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -keypass "$STORE_PASSWORD" -alias upload -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Temporary Verification Key"
 
       - name: Run regression and release gates
+        if: steps.freshness.outputs.fresh == 'true'
         if: steps.repair.outputs.patched == 'true'
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/repair-verification.log
@@ -171,6 +188,7 @@ jobs:
           scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark :app:assembleRelease
 
       - name: Commit and push verified repair
+        if: steps.freshness.outputs.fresh == 'true'
         if: steps.repair.outputs.patched == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -188,6 +206,7 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:main
 
       - name: Upload repair evidence
+        if: always() && steps.freshness.outputs.fresh == 'true'
         if: always()
         uses: actions/upload-artifact@v4
         with:
