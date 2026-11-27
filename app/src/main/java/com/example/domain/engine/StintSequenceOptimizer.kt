@@ -1109,7 +1109,8 @@ object StintSequenceOptimizer {
                     id = beat.id,
                     phase = beat.sessionPhase ?: SessionPhase.RETAIN,
                     baseMinutes = beat.estimatedMinutes,
-                    anchorLinked = false
+                    anchorLinked = beat.readingPassage?.id == anchorId ||
+                        beat.authenticListeningMission?.id == anchorId
                 )
             },
             depth = JourneyComposer.depthFor(input.duration),
