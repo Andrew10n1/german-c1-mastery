@@ -187,7 +187,7 @@ private object C1PatternLexicon {
     private val C1_VOCAB_MARKERS = setOf(
         "insofern", "insbesondere", "jedoch", "zwar", "dennoch", "gleichwohl",
         "ferner", "des Weiteren", "im Hinblick auf", "angesichts", "trotz",
-        "kraft", "mittels", "kraft", "kraft", "kraft"
+        "aufgrund", "mittels", "ungeachtet", "hinsichtlich"
     )
 
     fun patternDensity(text: String, pillar: C1Pillar): Double {

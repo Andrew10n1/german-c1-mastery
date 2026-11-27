@@ -460,7 +460,17 @@ class C1ContentExpansionIntegrityTest {
         assertTrue(listening.isNotEmpty())
         listening.forEach { mission ->
             assertTrue(mission.externalUrl.isNotBlank())
-            assertTrue(mission.transcriptDe.isNotBlank())
+            // Task 1 honesty contract: a transcript is present only when its
+            // provenance is a real publisher transcript. NONE-origin missions
+            // are deliberately blank — no fabricated transcript is claimed.
+            when (mission.transcriptOrigin) {
+                "NONE" -> assertEquals("", mission.transcriptDe)
+                "PUBLISHER" -> assertTrue(mission.transcriptDe.isNotBlank())
+                else -> assertTrue(
+                    "Unexpected transcript origin ${mission.transcriptOrigin}",
+                    false
+                )
+            }
             assertTrue(mission.comprehensionProbes.isNotEmpty())
             assertTrue(mission.voiceVariety.isNotBlank())
             assertTrue(mission.listeningConditions.isNotBlank())
