@@ -1908,7 +1908,19 @@ class MainViewModel internal constructor(
                     validityReason = if (recall && !delayedRecall) "Cued practice after visible word card, not independent recall evidence" else null, promptId = card.id,
                     skillDomain = C1SkillDomain.VOCABULARY
                 )
-                if (recall) draftsDataStore.edit { it[DraftPrefs.seen(card.id)] = System.currentTimeMillis() }
+                if (recall) {
+                    // An AI-assessed recall must reschedule the card: otherwise
+                    // measured performance changes the learner model but the
+                    // same card is served again at the old interval.
+                    val quality = when {
+                        assessment.scorePercent >= 85 -> 4
+                        assessment.scorePercent >= 70 -> 3
+                        assessment.scorePercent >= 45 -> 2
+                        else -> 1
+                    }
+                    diagnosticController.recordSrsReview(card, quality)
+                    draftsDataStore.edit { it[DraftPrefs.seen(card.id)] = System.currentTimeMillis() }
+                }
                 onResult(Result.success(assessment))
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) { onResult(Result.failure(error)) }

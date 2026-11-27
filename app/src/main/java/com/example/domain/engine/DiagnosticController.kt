@@ -1400,6 +1400,7 @@ class DiagnosticController(
                 isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
                 else -> "Stabil ($retrievabilityPct% R)"
             }
+            val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)
             PrioritizedSrsCard(
                 card = card,
                 state = st,
@@ -1408,12 +1409,13 @@ class DiagnosticController(
                 roiScore = pillarRoi,
                 priorityScore = priority,
                 controllerTag = tag,
-                masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now),
+                masteryStage = masteryStage,
                 reviewPriorityTier = com.example.domain.vocabulary.VocabularyMasteryPolicy.reviewTier(
                     st,
                     unresolvedMistakes.any { it.sourceItemId == card.id && it.occurrences >= 2 },
                     st != null && retrievabilityPct < 75 && snap?.isParetoVital20 == true,
-                    now
+                    now,
+                    masteryStage
                 )
             )
         }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
@@ -3678,7 +3680,11 @@ class DiagnosticController(
             rawEvidenceJson = nonBinaryEvidence,
             evaluatorVersion = "local-srs-v1",
             confidence = 0.65f,
-            isValid = true,
+            // A self-rating reschedules the card but is NOT independent mastery
+            // evidence. VocabularyMasteryPolicy already excludes local-srs-v1;
+            // the learner model must apply the same rule (no checkbox mastery).
+            isValid = false,
+            validityReason = "Self-rated SRS recall; scheduling only, not independent production or retention evidence",
             skillDomain = if (delayedRecall) C1SkillDomain.RETENTION else C1SkillDomain.VOCABULARY
         )
 
