@@ -207,7 +207,7 @@ internal fun TodayPathHero(
         DomainHeroBand(
             hero = hero,
             title = headline.ifBlank { lead.title },
-            height = if (onStart != null && startLabel != null) 292.dp else 210.dp,
+            height = if (onStart != null && startLabel != null) 264.dp else 210.dp,
             badge = "${queue.sumOf { it.estimatedMinutes }} Min · ${queue.size} Schritte",
             action = if (onStart != null && startLabel != null) {
                 { HeroStartAction(label = startLabel, onClick = onStart) }

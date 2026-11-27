@@ -1386,6 +1386,12 @@ class MainViewModel internal constructor(
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
     }
 
+    fun restorableSessionSkippedBeatIds(): Set<String> {
+        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
+        val stored = _sessionProgress.value
+        return SessionResumePlanner.plan(stored, queue, localEpochDay()).skippedBeatIds
+    }
+
     fun recordSessionBeatNavigated(beatId: String) {
         val queue = controlState.value?.dailySessionQueue ?: return
         if (queue.none { it.id == beatId }) return

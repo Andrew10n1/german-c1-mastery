@@ -70,7 +70,9 @@ class SessionInterruptionTest {
         assertEquals(1, resumed.completedCount)
         assertEquals("beat-0", resumed.activeBeat?.id)
         resumed.skipBeat()
-        assertEquals("beat-2", resumed.activeBeat?.id)
+        // Every beat is now completed or skipped, so the stint is finished:
+        assertNull(resumed.activeBeat)
+        assertTrue(resumed.isStintCompleted)
     }
 
     @Test
