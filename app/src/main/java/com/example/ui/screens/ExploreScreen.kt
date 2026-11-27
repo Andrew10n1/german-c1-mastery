@@ -119,7 +119,6 @@ fun ExploreScreen(
     onToggleSave: (GermanLearningResource) -> Unit,
     isSaved: (GermanLearningResource) -> Boolean,
     onToggleCompleted: (GermanLearningResource) -> Unit = {},
-    onGenerateExercise: (GermanLearningResource) -> Unit,
     articleReaderState: com.example.ui.ArticleReaderUiState = com.example.ui.ArticleReaderUiState.Idle,
     wordLookupState: com.example.ui.WordLookupUiState = com.example.ui.WordLookupUiState.Idle,
     onOpenArticle: (GermanLearningResource) -> Unit = {},
