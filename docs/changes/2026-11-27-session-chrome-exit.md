@@ -29,11 +29,12 @@ No session logic, persistence, domain code or CI changed.
 
 ## Tests
 
-- `SessionExitControlTest` / `SessionExitControlNarrowTest` / `SessionExitControlWideTest` —
-  render the real `SessionPlayerScreen` and assert the exit control is named, has a
-  >= 44 dp touch target, fires exactly once, and that eyebrow + counter + exit all
-  render at 390 dp, 320 dp and 1024 dp (the wide two-column layout). Standalone (not
-  `RealContentBase`) because that base skips every test unless `BEAT_SCREENSHOTS` is set.
+- `SessionExitControlTest` / `SessionExitControlNarrowTest` / `SessionExitControlWideTest` /
+  `SessionExitControlDesktopTest` — render the real `SessionPlayerScreen` and assert the
+  exit control is named, has a >= 44 dp touch target, fires exactly once, and that
+  eyebrow + counter + exit all render at 390 dp, 320 dp, 1024 dp and 1280 dp (the wide
+  two-column layouts). Standalone (not `RealContentBase`) because that base skips every
+  test unless `BEAT_SCREENSHOTS` is set.
 - `StartupSkeletonMotionTest` — draws two frames 450 ms apart; identical under
   reduced motion, different when motion is allowed.
 - `SessionChromeShotTest` / `SessionChromeWideShotTest` — render proof,

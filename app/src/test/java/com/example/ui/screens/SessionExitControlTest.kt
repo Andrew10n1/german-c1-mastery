@@ -144,3 +144,8 @@ class SessionExitControlNarrowTest : SessionChromeBase()
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w1024dp-h720dp-xhdpi")
 class SessionExitControlWideTest : SessionChromeBase()
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-xhdpi")
+class SessionExitControlDesktopTest : SessionChromeBase()

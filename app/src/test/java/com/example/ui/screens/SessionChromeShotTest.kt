@@ -63,3 +63,11 @@ class SessionChromeWideShotTest : SessionChromeShotBase() {
     @Test
     fun sessionChromeWideWithExitControl() = capture("session_chrome_exit_1024")
 }
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-xhdpi")
+class SessionChromeDesktopShotTest : SessionChromeShotBase() {
+    @Test
+    fun sessionChromeDesktopWithExitControl() = capture("session_chrome_exit_1280")
+}
