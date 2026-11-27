@@ -97,7 +97,8 @@ class LernprofilEvidenceTest {
     @Test
     fun unscoredSkillsShowTheHonestEmptyState() {
         openSection(1, C1SkillDomain.entries.map { snapshot(it) })
-        compose.onNodeWithText("Noch keine belastbaren Daten", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Dein Profil entsteht", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Sobald du Antworten bewertest", substring = true).assertIsDisplayed()
         compose.onAllNodesWithText("noch keine Daten").assertCountEquals(0)
         compose.onAllNodesWithText(C1SkillDomain.entries.first().labelDe).assertCountEquals(0)
     }

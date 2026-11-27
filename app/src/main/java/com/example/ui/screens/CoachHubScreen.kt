@@ -29,6 +29,8 @@ import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
@@ -187,7 +189,13 @@ fun CoachHubScreen(
                     // summarize() always returns one row per skill, so an empty list is rare;
                     // a fresh learner is "no assessed skill yet", not nine empty bars.
                     if (skillEvidence.isEmpty() || skillEvidence.none { it.assessmentCount > 0 }) {
-                        Text("Noch keine belastbaren Daten. Profil und Einschätzungen entstehen aus bewerteten Antworten.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        // First-run state belongs to the screen's identity: icon grammar,
+                        // one sentence of orientation, one action — not a bare paragraph.
+                        DsStateView(
+                            kind = DsStateKind.EMPTY,
+                            title = "Dein Profil entsteht",
+                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit."
+                        )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.
                         skillEvidence.forEach { skill ->

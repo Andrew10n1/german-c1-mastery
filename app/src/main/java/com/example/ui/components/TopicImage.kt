@@ -31,6 +31,7 @@ fun TopicImageWithCredit(
     creditUrl: String?,
     imageModifier: Modifier = Modifier,
     cornerRadius: Dp = 14.dp,
+    contentDescription: String? = null,
     fallback: (@Composable () -> Unit)? = null
 ) {
     if (imageUrl.isNullOrBlank() || creditDe.isNullOrBlank()) {
@@ -50,7 +51,7 @@ fun TopicImageWithCredit(
                 .diskCachePolicy(coil.request.CachePolicy.ENABLED)
                 .crossfade(true)
                 .build(),
-            contentDescription = creditDe,
+            contentDescription = contentDescription ?: "Beitragsbild",
             contentScale = ContentScale.Crop,
             modifier = imageModifier
                 .fillMaxWidth()

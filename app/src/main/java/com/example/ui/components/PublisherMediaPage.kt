@@ -8,17 +8,25 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.ui.ds.DsGhostAction
 
 private val APPROVED_PUBLISHER_HOSTS = setOf(
     "deutschlandfunkkultur.de",
@@ -97,14 +105,48 @@ fun PublisherMediaPage(
         }
     }
 
-    AndroidView(
-        factory = { webView },
-        update = { view ->
-            if (view.url != uri.toString()) view.loadUrl(uri.toString())
-            view.contentDescription = title
-        },
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height.dp)
-    )
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Wiedergabe beim Anbieter",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            DsGhostAction(
+                text = "Im Browser öffnen",
+                onClick = {
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                        )
+                    }
+                }
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+        ) {
+            AndroidView(
+                factory = { webView },
+                update = { view ->
+                    if (view.url != uri.toString()) view.loadUrl(uri.toString())
+                    view.contentDescription = title
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(height.dp)
+            )
+        }
+        Text(
+            "Stream vom Verlag – Rechte und Datenschutz liegen beim Anbieter.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
