@@ -34,6 +34,7 @@ import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
+import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
@@ -111,15 +112,14 @@ internal fun HomeMasthead(
                     }
                 }
             }
-            Box(
-                modifier = Modifier
-                    .testTag("open_profile_btn")
-                    .semantics { contentDescription = "Einstellungen öffnen" }
-                    .clip(CircleShape)
-                    .clickable(onClick = onOpenProfile)
-            ) {
-                DsIconChip(icon = AppIcon.SETTINGS, mood = DsMood.NEUTRAL, size = 36.dp)
-            }
+            DsIconAction(
+                icon = AppIcon.SETTINGS,
+                contentDescription = "Einstellungen öffnen",
+                onClick = onOpenProfile,
+                modifier = Modifier.testTag("open_profile_btn"),
+                mood = DsMood.NEUTRAL,
+                size = 36.dp
+            )
         }
     }
     Row(
@@ -304,7 +304,7 @@ internal fun DurationSegments(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(40.dp)
+                    .height(44.dp)
                     .clip(CircleShape)
                     .background(if (on) palette.primaryAccent else palette.cardSurface)
                     .clickable { onSelect(minutes) }

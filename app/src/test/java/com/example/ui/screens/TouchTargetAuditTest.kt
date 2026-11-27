@@ -1,0 +1,143 @@
+package com.example.ui.screens
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.room.Room
+import com.example.GermanC1AppRoot
+import com.example.data.local.AppDatabase
+import com.example.ui.MainViewModel
+import com.example.ui.theme.GermanC1Theme
+import java.io.File
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Accessibility gate for the five destinations (WCAG 2.2 AA 2.5.8): every interactive
+ * node offers at least a 44 dp square to the finger and announces a name.
+ *
+ * Inline links inside running text are the one accepted exception (WCAG 2.5.8 inline
+ * exception); they are listed in [INLINE_TEXT_LINKS] with the reason, never silenced
+ * silently.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+class TouchTargetAuditTest {
+
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val minDp = 44f
+
+    @Test
+    fun everyDestinationOffersFortyFourDpTargetsWithNames() {
+        val context = compose.activity.applicationContext
+        val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        val report = StringBuilder()
+        try {
+            val viewModel = MainViewModel(context as android.app.Application, db)
+            compose.setContent {
+                GermanC1Theme(darkTheme = true) {
+                    GermanC1AppRoot(viewModel = viewModel)
+                }
+            }
+            compose.waitUntil(timeoutMillis = 30_000) {
+                compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
+            }
+
+            val violations = mutableListOf<String>()
+            violations += audit("Heute")
+            for ((tag, name) in DESTINATIONS) {
+                compose.onNodeWithTag(tag).performClick()
+                compose.waitForIdle()
+                violations += audit(name)
+            }
+
+            report.appendLine("audited destinations: Heute, ${DESTINATIONS.joinToString { it.second }}")
+            if (violations.isEmpty()) {
+                report.appendLine("no undersized or unnamed interactive nodes")
+            } else {
+                violations.forEach { report.appendLine(it) }
+            }
+            assertTrue(
+                "Touch-target violations:\n" + violations.joinToString("\n"),
+                violations.isEmpty()
+            )
+        } finally {
+            File("build/reports/touch-target-audit.txt").apply {
+                parentFile?.mkdirs()
+                writeText(report.toString())
+            }
+            db.close()
+        }
+    }
+
+    private fun audit(screen: String): List<String> {
+        // Let enter animations and content-size changes settle so bounds are final.
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+        val density = compose.density.density
+        val minPx = minDp * density - 0.5f
+        val out = mutableListOf<String>()
+        val nodes = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes()
+        for (node in nodes) {
+            val config = node.config
+            val tag = config.getOrNull(SemanticsProperties.TestTag)
+            val label = (
+                config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
+                    ?: config.getOrNull(SemanticsProperties.Text)?.joinToString(" ")
+                ).orEmpty().trim()
+            val bounds = node.touchBoundsInRoot
+            val drawn = node.boundsInRoot
+            val where = "$screen tag=${tag ?: "-"} label=\"$label\""
+
+            // Off-screen nodes (below the fold, collapsed sections) report a zero rect and
+            // cannot be tapped, so only nodes that are actually drawn are measured. Content
+            // inside long scrollers is audited where it first appears; the rest is covered
+            // by the per-screen render tests.
+            if (!node.layoutInfo.isPlaced || drawn.width <= 0f || drawn.height <= 0f) continue
+            if (label.isEmpty()) {
+                out += "UNNAMED ${"%.1f".format(bounds.width / density)}x${
+                    "%.1f".format(bounds.height / density)
+                } at ${"%.0f".format(drawn.left / density)},${"%.0f".format(drawn.top / density)} $where config=$config"
+            }
+            val small = bounds.width < minPx || bounds.height < minPx
+            if (small && label !in INLINE_TEXT_LINKS) {
+                out += "SMALL touch=${"%.1f".format(bounds.width / density)}x${
+                    "%.1f".format(bounds.height / density)
+                } drawn=${"%.1f".format(drawn.width / density)}x${
+                    "%.1f".format(drawn.height / density)
+                } $where"
+            }
+        }
+        return out
+    }
+
+    private companion object {
+        val DESTINATIONS = listOf(
+            "nav_explore" to "Entdecken",
+            "nav_speak" to "Üben",
+            "nav_fortschritt" to "Coach",
+            "nav_profile" to "Profil"
+        )
+
+        /** WCAG 2.5.8 inline exception: text links that flow inside a paragraph. */
+        val INLINE_TEXT_LINKS = setOf(
+            "Quellen & Lizenzen",
+            "Datenschutz",
+            "AGB",
+            "Impressum"
+        )
+    }
+}

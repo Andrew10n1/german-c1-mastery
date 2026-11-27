@@ -39,6 +39,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -222,6 +226,14 @@ fun ExploreScreen(
                             Box(
                                 modifier = Modifier
                                     .clip(CircleShape)
+                                    .semantics {
+                                        role = Role.Button
+                                        contentDescription = if (state.isLoading) {
+                                            "Quellen werden aktualisiert"
+                                        } else {
+                                            "Quellen aktualisieren"
+                                        }
+                                    }
                                     .clickable(enabled = !state.isLoading, onClick = onRefresh)
                             ) {
                                 if (state.isLoading) {
@@ -781,7 +793,7 @@ private fun ExploreFilterPill(
     ) {
         Text(
             text = label,
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 16.dp),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
             color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
             maxLines = 1,
