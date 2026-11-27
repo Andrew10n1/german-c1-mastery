@@ -1120,28 +1120,32 @@ object StintSequenceOptimizer {
         // Weakness signals: open mistakes per pillar + skill gaps.
         val weakness = snapshots.associate { snap ->
             val mistakes = unresolvedMistakes.count { it.pillarId == snap.pillar.id }
-            val gap = skillGapBonuses[snap.pillar.id.let { id -> C1SkillDomain.entries.find { it.id == id } }] ?: 0f
+            val gap = skillGapBonuses[C1Taxonomy.skillFor(snap.pillar)] ?: 0f
             snap.pillar to ((mistakes * 12 + (gap * 10).toInt()).coerceAtMost(100) / 100f)
         }.filterValues { it > 0f }
         val evidence = snapshots.associate { snap ->
             snap.pillar to unresolvedMistakes.count { it.pillarId == snap.pillar.id }
         }
-        // Planner works in C1SkillDomain; map pillars to nearest skill domains.
-        fun skillFor(pillar: com.example.domain.model.C1Pillar): C1SkillDomain = when (pillar) {
-            com.example.domain.model.C1Pillar.NOMINALISIERUNG,
-            com.example.domain.model.C1Pillar.SATZGEFUEGE,
-            com.example.domain.model.C1Pillar.KONJUNKTIV -> C1SkillDomain.GRAMMAR
-            com.example.domain.model.C1Pillar.NOMEN_VERB -> C1SkillDomain.VOCABULARY
-            com.example.domain.model.C1Pillar.MODALPARTIKELN -> C1SkillDomain.PRAGMATICS
-            com.example.domain.model.C1Pillar.RHETORIK -> C1SkillDomain.SPEAKING
-        }
-        // Combine per-skill (two pillars may map to the same skill) by max.
-        val weaknessBySkill = weakness.mapKeys { skillFor(it.key) }
+        // Planner works in C1SkillDomain; all cross-taxonomy lookups use the
+        // shared explicit mapping (pillar ids are lowercase, skill ids uppercase).
+        val weaknessBySkill = weakness.mapKeys { C1Taxonomy.skillFor(it.key) }
             .toList().groupBy({ it.first }, { it.second }).mapValues { it.value.maxOrNull() ?: 0f }
-        val evidenceBySkill = evidence.mapKeys { skillFor(it.key) }
+            .toMutableMap()
+        val evidenceBySkill = evidence.mapKeys { C1Taxonomy.skillFor(it.key) }
             .toList().groupBy({ it.first }, { it.second }).mapValues { it.value.maxOrNull() ?: 0 }
+            .toMutableMap()
+        // Skill-gap evidence must reach the planner for EVERY skill, including
+        // LISTENING/READING which have no pillar counterpart. It is measured
+        // evidence (not a random nudge): it enters weaknessScores with a bounded
+        // weight and at least two observations so a one-off dip cannot dominate.
+        skillGapBonuses.forEach { (skill, bonus) ->
+            if (bonus > 0f) {
+                weaknessBySkill[skill] = maxOf(weaknessBySkill[skill] ?: 0f, (bonus / 4f).coerceIn(0f, 1f))
+                evidenceBySkill[skill] = maxOf(evidenceBySkill[skill] ?: 0, 2)
+            }
+        }
         val masteryGap = snapshots.filter { it.mastery < 72f }.maxByOrNull { 72f - it.mastery }
-        val recentBySkill = masteryGap?.let { mapOf(skillFor(it.pillar) to ((72f - it.mastery) / 72f)) }.orEmpty()
+        val recentBySkill = masteryGap?.let { mapOf(C1Taxonomy.skillFor(it.pillar) to ((72f - it.mastery) / 72f)) }.orEmpty()
         val dueRatio = orderedSrs.filter { it.isDue }.size.toFloat() / orderedSrs.size.coerceAtLeast(1)
         val weeklyProfile = weekdayFocusSkills.firstOrNull()?.let { focus ->
             when (focus) {
@@ -1268,20 +1272,18 @@ object StintSequenceOptimizer {
             }
         }
 
-        // Urgent-beat override: the production beat (sector 0 by design) and the
-        // repair learner's probe are pulled to sector 1 even though their natural
-        // phases (Produce / Retain) would sequence them last. The phase loop stays
-        // the default order; this only lifts the one urgent remediation beat the
-        // EVPM/cognitive pass already selected.
+        // Urgent-beat override: a repair probe or an adaptive production beat is
+        // lifted ahead of the other phases, but NEVER ahead of Discover. The
+        // connected loop starts with prior-knowledge activation (§7.8); even a
+        // repair session must introduce the source before drilling it.
         if (sequenced.size > 1) {
-            // Mistake-driven probes carry no remediationPlan; their marker is the
-            // beat_probe_repair id, and they outrank every other urgent beat.
             val probeIdx = sequenced.indexOfFirst { it.id.startsWith("beat_probe_repair") }
             val urgentIdx = if (probeIdx >= 0) probeIdx else sequenced.indexOfFirst {
                 it.beatType == DailyBeatType.ADAPTIVE_PRODUCTION ||
                     it.remediationPlan != null
             }
-            if (urgentIdx > 0) sequenced.add(0, sequenced.removeAt(urgentIdx))
+            val floor = if (sequenced.firstOrNull()?.sessionPhase == SessionPhase.DISCOVER) 1 else 0
+            if (urgentIdx > floor) sequenced.add(floor, sequenced.removeAt(urgentIdx))
         }
         return sequenced
             .mapIndexed { index, beat ->

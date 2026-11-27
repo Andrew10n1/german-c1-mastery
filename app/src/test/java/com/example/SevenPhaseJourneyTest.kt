@@ -16,11 +16,12 @@ import org.junit.Test
  */
 class SevenPhaseJourneyTest {
 
-    private fun snapshot(pillar: C1Pillar, mastery: Float = 0.7f) = PillarDiagnosticSnapshot(
+    // Production mastery is on a 0..100 scale (DiagnosticController thresholds 60/82/83).
+    private fun snapshot(pillar: C1Pillar, mastery: Float = 70f) = PillarDiagnosticSnapshot(
         pillar = pillar, mastery = mastery, confidenceSigma = 8f, roiScore = 40f,
         roiSharePercent = 16, targetDifficultyTier = 2, isParetoVital20 = false,
         urgencyScore = 20f, statusTag = PillarStatusTag.DEVELOPING, attemptsCount = 12,
-        accuracyPercent = (mastery * 100).toInt(), visualSlidesCompleted = 2,
+        accuracyPercent = mastery.toInt(), visualSlidesCompleted = 2,
         unresolvedMistakesCount = 0, aiSlidesAddedCount = 0, calibrationSweep = null
     )
 
@@ -168,6 +169,64 @@ class SevenPhaseJourneyTest {
                 result.omittedPhases
             )
         }
+    }
+
+    @Test
+    fun `discover stays first even when a repair probe is lifted`() {
+        val withMistakes = StintSequenceOptimizer.buildOptimalStint(
+            dailyGoalMinutes = 35, calibrated = true,
+            snapshots = C1Pillar.entries.map { snapshot(it) },
+            unresolvedMistakes = listOf(
+                MistakeLedgerEntity("m1", "src", C1Pillar.KONJUNKTIV.id, "MOOD_MODALITY",
+                    "ctx", "wrong", "right", "why", 2, 0, false, 1L)
+            ),
+            dominantError = null, cognitiveLoad = CognitiveLoadLevel.OPTIMAL,
+            translationRiskDetected = false,
+            strategyMode = ControllerStrategyMode.INTENSIVE_REPAIR,
+            prioritizedPersonalized = emptyList(), prioritizedRepoUnits = emptyList(),
+            orderedSrs = listOf(srs("v1", C1Pillar.NOMINALISIERUNG)),
+            activeQuizPool = listOf(quiz("q1", C1Pillar.KONJUNKTIV)),
+            footballList = emptyList(), mediationList = emptyList(),
+            selectedTrack = ContextTrack.GENERAL, stintOffset = 0,
+            readingPassages = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
+            coachAdjustments = CoachAdjustments()
+        )
+        assertTrue("A repair probe must be present", withMistakes.orderedBeats.any { it.id.startsWith("beat_probe_repair") })
+        assertEquals(
+            "Discover must remain the first phase even in a repair session",
+            SessionPhase.DISCOVER,
+            withMistakes.orderedBeats.first().sessionPhase
+        )
+    }
+
+    @Test
+    fun `skill gap for listening reaches planner and changes session profile`() {
+        val baseline = plan(35)
+        val withListeningGap = StintSequenceOptimizer.buildOptimalStint(
+            dailyGoalMinutes = 35, calibrated = true,
+            snapshots = C1Pillar.entries.map { snapshot(it) },
+            unresolvedMistakes = emptyList(), dominantError = null,
+            cognitiveLoad = CognitiveLoadLevel.OPTIMAL, translationRiskDetected = false,
+            strategyMode = ControllerStrategyMode.BALANCED_GROWTH,
+            prioritizedPersonalized = emptyList(), prioritizedRepoUnits = emptyList(),
+            orderedSrs = listOf(srs("v1", C1Pillar.NOMINALISIERUNG)),
+            activeQuizPool = listOf(quiz("q1", C1Pillar.KONJUNKTIV)),
+            footballList = emptyList(), mediationList = listOf(mediation("med1")),
+            selectedTrack = ContextTrack.GENERAL, stintOffset = 0,
+            declaredInterestTopics = setOf("Technologie"),
+            readingPassages = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
+            authenticListeningMissions = listOf(mission("am1", C1Pillar.RHETORIK)),
+            skillGapBonuses = mapOf(C1SkillDomain.LISTENING to 3f),
+            writingPrompts = listOf(writing("w1")),
+            coachAdjustments = CoachAdjustments()
+        )
+        assertNotNull("Profile must be stamped", withListeningGap.orderedBeats.first().sessionProfileId)
+        assertEquals(
+            "A measured listening gap must produce a listening-focused session, not the baseline profile",
+            SessionProfile.LISTENING.id,
+            withListeningGap.orderedBeats.first().sessionProfileId
+        )
+        assertNotEquals(baseline.orderedBeats.first().sessionProfileId, withListeningGap.orderedBeats.first().sessionProfileId)
     }
 
     @Test
