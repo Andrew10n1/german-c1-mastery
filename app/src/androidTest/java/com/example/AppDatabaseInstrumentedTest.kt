@@ -12,6 +12,39 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class AppDatabaseInstrumentedTest {
     @Test
+    fun dailyActivitySurvivesClosingAndReopeningDiskDatabase() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val name = "agent3-persistence-regression"
+        val epochDay = System.currentTimeMillis() / 86_400_000L
+        val timestamp = System.currentTimeMillis()
+        context.deleteDatabase(name)
+        try {
+            val first = Room.databaseBuilder(context, AppDatabase::class.java, name)
+                .addMigrations(*AppDatabase.migrations.toTypedArray())
+                .build()
+            try {
+                first.diagnosticDao().recordDailyActivity(epochDay, timestamp)
+            } finally {
+                first.close()
+            }
+
+            val reopened = Room.databaseBuilder(context, AppDatabase::class.java, name)
+                .addMigrations(*AppDatabase.migrations.toTypedArray())
+                .build()
+            try {
+                val persisted = reopened.diagnosticDao().getDailyActivity(epochDay)
+                assertNotNull("Daily activity must survive a database reopen.", persisted)
+                assertEquals(1, persisted?.activityCount)
+                assertEquals(timestamp, persisted?.lastActivityAt)
+            } finally {
+                reopened.close()
+            }
+        } finally {
+            context.deleteDatabase(name)
+        }
+    }
+
+    @Test
     fun roomDatabasePersistsDailyActivityThroughDao() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals(BuildConfig.APPLICATION_ID, context.packageName)
