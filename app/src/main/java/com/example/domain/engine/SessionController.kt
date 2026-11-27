@@ -15,7 +15,7 @@ class SessionController(
     private val queue: List<DailySessionBeat>,
     private val initialBeatIndex: Int = 0,
     private val restoredCompletedBeatIds: Set<String> = emptySet(),
-    /** Restored deliberate skips (Task 5) — never converted into completion/evidence. */
+    /** Restored deliberate skips — never converted into completion/evidence. */
     private val restoredSkippedBeatIds: Set<String> = emptySet()
 ) {
     /** Beats already completed in this session (restored + newly completed). */

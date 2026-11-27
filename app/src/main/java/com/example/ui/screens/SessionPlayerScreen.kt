@@ -99,10 +99,8 @@ fun SessionPlayerScreen(
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     restoredCompletedBeatIds: Set<String> = emptySet(),
-    /** Restored deliberate skips (Task 5), distinct from completions. */
     restoredSkippedBeatIds: Set<String> = emptySet(),
     onSessionBeatNavigated: (String) -> Unit = {},
-    /** Persist a deliberate skip — never awards completion evidence. */
     onSessionBeatSkipped: (String) -> Unit = {},
     onRecordReadingResult: (String, com.example.domain.model.C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     pilotResumeStageLoader: (String, (Int?) -> Unit) -> Unit = { _, onResult -> onResult(null) },
@@ -147,6 +145,12 @@ fun SessionPlayerScreen(
     // --- Controller layer (state machine moved out of UI) ---
     val session = remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
         SessionController(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds)
+    }
+    // SessionController is a plain mutable state machine. Skipping changes its
+    // activeBeat without Compose observing that mutation, so explicitly invalidate
+    // this screen after a skip to render the next activity (or completion state).
+    var sessionSkipRevision by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        mutableStateOf(0)
     }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
 
@@ -248,7 +252,10 @@ fun SessionPlayerScreen(
     fun skipBeat() {
         stopAudio()
         session.setHint(false)
-        session.skipBeat()?.let { onSessionBeatSkipped(it.id) }
+        session.skipBeat()?.let { skipped ->
+            onSessionBeatSkipped(skipped.id)
+            sessionSkipRevision += 1
+        }
     }
 
     val scrollState = rememberScrollState()
@@ -262,8 +269,9 @@ fun SessionPlayerScreen(
         content = {
             // Focus theater: an ambient breathing glow behind the session content
             // pulls the eye to the stage and dims everything else perceptually.
-            val activeBeatSeed = session.activeBeat?.id?.hashCode() ?: 0
-            val theaterAlpha by rememberInfiniteTransition(label = "theater").animateFloat(
+            val activeBeatSeed = (session.activeBeat?.id?.hashCode() ?: 0) xor sessionSkipRevision
+            val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+            val theaterGlow = rememberInfiniteTransition(label = "theater").animateFloat(
                 initialValue = 0.03f,
                 targetValue = 0.07f,
                 animationSpec = infiniteRepeatable(
@@ -272,6 +280,7 @@ fun SessionPlayerScreen(
                 ),
                 label = "theaterGlow"
             )
+            val theaterAlpha = if (reducedMotion) 0.05f else theaterGlow.value
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -310,14 +319,17 @@ fun SessionPlayerScreen(
                         }
                     } else if (session.activeBeat == null) {
                         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
-                            DsCard {
-                                Text(
-                                    text = if (queue.isEmpty()) "Für diese Sitzung sind derzeit keine Aufgaben verfügbar." else "Die Sitzung wird vorbereitet...",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = palette.textSecondary
-                                )
-                            }
-                            DsGhostAction(text = "Zurück", onClick = onExitToHome)
+                            com.example.ui.ds.DsStateView(
+                                kind = com.example.ui.ds.DsStateKind.EMPTY,
+                                title = if (queue.isEmpty()) "Keine Aufgaben bereit" else "Sitzung wird vorbereitet",
+                                body = if (queue.isEmpty()) {
+                                    "Dein Lernstand liefert gerade keine passenden Schritte. Kehre zu Heute zurück – dort baut der Coach den Plan neu auf."
+                                } else {
+                                    "Die ersten Schritte werden zusammengestellt."
+                                },
+                                actionLabel = if (queue.isEmpty()) "Zurück zu Heute" else null,
+                                onAction = if (queue.isEmpty()) onExitToHome else null
+                            )
                         }
                     } else {
                         val activeBeat = session.activeBeat!!
@@ -341,9 +353,9 @@ fun SessionPlayerScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             DsGhostAction(
-                                text = "Skip",
+                                text = "Überspringen",
                                 onClick = { skipBeat() },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1.2f)
                             )
                             DsPill(text = "≈ ${session.etaMinutes}′", mood = DsMood.SECONDARY)
                         }

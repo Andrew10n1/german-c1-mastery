@@ -369,9 +369,7 @@ class MainViewModel internal constructor(
     private val sessionProgressDataStore = application.sessionProgressDataStore
     private val draftsDataStore = application.draftsDataStore
     private val _sessionProgress = MutableStateFlow(
-        SessionResumePlanner.StoredProgress(
-            epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet()
-        )
+        SessionResumePlanner.StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet())
     )
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
@@ -1395,15 +1393,15 @@ class MainViewModel internal constructor(
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).skippedBeatIds
     }
 
+    /** Alias used by MainActivity's session call site (same navigation-only set). */
+    fun restorableSessionSkippedBeatIds(): Set<String> = restorableSkippedBeatIds()
+
     /** Persist a completed beat. Completion always clears any prior skip. */
     fun recordSessionBeatNavigated(beatId: String) {
         persistSessionProgress(beatId = beatId, skipped = false)
     }
 
-    /**
-     * Persist a deliberate skip (Task 5). Distinct from completion and never
-     * awards evidence. Stored under the same day/queue signature as completion.
-     */
+    /** Persist a deliberate skip. Distinct from completion; never awards evidence. */
     fun recordSessionBeatSkipped(beatId: String) {
         persistSessionProgress(beatId = beatId, skipped = true)
     }
@@ -1414,22 +1412,18 @@ class MainViewModel internal constructor(
         val signature = SessionResumePlanner.queueSignature(queue)
         val today = localEpochDay()
         val stored = _sessionProgress.value
-        val sameScope = stored.epochDay == today && stored.queueSignature == signature
-        val baseCompleted = if (sameScope) stored.completedBeatIds else emptySet()
-        val baseSkipped = if (sameScope) stored.skippedBeatIds else emptySet()
+        val base = if (stored.epochDay == today && stored.queueSignature == signature) stored else
+            SessionResumePlanner.StoredProgress(today, signature, emptySet(), emptySet())
+        if (skipped && beatId in base.completedBeatIds) return
         val updated = if (skipped) {
-            SessionResumePlanner.StoredProgress(
-                epochDay = today, queueSignature = signature,
-                completedBeatIds = baseCompleted - beatId,
-                skippedBeatIds = baseSkipped + beatId
-            )
+            base.copy(completedBeatIds = base.completedBeatIds - beatId, skippedBeatIds = base.skippedBeatIds + beatId)
         } else {
-            SessionResumePlanner.StoredProgress(
-                epochDay = today, queueSignature = signature,
-                completedBeatIds = baseCompleted + beatId,
-                skippedBeatIds = baseSkipped - beatId
-            )
+            base.copy(completedBeatIds = base.completedBeatIds + beatId, skippedBeatIds = base.skippedBeatIds - beatId)
         }
+        persistState(updated, queue.size)
+    }
+
+    private fun persistState(updated: SessionResumePlanner.StoredProgress, queueSize: Int) {
         _sessionProgress.value = updated
         viewModelScope.launch {
             sessionProgressDataStore.edit {
@@ -1437,7 +1431,7 @@ class MainViewModel internal constructor(
                 it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
                 it[SessionProgressPrefs.COMPLETED_BEAT_IDS] = updated.completedBeatIds
                 it[SessionProgressPrefs.SKIPPED_BEAT_IDS] = updated.skippedBeatIds
-                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queue.size}"
+                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queueSize}"
             }
             com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
         }

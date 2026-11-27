@@ -82,6 +82,25 @@ class TopicInterestEngine(
         return if (matched > 0f) matched else explorationFloor
     }
 
+    /**
+     * Select a source by declared/observed topic interests, while retaining stable
+     * rotation among equally scored sources. Matching sources are preferred, but
+     * when interests have no match the rotation still guarantees topic exploration.
+     */
+    fun selectIndex(
+        candidates: List<String>,
+        profile: TopicInterestProfile?,
+        rotationOffset: Int
+    ): Int? {
+        if (candidates.isEmpty()) return null
+        val rotationStart = Math.floorMod(rotationOffset, candidates.size)
+        val scores = candidates.map { scoreText(it, profile) }
+        return candidates.indices.maxWithOrNull(
+            compareBy<Int> { scores[it] }
+                .thenBy { -Math.floorMod(it - rotationStart, candidates.size) }
+        )
+    }
+
     /** Integer score on the discovery scale (a direct skill match scores 4). */
     fun scoreForDiscovery(text: String, profile: TopicInterestProfile?): Int =
         (scoreText(text, profile) * DISCOVERY_SCALE).roundToInt()

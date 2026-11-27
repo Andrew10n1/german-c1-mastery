@@ -31,6 +31,49 @@ class SessionInterruptionTest {
     private fun queue(size: Int) = (0 until size).map(::beat)
 
     @Test
+    fun restoresSkippedBeatsWithoutMasteryCompletion() {
+        val beats = queue(4)
+        val skippedIds = setOf("beat-0", "beat-2")
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = 0,
+            restoredCompletedBeatIds = setOf("beat-1"),
+            restoredSkippedBeatIds = skippedIds
+        )
+        assertEquals(1, resumed.completedCount)
+        assertEquals(4, resumed.totalCount)
+        assertEquals("beat-3", resumed.activeBeat?.id)
+        assertTrue(resumed.isStintCompleted.not())
+    }
+
+    @Test
+    fun allSkippedBeatsEndNavigationWithoutCompletionCredit() {
+        val beats = queue(3)
+        val resumed = SessionController(
+            queue = beats,
+            restoredSkippedBeatIds = beats.map { it.id }.toSet()
+        )
+        assertEquals(0, resumed.completedCount)
+        assertNull(resumed.activeBeat)
+        assertTrue(resumed.isStintCompleted)
+    }
+
+    @Test
+    fun completedIdsTakePrecedenceOverRestoredSkippedIds() {
+        val beats = queue(3)
+        val resumed = SessionController(
+            queue = beats,
+            initialBeatIndex = 0,
+            restoredCompletedBeatIds = setOf("beat-1"),
+            restoredSkippedBeatIds = setOf("beat-1", "beat-2")
+        )
+        assertEquals(1, resumed.completedCount)
+        assertEquals("beat-0", resumed.activeBeat?.id)
+        resumed.skipBeat()
+        assertEquals("beat-2", resumed.activeBeat?.id)
+    }
+
+    @Test
     fun resumesAfterInterruptionWithoutRepeatingCompletedBeats() {
         val beats = queue(5)
         val first = SessionController(beats)

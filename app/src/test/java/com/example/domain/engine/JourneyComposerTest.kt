@@ -229,6 +229,36 @@ class JourneyComposerTest {
     }
 
     @Test
+    fun `only a beat carrying the selected authentic source is anchor linked`() {
+        val passage = com.example.domain.model.C1ReadingPassage(
+            id = "reading_anchor",
+            domain = "Technologie",
+            textType = "Artikel",
+            cefrLevel = "C1",
+            wordCount = 500,
+            source = "Testquelle",
+            title = "Technologie und Alltag",
+            text = "Test",
+            comprehensionTasks = emptyList()
+        )
+        val linked = DailySessionBeat(
+            id = "reading",
+            sectorNumber = 1,
+            beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
+            title = "Reading",
+            controllerReason = "test",
+            estimatedMinutes = 5,
+            targetPillar = C1Pillar.RHETORIK,
+            readingPassage = passage
+        )
+        val unrelated = linked.copy(id = "generic", readingPassage = null)
+        assertTrue(StintSequenceOptimizer.isAnchorLinkedTo(linked, "reading_anchor"))
+        assertFalse(StintSequenceOptimizer.isAnchorLinkedTo(unrelated, "reading_anchor"))
+        assertFalse(StintSequenceOptimizer.isAnchorLinkedTo(linked, "different_anchor"))
+        assertFalse(StintSequenceOptimizer.isAnchorLinkedTo(linked, ""))
+    }
+
+    @Test
     fun `priority breaks ties within a phase deterministically`() {
         val journey = JourneyComposer.compose(
             anchorId = "a", requestedMinutes = 35,

@@ -71,7 +71,7 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
                     ExploreScreen(
                         state = state, interestTopics = emptySet(), onRefresh = {},
-                        onToggleSave = {}, isSaved = { false }, onGenerateExercise = {}
+                        onToggleSave = {}, isSaved = { false }
                     )
                 }
             }

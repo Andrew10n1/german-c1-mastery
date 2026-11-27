@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
@@ -54,6 +55,7 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -623,8 +625,7 @@ private fun ResourceStudyCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                DsIconChip(icon = AppIcon.CHEVRON_LEFT, mood = DsMood.NEUTRAL, size = 44.dp,
-                    modifier = Modifier.clickable(onClick = onClose))
+                DsIconAction(icon = AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", onClick = onClose, size = 44.dp)
                 DsPill(text = resource.format.name, mood = DsMood.SECONDARY)
             }
             Spacer(Modifier.height(DsSpace.md))
@@ -756,7 +757,7 @@ private fun ResourceStudyCard(
                 Text("ZUGANG: ${resource.accessNoteDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             Spacer(Modifier.height(DsSpace.lg))
-            DsGlowButton(text = "Original öffnen ( extern)", onClick = onOpenOriginal, mood = DsMood.PRIMARY)
+            DsGlowButton(text = "Original öffnen (extern)", onClick = onOpenOriginal, mood = DsMood.PRIMARY)
             Spacer(Modifier.height(DsSpace.lg))
         }
     }
@@ -768,6 +769,42 @@ private fun ResourceStudyCard(
         onTranslateSentence = onTranslateSentence,
         onSpeakWord = onSpeakWord
     )
+}
+
+/** Designed cover for sources without a photograph: the format as a typographic
+ *  headline over a tonal wash, with the format glyph. No stock filler, no icon block. */
+@Composable
+private fun TypographicCover(
+    resource: GermanLearningResource,
+    palette: VibePalette,
+    accent: Color
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(132.dp)
+            .background(
+                androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(palette.elevatedSurface, accent.copy(alpha = 0.16f))
+                )
+            )
+            .padding(DsSpace.lg)
+    ) {
+        DsIconChip(
+            icon = iconForFormat(resource.format),
+            mood = moodForFormat(resource.format),
+            size = 44.dp,
+            modifier = Modifier.align(Alignment.TopStart)
+        )
+        Text(
+            text = resource.format.displayLabel().uppercase(),
+            style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 32.sp),
+            color = palette.textPrimary.copy(alpha = 0.92f),
+            modifier = Modifier.align(Alignment.BottomStart),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
 }
 
 @Composable
@@ -836,15 +873,18 @@ private fun ExploreStoryCard(
     DsCard(onClick = onOpen) {
         if (!isCompact) {
             // Topic image when the source provides one (with mandatory credit);
-            // otherwise the mood-tinted icon band stays the honest fallback.
-            TopicImageWithCredit(
-                imageUrl = resource.imageUrl,
-                creditDe = resource.imageCreditDe,
-                creditUrl = resource.url,
-                imageModifier = Modifier.height(132.dp)
-            )
-            // Redesign 26 Nov 2026 (Instinct): no icon-only art band when the source has no image;
-            // the format icon in the meta row below is enough.
+            // otherwise a designed typographic cover — never a bare icon block.
+            if (resource.imageUrl.isNullOrBlank()) {
+                TypographicCover(resource = resource, palette = palette, accent = accent)
+            } else {
+                TopicImageWithCredit(
+                    imageUrl = resource.imageUrl,
+                    creditDe = resource.imageCreditDe,
+                    creditUrl = resource.url,
+                    contentDescription = resource.title,
+                    imageModifier = Modifier.height(132.dp)
+                )
+            }
         }
         ExploreCardBody(
             resource = resource,
@@ -930,17 +970,13 @@ private fun ExploreCardBody(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .clickable(onClick = onToggleSave)
-            ) {
-                DsIconChip(
-                    icon = AppIcon.PIN,
-                    mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
-                    size = 32.dp
-                )
-            }
+            DsIconAction(
+                icon = AppIcon.PIN,
+                contentDescription = if (saved) "Gespeichert – nicht mehr merken" else "Für später merken",
+                onClick = onToggleSave,
+                mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
+                size = 32.dp
+            )
         }
         DsGhostAction(
             text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",

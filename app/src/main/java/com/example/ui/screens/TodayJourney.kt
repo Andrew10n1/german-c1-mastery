@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsKickerStyle
@@ -189,7 +191,10 @@ internal fun TodayPathHero(
     topArt: Int?,
     modifier: Modifier = Modifier,
     anchorKey: String? = null,
-    maxNodes: Int = 5
+    maxNodes: Int = 5,
+    onStart: (() -> Unit)? = null,
+    startLabel: String? = null,
+    underCover: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val shown = queue.take(maxNodes)
@@ -202,9 +207,13 @@ internal fun TodayPathHero(
         DomainHeroBand(
             hero = hero,
             title = headline.ifBlank { lead.title },
-            height = 210.dp,
-            badge = "${queue.sumOf { it.estimatedMinutes }} Min · ${queue.size} Schritte"
+            height = if (onStart != null && startLabel != null) 292.dp else 210.dp,
+            badge = "${queue.sumOf { it.estimatedMinutes }} Min · ${queue.size} Schritte",
+            action = if (onStart != null && startLabel != null) {
+                { HeroStartAction(label = startLabel, onClick = onStart) }
+            } else null
         )
+        underCover?.invoke()
         Column(modifier = modifier.padding(top = DsSpace.md)) {
             QueueTail(shown.drop(1), hidden, hasLead = true)
         }
@@ -217,9 +226,42 @@ internal fun TodayPathHero(
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary
         )
+        if (onStart != null && startLabel != null) {
+            DsGlowButton(
+                text = startLabel,
+                onClick = onStart,
+                icon = AppIcon.PLAY,
+                testTag = "start_session_btn"
+            )
+        }
         Column(modifier = Modifier.padding(top = DsSpace.xs)) {
             QueueTail(shown, hidden, hasLead = false)
         }
+    }
+}
+
+/** Primary action rendered inside the photographic cover: one tap to start. */
+@Composable
+private fun HeroStartAction(label: String, onClick: () -> Unit) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .testTag("start_session_btn")
+            .semantics { contentDescription = label }
+            .clip(CircleShape)
+            .background(palette.primaryAccent)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.onPrimaryAccent,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

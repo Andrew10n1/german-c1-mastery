@@ -47,15 +47,12 @@ object SessionResumePlanner {
             val freshIndex = initialBeatIndex.coerceIn(0, queue.size - 1)
             return RestorePlan(emptySet(), emptySet(), freshIndex, allCompleted = false)
         }
-        val validIds = queue.map { it.id }.toSet()
-        val completed = stored!!.completedBeatIds.intersect(validIds)
-        // A skip is honored only if the beat was not later completed; completion
-        // always wins so a revisited-and-completed beat never reverts to skipped.
-        val skipped = stored.skippedBeatIds.intersect(validIds) - completed
-        val resolved = completed + skipped
-        val firstRemaining = queue.indexOfFirst { it.id !in resolved }
+        val queueIds = queue.map { it.id }.toSet()
+        val completed = stored!!.completedBeatIds.intersect(queueIds)
+        val skipped = stored.skippedBeatIds.intersect(queueIds) - completed
+        val firstRemaining = queue.indexOfFirst { it.id !in completed && it.id !in skipped }
         return if (firstRemaining == -1) {
-            RestorePlan(completed, skipped, pinnedBeatIndex = -1, allCompleted = true)
+            RestorePlan(completed, skipped, pinnedBeatIndex = -1, allCompleted = completed.size == queue.size)
         } else {
             RestorePlan(completed, skipped, firstRemaining, allCompleted = false)
         }

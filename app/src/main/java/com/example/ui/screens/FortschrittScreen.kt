@@ -340,24 +340,35 @@ fun FortschrittScreen(
                     proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = weakness.pillar.titleDe,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
+                                color = palette.textPrimary,
+                                modifier = Modifier.weight(1f)
                             )
-                            // 26 Nov 2026 (Instinct): per-pillar gate. A zero-attempt pillar shows
-                            // a labeled prior estimate, never measured accuracy; one scored pillar
-                            // must not make every unassessed pillar look proven.
-                            DsPill(
+                            // 26 Nov 2026 (Instinct): per-pillar gate. A zero-attempt pillar shows a
+                            // labeled prior estimate, never measured accuracy. Value is never clipped:
+                            // the tier moves to the caption line instead of a truncating pill.
+                            Text(
                                 text = if (weakness.attemptsCount == 0)
-                                    "Schätzung ${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}"
-                                else "${weakness.accuracyPercent}% · Stufe ${weakness.targetDifficultyTier}",
-                                mood = DsMood.SECONDARY
+                                    "≈ ${weakness.accuracyPercent} %"
+                                else "${weakness.accuracyPercent} %",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.accentFor(DsMood.PRIMARY)
                             )
                         }
+                        Text(
+                            text = buildString {
+                                if (weakness.attemptsCount == 0) append("Schätzung, kein Nachweis")
+                                else append("gemessen")
+                                append(" · Stufe ${weakness.targetDifficultyTier}")
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
                         DsLinearProgress(
                             progress = (weakness.mastery / 100f).coerceIn(0f, 1f),
                             mood = DsMood.PRIMARY

@@ -47,7 +47,7 @@ class ExploreTabsShotTest : BeatShotTestBase() {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
                     ExploreScreen(
                         state = state, interestTopics = emptySet(), onRefresh = {}, onToggleSave = {},
-                        isSaved = { false }, onGenerateExercise = {}
+                        isSaved = { false }
                     )
                 }
             }

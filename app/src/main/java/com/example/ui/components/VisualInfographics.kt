@@ -379,13 +379,14 @@ private fun ConcessionFormulaRow(connector: String, rule: String, palette: com.e
 
 @Composable
 private fun NominalTransformDiagram(before: String, after: String) {    val palette = LocalVibePalette.current
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     val inf = rememberInfiniteTransition(label = "nomFlow")
-    val pulseY by inf.animateFloat(
+    val pulseY = if (reducedMotion) 0.9f else inf.animateFloat(
         initialValue = 0.1f,
         targetValue = 0.9f,
         animationSpec = infiniteRepeatable(tween(1300, easing = LinearEasing), RepeatMode.Restart),
         label = "nomDot"
-    )
+    ).value
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // B2 Verbal Block
         Surface(

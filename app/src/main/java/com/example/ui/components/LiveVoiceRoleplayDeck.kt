@@ -127,12 +127,13 @@ fun LiveVoiceRoleplayDeck(
     val isConnecting = liveController.connectionState == LiveConnectionState.CONNECTING
 
     val inf = rememberInfiniteTransition(label = "liveOrb")
-    val orbScale by inf.animateFloat(
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+    val orbScale = if (reducedMotion) 1f else inf.animateFloat(
         initialValue = 1.0f,
         targetValue = 1.18f,
         animationSpec = infiniteRepeatable(tween(750, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "orbPulse"
-    )
+    ).value
 
     if (showConsentDialog) {
         AlertDialog(

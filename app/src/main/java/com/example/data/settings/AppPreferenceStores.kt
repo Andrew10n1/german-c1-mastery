@@ -103,7 +103,7 @@ object SessionProgressPrefs {
     val EPOCH_DAY = longPreferencesKey("epoch_day")
     val QUEUE_SIGNATURE = stringPreferencesKey("queue_signature")
     val COMPLETED_BEAT_IDS = stringSetPreferencesKey("completed_beat_ids")
-    /** Beats the learner deliberately skipped — distinct from completed, no evidence. */
+    /** Navigation-only skipped beat IDs. Skips never grant learning evidence. */
     val SKIPPED_BEAT_IDS = stringSetPreferencesKey("skipped_beat_ids")
     /** Widget-facing: "completed/total" beats of today's session, e.g. "3/7". */
     val TODAY_PHASE_PROGRESS = stringPreferencesKey("today_phase_progress")

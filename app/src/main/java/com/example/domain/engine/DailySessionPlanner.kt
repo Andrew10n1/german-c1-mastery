@@ -115,17 +115,12 @@ object DailySessionPlanner {
     private const val W_INTEREST = 0.10f
 
     /**
-     * Declared topic interests (Technologie, Kultur, …) are *content* preferences, not
-     * measured weaknesses. They enter primarySkill selection only through the two input
-     * skills — the channels themed content arrives through — and with weight W_INTEREST
-     * (0.10) they stay a tie-breaker behind real evidence (weakness, SRS, weekly focus).
+     * Declared topic interests are content preferences, not skill evidence.
+     * They must rank eligible source/topic candidates, never bias the learner's
+     * primary skill toward Reading or Listening merely because interests exist.
+     * Kept as a compatibility seam until source selection consumes topic terms.
      */
-    fun interestScoresFor(declaredTopics: Set<String>): Map<String, Float> =
-        if (declaredTopics.isEmpty()) emptyMap()
-        else mapOf(
-            C1SkillDomain.READING.name to 1f,
-            C1SkillDomain.LISTENING.name to 1f
-        )
+    fun interestScoresFor(declaredTopics: Set<String>): Map<String, Float> = emptyMap()
 
     /** Standard 35-min budgets with a dedicated retrieval slot. */
     private val STANDARD_BUDGET = mapOf(
@@ -291,12 +286,13 @@ object DailySessionPlanner {
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
         val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
+        val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
                 phase = phase,
                 minutes = budgets[phase] ?: 0,
-                objectiveDe = objectiveFor(phase, topic),
-                anchorRef = if (phase in setOf(SessionPhase.INPUT, SessionPhase.LISTEN, SessionPhase.LANGUAGE)) anchorId else null
+                objectiveDe = objectiveFor(phase, topic, hasAuthenticAnchor),
+                anchorRef = if (hasAuthenticAnchor && phase in setOf(SessionPhase.INPUT, SessionPhase.LISTEN, SessionPhase.LANGUAGE)) anchorId else null
             )
         }
         return DailySessionBlueprint(
@@ -309,15 +305,19 @@ object DailySessionPlanner {
             secondarySkill = secondary,
             phases = phases,
             reviewItemIds = reviewItemIds,
-            objectiveDe = "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
+            objectiveDe = if (hasAuthenticAnchor) {
+                "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
+            } else {
+                "Arbeite mit verfügbaren C1-Materialien zu „$topic“ und verwende neue Ausdrücke aktiv."
+            }
         )
     }
 
-    private fun objectiveFor(phase: SessionPhase, topic: String): String = when (phase) {
+    private fun objectiveFor(phase: SessionPhase, topic: String, hasAuthenticAnchor: Boolean): String = when (phase) {
         SessionPhase.DISCOVER -> "Neugier auf „$topic“ wecken und Vorwissen aktivieren."
-        SessionPhase.INPUT -> "Einen authentischen Text zu „$topic“ verstehen."
-        SessionPhase.LANGUAGE -> "3–5 wertvolle Ausdrücke aus der Quelle aktiv aufnehmen."
-        SessionPhase.LISTEN -> "Echtes gesprochenes Deutsch zum gleichen Thema verstehen."
+        SessionPhase.INPUT -> if (hasAuthenticAnchor) "Einen authentischen Text zu „$topic“ verstehen." else "Verfügbares C1-Material zu „$topic“ verstehen."
+        SessionPhase.LANGUAGE -> if (hasAuthenticAnchor) "3–5 wertvolle Ausdrücke aus der Quelle aktiv aufnehmen." else "3–5 wertvolle Ausdrücke aus dem verfügbaren Material aktiv aufnehmen."
+        SessionPhase.LISTEN -> if (hasAuthenticAnchor) "Echtes gesprochenes Deutsch zum gleichen Thema verstehen." else "Verfügbare Hörmaterialien gezielt verstehen."
         SessionPhase.PRODUCE -> "Eigene Meinung zu „$topic“ mit heute gelernten Ausdrücken formulieren."
         SessionPhase.REFINE -> "Zwei bis drei wertvolle Verbesserungen in eine neue Fassung übernehmen."
         SessionPhase.RETAIN -> "Ausdrücke und Muster aus dem Gedächtnis abrufen."

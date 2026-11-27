@@ -650,7 +650,7 @@ fun GermanC1AppRoot(
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
                             restoredCompletedBeatIds = viewModel.restorableSessionBeatIds(),
-                            restoredSkippedBeatIds = viewModel.restorableSkippedBeatIds(),
+                            restoredSkippedBeatIds = viewModel.restorableSessionSkippedBeatIds(),
                             onSessionBeatNavigated = viewModel::recordSessionBeatNavigated,
                             onSessionBeatSkipped = viewModel::recordSessionBeatSkipped,
                             onRecordReadingResult = viewModel::recordReadingCardResult,

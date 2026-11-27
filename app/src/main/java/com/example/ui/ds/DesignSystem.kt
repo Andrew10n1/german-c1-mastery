@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -50,6 +51,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -426,18 +430,61 @@ fun DsIconChip(
     icon: AppIcon,
     modifier: Modifier = Modifier,
     mood: DsMood = DsMood.PRIMARY,
-    size: Dp = 40.dp
+    size: Dp = 40.dp,
+    contentDescription: String? = null
 ) {
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     Box(
         modifier = modifier
+            .then(
+                if (contentDescription != null) {
+                    Modifier.semantics { this.contentDescription = contentDescription }
+                } else Modifier
+            )
             .size(size)
             .clip(MaterialTheme.shapes.medium)
             .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
         contentAlignment = Alignment.Center
     ) {
         ThemeIcon(icon = icon, size = size * 0.52f, tint = accent)
+    }
+}
+
+/**
+ * Icon-only tappable control. Keeps the visual chip small while guaranteeing a
+ * 48 dp touch target and a spoken description — the dock pattern, everywhere.
+ */
+@Composable
+fun DsIconAction(
+    icon: AppIcon,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    mood: DsMood = DsMood.NEUTRAL,
+    size: Dp = 40.dp
+) {
+    val palette = LocalVibePalette.current
+    val accent = palette.accentFor(mood)
+    val inset = ((48.dp - size) / 2).coerceAtLeast(0.dp)
+    Box(
+        modifier = modifier
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .padding(inset),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(size)
+                .clip(MaterialTheme.shapes.medium)
+                .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+            contentAlignment = Alignment.Center
+        ) {
+            ThemeIcon(icon = icon, size = size * 0.52f, tint = accent)
+        }
     }
 }
 

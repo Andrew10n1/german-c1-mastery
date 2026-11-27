@@ -43,6 +43,13 @@ data class OptimizedStintPlan(
  */
 object StintSequenceOptimizer {
 
+    /** True only when the beat carries the selected authentic source itself. */
+    internal fun isAnchorLinkedTo(beat: DailySessionBeat, anchorId: String): Boolean =
+        anchorId.isNotBlank() && (
+            beat.readingPassage?.id == anchorId ||
+                beat.authenticListeningMission?.id == anchorId
+            )
+
     // "anderes Thema" demotion weight: large enough to push the repeated pillars'
     // beats below fresh ones in EVPM order, small enough to never beat a hard
     // mistake-repair boost (pillarMistakeCount * 4.0f).
@@ -107,6 +114,23 @@ object StintSequenceOptimizer {
             ?: snapshots.first()
         val pillarMap = snapshots.associateBy { it.pillar }
         val candidates = mutableListOf<DailySessionBeat>()
+
+        // Interest-aware content selection is separate from the skill-adaptation
+        // inputs above. Trusted sources are ranked by learner topics, then rotated
+        // deterministically among equally scored candidates.
+        val topicEngine = TopicInterestEngine()
+        val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
+        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
+        // Listening sources need the richer transcript/probe/collocation contract
+        // before they can serve as a coherent learning anchor.
+        val eligibleListeningMissions = AuthenticLessonEngine.eligibleMissions(authenticListeningMissions)
+        val listeningCandidateTexts = eligibleListeningMissions.map {
+            "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
+        }
+        val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
+            ?.let { readingPassages[it] }
+        val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
+            ?.let { eligibleListeningMissions[it] }
 
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
         val productionTask = adaptiveTask?.takeIf {
@@ -272,11 +296,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (readingPassages.isNotEmpty()) {
-            val passage = SourceLinkage.interestAwarePick(
-                readingPassages, stintOffset, declaredInterestTopics,
-                title = { it.title }, source = { it.source }
-            ) ?: readingPassages[stintOffset % readingPassages.size]
+        if (selectedPassage != null) {
+            val passage = selectedPassage
             candidates.add(
                 DailySessionBeat(
                     id = "beat_reading_${passage.id}_$stintOffset",
@@ -292,11 +313,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (authenticListeningMissions.isNotEmpty()) {
-            val mission = SourceLinkage.interestAwarePick(
-                authenticListeningMissions, stintOffset, declaredInterestTopics,
-                title = { it.title }, source = { it.sourceName }
-            ) ?: authenticListeningMissions[stintOffset % authenticListeningMissions.size]
+        if (selectedMission != null) {
+            val mission = selectedMission
             candidates.add(
                 DailySessionBeat(
                     id = "beat_auth_listening_${mission.id}_$stintOffset",
@@ -1060,37 +1078,29 @@ object StintSequenceOptimizer {
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 
-        // Pick one authentic anchor for the whole session, rotated by stint so consecutive
-        // days see different sources (§7.8: variety across sessions, one anchor within).
-        // A listening-profile session prefers an authentic listening mission as its anchor.
-        // Declared interests (Task 2) influence WHICH eligible sources are considered —
-        // a bounded top-3 interest ranking preserves variety via stint rotation and never
-        // overrides trust gating (input already passed ContentTrustGate) or weakness/mastery.
+        // Candidate beats already carry the interest-ranked sources chosen above.
+        // Resolve the anchor from those concrete sources rather than inventing a
+        // separate source identity that the player queue cannot actually contain.
+        val selectedPassage = ordered.firstNotNullOfOrNull { it.readingPassage }
+        val selectedMission = ordered.firstNotNullOfOrNull { it.authenticListeningMission }
+        // Choose one anchor by the session focus. A listening-focused session uses
+        // authentic audio; otherwise the reading source leads, with honest fallback.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
-        val selectedPassage = SourceLinkage.interestAwarePick(
-            readingPassages, stintOffset, declaredInterestTopics,
-            title = { it.title }, source = { it.source }
-        )
-        val selectedMission = SourceLinkage.interestAwarePick(
-            authenticListeningMissions, stintOffset, declaredInterestTopics,
-            title = { it.title }, source = { it.sourceName }
-        )
-        var anchorPassage = if (prefersListening) null else selectedPassage
-        var anchorMission = if (prefersListening) selectedMission else (if (anchorPassage == null) selectedMission else null)
-        var anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
-        // Truth-in-anchor (Task 2): the displayed anchor must correspond to a
-        // source that actually produced an activity. If interest/rotation picked
-        // a source with no beat in this stint, fall back to a sourcerepresented
-        // by a real beat rather than claiming an unearned source relationship.
-        val beatSourceIds = ordered.mapNotNull { SourceLinkage.sourceIdOf(it) }.toSet()
-        if (anchorId != "session_anchor" && anchorId !in beatSourceIds) {
-            val fallbackPassage = readingPassages.firstOrNull { it.id in beatSourceIds }
-            val fallbackMission = authenticListeningMissions.firstOrNull { it.id in beatSourceIds }
-            anchorPassage = fallbackPassage
-            anchorMission = if (fallbackPassage == null) fallbackMission else null
-            anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        val anchorPassage = when {
+            prefersListening && selectedMission != null -> null
+            else -> selectedPassage
         }
-        val anchorType = if (anchorPassage != null) "C1ReadingPassage" else "AuthenticListeningMission"
+        val anchorMission = when {
+            prefersListening -> selectedMission
+            anchorPassage == null -> selectedMission
+            else -> null
+        }
+        val anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        val anchorType = when {
+            anchorPassage != null -> "C1ReadingPassage"
+            anchorMission != null -> "AuthenticListeningMission"
+            else -> "UnanchoredSession"
+        }
         val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
 
         val blueprint = DailySessionPlanner.build(
@@ -1131,8 +1141,9 @@ object StintSequenceOptimizer {
                     id = beat.id,
                     phase = beat.sessionPhase ?: SessionPhase.RETAIN,
                     baseMinutes = beat.estimatedMinutes,
-                    // Task 2: source linkage is derived from the beat's actual
-                    // content source, never from a shared topic label.
+                    // Source linkage is derived from the beat's actual content
+                    // source (superset: reading, listening, media, unit, prompts),
+                    // never from a shared topic label.
                     anchorLinked = SourceLinkage.isLinkedTo(beat, anchorId)
                 )
             },
@@ -1154,8 +1165,11 @@ object StintSequenceOptimizer {
                 if (sequenced.size >= minimumBeats) return@forEach
                 if (sequenced.any { it.id == beat.id }) return@forEach
                 val phase = beat.sessionPhase ?: return@forEach
-                val depsMet = JourneyComposer.OPTIMIZER_DEPENDENCIES[phase]
-                    .orEmpty().all { it in coveredPhases }
+                val depsMet = JourneyComposer.dependenciesSatisfied(
+                    phase = phase,
+                    coveredPhases = coveredPhases,
+                    dependencies = JourneyComposer.OPTIMIZER_DEPENDENCIES
+                )
                 if (depsMet) {
                     coveredPhases += phase
                     val seconds = SessionActivityDurationEstimator.estimateSeconds(beat)
