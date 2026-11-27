@@ -102,7 +102,7 @@ jobs:
               scripts/ci-gradle-retry.sh --no-daemon :app:assembleRelease
               ;;
             "Beat card screenshots")
-              scripts/ci-gradle-retry.sh --no-daemon testDebugUnitTest \
+              scripts/ci-gradle-retry.sh --no-daemon -PskipWhisperClone testDebugUnitTest \
                 --tests 'com.example.ui.screens.BeatPilotStageShotTest' \
                 --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' \
                 --tests 'com.example.ui.screens.SourceGenreVisualShotTest' \
