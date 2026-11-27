@@ -1,5 +1,76 @@
 # German C1 Mastery — Release Notes
 
+## Unreleased (27 Nov 2026, fourth batch)
+
+### Ultra-precision calibration pass (measurement, memory, fluency, policy, self-calibration)
+
+New module `domain/engine/PrecisionCalibration.kt` plus hooks in `PsychometricMathEngine`,
+`DiagnosticController`, `StrategyModePolicy`, `SkillGapPlanner` and `EvpmCalibrationEngine`.
+Every estimator is shrunk toward its default and bounded, so a sparse or adversarial answer
+log cannot move the scale more than the shipped model.
+
+**Measurement (IRT):**
+- Per-archetype difficulty offsets (`ItemCalibration.fitArchetypeOffsets`, `itemBeta`): items
+  within a tier are no longer assumed equally hard; each error-pattern family gets its own
+  shrunk offset (≥12 answers, shrink 40, clamp ±0.6).
+- Fitted per-tier discriminations (`ItemCalibration.fitDiscriminations`): the fixed
+  1.15–1.62 constants are now replaced by shrunk estimates from the answer log (≥20 answers
+  per tier, clamped 0.7–2.5).
+- Likelihood-based mastery updates (`ResponseLikelihood.updateFromAnswers`): mastery updates
+  from the joint 3PL likelihood of the individual answers (Newton-Raphson MAP with a Gaussian
+  prior, posterior σ from observed information) instead of treating a session score% as one
+  direct noisy measurement — mixed-difficulty sessions no longer lag.
+- Information-maximizing probe ordering (`FisherItemSelector`): while the posterior is
+  imprecise (σ > 6 mastery points), the quiz pool is ordered so the highest Fisher-information
+  item comes first; probing stops once the floor is reached.
+- Per-format guessing floors (`PrecisionGateways.guessingFloorFor`): AI-surgical items 0.20,
+  reading comprehension 0.15, multiple-choice keeps 0.25.
+
+**Memory:**
+- Per-pillar decay rates (`MemoryModel.fitDecayRate`, `pillarDecayRates`): Ebbinghaus drift in
+  `projectTemporalPrior` now uses the rate fitted from the learner's own retrieval outcomes
+  (grid MLE, shrink 25, clamp 0.002–0.05/day) instead of a global 0.012.
+- Per-learner target retention (`MemoryModel.fitTargetRetention`, `targetRetention`): the SRS
+  interval and urgency cliff target the learner's demonstrated recall equilibrium (shrink 15,
+  clamp 0.72–0.97) instead of a fixed 0.90.
+- Retrievability-aware projection: a predicted SRS retrievability above ~0.5 suppresses the
+  mastery drift of an idle but still-recallable skill.
+
+**Fluency:**
+- Personal-baseline RT (`ResponseTimeModel`): automaticity is judged against the learner's own
+  log-normal baseline (z ≤ +0.5 fast, z ≥ +1.5 translating) with the absolute thresholds kept
+  only as outer sanity bounds; below 8 samples the original absolute rule applies unchanged.
+  Also exposes a bounded log-normal speed parameter (θ_speed) for fluency modeling.
+
+**Policy:**
+- Uncertainty-aware gates (`StrategyModePolicy.next`): with a mastery σ, repair acts on the
+  upper confidence bound (mastery + 0.5σ) and sprint entry on the lower bound (mastery − 0.5σ);
+  without σ the point-estimate rules are unchanged. A noisy estimate can no longer trigger a
+  sprint it cannot support.
+- CUSUM change-point detection (`ChangePointDetector`): a real accuracy drop alarms in ~9
+  answers (threshold 5.0, allowance 1.0, minimum 8 answers) while single-answer noise cannot
+  alarm; recorded in each `STRATEGY_MODE_EVALUATION` rationale as `changePointDrop` and
+  `changePointCumulative`.
+- Threshold replay harness (`ThresholdReplay`): replays recorded mode evaluations (parsed from
+  the logged rationales) against any proposed threshold set and reports repair/sprint counts —
+  threshold changes are now evidence-tested offline first.
+
+**Self-calibration loops:**
+- EVPM calibration v2 (`EvpmCalibrationV2`): recency-weighted ratios (14-day half-life), a
+  per-learner expected-score anchor (the learner's own mean mastery, clamped 55–85, instead of
+  a fixed 72), and multipliers applied only when the confidence interval excludes 1.0 or the
+  effective sample is comfortably large; suppressed beat types stay at 1.0.
+- Outcome-learned gap weights (`GapWeightLearner`): `SkillGapPlanner`'s fixed 0.14 gap weight
+  is replaced by the realized score-gain per mastery-gap point, shrunk toward 0.14 and clamped
+  0.05–0.30, refreshed from the evidence on every plan build.
+
+**Tests:** new `PrecisionCalibrationTest` (26 cases: offset fitting and scoping, discrimination
+precedence, likelihood direction/tightening/no-op, Fisher selection and stop rule, guessing
+floors, decay fitting and projection interaction, retention fitting, personal-baseline
+classification both directions, sigma-gated sprint entry, CUSUM alarm/no-alarm/minimum,
+replay parsing and counts, EVPM v2 anchor/suppression/upward multiplier, gap-weight
+learning and bounds). Full suite: 150 classes, 877 tests, 0 failures, 0 errors.
+
 ## Unreleased (27 Nov 2026, third batch)
 
 ### Challenge-gate bypass fixed + repair-mode recalibration

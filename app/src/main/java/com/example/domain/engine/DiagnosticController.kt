@@ -769,6 +769,10 @@ class DiagnosticController(
     /**
      * Refit per-tier IRT difficulty offsets from the learner's own answer log (see [IrtCalibration]).
      * Cheap; runs at start and every [IRT_RECALIBRATE_EVERY] answers.
+     *
+     * Precision pass: also fits per-archetype difficulty offsets and per-tier discriminations
+     * (see [ItemCalibration]), the per-pillar Ebbinghaus decay rates and the per-learner target
+     * retention (see [MemoryModel]), and the personal RT baseline (see [ResponseTimeModel]).
      */
     suspend fun recalibrateIrt() {
         val logs = dao.getSessionLogsSince(0L)
@@ -778,10 +782,22 @@ class DiagnosticController(
         val meanTheta = PsychometricMathEngine.masteryToTheta(pillars.map { it.masteryScore }.average().toFloat())
         PsychometricMathEngine.tierBetaOffsets =
             IrtCalibration.fitTierOffsets(logs.map { it.difficulty to it.isCorrect }, meanTheta)
+        val trials = logs.map { ItemCalibration.Trial(it.archetypeId, it.difficulty, it.isCorrect) }
+        PsychometricMathEngine.archetypeBetaOffsets = ItemCalibration.fitArchetypeOffsets(trials, meanTheta)
+        PsychometricMathEngine.tierDiscriminations = ItemCalibration.fitDiscriminations(trials, meanTheta)
+        PsychometricMathEngine.pillarDecayRates = PrecisionGateways.fitPillarDecayRates(logs)
+        val reviewOutcomes = logs.sortedBy { it.timestamp }.map { it.isCorrect }
+        PsychometricMathEngine.targetRetention = MemoryModel.fitTargetRetention(reviewOutcomes)
+        personalRtBaseline = PrecisionGateways.personalRtBaseline(logs)
         answersSinceCalibration = 0
     }
 
     private var answersSinceCalibration = 0
+
+    /** Personal response-time baseline (log-normal), refit in [recalibrateIrt]. */
+    @Volatile
+    var personalRtBaseline: ResponseTimeModel.RtBaseline? = null
+        private set
 
     /** Preload bundled curriculum off the main thread (parallel parse). */
     fun warmUpCurriculum() = curriculum.warmUp()
@@ -1032,7 +1048,7 @@ class DiagnosticController(
             }
     }
 
-    fun buildMasterControlState(
+    suspend fun buildMasterControlState(
         pillars: List<PillarMasteryEntity>,
         errorPatterns: List<ErrorPatternEntity>,
         srsStates: List<SrsCardStateEntity>,
@@ -1063,7 +1079,11 @@ class DiagnosticController(
         val todayEpochDay = currentEpochDay()
         // EVPM feedback loop: calibrate the optimizer's own predictions against realized,
         // valid scored observations before selection (bounded multipliers, shrink to 1).
-        val evpmCalibration = EvpmCalibrationEngine.calibrate(
+        // V2: recency-weighted (14-day half-life), per-learner expected-score anchor, and a
+        // multiplier is only applied when its confidence interval excludes 1.0 or the paired
+        // sample is comfortably large.
+        val meanMastery = pillars.map { it.masteryScore }.average().takeUnless { it.isNaN() } ?: 60.0
+        val evpmCalibrationV2 = EvpmCalibrationV2.calibrate(
             predictions = EvpmCalibrationEngine.parsePredictions(evpmPredictions),
             outcomes = learningObservations.filter { it.isValid && it.scorePercent != null }.map {
                 EvpmCalibrationEngine.ScoredOutcome(
@@ -1071,7 +1091,13 @@ class DiagnosticController(
                     scorePercent = it.scorePercent!!,
                     createdAt = it.createdAt
                 )
-            }
+            },
+            learnerAnchor = meanMastery.toFloat(),
+            nowMs = now
+        )
+        val evpmCalibration = EvpmCalibrationEngine.Calibration(
+            multipliersByBeatType = evpmCalibrationV2.multipliersByBeatType,
+            pairedSampleCount = evpmCalibrationV2.pairedSampleCount
         )
         val activeEpochDays = dailyActivity.asSequence()
             .filter { it.activityCount > 0 }
@@ -1098,6 +1124,9 @@ class DiagnosticController(
         val resolvedMistakesCount = mistakes.count { it.isResolved }
         val mistakesByPillar = unresolvedMistakes.groupBy { it.pillarId }
         val skillEvidence = AdaptiveRemediationPlanner.summarize(learningObservations)
+        // Outcome-learned gap weighting: refresh the planner's weight from the evidence
+        // before building the plan (shrunk toward 0.14, bounded 0.05..0.30).
+        SkillGapPlanner.setLearnedGapWeight(skillEvidence)
         val activeAdaptiveTask = adaptiveTasks
             .filter { it.status == ADAPTIVE_TASK_PENDING && it.dueAt <= now }
             .minByOrNull { it.dueAt }
@@ -1875,7 +1904,7 @@ class DiagnosticController(
         )
     }
 
-    private fun buildActiveQuizListSync(
+    private suspend fun buildActiveQuizListSync(
         aiQuizEntities: List<AiGeneratedQuizEntity>,
         prunedIds: Set<String>
     ): List<C1QuizItem> {
@@ -1909,7 +1938,31 @@ class DiagnosticController(
         }
         val combined = dynamicItems + curriculum.getAllQuizItems()
         val filtered = combined.filterNot { it.id in prunedIds }
-        return filtered.ifEmpty { curriculum.getAllQuizItems() }
+        val pool = filtered.ifEmpty { curriculum.getAllQuizItems() }
+        // A4 information-maximizing probe ordering: while the overall posterior is imprecise
+        // (sigma above the precision floor), order the pool so the highest-Fisher-information
+        // item at the learner's current mastery comes first — each answer then moves the
+        // estimate the most. The pool itself is unchanged, only the presentation order.
+        val pillarsSnapshot = dao.getAllPillarMasteryOnce()
+        val overallSigma = pillarsSnapshot.map { it.confidenceSigma }.average()
+            .takeUnless { it.isNaN() }?.toFloat()
+        if (overallSigma != null && FisherItemSelector.needsProbe(overallSigma) && pool.size > 1) {
+            val meanMastery = pillarsSnapshot.map { it.masteryScore }.average()
+                .takeUnless { it.isNaN() }?.toFloat() ?: return pool
+            return pool.sortedByDescending { item ->
+                FisherItemSelector.informationAt(
+                    FisherItemSelector.Candidate(
+                        id = item.id,
+                        difficulty = item.difficulty,
+                        isAiSurgical = item.isAiGenerated,
+                        archetypeId = item.archetype.id,
+                        guessingFloor = PrecisionGateways.guessingFloorFor(item.pillar.name, item.isAiGenerated)
+                    ),
+                    meanMastery
+                )
+            }
+        }
+        return pool
     }
 
     suspend fun createAdaptiveLearningTask(
@@ -2619,7 +2672,9 @@ class DiagnosticController(
             isAiSurgical = item.isAiGenerated,
             isCorrect = isCorrect,
             responseTimeMs = responseTimeMs,
-            guessingFloorC = PsychometricMathEngine.GUESSING_FLOOR
+            guessingFloorC = PrecisionGateways.guessingFloorFor(item.pillar.name, item.isAiGenerated),
+            archetypeId = item.archetype.id,
+            personalRtBaseline = personalRtBaseline
         )
 
         val newStreak = if (isCorrect) existing.recentStreak + 1 else 0
@@ -4365,21 +4420,26 @@ class DiagnosticController(
 
         val unresolvedCount = dao.getMistakeLedgerOnce().count { !it.isResolved }
         val overallAvg = pillarEntities.values.map { it.masteryScore }.average().toFloat()
+        val projectedMasterySigma = pillarEntities.values.map { it.confidenceSigma }.average().toFloat()
         val oldConfig = dao.getControllerConfigOnce()
         val prevMode = ControllerStrategyMode.entries.find { it.id == oldConfig?.strategyModeId }
             ?: ControllerStrategyMode.PARETO_80_20
 
         // Rolling window over the last 30 answers (not one session) plus hysteresis in the policy,
-        // so the plan does not flip on a single bad day.
+        // so the plan does not flip on a single bad day. A CUSUM change-point on the same
+        // stream flags a real drop in ~5-8 answers (surfaced in diagnostics; used by the
+        // threshold replay harness) without widening the policy's window.
         val rollingLogs = dao.getRecentLogsOnce().take(30)
         val rollingAcc = rollingLogs.takeIf { it.isNotEmpty() }
             ?.let { l -> l.count { it.isCorrect }.toFloat() / l.size }
+        val changePoint = ChangePointDetector.evaluate(rollingLogs.map { it.isCorrect })
         val modeDecision = StrategyModePolicy.next(
             previous = prevMode,
             unresolvedMistakes = unresolvedCount,
             rollingAccuracy = rollingAcc,
             rollingAnswers = rollingLogs.size,
             overallMastery = overallAvg,
+            masterySigma = projectedMasterySigma,
             state = StrategyModePolicy.ModeState(
                 repairRequestSessions = oldConfig?.repairRequestSessions ?: 0,
                 recoverySessions = oldConfig?.recoverySessions ?: 0,
@@ -4391,12 +4451,15 @@ class DiagnosticController(
             decisionType = "STRATEGY_MODE_EVALUATION",
             selectedAction = nextMode.id,
             rationale = "mastery=${modeDecision.diagnostics.masteryEstimate} " +
+                "masterySigma=$projectedMasterySigma " +
                 "accuracy=${modeDecision.diagnostics.observedAccuracy} " +
                 "windowAnswers=${modeDecision.diagnostics.windowAnswers} " +
                 "unresolvedMistakes=${modeDecision.diagnostics.unresolvedMistakes} " +
                 "requestsRepair=${modeDecision.diagnostics.requestsRepair} " +
                 "requestsSprint=${modeDecision.diagnostics.requestsSprint} " +
-                "requiresReassessment=${modeDecision.diagnostics.requiresReassessment}",
+                "requiresReassessment=${modeDecision.diagnostics.requiresReassessment} " +
+                "changePointDrop=${changePoint.dropDetected} " +
+                "changePointCumulative=${changePoint.state.cumulative}",
             observationIds = emptyList()
         )
 

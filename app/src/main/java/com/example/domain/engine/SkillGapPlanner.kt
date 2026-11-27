@@ -28,7 +28,20 @@ object SkillGapPlanner {
     /** Floor for a demonstrated weakness so it always outranks strong-skill maintenance. */
     const val WEAKNESS_PRIORITY = 1.25f
 
-    private const val GAP_WEIGHT = 0.14f
+    /**
+     * Outcome-learned gap weight: [GapWeightLearner.learn] fits the realized-score-gain per
+     * mastery-gap point from the evidence itself and falls back to 0.14 when there is not
+     * enough signal. Set once per plan build via [setLearnedGapWeight].
+     */
+    @Volatile
+    private var learnedGapWeight: Float = GapWeightLearner.DEFAULT_GAP_WEIGHT
+
+    fun setLearnedGapWeight(evidence: List<SkillEvidenceSnapshot>) {
+        learnedGapWeight = GapWeightLearner.learn(evidence)
+    }
+
+    fun currentGapWeight(): Float = learnedGapWeight
+
     private const val STALE_MS = 7L * 24 * 3600 * 1000
 
     val CORE_SKILLS = setOf(
@@ -52,7 +65,7 @@ object SkillGapPlanner {
                     val declining = (e.recentChangePoints ?: 0) < -5
                     val trend = if (declining) 1f else 0f
                     val stale = if (e.lastObservedAt != null && nowMs - e.lastObservedAt > STALE_MS) 1f else 0f
-                    val raw = gap * GAP_WEIGHT * confidence + trend + stale
+                    val raw = gap * learnedGapWeight * confidence + trend + stale
                     if (avg >= TARGET_SCORE && !declining) {
                         // Strong, stable skill: bounded maintenance review space only.
                         raw.coerceIn(0f, STRONG_STALE_CAP)

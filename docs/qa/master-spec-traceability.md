@@ -18,6 +18,30 @@ current branch head `feat/universal-platform-hardening`. Statuses:
 commits at the time; `review/funino-remediation` / `1568cdf` is not a claim about current HEAD.
 Emulator evidence is not physical-device verification.
 
+## 27 Nov 2026 — Ultra-precision calibration pass
+
+Evidence: full `:app:testDebugUnitTest --rerun-tasks` after the pass = **150 classes,
+877 tests, 0 failures, 0 errors** (`gradle_exit=0`); new `PrecisionCalibrationTest`
+covers every estimator below (26 cases).
+
+- §04 Core learning engine / §07 adaptive difficulty — measurement precision:
+  per-archetype difficulty offsets (`ItemCalibration`), fitted per-tier discriminations,
+  likelihood-based (CAT/MAP) mastery updates from individual answers
+  (`ResponseLikelihood`), Fisher-information probe ordering with a precision stop rule
+  (`FisherItemSelector`), per-format guessing floors (`PrecisionGateways`).
+- §04 memory/SRS — per-pillar fitted Ebbinghaus decay rates (`MemoryModel.fitDecayRate`),
+  per-learner target retention replacing the fixed 0.90 (`fitTargetRetention`),
+  retrievability-aware temporal projection (`projectTemporalPrior`).
+- §04 fluency — personal-baseline log-normal RT automaticity (`ResponseTimeModel`) with
+  the absolute thresholds demoted to sanity bounds and a bounded speed parameter.
+- §07 strategy modes — uncertainty-aware repair/sprint gates (σ-adjusted bounds in
+  `StrategyModePolicy.next`), CUSUM change-point detection logged in
+  `STRATEGY_MODE_EVALUATION` rationales, and the `ThresholdReplay` harness for
+  evidence-tested threshold changes.
+- §07 EVPM optimizer — calibration v2 (`EvpmCalibrationV2`): recency weighting,
+  per-learner anchor, CI-gated multipliers; `SkillGapPlanner` gap weight now
+  outcome-learned (`GapWeightLearner`), shrunk toward 0.14 and clamped 0.05–0.30.
+
 ## 27 Nov 2026 — Focus Stage immersion pass
 
 Evidence: `:app:compileDebugKotlin` BUILD SUCCESSFUL after the batch; full

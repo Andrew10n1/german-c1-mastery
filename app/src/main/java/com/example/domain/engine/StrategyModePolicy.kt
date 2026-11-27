@@ -106,16 +106,23 @@ object StrategyModePolicy {
         rollingAccuracy: Float?,
         rollingAnswers: Int,
         overallMastery: Float,
-        state: ModeState = ModeState()
+        state: ModeState = ModeState(),
+        masterySigma: Float? = null
     ): ModeDecision {
         val acc = rollingAccuracy.takeIf { rollingAnswers >= MIN_WINDOW }
-        val requestsRepair = shouldRepair(unresolvedMistakes, acc, overallMastery)
-        val requestsSprint = !requestsRepair && overallMastery >= ENTER_SPRINT_AVG &&
+        // D11 uncertainty-aware gates: when the mastery posterior's standard error is known,
+        // repair acts on the upper confidence bound (a noisy estimate must look struggling
+        // even optimistically) and sprint entry on the lower bound (must look ready even
+        // pessimistically). With sigma unknown this is exactly the old point-estimate rule.
+        val masteryForRepair = overallMastery + 0.5f * (masterySigma ?: 0f)
+        val masteryForSprint = overallMastery - 0.5f * (masterySigma ?: 0f)
+        val requestsRepair = shouldRepair(unresolvedMistakes, acc, masteryForRepair)
+        val requestsSprint = !requestsRepair && masteryForSprint >= ENTER_SPRINT_AVG &&
             unresolvedMistakes == 0 && acc != null && acc >= ENTER_SPRINT_ACC
         val target = when (previous) {
             ControllerStrategyMode.EXAM_SPRINT -> when {
                 requestsRepair -> ControllerStrategyMode.INTENSIVE_REPAIR
-                overallMastery >= LEAVE_SPRINT_AVG && unresolvedMistakes == 0 &&
+                masteryForSprint >= LEAVE_SPRINT_AVG && unresolvedMistakes == 0 &&
                     acc != null && acc >= LEAVE_SPRINT_ACC -> ControllerStrategyMode.EXAM_SPRINT
                 else -> ControllerStrategyMode.PARETO_80_20
             }

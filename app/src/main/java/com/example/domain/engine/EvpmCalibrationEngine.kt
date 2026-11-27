@@ -156,8 +156,10 @@ object EvpmCalibrationEngine {
         return (predictedEvPerMinute * multiplier).coerceAtLeast(0f)
     }
 
-    private fun taskTypeForBeatOrNull(beatTypeName: String): String? =
+    internal fun taskTypeForBeatOrNullPublic(beatTypeName: String): String? =
         DailyBeatType.entries.firstOrNull { it.name == beatTypeName }?.let { taskTypeForBeat(it) }
+
+    private fun taskTypeForBeatOrNull(beatTypeName: String): String? = taskTypeForBeatOrNullPublic(beatTypeName)
 
     private fun Float.round2(): Float = (this * 100f).let { kotlin.math.round(it) } / 100f
 }

@@ -62,28 +62,88 @@ object PsychometricMathEngine {
     @Volatile
     var tierBetaOffsets: FloatArray = FloatArray(4)
 
+    /**
+     * Per-item (archetype) difficulty offsets fitted by [ItemCalibration]. Empty until enough
+     * answers exist; set by the controller. Keyed by archetypeId.
+     */
+    @Volatile
+    var archetypeBetaOffsets: Map<String, Float> = emptyMap()
+
+    /**
+     * Per-tier discriminations fitted by [ItemCalibration]. Empty until enough answers exist;
+     * when set, [difficultyToDiscrimination] interpolates these instead of the constants.
+     */
+    @Volatile
+    var tierDiscriminations: FloatArray = FloatArray(0)
+
+    /** Per-pillar Ebbinghaus decay rates fitted by [MemoryModel]; empty until fitted. */
+    @Volatile
+    var pillarDecayRates: Map<String, Float> = emptyMap()
+
+    /** Per-learner target retention fitted by [MemoryModel]; default 0.90 until fitted. */
+    @Volatile
+    var targetRetention: Float = 0.90f
+
+    /** Beta of an item: tier default plus the archetype's fitted offset (0 when unfitted). */
+    fun itemBeta(difficultyTier: Int, archetypeId: String?): Float {
+        val base = difficultyToBeta(difficultyTier)
+        if (archetypeId == null) return base
+        return base + (archetypeBetaOffsets[archetypeId] ?: 0f)
+    }
+
+    /** Absolute fast/translation sanity bounds (ms), exposed for the personal-baseline model. */
+    fun absoluteFastThresholdMs(difficultyTier: Int): Long = when (difficultyTier.coerceIn(1, 4)) {
+        1 -> 4_500L
+        2 -> 5_500L
+        3 -> 7_000L
+        else -> 8_500L
+    }
+
+    fun absoluteTranslationThresholdMs(difficultyTier: Int): Long = when (difficultyTier.coerceIn(1, 4)) {
+        1 -> 10_000L
+        2 -> 12_000L
+        3 -> 14_000L
+        else -> 16_000L
+    }
+
     private const val CUSTOM_SRS_FACTOR = 19f / 81f
     private const val CUSTOM_SRS_DECAY = -0.5f
-    private const val TARGET_RETENTION = 0.90f
 
     /**
      * Applies Kalman process noise (uncertainty inflation over unpracticed days) and
      * gentle Ebbinghaus drift toward baseline when a pillar sits idle > 3 days.
+     *
+     * Precision upgrades: the decay rate is the per-pillar fitted rate when
+     * [pillarDecayRates] has one ([PillarId]/[pillarId]); a predicted SRS retrievability
+     * ([predictedRetrievability], 0..1) replaces the elapsed-time heuristic — a skill the
+     * memory model predicts is still retained does not drift, whatever the clock says.
      */
     fun projectTemporalPrior(
         storedMastery: Float,
         storedSigma: Float,
         lastPracticedAtMs: Long,
-        nowMs: Long
+        nowMs: Long,
+        pillarId: String? = null,
+        predictedRetrievability: Float? = null
     ): Pair<Float, Float> {
         val elapsedDays = ((nowMs - lastPracticedAtMs).coerceAtLeast(0L) / 86_400_000f).coerceAtMost(30f)
         // Variance inflation: sigma_t = sqrt(sigma_0^2 + q * dt)
         val processVariance = 1.65f * elapsedDays
         val inflatedSigma = sqrt(storedSigma * storedSigma + processVariance).coerceIn(4.5f, 26.5f)
 
-        // Gentle skill decay only after 3 days of zero practice
+        // Gentle skill decay only after 3 days of zero practice, at the fitted per-pillar
+        // rate when available (default 0.012/day).
         val decayDays = (elapsedDays - 3f).coerceAtLeast(0f)
-        val retentionFactor = exp(-0.012f * decayDays)
+        val decayRate = pillarId?.let { pillarDecayRates[it] } ?: 0.012f
+        var retentionFactor = exp(-decayRate * decayDays)
+        // A high predicted retrievability (the SRS model expects the skill still recallable)
+        // suppresses drift; a low one lets it run at full fitted speed.
+        if (predictedRetrievability != null && decayDays > 0f) {
+            val r = predictedRetrievability.coerceIn(0f, 1f)
+            // retentionFactor' = 1 - (1-rf)*(1-r)*2: at r=1 no drift at all, at r=0.5 the
+            // original drift, below that drift is capped at 2x the base rate.
+            retentionFactor = (1f - (1f - retentionFactor) * (1f - r) * 2f).coerceIn(0f, 1f)
+        }
         val anchor = 48f
         val projectedMastery = (anchor + (storedMastery - anchor) * retentionFactor).coerceIn(15f, 99f)
         return projectedMastery to inflatedSigma
@@ -167,14 +227,20 @@ object PsychometricMathEngine {
     }
 
     fun difficultyToDiscrimination(difficultyTier: Int, isAiSurgical: Boolean): Float {
-        val baseA = when (difficultyTier.coerceIn(1, 4)) {
+        val tier = difficultyTier.coerceIn(1, 4)
+        // Fitted per-tier discriminations take precedence (they interpolate no fractions:
+        // calibration only ever sets whole tiers). AI-generated items get no extra
+        // discrimination: they are unreviewed and must not count as more informative than
+        // curated items.
+        if (tierDiscriminations.size == 4 && tierDiscriminations[tier - 1] > 0f) {
+            return tierDiscriminations[tier - 1]
+        }
+        val baseA = when (tier) {
             1 -> 1.15f
             2 -> 1.30f
             3 -> 1.48f
             else -> 1.62f
         }
-        // AI-generated items get no extra discrimination: they are unreviewed and must not
-        // count as more informative than curated items.
         return baseA
     }
 
@@ -259,15 +325,19 @@ object PsychometricMathEngine {
         isAiSurgical: Boolean,
         isCorrect: Boolean,
         responseTimeMs: Long,
-        guessingFloorC: Float = GUESSING_FLOOR
+        guessingFloorC: Float = GUESSING_FLOOR,
+        archetypeId: String? = null,
+        personalRtBaseline: ResponseTimeModel.RtBaseline? = null
     ): Bayesian3PlPosterior {
         require(responseTimeMs > 0L) { "A scored quiz response requires a measured response time." }
         val theta = masteryToTheta(priorMastery)
         val a = difficultyToDiscrimination(itemDifficulty, isAiSurgical)
-        val b = difficultyToBeta(itemDifficulty)
+        val b = itemBeta(itemDifficulty, archetypeId)
         val p = prob3Pl(theta, a, b, guessingFloorC)
         val info = fisherInformation3Pl(theta, a, b, guessingFloorC)
-        val autoClass = classifyAutomaticity(isCorrect, responseTimeMs, itemDifficulty)
+        val autoClass = ResponseTimeModel.classifyAutomaticity(
+            isCorrect, responseTimeMs, itemDifficulty, personalRtBaseline
+        )
 
         // Convert priorSigma (on 0..100 mastery scale) to theta variance
         val sigmaTheta = (priorSigma / 22f).coerceIn(0.20f, 1.30f)
@@ -352,7 +422,7 @@ object PsychometricMathEngine {
         retrievability: Float
     ): Float {
         if (state == null) return 38f
-        val deficit = (TARGET_RETENTION - retrievability)
+        val deficit = (targetRetention.coerceIn(0.72f, 0.97f) - retrievability)
         return when {
             retrievability <= 0.75f -> 72f + (0.75f - retrievability) * 85f + state.lapses * 14f
             retrievability <= 0.91f -> 48f + deficit * 120f + state.lapses * 10f
@@ -412,8 +482,10 @@ object PsychometricMathEngine {
             (prevS * growth).coerceIn(0.5f, 120f)
         }
 
-        // Interval for target retention R_target = 0.90 -> I = S * 81/19 * (R^(-2) - 1) = S when R=0.90
-        val intervalDays = nextS * (81f / 19f) * (TARGET_RETENTION.pow(-2f) - 1f)
+        // Interval for the fitted per-learner target retention (default 0.90):
+        // I = S * 81/19 * (R^(-2) - 1), which equals S exactly at R = 0.90.
+        val retention = targetRetention.coerceIn(0.72f, 0.97f)
+        val intervalDays = nextS * (81f / 19f) * (retention.pow(-2f) - 1f)
         return CustomSrsNextSchedule(
             stabilityDays = nextS,
             difficulty = nextD,
