@@ -8,6 +8,7 @@ import org.xmlpull.v1.XmlPullParserFactory
 import java.io.File
 import java.io.StringReader
 import java.net.HttpURLConnection
+import java.net.InetAddress
 import java.net.URI
 import java.net.URL
 
@@ -43,7 +44,20 @@ object PodcastRssClient {
         val host = uri.host?.takeIf { it.isNotBlank() } ?: return null
         if (!uri.scheme.equals("https", ignoreCase = true) || uri.userInfo != null || uri.port !in listOf(-1, 443)) return null
         if (host.equals("localhost", true) || host.endsWith(".local", true)) return null
+        if (!isPublicLiteralAddress(host)) return null
         return uri.toString()
+    }
+
+    private fun isPublicLiteralAddress(host: String): Boolean {
+        val literal = host.removePrefix("[").removeSuffix("]")
+        val isIpv4Literal = literal.matches(Regex("\\d{1,3}(\\.\\d{1,3}){3}"))
+        if (!isIpv4Literal && !literal.contains(':')) return true
+        val address = runCatching { InetAddress.getByName(literal) }.getOrNull() ?: return false
+        return !address.isAnyLocalAddress && !address.isLoopbackAddress &&
+            !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
+            !address.isMulticastAddress() &&
+            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc
+                )
     }
 
     val feeds: List<PodcastFeedSpec> = listOf(
