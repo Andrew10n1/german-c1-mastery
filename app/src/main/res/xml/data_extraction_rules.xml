@@ -5,6 +5,7 @@
         <exclude domain="file" path="speaking-recordings/" />
     <exclude domain="file" path="crash-reports/" />
     <exclude domain="file" path="funnel-events.jsonl" />
+    <exclude domain="file" path="podcast-local-asr/" />
         <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
         <exclude domain="sharedpref" path="gemini_credentials.xml" />
     </cloud-backup>
