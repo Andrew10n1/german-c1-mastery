@@ -30,6 +30,14 @@ object AuthenticLessonEngine {
     private fun collocationHits(mission: AuthenticListeningMission): List<CollocationHit> {
         val words = mission.transcriptDe.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
         val normalized = words.map { it.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "") }
+        // Honest listen-only path (Task 1): when no transcript exists, the
+        // curated collocations are explicit LEARNING TARGETS, not quotes found
+        // in a fabricated transcript. Synthetic positional hits let the same
+        // composer select them without claiming a source-text occurrence.
+        if (mission.transcriptOrigin == "NONE") {
+            return mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct()
+                .mapIndexed { index, term -> CollocationHit(term, index, index + 1) }
+        }
         return mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().flatMap { term ->
             val phrase = term.lowercase()
                 .split(Regex("[^\\p{L}\\p{N}]+"))
@@ -45,6 +53,16 @@ object AuthenticLessonEngine {
         mission: AuthenticListeningMission,
         maximumWords: Int
     ): Pair<String, List<String>>? {
+        // Honest listen-only path (Task 1): with no transcript, the "input"
+        // context is verified source metadata + explicit learning targets —
+        // never a fabricated transcript presented as the episode's words.
+        if (mission.transcriptOrigin == "NONE") {
+            val terms = mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct()
+            if (terms.size < 2) return null
+            val context = "Quelle: ${mission.sourceName} · ${mission.title}. ${mission.listeningMissionDe} " +
+                "Achte beim Hören auf: ${terms.joinToString(" · ")}."
+            return context to terms
+        }
         val words = mission.transcriptDe.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
         val hits = collocationHits(mission)
         val pair = hits.asSequence().flatMap { first ->
@@ -80,7 +98,13 @@ object AuthenticLessonEngine {
     fun eligibleMissions(missions: List<AuthenticListeningMission>): List<AuthenticListeningMission> {
         val trusted = ContentTrustGate.gate(emptyList(), missions).passedListening
         return trusted.filter { mission ->
-            mission.transcriptDe.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= 80 &&
+            val hasContext = if (mission.transcriptOrigin == "NONE") {
+                // Listen-only: the real feed is the source; no transcript is claimed.
+                mission.podcastFeedId.isNotBlank()
+            } else {
+                mission.transcriptDe.trim().split(Regex("\\s+")).count { it.isNotBlank() } >= 80
+            }
+            hasContext &&
                 mission.comprehensionProbes.isNotEmpty() &&
                 collocationHits(mission).map { it.term }.distinct().size >= 2 &&
                 mission.speakingReactionPromptDe.isNotBlank()
@@ -161,8 +185,13 @@ object AuthenticLessonEngine {
                 sourceResourceTitle = mission.title, sourceResourceUrl = mission.externalUrl
             )
 
-        val sourceContext = "Quelle: " + mission.sourceName + " · " + mission.title +
-            ". Der folgende Text ist der im Lernmaterial hinterlegte Übungskontext, keine unabhängig verifizierte Medienabschrift."
+        val sourceContext = if (mission.transcriptOrigin == "NONE") {
+            "Quelle: " + mission.sourceName + " · " + mission.title +
+                ". Kein Transkript verfügbar — die folgenden Angaben sind verifizierte Quellmetadaten und Hörziele, keine Medienabschrift."
+        } else {
+            "Quelle: " + mission.sourceName + " · " + mission.title +
+                ". Der folgende Text ist der im Lernmaterial hinterlegte Übungskontext, keine unabhängig verifizierte Medienabschrift."
+        }
         val discover = stage(
             lessonKey, 0, SessionPhase.DISCOVER, DailyBeatType.SPONTANEOUS_SPEAKING,
             "Entdecken: " + mission.title, "Vorwissen aktivieren, bevor Text und Audio geöffnet werden.",
