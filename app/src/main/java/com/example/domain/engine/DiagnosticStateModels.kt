@@ -259,6 +259,13 @@ data class DailySessionBeat(
     val sessionAnchorId: String? = null,
     /** Content-derived expected play time; null keeps legacy authored-minute fallback. */
     val playableDurationSeconds: Int? = null,
+    // Source-linked provenance (Task 2): set ONLY when this beat is genuinely
+    // derived from the session's selected authentic anchor. A beat merely
+    // sharing the thematic topic keeps a null value — the anchor/topic is
+    // thematic, but source identity is not claimed. This keeps the displayed
+    // anchor truthful and lets linked activities retain their provenance.
+    val sourceLinkedAnchorId: String? = null,
+    val sourceProvenanceDe: String? = null,
     // Truth in module offers (item 23 follow-up): an SRS beat offers the target
     // pillar's curriculum module only when a genuine curriculum or AI card of
     // that pillar drives the slice. A slice whose only targetPillar members are

@@ -1,0 +1,210 @@
+package com.example
+
+import com.example.domain.engine.*
+import com.example.domain.model.*
+import com.example.data.local.MistakeLedgerEntity
+import org.junit.Assert.*
+import org.junit.Test
+
+/**
+ * Task 2 integration tests: the ordinary daily session must be truthfully
+ * source-connected. The selected anchor is retained, genuinely derived beats
+ * carry source provenance, interests influence eligible source selection
+ * without bypassing trust or measured need, and phase gaps are explicit.
+ */
+class SourceConnectedSessionIntegrationTest {
+
+    private fun snapshot(pillar: C1Pillar, mastery: Float = 0.75f) = PillarDiagnosticSnapshot(
+        pillar = pillar, mastery = mastery, confidenceSigma = 8f, roiScore = 50f,
+        roiSharePercent = 16, targetDifficultyTier = 2, isParetoVital20 = false,
+        urgencyScore = 30f, statusTag = PillarStatusTag.DEVELOPING,
+        attemptsCount = 4, accuracyPercent = (mastery * 100).toInt(),
+        visualSlidesCompleted = 0, unresolvedMistakesCount = 0,
+        aiSlidesAddedCount = 0, calibrationSweep = null
+    )
+
+    private fun passage(id: String, title: String, source: String) = C1ReadingPassage(
+        id = id, domain = "Wissenschaft", textType = "Kommentar", cefrLevel = "C1",
+        wordCount = 420, source = source, title = title, text = "Ausführlicher Text zu $title mit genügend Inhalt für eine C1-Lektüre und Verstehen." ,
+        comprehensionTasks = listOf(
+            ReadingComprehensionTask("MC", "Was ist die Hauptaussage?", listOf("A", "B", "C", "D"), 0, "Erklärung")
+        )
+    )
+
+    private fun mistake(id: String) = MistakeLedgerEntity(
+        mistakeKey = id, sourceItemId = "item", pillarId = C1Pillar.KONJUNKTIV.id,
+        archetypeId = "MOOD_MODALITY", contextSnippet = "Kontext", wrongChoice = "falsch",
+        correctForm = "richtig", explanationDe = "Erklärung", occurrences = 2,
+        remediationPasses = 0, isResolved = false, lastSeenAt = 1L
+    )
+
+    private fun listening(id: String, title: String, verified: Boolean = true, feedId: String = "feed") =
+        AuthenticListeningMission(
+            id = id, title = title, sourceName = "DLF", sourceType = "Radio",
+            authenticityVerified = verified, podcastFeedId = feedId,
+            externalUrl = "https://example.org", audioUrl = "", segmentStartSec = 0,
+            segmentEndSec = 300, contextTrack = ContextTrack.GENERAL,
+            mappedPillar = C1Pillar.RHETORIK, difficulty = "C1", goetheExamPartTag = "Hören",
+            listeningMissionDe = "Mission", keyCollocationsToCatch = emptyList(),
+            spokenFeaturesNoteDe = "Note", comprehensionProbes = emptyList<C1QuizItem>(),
+            speakingReactionPromptDe = "Sprechen", writingTransferPromptDe = "Schreiben",
+            transcriptDe = "Echtes Transkript …", transcriptEn = "Real transcript",
+            transcriptOrigin = "PUBLISHER", publishedAt = 0L
+        )
+
+    private fun quiz(id: String, pillar: C1Pillar, difficulty: Int = 2) = C1QuizItem(
+        id = id, pillar = pillar, difficulty = difficulty, promptDe = "Frage $id",
+        contextSnippet = "Kontext", options = listOf("a", "b", "c", "d"), correctIndex = 0,
+        explanationDe = "Erklärung", explanationEn = "Explanation", trapNote = "Falle",
+        archetype = ErrorArchetype.MOOD_MODALITY, visualDiagram = VisualDiagramType.KONJUNKTIV_SPECTRUM
+    )
+
+    private fun plan(
+        goalMinutes: Int = 35,
+        stintOffset: Int = 0,
+        interests: Set<String> = emptySet(),
+        reading: List<C1ReadingPassage> = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
+        missions: List<AuthenticListeningMission> = emptyList(),
+        mistakes: List<MistakeLedgerEntity> = emptyList(),
+        quizPool: List<C1QuizItem> = listOf(quiz("q1", C1Pillar.KONJUNKTIV))
+    ) = StintSequenceOptimizer.buildOptimalStint(
+        dailyGoalMinutes = goalMinutes,
+        calibrated = true,
+        snapshots = C1Pillar.entries.map { snapshot(it) },
+        unresolvedMistakes = mistakes,
+        dominantError = null,
+        cognitiveLoad = CognitiveLoadLevel.OPTIMAL,
+        translationRiskDetected = false,
+        strategyMode = ControllerStrategyMode.BALANCED_GROWTH,
+        prioritizedPersonalized = emptyList(),
+        prioritizedRepoUnits = emptyList(),
+        orderedSrs = emptyList(),
+        activeQuizPool = quizPool,
+        footballList = emptyList(),
+        mediationList = emptyList(),
+        selectedTrack = ContextTrack.GENERAL,
+        stintOffset = stintOffset,
+        declaredInterestTopics = interests,
+        readingPassages = reading,
+        authenticListeningMissions = missions,
+        coachAdjustments = CoachAdjustments()
+    )
+
+    @Test
+    fun `selected source is retained as anchor through the composed session`() {
+        val result = plan(reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")))
+        assertTrue("A session with reading content must be composed", result.orderedBeats.isNotEmpty())
+        assertEquals("rp_tech", result.anchorId)
+        assertTrue(
+            "Every beat carries the session anchor",
+            result.orderedBeats.all { it.sessionAnchorId == "rp_tech" }
+        )
+    }
+
+    @Test
+    fun `linked activities carry genuine source provenance while unrelated beats do not`() {
+        val result = plan(reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")))
+        val linked = result.orderedBeats.filter { it.sourceLinkedAnchorId != null }
+        assertTrue("The reading beat derived from the anchor must be source-linked", linked.isNotEmpty())
+        linked.forEach { beat ->
+            assertEquals("rp_tech", beat.sourceLinkedAnchorId)
+            assertNotNull("Source-linked beats must retain their source title", beat.sourceProvenanceDe)
+            assertEquals("KI in der Medizin", beat.sourceProvenanceDe)
+        }
+        // Beats not derived from the source must NOT falsely claim provenance.
+        result.orderedBeats.filter { it.readingPassage == null }.forEach { beat ->
+            assertNull(
+                "${beat.id} must not claim source provenance without a source",
+                beat.sourceLinkedAnchorId
+            )
+        }
+        assertEquals(
+            "Reported linked ids must match the beats",
+            linked.map { it.id }.toSet(),
+            result.sourceLinkedBeatIds
+        )
+    }
+
+    @Test
+    fun `declared interests influence which eligible source becomes the anchor`() {
+        val tech = passage("rp_tech", "Kuenstliche Intelligenz in der Medizin", "Technologie")
+        val culture = passage("rp_culture", "Die Kunst der Renaissance", "Kultur")
+        val techInterests = plan(interests = setOf("Technologie"), reading = listOf(tech, culture))
+        val cultureInterests = plan(interests = setOf("Kultur"), reading = listOf(tech, culture))
+        assertEquals("Technology interest should select the technology source", "rp_tech", techInterests.anchorId)
+        assertEquals("Culture interest should select the culture source", "rp_culture", cultureInterests.anchorId)
+    }
+
+    @Test
+    fun `interests do not bypass trust gating or learning priority`() {
+        val unverified = listening("untrusted", "KI Technologie", verified = false)
+        val verified = listening("trusted", "Alltag", verified = true)
+        val result = plan(
+            interests = setOf("Technologie"),
+            missions = listOf(unverified, verified),
+            mistakes = listOf(mistake("m1"))
+        )
+        // The unverified mission must never reach the session regardless of interests.
+        assertTrue(
+            "Unverified source must not enter the session",
+            result.orderedBeats.none { it.authenticListeningMission?.id == "untrusted" }
+        )
+        // A repair-driven session still exists (learning need preserved).
+        assertTrue("Repair session must still compose beats", result.orderedBeats.isNotEmpty())
+    }
+
+    @Test
+    fun `phase coverage is explicit and no filler beats are added`() {
+        val result = plan(goalMinutes = 35, reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")))
+        val covered = result.orderedBeats.mapNotNull { it.sessionPhase }.toSet()
+        assertEquals("Covered phases must be reported", covered, result.coveredPhases)
+        assertEquals(
+            "Omitted phases must be the exact complement",
+            SessionPhase.LOOP.toSet() - covered,
+            result.omittedPhases
+        )
+        // Every beat must be a genuine activity type with real content, never filler.
+        result.orderedBeats.forEach { beat ->
+            assertNotNull("Beat must have a real activity type", beat.beatType)
+            assertTrue("Beat must have a nonzero estimated duration", beat.estimatedMinutes > 0)
+        }
+    }
+
+    @Test
+    fun `short sessions remain intentionally composed with explicit omissions`() {
+        val short = plan(goalMinutes = 15, reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")))
+        assertTrue("Short session must still compose beats", short.orderedBeats.isNotEmpty())
+        assertTrue(
+            "Short session must explicitly report phase omissions",
+            short.omittedPhases.isNotEmpty() || short.coveredPhases == SessionPhase.LOOP.toSet()
+        )
+    }
+
+    @Test
+    fun `learner evidence changes a subsequent session decision`() {
+        val reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie"))
+        val withoutMistakes = plan(reading = reading)
+        val withMistakes = plan(
+            reading = reading,
+            mistakes = listOf(mistake("m1"), mistake("m2"))
+        )
+        // The mistake-driven REPAIR beat (id prefix beat_probe_repair) must
+        // appear only when evidence exists; a generic calibration probe may
+        // exist otherwise.
+        val withoutRepair = withoutMistakes.orderedBeats.any { it.id.startsWith("beat_probe_repair") }
+        val withRepair = withMistakes.orderedBeats.any { it.id.startsWith("beat_probe_repair") }
+        assertFalse("No repair beat without mistake evidence", withoutRepair)
+        assertTrue("Repair beat must appear with recurring mistake evidence", withRepair)
+    }
+
+    @Test
+    fun `source linkage helper never fabricates a link from topic alone`() {
+        val beat = DailySessionBeat(
+            id = "b", sectorNumber = 1, beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
+            title = "Sprechen", controllerReason = "test", estimatedMinutes = 3,
+            targetPillar = C1Pillar.RHETORIK
+        )
+        assertNull("A beat without source content must not claim a source", SourceLinkage.sourceIdOf(beat))
+        assertFalse("A beat without source content must not be linked", SourceLinkage.isLinkedTo(beat, "rp_tech"))
+    }
+}

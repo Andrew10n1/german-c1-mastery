@@ -26,7 +26,15 @@ data class OptimizedStintPlan(
     val orderedBeats: List<DailySessionBeat>,
     val decisionHeadlineDe: String,
     val modificationsCount: Int,
-    val availableBeats: List<DailySessionBeat> = emptyList()
+    val availableBeats: List<DailySessionBeat> = emptyList(),
+    /** Phases that actually have a playable beat in this session. */
+    val coveredPhases: Set<SessionPhase> = emptySet(),
+    /** Phases of the full loop with no playable beat — explicit, not silently omitted. */
+    val omittedPhases: Set<SessionPhase> = emptySet(),
+    /** Thematic anchor/topic id shown to the learner, or null. */
+    val anchorId: String? = null,
+    /** Beats genuinely derived from the anchor source (not merely same-topic). */
+    val sourceLinkedBeatIds: Set<String> = emptySet()
 )
 
 /**
@@ -265,7 +273,10 @@ object StintSequenceOptimizer {
         }
 
         if (readingPassages.isNotEmpty()) {
-            val passage = readingPassages[stintOffset % readingPassages.size]
+            val passage = SourceLinkage.interestAwarePick(
+                readingPassages, stintOffset, declaredInterestTopics,
+                title = { it.title }, source = { it.source }
+            ) ?: readingPassages[stintOffset % readingPassages.size]
             candidates.add(
                 DailySessionBeat(
                     id = "beat_reading_${passage.id}_$stintOffset",
@@ -282,7 +293,10 @@ object StintSequenceOptimizer {
         }
 
         if (authenticListeningMissions.isNotEmpty()) {
-            val mission = authenticListeningMissions[stintOffset % authenticListeningMissions.size]
+            val mission = SourceLinkage.interestAwarePick(
+                authenticListeningMissions, stintOffset, declaredInterestTopics,
+                title = { it.title }, source = { it.sourceName }
+            ) ?: authenticListeningMissions[stintOffset % authenticListeningMissions.size]
             candidates.add(
                 DailySessionBeat(
                     id = "beat_auth_listening_${mission.id}_$stintOffset",
@@ -924,11 +938,20 @@ object StintSequenceOptimizer {
                 }
             } else annotated
         } else annotated
+        // Task 2: report phase coverage explicitly. Omitted phases are real
+        // limitations of available source material / short or repair sessions,
+        // never silently dropped stages. The UI can show this honestly.
+        val coveredPhases = withCoachSkill.mapNotNull { it.sessionPhase }.toSet()
+        val omittedPhases = SessionPhase.LOOP.toSet() - coveredPhases
         return OptimizedStintPlan(
             orderedBeats = withCoachSkill,
             decisionHeadlineDe = reasonDe,
             modificationsCount = modCount,
-            availableBeats = tunedCandidates
+            availableBeats = tunedCandidates,
+            coveredPhases = coveredPhases,
+            omittedPhases = omittedPhases,
+            anchorId = withCoachSkill.firstNotNullOfOrNull { it.sessionAnchorId },
+            sourceLinkedBeatIds = withCoachSkill.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet()
         )
     }
 
@@ -1040,12 +1063,33 @@ object StintSequenceOptimizer {
         // Pick one authentic anchor for the whole session, rotated by stint so consecutive
         // days see different sources (§7.8: variety across sessions, one anchor within).
         // A listening-profile session prefers an authentic listening mission as its anchor.
+        // Declared interests (Task 2) influence WHICH eligible sources are considered —
+        // a bounded top-3 interest ranking preserves variety via stint rotation and never
+        // overrides trust gating (input already passed ContentTrustGate) or weakness/mastery.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
-        val rotatedPassage = readingPassages.getOrNull(stintOffset % readingPassages.size.coerceAtLeast(1))
-        val rotatedMission = authenticListeningMissions.getOrNull(stintOffset % authenticListeningMissions.size.coerceAtLeast(1))
-        val anchorPassage = if (prefersListening) readingPassages.firstOrNull() else rotatedPassage
-        val anchorMission = if (prefersListening) rotatedMission else authenticListeningMissions.firstOrNull()
-        val anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        val selectedPassage = SourceLinkage.interestAwarePick(
+            readingPassages, stintOffset, declaredInterestTopics,
+            title = { it.title }, source = { it.source }
+        )
+        val selectedMission = SourceLinkage.interestAwarePick(
+            authenticListeningMissions, stintOffset, declaredInterestTopics,
+            title = { it.title }, source = { it.sourceName }
+        )
+        var anchorPassage = if (prefersListening) null else selectedPassage
+        var anchorMission = if (prefersListening) selectedMission else (if (anchorPassage == null) selectedMission else null)
+        var anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        // Truth-in-anchor (Task 2): the displayed anchor must correspond to a
+        // source that actually produced an activity. If interest/rotation picked
+        // a source with no beat in this stint, fall back to a sourcerepresented
+        // by a real beat rather than claiming an unearned source relationship.
+        val beatSourceIds = ordered.mapNotNull { SourceLinkage.sourceIdOf(it) }.toSet()
+        if (anchorId != "session_anchor" && anchorId !in beatSourceIds) {
+            val fallbackPassage = readingPassages.firstOrNull { it.id in beatSourceIds }
+            val fallbackMission = authenticListeningMissions.firstOrNull { it.id in beatSourceIds }
+            anchorPassage = fallbackPassage
+            anchorMission = if (fallbackPassage == null) fallbackMission else null
+            anchorId = anchorPassage?.id ?: anchorMission?.id ?: "session_anchor"
+        }
         val anchorType = if (anchorPassage != null) "C1ReadingPassage" else "AuthenticListeningMission"
         val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
 
@@ -1087,7 +1131,9 @@ object StintSequenceOptimizer {
                     id = beat.id,
                     phase = beat.sessionPhase ?: SessionPhase.RETAIN,
                     baseMinutes = beat.estimatedMinutes,
-                    anchorLinked = false
+                    // Task 2: source linkage is derived from the beat's actual
+                    // content source, never from a shared topic label.
+                    anchorLinked = SourceLinkage.isLinkedTo(beat, anchorId)
                 )
             },
             depth = JourneyComposer.depthFor(input.duration),
@@ -1138,11 +1184,14 @@ object StintSequenceOptimizer {
         }
         return sequenced
             .mapIndexed { index, beat ->
+                val genuinelyLinked = SourceLinkage.isLinkedTo(beat, anchorId)
                 beat.copy(
                     sectorNumber = index + 1,
                     sessionProfileId = blueprint.profile.id,
                     sessionObjectiveDe = blueprint.objectiveDe,
-                    sessionAnchorId = anchorId
+                    sessionAnchorId = anchorId,
+                    sourceLinkedAnchorId = if (genuinelyLinked) anchorId else null,
+                    sourceProvenanceDe = if (genuinelyLinked) SourceLinkage.sourceTitleOf(beat) else null
                 )
             }
     }
