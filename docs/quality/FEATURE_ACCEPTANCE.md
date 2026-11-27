@@ -13,3 +13,6 @@ For every feature or bug fix, create/update a lightweight requirement-to-evidenc
 - **Not implemented:** Requirement is missing or unfinished.
 
 Do not use a single "Done" status to hide different levels of evidence.
+
+## Authentic Resource Feature Traceability
+Track the resource type and source-specific rights/access limitations. For each vertical slice, map resource discovery/retrieval, internal presentation, contextual interaction, vocabulary capture, learner evidence, adaptive selection, daily-session delivery, persistence, tests, and fallback behavior to evidence. Do not mark a resource type complete from a link, stub, or isolated unit test.
