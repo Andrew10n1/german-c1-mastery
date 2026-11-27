@@ -28,3 +28,6 @@ debug.keystore
 *.jks
 keystore.properties
 agents.md
+
+__pycache__/
+*.pyc
