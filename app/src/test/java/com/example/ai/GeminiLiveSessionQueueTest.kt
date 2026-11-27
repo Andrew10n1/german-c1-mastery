@@ -1,5 +1,6 @@
 package com.example.ai
 
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertThrows
@@ -15,7 +16,7 @@ class GeminiLiveSessionQueueTest {
 
         assertThrows(IOException::class.java) {
             runBlocking {
-                session.receive().toList(mutableListOf())
+                session.receive().toList()
             }
         }
     }

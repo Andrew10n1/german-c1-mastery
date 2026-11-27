@@ -59,6 +59,9 @@ internal val Context.sessionProgressDataStore: DataStore<Preferences>
 internal val Context.readerDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "german_c1_reader", "german_c1_reader")
 
+internal val Context.videoPlaybackDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_video_playback", "german_c1_video_playback")
+
 internal val Context.draftsDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "vocabulary_production_drafts", "vocabulary_production_drafts")
 
@@ -113,6 +116,19 @@ object ReaderPrefs {
     fun bookmark(articleKey: String) = booleanPreferencesKey("bm_$articleKey")
     fun notes(articleKey: String) = stringPreferencesKey("notes_$articleKey")
     val immersive = booleanPreferencesKey("reader_immersive")
+}
+
+/** Playback positions are keyed by resource identity, never by a generic slot. */
+object VideoPlaybackPrefs {
+    private fun positionKey(resourceKey: String) =
+        longPreferencesKey("video_pos_${resourceKey.hashCode().toUInt().toString(16)}")
+
+    suspend fun read(dataStore: DataStore<Preferences>, resourceKey: String): Long =
+        dataStore.data.first()[positionKey(resourceKey)] ?: 0L
+
+    suspend fun write(dataStore: DataStore<Preferences>, resourceKey: String, positionMs: Long) {
+        dataStore.edit { it[positionKey(resourceKey)] = positionMs.coerceAtLeast(0L) }
+    }
 }
 
 object DraftPrefs {

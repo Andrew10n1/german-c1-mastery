@@ -273,7 +273,9 @@ object GeminiApiClient {
             val audio = root.optJSONObject("output_audio")
             val audioData = audio?.optString("data").orEmpty().takeIf(String::isNotBlank)
             if (audioData != null) {
-                return@withContext GeminiGeneratedAudio(
+                // executeCancellable's consume lambda is not inline: return from the lambda,
+                // not from the outer withContext (main-head compile fix).
+                return@executeCancellable GeminiGeneratedAudio(
                     bytes = android.util.Base64.decode(audioData, android.util.Base64.DEFAULT),
                     mimeType = audio?.optString("mime_type", "audio/pcm;rate=24000")
                         ?: "audio/pcm;rate=24000"
@@ -289,7 +291,7 @@ object GeminiApiClient {
                         val part = parts.optJSONObject(j) ?: continue
                         if (part.optString("type") == "audio") {
                             val data = part.optString("data").takeIf(String::isNotBlank) ?: continue
-                            return@withContext GeminiGeneratedAudio(
+                            return@executeCancellable GeminiGeneratedAudio(
                                 bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT),
                                 mimeType = part.optString("mime_type", "audio/pcm;rate=24000")
                             )

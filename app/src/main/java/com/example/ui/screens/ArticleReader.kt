@@ -1,20 +1,27 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import android.content.Context
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -24,45 +31,52 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.TappableGermanText
+import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import com.example.ui.components.TopicImageWithCredit
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
- * Native article reader (magazine mode): serif body, every word tappable for
- * a contextual gloss. Extraction notice is always shown; the original stays
- * one tap away. No invented content — failure shows the honest reason and
- * the external fallback.
+ * Native article reader (magazine mode): a purpose-built editorial reading
+ * surface — serif masthead, capped measure, drop-cap lede, real sourced
+ * artwork and a quiet progress rail. Every word stays tappable for a
+ * contextual gloss; notes, bookmark and immersion survive re-entry.
+ * Extraction notice is always shown; the original stays one tap
+ * away. No invented content — failure shows the honest reason and the
+ * external fallback.
  */
 @Composable
 fun ArticleReaderOverlay(
@@ -77,10 +91,14 @@ fun ArticleReaderOverlay(
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onClose: () -> Unit,
-    onOpenOriginal: (String) -> Unit
+    onOpenOriginal: (String) -> Unit,
+    /** Optional host-supplied article reload. Never rendered as a dead button. */
+    onRetry: (() -> Unit)? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
     val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
     // §13.1: adjustable reading text size (persisted for the reader session).
     var textScale by remember { mutableStateOf(1f) }
     val scrollState = rememberScrollState()
@@ -106,9 +124,7 @@ fun ArticleReaderOverlay(
     var showNotes by remember { mutableStateOf(false) }
     // Immersive reading mode (§13.2): one tap hides every control — header,
     // text-size row, bookmark/notes — leaving only the article and the progress
-    // bar. Tap anywhere on the canvas to come back. Persisted across articles.
-    // Seeded off the main thread: the saved value arrives on the first frame
-    // via the load effect below, so nothing blocks composition.
+    // rail. Tap anywhere on the canvas to come back. Persisted across articles.
     var immersive by remember { mutableStateOf(false) }
     var immersiveLoaded by remember { mutableStateOf(false) }
     LaunchedEffect(articleKey) {
@@ -130,302 +146,423 @@ fun ArticleReaderOverlay(
     val readingProgress = if (scrollState.maxValue > 0) {
         (scrollState.value.toFloat() / scrollState.maxValue).coerceIn(0f, 1f)
     } else 0f
+    // Purposeful, restrained feedback: the rail tracks the reader. Reduced
+    // motion snaps to the actual position instead of tweening.
+    val shownProgress by animateFloatAsState(
+        targetValue = readingProgress,
+        animationSpec = if (reducedMotion) snap<Float>(0) else tween<Float>(120),
+        label = "article_progress"
+    )
 
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = palette.canvasBg
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            if (!immersive) {
-            Row(
+            // Hairline reading progress: the only control that survives immersion.
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = DsSpace.screenX, vertical = DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .height(2.dp)
+                    .background(palette.elevatedSurface)
+                    .testTag("article_progress_track")
+                    .semantics {
+                        progressBarRangeInfo = ProgressBarRangeInfo(shownProgress, 0f..1f)
+                    }
             ) {
-                DsGhostAction(text = "Zurück", onClick = onClose)
-                when (state) {
-                    is ArticleReaderUiState.Ready ->
-                        DsGhostAction(text = "Original öffnen", onClick = { onOpenOriginal(state.article.sourceUrl) })
-                    is ArticleReaderUiState.Failed ->
-                        DsGhostAction(text = "Original öffnen", onClick = { onOpenOriginal(state.resource.url) })
-                    else -> Unit
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(shownProgress)
+                        .height(2.dp)
+                        .background(accent)
+                        .testTag("article_progress_fill")
+                )
+            }
+            if (!immersive) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        DsGhostAction(
+                            text = "Zurück",
+                            onClick = onClose,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_close_btn"
+                        )
+                        val openOriginal = when (state) {
+                            is ArticleReaderUiState.Ready -> state.article.sourceUrl
+                            is ArticleReaderUiState.Failed -> state.resource.url
+                            else -> null
+                        }
+                        if (openOriginal != null) {
+                            DsGhostAction(
+                                text = "Original öffnen",
+                                onClick = { onOpenOriginal(openOriginal) },
+                                modifier = Modifier
+                                    .weight(1.4f)
+                                    .heightIn(min = 48.dp),
+                                testTag = "article_open_original_btn"
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX)
+                            .height(1.dp)
+                            .background(palette.textSecondary.copy(alpha = 0.18f))
+                    )
+                    // §13.1 reader control: adjustable text size.
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Text(
+                            text = "Schriftgröße",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsGhostAction(
+                            text = "A−",
+                            onClick = { textScale = (textScale - 0.1f).coerceAtLeast(0.8f) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_font_decrease_btn"
+                        )
+                        Text(
+                            text = "${(textScale * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("article_font_scale_label")
+                        )
+                        DsGhostAction(
+                            text = "A+",
+                            onClick = { textScale = (textScale + 0.1f).coerceAtMost(1.6f) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_font_increase_btn"
+                        )
+                    }
+                    // §13.1: bookmark + notes + immersion, deliberately quiet.
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        DsGhostAction(
+                            text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
+                            onClick = {
+                                bookmarked = !bookmarked
+                                val value = bookmarked
+                                scope.launch {
+                                    readerDataStore.edit { it[ReaderPrefs.bookmark(articleKey)] = value }
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_bookmark_btn"
+                        )
+                        DsGhostAction(
+                            text = if (showNotes) "Notizen aus" else "Notizen",
+                            onClick = { showNotes = !showNotes },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_notes_btn"
+                        )
+                        DsGhostAction(
+                            text = if (immersive) "Immersiv aus" else "Immersiv",
+                            onClick = { immersive = !immersive },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_immersive_btn"
+                        )
+                    }
+                    if (showNotes) {
+                        OutlinedTextField(
+                            value = notes,
+                            onValueChange = { notes = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = DsSpace.screenX)
+                                .testTag("article_notes_field"),
+                            label = { Text("Deine Notizen zu diesem Artikel") },
+                            minLines = 2
+                        )
+                    }
                 }
             }
-            // §13.1 reader control: adjustable text size.
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = DsSpace.screenX),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                Text(
-                    text = "Textgröße",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
-                DsGhostAction(
-                    text = "A−",
-                    onClick = { textScale = (textScale - 0.1f).coerceAtLeast(0.8f) },
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = "${(textScale * 100).toInt()}%",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-                DsGhostAction(
-                    text = "A+",
-                    onClick = { textScale = (textScale + 0.1f).coerceAtMost(1.6f) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            // §13.1: reading progress + bookmark + notes controls.
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = DsSpace.screenX),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                DsGhostAction(
-                    text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
-                    onClick = {
-                        bookmarked = !bookmarked
-                        val value = bookmarked
-                        scope.launch { readerDataStore.edit { it[ReaderPrefs.bookmark(articleKey)] = value } }
-                    },
-                    modifier = Modifier.weight(1f)
-                )
-                DsGhostAction(
-                    text = if (showNotes) "Notizen aus" else "Notizen",
-                    onClick = { showNotes = !showNotes },
-                    modifier = Modifier.weight(1f)
-                )
-                DsGhostAction(
-                    text = if (immersive) "Immersiv aus" else "Immersiv",
-                    onClick = { immersive = !immersive },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            if (showNotes) {
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = { notes = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = DsSpace.screenX),
-                    label = { Text("Deine Notizen zu diesem Artikel") },
-                    minLines = 2
-                )
-            }
-            }
-            LinearProgressIndicator(
-                progress = readingProgress,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = DsSpace.screenX),
-                color = palette.accentFor(DsMood.PRIMARY),
-                trackColor = palette.elevatedSurface
-            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(horizontal = DsSpace.screenX)
-                    .padding(bottom = 48.dp)
+                    .testTag("article_scroll")
                     .let { base ->
                         if (immersive) base.pointerInput(Unit) {
                             detectTapGestures(onTap = { immersive = false })
                         } else base
-                    },
-                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    }
             ) {
-                when (state) {
-                    is ArticleReaderUiState.Loading -> {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                        ) {
-                            com.example.ui.ds.DsSkeletonBox(
-                                modifier = Modifier.size(width = 64.dp, height = 22.dp),
-                                radiusDp = 6
+                // Editorial measure: a capped, centred column. At 840 dp the
+                // surrounding space is intentional; at 320 dp nothing clips.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 680.dp)
+                        .align(Alignment.CenterHorizontally)
+                        .padding(horizontal = DsSpace.screenX)
+                        .padding(top = DsSpace.xl, bottom = 64.dp),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xl)
+                ) {
+                    when (state) {
+                        is ArticleReaderUiState.Loading -> {
+                            DsStateView(
+                                kind = DsStateKind.EMPTY,
+                                title = "Artikel wird geladen …",
+                                body = state.resource.title,
+                                modifier = Modifier.testTag("article_loading_state")
                             )
-                            Text(
-                                text = "Artikel wird geladen …",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textSecondary
-                            )
                         }
-                        Text(
-                            text = state.resource.title,
-                            style = DsArticleTitle,
-                            color = palette.textPrimary
-                        )
-                    }
-                    is ArticleReaderUiState.Failed -> {
-                        Text(
-                            text = "Nicht als Volltext verfügbar",
-                            style = DsArticleTitle,
-                            color = palette.textPrimary
-                        )
-                        Text(
-                            text = state.message,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textSecondary
-                        )
-                        DsGlowButton(
-                            text = "Original im Browser öffnen",
-                            onClick = { onOpenOriginal(state.resource.url) }
-                        )
-                    }
-                    is ArticleReaderUiState.Ready -> {
-                        val article = state.article
-                        // Split once: first paragraph becomes the lede, the rest
-                        // breathes as separate blocks with section markers.
-                        val paragraphs = remember(article.text) {
-                            article.text.split(Regex("\n\\s*\n"))
-                                .map { it.trim() }
-                                .filter { it.isNotEmpty() }
-                        }
-                        val readingMinutes = remember(article.text) {
-                            val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
-                            maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
-                        }
-                        // Topic hero from the source itself, with its credit;
-                        // absent without one — the text leads, as before.
-                        TopicImageWithCredit(
-                            imageUrl = state.resource.imageUrl,
-                            creditDe = state.resource.imageCreditDe,
-                            creditUrl = state.resource.url,
-                            imageModifier = Modifier.aspectRatio(16f / 9f)
-                        )
-                        val tap: (String, String) -> Unit = { word, sentence ->
-                            onWordTapped(word, sentence, article.title, article.sourceUrl)
-                        }
-                        // Immersion detail: the lede opens with a serif drop cap
-                        // (3-line initial in the amber signal), the editorial
-                        // signature of the reading stage. The lede is rendered
-                        // here rather than inside ReadingContext so the initial
-                        // can share the paragraph's first lines.
-                        val lede = paragraphs.firstOrNull()
-                        val ledeBody = lede?.drop(1).orEmpty()
-                        if (lede != null && ledeBody.isNotEmpty()) {
-                            Row(verticalAlignment = Alignment.Top) {
-                                Text(
-                                    text = lede.first().uppercase(),
-                                    style = bodyStyle.copy(
-                                        fontSize = bodyStyle.fontSize * 3.2f * textScale,
-                                        fontWeight = FontWeight.Bold,
-                                        lineHeight = bodyStyle.fontSize * 3.2f * textScale
-                                    ),
-                                    color = palette.accentFor(DsMood.PRIMARY),
-                                    modifier = Modifier.padding(end = DsSpace.sm)
+                        is ArticleReaderUiState.Failed -> {
+                            Column(
+                                modifier = Modifier.testTag("article_failed_state"),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                            ) {
+                                DsStateView(
+                                    kind = DsStateKind.ERROR,
+                                    title = "Nicht als Volltext verfügbar",
+                                    body = state.message
                                 )
-                                TappableGermanText(
-                                    text = ledeBody,
-                                    onWordTapped = tap,
-                                    modifier = Modifier.weight(1f),
-                                    style = bodyStyle.copy(
-                                        fontSize = bodyStyle.fontSize * 1.18f * textScale,
-                                        lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
-                                        fontWeight = FontWeight.Medium
-                                    ),
-                                    color = palette.textPrimary
-                                )
-                            }
-                        }
-                        ReadingContext(
-                            title = article.title,
-                            bodyParagraphs = if (lede != null && lede.drop(1).isNotEmpty()) {
-                                emptyList()
-                            } else {
-                                listOfNotNull(lede)
-                            },
-                            onWordTapped = tap,
-                            titleStyle = titleStyle,
-                            bodyStyle = bodyStyle.copy(
-                                fontSize = bodyStyle.fontSize * 1.18f * textScale,
-                                lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            wrapInStageSurface = false,
-                            headerExtra = {
-                                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                                    DsPill(text = "Volltext · Wörter antippbar", mood = DsMood.PRIMARY)
-                                    DsPill(text = "~$readingMinutes Min", mood = DsMood.NEUTRAL)
-                                    if (state.fromCache) {
-                                        DsPill(text = "Offline gespeichert", mood = DsMood.SECONDARY)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                ) {
+                                    DsGhostAction(
+                                        text = "Original im Browser öffnen",
+                                        onClick = { onOpenOriginal(state.resource.url) },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 48.dp),
+                                        testTag = "article_failed_open_original_btn"
+                                    )
+                                    if (onRetry != null) {
+                                        DsGhostAction(
+                                            text = "Erneut versuchen",
+                                            onClick = onRetry,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .heightIn(min = 48.dp),
+                                            testTag = "article_retry_btn"
+                                        )
                                     }
                                 }
-                                Text(
-                                    text = article.noticeDe,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.textSecondary
-                                )
-                                // Visual anchor: the publisher's own lead image, credited
-                                // and linked to the original. Never an invented visual.
-                                article.imageUrl?.let { imageUrl ->
-                                    DsCard {
-                                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                            coil.compose.AsyncImage(
-                                                model = imageUrl,
-                                                contentDescription = "Titelbild des Originalartikels: ${article.title}",
-                                                modifier = Modifier.fillMaxWidth()
-                                            )
-                                            Text(
-                                                text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = palette.textSecondary
+                            }
+                        }
+                        is ArticleReaderUiState.Ready -> {
+                            val article = state.article
+                            // Split once: first paragraph becomes the lede, the rest
+                            // breathes as separate blocks with section markers.
+                            val paragraphs = remember(article.text) {
+                                article.text.split(Regex("\n\\s*\n"))
+                                    .map { it.trim() }
+                                    .filter { it.isNotEmpty() }
+                            }
+                            val readingMinutes = remember(article.text) {
+                                val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
+                                maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
+                            }
+                            val tap: (String, String) -> Unit = { word, sentence ->
+                                onWordTapped(word, sentence, article.title, article.sourceUrl)
+                            }
+                            // Masthead: kicker + serif headline + honest source line.
+                            // ReadingContext owns the editorial title block; the body
+                            // below it is composed here for the drop cap and measure.
+                            ReadingContext(
+                                title = article.title,
+                                kicker = listOfNotNull(
+                                    "ORIGINALTEXT",
+                                    state.resource.sourceName.takeIf { it.isNotBlank() }?.uppercase()
+                                ).joinToString(" · "),
+                                kickerColor = accent,
+                                sourceLine = listOfNotNull(
+                                    state.resource.sourceName.takeIf { it.isNotBlank() },
+                                    state.resource.publishedAt,
+                                    "~$readingMinutes Min Lesezeit"
+                                ).joinToString(" · ").ifBlank { null },
+                                onWordTapped = tap,
+                                bodyParagraphs = emptyList(),
+                                titleStyle = titleStyle.copy(
+                                    fontSize = titleStyle.fontSize * textScale,
+                                    lineHeight = titleStyle.lineHeight * textScale
+                                ),
+                                wrapInStageSurface = false,
+                                modifier = Modifier.testTag("article_masthead"),
+                                headerExtra = {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                    ) {
+                                        DsPill(
+                                            text = "Volltext · Wörter antippbar",
+                                            mood = DsMood.PRIMARY,
+                                            modifier = Modifier.weight(1f, fill = false)
+                                        )
+                                        DsPill(
+                                            text = "~$readingMinutes Min",
+                                            mood = DsMood.NEUTRAL,
+                                            modifier = Modifier.weight(1f, fill = false)
+                                        )
+                                        if (state.fromCache) {
+                                            DsPill(
+                                                text = "Offline gespeichert",
+                                                mood = DsMood.SECONDARY,
+                                                modifier = Modifier.weight(1f, fill = false)
                                             )
                                         }
                                     }
+                                    Text(
+                                        text = article.noticeDe,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary,
+                                        modifier = Modifier.testTag("article_notice")
+                                    )
+                                    // Topic hero from the source itself, with its credit;
+                                    // absent without one — the text leads, as before.
+                                    if (!state.resource.imageUrl.isNullOrBlank() &&
+                                        !state.resource.imageCreditDe.isNullOrBlank()
+                                    ) {
+                                        Box(modifier = Modifier.testTag("article_hero")) {
+                                            TopicImageWithCredit(
+                                                imageUrl = state.resource.imageUrl,
+                                                creditDe = state.resource.imageCreditDe,
+                                                creditUrl = state.resource.url,
+                                                contentDescription = "Titelbild zum Artikel: ${article.title}",
+                                                imageModifier = Modifier.aspectRatio(16f / 9f)
+                                            )
+                                        }
+                                    }
+                                    // The publisher's own lead image may differ from the
+                                    // resource hero; when it is the same, the credited
+                                    // hero above already renders it — never duplicate.
+                                    article.imageUrl?.takeIf { it != state.resource.imageUrl }?.let { imageUrl ->
+                                        DsCard {
+                                            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                                coil.compose.AsyncImage(
+                                                    model = imageUrl,
+                                                    contentDescription = "Titelbild des Originalartikels: ${article.title}",
+                                                    modifier = Modifier.fillMaxWidth()
+                                                )
+                                                Text(
+                                                    text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = palette.textSecondary
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            )
+                            // Immersion detail: the lede opens with a serif drop cap
+                            // in the amber signal — the editorial signature of the
+                            // reading stage. The initial stays tappable as the first
+                            // word so no lookup target is lost from the lede.
+                            val lede = paragraphs.firstOrNull()
+                            val ledeBody = lede?.drop(1).orEmpty()
+                            if (lede != null && ledeBody.isNotEmpty()) {
+                                val firstWord = lede.takeWhile { !it.isWhitespace() }
+                                val ledeStyle = bodyStyle.copy(
+                                    fontSize = bodyStyle.fontSize * 1.18f * textScale,
+                                    lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
+                                    fontWeight = FontWeight.Medium
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.Top
+                                ) {
+                                    Text(
+                                        text = lede.first().uppercase(),
+                                        style = ledeStyle.copy(
+                                            fontSize = bodyStyle.fontSize * 3.2f * textScale,
+                                            fontWeight = FontWeight.Bold,
+                                            lineHeight = bodyStyle.fontSize * 3.2f * textScale
+                                        ),
+                                        color = accent,
+                                        modifier = Modifier
+                                            .padding(end = DsSpace.sm)
+                                            .clickable { tap(firstWord, lede) }
+                                            .semantics { contentDescription = "Wort erklären: $firstWord" }
+                                            .testTag("article_drop_cap")
+                                    )
+                                    TappableGermanText(
+                                        text = ledeBody,
+                                        onWordTapped = tap,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("article_lede"),
+                                        style = ledeStyle,
+                                        color = palette.textPrimary
+                                    )
                                 }
                             }
-                        )
-                        // Annotated-reader flow: continuous prose, no card chrome.
-                        // Each paragraph carries a thin margin rail (the annotation
-                        // track) so the eye reads one column, not a stack of boxes.
-                        paragraphs.drop(1).forEachIndexed { index, paragraph ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .padding(top = 8.dp)
-                                        .size(width = 3.dp, height = 44.dp)
-                                        .background(
-                                            palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f),
-                                            RoundedCornerShape(2.dp)
-                                        )
-                                )
-                                TappableGermanText(
-                                    text = paragraph,
-                                    onWordTapped = tap,
-                                    modifier = Modifier.weight(1f),
-                                    style = bodyStyle.copy(
-                                        fontSize = bodyStyle.fontSize * 1.06f * textScale,
-                                        lineHeight = bodyStyle.lineHeight * 1.1f * textScale
-                                    ),
-                                    color = palette.textPrimary
-                                )
-                            }
-                            if (index == 0) {
-                                // Section marker between lede and body: a quiet rule,
-                                // not a heading — the text is the lesson.
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth(0.28f)
-                                        .height(1.dp)
-                                        .background(palette.textSecondary.copy(alpha = 0.35f))
-                                )
+                            // Annotated-reader flow: continuous prose, no card chrome.
+                            // Each paragraph carries a thin margin rail (the annotation
+                            // track) so the eye reads one column, not a stack of boxes.
+                            paragraphs.drop(1).forEachIndexed { index, paragraph ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .padding(top = 8.dp)
+                                            .size(width = 3.dp, height = 44.dp)
+                                            .background(accent.copy(alpha = 0.5f), RoundedCornerShape(2.dp))
+                                    )
+                                    TappableGermanText(
+                                        text = paragraph,
+                                        onWordTapped = tap,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("article_body_paragraph_$index"),
+                                        style = bodyStyle.copy(
+                                            fontSize = bodyStyle.fontSize * 1.06f * textScale,
+                                            lineHeight = bodyStyle.lineHeight * 1.1f * textScale
+                                        ),
+                                        color = palette.textPrimary
+                                    )
+                                }
+                                if (index == 0) {
+                                    // Section marker between lede and body: a quiet rule,
+                                    // not a heading — the text is the lesson.
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth(0.28f)
+                                            .height(1.dp)
+                                            .background(palette.textSecondary.copy(alpha = 0.35f))
+                                    )
+                                }
                             }
                         }
+                        ArticleReaderUiState.Idle -> Unit
                     }
-                    ArticleReaderUiState.Idle -> Unit
                 }
             }
         }

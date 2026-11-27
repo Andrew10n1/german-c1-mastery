@@ -1,36 +1,60 @@
 package com.example.ui.components
 
-import android.media.MediaPlayer
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.view.ViewGroup
-import android.widget.VideoView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
+import com.example.audio.PublishedTranscriptCue
+import com.example.data.resource.ZdfVideoStreamResolver
+import com.example.data.settings.VideoPlaybackPrefs
+import com.example.data.settings.videoPlaybackDataStore
 import com.example.domain.engine.VideoPlayerState
 import com.example.domain.engine.VideoSourcePolicy
 import com.example.domain.engine.VideoTranscriptIngestion
@@ -38,18 +62,29 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private sealed interface StreamResolution {
+    data object Idle : StreamResolution
+    data object Loading : StreamResolution
+    data object Ready : StreamResolution
+    data class Failed(val reasonDe: String) : StreamResolution
+}
 
 /**
- * Purpose-built video learning surface (Task 3).
- *
- * Native playback is used only when the provider exposes a permitted direct
- * media URL. Approved publisher pages are embedded with honest labelling;
- * everything else gets a truthful external fallback. Captions are described
- * only from the reviewed curated transcript bank — never fabricated.
+ * Cinematic, learning-aware video surface. Native playback is used only when a
+ * real publisher stream can be resolved and re-validated against
+ * [VideoSourcePolicy]; otherwise the provider embed or an honest external
+ * fallback is shown. No media availability is fabricated and no WebView is
+ * presented as an in-app player.
  */
 @Composable
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@OptIn(UnstableApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun VideoLearningPlayer(
     resourceUrl: String,
     title: String,
@@ -59,33 +94,140 @@ fun VideoLearningPlayer(
     onWordTapped: (String, String) -> Unit = { _, _ -> },
     onOpenOriginal: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     val palette = LocalVibePalette.current
-    val decision = remember(resourceUrl, directVideoUrl) {
-        VideoSourcePolicy.decide(resourceUrl, directVideoUrl)
+    val scope = rememberCoroutineScope()
+    val dataStore = context.videoPlaybackDataStore
+    val resourceKey = resourceUrl.ifBlank { title }.ifBlank { "video" }
+
+    var resolution by remember(resourceUrl, directVideoUrl) { mutableStateOf<StreamResolution>(StreamResolution.Idle) }
+    var resolvedUrl by remember(resourceUrl, directVideoUrl) { mutableStateOf(directVideoUrl) }
+    var resolutionTick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(resourceUrl, directVideoUrl, resolutionTick) {
+        val permittedDirect = directVideoUrl?.takeIf { VideoSourcePolicy.isPermittedDirectMedia(it) }
+        if (permittedDirect != null) {
+            resolvedUrl = permittedDirect
+            resolution = StreamResolution.Ready
+        } else if (VideoSourcePolicy.isApprovedPublisherPage(resourceUrl)) {
+            resolution = StreamResolution.Loading
+            ZdfVideoStreamResolver.resolve(resourceUrl).fold(
+                onSuccess = { stream ->
+                    resolvedUrl = stream
+                    resolution = StreamResolution.Ready
+                },
+                onFailure = { error ->
+                    resolution = StreamResolution.Failed(
+                        error.localizedMessage?.takeIf { it.isNotBlank() }
+                            ?: "Stream konnte nicht geladen werden."
+                    )
+                }
+            )
+        } else {
+            resolution = StreamResolution.Idle
+        }
+    }
+
+    val decision = remember(resourceUrl, resolvedUrl) {
+        VideoSourcePolicy.decide(resourceUrl, resolvedUrl)
     }
     val captionLabel = transcriptOutcome?.let { VideoSourcePolicy.captionLabel(it) }
 
     var playerState by remember(decision.playbackUrl) {
         mutableStateOf(VideoPlayerState.forSource(decision.playbackUrl ?: "external"))
     }
-    val videoView: MutableState<VideoView?> = remember(decision.playbackUrl) { mutableStateOf(null) }
-    val mediaPlayer: MutableState<MediaPlayer?> = remember(decision.playbackUrl) { mutableStateOf(null) }
     var showFullscreen by remember { mutableStateOf(false) }
+    var resumeOnStart by remember { mutableStateOf(false) }
+    var restoredPositionMs by remember(decision.playbackUrl) { mutableStateOf(0L) }
 
-    DisposableEffect(decision.playbackUrl) {
-        onDispose {
-            mediaPlayer.value = null
-            videoView.value?.stopPlayback()
-            videoView.value = null
+    LaunchedEffect(decision.playbackUrl, resourceKey) {
+        restoredPositionMs = VideoPlaybackPrefs.read(dataStore, resourceKey)
+    }
+
+    val player = remember(decision.playbackUrl) {
+        val streamUrl = decision.playbackUrl
+        if (streamUrl == null || decision.mode != VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) null
+        else ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri(streamUrl))
+            addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    when (playbackState) {
+                        Player.STATE_BUFFERING -> playerState = VideoPlayerState.onBuffering(playerState)
+                        Player.STATE_READY -> playerState = VideoPlayerState.withDuration(
+                            playerState, duration.toInt().coerceAtLeast(0)
+                        )
+                        Player.STATE_ENDED -> playerState = VideoPlayerState.onPause(playerState).copy(positionMs = 0)
+                        else -> Unit
+                    }
+                }
+
+                override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    playerState = if (isPlaying) VideoPlayerState.onPlay(playerState)
+                    else VideoPlayerState.onPause(playerState)
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    playerState = VideoPlayerState.onError(
+                        playerState,
+                        "Wiedergabe fehlgeschlagen. Erneut versuchen oder beim Anbieter öffnen."
+                    )
+                }
+            })
+            playWhenReady = false
+            prepare()
         }
     }
 
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        androidx.compose.foundation.layout.FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
+    LaunchedEffect(player, restoredPositionMs) {
+        if (player != null && restoredPositionMs > 0L && player.currentPosition <= 0L) {
+            player.seekTo(restoredPositionMs)
+            playerState = VideoPlayerState.seek(playerState, restoredPositionMs.toInt())
+        }
+    }
+
+    LaunchedEffect(player, playerState.isPlaying) {
+        while (player != null && playerState.isPlaying) {
+            val position = player.currentPosition.toInt()
+            if (position != playerState.positionMs) {
+                playerState = playerState.copy(positionMs = position)
+            }
+            delay(200)
+        }
+    }
+
+    DisposableEffect(player, resourceKey, dataStore) {
+        onDispose {
+            player?.let { active ->
+                val position = active.currentPosition
+                scope.launch { VideoPlaybackPrefs.write(dataStore, resourceKey, position) }
+                active.release()
+            }
+        }
+    }
+
+    val lifecycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, player) {
+        val observer = object : LifecycleEventObserver {
+            override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                when (event) {
+                    Lifecycle.Event.ON_STOP -> {
+                        resumeOnStart = player?.isPlaying == true
+                        player?.pause()
+                    }
+                    Lifecycle.Event.ON_START -> if (resumeOnStart) {
+                        player?.play()
+                        resumeOnStart = false
+                    }
+                    else -> Unit
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DsPill(
                 text = when (decision.mode) {
                     VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
@@ -97,82 +239,76 @@ fun VideoLearningPlayer(
             captionLabel?.let { DsPill(text = it, mood = DsMood.NEUTRAL) }
         }
 
-        when (decision.mode) {
-            VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> {
-                NativeVideoStage(
-                    url = decision.playbackUrl!!,
-                    videoView = videoView,
-                    mediaPlayer = mediaPlayer,
-                    state = playerState,
-                    onStateChange = { playerState = it },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                PlaybackControls(
-                    state = playerState,
-                    videoView = videoView,
-                    mediaPlayer = mediaPlayer,
-                    onStateChange = { playerState = it },
-                    onFullscreen = { showFullscreen = true }
-                )
-            }
-            VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> {
-                PublisherMediaPage(url = decision.playbackUrl!!, title = title, height = 260)
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true }, modifier = Modifier.weight(1f))
-                    DsGhostAction(text = "Im Browser öffnen", onClick = onOpenOriginal, modifier = Modifier.weight(1f))
+        when {
+            resolution is StreamResolution.Loading -> {
+                DsCard {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(DsSpace.md),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                        Text("Freigegebenen Stream prüfen …", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    }
                 }
             }
-            VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> {
+            resolution is StreamResolution.Failed -> {
+                val offline = context.isOffline()
+                DsStateView(
+                    kind = if (offline) DsStateKind.OFFLINE else DsStateKind.ERROR,
+                    title = if (offline) "Offline" else "Video nicht verfügbar",
+                    body = (resolution as StreamResolution.Failed).reasonDe,
+                    actionLabel = "Erneut versuchen",
+                    onAction = { resolutionTick++ }
+                )
+                DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+            }
+            decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null -> {
+                if (!showFullscreen) {
+                    VideoStage(player = player, state = playerState, modifier = Modifier.fillMaxWidth())
+                    CinematicControls(
+                        state = playerState,
+                        player = player,
+                        streamUrl = decision.playbackUrl.orEmpty(),
+                        onSeek = { ms ->
+                            player.seekTo(ms.toLong())
+                            playerState = VideoPlayerState.seek(playerState, ms)
+                        },
+                        onRecovered = { playerState = VideoPlayerState.onRecovered(playerState) },
+                        onFullscreen = { showFullscreen = true }
+                    )
+                    ActiveCaption(
+                        outcome = transcriptOutcome,
+                        positionMs = playerState.positionMs,
+                        onWordTapped = onWordTapped
+                    )
+                }
+            }
+            decision.mode == VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> {
+                PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 260)
+                DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true })
+                Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+            }
+            else -> {
                 Text(decision.reasonDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
             }
         }
 
-        // Reviewed transcript: timestamp navigation + contextual word capture.
         val served = transcriptOutcome as? VideoTranscriptIngestion.StudyOutcome.Served
         if (served != null) {
-            DsCard {
-                Text(
-                    "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.primaryAccent
-                )
-                served.study.transcript.cues.forEach { cue ->
-                    val canSeek = decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && cue.startMs != null
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = canSeek) {
-                                cue.startMs?.let { start ->
-                                    val target = start.toInt()
-                                    videoView.value?.seekTo(target)
-                                    playerState = VideoPlayerState.seek(playerState, target)
-                                }
-                            }
-                            .padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        cue.startMs?.let { ms ->
-                            Text(
-                                "%d:%02d".format(ms / 60000, (ms % 60000) / 1000),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (isActiveCue(playerState.positionMs, cue.startMs, cue.endMs)) palette.primaryAccent else palette.textSecondary
-                            )
-                        }
-                        TappableGermanText(
-                            text = cue.text,
-                            onWordTapped = { word, sentence -> onWordTapped(word, sentence) },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            }
+            TranscriptStrip(
+                cues = served.study.transcript.cues,
+                positionMs = playerState.positionMs,
+                canSeek = decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null,
+                onSeek = { ms ->
+                    player?.seekTo(ms.toLong())
+                    playerState = VideoPlayerState.seek(playerState, ms)
+                },
+                onWordTapped = onWordTapped
+            )
         } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
             Text(transcriptOutcome.reasonDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-        }
-
-        if (decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) {
-            Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
         }
     }
 
@@ -183,32 +319,33 @@ fun VideoLearningPlayer(
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .background(androidx.compose.ui.graphics.Color.Black)
+                    .fillMaxSize()
+                    .background(Color.Black)
                     .padding(8.dp)
+                    .testTag("video_theatre")
             ) {
-                Column {
-                    when (decision.mode) {
-                        VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> {
-                            NativeVideoStage(
-                                url = decision.playbackUrl!!,
-                                videoView = videoView,
-                                mediaPlayer = mediaPlayer,
-                                state = playerState.copy(isFullscreen = true),
-                                onStateChange = { playerState = it.copy(isFullscreen = true) },
-                                startAtMs = playerState.positionMs,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            PlaybackControls(
-                                state = playerState,
-                                videoView = videoView,
-                                mediaPlayer = mediaPlayer,
-                                onStateChange = { playerState = it.copy(isFullscreen = true) },
-                                onFullscreen = { showFullscreen = false },
-                                fullscreenExit = true
-                            )
-                        }
-                        else -> PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 520)
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    if (decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null) {
+                        VideoStage(player = player, state = playerState.copy(isFullscreen = true), modifier = Modifier.fillMaxWidth())
+                        CinematicControls(
+                            state = playerState,
+                            player = player,
+                            streamUrl = decision.playbackUrl.orEmpty(),
+                            onSeek = { ms ->
+                                player.seekTo(ms.toLong())
+                                playerState = VideoPlayerState.seek(playerState, ms)
+                            },
+                            onRecovered = { playerState = VideoPlayerState.onRecovered(playerState) },
+                            onFullscreen = { showFullscreen = false },
+                            fullscreenExit = true
+                        )
+                        ActiveCaption(
+                            outcome = transcriptOutcome,
+                            positionMs = playerState.positionMs,
+                            onWordTapped = onWordTapped
+                        )
+                    } else {
+                        PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 520)
                     }
                 }
             }
@@ -216,114 +353,202 @@ fun VideoLearningPlayer(
     }
 }
 
-private fun isActiveCue(positionMs: Int, startMs: Long?, endMs: Long?): Boolean =
-    startMs != null && endMs != null && positionMs >= startMs && positionMs < endMs
-
 @Composable
-private fun NativeVideoStage(
-    url: String,
-    videoView: MutableState<VideoView?>,
-    mediaPlayer: MutableState<MediaPlayer?>,
+@OptIn(UnstableApi::class)
+private fun VideoStage(
+    player: ExoPlayer,
     state: VideoPlayerState,
-    onStateChange: (VideoPlayerState) -> Unit,
-    modifier: Modifier = Modifier,
-    startAtMs: Int = 0
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    AndroidView(
+    val viewRef = remember { mutableStateOf<PlayerView?>(null) }
+    DisposableEffect(player) {
+        onDispose {
+            viewRef.value?.player = null
+            viewRef.value = null
+        }
+    }
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .height(if (state.isFullscreen) 520.dp else 240.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)),
-        factory = {
-            VideoView(context).apply {
-                layoutParams = ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color.Black)
+    ) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { ctx ->
+                val view = PlayerView(ctx)
+                view.useController = false
+                view.layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                videoView.value = this
-                setVideoURI(Uri.parse(url))
-                setOnPreparedListener { mp ->
-                    mediaPlayer.value = mp
-                    onStateChange(VideoPlayerState.withDuration(state, mp.duration))
-                    if (startAtMs > 0) mp.seekTo(startAtMs)
-                    runCatching { mp.playbackParams = mp.playbackParams.setSpeed(VideoPlayerState.speedAt(state.speedIndex)) }
-                    mp.start()
-                    onStateChange(VideoPlayerState.onPlay(state))
-                }
-                setOnInfoListener { _, what, _ ->
-                    if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START) onStateChange(VideoPlayerState.onBuffering(state))
-                    if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) onStateChange(VideoPlayerState.onRecovered(state))
-                    false
-                }
-                setOnErrorListener { _, what, _ ->
-                    onStateChange(VideoPlayerState.onError(state, "Video fehlgeschlagen (Code $what). Erneut versuchen oder Anbieter öffnen."))
-                    true
-                }
-                setOnCompletionListener { onStateChange(VideoPlayerState.onPause(state)) }
-            }
-        },
-        update = { /* position and speed are applied by PlaybackControls through the shared reference */ }
-    )
+                view.player = player
+                viewRef.value = view
+                view
+            },
+            update = { view -> if (view.player != player) view.player = player }
+        )
+        if (state.isBuffering) {
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.Center),
+                color = LocalVibePalette.current.primaryAccent
+            )
+        }
+    }
 }
 
 @Composable
-private fun PlaybackControls(
+@OptIn(UnstableApi::class)
+private fun CinematicControls(
     state: VideoPlayerState,
-    videoView: MutableState<VideoView?>,
-    mediaPlayer: MutableState<MediaPlayer?>,
-    onStateChange: (VideoPlayerState) -> Unit,
+    player: ExoPlayer,
+    streamUrl: String,
+    onSeek: (Int) -> Unit,
+    onRecovered: () -> Unit,
     onFullscreen: () -> Unit,
     fullscreenExit: Boolean = false
 ) {
     val palette = LocalVibePalette.current
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Slider(
             value = state.positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
             onValueChange = { target ->
-                val ms = target.toInt()
-                videoView.value?.seekTo(ms)
-                onStateChange(VideoPlayerState.seek(state, ms))
+                onSeek(target.toInt().coerceIn(0, state.durationMs))
             },
             valueRange = 0f..state.durationMs.coerceAtLeast(1).toFloat(),
-            enabled = state.durationMs > 0 && state.errorMessage == null
+            enabled = state.durationMs > 0 && state.errorMessage == null,
+            modifier = Modifier.testTag("video_seek")
         )
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                modifier = Modifier.weight(1f)
+            )
             DsGhostAction(
                 text = if (state.isPlaying) "Pause" else "Abspielen",
                 onClick = {
-                    if (state.isPlaying) {
-                        videoView.value?.pause()
-                        onStateChange(VideoPlayerState.onPause(state))
-                    } else {
-                        videoView.value?.start()
-                        onStateChange(VideoPlayerState.onPlay(state))
-                    }
+                    if (state.isPlaying) player.pause() else player.play()
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.testTag("video_play_pause")
             )
             DsGhostAction(
                 text = "Tempo ${VideoPlayerState.speedAt(state.speedIndex)}×",
                 onClick = {
-                    val next = VideoPlayerState.cycleSpeed(state)
-                    runCatching {
-                        mediaPlayer.value?.let { mp -> mp.playbackParams = mp.playbackParams.setSpeed(VideoPlayerState.speedAt(next.speedIndex)) }
-                    }
-                    onStateChange(next)
+                    val next = VideoPlayerState.nextSpeedIndex(state.speedIndex)
+                    player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.testTag("video_speed")
             )
-            DsGhostAction(text = if (fullscreenExit) "Vollbild schließen" else "Vollbild", onClick = onFullscreen, modifier = Modifier.weight(1f))
-            state.errorMessage?.let {
+            DsGhostAction(
+                text = if (fullscreenExit) "Vollbild schließen" else "Vollbild",
+                onClick = onFullscreen,
+                modifier = Modifier.testTag("video_fullscreen")
+            )
+            if (state.errorMessage != null) {
                 DsGhostAction(
                     text = "Erneut",
                     onClick = {
-                        onStateChange(VideoPlayerState.onRecovered(state))
-                        videoView.value?.resume()
+                        if (streamUrl.isNotBlank()) {
+                            player.clearMediaItems()
+                            player.setMediaItem(MediaItem.fromUri(Uri.parse(streamUrl)))
+                            player.prepare()
+                        }
+                        onRecovered()
                     },
+                    modifier = Modifier.testTag("video_retry")
+                )
+            }
+        }
+        state.errorMessage?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        }
+    }
+}
+
+private fun formatVideoTime(ms: Int): String {
+    val seconds = (ms / 1000).coerceAtLeast(0)
+    return "%d:%02d".format(seconds / 60, seconds % 60)
+}
+
+@Composable
+private fun ActiveCaption(
+    outcome: VideoTranscriptIngestion.StudyOutcome?,
+    positionMs: Int,
+    onWordTapped: (String, String) -> Unit
+) {
+    val served = outcome as? VideoTranscriptIngestion.StudyOutcome.Served ?: return
+    val cue = served.study.transcript.cues.firstOrNull { activeCue(it.startMs, it.endMs, positionMs) } ?: return
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xCC101214))
+            .padding(DsSpace.md)
+            .testTag("video_active_caption")
+    ) {
+        TappableGermanText(text = cue.text, onWordTapped = onWordTapped, color = palette.textPrimary)
+    }
+}
+
+@Composable
+private fun TranscriptStrip(
+    cues: List<PublishedTranscriptCue>,
+    positionMs: Int,
+    canSeek: Boolean,
+    onSeek: (Int) -> Unit,
+    onWordTapped: (String, String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    DsCard {
+        Text(
+            "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.primaryAccent
+        )
+        cues.forEach { cue ->
+            val active = activeCue(cue.startMs, cue.endMs, positionMs)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = canSeek && cue.startMs != null) {
+                        cue.startMs?.let { onSeek(it.toInt()) }
+                    }
+                    .background(if (active) Color(0x22212A1F) else Color.Transparent)
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                cue.startMs?.let { ms ->
+                    Text(
+                        formatVideoTime(ms.toInt()),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (active) palette.primaryAccent else palette.textSecondary
+                    )
+                }
+                TappableGermanText(
+                    text = cue.text,
+                    onWordTapped = onWordTapped,
+                    color = if (active) palette.textPrimary else palette.textSecondary,
                     modifier = Modifier.weight(1f)
                 )
             }
         }
-        state.errorMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary) }
     }
+}
+
+private fun activeCue(startMs: Long?, endMs: Long?, positionMs: Int): Boolean =
+    startMs != null && endMs != null && positionMs >= startMs && positionMs < endMs
+
+private fun Context.isOffline(): Boolean {
+    val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+    val network = manager.activeNetwork ?: return true
+    return manager.getNetworkCapabilities(network)
+        ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) != true
 }

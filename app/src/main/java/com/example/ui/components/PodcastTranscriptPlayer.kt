@@ -1,48 +1,64 @@
 package com.example.ui.components
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Slider
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
@@ -50,18 +66,25 @@ import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastRssClient
 import com.example.audio.PublishedTranscript
 import com.example.audio.WhisperRecognizer
+import com.example.data.resource.ConnectivityMonitor
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
+import com.example.ui.theme.reducedDuration
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private sealed interface TranscriptUi {
@@ -74,6 +97,42 @@ private fun formatMs(ms: Int): String {
     val totalSeconds = (ms / 1000).coerceAtLeast(0)
     return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }
+
+/** Sleep-timer choices are real playback deadlines, not decorative countdowns. */
+internal enum class SleepTimerOption(val minutes: Int, val labelDe: String) {
+    FIVE(5, "5 Minuten"),
+    TEN(10, "10 Minuten"),
+    TWENTY(20, "20 Minuten"),
+    THIRTY(30, "30 Minuten")
+}
+
+internal data class SleepTimerState(
+    val option: SleepTimerOption,
+    val deadlineMs: Long
+)
+
+/** Pure deadline math, kept separate so the pause contract is directly testable. */
+internal fun sleepTimerDeadline(startedAtMs: Long, option: SleepTimerOption): Long =
+    startedAtMs + option.minutes * 60_000L
+
+internal fun sleepTimerRemainingMs(nowMs: Long, deadlineMs: Long): Long =
+    (deadlineMs - nowMs).coerceAtLeast(0L)
+
+internal fun sleepTimerIsDue(nowMs: Long, deadlineMs: Long): Boolean =
+    nowMs >= deadlineMs
+
+/** A due timer never pauses somebody else's audio. */
+internal fun sleepTimerShouldPause(due: Boolean, isThisEpisodeActive: Boolean, isPlaying: Boolean): Boolean =
+    due && isThisEpisodeActive && isPlaying
+
+/** Position of a cue/playhead on a 0..1 timeline; safe for unknown duration. */
+internal fun timelineFraction(positionMs: Int, durationMs: Int): Float =
+    if (durationMs <= 0) 0f else (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
+
+/** Relative seek target used by the ±10 s controls. */
+internal fun seekTargetMs(positionMs: Int, deltaMs: Int, durationMs: Int): Int =
+    if (durationMs <= 0) positionMs.coerceAtLeast(0)
+    else (positionMs + deltaMs).coerceIn(0, durationMs)
 
 /**
  * Podcast player with a cue-synced, tappable transcript (the owner's core loop).
@@ -99,7 +158,9 @@ fun PodcastPlayerCard(
     episodeOverride: PodcastEpisodeItem? = null,
     workflowQuestions: List<MediaQuizQuestion> = emptyList(),
     onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit = {},
-    showWorkflowControls: Boolean = episodeOverride != null
+    showWorkflowControls: Boolean = episodeOverride != null,
+    /** Optional host hook for persisting/restoring the last listening position. */
+    onSeekRequested: ((Int) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -110,8 +171,10 @@ fun PodcastPlayerCard(
     var episodes by remember(mission.id) { mutableStateOf<List<PodcastEpisodeItem>>(emptyList()) }
     var feedLoading by remember(mission.id) { mutableStateOf(false) }
     var feedError by remember(mission.id) { mutableStateOf<String?>(null) }
+    var feedRetryTick by remember(mission.id) { mutableIntStateOf(0) }
+    var isOnline by remember { mutableStateOf(ConnectivityMonitor.isOnline(context)) }
 
-    LaunchedEffect(mission.podcastFeedId, episodeOverride?.audioUrl) {
+    LaunchedEffect(mission.podcastFeedId, episodeOverride?.audioUrl, feedRetryTick) {
         if (episodeOverride != null) {
             episodes = emptyList()
             feedLoading = false
@@ -119,10 +182,23 @@ fun PodcastPlayerCard(
         } else if (mission.podcastFeedId.isNotBlank()) {
             feedLoading = true
             feedError = null
-            PodcastRssClient.fetchEpisodes(context, mission.podcastFeedId).fold(
+            val onlineNow = ConnectivityMonitor.isOnline(context)
+            isOnline = onlineNow
+            PodcastRssClient.fetchEpisodes(
+                context,
+                mission.podcastFeedId,
+                forceRefresh = feedRetryTick > 0
+            ).fold(
                 onSuccess = { episodes = it },
-                onFailure = { feedError = it.localizedMessage ?: "RSS-Feed nicht erreichbar." }
+                onFailure = {
+                    feedError = if (!onlineNow) {
+                        "Keine Verbindung. Der RSS-Feed ist offline nicht erreichbar."
+                    } else {
+                        it.localizedMessage ?: "RSS-Feed nicht erreichbar."
+                    }
+                }
             )
+            isOnline = ConnectivityMonitor.isOnline(context)
             feedLoading = false
         }
     }
@@ -146,6 +222,58 @@ fun PodcastPlayerCard(
     val selectedAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
     val firstAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
     var workflowQuizReported by remember(episode?.audioUrl) { mutableStateOf(false) }
+
+    // Restore the last listening position when this episode is opened again.
+    // The controller owns live playback; this map survives episode switches
+    // inside the same screen without resetting learner data.
+    val lastPositions = remember(mission.id) { mutableStateMapOf<String, Int>() }
+    LaunchedEffect(episode?.audioUrl, positionMs) {
+        episode?.let { ep -> if (isActive && positionMs > 0) lastPositions[ep.audioUrl] = positionMs }
+    }
+    val restoredPositionMs = episode?.let { lastPositions[it.audioUrl] }?.takeIf { it > 0 && !isActive } ?: 0
+
+    var wordContextMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
+
+    // Sleep timer: a real deadline, not an animated countdown. One LaunchedEffect
+    // owns the wait and is cancelled automatically on dispose or re-selection.
+    var sleepTimer by remember(episode?.audioUrl) { mutableStateOf<SleepTimerState?>(null) }
+    var sleepNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var sleepNoticeDe by remember(episode?.audioUrl) { mutableStateOf<String?>(null) }
+    var showSleepPicker by remember { mutableStateOf(false) }
+    LaunchedEffect(sleepTimer?.deadlineMs) {
+        val timer = sleepTimer ?: return@LaunchedEffect
+        while (true) {
+            val now = System.currentTimeMillis()
+            sleepNowMs = now
+            val due = sleepTimerIsDue(now, timer.deadlineMs)
+            if (due) {
+                val pausedHere = sleepTimerShouldPause(due, isActive, audioController.isPlaying)
+                if (pausedHere) audioController.pause()
+                sleepNoticeDe = if (pausedHere) {
+                    "Einschläfer-Timer: Wiedergabe pausiert."
+                } else {
+                    "Einschläfer-Timer beendet."
+                }
+                sleepTimer = null
+                break
+            }
+            delay(1_000L)
+        }
+    }
+
+    fun commitSeek(targetMs: Int) {
+        val clamped = targetMs.coerceIn(0, durationMs.coerceAtLeast(0))
+        isSeeking = false
+        segmentLoopEndMs = -1
+        seekPositionMs = clamped.toFloat()
+        audioController.seekToMs(clamped)
+        onSeekRequested?.invoke(clamped)
+    }
+
+    fun playCueAt(startMs: Int) {
+        episode?.let { audioController.playPodcastFrom(it, startMs) }
+        onSeekRequested?.invoke(startMs)
+    }
 
     LaunchedEffect(positionMs, isSeeking) {
         if (!isSeeking) seekPositionMs = positionMs.toFloat()
@@ -186,6 +314,9 @@ fun PodcastPlayerCard(
     var autoTranscriptionStarted by remember(episode?.audioUrl) { mutableStateOf(false) }
     var transcriptionRetryTick by remember { mutableIntStateOf(0) }
     var asrJob by remember { mutableStateOf<Job?>(null) }
+    DisposableEffect(Unit) {
+        onDispose { asrJob?.cancel() }
+    }
 
     LaunchedEffect(
         episode?.audioUrl,
@@ -223,22 +354,93 @@ fun PodcastPlayerCard(
         }
     }
 
+    // Shared by the hero visualization and the transcript list: the currently
+    // active cue is derived from real timestamps and the real playhead.
+    val readyTranscript = transcriptState as? TranscriptUi.Ready
+    val activeCueIndex = readyTranscript?.transcript?.cues?.indexOfFirst { cue ->
+        cue.startMs != null && cue.endMs != null &&
+            isActive && positionMs >= cue.startMs && positionMs < cue.endMs
+    } ?: -1
+
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-        // Player
-        DsCard {
-            DsSectionHeader(
-                title = episode?.title ?: mission.title,
-                trailing = {
-                    if (isPlaying) {
-                        DsPill(text = "Läuft", mood = DsMood.PRIMARY)
+        // Immersive listening stage: real metadata is the artwork, real cue
+        // timestamps are the visualization. No fabricated cover or waveform.
+        DsCard(contentPadding = DsSpace.md) {
+            val cueStartsMs = remember(readyTranscript) {
+                readyTranscript?.transcript?.cues?.mapNotNull { it.startMs?.toInt() } ?: emptyList()
+            }
+            val statusText = when {
+                isActive && audioController.isLoading -> "Puffert …"
+                isPlaying -> "Läuft"
+                isActive -> "Pausiert"
+                else -> "Bereit"
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "PODCAST · ${(episode?.sourceName ?: mission.sourceName).uppercase()}",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(Modifier.width(DsSpace.sm))
+                DsPill(
+                    text = statusText,
+                    mood = if (isPlaying) DsMood.PRIMARY else DsMood.NEUTRAL,
+                    modifier = Modifier.testTag("podcast_player_status")
+                )
+            }
+
+            BoxWithConstraints {
+                val compact = maxWidth < 400.dp
+                val cover: @Composable (Modifier) -> Unit = { coverModifier ->
+                    EditorialCoverPanel(
+                        title = episode?.title ?: mission.title,
+                        pubDate = episode?.pubDate.orEmpty(),
+                        durationLabel = episode?.durationLabel.orEmpty(),
+                        modifier = coverModifier
+                    )
+                }
+                if (compact) {
+                    Column(
+                        modifier = Modifier.testTag("podcast_hero_compact"),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
+                        cover(Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 260.dp))
+                        EpisodeMetaLine(
+                            episode = episode,
+                            isPlaying = isPlaying,
+                            restoredPositionMs = restoredPositionMs
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("podcast_hero_wide"),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.lg),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        cover(Modifier.weight(1f).heightIn(min = 190.dp, max = 280.dp))
+                        Column(
+                            modifier = Modifier.weight(1.2f),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            EpisodeMetaLine(
+                                episode = episode,
+                                isPlaying = isPlaying,
+                                restoredPositionMs = restoredPositionMs
+                            )
+                        }
                     }
                 }
-            )
-            Text(
-                text = "${episode?.sourceName ?: mission.sourceName} · ${episode?.durationLabel ?: ""}".trimEnd(' ', '·'),
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary
-            )
+            }
+
             // Feed-level access terms (e.g. BR no-archive) + official companion link
             val feedSpec = remember(episode?.feedId) {
                 episode?.let { PodcastRssClient.feedForId(it.feedId) }
@@ -267,7 +469,10 @@ fun PodcastPlayerCard(
                 }
             }
             when {
-                feedLoading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                feedLoading -> Column(
+                    modifier = Modifier.testTag("podcast_feed_loading"),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
                     SkeletonBar(0.55f, 18.dp)
                     SkeletonBar(1f, 6.dp)
                     SkeletonBar(1f, 44.dp, 22.dp)
@@ -277,15 +482,47 @@ fun PodcastPlayerCard(
                         color = palette.textSecondary
                     )
                 }
-                feedError != null -> Text(
-                    text = feedError ?: "",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.accentFor(DsMood.DANGER)
-                )
+                feedError != null -> Column(
+                    modifier = Modifier.testTag("podcast_feed_error"),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Text(
+                        text = feedError ?: "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.accentFor(DsMood.DANGER)
+                    )
+                    if (!isOnline) {
+                        Text(
+                            text = "Offline: gespeicherte Transkripte bleiben lesbar. Der Feed braucht eine Verbindung.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                    TextButton(
+                        onClick = {
+                            isOnline = ConnectivityMonitor.isOnline(context)
+                            feedRetryTick++
+                        },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("podcast_feed_retry")
+                    ) { Text("Erneut versuchen") }
+                }
                 episode != null -> {
-                    DsLinearProgress(
-                        progress = if (durationMs > 0) (positionMs / durationMs.toFloat()).coerceIn(0f, 1f) else 0f,
-                        mood = DsMood.PRIMARY
+                    val shownMs = if (isSeeking) seekPositionMs.toInt() else positionMs
+                    // No decoded PCM amplitude stream is exposed by the audio
+                    // controller, so no waveform is drawn. The visualization
+                    // below uses only real cue timestamps and the real playhead.
+                    ListeningTimeline(
+                        positionMs = shownMs,
+                        durationMs = durationMs,
+                        cueStartsMs = cueStartsMs,
+                        activeCueFraction = if (activeCueIndex >= 0) {
+                            timelineFraction(
+                                readyTranscript?.transcript?.cues?.getOrNull(activeCueIndex)?.startMs?.toInt() ?: 0,
+                                durationMs
+                            )
+                        } else null
                     )
                     Slider(
                         value = seekPositionMs.coerceIn(0f, durationMs.coerceAtLeast(0).toFloat()),
@@ -294,26 +531,28 @@ fun PodcastPlayerCard(
                             segmentLoopEndMs = -1
                             seekPositionMs = it
                         },
-                        onValueChangeFinished = {
-                            audioController.seekToMs(seekPositionMs.toInt())
-                            isSeeking = false
-                        },
+                        onValueChangeFinished = { commitSeek(seekPositionMs.toInt()) },
                         valueRange = 0f..durationMs.coerceAtLeast(1).toFloat(),
-                        enabled = isActive && durationMs > 0
+                        enabled = isActive && durationMs > 0,
+                        modifier = Modifier.testTag("podcast_seek")
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = formatMs(positionMs),
+                            text = formatMs(shownMs),
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                            color = palette.textSecondary
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("podcast_elapsed")
                         )
                         Text(
-                            text = if (durationMs > 0) formatMs(durationMs) else "–:––",
+                            text = if (durationMs > 0) {
+                                "−${formatMs((durationMs - shownMs).coerceAtLeast(0))}"
+                            } else "–:––",
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                            color = palette.textSecondary
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("podcast_remaining")
                         )
                     }
                     Row(
@@ -325,15 +564,19 @@ fun PodcastPlayerCard(
                             onClick = {
                                 segmentLoopEndMs = -1
                                 audioController.seekByMs(-10_000)
+                                onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
                             },
-                            enabled = isActive && durationMs > 0
+                            enabled = isActive && durationMs > 0,
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_back")
                         ) { Text("−10 s") }
                         TextButton(
                             onClick = {
                                 segmentLoopEndMs = -1
                                 audioController.seekByMs(10_000)
+                                onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
                             },
-                            enabled = isActive && durationMs > 0
+                            enabled = isActive && durationMs > 0,
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_forward")
                         ) { Text("+10 s") }
                         val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
                         TextButton(
@@ -342,10 +585,43 @@ fun PodcastPlayerCard(
                                     kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f
                                 }.coerceAtLeast(0)
                                 audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
-                            }
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_speed")
                         ) {
                             Text("Tempo ${"%.2f".format(audioController.playbackSpeed)}×")
                         }
+                        TextButton(
+                            onClick = { showSleepPicker = true },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_button")
+                        ) {
+                            Text(if (sleepTimer == null) "Einschläfer" else "Einschläfer · an")
+                        }
+                    }
+                    if (sleepTimer != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Timer: ${formatMs(sleepTimerRemainingMs(sleepNowMs, sleepTimer!!.deadlineMs).toInt())}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+                                color = palette.accentFor(DsMood.PRIMARY),
+                                modifier = Modifier.testTag("podcast_sleep_remaining")
+                            )
+                            TextButton(
+                                onClick = { sleepTimer = null; sleepNoticeDe = null },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_cancel")
+                            ) { Text("Timer abbrechen") }
+                        }
+                    }
+                    sleepNoticeDe?.let { notice ->
+                        Text(
+                            text = notice,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("podcast_sleep_notice")
+                        )
                     }
                     DsGlowButton(
                         text = when {
@@ -353,15 +629,37 @@ fun PodcastPlayerCard(
                             isActive -> "Weiter hören"
                             else -> "Abspielen"
                         },
-                        onClick = { audioController.togglePodcastStream(episode) },
+                        onClick = {
+                            if (!isActive && restoredPositionMs > 0) {
+                                audioController.playPodcastFrom(episode, restoredPositionMs)
+                                onSeekRequested?.invoke(restoredPositionMs)
+                            } else {
+                                audioController.togglePodcastStream(episode)
+                            }
+                        },
                         mood = DsMood.PRIMARY
                     )
+                    if (isActive && audioController.isLoading && !isPlaying) {
+                        Row(
+                            modifier = Modifier.testTag("podcast_buffering"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            DsPill(text = "Puffert …", mood = DsMood.NEUTRAL)
+                            Text(
+                                text = "Audio wird vorbereitet …",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                    }
                     if (segmentStartSec >= 0 && segmentEndSec > segmentStartSec) {
                         DsGlowButton(
                             text = "Ausschnitt abspielen ($segmentStartSec–$segmentEndSec s)",
                             onClick = {
                                 segmentLoopEndMs = segmentEndSec * 1000
                                 audioController.playPodcastFrom(episode, segmentStartSec * 1000)
+                                onSeekRequested?.invoke(segmentStartSec * 1000)
                             },
                             mood = DsMood.SECONDARY
                         )
@@ -372,11 +670,20 @@ fun PodcastPlayerCard(
                         )
                     }
                     if (isActive && audioController.errorMessage != null) {
-                        Text(
-                            text = audioController.errorMessage ?: "",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.accentFor(DsMood.DANGER)
-                        )
+                        Column(
+                            modifier = Modifier.testTag("podcast_audio_error"),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                        ) {
+                            Text(
+                                text = audioController.errorMessage ?: "",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.accentFor(DsMood.DANGER)
+                            )
+                            TextButton(
+                                onClick = { audioController.togglePodcastStream(episode) },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) { Text("Erneut versuchen") }
+                        }
                     }
                 }
             }
@@ -392,9 +699,16 @@ fun PodcastPlayerCard(
                 ) {
                     listOf("Hören", "Fragen", "Transkript", "Zusammenfassen", "Argumente", "Reagieren")
                         .forEachIndexed { index, label ->
-                            TextButton(onClick = { workflowMode = index }) {
+                            TextButton(
+                                onClick = { workflowMode = index },
+                                modifier = androidx.compose.ui.Modifier
+                                    .wrapContentWidth(align = Alignment.CenterHorizontally)
+                                    .testTag("podcast_workflow_tab_$label")
+                            ) {
                                 Text(
                                     text = label,
+                                    maxLines = 1,
+                                    softWrap = false,
                                     color = if (workflowMode == index) {
                                         palette.accentFor(DsMood.PRIMARY)
                                     } else {
@@ -671,83 +985,137 @@ fun PodcastPlayerCard(
                     // the list pauses following until re-enabled or replay.
                     val transcriptListState = androidx.compose.foundation.lazy.rememberLazyListState()
                     var autoFollow by remember(mission.id) { mutableStateOf(true) }
+                    val reducedMotion = LocalReducedMotion.current
                     val isDraggingTranscript by transcriptListState.interactionSource
                         .collectIsDraggedAsState()
                     LaunchedEffect(isDraggingTranscript) {
                         if (isDraggingTranscript) autoFollow = false
                     }
-                    val activeCueIndex = transcript.cues.indexOfFirst { cue ->
-                        cue.startMs != null && cue.endMs != null &&
-                            isActive && positionMs >= cue.startMs && positionMs < cue.endMs
-                    }
-                    LaunchedEffect(activeCueIndex, autoFollow) {
+                    LaunchedEffect(activeCueIndex, autoFollow, reducedMotion, isActive) {
                         if (autoFollow && isActive && activeCueIndex >= 0) {
-                            transcriptListState.animateScrollToItem(activeCueIndex)
+                            if (reducedMotion) {
+                                transcriptListState.scrollToItem(activeCueIndex)
+                            } else {
+                                transcriptListState.animateScrollToItem(activeCueIndex)
+                            }
                         }
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        Box(Modifier.clickable { autoFollow = !autoFollow }) {
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button) { autoFollow = !autoFollow }
+                                .testTag("podcast_autofollow")
+                        ) {
                             DsPill(
                                 text = if (autoFollow) "Mitfolgen: an" else "Mitfolgen: aus",
                                 mood = if (autoFollow) DsMood.PRIMARY else DsMood.NEUTRAL
                             )
                         }
                     }
+                    Text(
+                        text = "Tippe ein Wort für Bedeutung, Beispiel und Satzübersetzung.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    if (wordContextMs >= 0) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            DsPill(
+                                text = "Wort bei ${formatMs(wordContextMs)}",
+                                mood = DsMood.GOLD,
+                                modifier = Modifier.testTag("podcast_word_context")
+                            )
+                            TextButton(
+                                onClick = { commitSeek(wordContextMs) },
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("podcast_word_context_seek")
+                            ) { Text("Zur Stelle") }
+                        }
+                    }
                     LazyColumn(
                         state = transcriptListState,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
                     ) {
-                    items(
+                    itemsIndexed(
                         items = transcript.cues,
                         // Stable keys keep scroll position and skip recomposition
                         // of off-screen cues when the active cue changes.
-                        key = { cue -> "${cue.startMs}-${cue.text.hashCode()}" },
-                        contentType = { "transcript-cue" }
-                    ) { cue ->
+                        key = { _, cue -> "${cue.startMs}-${cue.text.hashCode()}" },
+                        contentType = { _, _ -> "transcript-cue" }
+                    ) { index, cue ->
                         val start = cue.startMs
-                        val end = cue.endMs
-                        val isActiveCue = isActive && start != null && end != null &&
-                            positionMs >= start && positionMs < end
+                        val isActiveCue = index == activeCueIndex
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (isActiveCue) palette.elevatedSurface
-                                    else androidx.compose.ui.graphics.Color.Transparent
+                                    if (isActiveCue) {
+                                        palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
+                                    } else {
+                                        androidx.compose.ui.graphics.Color.Transparent
+                                    }
                                 )
+                                .testTag("podcast_cue_$index")
                                 .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs),
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             if (start != null) {
-                                Box(
-                                    contentAlignment = Alignment.TopCenter,
-                                    modifier = Modifier
-                                        .heightIn(min = 48.dp)
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .clickable {
-                                            segmentLoopEndMs = -1
-                                            episode?.let { audioController.playPodcastFrom(it, start.toInt()) }
-                                        }
-                                        .padding(horizontal = 4.dp, vertical = 3.dp)
-                                ) {
-                                    Text(
-                                        text = formatMs(start.toInt()),
-                                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                                        color = if (isActiveCue) {
-                                            palette.accentFor(DsMood.PRIMARY)
-                                        } else {
-                                            palette.textSecondary
-                                        }
-                                    )
+                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(
+                                                palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
+                                            )
+                                            .clickable(role = Role.Button) { playCueAt(start.toInt()) }
+                                            .semantics {
+                                                contentDescription = "An ${formatMs(start.toInt())} abspielen"
+                                            }
+                                            .testTag("podcast_cue_seek_$index")
+                                    ) {
+                                        Text(
+                                            text = "▶",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = palette.accentFor(DsMood.PRIMARY)
+                                        )
+                                    }
+                                    Box(
+                                        contentAlignment = Alignment.TopCenter,
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .clickable(role = Role.Button) { playCueAt(start.toInt()) }
+                                            .padding(horizontal = 4.dp, vertical = 3.dp)
+                                    ) {
+                                        Text(
+                                            text = formatMs(start.toInt()),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                                            color = if (isActiveCue) {
+                                                palette.accentFor(DsMood.PRIMARY)
+                                            } else {
+                                                palette.textSecondary
+                                            }
+                                        )
+                                    }
                                 }
                             }
                             TappableGermanText(
                                 text = cue.text,
                                 onWordTapped = { word, sentence ->
+                                    // Snapshot the listening position BEFORE the host
+                                    // opens meaning/save actions, so context survives.
+                                    wordContextMs = positionMs
                                     onWordTapped(
                                         word,
                                         sentence,
@@ -755,8 +1123,14 @@ fun PodcastPlayerCard(
                                         episode?.sourceUrl ?: episode?.audioUrl
                                     )
                                 },
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("podcast_cue_text_$index"),
+                                style = if (isActiveCue) {
+                                    MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+                                } else {
+                                    MaterialTheme.typography.bodyMedium
+                                },
                                 color = palette.textPrimary,
                                 highlightedWords = highlightedWords
                             )
@@ -875,6 +1249,40 @@ fun PodcastPlayerCard(
         }
     }
 
+    if (showSleepPicker) {
+        AlertDialog(
+            onDismissRequest = { showSleepPicker = false },
+            title = { Text("Einschläfer-Timer") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Text(
+                        text = "Die Wiedergabe wird nach der gewählten Zeit automatisch pausiert.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    enumValues<SleepTimerOption>().forEach { option ->
+                        TextButton(
+                            onClick = {
+                                val now = System.currentTimeMillis()
+                                sleepTimer = SleepTimerState(option, sleepTimerDeadline(now, option))
+                                sleepNowMs = now
+                                sleepNoticeDe = null
+                                showSleepPicker = false
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("podcast_sleep_option_${option.minutes}")
+                        ) { Text(option.labelDe) }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showSleepPicker = false }) { Text("Abbrechen") }
+            }
+        )
+    }
+
     if (showModelDownloadConfirm) {
         AlertDialog(
             onDismissRequest = { showModelDownloadConfirm = false },
@@ -903,6 +1311,181 @@ fun PodcastPlayerCard(
                 TextButton(onClick = { showModelDownloadConfirm = false }) { Text("Abbrechen") }
             }
         )
+    }
+}
+
+/**
+ * Editorial cover built from metadata the RSS feed actually supplies. The data
+ * model has no artwork URL, so this is explicitly a typographic cover — not a
+ * fabricated photograph or a claim that the publisher provided artwork.
+ */
+@Composable
+private fun EditorialCoverPanel(
+    title: String,
+    pubDate: String,
+    durationLabel: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        accent.copy(alpha = if (palette.isDark) 0.20f else 0.12f),
+                        palette.elevatedSurface,
+                        palette.cardSurface
+                    )
+                )
+            )
+            .testTag("podcast_cover")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(DsSpace.lg),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "HÖRSTÜCK",
+                style = DsKickerStyle,
+                color = accent,
+                maxLines = 1
+            )
+            Text(
+                text = title,
+                style = DsArticleTitle,
+                color = palette.textPrimary,
+                maxLines = 5,
+                overflow = TextOverflow.Ellipsis
+            )
+            val stamp = listOfNotNull(
+                pubDate.takeIf { it.isNotBlank() }?.take(16),
+                durationLabel.takeIf { it.isNotBlank() }
+            ).joinToString(" · ")
+            if (stamp.isNotBlank()) {
+                Text(
+                    text = stamp,
+                    style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                    color = accent,
+                    maxLines = 1,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+/** Real episode metadata beside the cover; no invented ratings or statistics. */
+@Composable
+private fun EpisodeMetaLine(
+    episode: PodcastEpisodeItem?,
+    isPlaying: Boolean,
+    restoredPositionMs: Int
+) {
+    val palette = LocalVibePalette.current
+    val publisher = episode?.sourceName.orEmpty()
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        if (publisher.isNotBlank()) {
+            Text(
+                text = publisher,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        if (restoredPositionMs > 0) {
+            DsPill(
+                text = "Fortsetzen bei ${formatMs(restoredPositionMs)}",
+                mood = DsMood.GOLD,
+                modifier = Modifier.testTag("podcast_restore_hint")
+            )
+        }
+        if (isPlaying) {
+            Text(
+                text = "Du hörst gerade diese Folge.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+        }
+    }
+}
+
+/**
+ * Timeline visualization: cue boundaries and playhead come exclusively from
+ * real cue timestamps and playback position. No amplitude data is available in
+ * [HybridC1AudioController], therefore no waveform is drawn or implied.
+ */
+@Composable
+private fun ListeningTimeline(
+    positionMs: Int,
+    durationMs: Int,
+    cueStartsMs: List<Int>,
+    activeCueFraction: Float?
+) {
+    val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    val fraction by animateFloatAsState(
+        targetValue = timelineFraction(positionMs, durationMs),
+        animationSpec = tween(reducedDuration(reducedMotion, Motion.FAST_MS)),
+        label = "podcastPlayhead"
+    )
+    val description = if (durationMs > 0) {
+        "Zeitleiste: ${formatMs(positionMs)} von ${formatMs(durationMs)}"
+    } else {
+        "Zeitleiste: Länge noch nicht bekannt"
+    }
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .testTag("podcast_timeline")
+            .semantics { contentDescription = description }
+    ) {
+        val y = size.height * 0.62f
+        drawLine(
+            color = palette.elevatedSurface,
+            start = Offset(0f, y),
+            end = Offset(size.width, y),
+            strokeWidth = 5f,
+            cap = StrokeCap.Round
+        )
+        if (durationMs > 0) {
+            drawLine(
+                brush = Brush.horizontalGradient(listOf(accent, palette.heroSecondaryAccent)),
+                start = Offset(0f, y),
+                end = Offset(size.width * fraction, y),
+                strokeWidth = 5f,
+                cap = StrokeCap.Round
+            )
+            cueStartsMs.forEach { cueMs ->
+                val x = size.width * timelineFraction(cueMs, durationMs)
+                drawLine(
+                    color = palette.textSecondary.copy(alpha = 0.65f),
+                    start = Offset(x, y - 7f),
+                    end = Offset(x, y + 7f),
+                    strokeWidth = 2f
+                )
+            }
+            activeCueFraction?.let { active ->
+                val x = size.width * active.coerceIn(0f, 1f)
+                drawLine(
+                    color = palette.accentFor(DsMood.GOLD),
+                    start = Offset(x, y - 10f),
+                    end = Offset(x, y + 10f),
+                    strokeWidth = 3f
+                )
+            }
+            drawCircle(
+                color = accent,
+                radius = 6f,
+                center = Offset(size.width * fraction, y)
+            )
+        }
     }
 }
 

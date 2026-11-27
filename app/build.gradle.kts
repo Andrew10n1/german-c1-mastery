@@ -195,6 +195,11 @@ dependencies {
   implementation(libs.coil.compose)
   // implementation(libs.converter.moshi)
   implementation(libs.okhttp)
+  // Native video learning surface: Media3 ExoPlayer with HLS support for
+  // permitted publisher streams (no generic WebView player).
+  implementation("androidx.media3:media3-exoplayer:1.11.1")
+  implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
+  implementation("androidx.media3:media3-ui:1.11.1")
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.androidx.work.runtime.ktx)

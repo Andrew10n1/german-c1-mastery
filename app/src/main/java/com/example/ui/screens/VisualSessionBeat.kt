@@ -2069,6 +2069,7 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
@@ -2102,7 +2103,10 @@ internal fun renderVisualMediaBeat(
             sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
                 SourceGenreVisualCard(genre)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 listOf("Blindhören", "Notizen", "Antworten (ohne Text)", "Transkript").forEachIndexed { index, label ->
                     val active = phase == index
                     Surface(
@@ -2115,6 +2119,8 @@ internal fun renderVisualMediaBeat(
                             label,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
+                            maxLines = 1,
+                            softWrap = false,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                     }
