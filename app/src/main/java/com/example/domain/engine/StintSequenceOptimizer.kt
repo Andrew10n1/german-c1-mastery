@@ -131,6 +131,77 @@ object StintSequenceOptimizer {
             ?.let { readingPassages[it] }
         val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
             ?.let { eligibleListeningMissions[it] }
+        // Listening activities must be drawn from the TRUST-GATED mission pool,
+        // not only from the stricter seven-stage lesson-eligible subset: a
+        // verified episode without curated in-transcript collocations is still
+        // valid authentic listening practice.
+        val listeningBeatTexts = authenticListeningMissions.map {
+            "${it.title} ${it.sourceName} ${it.listeningMissionDe}"
+        }
+        val listeningBeatMission = topicEngine.selectIndex(listeningBeatTexts, interestProfile, stintOffset)
+            ?.let { authenticListeningMissions[it] }
+
+        // --- CANDIDATE D0: source-grounded DISCOVER prediction (§7.8) ---
+        // The generic beat-type map deliberately has no DISCOVER type: authentic
+        // media listening must never be mislabelled as discovery. The first
+        // phase of the ordinary journey is therefore a real learner action
+        // carrying an explicit sessionPhase, grounded in the selected anchor's
+        // own title/source — a prediction prompt, never a lecture or filler.
+        val discoverTitle: String?
+        val discoverSource: String?
+        val discoverId: String?
+        val discoverUrl: String?
+        when {
+            selectedPassage != null -> {
+                discoverId = selectedPassage.id
+                discoverTitle = selectedPassage.title
+                discoverSource = selectedPassage.source
+                discoverUrl = null
+            }
+            selectedMission != null -> {
+                discoverId = selectedMission.id
+                discoverTitle = selectedMission.title
+                discoverSource = selectedMission.sourceName
+                discoverUrl = selectedMission.externalUrl
+            }
+            else -> {
+                discoverId = null
+                discoverTitle = null
+                discoverSource = null
+                discoverUrl = null
+            }
+        }
+        if (discoverId != null && discoverTitle != null && discoverSource != null) {
+            val discoverMinutes = 2 // §7.8: max 3 min for Discover
+            candidates.add(
+                DailySessionBeat(
+                    id = "beat_discover_${discoverId}_$stintOffset",
+                    sectorNumber = 0,
+                    beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
+                    title = "Entdecken: $discoverTitle",
+                    controllerReason = "Vorwissen aktivieren: eine Quelle, eine Provokation, eine Vorhersage (§7.8).",
+                    estimatedMinutes = discoverMinutes,
+                    playableDurationSeconds = discoverMinutes * 60,
+                    targetPillar = topVital.pillar,
+                    evPerMinute = 6f,
+                    sessionPhase = SessionPhase.DISCOVER,
+                    adaptiveProductionPrompts = listOf(
+                        AdaptiveProductionPrompt(
+                            promptId = "discover_${discoverId}_$stintOffset",
+                            promptIndex = 0,
+                            skill = C1SkillDomain.SPEAKING,
+                            titleDe = "Vorhersage zu „$discoverTitle“",
+                            contextDe = "Quelle: $discoverSource · $discoverTitle. Weder Text noch Transkript öffnen.",
+                            instructionDe = "Formuliere zwei Hypothesen zur möglichen Hauptaussage und eine konkrete Frage, die du beim Lesen oder Hören klären willst. Begründe kurz, worauf du die Vermutungen stützt.",
+                            targetObjectiveDe = "Vorwissen aktivieren und eine prüfbare Vorhersage formulieren, bevor die Quelle geöffnet wird.",
+                            sourceResourceTitle = discoverTitle,
+                            sourceResourceUrl = discoverUrl,
+                            sourceResourceId = discoverId
+                        )
+                    )
+                )
+            )
+        }
 
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
         val productionTask = adaptiveTask?.takeIf {
@@ -313,8 +384,8 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (selectedMission != null) {
-            val mission = selectedMission
+        if (listeningBeatMission != null) {
+            val mission = listeningBeatMission
             candidates.add(
                 DailySessionBeat(
                     id = "beat_auth_listening_${mission.id}_$stintOffset",
@@ -865,6 +936,22 @@ object StintSequenceOptimizer {
             topSelected.none { it.remediationPlan != null }
         ) {
             topSelected[topSelected.lastIndex] = remediationBeat
+        }
+
+        // Guaranteed Discover slot (§7.8): a source-grounded prediction must
+        // reach the queue whenever an anchor exists. It is the phase that
+        // activates prior knowledge; it never displaces remediation or the
+        // assessed production beat. The phase-loop sequencing later places it
+        // first regardless of cognitive interleaving.
+        val discoverBeat = adaptiveWeighted.firstOrNull { it.sessionPhase == SessionPhase.DISCOVER }
+        if (discoverBeat != null && topSelected.isNotEmpty() &&
+            topSelected.none { it.id == discoverBeat.id }
+        ) {
+            val replaceIdx = topSelected.indexOfLast {
+                it.remediationPlan == null && it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION
+            }
+            if (replaceIdx < 0) topSelected.add(0, discoverBeat)
+            else topSelected[replaceIdx] = discoverBeat
         }
 
         // --- STEP 3: Cognitive-Ergonomic Interleaving & Urgency Ordering ---
