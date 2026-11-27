@@ -45,3 +45,10 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Authentic content is connected to adaptive daily session planning/controller.
 - [ ] Source-grounded activities, resource validation, rights/access restrictions, and fallback paths are tested.
 - [ ] End-to-end resource → learner evidence → next daily-session adaptation is demonstrated for supported formats.
+
+## Immersive Media Experience Acceptance
+- [ ] Each resource type has a distinct, purpose-built premium reader/player experience, not generic web/player UI.
+- [ ] Actual rendered article/audio/video/transcript screens and transitions inspected on realistic screen sizes.
+- [ ] Controls, gestures, state feedback, playback/reading continuity, overlays and contextual vocabulary interactions verified.
+- [ ] Accessibility, responsiveness, motion, buffering/interruption/error states and source limitations verified as applicable.
+- [ ] Visual status reported honestly; "immersive" or "premium" is not claimed without inspected evidence.
