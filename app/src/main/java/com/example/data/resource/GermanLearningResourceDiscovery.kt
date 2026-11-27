@@ -108,6 +108,9 @@ data class GermanLearningResource(
     // fill it from og:image at fetch time. No licenceUrl/credit, no render.
     val imageUrl: String? = null,
     val imageCreditDe: String? = null,
+    /** Domain key into the shared hero photography (DomainHeroes.kt); renders
+     *  the full-bleed band on visual-first cards even without a network image. */
+    val heroDomain: String? = null,
     /** §12.5 verification lifecycle state; derived from origin + reachability. */
     val verificationState: ResourceVerificationState = ResourceVerificationState.from(origin)
 )
@@ -215,62 +218,72 @@ object GermanLearningResourceDiscovery {
             "easy-german", "Easy German", "https://www.youtube.com/@EasyGerman",
             GermanResourceFormat.VIDEO,
             "Authentische Gespräche, regionale Varianten und alltagsnahe Pragmatik.",
-            C1SkillDomain.LISTENING, C1SkillDomain.SPEAKING, C1SkillDomain.PRAGMATICS
+            C1SkillDomain.LISTENING, C1SkillDomain.SPEAKING, C1SkillDomain.PRAGMATICS,
+            heroDomain = "CULTURE_ARTS"
         ),
         curated(
             "arte", "ARTE", "https://www.arte.tv/de/",
             GermanResourceFormat.VIDEO,
             "Dokumentationen zu Kultur, Gesellschaft, Wissenschaft und Kunst.",
-            C1SkillDomain.LISTENING, C1SkillDomain.READING
+            C1SkillDomain.LISTENING, C1SkillDomain.READING,
+            heroDomain = "CULTURE_ARTS"
         ),
         curated(
             "zdf-terra-x", "ZDF / Terra X", "https://www.zdf.de/doku-wissen/terra-x-100",
             GermanResourceFormat.VIDEO,
             "Visuelle Erklärungen zu Wissenschaft, Geschichte und Zusammenhängen.",
-            C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY, C1SkillDomain.READING
+            C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY, C1SkillDomain.READING,
+            heroDomain = "SCIENCE_TECHNOLOGY"
         ),
         curated(
             "zeit-magazin", "ZEITmagazin", "https://www.zeit.de/zeit-magazin/index",
             GermanResourceFormat.VISUAL_MAGAZINE,
             "Visueller Journalismus, Kultur und längere Lesestücke; teilweise kostenpflichtig.",
             C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS,
-            access = "Ein Teil der Beiträge ist kostenpflichtig"
+            access = "Ein Teil der Beiträge ist kostenpflichtig",
+            heroDomain = "POLITICS_SOCIETY"
         ),
         curated(
             "dlf", "Deutschlandfunk", "https://www.deutschlandfunk.de/",
             GermanResourceFormat.PODCAST,
             "Interviews, Hintergrund und differenzierte Debatten auf anspruchsvollem Sprachniveau.",
-            C1SkillDomain.LISTENING, C1SkillDomain.READING, C1SkillDomain.PRAGMATICS
+            C1SkillDomain.LISTENING, C1SkillDomain.READING, C1SkillDomain.PRAGMATICS,
+            heroDomain = "ACADEMIC_RESEARCH"
         ),
         curated(
             "dw-lernen", "DW Deutsch Lernen", "https://learngerman.dw.com/de/",
             GermanResourceFormat.LEARNING_REFERENCE,
             "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
-            C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY
+            C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY,
+            heroDomain = "PSYCHOLOGY_SOCIETY"
         ),
         curated(
             "grammis", "IDS grammis", "https://grammis.ids-mannheim.de/",
             GermanResourceFormat.LEARNING_REFERENCE,
             "Wissenschaftlich fundierte Grammatikbeschreibungen des Deutschen.",
-            C1SkillDomain.GRAMMAR, C1SkillDomain.WRITING
+            C1SkillDomain.GRAMMAR, C1SkillDomain.WRITING,
+            heroDomain = "LEGAL_ADMINISTRATIVE"
         ),
         curated(
             "duden", "Duden", "https://www.duden.de/",
             GermanResourceFormat.LEARNING_REFERENCE,
             "Rechtschreibung, Wortbedeutungen und Gebrauchshinweise.",
-            C1SkillDomain.VOCABULARY, C1SkillDomain.WRITING
+            C1SkillDomain.VOCABULARY, C1SkillDomain.WRITING,
+            heroDomain = "LEGAL_ADMINISTRATIVE"
         ),
         curated(
             "fluter", "fluter / bpb", "https://www.fluter.de/",
             GermanResourceFormat.VISUAL_MAGAZINE,
             "Kostenfreie junge Perspektiven auf Politik, Gesellschaft und Kultur.",
-            C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS
+            C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS,
+            heroDomain = "ENVIRONMENT_URBAN"
         ),
         curated(
             "nachrichtenleicht", "Nachrichtenleicht", "https://www.nachrichtenleicht.de/",
             GermanResourceFormat.ARTICLE,
             "Nachrichten in vereinfachter Sprache als zusätzliche Hör-/Lese-Stütze.",
-            C1SkillDomain.READING, C1SkillDomain.LISTENING
+            C1SkillDomain.READING, C1SkillDomain.LISTENING,
+            heroDomain = "BUSINESS_CORPORATE"
         )
     )
 
@@ -298,7 +311,15 @@ object GermanLearningResourceDiscovery {
     fun sourceAttributions(context: Context?): List<SourceAttribution> {
         val (feeds, curated) = sources(context)
         return feeds.map {
-            SourceAttribution(name = it.name, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = null, url = null)
+            // Feeds had no url at all, so their rows could never be opened in the app.
+            // The provider site is the honest target: it is the source of the feed.
+            SourceAttribution(
+                name = it.name,
+                roleDe = it.roleDe,
+                accessNoteDe = it.accessNoteDe,
+                licenceUrl = null,
+                url = it.allowedHosts.firstOrNull()?.let { host -> "https://$host" }
+            )
         } + curated.map {
             SourceAttribution(name = it.title, roleDe = it.roleDe, accessNoteDe = it.accessNoteDe, licenceUrl = it.licenceUrl, url = it.url)
         }
@@ -716,7 +737,8 @@ object GermanLearningResourceDiscovery {
         format: GermanResourceFormat,
         summary: String,
         vararg skills: C1SkillDomain,
-        access: String = "Kostenfreie Ressourcen verfügbar"
+        access: String = "Kostenfreie Ressourcen verfügbar",
+        heroDomain: String? = null
     ) = GermanLearningResource(
         id = id,
         title = source,
@@ -726,7 +748,8 @@ object GermanLearningResourceDiscovery {
         summaryDe = summary,
         publishedAt = null,
         relatedSkills = skills.toSet(),
-        accessNoteDe = access
+        accessNoteDe = access,
+        heroDomain = heroDomain
     )
 
     private val stopWords = setOf(

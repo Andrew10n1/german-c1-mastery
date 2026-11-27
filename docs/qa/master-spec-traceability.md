@@ -1,11 +1,15 @@
-# Master-spec traceability (reconciled 26 Nov 2026)
+# Master-spec traceability (reconciled 26 Nov 2026; updated 27 Nov 2026)
 
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
-Rows retain their evidence dates; unmentioned rows are not newly verified. Current
-last recorded baseline before the current PR follow-up: `:app:testDebugUnitTest` = 746 tests,
-0 failures, 0 errors, 74 skipped (26 Nov 2026). This is historical evidence, not a run of
-current branch head `feat/universal-platform-hardening`. Statuses:
+Rows retain their evidence dates; unmentioned rows are not newly verified.
+
+**Last status (27 Nov 2026):** latest recorded baseline `:app:testDebugUnitTest` =
+157 classes, 915 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `9659fd4`).
+The §47.7 section at the bottom of this file describes the Coach-hub batch that is still
+**uncommitted** on top of `9659fd4`; its numbers (912 tests) reflect the tree at the time it
+was written, not the later head. Older rows below were verified against earlier commits and
+are historical evidence for those exact states. Statuses:
 
 - **VERIFIED** — implemented and proven by a named check (CI suite, emulator run, inspected artifact).
 - **IMPLEMENTED** — exists in code; proof pending or partial.
@@ -600,3 +604,17 @@ Update rule: each row names the code path that proves it; on-device visual verif
 - **Tests:** new `TierGateRegressionTest` (streaks 0-3, high-mastery/no-streak, speed
   invariance, one-tier cap, scored grid); `StrategyModePolicyTest` updated to the
   recalibrated semantics + 5 new cases.
+
+### 27 Nov 2026 — §47.7 Coach hub gaps closed
+
+- **Lernprofil (spec: "what the coach knows → evidence → confidence → what is being trained",
+  ten dimensions):** `CoachHubScreen` renders all four parts per dimension through
+  `SessionPriorityPlanner.evidenceLineDe` / `trainingLineDe`; `C1SkillDomain.COLLOCATIONS`
+  supplies the tenth dimension. Unrated dimensions are named, never zero-filled.
+- **Lernplan (spec: "priorities for the next 3 sessions — flexible priorities, not fixed
+  appointments"):** `SessionPriorityPlanner.nextThree` builds exactly three priorities from
+  evidence; five-day paths are labelled "THEMENPFADE" and no longer sit under the plan heading.
+- **Coach priority (spec: priority with "Warum das wichtig ist"):** `SessionPriorityPlanner
+  .currentPriority` feeds the Gespräch card's "WARUM DAS WICHTIG IST" block.
+- **Tests:** `SessionPriorityPlannerTest` (13), `LernprofilEvidenceTest` (6); full suite
+  154 classes / 912 tests / 0 failures / 0 errors.

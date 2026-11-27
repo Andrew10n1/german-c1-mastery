@@ -1,5 +1,10 @@
 # FUNino Pilot (`s4-argument`): Remediation & Work-Package Reconciliation
 
+> **Last status (27 Nov 2026):** this is a historical reconciliation against head `5315b61` on
+> `review/funino-remediation`; it does not describe current `main` (@ `9659fd4`). All work
+> packages listed here have since landed on `main`; see `docs/README.md` → Current state for
+> the up-to-date engine/UI status.
+
 - **Base Repository & Commit:** `Andrew10n1/german-c1-mastery`, branch `review/funino-remediation`, head `5315b61`
 - **Scope Covered:** Pilot unit `s4-argument` subtasks for `#10`, `#13`, `#18`, `#20`, `#25`, `#29`, plus approved cross-unit `clausePuzzle.tiles` pre-shuffle across 27 additional decks (`s0-profile`..`s6-checkpoint`).
 - **Hard Boundaries Preserved:** Zero edits to `SessionPlayerScreen.kt`, `VisualSessionBeat.kt`, `domain/engine/*`, `.github/workflows/*`, Gradle/signing files, Room database schema, or `DesignSystem.kt`. All existing `testTag` values preserved; all AI-assisted output remains labeled `"KI-generiert"`.

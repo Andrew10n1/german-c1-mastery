@@ -346,6 +346,7 @@ fun C1SkillDomain.exitCompetencyLabelDe(): String = when (this) {
     C1SkillDomain.VOCABULARY -> "Kollokationen und feste Wendungen treffsicher einsetzen"
     C1SkillDomain.PRAGMATICS -> "Ton, Register und Höflichkeitsstrategien situationsgerecht wählen"
     C1SkillDomain.TRANSFER -> "Gelerntes verzögert und in neuen Kontexten anwenden"
+    C1SkillDomain.COLLOCATIONS -> "Feste Wortverbindungen treffsicher und registergerecht kombinieren"
     C1SkillDomain.RETENTION -> "Inhalte nach Tagen noch zuverlässig abrufen"
 }
 

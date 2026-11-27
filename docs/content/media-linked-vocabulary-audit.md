@@ -1,6 +1,8 @@
 # Media-Linked Vocabulary Audit
 
-**Date:** 26 Nov 2026 (updated from 25 Nov audit)
+**Date:** 26 Nov 2026 (updated from 25 Nov audit). Last status: 27 Nov 2026 — unchanged since
+this audit; no curriculum media or vocabulary content was modified in the 27 Nov engine/visual
+work.
 **Scope:** All 36 curriculum units  
 **Purpose:** Record reviewed media vocabulary coverage and distinguish content grounding from playable-media coverage.
 

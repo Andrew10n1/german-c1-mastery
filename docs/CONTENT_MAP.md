@@ -1,5 +1,11 @@
 # Content map (source-read; existence vs connection vs pedagogical integration)
 
+> **Last status (27 Nov 2026):** no curriculum content changed since this map was written;
+> the bundle still holds 46 units / 46 decks / 46 listening entries as described below.
+> The 27 Nov work was engine calibration, reliability, diagnostics and visuals
+> (see `docs/README.md` → Current state); the §47.7 Coach-hub and photography batch is
+> uncommitted on `main` @ `9659fd4`.
+
 | Leg | Exists | In the unit session | Notes |
 |---|---|---|---|
 | Visual lesson deck | 46 programmatic unit decks (assets/c1_repo_bundle.json, visualLessonDecks) | Yes, opens each unit beat | Each deck now structurally contains 3 ordered teaching steps, 6 context transformations, a prompted micro-check, a clause puzzle and a before/diagnosis/after correction. The source-level sweep found and fixed a blank micro-check prompt in s2-psy-attention. These structural checks do not prove conceptual clarity, German correctness or rendered visual quality; a teacher/device review is still open. No bundled infographic images. |

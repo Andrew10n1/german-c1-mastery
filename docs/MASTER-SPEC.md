@@ -1,5 +1,11 @@
 # Ä German C1 Mastery — Master Specification (requirements baseline)
 
+> **Last status (27 Nov 2026):** this file is the requirements baseline and is not edited per
+> commit. Implementation status against it is tracked in
+> [qa/master-spec-traceability.md](qa/master-spec-traceability.md) (reconciled 26 Nov, updated
+> 27 Nov) and summarised in [README.md](README.md) → Current state; the §47.7 Coach-hub and
+> photography batch is uncommitted on `main` @ `9659fd4` as of this date.
+
 Source: owner, WhatsApp, 23 November 2026 ("Then compare against this requirements ... Update documentation in the repo ... This the new standard").
 
 **Revision — 24 November 2026 (§47, owner instruction, added by Instinct):** full UX & visual redesign. It sets the definitive navigation to HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL and supersedes earlier navigation requirements. **Owner decision — 25 November 2026:** the product is dark-only; §47.13's light-mode requirement is descoped. The 25 Nov decision supersedes the 24 Nov light-mode wording; the four dark accent themes remain.

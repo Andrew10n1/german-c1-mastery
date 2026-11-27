@@ -1,5 +1,9 @@
 # Curriculum content pipeline
 
+> **Last status (27 Nov 2026):** the pipeline below is unchanged — no curriculum content was
+> modified in the 27 Nov work. The §47.7 Coach-hub change adds one new *skill domain*
+> (`C1SkillDomain.COLLOCATIONS`) for UI presentation; the underlying content bundle is the same.
+
 ## Runtime loading
 
 Source paths below are relative to `app/src/main/java/com/example/`; asset paths are relative to `app/src/main/assets/`.

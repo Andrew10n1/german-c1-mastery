@@ -69,6 +69,7 @@ enum class C1SkillDomain(val id: String, val labelDe: String) {
     VOCABULARY("VOCABULARY", "Wortschatz"),
     PRAGMATICS("PRAGMATICS", "Pragmatik"),
     TRANSFER("TRANSFER", "Transfer"),
+    COLLOCATIONS("COLLOCATIONS", "Kollokationen"),
     RETENTION("RETENTION", "Verzögerter Abruf");
 
     companion object {

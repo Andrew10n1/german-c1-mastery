@@ -280,6 +280,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Bedeutung, Rektion und Register der schwächsten Kollokation im Kontext sicher abrufen."
             C1SkillDomain.PRAGMATICS -> "Intention, Register und Gesprächswirkung in einer kontextgebundenen Reaktion passend steuern."
             C1SkillDomain.TRANSFER -> "Die geübte Sprachhandlung in einen neuen, nicht eingeübten Kontext übertragen."
+            C1SkillDomain.COLLOCATIONS -> "Feste Wortverbindungen in Bedeutung, Rektion und Register sicher kombinieren."
             C1SkillDomain.RETENTION -> "Bekannte Kollokationen nach zeitlichem Abstand ohne Hinweis zuverlässig abrufen."
         }
         val dimensionTarget = focus.weakestDimension?.let { dimension ->
@@ -297,6 +298,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Vervollständige eine neue Kollokation und formuliere damit einen eigenen Satz im passenden Register."
             C1SkillDomain.PRAGMATICS -> "Reagiere auf einen Gegenimpuls; signalisiere zuerst Verständnis und formuliere dann eine passende Nuance."
             C1SkillDomain.TRANSFER -> "Bearbeite eine neue Situation mit veränderter Rolle und Zielsetzung, ohne die Übungsformulierung zu übernehmen."
+            C1SkillDomain.COLLOCATIONS -> "Vervollständige zwei neue Kollokationen und setze sie in je einem eigenen C1-Satz ein."
             C1SkillDomain.RETENTION -> "Rufe die Bedeutung und Rektion einer bekannten Kollokation ohne Karte oder Hinweis ab."
         }
         val targetedConstraint = if (dimensionTarget == null) constraint else {
@@ -316,6 +318,7 @@ object AdaptiveRemediationPlanner {
             C1SkillDomain.VOCABULARY -> "Nach mindestens 24 Stunden die Kollokation in einem neuen Registerkontext produktiv verwenden."
             C1SkillDomain.PRAGMATICS -> "Nach mindestens 24 Stunden auf einen neuen Gesprächsgegenstand mit derselben kommunikativen Funktion reagieren."
             C1SkillDomain.TRANSFER -> "Nach mindestens 24 Stunden die Sprachhandlung in einer neuen Rolle ohne Vorentlastung zeigen."
+            C1SkillDomain.COLLOCATIONS -> "Nach mindestens 24 Stunden dieselbe Kollokation in einem neuen Registerkontext produzieren."
             C1SkillDomain.RETENTION -> "Nach mindestens 48 Stunden dieselbe Kollokation in einem neuen Beispielsatz abrufen."
         }
         val change = focus.recentChangePoints?.let { " · letzte Veränderung ${if (it >= 0) "+" else ""}$it Punkte" }.orEmpty()
@@ -398,6 +401,7 @@ object AdaptiveRemediationPlanner {
         C1SkillDomain.VOCABULARY -> C1Pillar.NOMEN_VERB
         C1SkillDomain.PRAGMATICS -> C1Pillar.MODALPARTIKELN
         C1SkillDomain.TRANSFER -> C1Pillar.RHETORIK
+        C1SkillDomain.COLLOCATIONS -> C1Pillar.NOMEN_VERB
         C1SkillDomain.RETENTION -> C1Pillar.NOMEN_VERB
     }
 

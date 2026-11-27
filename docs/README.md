@@ -8,11 +8,25 @@ This folder is organized by the app's major product and engineering areas. Start
 - [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026; suite baseline 746 tests / 0 failures).
 - [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
 
-## Current state (26 Nov 2026)
+## Current state (27 Nov 2026)
 
-- 46 curriculum units (28 core + 18 expansion), 46 visual lesson decks, 46 listening episodes — every episode with a reviewed transcript, key terms and a live-verified direct audio URL.
-- 53 exam writing prompts, 750 collocations in 10 domains, 10 discussion tracks, roleplay branch scenes in the story player, German TTS on all unit dialogues, and `c1_curriculum_map.json` pinning every unit to C1 grammar topics, language functions and a can-do statement.
-- Engine (26 Nov, late): measured **placement quiz** seeds per-pillar mastery and gates the first run; **content trust gating** filters unprovenanced readings/listening out of the selection path; **phase budgets** from the daily-session planner now cut over-budget phases in play order (stable EVPM filter). See [the change note](changes/2026-11-26-placement-trust-phase-budgets.md).
+Repo status: `main` @ `9659fd4`, in sync with GitHub `origin/main`; the §47.7 Coach-hub and
+photography batch (DomainHeroes, CoachHubScreen, ExploreScreen, TodayJourney, SpeakHomeScreen,
+SessionPriorityPlanner + tests) is **uncommitted on top of it**. Latest full suite:
+`:app:testDebugUnitTest` = **157 classes, 915 tests, 0 failures, 0 errors, 79 skipped**
+(27 Nov 2026). Releases **v1.2.4** and **v1.2.5** are published on GitHub Releases with an
+R8-minified, upload-key-signed `app-release.apk` (12.8 MB; keystore generated 27 Nov 2026,
+stored outside the repo).
+
+- Content: 46 curriculum units (28 core + 18 expansion), 46 visual lesson decks, 46 listening episodes — every episode with a reviewed transcript, key terms and a live-verified direct audio URL.
+- Content: 53 exam writing prompts, 750 collocations in 10 domains, 10 discussion tracks, roleplay branch scenes in the story player, German TTS on all unit dialogues, and `c1_curriculum_map.json` pinning every unit to C1 grammar topics, language functions and a can-do statement.
+- Engine (26 Nov): measured **placement quiz** seeds per-pillar mastery; **content trust gating** filters unprovenanced readings/listening out of the selection path; **phase budgets** cut over-budget phases in play order. See [the change note](changes/2026-11-26-placement-trust-phase-budgets.md).
+- Engine (27 Nov): **ultra-precision calibration batch** `a39b898` (per-item IRT with fitted discriminations, likelihood mastery updates, Fisher-information probe selection, personal RT baseline, CUSUM drift detection, EVPM v2, learned gap weights, per-archetype difficulty — `PrecisionCalibration.kt`); the **3-answer tier gate** is enforced on every promotion path including the `adaptedTier` fallback, with regression tests (`205ead4`); **reliability pass** `8be3e7c` (main-thread `runBlocking` removed, StrictMode in debug, AI-eval retry keeps the draft, migration 21→23 preservation test); scored-evidence simulation test scale fixed (`d3fe12e`).
+- Diagnostics: the session-start crash reported on v1.2.4 was root-caused (`onReady` skipped on warm-up timeout / early-return paths) and fixed in `d8aa421` (every path opens the session; 8 s overall warm-up timeout) plus `9659fd4` (diagnostics export now includes the crash report text and a `session_screen_shown` checkpoint). **v1.2.5 ships the fix**; on-device confirmation on the user's phone is still pending.
+- Visuals: **Focus Stage immersion batches 1–2** (`5ef748c`, `04564c5`) — scene stages behind session beats, stage sounds with paired haptics and mute, coach debrief skill bars, waveform hero, anchor morph, glass backdrop, launch frame, drop-cap reader, draw-on weekly chart, themed empty states, two-column stage, reduced-motion support; rendered and inspected via Robolectric shot tests (`FocusStageVisualShotTest`).
+- Photography (uncommitted batch): `DomainHeroes.kt` maps the 8 shipped hero photos to domains; Entdecken cards render full-bleed topic photography under the editorial headline, Heute leads with one visual session cover, Üben scenario cards carry their context artwork, Top-Thema opens with a full-bleed band.
+- §47.7 Coach hub (uncommitted batch): Lernprofil rows show knowledge → evidence → confidence → training over **ten** dimensions (`COLLOCATIONS` added); Lernplan shows the next 3 session priorities from `SessionPriorityPlanner`; the coach priority carries "Warum das wichtig ist".
+- Still open: `:macrobenchmark:assembleBenchmark` R8 gate; every `PENDING-DEVICE` row in [the device checklist](qa/device-checklist.md) (only one bounded phone run, 25 Nov 2026, on build 1.2.3 — it predates all of the above); a second device pass on the v1.2.5 build.
 
 ## Guides
 

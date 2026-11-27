@@ -1,5 +1,13 @@
 # German C1 Mastery QA Programme
 
+> **Last status (27 Nov 2026):** unit/integration suite green — `:app:testDebugUnitTest`
+> 157 classes, 915 tests, 0 failures, 0 errors, 79 skipped (screenshot-workflow tests).
+> Robolectric visual shot tests render and are inspected (`FocusStageVisualShotTest`,
+> `DomainHeroShotTest`, `DomainHeroWideShotTest`, `QuellenKarteShotTest`). Still not covered:
+> any on-device pass newer than the 25 Nov run on build 1.2.3 (releases v1.2.4/v1.2.5 are
+> unsigned-keystore-signed, installable, but untested on hardware), `connectedDebugAndroidTest`,
+> and Macrobenchmark (R8 gate still failing).
+
 ## Scope
 
 Operational failure triage and bounded AI-assisted repair are defined in [RELIABILITY_SYSTEM.md](RELIABILITY_SYSTEM.md). CI workflows preserve Gradle logs and emit diagnostic JSON/Markdown plus an investigation prompt; classification is heuristic and is not root-cause proof.

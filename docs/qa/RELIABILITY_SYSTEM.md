@@ -1,5 +1,11 @@
 # Engineering Reliability System
 
+> **Last status (27 Nov 2026):** the pipeline below is live: the Diagnose export the user can
+> trigger in-app now includes the crash report text plus a `session_screen_shown` checkpoint
+> (`9659fd4`) — it was exactly this export that localized the v1.2.4 session-start crash, which
+> is fixed in `d8aa421` and shipped in release v1.2.5. Main-thread `runBlocking` sites are gone
+> and StrictMode runs in debug (`8be3e7c`).
+
 ## Objective
 Minimize manual debugging by turning failures into evidence-rich reports and safely verified repairs. No system can guarantee zero defects.
 

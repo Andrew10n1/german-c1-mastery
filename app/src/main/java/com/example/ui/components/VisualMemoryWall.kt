@@ -114,6 +114,11 @@ private fun MemoryToken(
                     drawLine(accent, Offset(w * 0.3f, h * 0.4f), Offset(w * 0.3f, h * 0.6f), strokeWidth = stroke.width)
                     drawLine(accent, Offset(w * 0.7f, h * 0.4f), Offset(w * 0.7f, h * 0.6f), strokeWidth = stroke.width)
                 }
+                C1SkillDomain.COLLOCATIONS -> { // bound word pair
+                    drawLine(accent.copy(alpha = 0.4f + 0.4f * strength), Offset(w * 0.22f, h * 0.5f), Offset(w * 0.78f, h * 0.5f), strokeWidth = stroke.width)
+                    drawCircle(accent, radius = 4.dp.toPx() * (0.5f + strength), center = Offset(w * 0.22f, h * 0.5f))
+                    drawCircle(accent.copy(alpha = 0.35f + 0.5f * strength), radius = 4.dp.toPx() * (0.5f + strength), center = Offset(w * 0.78f, h * 0.5f))
+                }
                 C1SkillDomain.RETENTION -> { // delayed recall loop
                     drawArc(accent.copy(alpha = 0.3f + 0.6f * strength), startAngle = -60f, sweepAngle = 300f, useCenter = false, style = stroke)
                     drawCircle(accent, radius = 4.dp.toPx(), center = Offset(w * 0.5f + w * 0.28f * cos(Math.toRadians(-60.0)).toFloat(), h * 0.5f + h * 0.28f * sin(Math.toRadians(-60.0)).toFloat()))

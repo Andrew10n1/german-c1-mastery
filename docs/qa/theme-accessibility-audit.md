@@ -1,5 +1,11 @@
 # Theme accessibility audit (§28.6)
 
+> **Last status (27 Nov 2026):** no palette or accent colour has changed since this audit; the
+> contrast findings below still apply. New UI since the audit (photo heroes with scrim overlays,
+> amber badges on photography) got contrast fixes in the uncommitted batch — credit-chip contrast
+> on bright photos and no doubled "Bild: Foto:" prefix — but no fresh WCAG pass has been run on
+> those composites.
+
 Audit date: 23 Nov 2026. Scope: the single dark palette in `ui/theme/Color.kt`
 (`appVibePalette()`) plus the four `AccentStyle` accents. WCAG 2.1 AA targets:
 4.5:1 for normal text, 3:1 for large text / UI components.

@@ -1,5 +1,10 @@
 # Learner data flow
 
+> **Last status (27 Nov 2026):** storage layout and backup/deletion behaviour below are
+> unchanged. New: the diagnostics export now includes the crash report text and a
+> `session_screen_shown` checkpoint (`9659fd4`); database migrations 21→23 have a preservation
+> regression test (`8be3e7c`); StrictMode is enabled in debug builds to catch main-thread I/O.
+
 ## Local storage
 
 - Room stores mastery priors, scored learning observations, session logs, SRS state, mistakes, generated lessons, assessment results, decision records, and migration history in `german_c1_diagnostic.db`.

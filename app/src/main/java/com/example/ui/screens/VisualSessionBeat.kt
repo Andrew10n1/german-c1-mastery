@@ -112,6 +112,7 @@ import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
+import com.example.ui.components.VisualMediationFunnelCard
 import com.example.ui.components.VisualMemoryCard
 import com.example.ui.components.VisualConceptInfographic
 import com.example.domain.model.VisualDiagramType
@@ -1935,6 +1936,13 @@ private fun renderVisualSituationBeat(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            VisualMediationFunnelCard(
+                mediationType = med.mediationType.ifBlank { "Sprachmittlung" },
+                title = med.title,
+                sourceMaterial = med.sourceMaterial,
+                recipientContext = med.recipientContext,
+                pitfalls = med.criticalPitfallsToAvoid
+            )
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -1945,8 +1953,12 @@ private fun renderVisualSituationBeat(
                     modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text("SPRACHMITTLUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(med.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    if (med.cefrDescriptor.isNotBlank()) {
+                        Text("CEFR-BESCHREIBER: ${med.cefrDescriptor}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
+                    if (med.targetRegister != "neutral") {
+                        Text("REGISTER: ${med.targetRegister}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
                     Text(med.sourceMaterial, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text("Adressat: ${med.recipientContext}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
 

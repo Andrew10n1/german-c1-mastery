@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ContentAssetPipeline
 import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.engine.LearnerEvidenceEngine
+import com.example.domain.engine.SessionPriorityPlanner
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.ds.DsCard
@@ -183,27 +184,49 @@ fun CoachHubScreen(
             CoachSection.PROFIL -> {
                 DsCard {
                     DsSectionHeader(title = "DEIN LERNPROFIL")
-                    if (skillEvidence.isEmpty()) {
+                    // summarize() always returns one row per skill, so an empty list is rare;
+                    // a fresh learner is "no assessed skill yet", not nine empty bars.
+                    if (skillEvidence.isEmpty() || skillEvidence.none { it.assessmentCount > 0 }) {
                         Text("Noch keine belastbaren Daten. Profil und Einschätzungen entstehen aus bewerteten Antworten.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     } else {
+                        // §47.7: what the coach knows → evidence → confidence → what is being trained.
                         skillEvidence.forEach { skill ->
                             val score = skill.latestScorePercent
+                            val rated = skill.assessmentCount > 0 && score != null
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(skill.skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                                    score?.let {
-                                        Text("$it%", style = MaterialTheme.typography.labelMedium,
+                                    if (rated) {
+                                        Text("$score%", style = MaterialTheme.typography.labelMedium,
                                             color = palette.accentFor(DsMood.PRIMARY))
+                                    } else {
+                                        Text("noch keine Daten", style = MaterialTheme.typography.labelSmall,
+                                            color = palette.textSecondary)
                                     }
                                 }
-                                DsLinearProgress(
-                                    progress = (score ?: 0) / 100f,
-                                    mood = if ((score ?: 0) >= 70) DsMood.SUCCESS else DsMood.PRIMARY,
-                                    modifier = Modifier.fillMaxWidth()
+                                if (rated) {
+                                    DsLinearProgress(
+                                        progress = (score ?: 0) / 100f,
+                                        mood = if ((score ?: 0) >= 70) DsMood.SUCCESS else DsMood.PRIMARY,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                                Text(
+                                    SessionPriorityPlanner.evidenceLineDe(skill),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
                                 )
+                                val training = SessionPriorityPlanner.trainingLineDe(skill)
+                                if (training.isNotEmpty()) {
+                                    Text(
+                                        training,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary
+                                    )
+                                }
                             }
                         }
                     }
@@ -314,14 +337,26 @@ fun CoachHubScreen(
                 }
             }
             CoachSection.PLAN -> {
-                DsCard {
-                    DsSectionHeader(title = "DEIN LERNPLAN")
-                    val titles = adaptation?.nextStintPreviewTitles.orEmpty()
-                    if (titles.isEmpty()) {
-                        Text("Der Plan entsteht aus deinen letzten Ergebnissen. Starte eine Session, um Prioritäten zu sehen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                    } else {
-                        titles.take(3).forEachIndexed { index, title ->
-                            Text("${index + 1}. $title", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                // §47.7: transparent adaptive priorities for the next 3 sessions.
+                DsCard(modifier = Modifier.testTag("next_sessions_card")) {
+                    DsSectionHeader(title = "NÄCHSTE 3 SESSIONS")
+                    val priorities = com.example.domain.engine.SessionPriorityPlanner.nextThree(
+                        evidence = skillEvidence,
+                        currentPriorityDe = currentPriorityDe,
+                        upcomingTitles = adaptation?.nextStintPreviewTitles.orEmpty()
+                    )
+                    priorities.forEachIndexed { index, priority ->
+                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                            Text(
+                                "${index + 1}. ${priority.titleDe}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                priority.whyDe,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
                         }
                     }
                     Text("Das sind Prioritäten, keine festen Termine – du kannst den Plan jederzeit anpassen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -346,7 +381,16 @@ fun CoachHubScreen(
                         }
                     }
                 }
-                // Feature review #5: short completable workplace-themed paths.
+                // Feature review #5: short completable workplace-themed paths — they run beside
+                // the 3-session plan above, so they are labelled as paths, not as the plan.
+                DsCard(modifier = Modifier.testTag("themenpfade_card")) {
+                    DsSectionHeader(title = "THEMENPFADE")
+                    Text(
+                        "Fünf-Tage-Pfade zu einem Thema. Sie laufen neben deinem Plan und ändern seine Prioritäten nicht.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
                 com.example.domain.engine.ThemedMiniPathCatalog.paths.forEach { path ->
                     com.example.ui.components.MiniPathCard(
                         path = path,
@@ -357,11 +401,19 @@ fun CoachHubScreen(
                 }
             }
             CoachSection.GESPRÄCH -> {
-                DsCard {
+                // §47.7: the coach home shows the current priority with a "Warum das wichtig ist" reason.
+                val priority = com.example.domain.engine.SessionPriorityPlanner.currentPriority(
+                    evidence = skillEvidence,
+                    currentPriorityDe = currentPriorityDe,
+                    upcomingTitles = adaptation?.nextStintPreviewTitles.orEmpty()
+                )
+                DsCard(modifier = Modifier.testTag("coach_priority_card")) {
                     DsSectionHeader(title = "GESPRÄCH MIT DEINEM COACH")
-                    if (currentPriorityDe.isNotBlank()) {
+                    if (priority != null) {
                         Text("AKTUELLE PRIORITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.PRIMARY))
-                        Text(currentPriorityDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Text(priority.titleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Text("WARUM DAS WICHTIG IST", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.PRIMARY))
+                        Text(priority.whyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
                     DsGlowButton(text = "Mit meinem Coach sprechen", onClick = onTalkToCoach, mood = DsMood.PRIMARY)
                 }

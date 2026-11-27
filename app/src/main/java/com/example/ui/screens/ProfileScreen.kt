@@ -223,7 +223,6 @@ fun ProfileScreen(
         run {
             val libraryAreas = listOf(
                 Triple("Wortschatz", "${savedWords.size} gespeichert", com.example.ui.icons.AppIcon.VOCABULARY),
-                Triple("Lesezeichen", "Artikel und Medien", com.example.ui.icons.AppIcon.PIN),
                 Triple("Verlauf", "Bearbeitete Inhalte", com.example.ui.icons.AppIcon.REPO),
                 Triple("Meine Notizen", "Eigene Notizen", com.example.ui.icons.AppIcon.WRITE),
                 Triple("Wiederholung", "Geplante Wiederholungen", com.example.ui.icons.AppIcon.SRS)
@@ -872,37 +871,8 @@ fun ProfileScreen(
             )
         }
 
-        DsCard(modifier = Modifier.testTag("settings_sources_licenses")) {
-            DsSectionHeader(title = "Quellen & Lizenzen")
-            Text(
-                text = "Deine Inhalte kommen direkt von deutschsprachigen Quellen — Artikel, Podcasts und Grafiken der jeweiligen Anbieter.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
-            Text(
-                text = "Bildmaterial ist das Originalbild des jeweiligen Beitrags: es wird direkt vom Anbieter geladen, immer mit „Bild: <Anbieter>“ ausgewiesen, und die Rechte bleiben beim Anbieter. Keine Stockfotos.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
-            val attributions = remember { GermanLearningResourceDiscovery.sourceAttributions(context) }
-            attributions.forEach { entry ->
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        entry.name,
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary
-                    )
-                    entry.roleDe?.let {
-                        Text(it, style = MaterialTheme.typography.labelSmall, color = palette.primaryAccent)
-                    }
-                    Text(
-                        entry.accessNoteDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                }
-            }
-        }
+        // Sources & licences moved to Entdecken (they are content, not settings) and are
+        // now tappable there; the static list here could not be opened at all.
 
         DsCard(modifier = Modifier.testTag("settings_diagnostics")) {
             DsSectionHeader(title = "Diagnose")

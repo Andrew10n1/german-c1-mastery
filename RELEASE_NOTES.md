@@ -1,5 +1,38 @@
 # German C1 Mastery — Release Notes
 
+> **Release status (27 Nov 2026):** published releases are **v1.2.4** and **v1.2.5**, both with
+> the signed `app-release.apk` attached on GitHub Releases. v1.2.5 contains the session-start
+> crash fix (`d8aa421`, `9659fd4`). The signing upload keystore was generated 27 Nov 2026 and
+> lives outside the repo — keep it safe; losing it ends update capability under this signing
+> identity. `app/build.gradle.kts` still reads versionName 1.2.3 / versionCode 7; bump it before
+> the next release tag. Everything below under "Unreleased" is committed-or-uncommitted work
+> newer than the last published APK.
+
+## Unreleased (27 Nov 2026, sixth batch)
+
+### Coach hub brought in line with MASTER-SPEC §47.7
+
+- **Lernprofil, four-part rows:** every dimension now states what the coach knows (score and
+  bar), the evidence (rated answers), the confidence (mean confidence, last measured) and what
+  is being trained (weakest dimension with its score, else the pillar, else "Grundlagen, bis
+  eine Lücke sichtbar wird"). Unrated dimensions say "noch keine Daten" instead of drawing an
+  empty track; when nothing is measured yet the card states that plainly.
+- **Tenth dimension:** `C1SkillDomain.COLLOCATIONS` ("Kollokationen") added, so the profile
+  covers the ten documented dimensions. Remediation objective/constraint/transfer text, pillar
+  mapping, exit competency label and the memory-wall glyph were extended for it.
+- **Lernplan, next 3 sessions:** the "DEIN LERNPLAN" card became "NÄCHSTE 3 SESSIONS", filled by
+  the new `SessionPriorityPlanner` from real evidence — queued steps from the last session
+  first, then the weakest measured skills, then the coach's standing priority, then named
+  starter skills when nothing is measured. The five-day workplace paths moved under their own
+  "THEMENPFADE" card so they cannot be read as the plan.
+- **Coach priority, why it matters:** the Gespräch card now shows "AKTUELLE PRIORITÄT" with a
+  "WARUM DAS WICHTIG IST" explanation taken from the same evidence chain.
+- **Tests:** new `SessionPriorityPlannerTest` (13 cases: ordering, 3-item cap, plan-first,
+  honest no-data fallbacks, evidence/confidence/recency wording, training line);
+  `LernprofilEvidenceTest` grown to 6 Robolectric cases covering the four-part row, the tenth
+  dimension, the 3-session plan, the separate paths card and the priority explanation. Full
+  suite: 154 classes, 912 tests, 0 failures.
+
 ## Unreleased (27 Nov 2026, fifth batch)
 
 ### Reliability, threading and data-integrity hardening

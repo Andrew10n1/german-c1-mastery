@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import com.example.ui.components.DomainHeroBand
 import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,6 +37,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,6 +70,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
+import com.example.ui.components.domainHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
@@ -332,7 +335,17 @@ fun ExploreScreen(
             // Featured
             if (featuredResource != null) {
                 item {
-                    DsHeroCard(mood = DsMood.PRIMARY) {
+                    DsHeroCard(mood = DsMood.PRIMARY, contentPadding = 0.dp) {
+                        // Rhythm: the featured story opens full-bleed — photo band
+                        // with the headline on it — before the list returns to cards.
+                        val featuredHero = domainHero(featuredResource.heroDomain)
+                        if (featuredHero != null) {
+                            DomainHeroBand(
+                                hero = featuredHero,
+                                title = featuredResource.title,
+                                height = 210.dp
+                            )
+                        } else {
                         TopicImageWithCredit(
                             imageUrl = featuredResource.imageUrl,
                             creditDe = featuredResource.imageCreditDe,
@@ -363,13 +376,18 @@ fun ExploreScreen(
                                 }
                             }
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        }
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                            modifier = Modifier.padding(horizontal = DsSpace.lg)
+                        ) {
                             DsPill(text = "Top-Thema", mood = DsMood.GOLD)
                             DsPill(
                                 text = "${featuredResource.sourceName} · ${featuredResource.format.displayLabel()}",
                                 mood = DsMood.NEUTRAL
                             )
                         }
+                        if (featuredHero == null) {
                         Text(
                             text = featuredResource.title,
                             style = DsArticleTitle,
@@ -377,22 +395,25 @@ fun ExploreScreen(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
+                        }
                         if (featuredResource.summaryDe.isNotBlank()) {
                             Text(
                                 text = featuredResource.summaryDe,
                                 style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp),
                                 color = palette.textSecondary,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = DsSpace.lg)
                             )
                         }
                         DsGlowButton(
                             text = if (featuredResource.preferOriginal) "Original öffnen" else "Lesen",
                             onClick = { openResource(featuredResource) },
-                            icon = AppIcon.READING
+                            icon = AppIcon.READING,
+                            modifier = Modifier.padding(horizontal = DsSpace.lg)
                         )
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg),
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             DsGhostAction(
@@ -523,6 +544,12 @@ fun ExploreScreen(
             // Visual-first loading: skeleton cards, not a bare spinner
             if (state.isLoading && resources.isEmpty()) {
                 items(3) { ExploreSkeletonCard() }
+            }
+
+            // Sources & licences: content, so they live with the content. Every row opens
+            // the provider (previously the list was static text and nothing could be opened).
+            item {
+                QuellenUndLizenzenCard(onOpen = { target -> uriHandler.openUri(target) })
             }
         }
     }
@@ -784,6 +811,29 @@ private fun ExploreStoryCard(
 ) {
     val mood = moodForFormat(resource.format)
     val accent = palette.accentFor(mood)
+    val hero = domainHero(resource.heroDomain)
+    // Visual-first card (26 Nov 2026): when the source carries a domain hero,
+    // the photograph becomes the full-bleed top band with the serif headline
+    // over it; the DsCard body keeps meta + summary as the dense text block.
+    if (hero != null) {
+        DsCard(onClick = onOpen, contentPadding = 0.dp) {
+            DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
+            Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
+                ExploreCardBody(
+                    resource = resource,
+                    palette = palette,
+                    mood = mood,
+                    saved = saved,
+                    isCompact = isCompact,
+                    withTitle = false,
+                    onToggleSave = onToggleSave,
+                    completed = completed,
+                    onToggleCompleted = onToggleCompleted
+                )
+            }
+        }
+        return
+    }
     DsCard(onClick = onOpen) {
         if (!isCompact) {
             // Topic image when the source provides one (with mandatory credit);
@@ -797,6 +847,36 @@ private fun ExploreStoryCard(
             // Redesign 26 Nov 2026 (Instinct): no icon-only art band when the source has no image;
             // the format icon in the meta row below is enough.
         }
+        ExploreCardBody(
+            resource = resource,
+            palette = palette,
+            mood = mood,
+            saved = saved,
+            isCompact = isCompact,
+            withTitle = true,
+            onToggleSave = onToggleSave,
+            completed = completed,
+            onToggleCompleted = onToggleCompleted
+        )
+    }
+}
+
+/** The text block under a card's image band: meta row, title, summary, skill
+ *  pills, reading time + save, complete action. Shared by the hero-card
+ *  layout (full-bleed band, title over photo) and the plain DsCard layout. */
+@Composable
+private fun ExploreCardBody(
+    resource: GermanLearningResource,
+    palette: VibePalette,
+    mood: DsMood,
+    saved: Boolean,
+    isCompact: Boolean,
+    withTitle: Boolean,
+    onToggleSave: () -> Unit,
+    completed: Boolean = false,
+    onToggleCompleted: () -> Unit = {}
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -813,13 +893,15 @@ private fun ExploreStoryCard(
             )
             OriginBadge(resource = resource, palette = palette)
         }
-        Text(
-            text = resource.title,
-            style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
-            color = palette.textPrimary,
-            maxLines = if (isCompact) 2 else 3,
-            overflow = TextOverflow.Ellipsis
-        )
+        if (withTitle) {
+            Text(
+                text = resource.title,
+                style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
+                color = palette.textPrimary,
+                maxLines = if (isCompact) 2 else 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
         if (resource.summaryDe.isNotBlank()) {
             Text(
                 text = resource.summaryDe,
@@ -1000,4 +1082,50 @@ private fun GermanResourceFormat.displayLabel(): String = when (this) {
     GermanResourceFormat.NEWS_ANALYSIS -> "ANALYSE"
     GermanResourceFormat.SCIENCE_TALK -> "WISSEN"
     GermanResourceFormat.LEARNING_REFERENCE -> "LERNWISSEN"
+}
+
+/**
+ * Sources & licences, moved out of Profil: they are content, so they belong on Entdecken,
+ * and each row opens the provider instead of being static text.
+ */
+@Composable
+internal fun QuellenUndLizenzenCard(onOpen: (String) -> Unit) {
+    val palette = LocalVibePalette.current
+    val currentContext = LocalContext.current
+    val attributions = remember {
+        com.example.data.resource.GermanLearningResourceDiscovery.sourceAttributions(currentContext)
+    }
+    DsCard {
+        DsSectionHeader(title = "QUELLEN & LIZENZEN")
+        Text(
+            text = "Deine Inhalte kommen direkt von deutschsprachigen Anbietern. Tippe eine Quelle an, um sie beim Anbieter zu öffnen.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+        attributions.forEach { entry ->
+            val target = entry.url ?: entry.licenceUrl
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = target != null) { target?.let(onOpen) }
+                    .padding(vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    entry.name,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("quelle_${entry.name}")
+                )
+                entry.roleDe?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = palette.primaryAccent)
+                }
+                Text(
+                    entry.accessNoteDe,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+    }
 }

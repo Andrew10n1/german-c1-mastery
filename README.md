@@ -6,6 +6,26 @@
 
 An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · Safran saffron · Zinnober vermilion · Lagune cyan).
 
+## Status (27 Nov 2026)
+
+- **Releases:** v1.2.4 and v1.2.5 are published on GitHub Releases with a signed, R8-minified
+  `app-release.apk` (12.8 MB). The upload keystore was generated on 27 Nov 2026 and must be kept
+  forever — it is stored outside the repository.
+- **Crash fixed:** the session-start crash reported on v1.2.4 (tap Start → app closes) was
+  root-caused and fixed in `d8aa421`: `onReady` now runs on every warm-up path, with an 8 s
+  overall timeout; `9659fd4` adds the crash report text and a `session_screen_shown` checkpoint
+  to the in-app Diagnose export. **v1.2.5 ships the fix.**
+- **Engine:** ultra-precision calibration batch (`a39b898` — per-item IRT, likelihood mastery
+  updates, Fisher-information probe selection, personal RT baseline, CUSUM drift, EVPM v2,
+  learned gap weights); the 3-answer tier gate is enforced on every promotion path (`205ead4`);
+  reliability pass (`8be3e7c`) removed main-thread blocking and added migration/crash tests.
+- **Visuals:** Focus Stage immersion batches (`5ef748c`, `04564c5`); photography-first surfaces
+  (Entdecken card heroes, Heute visual session cover, Üben scenario artwork) and the §47.7
+  Coach-hub compliance are **uncommitted on `main` @ `9659fd4`**.
+- **Verified:** `:app:testDebugUnitTest` = 157 classes, 915 tests, 0 failures, 0 errors,
+  79 skipped (27 Nov 2026). Not verified on hardware: no emulator/phone is attached to this
+  workspace; the only device run was 25 Nov on build 1.2.3.
+
 ## What's new (26 Nov 2026)
 
 ### Playable dialogues, listening loop, new lesson cards
@@ -28,7 +48,8 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ### Media and immersive reading (v1.6 content sources)
 - Explore and the daily session fetch live content from tagesschau and Deutschlandfunk news RSS plus the existing DW/DLF/SWR/Quarks/bpb/ZDF catalog
 - Article reader upgraded: immersive reader mode, sentence translation + TTS in the word sheet, transcript auto-follow; tap-vocab gives the AI translation of the word **in its sentence**, not just the lemma
-- Build: 746 unit tests pass (0 failures, 74 skipped)
+- Build: 915 unit tests pass (0 failures, 0 errors, 79 skipped) — updated 27 Nov 2026 from
+  746 tests (74 skipped) at the time this 26 Nov section was written
 - AI evaluation dataset: all 110 benchmark + 12 seed cases carry a German-C1 review verdict
   (97 + 12 agree; 13 contested cases flagged in `docs/qa/ai-evaluation-cases.json` for
   correction before evaluator-accuracy claims)

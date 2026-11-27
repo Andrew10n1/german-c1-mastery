@@ -1,5 +1,9 @@
 # German C1 content audit
 
+> **Note (27 Nov 2026):** still historical — the bundle counts below are the 21 Nov baseline.
+> Nothing in the content bundle changed since; the current source-read state is 46 units /
+> 46 decks / 46 listening entries (see `docs/CONTENT_MAP.md`).
+
 > **Note (23 Nov 2026):** this is the baseline audit from 21 Nov. For the current, source-read
 > audit of all 36 units, domain skew, 16 grammar topics and skill/media integration, see
 > [Content overhaul audit](content-overhaul-audit.md) (Workstream 01). Where counts differ, that

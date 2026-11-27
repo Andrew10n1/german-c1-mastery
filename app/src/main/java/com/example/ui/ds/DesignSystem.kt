@@ -311,6 +311,8 @@ fun DsHeroCard(
     @DrawableRes topArt: Int? = null,
     /** Optional anchor key: when set, the art band is graded into that anchor's duotone. */
     anchorKey: String? = null,
+    /** Zero when the content starts with its own full-bleed band. */
+    contentPadding: Dp = DsSpace.xl,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -372,7 +374,7 @@ fun DsHeroCard(
             )
         }
         Column(
-            modifier = Modifier.padding(DsSpace.xl),
+            modifier = Modifier.padding(contentPadding),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md),
             content = content
         )

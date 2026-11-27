@@ -2,6 +2,22 @@
 
 **Status: PARTIAL-DEVICE.** A bounded automated run was completed on one physical phone on 25 Nov 2026. Manual checks below remain pending unless explicitly noted.
 
+## Workspace verification status — 27 Nov 2026
+
+- Latest full suite: `:app:testDebugUnitTest` = 157 classes, 915 tests, 0 failures, 0 errors,
+  79 skipped (27 Nov 2026, `main` @ `9659fd4`). The older 769-test figure below is the 26 Nov state.
+- Releases **v1.2.4** and **v1.2.5** are published on GitHub Releases with a signed, R8-minified
+  `app-release.apk` (12.8 MB, upload keystore generated 27 Nov 2026). **v1.2.5 contains the fix
+  for the session-start crash** the user hit on v1.2.4 (`d8aa421`: `onReady` runs on every path;
+  8 s overall warm-up timeout; `9659fd4`: diagnostics export includes the crash report text and
+  a `session_screen_shown` checkpoint).
+- The device rows below were last exercised on build 1.2.3 on 25 Nov and therefore predate the
+  entire 27 Nov engine/visual work. A new device pass on the v1.2.5 build — especially
+  Start-session, the new photography surfaces (Heute cover, Entdecken heroes, Üben artwork) and
+  the rebuilt Coach hub — is still outstanding. No row was marked done.
+- `:macrobenchmark:assembleBenchmark` still fails at R8; baseline benchmark collection still
+  needs hardware.
+
 ## Workspace verification status — 26 Nov 2026
 
 This repo's QA gates were executed in a headless Linux workspace (no display, no physical or

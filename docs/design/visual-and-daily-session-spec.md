@@ -1,5 +1,12 @@
 # Visual design + daily session — consolidated specification and traceability
 
+> **Last status (27 Nov 2026):** the Focus Stage immersion batches (`5ef748c`, `04564c5`)
+> implemented the session-side visual requirements this spec maps: scene stages behind session
+> beats, stage sounds with paired haptics and mute, waveform hero, anchor morphs, glass backdrop,
+> launch frame, drop-cap reader, draw-on charts and themed empty states. The per-row statuses
+> below were reconciled before those batches; re-check a row against the code before relying on
+> a GAP/PARTIAL verdict about session visuals.
+
 Source: «Ä — Visual Design + Daily Learning Session» integrated product specification (PDF, owner-provided 25 Nov 2026). This page consolidates its requirements and maps each one to the implemented code. Status legend: VERIFIED (code inspected), PARTIAL (implemented with deviations noted), GAP (not implemented), WAIVED (requirement superseded by a later owner instruction).
 
 Code paths are relative to `app/src/main/java/com/example/`. The historical visual-system inspection is from commit `d9dc1b5`; the session-composer status below is superseded by the dated implementation record at the end of this document. New tests are authored but remain unverified until a runner executes them.

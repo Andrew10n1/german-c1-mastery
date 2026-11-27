@@ -39,6 +39,8 @@ import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.components.DomainHeroBand
+import com.example.ui.components.pillarHero
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
@@ -175,8 +177,9 @@ private fun PathNode(index: Int, beat: DailySessionBeat, last: Boolean) {
 }
 
 /**
- * Hero: the session path. Shows up to [maxNodes] beats as a timeline and a
- * "+N weitere" tail so the count stays honest.
+ * Hero: the session cover. One focal point — today's photograph with the
+ * serif headline and the session length as a badge over it — and the rest of
+ * the queue as a compact list below the fold of the image.
  */
 @Composable
 internal fun TodayPathHero(
@@ -191,6 +194,22 @@ internal fun TodayPathHero(
     val palette = LocalVibePalette.current
     val shown = queue.take(maxNodes)
     val hidden = queue.size - shown.size
+    // The cover: first beat's pillar picks the photograph; headline + length
+    // badge sit on the full-bleed band. Focal point of the screen.
+    val lead = queue.firstOrNull()
+    val hero = pillarHero(lead?.targetPillar)
+    if (hero != null && lead != null) {
+        DomainHeroBand(
+            hero = hero,
+            title = headline.ifBlank { lead.title },
+            height = 210.dp,
+            badge = "${queue.sumOf { it.estimatedMinutes }} Min · ${queue.size} Schritte"
+        )
+        Column(modifier = modifier.padding(top = DsSpace.md)) {
+            QueueTail(shown.drop(1), hidden, hasLead = true)
+        }
+        return
+    }
     DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt, anchorKey = anchorKey) {
         if (badgeText.isNotBlank()) DsPill(text = badgeText, mood = DsMood.PRIMARY)
         Text(
@@ -199,15 +218,24 @@ internal fun TodayPathHero(
             color = palette.textPrimary
         )
         Column(modifier = Modifier.padding(top = DsSpace.xs)) {
-            shown.forEachIndexed { i, beat -> PathNode(i, beat, last = i == shown.lastIndex && hidden <= 0) }
-            if (hidden > 0) {
-                Text(
-                    text = "+ $hidden weitere Einheiten",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = palette.textSecondary,
-                    modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
-                )
-            }
+            QueueTail(shown, hidden, hasLead = false)
+        }
+    }
+}
+
+/** The path nodes under the cover (or inside the legacy hero card). */
+@Composable
+private fun QueueTail(shown: List<DailySessionBeat>, hidden: Int, hasLead: Boolean) {
+    val palette = LocalVibePalette.current
+    Column(modifier = Modifier.padding(top = if (hasLead) 0.dp else DsSpace.xs)) {
+        shown.forEachIndexed { i, beat -> PathNode(i, beat, last = i == shown.lastIndex && hidden <= 0) }
+        if (hidden > 0) {
+            Text(
+                text = "+ $hidden weitere Einheiten",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
+            )
         }
     }
 }

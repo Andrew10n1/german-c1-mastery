@@ -1,5 +1,14 @@
 # UI and navigation
 
+> **Last status (27 Nov 2026):** the five-destination navigation below is unchanged. What is new
+> on top of it: the Focus Stage session visuals (scene stages, stage sounds with paired haptics,
+> motion tokens with system reduced-motion support — `ui/theme/Motion.kt`, `ui/components/SceneStage.kt`);
+> the Coach hub now meets §47.7 (Lernprofil four-part rows over ten dimensions, "Nächste 3
+> Sessions" plan, "Warum das wichtig ist" priority) via `SessionPriorityPlanner`; and the main
+> surfaces lead with photography (Entdecken full-bleed card heroes, Heute visual session cover,
+> Üben scenario artwork) through the new `ui/components/DomainHeroes.kt`. The §47.7 and
+> photography parts are uncommitted on `main` @ `9659fd4`.
+
 ## Entry and primary flow
 
 Source paths below are relative to `app/src/main/java/com/example/`.

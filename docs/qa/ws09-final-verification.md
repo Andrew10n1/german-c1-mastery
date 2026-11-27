@@ -1,5 +1,10 @@
 # WS09 — Final QA and release verification (23 Nov 2026)
 
+> **Last status (27 Nov 2026):** historical verification of the 23 Nov tree. Since then the
+> suite grew from 426 tests (63 failed) to 915 tests, 0 failures, 0 errors (27 Nov 2026,
+> `main` @ `9659fd4`), so every failing group listed below is resolved on the current tree;
+> the per-failure analysis remains useful history. Do not cite the 63-failure figure as current.
+
 Verification method: structural re-reads of every touched asset, greps, live HTTP checks of
 external feed URLs, `./gradlew :app:testDebugUnitTest` (full suite), `./gradlew
 :app:assembleDebug`. No prior completion report was trusted; everything below is from this

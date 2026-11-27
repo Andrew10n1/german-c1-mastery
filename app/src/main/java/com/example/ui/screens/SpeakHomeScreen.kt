@@ -16,6 +16,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -28,6 +29,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -151,8 +154,17 @@ fun SpeakHomeScreen(
         var expandedScenarioId by remember { mutableStateOf<String?>(null) }
 
         speakingScenarios.forEach { scenario ->
-            DsCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}")) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            DsCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}"), contentPadding = 0.dp) {
+                Column {
+                    // The cast: the context track's artwork leads the card so the
+                    // scenario index reads as scenes, not a text list (26 Nov 2026).
+                    Image(
+                        painter = painterResource(scenario.contextTrack.artworkRes),
+                        contentDescription = scenario.contextTrack.titleDe,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().height(96.dp)
+                    )
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
                             scenario.topic,
@@ -200,6 +212,7 @@ fun SpeakHomeScreen(
                         text = if (expandedScenarioId == scenario.id) "Weniger anzeigen" else "Rückfragen, Kollokationen & Musterantwort",
                         onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
                     )
+                    }
                 }
             }
         }

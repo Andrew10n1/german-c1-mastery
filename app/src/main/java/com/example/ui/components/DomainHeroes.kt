@@ -1,0 +1,142 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.ui.theme.DsArticleTitle
+
+/**
+ * Shared domain-hero photography (the eight Pixabay images that ship in
+ * drawable-nodpi). One map, one credit line per image, used by every screen
+ * that wants a full-bleed topic photograph: the reading library, the Explore
+ * cards and the daily cover. The credit is mandatory wherever the image is
+ * rendered, so it travels with the hero.
+ */
+data class DomainHero(val resId: Int, val credit: String)
+
+val DOMAIN_HEROES: Map<String, DomainHero> = mapOf(
+    "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: whodol · Pixabay"),
+    "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Tama66 · Pixabay"),
+    "BUSINESS_CORPORATE" to DomainHero(R.drawable.img_reader_hero_business, "Foto: mwitt1337 · Pixabay"),
+    "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: Kookay · Pixabay"),
+    "CULTURE_ARTS" to DomainHero(R.drawable.img_reader_hero_culture, "Foto: onkelglocke · Pixabay"),
+    "SCIENCE_TECHNOLOGY" to DomainHero(R.drawable.img_reader_hero_science, "Foto: luvqs · Pixabay"),
+    "PSYCHOLOGY_SOCIETY" to DomainHero(R.drawable.img_reader_hero_psychology, "Foto: JESHOOTS-com · Pixabay"),
+    "ENVIRONMENT_URBAN" to DomainHero(R.drawable.img_reader_hero_environment, "Foto: Pexels · Pixabay")
+)
+
+fun domainHero(domain: String?): DomainHero? = domain?.let { DOMAIN_HEROES[it] }
+
+/** Learning pillar → the photograph that stands for that kind of work.
+ *  Used by the Heute cover, where the beat's pillar picks the topic image. */
+fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (pillar) {
+    com.example.domain.model.C1Pillar.NOMINALISIERUNG -> DOMAIN_HEROES["ACADEMIC_RESEARCH"]
+    com.example.domain.model.C1Pillar.KONJUNKTIV -> DOMAIN_HEROES["POLITICS_SOCIETY"]
+    com.example.domain.model.C1Pillar.SATZGEFUEGE -> DOMAIN_HEROES["BUSINESS_CORPORATE"]
+    com.example.domain.model.C1Pillar.NOMEN_VERB -> DOMAIN_HEROES["LEGAL_ADMINISTRATIVE"]
+    com.example.domain.model.C1Pillar.MODALPARTIKELN -> DOMAIN_HEROES["PSYCHOLOGY_SOCIETY"]
+    com.example.domain.model.C1Pillar.RHETORIK -> DOMAIN_HEROES["SCIENCE_TECHNOLOGY"]
+    null -> null
+}
+
+/**
+ * Full-bleed hero photograph with the editorial headline set over a bottom
+ * scrim, and the mandatory credit as a quiet badge. The photograph is the
+ * focal point; the scrim is only as tall as the text needs.
+ */
+@Composable
+fun DomainHeroBand(
+    hero: DomainHero,
+    title: String,
+    modifier: Modifier = Modifier,
+    height: Dp = 190.dp,
+    badge: String? = null,
+    contentDescription: String = title
+) {
+    Box(modifier = modifier.fillMaxWidth().height(height)) {
+        Image(
+            painter = painterResource(hero.resId),
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        // Scrim: dark only behind the text zone so the photo stays bright.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = 0.9f }
+                .drawWithContent {
+                    drawContent()
+                    drawRect(
+                        Brush.verticalGradient(
+                            0f to Color.Black.copy(alpha = 0.38f),
+                            0.3f to Color.Transparent,
+                            0.45f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.82f)
+                        )
+                    )
+                }
+        )
+        Text(
+            text = hero.credit,
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = Color.White.copy(alpha = 0.85f),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .background(
+                    color = Color.Black.copy(alpha = 0.45f),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
+                )
+                .padding(horizontal = 6.dp, vertical = 3.dp)
+        )
+        if (badge != null) {
+            val heroPalette = com.example.ui.theme.LocalVibePalette.current
+            Text(
+                text = badge.uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp
+                ),
+                color = heroPalette.onPrimaryAccent,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(12.dp)
+                    .background(
+                        color = heroPalette.primaryAccent,
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp)
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            )
+        }
+        Text(
+            text = title,
+            style = DsArticleTitle.copy(color = Color.White),
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 18.dp, vertical = 16.dp)
+        )
+    }
+}

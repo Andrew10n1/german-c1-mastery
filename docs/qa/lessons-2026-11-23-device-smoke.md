@@ -1,5 +1,10 @@
 # Lessons: device-smoke test cycle, 2026-11-23
 
+> **Last status (27 Nov 2026):** historical lessons record — still accurate as lessons; the
+> device-instrumented route it discusses has not been re-run since (no device attached to this
+> workspace). Latest verification remains unit/Robolectric suites: 915 tests, 0 failures
+> (27 Nov 2026).
+
 Adding the first on-screen instrumented UI test (`WeaknessReviewUiRouteTest`)
 to the emulator smoke workflow took several runs to pass. Most failures were
 test- and workflow-authoring defects, not app defects. Recorded here so the

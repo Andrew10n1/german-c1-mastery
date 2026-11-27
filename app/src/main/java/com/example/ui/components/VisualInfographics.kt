@@ -275,7 +275,7 @@ fun VisualConceptInfographic(
                 VisualDiagramType.SENTENCE_BRACKET_ARCH -> SentenceBracketArchDiagram(highlightRule)
                 VisualDiagramType.KONJUNKTIV_SPECTRUM -> KonjunktivSpectrumDiagram()
                 VisualDiagramType.PARTICIPLE_UNPACK_TREE -> ParticipleUnpackDiagram(formulaBefore, formulaAfter)
-                VisualDiagramType.MODAL_PARTICLE_MATRIX -> ModalParticleMatrixDiagram()
+                VisualDiagramType.MODAL_PARTICLE_MATRIX -> ModalParticleMatrixDiagram(highlightRule)
                 VisualDiagramType.ARGUMENT_PYRAMID -> ArgumentPyramidDiagram()
                 VisualDiagramType.COLLOCATION_NETWORK -> CollocationNetworkDiagram()
                 VisualDiagramType.TEKAMOLO_PIPELINE -> TekamoloPipelineDiagram()
@@ -477,6 +477,20 @@ private fun SentenceBracketArchDiagram(rule: String) {
             BracketNode("Mittelfeld", palette.primaryAccent, Modifier.weight(1.3f))
             BracketNode("Ende", palette.tertiaryAccent, Modifier.weight(1f))
         }
+        if (rule.isNotBlank()) {
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = palette.primaryAccent.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
+            ) {
+                Text(
+                    text = rule,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textPrimary,
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+        }
     }
 }
 
@@ -593,8 +607,28 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
 }
 
 @Composable
-private fun ModalParticleMatrixDiagram() {
+private fun ModalParticleMatrixDiagram(highlightRule: String) {
     val palette = LocalVibePalette.current
+    // The slide's own particle examples drive the matrix (up to four, split on ":");
+    // the ja/doch/halt/etwa quartet is only the fallback when a slide names none.
+    val entries = highlightRule.lines()
+        .mapNotNull { line ->
+            val idx = line.indexOf(':')
+            if (idx <= 0) null else line.substring(0, idx).trim() to line.substring(idx + 1).trim()
+        }
+        .filter { (particle, shade) -> particle.isNotEmpty() && shade.isNotEmpty() }
+        .take(4)
+    val particleEntries = if (entries.isEmpty()) {
+        listOf(
+            "ja (Bekanntes)" to palette.tertiaryAccent,
+            "doch (Appell)" to palette.secondaryAccent,
+            "halt / eben (Fakt)" to palette.goldAccent,
+            "etwa (Empörung)" to palette.warningRed
+        )
+    } else {
+        val nodeColors = listOf(palette.tertiaryAccent, palette.secondaryAccent, palette.goldAccent, palette.warningRed)
+        entries.mapIndexed { i, (particle, shade) -> "$particle ($shade)" to nodeColors[i % nodeColors.size] }
+    }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -617,10 +651,10 @@ private fun ModalParticleMatrixDiagram() {
                 strokeWidth = 1.5.dp.toPx()
             )
         }
-        MatrixNode("ja (Bekanntes)", palette.tertiaryAccent, Modifier.align(Alignment.TopStart).padding(12.dp))
-        MatrixNode("doch (Appell)", palette.secondaryAccent, Modifier.align(Alignment.TopEnd).padding(12.dp))
-        MatrixNode("halt / eben (Fakt)", palette.goldAccent, Modifier.align(Alignment.BottomStart).padding(12.dp))
-        MatrixNode("etwa (Empörung)", palette.warningRed, Modifier.align(Alignment.BottomEnd).padding(12.dp))
+        MatrixNode(particleEntries[0].first, particleEntries[0].second, Modifier.align(Alignment.TopStart).padding(12.dp))
+        MatrixNode(particleEntries[1].first, particleEntries[1].second, Modifier.align(Alignment.TopEnd).padding(12.dp))
+        MatrixNode(particleEntries[2].first, particleEntries[2].second, Modifier.align(Alignment.BottomStart).padding(12.dp))
+        MatrixNode(particleEntries[3].first, particleEntries[3].second, Modifier.align(Alignment.BottomEnd).padding(12.dp))
     }
 }
 

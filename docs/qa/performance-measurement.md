@@ -1,5 +1,11 @@
 # Runtime performance measurement
 
+> **Last status (27 Nov 2026):** the caveats below still hold — emulator numbers are not device
+> baselines, and `:macrobenchmark:assembleBenchmark` still fails at R8 so no Macrobenchmark run
+> has happened. Measured since: the signed R8 release APK is 12.8 MB; the main-thread
+> `runBlocking` removals and StrictMode-in-debug from the reliability pass (`8be3e7c`) are the
+> latest responsiveness-relevant changes, not yet re-measured.
+
 Historical emulator measurements are not physical-device baselines.
 
 ## Macrobenchmark coverage

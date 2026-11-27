@@ -1,5 +1,10 @@
 # Offline capability map (§37)
 
+> **Last status (27 Nov 2026):** the offline behaviour audited below is unchanged in scope; the
+> only relevant code change since the audit date is session warm-up now having an overall 8 s
+> timeout so a stalled flow cannot block the session start (`d8aa421`). Re-run the audit on the
+> v1.2.5 release build before trusting the FAIL rows on a device.
+
 Audit date: 23 Nov 2026. Native Android app (Kotlin/Compose). Data layer: Room
 (`AppDatabase`), bundled curriculum assets, SharedPreferences, RSS cache.
 
