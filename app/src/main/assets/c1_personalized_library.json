@@ -689,7 +689,7 @@
         "Da bin ich ja beruhigt, wenn Sie zufrieden sind!"
       ],
       "grammarPatterns": [
-        "Unterscheidung Verstehen vs. Eigenproduktion: Sie müssen ‚fei / Net gschimpft...‘ sofort verstehen, antworten selbst aber ganz natürlich in lockerem Standarddeutsch (kein künstliches Nachahmen von Dialekt nötig!)."
+        "Unterscheidung Verstehen vs. Eigenproduktion: Sie müssen ‚fei / Net gschimpft ...‘ sofort verstehen, antworten selbst aber ganz natürlich in lockerem Standarddeutsch (kein künstliches Nachahmen von Dialekt nötig!)."
       ],
       "comprehensionTasks": [
         {
@@ -738,7 +738,7 @@
       "speakingTask": "Antworten Sie Herrn Häberle locker, humorvoll und natürlich im gesprochenen Standarddeutsch (Dank annehmen, den Spruch aufgreifen und auf den Schuh-Hinweis reagieren).",
       "interactionTask": "Herr Häberle lacht: „Ha, Sie blicken’s ja scho richtig gut hier bei uns! Saget Se mal, schaffet Sie eigentlich noch beim Daimler drüben in Untertürkheim?“ Reagieren Sie spontan.",
       "expectedResponseCharacteristics": [
-        "Versteht den Humor von ‚Net gschimpft...‘ ohne Verunsicherung",
+        "Versteht den Humor von ‚Net gschimpft ...‘ ohne Verunsicherung",
         "Natürliches gesprochenes Standarddeutsch (kein steifes Schriftsprach-Deutsch)",
         "Bedankt sich für die Vorwarnung"
       ],
@@ -872,7 +872,7 @@
           "question": "Warum wirft Miriam mitten beim Essen „Du, apropos morgen früh – eh ich’s wieder vergess“ ein?",
           "options": [
             "Sie nutzt die informelle Runde, um sich rasch abzusichern, ob der Prüfstandstermin morgen klappt.",
-            "Sie fragt nur danach, was es morgen mittag eigentlich in der Kantine geben wird.",
+            "Sie fragt nur danach, was es morgen Mittag eigentlich in der Kantine geben wird.",
             "Sie kritisiert Ihre bisherige Arbeitsweise öffentlich vor dem gesamten Team am Tisch.",
             "Sie möchte das gemeinsame Mittagessen aus reiner Zeitnot sofort abbrechen lassen."
           ],
@@ -1504,7 +1504,7 @@
         "REGISTER: Zu frontale Ablehnung gegenüber Projektleitung statt ‚Im Nennbereich ja – im Grenzfall allerdings...‘",
         "VOCABULARY: ‚unter Vorbehalt / Fehlertoleranzzeit / Referenzmessung‘"
       ],
-      "correctionGuidance": "Starte im Review mit dem gültigen Bereich (‚Im Nennpunkt deckt sich das...‘) und führe die Abweichung über ‚Im Grenzfall [X] zeigte sich allerdings...‘ ein.",
+      "correctionGuidance": "Starte im Review mit dem gültigen Bereich (‚Im Nennpunkt deckt sich das ...‘) und führe die Abweichung über ‚Im Grenzfall [X] zeigte sich allerdings ...‘ ein.",
       "transferTask": "Transfer (HV-Schütz-Abschaltung): In einer Review-Runde geht man davon aus, dass die Spannung nach Not-Aus immer unter 60 V innerhalb von 1,5 s fällt. Bei tiefen Temperaturen (-20 °C) lag Ihr Messwert knapp an der Grenze. Formulieren Sie Ihren Einwand.",
       "delayedRetrievalTarget": "Abruf-Anker: ‚Für den Nennbetrieb trifft das zu; im Grenzfall [X] haben wir jedoch [Messwert] beobachtet, weshalb wir das vor der Abstufung kurz gegenprüfen sollten.‘",
       "reviewSchedule": "10 Min. -> 1 Tag -> 3 Tage -> 7 Tage -> 21 Tage"
@@ -1638,7 +1638,7 @@
         "SENTENCE_FORMULATION: Vorschneller Kausalschluss statt methodischer Indizienkette",
         "ACTIVE_RETRIEVAL: Sofortmaßnahme unter Zeitdruck klar benennen"
       ],
-      "correctionGuidance": "Verbinde Fahrzeugbefund und Labor-Ausschluss mit ‚während‘ und schließe mit ‚zur Reproduktion fahren wir...‘.",
+      "correctionGuidance": "Verbinde Fahrzeugbefund und Labor-Ausschluss mit ‚während‘ und schließe mit ‚zur Reproduktion fahren wir ...‘.",
       "transferTask": "Transfer (Drehzahlsensor-Plausibilisierung): Sporadischer Fehlereintrag nur auf Kopfsteinpflaster, am Motorenprüfstand nie. Formulieren Sie die Hypothese (Steckverbindung/Kabelbaum-Vibration) plus Reproduktionstest.",
       "delayedRetrievalTarget": "Abruf-Anker: ‚Der Fehler korreliert zeitgleich mit [X], während unter konstanten Bedingungen kein Ausfall auftrat – das deutet stark auf [Y] hin.‘",
       "reviewSchedule": "10 Min. -> 1 Tag -> 4 Tage -> 14 Tage"
@@ -1678,11 +1678,11 @@
         },
         {
           "speaker": "Ralf",
-          "line": "Des Adaptergewinde vom neuen Druckaufnehmer passt fei um a Muggaseggele net rein; mir drehen grad drüben ’n passenden Ring.Vor halb zwei geht da nix.",
+          "line": "Des Adaptergewinde vom neuen Druckaufnehmer passt fei um a Muggaseggele net rein; mir drehen grad drüben ’n passenden Ring. Vor halb zwei geht da nix.",
           "cue": "a Muggaseggele = winziges bisschen"
         }
       ],
-      "transcript": "Ralf: Mahlzeit! Du schausch scho so nach dei’m Silbernen – vergiss elf Uhr mal ganz schnell.\nRalf: Des Adaptergewinde vom neuen Druckaufnehmer passt fei um a Muggaseggele net rein; mir drehen grad drüben ’n passenden Ring.Vor halb zwei geht da nix.",
+      "transcript": "Ralf: Mahlzeit! Du schausch scho so nach dei’m Silbernen – vergiss elf Uhr mal ganz schnell.\nRalf: Des Adaptergewinde vom neuen Druckaufnehmer passt fei um a Muggaseggele net rein; mir drehen grad drüben ’n passenden Ring. Vor halb zwei geht da nix.",
       "connectedSpeechReductions": [
         {
           "spoken": "um a Muggaseggele net",
@@ -1701,7 +1701,7 @@
         "sich verzögern aufgrund einer mechanischen Nacharbeit — sachliche Übersetzung fürs Projekt-Update"
       ],
       "usefulExpressions": [
-        "Mahlzeit Ralf! Alles klar, gut dass ihr’s direkt gesehen habt – danke fürs schnelle Nachdrehen!",
+        "Mahlzeit Ralf! Alles klar, gut, dass ihr’s direkt gesehen habt – danke fürs schnelle Nachdrehen!",
         "Reicht dir, wenn ich um Viertel vor zwei nochmal kurz durchklingel, bevor ich die Messfahrt verschiebe?",
         "Fürs Team-Update: Die Fahrzeugübergabe verschiebt sich wegen einer kurzfristigen Gewindeanpassung am Drucksensor auf voraussichtlich 13:30 Uhr."
       ],
@@ -1888,7 +1888,7 @@
       "speakingTask": "Formulieren Sie Ihre 3-Satz-Empfehlung an Herrn Hartmann: 1. Klares Fazit (bedingte statt unbedingter Freigabe), 2. Technische Begründung wegen des ungeklärten Ausreißers, 3. Konkreter Termin für den Laborbefund.",
       "interactionTask": "Herr Hartmann fragt sofort zurück: „Angenommen, das Labor zeigt Dienstag einen Montagefehler beim Zusammenbau – brauchen wir dann überhaupt noch einen Wiederholungslauf?“ Antworten Sie abwägend.",
       "expectedResponseCharacteristics": [
-        "Entscheidungsstark ab dem ersten Satz (‚Unter dem Strich empfehle ich...‘)",
+        "Entscheidungsstark ab dem ersten Satz (‚Unter dem Strich empfehle ich ...‘)",
         "Saubere fachliche Begriffe (Ausreißer, belastbar, unter der Auflage, Chargeneinfluss)",
         "Logische Wenn-dann-Abwägung bei der Rückfrage"
       ],
@@ -2453,7 +2453,7 @@
       "interactionTask": "Steffen hakt interessiert nach: „Spannend! Und wie handhabt ihr’s, wenn ein spielstarker Junge dann einfach jedes Mal allein durch alle drei durchmarschiert, statt den freien Mitspieler mitzunehmen?“ Antworten Sie methodisch konkret.",
       "expectedResponseCharacteristics": [
         "Souveräne Fußball-Fachsprache (Deckungsschatten, Vororientierung, Provokationsregel, Seitenverlagerung, Überzahl)",
-        "Kollegialer Dialogton (‚Da hast du völlig recht ... genau deshalb steuern wir...‘)",
+        "Kollegialer Dialogton (‚Da hast du völlig recht ... genau deshalb steuern wir ...‘)",
         "Konkrete Trainingsanpassung bei der Nachfrage (z. B. Tor zählt doppelt nach Zuspiel / Kontaktbegrenzung nur für den stärksten Spieler)"
       ],
       "understandableBaseline": {
@@ -2471,7 +2471,7 @@
         },
         {
           "register": "DFB-Lizenz-Fachsprache",
-          "text": "Für die Spieleröffnung sollten wir die Anschlussaktion nach Ballgewinn vororientieren, statt unter Druck blind die Linie entlangzuschlagen."
+          "text": "Für die Spieleröffnung sollten wir die Anschlussaktion nach Ballgewinn vororientieren, statt unter Druck blind die Linie entlang zu schlagen."
         }
       ],
       "errorClassifications": [
@@ -2592,7 +2592,7 @@
       ],
       "understandableBaseline": {
         "userPhrase": "Eine Schlange mit 14 Kindern ist zu lang, der DFB sagt wir sollen kleine Gruppen machen.",
-        "verdict": "Fachlich richtig, wirkt mit ‚der DFB sagt...‘ gegenüber einem langjährigen Ehrenamtlichen aber schnell oberlehrerhaft."
+        "verdict": "Fachlich richtig, wirkt mit ‚der DFB sagt ...‘ gegenüber einem langjährigen Ehrenamtlichen aber schnell oberlehrerhaft."
       },
       "acceptableAlternatives": [
         {
@@ -2613,7 +2613,7 @@
         "SITUATIONAL_UNDERSTANDING: Praktischen Aufhänger (Kälte + Arbeitsteilung) nicht genutzt",
         "SENTENCE_FORMULATION: Unklare räumliche Beschreibung bei der Rückfrage"
       ],
-      "correctionGuidance": "Vermeide unter Ehrenamtlichen ‚Man muss laut DFB...‘. Bestätige das Ziel, nutze die Kälte/Gruppengröße als praktischen Grund und biete deine eigene Station aktiv an.",
+      "correctionGuidance": "Vermeide unter Ehrenamtlichen ‚Man muss laut DFB ...‘. Bestätige das Ziel, nutze die Kälte/Gruppengröße als praktischen Grund und biete deine eigene Station aktiv an.",
       "transferTask": "Transfer (Abschlussspiel 7 gegen 7 auf ein Feld): Ein Kind hat kaum Ballkontakte am Rand. Schlagen Sie Ihrem Haupttrainer in der Trinkpause vor, zwei parallele 3v3/4v4-Felder für die letzten 12 Minuten zu machen.",
       "delayedRetrievalTarget": "Abruf-Anker: ‚Schwerpunkt passt super! Wollen wir die Gruppe direkt auf zwei parallele Felder splitten, damit keiner kalt rumsteht? Ich bau drüben direkt auf.‘",
       "reviewSchedule": "10 Min. -> 1 Tag -> 3 Tage -> 10 Tage"
@@ -2725,7 +2725,7 @@
       "speakingTask": "Beantworten Sie beide Teilfragen von Herrn Lehner strukturiert und souverän (erst Raumsteuerung beim 4v4+1, dann bewusste 5-Minuten-Beobachtungsphase).",
       "interactionTask": "Lehner hakt nach: „Wenn Sie dieselbe Einheit morgen nochmal halten würden – welche EINE Sache würden Sie im Hauptteil trotzdem schärfer justieren?“ Antworten Sie reflektiert ohne sich kleinzumachen.",
       "expectedResponseCharacteristics": [
-        "Geht geordnet auf beide Teilfragen ein (‚Zum ersten Punkt ... und was die ersten fünf Minuten betrifft...‘)",
+        "Geht geordnet auf beide Teilfragen ein (‚Zum ersten Punkt ... und was die ersten fünf Minuten betrifft ...‘)",
         "Verwendet präzise Steuerungsbegriffe (numerische Überzahl, Feldgröße verengen, Zeitdruck, Beobachtungsphase)",
         "Zeigt bei der Nachfassfrage reife Selbstreflexion an einem konkreten Detail (z. B. Zwei-Kontakt-Limit für den Neutralen ab Durchgang 2)"
       ],
@@ -2810,7 +2810,7 @@
         "Grüßt die anderen lieb von mir!"
       ],
       "grammarPatterns": [
-        "Irrealer Wunsch mit Verb-Erst-Umgangssprache: ‚Wär ich echt gern dabei, ich muss nur leider...‘"
+        "Irrealer Wunsch mit Verb-Erst-Umgangssprache: ‚Wär ich echt gern dabei, ich muss nur leider ...‘"
       ],
       "comprehensionTasks": [
         {
@@ -2901,7 +2901,7 @@
       "subRegister": "Natürliche Überbrückungsstrategien im Gespräch ohne Englisch-Rückfall",
       "difficulty": "C1",
       "visualSceneType": "WAVEFORM_RADAR",
-      "learningObjective": "Wenn unter Zeitdruck ein deutsches Fach- oder Alltagswort fehlt, ohne ins Englische zu wechseln mit natürlichen deutschen Umschreibungs-Brücken im Redefluss bleiben.",
+      "learningObjective": "Wenn unter Zeitdruck ein deutsches Fach- oder Alltagswort fehlt, ohne ins Englische zu wechseln, mit natürlichen deutschen Umschreibungs-Brücken im Redefluss bleiben.",
       "germanInput": "Im Gespräch mit Nachbarn und Kollegen wollen Sie erklären, dass die Dichtung am Fenster porös geworden ist und es zieht – genau das Wort ‚Dichtung / porös‘ fällt Ihnen im Moment nicht ein.",
       "audioRequirements": {
         "deliveryStyle": "Lebhaftes Alltagsgespräch (165 Silben/Min.)",
@@ -3020,7 +3020,7 @@
         "INTERACTION: Satzabbruch bei fehlendem Einzelwort",
         "NATURALNESS: Übertriebene Selbstentschuldigung statt lockerem ‚mir liegt’s auf der Zunge‘"
       ],
-      "correctionGuidance": "Trainiere den Reflex: Fehlt ein Nomen -> nenne sofort Oberbegriff (Streifen / Bauteil / Mechanismus) + Ort + ‚der dafür sorgt, dass...‘.",
+      "correctionGuidance": "Trainiere den Reflex: Fehlt ein Nomen -> nenne sofort Oberbegriff (Streifen / Bauteil / Mechanismus) + Ort + ‚der dafür sorgt, dass ...‘.",
       "transferTask": "Transfer (Fußballplatz / Auto): Ihnen fehlt im Gespräch kurz das Wort ‚Spureinstellung / Achsvermessung‘ nach einem Bordsteinkontakt. Erklären Sie dem Werkstattannahmemeister flüssig ohne Englisch, was überprüft werden soll.",
       "delayedRetrievalTarget": "Abruf-Anker: ‚Mir fehlt grad der genaue Begriff – ich meine [Oberbegriff + Ort], der dafür sorgt, dass ...‘",
       "reviewSchedule": "10 Min. -> 1 Tag -> 3 Tage -> 7 Tage -> 21 Tage"

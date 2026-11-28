@@ -158,9 +158,9 @@
         "Für eine Stichprobenplanung fehlen insbesondere Zielgröße, relevante Effektgröße, gewünschte Teststärke und Annahmen zum Design."
       ],
       "grammarPatterns": [
-        "Konjunktiv II für methodische Alternativen: ‚Würde man die Stichprobe erweitern, ließe sich...‘",
+        "Konjunktiv II für methodische Alternativen: ‚Würde man die Stichprobe erweitern, ließe sich ...‘",
         "Nominalisierung für akademische Präzision: ‚die Limitation des Versuchsdesigns‘ statt ‚dass das Design limitiert ist‘",
-        "Konjunktiv I für fremde Positionen: ‚Der Einwand sei berechtigt, jedoch...‘"
+        "Konjunktiv I für fremde Positionen: ‚Der Einwand sei berechtigt, jedoch ...‘"
       ],
       "comprehensionTasks": [
         {
@@ -433,17 +433,17 @@
         "Kritischer Pfad & Pufferverbrauch",
         "Mehraufwand quantifizieren (Personal, Prüfstand, Logistik)",
         "Opportunitätskosten / Portfolio-Auswirkung",
-        "Entscheidungsreife herstellen: „Zur Entscheidung: Option B – Begründung...“"
+        "Entscheidungsreife herstellen: „Zur Entscheidung: Option B – Begründung ...“"
       ],
       "usefulExpressions": [
         "Ausgangslage: 6 Wochen Lieferverzug SiC-Inverter B-Muster → kritischer Pfad betroffen (M5.1 Applikationsfreigabe). Puffer im Zeitplan: 2 Wochen → Netto-Verzug 4 Wochen auf M5.1, 6 Wochen auf SOP.",
         "Option A (Minimal): Nur Terminverschiebung M5.1 um 4 Wochen, SOP-Risiko durch Überlappung Validierung/Serie. Budget: +0 €. Risiko: HIGH (Serienanlauf ungesichert).",
-        "Option B (Empfohlen): Terminverschiebung M5.1 um 4 Wochen + vorgezogene Teillfahrten mit A-Muster + 2 zusätzliche Prüfstandwochen. Budget: +1,2 Mio. €. Risiko: MEDIUM (SOP 03/2025 haltbar). Opportunitätskosten: Verschiebung Projekt X-Validierung um 3 Wochen.",
+        "Option B (Empfohlen): Terminverschiebung M5.1 um 4 Wochen + vorgezogene Teilfahrten mit A-Muster + 2 zusätzliche Prüfstandwochen. Budget: +1,2 Mio. €. Risiko: MEDIUM (SOP 03/2025 haltbar). Opportunitätskosten: Verschiebung Projekt X-Validierung um 3 Wochen.",
         "Option C (Maximal): Parallelisierung durch Zweitlieferant (Qualifizierung 12 Wochen). Budget: +3,5 Mio. €. Risiko: LOW. Opportunitätskosten: Blockiert Budget für gesamte Plattform-Phase 2."
       ],
       "grammarPatterns": [
         "Entscheidungsvorlagen-Struktur: Ausgangslage → Optionen (Kosten/Termin/Risiko/Opportunität) → Empfehlung mit Begründung → Nächster Schritt bei Zustimmung",
-        "Konjunktiv II für Optionen: ‚Würde man Option B wählen, ergäbe sich...‘",
+        "Konjunktiv II für Optionen: ‚Würde man Option B wählen, ergäbe sich ...‘",
         "Präpositionale Ketten für Präzision: ‚unter Berücksichtigung des Pufferverbrauchs von 2 Wochen‘"
       ],
       "comprehensionTasks": [

@@ -285,7 +285,7 @@
           "rubricDescriptors": [
             "Verdichtung ohne Verlust",
             "Ein Kernbeleg",
-            "Schlussatz memorabel"
+            "Schlusssatz memorabel"
           ]
         }
       ],
@@ -449,7 +449,7 @@
       "stream": "BERUF",
       "context": "Einarbeitung neuer Kolleginnen und Kollegen",
       "title": "Einarbeitungsplan kritisch prüfen und Feedback geben",
-      "sourceReading": "Ihr Unternehmen hat einen neuen Einarbeitungsplan eingeführt: In Woche 1 stehen vier Stundenowiervortrag über Firmenrichtlinien, in Woche 2 eine Toolschulung, in Woche 3 das erste eigenverantwortliche Projekt. Erfahrene Kollegen kritisieren, dass echte Kundengespräche erst ab Monat 3 vorgesehen sind. Die Personalabteilung bittet bis Freitag um Verbesserungsvorschläge.",
+      "sourceReading": "Ihr Unternehmen hat einen neuen Einarbeitungsplan eingeführt: In Woche 1 steht ein vierstündiger Vortrag über Firmenrichtlinien, in Woche 2 eine Toolschulung, in Woche 3 das erste eigenverantwortliche Projekt. Erfahrene Kollegen kritisieren, dass echte Kundengespräche erst ab Monat 3 vorgesehen sind. Die Personalabteilung bittet bis Freitag um Verbesserungsvorschläge.",
       "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nPersonalabteilung: Der Plan ist bewusst streng gegliedert. Kollege: Aber ohne echte Kundengespräche lernen die Neuen den Alltag nicht. Personalabteilung: Deshalb suchen wir ja Vorschläge bis Freitag.",
       "parts": [
         {
@@ -479,7 +479,7 @@
         "Würdigung ohne leere Floskeln",
         "Vorschlag mit Zeithorizont benannt"
       ],
-      "modelResponse": "Sehr geehrte Damen und Herren, der neue Einarbeitungsplan ist in seiner klaren Gliederung überzeugend: Toolschulung und eigenverantwortliches Projekt in den ersten drei Wochen geben Neuen früh Sicherheit. Zwei Schwächen fallen allerdings auf. Erstens wird echtes Kundenkontakt erst ab Monat 3 vorgesehen, obwohl erfahrene Kollegen zu Recht darauf hinweisen, dass gerade Kundengespräche den Alltag ausmachen; wer drei Monate nur intern übt, bekommt Scheu vor dem ersten echten Termin. Zweitens nimmt der vierstündige Richtlinienvortrag in Woche 1 viel Zeit, die für Hospitationen sinnvoller wäre. Ich schlage daher vor, ab Woche 2 eine begleitete Hospitation bei Kundenterminen zu ermöglichen und die Richtlinien als interactive Kurzmodule zu verteilen. So kämen Neue früher in reale Situationen, ohne dass der rechtliche Rahmen verloren geht. Für eine kurze Rückmeldung bis Freitag wäre ich dankbar. Mit freundlichen Grüßen"
+      "modelResponse": "Sehr geehrte Damen und Herren, der neue Einarbeitungsplan ist in seiner klaren Gliederung überzeugend: Toolschulung und eigenverantwortliches Projekt in den ersten drei Wochen geben Neuen früh Sicherheit. Zwei Schwächen fallen allerdings auf. Erstens wird echter Kundenkontakt erst ab Monat 3 vorgesehen, obwohl erfahrene Kollegen zu Recht darauf hinweisen, dass gerade Kundengespräche den Alltag ausmachen; wer drei Monate nur intern übt, bekommt Scheu vor dem ersten echten Termin. Zweitens nimmt der vierstündige Richtlinienvortrag in Woche 1 viel Zeit, die für Hospitationen sinnvoller wäre. Ich schlage daher vor, ab Woche 2 eine begleitete Hospitation bei Kundenterminen zu ermöglichen und die Richtlinien als interaktive Kurzmodule zu verteilen. So kämen Neue früher in reale Situationen, ohne dass der rechtliche Rahmen verloren geht. Für eine kurze Rückmeldung bis Freitag wäre ich dankbar. Mit freundlichen Grüßen"
     },
     {
       "taskId": "ab_14",
@@ -492,7 +492,7 @@
         {
           "partId": "ab_14_p1",
           "kind": "WRITING",
-          "instructionDe": "Schreiben Sie ein Nachricht an die Gruppe: schlagen Sie eine Rollenverteilung vor, die jede Stärke nutzt und jede Schwäche ausgleicht, und begründen Sie kurz.",
+          "instructionDe": "Schreiben Sie eine Nachricht an die Gruppe: schlagen Sie eine Rollenverteilung vor, die jede Stärke nutzt und jede Schwäche ausgleicht, und begründen Sie kurz.",
           "minWords": 100,
           "rubricDescriptors": [
             "Register: halbformell, teamorientiert",
@@ -523,7 +523,7 @@
       "stream": "ALLTAG_AMT",
       "context": "Einspruch gegen einen fehlerhaften Bescheid",
       "title": "Fehlerhaften Wasserabrechnungsbescheid anfechten",
-      "sourceReading": "Die Stadtwerke haben Ihrer Mietpartei für 2025 einen Wasserverbrauch von 98 m³ berechnet und 412 € abgerechnet. Der Zählerstand auf dem Bescheid (Stand 1.1.) entspricht aber dem Stand vom 1.7. – die zweite Jahreshälfte wurde offenbar doppelt gerechnet. Ihr tatsächlicher Jahresverbrauch lag bei ca. 62 m³. Auf dem Bescheid fehlt die Angabe der ablesebaren Zählernummer. Einspruch ist binnen zwei Wochen möglich; die Nachzahlung ist zunächst fällig, wird aber bei begründetem Einspruch zurückgezahlt.",
+      "sourceReading": "Die Stadtwerke haben Ihrer Mietpartei für 2025 einen Wasserverbrauch von 98 m³ berechnet und 412 € abgerechnet. Der Zählerstand auf dem Bescheid (Stand 1.1.) entspricht aber dem Stand vom 1.7. – die zweite Jahreshälfte wurde offenbar doppelt gerechnet. Ihr tatsächlicher Jahresverbrauch lag bei ca. 62 m³. Auf dem Bescheid fehlt die Angabe der ablesbaren Zählernummer. Einspruch ist binnen zwei Wochen möglich; die Nachzahlung ist zunächst fällig, wird aber bei begründetem Einspruch zurückgezahlt.",
       "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nHotline: Der Bescheid ist zunächst fällig. Anrufer: Aber der Zählerstand kann nicht stimmen, das ist der Juli-Stand. Hotline: Dann legen Sie beim Einspruch den Ablesebeleg bei, dann prüfen wir neu.",
       "parts": [
         {
@@ -542,7 +542,7 @@
           "kind": "SPEAKING",
           "instructionDe": "Schildern Sie am Telefon im Kundenzentrum den Fall und Ihr Anliegen (ca. 60 Sekunden): sachlich, mit den entscheidenden Zahlen.",
           "rubricDescriptors": [
-            "Telefonatisch klar und strukturiert",
+            "Telefonisch klar und strukturiert",
             "Zahlen korrekt und relevant eingesetzt",
             "Höfliche, bestimmte Bitte um Prüfung"
           ]
@@ -560,7 +560,7 @@
       "stream": "DISKUSSION",
       "context": "Podiumsdiskussion zur Zukunft der Innenstadt",
       "title": "Position in der Innenstadtdebatte formulieren und verteidigen",
-      "sourceReading": "In Ihrer Stadt leiden die Innenstadtgeschäfte unter Leerstand. Vorschlag A: kostenlose Parkplätze am Rand, Vorschlag B: autobreie Fußgängerzone mit mehr Veranstaltungen. Händler fürchten Umsatzverluste, der Umweltverband verweist auf Studien, wonach Veranstaltungen mehr Kunden bringen als Parkplätze. Der Stadtrat diskutiert am Donnerstag; Bürgerinnen können zwei Minuten Stellung nehmen.",
+      "sourceReading": "In Ihrer Stadt leiden die Innenstadtgeschäfte unter Leerstand. Vorschlag A: kostenlose Parkplätze am Rand, Vorschlag B: autofreie Fußgängerzone mit mehr Veranstaltungen. Händler fürchten Umsatzverluste, der Umweltverband verweist auf Studien, wonach Veranstaltungen mehr Kunden bringen als Parkplätze. Der Stadtrat diskutiert am Donnerstag; Bürgerinnen können zwei Minuten Stellung nehmen.",
       "sourceListening": "Fiktives Lesetranskript, keine Audioaufnahme:\nModerator: Beide Vorschläge haben Mehrheiten in Teilen des Rats. Händler: Ohne Parkplätze kommen die Kunden nicht. Umweltverband: Die Studien zeigen das Gegenteil – Veranstaltungen ziehen an, Parkgebühren schrecken kaum ab.",
       "parts": [
         {
@@ -651,7 +651,7 @@
         {
           "partId": "ab_18_p2",
           "kind": "SPEAKING",
-          "instructionDe": "Beantworten Sie im fiktiven Auswahlgespräch die Frage „Warum Sie und nicht ein Kandidat mit besseren Noten?\" frei (ca. 60 Sekunden).",
+          "instructionDe": "Beantworten Sie im fiktiven Auswahlgespräch die Frage „Warum Sie und nicht ein Kandidat mit besseren Noten?“ frei (ca. 60 Sekunden).",
           "rubricDescriptors": [
             "Selbstbewusste, aber sachliche Selbstvorstellung",
             "Stärken ohne Abwertung anderer benannt",
@@ -660,11 +660,11 @@
         }
       ],
       "reviewerChecklist": [
-        "Keine Allgemeinplätze („Auslandserfahrung erweitert den Horizont\")",
+        "Keine Allgemeinplätze („Auslandserfahrung erweitert den Horizont“)",
         "Methoden oder Themen konkret benannt",
         "Mehrwert für die Gruppe ist der rote Faden"
       ],
-      "modelResponse": "Sehr geehrter Herr Koordinator, ich bewerbe mich für einen der beiden Erasmusplätze in Finnland, weil der Forschungsschwerpunkt nachhaltige Materialforschung genau an meine beiden bisherigen Stationen anschließt: Im Bachelor habe ich eine Projektarbeit zu Recyclingverbundwerkstoffen geschrieben und arbeite seit einem Jahr studentisch in der Arbeitsgruppe Biowerkstoffe. An der Partneruniversität möchte ich zwei Methoden vertiefen, die unserer Gruppe bisher fehlen: die mechanische Prüfung von Faser-Kunststoff-Verbunden unter Tiefen Temperaturen sowie die Aufbereitung von Naturfasern für technische Anwendungen. Zurückbringen möchte ich beides in Form von Praktikumsanleitungen für unsere Laborlehre und einer gemeinsamen Probemessreihe mit der finnischen Gruppe. Meine Noten sind solide, aber nicht mein strongestes Argument; mein Argument ist die Passung: Ich bringe das Thema, die Vorerfahrung und eine Gruppe mit, die die Ergebnisse sofort nutzen kann. Über eine Einladung zum Gespräch freue ich mich. Mit freundlichen Grüßen"
+      "modelResponse": "Sehr geehrter Herr Koordinator, ich bewerbe mich für einen der beiden Erasmusplätze in Finnland, weil der Forschungsschwerpunkt nachhaltige Materialforschung genau an meine beiden bisherigen Stationen anschließt: Im Bachelor habe ich eine Projektarbeit zu Recyclingverbundwerkstoffen geschrieben und arbeite seit einem Jahr studentisch in der Arbeitsgruppe Biowerkstoffe. An der Partneruniversität möchte ich zwei Methoden vertiefen, die unserer Gruppe bisher fehlen: die mechanische Prüfung von Faser-Kunststoff-Verbunden unter Tiefen Temperaturen sowie die Aufbereitung von Naturfasern für technische Anwendungen. Zurückbringen möchte ich beides in Form von Praktikumsanleitungen für unsere Laborlehre und einer gemeinsamen Probemessreihe mit der finnischen Gruppe. Meine Noten sind solide, aber nicht mein stärkstes Argument; mein Argument ist die Passung: Ich bringe das Thema, die Vorerfahrung und eine Gruppe mit, die die Ergebnisse sofort nutzen kann. Über eine Einladung zum Gespräch freue ich mich. Mit freundlichen Grüßen"
     }
   ],
   "provenance": "Fiktive, eigens verfasste Sprachlernszenarien. Zahlen, Personen und Termine sind erfunden. Kein Rechtsrat und keine authentischen Audioaufnahmen."

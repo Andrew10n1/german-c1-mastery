@@ -15,7 +15,7 @@
       "meaningEn": "to voice criticism",
       "exampleDe": "Die Opposition übte scharfe Kritik an der Bildungsreform.",
       "register": "Goethe C1 / Bildung & Wissenschaft",
-      "trapWarning": "Nicht ‚Kritik machen' – immer üben."
+      "trapWarning": "Nicht ‚Kritik machen‘ – immer üben."
     },
     {
       "id": "col_bild_003",
@@ -128,7 +128,7 @@
       "meaningEn": "to make a contribution",
       "exampleDe": "Die Weiterbildung leistet einen wichtigen Beitrag zur Chancengleichheit.",
       "register": "Goethe C1 / Bildung & Wissenschaft",
-      "trapWarning": "Beitrag leisten, nicht ‚geben'."
+      "trapWarning": "Beitrag leisten, nicht ‚geben‘."
     },
     {
       "id": "col_bild_017",
@@ -417,7 +417,7 @@
       "meaningEn": "to issue dismissals",
       "exampleDe": "Das Unternehmen sprach 40 Kündigungen aus.",
       "register": "Goethe C1 / Arbeit & Wirtschaft",
-      "trapWarning": "Kündigungen aussprechen (Arbeitgeberseite), nicht ‚machen'."
+      "trapWarning": "Kündigungen aussprechen (Arbeitgeberseite), nicht ‚machen‘."
     },
     {
       "id": "col_arb_003",
@@ -442,7 +442,7 @@
       "meaningEn": "to make a decision",
       "exampleDe": "Der Vorstand traf eine einstimmige Entscheidung.",
       "register": "Goethe C1 / Arbeit & Wirtschaft",
-      "trapWarning": "Entscheidung treffen; ‚eine Wahl treffen', aber ‚einen Entschluss fassen'."
+      "trapWarning": "Entscheidung treffen; ‚eine Wahl treffen‘, aber ‚einen Entschluss fassen‘."
     },
     {
       "id": "col_arb_006",
@@ -507,7 +507,7 @@
       "meaningEn": "to take measures",
       "exampleDe": "Der Betriebsrat ergriff sofort Maßnahmen.",
       "register": "Goethe C1 / Arbeit & Wirtschaft",
-      "trapWarning": "Maßnahmen ergreifen, nicht ‚treffen'."
+      "trapWarning": "Maßnahmen ergreifen, nicht ‚treffen‘."
     },
     {
       "id": "col_arb_014",
@@ -604,7 +604,7 @@
       "meaningEn": "to ensure, take care",
       "exampleDe": "Die Geschäftsleitung trägt Sorge für einen fairen Übergang.",
       "register": "Goethe C1 / Arbeit & Wirtschaft",
-      "trapWarning": "Sorge tragen (formell), nicht ‚Sorge machen' im Sinne von ‚sicherstellen'."
+      "trapWarning": "Sorge tragen (formell), nicht ‚Sorge machen‘ im Sinne von ‚sicherstellen‘."
     },
     {
       "id": "col_arb_026",
@@ -1237,7 +1237,7 @@
       "meaningEn": "to spread rumors",
       "exampleDe": "Anonyme Accounts streuten gezielt Gerüchte.",
       "register": "Goethe C1 / Medien & Technik",
-      "trapWarning": "Gerüchte streuen; ‚Nachrichten veröffentlichen' im seriösen Kontext."
+      "trapWarning": "Gerüchte streuen; ‚Nachrichten veröffentlichen‘ im seriösen Kontext."
     },
     {
       "id": "col_med_005",
@@ -1398,7 +1398,7 @@
       "meaningEn": "to applaud",
       "exampleDe": "Das Publikum spendete minutenlangen Beifall.",
       "register": "Goethe C1 / Kultur & Medien",
-      "trapWarning": "Beifall spenden (nicht ‚sprißen' oder ‚machen')."
+      "trapWarning": "Beifall spenden (nicht ‚sprißen‘ oder ‚machen‘)."
     },
     {
       "id": "col_kul_005",

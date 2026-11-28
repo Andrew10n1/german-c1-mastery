@@ -270,8 +270,8 @@
       "transcript": "Dr. Seifert: Wie stellen Sie in zwei Sätzen sicher, dass eine fehlerhafte Momentenanforderung niemals zu einem ungewollten Fahrzeugruck führt? Frau Nguyen: Insbesondere wenn Verbrenner und E-Maschine gleichzeitig im Übergangsbereich eingreifen.",
       "connectedSpeechReductions": [
         {
-          "spoken": "Sie haben ja schon...",
-          "standard": "Sie verfügen bekanntermaßen bereits über...",
+          "spoken": "Sie haben ja schon ...",
+          "standard": "Sie verfügen bekanntermaßen bereits über ...",
           "note": "Anerkennendes 'ja' baut Gesprächsbrücke auf"
         }
       ],
@@ -369,7 +369,7 @@
       "transcriptTurns": [
         {
           "speaker": "Herr Brenner (Spielervater)",
-          "line": "Lukas, jetzt spiel doch endlich ab, siehsch doch, dass links alles offen isch! Mann, der träumt heut wieder...",
+          "line": "Lukas, jetzt spiel doch endlich ab, siehsch doch, dass links alles offen isch! Mann, der träumt heut wieder ...",
           "cue": "Übersteuernder Zuruf von der Seitenlinie"
         },
         {
@@ -535,7 +535,7 @@
       "interactionTask": "Jan fragt: ‚Welche kleine Spielform würdest du daraus für ältere Jugendspieler ableiten?‘ Antworten Sie knapp mit Umschalt-Spielform + Zonenregel.",
       "expectedResponseCharacteristics": [
         "Treffsichere DFB-Begriffe (Restverteidigung, Gegenpressing-Distanz, Tempo verzögern vs. herausstechen)",
-        "Elegante Verknüpfung ‚insofern einen Punkt haben, als…‘"
+        "Elegante Verknüpfung ‚insofern einen Punkt haben, als …‘"
       ],
       "understandableBaseline": {
         "userPhrase": "Beide haben bisschen recht: Die Staffelung im Mittelfeld war zu offen, und danach ist der Verteidiger zu früh rausgerückt.",
@@ -734,7 +734,7 @@
         "Wie wäre es als Kompromiss, wenn wir keine starre Drei-Tage-Quote vorschreiben, sondern feste Team-Ankertage mit voller Flexibilität für reine Analysephasen verbinden?"
       ],
       "grammarPatterns": [
-        "Verhandlungs-Dreischritt: [Teilzustimmung] -> [Differenzierung mit 'greift zu kurz'] -> [Konkreter Einigungsvorschlag 'Wie wäre es, wenn...']."
+        "Verhandlungs-Dreischritt: [Teilzustimmung] -> [Differenzierung mit 'greift zu kurz'] -> [Konkreter Einigungsvorschlag 'Wie wäre es, wenn ...']."
       ],
       "comprehensionTasks": [
         {
@@ -744,7 +744,7 @@
             "Konkrete Beispiele aus dem eigenen beruflichen Alltag zu nennen.",
             "Eigene Vorschläge vorsichtig und höflich als Frage zu formulieren.",
             "Auf die Argumente der Gesprächspartnerin konkret und wertschätzend einzugehen.",
-            "Allem sofort zuzustimmen oder zwei Parallelmonologe zu führen statt auszuhandeln."
+            "Allem sofort zuzustimmen oder zwei Parallelmonologe zu führen, statt auszuhandeln."
           ],
           "correctIndex": 3,
           "acceptableInterpretations": [
@@ -755,7 +755,7 @@
       "speakingTask": "Gehen Sie direkt auf Elenas Stau-Argument ein, halten Sie das Argument des informellen Wissenstransfers / Einarbeitung dagegen und schlagen Sie ein konkretes Hybrid-Modell als Einigung vor.",
       "interactionTask": "Elena lenkt ein, will aber klären, wie man verhindert, dass an Bürotagen trotzdem alle nur in Videocalls sitzen.",
       "expectedResponseCharacteristics": [
-        "Natürliche Gesprächsverknüpfung (‚Da bin ich bei dir, allerdings…‘)",
+        "Natürliche Gesprächsverknüpfung (‚Da bin ich bei dir, allerdings …‘)",
         "Aktives Einigungsangebot am Ende Ihres Redebeitrags"
       ],
       "understandableBaseline": {
@@ -1145,7 +1145,7 @@
         "‚Könnt ihr mal gucken wegen dem Licht am Platz, wäre echt nett, ciao.‘"
       ],
       "correctOptionIndex": 1,
-      "checkExplanationDe": "Genitiv-Präposition (‚Angesichts…‘) + höflicher Konjunktiv II (‚wäre es eine erhebliche Entlastung, wenn … könnte‘) erfüllt alle Goethe-C1-Bewertungskriterien maximal.",
+      "checkExplanationDe": "Genitiv-Präposition (‚Angesichts …‘) + höflicher Konjunktiv II (‚wäre es eine erhebliche Entlastung, wenn … könnte‘) erfüllt alle Goethe-C1-Bewertungskriterien maximal.",
       "activeReactionPromptDe": "Fasse die tatsächlich gehörte Folge in eigenen Worten zusammen. Trenne die Aussagen der Beteiligten von deiner eigenen Einschätzung und benenne eine offene Frage.",
       "sampleSovereignReactionDe": "KI-generiertes, fiktives Formulierungsbeispiel, kein Inhalt der aktuellen Folge: Angesichts der inhaltlichen Überschneidung meiner aktuellen Entwicklungsarbeit im Bereich Antriebssteuerung mit dem Wahlpflichtmodul möchte ich höflich anfragen, inwieweit eine Teilanrechnung möglich wäre. Die entsprechenden Nachweise lasse ich Ihnen selbstverständlich gern zukommen.",
       "independentPracticeTitleDe": "Goethe C1 Schreiben Teil 2 & Alltags-Korrespondenz: Registerwechsel präzise treffen"

@@ -79,7 +79,7 @@
    "grammarTag": "Süddeutsch / Schwäbisch Subtext-Signal",
    "register": "Esslingen / Stuttgart Alltag & Werkstatt",
    "meaningEn": "Mind you, that's really not trivial / don't underestimate that!",
-   "exampleDe": "Bei Nässe auf Kopfsteinpflaster isch das Heckmoment fei net ganz ohne : da musst du gefühlvoll ans Gas.",
+   "exampleDe": "Bei Nässe auf Kopfsteinpflaster isch das Heckmoment fei net ganz ohne: Da musst du gefühlvoll ans Gas.",
    "trapWarning": "‚fei‘ signalisiert freundliche, aber sehr ernst gemeinte Warnung; ‚nicht ohne sein‘ = durchaus anspruchsvoll/heikel.",
    "visualHint": "fei = Achtung, wichtiger Unterton!",
    "diagramType": "MODAL_PARTICLE_MATRIX"
@@ -92,18 +92,18 @@
    "register": "Kollegiale Abstimmung bei Mercedes",
    "meaningEn": "Let's quickly sanity-check that together.",
    "exampleDe": "Bevor wir die Folie in den Lenkungskreis schicken, lass uns die Verbrauchswerte mal kurz auf Plausibilität abklopfen.",
-   "trapWarning": "‚mal‘ macht die Aufforderung kollegial und senkt die Hürde : ‚auf etw. abklopfen‘ = pragmatisch prüfen.",
+   "trapWarning": "‚mal‘ macht die Aufforderung kollegial und senkt die Hürde: ‚auf etw. abklopfen‘ = pragmatisch prüfen.",
    "visualHint": "mal = lockerer Kooperations-Weichzeichner",
    "diagramType": "MODAL_PARTICLE_MATRIX"
   },
   {
    "id": "yr_voc_09",
    "pillar": "MODALPARTIKELN",
-   "expression": "Mir liegt der genaue Fachbegriff gerade auf der Zunge : ich meine die Stelle, an der...",
+   "expression": "Mir liegt der genaue Fachbegriff gerade auf der Zunge: Ich meine die Stelle, an der ...",
    "grammarTag": "3-Sekunden-Gesprächsreparatur (Anti-Übersetzungs-Anker)",
    "register": "Telefon & Live-Meeting",
    "meaningEn": "The exact term is on the tip of my tongue : I mean the part where...",
-   "exampleDe": "Mir liegt der genaue Begriff gerade auf der Zunge : ich meine das kleine Ventil gegenüber vom Regler, über das man Luft ablässt.",
+   "exampleDe": "Mir liegt der genaue Begriff gerade auf der Zunge: Ich meine das kleine Ventil gegenüber vom Regler, über das man Luft ablässt.",
    "trapWarning": "Niemals ins Englische fallen oder verstummen: Mit diesem Satzrahmen überbrücken auch Muttersprachler jede Wortlücke.",
    "visualHint": "Wort fehlt -> Funktion im Relativsatz erklären",
    "diagramType": "SENTENCE_BRACKET_ARCH"
@@ -115,7 +115,7 @@
    "grammarTag": "Diplomatischer Widerspruch (Goethe C1 Sprechen T2)",
    "register": "Fachdebatte & Prüfungsverhandlung",
    "meaningEn": "On this point, that explanation honestly falls short / oversimplifies things.",
-   "exampleDe": "Alles auf verlorene Zweikämpfe zu schieben, greift mir zu kurz : uns hat schon vorher die Absicherung im Zentrum gefehlt.",
+   "exampleDe": "Alles auf verlorene Zweikämpfe zu schieben, greift mir zu kurz: Uns hat schon vorher die Absicherung im Zentrum gefehlt.",
    "trapWarning": "Intellektuell stark, aber niemals persönlich verletzend: Kritik richtet sich an die These, nicht an die Person.",
    "visualHint": "zu kurz greifen = Ursache nicht tief genug erfassen",
    "diagramType": "MODAL_PARTICLE_MATRIX"
@@ -195,7 +195,7 @@
   {
    "id": "yr_voc_17",
    "pillar": "KONJUNKTIV",
-   "expression": "Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass..., abschließend bestätigen lässt sich dies jedoch erst nach...",
+   "expression": "Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass ..., abschließend bestätigen lässt sich dies jedoch erst nach ...",
    "grammarTag": "Epistemisches Hedging im 8D-/Versuchsreview",
    "register": "Engineering Taskforce & Wissenschaft",
    "meaningEn": "Based on current evidence much points to..., yet conclusive confirmation awaits...",
@@ -219,7 +219,7 @@
   {
    "id": "yr_voc_19",
    "pillar": "RHETORIK",
-   "expression": "Zwar lässt sich nicht von der Hand weisen, dass ..., doch überwiegt unterm Strich...",
+   "expression": "Zwar lässt sich nicht von der Hand weisen, dass ..., doch überwiegt unterm Strich ...",
    "grammarTag": "Goethe C1 Spitzen-Konzessivklammer",
    "register": "Vortrag, Stellungnahme & Management-Review",
    "meaningEn": "While it cannot be denied that ..., on balance ... outweighs it.",
@@ -231,11 +231,11 @@
   {
    "id": "yr_voc_20",
    "pillar": "RHETORIK",
-   "expression": "Lass mich den Gedanken bitte kurz zu Ende führen : auf deinen Einwand gehe ich sofort ein.",
+   "expression": "Lass mich den Gedanken bitte kurz zu Ende führen: Auf deinen Einwand gehe ich sofort ein.",
    "grammarTag": "Souveräne Unterbrechungs-Abwehr",
    "register": "Meeting, Stammtisch & Prüfungsdiskussion",
    "meaningEn": "Let me quickly finish this thought : I'll address your objection right away.",
-   "exampleDe": "Lass mich den Punkt zum Wärmemanagement kurz zu Ende führen : auf die Kostenfrage gehe ich direkt danach ein.",
+   "exampleDe": "Lass mich den Punkt zum Wärmemanagement kurz zu Ende führen: Auf die Kostenfrage gehe ich direkt danach ein.",
    "trapWarning": "Ruhige Stimme behalten: Die Kombination aus Grenze + Zusage sichert sofort Respekt in Mehrsprecher-Runden.",
    "visualHint": "Grenze ziehen + Rückbezug versprechen",
    "diagramType": "ARGUMENT_PYRAMID"
@@ -243,11 +243,11 @@
   {
    "id": "yr_voc_21",
    "pillar": "MODALPARTIKELN",
-   "expression": "Ich mache es ganz kurz: Mir ist berufsbedingt etwas dazwischengekommen : könnten wir den Termin verlegen?",
+   "expression": "Ich mache es ganz kurz: Mir ist berufsbedingt etwas dazwischengekommen: Könnten wir den Termin verlegen?",
    "grammarTag": "Telefon-Einstieg ohne Sichtkontakt",
    "register": "Arztpraxis, Werkstatt & Bürgeramt",
    "meaningEn": "I'll keep it very brief: something came up at work : could we reschedule?",
-   "exampleDe": "Ich mache es ganz kurz: Wegen einer kurzfristigen Messfahrt muss ich morgen um zehn Uhr leider absagen : wäre Donnerstag noch eine Lücke frei?",
+   "exampleDe": "Ich mache es ganz kurz: Wegen einer kurzfristigen Messfahrt muss ich morgen um zehn Uhr leider absagen: Wäre Donnerstag noch eine Lücke frei?",
    "trapWarning": "‚etwas ist mir dazwischengekommen‘ + ‚einen Termin verlegen‘ ersetzt jede holprige Übersetzung aus dem Englischen.",
    "visualHint": "Kürze ankündigen -> Grund -> konkrete Frage",
    "diagramType": "SENTENCE_BRACKET_ARCH"
@@ -279,7 +279,7 @@
   {
    "id": "yr_voc_24",
    "pillar": "MODALPARTIKELN",
-   "expression": "Da müssen wir heute nichts übers Knie brechen : die Lösung soll Hand und Fuß haben.",
+   "expression": "Da müssen wir heute nichts übers Knie brechen: Die Lösung soll Hand und Fuß haben.",
    "grammarTag": "Doppel-Idiom Alltag & Projektkultur",
    "register": "Werkstatt, Büro & Verein",
    "meaningEn": "No need to rush things prematurely today : the solution should be rock-solid.",
@@ -788,7 +788,7 @@
    "register": "neutral bis formell",
    "meaningEn": "unless; except if",
    "exampleDe": "Die Beratungsstelle bleibt am Freitag geöffnet, es sei denn, es fällt kurzfristig Personal aus.",
-   "trapWarning": "Ohne dass folgt hier ein Satz mit Verbzweitstellung: es fällt … aus. Möglich ist auch die Variante „es sei denn, dass …“ mit Verbendstellung.",
+   "trapWarning": "Ohne dass folgt hier ein Satz mit Verbzweitstellung: Es fällt … aus. Möglich ist auch die Variante „es sei denn, dass …“ mit Verbendstellung.",
    "visualHint": "Regelfall | es sei denn, | es fällt … aus: Die Ausnahme durchbricht den Regelfall.",
    "diagramType": "SENTENCE_BRACKET_ARCH"
   },
@@ -896,7 +896,7 @@
    "register": "C1 gesprochen + geschrieben",
    "meaningEn": "unstressed pronouns come before full noun phrases in the middle field",
    "exampleDe": "Der Ausschuss hat sie gestern wegen der Haushaltslage einstimmig beschlossen, die Novelle.",
-   "trapWarning": "*'Der Ausschuss hat gestern die Novelle sie beschlossen' ist ungrammatisch: das Pronomen zieht nach vorn.",
+   "trapWarning": "*'Der Ausschuss hat gestern die Novelle sie beschlossen' ist ungrammatisch: Das Pronomen zieht nach vorn.",
    "visualHint": "Pronomen springt an den Anfang der Pipeline",
    "diagramType": "TEKAMOLO_PIPELINE"
   },
@@ -1029,7 +1029,7 @@
    "meaningEn": "reporting someone's words without endorsing them",
    "exampleDe": "Der Vorstand erklärte, die Ergebnisse seien vorläufig und eine Entscheidung stehe noch aus.",
    "trapWarning": "Wenn die Form des Konjunktivs I mit dem Indikativ zusammenfällt, kann Konjunktiv II die Redewiedergabe deutlicher markieren.",
-   "visualHint": "Spektrum: Zitatnähe : habe, sei, stehe",
+   "visualHint": "Spektrum: Zitatnähe: habe, sei, stehe",
    "diagramType": "KONJUNKTIV_SPECTRUM"
   },
   {
@@ -1112,7 +1112,7 @@
    "register": "C1 Schriftlichkeit / Verwaltung, Wissenschaft",
    "meaningEn": "support-verb constructions carrying formal meaning",
    "exampleDe": "Der Rat zog mehrere Optionen in Betracht, brachte die Kostenfrage zur Sprache und nahm Verzögerungen in Kauf.",
-   "trapWarning": "Der Kasus im Gefüge ist fix: in Betracht ziehen, zur Sprache bringen, in Kauf nehmen : ein Wechsel zerstört die Wendung.",
+   "trapWarning": "Der Kasus im Gefüge ist fix: in Betracht ziehen, zur Sprache bringen, in Kauf nehmen: Ein Wechsel zerstört die Wendung.",
    "visualHint": "Netz: Präposition–Nomen–Verb mit festem Kasus",
    "diagramType": "COLLOCATION_NETWORK"
   },
@@ -1124,7 +1124,7 @@
    "register": "C1 / Bericht, Protokoll",
    "meaningEn": "what 'treffen' can and cannot govern",
    "exampleDe": "Der Ausschuss traf eine Entscheidung, traf Vorbereitungen für den Umzug und traf Maßnahmen gegen den Missbrauch.",
-   "trapWarning": "Eine Wahl treffen ist ebenfalls korrekt. Nicht jedes bedeutungsähnliche Nomen verbindet sich jedoch mit treffen: einen Entschluss fasst man.",
+   "trapWarning": "Eine Wahl treffen ist ebenfalls korrekt. Nicht jedes bedeutungsähnliche Nomen verbindet sich jedoch mit treffen: Einen Entschluss fasst man.",
    "visualHint": "Netz: treffen ─ Entscheidung / Vorbereitung / Maßnahme",
    "diagramType": "COLLOCATION_NETWORK"
   },
@@ -1209,7 +1209,7 @@
    "meaningEn": "the load-bearing order of a written argument",
    "exampleDe": "Fiktives Argumentationsbeispiel: These: Homeoffice kann Betriebskosten senken. Argument: Weniger Bürofläche kann Mietkosten reduzieren. Beleg: Eine betriebsinterne Abrechnung könnte die Einsparung dokumentieren. Fazit: Die Kostenwirkung hängt von der tatsächlichen Flächennutzung ab.",
    "trapWarning": "Die Pyramide trägt nur, wenn jede Stufe ausgefüllt ist: eine These mit drei Belegen, aber ohne Argument, bleibt Behauptung mit Fußnoten.",
-   "visualHint": "Pyramide: These oben, Belege unten : ohne Lücken",
+   "visualHint": "Pyramide: These oben, Belege unten: ohne Lücken",
    "diagramType": "ARGUMENT_PYRAMID"
   },
   {
@@ -1220,7 +1220,7 @@
    "register": "C1 Schriftlichkeit / Erörterung",
    "meaningEn": "building the counterargument into your own case",
    "exampleDe": "Zwar steigen die Anschaffungskosten deutlich; jedoch amortisieren sie sich über die Laufzeit.",
-   "trapWarning": "Der Einwand gehört auf eine Zwischenstufe der Pyramide, nicht ans Ende: wer ihn erst im Fazit erwähnt, wirkt überrumpelt.",
+   "trapWarning": "Der Einwand gehört auf eine Zwischenstufe der Pyramide, nicht ans Ende: Wer ihn erst im Fazit erwähnt, wirkt überrumpelt.",
    "visualHint": "Pyramide: Gegenstimme als tragendes Stockwerk",
    "diagramType": "ARGUMENT_PYRAMID"
   },
@@ -1275,7 +1275,7 @@
    "difficulty": 2,
    "archetype": "MOOD_MODALITY",
    "promptDe": "Süddeutscher Subtext in Esslingen: Was signalisiert Ihr Kollege mit dem Satz?",
-   "contextSnippet": "„Du kannst den Kennfeldstand heut Abend scho noch flashen : des wird vor dem morgigen Kaltstartlauf fei sportlich, gell.“",
+   "contextSnippet": "„Du kannst den Kennfeldstand heut Abend scho noch flashen: Des wird vor dem morgigen Kaltstartlauf fei sportlich, gell.“",
    "options": [
     "Er lobt Ihre sportliche Fitness.",
     "Er rät Ihnen dringend zur Vorsicht: Zeitlich/technisch ist das extrem knapp und riskant für den Kaltstartlauf morgen früh.",
@@ -1360,9 +1360,9 @@
    ],
    "correctIndex": 1,
    "visualDiagram": "ARGUMENT_PYRAMID",
-   "explanationDe": "Nach einem einleitenden Konzessivsatz mit „So + Adjektiv … auch sein mag“ steht der anschließende Hauptsatz mit dem finiten Verb direkt auf Position 1 der Anschlussklammer („belegen sämtliche Studien doch…“).",
+   "explanationDe": "Nach einem einleitenden Konzessivsatz mit „So + Adjektiv … auch sein mag“ steht der anschließende Hauptsatz mit dem finiten Verb direkt auf Position 1 der Anschlussklammer („belegen sämtliche Studien doch …“).",
    "explanationEn": "Concessive 'So [adj] ... auch sein mag' functions as Vorfeld, requiring immediate finite verb inversion ('belegen ...') in the main clause.",
-   "trapNote": "Englisch/Spanisch verleitet dazu, nach dem Komma mit dem Subjekt (‚die Kinder brauchen…‘) neu anzusetzen."
+   "trapNote": "Englisch/Spanisch verleitet dazu, nach dem Komma mit dem Subjekt (‚die Kinder brauchen …‘) neu anzusetzen."
   },
   {
    "id": "yr_q_07",
@@ -1379,9 +1379,9 @@
    ],
    "correctIndex": 2,
    "visualDiagram": "SENTENCE_BRACKET_ARCH",
-   "explanationDe": "Flüssige Umschreibung über Ort + Aussehen + Funktion im Relativsatz („den Behälter, in den man…“) löst jede Wortlücke ohne Sprachwechsel.",
+   "explanationDe": "Flüssige Umschreibung über Ort + Aussehen + Funktion im Relativsatz („den Behälter, in den man …“) löst jede Wortlücke ohne Sprachwechsel.",
    "explanationEn": "Circumlocution via location + visual cue + relative clause keeps communication effortless without switching to English.",
-   "trapNote": "Englische Fachwörter versteht der KFZ-Meister im Alltag oft nicht : Funktionsbeschreibung versteht jeder sofort!"
+   "trapNote": "Englische Fachwörter versteht der KFZ-Meister im Alltag oft nicht: Funktionsbeschreibung versteht jeder sofort!"
   },
   {
    "id": "yr_q_08",
@@ -1417,7 +1417,7 @@
    ],
    "correctIndex": 1,
    "visualDiagram": "SENTENCE_BRACKET_ARCH",
-   "explanationDe": "Der gesamte „Dadurch, dass…“-Satz besetzt Position 1 des Gesamtsatzes → der Hauptsatz beginnt zwingend mit dem konjugierten Verb „ziehen“ + Subjekt „wir“ … + Satzklammerende „auseinander“.",
+   "explanationDe": "Der gesamte „Dadurch, dass …“-Satz besetzt Position 1 des Gesamtsatzes → der Hauptsatz beginnt zwingend mit dem konjugierten Verb „ziehen“ + Subjekt „wir“ … + Satzklammerende „auseinander“.",
    "explanationEn": "Verb-second rule after fronted subordinate clause + separable prefix 'auseinander' closing the right sentence bracket.",
    "trapNote": "Häufigster Fehler unter Zeitdruck: ‚Dadurch, dass …, wir ziehen …‘ (englische Wortstellung)."
   },
@@ -1436,7 +1436,7 @@
    ],
    "correctIndex": 1,
    "visualDiagram": "KONJUNKTIV_SPECTRUM",
-   "explanationDe": "Vergangenheits-Konjunktiv II mit Modalverb wird immer mit „hätten + Infinitiv + Ersatzinfinitiv (müssen)“ gebildet : niemals mit „würden“!",
+   "explanationDe": "Vergangenheits-Konjunktiv II mit Modalverb wird immer mit „hätten + Infinitiv + Ersatzinfinitiv (müssen)“ gebildet: niemals mit „würden“!",
    "explanationEn": "Past counterfactual with modal verbs strictly uses 'hätten + infinitive + modal infinitive' ('hätten ... bedaten müssen').",
    "trapNote": "‚würden … müssen‘ bezieht sich nur auf Gegenwart/Zukunft, nie auf abgeschlossene Vergangenheit!"
   },
@@ -3053,7 +3053,7 @@
    "visualDiagram": "NOMINAL_TRANSFORM_FLOW",
    "explanationDe": "obwohl-Satz → trotz + Genitiv: trotz der schwierigen Rahmenbedingungen.",
    "explanationEn": "A concession clause compresses to trotz + genitive; trotz dass + clause is nonstandard.",
-   "trapNote": "Falle: trotz + Dativ oder trotz dass + Satz : beides unter C1-Niveau."
+   "trapNote": "Falle: trotz + Dativ oder trotz dass + Satz: beides unter C1-Niveau."
   },
   {
    "id": "vis_q_12",
@@ -3156,7 +3156,7 @@
    "difficulty": 3,
    "archetype": "WORD_ORDER_KLAMMER",
    "promptDe": "Satzklammer-Bogen: Welcher Satz schließt die Verbalklammer regelhaft?",
-   "contextSnippet": "Ein Nachrichtensatz soll das Mittelfeld vollständig zwischen die beiden Verbkörperteile legen: Vorlage : Senat : gestern : nach kurzer Beratung : annehmen.",
+   "contextSnippet": "Ein Nachrichtensatz soll das Mittelfeld vollständig zwischen die beiden Verbkörperteile legen: Vorlage: Senat: gestern: nach kurzer Beratung: annehmen.",
    "options": [
     "Der Senat hat gestern nach kurzer Beratung die Vorlage angenommen.",
     "Der Senat hat angenommen gestern nach kurzer Beratung die Vorlage.",
@@ -3338,7 +3338,7 @@
    "visualDiagram": "MODAL_PARTICLE_MATRIX",
    "explanationDe": "denn mildert W-Fragen und signalisiert Anteilnahme; in Aufforderungen und Aussagen ist es fehlplatziert.",
    "explanationEn": "'denn' softens wh-questions and signals interest; it does not belong in imperatives or statements.",
-   "trapNote": "Falle: denn als Konjunktion (weil) ist ein anderes Wort : hier geht es um die Partikel."
+   "trapNote": "Falle: denn als Konjunktion (weil) ist ein anderes Wort: Hier geht es um die Partikel."
   },
   {
    "id": "vis_q_27",
@@ -3412,7 +3412,7 @@
    ],
    "correctIndex": 1,
    "visualDiagram": "ARGUMENT_PYRAMID",
-   "explanationDe": "Zwar ... jedoch ... räumt den Einwand ein und gewichtet die Entgegnung : die Standardkonzession auf C1.",
+   "explanationDe": "Zwar ... jedoch ... räumt den Einwand ein und gewichtet die Entgegnung: die Standardkonzession auf C1.",
    "explanationEn": "'Zwar ..., jedoch ...' concedes the point and weights the rebuttal : the standard C1 concession frame.",
    "trapNote": "Trotzdem ist korrekt, nennt hier aber anders als die Musterlösung keinen Grund für die positive Bewertung."
   },
@@ -3421,7 +3421,7 @@
    "pillar": "RHETORIK",
    "difficulty": 4,
    "archetype": "REGISTER_COLLOCATION",
-   "promptDe": "Argumentpyramide: Welcher Satz gewichtet die Argumente statt sie nur zu zählen?",
+   "promptDe": "Argumentpyramide: Welcher Satz gewichtet die Argumente, statt sie nur zu zählen?",
    "contextSnippet": "Eine Rede nennt drei Gründe für die Reform. Der wichtigste soll herausgehoben werden.",
    "options": [
     "Erstens der Preis, zweitens die Zeit, drittens die Qualität, und alle sind wichtig.",

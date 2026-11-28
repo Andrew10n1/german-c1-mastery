@@ -130,7 +130,7 @@
         "LISTENING_RECOGNITION",
         "ACTIVE_RETRIEVAL"
       ],
-      "correctionGuidance": "Bitten Sie am Telefon nie pauschal um Entschuldigung für Ihr Deutsch — nutzen Sie professionelle Gegen-Checks wie ‚Nur um sicherzugehen, dass…‘.",
+      "correctionGuidance": "Bitten Sie am Telefon nie pauschal um Entschuldigung für Ihr Deutsch — nutzen Sie professionelle Gegen-Checks wie ‚Nur um sicherzugehen, dass …‘.",
       "transferTask": "Führen Sie dasselbe Rückversicherungs-Muster bei einem Anruf Ihrer Kfz-Versicherung oder Werkstatt durch.",
       "delayedRetrievalTarget": "Nur um sicherzugehen, dass ich es richtig notiert habe / fristgerecht nachreichen",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 1d -> 4d -> 12d"
@@ -194,9 +194,9 @@
         }
       ],
       "vocabulary": [
-        "Mir liegt das genaue Wort gerade auf der Zunge — ich meine das Teil, das...",
+        "Mir liegt das genaue Wort gerade auf der Zunge — ich meine das Teil, das ...",
         "etwas salopp formuliert, die Schnittstelle zwischen X und Y",
-        "auf Anhieb fallen mir die genauen Daten gerade nicht ein, aber...",
+        "auf Anhieb fallen mir die genauen Daten gerade nicht ein, aber ...",
         "um es anschaulich zu beschreiben"
       ],
       "usefulExpressions": [
@@ -204,7 +204,7 @@
         "Ich umschreibe es kurz: Es ist nicht die Schraube oben, sondern der kleine Übergangsflansch gleich hinter dem Wärmetauscher."
       ],
       "grammarPatterns": [
-        "C1 Recovery-Brücke: [Souveräne Überleitung] + Relativsatz mit präziser Funktion (‚das Teil, das dafür sorgt, dass…‘)."
+        "C1 Recovery-Brücke: [Souveräne Überleitung] + Relativsatz mit präziser Funktion (‚das Teil, das dafür sorgt, dass …‘)."
       ],
       "comprehensionTasks": [
         {
@@ -248,7 +248,7 @@
       ],
       "correctionGuidance": "Eine präzise Umschreibung kann eine Wortlücke überbrücken. Sie ist auch unter Erstsprachlern normal und belegt allein weder B2 noch C1.",
       "transferTask": "Umschreiben Sie beim Zahnarzt oder in der Apotheke auf Deutsch ein Symptom, wenn das genaue Nomen fehlt.",
-      "delayedRetrievalTarget": "Mir liegt der genaue Begriff auf der Zunge — ich meine das Element, das...",
+      "delayedRetrievalTarget": "Mir liegt der genaue Begriff auf der Zunge — ich meine das Element, das ...",
       "reviewSchedule": "FSRS-4.5 · Intervallstart 2d -> 6d -> 16d"
     },
     {
@@ -305,7 +305,7 @@
         }
       ],
       "vocabulary": [
-        "Mir ist bewusst, dass Freitagabend ungünstig ist, allerdings...",
+        "Mir ist bewusst, dass Freitagabend ungünstig ist, allerdings ...",
         "Komplettausfall von Heizung und Warmwasser",
         "auf den Bereitschaftsdienst zurückgreifen",
         "ein konkretes Zeitfenster festmachen"
@@ -483,7 +483,7 @@
       "subRegister": "Flurgespräch mit älterem Nachbarn & Mitbewohner",
       "difficulty": "C1.1",
       "visualSceneType": "MULTI_SPEAKER_TABLE",
-      "learningObjective": "In einer gereizten Dreier-Situation zwischen Nachbar und Kumpel spontan moderieren, Subtext (‚Man will ja kein Spießer sein, aber…‘) erkennen und das Gesicht für beide wahren.",
+      "learningObjective": "In einer gereizten Dreier-Situation zwischen Nachbar und Kumpel spontan moderieren, Subtext (‚Man will ja kein Spießer sein, aber …‘) erkennen und das Gesicht für beide wahren.",
       "germanInput": "KI-generierte, fiktive Sprachübung.\n\nSamstagabend gegen elf klingelt Herr Huber von unten, weil ein paar Studienkollegen nach dem Champions-League-Abend noch laut im Wohnzimmer lachen.",
       "audioRequirements": {
         "deliveryStyle": "Übereinander Reden zweier gereizter Personen mit schnellem Themenwechsel",
@@ -533,7 +533,7 @@
         "auf gegenseitige Rücksichtnahme achten"
       ],
       "usefulExpressions": [
-        "Alles klar, Herr Huber — danke, dass Sie kurz selbst Bescheid geben statt lang rumzumachen. Wir schalten ab jetzt deutlich einen Gang runter und schließen die Balkontür.",
+        "Alles klar, Herr Huber — danke, dass Sie kurz selbst Bescheid geben, statt lang rumzumachen. Wir schalten ab jetzt deutlich einen Gang runter und schließen die Balkontür.",
         "Ihnen morgen eine richtig schöne Familienfeier, und falls doch noch was ist, klingeln Sie bitte einfach nochmal durch!"
       ],
       "grammarPatterns": [
@@ -542,7 +542,7 @@
       "comprehensionTasks": [
         {
           "type": "IMPLICIT_MEANING",
-          "question": "Was signalisiert Herr Huber mit ‚Ich will ja net den Spielverderber machen, gell, aber…‘?",
+          "question": "Was signalisiert Herr Huber mit ‚Ich will ja net den Spielverderber machen, gell, aber …‘?",
           "options": [
             "Er kündigt an, wegen des nächtlichen Lärms nächste Woche auszuziehen.",
             "Er verbindet eine höfliche Einleitung mit der Bitte um Ruhe.",
@@ -625,11 +625,11 @@
         },
         {
           "speaker": "Nächster Kunde (Schlange)",
-          "line": "Oje, des dauert bei denen doch immer ewig...",
+          "line": "Oje, des dauert bei denen doch immer ewig ...",
           "cue": "Druck im Rücken durch wartende Schlange"
         }
       ],
-      "transcript": "Service-Mitarbeiter: Nach drei Monaten haben wir damit hier im Haus nichts mehr zu tun — schreiben Sie direkt dem Hersteller. Kunde: Das dauert bei denen doch immer ewig...",
+      "transcript": "Service-Mitarbeiter: Nach drei Monaten haben wir damit hier im Haus nichts mehr zu tun — schreiben Sie direkt dem Hersteller. Kunde: Das dauert bei denen doch immer ewig ...",
       "connectedSpeechReductions": [
         {
           "spoken": "haben wir ... nix mehr mit zu tun",
@@ -876,7 +876,7 @@
         "Im Ernst, ohne deine schnelle Hilfe bei den Sensorkabeln gestern wäre die Messung heut früh niemals so sauber durchgelaufen."
       ],
       "grammarPatterns": [
-        "Humorvolles Parieren + Team-Credit: [Augenzwinkerndes Aufgreifen des Understatements] + ‚Spaß beiseite, ohne euch…‘."
+        "Humorvolles Parieren + Team-Credit: [Augenzwinkerndes Aufgreifen des Understatements] + ‚Spaß beiseite, ohne euch …‘."
       ],
       "comprehensionTasks": [
         {

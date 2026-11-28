@@ -145,7 +145,7 @@
   },
   {
    "id": "diagnose-goal",
-   "de": "Die eigene Sprachleistung diagnostizieren und ein überprüfbares Übungziel ableiten."
+   "de": "Die eigene Sprachleistung diagnostizieren und ein überprüfbares Übungsziel ableiten."
   },
   {
    "id": "unprepared-transfer",
@@ -184,7 +184,7 @@
    "functionIds": [
     "diagnose-goal"
    ],
-   "ability": "Kann Verstehens- und Produktionsleistung getrennt belegen und daraus ein überprüfbares Übungziel ableiten."
+   "ability": "Kann Verstehens- und Produktionsleistung getrennt belegen und daraus ein überprüfbares Übungsziel ableiten."
   },
   "s0-profile": {
    "grammarTopicIds": [
@@ -222,7 +222,7 @@
    "functionIds": [
     "retrieval-practice"
    ],
-   "ability": "Kann Gelerntes aktiv abrufen statt erneut zu lesen und den Abruf als Übungsform nutzen."
+   "ability": "Kann Gelerntes aktiv abrufen, statt erneut zu lesen und den Abruf als Übungsform nutzen."
   },
   "s1-explain": {
    "grammarTopicIds": [
