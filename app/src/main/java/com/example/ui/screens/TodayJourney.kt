@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
@@ -219,7 +220,13 @@ internal fun TodayPathHero(
         }
         return
     }
-    DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt, anchorKey = anchorKey) {
+    // No pillar hero for this queue (empty queue: no lead beat): the editorial
+    // brand graphic leads the cover instead of a bare gradient card.
+    // hero_editorial_focus was unreferenced anywhere in the main repo (verified
+    // by code search at HEAD d84940df); it is wired here rather than deleted.
+    // The file is a drawn graphic (dark ground, lime arc, 1600x640), not a
+    // photograph, so no photo credit applies and topArtCredit stays unset.
+    DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt ?: R.drawable.hero_editorial_focus, anchorKey = anchorKey) {
         if (badgeText.isNotBlank()) DsPill(text = badgeText, mood = DsMood.PRIMARY)
         Text(
             text = headline,
