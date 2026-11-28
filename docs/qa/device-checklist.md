@@ -2,6 +2,8 @@
 
 **Status: PARTIAL-DEVICE.** A bounded automated run was completed on one physical phone on 25 Nov 2026. Manual checks below remain pending unless explicitly noted.
 
+> **Reconciliation (28 Nov 2026):** the "Latest full suite" figure below (929 tests, 0 failures @ `291f323`) is frozen at 27 Nov 2026 evening. On `main` @ `2f05ad5` (28 Nov) the suite was uncompilable until the `ConnectivityMonitorTest` fix, then ran 926 completed, 5 failed, 1 skipped. No full-suite run on `3ce0aa4` or later is recorded yet. Current `main` is `2da12646` (28 Nov 2026, `3ce0aa4` plus the 1.2.6 version bump and doc corrections, no code changes since `3ce0aa4`).
+
 ## Workspace verification status — 27 Nov 2026
 
 - Latest full suite: `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
