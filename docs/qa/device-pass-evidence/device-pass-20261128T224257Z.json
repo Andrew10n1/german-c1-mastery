@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28T22:41:31+00:00",
+  "commit": "3b8d546",
+  "avd": "german-c1-api35",
+  "startedEmulator": false,
+  "steps": [
+    {
+      "name": "boot",
+      "status": "pass"
+    },
+    {
+      "name": "instrumented-tests",
+      "status": "fail",
+      "exitCode": 1
+    }
+  ],
+  "device": "emulator-5554",
+  "model": "sdk_gphone64_x86_64",
+  "android": "15",
+  "logcat": "docs/qa/device-pass-evidence/logcat-20261128T224257Z.txt"
+}
