@@ -16,10 +16,12 @@ android {
 
   buildTypes {
     create("benchmark") {
+      // This is the instrumentation APK, not the app under measurement. Keep
+      // the test harness debuggable and unshrunk; :app's matching benchmark
+      // build type remains R8-minified and is the APK the benchmark launches.
       isDebuggable = true
-      isMinifyEnabled = true
-      isShrinkResources = true
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+      isMinifyEnabled = false
+      isShrinkResources = false
     }
   }
 }
