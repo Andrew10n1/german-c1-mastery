@@ -21,6 +21,37 @@ object WritingFeedbackEngine {
         "task_achievement", "coherence", "lexical_range", "grammar"
     )
 
+    /** Anchored CEFR descriptors used to interpret each dimension score. */
+    val cefrDescriptors: Map<String, Map<String, String>> = mapOf(
+        "task_achievement" to mapOf(
+            "B2" to "Adequate treatment of the task; main points present but some irrelevant detail.",
+            "C1" to "Fully addresses the task; relevant selection of detail; clear position.",
+            "C2" to "Exemplary task fulfilment; subtle selection and consistent stance."
+        ),
+        "coherence" to mapOf(
+            "B2" to "Generally clear organisation with some lapses in cohesion.",
+            "C1" to "Well-organised, logical progression with effective cohesive devices.",
+            "C2" to "Seamless coherence; sophisticated discourse signalling."
+        ),
+        "lexical_range" to mapOf(
+            "B2" to "Sufficient vocabulary with some circumlocution and occasional collocation slips.",
+            "C1" to "Wide, precise lexical range with idiomatic and collocationally sound usage.",
+            "C2" to "Near-native lexical precision and stylistic flexibility."
+        ),
+        "grammar" to mapOf(
+            "B2" to "Reasonable accuracy; complex structures mostly understandable.",
+            "C1" to "High grammatical accuracy; frequent complex structures with few errors.",
+            "C2" to "Consistent accuracy and mastery of complex structures."
+        )
+    )
+
+    /** CEFR band for a numeric dimension score. */
+    fun cefrBand(score: Int): String = when {
+        score >= 85 -> "C2"
+        score >= 60 -> "C1"
+        else -> "B2"
+    }
+
     data class DimensionScore(
         val dimension: String,
         val score: Int,
@@ -45,6 +76,12 @@ $essay
 
 Bewerte ausschließlich nach diesen Kriterien des C1-Assessment-Rubric ($PROMPT_VERSION):
 ${writingDimensions.joinToString(", ")}
+
+CEFR-Verankerung (Score 0-100 → Band: 85-100=C2, 60-84=C1, 0-59=B2):
+${writingDimensions.joinToString("\n") { dim ->
+    val bands = cefrDescriptors[dim] ?: emptyMap()
+    "- $dim: B2=${bands["B2"]}; C1=${bands["C1"]}; C2=${bands["C2"]}"
+}}
 
 Antworte NUR als JSON-Objekt:
 {

@@ -47,7 +47,75 @@ data class PersonaRemediationStrategy(
     val visualDiagramHint: String
 )
 
+/** A targeted, deterministic repair drill for one diagnosed error pattern. */
+data class ErrorMicroDrill(
+    val drillId: String,
+    val archetypeId: String,
+    val instructionDe: String,
+    val exampleWrong: String,
+    val exampleRight: String,
+    val retrievalPromptDe: String
+)
+
 object ErrorPatternEngine {
+
+    /**
+     * Targeted micro-drills derived from real diagnosed error patterns. Each
+     * drill presents a contrast (wrong vs. right) and a retrieval prompt, so
+     * revision targets the exact archetype the learner keeps missing.
+     */
+    fun generateMicroDrills(diagnoses: List<ErrorPatternDiagnosis>): List<ErrorMicroDrill> =
+        diagnoses.sortedByDescending { it.ledgerOccurrenceCount }.mapNotNull { diagnosis ->
+            val template = MICRO_DRILL_TEMPLATES[diagnosis.archetypeId] ?: return@mapNotNull null
+            ErrorMicroDrill(
+                drillId = "micro_${diagnosis.archetypeId.lowercase()}",
+                archetypeId = diagnosis.archetypeId,
+                instructionDe = template.instructionDe,
+                exampleWrong = template.exampleWrong,
+                exampleRight = template.exampleRight,
+                retrievalPromptDe = template.retrievalPromptDe
+            )
+        }
+
+    private data class MicroDrillTemplate(
+        val instructionDe: String,
+        val exampleWrong: String,
+        val exampleRight: String,
+        val retrievalPromptDe: String
+    )
+
+    private val MICRO_DRILL_TEMPLATES = mapOf(
+        ErrorArchetype.CASE_GOVERNMENT.id to MicroDrillTemplate(
+            "Korrigiere die Rektion: Wähle die richtige Präposition mit dem richtigen Kasus.",
+            "Wir haben uns über das Ergebnis geärgert.",
+            "Wir haben uns über das Ergebnis geärgert. („über“ + Akkusativ)",
+            "Bilde einen neuen Satz mit „angesichts“ + Genitiv."
+        ),
+        ErrorArchetype.WORD_ORDER_KLAMMER.id to MicroDrillTemplate(
+            "Stelle die Satzklammer korrekt: Verb und Hilfsverb gehören an die richtigen Positionen.",
+            "Ich habe den Bericht gelesen gestern.",
+            "Ich habe den Bericht gestern gelesen.",
+            "Bilde einen Nebensatz mit „weil“ und korrekter Verbendstellung."
+        ),
+        ErrorArchetype.REGISTER_COLLOCATION.id to MicroDrillTemplate(
+            "Ersetze die umgangssprachliche Wendung durch die passende C1-Kollokation.",
+            "Wir haben das Problem gelöst.",
+            "Wir haben das Problem einer kritischen Prüfung unterzogen.",
+            "Bilde einen Satz mit „in Betracht ziehen“ im formellen Register."
+        ),
+        ErrorArchetype.MOOD_MODALITY.id to MicroDrillTemplate(
+            "Wähle den korrekten Modus für die indirekte Rede oder die Vermutung.",
+            "Er sagt, dass er die Zahlen geprüft hat.",
+            "Er sagt, er habe die Zahlen geprüft. (Konjunktiv I)",
+            "Formuliere eine Vermutung mit „dürfte“ und Begründung."
+        ),
+        ErrorArchetype.PARTICIPLE_AGREEMENT.id to MicroDrillTemplate(
+            "Korrigiere das Partizip und seine Kongruenz im erweiterten Attribut.",
+            "Die von der Kommission geprüften Bericht wurde veröffentlicht.",
+            "Der von der Kommission geprüfte Bericht wurde veröffentlicht.",
+            "Bilde ein erweitertes Partizipialattribut mit „die Ergebnisse“."
+        )
+    )
 
     val skillHypotheses = listOf(
         SkillHypothesisEdge(C1SkillDomain.GRAMMAR.id, C1SkillDomain.WRITING.id, "Hypothesis: grammar practice may support writing accuracy."),
