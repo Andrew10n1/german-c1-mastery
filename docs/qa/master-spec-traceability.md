@@ -18,6 +18,23 @@ Rows retain their evidence dates; unmentioned rows are not newly verified.
 > `WritingFeedbackEngineTest`. This does **not** validate factual correctness,
 > pedagogical quality, or remote-model behaviour.
 
+> **Dated correction (28 Nov 2026, test figures):** the "Last status" baseline below
+> (929 tests, 0 failures @ `291f323`) is frozen at 27 Nov 2026 evening. On `main` @
+> `2f05ad5` (28 Nov) the suite was uncompilable until the `ConnectivityMonitorTest`
+> fix, then ran 926 completed, 5 failed, 1 skipped. A separate 27 Nov snapshot in
+> `RELEASE_NOTES.md` (eighth batch) records 170 suites, 1009 tests, 83 skipped, 0
+> failures. No full-suite run on `3ce0aa4` or later is recorded yet. Current `main`
+> is `2da12646` (28 Nov 2026, `3ce0aa4` plus the 1.2.6 version bump and doc
+> corrections, no code changes since `3ce0aa4`).
+
+> **Dated correction (28 Nov 2026, computed contrast check):** the Visual/UX
+> mission paragraph below lists "a computed contrast check" as remaining GAP.
+> `ThemeContrastTest` (27 Nov 2026 evening) does exist and computes WCAG 2.1
+> ratios for the Focus Stage token set, failing the build below AA — so the
+> computed check is no longer GAP as a whole. What remains GAP is a computed
+> contrast pass on the photo-hero/scrim composites, which that test does not
+> cover. See `docs/qa/theme-accessibility-audit.md` (corrected 28 Nov 2026).
+
 **Last status (27 Nov 2026, evening):** latest recorded baseline `:app:testDebugUnitTest` =
 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `291f323`,
 `--rerun-tasks`). The §47.7 section at the bottom describes the Coach-hub batch, which is now
