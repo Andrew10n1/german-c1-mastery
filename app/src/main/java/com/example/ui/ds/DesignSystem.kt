@@ -66,6 +66,7 @@ import com.example.ui.components.ImageCredit
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.edgeVignette
@@ -73,6 +74,7 @@ import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.shimmerSheen
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
+import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.tactilePressScale
 
 /**
@@ -553,9 +555,15 @@ fun DsProgressRing(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val clamped = progress.coerceIn(0f, 1f)
+    // Reduced motion (29 Nov 2026, lane E): the ring renders at its value
+    // immediately instead of sweeping in over 900 ms — same contract as
+    // DsPhaseRibbon / DsDrawOnBars.
     val animated by animateFloatAsState(
         targetValue = clamped,
-        animationSpec = tween(900, easing = FastOutSlowInEasing),
+        animationSpec = tween(
+            reducedDuration(LocalReducedMotion.current, 900),
+            easing = FastOutSlowInEasing
+        ),
         label = "dsRing"
     )
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
@@ -620,9 +628,14 @@ fun DsLinearProgress(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val clamped = progress.coerceIn(0f, 1f)
+    // Reduced motion (29 Nov 2026, lane E): the bar renders at its value
+    // immediately instead of sweeping in over 900 ms.
     val animated by animateFloatAsState(
         targetValue = clamped,
-        animationSpec = tween(900, easing = FastOutSlowInEasing),
+        animationSpec = tween(
+            reducedDuration(LocalReducedMotion.current, 900),
+            easing = FastOutSlowInEasing
+        ),
         label = "dsLinear"
     )
     Box(
