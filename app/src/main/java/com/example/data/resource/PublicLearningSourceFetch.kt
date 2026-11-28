@@ -2,16 +2,19 @@ package com.example.data.resource
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import java.io.File
+import java.io.IOException
 import java.net.InetAddress
 import java.net.URI
-import kotlin.coroutines.coroutineContext
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resumeWithException
 
 /** Bounded public-source fetch, no cookies/credentials, no redirects to private network addresses. */
 internal object PublicLearningSourceFetch {
@@ -49,28 +52,42 @@ internal object PublicLearningSourceFetch {
         }
     }
 
-    private suspend fun <T> executeCancellable(call: Call, consume: (okhttp3.ResponseBody) -> T): T {
-        // OkHttp's execute() is blocking even when called from Dispatchers.IO.
-        // Cancelling the coroutine must also close the socket/body read promptly.
-        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
-            if (cause is CancellationException) call.cancel()
-        }
-        return try {
-            call.execute().use { response ->
-                if (response.code in 300..399) {
-                    throw RedirectResponse(response.code, response.header("Location"))
+    /**
+     * Enqueue rather than execute synchronously so cancellation can close the
+     * active OkHttp call immediately, including while a response body is read.
+     */
+    private suspend fun <T> executeCancellable(
+        call: Call,
+        consume: (okhttp3.ResponseBody) -> T
+    ): T = suspendCancellableCoroutine { continuation ->
+        continuation.invokeOnCancellation { call.cancel() }
+        try {
+            call.enqueue(object : Callback {
+                override fun onFailure(call: Call, error: IOException) {
+                    if (continuation.isActive) continuation.resumeWithException(error)
                 }
-                require(response.isSuccessful) { "Source unavailable (HTTP ${response.code})" }
-                val body = requireNotNull(response.body)
-                consume(body)
-            }
-        } finally {
-            cancellationHandle?.dispose()
+
+                override fun onResponse(call: Call, response: Response) {
+                    val result = runCatching {
+                        response.use {
+                            if (it.code in 300..399) {
+                                throw RedirectResponse(it.code, it.header("Location"))
+                            }
+                            require(it.isSuccessful) { "Source unavailable (HTTP ${it.code})" }
+                            val body = requireNotNull(it.body)
+                            consume(body)
+                        }
+                    }
+                    if (continuation.isActive) continuation.resumeWith(result)
+                }
+            })
+        } catch (error: Throwable) {
+            if (continuation.isActive) continuation.resumeWithException(error)
         }
     }
 
     private class RedirectResponse(val statusCode: Int, val location: String?) :
-        java.io.IOException("Redirect $statusCode")
+        IOException("Redirect $statusCode")
 
     private suspend fun <T> fetch(
         url: String,
@@ -113,7 +130,6 @@ internal object PublicLearningSourceFetch {
         var total = 0L
         val buffer = ByteArray(8192)
         while (true) {
-            currentCoroutineContext().ensureActive()
             require(android.os.SystemClock.elapsedRealtime() < deadlineMs) { "Source processing deadline exceeded" }
             val count = input.read(buffer)
             if (count < 0) break
