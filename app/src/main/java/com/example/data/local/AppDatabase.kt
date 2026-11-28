@@ -43,7 +43,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ContentAssetEntity::class,
         ContentAssetUsageEntity::class
     ],
-    version = 23,
+    version = 24,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -506,6 +506,22 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_23_24 = object : Migration(23, 24) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Orphan stages (lesson row gone) are unreadable — every DAO
+                // read is by lessonId — and would fail the new FK on copy, so
+                // purge them first. Valid rows are copied verbatim.
+                db.execSQL("DELETE FROM authentic_lesson_stages WHERE lessonId NOT IN (SELECT lessonId FROM authentic_lessons)")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `authentic_lesson_stages_new` (`stageId` TEXT NOT NULL, `lessonId` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `skillId` TEXT NOT NULL, `estimatedMinutes` INTEGER NOT NULL, `status` TEXT NOT NULL, `payloadJson` TEXT NOT NULL, `evidenceObservationId` TEXT, `completedAt` INTEGER, PRIMARY KEY(`stageId`), FOREIGN KEY(`lessonId`) REFERENCES `authentic_lessons`(`lessonId`) ON UPDATE NO ACTION ON DELETE CASCADE)""".trimIndent()
+                )
+                db.execSQL("INSERT INTO `authentic_lesson_stages_new` (`stageId`, `lessonId`, `ordinal`, `skillId`, `estimatedMinutes`, `status`, `payloadJson`, `evidenceObservationId`, `completedAt`) SELECT `stageId`, `lessonId`, `ordinal`, `skillId`, `estimatedMinutes`, `status`, `payloadJson`, `evidenceObservationId`, `completedAt` FROM `authentic_lesson_stages`")
+                db.execSQL("DROP TABLE IF EXISTS `authentic_lesson_stages`")
+                db.execSQL("ALTER TABLE `authentic_lesson_stages_new` RENAME TO `authentic_lesson_stages`")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_authentic_lesson_stages_lessonId_ordinal` ON `authentic_lesson_stages` (`lessonId`, `ordinal`)")
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -526,7 +542,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_19_20,
             MIGRATION_20_21,
             MIGRATION_21_22,
-            MIGRATION_22_23
+            MIGRATION_22_23,
+            MIGRATION_23_24
         )
 
         fun getInstance(context: Context): AppDatabase {

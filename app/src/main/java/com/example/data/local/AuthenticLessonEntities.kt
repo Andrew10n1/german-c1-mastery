@@ -1,6 +1,7 @@
 package com.example.data.local
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
@@ -21,7 +22,18 @@ data class AuthenticLessonEntity(
     val updatedAt: Long
 )
 
-@Entity(tableName = "authentic_lesson_stages", indices = [Index(value = ["lessonId", "ordinal"], unique = true)])
+@Entity(
+    tableName = "authentic_lesson_stages",
+    indices = [Index(value = ["lessonId", "ordinal"], unique = true)],
+    foreignKeys = [
+        ForeignKey(
+            entity = AuthenticLessonEntity::class,
+            parentColumns = ["lessonId"],
+            childColumns = ["lessonId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
+)
 data class AuthenticLessonStageEntity(
     @PrimaryKey val stageId: String,
     val lessonId: String,
