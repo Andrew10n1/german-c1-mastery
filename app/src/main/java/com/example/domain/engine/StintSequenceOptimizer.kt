@@ -998,6 +998,41 @@ object StintSequenceOptimizer {
             else topSelected[replaceIdx] = discoverBeat
         }
 
+        // Guaranteed Discussion slot (§19; 28 Nov 2026, Worker C firing evidence).
+        // The producer offers the discussion beat in EVERY session (unconditional
+        // candidate), but as an ordinary EVPM candidate it almost never survives
+        // the top-N cut once a session has real content: its base EVPM is 17.8
+        // against probe ~20.8, reading 20.0, listening 21.0, writing 22.0 and
+        // personalised speaking/listening ~26–28, and the cut is 6–7 beats — so
+        // in a full session the DISCUSSION_MAP visual never renders and the
+        // curated-topic rotation never advances. This targeted offer rule mirrors
+        // the guaranteed Discover slot above: it swaps the discussion beat in for
+        // the lowest-EVPM non-urgent selected beat. It changes NO EVPM weight and
+        // no other candidate's EVPM; the displaced beat stays in availableBeats.
+        // It never displaces remediation, assessed production, a translation-risk
+        // response, or the Discover beat, and it only applies in sessions long
+        // enough for a fourth sector (goal > 12 min), so short sessions keep pure
+        // EVPM competition. Final presence is still subject to the phase budgets
+        // and JourneyComposer downstream, like every other beat; the firing test
+        // (DiscussionProducerFiringTest) measures the resulting rates in CI.
+        val discussionBeat = adaptiveWeighted.firstOrNull { it.discussionTopic != null }
+        if (discussionBeat != null && topSelected.size >= 4 &&
+            topSelected.none { it.id == discussionBeat.id }
+        ) {
+            val discussionReplaceIdx = topSelected
+                .filter {
+                    it.remediationPlan == null &&
+                        it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
+                        it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
+                        it.sessionPhase != SessionPhase.DISCOVER
+                }
+                .minByOrNull { it.evPerMinute }
+                ?.let { topSelected.indexOf(it) }
+            if (discussionReplaceIdx != null && discussionReplaceIdx >= 0) {
+                topSelected[discussionReplaceIdx] = discussionBeat
+            }
+        }
+
         // --- STEP 3: Cognitive-Ergonomic Interleaving & Urgency Ordering ---
         val ordered = (lessonUnit ?: reorderForCognitiveErgonomics(
             selected = topSelected,
