@@ -110,17 +110,25 @@ android {
   // missing, clone it during configuration so local and CI builds include the native
   // library identically. The cloned tree is gitignored; network + git are required on
   // first configure. Set -PskipWhisperClone to configure without the native library.
+  // A failed clone (offline, no git, GitHub unreachable) must not fail the whole
+  // build: it falls through to the no-Whisper warning below, exactly as
+  // -PskipWhisperClone does. Local transcription is then honestly unavailable
+  // in that build (see NativeShadowingCard), instead of aborting every task.
   val whisperDir = file("src/main/cpp/whisper.cpp")
   val skipWhisperClone = providers.gradleProperty("skipWhisperClone").isPresent
   var whisperCppAvailable = whisperDir.resolve("CMakeLists.txt").exists()
   if (!whisperCppAvailable && !skipWhisperClone) {
     logger.lifecycle("whisper.cpp not found; cloning v1.5.4 for the JNI build...")
-    providers.exec {
-      commandLine(
-        "git", "clone", "--branch", "v1.5.4", "--depth", "1",
-        "https://github.com/ggerganov/whisper.cpp.git", whisperDir.absolutePath
-      )
-    }.result.get()
+    try {
+      providers.exec {
+        commandLine(
+          "git", "clone", "--branch", "v1.5.4", "--depth", "1",
+          "https://github.com/ggerganov/whisper.cpp.git", whisperDir.absolutePath
+        )
+      }.result.get()
+    } catch (e: Exception) {
+      logger.warn("whisper.cpp clone failed (${e.message}); continuing without local transcription.")
+    }
     whisperCppAvailable = whisperDir.resolve("CMakeLists.txt").exists()
   }
   if (whisperCppAvailable) {
