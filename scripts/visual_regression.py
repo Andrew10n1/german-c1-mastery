@@ -11,6 +11,21 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 
+def _pixel_channels(image: Image.Image) -> list[tuple[int, int, int, int]]:
+    """Per-pixel RGBA tuples, on any Pillow version.
+
+    Pillow >= 12.1 introduced Image.get_flattened_data() as the replacement
+    for the deprecated Image.getdata(); older Pillow (e.g. 10.2, as shipped
+    in this workspace) has no get_flattened_data and crashed here with
+    AttributeError. Prefer the new API when present, fall back otherwise,
+    so the comparator works wherever CI or a dev machine installs Pillow.
+    """
+    flattened = getattr(image, "get_flattened_data", None)
+    if flattened is not None:
+        return list(flattened())
+    return list(image.getdata())
+
+
 def png_map(root: Path) -> dict[str, Path]:
     if not root.is_dir():
         return {}
@@ -42,7 +57,7 @@ def compare_pair(
         }
 
     diff = ImageChops.difference(base, candidate)
-    channels = list(diff.get_flattened_data())
+    channels = _pixel_channels(diff)
     pixel_count = len(channels)
     changed = sum(1 for rgba in channels if max(rgba) > pixel_threshold)
     changed_ratio = changed / max(pixel_count, 1)
