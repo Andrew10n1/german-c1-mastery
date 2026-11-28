@@ -160,14 +160,24 @@ fun StoryPlayerScreen(
         }
 
         if (audioError != null) {
-            androidx.compose.material3.Text(
-                text = audioError,
-                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-                color = palette.warningRed,
+            // 29 Nov 2026 (visual pass, worker E): the error sat bare over the
+            // full-bleed scene photo — warningRed 2.98:1 worst-case (white
+            // photo) vs 4.5:1. On the opaque cardSurface pill it is 5.69:1
+            // (same opaque-pill precedent as VisualSessionBeat).
+            Surface(
+                color = palette.cardSurface,
+                shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 64.dp, start = DsSpace.md, end = DsSpace.md)
-            )
+            ) {
+                androidx.compose.material3.Text(
+                    text = audioError,
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                    color = palette.warningRed,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                )
+            }
         }
 
         // Top chrome: X + slim segmented scene bar
@@ -199,7 +209,7 @@ fun StoryPlayerScreen(
                 }
             }
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
                 modifier = Modifier.weight(1f)
             ) {
                 scenes.forEachIndexed { index, _ ->

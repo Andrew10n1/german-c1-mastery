@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,7 +51,9 @@ import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.theme.auroraWash
 import kotlinx.coroutines.delay
 
@@ -217,7 +218,7 @@ private fun ExamIntro(
             )
             Text(
                 text = "Diese Probeprüfung wird aus den Trainingsinhalten der App zusammengesetzt und mit derselben Rubrik bewertet wie Ihr übliches Feedback. Sie ersetzt kein offizielles Goethe-Zertifikat — sie sagt Ihnen ehrlich, wie nah Sie ihm sind.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                 color = palette.textSecondary
             )
         }
@@ -321,7 +322,7 @@ private fun ExamSectionRunner(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (taskIndex > 0) {
@@ -363,7 +364,7 @@ private fun ReadingProbesTask(
     onChoice: (String, Int) -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         if (task.passageTextDe != null) {
             DsCard {
                 Text(
@@ -375,7 +376,7 @@ private fun ReadingProbesTask(
                 Text(
                     text = task.passageTextDe,
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = SpectralReadingFamily,
                         lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.35f
                     ),
                     color = palette.textPrimary,
@@ -399,7 +400,7 @@ private fun ReadingProbesTask(
                 )
                 Text(
                     text = item.promptDe,
-                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif),
+                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = SpectralReadingFamily),
                     color = palette.textPrimary
                 )
                 item.options.forEachIndexed { optionIndex, option ->
@@ -419,7 +420,7 @@ private fun ReadingProbesTask(
                                 shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)
                             )
                             .clickable { onChoice(item.id, optionIndex) }
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .padding(horizontal = 14.dp, vertical = DsSpace.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -456,7 +457,7 @@ private fun ListeningGapsTask(
         onDispose { audio.stop() }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         DsCard {
             Text(
                 text = task.sourceTitleDe,
@@ -465,13 +466,13 @@ private fun ListeningGapsTask(
             )
             Text(
                 text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(top = 8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    modifier = Modifier.padding(top = DsSpace.sm)
                 ) {
                     DsGlowButton(
                         text = when {
@@ -498,9 +499,9 @@ private fun ListeningGapsTask(
                 if (showTranscript) {
                     Text(
                         text = transcript,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                         color = palette.textSecondary,
-                        modifier = Modifier.padding(top = 8.dp)
+                        modifier = Modifier.padding(top = DsSpace.sm)
                     )
                 }
             }
@@ -514,7 +515,7 @@ private fun ListeningGapsTask(
                 )
                 Text(
                     text = gap.maskedLine,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Serif),
+                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily),
                     color = palette.textPrimary
                 )
                 OutlinedTextField(
@@ -541,7 +542,7 @@ private fun WritingExamTask(
     onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         DsCard {
             Text(
                 text = "Schreiben · ${task.prompt.goethePart}",
@@ -555,7 +556,7 @@ private fun WritingExamTask(
             )
             Text(
                 text = task.prompt.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                 color = palette.textSecondary
             )
         }
@@ -613,7 +614,7 @@ private fun SpeakingExamTask(
     onTranscript: (String) -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         DsCard {
             Text(
                 text = "Sprechen · ${task.scenario.format}",
@@ -627,7 +628,7 @@ private fun SpeakingExamTask(
             )
             Text(
                 text = task.scenario.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                 color = palette.textSecondary
             )
         }
@@ -684,8 +685,8 @@ private fun ExamReportScreen(
                         color = palette.accentFor(DsMood.GOLD).copy(alpha = 0.45f),
                         shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp)
                     )
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(DsSpace.xxl),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Text(
                     text = "BEREITSCHAFTSZEUGNIS",
@@ -700,7 +701,7 @@ private fun ExamReportScreen(
                 )
                 Text(
                     text = "Band ${report.band} — ${report.bandDescriptor}",
-                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic),
+                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily, fontStyle = FontStyle.Italic),
                     color = palette.textSecondary
                 )
                 Text(
@@ -751,7 +752,7 @@ private fun ExamReportScreen(
                 report.recommendationsDe.forEach { rec ->
                     Text(
                         text = "· $rec",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
                         color = palette.textPrimary
                     )
                 }

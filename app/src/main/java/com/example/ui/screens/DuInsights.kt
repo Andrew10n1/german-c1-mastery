@@ -38,7 +38,7 @@ import java.util.Locale
 
 /**
  * Du insights: streak calendar + evaluated-proficiency trend.
- * Editorial style: graphite surfaces, tabular numerals, one lime accent.
+ * Editorial style: graphite surfaces, tabular numerals, one amber accent.
  * The calendar shows real recorded activity; the chart only ever plots
  * evaluated, valid observations — never XP, minutes or completions.
  */
@@ -59,7 +59,7 @@ fun StreakCalendarCard(
     dailyActivity: List<DailyActivityEntity>
 ) {
     val palette = LocalVibePalette.current
-    val lime = palette.accentFor(DsMood.PRIMARY)
+    val accent = palette.accentFor(DsMood.PRIMARY)
     val activeDays = remember(dailyActivity) {
         dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     }
@@ -92,7 +92,7 @@ fun StreakCalendarCard(
                             fontWeight = FontWeight.Bold,
                             fontFeatureSettings = "tnum"
                         ),
-                        color = lime
+                        color = accent
                     )
                     Text(
                         text = "Tage in Folge",
@@ -121,7 +121,7 @@ fun StreakCalendarCard(
         }
         val totalCells = monthGrid.first + monthGrid.second
         val rows = (totalCells + 6) / 7
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             repeat(rows) { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -138,11 +138,11 @@ fun StreakCalendarCard(
                             val isFuture = cellEpochDay > todayEpochDay
                             val isActive = activeDays.contains(cellEpochDay)
                             val bg = when {
-                                isActive -> lime
+                                isActive -> accent
                                 else -> palette.cardSurface
                             }
                             val borderColor = when {
-                                isToday && !isActive -> lime
+                                isToday && !isActive -> accent
                                 else -> androidx.compose.ui.graphics.Color.Transparent
                             }
                             val textColor = when {
@@ -182,14 +182,14 @@ fun StreakCalendarCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).background(lime))
+                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).background(accent))
                 Text("aktiv", style = tnumLabel, color = palette.textSecondary)
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).border(1.dp, lime, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)))
+                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).border(1.dp, accent, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)))
                 Text("heute", style = tnumLabel, color = palette.textSecondary)
             }
         }
@@ -203,7 +203,7 @@ fun ProficiencyTrendCard(
     learningObservations: List<LearningObservationEntity>
 ) {
     val palette = LocalVibePalette.current
-    val lime = palette.accentFor(DsMood.PRIMARY)
+    val accent = palette.accentFor(DsMood.PRIMARY)
     val labelFormat = remember { SimpleDateFormat("d. MMM", Locale.GERMANY) }
 
     // Week bucketing + evidence rule live in the domain engine; UI only renders.
@@ -227,7 +227,7 @@ fun ProficiencyTrendCard(
                             fontWeight = FontWeight.Bold,
                             fontFeatureSettings = "tnum"
                         ),
-                        color = lime
+                        color = accent
                     )
                 }
             }
@@ -266,7 +266,7 @@ fun ProficiencyTrendCard(
                                         .height((88 * week.average / 100).dp.coerceAtLeast(4.dp))
                                         // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                         .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
-                                        .background(lime)
+                                        .background(accent)
                                 )
                             }
                         }

@@ -24,7 +24,6 @@ import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
@@ -39,8 +38,6 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SegmentedPillMenu
-import com.example.ui.theme.heroArtFor
-import com.example.ui.theme.particleDrift
 
 /**
  * Coach — adaptive intelligence center (MASTER-SPEC §47.7). Four sections:
@@ -202,7 +199,7 @@ fun CoachHubScreen(
                         skillEvidence.forEach { skill ->
                             val score = skill.latestScorePercent
                             val rated = skill.assessmentCount > 0 && score != null
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween

@@ -289,8 +289,8 @@ fun VisualSessionBeat(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                     ) {
                         beat.adaptiveProductionPrompts.forEach { prompt ->
                             AdaptiveProductionPracticeCard(
@@ -496,15 +496,15 @@ private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
         Column(
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.padding(DsSpace.xxl),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             DsIconChip(
                 icon = iconForEmptyBeat(beat),
@@ -553,13 +553,13 @@ private fun VisualBeatTopBar(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = DsSpace.md, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 // Compact 36dp visual, full 48dp hit area (accessibility minimum).
                 // 26 Nov 2026 (Instinct): labelled button semantics for the back target.
@@ -713,7 +713,7 @@ internal fun renderVisualLessonBeat(
     fun hostOf(url: String) = url.substringAfter("://").substringBefore('/')
     // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
     if (unitDeck != null && pilotStage == 0) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
                     deck = unitDeck,
@@ -777,7 +777,7 @@ internal fun renderVisualLessonBeat(
         return
     }
     if (unit != null && pilotStage == 1) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 unit.content.expressions.forEach { expr ->
@@ -787,7 +787,7 @@ internal fun renderVisualLessonBeat(
                         border = BorderStroke(1.dp, palette.borderStroke),
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(expr.substringBefore(" – ")) }
                     ) {
-                        Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                        Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp))
                     }
                 }
                 val podcastTerms = unit.listeningEpisode?.keyTerms.orEmpty()
@@ -800,7 +800,7 @@ internal fun renderVisualLessonBeat(
                             border = BorderStroke(1.dp, palette.borderStroke),
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(term) }
                         ) {
-                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp))
                         }
                     }
                 }
@@ -814,7 +814,7 @@ internal fun renderVisualLessonBeat(
                             border = BorderStroke(1.dp, palette.borderStroke),
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(term) }
                         ) {
-                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+                            Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp))
                         }
                     }
                 }
@@ -839,7 +839,7 @@ internal fun renderVisualLessonBeat(
         } else {
             null
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
@@ -1063,7 +1063,7 @@ internal fun renderVisualLessonBeat(
     }
     if (unit != null && pilotStage == 3) {
         val video = unit.video
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (video != null) {
@@ -1106,7 +1106,7 @@ internal fun renderVisualLessonBeat(
         val deck = unit.visualDeck
         var retrievalText by remember(beat.id) { mutableStateOf("") }
         var solutionRevealed by remember(beat.id) { mutableStateOf(false) }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -1193,8 +1193,8 @@ internal fun renderVisualLessonBeat(
         }
         val glosses = unit?.content?.readingGlosses.orEmpty()
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             if (retrievalMode && showText) questionBlock()
             ReadingContext(
@@ -1224,7 +1224,7 @@ internal fun renderVisualLessonBeat(
                                     border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
                                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                                 ) {
-                                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                                         if (glossOpen) {
                                             Text(gloss.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("pilot_gloss_explanation_$glossIndex"))
@@ -1249,7 +1249,7 @@ internal fun renderVisualLessonBeat(
                         ) {
                             Text(
                                 "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
-                                modifier = Modifier.padding(12.dp),
+                                modifier = Modifier.padding(DsSpace.md),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
                             )
@@ -1284,7 +1284,7 @@ internal fun renderVisualLessonBeat(
         return
     }
     val lessonModule = module ?: return
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
         VisualLessonDeck(
             module = lessonModule,
             finishText = "Lektion abschließen",
@@ -1386,7 +1386,7 @@ private fun renderVisualMemoryBeat(
         if (!productionMode) DraftPrefs.writeSeen(draftsDataStore, entry.card.id, System.currentTimeMillis())
     }
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Row(
@@ -1504,12 +1504,12 @@ private fun AuthenticStageResponseCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.sm),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Text(
                 "DEINE ANTWORT",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -1614,7 +1614,7 @@ internal fun AdaptiveProductionPracticeCard(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val genreAid = sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)
             // Feature review #1: teach the ACTUAL source with labelled, sourced
             // lines instead of the blank-prompt genre template. Falls back to
@@ -1646,7 +1646,7 @@ internal fun AdaptiveProductionPracticeCard(
             if (prompt.contextDe.isNotBlank()) {
                 Row(
                     modifier = Modifier.clickable { contextExpanded = !contextExpanded },
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -1660,7 +1660,7 @@ internal fun AdaptiveProductionPracticeCard(
                 }
             }
             if (prompt.targetObjectiveDe.isNotBlank()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalAlignment = Alignment.CenterVertically) {
                     Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 }
@@ -1729,8 +1729,8 @@ private fun renderVisualProductionBeat(
         val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
 
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -1738,7 +1738,7 @@ private fun renderVisualProductionBeat(
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(prompt.topic, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                     Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
@@ -1794,7 +1794,7 @@ private fun renderVisualProductionBeat(
                 )
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
                 DsGlowButton(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
@@ -1937,8 +1937,8 @@ private fun renderVisualProductionBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
         ) {
             // Visual prompt card
             Surface(
@@ -1948,8 +1948,8 @@ private fun renderVisualProductionBeat(
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
-                    modifier = Modifier.padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(DsSpace.xxl),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -1978,12 +1978,12 @@ private fun renderVisualProductionBeat(
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
                         Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            modifier = Modifier.padding(DsSpace.lg),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                             ) {
                                 Text("DEIN IMPULS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                                 Box(modifier = Modifier.width(24.dp).height(2.dp).background(pillarColor.copy(alpha = 0.4f)))
@@ -2072,8 +2072,8 @@ private fun renderVisualProductionBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             beat.adaptiveProductionPrompts.forEach { prompt ->
                 AdaptiveProductionPracticeCard(
@@ -2104,8 +2104,8 @@ private fun renderVisualSituationBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
         ) {
             VisualMediationFunnelCard(
                 mediationType = med.mediationType.ifBlank { "Sprachmittlung" },
@@ -2121,8 +2121,8 @@ private fun renderVisualSituationBeat(
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(DsSpace.xl),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
                 ) {
                     if (med.cefrDescriptor.isNotBlank()) {
                         Text("CEFR-BESCHREIBER: ${med.cefrDescriptor}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
@@ -2152,8 +2152,8 @@ private fun renderVisualSituationBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
         ) {
             // Visual mediation funnel card
             Surface(
@@ -2163,8 +2163,8 @@ private fun renderVisualSituationBeat(
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(DsSpace.xl),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
                 ) {
                     Text("SPRACHMITTLUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(exercise.situationDe ?: "Mediation Situation", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
@@ -2172,7 +2172,7 @@ private fun renderVisualSituationBeat(
                     // Source -> Filter -> Target visual
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         VisualMediationBlock("QUELLTEXT", "Fachtext\nauf Deutsch", palette.secondaryAccent)
@@ -2209,7 +2209,7 @@ private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarCol
             wrongMessagePrefix = "",
             kickerColor = pillarColor,
             onSelect = { selected = it },
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(DsSpace.lg)
         )
     }
 }
@@ -2224,7 +2224,7 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
         border = BorderStroke(1.5.dp, color)
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(DsSpace.md),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -2249,7 +2249,7 @@ internal fun renderVisualMediaBeat(
     val palette = LocalVibePalette.current
     beat.authenticListeningMission?.let { mission ->
         var phase by remember(mission.id) { mutableIntStateOf(0) }
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             // Anchor article's topic image as the mission header (16:9); only
             // when the engine carried a credited image, never a substitute.
             TopicImageWithCredit(
@@ -2259,7 +2259,7 @@ internal fun renderVisualMediaBeat(
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                     Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
@@ -2288,7 +2288,7 @@ internal fun renderVisualMediaBeat(
                             color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
                             maxLines = 1,
                             softWrap = false,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = DsSpace.sm)
                         )
                     }
                 }
@@ -2310,7 +2310,7 @@ internal fun renderVisualMediaBeat(
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(modifier = Modifier.padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                         Text(
                             "SPRECHEN · OHNE VORLAGE",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -2366,7 +2366,7 @@ internal fun renderVisualMediaBeat(
                         color = palette.elevatedSurface,
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
-                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                             Text("KI-HÖRBEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                             Text(
                                 "Dieses Hörbeispiel ist eine KI-Stimme aus einem fiktiven Übungstext – kein echter Rundfunkbeitrag.",
@@ -2422,8 +2422,8 @@ internal fun renderVisualMediaBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
         ) {
             // Visual media card
             Surface(
@@ -2433,8 +2433,8 @@ internal fun renderVisualMediaBeat(
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(DsSpace.xl),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -2488,8 +2488,8 @@ private fun renderVisualTransferBeat(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
         // Visual delayed transfer card
         Surface(
@@ -2499,8 +2499,8 @@ private fun renderVisualTransferBeat(
             border = BorderStroke(1.5.dp, palette.borderStroke)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                modifier = Modifier.padding(DsSpace.xxl),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -2535,12 +2535,12 @@ private fun renderVisualTransferBeat(
                     border = BorderStroke(1.5.dp, palette.goldAccent)
                 ) {
                     Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier.padding(DsSpace.lg),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             Text("ABRUF-ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
                             Box(modifier = Modifier.width(24.dp).height(2.dp).background(palette.goldAccent.copy(alpha = 0.4f)))

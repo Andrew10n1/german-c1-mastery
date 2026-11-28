@@ -23,18 +23,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.heroArtFor
-import com.example.ui.theme.particleDrift
 
 /**
  * Üben — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's

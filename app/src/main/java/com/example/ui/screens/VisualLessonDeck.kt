@@ -56,6 +56,7 @@ import com.example.ui.components.SuccessBurst
 import com.example.ui.components.SuccessToken
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsSpace
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 
@@ -145,7 +146,7 @@ fun VisualLessonDeck(
                     onHorizontalDrag = { _, dx -> total += dx }
                 )
             },
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         // Segmented progress, one segment per step.
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -267,7 +268,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
             color = palette.primaryAccent,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
         )
     }
     Text(slide.keyInsight, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
@@ -285,7 +286,7 @@ private fun WordTile(word: String, color: Color) {
             word,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             color = palette.textPrimary,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp)
         )
     }
 }

@@ -7,15 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +40,7 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
@@ -79,10 +77,10 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.screenX),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
+    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure
+    // and section rhythm like the other hub screens. The celebration card
+    // stays the screen's header; no second DsScreenHeader is added.
+    DsScreen(modifier = modifier) {
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
         // instead of the old ring-plus-particle-drift block. Reduced motion
         // keeps the verdict only.
@@ -253,7 +251,7 @@ private fun FeedbackRow(kicker: String, text: String, mood: DsMood, palette: com
         verticalAlignment = Alignment.Top
     ) {
         DsIconChip(icon = icon, mood = mood, size = 34.dp)
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(kicker, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(mood))
             Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         }
@@ -263,7 +261,7 @@ private fun FeedbackRow(kicker: String, text: String, mood: DsMood, palette: com
 @Composable
 private fun PlanRow(item: CoachPlanItem) {
     val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text("• ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
         Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
     }

@@ -370,11 +370,13 @@ fun FullBleedSceneView(
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                     modifier = Modifier.fillMaxWidth()
                 ) {
+                    // 29 Nov 2026 (visual pass, worker E): 44dp -> 48dp, the
+                    // 48dp minimum touch target (same as the story close button).
                     Surface(
                         shape = CircleShape,
                         color = palette.primaryAccent,
                         onClick = onToggleAudio,
-                        modifier = Modifier.size(44.dp).testTag("story_audio_toggle")
+                        modifier = Modifier.size(48.dp).testTag("story_audio_toggle")
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(

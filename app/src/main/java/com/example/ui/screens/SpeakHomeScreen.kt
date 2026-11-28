@@ -70,6 +70,7 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsReadingBody
@@ -125,8 +126,8 @@ fun SpeakHomeScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
         // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
         // coaching content start in the first viewport.
@@ -173,7 +174,7 @@ fun SpeakHomeScreen(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().height(96.dp)
                     )
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
                             scenario.topic,
@@ -358,7 +359,7 @@ fun SpeakHomeScreen(
         LiveRoleplayPersona.entries.chunked(2).forEach { personaRow ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
                 personaRow.forEach { persona ->
                     CategoryTile(
@@ -381,7 +382,7 @@ fun SpeakHomeScreen(
         ) {
             Column(
                 modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Icon(
                     Icons.Rounded.GraphicEq,
@@ -438,11 +439,11 @@ fun SpeakHomeScreen(
                 onSpeakWord = { word -> wordAudio.speakPhrase(word, speed = 0.85f) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp)
+                    .padding(DsSpace.sm)
             )
                 wordAudio.errorMessage?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                        modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
                 }
             }
         }
@@ -473,11 +474,11 @@ private fun CategoryTile(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 ThemeIcon(
                     icon = AppIcon.SPEAK,
@@ -538,7 +539,7 @@ private fun RepairDrillCard() {
         Text(drill.contextDe, style = DsReadingBodySmall, color = palette.textPrimary)
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         if (drill.targetObjectiveDe.isNotBlank()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalAlignment = Alignment.CenterVertically) {
                 Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                 Text(drill.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             }
@@ -597,7 +598,7 @@ private fun NaturalnessCoachCard(
                         border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
-                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                             Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
@@ -705,7 +706,7 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                     shape = DsShape.pill,
                     color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
+                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
                         color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.textSecondary,
@@ -837,7 +838,7 @@ private fun SimulationCard(
                     shape = DsShape.pill,
                     color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
+                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
                         color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.textSecondary,
@@ -850,7 +851,7 @@ private fun SimulationCard(
             Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = palette.secondaryAccent)
             turn?.let { t ->
                 Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                         // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
@@ -919,7 +920,7 @@ private fun ListeningCard(
                     shape = DsShape.pill,
                     color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (mode == idx) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { mode = idx }
+                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
                         color = if (mode == idx) palette.primaryAccent else palette.textSecondary,

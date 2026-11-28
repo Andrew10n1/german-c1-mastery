@@ -1,13 +1,6 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -18,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import com.example.domain.model.C1QuizItem
 import com.example.ui.ArenaMode
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
@@ -27,8 +19,9 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
 
@@ -51,17 +44,14 @@ fun AiTrainingScreen(
     onExit: () -> Unit,
 ) {
     val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpace.screenX),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
-        Text(
-            "KI-TRAINING",
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
+    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure,
+    // section rhythm and ambient backdrop like the other hub screens. The
+    // kicker keeps the "KI-TRAINING" label the interaction tests assert.
+    DsScreen(modifier = modifier) {
+        DsScreenHeader(
+            kicker = "KI-Training",
+            title = "Trainiere deine Fehler.",
+            subtitle = "Drills zu deinen häufigsten Fehlern — und Antworten mit Begründung."
         )
 
         // ---- AI drills ----
@@ -169,5 +159,7 @@ fun AiTrainingScreen(
                 mood = DsMood.PRIMARY
             )
         }
+
+        DsGhostAction(text = "Zurück", onClick = onExit)
     }
 }

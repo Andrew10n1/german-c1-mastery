@@ -40,7 +40,7 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Unified session shell: violet aurora backdrop plus ONE compact contextual line
+ * Unified session shell: amber aurora backdrop plus ONE compact contextual line
  * and a quiet phase indicator. The learning activity keeps the dominant space;
  * chrome never duplicates progress, time or phase information.
  */

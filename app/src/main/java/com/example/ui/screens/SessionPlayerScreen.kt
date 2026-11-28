@@ -282,14 +282,14 @@ fun SessionPlayerScreen(
                     .testTag("session_activity_host")
                     .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp))
                     .particleDrift(color = palette.goldAccent, count = 10, seed = activeBeatSeed)
-                    .padding(12.dp)
+                    .padding(DsSpace.md)
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .weight(1f)
                         .padding(vertical = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                 ) {
                     if (session.isStintCompleted) {
                         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
@@ -513,7 +513,7 @@ fun SessionPlayerScreen(
                                 color = palette.canvasBg.copy(alpha = 0.94f)
                             ) {
                                 Column(
-                                    modifier = Modifier.fillMaxSize().padding(24.dp),
+                                    modifier = Modifier.fillMaxSize().padding(DsSpace.xxl),
                                     verticalArrangement = Arrangement.Center,
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
