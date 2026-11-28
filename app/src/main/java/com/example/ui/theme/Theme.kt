@@ -34,10 +34,15 @@ private fun shapesForVibe(style: VibeVisualStyle) = Shapes(
 )
 
 @Composable
-private fun animateThemeColor(target: Color, label: String): Color {
+private fun animateThemeColor(target: Color, label: String, reducedMotion: Boolean): Color {
     val animated by animateColorAsState(
         targetValue = target,
-        animationSpec = tween(durationMillis = 480, easing = FastOutSlowInEasing),
+        // Reduced motion (29 Nov 2026, lane E): an accent-style swap jumps to
+        // the new colours instead of cross-fading over 480 ms.
+        animationSpec = tween(
+            durationMillis = reducedDuration(reducedMotion, 480),
+            easing = FastOutSlowInEasing
+        ),
         label = label
     )
     return animated
@@ -49,6 +54,11 @@ fun GermanC1Theme(
     content: @Composable () -> Unit
 ) {
     val target = appVibePalette(darkTheme)
+
+    // Reduced motion (29 Nov 2026, lane E): read before the animated palette
+    // is built, so the colour animation can collapse to 0 ms. It cannot be
+    // read from LocalReducedMotion here — this function is what provides it.
+    val reducedMotion = rememberReducedMotion()
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -65,30 +75,30 @@ fun GermanC1Theme(
     val animatedPalette = VibePalette(
         visualStyle = target.visualStyle,
         isDark = target.isDark,
-        canvasBg = animateThemeColor(target.canvasBg, "canvasBg"),
-        cardSurface = animateThemeColor(target.cardSurface, "cardSurface"),
-        elevatedSurface = animateThemeColor(target.elevatedSurface, "elevatedSurface"),
-        imprintStageBg = animateThemeColor(target.imprintStageBg, "imprintStageBg"),
-        imprintStageSurface = animateThemeColor(target.imprintStageSurface, "imprintStageSurface"),
-        imprintStageText = animateThemeColor(target.imprintStageText, "imprintStageText"),
-        imprintStageSubtext = animateThemeColor(target.imprintStageSubtext, "imprintStageSubtext"),
-        borderStroke = animateThemeColor(target.borderStroke, "borderStroke"),
-        primaryAccent = animateThemeColor(target.primaryAccent, "primaryAccent"),
-        onPrimaryAccent = animateThemeColor(target.onPrimaryAccent, "onPrimaryAccent"),
-        secondaryAccent = animateThemeColor(target.secondaryAccent, "secondaryAccent"),
-        onSecondaryAccent = animateThemeColor(target.onSecondaryAccent, "onSecondaryAccent"),
-        tertiaryAccent = animateThemeColor(target.tertiaryAccent, "tertiaryAccent"),
-        goldAccent = animateThemeColor(target.goldAccent, "goldAccent"),
-        warningRed = animateThemeColor(target.warningRed, "warningRed"),
-        textPrimary = animateThemeColor(target.textPrimary, "textPrimary"),
-        textSecondary = animateThemeColor(target.textSecondary, "textSecondary"),
-        heroTintTop = animateThemeColor(target.heroTintTop, "heroTintTop"),
-        heroTintBottom = animateThemeColor(target.heroTintBottom, "heroTintBottom"),
-        heroSecondaryAccent = animateThemeColor(target.heroSecondaryAccent, "heroSecondaryAccent"),
+        canvasBg = animateThemeColor(target.canvasBg, "canvasBg", reducedMotion.value),
+        cardSurface = animateThemeColor(target.cardSurface, "cardSurface", reducedMotion.value),
+        elevatedSurface = animateThemeColor(target.elevatedSurface, "elevatedSurface", reducedMotion.value),
+        imprintStageBg = animateThemeColor(target.imprintStageBg, "imprintStageBg", reducedMotion.value),
+        imprintStageSurface = animateThemeColor(target.imprintStageSurface, "imprintStageSurface", reducedMotion.value),
+        imprintStageText = animateThemeColor(target.imprintStageText, "imprintStageText", reducedMotion.value),
+        imprintStageSubtext = animateThemeColor(target.imprintStageSubtext, "imprintStageSubtext", reducedMotion.value),
+        borderStroke = animateThemeColor(target.borderStroke, "borderStroke", reducedMotion.value),
+        primaryAccent = animateThemeColor(target.primaryAccent, "primaryAccent", reducedMotion.value),
+        onPrimaryAccent = animateThemeColor(target.onPrimaryAccent, "onPrimaryAccent", reducedMotion.value),
+        secondaryAccent = animateThemeColor(target.secondaryAccent, "secondaryAccent", reducedMotion.value),
+        onSecondaryAccent = animateThemeColor(target.onSecondaryAccent, "onSecondaryAccent", reducedMotion.value),
+        tertiaryAccent = animateThemeColor(target.tertiaryAccent, "tertiaryAccent", reducedMotion.value),
+        goldAccent = animateThemeColor(target.goldAccent, "goldAccent", reducedMotion.value),
+        warningRed = animateThemeColor(target.warningRed, "warningRed", reducedMotion.value),
+        textPrimary = animateThemeColor(target.textPrimary, "textPrimary", reducedMotion.value),
+        textSecondary = animateThemeColor(target.textSecondary, "textSecondary", reducedMotion.value),
+        heroTintTop = animateThemeColor(target.heroTintTop, "heroTintTop", reducedMotion.value),
+        heroTintBottom = animateThemeColor(target.heroTintBottom, "heroTintBottom", reducedMotion.value),
+        heroSecondaryAccent = animateThemeColor(target.heroSecondaryAccent, "heroSecondaryAccent", reducedMotion.value),
         heroDrawableRes = target.heroDrawableRes,
-        ambientGlow = animateThemeColor(target.ambientGlow, "ambientGlow"),
-        surfaceBorderRim = animateThemeColor(target.surfaceBorderRim, "surfaceBorderRim"),
-        dockSurface = animateThemeColor(target.dockSurface, "dockSurface")
+        ambientGlow = animateThemeColor(target.ambientGlow, "ambientGlow", reducedMotion.value),
+        surfaceBorderRim = animateThemeColor(target.surfaceBorderRim, "surfaceBorderRim", reducedMotion.value),
+        dockSurface = animateThemeColor(target.dockSurface, "dockSurface", reducedMotion.value)
     )
 
     val colorScheme = darkColorScheme(
@@ -116,8 +126,6 @@ fun GermanC1Theme(
             onSurfaceVariant = animatedPalette.textSecondary,
             outline = animatedPalette.borderStroke
         )
-
-    val reducedMotion = rememberReducedMotion()
 
     CompositionLocalProvider(
         LocalVibePalette provides animatedPalette,
