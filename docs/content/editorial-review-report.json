@@ -1,0 +1,870 @@
+{
+  "note": "Automated triage only; not a human editorial sign-off.",
+  "itemCount": 108,
+  "items": [
+    {
+      "id": "s0-diagnose:reading",
+      "wordCount": 648,
+      "avgWordsPerSentence": 18.0,
+      "c1Markers": 2,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 66
+    },
+    {
+      "id": "s0-diagnose:grammar",
+      "wordCount": 70,
+      "avgWordsPerSentence": 14.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s0-profile:reading",
+      "wordCount": 680,
+      "avgWordsPerSentence": 21.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s0-profile:grammar",
+      "wordCount": 88,
+      "avgWordsPerSentence": 14.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-explain-passive:reading",
+      "wordCount": 773,
+      "avgWordsPerSentence": 16.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-explain-passive:grammar",
+      "wordCount": 38,
+      "avgWordsPerSentence": 12.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s0-repair:reading",
+      "wordCount": 668,
+      "avgWordsPerSentence": 17.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "s0-repair:grammar",
+      "wordCount": 69,
+      "avgWordsPerSentence": 11.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s0-retrieve:reading",
+      "wordCount": 687,
+      "avgWordsPerSentence": 20.2,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "s0-retrieve:grammar",
+      "wordCount": 75,
+      "avgWordsPerSentence": 10.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s1-explain:reading",
+      "wordCount": 758,
+      "avgWordsPerSentence": 18.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s1-explain:grammar",
+      "wordCount": 46,
+      "avgWordsPerSentence": 11.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s1-feedback:reading",
+      "wordCount": 769,
+      "avgWordsPerSentence": 18.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s1-feedback:grammar",
+      "wordCount": 47,
+      "avgWordsPerSentence": 11.8,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "s1-justify:reading",
+      "wordCount": 795,
+      "avgWordsPerSentence": 23.4,
+      "c1Markers": 2,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 65
+    },
+    {
+      "id": "s1-justify:grammar",
+      "wordCount": 42,
+      "avgWordsPerSentence": 10.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s1-uncertainty:reading",
+      "wordCount": 761,
+      "avgWordsPerSentence": 22.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "s1-uncertainty:grammar",
+      "wordCount": 58,
+      "avgWordsPerSentence": 11.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "c1x-data-evidence:reading",
+      "wordCount": 706,
+      "avgWordsPerSentence": 22.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "c1x-data-evidence:grammar",
+      "wordCount": 17,
+      "avgWordsPerSentence": 8.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "c1x-data-percent:reading",
+      "wordCount": 714,
+      "avgWordsPerSentence": 20.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "c1x-data-percent:grammar",
+      "wordCount": 20,
+      "avgWordsPerSentence": 10.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "c1x-explain-participles:reading",
+      "wordCount": 733,
+      "avgWordsPerSentence": 20.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "c1x-explain-participles:grammar",
+      "wordCount": 26,
+      "avgWordsPerSentence": 13.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-summarise-attribution:reading",
+      "wordCount": 663,
+      "avgWordsPerSentence": 20.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "c1x-summarise-attribution:grammar",
+      "wordCount": 25,
+      "avgWordsPerSentence": 12.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s2-psy-attention:reading",
+      "wordCount": 676,
+      "avgWordsPerSentence": 23.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s2-psy-attention:grammar",
+      "wordCount": 101,
+      "avgWordsPerSentence": 20.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s4-challenge:reading",
+      "wordCount": 638,
+      "avgWordsPerSentence": 18.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s4-challenge:grammar",
+      "wordCount": 83,
+      "avgWordsPerSentence": 16.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s5-nuance:reading",
+      "wordCount": 674,
+      "avgWordsPerSentence": 18.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s5-nuance:grammar",
+      "wordCount": 90,
+      "avgWordsPerSentence": 18.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s4-argument:reading",
+      "wordCount": 610,
+      "avgWordsPerSentence": 26.5,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 63
+    },
+    {
+      "id": "s4-argument:grammar",
+      "wordCount": 111,
+      "avgWordsPerSentence": 18.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s4-present:reading",
+      "wordCount": 669,
+      "avgWordsPerSentence": 17.2,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 57
+    },
+    {
+      "id": "s4-present:grammar",
+      "wordCount": 96,
+      "avgWordsPerSentence": 16.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s5-revise:reading",
+      "wordCount": 641,
+      "avgWordsPerSentence": 18.3,
+      "c1Markers": 2,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 66
+    },
+    {
+      "id": "s5-revise:grammar",
+      "wordCount": 134,
+      "avgWordsPerSentence": 19.1,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-argument-concession:reading",
+      "wordCount": 695,
+      "avgWordsPerSentence": 26.7,
+      "c1Markers": 3,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 68
+    },
+    {
+      "id": "c1x-argument-concession:grammar",
+      "wordCount": 22,
+      "avgWordsPerSentence": 11.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s2-register:reading",
+      "wordCount": 670,
+      "avgWordsPerSentence": 23.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "s2-register:grammar",
+      "wordCount": 123,
+      "avgWordsPerSentence": 17.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s3-agree:reading",
+      "wordCount": 718,
+      "avgWordsPerSentence": 17.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "s3-agree:grammar",
+      "wordCount": 98,
+      "avgWordsPerSentence": 14.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s3-deescalate:reading",
+      "wordCount": 749,
+      "avgWordsPerSentence": 20.2,
+      "c1Markers": 2,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 65
+    },
+    {
+      "id": "s3-deescalate:grammar",
+      "wordCount": 118,
+      "avgWordsPerSentence": 16.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s3-disagree:reading",
+      "wordCount": 731,
+      "avgWordsPerSentence": 19.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s3-disagree:grammar",
+      "wordCount": 137,
+      "avgWordsPerSentence": 19.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s3-negotiate:reading",
+      "wordCount": 634,
+      "avgWordsPerSentence": 23.5,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 63
+    },
+    {
+      "id": "s3-negotiate:grammar",
+      "wordCount": 123,
+      "avgWordsPerSentence": 15.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s5-spontaneous:reading",
+      "wordCount": 725,
+      "avgWordsPerSentence": 20.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s5-spontaneous:grammar",
+      "wordCount": 178,
+      "avgWordsPerSentence": 19.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-mediate-health:reading",
+      "wordCount": 803,
+      "avgWordsPerSentence": 21.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "c1x-mediate-health:grammar",
+      "wordCount": 17,
+      "avgWordsPerSentence": 8.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "c1x-revise-cohesion:reading",
+      "wordCount": 827,
+      "avgWordsPerSentence": 18.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "c1x-revise-cohesion:grammar",
+      "wordCount": 19,
+      "avgWordsPerSentence": 9.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "s2-mediate:reading",
+      "wordCount": 702,
+      "avgWordsPerSentence": 23.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s2-mediate:grammar",
+      "wordCount": 109,
+      "avgWordsPerSentence": 15.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s2-summarise:reading",
+      "wordCount": 695,
+      "avgWordsPerSentence": 24.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s2-summarise:grammar",
+      "wordCount": 107,
+      "avgWordsPerSentence": 15.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s4-ethics:reading",
+      "wordCount": 666,
+      "avgWordsPerSentence": 22.2,
+      "c1Markers": 3,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 69
+    },
+    {
+      "id": "s4-ethics:grammar",
+      "wordCount": 120,
+      "avgWordsPerSentence": 15.0,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 51
+    },
+    {
+      "id": "s5-facilitate:reading",
+      "wordCount": 751,
+      "avgWordsPerSentence": 19.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s5-facilitate:grammar",
+      "wordCount": 103,
+      "avgWordsPerSentence": 17.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s6-checkpoint:reading",
+      "wordCount": 771,
+      "avgWordsPerSentence": 21.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "s6-checkpoint:grammar",
+      "wordCount": 108,
+      "avgWordsPerSentence": 18.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s6-general:reading",
+      "wordCount": 761,
+      "avgWordsPerSentence": 19.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s6-general:grammar",
+      "wordCount": 97,
+      "avgWordsPerSentence": 19.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s6-retention:reading",
+      "wordCount": 857,
+      "avgWordsPerSentence": 19.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "s6-retention:grammar",
+      "wordCount": 110,
+      "avgWordsPerSentence": 15.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s6-specialist:reading",
+      "wordCount": 715,
+      "avgWordsPerSentence": 18.3,
+      "c1Markers": 3,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 68
+    },
+    {
+      "id": "s6-specialist:grammar",
+      "wordCount": 112,
+      "avgWordsPerSentence": 16.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-01:reading",
+      "wordCount": 649,
+      "avgWordsPerSentence": 15.8,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 58
+    },
+    {
+      "id": "c1x-exp-01:grammar",
+      "wordCount": 66,
+      "avgWordsPerSentence": 13.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-02:reading",
+      "wordCount": 636,
+      "avgWordsPerSentence": 15.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 58
+    },
+    {
+      "id": "c1x-exp-02:grammar",
+      "wordCount": 88,
+      "avgWordsPerSentence": 17.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-03:reading",
+      "wordCount": 630,
+      "avgWordsPerSentence": 15.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-03:grammar",
+      "wordCount": 78,
+      "avgWordsPerSentence": 15.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-04:reading",
+      "wordCount": 613,
+      "avgWordsPerSentence": 15.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-04:grammar",
+      "wordCount": 69,
+      "avgWordsPerSentence": 13.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-05:reading",
+      "wordCount": 625,
+      "avgWordsPerSentence": 17.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 58
+    },
+    {
+      "id": "c1x-exp-05:grammar",
+      "wordCount": 68,
+      "avgWordsPerSentence": 13.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-06:reading",
+      "wordCount": 632,
+      "avgWordsPerSentence": 17.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-06:grammar",
+      "wordCount": 59,
+      "avgWordsPerSentence": 11.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 15
+    },
+    {
+      "id": "c1x-exp-07:reading",
+      "wordCount": 618,
+      "avgWordsPerSentence": 15.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-07:grammar",
+      "wordCount": 71,
+      "avgWordsPerSentence": 14.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-08:reading",
+      "wordCount": 629,
+      "avgWordsPerSentence": 17.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-08:grammar",
+      "wordCount": 67,
+      "avgWordsPerSentence": 16.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-09:reading",
+      "wordCount": 616,
+      "avgWordsPerSentence": 16.6,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 58
+    },
+    {
+      "id": "c1x-exp-09:grammar",
+      "wordCount": 60,
+      "avgWordsPerSentence": 12.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-10:reading",
+      "wordCount": 642,
+      "avgWordsPerSentence": 17.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "c1x-exp-10:grammar",
+      "wordCount": 56,
+      "avgWordsPerSentence": 14.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 25
+    },
+    {
+      "id": "rp_academic_01",
+      "wordCount": 628,
+      "avgWordsPerSentence": 23.3,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 63
+    },
+    {
+      "id": "rp_legal_02",
+      "wordCount": 657,
+      "avgWordsPerSentence": 14.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 45
+    },
+    {
+      "id": "rp_business_03",
+      "wordCount": 626,
+      "avgWordsPerSentence": 13.9,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 48
+    },
+    {
+      "id": "rp_policy_04",
+      "wordCount": 615,
+      "avgWordsPerSentence": 17.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 58
+    },
+    {
+      "id": "rp_culture_05",
+      "wordCount": 627,
+      "avgWordsPerSentence": 22.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 63
+    },
+    {
+      "id": "rp_science_06",
+      "wordCount": 649,
+      "avgWordsPerSentence": 15.1,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 55
+    },
+    {
+      "id": "rp_psychology_07",
+      "wordCount": 627,
+      "avgWordsPerSentence": 20.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "rp_environment_08",
+      "wordCount": 734,
+      "avgWordsPerSentence": 25.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "rp_long_work_01",
+      "wordCount": 730,
+      "avgWordsPerSentence": 19.7,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 62
+    },
+    {
+      "id": "rp_long_law_01",
+      "wordCount": 715,
+      "avgWordsPerSentence": 22.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "rp_long_mobility_01",
+      "wordCount": 714,
+      "avgWordsPerSentence": 22.3,
+      "c1Markers": 3,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 68
+    },
+    {
+      "id": "rp_long_lang_01",
+      "wordCount": 623,
+      "avgWordsPerSentence": 26.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 60
+    },
+    {
+      "id": "rp_medien_01",
+      "wordCount": 404,
+      "avgWordsPerSentence": 18.4,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 44
+    },
+    {
+      "id": "rp_gesundheit_01",
+      "wordCount": 340,
+      "avgWordsPerSentence": 17.0,
+      "c1Markers": 2,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 46
+    },
+    {
+      "id": "rp_wirtschaft_01",
+      "wordCount": 343,
+      "avgWordsPerSentence": 17.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 40
+    },
+    {
+      "id": "rp_bildung_01",
+      "wordCount": 359,
+      "avgWordsPerSentence": 18.9,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.0,
+      "c1GateScore": 45
+    }
+  ]
+}

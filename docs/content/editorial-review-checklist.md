@@ -25,6 +25,25 @@ All 46 units: **pending** (structural checks only; editorial review open).
 - Mediation tasks (15): pending.
 - Collocations (750): pending (idiomaticity spot-check).
 
+## Free automated pipeline (no paid human reviewer required)
+
+`scripts/editorial_check.py` provides a triage layer:
+
+- Always runs offline: C1 marker density, sentence complexity, frequent-word ratio
+  (`de_frequency_ranks.json`).
+- Optional LanguageTool grammar/style pass: `--languagetool-url <url>` (local server
+  or the free public non-commercial API; rate-limited).
+- Optional local-LLM second pass: `--ollama-url http://localhost:11434/api/generate
+  --ollama-model qwen2.5:14b` (free on your own hardware; use a model family
+  different from the one that generated the content).
+- Output: `docs/content/editorial-review-report.json` (108 items: 46 readings +
+  46 grammar explanations + 16 reading passages).
+
+Run: `python scripts/editorial_check.py [--languagetool-url ...] [--ollama-url ...]`
+
+This is a triage tool, not a human sign-off. `humanReviewStatus` stays `pending`
+unless a qualified human reviews the item.
+
 ## Gate
 "reviewed" status may only be claimed after this checklist is completed and
 recorded. Automated tests must not assert "reviewed" for any unit not listed here
