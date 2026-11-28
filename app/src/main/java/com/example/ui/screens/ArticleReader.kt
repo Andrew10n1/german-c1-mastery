@@ -132,14 +132,14 @@ private fun ArticleOpeningStage(
         if (appHero != null) {
             Image(
                 painter = painterResource(appHero.resId),
-                contentDescription = null,
+                contentDescription = label,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()
             )
         } else if (publisher != null) {
             coil.compose.AsyncImage(
                 model = publisher.imageUrl,
-                contentDescription = null,
+                contentDescription = label,
                 contentScale = ContentScale.Crop,
                 onError = { publisherImageFailed = true },
                 modifier = Modifier.matchParentSize()

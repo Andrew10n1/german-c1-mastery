@@ -37,6 +37,8 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -160,7 +162,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
         if (imageUrl != null) {
             AsyncImage(
                 model = imageUrl,
-                contentDescription = null,
+                contentDescription = stage.stageTitle,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -315,6 +317,7 @@ private fun RoadmapNodeCircle(
             modifier = Modifier
                 .size((64 * pulse).dp)
                 .testTag("roadmap_node_${item.unit.id}")
+                .semantics { contentDescription = item.unit.title }
                 .then(if (onStart != null) Modifier.clickable(onClick = onStart) else Modifier)
         ) {
             Box(contentAlignment = Alignment.Center) {
