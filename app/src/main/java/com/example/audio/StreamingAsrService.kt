@@ -30,6 +30,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
@@ -423,21 +424,52 @@ class StreamingAsrService : Service() {
 
     override fun onDestroy() {
         isRecording = false
-        initializationJob?.cancel()
-        processingJob?.cancel()
+        val initialization = initializationJob
+        val processing = processingJob
+        val recorder = audioRecord
+        val capture = captureThread
+        val recognizer = whisperRecognizer
+
+        initialization?.cancel()
+        processing?.cancel()
         audioQueue.clear()
         runCatching { audioQueue.finish() }
-        audioRecord?.let { recorder ->
-            runCatching {
-                if (recorder.state == AudioRecord.STATE_INITIALIZED) recorder.stop()
-                recorder.release()
-            }
-        }
         audioRecord = null
-        captureThread?.interrupt()
-        whisperRecognizer?.release()
+        captureThread = null
         whisperRecognizer = null
         processingScope.cancel()
+
+        // AudioRecord and native Whisper teardown can block while a read or JNI
+        // transcription unwinds. Never wait for those operations on the main
+        // service lifecycle thread.
+        Thread({
+            runCatching {
+                if (recorder?.state == AudioRecord.STATE_INITIALIZED) recorder.stop()
+            }
+            capture?.interrupt()
+            if (capture != null && capture !== Thread.currentThread()) {
+                runCatching { capture.join(1_500L) }
+                if (capture.isAlive) {
+                    runCatching {
+                        if (recorder?.state == AudioRecord.STATE_INITIALIZED) recorder.release()
+                    }
+                    runCatching { capture.join(1_000L) }
+                }
+            }
+
+            // Wait until cancelled initialization/transcription has left JNI
+            // before releasing its native recognizer context.
+            runCatching {
+                runBlocking {
+                    initialization?.join()
+                    processing?.join()
+                }
+            }
+            runCatching { recognizer?.release() }
+        }, "asr-service-teardown").apply {
+            isDaemon = true
+            start()
+        }
         super.onDestroy()
     }
 }
