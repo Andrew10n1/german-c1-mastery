@@ -223,34 +223,46 @@ fun TappableStoryText(
 private fun StorySpeakerChip(name: String, speakerId: String?) {
     val palette = LocalVibePalette.current
     val chipColor = speakerId?.let { stableColorForCharacter(it) } ?: palette.primaryAccent
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+    // 28 Nov 2026 (completion run, worker A): the name was bare chip-coloured
+    // text over the scene photo — 1.06–2.54:1 on a bright image, failing for
+    // all six pool colours. It now sits on an opaque cardSurface chip in
+    // textPrimary (14.68:1); the character colour survives only as the avatar
+    // dot/initial, whose cardSurface letter passes 4.5:1 on every pool colour
+    // (7.65–9.12:1, recomputed — see the worker-A manifest).
+    Surface(
+        shape = CircleShape,
+        color = palette.cardSurface
     ) {
-        val portrait = speakerId?.let { characterImageResFor(it) }
-        if (portrait != null) {
-            AsyncImage(
-                model = portrait,
-                contentDescription = name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(22.dp).clip(CircleShape)
-            )
-        } else {
-            Surface(shape = CircleShape, color = chipColor, modifier = Modifier.size(22.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        name.take(1).uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.cardSurface
-                    )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+            val portrait = speakerId?.let { characterImageResFor(it) }
+            if (portrait != null) {
+                AsyncImage(
+                    model = portrait,
+                    contentDescription = name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(22.dp).clip(CircleShape)
+                )
+            } else {
+                Surface(shape = CircleShape, color = chipColor, modifier = Modifier.size(22.dp)) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            name.take(1).uppercase(),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.cardSurface
+                        )
+                    }
                 }
             }
+            Text(
+                name,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
         }
-        Text(
-            name,
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = chipColor
-        )
     }
 }
 
@@ -288,6 +300,11 @@ fun FullBleedSceneView(
         if (scene.imageUrl != null) {
             AsyncImage(
                 model = scene.imageUrl,
+                // Decorative scene art: the dialogue below carries the
+                // story, and the StoryScene model carries no alt text for
+                // the image, so a description here would only add TalkBack
+                // noise. (28 Nov 2026, completion run, worker A — kept null
+                // deliberately, not a gap.)
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
@@ -306,52 +323,73 @@ fun FullBleedSceneView(
                     )
                 )
         )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        // 28 Nov 2026 (completion run, worker A): dialogue + controls used to
+        // sit bare over the scene photo, on a gradient that is transparent
+        // through the middle of the frame — the top dialogue line, the karaoke
+        // accent, the hint and all six speaker-name colours failed on a bright
+        // image (1.06–2.61:1; contrast-pass §1h). They now sit on one opaque
+        // canvasBg panel, so every ratio is computed on an opaque surface and
+        // no longer depends on the photo, the line count or the screen height:
+        // dialogue textPrimary 16.40:1, karaoke accent 8.77:1 (amber) /
+        // 6.47:1 (new Zinnober), hint textSecondary 7.24:1, inactive lines at
+        // 0.4 alpha 3.47:1 (large text, 3:1). Lines are NOT capped: with the
+        // panel opaque, contrast is independent of line count, and capping
+        // would hide story content for no contrast benefit; the panel simply
+        // grows and covers more of the image on very long scenes.
+        Surface(
+            color = palette.canvasBg,
+            shape = RoundedCornerShape(
+                topStart = palette.visualStyle.largeRadiusDp.dp,
+                topEnd = palette.visualStyle.largeRadiusDp.dp
+            ),
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(horizontal = DsSpace.md)
-                .padding(bottom = DsSpace.md)
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
         ) {
-            Surface(
-                shape = CircleShape,
-                color = palette.primaryAccent,
-                onClick = onToggleAudio,
-                modifier = Modifier.size(44.dp).testTag("story_audio_toggle")
+            Column(
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = DsSpace.md)
+                    .padding(top = DsSpace.md, bottom = DsSpace.md)
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = if (isAudioPlaying) "Pause" else "Abspielen",
-                        tint = palette.cardSurface,
-                        modifier = Modifier.size(20.dp)
-                    )
+                scene.lines.forEachIndexed { lineIndex, line ->
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
+                        modifier = Modifier.alpha(if (onAdvanceLine != null && lineIndex > activeLineIndex) 0.4f else 1f)
+                    ) {
+                        line.speakerName?.let { StorySpeakerChip(it, line.speakerId) }
+                        val karaoke = if (lineIndex == activeLineIndex) {
+                            karaokeActiveWordCount(playbackPositionMs, playbackDurationMs, line.text.split(" ").size)
+                        } else 0
+                        TappableStoryText(text = line.text, onWordTapped = onWordTapped, karaokeActiveWords = karaoke)
+                    }
                 }
-            }
-            Text(
-                text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary
-            )
-        }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(horizontal = DsSpace.md)
-                .padding(bottom = 72.dp)
-        ) {
-            scene.lines.forEachIndexed { lineIndex, line ->
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
-                    modifier = Modifier.alpha(if (onAdvanceLine != null && lineIndex > activeLineIndex) 0.4f else 1f)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    line.speakerName?.let { StorySpeakerChip(it, line.speakerId) }
-                    val karaoke = if (lineIndex == activeLineIndex) {
-                        karaokeActiveWordCount(playbackPositionMs, playbackDurationMs, line.text.split(" ").size)
-                    } else 0
-                    TappableStoryText(text = line.text, onWordTapped = onWordTapped, karaokeActiveWords = karaoke)
+                    Surface(
+                        shape = CircleShape,
+                        color = palette.primaryAccent,
+                        onClick = onToggleAudio,
+                        modifier = Modifier.size(44.dp).testTag("story_audio_toggle")
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isAudioPlaying) "Pause" else "Abspielen",
+                                tint = palette.cardSurface,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                    Text(
+                        text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = palette.textSecondary
+                    )
                 }
             }
         }
@@ -368,10 +406,24 @@ fun SpeakSceneContent(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    Column(
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-        modifier = modifier.fillMaxWidth().padding(DsSpace.md)
+    // 28 Nov 2026 (completion run, worker A): same opaque-panel treatment as
+    // FullBleedSceneView — the prompt, target sentence, verdict and hint were
+    // bare over the SpeakPrompt gradient (transparent to 0.4, so the top of
+    // the block sat on near-zero scrim). On the opaque canvasBg panel the
+    // ratios are the FullBleedSceneView ones: textPrimary 16.40:1, accent
+    // 8.77:1 / 6.47:1 (large text), textSecondary 7.24:1.
+    Surface(
+        color = palette.canvasBg,
+        shape = RoundedCornerShape(
+            topStart = palette.visualStyle.largeRadiusDp.dp,
+            topEnd = palette.visualStyle.largeRadiusDp.dp
+        ),
+        modifier = modifier.fillMaxWidth()
     ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
+        ) {
         Text(
             "Sprich den Satz nach.",
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
@@ -433,6 +485,7 @@ fun SpeakSceneContent(
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )
+        }
         }
     }
 }

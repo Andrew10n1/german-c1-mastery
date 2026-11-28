@@ -333,7 +333,7 @@ fun InteractiveClauseSnapCard(
                         checked = false
                         selectedIndices.clear()
                     },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -356,7 +356,7 @@ fun InteractiveClauseSnapCard(
                         containerColor = palette.primaryAccent,
                         contentColor = contentColorOnAccent(palette.primaryAccent)
                     ),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
                 ) {
                     Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -366,7 +366,7 @@ fun InteractiveClauseSnapCard(
             if (checked) {
                 val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     color = feedbackAccent.copy(alpha = 0.12f)
                 ) {
                     Column(
@@ -453,7 +453,7 @@ fun SentenceSurgeryVisualCard(
 
             // Before
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.warningRed.copy(alpha = 0.08f),
                 border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.28f))
             ) {
@@ -480,7 +480,7 @@ fun SentenceSurgeryVisualCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                         .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size) { selectedStep = if (isSelected) -1 else i }
                         .background(if (isSelected) palette.goldAccent.copy(alpha = 0.12f) else Color.Transparent)
                         .padding(vertical = 8.dp, horizontal = 6.dp)
@@ -504,7 +504,7 @@ fun SentenceSurgeryVisualCard(
 
             // After
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.tertiaryAccent.copy(alpha = 0.10f),
                 border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.4f))
             ) {
@@ -531,7 +531,14 @@ fun SentenceSurgeryVisualCard(
     }
 }
 
-/** Fixed muted role colors for the grammar legend; readable on the dark canvas. */
+/**
+ * Fixed muted role colors for the grammar legend; readable on the dark canvas.
+ * A local semantic palette, not theme tokens: the roles' colours are fixed
+ * identities (also reused by the visual-learning GrammarDiagrams), and the
+ * PRAEDIKAT amber must not follow the "Dein Stil" accent swap. Keep local
+ * and fixed; do not "tokenise" into primaryAccent etc. (28 Nov 2026,
+ * completion run, worker A — reviewed, deliberately unchanged.)
+ */
 fun grammarRoleColor(role: GrammarRole): Color = when (role) {
     GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
     GrammarRole.PRAEDIKAT -> Color(0xFFE8A33D)

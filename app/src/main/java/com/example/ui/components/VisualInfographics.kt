@@ -71,6 +71,15 @@ fun dimensionLabelDe(id: String): String = when (id) {
     else -> id
 }
 
+/**
+ * Fixed pillar identity colours. Five of the six values coincide with palette
+ * tokens, but they are NOT token references on purpose: a pillar's colour is
+ * its fixed identity and must not follow the "Dein Stil" accent swap (under
+ * Zinnober the NOMINALISIERUNG pillar would otherwise turn red). Sage
+ * `#C8D6B9` exists nowhere else. Keep this palette local and fixed; do not
+ * "tokenise" it into primaryAccent etc. (28 Nov 2026, completion run,
+ * worker A — reviewed, deliberately unchanged.)
+ */
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
     C1Pillar.NOMINALISIERUNG -> Color(0xFFE8A33D)
     C1Pillar.KONJUNKTIV -> Color(0xFFF5D9A8)
@@ -223,7 +232,7 @@ private fun RadarLabelBadge(
     val color = pillarAccentColor(snapshot.pillar)
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
         color = palette.elevatedSurface.copy(alpha = 0.9f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
@@ -260,7 +269,7 @@ fun VisualConceptInfographic(
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.2.dp, palette.borderStroke)
     ) {
@@ -283,7 +292,7 @@ fun VisualConceptInfographic(
             }
 
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.primaryAccent.copy(alpha = 0.14f),
                 border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.35f))
             ) {
@@ -356,7 +365,7 @@ private fun ConcessionContrastDiagram(expectation: String, reality: String) {
         }
 
         // 4: same facts, three constructions.
-        Surface(shape = RoundedCornerShape(12.dp), color = palette.cardSurface, border = BorderStroke(1.dp, palette.borderStroke)) {
+        Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.cardSurface, border = BorderStroke(1.dp, palette.borderStroke)) {
             Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("GLEICHE FAKTEN, DREI BAUWEISEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 Text("obwohl: „…, obwohl es regnete.“", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
@@ -370,7 +379,7 @@ private fun ConcessionContrastDiagram(expectation: String, reality: String) {
 @Composable
 private fun ConcessionFormulaRow(connector: String, rule: String, palette: com.example.ui.theme.VibePalette) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-        Surface(shape = RoundedCornerShape(8.dp), color = palette.primaryAccent) {
+        Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = palette.primaryAccent) {
             Text(connector, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = contentColorOnAccent(palette.primaryAccent), modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
         }
         Text(rule, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
@@ -547,7 +556,7 @@ private fun SpectrumZone(title: String, sub: String, color: Color, modifier: Mod
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
         color = color.copy(alpha = 0.12f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {

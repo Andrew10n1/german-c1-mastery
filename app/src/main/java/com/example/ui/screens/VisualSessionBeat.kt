@@ -126,12 +126,26 @@ import com.example.ui.components.LessonSummaryVisual
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.SentenceBuilder
 import com.example.ui.components.UnitVisualLearningExperience
+import com.example.ui.components.visuallearning.ArgumentMap
+import com.example.ui.components.visuallearning.CollocationWeb
+import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.ListeningSupportCard
+import com.example.ui.components.visuallearning.SemanticMap
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
+import com.example.ui.components.visuallearning.TextStructure
+import com.example.ui.components.visuallearning.WordFormation
 import com.example.ui.components.visuallearning.WritingStructureCard
+import com.example.ui.components.visuallearning.argumentMapForPassage
+import com.example.ui.components.visuallearning.collocationWebFor
+import com.example.ui.components.visuallearning.decompositionIsComplete
+import com.example.ui.components.visuallearning.discussionMapFromTopic
+import com.example.ui.components.visuallearning.enrichTextStructure
 import com.example.ui.components.visuallearning.listeningSupportFromMission
+import com.example.ui.components.visuallearning.paragraphsFromText
+import com.example.ui.components.visuallearning.semanticMapFor
 import com.example.ui.components.visuallearning.speakingScaffoldFromExercise
 import com.example.ui.components.visuallearning.speakingScaffoldFromPrompt
+import com.example.ui.components.visuallearning.wordFormationFor
 import com.example.ui.components.visuallearning.writingStructureFromProductionPrompt
 import com.example.ui.components.visuallearning.writingStructureFromPrompt
 import com.example.ui.ds.DsGhostAction
@@ -143,6 +157,7 @@ import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
@@ -554,7 +569,7 @@ private fun VisualBeatTopBar(
                             contentDescription = "Zurück"
                             role = Role.Button
                         }
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                         .clickable(onClick = onClose),
                     contentAlignment = Alignment.Center
                 ) {
@@ -754,7 +769,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
                 DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
-                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
+                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = palette.elevatedSurface)
             }
         }
         return
@@ -765,10 +780,10 @@ internal fun renderVisualLessonBeat(
                 Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 unit.content.expressions.forEach { expr ->
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                         color = palette.elevatedSurface,
                         border = BorderStroke(1.dp, palette.borderStroke),
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(expr.substringBefore(" – ")) }
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(expr.substringBefore(" – ")) }
                     ) {
                         Text(expr, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
                     }
@@ -778,10 +793,10 @@ internal fun renderVisualLessonBeat(
                     Text("AUS DEM PODCAST (SCHRITT 3)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     podcastTerms.forEach { term ->
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                             color = palette.cardSurface,
                             border = BorderStroke(1.dp, palette.borderStroke),
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(term) }
                         ) {
                             Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
                         }
@@ -792,10 +807,10 @@ internal fun renderVisualLessonBeat(
                     Text("AUS DEM VIDEO (SCHRITT 4)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     videoTerms.forEach { term ->
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                             color = palette.cardSurface,
                             border = BorderStroke(1.dp, palette.borderStroke),
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { audioController?.speakPhrase(term) }
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { audioController?.speakPhrase(term) }
                         ) {
                             Text(term, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
                         }
@@ -1201,10 +1216,10 @@ internal fun renderVisualLessonBeat(
                             glosses.forEachIndexed { glossIndex, gloss ->
                                 val glossOpen = openGloss == glossIndex
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                                     color = palette.cardSurface,
                                     border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
-                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                                 ) {
                                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
@@ -1226,7 +1241,7 @@ internal fun renderVisualLessonBeat(
                     } else {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                             color = palette.cardSurface
                         ) {
                             Text(
@@ -1243,6 +1258,24 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             )
+            // Visual support (28 Nov 2026, completion run): the argument map
+            // and text structure for the passage on stage, derived at runtime
+            // from the passage text itself (DiscourseMarkers, 47-entry
+            // catalogue from repo texts) — no invented structure. Hidden
+            // while the text is hidden for retrieval, exactly like the
+            // passage. The map renders only when the passage carries
+            // discourse relations; the structure strip always renders from
+            // the real paragraphs.
+            val argumentMap = remember(passage.id) { argumentMapForPassage(passage.title, passage.text) }
+            val enrichedStructure = remember(passage.id) {
+                enrichTextStructure(paragraphsFromText(passage.text, passage.title))
+            }
+            if (!retrievalMode || showText) {
+                if (argumentMap.nodes.isNotEmpty()) {
+                    ArgumentMap(data = argumentMap)
+                }
+                TextStructure(data = enrichedStructure)
+            }
             if (retrievalMode && !showText) questionBlock()
         }
         return
@@ -1377,17 +1410,30 @@ private fun renderVisualMemoryBeat(
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum"
                 ),
-                color = palette.textSecondary
+                color = palette.textSecondary,
+                // 28 Nov 2026 (worker A): bare over the stage backdrop; the
+                // opaque pill makes it 5.53:1 instead of 1.60:1 at the top.
+                modifier = Modifier
+                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
             )
         }
-        Text("Belegter Stand: ${entry.masteryStage.labelDe}", color = palette.textSecondary)
+        Text(
+            "Belegter Stand: ${entry.masteryStage.labelDe}",
+            color = palette.textSecondary,
+            // 28 Nov 2026 (worker A): bare over the stage backdrop; the
+            // opaque pill makes it 5.53:1 instead of 1.60:1 at the top.
+            modifier = Modifier
+                .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+        )
         if (productionMode) {
             com.example.ui.components.VocabularyProductionPractice(
                 card = entry.card, stage = entry.masteryStage, onAssess = onAssessVocabulary,
                 onClose = { productionMode = false }, independentRecall = delayedEligible
             )
         } else {
-        DsGhostAction(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true })
+        DsGhostAction(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true }, background = palette.elevatedSurface)
         VisualMemoryCard(
             card = entry.card,
             pillarColor = pillarColor,
@@ -1398,6 +1444,36 @@ private fun renderVisualMemoryBeat(
             },
             onSpeak = audioController?.let { audio -> { audio.speakPhrase(entry.card.expression) } }
         )
+        // Visual support stamped by the generator (28 Nov 2026, completion
+        // run): the semantic map / collocation web / word formation for the
+        // card on stage, built from the beat's own queued cards (real repo
+        // cards) via VocabularySources. Rendered only on SEMANTIC_MAP beats
+        // and only when the source holds data for this headword — otherwise
+        // the deck stays exactly as it was (honest empty state, no invented
+        // relations). Headword = the longest capitalised token of the
+        // expression, the content noun of a German collocation ("eine
+        // Untersuchung durchführen" -> "Untersuchung"); a documented
+        // heuristic, not a parser — when it finds nothing, nothing renders.
+        if (beat.visualSupport == VisualSupportKind.SEMANTIC_MAP) {
+            val headword = entry.card.expression.split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+                .filter { it.isNotEmpty() && it.first().isUpperCase() }
+                .maxByOrNull { it.length }.orEmpty()
+            if (headword.isNotEmpty()) {
+                val deckCards = deck.map { it.card }
+                val semanticMap = semanticMapFor(headword, deckCards)
+                if (semanticMap.nodes.isNotEmpty()) {
+                    SemanticMap(data = semanticMap)
+                }
+                val webNodes = collocationWebFor(headword, deckCards)
+                if (webNodes.isNotEmpty()) {
+                    CollocationWeb(headword = headword, nodes = webNodes)
+                }
+                val formation = wordFormationFor(headword)
+                if (decompositionIsComplete(formation)) {
+                    WordFormation(data = formation)
+                }
+            }
+        }
         }
         audioController?.errorMessage?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = LocalVibePalette.current.warningRed)
@@ -1687,14 +1763,30 @@ private fun renderVisualProductionBeat(
                     if (rewriteMode) revisedDraft = it else originalDraft = it
                 },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = { Text(if (rewriteMode) "Überarbeitete Fassung (eigenständige Korrektur)" else "Deine eigene Fassung (Erster Entwurf)") }
+                label = { Text(if (rewriteMode) "Überarbeitete Fassung (eigenständige Korrektur)" else "Deine eigene Fassung (Erster Entwurf)") },
+                // 28 Nov 2026 (worker A): the field's default container is
+                // transparent, so label + text sat bare over the stage
+                // backdrop. An opaque cardSurface container puts them on
+                // 6.48:1 (textSecondary) / 14.68:1 (textPrimary) instead.
+                colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = palette.cardSurface,
+                    unfocusedContainerColor = palette.cardSurface,
+                    disabledContainerColor = palette.cardSurface,
+                    errorContainerColor = palette.cardSurface
+                )
             )
 
             if (isUnchanged) {
                 Text(
                     text = "Bitte passe deinen Text anhand des Feedbacks an, bevor du die Überarbeitung bewertest.",
                     style = MaterialTheme.typography.labelSmall,
-                    color = palette.warningRed
+                    color = palette.warningRed,
+                    // 28 Nov 2026 (worker A): bare over the stage backdrop;
+                    // the opaque pill makes it 4.85:1 instead of 1.40:1 at
+                    // the top of the stage (scrim 0.55).
+                    modifier = Modifier
+                        .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
                 )
             }
 
@@ -1712,13 +1804,15 @@ private fun renderVisualProductionBeat(
                 DsGhostAction(
                     text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
                     onClick = { showModel = !showModel },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    background = palette.elevatedSurface
                 )
                 if (rewriteMode) {
                     DsGhostAction(
                         text = "Zurück zu Entwurf",
                         onClick = { rewriteMode = false },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        background = palette.elevatedSurface
                     )
                 }
             }
@@ -1726,15 +1820,24 @@ private fun renderVisualProductionBeat(
             when (writingEvalState) {
                 is WritingEvalUiState.Loading -> CircularProgressIndicator()
                 is WritingEvalUiState.Error -> {
-                    Text(writingEvalState.message, color = palette.warningRed)
+                    Text(
+                        writingEvalState.message,
+                        color = palette.warningRed,
+                        // 28 Nov 2026 (worker A): bare over the stage
+                        // backdrop; the opaque pill makes it 4.85:1 instead
+                        // of 1.40:1 at the top of the stage (scrim 0.55).
+                        modifier = Modifier
+                            .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
                     // The draft was kept — offer to resubmit the same text instead of retyping.
                     if (writingEvalState.canRetry) {
                         val retryTopic = writingEvalState.retryTopic
-                        androidx.compose.material3.TextButton(
-                            onClick = {
-                                onRetryWriting?.invoke(retryTopic)
-                            }
-                        ) { Text("Erneut bewerten") }
+                        DsGhostAction(
+                            text = "Erneut bewerten",
+                            onClick = { onRetryWriting?.invoke(retryTopic) },
+                            background = palette.elevatedSurface
+                        )
                     }
                 }
                 is WritingEvalUiState.Success -> {
@@ -1866,7 +1969,7 @@ private fun renderVisualProductionBeat(
 
                     // Visual speaking cue
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                         color = pillarColor.copy(alpha = 0.1f),
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
@@ -1917,6 +2020,24 @@ private fun renderVisualProductionBeat(
             // (opening / argument / response / closing) for this exercise.
             if (beat.visualSupport == VisualSupportKind.SPEAKING_SCAFFOLD) {
                 SpeakingScaffoldCard(data = speakingScaffoldFromExercise(exercise))
+            }
+
+            // Discussion visual stamped by the generator: the
+            // multi-perspective argument map for a discussion beat — its own
+            // visual, not the speaking scaffold. Fires only when the beat
+            // carries a discussion topic; turns and progress come from the
+            // discussion feature state (empty until the learner contributes,
+            // so the map shows the curated topic with an honest empty note).
+            if (beat.visualSupport == VisualSupportKind.DISCUSSION_MAP &&
+                beat.discussionTopic != null
+            ) {
+                DiscussionMapCard(
+                    data = discussionMapFromTopic(
+                        topic = beat.discussionTopic,
+                        turns = emptyList(),
+                        progress = com.example.domain.engine.DiscussionProgress.EMPTY
+                    )
+                )
             }
 
             // Pronunciation / adaptive production practice attached to this beat:
@@ -2068,7 +2189,7 @@ private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarCol
     var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {
@@ -2094,7 +2215,7 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.weight(1f).height(80.dp),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
         color = color.copy(alpha = 0.1f),
         border = BorderStroke(1.5.dp, color)
     ) {
@@ -2181,7 +2302,7 @@ internal fun renderVisualMediaBeat(
             if (phase == 2) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
@@ -2222,7 +2343,13 @@ internal fun renderVisualMediaBeat(
                 Text(
                     "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
+                    color = palette.textSecondary,
+                    // 28 Nov 2026 (worker A): bare over the stage backdrop;
+                    // the opaque pill makes it 5.53:1 instead of 1.60:1 at
+                    // the top.
+                    modifier = Modifier
+                        .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
                 )
             } else {
                 // No real feed: offer AI-generated speech from the (fictional)
@@ -2231,7 +2358,7 @@ internal fun renderVisualMediaBeat(
                 if (audioController != null) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                         color = palette.elevatedSurface,
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
@@ -2262,10 +2389,14 @@ internal fun renderVisualMediaBeat(
                         }
                     }
                 }
+                // 28 Nov 2026 (worker A): these instructions were bare over
+                // the stage backdrop; the opaque pill makes them 12.53:1
+                // (textPrimary on elevatedSurface) instead of 3.62:1 at the
+                // top of the stage (scrim 0.55).
                 when (phase) {
-                    0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+                    1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+                    2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
                     else -> {
                         TappableGermanText(
                             text = mission.transcriptDe,
@@ -2395,7 +2526,7 @@ private fun renderVisualTransferBeat(
 
                 // Visual cue for what to recall
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.goldAccent.copy(alpha = 0.1f),
                     border = BorderStroke(1.5.dp, palette.goldAccent)
                 ) {
@@ -2437,9 +2568,14 @@ private fun SessionAmbientBackdrop(
             // Match the actual AccentStyle colors (set by the styled palette),
             // not stale hard-coded values — otherwise these premium backdrops
             // never render and every session falls back to a flat gradient.
-            pillarColor == Color(0xFFD64B45) -> TrackTelemetryGrid(palette = palette)
-            pillarColor == Color(0xFF00D2BE) -> EnergyFlowBackdrop(palette = palette)
-            pillarColor == Color(0xFFEFC93D) -> PitchZonesBackdrop(palette = palette)
+            // 28 Nov 2026 (completion run, worker A): compared against the
+            // AccentStyle tokens, not hard-coded hexes — the old Zinnober hex
+            // #D64B45 silently stopped matching here when the accent was
+            // revised to #F0705F, which would have dropped Zinnober sessions
+            // to the flat fallback gradient.
+            pillarColor == AccentStyle.ZINNOBER.accent -> TrackTelemetryGrid(palette = palette)
+            pillarColor == AccentStyle.LAGUNE.accent -> EnergyFlowBackdrop(palette = palette)
+            pillarColor == AccentStyle.SAFRAN.accent -> PitchZonesBackdrop(palette = palette)
             else -> {
                 Box(modifier = Modifier.fillMaxSize()) {
                     androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {

@@ -103,6 +103,12 @@ fun StoryPlayerScreen(
                     scene.imageUrl?.let {
                         coil.compose.AsyncImage(
                             model = it,
+                            // Decorative scene art: the spoken sentence below
+                            // carries the scene's meaning, and the StoryScene
+                            // model carries no alt text for the image, so a
+                            // description here would only add TalkBack noise.
+                            // (28 Nov 2026, completion run, worker A — kept
+                            // null deliberately, not a gap.)
                             contentDescription = null,
                             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
@@ -178,7 +184,10 @@ fun StoryPlayerScreen(
                 shape = CircleShape,
                 color = palette.cardSurface.copy(alpha = 0.85f),
                 onClick = onClose,
-                modifier = Modifier.size(36.dp).testTag("story_close_btn")
+                // 28 Nov 2026 (completion run, worker A): 36dp -> 48dp, the
+                // 48dp minimum touch target. The 18dp icon is unchanged; only
+                // the hit area grows.
+                modifier = Modifier.size(48.dp).testTag("story_close_btn")
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(

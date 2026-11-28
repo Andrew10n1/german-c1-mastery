@@ -63,6 +63,10 @@ fun GlowHero(
             ) {
                 Image(
                     painter = painterResource(palette.heroDrawableRes),
+                    // Decorative brand art (the same EQ graphic everywhere):
+                    // the title and subtitle below carry the meaning, so the
+                    // image stays undescribed. (28 Nov 2026, completion run,
+                    // worker A — kept null deliberately, not a gap.)
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()

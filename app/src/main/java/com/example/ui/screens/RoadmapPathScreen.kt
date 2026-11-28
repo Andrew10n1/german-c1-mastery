@@ -167,7 +167,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
                     .offset(x = drift.dp)
             )
             com.example.ui.components.ImageCredit(
@@ -248,7 +248,7 @@ private fun RoadmapNodeRow(
     Column(modifier = Modifier.fillMaxWidth()) {
         if (state == RoadmapNodeState.CURRENT) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.elevatedSurface,
                 modifier = Modifier
                     .align(if (nodeOnRight) Alignment.End else Alignment.Start)
@@ -323,6 +323,11 @@ private fun RoadmapNodeCircle(
                 if (imageUrl != null) {
                     AsyncImage(
                         model = imageUrl,
+                        // Decorative unit cover: the node itself already
+                        // announces the unit title via semantics on the
+                        // parent Surface, so the image adds no information a
+                        // description could carry. (28 Nov 2026, completion
+                        // run, worker A — kept null deliberately, not a gap.)
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().clip(CircleShape)

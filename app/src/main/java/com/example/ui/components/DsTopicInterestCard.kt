@@ -124,7 +124,12 @@ fun DsTopicInterestCard(
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = null,
-                        tint = Color.Black,
+                        // 28 Nov 2026 (worker A): the check sits on the accent
+                        // circle, so its ink is the ink-on-accent token — under
+                        // the revised Zinnober #F0705F the token is the dark ink
+                        // #090B0F (6.74:1), where the old hard-coded Black was
+                        // only the same by accident.
+                        tint = palette.onPrimaryAccent,
                         modifier = Modifier.size(16.dp)
                     )
                 }

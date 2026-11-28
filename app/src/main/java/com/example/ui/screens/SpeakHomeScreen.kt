@@ -45,6 +45,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
+import com.example.domain.engine.DiscussionProgress
+import com.example.domain.engine.DiscussionTurn
 import com.example.domain.engine.ListeningReconstructionEngine
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.GoetheSpeakingScenario
@@ -57,13 +59,14 @@ import com.example.domain.engine.SimulationEngine
 import com.example.domain.engine.SimulationTurn
 import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
+import com.example.ui.components.visuallearning.DiscussionMapCard
+import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
-import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.ThemeIcon
@@ -520,7 +523,10 @@ private fun RepairDrillCard() {
         DsSectionHeader(title = "Reparatur-Drill des Tages")
         Text(
             drill.titleDe,
-            style = DsArticleTitle.copy(fontSize = 20.sp, lineHeight = 26.sp),
+            // 28 Nov 2026 (worker A): the ad-hoc 20/26 override is exactly
+            // MaterialTheme.typography.headlineSmall (Spectral Bold 20/26),
+            // so the override is gone and the title is a token.
+            style = MaterialTheme.typography.headlineSmall,
             color = palette.imprintStageText
         )
         Text(drill.contextDe, style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 22.sp), color = palette.textPrimary)
@@ -570,7 +576,7 @@ private fun NaturalnessCoachCard(
                     stage = SpeakingReformulationLoop.Stage.FEEDBACK
                 }
                 SpeakingReformulationLoop.prioritize(guidance).forEach { issue ->
-                    Surface(shape = RoundedCornerShape(12.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
+                    Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text("PRIORITÄT · ${issue.labelDe}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                             Text(issue.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
@@ -655,7 +661,7 @@ private fun NaturalnessCoachCard(
             }
             NaturalnessCoachUiState.Loading -> {
                 listOf(14, 64, 14).forEach { h ->
-                    Surface(shape = RoundedCornerShape(8.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
+                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
                 }
             }
             else -> {
@@ -700,17 +706,59 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
         if (aiTopic != null) {
             DsPill(text = "KI-generiert", mood = DsMood.GOLD)
         }
-        topic?.perspectives?.forEach { p ->
-            Surface(shape = RoundedCornerShape(12.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(p.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                    Text(p.claimDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+        // Discussion visual, progression and feedback (28 Nov 2026,
+        // completion run): the multi-perspective argument map for the
+        // selected topic, with the learner's own turns, detected-move
+        // feedback and per-topic completion (DiscussionFeedback). Turns are
+        // session-scoped and reset when the topic changes; nothing is
+        // persisted yet — durable progression needs a Room migration (see
+        // DiscussionProgress). Tapping a perspective chooses which side a
+        // turn argues; tapping a move inserts its starter into the reply.
+        var progress by remember(topic?.id) { mutableStateOf(DiscussionProgress.EMPTY) }
+        var replyText by remember(topic?.id) { mutableStateOf("") }
+        var turnPerspectiveId by remember(topic?.id) { mutableStateOf<String?>(null) }
+        topic?.let { currentTopic ->
+            DiscussionMapCard(
+                data = discussionMapFromTopic(
+                    topic = currentTopic,
+                    turns = progress.turnsFor(currentTopic.id),
+                    progress = progress,
+                    selectedPerspectiveId = turnPerspectiveId
+                ),
+                onPerspectiveClick = { perspective -> turnPerspectiveId = perspective.id },
+                onMoveClick = { move ->
+                    val stem = DiscussionEngine.moveStems[move].orEmpty()
+                        .substringBefore("\u2026").trim()
+                    if (stem.isNotEmpty()) {
+                        replyText = (replyText.trim() + " " + stem).trim()
+                    }
                 }
-            }
-        }
-        Text("Argumentations-Moves", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.secondaryAccent)
-        ArgumentMove.entries.take(6).forEach { move ->
-            Text("• ${move.labelDe}: ${DiscussionEngine.moveStems[move].orEmpty()}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            )
+            OutlinedTextField(
+                value = replyText,
+                onValueChange = { replyText = it },
+                label = { Text("Dein Beitrag zur Diskussion") },
+                placeholder = { Text("Argumentiere — gern auch gegen die eigene Meinung.") },
+                modifier = Modifier.fillMaxWidth().testTag("speak_discussion_reply"),
+                minLines = 2
+            )
+            DsGlowButton(
+                text = "Beitrag hinzufügen",
+                onClick = {
+                    val text = replyText.trim()
+                    if (text.isNotEmpty()) {
+                        progress = progress.recordTurn(
+                            DiscussionTurn(
+                                topicId = currentTopic.id,
+                                perspectiveId = turnPerspectiveId,
+                                replyText = text
+                            )
+                        )
+                        replyText = ""
+                    }
+                },
+                modifier = Modifier.testTag("speak_discussion_add_turn")
+            )
         }
     }
 }
@@ -747,7 +795,7 @@ private fun SimulationCard(
             Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = palette.secondaryAccent)
             turn?.let { t ->
-                Surface(shape = RoundedCornerShape(12.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)

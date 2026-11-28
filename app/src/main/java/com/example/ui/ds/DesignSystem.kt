@@ -61,6 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.components.ImageCredit
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
@@ -314,6 +315,10 @@ fun DsHeroCard(
     mood: DsMood = DsMood.PRIMARY,
     /** Optional editorial art band across the top of the card (120dp, cropped). */
     @DrawableRes topArt: Int? = null,
+    /** Credit for the art band, shown as an ImageCredit chip over it. Null (the
+     *  default) means the art carries no photo credit — correct for drawn brand
+     *  graphics, never for photographs: a photograph must pass its credit here. */
+    topArtCredit: String? = null,
     /** Optional anchor key: when set, the art band is graded into that anchor's duotone. */
     anchorKey: String? = null,
     /** Zero when the content starts with its own full-bleed band. */
@@ -368,15 +373,33 @@ fun DsHeroCard(
             )
     ) {
         if (topArt != null) {
-            Image(
-                painter = painterResource(topArt),
-                contentDescription = null,
-                colorFilter = if (anchorKey != null) duotoneMatrix(anchorKey) else null,
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp),
-                contentScale = ContentScale.Crop
-            )
+                    .height(120.dp)
+            ) {
+                Image(
+                    painter = painterResource(topArt),
+                    // Decorative art band: the card's own headline and body
+                    // below name the anchor, so the art adds no information a
+                    // description could carry — and DsHeroCard has no description
+                    // source (topArt is only a drawable res). A description
+                    // would only repeat the adjacent headline to TalkBack.
+                    // (28 Nov 2026, completion run, worker A — kept null
+                    // deliberately, not a gap.)
+                    contentDescription = null,
+                    colorFilter = if (anchorKey != null) duotoneMatrix(anchorKey) else null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+                if (topArtCredit != null) {
+                    ImageCredit(
+                        credit = topArtCredit,
+                        compact = true,
+                        modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
+                    )
+                }
+            }
         }
         Column(
             modifier = Modifier.padding(contentPadding),
@@ -730,13 +753,25 @@ fun DsGlowButton(
     }
 }
 
-/** Quiet secondary action (text-level) for back/cancel affordances. */
+/**
+ * Quiet secondary action (text-level) for back/cancel affordances.
+ *
+ * @param background when non-null, the action renders on an opaque pill of
+ * that colour instead of bare text. Pass it wherever the action sits
+ * directly over artwork or a photo (28 Nov 2026, completion run, worker A:
+ * the session beat's bare ghost actions over the scene-stage backdrop failed
+ * WCAG — textSecondary is 1.60:1 where the scrim is 0.55 — so those call
+ * sites pass `palette.elevatedSurface`, on which the label is 5.53:1).
+ * Everywhere else the default stays bare text, so the ghost idiom is
+ * unchanged on opaque surfaces.
+ */
 @Composable
 fun DsGhostAction(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    testTag: String? = null
+    testTag: String? = null,
+    background: Color? = null
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
@@ -745,6 +780,7 @@ fun DsGhostAction(
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(CircleShape)
+            .then(if (background != null) Modifier.background(background) else Modifier)
             .heightIn(min = 48.dp)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)

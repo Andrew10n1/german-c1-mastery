@@ -172,7 +172,7 @@ fun SentenceShadowingDeck(
         modifier = modifier
             .fillMaxWidth()
             .testTag("sentence_shadowing_deck"),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.55f))
     ) {
@@ -226,7 +226,7 @@ fun SentenceShadowingDeck(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                         color = palette.goldAccent.copy(alpha = 0.16f)
                     ) {
                         Text(
@@ -247,7 +247,7 @@ fun SentenceShadowingDeck(
 
                 // Karaoke Text Display Card (Words light up sequentially in real-time)
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.imprintStageSurface,
                     border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.5f)),
                     modifier = Modifier.fillMaxWidth()
@@ -331,10 +331,14 @@ fun SentenceShadowingDeck(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     modifier = Modifier.weight(1.3f).height(46.dp).testTag("play_shadowing_karaoke_btn")
                 ) {
                     val fg = contentColorOnAccent(palette.primaryAccent)
+                    // Decorative icon: the "Anhören & Mitsprechen" label
+                    // next to it in the same button carries the meaning, so
+                    // the icon stays undescribed. (28 Nov 2026, completion
+                    // run, worker A — kept null deliberately, not a gap.)
                     Icon(
                         imageVector = if (isKaraokePlaying) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
                         contentDescription = null,
@@ -348,14 +352,14 @@ fun SentenceShadowingDeck(
                 // Next Sentence in Dialogue
                 Surface(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                         .clickable {
                             selectedTurnIndex = (selectedTurnIndex + 1) % turns.size
                             isKaraokePlaying = false
                             activeWordIndex = -1
                         }
                         .testTag("next_shadowing_sentence_btn"),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
@@ -392,7 +396,7 @@ fun SentenceShadowingDeck(
                             ).show()
                         }
                     },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     border = BorderStroke(
                         1.dp,
                         if (speechController.isListening) palette.warningRed else palette.secondaryAccent.copy(alpha = 0.7f)
@@ -419,10 +423,10 @@ fun SentenceShadowingDeck(
                 if (modelPhonemePreview != null && modelPhonemePreview.wordBreakdown.isNotEmpty()) {
                     Surface(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                             .clickable { showPhonemeOverlay = !showPhonemeOverlay }
                             .testTag("shadowing_phoneme_preview_toggle"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                         color = if (showPhonemeOverlay) palette.goldAccent.copy(alpha = 0.22f) else palette.imprintStageSurface,
                         border = BorderStroke(1.dp, palette.goldAccent.copy(alpha = 0.55f))
                     ) {

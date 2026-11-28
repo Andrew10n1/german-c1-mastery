@@ -1055,7 +1055,7 @@ private fun ExploreSkeletonCard() {
             modifier = Modifier
                 .fillMaxWidth(0.7f)
                 .height(16.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                 .background(palette.elevatedSurface)
         )
         Box(

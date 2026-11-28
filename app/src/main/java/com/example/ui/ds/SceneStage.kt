@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.LinearEasing
@@ -25,8 +26,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.VisualSceneType
+import com.example.ui.components.ImageCredit
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
@@ -70,6 +73,25 @@ fun sceneKeyArtFor(sceneType: VisualSceneType): Int = when (sceneType) {
     VisualSceneType.ONBOARDING_LOUNGE -> R.drawable.img_visual_swabia_roundtable
 }
 
+/**
+ * Credit for the stage key art where the repo records one. The chapter_stage*
+ * plates are AI-generated illustrations — the same credit RoadmapPathScreen
+ * renders for the same asset files (stage header). The img_* plates carry no
+ * credit anywhere in the repo, so they render without one; that is recorded
+ * in the worker-C manifest, not papered over with an invented credit.
+ */
+fun sceneKeyArtCredit(sceneType: VisualSceneType): String? = when (sceneType) {
+    VisualSceneType.ACADEMIC_PODIUM,
+    VisualSceneType.STEERING_COMMITTEE,
+    VisualSceneType.CONSULTATION_ROOM,
+    VisualSceneType.PRESS_CLUB,
+    VisualSceneType.LITERATURHAUS,
+    VisualSceneType.ADMIN_DOCUMENT_FLOW,
+    VisualSceneType.TRANSFORMATION_WORKSHOP,
+    VisualSceneType.ETHICS_BOARD -> "Illustration: KI-generiert"
+    else -> null
+}
+
 /** Slow horizontal drift of the key art behind the content. */
 @Composable
 fun Modifier.sceneStageParallax(): Modifier {
@@ -109,6 +131,11 @@ fun SceneStageBackdrop(
     Box(modifier) {
         Image(
             painter = painterResource(sceneKeyArtFor(sceneType)),
+            // Decorative stage art: the beat's text carries the scene's
+            // meaning, and there is no user-facing label for a
+            // VisualSceneType to describe it with, so the art stays
+            // undescribed. (28 Nov 2026, completion run, worker A — kept
+            // null deliberately, not a gap.)
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -117,17 +144,30 @@ fun SceneStageBackdrop(
                 .sceneStageParallax()
         )
         // Scrim: keeps text on the stage readable while the art stays visible.
+        // 28 Nov 2026 (worker A): the scrim colour is the canvasBg token, not
+        // a hard-coded duplicate of it, so it follows the token if it moves.
+        // The stops themselves are unchanged — the session-stage contrast fix
+        // in this run puts bare text on opaque surfaces instead of moving the
+        // gradient (see VisualSessionBeat.kt / DsGhostAction).
         Box(
             Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color(0xFF0E1116).copy(alpha = 0.55f),
-                        0.45f to Color(0xFF0E1116).copy(alpha = 0.72f),
-                        1f to Color(0xFF0E1116).copy(alpha = 0.97f)
+                        0f to palette.canvasBg.copy(alpha = 0.55f),
+                        0.45f to palette.canvasBg.copy(alpha = 0.72f),
+                        1f to palette.canvasBg.copy(alpha = 0.97f)
                     )
                 )
         )
+        // Credit sits top-start: the per-scene motif occupies top-end.
+        sceneKeyArtCredit(sceneType)?.let { credit ->
+            ImageCredit(
+                credit = credit,
+                compact = true,
+                modifier = Modifier.align(Alignment.TopStart).padding(10.dp)
+            )
+        }
         SceneStageMotif(
             sceneType = sceneType,
             accent = accent,

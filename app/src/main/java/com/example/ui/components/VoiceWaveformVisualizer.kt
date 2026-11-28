@@ -72,6 +72,7 @@ import androidx.core.content.ContextCompat
 import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.GermanSpeechRecognizerController
 import com.example.audio.SpeechDurationSource
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.abs
@@ -88,16 +89,26 @@ fun LiveMicrophoneWaveformCanvas(
     accentColor: Color,
     modifier: Modifier = Modifier
 ) {
-    val inf = rememberInfiniteTransition(label = "micWaveInf")
-    val phase by inf.animateFloat(
-        initialValue = 0f,
-        targetValue = 6.283f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(if (isListening) 650 else 2400, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "micPhase"
-    )
+    // 28 Nov 2026 (completion run, worker A): the idle phase loop is
+    // decorative motion, so it holds a static phase under reduced motion
+    // (same pattern as DsSkeletonBox: static fallback, no infinite
+    // transition). The bars still follow the live rmsLevel while listening —
+    // that is data, not decoration — and hold a static breathing line idle.
+    val reducedMotion = LocalReducedMotion.current
+    val phase = if (reducedMotion) {
+        0f
+    } else {
+        val inf = rememberInfiniteTransition(label = "micWaveInf")
+        inf.animateFloat(
+            initialValue = 0f,
+            targetValue = 6.283f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(if (isListening) 650 else 2400, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "micPhase"
+        ).value
+    }
 
     Canvas(modifier = modifier.fillMaxWidth().height(56.dp)) {
         val barCount = 22
@@ -173,19 +184,28 @@ fun GermanVoiceInputDeck(
         }
     }
 
-    val inf = rememberInfiniteTransition(label = "pulseRing")
-    val pulseScale by inf.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.28f,
-        animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "micScale"
-    )
+    // 28 Nov 2026 (completion run, worker A): the recording pulse ring is
+    // decorative motion, so it holds a static scale under reduced motion
+    // (same pattern as DsSkeletonBox). The red/listening state itself is
+    // unchanged — only the 800 ms scale loop stops.
+    val reducedMotion = LocalReducedMotion.current
+    val pulseScale = if (reducedMotion) {
+        1f
+    } else {
+        val inf = rememberInfiniteTransition(label = "pulseRing")
+        inf.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.28f,
+            animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "micScale"
+        ).value
+    }
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .testTag("german_voice_input_deck"),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(
             width = if (speechController.isListening) 1.8.dp else 1.dp,
@@ -278,7 +298,7 @@ fun GermanVoiceInputDeck(
             // Prosody & Fluency Telemetry Metrics Card (WPM, Fillers, Flow)
             speechController.prosodyMetrics?.let { metrics ->
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.5f))
                 ) {
@@ -292,6 +312,9 @@ fun GermanVoiceInputDeck(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                // Decorative icon: the "SPRECHFLUSS & PROSODIE"
+                                // label next to it carries the meaning, so the
+                                // icon stays undescribed (28 Nov 2026, worker A).
                                 Icon(Icons.Rounded.Speed, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(16.dp))
                                 Text(
                                     text = "SPRECHFLUSS & PROSODIE",
@@ -311,7 +334,7 @@ fun GermanVoiceInputDeck(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                                 color = palette.imprintStageBg,
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -329,7 +352,7 @@ fun GermanVoiceInputDeck(
                                 }
                             }
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                                 color = palette.imprintStageBg,
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -340,7 +363,7 @@ fun GermanVoiceInputDeck(
                                 }
                             }
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                                 color = palette.imprintStageBg,
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -469,6 +492,9 @@ fun GermanVoiceInputDeck(
                         .testTag("apply_transcription_btn")
                 ) {
                     val fg = contentColorOnAccent(palette.primaryAccent)
+                    // Decorative icon: the "Antwort analysieren" label next
+                    // to it carries the meaning, so the icon stays
+                    // undescribed (28 Nov 2026, worker A).
                     Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(

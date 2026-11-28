@@ -480,7 +480,9 @@ private fun VideoFallbackCover(
         modifier = modifier
             .fillMaxWidth()
             .height(232.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+            // No token exists for this warm no-photo gradient (28 Nov 2026,
+            // worker A — reviewed, deliberately unchanged).
             .background(Brush.linearGradient(listOf(Color(0xFF17191E), Color(0xFF29231B))))
     ) {
         when {
@@ -613,7 +615,7 @@ private fun VideoStage(
         modifier = modifier
             .fillMaxWidth()
             .height(if (state.isFullscreen) 520.dp else 240.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(Color.Black)
             .testTag("video_stage")
             .pointerInput(Unit) {
@@ -929,7 +931,10 @@ private fun ActiveCaption(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xCC101214))
+            // 28 Nov 2026 (worker A): the old `#101214` was a stale spec-era
+            // canvas hex; the caption background is the canvasBg token at
+            // 0.8 alpha (near-black either way; the text is textPrimary).
+            .background(palette.canvasBg.copy(alpha = 0.8f))
             .padding(DsSpace.md)
             .testTag("video_active_caption")
     ) {
@@ -960,6 +965,8 @@ private fun TranscriptStrip(
                     .clickable(enabled = canSeek && cue.startMs != null) {
                         cue.startMs?.let { onSeek(it.toInt()) }
                     }
+                    // No token exists for the active-cue tint (28 Nov 2026,
+                    // worker A — reviewed, deliberately unchanged).
                     .background(if (active) Color(0x22212A1F) else Color.Transparent)
                     .padding(vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
