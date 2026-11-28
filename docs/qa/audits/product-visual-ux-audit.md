@@ -195,7 +195,7 @@ rendered it is marked partial.
 |---|---|---|---|
 | 1 | Üben opener | Done | Photo cover (`DomainHeroBand`, meeting photo) with "Kollokationen" over the scrim and a full-width "Drill starten · N Min" `DsGlowButton` (`testTag "uben_drill_start"`) opening the AI drills; collocations and transfer stay behind "Alle Wendungen & Transferaufgabe". |
 | 2 | One-tap Heute | Done | `HeroStartAction` inside the cover (`testTag "start_session_btn"`), existing button kept as secondary below the timeline; hero 264 dp when the CTA is present so the path stays in the first viewport at 320 dp. |
-| 3 | Player programme | Partial | Video card has a "Wiedergabe beim Anbieter" header, "Im Browser öffnen", rights caption and description. Still a WebView: no native controls, scrub, transcript or theatre layout, and no native audio sheet. |
+| 3 | Player programme | Done | Superseded 28 Nov by the native theatre (`4b8f396` + this run): `VideoLearningPlayer` decides a direct stream through `VideoSourcePolicy` and plays it in an ExoPlayer `PlayerView` — seek, elapsed, play/pause, speed, fullscreen, caption ribbon, transcript strip; external-host fallback only when policy refuses. See "Implementation status — 28 Nov 2026 (media surfaces)" below. |
 | 4 | State system | Partial | `DsStateView` in Coach Lernprofil, Explore, the reader (2 sites) and the session player. First paint is covered app-wide by `AppStartupSkeleton` (any screen while `controlState` is null); per-screen skeletons exist in Explore only. Heute, Fortschritt and Üben keep their own empty/error patterns. The skeleton's pulse now holds still under reduced motion (`StartupSkeletonMotionTest`). |
 | 5 | Explore fallback cover | Done | `TypographicCover` for hero-less sources (`ExploreScreen.kt:774`, used at 876–878) — format-led cover instead of the icon block. |
 | 6 | A11y sweep | Partial | `DsIconAction` 48 dp on Explore back/save; descriptions on hero bands, topic imagery and the media page; reduced-motion guards on stage glow and anchor morphs. Profil library tiles and several icon-only controls are unchanged. |
@@ -207,4 +207,20 @@ rendered it is marked partial.
 Open from the findings above that were not in the change list: Coach/Heute/Fortschritt skeletons,
 coverage visualisation on Fortschritt, a first-class podcast entry, and one earned celebration
 moment in the debrief.
+
+## Implementation status — 28 Nov 2026 (media surfaces)
+
+Work: `4b8f396` (native video + premium media surfaces), `4672d69` (three reference gaps),
+`ab830de` (poster, waveform states, cover glow) and this run (video gutter and header wrap,
+article pixels rendered). Verified by rendering, not by reading source.
+
+| Surface | Status | Evidence |
+|---|---|---|
+| Video | Done, device playback unverified | `VideoNativeFrameRenderTest` renders the native theatre at 390 dp and 1280 dp with a policy-approved `.m3u8` stream, asserts seek/elapsed/play/speed/fullscreen, asserts the external fallback is absent, and asserts the header pill and control column keep a 12 dp gutter. The stage opens on the credited topic photograph (`video_poster`, "THEMENBILD") and hands over to the player once playback starts. Decoded video pixels cannot exist in this container. |
+| Audio | Done | `ListeningTimelineRenderTest` proves both states of the timeline: with real RMS samples it draws and announces a live level; detached from the meter it is a plain scrubber with chapter ticks and claims no level. Covers without publisher artwork get one warm gold glow. No waveform is invented where no amplitude data exists. |
+| Article | Done | `ArticleHeroRenderTest` renders an article whose source supplies no image at 390 dp and 1280 dp: credited app photograph, "APP-GRAFIK · NICHT VOM ANBIETER" label, full-width hero inside the capped 680 dp measure, no overflow. `ArticleReaderInteractionTest` keeps the behavioural coverage. |
+
+Known gaps after this pass: no native audio *sheet* (podcasts open on their own page), the video
+poster never shows a decoded frame in tests, and the device checklist still lists playback as
+`PENDING-DEVICE`.
 

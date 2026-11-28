@@ -11,10 +11,16 @@ The code for all three existed but nothing had rendered the strong state.
 
 ## What changed
 
-- `VideoLearningPlayer` — no production change. `VideoNativeFrameRenderTest` now renders
-  the player with a policy-approved direct stream (`dw.com`, `.m3u8`) and captures the
-  native theatre: "Native Wiedergabe", seek bar, elapsed time, play/pause, speed,
-  fullscreen. It also asserts the external fallback does **not** appear. Captures:
+- `VideoLearningPlayer` — the native theatre now opens on the topic photograph. The stage
+  draws `video_poster` (credited domain hero, labelled "THEMENBILD") behind the `PlayerView`
+  and hands the frame over 280 ms after playback starts; under reduced motion the handover
+  is instant. The header pills moved into a `FlowRow`, because at 390 dp the pair
+  "Native Wiedergabe" + "Kein geprüftes Transkript verfügbar" forced the column to 410 dp
+  and pushed the seek bar 30 px off both edges. `VideoNativeFrameRenderTest` renders the
+  player with a policy-approved direct stream (`dw.com`, `.m3u8`), asserts the native
+  theatre ("Native Wiedergabe", seek, elapsed, play/pause, speed, fullscreen), asserts the
+  external fallback does **not** appear, asserts the poster exists and asserts that the
+  seek bar and the long caption pill stay inside the screen width. Captures:
   `build/screenshots/video_native_theatre_390.png` and `..._1280.png`.
 - `PodcastTranscriptPlayer.ListeningTimeline` — `private` → `internal` so the widget can
   be rendered directly. `ListeningTimelineRenderTest` covers both halves: with real RMS
@@ -24,8 +30,18 @@ The code for all three existed but nothing had rendered the strong state.
 - `EditorialCoverPanel` — editorial covers without publisher artwork now carry one warm
   gold radial glow behind the title, matching the reference's warm artwork rather than a
   flat field. App-made decoration: no publisher credit is implied.
-- `ArticleReader` — no production change. Its `article_atmospheric_hero` fallback for
-  sources without an image was already present; `ArticleReaderInteractionTest` covers it.
+- `ArticleReader` — the `article_atmospheric_hero` fallback already existed but had only
+  semantics coverage. `ArticleHeroRenderTest` renders an article whose source supplies no
+  image, at 390 dp and 1280 dp, asserts the credited app photograph and its
+  "APP-GRAFIK · NICHT VOM ANBIETER" label, asserts it never overflows the column, and
+  captures `article_hero_390.png` / `article_hero_1280.png` for inspection.
+
+## Follow-up after inspecting the first captures
+
+The first video capture exposed two defects the semantics test could not see: the caption
+pill and seek bar hung 30 px outside a 390 dp screen, and the stage was a black rectangle
+while the stream prepared. Both are fixed above; the poster is honest about what it is —
+the topic photograph, not a decoded frame.
 
 ## Limits, stated plainly
 

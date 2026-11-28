@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -15,6 +16,7 @@ import com.example.ui.components.DOMAIN_HEROES
 import com.example.ui.components.VideoLearningPlayer
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +72,14 @@ abstract class VideoNativeFrameBase {
         compose.onNodeWithTag("video_elapsed").assertExists()
         compose.onNodeWithTag("video_play_pause").assertExists()
         compose.onNodeWithText("Beim Anbieter öffnen").assertDoesNotExist()
+        compose.onNodeWithTag("video_poster").assertExists()
+
+        val widthDp = compose.activity.resources.configuration.screenWidthDp.toFloat()
+        val gutter = 12f
+        val elapsed = compose.onNodeWithTag("video_elapsed").getUnclippedBoundsInRoot()
+        assertTrue("player column overflows $elapsed in ${widthDp}dp", elapsed.left.value >= gutter && elapsed.right.value <= widthDp - gutter)
+        val caption = compose.onNodeWithText("Kein geprüftes Transkript verfügbar").getUnclippedBoundsInRoot()
+        assertTrue("header pill overflows $caption in ${widthDp}dp", caption.left.value >= gutter && caption.right.value <= widthDp - gutter)
 
         val view = compose.activity.window.decorView
         val bitmap = Bitmap.createBitmap(

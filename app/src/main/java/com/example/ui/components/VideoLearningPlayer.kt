@@ -5,12 +5,16 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.view.ViewGroup
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -73,6 +78,7 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -240,9 +246,10 @@ fun VideoLearningPlayer(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        Row(
-            modifier = Modifier.statusBarsPadding(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             DsPill(
                 text = when (decision.mode) {
@@ -281,7 +288,14 @@ fun VideoLearningPlayer(
             }
             decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null -> {
                 if (!showFullscreen) {
-                    VideoStage(player = player, state = playerState, modifier = Modifier.fillMaxWidth())
+                    VideoStage(
+                        player = player,
+                        state = playerState,
+                        modifier = Modifier.fillMaxWidth(),
+                        posterHero = posterHero,
+                        posterImageUrl = posterImageUrl,
+                        posterCredit = posterImageCredit
+                    )
                     CinematicControls(
                         state = playerState,
                         player = player,
@@ -291,7 +305,8 @@ fun VideoLearningPlayer(
                             playerState = VideoPlayerState.seek(playerState, ms)
                         },
                         onRecovered = { playerState = VideoPlayerState.onRecovered(playerState) },
-                        onFullscreen = { showFullscreen = true }
+                        onFullscreen = { showFullscreen = true },
+                        modifier = Modifier.padding(horizontal = DsSpace.md)
                     )
                     ActiveCaption(
                         outcome = transcriptOutcome,
@@ -331,7 +346,12 @@ fun VideoLearningPlayer(
                 onWordTapped = onWordTapped
             )
         } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
-            Text(transcriptOutcome.reasonDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            Text(
+                transcriptOutcome.reasonDe,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(horizontal = DsSpace.md)
+            )
         }
     }
 
@@ -349,7 +369,14 @@ fun VideoLearningPlayer(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     if (decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null) {
-                        VideoStage(player = player, state = playerState.copy(isFullscreen = true), modifier = Modifier.fillMaxWidth())
+                        VideoStage(
+                            player = player,
+                            state = playerState.copy(isFullscreen = true),
+                            modifier = Modifier.fillMaxWidth(),
+                            posterHero = posterHero,
+                            posterImageUrl = posterImageUrl,
+                            posterCredit = posterImageCredit
+                        )
                         CinematicControls(
                             state = playerState,
                             player = player,
@@ -467,16 +494,27 @@ private fun VideoFallbackCover(
 private fun VideoStage(
     player: ExoPlayer,
     state: VideoPlayerState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    posterHero: DomainHero? = null,
+    posterImageUrl: String? = null,
+    posterCredit: String? = null
 ) {
-    val context = LocalContext.current
     val viewRef = remember { mutableStateOf<PlayerView?>(null) }
+    val reducedMotion = LocalReducedMotion.current
     DisposableEffect(player) {
         onDispose {
             viewRef.value?.player = null
             viewRef.value = null
         }
     }
+    // The publisher stream carries no artwork metadata, so the topic photograph holds
+    // the frame until real pixels arrive and hands over the moment playback starts.
+    val playing = state.isPlaying || state.positionMs > 0
+    val posterAlpha by animateFloatAsState(
+        targetValue = if (playing) 0f else 1f,
+        animationSpec = if (reducedMotion) snap() else tween(durationMillis = 280),
+        label = "video_poster_alpha"
+    )
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -484,8 +522,15 @@ private fun VideoStage(
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black)
     ) {
+        VideoPosterFrame(
+            hero = posterHero,
+            imageUrl = posterImageUrl,
+            credit = posterCredit,
+            alpha = posterAlpha,
+            modifier = Modifier.fillMaxSize()
+        )
         AndroidView(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = 1f - posterAlpha },
             factory = { ctx ->
                 val view = PlayerView(ctx)
                 view.useController = false
@@ -509,6 +554,71 @@ private fun VideoStage(
 }
 
 @Composable
+private fun VideoPosterFrame(
+    hero: DomainHero?,
+    imageUrl: String?,
+    credit: String?,
+    alpha: Float,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = modifier
+            .graphicsLayer { this.alpha = alpha }
+            .testTag("video_poster")
+    ) {
+        when {
+            hero != null -> Image(
+                painter = painterResource(hero.resId),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            !imageUrl.isNullOrBlank() -> AsyncImage(
+                model = imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            else -> Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Brush.verticalGradient(listOf(palette.canvasBg, Color.Black)))
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color(0x33000000),
+                        0.55f to Color(0x00000000),
+                        1f to Color(0xCC000000)
+                    )
+                )
+        )
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                "THEMENBILD",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.primaryAccent
+            )
+            val creditLine = credit ?: hero?.credit
+            if (!creditLine.isNullOrBlank()) {
+                Text(
+                    creditLine,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.78f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 private fun CinematicControls(
     state: VideoPlayerState,
@@ -517,10 +627,11 @@ private fun CinematicControls(
     onSeek: (Int) -> Unit,
     onRecovered: () -> Unit,
     onFullscreen: () -> Unit,
-    fullscreenExit: Boolean = false
+    fullscreenExit: Boolean = false,
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Slider(
             value = state.positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
             onValueChange = { target ->
