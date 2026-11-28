@@ -14,6 +14,48 @@
 > `docs/qa/audits/product-visual-ux-audit.md`, Implementation status — 27 Nov 2026 (evening), item
 > 10.
 
+> **Correction (28 Nov 2026):** a computed WCAG 2.1 pass on the photo-hero/scrim
+> composites now exists (see `docs/qa/contrast-pass-photo-hero-scrim-2026-11-28.md` (this record);
+> script reproduced there). Method: each scrim gradient was composited in sRGB
+> channel space over a worst-case pure-white and pure-black photo pixel, translucent
+> text composited over that, then the WCAG 2.1 relative-luminance ratio — the same
+> luminance math as `ThemeContrastTest`, extended with src-over. Text sizes are from
+> `ui/theme/Type.kt`; large text is 18sp Bold / 24sp Bold (3:1), 13sp Bold and
+> 14sp SemiBold are normal text (4.5:1).
+>
+> Result: the bottom line of every hero title passes, but the top line(s) of
+> multi-line titles and every amber kicker **fail on a bright photo**, because all
+> four hero gradients are transparent through the middle of the band and only reach
+> full strength at the very bottom, while the text block extends up into the
+> transparent zone. Worst cases (white photo): `DomainHeroBand` 3-line title top
+> line 1.00:1 (H=190, no scrim at all there) and 1.14:1 (H=210); H=264 with start
+> action even its bottom title line is 2.38:1; 1-line title 2.97:1 (marginal).
+> `ArticleOpeningStage` kicker 2.16:1 (H=300) and 1.02–1.17:1 (H=440; a mid-grey
+> photo is worse than white for amber, ≈1.01:1), title top line 1.06:1 (H=300)
+> and 2.19:1 (H=440); credit row at 0.62 alpha 4.24:1 at H=300 (top edge).
+> `VideoFallbackCover` kicker 1.09–1.39:1, title top line 2.12:1.
+> `VideoPosterFrame` "THEMENBILD" 1.69–2.45:1, credit 4.14:1 at its top edge.
+> `ImageCredit` chip (black @0.45) 3.10:1 on a bright photo. `DsTopicInterestCard`
+> label top 3.76:1. Session-stage backdrops (`SceneStageBackdrop` /
+> `StageBackdrop`): bare text is AA-safe only where the `#0E1116` scrim is
+> ≥≈0.62 for primary text, ≥0.84 for secondary text, ≥0.78 for amber — the top
+> of the stage (α=0.55) fails for all four tokens. Story dialogue
+> (`FullBleedSceneView`): passes only near the bottom (α=0.92); at f=0.80 the
+> karaoke accent, hint and all six speaker-name colours already fail.
+>
+> These are worst-case bounds, not screenshots of failing screens: every row
+> passes on a dark photo, and the shipped photographs' actual brightness was not
+> measurable from code (drawables are binary resources). What remains open: (1)
+> measure the real brightness behind the text zone for each of the 8 domain
+> heroes, the topic-card photos and the story-scene images, or screenshot each
+> hero with a long title on a device; (2) fix the scrims (candidate: raise the
+> gradient so it reaches ≥0.42 black scrim where white large titles sit and
+> ≥0.73–0.78 where amber kickers sit, or move kickers onto opaque pills —
+> recorded as a recommendation in `contrast-pass.md`, no code changed here);
+> (3) enumerate bare text directly over the session-stage backdrop
+> element-by-element. `ThemeContrastTest` itself is unaffected: it still covers
+> the Focus Stage token set on solid surfaces only.
+
 Audit date: 23 Nov 2026. Scope: the single dark palette in `ui/theme/Color.kt`
 (`appVibePalette()`) plus the four `AccentStyle` accents. WCAG 2.1 AA targets:
 4.5:1 for normal text, 3:1 for large text / UI components.
