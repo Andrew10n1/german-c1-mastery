@@ -42,7 +42,7 @@ def compare_pair(
         }
 
     diff = ImageChops.difference(base, candidate)
-    channels = list(diff.getdata())
+    channels = list(diff.get_flattened_data())
     pixel_count = len(channels)
     changed = sum(1 for rgba in channels if max(rgba) > pixel_threshold)
     changed_ratio = changed / max(pixel_count, 1)
