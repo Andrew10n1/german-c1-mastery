@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.callbackFlow
 /** §37: global connectivity signal for a non-blocking offline banner. */
 object ConnectivityMonitor {
     internal fun hasValidatedInternet(caps: NetworkCapabilities?): Boolean =
-        caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true &&
+        caps != null &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 
     fun isOnline(context: Context): Boolean {
