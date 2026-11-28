@@ -102,6 +102,13 @@ class PodcastTranscriptPlayerTest {
         onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> }
     ): HybridC1AudioController {
         val controller = HybridC1AudioController(context, scope)
+        // The hero cover runs an infinite aurora drift (Modifier.auroraWash in
+        // ImmersiveEffects.kt) and the timeline playhead animates; with the test
+        // clock auto-advancing, waitForIdle() can never observe an idle frame,
+        // which surfaces as AppNotIdleException in full-suite runs. Freeze the
+        // clock and advance it manually, as PodcastCoverArtworkRenderTest and
+        // ListeningTimelineRenderTest already do for the same surfaces.
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
                 Box(modifier = Modifier.requiredSize(DpSize(width.dp, 460.dp))) {
@@ -116,6 +123,10 @@ class PodcastTranscriptPlayerTest {
                     )
                 }
             }
+        }
+        repeat(3) {
+            compose.mainClock.advanceTimeBy(200)
+            compose.waitForIdle()
         }
         return controller
     }

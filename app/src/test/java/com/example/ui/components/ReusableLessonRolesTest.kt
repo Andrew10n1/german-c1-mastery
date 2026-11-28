@@ -54,6 +54,13 @@ class ReusableLessonRolesTest {
         var tappedWord: String? = null
         var solvedCount = 0
 
+        // ConceptVisual's NominalTransformDiagram runs an infinite 1300 ms pulse
+        // (VisualInfographics.kt) whenever reduced motion is off, which it is in
+        // Robolectric tests (LocalReducedMotion defaults to false). With the test
+        // clock auto-advancing, waitForIdle() can never observe an idle frame
+        // -> AppNotIdleException in full-suite runs. Freeze the clock and advance
+        // it manually, as PodcastCoverArtworkRenderTest does.
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
                 val accent = LocalVibePalette.current.primaryAccent
@@ -140,7 +147,10 @@ class ReusableLessonRolesTest {
             }
         }
 
-        compose.waitForIdle()
+        repeat(3) {
+            compose.mainClock.advanceTimeBy(200)
+            compose.waitForIdle()
+        }
         compose.onNodeWithTag("role_concept_mental").assertIsDisplayed()
         compose.onNodeWithTag("role_concept_infographic").assertExists()
         compose.onNodeWithTag("role_sentence_builder").assertExists()
@@ -164,6 +174,10 @@ class ReusableLessonRolesTest {
     @Test
     fun unitVisualAndSummaryTogglesRenderSentenceBuilderAndSentenceTransformation() {
         val deck = funinoDeck()
+        // Same infinite-animation clock freeze as above: LessonSummaryVisual /
+        // UnitVisualLearningExperience share this rule, and the frozen clock
+        // makes every waitForIdle() in this test deterministic.
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
                 val accent = LocalVibePalette.current.primaryAccent
@@ -184,7 +198,10 @@ class ReusableLessonRolesTest {
             }
         }
 
-        compose.waitForIdle()
+        repeat(3) {
+            compose.mainClock.advanceTimeBy(200)
+            compose.waitForIdle()
+        }
         // Navigate Stage 0 (3 steps) -> Stage 1 -> Stage 2 inside UnitVisualLearningExperience
         repeat(deck.steps.size) {
             compose.onNodeWithTag("visual_next_idea").performScrollTo().performClick()
