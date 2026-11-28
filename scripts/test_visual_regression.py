@@ -55,10 +55,12 @@ class VisualRegressionTests(unittest.TestCase):
 
     def test_directory_gate_rejects_missing_and_unexpected_images(self):
         self.image(self.baselines / "home.png")
+        self.image(self.baselines / "coach.png")
         self.image(self.actual / "home.png")
         self.image(self.actual / "new-screen.png")
         report = compare_directories(self.baselines, self.actual)
         self.assertFalse(report["passed"])
+        self.assertEqual(["coach.png"], report["missing_actual"])
         self.assertEqual(["new-screen.png"], report["unexpected_actual"])
 
     def test_directory_gate_requires_a_reviewed_baseline(self):
