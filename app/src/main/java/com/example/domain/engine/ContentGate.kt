@@ -607,4 +607,57 @@ object ContentGate {
     fun registerApprovedVocab(card: C1VocabCard) {
         DuplicateDetector.registerVocab(card)
     }
+
+    // ──────────────────────────────────────────────────────────────
+    // C1 reading difficulty gate (deterministic, no AI)
+    // ──────────────────────────────────────────────────────────────
+
+    /**
+     * Scores a reading text 0..100 for C1-level suitability based on word
+     * count, sentence complexity and C1 marker vocabulary. Below [MIN_C1_READING_SCORE]
+     * the text is considered not to meet the C1 bar.
+     */
+    fun scoreC1Reading(text: String): Int {
+        val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+        if (words == 0) return 0
+        val sentences = text.split(Regex("[.!?]+")).filter { it.trim().length > 5 }
+        val avgWordsPerSentence = if (sentences.isEmpty()) 0.0 else words.toDouble() / sentences.size
+        val markerCount = C1_VOCAB_MARKERS.count { marker ->
+            padded(text).contains(" ${marker.lowercase(Locale.GERMANY)} ")
+        }
+        val markerDensity = markerCount.toDouble() / words
+
+        var score = 0
+        // Word count in C1 range (600-1000): up to 30 points
+        score += when {
+            words in 600..1000 -> 30
+            words in 500..599 || words in 1001..1100 -> 20
+            words in 400..499 || words in 1101..1200 -> 10
+            else -> 0
+        }
+        // Sentence complexity (avg >= 15 words): up to 30 points
+        score += when {
+            avgWordsPerSentence >= 18 -> 30
+            avgWordsPerSentence >= 15 -> 25
+            avgWordsPerSentence >= 12 -> 15
+            else -> 5
+        }
+        // C1 marker density: up to 40 points
+        score += (markerDensity * 2000).toInt().coerceIn(0, 40)
+        return score.coerceIn(0, 100)
+    }
+
+    fun passesC1ReadingGate(text: String, minScore: Int = MIN_C1_READING_SCORE): Boolean =
+        scoreC1Reading(text) >= minScore
+
+    private const val MIN_C1_READING_SCORE = 45
+
+    private val C1_VOCAB_MARKERS = setOf(
+        "insofern", "insbesondere", "jedoch", "zwar", "dennoch", "gleichwohl",
+        "ferner", "des Weiteren", "im Hinblick auf", "angesichts", "trotz",
+        "aufgrund", "mittels", "ungeachtet", "hinsichtlich"
+    )
+
+    private fun padded(text: String): String =
+        " " + text.lowercase(Locale.GERMANY).replace(Regex("\\s+"), " ").trim() + " "
 }
