@@ -83,7 +83,6 @@ import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
@@ -797,7 +796,7 @@ private fun persistVideoPosition(
     resourceKey: String,
     positionMs: Long
 ) {
-    CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+    CoroutineScope(Dispatchers.IO).launch {
         try {
             VideoPlaybackPrefs.write(dataStore, resourceKey, positionMs)
         } catch (error: Exception) {
