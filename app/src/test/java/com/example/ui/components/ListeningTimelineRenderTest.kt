@@ -41,6 +41,18 @@ class ListeningTimelineRenderTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun render(samples: List<Float>, name: String) {
+        // 32 dp canvas at xxhdpi. Every bar must stay inside it: the earlier
+        // geometry (62% baseline, 16 dp half-height) drew past the bottom edge
+        // and the captured waveform looked cut off.
+        val canvasPx = 32f * 3f
+        listOf(0f, 0.01f, 0.5f, 1f).forEach { amplitude ->
+            val span = waveformBarSpan(canvasPx, amplitude)
+            assertTrue("bar at $amplitude starts above the canvas: ${span.start}", span.start >= 0f)
+            assertTrue(
+                "bar at $amplitude ends below the canvas: ${span.endInclusive}",
+                span.endInclusive <= canvasPx
+            )
+        }
         compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {

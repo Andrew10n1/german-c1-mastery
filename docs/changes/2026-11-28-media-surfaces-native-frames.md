@@ -27,9 +27,12 @@ The code for all three existed but nothing had rendered the strong state.
   samples the timeline announces and draws a live level; with the amplitude meter
   detached it stays a plain scrubber with chapter ticks and never claims a level.
   Captures: `podcast_waveform_live_390.png`, `podcast_waveform_quiet_390.png`.
-- `EditorialCoverPanel` — editorial covers without publisher artwork now carry one warm
-  gold radial glow behind the title, matching the reference's warm artwork rather than a
-  flat field. App-made decoration: no publisher credit is implied.
+- `EditorialCoverPanel` — editorial covers without publisher artwork now carry warm app-drawn
+  artwork behind the title, matching the reference's warm artwork rather than a flat field;
+  a feed-supplied image still wins and is labelled as the publisher's. App-made decoration:
+  no publisher credit is implied. `PodcastCoverArtworkRenderTest` renders the no-artwork
+  case, asserts `podcast_cover_artwork` is present and the publisher-image path is absent;
+  capture `podcast_cover_artwork_390.png`.
 - `ArticleReader` — the `article_atmospheric_hero` fallback already existed but had only
   semantics coverage. `ArticleHeroRenderTest` renders an article whose source supplies no
   image, at 390 dp and 1280 dp, asserts the credited app photograph and its
@@ -42,6 +45,16 @@ The first video capture exposed two defects the semantics test could not see: th
 pill and seek bar hung 30 px outside a 390 dp screen, and the stage was a black rectangle
 while the stream prepared. Both are fixed above; the poster is honest about what it is —
 the topic photograph, not a decoded frame.
+
+## Second pass: the waveform was drawn off the canvas
+
+Inspecting `podcast_waveform_live_390.png` showed the live bars cut flat along the bottom
+edge. `ListeningTimeline` drew them from a 62% baseline with a 16 dp half-height on a
+32 dp canvas, so the lower half of every bar fell outside the 35.8 dp limit. The geometry
+is now one helper, `waveformBarSpan(heightPx, amplitude)`: bars centre on the playhead line
+and reach at most 42% of the height each way, rounded caps included. The render test asserts
+the span for amplitudes 0, 0.01, 0.5 and 1 stays inside the canvas, so the clipping cannot
+return silently.
 
 ## Limits, stated plainly
 

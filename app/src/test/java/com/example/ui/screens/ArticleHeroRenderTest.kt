@@ -8,8 +8,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.datastore.preferences.core.edit
@@ -117,6 +119,22 @@ abstract class ArticleHeroRenderBase {
         val widthDp = compose.activity.resources.configuration.screenWidthDp.toFloat()
         val hero = compose.onNodeWithTag("article_atmospheric_hero").getUnclippedBoundsInRoot()
         assertTrue("hero overflows $hero in ${widthDp}dp", hero.left.value >= 0f && hero.right.value <= widthDp)
+        // Full-bleed: the photograph runs edge to edge, not as an inset card.
+        assertTrue(
+            "hero is inset: $hero in ${widthDp}dp",
+            hero.left.value <= 1f && hero.right.value >= widthDp - 1f
+        )
+        // It has to carry the first screen, like the reference's cover.
+        val heroHeight = hero.bottom.value - hero.top.value
+        assertTrue("hero is only $heroHeight tall in ${widthDp}dp", heroHeight >= 300f)
+        // The headline is set into the photograph, and the masthead never repeats it.
+        val headline = compose.onNodeWithText("Sprachen lernen im Erwachsenenalter")
+            .getUnclippedBoundsInRoot()
+        assertTrue(
+            "headline $headline is not on the hero $hero",
+            headline.top.value >= hero.top.value && headline.bottom.value <= hero.bottom.value
+        )
+        compose.onAllNodesWithText("Sprachen lernen im Erwachsenenalter").assertCountEquals(1)
 
         val view = compose.activity.window.decorView
         val bitmap = Bitmap.createBitmap(

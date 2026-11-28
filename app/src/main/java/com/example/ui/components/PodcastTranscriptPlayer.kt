@@ -1628,20 +1628,18 @@ internal fun ListeningTimeline(
             .testTag("podcast_timeline")
             .semantics { contentDescription = description }
     ) {
-        val y = size.height * 0.62f
+        val y = size.height * 0.5f
         // Real RMS samples only. No bars at all when the meter is unavailable.
         if (liveSamples.isNotEmpty()) {
             val gold = palette.accentFor(DsMood.GOLD)
             val barStep = (size.width - 8.dp.toPx()) / 48f
-            val minHeight = 1.dp.toPx()
-            val maxHeight = 16.dp.toPx()
             liveSamples.takeLast(48).forEachIndexed { index, amplitude ->
                 val x = 4.dp.toPx() + index * barStep
-                val half = (amplitude.coerceIn(0f, 1f) * maxHeight).coerceAtLeast(minHeight)
+                val span = waveformBarSpan(size.height, amplitude)
                 drawLine(
                     color = gold.copy(alpha = 0.72f),
-                    start = Offset(x, y - half),
-                    end = Offset(x, y + half),
+                    start = Offset(x, span.start),
+                    end = Offset(x, span.endInclusive),
                     strokeWidth = 3.dp.toPx(),
                     cap = StrokeCap.Round
                 )
@@ -1688,6 +1686,15 @@ internal fun ListeningTimeline(
         }
     }
 }
+
+/**
+ * Vertical extent of one waveform bar, centred on the playhead line and kept
+ * inside the canvas: the tallest sample reaches 42% of the height each way, so
+ * a rounded cap never draws past the timeline's edges.
+ */
+internal fun waveformBarSpan(heightPx: Float, amplitude: Float) =
+    (heightPx * 0.5f - (amplitude.coerceIn(0f, 1f) * heightPx * 0.42f))..
+        (heightPx * 0.5f + (amplitude.coerceIn(0f, 1f) * heightPx * 0.42f))
 
 /** Static placeholder bar (no infinite animation, so tests and low-end devices stay idle). */
 @Composable
