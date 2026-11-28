@@ -1422,6 +1422,7 @@ private fun EditorialCoverPanel(
 ) {
     val palette = LocalVibePalette.current
     val accent = palette.goldAccent
+    var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
@@ -1447,22 +1448,31 @@ private fun EditorialCoverPanel(
                 model = url,
                 contentDescription = "Cover der Podcastfolge: $title",
                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().testTag("podcast_publisher_artwork")
+                modifier = Modifier.fillMaxSize().testTag(
+                    if (artworkLoaded) "podcast_publisher_artwork_loaded" else "podcast_publisher_artwork"
+                ),
+                onSuccess = { result ->
+                    artworkLoaded = result.result.drawable.intrinsicWidth > 0 &&
+                        result.result.drawable.intrinsicHeight > 0
+                },
+                onError = { artworkLoaded = false }
             )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(
-                        0f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.08f),
-                        0.38f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.04f),
-                        1f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.78f)
+            if (artworkLoaded) {
+                Box(
+                    Modifier.fillMaxSize().background(
+                        Brush.verticalGradient(
+                            0f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.08f),
+                            0.38f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.04f),
+                            1f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.78f)
+                        )
                     )
                 )
-            )
-            ImageCredit(
-                credit = "Cover: $artworkPublisher",
-                compact = true,
-                modifier = Modifier.align(Alignment.TopEnd).padding(DsSpace.sm)
-            )
+                ImageCredit(
+                    credit = "Cover: $artworkPublisher",
+                    compact = true,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(DsSpace.sm)
+                )
+            }
         }
         Column(
             modifier = Modifier
