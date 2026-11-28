@@ -4,8 +4,15 @@
 > contrast findings below still apply. New UI since the audit (photo heroes with scrim overlays,
 > amber badges on photography) got contrast fixes in the committed batch — credit-chip contrast
 > on bright photos and no doubled "Bild: Foto:" prefix — and the visual/UX mission added scrims as
-> the default behind cover headlines, but no fresh WCAG pass has been run on those composites and
-> no computed contrast check exists in the pipeline.
+> the default behind cover headlines, but no fresh WCAG pass has been run on those composites. A
+> computed contrast check now exists in the pipeline: `ThemeContrastTest`
+> (`app/src/test/java/com/example/ui/theme/ThemeContrastTest.kt`, 27 Nov 2026 evening) computes WCAG
+> 2.1 ratios for the Focus Stage token set — body text on every base surface, accents/status
+> colours, ink on filled buttons — at 4.5:1, failing the build below AA (tightest pair:
+> textSecondary on elevatedSurface, 5.53:1). It does **not** cover the new photo-hero/scrim
+> composites, so the "no fresh WCAG pass on those composites" part above still stands. See
+> `docs/qa/audits/product-visual-ux-audit.md`, Implementation status — 27 Nov 2026 (evening), item
+> 10.
 
 Audit date: 23 Nov 2026. Scope: the single dark palette in `ui/theme/Color.kt`
 (`appVibePalette()`) plus the four `AccentStyle` accents. WCAG 2.1 AA targets:
