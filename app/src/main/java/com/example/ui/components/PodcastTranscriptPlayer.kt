@@ -1474,6 +1474,25 @@ private fun EditorialCoverPanel(
                 )
             }
         }
+        if (artworkUrl == null) {
+            // The reference cover is warm light rather than a flat field: one soft
+            // gold glow behind the title, app-made (no publisher artwork involved).
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                palette.goldAccent.copy(alpha = 0.34f),
+                                palette.goldAccent.copy(alpha = 0.08f),
+                                androidx.compose.ui.graphics.Color.Transparent
+                            ),
+                            center = androidx.compose.ui.geometry.Offset.Unspecified,
+                            radius = 900f
+                        )
+                    )
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -1552,7 +1571,7 @@ private fun EpisodeMetaLine(
  * samples from the active audio session; when absent, no bars are drawn.
  */
 @Composable
-private fun ListeningTimeline(
+internal fun ListeningTimeline(
     positionMs: Int,
     durationMs: Int,
     cueStartsMs: List<Int>,

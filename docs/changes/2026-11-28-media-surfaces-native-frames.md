@@ -1,0 +1,36 @@
+# Media surfaces: native video frame, real waveform, atmospheric article hero
+
+Date: 28 Nov 2026
+
+## Why
+
+A visual review of the three media surfaces found each one inspected only through its
+weakest state: the article shot had no source image, the audio cover was typographic
+with no waveform, and the only video screenshots were the external-source fallback.
+The code for all three existed but nothing had rendered the strong state.
+
+## What changed
+
+- `VideoLearningPlayer` — no production change. `VideoNativeFrameRenderTest` now renders
+  the player with a policy-approved direct stream (`dw.com`, `.m3u8`) and captures the
+  native theatre: "Native Wiedergabe", seek bar, elapsed time, play/pause, speed,
+  fullscreen. It also asserts the external fallback does **not** appear. Captures:
+  `build/screenshots/video_native_theatre_390.png` and `..._1280.png`.
+- `PodcastTranscriptPlayer.ListeningTimeline` — `private` → `internal` so the widget can
+  be rendered directly. `ListeningTimelineRenderTest` covers both halves: with real RMS
+  samples the timeline announces and draws a live level; with the amplitude meter
+  detached it stays a plain scrubber with chapter ticks and never claims a level.
+  Captures: `podcast_waveform_live_390.png`, `podcast_waveform_quiet_390.png`.
+- `EditorialCoverPanel` — editorial covers without publisher artwork now carry one warm
+  gold radial glow behind the title, matching the reference's warm artwork rather than a
+  flat field. App-made decoration: no publisher credit is implied.
+- `ArticleReader` — no production change. Its `article_atmospheric_hero` fallback for
+  sources without an image was already present; `ArticleReaderInteractionTest` covers it.
+
+## Limits, stated plainly
+
+- Robolectric has no media codecs, so the native video tests prove the frame and chrome
+  compose, not that pixels decode. Decoded playback still needs a device run.
+- The live waveform requires `RECORD_AUDIO` (declared in the manifest) and an attached
+  amplitude meter during playback. Without it the player shows the calm scrubber by
+  design; no amplitude is invented.
