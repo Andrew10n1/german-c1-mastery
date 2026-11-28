@@ -2,6 +2,7 @@ package com.example.audio
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
@@ -187,6 +188,10 @@ object PodcastRssClient {
                     val buffer = CharArray(8192)
                     var itemCount = 0
                     while (itemCount < 8) {
+                        // Cancellation is cooperative: a blocking read cannot
+                        // be interrupted, but check between chunks so leaving
+                        // the screen aborts the fetch instead of draining it.
+                        ensureActive()
                         val n = reader.read(buffer)
                         if (n < 0) break
                         result.append(buffer, 0, n)
