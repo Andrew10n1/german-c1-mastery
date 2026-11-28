@@ -1,0 +1,475 @@
+package com.example.ui.components.visuallearning
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.audio.HybridC1AudioController
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.PersonalizedExercise
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.accentFor
+import com.example.ui.icons.AppIcon
+import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.contentColorOnAccent
+
+/**
+ * Visual listening support (MASTER-SPEC §11.4 / §15).
+ *
+ * The session player already gates the full transcript behind its own
+ * Blindhören → Notizen → Antworten → Transkript phases
+ * (VisualSessionBeat.renderVisualMediaBeat); this file adds the visual
+ * structure around it and never replaces that gate:
+ *
+ * - speaker / context identification BEFORE playback,
+ * - listening focus cues (what to listen for) BEFORE playback,
+ * - selective transcript reveal: every segment stays hidden until the
+ *   learner chooses to reveal that segment — nothing here gives away
+ *   answers before the activity,
+ * - a key-phrase strip that appears only AFTER the listening attempt,
+ * - replay controls wired to the existing [HybridC1AudioController]
+ *   (pause / resume / ±15 s seek / speed). No new player is invented.
+ *
+ * All content comes from the caller's data classes. Nothing is hard-coded
+ * except generic German UI labels.
+ */
+
+/** One identified voice in the audio. Only from data — never invented. */
+data class ListeningSpeaker(
+    val name: String,
+    val roleDe: String
+)
+
+/** One thing to listen for, shown BEFORE playback starts. */
+data class ListeningFocusCue(
+    val labelDe: String,
+    val detailDe: String
+)
+
+/**
+ * One revealable transcript chunk.
+ * [speakerLabel] is blank when the source does not attribute the chunk to a
+ * named speaker; the UI then labels it "Abschnitt n" instead of inventing
+ * a speaker.
+ */
+data class ListeningTranscriptSegment(
+    val id: String,
+    val speakerLabel: String,
+    val textDe: String,
+    val startSec: Int = 0,
+    val endSec: Int = 0
+)
+
+/**
+ * Everything [ListeningSupportCard] renders, built from a mission or an
+ * exercise by the factories below. [speakers] is empty when the source does
+ * not name its speakers; [speakerCount] / [voiceVarietyDe] still describe
+ * the audio honestly in that case.
+ */
+data class ListeningSupportData(
+    val sourceName: String,
+    val title: String,
+    val contextDe: String,
+    val speakers: List<ListeningSpeaker>,
+    val speakerCount: Int,
+    val voiceVarietyDe: String,
+    val listeningConditionsDe: String,
+    val spokenFeaturesDe: String,
+    val focusCues: List<ListeningFocusCue>,
+    val keyPhrases: List<String>,
+    val segments: List<ListeningTranscriptSegment>,
+    val isAuthenticAudio: Boolean,
+    val transcriptOrigin: String
+)
+
+/**
+ * Split a transcript into revealable chunks of at most [wordsPerSegment]
+ * words. Pure: split points are word boundaries only, no sentence is
+ * reworded and no text is added.
+ */
+fun splitTranscriptIntoSegments(transcript: String, wordsPerSegment: Int = 25): List<String> {
+    val words = transcript.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+    if (words.isEmpty() || wordsPerSegment <= 0) return emptyList()
+    return words.chunked(wordsPerSegment).map { it.joinToString(" ") }
+}
+
+/** Key phrases are visible only after the listening attempt. Before that, none. */
+fun keyPhrasesAfterAttempt(attempted: Boolean, phrases: List<String>): List<String> =
+    if (attempted) phrases else emptyList()
+
+/**
+ * Focus cues from an authentic mission: the curated collocations to catch,
+ * the spoken-features note, and the comprehension probes as questions to
+ * answer from listening (never their answers — probes carry no answer here).
+ */
+fun listeningSupportFromMission(mission: AuthenticListeningMission): ListeningSupportData {
+    val cues = buildList {
+        mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct().forEach { term ->
+            add(ListeningFocusCue(labelDe = "Achte auf: $term", detailDe = "Wo taucht der Ausdruck auf, und in welchem Zusammenhang?"))
+        }
+        if (mission.spokenFeaturesNoteDe.isNotBlank()) {
+            add(ListeningFocusCue(labelDe = "Gesprochenes Deutsch", detailDe = mission.spokenFeaturesNoteDe))
+        }
+        mission.comprehensionProbes.take(3).forEach { probe ->
+            add(ListeningFocusCue(labelDe = "Frage zum Hören", detailDe = probe.promptDe))
+        }
+    }
+    val segments = splitTranscriptIntoSegments(mission.transcriptDe).mapIndexed { index, text ->
+        ListeningTranscriptSegment(
+            id = "seg_${mission.id}_$index",
+            speakerLabel = "",
+            textDe = text
+        )
+    }
+    return ListeningSupportData(
+        sourceName = mission.sourceName,
+        title = mission.title,
+        contextDe = mission.listeningMissionDe,
+        speakers = emptyList(),
+        speakerCount = mission.speakerCount,
+        voiceVarietyDe = mission.voiceVariety,
+        listeningConditionsDe = mission.listeningConditions,
+        spokenFeaturesDe = mission.spokenFeaturesNoteDe,
+        focusCues = cues,
+        keyPhrases = mission.keyCollocationsToCatch.filter { it.isNotBlank() }.distinct(),
+        segments = segments,
+        isAuthenticAudio = mission.authenticityVerified && mission.audioUrl.isNotBlank(),
+        transcriptOrigin = mission.transcriptOrigin
+    )
+}
+
+/**
+ * Focus cues from a personalized exercise: its real speaker turns become
+ * the identified speakers and the revealable segments; connected-speech
+ * reductions and useful expressions become the focus cues and key phrases.
+ */
+fun listeningSupportFromExercise(exercise: PersonalizedExercise): ListeningSupportData {
+    val speakers = exercise.speakers.map { ListeningSpeaker(name = it.name, roleDe = it.role) }
+    val cues = buildList {
+        exercise.connectedSpeechReductions.forEach { reduction ->
+            add(
+                ListeningFocusCue(
+                    labelDe = "Verschleifung: „${reduction.spoken}“",
+                    detailDe = "Gesprochen „${reduction.spoken}“, geschrieben „${reduction.standard}“. ${reduction.note}"
+                )
+            )
+        }
+        exercise.comprehensionTasks.take(3).forEach { task ->
+            add(ListeningFocusCue(labelDe = "Frage zum Hören", detailDe = task.question))
+        }
+    }
+    val segments = exercise.transcriptTurns.mapIndexed { index, turn ->
+        ListeningTranscriptSegment(
+            id = "turn_${exercise.id}_$index",
+            speakerLabel = turn.speaker,
+            textDe = turn.line
+        )
+    }
+    return ListeningSupportData(
+        sourceName = exercise.audioRequirements.deliveryStyle.ifBlank { "Studio-Audio" },
+        title = exercise.title,
+        contextDe = exercise.learningObjective,
+        speakers = speakers,
+        speakerCount = speakers.size.coerceAtLeast(1),
+        voiceVarietyDe = exercise.audioRequirements.regionalVariety,
+        listeningConditionsDe = exercise.audioRequirements.deliveryStyle,
+        spokenFeaturesDe = exercise.connectedSpeechReductions.joinToString(" · ") { "${it.spoken} → ${it.standard}" },
+        focusCues = cues,
+        keyPhrases = (exercise.usefulExpressions + exercise.vocabulary).filter { it.isNotBlank() }.distinct(),
+        segments = segments,
+        isAuthenticAudio = false,
+        transcriptOrigin = "AI_GENERATED"
+    )
+}
+
+/** Speaker / context identification card — rendered before any playback. */
+@Composable
+fun ListeningSpeakerCard(data: ListeningSupportData, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    DsCard(modifier = modifier.testTag("listening_speaker_card")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                DsIconChip(icon = AppIcon.LISTENING, mood = DsMood.PRIMARY, contentDescription = "Hören")
+                Column {
+                    Text(
+                        text = "WER SPRICHT · WORUM GEHT ES",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                    Text(
+                        text = data.title,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                }
+            }
+            Text(text = data.sourceName, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            if (data.contextDe.isNotBlank()) {
+                Text(text = data.contextDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            }
+            if (data.speakers.isNotEmpty()) {
+                data.speakers.forEach { speaker ->
+                    Text(
+                        text = "• ${speaker.name} — ${speaker.roleDe}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                }
+            } else {
+                Text(
+                    text = if (data.speakerCount > 1) "Mehrere Sprecher (${data.speakerCount})" else "Eine Stimme",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                if (data.voiceVarietyDe.isNotBlank()) {
+                    Text(text = data.voiceVarietyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+            }
+            if (data.listeningConditionsDe.isNotBlank()) {
+                Text(text = data.listeningConditionsDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            }
+            DsPill(
+                text = if (data.isAuthenticAudio) "Echtes Audio" else "KI-Stimme / Studio-Audio",
+                mood = if (data.isAuthenticAudio) DsMood.SUCCESS else DsMood.NEUTRAL
+            )
+        }
+    }
+}
+
+/** Listening focus indicators — what to listen for, shown BEFORE playback. */
+@Composable
+fun ListeningFocusCard(data: ListeningSupportData, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    DsCard(modifier = modifier.testTag("listening_focus")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text(
+                text = "WORAUF HÖREN — VOR DEM ABSPIELEN LESEN",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            if (data.focusCues.isEmpty()) {
+                Text(
+                    text = "Höre zuerst auf die Hauptaussage, dann auf zwei Belege und die Haltung der Sprecher.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            } else {
+                data.focusCues.forEach { cue ->
+                    Column {
+                        Text(text = cue.labelDe, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        if (cue.detailDe.isNotBlank()) {
+                            Text(text = cue.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Replay controls wired to the existing audio controller. No new player:
+ * pause/resume, ±15 s seek and speed all call [HybridC1AudioController]
+ * methods directly; every call is a no-op in the controller when no player
+ * is prepared, so this card is safe before playback starts.
+ */
+@Composable
+fun ListeningReplayControls(
+    audioController: HybridC1AudioController?,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    DsCard(modifier = modifier.testTag("listening_replay")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text(
+                text = "WIEDERGABE",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                listOf(0.75f to "0,75×", 1.0f to "1,00×", 1.25f to "1,25×").forEach { (speed, label) ->
+                    val selected = audioController?.playbackSpeed == speed
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = if (selected) palette.primaryAccent else palette.elevatedSurface,
+                        border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(99.dp))
+                            .clickable { audioController?.updateSpeed(speed) }
+                    ) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                DsGlowButton(
+                    text = if (audioController?.isPlaying == true) "Pause" else "Abspielen / Fortsetzen",
+                    onClick = {
+                        if (audioController?.isPlaying == true) audioController.pause() else audioController?.resume()
+                    },
+                    modifier = Modifier.weight(1f),
+                    mood = DsMood.PRIMARY
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                DsGhostAction(text = "−15 s zurück", onClick = { audioController?.seekByMs(-15_000) }, modifier = Modifier.weight(1f))
+                DsGhostAction(text = "+15 s vor", onClick = { audioController?.seekByMs(15_000) }, modifier = Modifier.weight(1f))
+            }
+            if (audioController != null && audioController.durationMs > 0) {
+                LinearProgressIndicator(
+                    progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            audioController?.errorMessage?.let { error ->
+                Text(text = error, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+            }
+        }
+    }
+}
+
+/**
+ * Selective transcript reveal: each segment stays hidden until the learner
+ * taps "Abschnitt zeigen" for that segment. No segment is revealed by
+ * opening the card, and no answers are shown here at all.
+ */
+@Composable
+fun ListeningTranscriptReveal(
+    segments: List<ListeningTranscriptSegment>,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var revealedIds by remember { mutableStateOf(emptySet<String>()) }
+    DsCard(modifier = modifier.testTag("listening_transcript")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text(
+                text = "TRANSKRIPT — ABSCHNITT FÜR ABSCHNITT",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            Text(
+                text = "Jeder Abschnitt bleibt verdeckt, bis du ihn selbst öffnest. Erst hören, dann prüfen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            if (segments.isEmpty()) {
+                Text(
+                    text = "Für diesen Beitrag liegt kein Transkript vor.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            } else {
+                segments.forEachIndexed { index, segment ->
+                    val label = segment.speakerLabel.ifBlank { "Abschnitt ${index + 1}" }
+                    val revealed = segment.id in revealedIds
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(text = label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                        if (revealed) {
+                            Text(text = segment.textDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        } else {
+                            DsGhostAction(
+                                text = "Abschnitt zeigen",
+                                onClick = { revealedIds = revealedIds + segment.id }
+                            )
+                        }
+                    }
+                    if (index < segments.lastIndex) Spacer(Modifier.height(4.dp))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Key-phrase strip: appears only after the learner confirms the listening
+ * attempt. Before that the strip shows only the attempt button — the
+ * phrases themselves are never visible pre-attempt.
+ */
+@Composable
+fun ListeningKeyPhraseStrip(
+    keyPhrases: List<String>,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var attempted by remember { mutableStateOf(false) }
+    val visible = keyPhrasesAfterAttempt(attempted, keyPhrases)
+    DsCard(modifier = modifier.testTag("listening_key_phrases")) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text(
+                text = "SCHLÜSSELSTELLEN — ERST NACH DEM HÖREN",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            if (!attempted) {
+                Text(
+                    text = "Die wichtigsten Ausdrücke erscheinen erst, wenn du den Beitrag gehört hast.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGlowButton(
+                    text = "Gehört — Schlüsselstellen zeigen",
+                    onClick = { attempted = true },
+                    mood = DsMood.PRIMARY
+                )
+            } else if (visible.isEmpty()) {
+                Text(text = "Keine Schlüsselstellen hinterlegt.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            } else {
+                visible.forEach { phrase ->
+                    Text(text = "• $phrase", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                }
+            }
+        }
+    }
+}
+
+/** Full listening support: speaker card, focus cues, replay, selective transcript, key phrases. */
+@Composable
+fun ListeningSupportCard(
+    data: ListeningSupportData,
+    audioController: HybridC1AudioController? = null,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.testTag("listening_support"),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        ListeningSpeakerCard(data = data)
+        ListeningFocusCard(data = data)
+        ListeningReplayControls(audioController = audioController)
+        ListeningTranscriptReveal(segments = data.segments)
+        ListeningKeyPhraseStrip(keyPhrases = data.keyPhrases)
+    }
+}
