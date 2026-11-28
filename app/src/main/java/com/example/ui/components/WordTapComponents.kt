@@ -145,13 +145,18 @@ fun WordMeaningSheet(
             when (state) {
                 is WordLookupUiState.Loading -> {
                     // Same editorial frame as the ready state, skeleton pulsing
-                    val pulse = rememberInfiniteTransition(label = "sheet-loading")
-                    val alpha by pulse.animateFloat(
-                        initialValue = 0.35f,
-                        targetValue = 0.9f,
-                        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-                        label = "sheet-pulse"
-                    )
+                    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+                    val alpha = if (reducedMotion) {
+                        0.6f
+                    } else {
+                        val pulse = rememberInfiniteTransition(label = "sheet-loading")
+                        pulse.animateFloat(
+                            initialValue = 0.35f,
+                            targetValue = 0.9f,
+                            animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+                            label = "sheet-pulse"
+                        ).value
+                    }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)

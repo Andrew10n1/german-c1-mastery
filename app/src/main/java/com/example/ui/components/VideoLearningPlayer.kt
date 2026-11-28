@@ -534,6 +534,7 @@ private fun VideoStage(
     ) {
         VideoPosterFrame(
             hero = posterHero,
+            title = title,
             imageUrl = posterImageUrl,
             credit = posterCredit,
             alpha = posterAlpha,
@@ -566,6 +567,7 @@ private fun VideoStage(
 @Composable
 private fun VideoPosterFrame(
     hero: DomainHero?,
+    title: String,
     imageUrl: String?,
     credit: String?,
     alpha: Float,
@@ -580,13 +582,13 @@ private fun VideoPosterFrame(
         when {
             hero != null -> Image(
                 painter = painterResource(hero.resId),
-                contentDescription = null,
+                contentDescription = title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             !imageUrl.isNullOrBlank() -> AsyncImage(
                 model = imageUrl,
-                contentDescription = null,
+                contentDescription = title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )

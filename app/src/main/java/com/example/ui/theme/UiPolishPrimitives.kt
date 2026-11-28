@@ -75,16 +75,21 @@ fun AmbientVibeBackdrop(
 ) {
     val palette = LocalVibePalette.current
     val glowScale = palette.visualStyle.glowAlphaScale
-    val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
-    val drift by atmosphere.animateFloat(
-        initialValue = -1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 28_000, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "ambientDrift"
-    )
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+    val drift = if (reducedMotion) {
+        0f
+    } else {
+        val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
+        atmosphere.animateFloat(
+            initialValue = -1f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 28_000, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "ambientDrift"
+        ).value
+    }
     val glow = accentColor?.copy(alpha = (if (palette.isDark) 0.16f else 0.08f) * glowScale)
         ?: palette.ambientGlow.copy(alpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f))
     Box(
@@ -199,25 +204,31 @@ fun PulsingStatusDot(
     size: Dp = 8.dp,
     modifier: Modifier = Modifier
 ) {
-    val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
-    val alpha by inf.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(900, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "dotAlpha"
-    )
-    val scale by inf.animateFloat(
-        initialValue = 0.85f,
-        targetValue = 1.15f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(900, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "dotScale"
-    )
+    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
+    val (alpha, scale) = if (reducedMotion) {
+        1f to 1f
+    } else {
+        val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
+        val alpha by inf.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "dotAlpha"
+        )
+        val scale by inf.animateFloat(
+            initialValue = 0.85f,
+            targetValue = 1.15f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "dotScale"
+        )
+        alpha to scale
+    }
 
     Box(
         modifier = modifier
