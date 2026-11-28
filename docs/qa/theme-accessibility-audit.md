@@ -124,3 +124,11 @@ correction above). **28 Nov 2026 completion run:** the Zinnober decision is now 
 (TalkBack order/labels, touch targets, font scaling) and belongs to §40 device QA,
 not a palette revision. Accent colors remain distinguishable and are never the sole
 carrier of meaning.
+
+## 28 Nov 2026 — Complete-all-10 run
+
+- **Token system complete** (`674153fe`, 52 files): 8 new `VibeVisualStyle` radius fields (track 2, tiny 3, mini 6, tile 10, chip 14, option 18, card 20, stage 24dp), `DsShape.pill` unifying 99/999dp and percent-50 (52 sites), `DsReadingBodySmall` (14/22) and `DsReadingBodyCompact` (15/24). 194 of 202 `RoundedCornerShape` literals tokenised (the full live count is 202, not the 67 quoted in the last report) and 4 of 13 hard-coded font sizes; the rest are dated one-offs (1/4/5/9/26dp radii, 9 font sizes, draw-scope `CornerRadius` geometry, parameter defaults that cannot read the palette). No existing token was renamed or removed. The "17 literal corner radii, 18 hard-coded colours, 9 ad-hoc font-size overrides remain unfixed" note in the §28 row is superseded for radii/fonts; the hard-coded colour count was not re-derived in this run.
+- **Hero variety** (`00d64058`): deterministic rotation over the 8 credited heroes at 6 sites; the rotated photo no longer encodes the domain (stated trade-off in code), and the credit travels with the hero (`DomainHero.credit` is rendered wherever the photo is), so attribution stays correct.
+- **Credits** (`47bc4ecc`, `00d64058`): `credits.md` (lowercase) recreated from repo evidence only, all licences UNVERIFIED; in-app reader renders it from the Profile "Bildnachweise" entry. **Pending, not landed: the old uppercase `CREDITS.md` still exists at HEAD `00d64058` — its delete approval timed out on 28 Nov 2026. AAPT2 rejects uppercase letters in `res/` filenames, so the build cannot succeed while it remains; the delete needs a fresh approval.**
+- **Zinnober** (unchanged since `886659c3`): `#F0705F`, all four accents pass AA, pinned by test. Nothing new in this run.
+- **Still open (functional, device QA):** TalkBack order/labels, touch targets, font scaling — unchanged; no rendered screen was inspected in this run.
