@@ -85,7 +85,7 @@ fun ImageCredit(
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .background(
-                color = if (onPhoto) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
+                color = if (onPhoto) Color.Black.copy(alpha = 0.60f) else Color.Transparent,
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
             )
             .padding(horizontal = if (compact) 4.dp else 6.dp, vertical = if (compact) 2.dp else 3.dp)
@@ -148,7 +148,9 @@ fun DomainHeroBand(
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
-        // Scrim: dark only behind the text zone so the photo stays bright.
+        // Scrim: strong where the title sits (effective black alpha >= 0.52 across
+        // the title zone, vs 0.42 needed for 3:1 on a bright photo); the top of the
+        // photo stays bright.
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -158,9 +160,9 @@ fun DomainHeroBand(
                     drawRect(
                         Brush.verticalGradient(
                             0f to Color.Black.copy(alpha = 0.38f),
-                            0.3f to Color.Transparent,
-                            0.45f to Color.Transparent,
-                            1f to Color.Black.copy(alpha = 0.82f)
+                            0.15f to Color.Black.copy(alpha = 0.48f),
+                            0.45f to Color.Black.copy(alpha = 0.58f),
+                            1f to Color.Black.copy(alpha = 0.88f)
                         )
                     )
                 }
