@@ -89,7 +89,8 @@ object StintSequenceOptimizer {
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
-        evpmMultipliers: Map<String, Float> = emptyMap()
+        evpmMultipliers: Map<String, Float> = emptyMap(),
+        completedDiscussionTopicIds: Set<String> = emptySet()
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -513,6 +514,25 @@ object StintSequenceOptimizer {
                 )
             )
         }
+
+        // --- CANDIDATE: Discussion (§19) ---
+        // The discussion producer (DiscussionBeatProducer) selects one curated
+        // topic and builds the beat that carries it. It is an ordinary EVPM
+        // candidate: it competes with the other speaking beats, wins no
+        // guaranteed slot, and is stamped DISCUSSION_MAP by visualSupportFor
+        // (ordered queue and available candidates alike). Completed topics
+        // are skipped when the caller passes them, so rotation never
+        // re-serves a finished topic while an open one exists.
+        candidates.add(
+            DiscussionBeatProducer.discussionBeat(
+                topic = DiscussionBeatProducer.selectTopic(
+                    stintOffset = stintOffset,
+                    completedTopicIds = completedDiscussionTopicIds
+                ),
+                stintOffset = stintOffset,
+                targetPillar = topVital.pillar
+            )
+        )
 
         // --- CANDIDATE D: Real German Broadcast / Podcast / Book Immersion (Zero TTS!) ---
         if (mediaMissions.isNotEmpty()) {
@@ -1434,11 +1454,10 @@ object StintSequenceOptimizer {
      *   exercise with a speaking task.
      * - SEMANTIC_MAP: an SRS burst carrying real cards.
      * - DISCUSSION_MAP: a beat carrying a DiscussionTopic (curated
-     *   multi-perspective topic). No producer sets the topic today, so
-     *   this stamp fires only when a discussion beat exists; a speaking
-     *   beat without a topic keeps SPEAKING_SCAFFOLD — the generator
-     *   cannot distinguish a discussion from any other speaking turn
-     *   until a producer lands (see the worker manifest).
+     *   multi-perspective topic). The discussion producer
+     *   (DiscussionBeatProducer, wired into buildOptimalStint) sets the
+     *   topic on one SPONTANEOUS_SPEAKING candidate per session; a
+     *   speaking beat without a topic keeps SPEAKING_SCAFFOLD.
      *
      * Deliberately null: the authentic-lesson INPUT beat (blueprint type
      * but no repo unit / passage — its content is prompt text only) and

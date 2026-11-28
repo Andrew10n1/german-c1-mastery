@@ -67,12 +67,14 @@ data class DiscussionFeedback(
 
 /**
  * Per-topic discussion progression, held by the discussion feature.
- * Session-scoped state (not Room-persisted: no discussion-completion
- * record exists in `RepoUnitProgressEntity`, and adding one needs a Room
- * migration — a follow-up, not faked here). The exercise-level flag
- * `PrioritizedPersonalizedExercise.discussionDone` is the integration
- * point for that durable record once it exists; this record is the
- * working progression the discussion visual renders today.
+ * Durably persisted since Room v25: turns live as one row per turn in
+ * `discussion_turns` ([com.example.data.local.DiscussionTurnEntity], see
+ * DiscussionProgressPersistence for the mapping), and completion is
+ * always re-derived from the stored turns, never stored as a flag. The
+ * exercise-level flag `PrioritizedPersonalizedExercise.discussionDone`
+ * remains the integration point for marking a discussion done on an
+ * exercise; this record is the working progression the discussion
+ * visual renders.
  */
 data class DiscussionProgress(
     val turnsByTopic: Map<String, List<DiscussionTurn>> = emptyMap()

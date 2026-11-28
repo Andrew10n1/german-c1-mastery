@@ -303,9 +303,9 @@ data class DailySessionBeat(
     /**
      * Discussion topic carried by a discussion beat, if any. Null = this
      * beat is not a discussion. The DISCUSSION_MAP stamp fires only when
-     * this is set; no producer sets it today (no discussion beat type
-     * exists in the generator — see the worker manifest), so the stamp
-     * stays dormant until a producer lands.
+     * this is set; the discussion producer (DiscussionBeatProducer, wired
+     * into StintSequenceOptimizer.buildOptimalStint) sets it on one
+     * SPONTANEOUS_SPEAKING candidate per session.
      */
     val discussionTopic: DiscussionTopic? = null
 )

@@ -41,9 +41,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         CachedArticleBodyEntity::class,
         StoryArcProgressEntity::class,
         ContentAssetEntity::class,
-        ContentAssetUsageEntity::class
+        ContentAssetUsageEntity::class,
+        DiscussionTurnEntity::class
     ],
-    version = 24,
+    version = 25,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -522,6 +523,23 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_24_25 = object : Migration(24, 25) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Durable discussion progression (completion run; MASTER-SPEC
+                // §19): one row per learner turn, keyed by (topicId,
+                // turnIndex). The CREATE TABLE text matches Room's own
+                // expected schema for DiscussionTurnEntity exactly (column
+                // order, types, nullability, composite primary key, index),
+                // so runMigrationsAndValidate agrees once the generated
+                // 25.json schema export exists. No existing table is
+                // touched, so no learner data can be lost here.
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `discussion_turns` (`topicId` TEXT NOT NULL, `turnIndex` INTEGER NOT NULL, `perspectiveId` TEXT, `replyText` TEXT NOT NULL, `recordedAt` INTEGER NOT NULL, PRIMARY KEY(`topicId`, `turnIndex`))""".trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_discussion_turns_topicId` ON `discussion_turns` (`topicId`)")
+            }
+        }
+
         internal val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
@@ -543,7 +561,8 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_20_21,
             MIGRATION_21_22,
             MIGRATION_22_23,
-            MIGRATION_23_24
+            MIGRATION_23_24,
+            MIGRATION_24_25
         )
 
         fun getInstance(context: Context): AppDatabase {

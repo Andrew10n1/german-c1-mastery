@@ -613,6 +613,7 @@ interface DiagnosticDao {
         clearOfflineAssessmentQueue()
         clearWritingSubmissions()
         clearSavedWordSenses()
+        clearAllDiscussionTurns()
     }
 
     @Query("SELECT * FROM story_arc_progress")
@@ -620,4 +621,31 @@ interface DiagnosticDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertStoryArcProgress(progress: StoryArcProgressEntity)
+
+    // Durable discussion progression (completion run; MASTER-SPEC §19):
+    // one row per learner turn in `discussion_turns`. Turns are read back
+    // whole and re-folded into DiscussionProgress (see
+    // DiscussionProgressPersistence) — completion is re-derived from the
+    // turns, never stored.
+    @Query("SELECT * FROM discussion_turns ORDER BY topicId, turnIndex")
+    suspend fun getDiscussionTurnsOnce(): List<DiscussionTurnEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDiscussionTurn(turn: DiscussionTurnEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDiscussionTurns(turns: List<DiscussionTurnEntity>)
+
+    @Query("DELETE FROM discussion_turns WHERE topicId = :topicId")
+    suspend fun clearDiscussionTurns(topicId: String)
+
+    @Query("DELETE FROM discussion_turns")
+    suspend fun clearAllDiscussionTurns()
+
+    /** Replaces all stored turns of one topic atomically (clear + re-insert). */
+    @Transaction
+    suspend fun replaceDiscussionTurnsForTopic(topicId: String, turns: List<DiscussionTurnEntity>) {
+        clearDiscussionTurns(topicId)
+        if (turns.isNotEmpty()) upsertDiscussionTurns(turns)
+    }
 }

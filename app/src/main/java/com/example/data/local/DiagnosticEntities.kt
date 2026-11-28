@@ -441,3 +441,25 @@ data class StoryArcProgressEntity(
     val completedScenarioIds: String,
     val lastBeatAt: Long
 )
+
+/**
+ * One learner turn in a discussion (completion run; MASTER-SPEC §19).
+ * Durable form of [com.example.domain.engine.DiscussionTurn]: the topic
+ * it argues, its position in that topic's turn order, the perspective
+ * the learner chose for it (null = none chosen), and the reply text
+ * verbatim. [recordedAt] is when the turn was SAVED, not taken — turns
+ * carry no per-turn timestamp in memory. Completion is never stored:
+ * it is re-derived from these rows by DiscussionProgress.
+ */
+@Entity(
+    tableName = "discussion_turns",
+    primaryKeys = ["topicId", "turnIndex"],
+    indices = [Index(value = ["topicId"])]
+)
+data class DiscussionTurnEntity(
+    val topicId: String,
+    val turnIndex: Int,
+    val perspectiveId: String?,
+    val replyText: String,
+    val recordedAt: Long
+)
