@@ -82,12 +82,21 @@ jobs:
           status=${PIPESTATUS[0]}
           exit "$status"
 
+      - name: Compare rendered screenshots with approved visual baselines
+        id: visual_regression
+        if: always()
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 scripts/visual_regression.py --baseline-dir docs/qa/visual-baselines --actual-dir app/build/screenshots --output build/visual-regression/report.json
+
       - name: Upload beat card screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: beat-card-screenshots
-          path: app/build/screenshots/
+          path: |
+            app/build/screenshots/
+            build/visual-regression/report.json
           if-no-files-found: warn
           retention-days: 14
 
@@ -114,7 +123,7 @@ jobs:
       - name: Enforce test outcomes
         if: always()
         run: |
-          echo "pilot=${{ steps.pilot.outcome }} legacy=${{ steps.legacy.outcome }}"
-          if [ "${{ steps.pilot.outcome }}" != "success" ] || [ "${{ steps.legacy.outcome }}" != "success" ]; then
+          echo "pilot=${{ steps.pilot.outcome }} legacy=${{ steps.legacy.outcome }} visual=${{ steps.visual_regression.outcome }}"
+          if [ "${{ steps.pilot.outcome }}" != "success" ] || [ "${{ steps.legacy.outcome }}" != "success" ] || [ "${{ steps.visual_regression.outcome }}" != "success" ]; then
             exit 1
           fi
