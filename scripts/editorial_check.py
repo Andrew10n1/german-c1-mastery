@@ -155,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
         "items": [],
     }
     for idx, item in enumerate(items, 1):
-        entry: dict[str, Any] = {"id": item["id"], **lexical_check(item["text"], freq)}
+        entry: dict[str, Any] = {"id": item["id"], **lexical_check(item["text"], freq["ranks"])}
         if args.languagetool_url:
             entry["languageToolMatches"] = languagetool_check(item["text"], args.languagetool_url)
         if args.ollama_url:
