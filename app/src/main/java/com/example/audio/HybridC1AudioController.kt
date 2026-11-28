@@ -20,6 +20,7 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiSpeechTurn
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -90,6 +91,13 @@ class HybridC1AudioController(
             try {
                 val wavFile = getOrGenerateMultiSpeakerWav(exercise)
                 playLocalWavFile(wavFile, speed)
+            } catch (timeout: TimeoutCancellationException) {
+                // A withTimeout expiry is a failure, not a user cancellation:
+                // surface it honestly instead of ending silently (same
+                // branch order as GeminiAIProvider / SentenceTranslation).
+                Log.e(TAG, "Dialogue audio generation timed out", timeout)
+                isPlaying = false
+                errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -125,6 +133,13 @@ class HybridC1AudioController(
             try {
                 val wavFile = getOrGenerateSingleVoiceWav(trimmed, voice)
                 playLocalWavFile(wavFile, speed)
+            } catch (timeout: TimeoutCancellationException) {
+                // A withTimeout expiry is a failure, not a user cancellation:
+                // surface it honestly instead of ending silently (same
+                // branch order as GeminiAIProvider / SentenceTranslation).
+                Log.e(TAG, "Phrase audio generation timed out", timeout)
+                isPlaying = false
+                errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -161,6 +176,13 @@ class HybridC1AudioController(
             try {
                 val files = chunks.map { getOrGenerateSingleVoiceWav(it) }
                 playLocalWavSequence(files, speed)
+            } catch (timeout: TimeoutCancellationException) {
+                // A withTimeout expiry is a failure, not a user cancellation:
+                // surface it honestly instead of ending silently (same
+                // branch order as GeminiAIProvider / SentenceTranslation).
+                Log.e(TAG, "Mission transcript audio generation timed out", timeout)
+                isPlaying = false
+                errorMessage = "KI-Stimme hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
