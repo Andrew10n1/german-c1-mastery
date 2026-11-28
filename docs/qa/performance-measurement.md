@@ -1,5 +1,36 @@
 # Runtime performance measurement
 
+> **Dated reconciliation (28 Nov 2026 — R8 gate fixed, verified locally):** the
+> status notes below are historical snapshots and are superseded for the gate
+> itself. Two distinct blockers had to be cleared in sequence:
+> 1. `:app:compileDebugKotlin` / `:app:compileBenchmarkKotlin` failed on three
+>    visual-learning source defects (missing `drawIntoCanvas` imports in
+>    `ReadingStructure.kt` and `VocabularyMaps.kt`; `contentDescription`/`role`
+>    parameters shadowing the `SemanticsPropertyReceiver` setters in
+>    `SentenceBuilder.kt`). Fixed and pushed in `53160dd`.
+> 2. With compilation green, `:macrobenchmark:assembleBenchmark` failed at
+>    `:macrobenchmark:checkTestedAppObfuscationBenchmark`: the tested `:app`
+>    benchmark build type is R8-minified but the instrumentation APK was not.
+>    Enabling minification on the test APK then exposed 28 R8 missing classes.
+>    AGP 9's `com.android.test` plugin **ignores `proguardFiles`** (its R8 config
+>    contains only library `proguard.txt` files plus hard-coded keep-all rules),
+>    so the generated `-dontwarn` rules cannot be applied. Fixed by declaring the
+>    runtime-only classes as real dependencies in `macrobenchmark/build.gradle.kts`
+>    and adding a documented `javax.lang.model.element.Modifier` build shim for
+>    the one remaining JDK-only reference from errorprone annotations.
+>    The benchmark class also had to move from `src/androidTest/java` (NO-SOURCE
+>    in this AGP version — no benchmarks were being compiled at all) to
+>    `src/main/java`, and its `MacrobenchmarkRule` import corrected to
+>    `androidx.benchmark.macro.junit4`.
+>
+> Verified locally at HEAD after `53160dd`:
+> `./gradlew -PskipWhisperClone :macrobenchmark:assembleBenchmark --no-daemon`
+> → **BUILD SUCCESSFUL, exit 0** (test APK mapping file produced, both Kotlin and
+> Java sources compiled); `./gradlew -PskipWhisperClone :app:assemblePersonal
+> --no-daemon` → **BUILD SUCCESSFUL, exit 0**. No physical device is attached,
+> so Macrobenchmark *measurements* and the three device baselines remain
+> outstanding — the gate is fixed, the baselines are not collected.
+
 > **Last status (27 Nov 2026):** the caveats below still hold — emulator numbers are not device
 > baselines, and `:macrobenchmark:assembleBenchmark` still fails at R8 so no Macrobenchmark run
 > has happened. Measured since: the signed R8 release APK is 12.8 MB; the main-thread
