@@ -432,6 +432,8 @@ fun PodcastPlayerCard(
                         title = episode?.title ?: mission.title,
                         pubDate = episode?.pubDate.orEmpty(),
                         durationLabel = episode?.durationLabel.orEmpty(),
+                        artworkUrl = episode?.artworkUrl,
+                        artworkPublisher = episode?.sourceName ?: mission.sourceName,
                         modifier = coverModifier
                     )
                 }
@@ -1414,6 +1416,8 @@ private fun EditorialCoverPanel(
     title: String,
     pubDate: String,
     durationLabel: String,
+    artworkUrl: String?,
+    artworkPublisher: String,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -1438,6 +1442,28 @@ private fun EditorialCoverPanel(
             )
             .testTag("podcast_cover")
     ) {
+        artworkUrl?.let { url ->
+            coil.compose.AsyncImage(
+                model = url,
+                contentDescription = "Cover der Podcastfolge: $title",
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().testTag("podcast_publisher_artwork")
+            )
+            Box(
+                Modifier.fillMaxSize().background(
+                    Brush.verticalGradient(
+                        0f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.08f),
+                        0.38f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.04f),
+                        1f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.78f)
+                    )
+                )
+            )
+            ImageCredit(
+                credit = "Cover: $artworkPublisher",
+                compact = true,
+                modifier = Modifier.align(Alignment.TopEnd).padding(DsSpace.sm)
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()

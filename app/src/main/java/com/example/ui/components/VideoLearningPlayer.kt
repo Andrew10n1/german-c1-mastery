@@ -7,6 +7,7 @@ import android.net.Uri
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,10 +36,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -66,9 +72,11 @@ import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
+import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import coil.compose.AsyncImage
 
 private sealed interface StreamResolution {
     data object Idle : StreamResolution
@@ -85,13 +93,17 @@ private sealed interface StreamResolution {
  * presented as an in-app player.
  */
 @Composable
-@OptIn(UnstableApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun VideoLearningPlayer(
     resourceUrl: String,
     title: String,
     modifier: Modifier = Modifier,
     directVideoUrl: String? = null,
     transcriptOutcome: VideoTranscriptIngestion.StudyOutcome? = null,
+    posterImageUrl: String? = null,
+    posterImageCredit: String? = null,
+    posterHero: DomainHero? = null,
     onWordTapped: (String, String) -> Unit = { _, _ -> },
     onOpenOriginal: () -> Unit = {}
 ) {
@@ -294,6 +306,13 @@ fun VideoLearningPlayer(
                 Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
             }
             else -> {
+                VideoFallbackCover(
+                    title = title,
+                    imageUrl = posterImageUrl,
+                    imageCredit = posterImageCredit,
+                    hero = posterHero,
+                    modifier = Modifier.testTag("video_fallback_cover")
+                )
                 Text(decision.reasonDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
             }
@@ -357,8 +376,94 @@ fun VideoLearningPlayer(
     }
 }
 
+/** Keeps an unavailable/external source visually intentional without claiming
+ *  that an image is part of the video. Only publisher-credited images or the
+ *  resource's curated, credited topic hero are shown. */
 @Composable
-@OptIn(UnstableApi::class)
+private fun VideoFallbackCover(
+    title: String,
+    imageUrl: String?,
+    imageCredit: String?,
+    hero: DomainHero?,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val hasCreditedSourceImage = !imageUrl.isNullOrBlank() && !imageCredit.isNullOrBlank()
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(232.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF17191E), Color(0xFF29231B))))
+    ) {
+        when {
+            hasCreditedSourceImage -> AsyncImage(
+                model = imageUrl,
+                contentDescription = "Vorschaubild zum Video: $title",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            hero != null -> Image(
+                painter = painterResource(hero.resId),
+                contentDescription = "Themenbild: $title",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            else -> {
+                Text(
+                    text = "VIDEO",
+                    style = MaterialTheme.typography.displayLarge.copy(
+                        color = palette.primaryAccent.copy(alpha = 0.28f),
+                        letterSpacing = 8.sp
+                    ),
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        }
+        Box(
+            Modifier.fillMaxSize().drawWithContent {
+                drawContent()
+                drawRect(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.06f),
+                        0.35f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = 0.86f)
+                    )
+                )
+            }
+        )
+        val credit = when {
+            hasCreditedSourceImage -> "Bild: $imageCredit"
+            hero != null -> hero.credit
+            else -> null
+        }
+        credit?.let {
+            ImageCredit(
+                credit = it,
+                compact = true,
+                modifier = Modifier.align(Alignment.TopEnd).padding(10.dp)
+            )
+        }
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                "VIDEO · BEIM ANBIETER",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.primaryAccent
+            )
+            Text(
+                title,
+                style = DsArticleTitle.copy(color = Color.White),
+                maxLines = 2
+            )
+        }
+    }
+}
+
+@Composable
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 private fun VideoStage(
     player: ExoPlayer,
     state: VideoPlayerState,
@@ -404,7 +509,7 @@ private fun VideoStage(
 }
 
 @Composable
-@OptIn(UnstableApi::class)
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 private fun CinematicControls(
     state: VideoPlayerState,
     player: ExoPlayer,

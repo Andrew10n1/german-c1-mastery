@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.NativeArticle
@@ -25,14 +26,15 @@ import org.robolectric.annotation.GraphicsMode
 class ArticleReaderVisualShotTest : BeatShotTestBase() {
     private val resource = GermanLearningResource(
         id = "reader-shot-resource",
-        title = "Der Originalartikel",
+        title = "Stadtgrün hilft gegen Hitze",
         sourceName = "Deutschlandfunk",
         url = "https://example.de/original-shot",
         format = GermanResourceFormat.ARTICLE,
         summaryDe = "Zusammenfassung der Quelle",
         publishedAt = "12.03.2026",
         relatedSkills = emptySet<C1SkillDomain>(),
-        accessNoteDe = "Öffentlich verfügbar"
+        accessNoteDe = "Öffentlich verfügbar",
+        heroDomain = "ENVIRONMENT_URBAN"
     )
 
     private fun render(state: ArticleReaderUiState) {
@@ -57,15 +59,16 @@ class ArticleReaderVisualShotTest : BeatShotTestBase() {
         render(
             ArticleReaderUiState.Ready(
                 article = NativeArticle(
-                    title = "Sprachen lernen im Erwachsenenalter",
-                    text = "Erwachsene lernen Sprachen anders als Kinder und Jugendliche.\n\n" +
-                        "Zweiter Absatz mit klaren Wörtern, ruhigem Satzbau und viel Raum zum Lesen.",
+                    title = "Stadtgrün hilft gegen Hitze",
+                    text = "Stadtgrün kann Städte an heißen Tagen spürbar abkühlen.\n\n" +
+                        "Parks und begrünte Straßen schaffen Schatten und halten Feuchtigkeit im Quartier.",
                     sourceUrl = resource.url
                 ),
                 resource = resource
             )
         )
         compose.onNodeWithTag("article_masthead").assertExists()
+        compose.onNodeWithText("Foto: Pexels · Pixabay").assertExists()
         shot("article_reader_editorial_390")
     }
 

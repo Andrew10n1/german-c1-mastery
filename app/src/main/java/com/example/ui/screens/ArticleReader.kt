@@ -78,7 +78,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Deterministic, honest app-graphic hero for sources without their own image. */
-private fun editorialHeroFor(sourceName: String?) = run {
+private fun editorialHeroFor(sourceName: String?, preferredHeroDomain: String? = null) = run {
+    domainHero(preferredHeroDomain)?.let { return@run it }
     val name = sourceName.orEmpty().lowercase()
     when {
         "polit" in name || "zdf" in name || "tagesschau" in name -> domainHero("POLITICS_SOCIETY")
@@ -525,7 +526,10 @@ fun ArticleReaderOverlay(
                                         // surface an atmospheric full-width photograph
                                         // from the existing credited app library, never
                                         // mislabelled as the source's own artwork.
-                                        editorialHeroFor(state.resource.sourceName)?.let { hero ->
+                                        editorialHeroFor(
+                                            sourceName = state.resource.sourceName,
+                                            preferredHeroDomain = state.resource.heroDomain
+                                        )?.let { hero ->
                                             AtmosphericArticleHero(hero)
                                         }
                                     }

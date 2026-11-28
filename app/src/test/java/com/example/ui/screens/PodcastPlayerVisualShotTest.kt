@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import com.example.R
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
 import com.example.domain.model.C1Pillar
@@ -72,10 +75,11 @@ class PodcastPlayerVisualShotTest {
         )
         val episode = PodcastEpisodeItem(
             feedId = "swr_wissen", sourceName = "SWR Kultur · Das Wissen",
-            title = "Warum trägt ein Rückgrat",
+            title = "Wie Forschung den Körper versteht",
             audioUrl = "https://example.org/podcast-shot.mp3",
             pubDate = "Mi, 25 Nov 2026", durationLabel = "6:00",
-            summaryDe = "Echte Metadaten aus dem Feed.", sourceUrl = "https://example.org/podcast-shot"
+            summaryDe = "Echte Metadaten aus dem Feed.", sourceUrl = "https://example.org/podcast-shot",
+            artworkUrl = "android.resource://com.aistudio.germanc1.vxmqpl/${R.drawable.img_reader_hero_science}"
         )
         compose.setContent {
             GermanC1Theme {
@@ -91,6 +95,8 @@ class PodcastPlayerVisualShotTest {
                 }
             }
         }
+        compose.onNodeWithTag("podcast_publisher_artwork").assertExists()
+        compose.onNodeWithText("Cover: SWR Kultur · Das Wissen").assertExists()
         capture(name + "_" + width)
         controller.release()
         scope.cancel()

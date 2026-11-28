@@ -647,6 +647,9 @@ private fun ResourceStudyCard(
                     resourceUrl = resource.url,
                     title = resource.title,
                     transcriptOutcome = videoOutcome,
+                    posterImageUrl = resource.imageUrl,
+                    posterImageCredit = resource.imageCreditDe,
+                    posterHero = domainHero(resource.heroDomain),
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, resource.title, resource.url) },
                     onOpenOriginal = onOpenOriginal,
                     modifier = Modifier.fillMaxWidth()

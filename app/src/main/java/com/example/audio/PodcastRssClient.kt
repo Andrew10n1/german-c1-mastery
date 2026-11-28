@@ -33,7 +33,9 @@ data class PodcastEpisodeItem(
     val summaryDe: String,
     val sourceUrl: String? = null,
     val transcriptUrl: String? = null,
-    val transcriptMimeType: String? = null
+    val transcriptMimeType: String? = null,
+    /** Publisher artwork from RSS/iTunes metadata, validated as public HTTPS. */
+    val artworkUrl: String? = null
 )
 
 object PodcastRssClient {
@@ -237,6 +239,9 @@ object PodcastRssClient {
         var sourceUrl = ""
         var transcriptUrl: String? = null
         var transcriptMimeType: String? = null
+        var feedArtworkUrl: String? = null
+        var episodeArtworkUrl: String? = null
+        var insideChannelImage = false
 
         var eventType = parser.eventType
         while (eventType != XmlPullParser.END_DOCUMENT && items.size < 8) {
@@ -254,6 +259,14 @@ object PodcastRssClient {
                         sourceUrl = ""
                         transcriptUrl = null
                         transcriptMimeType = null
+                        episodeArtworkUrl = null
+                    } else if (tag == "itunes:image" || tag == "podcast:image") {
+                        val image = validHttpsUrl(parser.getAttributeValue(null, "href").orEmpty())
+                        if (insideItem) episodeArtworkUrl = image else feedArtworkUrl = image
+                    } else if (!insideItem && tag == "image") {
+                        insideChannelImage = true
+                    } else if (!insideItem && insideChannelImage && tag == "url") {
+                        currentTag = "channel_image_url"
                     } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
                         val url = parser.getAttributeValue(null, "url").orEmpty()
                         val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
@@ -281,6 +294,8 @@ object PodcastRssClient {
                                 "description", "itunes:summary" -> if (description.length < 280) description += text
                             }
                         }
+                    } else if (currentTag == "channel_image_url") {
+                        feedArtworkUrl = validHttpsUrl(parser.text?.trim().orEmpty())
                     }
                 }
                 XmlPullParser.END_TAG -> {
@@ -303,9 +318,12 @@ object PodcastRssClient {
                                 summaryDe = cleanDesc,
                                 sourceUrl = validHttpsUrl(sourceUrl),
                                 transcriptUrl = transcriptUrl,
-                                transcriptMimeType = transcriptMimeType
+                                transcriptMimeType = transcriptMimeType,
+                                artworkUrl = episodeArtworkUrl ?: feedArtworkUrl
                             )
                         }
+                    } else if (tag == "image") {
+                        insideChannelImage = false
                     }
                     currentTag = ""
                 }
