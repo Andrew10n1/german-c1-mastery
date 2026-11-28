@@ -19,8 +19,19 @@ import androidx.compose.ui.unit.dp
  * monochrome line art, deliberately abstract (no actual brand logos).
  */
 enum class AccentStyle(val id: String, val labelDe: String, val accent: Color?) {
-    DEFAULT("default", "Standard", null),             // acid lime, no crest
-    ZINNOBER("zinnober", "Zinnober", Color(0xFFD64B45)), // vermilion red
+    DEFAULT("default", "Standard", null),             // amber, no crest
+    // 28 Nov 2026 (completion run, worker A): Zinnober was #D64B45 and failed
+    // WCAG 2.1 AA — pill ink 4.24:1, accent-as-text 4.46:1 on canvas /
+    // 3.99:1 on card, and no ink colour passes on #D64B45 (white 4.24:1,
+    // dark #090B0F ~3.5:1). Revised to #F0705F, a lighter vermilion that keeps
+    // the Zinnober character (same red-orange hue family) while passing with
+    // the unchanged contentColorOnAccent() ink system: pill ink (dark
+    // #090B0F) 6.74:1, accent-as-text 6.47:1 canvas / 5.79:1 card /
+    // 4.95:1 elevated, tinted DsPill 4.76:1 — all >= 4.5:1 (recomputed in
+    // Python with the ThemeContrastTest luminance math; see the worker-A
+    // manifest). The old value also appears as a hard-coded comparison in
+    // VisualSessionBeat.kt, now replaced by AccentStyle references.
+    ZINNOBER("zinnober", "Zinnober", Color(0xFFF0705F)), // vermilion red
     LAGUNE("lagune", "Lagune", Color(0xFF00D2BE)),    // lagoon cyan
     SAFRAN("safran", "Safran", Color(0xFFEFC93D));    // saffron yellow
 
