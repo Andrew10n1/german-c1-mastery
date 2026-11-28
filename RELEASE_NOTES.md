@@ -1,12 +1,13 @@
 # German C1 Mastery — Release Notes
 
-> **Release status (27 Nov 2026):** published releases are **v1.2.4** and **v1.2.5**, both with
+> **Release status (28 Nov 2026):** published releases are **v1.2.4** and **v1.2.5**, both with
 > the signed `app-release.apk` attached on GitHub Releases. v1.2.5 contains the session-start
 > crash fix (`d8aa421`, `9659fd4`). The signing upload keystore was generated 27 Nov 2026 and
 > lives outside the repo — keep it safe; losing it ends update capability under this signing
-> identity. `app/build.gradle.kts` still reads versionName 1.2.3 / versionCode 7; bump it before
-> the next release tag. Everything below under "Unreleased" is committed work newer than the last
-> published APK (all of it is pushed to `main` as of `291f323`).
+> identity. `app/build.gradle.kts` now reads versionName 1.2.6 / versionCode 8 (bumped 28 Nov
+> 2026, `96da441`) — the next release tag must be `v1.2.6`. Everything below under "Unreleased"
+> is committed work newer than the last published APK (all of it is pushed to `main` as of
+> `74189aed`).
 
 ## Unreleased (27 Nov 2026, eighth batch)
 
@@ -571,8 +572,8 @@ New visual components:
 - Translation risk detection from long RT + low automaticity
 
 ## Current build identity (from `app/build.gradle.kts`)
-- **Version Code:** 7
-- **Version Name:** 1.2.3
+- **Version Code:** 8
+- **Version Name:** 1.2.6
 - **Application ID:** com.aistudio.germanc1.vxmqpl
 - **Min SDK:** 24
 - **Target SDK:** 36
