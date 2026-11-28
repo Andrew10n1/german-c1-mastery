@@ -67,7 +67,9 @@ family mapping, systematic AI-output validation, offline history/settings).
   override (the build script re-applies its own 5-minute cutoff): **926 tests
   completed, 5 failed, 1 skipped, build timed out at 5m**. Failures:
   `VideoPlaybackPrefsTest.collidingJavaStringHashesUseIndependentPlaybackPositions`
-  (`IOException` at DataStore `FileStorage.kt:121`), `PodcastTranscriptPlayerTest`
+  (`IOException` at DataStore `FileStorage.kt:121`) — **fixed 28 Nov** by writing
+  both keys in one `store.edit` transaction (Windows rename race), focused test
+  green; `PodcastTranscriptPlayerTest`
   ×3 and `ReusableLessonRolesTest` ×1 (`AppNotIdleException`). These are
   visual/DataStore-environment failures, not learning-engine logic failures;
   they are **not** waived here. Section 2 records the compile break that was

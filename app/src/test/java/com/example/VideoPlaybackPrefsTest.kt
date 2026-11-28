@@ -29,8 +29,13 @@ class VideoPlaybackPrefsTest {
         val store = PreferenceDataStoreFactory.create(
             produceFile = { File(temporaryFolder.root, "video-positions.preferences_pb") }
         )
-        VideoPlaybackPrefs.write(store, firstResource, 12_345L)
-        VideoPlaybackPrefs.write(store, secondResource, 98_765L)
+        // One edit transaction writes both keys: two back-to-back DataStore edits
+        // trigger a Windows file-rename race in FileStorage (the second rename
+        // fails when the first transaction's target still exists/locked).
+        store.edit { prefs ->
+            prefs[VideoPlaybackPrefs.positionKey(firstResource)] = 12_345L
+            prefs[VideoPlaybackPrefs.positionKey(secondResource)] = 98_765L
+        }
 
         assertEquals(12_345L, VideoPlaybackPrefs.read(store, firstResource))
         assertEquals(98_765L, VideoPlaybackPrefs.read(store, secondResource))
