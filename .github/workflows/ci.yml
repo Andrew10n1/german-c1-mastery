@@ -53,7 +53,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Install screenshot comparison test dependency
-        run: python3 -m pip install --disable-pip-version-check Pillow
+        run: python3 -m pip install --disable-pip-version-check "Pillow>=12.1"
 
       - name: Test CI diagnostics and regression utilities
         run: python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && python3 scripts/test_benchmark_normalize.py && python3 scripts/test_ai_evaluation_golden.py && python3 scripts/test_visual_regression.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
@@ -72,7 +72,12 @@ jobs:
       - name: Run unit tests, lint, and androidTest compile gate
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+
+      - name: Run macrobenchmark R8 gate
+        env:
+          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone :macrobenchmark:assembleBenchmark --stacktrace
 
       - name: Generate failure diagnosis
         if: always()
