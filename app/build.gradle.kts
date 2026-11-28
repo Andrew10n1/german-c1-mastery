@@ -167,18 +167,18 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   timeout = Duration.ofMinutes(5)
 }
 
-// Some unused dependencies are commented out below instead of being removed.
-// This makes it easy to add them back in the future if needed.
+// The commented-out dependencies below are PARKED, not dead: Retrofit + Moshi
+// (converter, runtime, KSP codegen) are the MASTER-SPEC §32 stack-migration
+// candidate; the migration is an owner decision (traceability: PARTIAL).
+// Everything else that was commented out here (Accompanist permissions,
+// CameraX, Play Location, logging-interceptor, duplicate OkHttp) was deleted
+// in the Phase 4 cleanup — no code or docs referenced it, and the permission
+// flows already use the Activity Result API.
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
-  // implementation(libs.accompanist.permissions)
   implementation(libs.androidx.activity.compose)
-  // implementation(libs.androidx.camera.camera2)
-  // implementation(libs.androidx.camera.core)
-  // implementation(libs.androidx.camera.lifecycle)
-  // implementation(libs.androidx.camera.view)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
@@ -204,10 +204,7 @@ dependencies {
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.androidx.work.runtime.ktx)
   implementation(libs.hilt.android)
-  // implementation(libs.logging.interceptor)
   // implementation(libs.moshi.kotlin)
-  // implementation(libs.okhttp)
-  // implementation(libs.play.services.location)
   // implementation(libs.retrofit)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
