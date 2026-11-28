@@ -42,5 +42,58 @@ class EditorialCheckTest(unittest.TestCase):
             self.assertTrue(report_path.exists())
 
 
+    def test_languagetool_check_posts_form_encoded(self):
+        # Regression test (28 Nov 2026, automated content checks): the public
+        # LanguageTool API rejects a JSON body with HTTP 400, which the old
+        # code silently swallowed into []. The request must be form-encoded.
+        import io
+        import urllib.error
+        import urllib.parse
+
+        payload = json.dumps({"matches": [{"message": "Möglicher Tippfehler gefunden.",
+                                           "offset": 0, "length": 4,
+                                           "rule": {"id": "GERMAN_SPELLER_RULE"}}]}).encode("utf-8")
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return payload
+
+        captured = {}
+
+        def fake_urlopen(req, timeout=60):
+            captured["request"] = req
+            return FakeResponse()
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            matches = editorial_check.languagetool_check(
+                "Das ist ein Test.", "https://api.languagetool.org/v2/check", delay=0)
+
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["rule"], "GERMAN_SPELLER_RULE")
+        req = captured["request"]
+        self.assertEqual(req.get_header("Content-type"), "application/x-www-form-urlencoded")
+        body = urllib.parse.parse_qs(req.data.decode("utf-8"))
+        self.assertEqual(body["text"], ["Das ist ein Test."])
+        self.assertEqual(body["language"], ["de-DE"])
+        self.assertEqual(body["level"], ["picky"])
+
+    def test_languagetool_check_returns_empty_on_http_error(self):
+        import urllib.error
+
+        def fake_urlopen(req, timeout=60):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, None)
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            matches = editorial_check.languagetool_check(
+                "Das ist ein Test.", "https://example.invalid/v2/check", delay=0)
+        self.assertEqual(matches, [])
+
+
 if __name__ == "__main__":
     unittest.main()

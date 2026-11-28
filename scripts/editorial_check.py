@@ -23,6 +23,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -75,13 +76,24 @@ def lexical_check(text: str, freq: dict[str, int]) -> dict[str, Any]:
 
 
 def languagetool_check(text: str, url: str, max_chars: int = 18000, delay: float = 3.0) -> list[dict[str, Any]]:
-    """Post a bounded chunk to LanguageTool. Returns match dicts."""
+    """Post a bounded chunk to LanguageTool. Returns match dicts.
+
+    The public API (api.languagetool.org/v2/check) requires form-encoded
+    parameters; a JSON body is rejected with HTTP 400 ("Missing 'text' or
+    'data' parameter"), which this function used to swallow into an empty
+    list — so a run against the public API silently reported zero matches
+    for every item. Fixed 28 Nov 2026 (automated content checks): the
+    request is now form-encoded. A local server that accepted JSON still
+    works, since form-encoding is the documented transport for /v2/check.
+    """
     chunk = text[:max_chars]
-    data = json.dumps({"text": chunk, "language": "de-DE", "level": "picky"}).encode("utf-8")
+    data = urllib.parse.urlencode(
+        {"text": chunk, "language": "de-DE", "level": "picky"}
+    ).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=data,
-        headers={"Content-Type": "application/json", "User-Agent": "german-c1-editorial-check/1.0"},
+        headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": "german-c1-editorial-check/1.0"},
     )
     try:
         with urllib.request.urlopen(req, timeout=60) as response:
