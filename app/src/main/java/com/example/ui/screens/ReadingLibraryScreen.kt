@@ -103,25 +103,9 @@ private val DOMAIN_LABELS = mapOf(
 private fun domainLabel(domain: String): String =
     DOMAIN_LABELS[domain] ?: domain.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }
 
-/**
- * Kuratierte Quellfotos pro Domäne — echte, frei lizenzierte Aufnahmen
- * (Pixabay-Lizenz, kommerzielle Nutzung frei), als redaktionelles Hero-Bild
- * der Passage. Der Credit wird immer mit ausgespielt.
- */
-private data class DomainHero(val resId: Int, val credit: String)
-
-private val DOMAIN_HEROES = mapOf(
-    "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: whodol · Pixabay"),
-    "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Tama66 · Pixabay"),
-    "BUSINESS_CORPORATE" to DomainHero(R.drawable.img_reader_hero_business, "Foto: mwitt1337 · Pixabay"),
-    "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: Kookay · Pixabay"),
-    "CULTURE_ARTS" to DomainHero(R.drawable.img_reader_hero_culture, "Foto: onkelglocke · Pixabay"),
-    "SCIENCE_TECHNOLOGY" to DomainHero(R.drawable.img_reader_hero_science, "Foto: luvqs · Pixabay"),
-    "PSYCHOLOGY_SOCIETY" to DomainHero(R.drawable.img_reader_hero_psychology, "Foto: JESHOOTS-com · Pixabay"),
-    "ENVIRONMENT_URBAN" to DomainHero(R.drawable.img_reader_hero_environment, "Foto: Pexels · Pixabay")
-)
-
-private fun domainHero(domain: String): DomainHero? = DOMAIN_HEROES[domain]
+/** Kuratierte Quellfotos pro Domäne: eine Map für die ganze App (`DomainHeroes.kt`). */
+private fun domainHero(domain: String): com.example.ui.components.DomainHero? =
+    com.example.ui.components.domainHero(domain)
 
 /** Entrance animation: cards and sections rise in, staggered by index. */
 @Composable

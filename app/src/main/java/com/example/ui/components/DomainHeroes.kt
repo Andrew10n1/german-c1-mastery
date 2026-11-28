@@ -39,7 +39,7 @@ import com.example.ui.theme.DsArticleTitle
 data class DomainHero(val resId: Int, val credit: String)
 
 val DOMAIN_HEROES: Map<String, DomainHero> = mapOf(
-    "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: whodol · Pixabay"),
+    "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: Falkenpost · Pixabay"),
     "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Tama66 · Pixabay"),
     "BUSINESS_CORPORATE" to DomainHero(R.drawable.img_reader_hero_business, "Foto: mwitt1337 · Pixabay"),
     "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: Kookay · Pixabay"),

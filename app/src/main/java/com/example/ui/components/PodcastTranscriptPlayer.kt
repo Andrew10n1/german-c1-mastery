@@ -1407,12 +1407,12 @@ private class PlaybackAmplitudeMeter {
 }
 
 /**
- * Editorial cover built from metadata the RSS feed actually supplies. The data
- * model has no artwork URL, so this is explicitly a typographic cover — not a
- * fabricated photograph or a claim that the publisher provided artwork.
+ * Editorial cover built from metadata the RSS feed actually supplies. Without
+ * publisher artwork it is the app's own warm-light art — never a fabricated
+ * photograph and never a claim that the publisher provided an image.
  */
 @Composable
-private fun EditorialCoverPanel(
+internal fun EditorialCoverPanel(
     title: String,
     pubDate: String,
     durationLabel: String,
@@ -1475,23 +1475,52 @@ private fun EditorialCoverPanel(
             }
         }
         if (artworkUrl == null) {
-            // The reference cover is warm light rather than a flat field: one soft
-            // gold glow behind the title, app-made (no publisher artwork involved).
-            Box(
-                Modifier
+            // The reference cover is warm light rather than a flat field: a gold
+            // wash from the upper right, one hot glow and a cool counter-light in
+            // the lower left — all app-made, no publisher artwork involved.
+            Canvas(
+                modifier = Modifier
                     .fillMaxSize()
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(
-                                palette.goldAccent.copy(alpha = 0.34f),
-                                palette.goldAccent.copy(alpha = 0.08f),
-                                androidx.compose.ui.graphics.Color.Transparent
-                            ),
-                            center = androidx.compose.ui.geometry.Offset.Unspecified,
-                            radius = 900f
-                        )
+                    .testTag("podcast_cover_artwork")
+            ) {
+                val w = size.width
+                val h = size.height
+                drawRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            palette.goldAccent.copy(alpha = 0.40f),
+                            palette.goldAccent.copy(alpha = 0.10f),
+                            androidx.compose.ui.graphics.Color.Transparent
+                        ),
+                        start = Offset(w * 0.98f, 0f),
+                        end = Offset(w * 0.05f, h)
                     )
-            )
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            palette.heroSecondaryAccent.copy(alpha = 0.52f),
+                            androidx.compose.ui.graphics.Color.Transparent
+                        ),
+                        center = Offset(w * 0.82f, h * 0.18f),
+                        radius = w * 0.70f
+                    ),
+                    radius = w * 0.70f,
+                    center = Offset(w * 0.82f, h * 0.18f)
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            palette.heroSecondaryAccent.copy(alpha = 0.22f),
+                            androidx.compose.ui.graphics.Color.Transparent
+                        ),
+                        center = Offset(w * 0.10f, h * 0.94f),
+                        radius = w * 0.60f
+                    ),
+                    radius = w * 0.60f,
+                    center = Offset(w * 0.10f, h * 0.94f)
+                )
+            }
         }
         Column(
             modifier = Modifier

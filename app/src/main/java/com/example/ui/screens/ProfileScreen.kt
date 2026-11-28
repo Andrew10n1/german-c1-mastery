@@ -253,7 +253,7 @@ fun ProfileScreen(
                     }
                 }
                 Text(
-                    text = "Fotos: mwitt1337, whodol, Tama66, JESHOOTS-com · Pixabay",
+                    text = "Fotos: mwitt1337, Falkenpost, Tama66, JESHOOTS-com · Pixabay",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
                     modifier = Modifier.testTag("profile_library_credits")

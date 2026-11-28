@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -56,11 +56,9 @@ import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
-import com.example.ui.components.ImageCredit
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.domainHero
-import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
@@ -90,47 +88,142 @@ private fun editorialHeroFor(sourceName: String?, preferredHeroDomain: String? =
     }
 }
 
+/** What the opening stage shows behind the headline. */
+private sealed interface ArticleStageVisual {
+    /** The source's own lead photo, credited to the publisher. */
+    data class Publisher(val imageUrl: String, val creditDe: String) : ArticleStageVisual
+
+    /** A credited app photograph, always labelled as not the publisher's. */
+    data class AppPhoto(val hero: com.example.ui.components.DomainHero) : ArticleStageVisual
+}
+
+/**
+ * Full-bleed opening stage — the reference's atmospheric magazine cover: one
+ * photograph edge to edge, the serif headline set into the light, the credit
+ * kept honest underneath. Height follows the screen so the photo carries the
+ * first screen on a phone and reads as a panoramic band on a desktop.
+ */
 @Composable
-private fun AtmosphericArticleHero(hero: com.example.ui.components.DomainHero) {
+private fun ArticleOpeningStage(
+    title: String,
+    kicker: String,
+    titleStyle: androidx.compose.ui.text.TextStyle,
+    visual: ArticleStageVisual,
+    fallbackHero: com.example.ui.components.DomainHero?,
+    modifier: Modifier = Modifier
+) {
     val palette = LocalVibePalette.current
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val stageHeight = (screenWidthDp * 0.92f).coerceIn(300f, 440f).dp
+    var publisherImageFailed by remember(visual) { mutableStateOf(false) }
+    val appHero = when (visual) {
+        is ArticleStageVisual.AppPhoto -> visual.hero
+        is ArticleStageVisual.Publisher -> if (publisherImageFailed) fallbackHero else null
+    }
+    val publisher = visual as? ArticleStageVisual.Publisher
+    val label = if (appHero != null) "APP-GRAFIK · NICHT VOM ANBIETER" else "TITELBILD DER ORIGINALSEITE"
+    val credit = appHero?.credit ?: publisher?.creditDe
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .height(220.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .testTag("article_atmospheric_hero")
+            .height(stageHeight)
+            .testTag(if (visual is ArticleStageVisual.AppPhoto) "article_atmospheric_hero" else "article_hero")
     ) {
-        Image(
-            painter = painterResource(hero.resId),
-            contentDescription = "Atmosphärisches Titelbild (App-Grafik, nicht vom Anbieter)",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        if (appHero != null) {
+            Image(
+                painter = painterResource(appHero.resId),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize()
+            )
+        } else if (publisher != null) {
+            coil.compose.AsyncImage(
+                model = publisher.imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                onError = { publisherImageFailed = true },
+                modifier = Modifier.matchParentSize()
+            )
+        }
+        // Light falls off toward the page: the headline sits in the calm end.
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3101214), Color(0xE6101214))))
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to palette.canvasBg.copy(alpha = 0.55f),
+                        0.28f to Color.Transparent,
+                        0.52f to Color.Transparent,
+                        1f to palette.canvasBg
+                    )
+                )
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.md),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .widthIn(max = 680.dp)
+                .fillMaxWidth()
+                .padding(horizontal = DsSpace.xl, vertical = DsSpace.xl),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             Text(
-                text = "APP-GRAFIK · NICHT VOM ANBIETER",
-                style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = 0.92f)
+                text = kicker,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.primaryAccent,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
-            ImageCredit(hero.credit, compact = true)
+            Text(
+                text = title,
+                style = titleStyle,
+                color = palette.imprintStageText,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.imprintStageText.copy(alpha = 0.78f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (!credit.isNullOrBlank()) {
+                    Text(
+                        text = "· $credit",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.imprintStageText.copy(alpha = 0.62f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
         }
         Box(
             modifier = Modifier
-                .align(Alignment.BottomStart)
+                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(2.dp)
                 .background(palette.primaryAccent)
         )
     }
 }
+
+/** Resolves what the opening stage shows, or null when there is no photograph. */
+private fun articleStageVisualFor(
+    imageUrl: String?,
+    imageCreditDe: String?,
+    sourceName: String?,
+    heroDomain: String?
+): ArticleStageVisual? = when {
+    !imageUrl.isNullOrBlank() && !imageCreditDe.isNullOrBlank() ->
+        ArticleStageVisual.Publisher(imageUrl, imageCreditDe)
+    else -> editorialHeroFor(sourceName, heroDomain)?.let { ArticleStageVisual.AppPhoto(it) }
+}
+
 
 /**
  * Native article reader (magazine mode): a purpose-built editorial reading
@@ -162,6 +255,23 @@ fun ArticleReaderOverlay(
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
     val accent = palette.accentFor(DsMood.PRIMARY)
+    val readyState = state as? ArticleReaderUiState.Ready
+    val articleKicker = readyState?.let { ready ->
+        listOfNotNull(
+            "ORIGINALTEXT",
+            ready.resource.sourceName.takeIf { it.isNotBlank() }?.uppercase()
+        ).joinToString(" · ")
+    }
+    // The photograph that opens the article, chosen once for the stage and the
+    // masthead: publisher artwork when it is credited, otherwise the app's own.
+    val stageVisual = readyState?.let { ready ->
+        articleStageVisualFor(
+            imageUrl = ready.resource.imageUrl,
+            imageCreditDe = ready.resource.imageCreditDe,
+            sourceName = ready.resource.sourceName,
+            heroDomain = ready.resource.heroDomain
+        )
+    }
     // §13.1: adjustable reading text size (persisted for the reader session).
     var textScale by remember { mutableStateOf(1f) }
     val scrollState = rememberScrollState()
@@ -385,6 +495,23 @@ fun ArticleReaderOverlay(
                         } else base
                     }
             ) {
+                // Full-bleed opening stage: the photograph runs edge to edge and
+                // the headline sits on it, above the text measure.
+                if (readyState != null && stageVisual != null) {
+                    ArticleOpeningStage(
+                        title = readyState.article.title,
+                        kicker = articleKicker.orEmpty(),
+                        titleStyle = titleStyle.copy(
+                            fontSize = titleStyle.fontSize * textScale,
+                            lineHeight = titleStyle.lineHeight * textScale
+                        ),
+                        visual = stageVisual,
+                        fallbackHero = editorialHeroFor(
+                            readyState.resource.sourceName,
+                            readyState.resource.heroDomain
+                        )
+                    )
+                }
                 // Editorial measure: a capped, centred column. At 840 dp the
                 // surrounding space is intentional; at 320 dp nothing clips.
                 Column(
@@ -461,10 +588,8 @@ fun ArticleReaderOverlay(
                             // below it is composed here for the drop cap and measure.
                             ReadingContext(
                                 title = article.title,
-                                kicker = listOfNotNull(
-                                    "ORIGINALTEXT",
-                                    state.resource.sourceName.takeIf { it.isNotBlank() }?.uppercase()
-                                ).joinToString(" · "),
+                                kicker = articleKicker.takeIf { stageVisual == null },
+                                showTitle = stageVisual == null,
                                 kickerColor = accent,
                                 sourceLine = listOfNotNull(
                                     state.resource.sourceName.takeIf { it.isNotBlank() },
@@ -507,35 +632,12 @@ fun ArticleReaderOverlay(
                                         color = palette.textSecondary,
                                         modifier = Modifier.testTag("article_notice")
                                     )
-                                    // Topic hero from the source itself, with its credit;
-                                    // absent without one — the text leads, as before.
-                                    if (!state.resource.imageUrl.isNullOrBlank() &&
-                                        !state.resource.imageCreditDe.isNullOrBlank()
-                                    ) {
-                                        Box(modifier = Modifier.testTag("article_hero")) {
-                                            TopicImageWithCredit(
-                                                imageUrl = state.resource.imageUrl,
-                                                creditDe = state.resource.imageCreditDe,
-                                                creditUrl = state.resource.url,
-                                                contentDescription = "Titelbild zum Artikel: ${article.title}",
-                                                imageModifier = Modifier.aspectRatio(16f / 9f)
-                                            )
-                                        }
-                                    } else {
-                                        // No publisher image: still give the editorial
-                                        // surface an atmospheric full-width photograph
-                                        // from the existing credited app library, never
-                                        // mislabelled as the source's own artwork.
-                                        editorialHeroFor(
-                                            sourceName = state.resource.sourceName,
-                                            preferredHeroDomain = state.resource.heroDomain
-                                        )?.let { hero ->
-                                            AtmosphericArticleHero(hero)
-                                        }
-                                    }
+                                    // The opening photograph (publisher artwork or the
+                                    // app's own, with its credit) is the full-bleed
+                                    // stage above; the body never repeats it.
                                     // The publisher's own lead image may differ from the
                                     // resource hero; when it is the same, the credited
-                                    // hero above already renders it — never duplicate.
+                                    // stage above already renders it — never duplicate.
                                     article.imageUrl?.takeIf { it != state.resource.imageUrl }?.let { imageUrl ->
                                         DsCard {
                                             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {

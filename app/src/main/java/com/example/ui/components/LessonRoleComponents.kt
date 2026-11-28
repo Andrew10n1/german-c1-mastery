@@ -350,6 +350,8 @@ fun ReadingContext(
     bodyStyle: TextStyle = DsReadingBody,
     titleStyle: TextStyle = DsArticleTitle,
     wrapInStageSurface: Boolean = true,
+    /** False when the headline already sits on the article's photo stage. */
+    showTitle: Boolean = true,
     headerExtra: @Composable (ColumnScope.() -> Unit)? = null,
     footerExtra: @Composable (ColumnScope.() -> Unit)? = null
 ) {
@@ -362,7 +364,9 @@ fun ReadingContext(
                 color = kickerColor
             )
         }
-        Text(text = title, style = titleStyle, color = if (wrapInStageSurface) palette.imprintStageText else palette.textPrimary)
+        if (showTitle) {
+            Text(text = title, style = titleStyle, color = if (wrapInStageSurface) palette.imprintStageText else palette.textPrimary)
+        }
         if (!sourceLine.isNullOrBlank()) {
             Text(text = sourceLine, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
         }
