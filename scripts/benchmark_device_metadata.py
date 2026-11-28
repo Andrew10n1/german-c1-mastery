@@ -21,7 +21,12 @@ record = {
     "api_level": adb("shell", "getprop", "ro.build.version.sdk"),
     "build_fingerprint": adb("shell", "getprop", "ro.build.fingerprint"),
     "cpu_abi": adb("shell", "getprop", "ro.product.cpu.abi"),
-    "is_physical": qemu == "0",
+    # ro.kernel.qemu is "1" on an emulator and absent (empty) on a physical
+    # phone; some images report "0". Only "1" means emulator, so test for
+    # that — the old `== "0"` check marked every real phone non-physical and
+    # benchmark_normalize.py then rejected every physical-device run.
+    # Matches the workflow's own check (benchmark-device.yml: test "$EMULATOR" != "1").
+    "is_physical": qemu != "1",
     "qemu_property": qemu,
     "cpu_cores": adb("shell", "cat", "/sys/devices/system/cpu/present"),
     "memory_kb": adb("shell", "cat", "/proc/meminfo"),
