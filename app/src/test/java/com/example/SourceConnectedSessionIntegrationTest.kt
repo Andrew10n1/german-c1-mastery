@@ -62,6 +62,7 @@ class SourceConnectedSessionIntegrationTest {
     private fun plan(
         goalMinutes: Int = 35,
         stintOffset: Int = 0,
+        selectedTrack: ContextTrack = ContextTrack.GENERAL,
         interests: Set<String> = emptySet(),
         reading: List<C1ReadingPassage> = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
         missions: List<AuthenticListeningMission> = emptyList(),
@@ -82,7 +83,7 @@ class SourceConnectedSessionIntegrationTest {
         activeQuizPool = quizPool,
         footballList = emptyList(),
         mediationList = emptyList(),
-        selectedTrack = ContextTrack.GENERAL,
+        selectedTrack = selectedTrack,
         stintOffset = stintOffset,
         declaredInterestTopics = interests,
         readingPassages = reading,
@@ -211,5 +212,26 @@ class SourceConnectedSessionIntegrationTest {
         )
         assertNull("A beat without source content must not claim a source", SourceLinkage.sourceIdOf(beat))
         assertFalse("A beat without source content must not be linked", SourceLinkage.isLinkedTo(beat, "rp_tech"))
+    }
+
+    @Test
+    fun `all configured context tracks survive session composition`() {
+        ContextTrack.entries.forEach { track ->
+            val result = plan(
+                selectedTrack = track,
+                interests = setOf(track.titleDe),
+                reading = listOf(passage("rp_" + track.id.lowercase(), track.titleDe, track.shortLabel))
+            )
+            assertTrue("A playable session must compose for " + track.id, result.orderedBeats.isNotEmpty())
+            assertTrue(
+                "Every composed beat must retain the selected source anchor for " + track.id,
+                result.orderedBeats.all { it.sessionAnchorId == result.anchorId }
+            )
+            assertEquals(
+                "The source anchor must stay tied to the selected context " + track.id,
+                "rp_" + track.id.lowercase(),
+                result.anchorId
+            )
+        }
     }
 }
