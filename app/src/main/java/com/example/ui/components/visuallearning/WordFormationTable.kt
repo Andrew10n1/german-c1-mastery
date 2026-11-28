@@ -5,8 +5,13 @@ package com.example.ui.components.visuallearning
  *
  * Derivation: generated from app/src/main/assets/c1_collocations_bank.json
  * (SHA eff6fc50, 750 entries) by derive-morphemes.py — every word below is
- * a content-word token of a bank expression, and every split part is
- * attested as a standalone word in the same bank. 178 candidates were
+ * a content-word token of a bank expression. The split parts are morphemes,
+ * not standalone words: bound stems and affixes (klär, abstimm, -keit,
+ * -heit, ent-, …) do not occur as standalone words in the bank — 122 of
+ * 333 parts are unattested as whole tokens in bank expressions and
+ * examples, and 37 of 333 anywhere in the repo corpus (automated content
+ * checks, 28 Nov 2026; the data itself is sound — only this sentence
+ * overstated it). 178 candidates were
  * generated; 24 were rejected by hand (see the vetting record in the
  * worker manifest): comparative/declined-adjective inflection shown as
  * derivation (akuter, erheblicher, …), declined participles (anerkannter,
