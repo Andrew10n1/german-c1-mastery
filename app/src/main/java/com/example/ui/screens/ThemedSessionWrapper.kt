@@ -228,7 +228,7 @@ private fun SessionHeader(
             .fillMaxWidth()
             .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
             .testTag("session_header"),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.imprintStageSurface.copy(alpha = 0.92f),
         border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.5f))
     ) {

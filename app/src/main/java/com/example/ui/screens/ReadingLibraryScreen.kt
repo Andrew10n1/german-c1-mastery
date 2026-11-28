@@ -383,7 +383,7 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     .width(4.dp)
                     .height(72.dp)
                     .graphicsLayer { alpha = railProgress }
-                    .background(palette.primaryAccent.copy(alpha = railProgress), RoundedCornerShape(2.dp))
+                    .background(palette.primaryAccent.copy(alpha = railProgress), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
             )
             Spacer(Modifier.width(DsSpace.md))
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -441,13 +441,13 @@ private fun PassageReader(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(3.dp)
-                .background(palette.textPrimary.copy(alpha = 0.08f), RoundedCornerShape(2.dp))
+                .background(palette.textPrimary.copy(alpha = 0.08f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(readFraction.coerceIn(0.02f, 1f))
                     .height(3.dp)
-                    .background(palette.primaryAccent, RoundedCornerShape(2.dp))
+                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                     .testTag("reading_progress")
             )
         }

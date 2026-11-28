@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.ui.ds.DsShape
 
 /**
  * Atmospheric ambient backdrop using soft radial vibe highlights over the theme canvas,
@@ -158,6 +159,7 @@ fun Modifier.tactilePressScale(
 @Composable
 fun LuxuryGlassSurface(
     modifier: Modifier = Modifier,
+    // No radius token (28 Nov 2026): 26.dp is LuxuryGlassSurface's own default shape; no scale step.
     shape: Shape = RoundedCornerShape(26.dp),
     backgroundColor: Color? = null,
     borderColor: Color? = null,
@@ -257,7 +259,7 @@ fun SegmentedPillMenu(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(99.dp),
+        shape = DsShape.pill,
         color = palette.cardSurface,
         border = BorderStroke(1.dp, palette.borderStroke),
         shadowElevation = if (palette.isDark) 0.dp else 2.dp
@@ -283,7 +285,7 @@ fun SegmentedPillMenu(
                     .offset(x = indicatorOffset)
                     .width(segmentWidth)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(99.dp))
+                    .clip(DsShape.pill)
                     .background(palette.primaryAccent)
             )
 
@@ -299,7 +301,7 @@ fun SegmentedPillMenu(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(99.dp))
+                            .clip(DsShape.pill)
                             .clickable {
                                 if (!selected) {
                                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -400,7 +402,7 @@ fun FloatingDockNavigationBar(
                         .weight(1f)
                         .fillMaxHeight()
                         .minimumInteractiveComponentSize()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
                         .clickable {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onSelect(dest.route)

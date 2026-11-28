@@ -155,6 +155,7 @@ fun StreakCalendarCard(
                                     .weight(1f)
                                     .height(34.dp)
                                     .padding(2.dp)
+                                    // No radius token (28 Nov 2026): 9.dp is this stat cell's own radius (also its border, below); no scale step.
                                     .clip(RoundedCornerShape(9.dp))
                                     .background(bg)
                                     .border(1.dp, borderColor, RoundedCornerShape(9.dp)),
@@ -181,14 +182,14 @@ fun StreakCalendarCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(3.dp)).background(lime))
+                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).background(lime))
                 Text("aktiv", style = tnumLabel, color = palette.textSecondary)
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
             ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(3.dp)).border(1.dp, lime, RoundedCornerShape(3.dp)))
+                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).border(1.dp, lime, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)))
                 Text("heute", style = tnumLabel, color = palette.textSecondary)
             }
         }
@@ -253,6 +254,7 @@ fun ProficiencyTrendCard(
                             modifier = Modifier
                                 .width(14.dp)
                                 .height(88.dp)
+                                // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                 .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
                                 .background(palette.cardSurface),
                             contentAlignment = Alignment.BottomCenter
@@ -262,6 +264,7 @@ fun ProficiencyTrendCard(
                                     modifier = Modifier
                                         .width(14.dp)
                                         .height((88 * week.average / 100).dp.coerceAtLeast(4.dp))
+                                        // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                         .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
                                         .background(lime)
                                 )
@@ -269,6 +272,7 @@ fun ProficiencyTrendCard(
                         }
                         Text(
                             text = week.label,
+                            // No type token (28 Nov 2026): 9.sp tabular chart label is a single use, below labelSmall (10.5.sp).
                             style = tnumLabel.copy(fontSize = 9.sp),
                             color = palette.textSecondary,
                             textAlign = TextAlign.Center,

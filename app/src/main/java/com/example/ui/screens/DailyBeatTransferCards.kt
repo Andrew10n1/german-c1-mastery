@@ -511,7 +511,7 @@ private fun StintMetricPill(label: String, value: String, accent: Color, modifie
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
         color = accent.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.55f))
     ) {

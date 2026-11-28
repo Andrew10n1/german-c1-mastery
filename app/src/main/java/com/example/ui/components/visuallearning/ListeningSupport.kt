@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,6 +33,7 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
@@ -317,12 +317,12 @@ fun ListeningReplayControls(
                 listOf(0.75f to "0,75×", 1.0f to "1,00×", 1.25f to "1,25×").forEach { (speed, label) ->
                     val selected = audioController?.playbackSpeed == speed
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = if (selected) palette.primaryAccent else palette.elevatedSurface,
                         border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(99.dp))
+                            .clip(DsShape.pill)
                             .clickable { audioController?.updateSpeed(speed) }
                     ) {
                         Text(

@@ -73,6 +73,7 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.DsReadingBodyCompact
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
@@ -391,7 +392,7 @@ fun ExploreScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(104.dp)
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                                         .background(
                                             Brush.linearGradient(
                                                 listOf(
@@ -434,7 +435,7 @@ fun ExploreScreen(
                         if (featuredResource.summaryDe.isNotBlank()) {
                             Text(
                                 text = featuredResource.summaryDe,
-                                style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp),
+                                style = DsReadingBodyCompact,
                                 color = palette.textSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -818,6 +819,7 @@ private fun TypographicCover(
         )
         Text(
             text = resource.format.displayLabel().uppercase(),
+            // No type token (28 Nov 2026): 30.sp/32.sp article title is a single use; no scale step.
             style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 32.sp),
             color = palette.textPrimary.copy(alpha = 0.92f),
             modifier = Modifier.align(Alignment.BottomStart),
@@ -990,6 +992,7 @@ private fun ExploreCardBody(
         if (withTitle) {
             Text(
                 text = resource.title,
+                // No type token (28 Nov 2026): 16.sp/21.sp article title is a single use.
                 style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
                 color = palette.textPrimary,
                 maxLines = if (isCompact) 2 else 3,
@@ -999,6 +1002,7 @@ private fun ExploreCardBody(
         if (resource.summaryDe.isNotBlank()) {
             Text(
                 text = resource.summaryDe,
+                // No type token (28 Nov 2026): 14.sp/20.sp reading body is a single use (DsReadingBodySmall is 14.sp/22.sp).
                 style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 20.sp),
                 color = palette.textSecondary,
                 maxLines = 1,
@@ -1048,7 +1052,7 @@ private fun ExploreSkeletonCard() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(72.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                 .background(palette.elevatedSurface)
         )
         Box(
@@ -1062,7 +1066,7 @@ private fun ExploreSkeletonCard() {
             modifier = Modifier
                 .fillMaxWidth(0.45f)
                 .height(12.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
                 .background(palette.elevatedSurface)
         )
     }

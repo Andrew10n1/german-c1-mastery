@@ -53,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
+import com.example.ui.ds.DsShape
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.example.data.settings.contentDataStore
@@ -240,7 +241,7 @@ fun GermanVoiceInputDeck(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = palette.secondaryAccent.copy(alpha = 0.16f)
                 ) {
                     Text(
@@ -261,7 +262,7 @@ fun GermanVoiceInputDeck(
 
             // Transcription text preview (live updates while speaking)
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = palette.imprintStageSurface,
                 border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f)),
                 modifier = Modifier.fillMaxWidth()
@@ -484,7 +485,7 @@ fun GermanVoiceInputDeck(
                         }
                     },
                     enabled = hasText && !speechController.isListening,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
                     modifier = Modifier
                         .weight(1f)

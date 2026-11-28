@@ -21,16 +21,48 @@ enum class ThemeMode(val id: String, val labelDe: String) {
     }
 }
 
+/**
+ * Radius scale (28 Nov 2026 extension): the original 8/12/16/22dp steps
+ * (small/medium/large/hero) plus the steps the app actually uses, each a
+ * named role with >=6 call sites at the time of the extension — track 2dp
+ * (thin progress bars), tiny 3dp (legend dots / nodes), mini 6dp (small
+ * chips), tile 10dp (small tiles / options), chip 14dp (chips / option
+ * cards), option 18dp (large option cards / dialogue bubbles), card 20dp
+ * (large cards / session headers), stage 24dp (stage surfaces). Values
+ * with no token — 1dp, 4dp, 5dp, 9dp, 26dp radii and draw-scope
+ * CornerRadius px values — are deliberate one-offs; see STAGING-REPORT.md.
+ */
 enum class VibeVisualStyle(
     val smallRadiusDp: Int,
     val mediumRadiusDp: Int,
     val largeRadiusDp: Int,
     val heroRadiusDp: Int,
+    /** Thin progress/track bars (4dp-high segments, 6dp-high bars). */
+    val trackRadiusDp: Int,
+    /** Tiny legend dots / roadmap nodes (10dp squares). */
+    val tinyRadiusDp: Int,
+    /** Small chips and cue tags. */
+    val miniRadiusDp: Int,
+    /** Small tiles, quiz options, media cards. */
+    val tileRadiusDp: Int,
+    /** Chips, option cards and image clips. */
+    val chipRadiusDp: Int,
+    /** Large option cards and dialogue bubbles. */
+    val optionRadiusDp: Int,
+    /** Large cards and session headers. */
+    val cardRadiusDp: Int,
+    /** Stage and section surfaces. */
+    val stageRadiusDp: Int,
     /** Ambient glow alpha multiplier for the single signature style. */
     val glowAlphaScale: Float
 ) {
     /** The one app design: dark stage canvas, warm amber signal, quiet rounded surfaces. */
-    SIGNATURE(8, 12, 16, 22, 1.2f)
+    SIGNATURE(
+        smallRadiusDp = 8, mediumRadiusDp = 12, largeRadiusDp = 16, heroRadiusDp = 22,
+        trackRadiusDp = 2, tinyRadiusDp = 3, miniRadiusDp = 6, tileRadiusDp = 10,
+        chipRadiusDp = 14, optionRadiusDp = 18, cardRadiusDp = 20, stageRadiusDp = 24,
+        glowAlphaScale = 1.2f
+    )
 }
 
 @Immutable

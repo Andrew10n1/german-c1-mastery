@@ -43,6 +43,7 @@ import com.example.domain.model.UnitVisualDeck
 import com.example.domain.model.UnitVisualMotionSpec
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
@@ -190,7 +191,7 @@ fun GrammarRoleLegend(
         roles.distinct().forEach { role ->
             val roleColor = grammarRoleColor(role)
             Surface(
-                shape = RoundedCornerShape(99.dp),
+                shape = DsShape.pill,
                 color = roleColor.copy(alpha = 0.14f),
                 border = BorderStroke(1.dp, roleColor.copy(alpha = 0.55f))
             ) {
@@ -270,14 +271,14 @@ fun InteractiveExercise(
             val itemModifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                 .clickable(enabled = !lockAfterSelection || !answered) { onSelect(index) }
                 .let { base ->
                     if (optionTestTagPrefix != null) base.testTag("${optionTestTagPrefix}$index") else base
                 }
 
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = bgColor,
                 border = BorderStroke(if (answered && (isCorrect || picked)) 1.5.dp else 1.dp, borderColor),
                 modifier = itemModifier
@@ -388,7 +389,7 @@ fun ReadingContext(
     if (wrapInStageSurface) {
         Surface(
             modifier = modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.imprintStageBg,
             border = BorderStroke(1.5.dp, palette.borderStroke)
         ) {

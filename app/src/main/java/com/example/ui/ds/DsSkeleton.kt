@@ -33,6 +33,7 @@ import com.example.ui.theme.Motion
 @Composable
 fun DsSkeletonBox(
     modifier: Modifier = Modifier,
+    // No token (28 Nov 2026): default 8 equals smallRadiusDp, but an Int parameter default cannot read the palette; the shape use itself is already parameterised.
     radiusDp: Int = 8
 ) {
     val palette = LocalVibePalette.current

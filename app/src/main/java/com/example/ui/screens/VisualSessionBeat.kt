@@ -119,6 +119,7 @@ import com.example.ui.components.VisualConceptInfographic
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.SceneStageBackdrop
 import com.example.domain.model.ContextTrack
 import com.example.ui.components.InteractiveExercise
@@ -160,6 +161,7 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.DsReadingBodyCompact
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
@@ -495,7 +497,7 @@ private fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
@@ -544,7 +546,7 @@ private fun VisualBeatTopBar(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+        shape = RoundedCornerShape(bottomStart = palette.visualStyle.stageRadiusDp.dp, bottomEnd = palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageSurface.copy(alpha = 0.92f),
         border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
     ) {
@@ -587,7 +589,7 @@ private fun VisualBeatTopBar(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
@@ -1197,6 +1199,7 @@ internal fun renderVisualLessonBeat(
             if (retrievalMode && showText) questionBlock()
             ReadingContext(
                 kicker = "LESEN · ${passage.wordCount} WÖRTER · ≈${((passage.wordCount + 119) / 120).coerceAtLeast(1)} MIN · ${passage.textType}",
+                // No type token (28 Nov 2026): 16.sp/26.sp reading body is a single use; DsReadingBody is 17.sp/28.sp.
                 bodyStyle = com.example.ui.theme.DsReadingBody.copy(fontSize = 16.sp, lineHeight = 26.sp),
                 kickerColor = pillarColor,
                 title = passage.title,
@@ -1502,7 +1505,7 @@ private fun AuthenticStageResponseCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
@@ -1597,7 +1600,7 @@ internal fun AdaptiveProductionPracticeCard(
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.borderStroke)
     ) {
@@ -1637,8 +1640,9 @@ internal fun AdaptiveProductionPracticeCard(
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = pillarColor
             )
+            // No type token (28 Nov 2026): 22.sp/28.sp matches headlineMedium except letterSpacing (-0.1 vs -0.25sp); left as an override rather than silently changing spacing.
             Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = palette.imprintStageText)
-            Text(prompt.instructionDe, style = DsReadingBody.copy(fontSize = 15.sp, lineHeight = 24.sp), color = palette.textPrimary)
+            Text(prompt.instructionDe, style = DsReadingBodyCompact, color = palette.textPrimary)
             if (prompt.contextDe.isNotBlank()) {
                 Row(
                     modifier = Modifier.clickable { contextExpanded = !contextExpanded },
@@ -1730,7 +1734,7 @@ private fun renderVisualProductionBeat(
         ) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
@@ -1939,7 +1943,7 @@ private fun renderVisualProductionBeat(
             // Visual prompt card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
@@ -2000,7 +2004,7 @@ private fun renderVisualProductionBeat(
                         listOf("Nominalstil", "Konjunktiv II", "Partizipialattribut", "Modalpartikel")
                             .forEach { structure ->
                                 Surface(
-                                    shape = RoundedCornerShape(99.dp),
+                                    shape = DsShape.pill,
                                     color = palette.cardSurface,
                                     border = BorderStroke(1.dp, palette.borderStroke)
                                 ) {
@@ -2112,7 +2116,7 @@ private fun renderVisualSituationBeat(
             )
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
@@ -2154,7 +2158,7 @@ private fun renderVisualSituationBeat(
             // Visual mediation funnel card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
@@ -2254,7 +2258,7 @@ internal fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
@@ -2273,10 +2277,10 @@ internal fun renderVisualMediaBeat(
                 listOf("Blindhören", "Notizen", "Antworten (ohne Text)", "Transkript").forEachIndexed { index, label ->
                     val active = phase == index
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = if (active) palette.primaryAccent else palette.elevatedSurface,
                         border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
-                        modifier = Modifier.clip(RoundedCornerShape(99.dp)).clickable { phase = index }
+                        modifier = Modifier.clip(DsShape.pill).clickable { phase = index }
                     ) {
                         Text(
                             label,
@@ -2424,7 +2428,7 @@ internal fun renderVisualMediaBeat(
             // Visual media card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
                 border = BorderStroke(1.5.dp, palette.borderStroke)
             ) {
@@ -2490,7 +2494,7 @@ private fun renderVisualTransferBeat(
         // Visual delayed transfer card
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.imprintStageBg,
             border = BorderStroke(1.5.dp, palette.borderStroke)
         ) {

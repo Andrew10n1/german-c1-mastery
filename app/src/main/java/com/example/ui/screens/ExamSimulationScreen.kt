@@ -407,7 +407,7 @@ private fun ReadingProbesTask(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                             .background(
                                 if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.12f)
                                 else palette.textPrimary.copy(alpha = 0.03f)
@@ -416,7 +416,7 @@ private fun ReadingProbesTask(
                                 width = 1.dp,
                                 color = if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f)
                                 else palette.textSecondary.copy(alpha = 0.25f),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)
                             )
                             .clickable { onChoice(item.id, optionIndex) }
                             .padding(horizontal = 14.dp, vertical = 12.dp),
@@ -677,12 +677,12 @@ private fun ExamReportScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
                     .background(palette.cardSurface.copy(alpha = 0.85f))
                     .border(
                         width = 1.dp,
                         color = palette.accentFor(DsMood.GOLD).copy(alpha = 0.45f),
-                        shape = RoundedCornerShape(20.dp)
+                        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp)
                     )
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

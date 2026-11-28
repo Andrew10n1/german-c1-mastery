@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -47,8 +48,11 @@ import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.DiscussionProgress
 import com.example.domain.engine.DiscussionTurn
+import com.example.domain.engine.toDiscussionProgress
+import com.example.domain.engine.toTurnEntities
 import com.example.domain.engine.ListeningReconstructionEngine
 import com.example.data.curriculum.C1CurriculumRepository
+import com.example.data.local.AppDatabase
 import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.TranscriptTurn
@@ -67,10 +71,12 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
+import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.launch
 
@@ -370,7 +376,7 @@ fun SpeakHomeScreen(
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.imprintStageBg
         ) {
             Column(
@@ -421,7 +427,7 @@ fun SpeakHomeScreen(
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.cardSurface,
             border = BorderStroke(1.dp, palette.borderStroke)
         ) {
@@ -454,9 +460,9 @@ private fun CategoryTile(
 
     Surface(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = if (selected) palette.imprintStageBg else palette.cardSurface,
         border = BorderStroke(
             width = if (selected) 1.5.dp else 1.dp,
@@ -486,7 +492,7 @@ private fun CategoryTile(
                 )
                 if (selected) {
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.primaryAccent.copy(alpha = 0.14f)
                     ) {
                         Text(
@@ -529,7 +535,7 @@ private fun RepairDrillCard() {
             style = MaterialTheme.typography.headlineSmall,
             color = palette.imprintStageText
         )
-        Text(drill.contextDe, style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 22.sp), color = palette.textPrimary)
+        Text(drill.contextDe, style = DsReadingBodySmall, color = palette.textPrimary)
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         if (drill.targetObjectiveDe.isNotBlank()) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -586,14 +592,14 @@ private fun NaturalnessCoachCard(
                 guidance.options.forEachIndexed { index, option ->
                     val chosen = selected == index
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
                         border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { selected = index }
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                            Text(option.textDe, style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 22.sp), color = palette.textPrimary)
+                            Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
                     }
                 }
@@ -679,6 +685,11 @@ private fun NaturalnessCoachCard(
 @Composable
 private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
     val palette = LocalVibePalette.current
+    // Durable discussion progression (completion run; MASTER-SPEC §19):
+    // the DAO behind the stored discussion turns (Room v25).
+    val context = LocalContext.current
+    val discussionDao = remember(context) { AppDatabase.getInstance(context).diagnosticDao() }
+    val discussionScope = rememberCoroutineScope()
     var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.first().id) }
     val curated = remember(selectedTopicId) { DiscussionEngine.topic(selectedTopicId) }
     val topic = aiTopic ?: curated
@@ -691,10 +702,10 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             DiscussionEngine.topics.forEach { t ->
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { selectedTopicId = t.id }
+                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
                         color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.textSecondary,
@@ -710,11 +721,39 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
         // completion run): the multi-perspective argument map for the
         // selected topic, with the learner's own turns, detected-move
         // feedback and per-topic completion (DiscussionFeedback). Turns are
-        // session-scoped and reset when the topic changes; nothing is
-        // persisted yet — durable progression needs a Room migration (see
-        // DiscussionProgress). Tapping a perspective chooses which side a
-        // turn argues; tapping a move inserts its starter into the reply.
+        // durable now (Room v25 `discussion_turns`, via
+        // DiscussionProgressPersistence): stored turns load when the topic
+        // opens and every added turn is saved, so progress survives
+        // interruptions; a failed load/save keeps the session-scoped
+        // progress rather than breaking the card. Tapping a perspective
+        // chooses which side a turn argues; tapping a move inserts its
+        // starter into the reply.
         var progress by remember(topic?.id) { mutableStateOf(DiscussionProgress.EMPTY) }
+        var discussionLoaded by remember(topic?.id) { mutableStateOf(false) }
+        // Restores stored turns when the topic opens (all topics are
+        // restored together — the map only shows this topic's turns).
+        // Turns recorded before the load finishes are re-applied on top
+        // and saved, so a fast tap cannot lose them.
+        LaunchedEffect(topic?.id) {
+            val topicId = topic?.id ?: return@LaunchedEffect
+            val beforeLoad = progress
+            val restored = runCatching { discussionDao.getDiscussionTurnsOnce().toDiscussionProgress() }
+                .getOrDefault(DiscussionProgress.EMPTY)
+            var merged = restored
+            beforeLoad.turnsFor(topicId).forEach { turn -> merged = merged.recordTurn(turn) }
+            progress = merged
+            discussionLoaded = true
+            if (beforeLoad.turnsFor(topicId).isNotEmpty()) {
+                discussionScope.launch {
+                    runCatching {
+                        discussionDao.replaceDiscussionTurnsForTopic(
+                            topicId,
+                            merged.toTurnEntities().filter { it.topicId == topicId }
+                        )
+                    }
+                }
+            }
+        }
         var replyText by remember(topic?.id) { mutableStateOf("") }
         var turnPerspectiveId by remember(topic?.id) { mutableStateOf<String?>(null) }
         topic?.let { currentTopic ->
@@ -747,14 +786,29 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                 onClick = {
                     val text = replyText.trim()
                     if (text.isNotEmpty()) {
-                        progress = progress.recordTurn(
+                        val updated = progress.recordTurn(
                             DiscussionTurn(
                                 topicId = currentTopic.id,
                                 perspectiveId = turnPerspectiveId,
                                 replyText = text
                             )
                         )
+                        progress = updated
                         replyText = ""
+                        // Persist this topic's turns (only once the stored
+                        // turns have loaded — before that, the load effect
+                        // above saves any turns recorded early, so an early
+                        // save here could not overwrite stored turns).
+                        if (discussionLoaded) {
+                            discussionScope.launch {
+                                runCatching {
+                                    discussionDao.replaceDiscussionTurnsForTopic(
+                                        currentTopic.id,
+                                        updated.toTurnEntities().filter { it.topicId == currentTopic.id }
+                                    )
+                                }
+                            }
+                        }
                     }
                 },
                 modifier = Modifier.testTag("speak_discussion_add_turn")
@@ -780,10 +834,10 @@ private fun SimulationCard(
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             SimulationEngine.scenarios.forEach { s ->
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { selectedId = s.id; turnIndex = 0 }
+                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
                         color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.textSecondary,
@@ -798,6 +852,7 @@ private fun SimulationCard(
                 Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
                         t.unexpectedDevelopmentDe?.let {
                             Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
@@ -861,10 +916,10 @@ private fun ListeningCard(
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (mode == idx) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(99.dp)).clickable { mode = idx }
+                    modifier = Modifier.padding(end = 8.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
                         color = if (mode == idx) palette.primaryAccent else palette.textSecondary,
@@ -899,6 +954,7 @@ private fun ListeningCard(
         } else {
             gaps.firstOrNull()?.let { gap ->
                 Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                 Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
                 OutlinedTextField(
                     value = answer,

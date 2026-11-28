@@ -549,7 +549,7 @@ fun PodcastPlayerCard(
                     contentAlignment = Alignment.CenterStart,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                         .clickable { uriHandler.openUri(url) }
                         .padding(vertical = 4.dp)
                 ) {
@@ -908,7 +908,7 @@ fun PodcastPlayerCard(
                                         val chosen = selectedAnswers[questionIndex] == optionIndex
                                         val correct = optionIndex == question.correctIndex
                                         Surface(
-                                            shape = RoundedCornerShape(10.dp),
+                                            shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                                             color = when {
                                                 selectedAnswers[questionIndex] == null -> palette.elevatedSurface
                                                 correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
@@ -926,7 +926,7 @@ fun PodcastPlayerCard(
                                             ),
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(10.dp))
+                                                .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                                 .testTag("pilot_media_quiz_${questionIndex}_${optionIndex}")
                                                 .clickable {
                                                     if (selectedAnswers[questionIndex] == null) {
@@ -1036,7 +1036,7 @@ fun PodcastPlayerCard(
                 mission.checkOptions.forEachIndexed { index, option ->
                     val chosen = selected == index
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = when {
                             selected < 0 -> palette.elevatedSurface
                             index == mission.correctOptionIndex -> palette.tertiaryAccent.copy(alpha = 0.18f)
@@ -1054,7 +1054,7 @@ fun PodcastPlayerCard(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                             .clickable { selected = index }
                     ) {
                         Text(
@@ -1211,7 +1211,7 @@ fun PodcastPlayerCard(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                                 .background(
                                     if (isActiveCue) {
                                         palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
@@ -1229,7 +1229,7 @@ fun PodcastPlayerCard(
                                         contentAlignment = Alignment.Center,
                                         modifier = Modifier
                                             .heightIn(min = 48.dp)
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
                                             .background(
                                                 palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
                                             )
@@ -1249,7 +1249,7 @@ fun PodcastPlayerCard(
                                         contentAlignment = Alignment.TopCenter,
                                         modifier = Modifier
                                             .heightIn(min = 48.dp)
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
                                             .clickable(role = Role.Button) { playCueAt(start.toInt()) }
                                             .padding(horizontal = 4.dp, vertical = 3.dp)
                                     ) {
@@ -1549,7 +1549,7 @@ internal fun EditorialCoverPanel(
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
             .background(
                 Brush.verticalGradient(
                     listOf(
@@ -1842,6 +1842,7 @@ internal fun waveformBarSpan(heightPx: Float, amplitude: Float) =
 
 /** Static placeholder bar (no infinite animation, so tests and low-end devices stay idle). */
 @Composable
+// No token (28 Nov 2026): default 6.dp equals miniRadiusDp, but a Dp parameter default cannot read the palette.
 private fun SkeletonBar(fraction: Float, height: androidx.compose.ui.unit.Dp, radius: androidx.compose.ui.unit.Dp = 6.dp) {
     val palette = LocalVibePalette.current
     Column(

@@ -383,7 +383,7 @@ fun CoachHomeScreen(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                                 .clickable { openSubScreen("explore") }
                                 .padding(DsSpace.sm)
                                 .testTag("home_editorial_item")

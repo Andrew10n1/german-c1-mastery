@@ -204,7 +204,7 @@ fun StoryPlayerScreen(
             ) {
                 scenes.forEachIndexed { index, _ ->
                     Surface(
-                        shape = RoundedCornerShape(2.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp),
                         color = when {
                             index < pagerState.currentPage -> palette.primaryAccent
                             index == pagerState.currentPage -> palette.primaryAccent

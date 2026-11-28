@@ -310,14 +310,14 @@ private fun DebriefSkillBars(
                     modifier = Modifier
                         .weight(1f)
                         .height(6.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
                         .background(palette.primaryAccent.copy(alpha = 0.14f))
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(progress)
                             .height(6.dp)
-                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
                             .background(palette.primaryAccent)
                     )
                 }

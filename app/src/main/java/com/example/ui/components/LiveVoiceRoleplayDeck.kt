@@ -58,6 +58,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import com.example.ui.ds.DsShape
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.datastore.preferences.core.edit
@@ -171,7 +172,7 @@ fun LiveVoiceRoleplayDeck(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.imprintStageBg,
             border = BorderStroke(
                 width = if (isLive) 1.8.dp else 1.2.dp,
@@ -216,7 +217,7 @@ fun LiveVoiceRoleplayDeck(
 
                     if (liveController.interruptionCount > 0) {
                         Surface(
-                            shape = RoundedCornerShape(99.dp),
+                            shape = DsShape.pill,
                             color = palette.goldAccent.copy(alpha = 0.2f)
                         ) {
                             Text(
@@ -264,10 +265,10 @@ fun LiveVoiceRoleplayDeck(
                         Surface(
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(99.dp))
+                                .clip(DsShape.pill)
                                 .clickable { liveController.selectPersona(persona) }
                                 .testTag("live_persona_${persona.id}"),
-                            shape = RoundedCornerShape(99.dp),
+                            shape = DsShape.pill,
                             color = if (selected) palette.primaryAccent else palette.elevatedSurface,
                             border = BorderStroke(
                                 1.dp,
@@ -290,7 +291,7 @@ fun LiveVoiceRoleplayDeck(
 
                 // Active Persona Hook + Live Dual-Waveform Visualizer
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.imprintStageSurface,
                     border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
                 ) {
@@ -349,7 +350,7 @@ fun LiveVoiceRoleplayDeck(
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 recentTurns.forEach { turn ->
                                     Surface(
-                                        shape = RoundedCornerShape(12.dp),
+                                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                                         color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else palette.elevatedSurface,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
@@ -393,7 +394,7 @@ fun LiveVoiceRoleplayDeck(
                 // Surface direct Gemini API errors to the learner.
                 liveController.errorMessage?.let { msg ->
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                         color = palette.warningRed.copy(alpha = 0.14f),
                         border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
                     ) {
@@ -428,7 +429,7 @@ fun LiveVoiceRoleplayDeck(
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = primaryBtnColor),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
@@ -467,7 +468,7 @@ fun LiveVoiceRoleplayDeck(
                                     liveController.triggerPartnerInterruptionChallenge()
                                 }
                             },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                             border = BorderStroke(1.2.dp, palette.goldAccent),
                             modifier = Modifier
                                 .height(50.dp)

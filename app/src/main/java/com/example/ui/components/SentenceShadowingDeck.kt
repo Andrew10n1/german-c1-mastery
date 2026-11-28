@@ -66,6 +66,7 @@ import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.audio.rememberHybridC1AudioController
 import com.example.domain.model.TranscriptTurn
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlinx.coroutines.delay
@@ -207,7 +208,7 @@ fun SentenceShadowingDeck(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = palette.imprintStageSurface
                 ) {
                     Text(
@@ -266,7 +267,7 @@ fun SentenceShadowingDeck(
                                 else -> palette.imprintStageSubtext
                             }
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp),
                                 color = if (isHighlighted) palette.primaryAccent.copy(alpha = 0.22f) else Color.Transparent
                             ) {
                                 Text(
@@ -299,9 +300,9 @@ fun SentenceShadowingDeck(
                         val active = kotlin.math.abs(selectedSpeed - speed) < 0.03f
                         Surface(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(99.dp))
+                                .clip(DsShape.pill)
                                 .clickable { selectedSpeed = speed },
-                            shape = RoundedCornerShape(99.dp),
+                            shape = DsShape.pill,
                             color = if (active) palette.secondaryAccent else palette.imprintStageSurface,
                             border = BorderStroke(1.dp, if (active) palette.secondaryAccent else palette.borderStroke.copy(alpha = 0.4f))
                         ) {

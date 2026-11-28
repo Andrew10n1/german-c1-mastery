@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.example.audio.GermanPhonemeReport
 import com.example.audio.PhonemeStatus
 import com.example.audio.PhonemeWordFeedback
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -79,7 +80,7 @@ fun PhonemeFeedbackVisualCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag("phoneme_feedback_card"),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.2.dp, scoreColor.copy(alpha = 0.55f))
     ) {
@@ -158,7 +159,7 @@ fun PhonemeFeedbackVisualCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(99.dp),
+                    shape = DsShape.pill,
                     color = scoreColor.copy(alpha = 0.16f),
                     border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.55f))
                 ) {
@@ -188,12 +189,12 @@ fun PhonemeFeedbackVisualCard(
                         val isSelected = selectedWord == wf
                         Surface(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                 .clickable {
                                     selectedWord = wf
                                     onSpeakWord(wf.word)
                                 },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                             color = chipColor.copy(alpha = if (isSelected) 0.24f else 0.12f),
                             border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, chipColor.copy(alpha = if (isSelected) 0.95f else 0.45f))
                         ) {
@@ -231,7 +232,7 @@ fun PhonemeFeedbackVisualCard(
                         PhonemeStatus.UNASSESSED -> palette.textSecondary
                     }
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         color = palette.imprintStageBg,
                         border = BorderStroke(1.dp, chipColor.copy(alpha = 0.5f)),
                         modifier = Modifier
@@ -306,14 +307,14 @@ fun PhonemeFeedbackVisualCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(5.dp)
-                                .clip(RoundedCornerShape(99.dp))
+                                .clip(DsShape.pill)
                                 .background(palette.elevatedSurface)
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth(frac)
                                     .height(5.dp)
-                                    .clip(RoundedCornerShape(99.dp))
+                                    .clip(DsShape.pill)
                                     .background(col)
                             )
                         }

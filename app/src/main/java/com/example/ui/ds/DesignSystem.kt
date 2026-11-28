@@ -46,6 +46,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -115,6 +116,26 @@ object DsSpace {
     val sectionGap = 22.dp
     /** Gap between cards inside a section. */
     val cardGap = 10.dp
+}
+
+/**
+ * Shape tokens (28 Nov 2026).
+ *
+ * Fully-rounded ("pill") shape: one token for the 99dp / 999dp /
+ * percent-50 pill spellings previously scattered across the app
+ * (52 call sites). 99dp is the canonical value: identical rendering to
+ * 999dp on every pill in the app (all are far shorter than 198dp tall)
+ * and to percent-50 on the 48dp pills and 5dp dots that used it. The remaining radius literals have no token and stay
+ * literal with a dated comment at the site: 1dp (FocusStage bar), 4dp
+ * (SourceInsightVisual dot; VSLC dialogue-bubble square corners), 5dp
+ * top-only (DuInsights chart bars), 9dp (DuInsights stat cells), 26dp
+ * (LuxuryGlassSurface default). Draw-scope CornerRadius px values
+ * (FortschrittScreen, FocusImmersion, VisualMemoryCard,
+ * VisualStoryLearningComponents, VocabularyMaps) are raw-pixel canvas
+ * geometry, not dp shape tokens, and are also left as-is.
+ */
+object DsShape {
+    val pill: Shape = RoundedCornerShape(99.dp)
 }
 
 /** Semantic accent roles. Resolve against the active vibe palette. */

@@ -280,7 +280,7 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(24.dp))
+                    .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp))
                     .particleDrift(color = palette.goldAccent, count = 10, seed = activeBeatSeed)
                     .padding(12.dp)
             ) {

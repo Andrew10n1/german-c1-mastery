@@ -435,7 +435,7 @@ fun FocusCelebration(
                         }
                         .size(5.dp)
                         .alpha(fade)
-                        .clip(RoundedCornerShape(50))
+                        .clip(DsShape.pill)
                         .background(palette.accentFor(DsMood.PRIMARY))
                 )
             }
@@ -462,6 +462,7 @@ fun DsSkeletonLine(
     modifier: Modifier = Modifier,
     height: androidx.compose.ui.unit.Dp = 14.dp,
     widthFraction: Float = 1f,
+    // No token (28 Nov 2026): default 6.dp equals miniRadiusDp, but a Dp parameter default cannot read the palette.
     corner: androidx.compose.ui.unit.Dp = 6.dp
 ) {
     val palette = com.example.ui.theme.LocalVibePalette.current

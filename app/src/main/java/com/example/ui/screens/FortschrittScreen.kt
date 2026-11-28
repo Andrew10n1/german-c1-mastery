@@ -474,7 +474,7 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(12.dp))
+                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -492,7 +492,7 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(12.dp))
+                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {

@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -106,7 +107,7 @@ fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
     val colors: List<Color> = listOf(palette.primaryAccent, palette.secondaryAccent, palette.goldAccent, palette.tertiaryAccent, palette.primaryAccent)
     Surface(
         modifier = modifier.fillMaxWidth().testTag("source_genre_visual_${genre.name}"),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.2.dp, palette.borderStroke)
     ) {
@@ -124,7 +125,7 @@ fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(shape = RoundedCornerShape(99.dp), color = color.copy(alpha = 0.18f), border = BorderStroke(1.dp, color.copy(alpha = 0.6f))) {
+                    Surface(shape = DsShape.pill, color = color.copy(alpha = 0.18f), border = BorderStroke(1.dp, color.copy(alpha = 0.6f))) {
                         Text(
                             "${index + 1} · ${node.label}",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
@@ -143,7 +144,7 @@ fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 spec.connectors.forEach { c ->
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.elevatedSurface,
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {

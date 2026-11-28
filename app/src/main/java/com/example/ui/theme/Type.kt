@@ -59,6 +59,24 @@ val DsReadingBody = TextStyle(
     letterSpacing = 0.1.sp
 )
 
+/** Small reading body (28 Nov 2026): drill context / option text in SpeakHome, 14.sp/22.sp. */
+val DsReadingBodySmall = TextStyle(
+    fontFamily = SpectralReadingFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 14.sp,
+    lineHeight = 22.sp,
+    letterSpacing = 0.1.sp
+)
+
+/** Compact reading body (28 Nov 2026): card summary body in Explore / VisualSessionBeat, 15.sp/24.sp. */
+val DsReadingBodyCompact = TextStyle(
+    fontFamily = SpectralReadingFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 15.sp,
+    lineHeight = 24.sp,
+    letterSpacing = 0.1.sp
+)
+
 /**
  * Tabular monospace text style dedicated strictly to live timers, percentages & code metrics.
  */

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.C1VocabCard
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -53,7 +54,7 @@ fun VisualMemoryCard(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {
@@ -71,7 +72,7 @@ fun VisualMemoryCard(
                 )
                 if (card.isAiGenerated) {
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.goldAccent.copy(alpha = 0.16f),
                         border = BorderStroke(1.dp, palette.goldAccent.copy(alpha = 0.45f))
                     ) {
@@ -114,7 +115,7 @@ fun VisualMemoryCard(
             }
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = palette.imprintStageSurface,
                 border = BorderStroke(1.dp, palette.borderStroke)
             ) {
@@ -139,7 +140,7 @@ fun VisualMemoryCard(
                 if (showMeaning) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                         color = palette.elevatedSurface
                     ) {
                         Column(

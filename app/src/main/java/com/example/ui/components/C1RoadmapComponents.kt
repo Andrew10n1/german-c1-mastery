@@ -94,7 +94,7 @@ private fun RepoUnitPlinth(
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(
             width = if (isExpanded || isPinnedInCommander || item.isParetoVital20) 1.5.dp else 1.dp,
@@ -126,7 +126,7 @@ private fun RepoUnitPlinth(
                     overflow = TextOverflow.Ellipsis
                 )
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp),
                     color = palette.secondaryAccent.copy(alpha = 0.14f)
                 ) {
                     Text(

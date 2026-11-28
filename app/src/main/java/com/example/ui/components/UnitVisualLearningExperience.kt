@@ -78,7 +78,7 @@ fun UnitVisualLearningExperience(
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
             color = palette.cardSurface,
             border = BorderStroke(1.dp, palette.borderStroke)
         ) {
@@ -203,7 +203,7 @@ fun UnitVisualLearningExperience(
                 val check = deck.microCheck
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
                     color = palette.cardSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
                 ) {
@@ -294,7 +294,7 @@ private fun ContextComparison(
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {
@@ -305,8 +305,8 @@ private fun ContextComparison(
             phrases.forEachIndexed { index, phrase ->
                 val selected = choice == index
                 Surface(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable { onChoose(index) }.testTag("visual_comparison_$index"),
-                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { onChoose(index) }.testTag("visual_comparison_$index"),
+                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                     color = palette.elevatedSurface,
                     border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
                 ) {
@@ -317,7 +317,7 @@ private fun ContextComparison(
                 }
             }
             if (choice != -1) {
-                Surface(shape = RoundedCornerShape(14.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val targetLabel = if (targetIndex == 0) "A" else "B"
                         val avoidLabel = if (targetIndex == 0) "B" else "A"

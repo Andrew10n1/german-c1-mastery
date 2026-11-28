@@ -76,6 +76,7 @@ import com.example.domain.model.RegisterAlternative
 import com.example.domain.model.TranscriptTurn
 import com.example.domain.model.UnderstandableBaseline
 import com.example.domain.model.VisualSceneType
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.sin
@@ -146,7 +147,7 @@ fun VisualSituationStoryboardBanner(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.2.dp, palette.primaryAccent.copy(alpha = 0.5f))
     ) {
@@ -185,7 +186,7 @@ fun VisualSituationStoryboardBanner(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.primaryAccent
                     ) {
                         Text(
@@ -198,9 +199,9 @@ fun VisualSituationStoryboardBanner(
                     Surface(
                         modifier = Modifier
                             .defaultMinSize(minHeight = 48.dp)
-                            .clip(RoundedCornerShape(99.dp))
+                            .clip(DsShape.pill)
                             .clickable { showDetailText = !showDetailText },
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.imprintStageBg.copy(alpha = 0.78f),
                         border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
                     ) {
@@ -262,9 +263,9 @@ fun VisualSituationStoryboardBanner(
                         modifier = Modifier
                             .weight(1.45f)
                             .defaultMinSize(minHeight = 48.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                             .clickable { onTogglePlay() },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         color = playBg
                     ) {
                         Row(
@@ -323,9 +324,9 @@ fun VisualSituationStoryboardBanner(
                     Surface(
                         modifier = Modifier
                             .defaultMinSize(minHeight = 48.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                             .clickable { onToggleSpeed() },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         color = palette.elevatedSurface.copy(alpha = 0.10f),
                         border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.6f))
                     ) {
@@ -352,7 +353,7 @@ fun VisualSituationStoryboardBanner(
 
                 AnimatedVisibility(visible = showDetailText) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                         color = palette.elevatedSurface.copy(alpha = 0.08f)
                     ) {
                         Text(
@@ -409,11 +410,12 @@ fun VisualComicDialogueStage(
                         .weight(1f, fill = false)
                         .heightIn(min = 48.dp)
                         .clip(
+                            // No token for the 4.dp corners (28 Nov 2026): the square corner is this dialogue bubble's deliberate asymmetry; the 18.dp sides use optionRadiusDp.
                             RoundedCornerShape(
-                                topStart = 18.dp,
-                                topEnd = 18.dp,
-                                bottomStart = if (alignRight) 18.dp else 4.dp,
-                                bottomEnd = if (alignRight) 4.dp else 18.dp
+                                topStart = vibePalette.visualStyle.optionRadiusDp.dp,
+                                topEnd = vibePalette.visualStyle.optionRadiusDp.dp,
+                                bottomStart = if (alignRight) vibePalette.visualStyle.optionRadiusDp.dp else 4.dp,
+                                bottomEnd = if (alignRight) 4.dp else vibePalette.visualStyle.optionRadiusDp.dp
                             )
                         )
                         .clickable { onSpeakLine(turn.line) },
@@ -435,7 +437,7 @@ fun VisualComicDialogueStage(
                             )
                             if (turn.cue.isNotBlank()) {
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(vibePalette.visualStyle.miniRadiusDp.dp),
                                     color = color.copy(alpha = 0.16f)
                                 ) {
                                     Text(
@@ -522,7 +524,7 @@ fun InteractiveRegisterSpectrumDial(
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.5.dp, palette.tertiaryAccent.copy(alpha = 0.55f))
     ) {
@@ -583,9 +585,9 @@ fun InteractiveRegisterSpectrumDial(
                     Surface(
                         modifier = Modifier
                             .defaultMinSize(minHeight = 48.dp)
-                            .clip(RoundedCornerShape(99.dp))
+                            .clip(DsShape.pill)
                             .clickable { selectedStop = idx },
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = if (active) chipColor else chipColor.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, chipColor.copy(alpha = 0.55f))
                     ) {
@@ -613,9 +615,9 @@ fun InteractiveRegisterSpectrumDial(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
                         .clickable { onSpeakPhrase(phrase) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                     color = palette.imprintStageBg
                 ) {
                     Column(
@@ -631,7 +633,7 @@ fun InteractiveRegisterSpectrumDial(
                                 val isSignal = !isBase && clean in signalTokens
                                 if (isSignal) {
                                     Surface(
-                                        shape = RoundedCornerShape(6.dp),
+                                        shape = RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp),
                                         color = accent.copy(alpha = 0.28f),
                                         border = BorderStroke(1.dp, accent)
                                     ) {
@@ -715,7 +717,7 @@ fun VisualChunkBlueprintBoard(
         val palette = LocalVibePalette.current
         // 1. Interactive 3-Slot Sentence Architecture Diagram
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
             color = palette.imprintStageBg,
             border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.5f))
         ) {
@@ -767,7 +769,7 @@ fun VisualChunkBlueprintBoard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                         .clickable { if (activeExpr.isNotBlank()) onSpeakChunk(activeExpr) },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -788,9 +790,9 @@ fun VisualChunkBlueprintBoard(
                         Surface(
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(99.dp))
+                                .clip(DsShape.pill)
                                 .clickable { onSpeakChunk(col.substringBefore("(").trim()) },
-                            shape = RoundedCornerShape(99.dp),
+                            shape = DsShape.pill,
                             color = palette.elevatedSurface,
                             border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.45f))
                         ) {
@@ -815,7 +817,7 @@ fun VisualChunkBlueprintBoard(
         // 2. Interactive Modal-Particle Tone Equalizer
         val (pName, meters, pCue) = particles[selectedParticleIdx]
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
             color = palette.cardSurface,
             border = BorderStroke(1.dp, palette.borderStroke)
         ) {
@@ -839,12 +841,12 @@ fun VisualChunkBlueprintBoard(
                         Surface(
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(99.dp))
+                                .clip(DsShape.pill)
                                 .clickable {
                                     selectedParticleIdx = idx
                                     onSpeakChunk(item.first.substringBefore(" "))
                                 },
-                            shape = RoundedCornerShape(99.dp),
+                            shape = DsShape.pill,
                             color = if (active) palette.primaryAccent else palette.primaryAccent.copy(alpha = 0.12f)
                         ) {
                             Box(
@@ -878,7 +880,7 @@ fun VisualChunkBlueprintBoard(
                     ) {
                         grammarPatterns.forEach { gp ->
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                                 color = palette.goldAccent.copy(alpha = 0.14f)
                             ) {
                                 Text(
@@ -900,7 +902,7 @@ fun VisualChunkBlueprintBoard(
 private fun BlueprintBlock(tag: String, text: String, accent: Color, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = accent.copy(alpha = 0.18f),
         border = BorderStroke(1.dp, accent)
     ) {
@@ -941,7 +943,7 @@ private fun ToneBarRow(label: String, fraction: Float, color: Color) {
             modifier = Modifier
                 .weight(1f)
                 .height(7.dp)
-                .clip(RoundedCornerShape(99.dp))
+                .clip(DsShape.pill)
         )
     }
 }
@@ -971,7 +973,7 @@ fun VisualStoryMapFlow(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.dp, accent.copy(alpha = 0.45f))
     ) {
@@ -993,7 +995,7 @@ fun VisualStoryMapFlow(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                         .clickable { showRaw = !showRaw }
                         .padding(horizontal = 8.dp)
                 ) {
@@ -1040,7 +1042,7 @@ fun VisualStoryMapFlow(
                         }
                         Surface(
                             modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                             color = c.copy(alpha = 0.09f),
                             border = BorderStroke(1.dp, c.copy(alpha = 0.35f))
                         ) {
@@ -1078,7 +1080,7 @@ fun VisualMediationFunnelCard(
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.55f))
     ) {
@@ -1119,7 +1121,7 @@ fun VisualMediationFunnelCard(
             ) {
                 pitfalls.forEach { pit ->
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.warningRed.copy(alpha = 0.2f),
                         border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.6f))
                     ) {
@@ -1155,7 +1157,7 @@ fun InteractiveTacticalPitchCanvas(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.5.dp, palette.tertiaryAccent)
     ) {
@@ -1182,7 +1184,7 @@ fun InteractiveTacticalPitchCanvas(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(126.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                     .background(palette.imprintStageSurface)
             ) {
                 val w = size.width

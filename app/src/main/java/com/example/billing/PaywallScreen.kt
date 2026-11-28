@@ -60,7 +60,7 @@ fun PaywallScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
                 .auroraWash(base = palette.canvasBg, accent = palette.goldAccent)
                 .edgeVignette()
                 .padding(20.dp),
@@ -95,7 +95,7 @@ fun PaywallScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
                     .background(palette.cardSurface)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
@@ -116,12 +116,12 @@ fun PaywallScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
                         .background(palette.cardSurface.copy(alpha = 0.85f))
                         .border(
                             1.dp,
                             palette.primaryAccent.copy(alpha = 0.25f),
-                            RoundedCornerShape(16.dp)
+                            RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp)
                         )
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)

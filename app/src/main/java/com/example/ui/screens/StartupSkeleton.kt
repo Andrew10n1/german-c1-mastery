@@ -46,6 +46,7 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier) {
     val pulse = if (reducedMotion) 0.7f else animatedPulse
 
     @Composable
+    // No token (28 Nov 2026): default 8.dp equals smallRadiusDp, but a Dp parameter default cannot read the palette.
     fun Bar(fraction: Float, height: Dp, radius: Dp = 8.dp) {
         Box(
             modifier = Modifier

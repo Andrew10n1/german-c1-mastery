@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.GrammarRole
 import com.example.ui.components.grammarRoleColor
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalReducedMotion
@@ -304,7 +305,7 @@ private fun DiagramClauseBlock(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(99.dp),
+                shape = DsShape.pill,
                 color = palette.primaryAccent.copy(alpha = 0.16f),
                 border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.5f))
             ) {
@@ -396,7 +397,7 @@ private fun DiagramWordFlow(
                 }
                 if (isConjunction) {
                     Surface(
-                        shape = RoundedCornerShape(99.dp),
+                        shape = DsShape.pill,
                         color = palette.primaryAccent,
                         border = BorderStroke(1.dp, palette.primaryAccent)
                     ) {
@@ -462,7 +463,7 @@ fun GrammarRoleKey(
         roles.forEach { role ->
             val color = grammarRoleColor(role)
             Surface(
-                shape = RoundedCornerShape(99.dp),
+                shape = DsShape.pill,
                 color = palette.elevatedSurface,
                 border = BorderStroke(1.dp, color.copy(alpha = 0.6f))
             ) {
@@ -476,7 +477,7 @@ fun GrammarRoleKey(
                     Box(
                         modifier = Modifier
                             .size(8.dp)
-                            .background(color, RoundedCornerShape(99.dp))
+                            .background(color, DsShape.pill)
                     )
                     Text(
                         text = role.labelDe,
@@ -552,7 +553,7 @@ fun ClauseStructure(
 private fun MarkerChip(label: String, color: Color, filled: Boolean, testTag: String) {
     val palette = LocalVibePalette.current
     Surface(
-        shape = RoundedCornerShape(99.dp),
+        shape = DsShape.pill,
         color = if (filled) color.copy(alpha = 0.18f) else palette.elevatedSurface,
         border = BorderStroke(if (filled) 1.5.dp else 1.dp, color)
     ) {
@@ -661,7 +662,7 @@ fun TransformationCompare(
 
             if (pair.changeSummary.isNotEmpty()) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                     color = palette.primaryAccent.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
                 ) {
@@ -701,7 +702,7 @@ private fun AnnotatedSentenceLine(
             val roleColor = grammarRoleColor(word.role)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
                     color = if (changed) highlightColor else Color.Transparent,
                     border = if (changed) BorderStroke(1.5.dp, palette.primaryAccent) else null
                 ) {

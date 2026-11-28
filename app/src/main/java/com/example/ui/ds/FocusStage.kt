@@ -97,14 +97,14 @@ fun DsPhaseRibbon(
                     modifier = Modifier
                         .weight(1f)
                         .height(3.dp)
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                         .background(palette.primaryAccent.copy(alpha = 0.14f))
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(fillProgress)
                             .height(3.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                             .background(segmentColor)
                     )
                 }
@@ -153,6 +153,7 @@ fun DsAmberAnnotation(
             modifier = Modifier
                 .width(2.dp)
                 .height(40.dp)
+                // No radius token (28 Nov 2026): 1.dp is this 40dp bar's near-square edge, not a scale step.
                 .clip(RoundedCornerShape(1.dp))
                 .background(palette.primaryAccent)
         )

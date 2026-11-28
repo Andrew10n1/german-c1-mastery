@@ -202,7 +202,7 @@ fun SpeakingTurnIndicator(
             val isCurrent = stage == currentStage
             val isPast = conversationStages().indexOf(stage) < conversationStages().indexOf(currentStage)
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = when {
                     isCurrent -> palette.primaryAccent.copy(alpha = 0.16f)
                     isPast -> palette.elevatedSurface

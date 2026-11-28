@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
 
 /**
@@ -78,6 +79,7 @@ fun ImageCredit(
     Text(
         text = credit,
         style = MaterialTheme.typography.labelSmall.copy(
+            // No type token (28 Nov 2026): 8.sp compact credit is a single use, below labelSmall (10.5.sp).
             fontSize = if (compact) 8.sp else MaterialTheme.typography.labelSmall.fontSize
         ),
         color = if (onPhoto) Color.White.copy(alpha = 0.92f) else palette.textSecondary,
@@ -86,7 +88,7 @@ fun ImageCredit(
         modifier = modifier
             .background(
                 color = if (onPhoto) Color.Black.copy(alpha = 0.60f) else Color.Transparent,
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp)
             )
             .padding(horizontal = if (compact) 4.dp else 6.dp, vertical = if (compact) 2.dp else 3.dp)
     )
@@ -102,6 +104,7 @@ fun DsPhotoThumb(
     contentDescription: String,
     modifier: Modifier = Modifier,
     height: Dp = 96.dp,
+    // No token (28 Nov 2026): default equals tileRadiusDp (10.dp) but a Dp parameter default cannot read the palette.
     corner: Dp = 10.dp
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -185,7 +188,7 @@ fun DomainHeroBand(
                     .padding(12.dp)
                     .background(
                         color = heroPalette.primaryAccent,
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp)
+                        shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )

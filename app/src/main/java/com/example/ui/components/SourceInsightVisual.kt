@@ -80,6 +80,7 @@ private fun SourceInsightNodeRow(node: SourceInsightNode) {
         Box(
             modifier = Modifier
                 .size(8.dp)
+                // No radius token (28 Nov 2026): 4.dp is half of the 8dp dot; derived from its size, not a scale step.
                 .clip(RoundedCornerShape(4.dp))
                 .background(palette.primaryAccent.copy(alpha = 0.65f))
         )

@@ -1669,6 +1669,15 @@ class DiagnosticController(
             .map { it.unitId.removePrefix("media_") }
             .toSet()
 
+        // Durable discussion progression (completion run; MASTER-SPEC §19):
+        // skip topics the learner already completed (stored discussion turns,
+        // Room v25) so the generator rotates past them. A failed read keeps
+        // the previous behaviour (empty completed set) instead of failing
+        // the whole daily-plan build.
+        val completedDiscussionTopicIds = runCatching {
+            dao.getDiscussionTurnsOnce().completedDiscussionTopicIds()
+        }.getOrDefault(emptySet())
+
         val stintPlan = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
@@ -1710,7 +1719,8 @@ class DiagnosticController(
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
                 config.dailyGoalMinutes, learningObservations
             ),
-            evpmMultipliers = evpmCalibration.multipliersByBeatType
+            evpmMultipliers = evpmCalibration.multipliersByBeatType,
+            completedDiscussionTopicIds = completedDiscussionTopicIds
         )
 
         // Persist each beat's predicted EVPM so a later plan build can score the

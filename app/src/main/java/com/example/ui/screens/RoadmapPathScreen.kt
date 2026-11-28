@@ -192,7 +192,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
             stage.units.forEach { unit ->
                 val done = unit.completedStepsCount >= UNIT_STEPS_TOTAL
                 Surface(
-                    shape = RoundedCornerShape(3.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp),
                     color = if (done) palette.primaryAccent else palette.elevatedSurface,
                     modifier = Modifier.weight(1f).height(6.dp)
                 ) {}

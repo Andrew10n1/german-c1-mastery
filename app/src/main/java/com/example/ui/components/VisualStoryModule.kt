@@ -73,14 +73,14 @@ fun VisualStoryModule(
     ).value
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.5f))
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(sceneType.displayName, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
             Text(title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-            Surface(modifier = Modifier.fillMaxWidth().height(150.dp), shape = RoundedCornerShape(16.dp), color = palette.cardSurface) {
+            Surface(modifier = Modifier.fillMaxWidth().height(150.dp), shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp), color = palette.cardSurface) {
                 Canvas(modifier = Modifier.fillMaxWidth().height(150.dp).padding(12.dp)) {
                     val count = visualMetaphor.steps.size.coerceAtLeast(1)
                     val xStep = size.width / (count + 1).toFloat()
@@ -94,7 +94,7 @@ fun VisualStoryModule(
                 }
             }
             visualMetaphor.steps.forEachIndexed { index, step ->
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = pillarColor.copy(alpha = 0.07f), border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.18f))) {
+                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = pillarColor.copy(alpha = 0.07f), border = BorderStroke(1.dp, pillarColor.copy(alpha = 0.18f))) {
                     Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Surface(shape = CircleShape, color = pillarColor, modifier = Modifier.size(28.dp)) {
                             Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = contentColorOnAccent(pillarColor), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)) }
@@ -107,14 +107,14 @@ fun VisualStoryModule(
                 }
             }
             beforeAfter?.let {
-                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = palette.tertiaryAccent.copy(alpha = 0.08f)) {
+                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.tertiaryAccent.copy(alpha = 0.08f)) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("Vorher: ${it.before}", style = MaterialTheme.typography.bodySmall, color = palette.imprintStageText)
                         Text("Nachher: ${it.after}", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
                     }
                 }
             }
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = pillarColor.copy(alpha = 0.1f)) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = pillarColor.copy(alpha = 0.1f)) {
                 Text(keyInsight, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.imprintStageText)
             }
             Button(

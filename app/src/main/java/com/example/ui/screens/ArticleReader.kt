@@ -65,6 +65,7 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -181,7 +182,7 @@ private fun ArticleOpeningStage(
                 modifier = Modifier
                     .background(
                         color = palette.primaryAccent,
-                        shape = RoundedCornerShape(999.dp)
+                        shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )
@@ -753,7 +754,7 @@ fun ArticleReaderOverlay(
                                             modifier = Modifier
                                                 .padding(top = 8.dp)
                                                 .size(width = 3.dp, height = 44.dp)
-                                                .background(accent.copy(alpha = 0.5f), RoundedCornerShape(2.dp))
+                                                .background(accent.copy(alpha = 0.5f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                                         )
                                         TappableGermanText(
                                             text = paragraph,

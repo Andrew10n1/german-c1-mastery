@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.GrammarRole
 import com.example.ui.components.grammarRoleColor
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 
@@ -208,7 +209,7 @@ fun SentenceBuilder(
             ) {
                 if (selected.isEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = palette.elevatedSurface,
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
@@ -245,7 +246,7 @@ fun SentenceBuilder(
                 // Empty slot placeholders, so the target length stays visible.
                 repeat(puzzle.words.size - selected.size) { emptyIndex ->
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = Color.Transparent,
                         border = BorderStroke(1.dp, palette.borderStroke)
                     ) {
@@ -357,7 +358,7 @@ fun SentenceBuilder(
             if (checked && !completed) {
                 val wrongCount = slotCorrect.count { !it }
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                     color = palette.warningRed.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
                 ) {
@@ -389,7 +390,7 @@ fun SentenceBuilder(
             // --- Completion state. ---
             if (completed) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                     color = palette.tertiaryAccent.copy(alpha = 0.12f),
                     border = BorderStroke(1.5.dp, palette.tertiaryAccent)
                 ) {
@@ -457,7 +458,7 @@ private fun SlotChip(
                 contentDescription = contentDescription
                 role = Role.Button
             },
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
         color = palette.elevatedSurface,
         border = BorderStroke(if (state == SlotState.NEUTRAL) 1.dp else 1.5.dp, borderColor)
     ) {
@@ -498,7 +499,7 @@ private fun PoolChip(
                 contentDescription = contentDescription
                 role = Role.Button
             },
-        shape = RoundedCornerShape(99.dp),
+        shape = DsShape.pill,
         color = palette.primaryAccent.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.5f))
     ) {

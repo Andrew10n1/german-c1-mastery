@@ -431,7 +431,7 @@ fun SpeakSceneContent(
         )
         TappableStoryText(text = scene.targetSentence, onWordTapped = onWordTapped)
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
             color = palette.elevatedSurface,
             onClick = onListenAgain
         ) {
@@ -464,7 +464,7 @@ fun SpeakSceneContent(
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 words.forEach { verdict ->
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                         color = (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.12f),
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -532,7 +532,7 @@ fun BranchSceneContent(
         )
         scene.options.forEach { option ->
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
                 color = if (chosen?.id == option.id) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
                 onClick = { chosen = option; ownFeedback = null },
                 modifier = Modifier.fillMaxWidth().testTag("story_branch_option_${option.id}")

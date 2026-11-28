@@ -165,7 +165,7 @@ fun WordMeaningSheet(
                             modifier = Modifier
                                 .width(3.dp)
                                 .height(14.dp)
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                                 .background(palette.accentFor(DsMood.PRIMARY))
                         )
                         Text(
@@ -182,7 +182,7 @@ fun WordMeaningSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(84.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                             .background(palette.elevatedSurface.copy(alpha = alpha))
                     )
                     Row(
@@ -224,7 +224,7 @@ fun WordMeaningSheet(
                             modifier = Modifier
                                 .width(3.dp)
                                 .height(14.dp)
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                                 .background(palette.accentFor(DsMood.PRIMARY))
                         )
                         Text(
@@ -277,7 +277,7 @@ fun WordMeaningSheet(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                             .background(palette.elevatedSurface)
                             .padding(DsSpace.md)
                     ) {

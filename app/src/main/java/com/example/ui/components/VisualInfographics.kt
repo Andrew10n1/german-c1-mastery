@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PillarDiagnosticSnapshot
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualDiagramType
+import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.PI
@@ -322,13 +323,13 @@ private fun ConcessionContrastDiagram(expectation: String, reality: String) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // 1 + 2: expectation and conflicting reality, side by side.
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            Surface(shape = RoundedCornerShape(14.dp), color = palette.secondaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
+            Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.secondaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("ERWARTUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.secondaryAccent)
                     Text(expectation, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                 }
             }
-            Surface(shape = RoundedCornerShape(14.dp), color = palette.warningRed.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
+            Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.warningRed.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)), modifier = Modifier.weight(1f)) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("ABER: REALITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
                     Text(reality, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
@@ -346,7 +347,7 @@ private fun ConcessionContrastDiagram(expectation: String, reality: String) {
             }
         }
 
-        Surface(shape = RoundedCornerShape(14.dp), color = palette.primaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))) {
+        Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.primaryAccent.copy(alpha = 0.10f), border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))) {
             Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("DIE BEZIEHUNG: EINRÄUMEN, NICHT WIDERSPRECHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                 Text(
@@ -399,7 +400,7 @@ private fun NominalTransformDiagram(before: String, after: String) {    val pale
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // B2 Verbal Block
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
             color = palette.warningRed.copy(alpha = 0.10f),
             border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f))
         ) {
@@ -427,7 +428,7 @@ private fun NominalTransformDiagram(before: String, after: String) {    val pale
                 )
             }
             Surface(
-                shape = RoundedCornerShape(99.dp),
+                shape = DsShape.pill,
                 color = palette.secondaryAccent,
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -442,7 +443,7 @@ private fun NominalTransformDiagram(before: String, after: String) {    val pale
 
         // C1 Nominal Block
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
             color = palette.tertiaryAccent.copy(alpha = 0.12f),
             border = BorderStroke(1.2.dp, palette.tertiaryAccent.copy(alpha = 0.5f))
         ) {
@@ -489,7 +490,7 @@ private fun SentenceBracketArchDiagram(rule: String) {
         }
         if (rule.isNotBlank()) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                 color = palette.primaryAccent.copy(alpha = 0.12f),
                 border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
             ) {
@@ -509,7 +510,7 @@ private fun BracketNode(label: String, color: Color, modifier: Modifier = Modifi
     val palette = LocalVibePalette.current
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
         color = color.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.5f))
     ) {
@@ -585,7 +586,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
             BracketNode("Nomen", palette.tertiaryAccent, Modifier.weight(0.9f))
         }
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
             color = palette.elevatedSurface
         ) {
             Row(
@@ -643,9 +644,9 @@ private fun ModalParticleMatrixDiagram(highlightRule: String) {
         modifier = Modifier
             .fillMaxWidth()
             .height(140.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
             .background(palette.elevatedSurface)
-            .border(1.dp, palette.borderStroke, RoundedCornerShape(14.dp))
+            .border(1.dp, palette.borderStroke, RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawLine(
@@ -672,7 +673,7 @@ private fun ModalParticleMatrixDiagram(highlightRule: String) {
 private fun MatrixNode(label: String, color: Color, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(99.dp),
+        shape = DsShape.pill,
         color = color.copy(alpha = 0.16f),
         border = BorderStroke(1.dp, color)
     ) {
@@ -705,7 +706,7 @@ private fun PyramidTier(label: String, color: Color, widthFraction: Float) {
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier.fillMaxWidth(widthFraction),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
         color = color.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.5f))
     ) {
@@ -730,7 +731,7 @@ private fun CollocationNetworkDiagram() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
             color = palette.goldAccent.copy(alpha = 0.14f),
             border = BorderStroke(1.5.dp, palette.goldAccent),
             modifier = Modifier.weight(1f)

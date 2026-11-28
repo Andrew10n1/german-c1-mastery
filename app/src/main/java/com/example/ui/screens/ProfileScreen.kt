@@ -67,6 +67,7 @@ import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
 import com.example.ui.components.DsTopicInterestCard
 import com.example.diagnostics.CrashCapture
@@ -280,7 +281,7 @@ fun ProfileScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .clickable { onThemeIconEnabledChange(!themeIconEnabled) }
                     .testTag("theme_icon_toggle_row")
                     .padding(vertical = DsSpace.xs),
@@ -1061,7 +1062,7 @@ private fun SavedWordsCard(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                                 .clickable { onRemove(item.word.id) }
                                 .padding(horizontal = DsSpace.sm)
                         ) {
@@ -1077,7 +1078,7 @@ private fun SavedWordsCard(
                             contentAlignment = Alignment.CenterStart,
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                                 .clickable { expanded = !expanded }
                                 .padding(horizontal = DsSpace.xs)
                         ) {
@@ -1091,7 +1092,7 @@ private fun SavedWordsCard(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                     .background(palette.elevatedSurface)
                                     .padding(DsSpace.sm),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1132,8 +1133,8 @@ private fun SavedWordsCard(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
-                                        .clip(RoundedCornerShape(50))
-                                        .border(1.dp, palette.borderStroke, RoundedCornerShape(50))
+                                        .clip(DsShape.pill)
+                                        .border(1.dp, palette.borderStroke, DsShape.pill)
                                         .clickable { onReview(item.word.id, quality) }
                                         .padding(horizontal = DsSpace.md, vertical = DsSpace.xs)
                                 ) {
@@ -1171,12 +1172,12 @@ private fun StylePill(
     Row(
         modifier = Modifier
             .testTag("style_pill_${style.id}")
-            .clip(RoundedCornerShape(50))
+            .clip(DsShape.pill)
             .background(if (selected) palette.elevatedSurface else Color.Transparent)
             .border(
                 width = 1.dp,
                 color = if (selected) dotColor else palette.borderStroke,
-                shape = RoundedCornerShape(50)
+                shape = DsShape.pill
             )
             .clickable(onClick = onClick)
             .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),

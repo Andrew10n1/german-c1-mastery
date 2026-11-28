@@ -109,7 +109,7 @@ fun ImprintMentalModelCanvas(
     }
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.imprintStageBg,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {
@@ -131,7 +131,7 @@ fun ImprintMentalModelCanvas(
                 val highlighted = index == highlightIndex
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                     color = palette.imprintStageSurface,
                     border = BorderStroke(if (highlighted) 2.dp else 1.dp, if (highlighted) accent else palette.borderStroke)
                 ) {
@@ -202,7 +202,7 @@ fun InteractiveClauseSnapCard(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.5.dp, if (isSolved) palette.tertiaryAccent else palette.borderStroke)
     ) {
@@ -238,7 +238,7 @@ fun InteractiveClauseSnapCard(
 
             // Constructed Sentence Tray
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = palette.elevatedSurface.copy(alpha = 0.72f),
                 border = BorderStroke(1.dp, palette.borderStroke),
                 modifier = Modifier.fillMaxWidth()
@@ -260,12 +260,12 @@ fun InteractiveClauseSnapCard(
                             Surface(
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                     .clickable {
                                         checked = false
                                         selectedIndices.remove(tileIdx)
                                     },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                                 color = palette.primaryAccent
                             ) {
                                 Box(
@@ -295,13 +295,13 @@ fun InteractiveClauseSnapCard(
                     Surface(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                             .clickable(enabled = !used) {
                                 checked = false
                                 selectedIndices.add(idx)
                             }
                             .testTag("puzzle_tile_$idx"),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
                         else palette.cardSurface,
                         border = BorderStroke(
@@ -424,7 +424,7 @@ fun SentenceSurgeryVisualCard(
     val stepLink = surgery.stepSpanLinks.getOrNull(selectedStep)
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
         border = BorderStroke(1.dp, palette.borderStroke)
     ) {

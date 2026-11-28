@@ -37,6 +37,7 @@ fun TopicImageWithCredit(
     creditDe: String?,
     creditUrl: String?,
     imageModifier: Modifier = Modifier,
+    // No token (28 Nov 2026): default equals chipRadiusDp (14.dp) but a Dp parameter default cannot read the palette; the shape use itself is already parameterised.
     cornerRadius: Dp = 14.dp,
     contentDescription: String? = null,
     fallback: (@Composable () -> Unit)? = null

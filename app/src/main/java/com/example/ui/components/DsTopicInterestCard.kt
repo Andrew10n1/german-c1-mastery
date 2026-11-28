@@ -71,7 +71,7 @@ fun DsTopicInterestCard(
 ) {
     val imageRes = topicImages[topic] ?: R.drawable.topic_gesellschaft
     val interaction = remember { MutableInteractionSource() }
-    val corner = RoundedCornerShape(14.dp)
+    val corner = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)
     val borderColor = if (selected) palette.primaryAccent else palette.borderStroke
 
     Column(

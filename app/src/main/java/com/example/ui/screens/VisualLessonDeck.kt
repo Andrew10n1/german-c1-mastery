@@ -151,7 +151,7 @@ fun VisualLessonDeck(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             steps.indices.forEach { i ->
                 Box(
-                    Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
+                    Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                         .background(if (i <= index) palette.primaryAccent else palette.borderStroke)
                 )
             }
@@ -258,7 +258,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
         }
     }
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
         color = palette.primaryAccent.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
     ) {
@@ -277,7 +277,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
 private fun WordTile(word: String, color: Color) {
     val palette = LocalVibePalette.current
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
         color = color.copy(alpha = 0.16f),
         border = BorderStroke(1.2.dp, color.copy(alpha = 0.7f))
     ) {
@@ -296,7 +296,7 @@ private fun ExampleStage(slide: VisualSlide) {
     val key = slide.highlightRule.substringBefore("+").trim()
     Text("Im Satz", style = DsArticleTitle, color = palette.textPrimary)
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = palette.elevatedSurface,
         border = BorderStroke(1.dp, palette.borderStroke),
         modifier = Modifier.fillMaxWidth()
@@ -320,7 +320,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
     Text("Achtung, Falle", style = DsArticleTitle, color = palette.textPrimary)
     if (!shown) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
             color = palette.warningRed.copy(alpha = 0.1f),
             border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)),
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
