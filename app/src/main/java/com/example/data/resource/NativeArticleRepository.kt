@@ -72,8 +72,16 @@ object NativeArticleRepository {
             ?: error("Kein vollständig lesbarer Artikeltext erkannt. Bitte die Originalseite öffnen.")
         val safe = article.replace(Regex("<(script|style|nav|aside|header|footer|form)\\b[^>]*>.*?</\\1>",
             setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)), "")
+        // h2/h3 survive extraction as "## "-marked paragraphs: the only
+        // heading signal the flat NativeArticle.text carries. h1 stays a
+        // plain block (it is the title, rendered as the lede); li stays a
+        // plain block. The ld+json articleBody path has no heading markup,
+        // so those texts rely on the reader-side heuristic instead.
         val blocks = Regex("<(p|h[1-3]|li)\\b[^>]*>(.*?)</\\1>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-            .findAll(safe).map { cleanText(it.groupValues[2]) }.filter { it.isNotBlank() }.toList()
+            .findAll(safe).map {
+                val clean = cleanText(it.groupValues[2])
+                if (it.groupValues[1].lowercase() in setOf("h2", "h3") && clean.isNotBlank()) "## $clean" else clean
+            }.filter { it.isNotBlank() }.toList()
         val text = blocks.joinToString("\n\n")
         require(text.length >= 300) { "Zu wenig öffentlich lesbarer Artikeltext. Bitte die Originalseite öffnen." }
         require(!text.contains(Regex("(jetzt abonnieren|zum weiterlesen.*anmelden|nur für abonnenten)", RegexOption.IGNORE_CASE))) {

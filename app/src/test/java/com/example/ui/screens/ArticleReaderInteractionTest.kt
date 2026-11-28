@@ -366,6 +366,37 @@ class ArticleReaderInteractionTest {
         }
     }
 
+    @Test
+    fun markedHeading_rendersAsSubhead_notBodyParagraph() {
+        val text = "Erwachsene lernen Sprachen anders als Kinder.\n\n" +
+            "## Methodische Fortschritte\n\n" +
+            "Zweiter Absatz mit klaren Wörtern und Satzbau."
+        render(ArticleReaderUiState.Ready(article(text = text), resource()))
+        compose.onNodeWithTag("article_section_heading_0").assertExists()
+        compose.onNodeWithText("Methodische Fortschritte").assertExists()
+        compose.onNodeWithText("## Methodische Fortschritte").assertDoesNotExist()
+        compose.onNodeWithTag("article_body_paragraph_0").assertDoesNotExist()
+        compose.onNodeWithTag("article_body_paragraph_1").assertExists()
+    }
+
+    @Test
+    fun heuristicHeading_shortStandaloneLine_rendersAsSubhead() {
+        val text = "Erwachsene lernen Sprachen anders als Kinder.\n\n" +
+            "Das Wichtigste in Kürze\n\n" +
+            "Zweiter Absatz mit klaren Wörtern und Satzbau."
+        render(ArticleReaderUiState.Ready(article(text = text), resource()))
+        compose.onNodeWithTag("article_section_heading_0").assertExists()
+        compose.onNodeWithText("Das Wichtigste in Kürze").assertExists()
+        compose.onNodeWithTag("article_body_paragraph_1").assertExists()
+    }
+
+    @Test
+    fun ordinaryParagraphs_areNotPromotedToHeadings() {
+        render(ready())
+        compose.onNodeWithTag("article_section_heading_0").assertDoesNotExist()
+        compose.onNodeWithTag("article_body_paragraph_0").assertExists()
+    }
+
     private companion object {
         const val SHORT_TEXT = "Erwachsene lernen Sprachen anders als Kinder.\n\n" +
             "Zweiter Absatz mit klaren Wörtern und Satzbau."

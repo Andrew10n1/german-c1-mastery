@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -145,15 +146,17 @@ private fun ArticleOpeningStage(
                 modifier = Modifier.matchParentSize()
             )
         }
-        // Light falls off toward the page: the headline sits in the calm end.
+        // Scrim: a 0.55 floor rising to opaque at the bottom, so the title and
+        // credit rows sit on strong scrim; the amber kicker rides an opaque pill
+        // below instead of the photo.
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
                         0f to palette.canvasBg.copy(alpha = 0.55f),
-                        0.28f to Color.Transparent,
-                        0.52f to Color.Transparent,
+                        0.30f to palette.canvasBg.copy(alpha = 0.55f),
+                        0.55f to palette.canvasBg.copy(alpha = 0.70f),
                         1f to palette.canvasBg
                     )
                 )
@@ -166,12 +169,21 @@ private fun ArticleOpeningStage(
                 .padding(horizontal = DsSpace.xl, vertical = DsSpace.xl),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
+            // Kicker on an opaque pill: amber text on a photo needs scrim >= 0.78
+            // where it sits, which would kill the photo; the pill (same pattern as
+            // the DomainHeroBand badge) is photo-independent at 8.77:1.
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent,
+                color = palette.onPrimaryAccent,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .background(
+                        color = palette.primaryAccent,
+                        shape = RoundedCornerShape(999.dp)
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
             )
             Text(
                 text = title,
@@ -660,7 +672,7 @@ fun ArticleReaderOverlay(
                             // in the amber signal — the editorial signature of the
                             // reading stage. The initial stays tappable as the first
                             // word so no lookup target is lost from the lede.
-                            val lede = paragraphs.firstOrNull()
+                            val lede = paragraphs.firstOrNull()?.removePrefix("## ")
                             val ledeBody = lede?.drop(1).orEmpty()
                             if (lede != null && ledeBody.isNotEmpty()) {
                                 val firstWord = lede.takeWhile { !it.isWhitespace() }
@@ -701,39 +713,71 @@ fun ArticleReaderOverlay(
                             // Annotated-reader flow: continuous prose, no card chrome.
                             // Each paragraph carries a thin margin rail (the annotation
                             // track) so the eye reads one column, not a stack of boxes.
+                            // A paragraph that is a real section heading — "## "-marked
+                            // by extraction, or a short standalone line — renders as a
+                            // subhead instead: Spectral SemiBold one step above body,
+                            // amber rule above it, words still tappable so a
+                            // misclassified line loses no lookup target.
                             paragraphs.drop(1).forEachIndexed { index, paragraph ->
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .padding(top = 8.dp)
-                                            .size(width = 3.dp, height = 44.dp)
-                                            .background(accent.copy(alpha = 0.5f), RoundedCornerShape(2.dp))
-                                    )
-                                    TappableGermanText(
-                                        text = paragraph,
-                                        onWordTapped = tap,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .testTag("article_body_paragraph_$index"),
-                                        style = bodyStyle.copy(
-                                            fontSize = bodyStyle.fontSize * 1.06f * textScale,
-                                            lineHeight = bodyStyle.lineHeight * 1.1f * textScale
-                                        ),
-                                        color = palette.textPrimary
-                                    )
-                                }
-                                if (index == 0) {
-                                    // Section marker between lede and body: a quiet rule,
-                                    // not a heading — the text is the lesson.
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth(0.28f)
-                                            .height(1.dp)
-                                            .background(palette.textSecondary.copy(alpha = 0.35f))
-                                    )
+                                if (isSectionHeading(paragraph)) {
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.28f)
+                                                .height(2.dp)
+                                                .background(accent)
+                                        )
+                                        TappableGermanText(
+                                            text = headingText(paragraph),
+                                            onWordTapped = tap,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .semantics { heading() }
+                                                .testTag("article_section_heading_$index"),
+                                            style = MaterialTheme.typography.headlineSmall.copy(
+                                                fontSize = MaterialTheme.typography.headlineSmall.fontSize * textScale,
+                                                lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * textScale
+                                            ),
+                                            color = palette.textPrimary
+                                        )
+                                    }
+                                } else {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .padding(top = 8.dp)
+                                                .size(width = 3.dp, height = 44.dp)
+                                                .background(accent.copy(alpha = 0.5f), RoundedCornerShape(2.dp))
+                                        )
+                                        TappableGermanText(
+                                            text = paragraph,
+                                            onWordTapped = tap,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .testTag("article_body_paragraph_$index"),
+                                            style = bodyStyle.copy(
+                                                fontSize = bodyStyle.fontSize * 1.06f * textScale,
+                                                lineHeight = bodyStyle.lineHeight * 1.1f * textScale
+                                            ),
+                                            color = palette.textPrimary
+                                        )
+                                    }
+                                    if (index == 0) {
+                                        // Section marker between lede and body: a quiet rule,
+                                        // not a heading — the text is the lesson.
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.28f)
+                                                .height(1.dp)
+                                                .background(palette.textSecondary.copy(alpha = 0.35f))
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -752,3 +796,35 @@ fun ArticleReaderOverlay(
         )
     }
 }
+
+/**
+ * In-article section headings: two tiers, both decided per paragraph, both
+ * opt-in by passing every gate — nothing here re-styles a normal paragraph
+ * except a short punctuation-less line (see looksLikeHeading).
+ *
+ * Tier A (exact): extraction marks real h2/h3 blocks with a "## " prefix
+ * (NativeArticleRepository.parse, HTML path only). Tier B (heuristic): a
+ * short standalone line with no terminal punctuation, for the ld+json
+ * articleBody path and legacy cached bodies, which carry no heading markup.
+ * The lede (paragraph 0) is never a heading: only the drop(1) loop calls
+ * isSectionHeading.
+ */
+internal fun isMarkedHeading(paragraph: String): Boolean = paragraph.startsWith("## ")
+
+internal fun looksLikeHeading(paragraph: String): Boolean {
+    val line = paragraph.trim()
+    if (line.contains('\n')) return false
+    if (line.length < 3 || line.length > 60) return false
+    val words = line.split(Regex("\\s+"))
+    if (words.size < 2 || words.size > 10) return false
+    if (line.last() in ".!?:;,") return false
+    if (". " in line) return false
+    if (!line.any { it.isLetter() }) return false
+    return true
+}
+
+internal fun isSectionHeading(paragraph: String): Boolean =
+    isMarkedHeading(paragraph) || looksLikeHeading(paragraph)
+
+/** Heading display text: the "## " marker never reaches the screen. */
+internal fun headingText(paragraph: String): String = paragraph.removePrefix("## ").trim()
