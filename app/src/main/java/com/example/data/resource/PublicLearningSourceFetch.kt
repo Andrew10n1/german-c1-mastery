@@ -85,7 +85,7 @@ internal object PublicLearningSourceFetch {
                 }
             })
         } catch (error: Throwable) {
-            if (continuation.isActive) continuation.resumeWithException(error)
+            if (continuation.isActive) continuation.resumeWith(Result.failure(error))
         }
     }
 
