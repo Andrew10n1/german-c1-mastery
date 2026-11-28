@@ -1,7 +1,9 @@
 package com.example.data.resource
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
@@ -71,17 +73,22 @@ internal object PublicLearningSourceFetch {
                         response.close()
                         return
                     }
-                    val result = runCatching {
-                        response.use {
-                            if (it.code in 300..399) {
-                                throw RedirectResponse(it.code, it.header("Location"))
+                    val responseJob = CoroutineScope(continuation.context).launch(Dispatchers.IO) {
+                        try {
+                            val value = response.use {
+                                if (it.code in 300..399) {
+                                    throw RedirectResponse(it.code, it.header("Location"))
+                                }
+                                require(it.isSuccessful) { "Source unavailable (HTTP ${it.code})" }
+                                val body = requireNotNull(it.body)
+                                consume(body)
                             }
-                            require(it.isSuccessful) { "Source unavailable (HTTP ${it.code})" }
-                            val body = requireNotNull(it.body)
-                            consume(body)
+                            if (continuation.isActive) continuation.resumeWith(Result.success(value))
+                        } catch (error: Throwable) {
+                            if (continuation.isActive) continuation.resumeWith(Result.failure(error))
                         }
                     }
-                    if (continuation.isActive) continuation.resumeWith(result)
+                    responseJob.invokeOnCompletion { response.close() }
                 }
             })
         } catch (error: Throwable) {
