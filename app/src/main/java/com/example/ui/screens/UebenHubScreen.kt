@@ -234,7 +234,7 @@ fun UebenHubScreen(
                         com.example.ui.components.DOMAIN_HEROES[category.heroKey]?.let { hero ->
                             androidx.compose.foundation.Image(
                                 painter = androidx.compose.ui.res.painterResource(hero.resId),
-                                contentDescription = null,
+                                contentDescription = category.title,
                                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                                 modifier = Modifier
                                     .fillMaxWidth()

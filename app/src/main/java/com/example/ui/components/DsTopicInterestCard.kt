@@ -98,7 +98,7 @@ fun DsTopicInterestCard(
         ) {
             Image(
                 painter = painterResource(imageRes),
-                contentDescription = null,
+                contentDescription = topic,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )

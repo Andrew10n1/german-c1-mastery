@@ -21,13 +21,14 @@ fun ThemeIcon(
     icon: AppIcon,
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
-    tint: Color = LocalVibePalette.current.primaryAccent
+    tint: Color = LocalVibePalette.current.primaryAccent,
+    contentDescription: String? = null
 ) {
     val palette = LocalVibePalette.current
     val vector = palette.iconSet.icons.getValue(icon)
     Icon(
         imageVector = vector,
-        contentDescription = null,
+        contentDescription = contentDescription,
         modifier = modifier.size(size),
         tint = tint
     )
