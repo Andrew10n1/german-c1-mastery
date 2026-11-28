@@ -469,3 +469,53 @@ All are token/gradient changes; each needs a design decision, not just an alpha 
 - `app/src/main/java/com/example/ui/screens/VisualSessionBeat.kt` — `SceneStageBackdrop` use (grep + top-bar/empty-card sections)
 - `app/src/main/java/com/example/ui/ds/SceneStage.kt`, `app/src/main/java/com/example/ui/ds/FocusImmersion.kt`, `app/src/main/java/com/example/ui/ds/DesignSystem.kt` (`DsSpace`, `accentFor`, `DsHeroCard`, `DsPill`)
 - No HTTP 429 was hit; all reads succeeded. No GitHub writes were made.
+
+> **Correction (28 Nov 2026):** the hero/poster scrims are fixed. `DomainHeroBand`
+> gradient is now black 0.38 @0, 0.48 @0.15, 0.58 @0.45, 0.88 @1.0 (layer alpha
+> 0.9 retained) — effective scrim ≥0.52 across the title zone, worst row
+> (H=264 with start action, top line) 4.51:1 vs 3:1; the 1-line title that was
+> marginal at 2.97:1 is now 7.65:1. `ImageCredit` chip black alpha 0.45 → 0.60
+> (5.16:1 vs 4.5:1). `DsTopicInterestCard` gradient end 0.65 → 0.78, label top
+> 5.33:1 vs 4.5:1. `ArticleOpeningStage` gradient is now `canvasBg` 0.55 @0,
+> 0.55 @0.30, 0.70 @0.55, opaque @1.0, and the amber kicker moved onto an
+> opaque `primaryAccent` pill (ink `onPrimaryAccent`, 8.77:1, same pattern as
+> the `DomainHeroBand` badge) — title top lines 6.02:1 (H=300) and 8.70:1
+> (H=440) vs 3:1, credit row top 6.27:1 vs 4.5:1 at H=300. `VideoFallbackCover`
+> gradient is now black 0.06 @0, 0.30 @0.25, 0.55 @0.50, 0.90 @1.0 with its
+> "VIDEO · BEIM ANBIETER" kicker on the same opaque pill (8.77:1); title top
+> 5.21:1 vs 3:1. `VideoPosterFrame` gradient is now black 0.20 @0, 0.30 @0.40,
+> 0.75 @0.70, 0.88 @1.0 — "THEMENBILD" 5.87:1 and credit top 9.16:1 vs 4.5:1
+> (fullscreen 520dp: 6.84:1 / 9.89:1). All ratios recomputed with the §3 script
+> method (worst-case white + black photo, worst-grey scan for amber); every
+> previously failing row in §§1a–1f now passes, including at reader `textScale`
+> 1.6 (article title top 4.10:1 at H=300). Rule going forward: amber kickers
+> over photos are either in the bottom scrim zone (f ≥ ~0.8, gradient ≥0.80)
+> or on an opaque pill, never bare amber on a photo above the bottom zone.
+> Still open: session-stage backdrops (`SceneStageBackdrop` / `StageBackdrop`)
+> and story dialogue (`FullBleedSceneView`) — see the dated note below; and
+> the real-photo brightness check on device (§5 of the original pass), which
+> no computation can replace.
+>
+> **Dated note (28 Nov 2026) — session stages / story dialogue left open
+> deliberately:** no scrim change was made to `SceneStageBackdrop`,
+> `StageBackdrop` or `FullBleedSceneView` in this fix, because no minimal
+> gradient change closes their rows. Checked and rejected: raising the
+> `SceneStageBackdrop` top stop 0.55 → 0.62 makes bare `textPrimary` /
+> `imprintText` pass at the top (4.60:1 / 4.74:1) but bare `textSecondary`
+> (2.03:1) and bare amber (2.46:1) still fail there — and at f=0.45 secondary
+> (2.92:1) and amber (3.54:1) still fail too — while whether any bare
+> secondary/amber text even exists in the top half was never enumerated
+> element-by-element (`VisualSessionBeat.kt` inventory still open). Closing
+> it for all four tokens would need a top scrim of ~0.84, which darkens the
+> key art across the whole stage — a design decision, not a safe tweak.
+> Likewise a raised `FullBleedSceneView` ramp (transparent to f=0.30,
+> `canvasBg` 0.60 @0.60, 0.92 @1.0) fixes dialogue (7.69:1) and karaoke
+> (4.11:1) at f=0.80 but 4 of 6 speaker-name colours still fail there (worst
+> 4.01:1 vs 4.5:1; needs α ≥ ~0.74–0.79 per colour) and at f=0.60 (long
+> dialogue) karaoke (2.29:1) and all six speaker colours (worst 2.24:1)
+> still fail — the top line climbs with line count, so no fixed gradient
+> can guarantee it. Real fixes need a design decision: cap the visible
+> lines, put speaker names on chips, or put the dialogue on an opaque
+> panel. `ThemeContrastTest` scope is unchanged (solid surfaces only);
+> turning §1 into a `HeroContrastTest` asserting the §4 minima is still a
+> follow-up code task.
