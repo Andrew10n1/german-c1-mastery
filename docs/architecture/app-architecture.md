@@ -7,6 +7,7 @@
 > overall 8 s warm-up timeout and a catch-all so the session screen always opens (`d8aa421`,
 > fixes the v1.2.4 start crash); main-thread `runBlocking` sites removed and StrictMode enabled
 > in debug (`8be3e7c`).
+> **Dated correction (28 Nov 2026):** the Navigation section below listed the pre-§47 destinations (Sprechen/Fortschritt as tabs). The five destinations on `main` as of 28 Nov 2026 are Heute/Entdecken/Üben/Coach/Profil; Sprechen and Fortschritt are sub-screens under Üben/Coach. See `docs/ui/ui-and-navigation.md` and MASTER-SPEC §47.1.
 
 ## Runtime shape
 
@@ -35,7 +36,7 @@ Keep presentation decisions in the UI, learning policy and evidence rules in the
 
 ## Navigation
 
-The navigation graph is defined in `MainActivity.kt`. Its five primary destinations are **Heute** (`CoachHomeScreen`), **Entdecken** (`ExploreScreen`), **Sprechen** (`SpeakHomeScreen`), **Fortschritt** (`FortschrittScreen`), and **Profil** (`ProfileScreen`). Session, Story and Roadmap are contextual routes opened from those destinations — not extra tabs. Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Route names and actual screen wiring are authoritative in that file; update this summary when the graph changes.
+The navigation graph is defined in `MainActivity.kt`. Its five primary destinations are **Heute** (`CoachHomeScreen`), **Entdecken** (`ExploreScreen`), **Üben** (`UebenHubScreen`), **Coach** (`CoachHubScreen`), and **Profil** (`ProfileScreen`) — per MASTER-SPEC §47.1 and `MainActivity.topDestinationsFor` on current HEAD. **Sprechen** (`SpeakHomeScreen`) and **Fortschritt** (`FortschrittScreen`) are contextual sub-screens, not tabs: Sprechen opens from Üben and Coach, Fortschritt sits under Coach (`MainActivity.dockRouteFor`). Session, Story and Roadmap are contextual routes opened from those destinations — not extra tabs. Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Route names and actual screen wiring are authoritative in that file; update this summary when the graph changes.
 
 ## Source of truth
 
