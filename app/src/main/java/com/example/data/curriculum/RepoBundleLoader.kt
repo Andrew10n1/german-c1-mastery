@@ -812,6 +812,19 @@ object RepoBundleLoader {
     private fun mediaQuizAnswers(obj: JSONObject): List<String> {
         val arr = obj.optJSONArray("quiz") ?: return emptyList()
         return buildList {
+            // Prefer topically related distractors: the episode's own key terms
+            // make better distractors than unrelated answers from other episodes.
+            obj.optJSONArray("keyTerms")?.let { kt ->
+                for (i in 0 until kt.length()) {
+                    val entry = kt.opt(i)
+                    val term = when (entry) {
+                        is org.json.JSONArray -> entry.optString(0).trim()
+                        is String -> entry.trim()
+                        else -> ""
+                    }
+                    if (term.isNotBlank()) add(term)
+                }
+            }
             for (i in 0 until arr.length()) {
                 val pair = arr.optJSONArray(i)
                 if (pair != null) {
