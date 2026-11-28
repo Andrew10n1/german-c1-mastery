@@ -31,9 +31,11 @@ internal object AppPreferenceStores {
     fun get(context: Context, name: String, legacyPrefsName: String): DataStore<Preferences> {
         val app = context.applicationContext
         val file = app.preferencesDataStoreFile(name)
-        // Key by resolved path: DataStore must stay a singleton per file, and the
-        // files dir can differ per instrumentation/test environment.
-        return stores.getOrPut(file.absolutePath) {
+        // Key by resolved path: DataStore must stay a singleton per file. ConcurrentHashMap
+        // computeIfAbsent serializes first creation for this key, unlike getOrPut whose
+        // initializer may run more than once under contention. The files dir can differ
+        // per instrumentation/test environment.
+        return stores.computeIfAbsent(file.absolutePath) {
             PreferenceDataStoreFactory.create(
                 produceFile = { file },
                 migrations = listOf(
