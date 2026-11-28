@@ -29,6 +29,7 @@ import com.example.domain.model.WritingTransformation
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.domain.model.ContentDomain
 import com.example.domain.model.DomainSpecificContent
+import com.example.domain.engine.AiOutputGuard
 import com.example.domain.engine.C1AssessmentRubric
 import com.example.domain.engine.WritingFeedbackTaxonomy
 import kotlinx.coroutines.CancellationException
@@ -101,30 +102,7 @@ private class OrchestratedAiJsonClient(
         return sanitized
     }
 
-    /**
-     * Lightweight output guard: non-empty, parseable JSON, no placeholder text,
-     * no markdown fences, and at least one German character (catches
-     * language-mismatched or empty responses).
-     */
-    private fun validateGermanC1Output(text: String): GuardResult {
-        if (text.isBlank()) return GuardResult(false, "empty output")
-        if (text.contains("```")) return GuardResult(false, "markdown fences present")
-        val placeholders = listOf("Lorem", "TODO", "example", "N/A", "placeholder")
-        if (placeholders.any { text.contains(it, ignoreCase = true) }) {
-            return GuardResult(false, "placeholder text present")
-        }
-        // Require at least one German umlaut or ß to catch fully non-German output.
-        if (!text.any { it in "äöüÄÖÜß" }) {
-            return GuardResult(false, "no German characters detected")
-        }
-        // Must contain a JSON delimiter.
-        if (!text.contains('{') && !text.contains('[')) {
-            return GuardResult(false, "no JSON delimiter")
-        }
-        return GuardResult(true, "ok")
-    }
-
-    private data class GuardResult(val isValid: Boolean, val reason: String)
+    private fun validateGermanC1Output(text: String) = AiOutputGuard.validate(text)
 }
 
 /**
@@ -132,28 +110,7 @@ private class OrchestratedAiJsonClient(
  * outermost JSON object or array. Falls back to the trimmed raw text when no
  * JSON delimiter is found, so callers still receive the model output verbatim.
  */
-internal fun sanitizeModelJson(raw: String): String {
-    val trimmed = raw.trim()
-    if (trimmed.isEmpty()) return trimmed
-    // Remove markdown code fences.
-    val withoutFences = trimmed
-        .replace(Regex("^```[a-zA-Z]*\\s*"), "")
-        .replace(Regex("\\s*```$"), "")
-        .trim()
-    val startObj = withoutFences.indexOf('{')
-    val startArr = withoutFences.indexOf('[')
-    val start = when {
-        startObj < 0 -> startArr
-        startArr < 0 -> startObj
-        else -> minOf(startObj, startArr)
-    }
-    if (start < 0) return withoutFences
-    val endObj = withoutFences.lastIndexOf('}')
-    val endArr = withoutFences.lastIndexOf(']')
-    val end = maxOf(endObj, endArr)
-    if (end < start) return withoutFences
-    return withoutFences.substring(start, end + 1)
-}
+internal fun sanitizeModelJson(raw: String): String = AiOutputGuard.sanitize(raw)
 
 class GeminiC1Service(
     adaptiveJsonClient: AdaptiveGeminiJsonClient? = null,

@@ -4,6 +4,15 @@ Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and 
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.
 
+> **Dated correction (28 Nov 2026):** the "Validation of AI outputs" row below
+> (PARTIAL / systematic validation NOT ASSESSED) is superseded for schema/language
+> validity by `AiOutputGuard` (`domain/engine/AiOutputGuard.kt`): all
+> `GeminiC1Service` JSON generation and `WritingFeedbackEngine.parse` now
+> sanitize fences/prose, reject placeholders, require German markers, and retry
+> once before failing. Verified by `AiOutputGuardTest` and
+> `WritingFeedbackEngineTest`. This does **not** validate factual correctness,
+> pedagogical quality, or remote-model behaviour.
+
 **Last status (27 Nov 2026, evening):** latest recorded baseline `:app:testDebugUnitTest` =
 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `291f323`,
 `--rerun-tasks`). The §47.7 section at the bottom describes the Coach-hub batch, which is now

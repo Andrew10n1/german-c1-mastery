@@ -109,11 +109,10 @@ Kein zusätzlicher Text. Score 100 = sicher prüfungstauglich auf C1-Niveau.
         return parse(response.text)
     }
 
-    /** Tolerant parse: extracts the first JSON object from the model output. */
+    /** Parse through the shared AI-output guard (sanitize + validate). */
     fun parse(raw: String): WritingFeedback {
-        val start = raw.indexOf('{')
-        require(start >= 0) { "no JSON object in model output" }
-        val root = JSONObject(raw.substring(start))
+        val safe = AiOutputGuard.enforce(raw)
+        val root = JSONObject(safe)
 
         val dims = mutableListOf<DimensionScore>()
         val dimsArray: JSONArray? = root.optJSONArray("dimensions")

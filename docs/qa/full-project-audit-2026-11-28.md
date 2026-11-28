@@ -99,6 +99,8 @@ silently rewritten; add a dated reconciliation instead.
 3. **Data deletion gap** — reader bookmarks/notes (`german_c1_reader` DataStore)
    are now cleared by `MainViewModel.deleteAllLearnerData()` via
    `Context.clearReaderData()`; regression test `ReaderDataDeletionTest`.
+4. **Systematic AI-output validation** — shared `AiOutputGuard` now used by all
+   `GeminiC1Service` generation and `WritingFeedbackEngine.parse`; tests green.
 
 ## 7. Honest conclusion
 
