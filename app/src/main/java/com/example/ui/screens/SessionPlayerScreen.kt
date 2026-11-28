@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,8 +42,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,7 +73,6 @@ import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalReducedMotion
@@ -265,6 +263,7 @@ fun SessionPlayerScreen(
     ThemedSessionWrapper(
         controlState = controlState,
         activeBeat = session.activeBeat,
+        etaMinutes = session.etaMinutes,
         modifier = modifier,
         content = {
             // Focus theater: an ambient breathing glow behind the session content
@@ -284,6 +283,7 @@ fun SessionPlayerScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .testTag("session_activity_host")
                     .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(24.dp))
                     .particleDrift(color = palette.goldAccent, count = 10, seed = activeBeatSeed)
                     .padding(12.dp)
@@ -333,23 +333,13 @@ fun SessionPlayerScreen(
                         }
                     } else {
                         val activeBeat = session.activeBeat!!
-                        // §7.6/8 control bar: meta line, then pause / hint / skip
-                        // evenly — the ETA no longer competes with three actions
-                        // in one row on a 320 dp phone.
+                        // The only control row: pause / hint / skip stay obvious and
+                        // 48 dp tall. Step position and remaining time are shown once
+                        // in the wrapper's contextual line — never duplicated here.
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = "Schritt ${session.completedCount + 1} von ${session.totalCount}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary
-                            )
-                            DsPill(text = "≈ ${session.etaMinutes}′", mood = DsMood.SECONDARY)
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("session_controls"),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
@@ -359,17 +349,26 @@ fun SessionPlayerScreen(
                                     session.togglePause()
                                     if (session.paused) stopAudio()
                                 },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("session_pause")
                             )
                             DsGhostAction(
                                 text = "Tipp",
                                 onClick = { session.setHint(!session.showHint) },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("session_hint")
                             )
                             DsGhostAction(
                                 text = "Überspringen",
                                 onClick = { skipBeat() },
-                                modifier = Modifier.weight(1.2f)
+                                modifier = Modifier
+                                    .weight(1.2f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("session_skip")
                             )
                         }
                         // Item 5: the anchor's audio as the focal visual — the
@@ -536,7 +535,8 @@ fun SessionPlayerScreen(
                                         DsGlowButton(
                                             text = "Weiter lernen",
                                             onClick = { session.togglePause() },
-                                            mood = DsMood.PRIMARY
+                                            mood = DsMood.PRIMARY,
+                                            testTag = "session_resume"
                                         )
                                     }
                                 }

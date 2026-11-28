@@ -1,5 +1,6 @@
 package com.example
 
+import com.example.data.resource.ZdfVideoStreamResolver
 import com.example.domain.engine.VideoPlayerState
 import com.example.domain.engine.VideoSourcePolicy
 import com.example.domain.engine.VideoTranscriptIngestion
@@ -54,6 +55,41 @@ class VideoMediaReliabilityTest {
             directVideoUrl = "https://evil.example.net/track.mp4"
         )
         assertNotEquals(VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT, decision.mode)
+    }
+
+    @Test
+    fun `approved HLS stream from publisher CDN is native playback`() {
+        val stream = "https://zdfvod.akamaized.net/i/mp4/none/zdf/25/03/beitrag/v17.mp4.csmil/master.m3u8"
+        assertTrue(VideoSourcePolicy.isPermittedDirectMedia(stream))
+        val decision = VideoSourcePolicy.decide(
+            resourceUrl = "https://www.zdf.de/video/beitrag-100",
+            directVideoUrl = stream
+        )
+        assertEquals(VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT, decision.mode)
+        assertTrue(decision.nativeControlsAvailable)
+    }
+
+    @Test
+    fun `stream resolver accepts only approved hosts and declared VideoObject contentUrl`() {
+        val html = """<html><script type="application/ld+json">
+            {"@type":"VideoObject","name":"Beitrag","contentUrl":"https://zdfvod.akamaized.net/i/x/master.m3u8"}
+            </script><script type="application/ld+json">
+            {"@type":"Organization","contentUrl":"https://evil.example.net/x.mp4"}
+            </script></html>""".trimIndent()
+        assertEquals("https://zdfvod.akamaized.net/i/x/master.m3u8", ZdfVideoStreamResolver.extractContentUrl(html))
+        assertNull(
+            ZdfVideoStreamResolver.extractContentUrl(
+                """<script type="application/ld+json">{"@type":"VideoObject","contentUrl":"https://evil.example.net/x.mp4"}</script>"""
+            )
+        )
+        assertNull(ZdfVideoStreamResolver.extractContentUrl("""<script type="application/ld+json">{"@type":"VideoObject"}</script>"""))
+    }
+
+    @Test
+    fun `only approved publisher pages are eligible for stream resolution`() {
+        assertTrue(VideoSourcePolicy.isApprovedPublisherPage("https://www.zdf.de/video/beitrag-100"))
+        assertFalse(VideoSourcePolicy.isApprovedPublisherPage("https://evil.example.net/video/1"))
+        assertFalse(VideoSourcePolicy.isApprovedPublisherPage("http://www.zdf.de/video/beitrag-100"))
     }
 
     @Test
