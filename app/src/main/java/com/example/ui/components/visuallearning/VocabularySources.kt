@@ -30,6 +30,36 @@ import java.util.Locale
  *   those groups stay empty and [SemanticMap] renders only the groups
  *   that exist. That is the honest state, not a gap to fake.
  *
+ * Dated note (28 Nov 2026, completion run re-check at HEAD d5b6f78b): the
+ *   no-source finding above was re-verified by a fresh repo-wide search
+ *   before staging, and it still holds — no SYNONYM/ANTONYM source exists
+ *   in the repo, so nothing was wired and nothing was fabricated:
+ *   - `C1VocabCard` (`domain/model/C1Models.kt`) carries exactly 11 fields
+ *     (id, pillar, expression, grammarTag, register, meaningEn, exampleDe,
+ *     trapWarning, visualHint, diagramType, isAiGenerated) — none of them
+ *     a synonym or antonym.
+ *   - `YearExpansionLoader.parseVocabCards` reads only those fields from
+ *     the collocation bank (`c1_collocations_bank.json`, 750 entries) and
+ *     from the chunks `vocabCards`; no synonym/antonym key is read from
+ *     either file.
+ *   - Repo-wide searches for `synonym` / `Synonym` / `antonym` / `Antonym` /
+ *     `Gegenteil` find no synonym/antonym data: only the `SemanticRelation`
+ *     enum labels, the tests asserting the groups stay empty
+ *     (`VocabularySourcesTest`), and isolated single-pair evaluation
+ *     fixtures — `erheblich` → `deutlich` / `großartig`
+ *     (`docs/qa/ai-evaluation-golden-seed.json`,
+ *     `docs/qa/ai-evaluation-cases.json`) and `ansteigend` → `rückläufig`
+ *     (`ai-evaluation-cases.json`). Those are individual test pairs, not a
+ *     bank, and must not be presented as synonym/antonym coverage.
+ *   - `DiscourseMarkers` (47 entries) is a discourse-marker catalogue, not
+ *     a synonym source; its `im Gegenteil` entry is a CONTRAST marker, not
+ *     an antonym pair. `MASTER-SPEC.md` lists synonyms only as a desired
+ *     requirement, not as data.
+ *   What would unblock SYNONYM/ANTONYM: a curated, reviewed synonym/antonym
+ *   table owned by the repo (same pattern as the vetted morpheme table),
+ *   with a per-entry source; until such a table exists the groups stay
+ *   empty by design.
+ *
  * All functions are pure (no Context, no I/O) so they are unit-testable
  * against the real bank entries copied verbatim into the tests.
  */
