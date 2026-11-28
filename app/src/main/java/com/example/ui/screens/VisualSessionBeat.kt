@@ -84,6 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.VisualSupportKind
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.SessionActivityDurationEstimator
 import com.example.domain.engine.MasterControlState
@@ -125,6 +126,14 @@ import com.example.ui.components.LessonSummaryVisual
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.SentenceBuilder
 import com.example.ui.components.UnitVisualLearningExperience
+import com.example.ui.components.visuallearning.ListeningSupportCard
+import com.example.ui.components.visuallearning.SpeakingScaffoldCard
+import com.example.ui.components.visuallearning.WritingStructureCard
+import com.example.ui.components.visuallearning.listeningSupportFromMission
+import com.example.ui.components.visuallearning.speakingScaffoldFromExercise
+import com.example.ui.components.visuallearning.speakingScaffoldFromPrompt
+import com.example.ui.components.visuallearning.writingStructureFromProductionPrompt
+import com.example.ui.components.visuallearning.writingStructureFromPrompt
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
@@ -283,6 +292,19 @@ fun VisualSessionBeat(
                                     { onOpenLessonArticle(id) }
                                 }
                             )
+                            // Visual support stamped by the generator: the
+                            // speaking scaffold / argument map for this stage's
+                            // prompt. Structure only — no chatbot, no model answer.
+                            if (beat.visualSupport == VisualSupportKind.SPEAKING_SCAFFOLD &&
+                                prompt.skill == com.example.domain.model.C1SkillDomain.SPEAKING
+                            ) {
+                                SpeakingScaffoldCard(data = speakingScaffoldFromPrompt(prompt))
+                            }
+                            if (beat.visualSupport == VisualSupportKind.ARGUMENT_MAP &&
+                                prompt.skill == com.example.domain.model.C1SkillDomain.WRITING
+                            ) {
+                                WritingStructureCard(data = writingStructureFromProductionPrompt(prompt))
+                            }
                         }
                     }
                 } else if (!gatePass) {
@@ -1644,6 +1666,13 @@ private fun renderVisualProductionBeat(
                 }
             }
 
+            // Visual support stamped by the generator: the argument-structure
+            // planner for this writing prompt (blocks, register note, rubric
+            // checklist). The draft field and evaluation below are unchanged.
+            if (beat.visualSupport == VisualSupportKind.ARGUMENT_MAP) {
+                WritingStructureCard(data = writingStructureFromPrompt(prompt))
+            }
+
             // Original draft reference card when in rewrite mode
             if (rewriteMode && originalDraft.isNotBlank()) {
                 DsCard {
@@ -1882,6 +1911,12 @@ private fun renderVisualProductionBeat(
                             }
                     }
                 }
+            }
+
+            // Visual support stamped by the generator: conversation structure
+            // (opening / argument / response / closing) for this exercise.
+            if (beat.visualSupport == VisualSupportKind.SPEAKING_SCAFFOLD) {
+                SpeakingScaffoldCard(data = speakingScaffoldFromExercise(exercise))
             }
 
             // Pronunciation / adaptive production practice attached to this beat:
@@ -2132,6 +2167,16 @@ internal fun renderVisualMediaBeat(
                         )
                     }
                 }
+            }
+            // Visual support stamped by the generator: speaker/context card,
+            // focus cues, replay controls, selective transcript reveal and the
+            // post-attempt key-phrase strip. The phase-gated transcript below
+            // (phase >= 3) is unchanged.
+            if (beat.visualSupport == VisualSupportKind.LISTENING_FOCUS) {
+                ListeningSupportCard(
+                    data = listeningSupportFromMission(mission),
+                    audioController = audioController
+                )
             }
             if (phase == 2) {
                 Surface(

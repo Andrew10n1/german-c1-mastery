@@ -150,6 +150,24 @@ data class ParetoSummary(
     val headlineSummary: String
 )
 
+/**
+ * Visual support a beat can actually render. Stamped by
+ * StintSequenceOptimizer.visualSupportFor from the beat's own payload —
+ * never a label: a kind is present only when the data that visual needs
+ * is in the beat (visual deck / collocations + transcript cues / writing
+ * prompt / speaking prompt / SRS cards). Null means "no visual support
+ * available for this beat", which the player must render honestly.
+ * Kinds map to components in ui.components.visuallearning; SEMANTIC_MAP
+ * renders through the existing VisualMemoryCard.
+ */
+enum class VisualSupportKind(val labelDe: String) {
+    GRAMMAR_DIAGRAM("Grammatik-Diagramm"),
+    SEMANTIC_MAP("Wortschatz-Karte"),
+    ARGUMENT_MAP("Argumentations-Karte"),
+    LISTENING_FOCUS("Hör-Fokus"),
+    SPEAKING_SCAFFOLD("Sprech-Gerüst")
+}
+
 enum class DailyBeatType(val shortSectorLabel: String) {
     ADAPTIVE_PROBE_BURST("Präzision"),
     ADAPTIVE_PRODUCTION("Produktion"),
@@ -271,7 +289,13 @@ data class DailySessionBeat(
     // that pillar drives the slice. A slice whose only targetPillar members are
     // learner-saved words carries placeholder taxonomy (NOMEN_VERB), and offering
     // that pillar's module would be unrelated content. True everywhere else.
-    val offersCurriculumModule: Boolean = true
+    val offersCurriculumModule: Boolean = true,
+    /**
+     * Visual support this beat can render, stamped by the session
+     * generator (StintSequenceOptimizer.visualSupportFor). Null = the beat
+     * carries no data a visual component could render from.
+     */
+    val visualSupport: VisualSupportKind? = null
 )
 
 data class MasterControlState(

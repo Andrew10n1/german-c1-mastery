@@ -1072,15 +1072,24 @@ object StintSequenceOptimizer {
         // never silently dropped stages. The UI can show this honestly.
         val coveredPhases = withCoachSkill.mapNotNull { it.sessionPhase }.toSet()
         val omittedPhases = SessionPhase.LOOP.toSet() - coveredPhases
+        // Visual stamping (last step, both paths): every beat that leaves
+        // the generator carries the visual support its own payload can
+        // render, or null. No planner weight, EVPM value or ordering is
+        // changed here — stamping only annotates what selection produced.
+        // The ordered queue and the available-candidates list are stamped
+        // alike, so a visual beat that loses the top-N cut is still
+        // visible to the UI as an available activity.
+        val stampedBeats = withCoachSkill.map { it.copy(visualSupport = visualSupportFor(it)) }
+        val stampedAvailable = tunedCandidates.map { it.copy(visualSupport = visualSupportFor(it)) }
         return OptimizedStintPlan(
-            orderedBeats = withCoachSkill,
+            orderedBeats = stampedBeats,
             decisionHeadlineDe = reasonDe,
             modificationsCount = modCount,
-            availableBeats = tunedCandidates,
+            availableBeats = stampedAvailable,
             coveredPhases = coveredPhases,
             omittedPhases = omittedPhases,
-            anchorId = withCoachSkill.firstNotNullOfOrNull { it.sessionAnchorId },
-            sourceLinkedBeatIds = withCoachSkill.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet()
+            anchorId = stampedBeats.firstNotNullOfOrNull { it.sessionAnchorId },
+            sourceLinkedBeatIds = stampedBeats.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet()
         )
     }
 
@@ -1402,6 +1411,60 @@ object StintSequenceOptimizer {
             }
         }
         return selected
+    }
+
+    /**
+     * Visual support a beat can actually render, derived from its own
+     * payload — never from its label. Before this resolver existed, a
+     * session only ever carried a visual phase LABEL: the player mapped
+     * every beatType to a VisualBeatType and inferred visuals from
+     * payload presence, with no generator-side guarantee that a visual
+     * activity was ever selected. Now the generator stamps the kind:
+     *
+     * - GRAMMAR_DIAGRAM: TEXTBOOK_VISUAL_BLUEPRINT beat whose repo unit
+     *   carries a structured UnitVisualDeck (steps / surgery / puzzle).
+     *   A blueprint beat without a deck gets nothing — the deck is the data.
+     * - LISTENING_FOCUS: a listening beat carrying an authentic mission
+     *   (transcript cues: collocations, probes, spoken-features note) or a
+     *   media mission, or a blind-listening exercise with transcript turns.
+     * - ARGUMENT_MAP: a beat carrying a real WritingPromptSpec, or any
+     *   WRITING production prompt (lesson REFINE stage included).
+     * - SPEAKING_SCAFFOLD: a beat carrying a SPEAKING production prompt
+     *   (lesson PRODUCE / DISCOVER stages included) or a personalized
+     *   exercise with a speaking task.
+     * - SEMANTIC_MAP: an SRS burst carrying real cards.
+     *
+     * Deliberately null: the authentic-lesson INPUT beat (blueprint type
+     * but no repo unit / passage — its content is prompt text only) and
+     * the LANGUAGE beat (collocations live inside prompt text, not as
+     * structured data). Flagging those would claim a visual the data
+     * cannot render. Exposing the LANGUAGE terms as structured data is a
+     * follow-up for the grammar worker; see the eight-track audit.
+     */
+    internal fun visualSupportFor(beat: DailySessionBeat): VisualSupportKind? {
+        if (beat.beatType == DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT &&
+            beat.repoUnit?.unit?.visualDeck != null
+        ) return VisualSupportKind.GRAMMAR_DIAGRAM
+        if (beat.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION &&
+            (beat.authenticListeningMission != null || beat.mediaMission != null)
+        ) return VisualSupportKind.LISTENING_FOCUS
+        if (beat.beatType == DailyBeatType.BLIND_LISTENING_SCENE &&
+            beat.personalizedExercise != null
+        ) return VisualSupportKind.LISTENING_FOCUS
+        if (beat.writingPrompt != null) return VisualSupportKind.ARGUMENT_MAP
+        if (beat.adaptiveProductionPrompts.any { it.skill == C1SkillDomain.WRITING }) {
+            return VisualSupportKind.ARGUMENT_MAP
+        }
+        if (beat.adaptiveProductionPrompts.any { it.skill == C1SkillDomain.SPEAKING }) {
+            return VisualSupportKind.SPEAKING_SCAFFOLD
+        }
+        if (beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING &&
+            beat.personalizedExercise != null
+        ) return VisualSupportKind.SPEAKING_SCAFFOLD
+        if (beat.beatType == DailyBeatType.SRS_VOCAB_BURST && beat.srsCards.isNotEmpty()) {
+            return VisualSupportKind.SEMANTIC_MAP
+        }
+        return null
     }
 
     /** The session phase a beat's content naturally belongs to (§7.9 activity layouts). */
