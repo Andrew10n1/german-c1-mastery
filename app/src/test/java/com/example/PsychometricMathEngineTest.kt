@@ -236,4 +236,65 @@ class PsychometricMathEngineTest {
             PsychometricMathEngine.targetRetention = previousTarget
         }
     }
+
+    @Test
+    fun seededProperty_correctEvidenceNeverDecreasesMasteryAcrossValidInputs() {
+        val random = kotlin.random.Random(0xC1A11L)
+        repeat(1_000) { sample ->
+            var mastery = random.nextFloat() * 84f + 15f
+            var sigma = random.nextFloat() * 22f + 4.5f
+            val difficulty = random.nextInt(1, 5)
+            repeat(8) { streak ->
+                val posterior = PsychometricMathEngine.computeBayesian3PlUpdate(
+                    priorMastery = mastery,
+                    priorSigma = sigma,
+                    currentTier = random.nextInt(1, 5),
+                    recentStreak = streak,
+                    itemDifficulty = difficulty,
+                    isAiSurgical = false,
+                    isCorrect = true,
+                    responseTimeMs = random.nextLong(1_000L, 40_001L)
+                )
+                assertTrue(
+                    "Correct scored evidence must be mastery-monotonic (sample=$sample, pass=$streak, before=$mastery, after=${posterior.updatedMastery})",
+                    posterior.updatedMastery + 0.0001f >= mastery
+                )
+                assertTrue("Mastery must remain within the calibrated range", posterior.updatedMastery in 15f..99f)
+                assertTrue("Posterior uncertainty must remain bounded", posterior.updatedSigma in 4.5f..26f)
+                mastery = posterior.updatedMastery
+                sigma = posterior.updatedSigma
+            }
+        }
+    }
+
+    @Test
+    fun seededProperty_retrievabilityNeverIncreasesAsElapsedTimeGrows() {
+        val random = kotlin.random.Random(0x5A5L)
+        val dayMs = 86_400_000L
+        repeat(1_000) { sample ->
+            val stability = random.nextFloat() * 119.85f + 0.15f
+            val reviewAt = random.nextLong(10_000_000L, 5_000_000_000L)
+            val state = SrsCardStateEntity(
+                cardId = "property-card-" + sample,
+                stabilityDays = stability,
+                difficulty = random.nextFloat() * 9f + 1f,
+                repetitions = random.nextInt(0, 20),
+                lapses = random.nextInt(0, 5),
+                nextReviewAt = reviewAt + (stability * dayMs).toLong(),
+                lastQuality = random.nextInt(1, 5),
+                lastReviewedAt = reviewAt
+            )
+            val elapsedDays = listOf(0L, 1L, 2L, 7L, 14L, 30L, 90L, 365L)
+            val values = elapsedDays.map { elapsed ->
+                PsychometricMathEngine.computeCustomSrsRetrievability(state, reviewAt + elapsed * dayMs)
+            }
+            values.zipWithNext().forEachIndexed { index, (earlier, later) ->
+                assertTrue(
+                    "Retrievability must not increase with time (sample=$sample, day=${elapsedDays[index + 1]}, earlier=$earlier, later=$later)",
+                    later <= earlier + 0.000001f
+                )
+            }
+            assertTrue("Retrievability must stay inside its documented clamp", values.all { it in 0.05f..1.0f })
+        }
+    }
 }
