@@ -347,7 +347,15 @@ fun duotoneMatrix(anchorId: String): ColorMatrixColorFilter {
     }
 }
 
-/** Themed empty / error / offline state in the stage's own art direction. */
+/** Themed empty / error / offline / completion / achievement state in the
+ * stage's own art direction. The mark above the title is typographic, in the
+ * same voice as the rest of the stage: "· · ·" (nothing here yet), "— ⟶"
+ * (no connection), "!" (something failed), "✓" (done — success green),
+ * "★" (an achievement — editorial gold). No generic Material icon, no raw
+ * spinner: every state is a designed stage moment with the same title, body
+ * and optional ghost action. (29 Nov 2026, lane E — SUCCESS and ACHIEVEMENT
+ * added: completion and achievement previously had no DsStateView kind, only
+ * the one-off FocusCelebration and lane D's SuccessReward.) */
 @Composable
 fun DsStateView(
     kind: DsStateKind,
@@ -370,9 +378,18 @@ fun DsStateView(
                 DsStateKind.EMPTY -> "· · ·"
                 DsStateKind.OFFLINE -> "— ⟶"
                 DsStateKind.ERROR -> "!"
+                DsStateKind.SUCCESS -> "✓"
+                DsStateKind.ACHIEVEMENT -> "★"
             },
             style = MaterialTheme.typography.titleLarge,
-            color = palette.accentFor(if (kind == DsStateKind.ERROR) DsMood.DANGER else DsMood.NEUTRAL),
+            color = palette.accentFor(
+                when (kind) {
+                    DsStateKind.ERROR -> DsMood.DANGER
+                    DsStateKind.SUCCESS -> DsMood.SUCCESS
+                    DsStateKind.ACHIEVEMENT -> DsMood.GOLD
+                    else -> DsMood.NEUTRAL
+                }
+            ),
             textAlign = TextAlign.Center
         )
         Text(
@@ -393,7 +410,16 @@ fun DsStateView(
     }
 }
 
-enum class DsStateKind { EMPTY, OFFLINE, ERROR }
+/**
+ * States [DsStateView] can render. EMPTY / OFFLINE / ERROR are the original
+ * three; SUCCESS is a completed task or flow (green "✓"), ACHIEVEMENT is a
+ * milestone worth marking (gold "★") — both added 29 Nov 2026 (lane E) so
+ * completion and achievement have a designed state instead of a generic
+ * default. Loading is intentionally NOT a kind here: loading renders as a
+ * [DsSkeletonLine]/[DsSkeletonLines] placeholder that mirrors the layout it
+ * stands in for, never as a spinner.
+ */
+enum class DsStateKind { EMPTY, OFFLINE, ERROR, SUCCESS, ACHIEVEMENT }
 
 /**
  * Quiet Focus-Stage celebration: one amber particle bloom plus a serif verdict
