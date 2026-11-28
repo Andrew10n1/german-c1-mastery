@@ -63,13 +63,15 @@ family mapping, systematic AI-output validation, offline history/settings).
 
 ## 5. Verification status
 
-- `:app:testDebugUnitTest`: **in progress on this audit's final run**; see
-  section 2 for the compile break that was fixed. Previously recorded runs on
-  this workspace hit the build's 5-minute test timeout with 4 UI-test failures
-  (`PodcastTranscriptPlayerTest` ×3, `ReusableLessonRolesTest` ×1,
-  `AppNotIdleException`) and one `VideoPlaybackPrefsTest` IOException. These are
-  visual/environment failures, not learning-engine logic failures; they are
-  **not** waived here.
+- `:app:testDebugUnitTest` on `main` @ `2f05ad5` with a 15-minute init-script
+  override (the build script re-applies its own 5-minute cutoff): **926 tests
+  completed, 5 failed, 1 skipped, build timed out at 5m**. Failures:
+  `VideoPlaybackPrefsTest.collidingJavaStringHashesUseIndependentPlaybackPositions`
+  (`IOException` at DataStore `FileStorage.kt:121`), `PodcastTranscriptPlayerTest`
+  ×3 and `ReusableLessonRolesTest` ×1 (`AppNotIdleException`). These are
+  visual/DataStore-environment failures, not learning-engine logic failures;
+  they are **not** waived here. Section 2 records the compile break that was
+  fixed so the suite could run at all.
 - Python gates: `scripts/test_ai_evaluation_golden.py` 4/4 pass;
   `scripts/test_editorial_check.py` 4/4 pass.
 - Device/emulator: no device attached. `docs/qa/device-checklist.md` remains
