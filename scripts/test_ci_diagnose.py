@@ -15,14 +15,44 @@ class DiagnoseTests(unittest.TestCase):
     def test_unclassified_when_no_evidence(self):
         self.assertEqual(["unclassified"], diag.classify("Gradle task started"))
 
-    def test_reads_junit_failures_and_counts(self):
+    def test_reads_junit_failures_skips_and_counts(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "results.xml"
-            path.write_text('<testsuite tests="2" failures="1" errors="0" skipped="0"><testcase classname="X" name="broken"><failure message="expected true">stack</failure></testcase><testcase name="ok"/></testsuite>')
+            path.write_text(
+                '<testsuite tests="3" failures="1" errors="0" skipped="1">'
+                '<testcase classname="X" name="broken"><failure message="expected true">stack</failure></testcase>'
+                '<testcase classname="Y" name="environmentOnly"><skipped message="screenshot workflow only"/></testcase>'
+                '<testcase name="ok"/>'
+                '</testsuite>'
+            )
             result = diag.parse_junit([path])
-            self.assertEqual(2, result["totals"]["tests"])
+            self.assertEqual(3, result["totals"]["tests"])
+            self.assertEqual(1, result["totals"]["skipped"])
             self.assertEqual("broken", result["failures"][0]["test"])
             self.assertEqual("expected true", result["failures"][0]["message"])
+            self.assertEqual("environmentOnly", result["skipped_cases"][0]["test"])
+            self.assertEqual("screenshot workflow only", result["skipped_cases"][0]["reason"])
+
+    def test_report_lists_skipped_tests_as_not_passed(self):
+        report = diag.build_report(
+            "",
+            {
+                "totals": {"tests": 1, "failures": 0, "errors": 0, "skipped": 1},
+                "failures": [],
+                "skipped_cases": [{
+                    "file": "TEST-X.xml",
+                    "class_name": "X",
+                    "test": "environmentOnly",
+                    "reason": "requires BEAT_SCREENSHOTS"
+                }]
+            },
+            "sha",
+            "CI"
+        )
+        md = diag.render(report)
+        self.assertIn("Skipped test cases (not counted as passed)", md)
+        self.assertIn("X.environmentOnly", md)
+        self.assertIn("requires BEAT_SCREENSHOTS", md)
 
     def test_extracts_gradle_attempt_timing(self):
         report = diag.build_report("Gradle attempt 2 completed in 83s (exit 1)", {"totals": {}, "failures": []}, "sha", "CI")

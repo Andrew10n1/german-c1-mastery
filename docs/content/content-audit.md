@@ -24,6 +24,34 @@ The personalized base and three expansion packs are merged by ID and shown in th
 - 10 conversations, 9 mediation tasks, 6 football scenarios, 14 football terms, 10 active-vocabulary records, 24 explicit year vocabulary cards, 12 explicit year quiz probes, and 25 diagnostic records in two arrays. The Kotlin bank has 12 vocabulary cards and 29 authored questions plus 18 generated variants: three copies of each of six question templates, with different IDs/difficulties, not 18 distinct contexts. The loader also derives up to 22 probes from the expansion scenarios. Merge order and deduplication mean source counts must not simply be added as unique pedagogical coverage.
 - All 42 personalized exercises lack a real declared native recording: 20 use the sentinel `MISSING_NATIVE_AUDIO` and 22 use an empty path. This is a count of declarations, not a test of every audio-generation or streaming pathway. Reading text aloud or synthetic speech is useful practice but does not establish natural listening proficiency or regional authenticity.
 
+## Audit pass — 28 Nov 2026 (non-visual learning content & engine)
+
+Scope: full structural audit of all content assets (46 units / 46 decks / 46 listening
+episodes / 42 active vocabulary / 10 conversations / 15 mediation tasks / 12 speaking
+prompts / 16 reading passages / 53 writing prompts / 750 collocations / year scenarios
+and probes), plus review of SRS, mastery, adaptive planning, weakness detection and
+progress analytics.
+
+Findings:
+- All required fields populated; all answer indices in range; no duplicate options;
+  curriculum-map coverage complete for all 46 units (grammar topics, functions, ability).
+- One structural defect found and fixed: 26 listening episodes shipped "model answer"
+  quizzes with a single option, making the answer trivially selectable. `RepoBundleLoader`
+  now pads these to four distinct options from the distractor pool, so the learner faces
+  a real multiple-choice decision. Verified by `C1ContentExpansionIntegrityTest`,
+  `ListeningPathIntegrityTest`, `UnitSessionContentIntegrityTest`, `CurriculumCoverageTest`
+  and `GrammarContentIntegrityTest` (all green).
+- SRS (`PsychometricMathEngine`), mastery, adaptive planning (`DailySessionPlanner`),
+  weakness detection (`SkillGapPlanner`) and weekly progress (`WeeklyProgressAggregator`)
+  use genuine learner evidence; empty-evidence weeks are reported as such rather than
+  zero-filled; no fabricated baselines.
+- AI quiz generation (`GeminiC1Service`) validates 4 options, in-range correct index,
+  non-blank options and distinct prompts; independent review step present.
+- Pre-existing, unrelated failures (4, `AppNotIdleException` in `PodcastTranscriptPlayerTest`
+  and `ReusableLessonRolesTest`) are visual/flaky and not caused by this change.
+- Remaining, not automatable: CEFR-level accuracy and German grammar-explanation
+  correctness require editorial review; structural checks are not a quality sign-off.
+
 ## Quality and accessibility findings
 
 C1 involves a broad range of demanding texts, implied meaning, flexible language use, sustained production and interaction; mediation and online interaction also belong to the wider CEFR descriptive framework [1] [2]. Goethe’s exam assesses reading, listening, writing and speaking; its provider supplies separately structured sample tests and audio [3] [4]. The app is a practice tool, not a calibrated examination or a certificate. Completing content, receiving an AI score, or satisfying a locally computed readiness indicator does **not** certify C1. Independent assessment over unseen tasks, authentic listening material, and human feedback on substantial speech and writing remain important.

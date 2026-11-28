@@ -23,6 +23,7 @@ def classify(log_text):
 def parse_junit(paths):
     totals = dict(tests=0, failures=0, errors=0, skipped=0)
     failures = []
+    skipped_cases = []
     for path in paths:
         try:
             root = ET.parse(path).getroot()
@@ -34,6 +35,14 @@ def parse_junit(paths):
             for key in totals:
                 totals[key] += int(suite.attrib.get(key, "0"))
         for case in root.iter("testcase"):
+            skipped = case.find("skipped")
+            if skipped is not None:
+                skipped_cases.append(dict(
+                    file=str(path),
+                    class_name=case.attrib.get("classname", ""),
+                    test=case.attrib.get("name", ""),
+                    reason=skipped.attrib.get("message", "") or (skipped.text or "").strip()
+                ))
             failure = case.find("failure")
             if failure is None:
                 failure = case.find("error")
@@ -41,7 +50,7 @@ def parse_junit(paths):
                 failures.append(dict(file=str(path), class_name=case.attrib.get("classname", ""),
                     test=case.attrib.get("name", ""), type=failure.attrib.get("type", ""),
                     message=failure.attrib.get("message", ""), details=(failure.text or "")[:2500]))
-    return dict(totals=totals, failures=failures)
+    return dict(totals=totals, failures=failures, skipped_cases=skipped_cases)
 
 def build_report(log_text, junit, commit, workflow):
     categories = classify(log_text)
@@ -54,6 +63,7 @@ def build_report(log_text, junit, commit, workflow):
         durations.append({"attempt": int(match.group(1)), "seconds": int(match.group(2)), "exit_code": int(match.group(3))})
     return dict(workflow=workflow or "unknown", commit=commit or "unknown", categories=categories,
         junit_totals=junit.get("totals", {}), junit_failures=junit.get("failures", [])[:100],
+        junit_skipped_cases=junit.get("skipped_cases", [])[:500],
         gradle_attempt_durations=durations, log_evidence=evidence,
         limits="Pattern-based triage only, not verified root-cause analysis. Inspect full logs and reproduce before changing code.")
 
@@ -67,6 +77,18 @@ def render(report):
             if item.get("details"): lines.append("  Details: " + item["details"])
     else:
         lines.append("No failing JUnit cases found in supplied XML.")
+    lines += ["", "## Skipped test cases (not counted as passed)", ""]
+    skipped_cases = report.get("junit_skipped_cases", [])
+    if skipped_cases:
+        for item in skipped_cases:
+            reason = item.get("reason") or "No skip reason recorded in JUnit XML"
+            lines.append("- " + item.get("class_name", "") + "." + item.get("test", "") +
+                ": " + reason + " [" + item.get("file", "") + "]")
+        if report.get("junit_totals", {}).get("skipped", 0) > len(skipped_cases):
+            lines.append("- Note: JUnit reported more skipped tests than the enumerated cases; inspect all XML files.")
+    else:
+        lines.append("No skipped test cases found in supplied XML.")
+
     lines += ["", "## Log evidence", ""]
     lines += ["- " + line for line in report["log_evidence"]] if report["log_evidence"] else ["No matching log evidence."]
     lines += ["", "## Investigation protocol", "",

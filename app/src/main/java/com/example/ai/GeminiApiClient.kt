@@ -1,10 +1,10 @@
 package com.example.ai
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.CancellationException
-import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.HttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -51,19 +53,43 @@ object GeminiApiClient {
         .writeTimeout(30, TimeUnit.SECONDS)
         .build()
 
-    /** Cancel the underlying OkHttp call when its owning coroutine is cancelled. */
+    /**
+     * Execute and consume an OkHttp response without blocking a coroutine worker.
+     * The cancellable continuation owns the Call, so cancellation closes both the
+     * socket and any response body currently being read (including streamed SSE).
+     */
     private suspend fun <T> executeCancellable(
         request: Request,
-        consume: (Response) -> T
-    ): T = withContext(Dispatchers.IO) {
+        consume: suspend (Response) -> T
+    ): T = suspendCancellableCoroutine { continuation ->
         val call = httpClient.newCall(request)
-        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
-            if (cause is CancellationException) call.cancel()
-        }
+        continuation.invokeOnCancellation { call.cancel() }
         try {
-            call.execute().use(consume)
-        } finally {
-            cancellationHandle?.dispose()
+            call.enqueue(object : Callback {
+                override fun onFailure(call: Call, error: IOException) {
+                    if (continuation.isActive) continuation.resumeWith(Result.failure(error))
+                }
+
+                override fun onResponse(call: Call, response: Response) {
+                    if (!continuation.isActive) {
+                        response.close()
+                        return
+                    }
+                    val consumerJob = CoroutineScope(continuation.context).launch(Dispatchers.IO) {
+                        try {
+                            val value = response.use { consume(it) }
+                            if (continuation.isActive) continuation.resumeWith(Result.success(value))
+                        } catch (error: Throwable) {
+                            if (continuation.isActive) continuation.resumeWith(Result.failure(error))
+                        }
+                    }
+                    // Also close a response if cancellation wins before the consumer
+                    // coroutine gets its first dispatch and its body never starts.
+                    consumerJob.invokeOnCompletion { response.close() }
+                }
+            })
+        } catch (error: Throwable) {
+            if (continuation.isActive) continuation.resumeWith(Result.failure(error))
         }
     }
 
@@ -185,21 +211,13 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(body.toString().toRequestBody(jsonMediaType))
             .build()
-        val call = httpClient.newCall(request)
-        val cancellationHandle = coroutineContext[Job]?.invokeOnCompletion { cause ->
-            if (cause is CancellationException) call.cancel()
-        }
-        try {
-            call.execute().use { response ->
-                val responseBody = response.body
-                    ?: throw IOException("Gemini returned an empty streaming response.")
-                if (!response.isSuccessful) {
-                    throw apiError(response.code, responseBody.string())
-                }
-                emitSseText(responseBody.source()) { chunk -> emit(chunk) }
+        executeCancellable(request) { response ->
+            val responseBody = response.body
+                ?: throw IOException("Gemini returned an empty streaming response.")
+            if (!response.isSuccessful) {
+                throw apiError(response.code, responseBody.string())
             }
-        } finally {
-            cancellationHandle?.dispose()
+            emitSseText(responseBody.source()) { chunk -> emit(chunk) }
         }
     }
 

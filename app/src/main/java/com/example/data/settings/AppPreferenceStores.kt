@@ -31,9 +31,11 @@ internal object AppPreferenceStores {
     fun get(context: Context, name: String, legacyPrefsName: String): DataStore<Preferences> {
         val app = context.applicationContext
         val file = app.preferencesDataStoreFile(name)
-        // Key by resolved path: DataStore must stay a singleton per file, and the
-        // files dir can differ per instrumentation/test environment.
-        return stores.getOrPut(file.absolutePath) {
+        // Key by resolved path: DataStore must stay a singleton per file. ConcurrentHashMap
+        // computeIfAbsent serializes first creation for this key, unlike getOrPut whose
+        // initializer may run more than once under contention. The files dir can differ
+        // per instrumentation/test environment.
+        return stores.computeIfAbsent(file.absolutePath) {
             PreferenceDataStoreFactory.create(
                 produceFile = { file },
                 migrations = listOf(
@@ -118,17 +120,29 @@ object ReaderPrefs {
     val immersive = booleanPreferencesKey("reader_immersive")
 }
 
-/** Playback positions are keyed by resource identity, never by a generic slot. */
+/** Playback positions are keyed by a collision-resistant digest of resource identity. */
 object VideoPlaybackPrefs {
-    private fun positionKey(resourceKey: String) =
+    internal fun positionKey(resourceKey: String) =
+        longPreferencesKey("video_pos_sha256_${resourceKey.sha256Hex()}")
+
+    /** Previous releases used String.hashCode(); keep a read fallback for existing users. */
+    internal fun legacyPositionKey(resourceKey: String) =
         longPreferencesKey("video_pos_${resourceKey.hashCode().toUInt().toString(16)}")
 
-    suspend fun read(dataStore: DataStore<Preferences>, resourceKey: String): Long =
-        dataStore.data.first()[positionKey(resourceKey)] ?: 0L
+    suspend fun read(dataStore: DataStore<Preferences>, resourceKey: String): Long {
+        val currentKey = positionKey(resourceKey)
+        val values = dataStore.data.first()
+        return values[currentKey] ?: values[legacyPositionKey(resourceKey)] ?: 0L
+    }
 
     suspend fun write(dataStore: DataStore<Preferences>, resourceKey: String, positionMs: Long) {
         dataStore.edit { it[positionKey(resourceKey)] = positionMs.coerceAtLeast(0L) }
     }
+
+    private fun String.sha256Hex(): String =
+        java.security.MessageDigest.getInstance("SHA-256")
+            .digest(toByteArray(Charsets.UTF_8))
+            .joinToString("") { byte -> "%02x".format(byte) }
 }
 
 object DraftPrefs {

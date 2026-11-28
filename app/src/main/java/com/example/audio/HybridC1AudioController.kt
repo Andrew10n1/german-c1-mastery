@@ -192,23 +192,39 @@ class HybridC1AudioController(
                 )
                 setDataSource(file.absolutePath)
                 setOnPreparedListener { mp ->
+                    if (mediaPlayer !== mp) {
+                        runCatching { mp.release() }
+                        return@setOnPreparedListener
+                    }
                     runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
                     this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                     this@HybridC1AudioController.isLoading = false
                     this@HybridC1AudioController.isPlaying = true
                     mp.start()
                 }
-                setOnCompletionListener {
+                setOnCompletionListener { completedPlayer ->
+                    runCatching { completedPlayer.release() }
+                    if (mediaPlayer === completedPlayer) {
+                        mediaPlayer = null
+                        audioSessionId = 0
+                    }
                     index++
-                    if (index < files.size) playNext()
-                    else {
+                    if (index < files.size) {
+                        playNext()
+                    } else {
                         this@HybridC1AudioController.isPlaying = false
                         this@HybridC1AudioController.positionMs = 0
+                        this@HybridC1AudioController.durationMs = 0
                         this@HybridC1AudioController.progressJob?.cancel()
                     }
                 }
-                setOnErrorListener { _, what, extra ->
+                setOnErrorListener { failedPlayer, what, extra ->
                     Log.e(TAG, "Mission WAV sequence error what=$what extra=$extra")
+                    runCatching { failedPlayer.release() }
+                    if (mediaPlayer === failedPlayer) {
+                        mediaPlayer = null
+                        audioSessionId = 0
+                    }
                     this@HybridC1AudioController.isPlaying = false
                     this@HybridC1AudioController.isLoading = false
                     this@HybridC1AudioController.errorMessage = "Audiowiedergabe fehlgeschlagen."
@@ -438,6 +454,10 @@ class HybridC1AudioController(
             )
             setDataSource(file.absolutePath)
             setOnPreparedListener { mp ->
+                if (mediaPlayer !== mp) {
+                    runCatching { mp.release() }
+                    return@setOnPreparedListener
+                }
                 runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
@@ -446,13 +466,20 @@ class HybridC1AudioController(
                 startProgressTicker()
             }
             setOnCompletionListener { completedPlayer ->
-                runCatching { completedPlayer.seekTo(0) }
-                this@HybridC1AudioController.isPlaying = false
-                this@HybridC1AudioController.positionMs = 0
-                progressJob?.cancel()
+                if (mediaPlayer === completedPlayer) {
+                    runCatching { completedPlayer.seekTo(0) }
+                    this@HybridC1AudioController.isPlaying = false
+                    this@HybridC1AudioController.positionMs = 0
+                    progressJob?.cancel()
+                }
             }
-            setOnErrorListener { _, what, extra ->
+            setOnErrorListener { failedPlayer, what, extra ->
                 Log.e(TAG, "Local WAV MediaPlayer error what=$what extra=$extra")
+                runCatching { failedPlayer.release() }
+                if (mediaPlayer === failedPlayer) {
+                    mediaPlayer = null
+                    audioSessionId = 0
+                }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.errorMessage = "Audiowiedergabe fehlgeschlagen."
@@ -475,26 +502,38 @@ class HybridC1AudioController(
             )
             setDataSource(url)
             setOnPreparedListener { mp ->
+                if (mediaPlayer !== mp) {
+                    runCatching { mp.release() }
+                    return@setOnPreparedListener
+                }
                 runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true
                 pendingSeekMs?.let { target ->
-                    runCatching { mp.seekTo(target.coerceIn(0, mp.duration)) }
-                    this@HybridC1AudioController.positionMs = target
+                    val bounded = target.coerceIn(0, mp.duration.coerceAtLeast(0))
+                    runCatching { mp.seekTo(bounded) }
+                    this@HybridC1AudioController.positionMs = bounded
                 }
                 pendingSeekMs = null
                 mp.start()
                 startProgressTicker()
             }
             setOnCompletionListener { completedPlayer ->
-                runCatching { completedPlayer.seekTo(0) }
-                this@HybridC1AudioController.isPlaying = false
-                this@HybridC1AudioController.positionMs = 0
-                progressJob?.cancel()
+                if (mediaPlayer === completedPlayer) {
+                    runCatching { completedPlayer.seekTo(0) }
+                    this@HybridC1AudioController.isPlaying = false
+                    this@HybridC1AudioController.positionMs = 0
+                    progressJob?.cancel()
+                }
             }
-            setOnErrorListener { _, what, extra ->
+            setOnErrorListener { failedPlayer, what, extra ->
                 Log.e(TAG, "Stream MP3 MediaPlayer error what=$what extra=$extra")
+                runCatching { failedPlayer.release() }
+                if (mediaPlayer === failedPlayer) {
+                    mediaPlayer = null
+                    audioSessionId = 0
+                }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.errorMessage = "Live-Stream konnte nicht geladen werden (HTTP/Netzwerk)."

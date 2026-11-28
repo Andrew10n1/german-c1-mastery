@@ -3,6 +3,8 @@ package com.example.ui.components
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.SystemClock
+import android.util.Log
 import android.net.Uri
 import android.view.ViewGroup
 import androidx.compose.animation.core.animateFloatAsState
@@ -35,7 +37,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,6 +81,8 @@ import com.example.ui.ds.DsStateView
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
@@ -115,7 +118,6 @@ fun VideoLearningPlayer(
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
-    val scope = rememberCoroutineScope()
     val dataStore = context.videoPlaybackDataStore
     val resourceKey = resourceUrl.ifBlank { title }.ifBlank { "video" }
 
@@ -204,11 +206,17 @@ fun VideoLearningPlayer(
         }
     }
 
-    LaunchedEffect(player, playerState.isPlaying) {
+    LaunchedEffect(player, playerState.isPlaying, resourceKey, dataStore) {
+        var lastPersistedAt = SystemClock.elapsedRealtime()
         while (player != null && playerState.isPlaying) {
-            val position = player.currentPosition.toInt()
-            if (position != playerState.positionMs) {
-                playerState = playerState.copy(positionMs = position)
+            val position = player.currentPosition.coerceAtLeast(0L)
+            if (position.toInt() != playerState.positionMs) {
+                playerState = playerState.copy(positionMs = position.toInt())
+            }
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastPersistedAt >= 2_000L) {
+                VideoPlaybackPrefs.write(dataStore, resourceKey, position)
+                lastPersistedAt = now
             }
             delay(200)
         }
@@ -217,8 +225,7 @@ fun VideoLearningPlayer(
     DisposableEffect(player, resourceKey, dataStore) {
         onDispose {
             player?.let { active ->
-                val position = active.currentPosition
-                scope.launch { VideoPlaybackPrefs.write(dataStore, resourceKey, position) }
+                persistVideoPosition(dataStore, resourceKey, active.currentPosition)
                 active.release()
             }
         }
@@ -230,8 +237,11 @@ fun VideoLearningPlayer(
             override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
                 when (event) {
                     Lifecycle.Event.ON_STOP -> {
-                        resumeOnStart = player?.isPlaying == true
-                        player?.pause()
+                        player?.let { active ->
+                            resumeOnStart = active.isPlaying
+                            persistVideoPosition(dataStore, resourceKey, active.currentPosition)
+                            active.pause()
+                        }
                     }
                     Lifecycle.Event.ON_START -> if (resumeOnStart) {
                         player?.play()
@@ -773,4 +783,24 @@ private fun Context.isOffline(): Boolean {
     val network = manager.activeNetwork ?: return true
     return manager.getNetworkCapabilities(network)
         ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) != true
+}
+
+
+/**
+ * Final playback writes must outlive the composable scope: onDispose is exactly
+ * when rememberCoroutineScope is cancelled. Periodic checkpoints while playing
+ * reduce the amount of progress that can be lost if the process is killed.
+ */
+private fun persistVideoPosition(
+    dataStore: androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>,
+    resourceKey: String,
+    positionMs: Long
+) {
+    CoroutineScope(Dispatchers.IO).launch {
+        try {
+            VideoPlaybackPrefs.write(dataStore, resourceKey, positionMs)
+        } catch (error: Exception) {
+            Log.w("VideoLearningPlayer", "Unable to persist video playback position", error)
+        }
+    }
 }
