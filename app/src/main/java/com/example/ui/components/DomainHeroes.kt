@@ -118,6 +118,11 @@ fun DsPhotoThumb(
                 modifier = Modifier.fillMaxSize()
             )
         }
+        ImageCredit(
+            credit = hero.credit,
+            compact = true,
+            onPhoto = false
+        )
     }
 }
 

@@ -252,12 +252,6 @@ fun ProfileScreen(
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                Text(
-                    text = "Fotos: mwitt1337, Falkenpost, Tama66, JESHOOTS-com · Pixabay",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary,
-                    modifier = Modifier.testTag("profile_library_credits")
-                )
             }
         }
 

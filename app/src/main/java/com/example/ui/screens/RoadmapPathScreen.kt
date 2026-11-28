@@ -170,10 +170,9 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
                     .clip(RoundedCornerShape(16.dp))
                     .offset(x = drift.dp)
             )
-            Text(
-                text = "Illustration: KI-generiert",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
+            com.example.ui.components.ImageCredit(
+                credit = "Illustration: KI-generiert",
+                onPhoto = false
             )
         }
         Text(
