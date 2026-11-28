@@ -6,11 +6,12 @@
 
 An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · Safran saffron · Zinnober vermilion · Lagune cyan).
 
-## Status (27 Nov 2026)
+## Status (29 Nov 2026)
 
-- **Releases:** v1.2.4 and v1.2.5 are published on GitHub Releases with a signed, R8-minified
-  `app-release.apk` (12.8 MB). The upload keystore was generated on 27 Nov 2026 and must be kept
-  forever — it is stored outside the repository.
+- **Current version:** v1.2.6 (versionCode 8) on `main`. The latest published releases are
+  v1.2.4 and v1.2.5 on GitHub Releases (signed, R8-minified `app-release.apk`, 12.8 MB).
+  The upload keystore was generated on 27 Nov 2026 and must be kept forever — it is stored
+  outside the repository.
 - **Crash fixed:** the session-start crash reported on v1.2.4 (tap Start → app closes) was
   root-caused and fixed in `d8aa421`: `onReady` now runs on every warm-up path, with an 8 s
   overall timeout; `9659fd4` adds the crash report text and a `session_screen_shown` checkpoint
@@ -27,8 +28,11 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
   German session labels. Per-item status:
   [visual/UX audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
 - **Verified:** `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
-  79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`). Not verified on hardware: no
-  emulator/phone is attached to this workspace; the only device run was 25 Nov on build 1.2.3.
+  79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`). Device evidence: an automated
+  pass ran 28–29 Nov 2026 on an emulator and a physical SM-S918B
+  ([summary](docs/qa/device-pass-summary-2026-11-28.md)); the instrumented suite was
+  interrupted at 5/22, no device row is marked done, and one finding is open
+  (`PodcastPlayerCard` workflow controls render outside the visible viewport).
 
 ## What's new (26 Nov 2026)
 
@@ -123,7 +127,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - **Navigation**: Five primary destinations — Heute, Entdecken, Üben, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
 - **Theming**: 4 dark accent themes (Standard acid lime, Safran saffron, Zinnober vermilion, Lagune cyan) with shared layout, typography and component structure; the accent color differs
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
-- **Data**: Room persistence with migration from schema version 3 → 10
+- **Data**: Room persistence with migrations from schema version 3 → 25
 - **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content
 
 ## Learning & assessment
@@ -164,14 +168,19 @@ Live Gemini requests go directly from the app to Gemini API using your own key. 
 
 ## Building releases
 
-A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed:
+A GitHub Actions workflow builds and publishes APKs when a `v*` tag is pushed. The tag must
+match `versionName` in `app/build.gradle.kts` (currently `v1.2.6`), and CI plus the
+android-quality and screenshots gates must have passed on the tagged commit — otherwise the
+release job refuses to build:
 
 ```bash
-git tag v1.2.3
-git push origin v1.2.3
+git tag v1.2.6
+git push origin v1.2.6
 ```
 
-The release job builds `app-personal.apk` (signed with the debug key) and attaches it to the GitHub Release page.
+The release job builds `app-personal.apk`, signed with the stable project key (kept as the
+`ANDROID_STABLE_KEYSTORE_B64` repository secret and placed as `debug.keystore` for the build),
+and attaches it to the GitHub Release page.
 
 For production Play Store upload, sign with the upload keystore:
 
