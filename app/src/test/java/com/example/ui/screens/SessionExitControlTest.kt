@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.room.Room
@@ -120,13 +121,14 @@ abstract class SessionChromeBase {
     }
 
     @Test
-    fun headerKeepsEyebrowCounterAndExit() {
+    fun headerKeepsMetaLineRibbonAndExit() {
         renderSession {}
 
+        compose.onNodeWithTag("session_header").assertExists()
         compose.onNode(hasContentDescription(exitLabel)).assertExists()
-        compose.onNodeWithText("DEINE SESSION").assertExists()
-        val counter = compose.onAllNodes(hasText("/ 07", substring = true)).fetchSemanticsNodes()
-        assertTrue("phase counter (nn / 07) missing", counter.isNotEmpty())
+        val meta = compose.onAllNodes(hasText("TEIL", substring = true)).fetchSemanticsNodes()
+        assertTrue("session meta line (TEIL n / m) missing", meta.isNotEmpty())
+        compose.onNodeWithTag("session_phase_indicator").assertExists()
     }
 }
 
