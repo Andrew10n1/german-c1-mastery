@@ -44,7 +44,7 @@ import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.components.DomainHeroBand
-import com.example.ui.components.pillarHero
+import com.example.ui.components.variedPillarHero
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
@@ -203,7 +203,7 @@ internal fun TodayPathHero(
     // The cover: first beat's pillar picks the photograph; headline + length
     // badge sit on the full-bleed band. Focal point of the screen.
     val lead = queue.firstOrNull()
-    val hero = pillarHero(lead?.targetPillar)
+    val hero = variedPillarHero(lead?.targetPillar, lead?.title.orEmpty())
     if (hero != null && lead != null) {
         DomainHeroBand(
             hero = hero,

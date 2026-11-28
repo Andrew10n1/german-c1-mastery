@@ -794,13 +794,14 @@ fun ProfileScreen(
         DsCard {
             DsSectionHeader(title = "Rechtliches")
             Text(
-                text = "Datenschutzerklärung, Impressum und Nutzungsbedingungen.",
+                text = "Datenschutzerklärung, Impressum, Nutzungsbedingungen und Bildnachweise.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
             DsGhostAction(text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
             DsGhostAction(text = "Impressum", onClick = { onOpenLegal("imprint") })
             DsGhostAction(text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
+            DsGhostAction(text = "Bildnachweise", onClick = { onOpenLegal("credits") })
         }
 
         DsCard {

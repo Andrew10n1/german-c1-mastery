@@ -103,9 +103,9 @@ private val DOMAIN_LABELS = mapOf(
 private fun domainLabel(domain: String): String =
     DOMAIN_LABELS[domain] ?: domain.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }
 
-/** Kuratierte Quellfotos pro Domäne: eine Map für die ganze App (`DomainHeroes.kt`). */
-private fun domainHero(domain: String): com.example.ui.components.DomainHero? =
-    com.example.ui.components.domainHero(domain)
+/** Kuratierte Quellfotos pro Domäne (`DomainHeroes.kt`), pro Lesesaal-Passage variiert. */
+private fun variedDomainHero(domain: String, contextKey: String): com.example.ui.components.DomainHero? =
+    com.example.ui.components.variedDomainHero(domain, contextKey)
 
 /** Entrance animation: cards and sections rise in, staggered by index. */
 @Composable
@@ -348,8 +348,8 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        if (domainHero(passage.domain) != null) {
-            domainHero(passage.domain)!!.let { hero ->
+        if (variedDomainHero(passage.domain, passage.id) != null) {
+            variedDomainHero(passage.domain, passage.id)!!.let { hero ->
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -461,7 +461,7 @@ private fun PassageReader(
             style = DsArticleTitle,
             color = palette.textPrimary
         )
-        domainHero(passage.domain)?.let { hero ->
+        variedDomainHero(passage.domain, passage.id)?.let { hero ->
             // Hero rises into place with a slow zoom settle — the editorial move.
             var heroIn by remember { mutableStateOf(false) }
             LaunchedEffect(Unit) { heroIn = true }

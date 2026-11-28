@@ -13,6 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.example.R
 
 /**
  * Static legal documents shipped in the app: privacy policy, Impressum (required
@@ -92,8 +95,93 @@ fun legalDoc(id: String): LegalDoc = when (id) {
     else -> privacyPolicy
 }
 
+
+/** Document id that opens the bundled credits file instead of a static legal text. */
+const val CREDITS_DOCUMENT_ID = "credits"
+
+/** True only for the credits document id; every other id renders a static legal text. */
+fun isCreditsDocument(documentId: String): Boolean = documentId == CREDITS_DOCUMENT_ID
+
+/**
+ * Loads the bundled credits file (`app/src/main/res/raw/credits.md`) as text.
+ *
+ * NOTE (28 Nov 2026): Android resource names must be lowercase (`a-z`, `0-9`, `_`),
+ * so the file is named `credits.md` for `R.raw.credits` to exist — the uppercase
+ * `CREDITS.md` shipped in push 2 did not compile as a resource name (AAPT2 rejects
+ * uppercase letters). It was renamed to `credits.md` in the same push that landed
+ * this reader, and the LICENSE citation was updated with it (CI is the arbiter).
+ * Returns null when the resource is missing instead of crashing the legal screen.
+ */
+fun loadCreditsMarkdown(resources: android.content.res.Resources): String? = try {
+    resources.openRawResource(R.raw.credits).bufferedReader(Charsets.UTF_8).use { it.readText() }
+} catch (_: android.content.res.Resources.NotFoundException) {
+    null
+}
+
+/** One rendered line of the credits document: heading level 0 = body, 1-3 = `#` … `###`. */
+data class CreditsLine(val level: Int, val text: String)
+
+/**
+ * Splits Markdown into renderable lines, keeping heading levels and dropping the
+ * `#` markers. There is no Markdown renderer in the app (no Markwon or similar
+ * dependency), so the credits render as plain text with their headings preserved.
+ * A line is a heading only when 1-3 `#` are followed by a space; `##ohne` stays body.
+ */
+fun parseCreditsMarkdown(markdown: String): List<CreditsLine> =
+    markdown.lines().map { line ->
+        val hashes = line.takeWhile { it == '#' }.length
+        if (hashes in 1..3 && line.drop(hashes).startsWith(" ")) {
+            CreditsLine(hashes, line.drop(hashes).trim())
+        } else {
+            CreditsLine(0, line)
+        }
+    }
+
+/**
+ * The credits document itself: title, the bundled file rendered line by line, and
+ * the same "Zurück" action as the static legal documents. Headings render larger;
+ * body lines render as body text, exactly as the static documents do.
+ */
+@Composable
+fun CreditsDocumentScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val markdown = remember(context) { loadCreditsMarkdown(context.resources) }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Bildnachweise", style = MaterialTheme.typography.headlineSmall)
+        if (markdown == null) {
+            Text(
+                "Die Bildnachweise konnten nicht geladen werden.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        } else {
+            parseCreditsMarkdown(markdown).forEach { line ->
+                Text(
+                    line.text,
+                    style = when (line.level) {
+                        1 -> MaterialTheme.typography.headlineSmall
+                        2 -> MaterialTheme.typography.titleLarge
+                        3 -> MaterialTheme.typography.titleMedium
+                        else -> MaterialTheme.typography.bodyMedium
+                    }
+                )
+            }
+        }
+        Button(onClick = onBack) { Text("Zurück") }
+    }
+}
+
 @Composable
 fun LegalDocumentScreen(documentId: String, onBack: () -> Unit) {
+    if (isCreditsDocument(documentId)) {
+        CreditsDocumentScreen(onBack = onBack)
+        return
+    }
     val doc = legalDoc(documentId)
     Column(
         modifier = Modifier

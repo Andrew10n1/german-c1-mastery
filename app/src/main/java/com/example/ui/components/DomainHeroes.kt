@@ -52,6 +52,36 @@ val DOMAIN_HEROES: Map<String, DomainHero> = mapOf(
 
 fun domainHero(domain: String?): DomainHero? = domain?.let { DOMAIN_HEROES[it] }
 
+/** The eight heroes in their declared order — the rotation pool. `mapOf` preserves it. */
+val DOMAIN_HERO_LIST: List<DomainHero> = DOMAIN_HEROES.values.toList()
+
+/**
+ * Deterministic rotation over the eight credited heroes, keyed by [contextKey]
+ * (a unit/topic/passage/resource id). `String.hashCode()` is specified by the JDK,
+ * so the same key always picks the same photo on every device and run.
+ *
+ * Trade-off, stated plainly: the rotated photo no longer encodes the domain — a
+ * politics topic can show the science photo. That is the point of this rotation
+ * (the same eight photos must not render identically in every context), and the
+ * attribution stays correct because the credit travels with the hero
+ * (`DomainHero.credit` is rendered wherever the photo is). A blank key keeps the
+ * old behaviour: the exact domain hero.
+ */
+fun variedHero(contextKey: String): DomainHero? {
+    if (contextKey.isBlank() || DOMAIN_HERO_LIST.isEmpty()) return null
+    val index = ((contextKey.hashCode() % DOMAIN_HERO_LIST.size) + DOMAIN_HERO_LIST.size) % DOMAIN_HERO_LIST.size
+    return DOMAIN_HERO_LIST[index]
+}
+
+/** Domain lookup with per-context rotation; blank key falls back to [domainHero]. */
+fun variedDomainHero(domain: String?, contextKey: String): DomainHero? =
+    if (contextKey.isBlank()) domainHero(domain) else variedHero("$domain|$contextKey")
+
+/** Pillar lookup with per-context rotation; blank key falls back to [pillarHero]. */
+fun variedPillarHero(pillar: com.example.domain.model.C1Pillar?, contextKey: String): DomainHero? =
+    if (contextKey.isBlank()) pillarHero(pillar) else variedHero("$pillar|$contextKey")
+
+
 /** Learning pillar → the photograph that stands for that kind of work.
  *  Used by the Heute cover, where the beat's pillar picks the topic image. */
 fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (pillar) {

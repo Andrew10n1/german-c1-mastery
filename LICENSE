@@ -23,5 +23,5 @@ SOFTWARE.
 ---
 
 Third-party components:
-- whisper.cpp (app/src/main/cpp/whisper.cpp) — MIT License, see its LICENSE file.
-- Fonts and image sources — see app/src/main/res/raw/CREDITS.md (Pixabay photos).
+- whisper.cpp v1.5.4 — MIT License, fetched at build time from https://github.com/ggerganov/whisper.cpp (see its LICENSE file there); not vendored in this repo (see app/src/main/cpp/download_whisper.sh, which clones that tag).
+- Fonts and image sources — see app/src/main/res/raw/credits.md (Pixabay photos).

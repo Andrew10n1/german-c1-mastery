@@ -78,7 +78,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
-import com.example.ui.components.domainHero
+import com.example.ui.components.variedDomainHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
@@ -357,7 +357,7 @@ fun ExploreScreen(
                     DsHeroCard(mood = DsMood.PRIMARY, contentPadding = 0.dp) {
                         // Rhythm: the featured story opens full-bleed — photo band
                         // with the headline on it — before the list returns to cards.
-                        val featuredHero = domainHero(featuredResource.heroDomain)
+                        val featuredHero = variedDomainHero(featuredResource.heroDomain, featuredResource.url)
                         val featuredHasSourcePhoto =
                             !featuredResource.imageUrl.isNullOrBlank() && !featuredResource.imageCreditDe.isNullOrBlank()
                         if (featuredHasSourcePhoto) {
@@ -710,7 +710,7 @@ private fun ResourceStudyCard(
                     transcriptOutcome = videoOutcome,
                     posterImageUrl = resource.imageUrl,
                     posterImageCredit = resource.imageCreditDe,
-                    posterHero = domainHero(resource.heroDomain),
+                    posterHero = variedDomainHero(resource.heroDomain, resource.id),
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, resource.title, resource.url) },
                     onOpenOriginal = onOpenOriginal,
                     modifier = Modifier.fillMaxWidth()
@@ -869,7 +869,7 @@ private fun ExploreStoryCard(
 ) {
     val mood = moodForFormat(resource.format)
     val accent = palette.accentFor(mood)
-    val hero = domainHero(resource.heroDomain)
+    val hero = variedDomainHero(resource.heroDomain, resource.id)
     val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
     // Prefer the source's own credited photograph when it exists. The local
     // domain hero is the reliable fallback for missing, uncredited or failed
