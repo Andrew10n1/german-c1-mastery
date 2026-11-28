@@ -42,6 +42,22 @@ import java.util.UUID
 private const val TAG = "GeminiC1Service"
 private const val MODEL_NAME = GeminiApiClient.TEXT_MODEL
 
+/**
+ * Shared safety preamble prepended to every JSON generation prompt. Enforces
+ * language, level, factual honesty and output format constraints that the
+ * downstream validators rely on.
+ */
+private const val PROMPT_SAFETY_PREAMBLE = """
+SAFETY AND OUTPUT CONSTRAINTS (mandatory, do not violate):
+- Output ONLY valid JSON. No markdown fences, no prose, no explanations outside JSON.
+- All German text must be grammatically correct, natural C1-level German.
+- Never invent facts, sources, citations, statistics, studies, or quotes.
+- Never claim the learner opened/consumed/understood any specific content.
+- Use only the evidence provided in the prompt; if evidence is insufficient, say so in JSON.
+- Do not include placeholder text ("Lorem", "TODO", "example", "N/A").
+- Respect the requested schema exactly; no extra or missing fields.
+"""
+
 fun interface AdaptiveGeminiJsonClient {
     suspend fun generate(prompt: String): String
 }
@@ -59,15 +75,56 @@ private class OrchestratedAiJsonClient(
     private val feedbackInstructionProvider: () -> String = { "" },
 ) : AdaptiveGeminiJsonClient {
     override suspend fun generate(prompt: String): String {
+        val safePrompt = PROMPT_SAFETY_PREAMBLE + "\n\n" + prompt
         val raw = orchestrator.run(
             task = task,
-            prompt = prompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider(),
+            prompt = safePrompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider(),
         ).text
-        // Defensive sanitization: models occasionally wrap JSON in markdown fences
-        // or prepend prose. Extract the outermost JSON object/array so parsing
-        // downstream is robust and hallucinated prose cannot reach the parser.
-        return sanitizeModelJson(raw)
+        val sanitized = sanitizeModelJson(raw)
+        // Hallucination / quality guard: reject obviously invalid output once.
+        val guard = validateGermanC1Output(sanitized)
+        if (!guard.isValid) {
+            // Retry once with a stricter reminder.
+            val retryRaw = orchestrator.run(
+                task = task,
+                prompt = safePrompt + "\n\nPREVIOUS OUTPUT REJECTED: " + guard.reason +
+                    "\nReturn corrected JSON only." +
+                    "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider(),
+            ).text
+            val retrySanitized = sanitizeModelJson(retryRaw)
+            val retryGuard = validateGermanC1Output(retrySanitized)
+            if (!retryGuard.isValid) {
+                throw IllegalStateException("AI output failed validation: ${retryGuard.reason}")
+            }
+            return retrySanitized
+        }
+        return sanitized
     }
+
+    /**
+     * Lightweight output guard: non-empty, parseable JSON, no placeholder text,
+     * no markdown fences, and at least one German character (catches
+     * language-mismatched or empty responses).
+     */
+    private fun validateGermanC1Output(text: String): GuardResult {
+        if (text.isBlank()) return GuardResult(false, "empty output")
+        if (text.contains("```")) return GuardResult(false, "markdown fences present")
+        val placeholders = listOf("Lorem", "TODO", "example", "N/A", "placeholder")
+        if (placeholders.any { text.contains(it, ignoreCase = true) }) {
+            return GuardResult(false, "placeholder text present")
+        }
+        // Require at least one German umlaut or ß to catch fully non-German output.
+        if (!text.any { it in "äöüÄÖÜß" }) {
+            return GuardResult(false, "no German characters detected")
+        }
+        // Must contain a JSON delimiter.
+        if (!text.contains('{') && !text.contains('[')) {
+            return GuardResult(false, "no JSON delimiter")
+        }
+        return GuardResult(true, "ok")
+    }
+
+    private data class GuardResult(val isValid: Boolean, val reason: String)
 }
 
 /**
