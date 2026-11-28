@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
+import com.example.ui.components.C1RadarChart
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -452,6 +453,21 @@ fun CoachHomeScreen(
             readinessEvidence = controlState.hasFunctionalReadinessEvidence,
             readiness = controlState.functionalC1ReadinessPercent
         )
+
+        // Skill map (28 Nov 2026, visual pass, worker B): the six-pillar radar
+        // from VisualInfographics.kt, fed by the live diagnostic snapshots
+        // already carried by controlState — no new data pipeline, no signature
+        // change. Hidden until at least one pillar snapshot exists, so an
+        // empty grid never renders as a false profile.
+        if (controlState.pillarSnapshots.isNotEmpty()) {
+            DsSectionHeader(title = "Deine Säulen")
+            DsCard(contentPadding = DsSpace.md) {
+                C1RadarChart(
+                    snapshots = controlState.pillarSnapshots,
+                    modifier = Modifier.testTag("c1RadarChart")
+                )
+            }
+        }
 
     }
 }

@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.ROUTE_PLAN
@@ -8,6 +9,8 @@ import com.example.domain.engine.ControllerDirective
 import com.example.domain.engine.DirectiveActionType
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.ParetoSummary
+import com.example.domain.engine.PillarDiagnosticSnapshot
+import com.example.domain.engine.PillarStatusTag
 import com.example.domain.model.BatchValidationReport
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.CognitiveLoadLevel
@@ -53,7 +56,68 @@ class CoachHomeScreenTest {
         compose.runOnIdle { assertEquals(listOf("speak"), openedRoutes) }
     }
 
-    private fun controlState() = MasterControlState(
+    @Test
+    fun showsPillarRadarWhenSnapshotsExist() {
+        val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
+            pillarSnapshot(pillar, mastery = 45f + index * 8f)
+        }
+
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = {},
+                    controlState = controlState(pillarSnapshots = snapshots),
+                    learningObservations = emptyList(),
+                    onStartSession = {},
+                    onOpenProfile = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText("Deine Säulen").assertExists()
+        compose.onNodeWithTag("c1RadarChart").assertExists()
+        // RadarLabelBadge renders "<shortLabel> <mastery>%" per assessed pillar.
+        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
+        compose.onNodeWithText("Rhetorik", substring = true).assertExists()
+    }
+
+    @Test
+    fun hidesPillarRadarWhenNoSnapshots() {
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = {},
+                    controlState = controlState(),
+                    learningObservations = emptyList(),
+                    onStartSession = {},
+                    onOpenProfile = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
+        compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
+    }
+
+    private fun pillarSnapshot(pillar: C1Pillar, mastery: Float) = PillarDiagnosticSnapshot(
+        pillar = pillar,
+        mastery = mastery,
+        confidenceSigma = 8f,
+        targetDifficultyTier = 2,
+        roiScore = 40f,
+        roiSharePercent = 16,
+        isParetoVital20 = false,
+        urgencyScore = 20f,
+        statusTag = PillarStatusTag.DEVELOPING,
+        attemptsCount = 12,
+        accuracyPercent = 70,
+        visualSlidesCompleted = 0,
+        unresolvedMistakesCount = 0,
+        aiSlidesAddedCount = 0
+    )
+
+    private fun controlState(pillarSnapshots: List<PillarDiagnosticSnapshot> = emptyList()) =
+        MasterControlState(
         overallC1Index = 0f,
         cefrLevel = "",
         functionalC1ReadinessPercent = 0,
@@ -72,7 +136,7 @@ class CoachHomeScreenTest {
             aiAddedContentCount = 0,
             headlineSummary = ""
         ),
-        pillarSnapshots = emptyList(),
+        pillarSnapshots = pillarSnapshots,
         stagesRoadmap = emptyList(),
         prioritizedRepoUnits = emptyList(),
         personalizedLibrary = PersonalizedLibraryBundle(
