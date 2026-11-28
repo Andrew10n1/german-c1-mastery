@@ -1,0 +1,41 @@
+name: AI evaluation golden regression
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Gemini model id
+        required: false
+        default: gemini-3.8-flash
+
+permissions:
+  contents: read
+
+jobs:
+  golden-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate golden seed structure
+        run: python3 scripts/test_ai_evaluation_golden.py
+
+      - name: Compare live evaluator outputs with reviewed seed
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: python3 scripts/ai_evaluation_golden_regression.py
+
+      - name: Upload drift report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-evaluation-golden-report
+          path: build/ai-evaluation-golden/report.json
+          if-no-files-found: warn
+          retention-days: 30
