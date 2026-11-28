@@ -77,18 +77,28 @@ android {
     create("personal") {
       initWith(getByName("release"))
       signingConfig = signingConfigs.getByName("debugConfig")
+      // Debug-signed variants install side-by-side with any upload-signed build
+      // already on the device, so testing never has to delete learner data.
+      applicationIdSuffix = ".personal"
       matchingFallbacks += listOf("release")
     }
     create("benchmark") {
       initWith(getByName("release"))
       signingConfig = signingConfigs.getByName("debugConfig")
       isDebuggable = false
+      // Instrumentation runs inside this process. R8 strips AndroidX Test /
+      // Kotlin runtime classes that the runner needs, so the measured variant
+      // stays unshrunk; release and personal remain R8-minified.
+      isMinifyEnabled = false
+      isShrinkResources = false
+      applicationIdSuffix = ".bench"
       matchingFallbacks += listOf("release")
     }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+      applicationIdSuffix = ".debug"
     }
   }
   compileOptions {
@@ -186,6 +196,9 @@ dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+  // androidx.test's runner calls androidx.tracing.Trace when instrumentation
+  // starts in the benchmark/personal processes; keep it through R8.
+  implementation("androidx.tracing:tracing:1.2.0")
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)

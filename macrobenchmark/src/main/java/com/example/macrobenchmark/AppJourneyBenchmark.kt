@@ -14,7 +14,7 @@ class AppJourneyBenchmark {
     @get:Rule
     val benchmarkRule = MacrobenchmarkRule()
 
-    private val targetPackage = "com.aistudio.germanc1.vxmqpl"
+    private val targetPackage = "com.aistudio.germanc1.vxmqpl.bench"
 
     @Test
     fun coldStartup() = benchmarkRule.measureRepeated(

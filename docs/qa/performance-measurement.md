@@ -1,5 +1,17 @@
 # Runtime performance measurement
 
+> **Dated reconciliation (29 Nov 2026 — benchmark variants unshrunk for device
+> runs):** the note below records the 28 Nov gate fix. Subsequent physical-device
+> attempts showed that R8 on the `com.android.test` instrumentation APK strips
+> AndroidX Test / Kotlin runtime classes (`androidx.tracing.Trace`, `LazyKt`,
+> `Intrinsics`), crashing the runner. To execute benchmarks at all, the tested
+> `:app` **benchmark** build type and the macrobenchmark test APK are now
+> unshrunk, and the obfuscation-consistency check was excluded for those runs.
+> Release and `personal` remain R8-minified and buildable. No physical-device
+> baseline was produced: battery was 7% and `NOT-SELF-INSTRUMENTING` was raised
+> (a self-targeting manifest entry has been added but not yet re-run). Full
+> commands and results: `docs/qa/device-build-verification-2026-11-29.md`.
+
 > **Dated reconciliation (28 Nov 2026 — R8 gate fixed, verified locally):** the
 > status notes below are historical snapshots and are superseded for the gate
 > itself. Two distinct blockers had to be cleared in sequence:

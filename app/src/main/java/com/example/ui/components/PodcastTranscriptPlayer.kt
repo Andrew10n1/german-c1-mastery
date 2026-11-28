@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -464,7 +466,13 @@ fun PodcastPlayerCard(
             isActive && positionMs >= cue.startMs && positionMs < cue.endMs
     } ?: -1
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+    // The workflow section grows well past a phone viewport. A scrollable root
+    // keeps every control reachable; the nested transcript LazyColumn has a
+    // bounded max height, so it remains safe inside this scroll container.
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
         // Immersive listening stage: real metadata is the artwork, real cue
         // timestamps are the visualization. No fabricated cover or waveform.
         DsCard(contentPadding = DsSpace.md) {

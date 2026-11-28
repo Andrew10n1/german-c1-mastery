@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-11-28T22:49:48.433070+00:00",
+  "commit_sha": "local",
+  "workflow": "local",
+  "serial": "R5CW12RVEDL",
+  "manufacturer": "samsung",
+  "model": "SM-S918B",
+  "device": "dm3q",
+  "android_release": "17",
+  "api_level": "37",
+  "build_fingerprint": "samsung/dm3qxxx/dm3q:17/CP2A.260605.016/S918BXXUAGZIF:user/release-keys",
+  "cpu_abi": "arm64-v8a",
+  "is_physical": true,
+  "qemu_property": "0",
+  "cpu_cores": "0-7",
+  "memory_kb": "MemTotal:       11309740 kB\nMemFree:          167712 kB\nMemAvailable:    3514928 kB\nBuffers:            5252 kB\nCached:          3135416 kB\nSwapCached:         2940 kB\nActive:          3421844 kB\nInactive:        2567332 kB\nActive(anon):    2498896 kB\nInactive(anon):   941608 kB\nActive(file):     922948 kB\nInactive(file):  1625724 kB\nUnevictable:      717692 kB\nMlocked:           59328 kB\nRbinTotal:        512000 kB\nRbinAlloced:        9616 kB\nRbinPool:              0 kB\nRbinFree:              0 kB\nRbinCached:       502384 kB\nSwapTotal:       4194300 kB\nSwapFree:              0 kB\nDirty:                 0 kB\nWriteback:           160 kB\nAnonPages:       3186108 kB\nMapped:          1318540 kB\nShmem:             39768 kB\nKReclaimable:     581408 kB\nSlab:             873696 kB\nSReclaimable:     344828 kB\nSUnreclaim:       528868 kB\nKernelStack:      134460 kB\nShadowCallStack:   33636 kB\nPageTables:       238924 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     9593168 kB\nCommitted_AS:   196036584 kB\nVmallocTotal:   259653632 kB\nVmallocUsed:      328636 kB\nVmallocChunk:          0 kB\nPercpu:            13376 kB\nAnonHugePages:    212992 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugepagePool:          0 kB\nCmaTotal:         507904 kB\nCmaFree:             108 kB\nDmaHeapPool:      235512 kB\nsystem:           423864 kB\nzram0:           1491300 kB\nGpuTotal:         782672 kB\nGpuSwap:          125892 kB\nKgslShmemUsage:   655732 kB"
+}

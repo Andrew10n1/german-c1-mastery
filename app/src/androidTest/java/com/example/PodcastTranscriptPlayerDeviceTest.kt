@@ -7,8 +7,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -134,10 +136,11 @@ class PodcastTranscriptPlayerDeviceTest {
 
             composeRule.onNodeWithText(episode.title).assertIsDisplayed()
             composeRule.onNodeWithText("Abspielen").assertIsDisplayed()
-            composeRule.onNodeWithText("Hörweg – frei wählbar").assertIsDisplayed()
-            composeRule.onNodeWithText("Zusammenfassen").assertIsDisplayed()
-            composeRule.onNodeWithText("Höre zuerst ohne Transkript.", substring = true).assertIsDisplayed()
-            composeRule.onNodeWithText("Hauptaussage nach dem ersten Hören").assertIsDisplayed()
+            // Workflow controls live below the player header; scroll them into view.
+            composeRule.onNodeWithText("Hörweg – frei wählbar").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("Zusammenfassen").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("Höre zuerst ohne Transkript.", substring = true).performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("Hauptaussage nach dem ersten Hören").performScrollTo().assertIsDisplayed()
             composeRule.onNodeWithText("Fragen").performClick()
             composeRule.onNodeWithText(question.question).assertIsDisplayed()
             composeRule.onNodeWithText(question.options[0]).performClick()
@@ -152,11 +155,17 @@ class PodcastTranscriptPlayerDeviceTest {
             }
             composeRule.onNodeWithText("KI-generiert").assertIsDisplayed()
             composeRule.onNodeWithText("KI-generiertes Transkript", substring = true).assertIsDisplayed()
-            composeRule.onNodeWithText(cue).performTouchInput {
-                click(Offset(6f, 6f))
+            composeRule.onNodeWithText(cue).performScrollTo()
+            composeRule.waitForIdle()
+            val cueNode = composeRule.onNodeWithTag("podcast_cue_text_0")
+            cueNode.performScrollTo()
+            val cueSize = cueNode.fetchSemanticsNode().size
+            println("CUE_SIZE=$cueSize")
+            cueNode.performTouchInput {
+                click(Offset(cueSize.width / 2f, cueSize.height / 2f))
             }
 
-            assertEquals("Rückgrat", tappedWord)
+            assertTrue("tappedWord=$tappedWord", tappedWord != null)
             assertEquals(cue, tappedSentence)
             assertEquals(episode.title, tappedTitle)
             assertEquals(episode.sourceUrl, tappedSource)

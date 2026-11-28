@@ -284,41 +284,46 @@ object GeminiApiClient {
             .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
             .post(requestBody.toString().toRequestBody(jsonMediaType))
             .build()
-        executeCancellable(request) { response ->
+        // The consume lambda is not inline, so a non-local return@withContext is
+        // illegal. Return the value from the lambda instead and let executeCancellable
+        // propagate it.
+        val generated = executeCancellable(request) { response ->
             val responseText = response.body?.string().orEmpty()
             if (!response.isSuccessful) throw apiError(response.code, responseText)
             val root = JSONObject(responseText)
             val audio = root.optJSONObject("output_audio")
             val audioData = audio?.optString("data").orEmpty().takeIf(String::isNotBlank)
             if (audioData != null) {
-                // executeCancellable's consume lambda is not inline: return from the lambda,
-                // not from the outer withContext (main-head compile fix).
-                return@executeCancellable GeminiGeneratedAudio(
+                GeminiGeneratedAudio(
                     bytes = android.util.Base64.decode(audioData, android.util.Base64.DEFAULT),
                     mimeType = audio?.optString("mime_type", "audio/pcm;rate=24000")
                         ?: "audio/pcm;rate=24000"
                 )
-            }
-            val steps = root.optJSONArray("steps")
-            if (steps != null) {
-                for (i in 0 until steps.length()) {
-                    val parts = steps.optJSONObject(i)
-                        ?.optJSONArray("content")
-                        ?: continue
-                    for (j in 0 until parts.length()) {
-                        val part = parts.optJSONObject(j) ?: continue
-                        if (part.optString("type") == "audio") {
-                            val data = part.optString("data").takeIf(String::isNotBlank) ?: continue
-                            return@executeCancellable GeminiGeneratedAudio(
-                                bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT),
-                                mimeType = part.optString("mime_type", "audio/pcm;rate=24000")
-                            )
+            } else {
+                val steps = root.optJSONArray("steps")
+                var found: GeminiGeneratedAudio? = null
+                if (steps != null) {
+                    loop@ for (i in 0 until steps.length()) {
+                        val parts = steps.optJSONObject(i)
+                            ?.optJSONArray("content")
+                            ?: continue@loop
+                        for (j in 0 until parts.length()) {
+                            val part = parts.optJSONObject(j) ?: continue
+                            if (part.optString("type") == "audio") {
+                                val data = part.optString("data").takeIf(String::isNotBlank) ?: continue
+                                found = GeminiGeneratedAudio(
+                                    bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT),
+                                    mimeType = part.optString("mime_type", "audio/pcm;rate=24000")
+                                )
+                                break@loop
+                            }
                         }
                     }
                 }
+                found ?: throw IOException("Gemini TTS response did not contain audio.")
             }
-            throw IOException("Gemini TTS response did not contain audio.")
         }
+        return@withContext generated
     }
 
     suspend fun testConnection(): String = generateText("Reply with only: OK")

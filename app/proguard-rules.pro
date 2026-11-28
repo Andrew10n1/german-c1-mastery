@@ -26,3 +26,5 @@
 # Room (generated impls are referenced reflectively by name)
 -keep class * extends androidx.room.RoomDatabase
 -dontwarn kotlinx.coroutines.debug.**
+# Instrumentation runner uses this at startup in minified benchmark builds.
+-keep class androidx.tracing.Trace { *; }

@@ -14,13 +14,29 @@ android {
 
   targetProjectPath = ":app"
 
+  // :app signs its debug/benchmark/personal variants with the repo debug.keystore,
+  // not the SDK's default debug key. The instrumentation APK must use the same
+  // key or Android refuses to run it against the tested app.
+  signingConfigs {
+    create("repoDebug") {
+      storeFile = file("${rootDir}/debug.keystore")
+      storePassword = "android"
+      keyAlias = "androiddebugkey"
+      keyPassword = "android"
+    }
+  }
+
   buildTypes {
+    getByName("debug") {
+      signingConfig = signingConfigs.getByName("repoDebug")
+    }
     create("benchmark") {
       // The tested :app benchmark build type is R8-minified, so AGP's
       // checkTestedAppObfuscation requires this instrumentation APK to be
       // shrunk as well.
+      signingConfig = signingConfigs.getByName("repoDebug")
       isDebuggable = true
-      isMinifyEnabled = true
+      isMinifyEnabled = false
       isShrinkResources = false
     }
   }
