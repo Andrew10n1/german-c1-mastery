@@ -1,0 +1,98 @@
+package com.example
+
+import com.example.data.local.SrsCardStateEntity
+import com.example.domain.engine.VocabularySrsRollout
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class VocabularySrsRolloutTest {
+    private val day = 86_400_000L
+    private val now = 1_800_000_000_000L
+
+    private fun state(
+        stability: Float,
+        difficulty: Float,
+        lapses: Int = 0,
+        lastReviewedAt: Long,
+        nextReviewAt: Long
+    ) = SrsCardStateEntity(
+        cardId = "card-1",
+        stabilityDays = stability,
+        difficulty = difficulty,
+        repetitions = 1,
+        lapses = lapses,
+        nextReviewAt = nextReviewAt,
+        lastQuality = 3,
+        lastReviewedAt = lastReviewedAt
+    )
+
+    @Test
+    fun rolloutIsOffByDefault() {
+        assertEquals(0, VocabularySrsRollout.FSRS_ROLLOUT_PERCENT)
+        assertFalse(VocabularySrsRollout.usesFsrs("any-install-key"))
+    }
+
+    @Test
+    fun blankCohortKeyNeverUsesFsrs() {
+        assertFalse(VocabularySrsRollout.usesFsrs("", rolloutPercent = 100))
+        assertFalse(VocabularySrsRollout.usesFsrs("   ", rolloutPercent = 100))
+    }
+
+    @Test
+    fun fullRolloutAlwaysUsesFsrs() {
+        assertTrue(VocabularySrsRollout.usesFsrs("any-install-key", rolloutPercent = 100))
+    }
+
+    @Test
+    fun bucketIsStableAndInRange() {
+        val key = "3f2a9c1e-stable-install-key"
+        assertEquals(VocabularySrsRollout.bucket(key), VocabularySrsRollout.bucket(key))
+        assertTrue(VocabularySrsRollout.bucket(key) in 0..99)
+    }
+
+    @Test
+    fun sameCohortKeyGivesSameDecisionAtEveryPercent() {
+        val key = "3f2a9c1e-stable-install-key"
+        val bucket = VocabularySrsRollout.bucket(key)
+        for (percent in 1..99) {
+            assertEquals(bucket < percent, VocabularySrsRollout.usesFsrs(key, percent))
+        }
+    }
+
+    @Test
+    fun firstReviewGoodUsesFsrsInitialStability() {
+        val next = VocabularySrsRollout.nextState(prev = null, quality = 3, nowMs = now, targetRetention = 0.9f)
+        assertEquals(2.4f, next.stabilityDays, 0.01f)
+        assertEquals(0, next.lapses)
+        assertTrue(next.optimalIntervalDays > 0f)
+    }
+
+    @Test
+    fun againRatingIncrementsLapsesAndShrinksStability() {
+        val prev = state(stability = 10f, difficulty = 5f, lastReviewedAt = now - 5 * day, nextReviewAt = now)
+        val next = VocabularySrsRollout.nextState(prev, quality = 1, nowMs = now, targetRetention = 0.9f)
+        assertEquals(1, next.lapses)
+        assertTrue(next.stabilityDays < 10f)
+    }
+
+    @Test
+    fun legacyRowWithoutLastReviewTimestampIsTreatedAsDueOnSchedule() {
+        // lastReviewedAt = 0 must not be read as "reviewed 50 years ago", which would inflate stability.
+        val prev = state(stability = 5f, difficulty = 5f, lastReviewedAt = 0L, nextReviewAt = now)
+        val next = VocabularySrsRollout.nextState(prev, quality = 3, nowMs = now, targetRetention = 0.9f)
+        assertTrue(next.stabilityDays > 5f)
+        assertTrue(next.stabilityDays < 10f)
+    }
+
+    @Test
+    fun ratingMapsToIntervalsWithinFsrsBounds() {
+        val prev = state(stability = 3f, difficulty = 5f, lastReviewedAt = now - 3 * day, nextReviewAt = now)
+        for (quality in 1..4) {
+            val next = VocabularySrsRollout.nextState(prev, quality, now, targetRetention = 0.9f)
+            assertTrue(next.optimalIntervalDays in 0.1f..365f)
+            assertTrue(next.difficulty in 1f..10f)
+        }
+    }
+}

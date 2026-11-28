@@ -92,7 +92,9 @@ class PersonalVocabularyRepository(
     private val client: AdaptiveGeminiJsonClient = OrchestratedJsonClient(
         task = AiTask.VOCAB_EXPLANATION,
         promptId = "vocab-contextual-meaning-v1",
-    )
+    ),
+    // Per-install cohort key for the FSRS rollout gate; blank keeps the legacy scheduler.
+    private val cohortKey: String = "",
 ) {
     constructor(context: Context) : this(AppDatabase.getInstance(context.applicationContext))
     private val dao = db.savedVocabularyDao()
@@ -181,7 +183,13 @@ class PersonalVocabularyRepository(
         requireNotNull(dao.get(id))
         val now = System.currentTimeMillis()
         val prev = db.diagnosticDao().getSrsState(id)
-        val next = PsychometricMathEngine.computeCustomSrsNextState(prev, quality, now)
+        val next = if (com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKey)) {
+            com.example.domain.engine.VocabularySrsRollout.nextState(
+                prev, quality, now, PsychometricMathEngine.targetRetention
+            )
+        } else {
+            PsychometricMathEngine.computeCustomSrsNextState(prev, quality, now)
+        }
         val state = SrsCardStateEntity(id, next.stabilityDays, next.difficulty,
             (prev?.repetitions ?: 0) + 1, next.lapses,
             now + (next.optimalIntervalDays * 86_400_000f).toLong(), quality, now)

@@ -133,6 +133,10 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Delayed-transfer tasks verify retention at 24h+ intervals
 - Progress displays are personal estimates, not certified CEFR results
 
+### Vocabulary scheduling rollout (FSRS)
+
+Saved-vocabulary reviews can use FSRS-style per-item scheduling (`domain/engine/FsrsScheduler.kt`) instead of the legacy model. It is controlled by `VocabularySrsRollout.FSRS_ROLLOUT_PERCENT` in `domain/engine/VocabularySrsRollout.kt`, which defaults to `0` (legacy only for everyone). Each install has a stable cohort key, so a learner never switches schedulers mid-stream. Raise the percentage only after the unit tests pass on a device and review results have been checked. Other review surfaces (diagnostic and remediation) still use the legacy model.
+
 ## Run locally
 
 View the app in AI Studio: https://ai.studio/apps/266e85b4-361e-499a-b485-3f4345ef0e9d

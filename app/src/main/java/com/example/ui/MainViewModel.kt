@@ -827,7 +827,10 @@ class MainViewModel internal constructor(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val personalVocabularyRepository =
-        com.example.domain.vocabulary.PersonalVocabularyRepository(database)
+        com.example.domain.vocabulary.PersonalVocabularyRepository(
+            database,
+            cohortKey = com.example.domain.engine.VocabularySrsRollout.cohortKey(application)
+        )
 
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
     val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
