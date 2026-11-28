@@ -1,0 +1,375 @@
+{
+  "generated": "2026-11-28",
+  "note": "Automated structural + C1 heuristic review only. Human editorial review required; this file does not certify German correctness or CEFR level.",
+  "unitCount": 46,
+  "units": [
+    {
+      "id": "s0-diagnose",
+      "title": "Verstehen und Produzieren diagnostizieren",
+      "readingWords": 648,
+      "c1GateScore": 66,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s0-profile",
+      "title": "Sprachbiografie und Zielprofil",
+      "readingWords": 680,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-explain-passive",
+      "title": "Möglichkeit, Pflicht und Passiversatz",
+      "readingWords": 773,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s0-repair",
+      "title": "Verständnisprobleme sichtbar machen",
+      "readingWords": 668,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s0-retrieve",
+      "title": "Abrufen statt Wiederlesen",
+      "readingWords": 687,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s1-explain",
+      "title": "Einen Ablauf verständlich erklären",
+      "readingWords": 758,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s1-feedback",
+      "title": "Konstruktiv Rückmeldung geben",
+      "readingWords": 769,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s1-justify",
+      "title": "Eine Entscheidung nachvollziehbar begründen",
+      "readingWords": 795,
+      "c1GateScore": 65,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s1-uncertainty",
+      "title": "Unsicherheit präzise ausdrücken",
+      "readingWords": 761,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-data-evidence",
+      "title": "Daten lesen: Zusammenhang ist nicht Ursache",
+      "readingWords": 706,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-data-percent",
+      "title": "Prozent und Prozentpunkte unterscheiden",
+      "readingWords": 714,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-explain-participles",
+      "title": "Partizipialattribute sicher entpacken",
+      "readingWords": 733,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-summarise-attribution",
+      "title": "Indirekte Rede: Quelle und eigene Aussage",
+      "readingWords": 663,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s2-psy-attention",
+      "title": "Fokus unter Druck: Aufmerksamkeit, Unterbrechung und die Sprache der Gewissheit",
+      "readingWords": 676,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s4-challenge",
+      "title": "Annahmen kritisch prüfen",
+      "readingWords": 638,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s5-nuance",
+      "title": "Bedeutungsnuancen verstehen",
+      "readingWords": 674,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s4-argument",
+      "title": "Komplexe Argumentation strukturieren",
+      "readingWords": 610,
+      "c1GateScore": 63,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s4-present",
+      "title": "Adressatengerecht präsentieren",
+      "readingWords": 669,
+      "c1GateScore": 57,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s5-revise",
+      "title": "Texte stilistisch überarbeiten",
+      "readingWords": 641,
+      "c1GateScore": 66,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-argument-concession",
+      "title": "Einwände aufnehmen, ohne die Logik zu verlieren",
+      "readingWords": 695,
+      "c1GateScore": 68,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s2-register",
+      "title": "Register bewusst wechseln",
+      "readingWords": 670,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s3-agree",
+      "title": "Vereinbarungen absichern",
+      "readingWords": 718,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s3-deescalate",
+      "title": "Konflikte deeskalieren",
+      "readingWords": 749,
+      "c1GateScore": 65,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s3-disagree",
+      "title": "Differenziert widersprechen",
+      "readingWords": 731,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s3-negotiate",
+      "title": "Interessen aushandeln",
+      "readingWords": 634,
+      "c1GateScore": 63,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s5-spontaneous",
+      "title": "Spontan zusammenhängend reagieren",
+      "readingWords": 725,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-mediate-health",
+      "title": "Sprachmittlung: verständlich, ohne Versprechen",
+      "readingWords": 803,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-revise-cohesion",
+      "title": "Textzusammenhang: Bezüge und Perspektiven",
+      "readingWords": 827,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s2-mediate",
+      "title": "Zwischen Perspektiven vermitteln",
+      "readingWords": 702,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s2-summarise",
+      "title": "Kernaussagen verdichten",
+      "readingWords": 695,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s4-ethics",
+      "title": "Dilemmata erörtern",
+      "readingWords": 666,
+      "c1GateScore": 69,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s5-facilitate",
+      "title": "Mehrparteiengespräche moderieren",
+      "readingWords": 751,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s6-checkpoint",
+      "title": "Übungsprofil auswerten und weiterlernen",
+      "readingWords": 771,
+      "c1GateScore": 62,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s6-general",
+      "title": "Unvorbereiteter allgemeiner Transfer",
+      "readingWords": 761,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s6-retention",
+      "title": "Langfristige Verfügbarkeit nachweisen",
+      "readingWords": 857,
+      "c1GateScore": 60,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "s6-specialist",
+      "title": "Unvorbereiteter fachlicher Transfer",
+      "readingWords": 715,
+      "c1GateScore": 68,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-01",
+      "title": "Vom Labor zur Firma: Wissenstransfer an Hochschulen",
+      "readingWords": 649,
+      "c1GateScore": 58,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-02",
+      "title": "Stadtbäume messen: Passiv, Zweck und Ursache",
+      "readingWords": 636,
+      "c1GateScore": 58,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-03",
+      "title": "Heidegger und die Technik: Positionen in indirekter Rede wiedergeben",
+      "readingWords": 630,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-04",
+      "title": "KI beweist Sätze: Vermutungen und Belege auseinanderhalten",
+      "readingWords": 613,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-05",
+      "title": "Live-Musik im Labor: Gegensätze und Erklärungen darstellen",
+      "readingWords": 625,
+      "c1GateScore": 58,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-06",
+      "title": "Psychologische Sicherheit im Team: Fehler zugeben, Kritik höflich äußern",
+      "readingWords": 632,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-07",
+      "title": "Mentale Stärke im Sport: Techniken beschreiben und Partizipialattribute nutzen",
+      "readingWords": 618,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-08",
+      "title": "Echte Pausen: Belastung, Erholung und Zahlen im Arbeitsalltag erklären",
+      "readingWords": 629,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-09",
+      "title": "Zurück ins Büro? Hybrides Arbeiten sachlich abwägen",
+      "readingWords": 616,
+      "c1GateScore": 58,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    },
+    {
+      "id": "c1x-exp-10",
+      "title": "Fachkräfte gesucht: Personalnot im Handwerk und Betrieb erklären",
+      "readingWords": 642,
+      "c1GateScore": 55,
+      "automatedStatus": "pass",
+      "humanReviewStatus": "pending"
+    }
+  ]
+}
