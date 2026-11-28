@@ -52,8 +52,11 @@ jobs:
         with:
           gradle-version: "9.3.1"
 
-      - name: Test CI diagnostics utility
-        run: python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && python3 scripts/test_benchmark_normalize.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
+      - name: Install screenshot comparison test dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+
+      - name: Test CI diagnostics and regression utilities
+        run: python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py && python3 scripts/test_ai_repair.py && python3 scripts/test_ci_diagnose.py && python3 scripts/test_benchmark_compare.py && python3 scripts/test_benchmark_normalize.py && python3 scripts/test_ai_evaluation_golden.py && python3 scripts/test_visual_regression.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
