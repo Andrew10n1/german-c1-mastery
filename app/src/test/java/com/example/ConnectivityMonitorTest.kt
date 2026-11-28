@@ -14,16 +14,16 @@ import org.robolectric.annotation.Config
 class ConnectivityMonitorTest {
     @Test
     fun onlineRequiresBothInternetAndValidatedCapabilities() {
-        val validatedInternet = NetworkCapabilities.Builder()
-            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-            .build()
-        val unvalidatedInternet = NetworkCapabilities.Builder()
-            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            .build()
-        val validatedWithoutInternet = NetworkCapabilities.Builder()
-            .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-            .build()
+        val validatedInternet = NetworkCapabilities().apply {
+            addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        }
+        val unvalidatedInternet = NetworkCapabilities().apply {
+            addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }
+        val validatedWithoutInternet = NetworkCapabilities().apply {
+            addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        }
 
         assertTrue(ConnectivityMonitor.hasValidatedInternet(validatedInternet))
         assertFalse(ConnectivityMonitor.hasValidatedInternet(unvalidatedInternet))

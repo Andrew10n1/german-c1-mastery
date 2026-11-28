@@ -143,7 +143,7 @@
      "Sollen wir uns duzen? Wie direkt darf Kritik hier gemeint sein? – Anrede und Direktheit erfragen; im regionalen Vereinsumfeld lieber nachfragen als raten",
      "Für eine Behörde: 'Welche Unterlagen muss ich zum Termin mitbringen, und bis wann?' – ein Gespräch gezielt vorbereiten"
     ],
-    "grammar": "Zweckangaben: Bei gleichem Subjekt steht der Infinitivsatz mit 'um … zu': 'Ich übe die Ansage, um sie ohne Manuskript zu halten.' Bei verschiedenen Subjekten steht 'damit': 'Ich erkläre die Übung höchstens zweimal, damit die Jugendspieler sie selbst zeigen können.' Nach 'Mein Ziel ist es' folgt ein Infinitiv mit 'zu' (Komma setzen). Grenzwerte werden mit 'mindestens', 'höchstens' und 'spätestens' präzisiert. 'Woran erkenne ich, ob …' ist eine indirekte Frage mit dem Verb am Ende.",
+    "grammar": "Zweckangaben: Bei gleichem Subjekt steht der Infinitivsatz mit 'um … zu': 'Ich übe die Ansage, um sie ohne Manuskript zu halten.' Bei verschiedenen Subjekten steht 'damit': 'Ich erkläre die Übung höchstens zweimal, damit die Jugendspieler sie selbst zeigen können.' Nach 'Mein Ziel ist es' folgt ein Infinitiv mit 'zu' (Komma setzen). Grenzwerte werden mit 'mindestens', 'höchstens' und 'spätestens' präzisiert. 'Woran erkenne ich, ob …' ist eine indirekte Frage mit dem Verb am Ende. Häufiger Fehler: 'um … zu' bei verschiedenen Subjekten zu verwenden – dann ist 'damit' korrekt.",
     "question": "Warum hält die Coachin Omars ursprüngliches Ziel „fließend werden“ für untauglich?",
     "options": [
      "Weil Fließendigkeit in seinem Arbeitsumfeld nicht gebraucht wird und das Ziel deshalb keinen praktischen Nutzen hat.",
@@ -243,7 +243,7 @@
      "eine Möglichkeit von einer Pflicht unterscheiden",
      "Wer übernimmt welchen Schritt?"
     ],
-    "grammar": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+    "grammar": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit. Häufiger Fehler: die beiden Formen gleichzusetzen – 'sich lassen' drückt Möglichkeit aus, 'sein + zu' nicht immer.",
     "question": "Was bedeutet der Satz 'Die Unterlagen sind bis zum 15. einzureichen' im Kontext des Briefs?",
     "options": [
      "Aylin muss die Unterlagen bis zum genannten 15. einreichen; das ist eine Pflicht.",
@@ -8676,7 +8676,7 @@
   "c1x-explain-passive": {
    "modelTitle": "Passiv und modale Bedeutung",
    "diagramType": "PIPELINE",
-   "visualHook": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+   "visualHook": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit. Häufiger Fehler: die beiden Formen gleichzusetzen – 'sich lassen' drückt Möglichkeit aus, 'sein + zu' nicht immer.",
    "steps": [
     {
      "tag": "1 · MÖGLICH",
@@ -8718,7 +8718,7 @@
      "avoidLabel": "Ungenau oder mehrdeutig",
      "avoidPhrase": "Der Onlineweg muss benutzt werden.",
      "c1Phrase": "Der Onlineweg kann benutzt werden.",
-     "grammarHint": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit."
+     "grammarHint": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit. Häufiger Fehler: die beiden Formen gleichzusetzen – 'sich lassen' drückt Möglichkeit aus, 'sein + zu' nicht immer."
     },
     "UNIVERSITY": {
      "sceneLabel": "Laborgespräch mit der Betreuerin",
@@ -8785,7 +8785,7 @@
    "surgery": {
     "label": "Präzise umformulieren",
     "before": "Der Onlineweg muss benutzt werden.",
-    "diagnosis": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit.",
+    "diagnosis": "„Sich lassen + Infinitiv“ kann eine Möglichkeit ausdrücken. „Sein + zu + Infinitiv“ ist kontextabhängig oft eine Anforderung, manchmal eine Möglichkeit. Häufiger Fehler: die beiden Formen gleichzusetzen – 'sich lassen' drückt Möglichkeit aus, 'sein + zu' nicht immer.",
     "after": "Der Onlineweg kann benutzt werden.",
     "steps": [
      "„Der Ausweis lässt sich online verlängern“ bezeichnet hier eine Möglichkeit.",
