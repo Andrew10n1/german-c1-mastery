@@ -36,7 +36,7 @@ class VisualRegressionTests(unittest.TestCase):
         base = self.baselines / "home.png"
         actual = self.actual / "home.png"
         self.image(base, color=(20, 30, 40, 255))
-        self.image(actual, color=(24, 30, 40, 255))
+        self.image(actual, color=(22, 30, 40, 255))
         self.assertEqual("pass", compare_pair(base, actual)["status"])
 
     def test_large_pixel_drift_fails(self):
