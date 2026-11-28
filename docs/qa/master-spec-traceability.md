@@ -4,6 +4,11 @@ Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and 
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.
 
+> **Dated correction (28 Nov 2026, grammar coverage):** the "Topic coverage (16
+> listed)" row below is now backed by `GrammarTopicCoverageTest`, which checks all
+> sixteen §18.1 topics against curriculum-map ids, unit grammar texts and visual
+> module titles. It proves representation, not pedagogical sufficiency.
+
 > **Dated correction (28 Nov 2026):** the "Validation of AI outputs" row below
 > (PARTIAL / systematic validation NOT ASSESSED) is superseded for schema/language
 > validity by `AiOutputGuard` (`domain/engine/AiOutputGuard.kt`): all

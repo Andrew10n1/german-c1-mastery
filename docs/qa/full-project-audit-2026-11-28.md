@@ -101,6 +101,8 @@ silently rewritten; add a dated reconciliation instead.
    `Context.clearReaderData()`; regression test `ReaderDataDeletionTest`.
 4. **Systematic AI-output validation** — shared `AiOutputGuard` now used by all
    `GeminiC1Service` generation and `WritingFeedbackEngine.parse`; tests green.
+5. **16-topic grammar coverage** — `GrammarTopicCoverageTest` checks all §18.1
+   topics against map ids, unit grammar texts and visual module titles; green.
 
 ## 7. Honest conclusion
 
