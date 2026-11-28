@@ -6,6 +6,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -32,10 +33,19 @@ class VideoNativePlaybackDeviceTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private fun elapsedText(): String = runCatching {
-        compose.onNodeWithTag("video_elapsed").fetchSemanticsNode()
-            .config[SemanticsProperties.Text].joinToString(" ") { it.text }
-    }.getOrDefault("")
+    // The overlay auto-hides ~3 s into playback, which also removes the
+    // elapsed-time node. A tap on the frame brings it back; the tap only
+    // happens when the node is already gone, so it cannot pause playback.
+    private fun elapsedText(): String {
+        if (runCatching { compose.onNodeWithTag("video_elapsed").fetchSemanticsNode() }.isFailure) {
+            runCatching { compose.onNodeWithTag("video_stage").performClick() }
+            compose.waitForIdle()
+        }
+        return runCatching {
+            compose.onNodeWithTag("video_elapsed").fetchSemanticsNode()
+                .config[SemanticsProperties.Text].joinToString(" ") { it.text }
+        }.getOrDefault("")
+    }
 
     @Test
     fun realPublisherStreamReachesNativePlayerAndPlays() {
@@ -79,5 +89,33 @@ class VideoNativePlaybackDeviceTest {
             values.put(MediaStore.Images.Media.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
         }
+    }
+
+    @Test
+    fun overlayAutoHidesDuringPlaybackAndReturnsOnTap() {
+        compose.setContent {
+            GermanC1Theme {
+                VideoLearningPlayer(
+                    resourceUrl = "https://www.zdf.de/video/explainer/auslandsjournal-global-politix-100/globalpolitix-zoelle-104",
+                    title = "Zölle, Zölle, Zölle!"
+                )
+            }
+        }
+
+        compose.waitUntil(timeoutMillis = 90_000) {
+            runCatching { compose.onNodeWithText("Native Wiedergabe").assertIsDisplayed() }.isSuccess
+        }
+        compose.onNodeWithTag("video_play_pause").performClick()
+        compose.waitUntil(timeoutMillis = 90_000) {
+            elapsedText().isNotBlank() && !elapsedText().startsWith("0:00")
+        }
+
+        // No further interaction: the overlay must hide itself ~3 s in.
+        compose.waitUntil(timeoutMillis = 15_000) {
+            runCatching { compose.onNodeWithTag("video_play_pause").assertDoesNotExist() }.isSuccess
+        }
+        compose.onNodeWithTag("video_stage").performClick()
+        compose.onNodeWithTag("video_play_pause").assertIsDisplayed()
+        compose.onNodeWithTag("video_seek").assertIsDisplayed()
     }
 }

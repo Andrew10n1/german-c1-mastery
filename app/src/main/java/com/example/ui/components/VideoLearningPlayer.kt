@@ -7,11 +7,15 @@ import android.os.SystemClock
 import android.util.Log
 import android.net.Uri
 import android.view.ViewGroup
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,8 +28,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -42,13 +48,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -71,6 +84,8 @@ import com.example.data.settings.videoPlaybackDataStore
 import com.example.domain.engine.VideoPlayerState
 import com.example.domain.engine.VideoSourcePolicy
 import com.example.domain.engine.VideoTranscriptIngestion
+import com.example.ui.components.ThemeIcon
+import com.example.ui.icons.AppIcon
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
@@ -81,11 +96,15 @@ import com.example.ui.ds.DsStateView
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
+
+/** How long the on-frame controls stay visible after the last interaction while playing. */
+private const val VIDEO_CONTROLS_AUTO_HIDE_MS = 3_000L
 
 private sealed interface StreamResolution {
     data object Idle : StreamResolution
@@ -301,23 +320,38 @@ fun VideoLearningPlayer(
                     VideoStage(
                         player = player,
                         state = playerState,
+                        title = title,
                         modifier = Modifier.fillMaxWidth(),
                         posterHero = posterHero,
                         posterImageUrl = posterImageUrl,
-                        posterCredit = posterImageCredit
-                    )
-                    CinematicControls(
-                        state = playerState,
-                        player = player,
-                        streamUrl = decision.playbackUrl.orEmpty(),
+                        posterCredit = posterImageCredit,
                         onSeek = { ms ->
                             player.seekTo(ms.toLong())
                             playerState = VideoPlayerState.seek(playerState, ms)
                         },
-                        onRecovered = { playerState = VideoPlayerState.onRecovered(playerState) },
-                        onFullscreen = { showFullscreen = true },
-                        modifier = Modifier.padding(horizontal = DsSpace.md)
+                        onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
+                        onCycleSpeed = {
+                            val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
+                            player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                        },
+                        onRetry = {
+                            decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
+                                player.clearMediaItems()
+                                player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
+                                player.prepare()
+                            }
+                            playerState = VideoPlayerState.onRecovered(playerState)
+                        },
+                        onFullscreen = { showFullscreen = true }
                     )
+                    playerState.errorMessage?.let {
+                        Text(
+                            it,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.padding(horizontal = DsSpace.md)
+                        )
+                    }
                     ActiveCaption(
                         outcome = transcriptOutcome,
                         positionMs = playerState.positionMs,
@@ -382,23 +416,39 @@ fun VideoLearningPlayer(
                         VideoStage(
                             player = player,
                             state = playerState.copy(isFullscreen = true),
+                            title = title,
                             modifier = Modifier.fillMaxWidth(),
                             posterHero = posterHero,
                             posterImageUrl = posterImageUrl,
-                            posterCredit = posterImageCredit
-                        )
-                        CinematicControls(
-                            state = playerState,
-                            player = player,
-                            streamUrl = decision.playbackUrl.orEmpty(),
+                            posterCredit = posterImageCredit,
                             onSeek = { ms ->
                                 player.seekTo(ms.toLong())
                                 playerState = VideoPlayerState.seek(playerState, ms)
                             },
-                            onRecovered = { playerState = VideoPlayerState.onRecovered(playerState) },
+                            onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
+                            onCycleSpeed = {
+                                val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
+                                player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                            },
+                            onRetry = {
+                                decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
+                                    player.clearMediaItems()
+                                    player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
+                                    player.prepare()
+                                }
+                                playerState = VideoPlayerState.onRecovered(playerState)
+                            },
                             onFullscreen = { showFullscreen = false },
                             fullscreenExit = true
                         )
+                        playerState.errorMessage?.let {
+                            Text(
+                                it,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.padding(horizontal = DsSpace.md)
+                            )
+                        }
                         ActiveCaption(
                             outcome = transcriptOutcome,
                             positionMs = playerState.positionMs,
@@ -463,8 +513,9 @@ private fun VideoFallbackCover(
                 drawRect(
                     Brush.verticalGradient(
                         0f to Color.Black.copy(alpha = 0.06f),
-                        0.35f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.86f)
+                        0.25f to Color.Black.copy(alpha = 0.30f),
+                        0.50f to Color.Black.copy(alpha = 0.55f),
+                        1f to Color.Black.copy(alpha = 0.90f)
                     )
                 )
             }
@@ -485,10 +536,18 @@ private fun VideoFallbackCover(
             modifier = Modifier.align(Alignment.BottomStart).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            // Kicker on an opaque pill, as in ArticleOpeningStage: amber text on
+            // the photo needs scrim >= 0.73 where it sits; the pill is 8.77:1.
             Text(
                 "VIDEO · BEIM ANBIETER",
                 style = MaterialTheme.typography.labelSmall,
-                color = palette.primaryAccent
+                color = palette.onPrimaryAccent,
+                modifier = Modifier
+                    .background(
+                        color = palette.primaryAccent,
+                        shape = RoundedCornerShape(999.dp)
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
             )
             Text(
                 title,
@@ -504,10 +563,17 @@ private fun VideoFallbackCover(
 private fun VideoStage(
     player: ExoPlayer,
     state: VideoPlayerState,
+    title: String,
     modifier: Modifier = Modifier,
     posterHero: DomainHero? = null,
     posterImageUrl: String? = null,
-    posterCredit: String? = null
+    posterCredit: String? = null,
+    onSeek: (Int) -> Unit,
+    onTogglePlay: () -> Unit,
+    onCycleSpeed: () -> Unit,
+    onRetry: () -> Unit,
+    onFullscreen: () -> Unit,
+    fullscreenExit: Boolean = false
 ) {
     val viewRef = remember { mutableStateOf<PlayerView?>(null) }
     val reducedMotion = LocalReducedMotion.current
@@ -525,12 +591,47 @@ private fun VideoStage(
         animationSpec = if (reducedMotion) snap() else tween(durationMillis = 280),
         label = "video_poster_alpha"
     )
+    // On-frame controls: visible on entry, hidden ~3 s after the last interaction
+    // while playing. Any interaction (tap, seek, speed, fullscreen, focus) shows
+    // them again and restarts the timer. Paused / buffering / error keeps them
+    // visible. Under reduced motion there is no auto-hide: the user hides them
+    // by tapping the frame. Same LaunchedEffect + delay primitive as the
+    // position-persistence loop above; no new animation framework.
+    var controlsVisible by remember { mutableStateOf(true) }
+    var controlsInteractionTick by remember { mutableIntStateOf(0) }
+    val onControlsInteracted: () -> Unit = {
+        controlsVisible = true
+        controlsInteractionTick++
+    }
+    LaunchedEffect(controlsVisible, state.isPlaying, controlsInteractionTick, state.errorMessage) {
+        if (!controlsVisible || !state.isPlaying || state.errorMessage != null) return@LaunchedEffect
+        if (reducedMotion) return@LaunchedEffect
+        delay(VIDEO_CONTROLS_AUTO_HIDE_MS)
+        controlsVisible = false
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(if (state.isFullscreen) 520.dp else 240.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black)
+            .testTag("video_stage")
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = {
+                    controlsVisible = !controlsVisible
+                    if (controlsVisible) controlsInteractionTick++
+                })
+            }
+            .semantics {
+                contentDescription = "Videoplayer: $title"
+                onClick(
+                    label = if (controlsVisible) "Steuerungen ausblenden" else "Steuerungen anzeigen"
+                ) {
+                    controlsVisible = !controlsVisible
+                    if (controlsVisible) controlsInteractionTick++
+                    true
+                }
+            }
     ) {
         VideoPosterFrame(
             hero = posterHero,
@@ -559,6 +660,28 @@ private fun VideoStage(
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
                 color = LocalVibePalette.current.primaryAccent
+            )
+        }
+        AnimatedVisibility(
+            visible = controlsVisible,
+            enter = fadeIn(
+                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+            ),
+            exit = fadeOut(
+                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+            ),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            VideoOverlayControls(
+                state = state,
+                playing = playing,
+                onSeek = onSeek,
+                onTogglePlay = onTogglePlay,
+                onCycleSpeed = onCycleSpeed,
+                onRetry = onRetry,
+                onFullscreen = onFullscreen,
+                onControlsInteracted = onControlsInteracted,
+                fullscreenExit = fullscreenExit
             )
         }
     }
@@ -603,9 +726,10 @@ private fun VideoPosterFrame(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color(0x33000000),
-                        0.55f to Color(0x00000000),
-                        1f to Color(0xCC000000)
+                        0f to Color.Black.copy(alpha = 0.20f),
+                        0.40f to Color.Black.copy(alpha = 0.30f),
+                        0.70f to Color.Black.copy(alpha = 0.75f),
+                        1f to Color.Black.copy(alpha = 0.88f)
                     )
                 )
         )
@@ -631,81 +755,162 @@ private fun VideoPosterFrame(
 }
 
 @Composable
-@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
-private fun CinematicControls(
+internal fun VideoOverlayControls(
     state: VideoPlayerState,
-    player: ExoPlayer,
-    streamUrl: String,
+    playing: Boolean,
     onSeek: (Int) -> Unit,
-    onRecovered: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onCycleSpeed: () -> Unit,
+    onRetry: () -> Unit,
     onFullscreen: () -> Unit,
+    onControlsInteracted: () -> Unit,
     fullscreenExit: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-        Slider(
-            value = state.positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
-            onValueChange = { target ->
-                onSeek(target.toInt().coerceIn(0, state.durationMs))
-            },
-            valueRange = 0f..state.durationMs.coerceAtLeast(1).toFloat(),
-            enabled = state.durationMs > 0 && state.errorMessage == null,
-            modifier = Modifier.testTag("video_seek")
-        )
-        Text(
-            text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.fillMaxWidth().testTag("video_elapsed")
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            DsGhostAction(
-                text = if (state.isPlaying) "Pause" else "Abspielen",
-                onClick = {
-                    if (state.isPlaying) player.pause() else player.play()
-                },
-                modifier = Modifier.weight(1f).testTag("video_play_pause")
+    val speedLabel = formatSpeedLabel(VideoPlayerState.speedAt(state.speedIndex))
+    Box(modifier = modifier.fillMaxSize()) {
+        if (!state.isBuffering) {
+            VideoOverlayButton(
+                icon = if (state.isPlaying) AppIcon.PAUSE else AppIcon.PLAY,
+                contentDescription = if (state.isPlaying) "Pause" else "Abspielen",
+                onClick = { onControlsInteracted(); onTogglePlay() },
+                onFocusGained = onControlsInteracted,
+                size = 64.dp,
+                modifier = Modifier.align(Alignment.Center).testTag("video_play_pause")
             )
-            DsGhostAction(
-                text = "Tempo ${VideoPlayerState.speedAt(state.speedIndex)}×",
-                onClick = {
-                    val next = VideoPlayerState.nextSpeedIndex(state.speedIndex)
-                    player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
-                },
-                modifier = Modifier.weight(1f).testTag("video_speed")
-            )
-            DsGhostAction(
-                text = if (fullscreenExit) "Vollbild schließen" else "Vollbild",
-                onClick = onFullscreen,
-                modifier = Modifier.weight(1f).testTag("video_fullscreen")
-            )
-            if (state.errorMessage != null) {
-                DsGhostAction(
-                    text = "Erneut",
-                    onClick = {
-                        if (streamUrl.isNotBlank()) {
-                            player.clearMediaItems()
-                            player.setMediaItem(MediaItem.fromUri(Uri.parse(streamUrl)))
-                            player.prepare()
-                        }
-                        onRecovered()
-                    },
-                    modifier = Modifier.testTag("video_retry")
-                )
-            }
         }
-        state.errorMessage?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        // Bottom zone only once the poster has handed over (playing): before
+        // the first play it would sit on top of the poster's THEMENBILD /
+        // credit lines. After playback ends the poster returns and the zone
+        // hides again; replay is one tap on the centre button. An error
+        // keeps the zone visible so retry stays reachable.
+        if (playing || state.errorMessage != null) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.72f)
+                        )
+                    )
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Slider(
+                    value = state.positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
+                    onValueChange = { target ->
+                        onControlsInteracted()
+                        onSeek(target.toInt().coerceIn(0, state.durationMs))
+                    },
+                    valueRange = 0f..state.durationMs.coerceAtLeast(1).toFloat(),
+                    enabled = state.durationMs > 0 && state.errorMessage == null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onFocusChanged { if (it.hasFocus) onControlsInteracted() }
+                        .testTag("video_seek")
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.testTag("video_elapsed")
+                    )
+                    Spacer(Modifier.weight(1f))
+                    if (state.errorMessage != null) {
+                        VideoOverlayTextButton(
+                            text = "Erneut",
+                            contentDescription = "Erneut versuchen",
+                            onClick = { onControlsInteracted(); onRetry() },
+                            onFocusGained = onControlsInteracted,
+                            modifier = Modifier.testTag("video_retry")
+                        )
+                    }
+                    VideoOverlayTextButton(
+                        text = speedLabel,
+                        contentDescription = "Tempo $speedLabel, tippen für nächstes Tempo",
+                        onClick = { onControlsInteracted(); onCycleSpeed() },
+                        onFocusGained = onControlsInteracted,
+                        modifier = Modifier.testTag("video_speed")
+                    )
+                    VideoOverlayButton(
+                        icon = if (fullscreenExit) AppIcon.FULLSCREEN_EXIT else AppIcon.FULLSCREEN,
+                        contentDescription = if (fullscreenExit) "Vollbild schließen" else "Vollbild",
+                        onClick = { onControlsInteracted(); onFullscreen() },
+                        onFocusGained = onControlsInteracted,
+                        size = 48.dp,
+                        modifier = Modifier.testTag("video_fullscreen")
+                    )
+                }
+            }
         }
     }
 }
+
+/** Round on-frame icon button: white glyph on a dark disc, 48 dp minimum. */
+@Composable
+private fun VideoOverlayButton(
+    icon: AppIcon,
+    contentDescription: String,
+    onClick: () -> Unit,
+    onFocusGained: () -> Unit,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.45f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .onFocusChanged { if (it.hasFocus) onFocusGained() },
+        contentAlignment = Alignment.Center
+    ) {
+        ThemeIcon(icon = icon, size = size * 0.5f, tint = Color.White)
+    }
+}
+
+/** Small on-frame text button (speed, retry): same 48 dp target, no chrome. */
+@Composable
+private fun VideoOverlayTextButton(
+    text: String,
+    contentDescription: String,
+    onClick: () -> Unit,
+    onFocusGained: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .onFocusChanged { if (it.hasFocus) onFocusGained() }
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
+}
+
+/** "1×" / "0.75×" / "1.25×" — the old row showed "Tempo 1.0×". */
+private fun formatSpeedLabel(speed: Float): String =
+    if (speed == speed.toInt().toFloat()) "${speed.toInt()}×" else "$speed×"
 
 private fun formatVideoTime(ms: Int): String {
     val seconds = (ms / 1000).coerceAtLeast(0)

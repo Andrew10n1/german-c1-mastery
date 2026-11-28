@@ -245,6 +245,24 @@ object EqGlyphs {
         }
     }
 
+    val pause: ImageVector by lazy {
+        glyph("eq_pause") {
+            strokePath { moveTo(9f, 5f); lineTo(9f, 19f); moveTo(15f, 5f); lineTo(15f, 19f) }
+        }
+    }
+
+    val fullscreen: ImageVector by lazy {
+        glyph("eq_fullscreen") {
+            strokePath { moveTo(4f, 9f); lineTo(4f, 4f); lineTo(9f, 4f); moveTo(15f, 4f); lineTo(20f, 4f); lineTo(20f, 9f); moveTo(20f, 15f); lineTo(20f, 20f); lineTo(15f, 20f); moveTo(9f, 20f); lineTo(4f, 20f); lineTo(4f, 15f) }
+        }
+    }
+
+    val fullscreenExit: ImageVector by lazy {
+        glyph("eq_fullscreen_exit") {
+            strokePath { moveTo(9f, 4f); lineTo(9f, 9f); lineTo(4f, 9f); moveTo(15f, 4f); lineTo(15f, 9f); lineTo(20f, 9f); moveTo(20f, 15f); lineTo(15f, 15f); lineTo(15f, 20f); moveTo(9f, 20f); lineTo(9f, 15f); lineTo(4f, 15f) }
+        }
+    }
+
     val commander: ImageVector by lazy {
         glyph("eq_commander") {
             strokePath { moveTo(12f, 3f); lineTo(12f, 9f) }

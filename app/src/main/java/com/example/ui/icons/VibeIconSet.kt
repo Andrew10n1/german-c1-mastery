@@ -42,6 +42,9 @@ fun appIconSet(): VibeIconSet = VibeIconSet(
             AppIcon.TIMER to EqGlyphs.timer,
             AppIcon.SEARCH to EqGlyphs.search,
             AppIcon.PLAY to EqGlyphs.play,
+            AppIcon.PAUSE to EqGlyphs.pause,
+            AppIcon.FULLSCREEN to EqGlyphs.fullscreen,
+            AppIcon.FULLSCREEN_EXIT to EqGlyphs.fullscreenExit,
             AppIcon.COMMANDER to EqGlyphs.commander
         )
     )
