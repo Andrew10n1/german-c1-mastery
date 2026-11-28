@@ -14,7 +14,6 @@ import java.io.IOException
 import java.net.InetAddress
 import java.net.URI
 import java.util.concurrent.TimeUnit
-import kotlin.coroutines.resumeWithException
 
 /** Bounded public-source fetch, no cookies/credentials, no redirects to private network addresses. */
 internal object PublicLearningSourceFetch {
@@ -56,7 +55,7 @@ internal object PublicLearningSourceFetch {
      * Enqueue rather than execute synchronously so cancellation can close the
      * active OkHttp call immediately, including while a response body is read.
      */
-    private suspend fun <T> executeCancellable(
+    internal suspend fun <T> executeCancellable(
         call: Call,
         consume: (okhttp3.ResponseBody) -> T
     ): T = suspendCancellableCoroutine { continuation ->
@@ -64,10 +63,14 @@ internal object PublicLearningSourceFetch {
         try {
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, error: IOException) {
-                    if (continuation.isActive) continuation.resumeWithException(error)
+                    if (continuation.isActive) continuation.resumeWith(Result.failure(error))
                 }
 
                 override fun onResponse(call: Call, response: Response) {
+                    if (!continuation.isActive) {
+                        response.close()
+                        return
+                    }
                     val result = runCatching {
                         response.use {
                             if (it.code in 300..399) {
