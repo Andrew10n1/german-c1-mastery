@@ -66,8 +66,16 @@ internal suspend fun Context.clearReaderData() {
     readerDataStore.edit { it.clear() }
 }
 
+/** Deletes saved podcast moments as part of full learner-data deletion. */
+internal suspend fun Context.clearPodcastData() {
+    podcastDataStore.edit { it.clear() }
+}
+
 internal val Context.videoPlaybackDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "german_c1_video_playback", "german_c1_video_playback")
+
+internal val Context.podcastDataStore: DataStore<Preferences>
+    get() = AppPreferenceStores.get(this, "german_c1_podcast", "german_c1_podcast")
 
 internal val Context.draftsDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "vocabulary_production_drafts", "vocabulary_production_drafts")
@@ -142,6 +150,53 @@ object VideoPlaybackPrefs {
 
     suspend fun write(dataStore: DataStore<Preferences>, resourceKey: String, positionMs: Long) {
         dataStore.edit { it[positionKey(resourceKey)] = positionMs.coerceAtLeast(0L) }
+    }
+
+    private fun String.sha256Hex(): String =
+        java.security.MessageDigest.getInstance("SHA-256")
+            .digest(toByteArray(Charsets.UTF_8))
+            .joinToString("") { byte -> "%02x".format(byte) }
+}
+
+/** One saved listening moment per episode: position + the cue spoken there. */
+data class PodcastSavedMoment(
+    val positionMs: Long,
+    val cueText: String,
+    val savedAtMs: Long
+)
+
+/** A saved moment is episode + position + spoken cue — not a bookmark of the whole episode. */
+object PodcastMomentPrefs {
+    internal fun positionKey(episodeKey: String) =
+        longPreferencesKey("pod_moment_pos_sha256_${episodeKey.sha256Hex()}")
+
+    internal fun textKey(episodeKey: String) =
+        stringPreferencesKey("pod_moment_text_sha256_${episodeKey.sha256Hex()}")
+
+    internal fun savedAtKey(episodeKey: String) =
+        longPreferencesKey("pod_moment_at_sha256_${episodeKey.sha256Hex()}")
+
+    suspend fun read(dataStore: DataStore<Preferences>, episodeKey: String): PodcastSavedMoment? {
+        val values = dataStore.data.first()
+        val positionMs = values[positionKey(episodeKey)] ?: return null
+        return PodcastSavedMoment(
+            positionMs = positionMs,
+            cueText = values[textKey(episodeKey)].orEmpty(),
+            savedAtMs = values[savedAtKey(episodeKey)] ?: 0L
+        )
+    }
+
+    suspend fun write(
+        dataStore: DataStore<Preferences>,
+        episodeKey: String,
+        positionMs: Long,
+        cueText: String
+    ) {
+        dataStore.edit {
+            it[positionKey(episodeKey)] = positionMs.coerceAtLeast(0L)
+            it[textKey(episodeKey)] = cueText
+            it[savedAtKey(episodeKey)] = System.currentTimeMillis()
+        }
     }
 
     private fun String.sha256Hex(): String =

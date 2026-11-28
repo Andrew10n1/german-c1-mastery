@@ -25,6 +25,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
+import com.example.audio.PublishedTranscriptCue
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.MediaImmersionMission
@@ -99,7 +100,8 @@ class PodcastTranscriptPlayerTest {
         ep: PodcastEpisodeItem? = episode(),
         showTranscript: Boolean = false,
         onSeekRequested: ((Int) -> Unit)? = null,
-        onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> }
+        onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+        onExploreThis: (() -> Unit)? = null
     ): HybridC1AudioController {
         val controller = HybridC1AudioController(context, scope)
         // The hero cover runs an infinite aurora drift (Modifier.auroraWash in
@@ -111,7 +113,11 @@ class PodcastTranscriptPlayerTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
-                Box(modifier = Modifier.requiredSize(DpSize(width.dp, 460.dp))) {
+                // 1400 dp, not 460: the square hero alone is ~full-width tall,
+                // and the action row sits below the controls — in production the
+                // sheet scrolls; here the box must fit the whole card or the
+                // lower nodes are not clickable in the test.
+                Box(modifier = Modifier.requiredSize(DpSize(width.dp, 1400.dp))) {
                     PodcastPlayerCard(
                         mission = mission(feedId),
                         audioController = controller,
@@ -119,7 +125,8 @@ class PodcastTranscriptPlayerTest {
                         episodeOverride = ep,
                         showTranscript = showTranscript,
                         showWorkflowControls = false,
-                        onSeekRequested = onSeekRequested
+                        onSeekRequested = onSeekRequested,
+                        onExploreThis = onExploreThis
                     )
                 }
             }
@@ -182,7 +189,7 @@ class PodcastTranscriptPlayerTest {
         val controller = render(width = 390)
         try {
             compose.waitForIdle()
-            compose.onNodeWithTag("podcast_hero_compact").assertIsDisplayed()
+            compose.onNodeWithTag("podcast_hero").assertIsDisplayed()
             compose.onNodeWithTag("podcast_cover").assertIsDisplayed()
             compose.onNodeWithText(episode().title).assertIsDisplayed()
             compose.onNodeWithText(episode().sourceName).assertIsDisplayed()
@@ -200,13 +207,66 @@ class PodcastTranscriptPlayerTest {
     }
 
     @Test
-    fun `wide layout switches hero composition without duplicating the title`() {
+    fun `square hero is the same single-column composition at wide widths`() {
         val controller = render(width = 840)
         try {
             compose.waitForIdle()
-            compose.onNodeWithTag("podcast_hero_wide").assertIsDisplayed()
+            compose.onNodeWithTag("podcast_hero").assertIsDisplayed()
             compose.onNodeWithTag("podcast_cover").assertIsDisplayed()
             assertEquals(1, compose.onAllNodesWithText(episode().title).fetchSemanticsNodes().size)
+        } finally {
+            controller.release()
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `duration label parses seconds, minutes and hours`() {
+        assertEquals(360_000, parseDurationLabelMs("360"))
+        assertEquals(360_000, parseDurationLabelMs("6:00"))
+        assertEquals(3_960_000, parseDurationLabelMs("1:06:00"))
+        assertEquals(0, parseDurationLabelMs("Live-MP3"))
+        assertEquals(0, parseDurationLabelMs(""))
+        assertEquals(0, parseDurationLabelMs("ab:cd"))
+        assertEquals(0, parseDurationLabelMs("6:00:00:00"))
+    }
+
+    @Test
+    fun `cue waveform strip comes from cue durations, not audio samples`() {
+        val cues = listOf(
+            PublishedTranscriptCue(text = "Kurz.", startMs = 0, endMs = 2_000),
+            PublishedTranscriptCue(text = "Ein längerer Satz mit mehreren Wörtern.", startMs = 2_000, endMs = 10_000),
+            PublishedTranscriptCue(text = "Pause.", startMs = 30_000, endMs = 32_000)
+        )
+        val bars = cueWaveformAmplitudes(cues, durationMs = 60_000)
+        assertEquals(48, bars.size)
+        // First slice sits in the 2 s cue: above zero, below the 8 s maximum.
+        assertTrue(bars[0] > 0f && bars[0] < 1f)
+        // A slice inside the 8 s cue reaches the maximum.
+        assertEquals(1f, bars[5])
+        // The gap between the cues (12–30 s) draws no bar: honest silence.
+        assertEquals(0f, bars[20])
+        assertEquals(emptyList<Float>(), cueWaveformAmplitudes(emptyList(), 60_000))
+        assertEquals(emptyList<Float>(), cueWaveformAmplitudes(cues, 0))
+    }
+
+    @Test
+    fun `explore and save-moment actions are real host and store actions`() {
+        var explored = false
+        val controller = render(
+            ep = episode("https://example.org/player-moment-test.mp3"),
+            onExploreThis = { explored = true }
+        )
+        try {
+            compose.waitForIdle()
+            compose.onNodeWithTag("podcast_explore_this").assert(hasClickAction())
+            compose.onNodeWithTag("podcast_explore_this").performClick()
+            assertTrue(explored)
+            compose.onNodeWithTag("podcast_save_moment").assert(hasClickAction())
+            compose.onNodeWithTag("podcast_save_moment").performClick()
+            compose.waitForIdle()
+            compose.onNodeWithTag("podcast_saved_moment").assertIsDisplayed()
+            compose.onNodeWithTag("podcast_saved_moment_seek").assert(hasClickAction())
         } finally {
             controller.release()
             scope.cancel()

@@ -12,8 +12,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -71,11 +71,16 @@ import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastRssClient
 import com.example.audio.PublishedTranscript
+import com.example.audio.PublishedTranscriptCue
 import com.example.audio.WhisperRecognizer
 import com.example.data.resource.ConnectivityMonitor
+import com.example.data.settings.PodcastMomentPrefs
+import com.example.data.settings.PodcastSavedMoment
+import com.example.data.settings.podcastDataStore
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
@@ -144,6 +149,62 @@ internal fun seekTargetMs(positionMs: Int, deltaMs: Int, durationMs: Int): Int =
     else (positionMs + deltaMs).coerceIn(0, durationMs)
 
 /**
+ * Total length in ms from an RSS `itunes:duration` label, which the feed
+ * supplies raw: "360" (seconds), "6:00" or "1:06:00". Returns 0 when the
+ * label is not a duration ("Live-MP3" fallback) so callers fall back to
+ * cue markers only instead of inventing a length.
+ */
+internal fun parseDurationLabelMs(label: String): Int {
+    val trimmed = label.trim()
+    if (trimmed.isEmpty()) return 0
+    val parts = trimmed.split(":")
+    val numbers = parts.map { it.toIntOrNull() ?: return 0 }
+    if (numbers.any { it < 0 }) return 0
+    val totalSeconds = when (numbers.size) {
+        1 -> numbers[0]
+        2 -> numbers[0] * 60 + numbers[1]
+        3 -> numbers[0] * 3600 + numbers[1] * 60 + numbers[2]
+        else -> return 0
+    }
+    return (totalSeconds * 1000).coerceAtLeast(0)
+}
+
+/**
+ * Pre-rendered waveform strip, derived only from the transcript that is
+ * already loaded: one bar per time slice; a bar's height is the duration
+ * of the cue spoken in that slice, normalised by the longest cue. A slice
+ * with no cue draws no bar (honest silence, not a fabricated quiet level).
+ * This is NOT audio amplitude — the timeline semantics say
+ * "Transkript-Abschnitte", never "Pegel". Live Visualizer bars overlay it
+ * in gold while playing.
+ */
+internal fun cueWaveformAmplitudes(
+    cues: List<PublishedTranscriptCue>,
+    durationMs: Int,
+    barCount: Int = 48
+): List<Float> {
+    if (durationMs <= 0 || cues.isEmpty() || barCount <= 0) return emptyList()
+    val durations = cues.mapNotNull { cue ->
+        val start = cue.startMs
+        val end = cue.endMs
+        if (start != null && end != null && end > start) end - start else null
+    }
+    val maxCueMs = durations.maxOrNull() ?: return emptyList()
+    if (maxCueMs <= 0) return emptyList()
+    return List(barCount) { index ->
+        val midMs = ((index + 0.5) * durationMs / barCount).toLong()
+        val cue = cues.firstOrNull { candidate ->
+            val start = candidate.startMs
+            val end = candidate.endMs
+            start != null && end != null && midMs >= start && midMs < end
+        } ?: return@List 0f
+        val start = cue.startMs ?: return@List 0f
+        val end = cue.endMs ?: return@List 0f
+        ((end - start).toFloat() / maxCueMs).coerceIn(0.15f, 1f)
+    }
+}
+
+/**
  * Podcast player with a cue-synced, tappable transcript (the owner's core loop).
  * Contract with the content backend:
  * - Transcript comes publisher-first, then the durable AI cache; when neither
@@ -169,7 +230,9 @@ fun PodcastPlayerCard(
     onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit = {},
     showWorkflowControls: Boolean = episodeOverride != null,
     /** Optional host hook for persisting/restoring the last listening position. */
-    onSeekRequested: ((Int) -> Unit)? = null
+    onSeekRequested: ((Int) -> Unit)? = null,
+    /** Host hook for "Weiter entdecken": null hides the button — never a no-op. */
+    onExploreThis: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -262,6 +325,16 @@ fun PodcastPlayerCard(
     val restoredPositionMs = episode?.let { lastPositions[it.audioUrl] }?.takeIf { it > 0 && !isActive } ?: 0
 
     var wordContextMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
+
+    // Saved moment: this episode + position + the cue spoken there, persisted
+    // in DataStore (PodcastMomentPrefs) so it survives re-entry. One moment
+    // per episode; re-saving overwrites it. No moment exists until the
+    // learner saves one — nothing is invented here.
+    var savedMoment by remember(episode?.audioUrl) { mutableStateOf<PodcastSavedMoment?>(null) }
+    LaunchedEffect(episode?.audioUrl) {
+        val key = episode?.audioUrl ?: return@LaunchedEffect
+        savedMoment = PodcastMomentPrefs.read(context.podcastDataStore, key)
+    }
 
     // Sleep timer: a real deadline, not an animated countdown. One LaunchedEffect
     // owns the wait and is cancelled automatically on dispose or re-selection.
@@ -398,6 +471,18 @@ fun PodcastPlayerCard(
             val cueStartsMs = remember(readyTranscript) {
                 readyTranscript?.transcript?.cues?.mapNotNull { it.startMs?.toInt() } ?: emptyList()
             }
+            // Pre-playback the controller reports no duration yet; the RSS
+            // duration label is the fallback so the strip and cue markers are
+            // visible before the first play (0 when the label is not a
+            // duration — then the strip stays empty, honestly).
+            val timelineDurationMs = durationMs.takeIf { it > 0 }
+                ?: parseDurationLabelMs(episode?.durationLabel.orEmpty())
+            val cueWaveform = remember(readyTranscript, timelineDurationMs) {
+                cueWaveformAmplitudes(
+                    readyTranscript?.transcript?.cues ?: emptyList(),
+                    timelineDurationMs
+                )
+            }
             val statusText = when {
                 isActive && audioController.isLoading -> "Puffert …"
                 isPlaying -> "Läuft"
@@ -425,51 +510,27 @@ fun PodcastPlayerCard(
                 )
             }
 
-            BoxWithConstraints {
-                val compact = maxWidth < 400.dp
-                val cover: @Composable (Modifier) -> Unit = { coverModifier ->
-                    EditorialCoverPanel(
-                        title = episode?.title ?: mission.title,
-                        pubDate = episode?.pubDate.orEmpty(),
-                        durationLabel = episode?.durationLabel.orEmpty(),
-                        artworkUrl = episode?.artworkUrl,
-                        artworkPublisher = episode?.sourceName ?: mission.sourceName,
-                        modifier = coverModifier
-                    )
-                }
-                if (compact) {
-                    Column(
-                        modifier = Modifier.testTag("podcast_hero_compact"),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-                    ) {
-                        cover(Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 260.dp))
-                        EpisodeMetaLine(
-                            episode = episode,
-                            isPlaying = isPlaying,
-                            restoredPositionMs = restoredPositionMs
-                        )
-                    }
-                } else {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("podcast_hero_wide"),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.lg),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        cover(Modifier.weight(1f).heightIn(min = 190.dp, max = 280.dp))
-                        Column(
-                            modifier = Modifier.weight(1.2f),
-                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            EpisodeMetaLine(
-                                episode = episode,
-                                isPlaying = isPlaying,
-                                restoredPositionMs = restoredPositionMs
-                            )
-                        }
-                    }
-                }
+            // Dominant square artwork (reference: the artwork IS the player):
+            // one full-width 1:1 cover, title/meta/waveform/controls below it.
+            // The old compact/wide split is gone — the square is the hero at
+            // every width, so there is no second composition to keep in sync.
+            Column(
+                modifier = Modifier.testTag("podcast_hero"),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+            ) {
+                EditorialCoverPanel(
+                    title = episode?.title ?: mission.title,
+                    pubDate = episode?.pubDate.orEmpty(),
+                    durationLabel = episode?.durationLabel.orEmpty(),
+                    artworkUrl = episode?.artworkUrl,
+                    artworkPublisher = episode?.sourceName ?: mission.sourceName,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+                )
+                EpisodeMetaLine(
+                    episode = episode,
+                    isPlaying = isPlaying,
+                    restoredPositionMs = restoredPositionMs
+                )
             }
 
             // Feed-level access terms (e.g. BR no-archive) + official companion link
@@ -543,10 +604,13 @@ fun PodcastPlayerCard(
                     val shownMs = if (isSeeking) seekPositionMs.toInt() else positionMs
                     // Cue boundaries and playhead are real; live bars, when
                     // present, are real Visualizer RMS samples from this session.
+                    // The seek Slider below still uses the real controller
+                    // duration only; the timeline alone takes the label fallback.
                     ListeningTimeline(
                         positionMs = shownMs,
-                        durationMs = durationMs,
+                        durationMs = timelineDurationMs,
                         cueStartsMs = cueStartsMs,
+                        cueWaveform = cueWaveform,
                         liveSamples = liveSamples.toList(),
                         activeCueFraction = if (activeCueIndex >= 0) {
                             timelineFraction(
@@ -670,6 +734,66 @@ fun PodcastPlayerCard(
                         },
                         mood = DsMood.PRIMARY
                     )
+                    // Reference actions, in the app's German: "Weiter entdecken"
+                    // opens more from this source (host hook; hidden when the
+                    // host cannot offer it) and "Moment speichern" persists
+                    // this episode + position + spoken cue in DataStore.
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        if (onExploreThis != null) {
+                            DsGhostAction(
+                                text = "Weiter entdecken",
+                                onClick = onExploreThis,
+                                modifier = Modifier.weight(1f),
+                                testTag = "podcast_explore_this"
+                            )
+                        }
+                        DsGhostAction(
+                            text = "Moment speichern",
+                            onClick = {
+                                val ep = episode ?: return@DsGhostAction
+                                val cueText = readyTranscript?.transcript?.cues
+                                    ?.getOrNull(activeCueIndex)?.text.orEmpty()
+                                val momentMs = shownMs
+                                scope.launch {
+                                    PodcastMomentPrefs.write(
+                                        context.podcastDataStore,
+                                        ep.audioUrl,
+                                        momentMs.toLong(),
+                                        cueText
+                                    )
+                                    savedMoment = PodcastSavedMoment(
+                                        positionMs = momentMs.toLong(),
+                                        cueText = cueText,
+                                        savedAtMs = System.currentTimeMillis()
+                                    )
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                            testTag = "podcast_save_moment"
+                        )
+                    }
+                    savedMoment?.let { moment ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            DsPill(
+                                text = "Moment gespeichert bei ${formatMs(moment.positionMs.toInt())}",
+                                mood = DsMood.GOLD,
+                                modifier = Modifier.testTag("podcast_saved_moment")
+                            )
+                            TextButton(
+                                onClick = { commitSeek(moment.positionMs.toInt()) },
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("podcast_saved_moment_seek")
+                            ) { Text("Zum Moment") }
+                        }
+                    }
                     if (isActive && audioController.isLoading && !isPlaying) {
                         Row(
                             modifier = Modifier.testTag("podcast_buffering"),
@@ -1605,7 +1729,9 @@ internal fun ListeningTimeline(
     durationMs: Int,
     cueStartsMs: List<Int>,
     activeCueFraction: Float?,
-    liveSamples: List<Float> = emptyList()
+    liveSamples: List<Float> = emptyList(),
+    /** Pre-rendered cue strip (cue durations, not audio amplitude). */
+    cueWaveform: List<Float> = emptyList()
 ) {
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
@@ -1617,6 +1743,7 @@ internal fun ListeningTimeline(
     )
     val description = if (durationMs > 0) {
         "Zeitleiste: ${formatMs(positionMs)} von ${formatMs(durationMs)}" +
+            if (cueWaveform.isNotEmpty()) " · Transkript-Abschnitte" else "" +
             if (liveSamples.isNotEmpty()) " · Live-Pegel der Wiedergabe" else ""
     } else {
         "Zeitleiste: Länge noch nicht bekannt"
@@ -1624,11 +1751,28 @@ internal fun ListeningTimeline(
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(32.dp)
+            .height(48.dp)
             .testTag("podcast_timeline")
             .semantics { contentDescription = description }
     ) {
         val y = size.height * 0.5f
+        // Pre-rendered strip from the transcript: cue durations, not audio
+        // amplitude. Live bars overlay it in gold while playing.
+        if (cueWaveform.isNotEmpty()) {
+            val cueBarStep = (size.width - 8.dp.toPx()) / cueWaveform.size.toFloat()
+            cueWaveform.forEachIndexed { index, amplitude ->
+                if (amplitude <= 0f) return@forEachIndexed
+                val x = 4.dp.toPx() + index * cueBarStep
+                val span = waveformBarSpan(size.height, amplitude)
+                drawLine(
+                    color = palette.textSecondary.copy(alpha = 0.5f),
+                    start = Offset(x, span.start),
+                    end = Offset(x, span.endInclusive),
+                    strokeWidth = 3.dp.toPx(),
+                    cap = StrokeCap.Round
+                )
+            }
+        }
         // Real RMS samples only. No bars at all when the meter is unavailable.
         if (liveSamples.isNotEmpty()) {
             val gold = palette.accentFor(DsMood.GOLD)

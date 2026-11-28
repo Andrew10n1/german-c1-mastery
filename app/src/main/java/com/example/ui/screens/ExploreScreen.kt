@@ -617,6 +617,12 @@ fun ExploreScreen(
             onTranslateSentence = onTranslateSentence,
             onSpeakWord = onSpeakWord,
             onOpenOriginal = { uriHandler.openUri(resource.url) },
+            onExploreThis = {
+                studyResource = null
+                selectedTab = ExploreTab.PODCASTS
+                selectedSource = resource.sourceName
+                selectedTopic = null
+            },
             onClose = { studyResource = null }
         )
     }
@@ -628,6 +634,14 @@ fun ExploreScreen(
         PodcastAudioSheet(
             resource = resource,
             onWordTapped = onWordTapped,
+            onExploreThis = {
+                audioSheetResource = null
+                selectedTab = ExploreTab.PODCASTS
+                selectedSource = resource.sourceName
+                // A topic filter from the list would hide this source's items;
+                // the explore action shows the source, so it lifts the topic.
+                selectedTopic = null
+            },
             onDismiss = { audioSheetResource = null }
         )
     }
@@ -645,6 +659,8 @@ private fun ResourceStudyCard(
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onOpenOriginal: () -> Unit,
+    /** Host hook for "Weiter entdecken"; null hides the button in the player. */
+    onExploreThis: (() -> Unit)? = null,
     onClose: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -730,6 +746,7 @@ private fun ResourceStudyCard(
                     ),
                     audioController = audio,
                     onWordTapped = onWordTapped,
+                    onExploreThis = onExploreThis,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(DsSpace.lg))
@@ -1208,6 +1225,7 @@ internal fun QuellenUndLizenzenCard(onOpen: (String) -> Unit) {
 private fun PodcastAudioSheet(
     resource: GermanLearningResource,
     onWordTapped: (String, String, String, String?) -> Unit,
+    onExploreThis: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -1227,16 +1245,9 @@ private fun PodcastAudioSheet(
                 .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
-            Text(
-                text = resource.title,
-                style = DsArticleTitle,
-                color = palette.textPrimary
-            )
-            Text(
-                text = resource.sourceName,
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary
-            )
+            // No header here: the square cover carries the title once and
+            // EpisodeMetaLine carries the publisher — the sheet used to repeat
+            // both above the card.
             PodcastPlayerCard(
                 mission = com.example.domain.model.MediaImmersionMission(
                     id = "study_${resource.id}",
@@ -1261,6 +1272,7 @@ private fun PodcastAudioSheet(
                 ),
                 audioController = audio,
                 onWordTapped = onWordTapped,
+                onExploreThis = onExploreThis,
                 modifier = Modifier.fillMaxWidth()
             )
         }

@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
+import com.example.audio.PublishedTranscriptCue
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Assert.assertTrue
@@ -40,11 +41,11 @@ class ListeningTimelineRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private fun render(samples: List<Float>, name: String) {
-        // 32 dp canvas at xxhdpi. Every bar must stay inside it: the earlier
+    private fun render(samples: List<Float>, name: String, cueWaveform: List<Float> = emptyList()) {
+        // 48 dp canvas at xxhdpi. Every bar must stay inside it: the earlier
         // geometry (62% baseline, 16 dp half-height) drew past the bottom edge
         // and the captured waveform looked cut off.
-        val canvasPx = 32f * 3f
+        val canvasPx = 48f * 3f
         listOf(0f, 0.01f, 0.5f, 1f).forEach { amplitude ->
             val span = waveformBarSpan(canvasPx, amplitude)
             assertTrue("bar at $amplitude starts above the canvas: ${span.start}", span.start >= 0f)
@@ -67,7 +68,8 @@ class ListeningTimelineRenderTest {
                         durationMs = 180_000,
                         cueStartsMs = listOf(30_000, 75_000, 120_000, 150_000),
                         activeCueFraction = null,
-                        liveSamples = samples
+                        liveSamples = samples,
+                        cueWaveform = cueWaveform
                     )
                 }
             }
@@ -85,6 +87,13 @@ class ListeningTimelineRenderTest {
         } else {
             assertTrue("samples must be announced as a live level: $description",
                 description.contains("Live-Pegel"))
+        }
+        if (cueWaveform.isEmpty()) {
+            assertTrue("a timeline without cues must not claim transcript sections: $description",
+                !description.contains("Transkript-Abschnitte"))
+        } else {
+            assertTrue("cue sections must be announced as transcript, not level: $description",
+                description.contains("Transkript-Abschnitte"))
         }
         val view = compose.activity.window.decorView
         val bitmap = Bitmap.createBitmap(
@@ -107,4 +116,17 @@ class ListeningTimelineRenderTest {
 
     @Test
     fun scrubberWithoutMeter() = render(emptyList(), "podcast_waveform_quiet_390")
+
+    @Test
+    fun cueStripBeforePlayback() {
+        val cues = listOf(
+            PublishedTranscriptCue(text = "Kurz.", startMs = 0, endMs = 2_000),
+            PublishedTranscriptCue(text = "Ein längerer Satz.", startMs = 2_000, endMs = 10_000)
+        )
+        render(
+            samples = emptyList(),
+            name = "podcast_waveform_cue_strip_390",
+            cueWaveform = cueWaveformAmplitudes(cues, durationMs = 180_000)
+        )
+    }
 }
