@@ -21,6 +21,7 @@ import com.example.ui.components.DomainHeroBand
 import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -148,6 +149,7 @@ fun ExploreScreen(
     // In-app study card for video/podcast/reference sources: the curated German
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
+    var audioSheetResource by remember { mutableStateOf<GermanLearningResource?>(null) }
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 
@@ -189,8 +191,10 @@ fun ExploreScreen(
     // original source stays one tap away. No transcript is invented.
     val openResource: (GermanLearningResource) -> Unit = { resource ->
         when {
+            resource.format == GermanResourceFormat.PODCAST -> {
+                audioSheetResource = resource
+            }
             resource.format == GermanResourceFormat.VIDEO ||
-                resource.format == GermanResourceFormat.PODCAST ||
                 resource.format == GermanResourceFormat.NEWS_BRIEF ||
                 resource.format == GermanResourceFormat.NEWS_ANALYSIS ||
                 resource.format == GermanResourceFormat.SCIENCE_TALK ||
@@ -614,6 +618,17 @@ fun ExploreScreen(
             onSpeakWord = onSpeakWord,
             onOpenOriginal = { uriHandler.openUri(resource.url) },
             onClose = { studyResource = null }
+        )
+    }
+
+    // Native audio sheet: podcasts play in a bottom sheet instead of on their
+    // own full-screen page. Dismissing the sheet releases the controller, the
+    // same lifecycle the study card has on close today.
+    audioSheetResource?.let { resource ->
+        PodcastAudioSheet(
+            resource = resource,
+            onWordTapped = onWordTapped,
+            onDismiss = { audioSheetResource = null }
         )
     }
 }
@@ -1184,6 +1199,70 @@ internal fun QuellenUndLizenzenCard(onOpen: (String) -> Unit) {
                     color = palette.textSecondary
                 )
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PodcastAudioSheet(
+    resource: GermanLearningResource,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val audio = rememberHybridC1AudioController()
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { audio.release() }
+    }
+    androidx.compose.material3.ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = palette.cardSurface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            Text(
+                text = resource.title,
+                style = DsArticleTitle,
+                color = palette.textPrimary
+            )
+            Text(
+                text = resource.sourceName,
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textSecondary
+            )
+            PodcastPlayerCard(
+                mission = com.example.domain.model.MediaImmersionMission(
+                    id = "study_${resource.id}",
+                    title = resource.title,
+                    sourceName = resource.sourceName,
+                    sourceType = "PODCAST",
+                    podcastFeedId = resource.podcastFeedId ?: "",
+                    externalUrl = resource.url,
+                    contextTrack = com.example.domain.model.ContextTrack.GENERAL,
+                    mappedPillar = com.example.domain.model.C1Pillar.KONJUNKTIV,
+                    difficulty = "C1.1",
+                    goetheExamPartTag = "",
+                    listeningMissionDe = resource.sessionUseDe ?: resource.summaryDe,
+                    keyCollocationsToCatch = emptyList(),
+                    spokenFeaturesNoteDe = "Aktuelle Folge vom Anbieter",
+                    checkQuestionDe = "",
+                    checkOptions = emptyList(),
+                    correctOptionIndex = 0,
+                    checkExplanationDe = "",
+                    activeReactionPromptDe = "",
+                    sampleSovereignReactionDe = "",
+                ),
+                audioController = audio,
+                onWordTapped = onWordTapped,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
