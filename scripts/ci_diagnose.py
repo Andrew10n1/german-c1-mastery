@@ -83,7 +83,7 @@ def render(report):
         for item in skipped_cases:
             reason = item.get("reason") or "No skip reason recorded in JUnit XML"
             lines.append("- " + item.get("class_name", "") + "." + item.get("test", "") +
-                " — " + reason + " [" + item.get("file", "") + "]")
+                ": " + reason + " [" + item.get("file", "") + "]")
         if report.get("junit_totals", {}).get("skipped", 0) > len(skipped_cases):
             lines.append("- Note: JUnit reported more skipped tests than the enumerated cases; inspect all XML files.")
     else:
