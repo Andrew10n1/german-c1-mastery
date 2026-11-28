@@ -169,9 +169,11 @@ class ArticleReaderInteractionTest {
     }
 
     @Test
-    fun readyState_withoutImageOrCredit_rendersNoInventedArtwork() {
+    fun readyState_withoutSourceImage_usesCreditedAppGraphicHero() {
         render(ready())
         compose.onNodeWithTag("article_hero").assertDoesNotExist()
+        compose.onNodeWithTag("article_atmospheric_hero").assertExists()
+        compose.onNodeWithText("APP-GRAFIK · NICHT VOM ANBIETER").assertExists()
         compose.onNodeWithTag("article_masthead").assertExists()
         compose.onNodeWithText("Sprachen lernen im Erwachsenenalter").assertExists()
     }

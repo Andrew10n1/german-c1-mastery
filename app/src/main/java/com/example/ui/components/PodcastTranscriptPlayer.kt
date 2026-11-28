@@ -1,5 +1,9 @@
 package com.example.ui.components
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.media.audiofx.Visualizer
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -39,6 +43,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -60,6 +65,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
@@ -78,7 +84,9 @@ import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.ds.dsAccentBrush
 import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.auroraWash
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
@@ -86,6 +94,7 @@ import com.example.ui.theme.reducedDuration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.sqrt
 
 private sealed interface TranscriptUi {
     data object Loading : TranscriptUi
@@ -209,6 +218,26 @@ fun PodcastPlayerCard(
     val isPlaying = isActive && audioController.isPlaying
     val positionMs = if (isActive) audioController.positionMs else 0
     val durationMs = if (isActive) audioController.durationMs else 0
+
+    // Real amplitude from the platform Visualizer, sampled on the controller's
+    // 250 ms position ticker. When permission/session is unavailable, no bars
+    // are drawn and the honest cue timeline remains.
+    val meter = remember { PlaybackAmplitudeMeter() }
+    val sessionId = audioController.audioSessionId
+    DisposableEffect(sessionId, isActive, context) {
+        if (isActive && sessionId > 0) meter.attach(context, sessionId) else meter.release()
+        onDispose { meter.release() }
+    }
+    val liveLevel = meter.level
+    val meterActive = meter.active
+    val liveSamples = remember(sessionId) { mutableStateListOf<Float>() }
+    LaunchedEffect(positionMs, isPlaying, sessionId) {
+        if (isPlaying && meterActive && sessionId > 0) {
+            liveSamples.add(liveLevel.coerceIn(0f, 1f))
+            while (liveSamples.size > 48) liveSamples.removeAt(0)
+        }
+    }
+
     var seekPositionMs by remember(episode?.audioUrl) { mutableFloatStateOf(0f) }
     var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
     var segmentLoopEndMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
@@ -510,13 +539,13 @@ fun PodcastPlayerCard(
                 }
                 episode != null -> {
                     val shownMs = if (isSeeking) seekPositionMs.toInt() else positionMs
-                    // No decoded PCM amplitude stream is exposed by the audio
-                    // controller, so no waveform is drawn. The visualization
-                    // below uses only real cue timestamps and the real playhead.
+                    // Cue boundaries and playhead are real; live bars, when
+                    // present, are real Visualizer RMS samples from this session.
                     ListeningTimeline(
                         positionMs = shownMs,
                         durationMs = durationMs,
                         cueStartsMs = cueStartsMs,
+                        liveSamples = liveSamples.toList(),
                         activeCueFraction = if (activeCueIndex >= 0) {
                             timelineFraction(
                                 readyTranscript?.transcript?.cues?.getOrNull(activeCueIndex)?.startMs?.toInt() ?: 0,
@@ -1315,6 +1344,67 @@ fun PodcastPlayerCard(
 }
 
 /**
+ * Instance-scoped real playback meter: attaches a platform Visualizer to the
+ * controller's audio session and exposes instantaneous RMS. Separate from the
+ * session hero's singleton WaveformMeter so an embedded podcast card cannot
+ * steal the same Visualizer. No permission ⇒ inactive and no bars rendered.
+ */
+private class PlaybackAmplitudeMeter {
+    var level by mutableFloatStateOf(0f)
+        private set
+    var active by mutableStateOf(false)
+        private set
+
+    private var visualizer: Visualizer? = null
+
+    fun attach(context: Context, sessionId: Int) {
+        release()
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!granted || sessionId <= 0) return
+        try {
+            val range = Visualizer.getCaptureSizeRange() ?: IntArray(0)
+            val viz = Visualizer(sessionId)
+            viz.captureSize = if (range.size >= 2) range[1].coerceAtMost(1024) else 1024
+            viz.setDataCaptureListener(
+                object : Visualizer.OnDataCaptureListener {
+                    override fun onWaveFormDataCapture(v: Visualizer, waveform: ByteArray, samplingRate: Int) {
+                        if (waveform.isEmpty()) return
+                        var sum = 0.0
+                        for (b in waveform) {
+                            val centered = (b.toInt() - 128) / 128.0
+                            sum += centered * centered
+                        }
+                        level = sqrt(sum / waveform.size).toFloat().coerceIn(0f, 1f)
+                    }
+
+                    override fun onFftDataCapture(v: Visualizer, fft: ByteArray, samplingRate: Int) = Unit
+                },
+                Visualizer.getMaxCaptureRate() / 2,
+                true,
+                false
+            )
+            viz.enabled = true
+            visualizer = viz
+            active = true
+        } catch (error: Exception) {
+            android.util.Log.w("PodcastPlayerCard", "Visualizer unavailable", error)
+            active = false
+        }
+    }
+
+    fun release() {
+        runCatching {
+            visualizer?.enabled = false
+            visualizer?.release()
+        }
+        visualizer = null
+        active = false
+        level = 0f
+    }
+}
+
+/**
  * Editorial cover built from metadata the RSS feed actually supplies. The data
  * model has no artwork URL, so this is explicitly a typographic cover — not a
  * fabricated photograph or a claim that the publisher provided artwork.
@@ -1327,18 +1417,24 @@ private fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.accentFor(DsMood.PRIMARY)
+    val accent = palette.goldAccent
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        accent.copy(alpha = if (palette.isDark) 0.20f else 0.12f),
-                        palette.elevatedSurface,
+                        palette.goldAccent.copy(alpha = if (palette.isDark) 0.30f else 0.18f),
+                        palette.heroSecondaryAccent.copy(alpha = 0.08f),
                         palette.cardSurface
                     )
                 )
+            )
+            .auroraWash(
+                base = palette.imprintStageBg,
+                accent = palette.goldAccent,
+                accentAlpha = 0.16f,
+                fillBase = false
             )
             .testTag("podcast_cover")
     ) {
@@ -1415,16 +1511,17 @@ private fun EpisodeMetaLine(
 }
 
 /**
- * Timeline visualization: cue boundaries and playhead come exclusively from
- * real cue timestamps and playback position. No amplitude data is available in
- * [HybridC1AudioController], therefore no waveform is drawn or implied.
+ * Timeline visualization: cue boundaries and playhead come from real cue
+ * timestamps and playback position. [liveSamples] are real Visualizer RMS
+ * samples from the active audio session; when absent, no bars are drawn.
  */
 @Composable
 private fun ListeningTimeline(
     positionMs: Int,
     durationMs: Int,
     cueStartsMs: List<Int>,
-    activeCueFraction: Float?
+    activeCueFraction: Float?,
+    liveSamples: List<Float> = emptyList()
 ) {
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
@@ -1435,7 +1532,8 @@ private fun ListeningTimeline(
         label = "podcastPlayhead"
     )
     val description = if (durationMs > 0) {
-        "Zeitleiste: ${formatMs(positionMs)} von ${formatMs(durationMs)}"
+        "Zeitleiste: ${formatMs(positionMs)} von ${formatMs(durationMs)}" +
+            if (liveSamples.isNotEmpty()) " · Live-Pegel der Wiedergabe" else ""
     } else {
         "Zeitleiste: Länge noch nicht bekannt"
     }
@@ -1447,6 +1545,24 @@ private fun ListeningTimeline(
             .semantics { contentDescription = description }
     ) {
         val y = size.height * 0.62f
+        // Real RMS samples only. No bars at all when the meter is unavailable.
+        if (liveSamples.isNotEmpty()) {
+            val gold = palette.accentFor(DsMood.GOLD)
+            val barStep = (size.width - 8.dp.toPx()) / 48f
+            val minHeight = 1.dp.toPx()
+            val maxHeight = 16.dp.toPx()
+            liveSamples.takeLast(48).forEachIndexed { index, amplitude ->
+                val x = 4.dp.toPx() + index * barStep
+                val half = (amplitude.coerceIn(0f, 1f) * maxHeight).coerceAtLeast(minHeight)
+                drawLine(
+                    color = gold.copy(alpha = 0.72f),
+                    start = Offset(x, y - half),
+                    end = Offset(x, y + half),
+                    strokeWidth = 3.dp.toPx(),
+                    cap = StrokeCap.Round
+                )
+            }
+        }
         drawLine(
             color = palette.elevatedSurface,
             start = Offset(0f, y),

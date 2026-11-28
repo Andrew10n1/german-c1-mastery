@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -227,7 +228,10 @@ fun VideoLearningPlayer(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.statusBarsPadding(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             DsPill(
                 text = when (decision.mode) {
                     VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
@@ -421,23 +425,25 @@ private fun CinematicControls(
             enabled = state.durationMs > 0 && state.errorMessage == null,
             modifier = Modifier.testTag("video_seek")
         )
+        Text(
+            text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.fillMaxWidth().testTag("video_elapsed")
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(
-                text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary,
-                modifier = Modifier.weight(1f)
-            )
             DsGhostAction(
                 text = if (state.isPlaying) "Pause" else "Abspielen",
                 onClick = {
                     if (state.isPlaying) player.pause() else player.play()
                 },
-                modifier = Modifier.testTag("video_play_pause")
+                modifier = Modifier.weight(1f).testTag("video_play_pause")
             )
             DsGhostAction(
                 text = "Tempo ${VideoPlayerState.speedAt(state.speedIndex)}×",
@@ -445,12 +451,12 @@ private fun CinematicControls(
                     val next = VideoPlayerState.nextSpeedIndex(state.speedIndex)
                     player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
                 },
-                modifier = Modifier.testTag("video_speed")
+                modifier = Modifier.weight(1f).testTag("video_speed")
             )
             DsGhostAction(
                 text = if (fullscreenExit) "Vollbild schließen" else "Vollbild",
                 onClick = onFullscreen,
-                modifier = Modifier.testTag("video_fullscreen")
+                modifier = Modifier.weight(1f).testTag("video_fullscreen")
             )
             if (state.errorMessage != null) {
                 DsGhostAction(

@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -35,6 +36,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -50,8 +56,10 @@ import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
+import com.example.ui.components.ImageCredit
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.TappableGermanText
+import com.example.ui.components.domainHero
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard
@@ -68,6 +76,60 @@ import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+
+/** Deterministic, honest app-graphic hero for sources without their own image. */
+private fun editorialHeroFor(sourceName: String?) = run {
+    val name = sourceName.orEmpty().lowercase()
+    when {
+        "polit" in name || "zdf" in name || "tagesschau" in name -> domainHero("POLITICS_SOCIETY")
+        "wirtschaft" in name || "business" in name -> domainHero("BUSINESS_CORPORATE")
+        "wissen" in name || "science" in name || "technik" in name -> domainHero("SCIENCE_TECHNOLOGY")
+        "kultur" in name || "literatur" in name -> domainHero("CULTURE_ARTS")
+        else -> domainHero("ACADEMIC_RESEARCH")
+    }
+}
+
+@Composable
+private fun AtmosphericArticleHero(hero: com.example.ui.components.DomainHero) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(220.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .testTag("article_atmospheric_hero")
+    ) {
+        Image(
+            painter = painterResource(hero.resId),
+            contentDescription = "Atmosphärisches Titelbild (App-Grafik, nicht vom Anbieter)",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3101214), Color(0xE6101214))))
+        )
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
+            Text(
+                text = "APP-GRAFIK · NICHT VOM ANBIETER",
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White.copy(alpha = 0.92f)
+            )
+            ImageCredit(hero.credit, compact = true)
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(palette.primaryAccent)
+        )
+    }
+}
 
 /**
  * Native article reader (magazine mode): a purpose-built editorial reading
@@ -457,6 +519,14 @@ fun ArticleReaderOverlay(
                                                 contentDescription = "Titelbild zum Artikel: ${article.title}",
                                                 imageModifier = Modifier.aspectRatio(16f / 9f)
                                             )
+                                        }
+                                    } else {
+                                        // No publisher image: still give the editorial
+                                        // surface an atmospheric full-width photograph
+                                        // from the existing credited app library, never
+                                        // mislabelled as the source's own artwork.
+                                        editorialHeroFor(state.resource.sourceName)?.let { hero ->
+                                            AtmosphericArticleHero(hero)
                                         }
                                     }
                                     // The publisher's own lead image may differ from the
