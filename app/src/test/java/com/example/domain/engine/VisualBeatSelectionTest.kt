@@ -212,4 +212,25 @@ class VisualBeatSelectionTest {
             result.orderedBeats.none { it.visualSupport == VisualSupportKind.GRAMMAR_DIAGRAM }
         )
     }
+
+    @Test
+    fun `a beat carrying a discussion topic is stamped discussion map, not speaking scaffold`() {
+        val topic = DiscussionEngine.topics.first()
+        val discussionBeat = DailySessionBeat(
+            id = "beat_discussion", sectorNumber = 1,
+            beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
+            title = "Diskussion", controllerReason = "Test",
+            estimatedMinutes = 10, targetPillar = C1Pillar.RHETORIK,
+            discussionTopic = topic
+        )
+        assertEquals(
+            "A beat carrying a curated discussion topic must be stamped DISCUSSION_MAP",
+            VisualSupportKind.DISCUSSION_MAP,
+            StintSequenceOptimizer.visualSupportFor(discussionBeat)
+        )
+        assertNull(
+            "The same beat without a topic must not claim DISCUSSION_MAP",
+            StintSequenceOptimizer.visualSupportFor(discussionBeat.copy(discussionTopic = null))
+        )
+    }
 }

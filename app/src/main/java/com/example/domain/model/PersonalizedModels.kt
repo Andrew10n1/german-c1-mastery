@@ -198,7 +198,18 @@ data class PrioritizedPersonalizedExercise(
     val priorityScore: Float,
     val blindListeningDone: Boolean,
     val spontaneousSpeakingDone: Boolean,
-    val transferDone: Boolean
+    val transferDone: Boolean,
+    /**
+     * Discussion progression for this exercise (worker B, completion run).
+     * Defaults to false: no discussion-completion record exists yet.
+     * Deliberately NOT counted in completedBeatsCount — the three beats
+     * there are this exercise's listen / speak / transfer beats, and a
+     * discussion is a separate track activity, not a fourth beat of the
+     * same exercise. The working per-topic progression lives in
+     * DiscussionProgress; this flag is the integration point for a
+     * durable record (needs a Room migration — follow-up, not faked).
+     */
+    val discussionDone: Boolean = false
 ) {
     val completedBeatsCount: Int
         get() = listOf(blindListeningDone, spontaneousSpeakingDone, transferDone).count { it }

@@ -1433,6 +1433,12 @@ object StintSequenceOptimizer {
      *   (lesson PRODUCE / DISCOVER stages included) or a personalized
      *   exercise with a speaking task.
      * - SEMANTIC_MAP: an SRS burst carrying real cards.
+     * - DISCUSSION_MAP: a beat carrying a DiscussionTopic (curated
+     *   multi-perspective topic). No producer sets the topic today, so
+     *   this stamp fires only when a discussion beat exists; a speaking
+     *   beat without a topic keeps SPEAKING_SCAFFOLD — the generator
+     *   cannot distinguish a discussion from any other speaking turn
+     *   until a producer lands (see the worker manifest).
      *
      * Deliberately null: the authentic-lesson INPUT beat (blueprint type
      * but no repo unit / passage — its content is prompt text only) and
@@ -1455,6 +1461,10 @@ object StintSequenceOptimizer {
         if (beat.adaptiveProductionPrompts.any { it.skill == C1SkillDomain.WRITING }) {
             return VisualSupportKind.ARGUMENT_MAP
         }
+        // Discussion beats carry their own visual, not the speaking
+        // scaffold. Checked before the SPEAKING branches so a discussion
+        // beat is never swallowed by them.
+        if (beat.discussionTopic != null) return VisualSupportKind.DISCUSSION_MAP
         if (beat.adaptiveProductionPrompts.any { it.skill == C1SkillDomain.SPEAKING }) {
             return VisualSupportKind.SPEAKING_SCAFFOLD
         }

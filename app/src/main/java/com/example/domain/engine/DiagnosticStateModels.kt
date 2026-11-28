@@ -158,14 +158,18 @@ data class ParetoSummary(
  * prompt / speaking prompt / SRS cards). Null means "no visual support
  * available for this beat", which the player must render honestly.
  * Kinds map to components in ui.components.visuallearning; SEMANTIC_MAP
- * renders through the existing VisualMemoryCard.
+ * renders through the existing VisualMemoryCard. DISCUSSION_MAP renders
+ * through DiscussionMapCard (multi-perspective argument map).
  */
 enum class VisualSupportKind(val labelDe: String) {
     GRAMMAR_DIAGRAM("Grammatik-Diagramm"),
     SEMANTIC_MAP("Wortschatz-Karte"),
     ARGUMENT_MAP("Argumentations-Karte"),
     LISTENING_FOCUS("Hör-Fokus"),
-    SPEAKING_SCAFFOLD("Sprech-Gerüst")
+    SPEAKING_SCAFFOLD("Sprech-Gerüst"),
+    // Worker B: the discussion track's own visual (multi-perspective
+    // argument map, DiscussionMapCard) — distinct from SPEAKING_SCAFFOLD.
+    DISCUSSION_MAP("Diskussions-Karte")
 }
 
 enum class DailyBeatType(val shortSectorLabel: String) {
@@ -295,7 +299,15 @@ data class DailySessionBeat(
      * generator (StintSequenceOptimizer.visualSupportFor). Null = the beat
      * carries no data a visual component could render from.
      */
-    val visualSupport: VisualSupportKind? = null
+    val visualSupport: VisualSupportKind? = null,
+    /**
+     * Discussion topic carried by a discussion beat, if any. Null = this
+     * beat is not a discussion. The DISCUSSION_MAP stamp fires only when
+     * this is set; no producer sets it today (no discussion beat type
+     * exists in the generator — see the worker manifest), so the stamp
+     * stays dormant until a producer lands.
+     */
+    val discussionTopic: DiscussionTopic? = null
 )
 
 data class MasterControlState(
