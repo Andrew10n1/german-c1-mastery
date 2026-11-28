@@ -17,6 +17,16 @@
 > The planner's `interestScoresFor` helper is still generic, multi-mission anchor alignment and
 > device verification remain open, so these items are not marked fully closed here. See
 > `docs/qa/master-spec-traceability.md` and `docs/design/visual-and-daily-session-spec.md`
+>
+> **Dated correction (28 Nov 2026):** the "still generic" sentence above is stale —
+> `DailySessionPlanner.interestScoresFor` now returns `emptyMap()` for every input
+> (declared interests are content preferences, not skill evidence;
+> `DailySessionPlannerTest` asserts the empty map), and interests rank eligible
+> sources via `TopicInterestEngine` in `StintSequenceOptimizer.buildOptimalStint`.
+> The P1 evidence at line 36 describes the pre-change helper. Multi-mission anchor
+> alignment was addressed the same day (the listening beat now reuses the Discover
+> mission, commit `08167aa1`); Discover-vs-anchor priority on listening-led days
+> and device verification remain open.
 
 ## Executive verdict
 
