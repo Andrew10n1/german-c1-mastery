@@ -106,6 +106,10 @@ silently rewritten; add a dated reconciliation instead.
 6. **11 comprehension types** — `ComprehensionTypeCoverageTest` checks all §13.3
    types occur in the reading/assessment corpus; green (representation, not
    pedagogical sufficiency).
+7. **3 contested AI-evaluation cases** — resolved to PASS from their own recorded
+   AI review notes (`writing-008`, `reading-004`, `reading-011`); all 110 cases
+   now `ai-reviewed`, counts reconciled, integrity + golden tests green. No
+   independent teacher sign-off claimed.
 
 ## 7. Honest conclusion
 
