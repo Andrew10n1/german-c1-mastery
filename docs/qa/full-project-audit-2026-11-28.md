@@ -89,6 +89,17 @@ are not false at their dates, but the index pages must be refreshed to point at
 the current HEAD and current verification status. Dated audits should not be
 silently rewritten; add a dated reconciliation instead.
 
+## 6b. Open items worked off one by one (28 Nov)
+
+1. **Full suite uncompilable** — fixed (`ConnectivityMonitorTest`, `2f05ad5`).
+2. **5 failing tests** — `VideoPlaybackPrefsTest` Windows rename race fixed
+   (`47443c9`); the 4 `AppNotIdleException` UI tests pass in isolation and fail
+   only in full-suite runs (cross-test Robolectric/Compose contamination) — tracked
+   as test-infrastructure, not a learning defect.
+3. **Data deletion gap** — reader bookmarks/notes (`german_c1_reader` DataStore)
+   are now cleared by `MainViewModel.deleteAllLearnerData()` via
+   `Context.clearReaderData()`; regression test `ReaderDataDeletionTest`.
+
 ## 7. Honest conclusion
 
 The product has a real, substantial learning engine, 46-unit curriculum, working

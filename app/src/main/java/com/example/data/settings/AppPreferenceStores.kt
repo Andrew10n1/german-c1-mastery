@@ -61,6 +61,11 @@ internal val Context.sessionProgressDataStore: DataStore<Preferences>
 internal val Context.readerDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "german_c1_reader", "german_c1_reader")
 
+/** Deletes reader bookmarks/notes/settings as part of full learner-data deletion. */
+internal suspend fun Context.clearReaderData() {
+    readerDataStore.edit { it.clear() }
+}
+
 internal val Context.videoPlaybackDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "german_c1_video_playback", "german_c1_video_playback")
 

@@ -77,6 +77,7 @@ import com.example.data.settings.DraftPrefs
 import com.example.data.settings.OnboardingPrefs
 import com.example.data.settings.SessionProgressPrefs
 import com.example.data.settings.commanderDataStore
+import com.example.data.settings.clearReaderData
 import com.example.data.settings.contentDataStore
 import com.example.data.settings.draftsDataStore
 import com.example.data.settings.onboardingDataStore
@@ -1477,6 +1478,9 @@ class MainViewModel internal constructor(
                     }
                 }
                 contentDataStore.edit { it.clear() }
+                // Reader bookmarks/notes live in their own DataStore; deleting them
+                // is part of "delete all learner data" (data-flow doc, §38).
+                getApplication<Application>().clearReaderData()
                 _contentInterests.value = emptySet()
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null

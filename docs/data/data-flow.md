@@ -11,7 +11,10 @@
 - Profile context, content interests, learner settings (speaking intensity, review frequency, formats), notification/quiet-hour preferences, explicit voice-recording consent, and the selected accent theme live in the `german_c1_content_preferences` app preference file; session navigation and commander config use their own pref files. The default profile is neutral and contains no name, employer, or location.
 - Speaking recordings are written under `files/speaking-recordings/` only when the learner has granted explicit, revocable consent (Profile → Datenschutz) and the OS microphone permission; `saveRecordingsLocally` controls retention. Temporary synthesized audio and RSS responses are placed in cache directories.
 - Article bookmarks and notes are stored per article URL in `german_c1_reader` preferences.
-- The Profile screen's confirmed delete action clears the Room tables, speaking recordings, temporary audio/feed caches, profile context, and content interests. The controller then seeds only non-personal starting priors. A noted gap: voice-recording consent and reader bookmarks/notes are preference keys not yet included in this deletion path.
+- The Profile screen's confirmed delete action clears the Room tables, speaking recordings, temporary audio/feed caches, profile context, and content interests. The controller then seeds only non-personal starting priors. Voice-recording consent is cleared with the content preference store; reader
+bookmarks/notes live in `german_c1_reader` and are now cleared by
+`Context.clearReaderData()` (called from `MainViewModel.deleteAllLearnerData()`,
+28 Nov 2026, regression-tested by `ReaderDataDeletionTest`).
 
 ## AI and external services
 
