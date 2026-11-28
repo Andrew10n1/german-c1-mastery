@@ -655,8 +655,15 @@ internal fun renderVisualLessonBeat(
     // Resume: a persisted checkpoint restarts the flow at the highest stage REACHED.
     // A finished flow (6) re-opens at recall so the learner can re-finish - it never
     // auto-completes and never skips into a stage beyond recall.
-    val resumeStage = pilotResumeStage?.let { it.coerceIn(1, PilotSessionRetention.STAGE_RECALL) }
-    var pilotStage by remember(beat.id) { mutableIntStateOf(pilotInitialStage ?: resumeStage ?: if (unit?.visualDeck != null) 0 else 1) }
+    var pilotStage by remember(beat.id) {
+        mutableIntStateOf(
+            SessionPlayerTransitions.resolvePilotStage(
+                pilotInitialStage = pilotInitialStage,
+                pilotResumeStage = pilotResumeStage,
+                hasVisualDeck = unit?.visualDeck != null
+            )
+        )
+    }
     fun advanceTo(stage: Int) {
         pilotStage = stage
         unit?.id?.let { onPilotStageAdvanced(it, stage) }

@@ -187,19 +187,10 @@ fun SessionPlayerScreen(
     DisposableEffect(Unit) {
         // Sound language (item 2): the session's world ambience starts with the
         // session and stops with it; muted in Profil, silent when the mute is on.
-        val ambienceCue = when (session.activeBeat?.personalizedExercise?.visualSceneType) {
-            com.example.domain.model.VisualSceneType.FUNINO_PITCH_SPLIT,
-            com.example.domain.model.VisualSceneType.TOWN_HALL ->
-                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_PLATZ
-            com.example.domain.model.VisualSceneType.ACADEMIC_PODIUM,
-            com.example.domain.model.VisualSceneType.LITERATURHAUS ->
-                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_UNI
-            com.example.domain.model.VisualSceneType.RECEIPT_REGISTER_MORPH,
-            com.example.domain.model.VisualSceneType.MULTI_SPEAKER_TABLE ->
-                com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_KANTINE
-            null -> null
-            else -> com.example.ui.sound.FocusStageSoundManager.Cue.AMBIENCE_BUERO
-        }
+        // The cue decision lives in SessionPlayerTransitions (pure, tested).
+        val ambienceCue = SessionPlayerTransitions.ambienceCueFor(
+            session.activeBeat?.personalizedExercise?.visualSceneType
+        )
         ambienceCue?.let { com.example.ui.sound.FocusStageSoundManager.startAmbience(it) }
         onDispose {
             stopAudio()
