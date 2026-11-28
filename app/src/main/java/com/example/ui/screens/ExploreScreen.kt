@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -67,13 +68,14 @@ import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.DsReadingBodyCompact
+import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
@@ -212,8 +214,15 @@ fun ExploreScreen(
     }
 
     AmbientVibeBackdrop(modifier = modifier) {
-        LazyColumn(
+        // Capped measure (29 Nov 2026, visual pass): the feed centres at the
+        // DsScreen 620dp cap instead of stretching full-width on wide screens —
+        // the same measure Heute uses. The LazyColumn keeps its own scroll state.
+        Box(
             modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize(),
             state = lazyListState,
             contentPadding = PaddingValues(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
@@ -588,6 +597,7 @@ fun ExploreScreen(
                 QuellenUndLizenzenCard(onOpen = { target -> uriHandler.openUri(target) })
             }
         }
+        }
     }
 
     // Native article reader overlay (magazine mode, tap-a-word gloss)
@@ -839,9 +849,11 @@ private fun ExploreFilterPill(
     val accent = palette.accentFor(DsMood.PRIMARY)
     androidx.compose.material3.Surface(
         modifier = Modifier
-            .clip(CircleShape)
+            // DsShape.pill (29 Nov 2026, visual pass): filter pill, one token;
+            // same rendering as CircleShape here.
+            .clip(DsShape.pill)
             .clickable(onClick = onClick),
-        shape = CircleShape,
+        shape = DsShape.pill,
         color = if (selected) accent else palette.elevatedSurface,
         border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) accent else palette.borderStroke)
     ) {
@@ -1002,8 +1014,10 @@ private fun ExploreCardBody(
         if (resource.summaryDe.isNotBlank()) {
             Text(
                 text = resource.summaryDe,
-                // No type token (28 Nov 2026): 14.sp/20.sp reading body is a single use (DsReadingBodySmall is 14.sp/22.sp).
-                style = DsReadingBody.copy(fontSize = 14.sp, lineHeight = 20.sp),
+                // DsReadingBodySmall (29 Nov 2026, visual pass): the 14.sp card
+                // summary now uses the existing 14.sp/22.sp token instead of
+                // the one-off 14.sp/20.sp copy.
+                style = DsReadingBodySmall,
                 color = palette.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1202,7 +1216,7 @@ internal fun QuellenUndLizenzenCard(onOpen: (String) -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = target != null) { target?.let(onOpen) }
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = DsSpace.xs),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
@@ -1245,8 +1259,9 @@ private fun PodcastAudioSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 8.dp)
-                .padding(bottom = 32.dp),
+                // DsSpace tokens (29 Nov 2026, visual pass): 24/8/32dp literals.
+                .padding(horizontal = DsSpace.xxl, vertical = DsSpace.sm)
+                .padding(bottom = DsSpace.xxxl),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             // No header here: the square cover carries the title once and

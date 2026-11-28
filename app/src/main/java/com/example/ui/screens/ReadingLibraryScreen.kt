@@ -22,7 +22,9 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,7 +35,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -76,10 +77,12 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
+import com.example.ui.theme.edgeVignette
 
 /**
  * Lesebibliothek — the Annotated Reader composition. The reading passage IS
@@ -163,18 +166,32 @@ fun ReadingLibraryScreen(
         }
     }
 
-    Surface(modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
-        val scrollState = rememberScrollState()
-        // Opening a passage always starts the page at the top — the progress
-        // hairline in the reader then measures the passage itself.
-        LaunchedEffect(openPassageId) { scrollState.scrollTo(0) }
+    val scrollState = rememberScrollState()
+    // Opening a passage always starts the page at the top — the progress
+    // hairline in the reader then measures the passage itself.
+    LaunchedEffect(openPassageId) { scrollState.scrollTo(0) }
+    // DsScreen scaffold, inlined (29 Nov 2026, visual pass): the same ambient
+    // backdrop, edge vignette and 620dp capped measure Heute uses — the
+    // library previously stretched full-width with a bare Material background
+    // and no cap. Kept inline (instead of DsScreen) because the reader's
+    // progress hairline needs this screen's own scroll state, which DsScreen
+    // does not expose.
+    AmbientVibeBackdrop(modifier = modifier) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
+                .edgeVignette(strength = 0.18f)
                 .verticalScroll(scrollState)
-                .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)
+                .padding(horizontal = DsSpace.screenX),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 620.dp)
+                    .fillMaxWidth()
+                    .padding(top = DsSpace.lg, bottom = DsSpace.xxxl),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)
+            ) {
             when (val state = libraryState) {
                 LibraryUiState.Loading -> LibraryLoadingFrame()
                 LibraryUiState.Empty -> LibraryEmptyFrame()
@@ -236,6 +253,7 @@ fun ReadingLibraryScreen(
                     }
                     }
                 }
+            }
             }
         }
     }
@@ -358,6 +376,15 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     .fillMaxWidth()
                     .aspectRatio(16f / 7f)
                     .clip(MaterialTheme.shapes.medium)
+            )
+            // Mandatory photo credit (29 Nov 2026, visual pass): the card
+            // rendered the domain hero with no credit at all, while the
+            // reader below shows it — the credit travels with the hero
+            // (DomainHeroes.kt rule). Same line as PassageReader.
+            Text(
+                text = hero.credit,
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
             )
             Spacer(Modifier.height(DsSpace.md))
             }

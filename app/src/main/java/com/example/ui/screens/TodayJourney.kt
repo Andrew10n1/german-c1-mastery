@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +39,7 @@ import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
@@ -257,7 +257,9 @@ private fun HeroStartAction(label: String, onClick: () -> Unit) {
             .height(48.dp)
             .testTag("start_session_btn")
             .semantics { contentDescription = label }
-            .clip(CircleShape)
+            // DsShape.pill (29 Nov 2026, visual pass): the 48dp start action is a
+            // pill, not a circle — same rendering as CircleShape here, one token.
+            .clip(DsShape.pill)
             .background(palette.primaryAccent)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
@@ -301,7 +303,9 @@ internal fun DurationSegments(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(CircleShape)
+            // DsShape.pill (29 Nov 2026, visual pass): segmented track is a pill;
+            // same rendering as CircleShape here, one token.
+            .clip(DsShape.pill)
             .background(palette.cardSurface)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -312,7 +316,7 @@ internal fun DurationSegments(
                 modifier = Modifier
                     .weight(1f)
                     .height(44.dp)
-                    .clip(CircleShape)
+                    .clip(DsShape.pill)
                     .background(if (on) palette.primaryAccent else palette.cardSurface)
                     .clickable { onSelect(minutes) }
                     .semantics { contentDescription = "$minutes Minuten" }
