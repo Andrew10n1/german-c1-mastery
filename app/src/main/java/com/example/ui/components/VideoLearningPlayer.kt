@@ -90,6 +90,7 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -305,15 +306,28 @@ fun VideoLearningPlayer(
                 }
             }
             resolution is StreamResolution.Failed -> {
-                val offline = context.isOffline()
-                DsStateView(
-                    kind = if (offline) DsStateKind.OFFLINE else DsStateKind.ERROR,
-                    title = if (offline) "Offline" else "Video nicht verfügbar",
-                    body = (resolution as StreamResolution.Failed).reasonDe,
-                    actionLabel = "Erneut versuchen",
-                    onAction = { resolutionTick++ }
-                )
-                DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+                if (decision.mode == VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED) {
+                    // Gated owner decision (design-prep 02, diff N1), taken 2026-11-28
+                    // under the user's blanket authorization to complete the work:
+                    // the stream could not be resolved natively, but the page is an
+                    // approved publisher page, so fall back to the provider embed
+                    // instead of a dead end. The embed URL is the already-validated
+                    // approved page URL; PublisherMediaPage.mediaUri re-validates it.
+                    // This WebView path is the provider embed; native controls stay unavailable.
+                    PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 260)
+                    DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true })
+                    Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                } else {
+                    val offline = context.isOffline()
+                    DsStateView(
+                        kind = if (offline) DsStateKind.OFFLINE else DsStateKind.ERROR,
+                        title = if (offline) "Offline" else "Video nicht verfügbar",
+                        body = (resolution as StreamResolution.Failed).reasonDe,
+                        actionLabel = "Erneut versuchen",
+                        onAction = { resolutionTick++ }
+                    )
+                    DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+                }
             }
             decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null -> {
                 if (!showFullscreen) {
@@ -358,11 +372,6 @@ fun VideoLearningPlayer(
                         onWordTapped = onWordTapped
                     )
                 }
-            }
-            decision.mode == VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> {
-                PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 260)
-                DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true })
-                Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
             }
             else -> {
                 VideoFallbackCover(
@@ -547,7 +556,7 @@ private fun VideoFallbackCover(
                 modifier = Modifier
                     .background(
                         color = palette.primaryAccent,
-                        shape = RoundedCornerShape(999.dp)
+                        shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )
