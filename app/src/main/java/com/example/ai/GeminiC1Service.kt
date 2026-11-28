@@ -58,11 +58,44 @@ private class OrchestratedAiJsonClient(
     private val task: AiTask,
     private val feedbackInstructionProvider: () -> String = { "" },
 ) : AdaptiveGeminiJsonClient {
-    override suspend fun generate(prompt: String): String =
-        orchestrator.run(
+    override suspend fun generate(prompt: String): String {
+        val raw = orchestrator.run(
             task = task,
             prompt = prompt + "\nFeedback presentation policy (does not change rubric/scoring): " + feedbackInstructionProvider(),
         ).text
+        // Defensive sanitization: models occasionally wrap JSON in markdown fences
+        // or prepend prose. Extract the outermost JSON object/array so parsing
+        // downstream is robust and hallucinated prose cannot reach the parser.
+        return sanitizeModelJson(raw)
+    }
+}
+
+/**
+ * Strips markdown code fences and any leading/trailing prose, returning the
+ * outermost JSON object or array. Falls back to the trimmed raw text when no
+ * JSON delimiter is found, so callers still receive the model output verbatim.
+ */
+internal fun sanitizeModelJson(raw: String): String {
+    val trimmed = raw.trim()
+    if (trimmed.isEmpty()) return trimmed
+    // Remove markdown code fences.
+    val withoutFences = trimmed
+        .replace(Regex("^```[a-zA-Z]*\\s*"), "")
+        .replace(Regex("\\s*```$"), "")
+        .trim()
+    val startObj = withoutFences.indexOf('{')
+    val startArr = withoutFences.indexOf('[')
+    val start = when {
+        startObj < 0 -> startArr
+        startArr < 0 -> startObj
+        else -> minOf(startObj, startArr)
+    }
+    if (start < 0) return withoutFences
+    val endObj = withoutFences.lastIndexOf('}')
+    val endArr = withoutFences.lastIndexOf(']')
+    val end = maxOf(endObj, endArr)
+    if (end < start) return withoutFences
+    return withoutFences.substring(start, end + 1)
 }
 
 class GeminiC1Service(
