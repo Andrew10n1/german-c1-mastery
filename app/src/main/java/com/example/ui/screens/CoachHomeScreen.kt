@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +39,9 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsSkeletonLines
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
@@ -429,30 +430,15 @@ fun CoachHomeScreen(
         // Adaptive task preparation states
         if (isAdaptiveTaskPreparing) {
             DsCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(22.dp),
-                        color = palette.accentFor(DsMood.SECONDARY),
-                        strokeWidth = 2.dp
-                    )
-                    Text(
-                        text = "Dein Coach bereitet eine adaptive Aufgabe vor …",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = palette.accentFor(DsMood.SECONDARY)
-                    )
-                }
+                DsSkeletonLines(lineCount = 3)
             }
         }
         adaptiveTaskPreparationError?.let { error ->
             DsCard {
-                Text(
-                    text = error,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.accentFor(DsMood.DANGER)
+                DsStateView(
+                    kind = DsStateKind.ERROR,
+                    title = "Vorbereitung fehlgeschlagen",
+                    body = error
                 )
             }
         }

@@ -292,6 +292,14 @@ fun UebenHubScreen(
                     )
                 }
             }
+        } else {
+            DsCard(modifier = Modifier.testTag("uben_module_check_empty")) {
+                com.example.ui.ds.DsStateView(
+                    kind = com.example.ui.ds.DsStateKind.EMPTY,
+                    title = "Keine Module verfügbar",
+                    body = "Die Übungsmodule konnten nicht geladen werden."
+                )
+            }
         }
 
         DsGhostAction(text = "Zurück zu Heute", onClick = onBack)

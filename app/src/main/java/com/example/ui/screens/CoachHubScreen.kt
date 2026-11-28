@@ -126,12 +126,13 @@ fun CoachHubScreen(
                         )
                         DsGhostAction(text = "Debrief öffnen", onClick = onOpenDebrief)
                     } else {
-                        Text(
-                            "Dein erster Rückblick erscheint nach einer bewerteten Session. Starte sie unter Heute; bis dahin kannst du dem Coach direkt eine Frage stellen.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
+                        DsStateView(
+                            kind = DsStateKind.EMPTY,
+                            title = "Noch kein Rückblick",
+                            body = "Dein erster Rückblick erscheint nach einer bewerteten Session. Starte sie unter Heute; bis dahin kannst du dem Coach direkt eine Frage stellen.",
+                            actionLabel = "Mit dem Coach sprechen",
+                            onAction = onTalkToCoach
                         )
-                        DsGhostAction(text = "Mit dem Coach sprechen", onClick = onTalkToCoach)
                     }
                 }
                 if (decisionFeed.isNotEmpty()) {
