@@ -138,8 +138,15 @@ object StintSequenceOptimizer {
         val listeningBeatTexts = authenticListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.listeningMissionDe}"
         }
-        val listeningBeatMission = topicEngine.selectIndex(listeningBeatTexts, interestProfile, stintOffset)
-            ?.let { authenticListeningMissions[it] }
+        // One anchor: the listening beat must use the same mission the Discover
+        // beat references (selectedMission: trust-gated AND lesson-eligible)
+        // when one exists. Only when no eligible mission exists may it fall
+        // back to the wider trust-gated pool, so the session never silently
+        // mixes two missions. The wider pool still serves listening practice
+        // on days without a lesson-eligible mission.
+        val listeningBeatMission = selectedMission
+            ?: topicEngine.selectIndex(listeningBeatTexts, interestProfile, stintOffset)
+                ?.let { authenticListeningMissions[it] }
 
         // --- CANDIDATE D0: source-grounded DISCOVER prediction (§7.8) ---
         // The generic beat-type map deliberately has no DISCOVER type: authentic

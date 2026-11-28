@@ -234,4 +234,40 @@ class SourceConnectedSessionIntegrationTest {
             )
         }
     }
+
+    @Test
+    fun `listening beat uses the same mission the interest ranking selected for Discover`() {
+        // Both missions need a vetted audio host: ContentTrustGate drops
+        // missions whose audioUrl is untrusted and whose feedId is not a
+        // registered feed (the helper's "" / "feed" defaults fail the gate).
+        val trustedAudioUrl = "https://podcast-mp3.dradio.de/podcast.mp3"
+        // m_klima is lesson-eligible: verified, >=80-word transcript containing
+        // both collocation terms, one comprehension probe, production prompt
+        // (AuthenticLessonEngine.eligibleMissions criteria).
+        val eligible = listening("m_klima", "Klima und Energie").copy(
+            audioUrl = trustedAudioUrl,
+            transcriptDe = "Klimaschutz und Energiewende prägen die Debatte. ".repeat(20),
+            keyCollocationsToCatch = listOf("Energiewende", "Klimaschutz"),
+            comprehensionProbes = listOf(quiz("q-probe", C1Pillar.RHETORIK)),
+        )
+        // m_tech matches the declared interest but is NOT lesson-eligible
+        // (short transcript, no probes/collocations), so it must not win the
+        // listening beat when an eligible mission exists.
+        val techOnly = listening("m_tech", "Technologie und Zukunft")
+            .copy(audioUrl = trustedAudioUrl)
+        val result = plan(
+            interests = setOf("Technologie"),
+            reading = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
+            missions = listOf(eligible, techOnly),
+        )
+        val listeningBeat = result.orderedBeats.firstOrNull {
+            it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION
+        }
+        assertNotNull("Session must contain an authentic listening beat", listeningBeat)
+        assertEquals(
+            "Listening beat must use the eligible mission, not the higher-interest ineligible one",
+            "m_klima",
+            listeningBeat?.authenticListeningMission?.id
+        )
+    }
 }
