@@ -1,9 +1,14 @@
 package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -73,6 +78,25 @@ class SentenceBuilderTest {
             compose.onNodeWithTag("grammar_builder_pool_chip_$index").performClick()
             compose.waitForIdle()
         }
+    }
+
+    @Test
+    fun chipsExposeButtonRoleAndSpokenLabel() {
+        setBuilderContent()
+
+        // The pool chip's parameters shadow SemanticsPropertyReceiver's setters;
+        // without an explicit receiver these assertions fail (or fail to compile).
+        compose.onNodeWithTag("grammar_builder_pool_chip_0")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+        compose.onNodeWithContentDescription("Wort spazieren", substring = true)
+            .assertIsDisplayed()
+
+        tapPool(3)
+
+        compose.onNodeWithTag("grammar_builder_slot_0")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+        compose.onNodeWithContentDescription("Position 1 von 4", substring = true)
+            .assertIsDisplayed()
     }
 
     @Test

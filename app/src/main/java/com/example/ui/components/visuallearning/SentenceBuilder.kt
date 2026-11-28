@@ -455,8 +455,8 @@ private fun SlotChip(
         modifier = Modifier
             .testTag(testTag)
             .semantics {
-                contentDescription = contentDescription
-                role = Role.Button
+                this@semantics.contentDescription = contentDescription
+                this@semantics.role = Role.Button
             },
         shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
         color = palette.elevatedSurface,
@@ -496,8 +496,8 @@ private fun PoolChip(
         modifier = Modifier
             .testTag(testTag)
             .semantics {
-                contentDescription = contentDescription
-                role = Role.Button
+                this@semantics.contentDescription = contentDescription
+                this@semantics.role = Role.Button
             },
         shape = DsShape.pill,
         color = palette.primaryAccent.copy(alpha = 0.14f),
