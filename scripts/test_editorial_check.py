@@ -36,7 +36,7 @@ class EditorialCheckTest(unittest.TestCase):
             ]), patch.object(editorial_check, "FREQ", report_path), \
                     patch.object(editorial_check, "REPORT", report_path):
                 # FREQ must contain a JSON dict; write one.
-                report_path.write_text("{}", encoding="utf-8")
+                report_path.write_text('{"ranks": {}}', encoding="utf-8")
                 code = editorial_check.main(["--max-items", "1"])
             self.assertEqual(code, 0)
             self.assertTrue(report_path.exists())
