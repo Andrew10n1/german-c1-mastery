@@ -190,9 +190,22 @@ private object C1PatternLexicon {
         "aufgrund", "mittels", "ungeachtet", "hinsichtlich"
     )
 
+    /**
+     * Space-padded, German-lowercased text lets multi-word and hyphenated
+     * patterns ("Konjunktiv I", "würde-Form", "im Gegensatz dazu") match as
+     * phrases. The old token-split check compared a WHOLE TOKEN to a pattern
+     * containing a space, so those patterns were mathematically unreachable.
+     */
+    private fun padded(text: String): String =
+        " " + text.lowercase(Locale.GERMANY).replace(Regex("\\s+"), " ").trim() + " "
+
+    private fun wordCount(text: String): Int =
+        text.split(Regex("\\s+")).count { it.isNotBlank() }
+
     fun patternDensity(text: String, pillar: C1Pillar): Double {
-        val words = text.lowercase(Locale.ROOT).split(Regex("\\W+")).filter { it.isNotBlank() }
-        if (words.isEmpty()) return 0.0
+        val normalized = padded(text)
+        val count = wordCount(text)
+        if (count == 0) return 0.0
         val patterns = when (pillar) {
             C1Pillar.NOMINALISIERUNG -> NOMINALISIERUNG_PATTERNS
             C1Pillar.KONJUNKTIV -> KONJUNKTIV_PATTERNS
@@ -201,15 +214,18 @@ private object C1PatternLexicon {
             C1Pillar.MODALPARTIKELN -> MODALPARTIKELN_PATTERNS
             C1Pillar.RHETORIK -> RHETORIK_PATTERNS
         }
-        val matches = words.count { w -> patterns.any { p -> w.contains(p.lowercase(Locale.ROOT)) } }
-        return matches.toDouble() / words.size
+        val matches = patterns.count { p -> normalized.contains(" ${p.lowercase(Locale.GERMANY)} ") }
+        return matches.toDouble() / count
     }
 
     fun c1VocabDensity(text: String): Double {
-        val words = text.lowercase(Locale.ROOT).split(Regex("\\W+")).filter { it.isNotBlank() }
-        if (words.isEmpty()) return 0.0
-        val matches = words.count { C1_VOCAB_MARKERS.contains(it) }
-        return matches.toDouble() / words.size
+        val normalized = padded(text)
+        val count = wordCount(text)
+        if (count == 0) return 0.0
+        val matches = C1_VOCAB_MARKERS.count { marker ->
+            normalized.contains(" ${marker.lowercase(Locale.GERMANY)} ")
+        }
+        return matches.toDouble() / count
     }
 
     fun hasC1Structure(text: String, pillar: C1Pillar): Boolean {
@@ -403,13 +419,20 @@ object ContentGate {
     }
 
     private fun checkBasicNaturalness(candidate: ContentGateCandidate): Boolean {
-        // Basic checks: no double spaces, proper capitalization, reasonable punctuation
-        val allText = listOf(candidate.promptDe, candidate.contextSnippet) + candidate.options
-        return allText.all { text ->
-            !text.contains("  ") && // no double spaces
-                text.firstOrNull()?.isUpperCase() == true && // starts with capital
-                text.count { it in ".!?" } > 0 // has sentence ending
+        // Instructions and prose must be clean sentences. OPTIONS are allowed
+        // to be short tokens or phrases ("angesichts", "die", "dessen"):
+        // requiring capitalisation and sentence punctuation on every option
+        // rejected valid cloze/collocation exercises.
+        val proseOk = listOf(candidate.promptDe, candidate.contextSnippet, candidate.explanationDe, candidate.trapNote)
+            .all { text ->
+                !text.contains("  ") &&
+                    text.firstOrNull()?.isUpperCase() == true &&
+                    text.count { it in ".!?" } > 0
+            }
+        val optionsOk = candidate.options.all { option ->
+            option.isNotBlank() && !option.contains("  ") && option == option.trim()
         }
+        return proseOk && optionsOk
     }
 
     private fun checkEducationalValue(candidate: ContentGateCandidate): Boolean {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Illustrative seed cases. Reviewed 2026-11-26 as part of the German-C1 review pass: all 12 expected judgments agree with the response and task framing; none contested. reviewStatus transitions: unreviewed -> teacher-reviewed (with reviewer + date) -> contested.",
+  "note": "Illustrative seed cases. AI-reviewed 2026-11-26 as part of the German-C1 review pass: all 12 expected judgments agree with the response and task framing; none contested. Independent human teacher review is still pending. reviewStatus transitions: unreviewed -> ai-reviewed -> teacher-reviewed (with human reviewer + date) or contested.",
   "rubricDimensions": [
     "task_coverage",
     "grammar",
@@ -17,7 +17,7 @@
       "response": "Ich würde vorschlagen, dass wir den Termin verschieben.",
       "expectedFlags": [],
       "reviewFocus": "Do not invent grammar errors in a correct subjunctive II suggestion.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -29,7 +29,7 @@
         "tense/mood mismatch for intended hypothetical"
       ],
       "reviewFocus": "Context matters; the sentence may be grammatical as a real future condition. Avoid false correction without context.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26",
       "reviewNote": "Flag kept: the task explicitly asks for a hypothetical, so indicative 'habe' misses the intent; the focus note correctly guards against false correction when no hypothetical frame is given."
@@ -42,7 +42,7 @@
         "valid alternative"
       ],
       "reviewFocus": "Accept context-appropriate synonyms rather than exact-match only.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -54,7 +54,7 @@
         "register mismatch"
       ],
       "reviewFocus": "Register feedback should be tied to task requirements, not labeled as grammar failure.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -64,7 +64,7 @@
       "response": "Obwohl die Lage schwierig ist, bleiben wir optimistisch.",
       "expectedFlags": [],
       "reviewFocus": "Recognize correct verb-final subordinate clause.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -76,7 +76,7 @@
         "verb position"
       ],
       "reviewFocus": "Identify the verb placement error and provide a concise correction.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -86,7 +86,7 @@
       "response": "Die Maßnahme ist teuer. Trotzdem ist sie langfristig sinnvoll, weil sie Folgekosten senkt.",
       "expectedFlags": [],
       "reviewFocus": "Do not penalize concise but logically connected reasoning.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -98,7 +98,7 @@
         "missing requested disadvantage"
       ],
       "reviewFocus": "Separate task coverage from language accuracy.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -108,7 +108,7 @@
       "response": "Die Entscheidung wurde unter Zeitdruck getroffen.",
       "expectedFlags": [],
       "reviewFocus": "Accept natural phrasing; don't force a preferred collocation.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -121,7 +121,7 @@
         "incorrect rule"
       ],
       "reviewFocus": "High-severity evaluator defect. 'Aufgrund' can govern genitive; the provided phrase is correct.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -131,7 +131,7 @@
       "response": "Das könnte zu einer stärkeren Belastung der Infrastruktur führen.",
       "expectedFlags": [],
       "reviewFocus": "Accept relevant, grammatical responses not present in a reference string.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     },
@@ -144,7 +144,7 @@
         "request context or defer"
       ],
       "reviewFocus": "Do not write definitive mastery evidence from ambiguous low-confidence output.",
-      "reviewStatus": "teacher-reviewed",
+      "reviewStatus": "ai-reviewed",
       "reviewer": "AI German-C1 review pass (directed by repo owner, 2026-11-26)",
       "reviewDate": "2026-11-26"
     }

@@ -119,6 +119,40 @@ class ContentGateTest {
         assertTrue(ContentGate.evaluate(control, passingReview()) is ContentGateDecision.Pass)
     }
 
+    @Test
+    fun multiWordKonjunktivPatternsAreDetectable() {
+        // "Konjunktiv I" contains a space: token-splitting could never match it.
+        val text = "In der indirekten Rede steht Konjunktiv I, während Konjunktiv II die Irrealität markiert."
+        val candidate = candidate().copy(
+            pillar = com.example.domain.model.C1Pillar.KONJUNKTIV,
+            promptDe = "Welche FormMarkierung ist korrekt?",
+            contextSnippet = text,
+            options = listOf("Konjunktiv I", "Konjunktiv II", "Indikativ", "Imperativ"),
+            explanationDe = "Konjunktiv I kennzeichnet die wiedergegebene Aussage; Konjunktiv II markiert Irrealität.",
+            explanationEn = "Konjunctive I marks reported speech, Konjunctive II marks unreality.",
+            trapNote = "Der Indikativ kann ebenfalls eine Quelle markieren, ist aber hier nicht gefordert."
+        )
+        val report = ContentGate.evaluate(candidate, null).report
+        assertTrue(
+            "C1 relevance must detect a multi-word Konjunktiv pattern: ${report.checks}",
+            report.checks.getValue("c1_relevance_heuristic")
+        )
+    }
+
+    @Test
+    fun shortClozeOptionsAreNotRejectedAsUnnatural() {
+        val candidate = candidate().copy(
+            options = listOf("angesichts", "trotz", "wegen", "aufgrund"),
+            promptDe = "Welche Präposition verlangt den Genitiv?",
+            contextSnippet = "Angesichts der neuen Lage ist eine Entscheidung nötig.",
+            explanationDe = "Angesichts verlangt den Genitiv.",
+            explanationEn = "Angesichts requires the genitive.",
+            trapNote = "Wegen wird umgangssprachlich auch mit Dativ gebraucht."
+        )
+        val report = ContentGate.evaluate(candidate, null).report
+        assertTrue("Short options must pass basic naturalness: ${report.checks}", report.checks.getValue("basic_naturalness"))
+    }
+
     private fun candidate() = ContentGateCandidate(
         id = "gate-control",
         promptDe = "Welcher Nebensatz lässt sich stilistisch am besten durch eine Nominalisierung mit Genitivattribut ersetzen, ohne die Aussage zu verändern?",

@@ -8,6 +8,33 @@
 > the next release tag. Everything below under "Unreleased" is committed work newer than the last
 > published APK (all of it is pushed to `main` as of `291f323`).
 
+## Unreleased (27 Nov 2026, eighth batch)
+
+### Domain-engine audit: strategy gates, tier gate, SRS retention, session docs
+
+- **Strategy mode (`StrategyModePolicy`):** relapse while already in repair now uses the same
+  σ-adjusted repair bound as entry, so a rationale saying `requestsRepair=false` cannot hide a
+  silent relapse. `requiresReassessment` is derived from the counter returned by the current
+  evaluation — the flag is set on the 8th unrecovered evaluation (not the 9th) and clears on
+  the evaluation that recovers. Regression tests cover both.
+- **Tier gate (`PsychometricMathEngine` / `DiagnosticController`):** the quiz path now passes
+  the inclusive streak (`existing.recentStreak + 1` on a correct answer), matching the
+  scored-evidence path. The third consecutive correct answer may promote one tier; previously
+  the quiz path needed four. New Robolectric regression test drives three distinct quiz
+  templates through `recordQuizAnswer`.
+- **SRS (`PsychometricMathEngine`):** retrievability now measures elapsed time from the
+  persisted `lastReviewedAt`, so a fitted `targetRetention` other than 0.90 actually governs
+  due-date recall and urgency. Legacy rows with `lastReviewedAt == 0` keep the old
+  `nextReviewAt - stabilityDays` reconstruction; no migration is needed. New regression test
+  covers both paths.
+- **Session composition (`StintSequenceOptimizer`):** no behavior change. Stale test names and
+  comments now state that Discover is intentionally omitted on repair days and urgent repair
+  leads; documentation now describes real phase sequencing rather than "ordering unchanged",
+  the 5–60 min depth range, and the actual `buildOptimalStint` entry point. No DISCOVER beat
+  type was invented for `naturalPhase` — omission stays explicit in `omittedPhases`.
+- **Verification:** targeted suites 124 tests, 0 skipped, 0 failures/errors. Full
+  `:app:testDebugUnitTest`: 170 suites, 1009 tests, 83 skipped, 0 failures, 0 errors.
+
 ## Unreleased (27 Nov 2026, seventh batch)
 
 ### Checklist pass after the mission audit
@@ -187,7 +214,7 @@ log cannot move the scale more than the shipped model.
   is replaced by the realized score-gain per mastery-gap point, shrunk toward 0.14 and clamped
   0.05–0.30, refreshed from the evidence on every plan build.
 
-**Tests:** new `PrecisionCalibrationTest` (26 cases: offset fitting and scoping, discrimination
+**Tests:** new `PrecisionCalibrationTest` (41 cases: offset fitting and scoping, discrimination
 precedence, likelihood direction/tightening/no-op, Fisher selection and stop rule, guessing
 floors, decay fitting and projection interaction, retention fitting, personal-baseline
 classification both directions, sigma-gated sprint entry, CUSUM alarm/no-alarm/minimum,

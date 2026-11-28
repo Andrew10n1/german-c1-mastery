@@ -228,10 +228,10 @@ object PsychometricMathEngine {
 
     fun difficultyToDiscrimination(difficultyTier: Int, isAiSurgical: Boolean): Float {
         val tier = difficultyTier.coerceIn(1, 4)
-        // Fitted per-tier discriminations take precedence (they interpolate no fractions:
-        // calibration only ever sets whole tiers). AI-generated items get no extra
-        // discrimination: they are unreviewed and must not count as more informative than
-        // curated items.
+        // Fitted per-tier discriminations take precedence. They are fitted per whole tier;
+        // fractional difficulties interpolate them in probabilityAtDifficulty. AI-generated
+        // items get no extra discrimination: they are unreviewed and must not count as more
+        // informative than curated items.
         if (tierDiscriminations.size == 4 && tierDiscriminations[tier - 1] > 0f) {
             return tierDiscriminations[tier - 1]
         }
@@ -288,10 +288,6 @@ object PsychometricMathEngine {
     }
 
     /**
-     * Computes a full Bayesian 3PL + Response-Time IRT posterior update.
-     * Uses response time as a secondary signal; it cannot establish automaticity on its own.
-     */
-    /**
      * The single tier-movement policy every promotion path must go through:
      *  - Promotion requires [CHALLENGE_CHECK_STREAK] consecutive correct responses (challenge
      *    check) and moves at most one tier — never a multi-tier jump, never on one lucky answer.
@@ -316,6 +312,10 @@ object PsychometricMathEngine {
         }
     }
 
+    /**
+     * Computes a full Bayesian 3PL + Response-Time IRT posterior update.
+     * Uses response time as a secondary signal; it cannot establish automaticity on its own.
+     */
     fun computeBayesian3PlUpdate(
         priorMastery: Float,
         priorSigma: Float,
@@ -400,6 +400,10 @@ object PsychometricMathEngine {
 
     /**
      * The app's local power-law retention curve; its transition weights are not canonical FSRS.
+     * [computeCustomSrsNextState] schedules the next review for the FITTED [targetRetention]
+     * — not always 0.90 — so elapsed time starts at the persisted review time. Legacy rows
+     * written before `lastReviewedAt` existed (0L) still use the old
+     * `nextReviewAt - stabilityDays` reconstruction.
      */
     fun computeCustomSrsRetrievability(
         state: SrsCardStateEntity?,
@@ -408,7 +412,9 @@ object PsychometricMathEngine {
         if (state == null) return 0.38f // Unseen high-yield expression -> high initial acquisition urgency
         val stability = state.stabilityDays.coerceAtLeast(0.15f)
         val scheduledMs = (stability * 86_400_000f).toLong()
-        val lastReviewMs = state.nextReviewAt - scheduledMs
+        val lastReviewMs = state.lastReviewedAt
+            .takeIf { it > 0L && it <= state.nextReviewAt }
+            ?: (state.nextReviewAt - scheduledMs)
         val elapsedDays = ((nowMs - lastReviewMs).coerceAtLeast(0L) / 86_400_000f)
         return (1f + CUSTOM_SRS_FACTOR * (elapsedDays / stability)).pow(CUSTOM_SRS_DECAY).coerceIn(0.05f, 1.0f)
     }

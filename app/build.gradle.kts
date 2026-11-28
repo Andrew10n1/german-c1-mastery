@@ -13,7 +13,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   sourceSets {
-    getByName("test").assets.directories.add("$projectDir/schemas")
+    getByName("androidTest").assets.directories.add("$projectDir/schemas")
   }
 
   defaultConfig {
@@ -195,6 +195,11 @@ dependencies {
   implementation(libs.coil.compose)
   // implementation(libs.converter.moshi)
   implementation(libs.okhttp)
+  // Native video learning surface: Media3 ExoPlayer with HLS support for
+  // permitted publisher streams (no generic WebView player).
+  implementation("androidx.media3:media3-exoplayer:1.11.1")
+  implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
+  implementation("androidx.media3:media3-ui:1.11.1")
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.androidx.work.runtime.ktx)
@@ -211,7 +216,7 @@ dependencies {
   testImplementation(libs.kotlinx.coroutines.test)
   testImplementation(libs.robolectric)
   testImplementation(libs.org.json)
-  testImplementation("androidx.room:room-testing:2.7.0")
+  androidTestImplementation("androidx.room:room-testing:2.7.0")
   androidTestImplementation(platform(libs.androidx.compose.bom))
   androidTestImplementation(libs.androidx.compose.ui.test.junit4)
   androidTestImplementation(libs.androidx.espresso.core)

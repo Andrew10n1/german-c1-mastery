@@ -63,7 +63,7 @@ jobs:
             SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
           fi
           test -x "$SDKMANAGER"
-          "$SDKMAN" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+          "${SDKMANAGER}" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
 
       - name: Set up Gradle 9.3.1
         if: steps.freshness.outputs.fresh == 'true'
@@ -92,7 +92,7 @@ jobs:
           set +e
           case "$UPSTREAM_WORKFLOW" in
             "Android CI")
-              scripts/ci-gradle-retry.sh testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
+              scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin :macrobenchmark:assembleBenchmark
               ;;
             "Android quality")
               KEYSTORE_PATH="$RUNNER_TEMP/repair-verify-key.jks"
@@ -102,7 +102,7 @@ jobs:
               scripts/ci-gradle-retry.sh --no-daemon :app:assembleRelease
               ;;
             "Beat card screenshots")
-              scripts/ci-gradle-retry.sh --no-daemon testDebugUnitTest \
+              scripts/ci-gradle-retry.sh --no-daemon -PskipWhisperClone testDebugUnitTest \
                 --tests 'com.example.ui.screens.BeatPilotStageShotTest' \
                 --tests 'com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument' \
                 --tests 'com.example.ui.screens.SourceGenreVisualShotTest' \
@@ -201,7 +201,7 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:main
 
       - name: Upload repair evidence
-        if: always() && steps.freshness.outputs.fresh == 'true
+        if: always() && steps.freshness.outputs.fresh == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ai-repair-evidence-${{ github.event.workflow_run.id }}

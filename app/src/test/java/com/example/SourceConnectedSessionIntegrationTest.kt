@@ -111,12 +111,17 @@ class SourceConnectedSessionIntegrationTest {
             assertNotNull("Source-linked beats must retain their source title", beat.sourceProvenanceDe)
             assertEquals("KI in der Medizin", beat.sourceProvenanceDe)
         }
-        // Beats not derived from the source must NOT falsely claim provenance.
-        result.orderedBeats.filter { it.readingPassage == null }.forEach { beat ->
-            assertNull(
-                "${beat.id} must not claim source provenance without a source",
-                beat.sourceLinkedAnchorId
-            )
+        // Any claimed provenance must be backed by actual source content in the
+        // beat (reading/listening/media/unit or an anchored production prompt).
+        // The source-grounded Discover beat legitimately qualifies via its prompt.
+        result.orderedBeats.forEach { beat ->
+            if (beat.sourceLinkedAnchorId != null) {
+                assertNotNull(
+                    "${beat.id} claims provenance without source content",
+                    com.example.domain.engine.SourceLinkage.sourceIdOf(beat)
+                )
+                assertEquals("rp_tech", beat.sourceLinkedAnchorId)
+            }
         }
         assertEquals(
             "Reported linked ids must match the beats",

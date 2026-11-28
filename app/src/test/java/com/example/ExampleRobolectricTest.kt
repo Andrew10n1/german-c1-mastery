@@ -615,11 +615,12 @@ class ExampleRobolectricTest {
         assertTrue(stateWithTranslationRisk.precisionTelemetry.translationRiskDetected)
         assertTrue(stateWithTranslationRisk.dailySessionQueue.all { it.adaptation != null && it.evPerMinute > 0f })
 
+        // The Discover beat is also a speaking activity; select the actual
+        // spontaneous-response beat by its adaptation, not merely its type.
         val speakBeat = stateWithTranslationRisk.dailySessionQueue.firstOrNull {
-            it.beatType == DailyBeatType.SPONTANEOUS_SPEAKING
+            it.adaptation?.adaptationBadge == "AUTO-MOD: ANTI-ÜBERSETZUNG"
         }
-        assertNotNull(speakBeat)
-        assertEquals("AUTO-MOD: ANTI-ÜBERSETZUNG", speakBeat?.adaptation?.adaptationBadge)
+        assertNotNull("Translation-risk response beat must be present", speakBeat)
 
         // 4. Verify logging an active mistake decisively reorders Sector 1 to Surgical Repair
         val hardItem = curriculum.getAllQuizItems().first { it.difficulty >= 3 }
@@ -639,9 +640,65 @@ class ExampleRobolectricTest {
             mistakes = dao.getMistakeLedgerOnce(),
             unitProgress = dao.getRepoUnitProgressOnce()
         )
-        val firstBeat = stateAfterMistake.dailySessionQueue.first()
-        assertEquals(DailyBeatType.ADAPTIVE_PROBE_BURST, firstBeat.beatType)
-        assertEquals("AUTO-MOD: MINIMALPAAR-REPARATUR", firstBeat.adaptation?.adaptationBadge)
+        // Once a mistake is open the Discover prediction is intentionally omitted;
+        // the decisive requirement is that surgical repair leads the queue.
+        val repairBeat = stateAfterMistake.dailySessionQueue.firstOrNull {
+            it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST
+        }
+        assertNotNull("Surgical repair beat must be present after a logged mistake", repairBeat)
+        assertEquals(
+            "Urgent repair must be lifted to Sector 1",
+            0,
+            stateAfterMistake.dailySessionQueue.indexOf(repairBeat)
+        )
+        assertEquals("AUTO-MOD: MINIMALPAAR-REPARATUR", repairBeat?.adaptation?.adaptationBadge)
+    }
+
+    @Test
+    fun `third consecutive correct quiz answer promotes one tier`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        // Three distinct templates: repeated answers to the same item are deduplicated
+        // by quizTemplateVersion and would not persist a fresh mastery update.
+        val items = curriculum.getAllQuizItems()
+            .filter { it.difficulty == 3 }
+            .groupBy { it.pillar.id }
+            .values.first { it.size >= 3 }
+            .take(3)
+        val pillarId = items.first().pillar.id
+        dao.upsertPillarMastery(
+            PillarMasteryEntity(
+                pillarId = pillarId,
+                masteryScore = 99f,
+                confidenceSigma = 4.5f,
+                attemptsCount = 10,
+                correctCount = 10,
+                recentStreak = 0,
+                targetDifficultyTier = 2,
+                visualSlidesCompleted = 0,
+                lastPracticedAt = System.currentTimeMillis()
+            )
+        )
+        suspend fun tier() = dao.getAllPillarMasteryOnce().first { it.pillarId == pillarId }.targetDifficultyTier
+
+        repeat(2) { attempt ->
+            val item = items[attempt]
+            controller.recordQuizAnswer(
+                item = item,
+                selectedIndex = item.correctIndex,
+                isCorrect = true,
+                responseTimeMs = 4_000L
+            )
+            assertEquals("streak ${attempt + 1} must not promote", 2, tier())
+        }
+        val third = items[2]
+        controller.recordQuizAnswer(
+            item = third,
+            selectedIndex = third.correctIndex,
+            isCorrect = true,
+            responseTimeMs = 4_000L
+        )
+        assertEquals("the third consecutive correct answer must promote exactly one tier", 3, tier())
     }
 
     @Test

@@ -88,6 +88,9 @@ class SessionController(
      * Returns the newly completed beat, or null if none was completed.
      */
     fun completeBeat(beat: DailySessionBeat): DailySessionBeat? {
+        // Only a beat that actually belongs to this session's queue may award
+        // completion evidence. A foreign or stale beat must be a no-op.
+        if (queue.none { it.id == beat.id }) return null
         if (beat.id in completedIds || beat.id in skippedIds) return null
         completedIds.add(beat.id)
         return beat

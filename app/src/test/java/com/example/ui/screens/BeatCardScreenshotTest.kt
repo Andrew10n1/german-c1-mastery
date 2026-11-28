@@ -450,7 +450,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         // The listening quiz lives behind the player's "Fragen" workflow tab.
-        tapText("Fragen")
+        compose.onNodeWithTag("podcast_workflow_tab_Fragen").performClick()
         unit.listeningEpisode?.quiz?.forEachIndexed { qi, q ->
             if (qi == 0) {
                 // Wrong-path evidence: a wrong first choice locks the question and reveals the explanation.
@@ -791,7 +791,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         // The listening quiz lives behind the player's "Fragen" workflow tab.
-        tapText("Fragen")
+        compose.onNodeWithTag("podcast_workflow_tab_Fragen").performClick()
         unit.listeningEpisode?.quiz?.forEach { q ->
             revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
         }

@@ -1,10 +1,12 @@
 package com.example
 
+import com.example.data.local.SrsCardStateEntity
 import com.example.domain.engine.AutomaticityClassification
 import com.example.domain.engine.PsychometricMathEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.pow
 
 class PsychometricMathEngineTest {
     @Test
@@ -197,5 +199,41 @@ class PsychometricMathEngineTest {
         )
         assertEquals("tier decision must be speed-invariant", fast.updatedTier, slow.updatedTier)
         assertEquals("mastery point estimate must be speed-invariant", fast.updatedMastery, slow.updatedMastery, 0.0001f)
+    }
+
+    @Test
+    fun retrievability_uses_the_persisted_review_time_at_the_fitted_retention_target() {
+        val previousTarget = PsychometricMathEngine.targetRetention
+        try {
+            val stabilityDays = 10f
+            PsychometricMathEngine.targetRetention = 0.95f
+            // The scheduler's interval is S*81/19*(R^-2 - 1); at that due date the
+            // retrievability curve must read the fitted R, not a fixed 0.90.
+            val intervalDays = stabilityDays * (81f / 19f) * (0.95f.pow(-2f) - 1f)
+            val now = 1_000L * 86_400_000L
+            val state = SrsCardStateEntity(
+                cardId = "fitted_retention",
+                stabilityDays = stabilityDays,
+                difficulty = 5f,
+                repetitions = 3,
+                lapses = 0,
+                nextReviewAt = now,
+                lastQuality = 3,
+                lastReviewedAt = now - (intervalDays * 86_400_000f).toLong()
+            )
+            val r = PsychometricMathEngine.computeCustomSrsRetrievability(state, now)
+            assertEquals("due-date retrievability must match the fitted target", 0.95f, r, 0.01f)
+            assertTrue(
+                "urgency must use the >=0.91 band at R=0.95",
+                PsychometricMathEngine.computeCustomSrsUrgency(state, r) < 30f
+            )
+
+            // Legacy rows (lastReviewedAt == 0) keep the old reconstruction, where
+            // nextReviewAt - stabilityDays is the inferred review time: r=0.90 at S.
+            val legacy = state.copy(lastReviewedAt = 0L, nextReviewAt = now)
+            assertEquals(0.90f, PsychometricMathEngine.computeCustomSrsRetrievability(legacy, now), 0.01f)
+        } finally {
+            PsychometricMathEngine.targetRetention = previousTarget
+        }
     }
 }

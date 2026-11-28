@@ -113,4 +113,42 @@ class SessionControllerSkipTest {
         assertEquals("Only b1 may carry completion evidence", 1, controller.completedCount)
         assertEquals(setOf("b2", "b3"), controller.skippedBeatIds)
     }
+
+    @Test
+    fun `foreign and duplicate beats cannot award evidence`() {
+        val controller = SessionController(queue)
+        val foreign = beat("not-in-queue")
+        assertNull("A beat outside the queue must not be completable", controller.completeBeat(foreign))
+        assertEquals(0, controller.completedCount)
+
+        val first = controller.completeBeat(beat("b1"))
+        assertEquals("b1", first?.id)
+        assertNull("Idempotent completion must not double-award evidence", controller.completeBeat(beat("b1")))
+        assertEquals(1, controller.completedCount)
+    }
+
+    @Test
+    fun `empty queue and stale restored ids are handled`() {
+        val empty = SessionController(emptyList(), restoredCompletedBeatIds = setOf("b1"), restoredSkippedBeatIds = setOf("b2"))
+        assertNull(empty.activeBeat)
+        assertFalse(empty.isStintCompleted)
+        assertEquals(0, empty.completedCount)
+        assertEquals(0, empty.totalCount)
+        assertEquals(0, empty.etaMinutes)
+
+        val stale = SessionController(queue, restoredCompletedBeatIds = setOf("gone"), restoredSkippedBeatIds = setOf("stale"))
+        assertEquals(0, stale.completedCount)
+        assertEquals(setOf<String>(), stale.skippedBeatIds)
+        assertEquals("b1", stale.activeBeat?.id)
+    }
+
+    @Test
+    fun `duplicate ids in queue award evidence once`() {
+        val duplicated = listOf(beat("b1"), beat("b1"), beat("b2"))
+        val controller = SessionController(duplicated)
+        assertEquals("b1", controller.completeBeat(duplicated[0])?.id)
+        assertNull(controller.completeBeat(duplicated[1]))
+        assertEquals(1, controller.completedCount)
+        assertEquals("b2", controller.activeBeat?.id)
+    }
 }

@@ -1400,6 +1400,7 @@ class DiagnosticController(
                 isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
                 else -> "Stabil ($retrievabilityPct% R)"
             }
+            val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)
             PrioritizedSrsCard(
                 card = card,
                 state = st,
@@ -1408,12 +1409,13 @@ class DiagnosticController(
                 roiScore = pillarRoi,
                 priorityScore = priority,
                 controllerTag = tag,
-                masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now),
+                masteryStage = masteryStage,
                 reviewPriorityTier = com.example.domain.vocabulary.VocabularyMasteryPolicy.reviewTier(
                     st,
                     unresolvedMistakes.any { it.sourceItemId == card.id && it.occurrences >= 2 },
                     st != null && retrievabilityPct < 75 && snap?.isParetoVital20 == true,
-                    now
+                    now,
+                    masteryStage
                 )
             )
         }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
@@ -2667,7 +2669,9 @@ class DiagnosticController(
             priorMastery = projectedMastery,
             priorSigma = projectedSigma,
             currentTier = existing.targetDifficultyTier,
-            recentStreak = existing.recentStreak,
+            // Challenge check is inclusive: the third consecutive correct answer is the
+            // one that may promote. Mirrors the scored-evidence path below (sessionStreak).
+            recentStreak = if (isCorrect) existing.recentStreak + 1 else 0,
             itemDifficulty = item.difficulty,
             isAiSurgical = item.isAiGenerated,
             isCorrect = isCorrect,
@@ -3195,8 +3199,9 @@ class DiagnosticController(
                     if (gate is ContentGateDecision.Fail) {
                         throw IllegalStateException("AI-generated quiz item $index failed content gate: ${gate.report.failures.joinToString(", ")}")
                     }
-                    // Register approved quiz for duplicate detection
-                    ContentGate.registerApprovedQuiz(q)
+                    // Only a fully reviewed item may be registered as approved
+                    // for duplicate detection. NeedsReview content is not approved.
+                    if (gate is ContentGateDecision.Pass) ContentGate.registerApprovedQuiz(q)
                 }
                 dao.insertAllAiQuiz(quizEntities)
             }

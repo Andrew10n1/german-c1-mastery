@@ -37,14 +37,28 @@ object ListeningReconstructionEngine {
             ReconstructionGap(index, turn.line, masked, hidden)
         }.filter { it.hiddenWords.isNotEmpty() }
 
-    /** Honest scoring: a word counts only when it appears as a standalone token. */
+    /**
+     * Honest scoring: a word counts only when it appears as a standalone token,
+     * and repeated hidden words require repeated learner tokens. A set-based
+     * check would let one occurrence satisfy two gaps and inflate the score.
+     */
     fun score(gap: ReconstructionGap, answer: String): ReconstructionResult {
-        val tokens = answer.lowercase()
+        val remaining = answer.lowercase()
             .replace(Regex("[,.;:!?„“”\"']"), " ")
             .split(Regex("\\s+"))
             .filter { it.isNotBlank() }
-            .toSet()
-        val matched = gap.hiddenWords.filter { it.lowercase() in tokens }
+            .groupingBy { it }
+            .eachCount()
+            .toMutableMap()
+        val matched = mutableListOf<String>()
+        gap.hiddenWords.forEach { word ->
+            val key = word.lowercase()
+            val available = remaining[key] ?: 0
+            if (available > 0) {
+                matched += word
+                remaining[key] = available - 1
+            }
+        }
         return ReconstructionResult(
             gap = gap,
             learnerAnswer = answer,

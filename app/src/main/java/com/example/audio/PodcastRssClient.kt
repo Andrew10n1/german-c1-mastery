@@ -8,6 +8,8 @@ import org.xmlpull.v1.XmlPullParserFactory
 import java.io.File
 import java.io.StringReader
 import java.net.HttpURLConnection
+import java.net.InetAddress
+import java.net.URI
 import java.net.URL
 
 data class PodcastFeedSpec(
@@ -31,10 +33,34 @@ data class PodcastEpisodeItem(
     val summaryDe: String,
     val sourceUrl: String? = null,
     val transcriptUrl: String? = null,
-    val transcriptMimeType: String? = null
+    val transcriptMimeType: String? = null,
+    /** Publisher artwork from RSS/iTunes metadata, validated as public HTTPS. */
+    val artworkUrl: String? = null
 )
 
 object PodcastRssClient {
+
+    /** Only allow secure public-looking media/transcript links from podcast feeds. */
+    internal fun validHttpsUrl(raw: String): String? {
+        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
+        val host = uri.host?.takeIf { it.isNotBlank() } ?: return null
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.userInfo != null || uri.port !in listOf(-1, 443)) return null
+        if (host.equals("localhost", true) || host.endsWith(".local", true)) return null
+        if (!isPublicLiteralAddress(host)) return null
+        return uri.toString()
+    }
+
+    private fun isPublicLiteralAddress(host: String): Boolean {
+        val literal = host.removePrefix("[").removeSuffix("]")
+        val isIpv4Literal = literal.matches(Regex("\\d{1,3}(\\.\\d{1,3}){3}"))
+        if (!isIpv4Literal && !literal.contains(':')) return true
+        val address = runCatching { InetAddress.getByName(literal) }.getOrNull() ?: return false
+        return !address.isAnyLocalAddress && !address.isLoopbackAddress &&
+            !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
+            !address.isMulticastAddress() &&
+            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc
+                )
+    }
 
     val feeds: List<PodcastFeedSpec> = listOf(
         PodcastFeedSpec(
@@ -213,6 +239,9 @@ object PodcastRssClient {
         var sourceUrl = ""
         var transcriptUrl: String? = null
         var transcriptMimeType: String? = null
+        var feedArtworkUrl: String? = null
+        var episodeArtworkUrl: String? = null
+        var insideChannelImage = false
 
         var eventType = parser.eventType
         while (eventType != XmlPullParser.END_DOCUMENT && items.size < 8) {
@@ -230,18 +259,26 @@ object PodcastRssClient {
                         sourceUrl = ""
                         transcriptUrl = null
                         transcriptMimeType = null
+                        episodeArtworkUrl = null
+                    } else if (tag == "itunes:image" || tag == "podcast:image") {
+                        val image = validHttpsUrl(parser.getAttributeValue(null, "href").orEmpty())
+                        if (insideItem) episodeArtworkUrl = image else feedArtworkUrl = image
+                    } else if (!insideItem && tag == "image") {
+                        insideChannelImage = true
+                    } else if (!insideItem && insideChannelImage && tag == "url") {
+                        currentTag = "channel_image_url"
                     } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
                         val url = parser.getAttributeValue(null, "url").orEmpty()
                         val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
-                        if (url.startsWith("https://") && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
-                            transcriptUrl = url
+                        if (validHttpsUrl(url) != null && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
+                            transcriptUrl = validHttpsUrl(url)
                             transcriptMimeType = type
                         }
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()
                         val encType = parser.getAttributeValue(null, "type").orEmpty()
-                        if (encUrl.isNotBlank() && (encType.contains("audio", true) || encUrl.contains(".mp3", true) || encUrl.contains(".m4a", true) || encType.isBlank())) {
-                            audioUrl = encUrl
+                        if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || encUrl.contains(".mp3", true) || encUrl.contains(".m4a", true) || encType.isBlank())) {
+                            audioUrl = validHttpsUrl(encUrl).orEmpty()
                         }
                     }
                 }
@@ -257,6 +294,8 @@ object PodcastRssClient {
                                 "description", "itunes:summary" -> if (description.length < 280) description += text
                             }
                         }
+                    } else if (currentTag == "channel_image_url") {
+                        feedArtworkUrl = validHttpsUrl(parser.text?.trim().orEmpty())
                     }
                 }
                 XmlPullParser.END_TAG -> {
@@ -277,11 +316,14 @@ object PodcastRssClient {
                                 pubDate = pubDate.take(16).trim(),
                                 durationLabel = duration.ifBlank { "Live-MP3" },
                                 summaryDe = cleanDesc,
-                                sourceUrl = sourceUrl.trim().takeIf { it.startsWith("https://") },
+                                sourceUrl = validHttpsUrl(sourceUrl),
                                 transcriptUrl = transcriptUrl,
-                                transcriptMimeType = transcriptMimeType
+                                transcriptMimeType = transcriptMimeType,
+                                artworkUrl = episodeArtworkUrl ?: feedArtworkUrl
                             )
                         }
+                    } else if (tag == "image") {
+                        insideChannelImage = false
                     }
                     currentTag = ""
                 }

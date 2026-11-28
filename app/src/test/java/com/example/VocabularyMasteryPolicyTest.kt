@@ -66,4 +66,26 @@ class VocabularyMasteryPolicyTest {
         assertEquals(VocabularyMasteryStage.RECALLED, VocabularyMasteryPolicy.stage("word", listOf(recalled), 4 * day))
         assertNotEquals(VocabularyMasteryStage.RECALLED, VocabularyMasteryPolicy.stage("word", listOf(recalled.copy(isValid = false)), 4 * day))
     }
+
+    @Test fun masteredNotDueCardsDropBelowUpcomingReviewsButDueCardsStillWin() {
+        val upcoming = SrsCardStateEntity("x", 2f, 3f, 1, 0, 10 * day, 3, day)
+        val now = 2 * day
+        assertEquals(
+            "A mastered, not-yet-due card must not outrank new or weak language",
+            5,
+            VocabularyMasteryPolicy.reviewTier(upcoming, false, false, now, VocabularyMasteryStage.RETAINED)
+        )
+        assertEquals(
+            "A genuinely due mastered card is still reviewed first",
+            0,
+            VocabularyMasteryPolicy.reviewTier(
+                upcoming.copy(nextReviewAt = day), true, true, now, VocabularyMasteryStage.RETAINED
+            )
+        )
+        assertEquals(
+            "A mastered card with a recurring error remains urgent",
+            2,
+            VocabularyMasteryPolicy.reviewTier(upcoming, true, false, now, VocabularyMasteryStage.RETAINED)
+        )
+    }
 }

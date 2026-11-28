@@ -353,7 +353,24 @@ fun ExploreScreen(
                         // Rhythm: the featured story opens full-bleed — photo band
                         // with the headline on it — before the list returns to cards.
                         val featuredHero = domainHero(featuredResource.heroDomain)
-                        if (featuredHero != null) {
+                        val featuredHasSourcePhoto =
+                            !featuredResource.imageUrl.isNullOrBlank() && !featuredResource.imageCreditDe.isNullOrBlank()
+                        if (featuredHasSourcePhoto) {
+                            TopicImageWithCredit(
+                                imageUrl = featuredResource.imageUrl,
+                                creditDe = featuredResource.imageCreditDe,
+                                creditUrl = featuredResource.url,
+                                contentDescription = featuredResource.title,
+                                imageModifier = Modifier.height(210.dp),
+                                fallback = {
+                                    if (featuredHero != null) {
+                                        DomainHeroBand(hero = featuredHero, title = featuredResource.title, height = 210.dp)
+                                    } else {
+                                        TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
+                                    }
+                                }
+                            )
+                        } else if (featuredHero != null) {
                             DomainHeroBand(
                                 hero = featuredHero,
                                 title = featuredResource.title,
@@ -401,7 +418,7 @@ fun ExploreScreen(
                                 mood = DsMood.NEUTRAL
                             )
                         }
-                        if (featuredHero == null) {
+                        if (featuredHero == null || featuredHasSourcePhoto) {
                         Text(
                             text = featuredResource.title,
                             style = DsArticleTitle,
@@ -659,6 +676,9 @@ private fun ResourceStudyCard(
                     resourceUrl = resource.url,
                     title = resource.title,
                     transcriptOutcome = videoOutcome,
+                    posterImageUrl = resource.imageUrl,
+                    posterImageCredit = resource.imageCreditDe,
+                    posterHero = domainHero(resource.heroDomain),
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, resource.title, resource.url) },
                     onOpenOriginal = onOpenOriginal,
                     modifier = Modifier.fillMaxWidth()
@@ -816,9 +836,44 @@ private fun ExploreStoryCard(
     val mood = moodForFormat(resource.format)
     val accent = palette.accentFor(mood)
     val hero = domainHero(resource.heroDomain)
-    // Visual-first card (26 Nov 2026): when the source carries a domain hero,
-    // the photograph becomes the full-bleed top band with the serif headline
-    // over it; the DsCard body keeps meta + summary as the dense text block.
+    val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
+    // Prefer the source's own credited photograph when it exists. The local
+    // domain hero is the reliable fallback for missing, uncredited or failed
+    // publisher artwork, so a feed-wide subject image cannot mask source art.
+    if (hasSourcePhoto && !isCompact) {
+        DsCard(onClick = onOpen, contentPadding = 0.dp) {
+            TopicImageWithCredit(
+                imageUrl = resource.imageUrl,
+                creditDe = resource.imageCreditDe,
+                creditUrl = resource.url,
+                contentDescription = resource.title,
+                imageModifier = Modifier.height(170.dp),
+                fallback = {
+                    if (hero != null) {
+                        DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
+                    } else {
+                        TypographicCover(resource = resource, palette = palette, accent = accent)
+                    }
+                }
+            )
+            Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
+                ExploreCardBody(
+                    resource = resource,
+                    palette = palette,
+                    mood = mood,
+                    saved = saved,
+                    isCompact = isCompact,
+                    withTitle = true,
+                    onToggleSave = onToggleSave,
+                    completed = completed,
+                    onToggleCompleted = onToggleCompleted
+                )
+            }
+        }
+        return
+    }
+    // When no credited source photo is available, retain the curated topic
+    // photography; the typographic cover is the final honest fallback.
     if (hero != null) {
         DsCard(onClick = onOpen, contentPadding = 0.dp) {
             DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)

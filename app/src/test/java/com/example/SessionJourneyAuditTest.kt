@@ -219,9 +219,10 @@ class SessionJourneyAuditTest {
 
     private fun auditedQueues(): List<Triple<String, Int, List<DailySessionBeat>>> {
         val queues = mutableListOf<Triple<String, Int, List<DailySessionBeat>>>()
-        // The product's selectable session lengths (SessionDuration enum: 15/25/35/45/60,
-        // optimizer clamps at 45). Goals below 15 are snapped to the 15-minute blueprint
-        // by DailySessionPlanner and are not a supported UI duration.
+        // The product's selectable session lengths (SessionDuration enum: 15/25/35/45/60).
+        // The optimizer supports 5–60 minutes; this audit samples 15/25/35/45 (60-minute
+        // coverage is exercised in SevenPhaseJourneyTest). Goals below 15 are snapped to
+        // the 15-minute blueprint by DailySessionPlanner and are not a supported UI duration.
         for (profile in Profile.entries) {
             for (goal in intArrayOf(15, 25, 35, 45)) {
                 for (offset in 0..2) {

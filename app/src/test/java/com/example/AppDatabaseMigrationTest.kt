@@ -19,7 +19,7 @@ class AppDatabaseMigrationTest {
     @Test
     fun `shipped version 3 migrates to current schema without dropping learner data`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val callback = object : SupportSQLiteOpenHelper.Callback(15) {
+        val callback = object : SupportSQLiteOpenHelper.Callback(23) {
             override fun onCreate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     """CREATE TABLE pillar_mastery (
@@ -39,6 +39,14 @@ class AppDatabaseMigrationTest {
                 )
                 db.execSQL("INSERT INTO ai_generated_quiz (id, pillarId) VALUES ('legacy-quiz', 'rhetorik')")
                 db.execSQL(
+                    """CREATE TABLE controller_config (
+                        id INTEGER NOT NULL PRIMARY KEY,
+                        planMode TEXT NOT NULL,
+                        sessionsInMode INTEGER NOT NULL DEFAULT 0
+                    )"""
+                )
+                db.execSQL("INSERT INTO controller_config (id, planMode, sessionsInMode) VALUES (1, 'NORMAL', 7)")
+                db.execSQL(
                     """CREATE TABLE srs_card_state (
                         cardId TEXT NOT NULL PRIMARY KEY,
                         stabilityDays REAL NOT NULL,
@@ -53,7 +61,7 @@ class AppDatabaseMigrationTest {
                     "INSERT INTO srs_card_state VALUES ('legacy-card', 5.0, 4.0, 2, 0, 5000, 3)"
                 )
                 var version = 3
-                while (version < 15) {
+                while (version < 23) {
                     val migration = AppDatabase.migrations.single { it.startVersion == version }
                     migration.migrate(db)
                     version = migration.endVersion
@@ -95,7 +103,26 @@ class AppDatabaseMigrationTest {
             assertTableExists(db, "controller_decision_records")
             assertTableExists(db, "reading_mission_steps")
             assertTableExists(db, "offline_assessment_queue")
+            assertTableExists(db, "writing_submissions")
+            assertTableExists(db, "authentic_lessons")
+            assertTableExists(db, "authentic_lesson_stages")
+            assertTableExists(db, "saved_word_senses")
+            assertTableExists(db, "cached_article_bodies")
+            assertTableExists(db, "story_arc_progress")
+            assertTableExists(db, "content_assets")
+            assertTableExists(db, "content_asset_usages")
             assertColumnExists(db, "assessment_results", "rubricVersion")
+            assertColumnExists(db, "controller_config", "repairRequestSessions")
+            assertColumnExists(db, "controller_config", "recoverySessions")
+            assertColumnExists(db, "controller_config", "repairStuckSessions")
+            db.query("SELECT planMode, sessionsInMode, repairRequestSessions, recoverySessions, repairStuckSessions FROM controller_config WHERE id = 1").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("NORMAL", cursor.getString(0))
+                assertEquals(7, cursor.getInt(1))
+                assertEquals(0, cursor.getInt(2))
+                assertEquals(0, cursor.getInt(3))
+                assertEquals(0, cursor.getInt(4))
+            }
             db.query("SELECT cardId, lastReviewedAt FROM srs_card_state WHERE cardId = 'legacy-card'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertEquals("legacy-card", cursor.getString(0))

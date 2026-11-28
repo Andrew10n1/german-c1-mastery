@@ -38,7 +38,8 @@ object VideoSourcePolicy {
     )
 
     private val APPROVED_DIRECT_MEDIA_HOSTS = setOf(
-        "zdf.de", "utstreaming.zdf.de", "ard-mcdn.de", "swr.de",
+        "zdf.de", "utstreaming.zdf.de", "zdfvod.akamaized.net",
+        "zdfvod-rwrtr.akamaized.net", "ard-mcdn.de", "swr.de",
         "dw.com", "podigee-cdn.net", "deutschlandfunk.de"
     )
 
@@ -53,6 +54,22 @@ object VideoSourcePolicy {
         if (host.isNullOrBlank()) return false
         val normalized = host.lowercase().trimEnd('.')
         return allowed.any { normalized == it || normalized.endsWith(".$it") }
+    }
+
+    /**
+     * True only for a permitted direct media URL on an allowlisted host.
+     * Used by the stream resolver so a fetched URL cannot bypass this policy.
+     */
+    fun isPermittedDirectMedia(raw: String?): Boolean {
+        val uri = raw?.takeIf { it.isNotBlank() }?.let(::parseHttps) ?: return false
+        return uri.path?.endsWithMediaPath() == true &&
+            hostMatches(uri.host, APPROVED_DIRECT_MEDIA_HOSTS)
+    }
+
+    /** True only for an approved publisher page whose stream may be resolved. */
+    fun isApprovedPublisherPage(raw: String): Boolean {
+        val uri = parseHttps(raw) ?: return false
+        return hostMatches(uri.host, APPROVED_EMBED_HOSTS)
     }
 
     /** Decide how a video resource may be played, with an honest reason. */
@@ -88,7 +105,8 @@ object VideoSourcePolicy {
 
     private fun String.endsWithMediaPath(): Boolean =
         substringBefore('?').substringBefore('#').lowercase().let { path ->
-            path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".m4v") || path.endsWith(".mp3")
+            path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".m4v") ||
+                path.endsWith(".mp3") || path.endsWith(".m3u8")
         }
 
     /**

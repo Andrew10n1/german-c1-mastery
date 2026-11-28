@@ -165,7 +165,19 @@ object FocusStageSoundManager {
         if (id != null) {
             soundPool.play(id, 0.9f, 0.9f, 1, 0, 1f)
         }
-        pairedHaptic[cue]?.let { effect -> vibrator?.vibrate(VibrationEffect.createPredefined(effect)) }
+        pairedHaptic[cue]?.let(::playHaptic)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun playHaptic(effect: Int) {
+        val target = vibrator ?: return
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ->
+                target.vibrate(VibrationEffect.createPredefined(effect))
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ->
+                target.vibrate(VibrationEffect.createOneShot(40L, VibrationEffect.DEFAULT_AMPLITUDE))
+            else -> target.vibrate(40L)
+        }
     }
 
     /**

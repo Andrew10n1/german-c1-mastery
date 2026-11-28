@@ -45,12 +45,24 @@ object VocabularyMasteryPolicy {
         }
     }
 
-    /** Exact §14.5 tier order; tie-breaking retains the existing adaptive urgency model. */
-    fun reviewTier(state: SrsCardStateEntity?, recurringError: Boolean, importantWeak: Boolean, now: Long): Int = when {
+    /**
+     * Exact §14.5 tier order; tie-breaking retains the existing adaptive urgency model.
+     * A genuinely due card is always reviewed, but a mastered, not-yet-due card
+     * drops to the lowest tier so it is not needlessly re-served ahead of new or
+     * weak language. Mastery never suppresses a lapse or an urgent review (§14.6).
+     */
+    fun reviewTier(
+        state: SrsCardStateEntity?,
+        recurringError: Boolean,
+        importantWeak: Boolean,
+        now: Long,
+        stage: VocabularyMasteryStage? = null
+    ): Int = when {
         state != null && state.nextReviewAt <= now -> 0
         (state?.lapses ?: 0) >= 2 -> 1
         recurringError -> 2
         importantWeak -> 3
+        stage == VocabularyMasteryStage.RETAINED || stage == VocabularyMasteryStage.USED_NATURALLY -> 5
         state != null -> 4
         else -> 5
     }

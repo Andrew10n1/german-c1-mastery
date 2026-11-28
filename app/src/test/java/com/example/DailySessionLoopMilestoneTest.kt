@@ -10,6 +10,7 @@ import com.example.domain.model.C1Pillar
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -151,6 +152,87 @@ class DailySessionLoopMilestoneTest {
                 assertTrue(served != modules.first().id || modules.size == 1)
             } finally {
                 reopenedDb.close()
+            }
+        } finally {
+            dbFile.delete()
+            File("${dbFile.absolutePath}-wal").delete()
+            File("${dbFile.absolutePath}-shm").delete()
+        }
+    }
+
+    @Test
+    fun `real quiz outcomes survive restart and change the next remediation plan`() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val pillar = C1Pillar.SATZGEFUEGE
+        val dbFile = File.createTempFile("learning-loop-cold-restart_", ".db").apply { delete() }
+        try {
+            val firstDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
+                .allowMainThreadQueries()
+                .build()
+            val firstController = DiagnosticController(firstDb.diagnosticDao(), repo)
+            val before = firstController.buildMasterControlState(
+                pillars = firstDb.diagnosticDao().getAllPillarMasteryOnce(),
+                errorPatterns = firstDb.diagnosticDao().getErrorPatternsOnce(),
+                srsStates = firstDb.diagnosticDao().getAllSrsStatesOnce(),
+                recentLogs = firstDb.diagnosticDao().getRecentLogsOnce(),
+                configEntity = firstDb.diagnosticDao().getControllerConfigOnce(),
+                mistakes = firstDb.diagnosticDao().getMistakeLedgerOnce(),
+                unitProgress = firstDb.diagnosticDao().getRepoUnitProgressOnce(),
+                learningObservations = firstDb.diagnosticDao().getRecentLearningObservations(100),
+                savedWords = firstDb.savedVocabularyDao().getAllOnce()
+            )
+            val initialPlanSkill = before.remediationPlan?.skill
+            assertTrue("baseline plan should have no scored evidence", before.remediationPlan?.evidenceCount == 0)
+
+            val quizItems = repo.getAllQuizItems().filter { it.pillar == pillar }.take(2)
+            assertEquals("two distinct real quiz items are needed for stable adaptation", 2, quizItems.size)
+            quizItems.forEach { item ->
+                val wrongIndex = (item.correctIndex + 1) % item.options.size
+                firstController.recordQuizAnswer(
+                    item = item,
+                    selectedIndex = wrongIndex,
+                    isCorrect = false,
+                    responseTimeMs = 8_000L
+                )
+            }
+            val firstSessionEvidence = firstDb.diagnosticDao().getRecentLearningObservations(100)
+            assertEquals(2, firstSessionEvidence.size)
+            assertTrue(firstSessionEvidence.all { it.isValid && it.scorePercent == 0 })
+            firstDb.close()
+
+            val restoredDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
+                .allowMainThreadQueries()
+                .build()
+            try {
+                val restoredController = DiagnosticController(restoredDb.diagnosticDao(), repo)
+                val restoredEvidence = restoredDb.diagnosticDao().getRecentLearningObservations(100)
+                assertEquals("real activity outcomes must be restored from Room", 2, restoredEvidence.size)
+                assertTrue(restoredEvidence.all { it.scorePercent == 0 && it.pillarId == pillar.id })
+
+                val after = restoredController.buildMasterControlState(
+                    pillars = restoredDb.diagnosticDao().getAllPillarMasteryOnce(),
+                    errorPatterns = restoredDb.diagnosticDao().getErrorPatternsOnce(),
+                    srsStates = restoredDb.diagnosticDao().getAllSrsStatesOnce(),
+                    recentLogs = restoredDb.diagnosticDao().getRecentLogsOnce(),
+                    configEntity = restoredDb.diagnosticDao().getControllerConfigOnce(),
+                    mistakes = restoredDb.diagnosticDao().getMistakeLedgerOnce(),
+                    unitProgress = restoredDb.diagnosticDao().getRepoUnitProgressOnce(),
+                    learningObservations = restoredEvidence,
+                    savedWords = restoredDb.savedVocabularyDao().getAllOnce()
+                )
+
+                val grammarEvidence = after.skillEvidence.single { it.skill == com.example.domain.model.C1SkillDomain.GRAMMAR }
+                assertEquals(2, grammarEvidence.assessmentCount)
+                assertEquals(0, grammarEvidence.averageScorePercent)
+                assertNotNull("replanning must consume the persisted weak outcomes", after.remediationPlan)
+                assertEquals(com.example.domain.model.C1SkillDomain.GRAMMAR, after.remediationPlan?.skill)
+                assertEquals(2, after.remediationPlan?.evidenceCount)
+                assertTrue(
+                    "persisted quiz evidence must change the baseline next plan",
+                    initialPlanSkill != after.remediationPlan?.skill
+                )
+            } finally {
+                restoredDb.close()
             }
         } finally {
             dbFile.delete()

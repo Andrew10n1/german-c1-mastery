@@ -22,7 +22,7 @@ internal object PublicLearningSourceFetch {
         }).connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
 
     suspend fun text(url: String, maxBytes: Int = 1_500_000): String = withContext(Dispatchers.IO) {
-        fetch(url, maxBytes.toLong()) { body ->
+        fetch(url, maxBytes.toLong(), android.os.SystemClock.elapsedRealtime() + 30_000L) { body ->
             val out = java.io.ByteArrayOutputStream()
             body.byteStream().use { input -> copyBounded(input, out, maxBytes.toLong(), Long.MAX_VALUE) }
             out.toByteArray().toString(body.contentType()?.charset(Charsets.UTF_8) ?: Charsets.UTF_8)

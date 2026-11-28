@@ -5,7 +5,7 @@
 The ten bundled missions in `c1_year_authentic_missions.json` could never reach the
 daily lesson composer: `audioUrl` was empty and `authenticityVerified` was `false`
 on all ten, so `ContentTrustGate` (fails closed) dropped every one of them in
-`StintSequenceOptimizer.optimize` before pool composition. The full seven-stage
+`StintSequenceOptimizer.buildOptimalStint` before pool composition. The full seven-stage
 generation pipeline (`AuthenticLessonEngine.todaysLesson` → Gemini → reviewer →
 `AuthenticLessonStore.ensureDay`) existed, but the startup call could return
 without an authentic mission lesson.

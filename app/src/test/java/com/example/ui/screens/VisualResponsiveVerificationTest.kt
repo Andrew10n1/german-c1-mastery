@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.engine.VideoTranscriptIngestion
 import com.example.ui.components.VideoLearningPlayer
@@ -67,8 +68,9 @@ class VisualResponsiveVerificationTest {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
                     VideoLearningPlayer(
                         resourceUrl = "https://unknown.example.org/video/1",
-                        title = "Testvideo",
+                        title = "Stadtgrün gegen Hitze",
                         transcriptOutcome = outcome,
+                        posterHero = com.example.ui.components.DOMAIN_HEROES["ENVIRONMENT_URBAN"],
                         onWordTapped = { _, _ -> },
                         onOpenOriginal = {}
                     )
@@ -77,6 +79,9 @@ class VisualResponsiveVerificationTest {
         }
         compose.onNodeWithText("Externe Quelle", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Beim Anbieter öffnen").assertIsDisplayed()
+        compose.onNodeWithTag("video_fallback_cover").assertIsDisplayed()
+        compose.onNodeWithText("Stadtgrün gegen Hitze").assertIsDisplayed()
+        compose.onNodeWithText("Foto: Pexels · Pixabay").assertIsDisplayed()
         val label = if (autoCaptions) "Auto-Untertitel ungeprüft · nicht als Lerntext"
         else "Kein geprüftes Transkript verfügbar"
         compose.onNodeWithText(label).assertIsDisplayed()
@@ -113,5 +118,23 @@ class VisualResponsiveVerificationTest {
         assertEquals(0, reducedDuration(reducedMotion = true, durationMs = 500))
         assertEquals(500, reducedDuration(reducedMotion = false, durationMs = 500))
         assertEquals(0, reducedDuration(reducedMotion = true, durationMs = 0))
+    }
+
+    @Test
+    fun fallbackWithoutLicensedImageUsesTypographyAndKeepsProviderAction() {
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    VideoLearningPlayer(
+                        resourceUrl = "https://unknown.example.org/video/1",
+                        title = "Gespräch im Stadtrat",
+                        onOpenOriginal = {}
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("video_fallback_cover").assertIsDisplayed()
+        compose.onNodeWithText("VIDEO").assertIsDisplayed()
+        compose.onNodeWithText("Beim Anbieter öffnen").assertIsDisplayed()
     }
 }

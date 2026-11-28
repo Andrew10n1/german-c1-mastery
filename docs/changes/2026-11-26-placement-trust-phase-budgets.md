@@ -40,7 +40,7 @@ Tests: `PlacementEngineTest` covers concentrated-answer rejection, incomplete pi
 Before: `ContentGate` guarded AI-generated quizzes only; the session composer's
 reading/listening pools had no provenance filter.
 
-Now: `ContentTrustGate.gate` runs inside `StintSequenceOptimizer.optimize` BEFORE pool
+Now: `ContentTrustGate.gate` runs inside `StintSequenceOptimizer.buildOptimalStint` BEFORE pool
 selection, fails closed: a passage needs a named non-URL source, real text, tasks and
 a B2/C1 level; a listening mission needs `authenticityVerified`, a named source, a
 direct audio URL on one of the seven vetted publisher hosts, a transcript and a valid

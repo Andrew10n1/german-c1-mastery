@@ -542,7 +542,7 @@ object C1VisualModulesData {
                     keyInsight = "In C1-Argumentationen machen präzise Rektion und passende Wiederaufnahme die Begründung klar.",
                     microExampleDe = "Obwohl der Entwurf auf älteren Zahlen beruht, hält das Gremium an ihm fest.",
                     microExampleGloss = "Although the draft is based on older figures, the committee stands by it.",
-                    commonTrap = "„beruhen auf“ verlangt Akkusativ; „an etwas festhalten“ verlangt Dativ.",
+                    commonTrap = "„beruhen auf“ verlangt Dativ (auf älteren Zahlen), nicht Akkusativ; „an etwas festhalten“ verlangt ebenfalls Dativ (an ihm).",
                     checkpoint = SlideCheckpoint(
                         prompt = "Welche Fassung ist standardsprachlich korrekt?",
                         options = listOf(
