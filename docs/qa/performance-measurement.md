@@ -5,6 +5,18 @@
 > has happened. Measured since: the signed R8 release APK is 12.8 MB; the main-thread
 > `runBlocking` removals and StrictMode-in-debug from the reliability pass (`8be3e7c`) are the
 > latest responsiveness-relevant changes, not yet re-measured.
+>
+> **R8 gate, exact failure (28 Nov 2026, from `docs/changes/2026-11-26-qa-roadmap-execution.md` §5):**
+> `:macrobenchmark:minifyBenchmarkWithR8` fails; R8 reports missing classes
+> (`androidx.arch.core.executor.ArchTaskExecutor`, `androidx.concurrent.futures.*`,
+> `com.google.errorprone.annotations.*`, `javax.lang.model.element.Modifier`) referenced from
+> `androidx.lifecycle`, `androidx.test.*` and `androidx.benchmark` code. Already probed and
+> failed: `-dontwarn` rules (including via `app/proguard-rules.pro`) do not clear the error;
+> adding the missing runtime artifacts resolves those classes but cascades to further missing
+> annotations (the post-probe set was not recorded). No fix is proposed until a CI run captures
+> the full R8 log: the exact failing task path, the first causal error, and whether
+> `:app:assembleRelease` passes on the same SHA. Do not re-propose the bulk "add the artifacts"
+> probe without recording the new missing set after each artifact.
 
 Historical emulator measurements are not physical-device baselines.
 
