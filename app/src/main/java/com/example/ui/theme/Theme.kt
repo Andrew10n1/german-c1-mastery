@@ -20,12 +20,11 @@ import androidx.core.view.WindowCompat
 
 val LocalVibePalette = staticCompositionLocalOf { appVibePalette() }
 
-val AppShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(30.dp)
-)
+/* AppShapes removed (verification worker, 28 Nov 2026): it defined a second,
+ * unused radius scale (12/18/24/30dp) while MaterialTheme actually uses
+ * shapesForVibe() from VibeVisualStyle (8/12/16/22dp). Repo-wide search finds
+ * no reference to AppShapes outside its own definition, so deleting it changes
+ * no rendered shape; it removes the misleading duplicate token. */
 
 private fun shapesForVibe(style: VibeVisualStyle) = Shapes(
     small = RoundedCornerShape(style.smallRadiusDp.dp),
