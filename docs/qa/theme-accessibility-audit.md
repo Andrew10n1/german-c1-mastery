@@ -58,6 +58,25 @@
 
 > **Correction (28 Nov 2026, typography + accent — de facto decisions recorded, not changed):** the code has already decided the type and accent the spec names differently, and audit §7 Q9 ("keep Spectral/platform-sans substitution, or switch to the spec's Literata/Manrope/Inter?") has no recorded owner answer. What ships on `main` @ `d579e15f`, verified in `app/src/main/java/com/example/ui/theme/Type.kt` (blob `1b236b3a`) and `Color.kt` (blob `a85292de`): serif **Spectral** (`SpectralReadingFamily`, 400/500/600; Bold resolves to SemiBold; owner picked Spectral over Playfair Display and Lora in the 22 Nov render comparison); sans **Plus Jakarta Sans** (body/labels) and **Space Grotesk** (display family; the M3 `Typography` object uses Spectral for display/headline/title and Jakarta for body/labels); monospace **JetBrains Mono** (timers/metrics only). The audit's shorthand "platform sans" is stale: neither bundled sans is a platform sans, and neither is Manrope/Inter. Accent is amber **`#E8A33D`** (`primaryAccent`, "Stage amber — the single signal color"), not the spec's acid lime `#D5FF55` (MASTER-SPEC §27.2, §47.2). The uploaded design reference's warm gold matches the app's amber, not the spec's lime. No font or accent changes are made here: Q9 remains the owner's to ratify (keep Spectral/Jakarta/Grotesk + amber) or change (switch to Literata/Manrope/Inter + lime). Note the Contrast table below still lists the spec-era lime `#D5FF55` rows: those describe the spec palette, not the shipped code.
 
+> **Correction (28 Nov 2026, Zinnober accent — design decision needed):** the
+> Contrast table below and the Conclusion ("All text/UI contrast passes AA; no
+> change required for contrast") describe the default (lime) style only. A
+> recomputation for the four `AccentStyle` themes finds **Zinnober fails
+> WCAG**: pill ink 4.24:1, accent-as-text 4.46:1 on canvas / 3.99:1 on card.
+> No ink colour passes on `#D64B45`, so no one-line token fix exists;
+> DEFAULT/Lagune/Safran pass. The accent must be changed, the ink system
+> reworked, or Zinnober's use restricted — an owner/design decision, not a
+> code fix to guess here. Post-fix recomputation for the default style (28 Nov,
+> `af0ecd5a`): all 26 rows pass, worst DomainHeroBand 4.51:1 vs 3:1.
+>
+> **Correction (28 Nov 2026, audit-figure fixes):** `contentDescription = null`
+> is 21× repo-wide, not the 30× the Phase 1 audit claimed (7 image nulls are
+> genuine gaps, 14 icon nulls are correct decorative use). The story close
+> button is 36dp (`StoryPlayerScreen.kt:181`), below the 48dp target.
+> Reduced-motion is unguarded in `VoiceWaveformVisualizer.kt:91,176`.
+> The dead `AppShapes` token (12/18/24/30dp) was removed in `5f6bd501`;
+> live shapes are `VibeVisualStyle` (8/12/16/22dp).
+
 Audit date: 23 Nov 2026. Scope: the single dark palette in `ui/theme/Color.kt`
 (`appVibePalette()`) plus the four `AccentStyle` accents. WCAG 2.1 AA targets:
 4.5:1 for normal text, 3:1 for large text / UI components.
@@ -97,7 +116,9 @@ All text/UI contrast passes AA; most pass AAA. No change required for contrast.
 - TalkBack order/labels, touch targets, and font-scaling device QA remain open.
 
 ## Conclusion
-No palette change required. The remaining accessibility work is **functional**
+No palette change required for the default style. **28 Nov 2026:** the Zinnober
+accent does need a design decision (fails WCAG, no one-line token fix — see the
+correction above). The remaining accessibility work is **functional**
 (TalkBack order/labels, touch targets, font scaling) and belongs to §40 device QA,
 not a palette revision. Accent colors remain distinguishable and are never the sole
 carrier of meaning.

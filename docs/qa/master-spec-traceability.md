@@ -1,4 +1,4 @@
-# Master-spec traceability (reconciled 26 Nov 2026; updated 27 Nov 2026)
+# Master-spec traceability (reconciled 26 Nov 2026; updated 28 Nov 2026)
 
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
@@ -43,6 +43,8 @@ Rows retain their evidence dates; unmentioned rows are not newly verified.
 
 > **Dated correction (28 Nov 2026, typography + accent):** the §47.2–47.3 row below stays NOT ASSESSED — this records the de facto decision, it does not assess the row. What ships on `main` @ `d579e15f`: serif Spectral, sans Plus Jakarta Sans + Space Grotesk, mono JetBrains Mono (`ui/theme/Type.kt`), amber accent `#E8A33D` (`ui/theme/Color.kt`, `primaryAccent`); the spec names Literata/Manrope/Inter (MASTER-SPEC §27.5) and acid lime `#D5FF55` (§27.2, §47.2). The uploaded design reference's warm gold matches the app's amber, not the spec's lime. Audit §7 Q9 (keep the substitution or switch to the spec families) has no recorded owner answer and remains the owner's to ratify or change; no font or accent code was changed. There is no standalone §27 row in this file — the typography requirement is carried by the §47.2–47.3 row.
 
+> **Dated correction (28 Nov 2026, master execution — visual learning + session integration):** a visual-learning library landed in `ui.components.visuallearning` (`3f4e0650` grammar: `SentenceDiagram`, `ClauseStructure`, `TransformationCompare`, `SentenceBuilder`, 12 tests; `023b18ba` vocabulary + reading: `SemanticMap`, `CollocationWeb`, `WordFormation`, `ArgumentMap`, `TextStructure`, 27 tests; `50effa6b` listening/writing/speaking: `ListeningSupportCard`, `WritingStructureCard`, `SpeakingScaffoldCard`, 21 tests) and the session generator now stamps an explicit `VisualSupportKind` onto beats and `VisualSessionBeat` renders it (`9e1eaeb9`, 4 generator tests). Before this, no visual beat was ever selected. The eight-track audit (28 Nov) finds all 8 tracks PARTIAL — none meets its spec outright; Discussion is thinnest (no own visual, progression, or feedback). Asset audit (28 Nov): 0 broken/missing assets; all 52 dynamic `artUri("unit_…")` names resolve; the 8 hero photos are reused across ≥4 contexts each (no second hero set); `hero_editorial_focus.png` is orphaned (0 references); bundled photography sources/licences are unverified except the 8 heroes' Pixabay-username strings (themselves unverified); `ImageCredit` is not used on session/scene/stage images or `DsHeroCard` art band. Design-system audit (28 Nov): dead `AppShapes` token removed (`5f6bd501`); Zinnober accent fails WCAG (see §28 row); 17 literal corner radii, 18 hard-coded colours, 9 ad-hoc font-size overrides remain unfixed. Counts after this pass: IMPLEMENTED 39 / PARTIAL 60 / NOT ASSESSED 2 / VERIFIED 19 (§14 vocab row corrected 14→11 fields). CI is the arbiter for the new Kotlin tests; no full-suite run on the new HEAD is recorded yet.
+>
 **Last status (27 Nov 2026, evening):** latest recorded baseline `:app:testDebugUnitTest` =
 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped (27 Nov 2026, `main` @ `291f323`,
 `--rerun-tasks`). The §47.7 section at the bottom describes the Coach-hub batch, which is now
@@ -72,6 +74,54 @@ fold" describe the pre-mission state; the per-item status is in
 Native video theatre, one credit component, a second hero set and a computed contrast check
 remain GAP.
 Emulator evidence is not physical-device verification.
+
+## 28 Nov 2026 — Master execution: visual-learning library + session integration
+
+Evidence: staged files reviewed by the master coordinator (brace/paren balance 0
+imbalance across all 7 new main files; no duplicate top-level declarations; session
+diffs verified against live base blobs at `af0ecd5a` — `DiagnosticStateModels`
+`dfbfa4be`, `StintSequenceOptimizer` `e5b4816f`, `VisualSessionBeat` `89591e14`),
+then pushed one logical change at a time and verified by read-back. Python suites
+re-run locally 28 Nov (see verification report in the workspace). Kotlin tests are
+new and unrun here — CI is the arbiter; no JDK/SDK exists in this workspace and no
+rendered screen was inspected here.
+
+- **Visual-learning library** (`ui.components.visuallearning`, all data-driven, no
+  hard-coded lesson content): grammar (`GrammarDiagrams.kt`, `SentenceBuilder.kt`),
+  vocabulary + reading (`VocabularyMaps.kt`, `ReadingStructure.kt`),
+  listening/writing/speaking (`ListeningSupport.kt`, `WritingStructure.kt`,
+  `SpeakingScaffold.kt`). 60 new tests (12 + 27 + 21). No infinite animations in
+  the new components (deliberate, to avoid the `AppNotIdleException` full-suite
+  issue). `SentenceBuilder` also exists in `com.example.ui.components` (different
+  package) — never import both unqualified in one file.
+- **Session integration** (`9e1eaeb9`): `VisualSupportKind` enum + `visualSupport`
+  field on `DailySessionBeat`; `StintSequenceOptimizer.visualSupportFor()` stamps
+  GRAMMAR_DIAGRAM / SEMANTIC_MAP / ARGUMENT_MAP / LISTENING_FOCUS /
+  SPEAKING_SCAFFOLD (or honest `null`) from each beat's payload onto
+  `orderedBeats` and `availableBeats`; no weights, EVPM or ordering changed.
+  `VisualSessionBeat` renders LISTENING_FOCUS / ARGUMENT_MAP / SPEAKING_SCAFFOLD
+  cards; GRAMMAR_DIAGRAM / SEMANTIC_MAP render via the existing deck /
+  `VisualMemoryCard`. 4 `VisualBeatSelectionTest` generator tests.
+- **Wiring gap (honest):** SemanticMap needs a relation source, WordFormation a
+  morpheme source, ArgumentMap/TextStructure an argument/discourse-marker source —
+  none exists yet, so those components render honest empty states until curated
+  sources are built. Do not mark those tracks' visual learning complete on the
+  strength of the components alone.
+- **Design-system cleanup** (`5f6bd501`): dead `AppShapes` token removed (repo-wide
+  search: exactly 1 reference, its own definition; live shapes are
+  `VibeVisualStyle` 8/12/16/22dp).
+- **Test fix** (`07dc3c99`): `test_editorial_check.py` seeds FREQ with
+  `{"ranks": {}}` instead of `{}` (was `KeyError: 'ranks'`); verified locally
+  3/4 pass, remaining error is infra (`c1_repo_bundle.json` unobtainable here).
+- **Eight-track audit (28 Nov, detail in workspace `master-exec/session/eight-track-audit.md`):** all 8 tracks (Reading, Vocabulary, Listening, Speaking,
+  Writing, Grammar, Discussion, Situational Simulation — MASTER-SPEC §13–20)
+  PARTIAL. Strongest: Grammar and Listening; thinnest: Discussion.
+- **Design-standard work (same day, separate agent):** contrast scrims
+  (`22b1e3c4`), video overlay (`4a6da119`), audio square artwork + Explore/Save
+  Moment + pre-rendered waveform (`6d5ccb65`), article section headings
+  (`d579e15f`), typography/accent record + post-fix contrast ratios (`af0ecd5a`,
+  all 26 recomputed rows pass for the default style, worst DomainHeroBand
+  4.51:1 vs 3:1). Zinnober is the exception — see §28 row.
 
 ## 27 Nov 2026 — Reliability, threading and data-integrity hardening
 
@@ -278,7 +328,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Full controls: back/continue/pause/resume/skip/hint/exit/progress/ETA | IMPLEMENTED | 23 Nov P0 pass: SessionPlayerScreen control bar adds Pause/Resume (state-preserving scrim), Hint (controller reason), Skip (advances without recording completion evidence), and estimated-remaining-minutes pill; back/continue/exit/progress already present. On-device feel unverified. |
 | State persists immediately | VERIFIED | Restart resume verdict PASS. |
 | Completion summary (learned/used/next step), not a score screen | IMPLEMENTED | 23 Nov P0 pass: StintCompletedCard gains a "Gelernt & geübt" card (practiced pillars, expressions encountered + actively repeated, key correction) alongside the existing coach-observed / decision / next-time cards. Not a bare score screen. |
-| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | IMPLEMENTED | Updated 27 Nov 2026: `DailySessionPlanner.kt` builds the phase blueprint; `StintSequenceOptimizer` composes a real source-grounded Discover beat, stamps phase/profile/objective/anchor onto beats, then sequences them through the phase loop, per-phase budgets, `JourneyComposer` dependency gating and an urgent-repair lift. `SevenPhaseJourneyTest` verifies all seven phases with sufficient content and explicit omissions on repair days. |
+| §7.8 Seven-phase connected loop (Discover→Input→Language→Listen→Produce→Refine→Retain) around one topic + one authentic anchor | IMPLEMENTED | Updated 27 Nov 2026: `DailySessionPlanner.kt` builds the phase blueprint; `StintSequenceOptimizer` composes a real source-grounded Discover beat, stamps phase/profile/objective/anchor onto beats, then sequences them through the phase loop, per-phase budgets, `JourneyComposer` dependency gating and an urgent-repair lift. `SevenPhaseJourneyTest` verifies all seven phases with sufficient content and explicit omissions on repair days. **28 Nov 2026:** `StintSequenceOptimizer.visualSupportFor()` now stamps an explicit `VisualSupportKind` (GRAMMAR_DIAGRAM / SEMANTIC_MAP / ARGUMENT_MAP / LISTENING_FOCUS / SPEAKING_SCAFFOLD, or honest `null`) onto `orderedBeats`/`availableBeats` from each beat's payload; `VisualSessionBeat` renders the support. No weights/EVPM/ordering changed. Before this, no visual beat was ever selected — beats were picked by EVPM and the player only mapped beat types to labels. 4 generator tests (`VisualBeatSelectionTest`). CI is the arbiter; device verification pending. |
 | §7.8 Seven-phase loop, AI lesson engine path (Discover→Input→Language→Listen→Produce→Refine→Retain) around one trust-gated anchor | IMPLEMENTED (code; execution pending) | `AuthenticLessonEngine` composes all seven concrete tasks around one trust-gated listening mission. `AuthenticLessonStore` persists the seven ordered stages; legacy three-stage lessons migrate while retaining completed evidence. `DiagnosticController` gates Refine on scored Produce evidence, injects the answer/feedback for revision and clears all source/answer context from Retain. `AuthenticLessonQueuePolicy` selects an ordered complete-activity prefix; acute repair/override can intentionally use the ordinary queue. Regression tests are authored; the current branch head has not been built/tested. |
 | §7.9 Duration variants 15/25/35/45–60 with complete short loop | IMPLEMENTED | `SessionDuration` 15/25/35/45/60 with exact phase budgets; 15-min is its own Input→Learn→Produce→Feedback→Retrieve loop. Tests confirm every profile/duration sums exactly. UI still offers 10/15/25/35/45 pills. |
 | §7.9 Duration variants, AI lesson engine path | IMPLEMENTED (content estimate; execution pending) | `AuthenticLessonEngine` adapts transcript length, language targets, probe count, audio replay count and response depth to the selected target. `SessionActivityDurationEstimator` totals configured seconds; `AuthenticLessonQueuePolicy` stops before the first complete activity that would exceed the target and preserves the remaining persisted stages for resume. The UI reports estimated available time and phase coverage. It never adds filler to claim the target was met. These are configured-work estimates, not measured elapsed time; actual-time telemetry and device calibration remain open. |
@@ -329,12 +379,12 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 |---|---|---|
 | Editorial reader (serif, hierarchy, progress, text size) | PARTIAL | 24 Nov: article parsing crashed on structured data without an @type (NullPointerException shown to the user as "Nicht als Volltext verfuegbar"); fixed in NativeArticleRepository with two regression tests, CI green, not yet checked on a device or against the specific article that failed. 23 Nov P0 pass: adjustable text size (A−/A+, 80–160%), reading-progress bar (hoisted scrollState), bookmark toggle (persisted per article), and notes field (auto-saved per article) all added to ArticleReaderOverlay. Serif/hierarchy present; reading-progress indicator now live. Notes/bookmark persist via SharedPreferences. |
 | Tap-word contextual panel (collocations/register/synonyms/mistakes) | PARTIAL | Tap lookup exists (precision verified); panel depth NOT ASSESSED. |
-| Comprehension question types (11 listed) | PARTIAL | Structural audit covers all 36 unit readings: 600–858 words, 3–4 questions each, valid unique options, correct-index/explanation checks, and reader/adaptive-pool mapping (`C1ContentExpansionIntegrityTest.substantialUnitReadingsAndEveryQuestionReachTheReaderAndQuizPool`). This does not certify semantic answer/evidence alignment or the full 11-type distribution. The standalone library has 8 passages across 7 domains with six task types per passage; it remains original/fictional by design, so real licensed texts remain a human content decision. |
+| Comprehension question types (11 listed) | PARTIAL | Structural audit covers all 36 unit readings: 600–858 words, 3–4 questions each, valid unique options, correct-index/explanation checks, and reader/adaptive-pool mapping (`C1ContentExpansionIntegrityTest.substantialUnitReadingsAndEveryQuestionReachTheReaderAndQuizPool`). This does not certify semantic answer/evidence alignment or the full 11-type distribution. The standalone library has 8 passages across 7 domains with six task types per passage; it remains original/fictional by design, so real licensed texts remain a human content decision. **28 Nov 2026:** `ReadingStructure.kt` adds `ArgumentMap` (claim → evidence → counterpoint, dangling links render no link) and `TextStructure` (tappable structure strip + paragraph list, reusing the reader's split/heading rules), 27 tests with `VocabularyMaps`. No curated argument/discourse-marker source exists yet — components render honest empty states until one does. |
 
 ## 14 Vocabulary engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Rich item structure (14 fields) | IMPLEMENTED | Model carries meaning/context/example/etc.; full field depth NOT ASSESSED. |
+| Rich item structure (11 fields — audit-phase1 §14 claimed 14; verified 28 Nov 2026: `C1VocabCard` has 11) | PARTIAL | Model carries meaning/context/example/etc. **28 Nov 2026:** `VocabularyMaps.kt` adds `SemanticMap`, `CollocationWeb` (verified against the 750-entry collocation bank: NOMEN_VERB 376 / ADJEKTIV_NOMEN 218 / VERB_ADVERB 156, all with example + gloss), `WordFormation`; 6-stage ladder verified. No relation/morpheme source exists yet — SemanticMap/WordFormation render honest empty states until curated sources exist. |
 | Mastery ladder NEW→…→RETAINED | PARTIAL | Instinct, 23 Nov 2026 16:58 Berlin: persisted item-specific evidence drives all six stages. Independent production is assessed across three fixed contexts; naturalness requires multiple contexts and retention delayed evidence. Self-ratings never establish production/naturalness/retention. Eligible session cards open hidden-target recall before showing the word, after at least 48 hours since recorded word-panel exposure/review; prior answers are hidden. Revealing the target downgrades to practice. Cued practice is assisted and excluded from independent evidence. Per-context drafts persist with save-failure warning and delete-all cleanup. Combined with remote 117946f: full local suite 413 total / 375 passed / 38 skipped / 0 failures; 7 policy and 4 native UI tests passed separately. Delayed-recall PNG inspected at 411×891. Limits: exposure elsewhere is not tracked, contexts are fixed, evaluator accuracy/live AI and physical-device force-stop/error behavior remain unverified. Written responses do not prove pronunciation. This is implementation plus bounded local verification, not full §14 certification. See docs/changes/2026-11-23-instinct.md. |
 | Adaptive SRS with priority rules | PARTIAL | Instinct, 23 Nov 2026 16:33 Berlin: cb31aae orders overdue, repeated failures, recurring errors, important weak expressions, upcoming reviews, then new expressions, with adaptive urgency within tiers. Unit policy tests and saved-word injection regressions pass; full local suite 409 total / 373 pass / 36 skipped / 0 failures. Production-accuracy, broad contextual evidence and device behavior remain unverified; no whole-SRS certification. |
 | Don't overwhelm; saved ≠ mastered | IMPLEMENTED | Burst sizing exists; rule audit pending. |
@@ -343,37 +393,37 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | Content variety incl. colloquial/regional | PARTIAL | Podcast feeds (5) span categories; content audit 23 Nov found colloquial/regional coverage in units (Swabian dialogue in s2-summarise listening). |
-| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | `PodcastPlayerCard` provides blind-first listening with an optional main-idea note, transcript mode, cue seek, ±10-second jumps, speed control, and bounded replay for curated segment ranges. Shadowing remains in `SpeakHomeScreen.ListeningCard`; reconstruction uses authentic transcript turns via `ListeningReconstructionEngine`. Direct-audio/device reliability and parity on publisher-page fallback remain unverified. |
+| Modes: pure/transcript/replay/segments/shadowing/reconstruction | PARTIAL | `PodcastPlayerCard` provides blind-first listening with an optional main-idea note, transcript mode, cue seek, ±10-second jumps, speed control, and bounded replay for curated segment ranges. Shadowing remains in `SpeakHomeScreen.ListeningCard`; reconstruction uses authentic transcript turns via `ListeningReconstructionEngine`. Direct-audio/device reliability and parity on publisher-page fallback remain unverified. **28 Nov 2026:** `ListeningSupport.kt` adds `ListeningSupportCard` (speaker/context, focus cues before playback, per-segment transcript reveal, post-attempt key-phrase strip; replay wired to `HybridC1AudioController`). 21 pure-logic tests with writing/speaking. Rendered from `VisualSessionBeat` for LISTENING_FOCUS beats. |
 | Activities: summarize/arguments/reconstruct/infer/respond | PARTIAL | The player offers optional content-grounded questions, ungraded main-idea/summary/argument/response prompts, and no forced sequence; shadowing/reconstruction exist separately. Legacy media quiz answers are now shuffled without detaching the answer key. Automatic evaluation, adaptive activity selection, semantic review of all media questions, and full activity-type coverage remain open. |
 
 ## 16 Speaking engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. 25 Nov device smoke rendered discussion, simulation, and naturalness-coach surfaces; interaction depth remains unverified. |
+| Modes (conversation/discussion/professional/roleplay/…) | PARTIAL | Spontaneous-speaking beats exist; AdaptiveRemediationPlanner lists LIVE_ROLEPLAY and SPONTANEOUS_SPEAKING (code audit 23 Nov); full mode set not audited. 25 Nov device smoke rendered discussion, simulation, and naturalness-coach surfaces; interaction depth remains unverified. **28 Nov 2026:** `SpeakingScaffold.kt` adds `SpeakingScaffoldCard` (conversation structure, turn-taking, stage phrases, sentence starters; visual structure only, no chatbot). Rendered from `VisualSessionBeat` for SPEAKING_SCAFFOLD beats. |
 | Workflow: context→speak→analyze→prioritize→reformulate→transfer | PARTIAL (26 Nov follow-up) | Spontaneous speaking now requests the five shared production dimensions (grammar, lexical range, coherence, communication, naturalness); naturalness is retained separately, while the persisted overall score is the five-dimension mean. The controller now preserves per-task observations before debrief aggregation. A single response cannot establish a stable weakness/mastery. Prompt/rubric accuracy, live-AI reliability, microphone permissions and the full device journey remain unverified. |
 | Generated voice playback (TTS) | VERIFIED (runtime, key-holder) | 23 Nov runtime pass with owner-supplied Gemini key: `gemini-3.8-flash-tts` via the app's exact `/v1beta/interactions` request shape returned HTTP 200 in 3.6 s — valid `audio/wav` 261,148 bytes / 5.4 s German speech (confirmed with ffprobe). Text-model accuracy checked alongside: full DiagnosticController orchestration prompt returned contract-valid JSON (pillar tiers 1–4, valid prune IDs, 2 probes with in-range correctIndex) in 45.3 s, within the app's 90 s read timeout (GeminiApiClient.kt:45); German C1 register judgment PASS in 16.3 s. Caveat at the time: default `TEXT_MODEL` gemini-3.8-flash was 503-capacity-throttled; checks passed on gemini-3.5-flash with no client fallback. **UPDATED 24 Nov 2026 (Instinct):** `GeminiApiClient.kt` now has `withTextFallback()` for text (503/429 retry to `TEXT_MODEL_FALLBACK`) and `ttsFallbackChain()` + `generateSpeechWithModel()` so `generateSpeech()` retries TTS on the `TTS_MODEL_FALLBACK` model (`gemini-3.5-flash-tts`). Full conversational playback loop still needs a real device (§40). |
 
 ## 17 Writing engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | 23 Nov implementation pass hardened the in-session writing beat (VisualSessionBeat): independent rewrite/reassess, per-prompt state reset (no stale-result leak), unchanged-revision guard on the complete action, and first-draft save before revision. WritingRevisionLoop domain logic exists; the beat's two-round UI flow now enforces REFINE→REWRITE→REASSESS. **UPDATED 24 Nov 2026 (Instinct):** `MainViewModel.evaluateWriting` now routes round 1 through `diagnosticController.submitWritingDraft()` (`WritingRevisionLoop.firstRound`) and revisions through `submitWritingRevision()` (`revisionRound`) with tracked `WritingRevisionRound` state and per-prompt reset — no more blind one-shot evaluator. Format breadth and multi-round (>2) journey coverage still unverified. |
+| Formats; DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS | PARTIAL | 23 Nov implementation pass hardened the in-session writing beat (VisualSessionBeat): independent rewrite/reassess, per-prompt state reset (no stale-result leak), unchanged-revision guard on the complete action, and first-draft save before revision. WritingRevisionLoop domain logic exists; the beat's two-round UI flow now enforces REFINE→REWRITE→REASSESS. **UPDATED 24 Nov 2026 (Instinct):** `MainViewModel.evaluateWriting` now routes round 1 through `diagnosticController.submitWritingDraft()` (`WritingRevisionLoop.firstRound`) and revisions through `submitWritingRevision()` (`revisionRound`) with tracked `WritingRevisionRound` state and per-prompt reset — no more blind one-shot evaluator. Format breadth and multi-round (>2) journey coverage still unverified. **28 Nov 2026:** `WritingStructure.kt` adds `WritingStructureCard` (argument planner, cohesion strip, register compare after evaluation only, revision checklist over rubric-v2 dimensions). Rendered from `VisualSessionBeat` for ARGUMENT_MAP beats. |
 
 ## 18 Grammar engine
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Topic coverage (16 listed) | PARTIAL | Distinct modules now exist for `Adjektivdeklination` and `Verben mit Präpositionen`; the latter covers verb/preposition/case pairings, da-/wo-compounds, and argument use with checkpoints. Deterministic rotation exposes modules within the pillar; `DailySessionLoopMilestoneTest` checks both topics and module rotation. Full editorial coverage and application of all 16 listed topics across the curriculum remain to be audited. |
+| Topic coverage (16 listed) | PARTIAL | Distinct modules now exist for `Adjektivdeklination` and `Verben mit Präpositionen`; the latter covers verb/preposition/case pairings, da-/wo-compounds, and argument use with checkpoints. Deterministic rotation exposes modules within the pillar; `DailySessionLoopMilestoneTest` checks both topics and module rotation. Full editorial coverage and application of all 16 listed topics across the curriculum remain to be audited. **28 Nov 2026:** `GrammarDiagrams.kt` + `SentenceBuilder.kt` add `SentenceDiagram` (colour-coded roles from `grammarRoleColor`, clause brackets, verb-position markers), `ClauseStructure` (main/subordinate/relative, Passiv + Konjunktiv I/II markers), `TransformationCompare` (Aktiv→Passiv, Indikativ→Konjunktiv II, word-order moves, triple-highlighted changes) and interactive `SentenceBuilder` (tap-to-build, per-slot feedback, `rememberSaveable`, TalkBack semantics, no infinite animations); 16 §18.1 topics as `GrammarTopic`; 12 tests. GRAMMAR_DIAGRAM beats render via the existing deck/`VisualMemoryCard`. |
 | Visual learning cycle RECOGNIZE→…→RETRIEVE | VERIFIED (pilot) | Diagrams, transformations, color roles green in screenshots/frames. |
 
 ## 19 Discussion engine / 20 Situational simulation
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Argumentation competence set; multi-perspective topics | PARTIAL | `DiscussionEngine` provides curated topics and argument moves and is wired in `SpeakHomeScreen`; full competence coverage and learner-outcome validation remain open. |
+| Argumentation competence set; multi-perspective topics | PARTIAL | `DiscussionEngine` provides curated topics and argument moves and is wired in `SpeakHomeScreen`; full competence coverage and learner-outcome validation remain open. **28 Nov 2026 eight-track audit:** Discussion is the thinnest track — no own visual, progression, or feedback. All 8 tracks PARTIAL; none meets its spec outright. |
 | Scenario structure with dynamic characters | PARTIAL | `SimulationEngine` provides curated scenarios/turn scripts; AI generation has curated fallback. Dynamic adaptation and full device interaction are not yet verified. |
 
 ## 21 Visual learning system
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Visual formats incl. diagrams/transformations | VERIFIED (pilot) | See §18. |
+| Visual formats incl. diagrams/transformations | VERIFIED (pilot) | See §18. **28 Nov 2026:** full visual-learning library landed (`ui.components.visuallearning`: GrammarDiagrams, SentenceBuilder, VocabularyMaps, ReadingStructure, ListeningSupport, WritingStructure, SpeakingScaffold; 60 tests) + generator stamping + `VisualSessionBeat` rendering (commits `3f4e0650`, `023b18ba`, `50effa6b`, `9e1eaeb9`). CI is the arbiter; no rendered-screen inspection in this workspace. |
 | One concept per visual, editorial quality | PARTIAL (26 Nov structural sweep) | All 46 repo decks have three ordered teaching steps, six context transforms, a prompted micro-check, a clause puzzle and a before/diagnosis/after transformation. A blank visual prompt was fixed and a structural test added. The global conceptual, linguistic and rendered-screen quality bar is not teacher/device signed off. |
 
 ## 22 AI coach
@@ -407,14 +457,14 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Dark palette #101214 / #D5FF55 etc. | VERIFIED | Obsidian/editorial-white/lime system in use; frames inspected. |
 | Light palette | DESCOPED | Owner decision 25 Nov restores dark-only; §47.13 is descoped. The 24 Nov implementation note is historical, not the current requirement. |
 | Typography Manrope/Inter + serif | PARTIAL | Spectral serif in use; UI family mapping NOT ASSESSED. |
-| Spacing/radius/shadow/icon/button/card/animation tokens | PARTIAL | Design system exists; token audit not done. |
+| Spacing/radius/shadow/icon/button/card/animation tokens | PARTIAL | Design system exists; token audit not done. **28 Nov 2026 design-system audit:** `AppShapes` (12/18/24/30dp) was dead — zero references outside its definition; removed in `5f6bd501` (live shapes are `VibeVisualStyle` 8/12/16/22dp). Remaining inconsistencies found, not fixed: 17 literal corner radii (pills 99dp vs 999dp), 18 hard-coded colours outside theme, 9 ad-hoc font-size overrides. |
 
 ## 28 Theme system
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | 4 themes (Standard lime, Safran, Zinnober, Lagune), instant, persistent | IMPLEMENTED | Four dark accent themes share layout/typography/structure; ProfileScreen exposes accent selection. `ThemeSwitchDeviceTest` on 25 Nov selected Lagune and confirmed UI settling under 5s; persistence after relaunch and frame-level performance remain unverified. |
-| Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. |
-| Theme accessibility checks | PARTIAL | Contrast and color-blindness audits are documented; no app-specific reduced-motion option is provided. TalkBack order/labels, touch-target verification and large-font physical-device QA remain open. |
+| Token-driven accent everywhere; semantic colors distinct | PARTIAL | Accent tokens exist; audit pending. **28 Nov 2026:** Zinnober accent fails WCAG — pill ink 4.24:1, accent-as-text 4.46:1 on canvas / 3.99:1 on card; no ink colour passes on `#D64B45`, so no one-line token fix exists. DEFAULT/Lagune/Safran pass. Needs a design decision. |
+| Theme accessibility checks | PARTIAL | Contrast and color-blindness audits are documented; no app-specific reduced-motion option is provided. TalkBack order/labels, touch-target verification and large-font physical-device QA remain open. **28 Nov 2026:** `contentDescription = null` is 21×, not the 30× the audit claimed (7 image nulls genuine gaps, 14 icon nulls correct decorative use); story close button is 36dp (`StoryPlayerScreen.kt:181`); unguarded reduced-motion in `VoiceWaveformVisualizer.kt:91,176`. |
 
 ## 29 Screen-by-screen visuals
 | Requirement | Status | Evidence / note |
