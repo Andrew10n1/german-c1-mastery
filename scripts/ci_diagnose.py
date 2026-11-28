@@ -14,6 +14,7 @@ CLASSIFIERS = [
     ("runtime_or_crash", re.compile(r"fatal exception|fatal signal|exception in thread|androidruntime", re.I)),
     ("resource_or_memory", re.compile(r"outofmemory|java heap space|gc overhead limit|no space left on device", re.I)),
     ("lint", re.compile(r"lint.*(error|fatal)|issue:.*(error|fatal)", re.I)),
+    ("r8_or_minify", re.compile(r"missing class|minify\w*r8|\br8\b.*(error|failed|missing)|failed.*\br8\b", re.I)),
 ]
 
 def classify(log_text):

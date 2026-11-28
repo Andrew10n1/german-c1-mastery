@@ -15,6 +15,14 @@ class DiagnoseTests(unittest.TestCase):
     def test_unclassified_when_no_evidence(self):
         self.assertEqual(["unclassified"], diag.classify("Gradle task started"))
 
+    def test_classifies_r8_missing_classes(self):
+        log = "Missing classes detected while running R8: androidx.arch.core.executor.ArchTaskExecutor"
+        self.assertIn("r8_or_minify", diag.classify(log))
+
+    def test_classifies_minify_benchmark_task_failure(self):
+        log = "Task :macrobenchmark:minifyBenchmarkWithR8 FAILED"
+        self.assertIn("r8_or_minify", diag.classify(log))
+
     def test_reads_junit_failures_skips_and_counts(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "results.xml"
