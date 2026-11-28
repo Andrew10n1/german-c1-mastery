@@ -103,6 +103,9 @@ silently rewritten; add a dated reconciliation instead.
    `GeminiC1Service` generation and `WritingFeedbackEngine.parse`; tests green.
 5. **16-topic grammar coverage** — `GrammarTopicCoverageTest` checks all §18.1
    topics against map ids, unit grammar texts and visual module titles; green.
+6. **11 comprehension types** — `ComprehensionTypeCoverageTest` checks all §13.3
+   types occur in the reading/assessment corpus; green (representation, not
+   pedagogical sufficiency).
 
 ## 7. Honest conclusion
 
