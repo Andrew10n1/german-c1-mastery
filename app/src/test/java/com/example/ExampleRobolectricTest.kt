@@ -793,6 +793,17 @@ class ExampleRobolectricTest {
         assertTrue(nextStintDecision.selectedAction.isNotBlank())
         assertTrue(nextStintDecision.rationale.contains("bewertete Ergebnisse"))
         assertTrue(org.json.JSONArray(nextStintDecision.evidenceObservationIdsJson).length() > 0)
+        // §7.9 duration calibration (record-only): conclude must persist the
+        // observed elapsed time against the planned estimate in the
+        // controller-decision ledger. The session started moments before
+        // conclude ran, so elapsed rounds to 0 against the 25-min plan.
+        val calibration = dao.getControllerDecisionRecords().single {
+            it.decisionType == "SESSION_DURATION_CALIBRATION"
+        }
+        assertEquals("0/25", calibration.selectedAction)
+        val calibrationJson = org.json.JSONObject(calibration.metadataJson)
+        assertEquals(25, calibrationJson.getInt("plannedDurationMinutes"))
+        assertEquals(0, calibrationJson.getInt("elapsedDurationMinutes"))
     }
 
     @Test
