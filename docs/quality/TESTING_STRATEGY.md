@@ -3,6 +3,11 @@
 ## Test the user-visible outcome
 Prefer behavior tests that trace real flow: entry point → state/action → domain logic → callback/navigation → persistence or final outcome. A test that only instantiates a class, renders a screen, checks metadata, or verifies a mocked call may be useful but is not end-to-end proof.
 
+> **Reconciliation (28 Nov 2026):** the 27 Nov figures below are frozen at that
+> commit; on current `main` (`2f05ad5`) the unit suite was uncompilable until the
+> `ConnectivityMonitorTest` fix. See [full project audit](../qa/full-project-audit-2026-11-28.md)
+> for current verification status and known hanging UI tests.
+
 > **Current state (27 Nov 2026, evening):** `:app:testDebugUnitTest --rerun-tasks` on `main` @
 > `291f323` = 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped. Screenshot-workflow tests
 > are skipped by default and run with `BEAT_SCREENSHOTS=1` and the `RealContent*ShotTest` /

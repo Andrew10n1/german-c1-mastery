@@ -8,6 +8,12 @@ This folder is organized by the app's major product and engineering areas. Start
 - [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026; suite baseline 746 tests / 0 failures).
 - [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
 
+> **Reconciliation (28 Nov 2026):** the dated figures below are frozen at their
+> 27 Nov commit and are not current HEAD. For current status see
+> [full project audit 28 Nov 2026](qa/full-project-audit-2026-11-28.md). Current
+> `main` is `2f05ad5`; the unit suite was uncompilable on `main` until the
+> `ConnectivityMonitorTest` fix in that commit. Device verification remains pending.
+
 ## Current state (27 Nov 2026)
 
 Repo status: `main` @ `291f323`; the §47.7 Coach-hub and photography batch (DomainHeroes,
