@@ -784,13 +784,26 @@ object RepoBundleLoader {
         }
         return (0 until arr.length()).mapNotNull { i ->
             val q = arr.optJSONObject(i) ?: return@mapNotNull null
-            val opts = q.getJSONArray("options").toStringList()
+            val baseOpts = q.getJSONArray("options").toStringList().toMutableList()
             val correct = q.getInt("correctIndex")
-            require(correct in opts.indices) { "Media quiz correctIndex out of range." }
+            require(correct in baseOpts.indices) { "Media quiz correctIndex out of range." }
+            // Some authored media quizzes ship a single "model answer" option. Pad them
+            // with distinct distractors from the pool so the learner faces a real
+            // multiple-choice decision instead of a one-option trivial pass.
+            val answer = baseOpts.getOrElse(correct) { "" }
+            val used = baseOpts.map { it.trim().lowercase() }.toMutableSet()
+            val poolIter = distractorPool.asSequence()
+                .map(String::trim)
+                .filter(String::isNotEmpty)
+                .filter { used.add(it.lowercase()) }
+                .iterator()
+            while (baseOpts.size < 4 && poolIter.hasNext()) {
+                baseOpts.add(poolIter.next())
+            }
             MediaQuizQuestion(
                 question = q.getString("question"),
-                options = opts,
-                correctIndex = correct,
+                options = baseOpts,
+                correctIndex = baseOpts.indexOf(answer).coerceAtLeast(0),
                 explanation = q.optString("explanation", "")
             )
         }.map { it.shuffledOptions() }
