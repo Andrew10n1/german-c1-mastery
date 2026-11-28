@@ -41,6 +41,66 @@ The signature design ("Dark Editorial Intelligence"): a premium German learning 
 - Never hardcode hex colors, corner radii, fonts, or accent branches in screens; a token change in `Color.kt` must restyle the whole app.
 - Pillar accent colors (`pillarAccentColor`) remain a learning-content signal, not a theme; they tint session stages and progress markers only.
 
+## Token one-offs (28 Nov 2026)
+
+Live recount at HEAD `a1a4e36c` (Worker A, pre-device-pass code work, 28 Nov 2026).
+The token system from commit `674153fe` is complete; what remains below are
+deliberate one-offs, each justified at its call site with a dated comment —
+not un-tokenised oversights. No new token was added for them: each value is a
+single use (or a component's own default, or derived from its own geometry),
+and a token for it would be a one-use scale step.
+
+**Corner radii — 8 `RoundedCornerShape(N.dp)` sites, 12 literal `dp` arguments**
+(the `DsShape.pill` definition itself, `RoundedCornerShape(99.dp)`, is the
+canonical pill token, not a one-off):
+
+- `UiPolishPrimitives.kt:163` — `26.dp`, `LuxuryGlassSurface` parameter default; its own default shape, no scale step.
+- `DuInsights.kt:159,161` — `9.dp` (clip + border of the same stat cell); the cell's own radius.
+- `DuInsights.kt:258,268` — `5.dp` top-only, two chart-bar sites; tied to the bars.
+- `FocusStage.kt:157` — `1.dp`, near-square edge of a 40 dp bar.
+- `SourceInsightVisual.kt:84` — `4.dp`, half of the 8 dp dot; derived from its size.
+- `VisualStoryLearningComponents.kt:414-419` — `4.dp` square corners of a dialogue bubble's deliberate asymmetry (the 18.dp sides use `optionRadiusDp`).
+- `DesignSystem.kt:138` — `99.dp` is `DsShape.pill`, the token definition; see its KDoc for why 99dp is canonical.
+
+Parameter defaults that feed `RoundedCornerShape` are also justified in place
+(a `Dp`/`Int` parameter default cannot read the palette, so it cannot use a
+`VibeVisualStyle` field even where its value equals one): `TopicImage.kt:41`
+`14.dp` (= `chipRadiusDp`), `FocusImmersion.kt:466` `6.dp` (=
+`miniRadiusDp`), `DomainHeroes.kt:138` `10.dp` (= `tileRadiusDp`),
+`DsSkeleton.kt:37` `Int 8` (= `smallRadiusDp`), `StartupSkeleton.kt:50`
+`8.dp` (= `smallRadiusDp`), `PodcastTranscriptPlayer.kt:1846` `6.dp` (=
+`miniRadiusDp`). Per-bar call-site radii are justified the same way:
+`StartupSkeleton.kt:71,73` (`20.dp` / `16.dp`) and
+`PodcastTranscriptPlayer.kt:570` (`22.dp`, half of its 44.dp bar).
+
+Every other `RoundedCornerShape` call site uses a token
+(`palette.visualStyle.*RadiusDp`, `DsShape.pill`, `DsSpace.md`), a parameter,
+or a derived value (`height / 2`). Draw-scope `CornerRadius` px values are
+raw-pixel canvas geometry, not dp shape tokens, and stay as-is.
+
+**Font sizes — 9 sites, 9 literal `fontSize` arguments** outside the type scale
+in `ui/theme/Type.kt` (whose `fontSize` literals *are* the scale:
+`DsArticleTitle`, `DsReadingBody`, `DsReadingBodySmall`, `DsReadingBodyCompact`,
+`MonoTelemetryStyle`, `Typography`):
+
+- `VisualSessionBeat.kt:1203` — `DsReadingBody.copy(fontSize = 16.sp, lineHeight = 26.sp)`; single use, `DsReadingBody` is 17/28.
+- `VisualSessionBeat.kt:1644` — `DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp)`; matches `headlineMedium` except letterSpacing, left as an override rather than silently changing spacing.
+- `SpeakHomeScreen.kt:856,958` — `DsReadingBody.copy(fontSize = 15.sp)` (two sites); keeps `DsReadingBody`'s 28.sp line height, unlike `DsReadingBodyCompact` (15/24).
+- `ExploreScreen.kt:823` — `DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 32.sp)`; single use, no scale step.
+- `ExploreScreen.kt:996` — `DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp)`; single use.
+- `ExploreScreen.kt:1006` — `DsReadingBody.copy(fontSize = 14.sp, lineHeight = 20.sp)`; single use (`DsReadingBodySmall` is 14/22).
+- `DuInsights.kt:276` — `tnumLabel.copy(fontSize = 9.sp)`; tabular chart label, below `labelSmall` (10.5.sp).
+- `DomainHeroes.kt:113` — `if (compact) 8.sp else …`; compact image credit, below `labelSmall`.
+
+Token-relative derivations are not literals and need no comment: `ArticleReader`
+scales token sizes by `textScale`, `WordTapComponents` uses
+`DsReadingBody.fontSize * 0.9f`.
+
+Rule for future work: a new literal radius or font size needs either a token
+(`VibeVisualStyle` radius fields, `DsShape`, `DsReadingBody*` / `Typography`)
+or a dated `// No radius token (28 Nov 2026): …` / `// No type token (28 Nov 2026): …`
+comment at the site saying why no token fits.
+
 ## Visual learning and session elements
 
 Visual learning is implemented in reusable components and session beats, not only in the theme layer. Current component families include:

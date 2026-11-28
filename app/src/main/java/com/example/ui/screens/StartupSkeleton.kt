@@ -68,6 +68,7 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier) {
     ) {
         Bar(0.4f, 14.dp)
         Bar(0.75f, 32.dp)
+        // No radius token (28 Nov 2026): 20.dp / 16.dp are these bars' own radii (180.dp hero bar / 64.dp bars), not scale steps.
         Bar(1f, 180.dp, radius = 20.dp)
         repeat(3) {
             Bar(1f, 64.dp, radius = 16.dp)

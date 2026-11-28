@@ -567,6 +567,7 @@ fun PodcastPlayerCard(
                 ) {
                     SkeletonBar(0.55f, 18.dp)
                     SkeletonBar(1f, 6.dp)
+                    // No radius token (28 Nov 2026): 22.dp is half of this 44.dp bar (fully rounded), not a scale step.
                     SkeletonBar(1f, 44.dp, 22.dp)
                     Text(
                         text = "Folge wird geladen …",
