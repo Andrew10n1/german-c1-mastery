@@ -38,11 +38,13 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,6 +102,7 @@ import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -178,9 +181,17 @@ fun VideoLearningPlayer(
     var playerState by remember(decision.playbackUrl) {
         mutableStateOf(VideoPlayerState.forSource(decision.playbackUrl ?: "external"))
     }
-    var showFullscreen by remember { mutableStateOf(false) }
+    var showFullscreen by rememberSaveable { mutableStateOf(false) }
     var resumeOnStart by remember { mutableStateOf(false) }
     var restoredPositionMs by remember(decision.playbackUrl) { mutableStateOf(0L) }
+
+    // P2-11 (29 Nov 2026): the playhead ticks 5x/second while playing. It used
+    // to live on playerState, so every tick recomposed the whole player
+    // subtree (stage, caption, transcript strip, pills). It now lives here
+    // and is passed down as a State<Int> read only where the position is
+    // displayed; playerState.positionMs is updated only on seek / pause /
+    // restore / end (event-driven), so the outer composition stays quiet.
+    val playheadMs = remember { mutableIntStateOf(0) }
 
     LaunchedEffect(decision.playbackUrl, resourceKey) {
         restoredPositionMs = VideoPlaybackPrefs.read(dataStore, resourceKey)
@@ -198,14 +209,19 @@ fun VideoLearningPlayer(
                         Player.STATE_READY -> playerState = VideoPlayerState.withDuration(
                             playerState, duration.toInt().coerceAtLeast(0)
                         )
-                        Player.STATE_ENDED -> playerState = VideoPlayerState.onPause(playerState).copy(positionMs = 0)
+                        Player.STATE_ENDED -> {
+                            playerState = VideoPlayerState.onPause(playerState).copy(positionMs = 0)
+                            playheadMs.intValue = 0
+                        }
                         else -> Unit
                     }
                 }
 
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
                     playerState = if (isPlaying) VideoPlayerState.onPlay(playerState)
-                    else VideoPlayerState.onPause(playerState)
+                    else VideoPlayerState.onPause(playerState).copy(
+                        positionMs = currentPosition.toInt().coerceAtLeast(0)
+                    )
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
@@ -224,6 +240,7 @@ fun VideoLearningPlayer(
         if (player != null && restoredPositionMs > 0L && player.currentPosition <= 0L) {
             player.seekTo(restoredPositionMs)
             playerState = VideoPlayerState.seek(playerState, restoredPositionMs.toInt())
+            playheadMs.intValue = restoredPositionMs.toInt()
         }
     }
 
@@ -231,8 +248,8 @@ fun VideoLearningPlayer(
         var lastPersistedAt = SystemClock.elapsedRealtime()
         while (player != null && playerState.isPlaying) {
             val position = player.currentPosition.coerceAtLeast(0L)
-            if (position.toInt() != playerState.positionMs) {
-                playerState = playerState.copy(positionMs = position.toInt())
+            if (position.toInt() != playheadMs.intValue) {
+                playheadMs.intValue = position.toInt()
             }
             val now = SystemClock.elapsedRealtime()
             if (now - lastPersistedAt >= 2_000L) {
@@ -335,6 +352,7 @@ fun VideoLearningPlayer(
                     VideoStage(
                         player = player,
                         state = playerState,
+                        playheadMs = playheadMs,
                         title = title,
                         modifier = Modifier.fillMaxWidth(),
                         posterHero = posterHero,
@@ -343,17 +361,25 @@ fun VideoLearningPlayer(
                         onSeek = { ms ->
                             player.seekTo(ms.toLong())
                             playerState = VideoPlayerState.seek(playerState, ms)
+                            playheadMs.intValue = ms
                         },
                         onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
                         onCycleSpeed = {
                             val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
                             player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                            // B-P1-1 (29 Nov 2026): the label reads state.speedIndex,
+                            // so the state must advance with the player or the
+                            // button shows the old speed forever.
+                            playerState = playerState.copy(speedIndex = next)
                         },
                         onRetry = {
                             decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
                                 player.clearMediaItems()
                                 player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
                                 player.prepare()
+                                // P2-23 (29 Nov 2026): prepare() alone leaves the
+                                // player paused, so a retry read as "still broken".
+                                player.play()
                             }
                             playerState = VideoPlayerState.onRecovered(playerState)
                         },
@@ -370,6 +396,7 @@ fun VideoLearningPlayer(
                     ActiveCaption(
                         outcome = transcriptOutcome,
                         positionMs = playerState.positionMs,
+                        playheadMs = playheadMs,
                         onWordTapped = onWordTapped
                     )
                 }
@@ -392,10 +419,12 @@ fun VideoLearningPlayer(
             TranscriptStrip(
                 cues = served.study.transcript.cues,
                 positionMs = playerState.positionMs,
+                playheadMs = playheadMs,
                 canSeek = decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null,
                 onSeek = { ms ->
                     player?.seekTo(ms.toLong())
                     playerState = VideoPlayerState.seek(playerState, ms)
+                    playheadMs.intValue = ms
                 },
                 onWordTapped = onWordTapped
             )
@@ -426,6 +455,7 @@ fun VideoLearningPlayer(
                         VideoStage(
                             player = player,
                             state = playerState.copy(isFullscreen = true),
+                            playheadMs = playheadMs,
                             title = title,
                             modifier = Modifier.fillMaxWidth(),
                             posterHero = posterHero,
@@ -434,17 +464,25 @@ fun VideoLearningPlayer(
                             onSeek = { ms ->
                                 player.seekTo(ms.toLong())
                                 playerState = VideoPlayerState.seek(playerState, ms)
+                                playheadMs.intValue = ms
                             },
                             onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
                             onCycleSpeed = {
                                 val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
                                 player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                                // B-P1-1 (29 Nov 2026): the label reads state.speedIndex,
+                                // so the state must advance with the player or the
+                                // button shows the old speed forever.
+                                playerState = playerState.copy(speedIndex = next)
                             },
                             onRetry = {
                                 decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
                                     player.clearMediaItems()
                                     player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
                                     player.prepare()
+                                    // P2-23 (29 Nov 2026): prepare() alone leaves the
+                                    // player paused, so a retry read as "still broken".
+                                    player.play()
                                 }
                                 playerState = VideoPlayerState.onRecovered(playerState)
                             },
@@ -462,6 +500,7 @@ fun VideoLearningPlayer(
                         ActiveCaption(
                             outcome = transcriptOutcome,
                             positionMs = playerState.positionMs,
+                            playheadMs = playheadMs,
                             onWordTapped = onWordTapped
                         )
                     } else {
@@ -575,6 +614,7 @@ private fun VideoFallbackCover(
 private fun VideoStage(
     player: ExoPlayer,
     state: VideoPlayerState,
+    playheadMs: State<Int>? = null,
     title: String,
     modifier: Modifier = Modifier,
     posterHero: DomainHero? = null,
@@ -597,7 +637,7 @@ private fun VideoStage(
     }
     // The publisher stream carries no artwork metadata, so the topic photograph holds
     // the frame until real pixels arrive and hands over the moment playback starts.
-    val playing = state.isPlaying || state.positionMs > 0
+    val playing = state.isPlaying || (playheadMs?.value ?: state.positionMs) > 0
     val posterAlpha by animateFloatAsState(
         targetValue = if (playing) 0f else 1f,
         animationSpec = if (reducedMotion) snap() else tween(durationMillis = 280),
@@ -690,6 +730,7 @@ private fun VideoStage(
         ) {
             VideoOverlayControls(
                 state = state,
+                playheadMs = playheadMs,
                 playing = playing,
                 title = title,
                 sourceLine = posterCredit ?: posterHero?.credit,
@@ -775,6 +816,7 @@ private fun VideoPosterFrame(
 @Composable
 internal fun VideoOverlayControls(
     state: VideoPlayerState,
+    playheadMs: State<Int>? = null,
     playing: Boolean,
     /** Quiet on-frame title; blank hides the title row (source-compatible default). */
     title: String = "",
@@ -790,6 +832,9 @@ internal fun VideoOverlayControls(
     modifier: Modifier = Modifier
 ) {
     val speedLabel = formatSpeedLabel(VideoPlayerState.speedAt(state.speedIndex))
+    // P2-11: the ticking playhead is read here (seek bar / time label) and
+    // nowhere else in the overlay, so only this subtree recomposes per tick.
+    val positionMs = playheadMs?.value ?: state.positionMs
     Box(modifier = modifier.fillMaxSize()) {
         // Quiet title + source, on the frame and auto-hiding with the rest
         // of the overlay (§3.4): present, never competing with the picture.
@@ -878,7 +923,7 @@ internal fun VideoOverlayControls(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Slider(
-                    value = state.positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
+                    value = positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
                     onValueChange = { target ->
                         onControlsInteracted()
                         onSeek(target.toInt().coerceIn(0, state.durationMs))
@@ -896,7 +941,7 @@ internal fun VideoOverlayControls(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "${formatVideoTime(state.positionMs)} / ${formatVideoTime(state.durationMs)}",
+                        text = "${formatVideoTime(positionMs)} / ${formatVideoTime(state.durationMs)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
                         maxLines = 1,
@@ -987,23 +1032,31 @@ private fun VideoOverlayTextButton(
     }
 }
 
-/** "1×" / "0.75×" / "1.25×" — the old row showed "Tempo 1.0×". */
-private fun formatSpeedLabel(speed: Float): String =
-    if (speed == speed.toInt().toFloat()) "${speed.toInt()}×" else "$speed×"
+/**
+ * Speed label for the German UI, shared with the podcast player (P2-25,
+ * 29 Nov 2026): one formatter, one locale, no drift between players.
+ * German decimal comma ("0,75×", "1,25×"); whole speeds stay short ("1×").
+ */
+internal fun formatSpeedLabel(speed: Float): String {
+    val text = "%.2f".format(java.util.Locale.GERMANY, speed).trimEnd('0').trimEnd(',')
+    return "${text}×"
+}
 
 private fun formatVideoTime(ms: Int): String {
     val seconds = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(seconds / 60, seconds % 60)
+    return "%d:%02d".format(java.util.Locale.US, seconds / 60, seconds % 60)
 }
 
 @Composable
 private fun ActiveCaption(
     outcome: VideoTranscriptIngestion.StudyOutcome?,
     positionMs: Int,
+    playheadMs: State<Int>? = null,
     onWordTapped: (String, String) -> Unit
 ) {
     val served = outcome as? VideoTranscriptIngestion.StudyOutcome.Served ?: return
-    val cue = served.study.transcript.cues.firstOrNull { activeCue(it.startMs, it.endMs, positionMs) } ?: return
+    val position = playheadMs?.value ?: positionMs
+    val cue = served.study.transcript.cues.firstOrNull { activeCue(it.startMs, it.endMs, position) } ?: return
     val palette = LocalVibePalette.current
     Box(
         modifier = Modifier
@@ -1023,6 +1076,7 @@ private fun ActiveCaption(
 private fun TranscriptStrip(
     cues: List<PublishedTranscriptCue>,
     positionMs: Int,
+    playheadMs: State<Int>? = null,
     canSeek: Boolean,
     onSeek: (Int) -> Unit,
     onWordTapped: (String, String) -> Unit
@@ -1035,13 +1089,16 @@ private fun TranscriptStrip(
             color = palette.primaryAccent
         )
         cues.forEach { cue ->
-            val active = activeCue(cue.startMs, cue.endMs, positionMs)
+            // B-P1-2 (29 Nov 2026): the cue Row used to be clickable for seek
+            // while the word text inside it also fired onWordTapped — one tap
+            // sought the video AND opened the word sheet. Seek now lives only
+            // on the timestamp (explicit affordance, as in the podcast
+            // transcript); tapping a word only looks the word up.
+            // P2-11: the active cue reads the ticking playhead here.
+            val active = activeCue(cue.startMs, cue.endMs, playheadMs?.value ?: positionMs)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = canSeek && cue.startMs != null) {
-                        cue.startMs?.let { onSeek(it.toInt()) }
-                    }
                     // No token exists for the active-cue tint (28 Nov 2026,
                     // worker A — reviewed, deliberately unchanged).
                     .background(if (active) Color(0x22212A1F) else Color.Transparent)
@@ -1049,11 +1106,20 @@ private fun TranscriptStrip(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 cue.startMs?.let { ms ->
-                    Text(
-                        formatVideoTime(ms.toInt()),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (active) palette.primaryAccent else palette.textSecondary
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clickable(enabled = canSeek) { onSeek(ms.toInt()) }
+                            .semantics {
+                                contentDescription = "Zu ${formatVideoTime(ms.toInt())} springen"
+                                role = Role.Button
+                            }
+                    ) {
+                        Text(
+                            formatVideoTime(ms.toInt()),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (active) palette.primaryAccent else palette.textSecondary
+                        )
+                    }
                 }
                 TappableGermanText(
                     text = cue.text,
@@ -1081,13 +1147,19 @@ private fun Context.isOffline(): Boolean {
  * Final playback writes must outlive the composable scope: onDispose is exactly
  * when rememberCoroutineScope is cancelled. Periodic checkpoints while playing
  * reduce the amount of progress that can be lost if the process is killed.
+ *
+ * P2-10 (29 Nov 2026): the writes run on one shared scope (SupervisorJob +
+ * IO) instead of a fresh `CoroutineScope(Dispatchers.IO)` per call — the old
+ * pattern leaked an uncancelled scope per persist.
  */
+private val videoPersistScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
 private fun persistVideoPosition(
     dataStore: androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>,
     resourceKey: String,
     positionMs: Long
 ) {
-    CoroutineScope(Dispatchers.IO).launch {
+    videoPersistScope.launch {
         try {
             VideoPlaybackPrefs.write(dataStore, resourceKey, positionMs)
         } catch (error: Exception) {
