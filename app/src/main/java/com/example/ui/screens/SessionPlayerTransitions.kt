@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
+import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.PilotSessionRetention
+import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSceneType
 import com.example.ui.sound.FocusStageSoundManager
 
@@ -48,4 +50,69 @@ object SessionPlayerTransitions {
         val resumeStage = pilotResumeStage?.coerceIn(1, PilotSessionRetention.STAGE_RECALL)
         return pilotInitialStage ?: resumeStage ?: if (hasVisualDeck) 0 else 1
     }
+
+    /**
+     * Hero sentence for the weakness-led session cover (29 Nov 2026,
+     * innovation run — recon `files/innovation/recon-opening-motion.md`
+     * §A2/A4.3). The lesson's real German sentence, never a generic
+     * greeting, in this priority:
+     * 1. grammar module: first slide's `microExampleDe`, then `germanSubtitle`
+     * 2. reading passage: first sentence of `passage.text`
+     * 3. listening mission: `listeningMissionDe`
+     * 4. cold-start fallback: `beat.title`, then `sessionObjectiveDe`.
+     * A beat whose type-specific payload is not loaded yet (cold start)
+     * falls through to the always-available title / objective.
+     */
+    fun coverHeroSentence(beat: DailySessionBeat, module: VisualLessonModule?): String {
+        module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
+        module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
+        beat.readingPassage?.text?.let { firstSentenceOf(it) }?.let { return it }
+        beat.authenticListeningMission?.listeningMissionDe?.takeIf { it.isNotBlank() }?.let { return it }
+        beat.title.takeIf { it.isNotBlank() }?.let { return it }
+        return beat.sessionObjectiveDe?.takeIf { it.isNotBlank() } ?: ""
+    }
+
+    /**
+     * First sentence of a passage text: up to and including the first
+     * sentence terminator (`.`, `!`, `?`) that ends a word boundary.
+     * A terminator that belongs to an abbreviation ("z.", "Dr.") does not
+     * end the sentence. Returns null when the text has no sentence
+     * terminator, so the caller falls through to the next hero candidate
+     * instead of showing a truncated fragment.
+     */
+    private fun firstSentenceOf(text: String): String? {
+        val trimmed = text.trim()
+        if (trimmed.isBlank()) return null
+        var searchFrom = 0
+        while (searchFrom < trimmed.length) {
+            val terminator = trimmed.indexOfAny(charArrayOf('.', '!', '?'), searchFrom)
+            if (terminator == -1) return null
+            val after = trimmed.getOrNull(terminator + 1)
+            val endsSentence = after == null || after.isWhitespace()
+            if (endsSentence && !isAbbreviationToken(trimmed, terminator)) {
+                return trimmed.substring(0, terminator + 1).trim()
+            }
+            searchFrom = terminator + 1
+        }
+        return null
+    }
+
+    /**
+     * Whether the terminator at [terminator] belongs to an abbreviation
+     * ("z.", "Dr.", "Nr.") rather than ending a sentence: the token ending
+     * there is a single letter or a known German abbreviation.
+     */
+    private fun isAbbreviationToken(text: String, terminator: Int): Boolean {
+        var start = terminator - 1
+        while (start >= 0 && text[start].isLetter()) start--
+        if (start == terminator - 1) return false // Follows a non-letter (e.g. a year) — a real end.
+        val token = text.substring(start + 1, terminator).lowercase()
+        return token.length <= 1 || token in GERMAN_ABBREVIATIONS
+    }
+
+    /** German abbreviations whose period never ends a sentence. */
+    private val GERMAN_ABBREVIATIONS = setOf(
+        "b", "bzw", "ca", "d", "dr", "etc", "evtl", "fr", "h", "hr",
+        "mio", "mrd", "nr", "prof", "s", "st", "u", "usw", "vgl", "z"
+    )
 }

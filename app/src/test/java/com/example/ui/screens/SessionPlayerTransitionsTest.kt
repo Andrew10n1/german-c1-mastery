@@ -1,6 +1,15 @@
 package com.example.ui.screens
 
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
+import com.example.domain.model.AuthenticListeningMission
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.ContextTrack
+import com.example.domain.model.VisualDiagramType
+import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSceneType
+import com.example.domain.model.VisualSlide
 import com.example.ui.sound.FocusStageSoundManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -34,4 +43,178 @@ class SessionPlayerTransitionsTest {
         assertEquals(1, SessionPlayerTransitions.resolvePilotStage(null, 0, true))
         assertEquals(2, SessionPlayerTransitions.resolvePilotStage(2, 5, true))
     }
+
+    // --- coverHeroSentence (29 Nov 2026, weakness-led session cover) ---
+
+    @Test fun `cover hero is the module first slide micro-example`() {
+        val beat = coverBeat(
+            passage = coverPassage("Erster Satz des Textes. Zweiter Satz folgt."),
+            mission = coverMission("Höre genau hin und notiere die Kernaussage.")
+        )
+        assertEquals(
+            "Die Reform hätte längst kommen müssen.",
+            SessionPlayerTransitions.coverHeroSentence(
+                beat,
+                coverModule(microExampleDe = "Die Reform hätte längst kommen müssen.")
+            )
+        )
+    }
+
+    @Test fun `cover hero falls back to the module german subtitle`() {
+        val beat = coverBeat()
+        assertEquals(
+            "Konjunktiv II: Wünsche und Hypothesen",
+            SessionPlayerTransitions.coverHeroSentence(
+                beat,
+                coverModule(microExampleDe = "  ", germanSubtitle = "Konjunktiv II: Wünsche und Hypothesen")
+            )
+        )
+    }
+
+    @Test fun `cover hero falls back to the module subtitle when the deck is empty`() {
+        val beat = coverBeat()
+        assertEquals(
+            "Konjunktiv II: Wünsche und Hypothesen",
+            SessionPlayerTransitions.coverHeroSentence(
+                beat,
+                coverModule(
+                    microExampleDe = "Die Reform hätte längst kommen müssen.",
+                    germanSubtitle = "Konjunktiv II: Wünsche und Hypothesen",
+                    slides = emptyList()
+                )
+            )
+        )
+    }
+
+    @Test fun `cover hero is the reading passage first sentence`() {
+        val beat = coverBeat(
+            passage = coverPassage("Die Energiewende verändert den Alltag. Danach wird es konkret.")
+        )
+        assertEquals(
+            "Die Energiewende verändert den Alltag.",
+            SessionPlayerTransitions.coverHeroSentence(beat, null)
+        )
+    }
+
+    @Test fun `cover hero does not cut the first sentence at an abbreviation`() {
+        val beat = coverBeat(
+            passage = coverPassage("Die Debatte, z. B. in den Medien, dreht sich um Klarheit. Weiter geht es um Tempo.")
+        )
+        assertEquals(
+            "Die Debatte, z. B. in den Medien, dreht sich um Klarheit.",
+            SessionPlayerTransitions.coverHeroSentence(beat, null)
+        )
+    }
+
+    @Test fun `cover hero is the listening mission without module or passage`() {
+        val beat = coverBeat(
+            mission = coverMission("Höre genau hin und notiere die Kernaussage.")
+        )
+        assertEquals(
+            "Höre genau hin und notiere die Kernaussage.",
+            SessionPlayerTransitions.coverHeroSentence(beat, null)
+        )
+    }
+
+    @Test fun `cover hero cold start falls back to the beat title`() {
+        val beat = coverBeat()
+        assertEquals(
+            "Leseverstehen: Die Energiewende",
+            SessionPlayerTransitions.coverHeroSentence(beat, null)
+        )
+    }
+
+    @Test fun `cover hero blank title falls back to the session objective`() {
+        val beat = coverBeat(title = "  ", objective = "Heute schärfst du dein Leseverstehen.")
+        assertEquals(
+            "Heute schärfst du dein Leseverstehen.",
+            SessionPlayerTransitions.coverHeroSentence(beat, null)
+        )
+    }
+
+    private fun coverBeat(
+        title: String = "Leseverstehen: Die Energiewende",
+        objective: String? = "Heute schärfst du dein Leseverstehen.",
+        passage: C1ReadingPassage? = null,
+        mission: AuthenticListeningMission? = null
+    ) = DailySessionBeat(
+        id = "beat-1",
+        sectorNumber = 1,
+        beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
+        title = title,
+        controllerReason = "Weil dein letzter Text hier hängen blieb.",
+        estimatedMinutes = 5,
+        targetPillar = C1Pillar.KONJUNKTIV,
+        sessionObjectiveDe = objective,
+        readingPassage = passage,
+        authenticListeningMission = mission
+    )
+
+    private fun coverModule(
+        microExampleDe: String = "Die Reform hätte längst kommen müssen.",
+        germanSubtitle: String = "Konjunktiv II: Wünsche und Hypothesen",
+        slides: List<VisualSlide>? = null
+    ) = VisualLessonModule(
+        id = "mod-1",
+        pillar = C1Pillar.KONJUNKTIV,
+        title = "Konjunktiv II",
+        germanSubtitle = germanSubtitle,
+        estimatedMinutes = 5,
+        keyVisualDiagram = VisualDiagramType.KONJUNKTIV_SPECTRUM,
+        slides = slides ?: listOf(
+            VisualSlide(
+                id = "slide-1",
+                pillar = C1Pillar.KONJUNKTIV,
+                slideIndex = 0,
+                totalSlides = 4,
+                headline = "Wunsch und Wirklichkeit",
+                subheadline = "Was wäre, wenn …",
+                diagramType = VisualDiagramType.KONJUNKTIV_SPECTRUM,
+                formulaBefore = "Es ist zu spät.",
+                formulaAfter = "Wäre es nicht zu spät, …",
+                highlightRule = "Konjunktiv II markiert das Irreale.",
+                keyInsight = "Hypothesen stehen im Konjunktiv II.",
+                microExampleDe = microExampleDe,
+                microExampleGloss = "The reform should have come long ago.",
+                commonTrap = "Indikativ statt Konjunktiv."
+            )
+        )
+    )
+
+    private fun coverPassage(text: String) = C1ReadingPassage(
+        id = "passage-1",
+        domain = "Gesellschaft",
+        textType = "Kommentar",
+        cefrLevel = "C1",
+        wordCount = 120,
+        source = "Quelle",
+        title = "Die Energiewende",
+        text = text,
+        comprehensionTasks = emptyList()
+    )
+
+    private fun coverMission(listeningMissionDe: String) = AuthenticListeningMission(
+        id = "mission-1",
+        title = "Hörmission",
+        sourceName = "Quelle",
+        sourceType = "Podcast",
+        podcastFeedId = "feed",
+        externalUrl = "https://example.invalid/episode",
+        audioUrl = "https://example.invalid/audio.mp3",
+        segmentStartSec = 0,
+        segmentEndSec = 60,
+        contextTrack = ContextTrack.GENERAL,
+        mappedPillar = C1Pillar.KONJUNKTIV,
+        difficulty = "C1",
+        goetheExamPartTag = "",
+        listeningMissionDe = listeningMissionDe,
+        keyCollocationsToCatch = emptyList(),
+        spokenFeaturesNoteDe = "",
+        comprehensionProbes = emptyList(),
+        speakingReactionPromptDe = "",
+        writingTransferPromptDe = "",
+        transcriptDe = "",
+        transcriptEn = "",
+        publishedAt = 0L
+    )
 }
