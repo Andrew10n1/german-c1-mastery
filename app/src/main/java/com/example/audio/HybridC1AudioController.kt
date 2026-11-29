@@ -49,7 +49,9 @@ class HybridC1AudioController(
         private set
     var engineBadge by mutableStateOf("Gemini 3.8 Studio Audio")
         private set
-    var playbackSpeed by mutableFloatStateOf(1.05f)
+    // B-P1-10 (29 Nov 2026): 1.05x matches no speed button — both UIs offer
+    // 1.0x. The default is the offered value.
+    var playbackSpeed by mutableFloatStateOf(1.0f)
         private set
     var positionMs by mutableIntStateOf(0)
         private set
@@ -64,8 +66,15 @@ class HybridC1AudioController(
 
     private var mediaPlayer: MediaPlayer? = null
     private var activeJob: Job? = null
+    // D-47 (29 Nov 2026): monotonic token of the most recent playback job.
+    // A cancelled job's catch/finally handlers run after the replacement job
+    // started — they must not clear the new job's isLoading/error state.
+    private var activeJobToken = 0
     private var progressJob: Job? = null
     private var pendingSeekMs: Int? = null
+    // D-14/D-51 (29 Nov 2026): the activeKey a queued seek belongs to. A seek
+    // queued for one episode must never be applied to another.
+    private var pendingSeekKey: String? = null
 
     private val cacheDir: File by lazy {
         File(context.cacheDir, "gemini_studio_wav").apply { mkdirs() }
@@ -83,6 +92,7 @@ class HybridC1AudioController(
         playbackSpeed = speed
         activeJob?.cancel()
         errorMessage = null
+        val token = ++activeJobToken
         activeJob = scope.launch {
             isLoading = true
             isPodcastStream = false
@@ -96,16 +106,20 @@ class HybridC1AudioController(
                 // surface it honestly instead of ending silently (same
                 // branch order as GeminiAIProvider / SentenceTranslation).
                 Log.e(TAG, "Dialogue audio generation timed out", timeout)
-                isPlaying = false
-                errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Dialogue audio generation failed", e)
-                isPlaying = false
-                errorMessage = "Studio-Audio nicht erreichbar (${e.localizedMessage ?: "Netzwerk oder Gemini API-Key prüfen"}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "Studio-Audio nicht erreichbar (${e.localizedMessage ?: "Netzwerk oder Gemini API-Key prüfen"}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
+                }
             } finally {
-                isLoading = false
+                if (token == activeJobToken) isLoading = false
             }
         }
     }
@@ -125,6 +139,7 @@ class HybridC1AudioController(
         playbackSpeed = speed
         activeJob?.cancel()
         errorMessage = null
+        val token = ++activeJobToken
         activeJob = scope.launch {
             isLoading = true
             isPodcastStream = false
@@ -138,16 +153,20 @@ class HybridC1AudioController(
                 // surface it honestly instead of ending silently (same
                 // branch order as GeminiAIProvider / SentenceTranslation).
                 Log.e(TAG, "Phrase audio generation timed out", timeout)
-                isPlaying = false
-                errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "Studio-Audio hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Phrase audio generation failed", e)
-                isPlaying = false
-                errorMessage = "Studio-Audio gerade nicht verfügbar (${e.localizedMessage ?: "Verbindung prüfen"})."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "Studio-Audio gerade nicht verfügbar (${e.localizedMessage ?: "Verbindung prüfen"})."
+                }
             } finally {
-                isLoading = false
+                if (token == activeJobToken) isLoading = false
             }
         }
     }
@@ -168,6 +187,7 @@ class HybridC1AudioController(
         }
         activeJob?.cancel()
         errorMessage = null
+        val token = ++activeJobToken
         activeJob = scope.launch {
             isLoading = true
             isPodcastStream = false
@@ -181,16 +201,20 @@ class HybridC1AudioController(
                 // surface it honestly instead of ending silently (same
                 // branch order as GeminiAIProvider / SentenceTranslation).
                 Log.e(TAG, "Mission transcript audio generation timed out", timeout)
-                isPlaying = false
-                errorMessage = "KI-Stimme hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "KI-Stimme hat zu lange gedauert. Verbindung prüfen und erneut versuchen."
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Mission transcript audio generation failed", e)
-                isPlaying = false
-                errorMessage = "KI-Stimme nicht verfügbar (${e.localizedMessage ?: "Netzwerk oder API-Key prüfen"})."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "KI-Stimme nicht verfügbar (${e.localizedMessage ?: "Netzwerk oder API-Key prüfen"})."
+                }
             } finally {
-                isLoading = false
+                if (token == activeJobToken) isLoading = false
             }
         }
     }
@@ -225,11 +249,16 @@ class HybridC1AudioController(
                     mp.start()
                 }
                 setOnCompletionListener { completedPlayer ->
-                    runCatching { completedPlayer.release() }
-                    if (mediaPlayer === completedPlayer) {
-                        mediaPlayer = null
-                        audioSessionId = 0
+                    // D-13 (29 Nov 2026): a stale completion (from a stopped or
+                    // replaced sequence) must not advance the sequence — only
+                    // the current player completes it.
+                    if (mediaPlayer !== completedPlayer) {
+                        runCatching { completedPlayer.release() }
+                        return@setOnCompletionListener
                     }
+                    runCatching { completedPlayer.release() }
+                    mediaPlayer = null
+                    audioSessionId = 0
                     index++
                     if (index < files.size) {
                         playNext()
@@ -276,6 +305,7 @@ class HybridC1AudioController(
         playbackSpeed = speed
         activeJob?.cancel()
         errorMessage = null
+        val token = ++activeJobToken
         activeJob = scope.launch {
             isLoading = true
             isPodcastStream = true
@@ -287,10 +317,12 @@ class HybridC1AudioController(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Podcast MP3 stream failed", e)
-                isPlaying = false
-                errorMessage = "Stream konnte nicht gestartet werden (${e.localizedMessage ?: "Verbindung prüfen"})."
+                if (token == activeJobToken) {
+                    isPlaying = false
+                    errorMessage = "Stream konnte nicht gestartet werden (${e.localizedMessage ?: "Verbindung prüfen"})."
+                }
             } finally {
-                isLoading = false
+                if (token == activeJobToken) isLoading = false
             }
         }
     }
@@ -335,14 +367,31 @@ class HybridC1AudioController(
         }
     }
 
-    /** Absolute seek, e.g. a tapped transcript cue. No-op without a prepared player. */
+    /** Absolute seek, e.g. a tapped transcript cue. */
     fun seekToMs(targetMs: Int) {
-        val mp = mediaPlayer ?: return
+        val mp = mediaPlayer
+        if (mp == null) {
+            // D-51 (29 Nov 2026): no player yet — queue the seek for the
+            // podcast stream being prepared instead of dropping it silently.
+            // Only for a podcast job: WAV playback never consumes a pending seek.
+            if (activeKey?.startsWith("pod_") == true) {
+                pendingSeekMs = targetMs.coerceAtLeast(0)
+                pendingSeekKey = activeKey
+            }
+            return
+        }
         runCatching {
-            val dur = mp.duration.takeIf { it > 0 } ?: return
-            val target = targetMs.coerceIn(0, dur)
-            mp.seekTo(target)
-            positionMs = target
+            val dur = mp.duration.takeIf { it > 0 }
+            if (dur == null) {
+                // D-51: player exists but duration is not known yet — queue
+                // the seek; the prepared listener applies it, bounded.
+                pendingSeekMs = targetMs.coerceAtLeast(0)
+                pendingSeekKey = activeKey
+            } else {
+                val target = targetMs.coerceIn(0, dur)
+                mp.seekTo(target)
+                positionMs = target
+            }
         }
     }
 
@@ -355,16 +404,30 @@ class HybridC1AudioController(
             return
         }
         pendingSeekMs = startAtMs
+        pendingSeekKey = key
         togglePodcastStream(episode, speed)
     }
 
     fun seekByMs(deltaMs: Int) {
-        val mp = mediaPlayer ?: return
+        val mp = mediaPlayer
+        if (mp == null) {
+            // D-51: queue for the podcast stream being prepared (see seekToMs).
+            if (activeKey?.startsWith("pod_") == true) {
+                pendingSeekMs = (positionMs + deltaMs).coerceAtLeast(0)
+                pendingSeekKey = activeKey
+            }
+            return
+        }
         runCatching {
-            val dur = mp.duration.takeIf { it > 0 } ?: return
-            val target = (mp.currentPosition + deltaMs).coerceIn(0, dur)
-            mp.seekTo(target)
-            positionMs = target
+            val dur = mp.duration.takeIf { it > 0 }
+            if (dur == null) {
+                pendingSeekMs = (positionMs + deltaMs).coerceAtLeast(0)
+                pendingSeekKey = activeKey
+            } else {
+                val target = (mp.currentPosition + deltaMs).coerceIn(0, dur)
+                mp.seekTo(target)
+                positionMs = target
+            }
         }
     }
 
@@ -372,13 +435,8 @@ class HybridC1AudioController(
         activeJob?.cancel()
         progressJob?.cancel()
         pendingSeekMs = null
-        runCatching {
-            mediaPlayer?.let { mp ->
-                if (mp.isPlaying) mp.stop()
-                mp.reset()
-                mp.release()
-            }
-        }
+        pendingSeekKey = null
+        mediaPlayer?.let { stopResetRelease(it) }
         mediaPlayer = null
         audioSessionId = 0
         isPlaying = false
@@ -393,8 +451,11 @@ class HybridC1AudioController(
 
     private suspend fun getOrGenerateMultiSpeakerWav(ex: PersonalizedExercise): File {
         val speakerNames = ex.transcriptTurns.map { it.speaker.trim() }.distinct()
-        val s1Name = speakerNames.getOrElse(0) { ex.speakers.getOrNull(0)?.name ?: "Sprecher 1" }
-        val s2Name = speakerNames.getOrElse(1) { ex.speakers.getOrNull(1)?.name ?: "Sprecher 2" }
+        // D-49 (29 Nov 2026): every distinct speaker gets its own voice slot
+        // (S1/S2/S3...). The old code collapsed every third and later speaker
+        // onto S2 — and onto the second voice. S2 remains only the fallback
+        // for a turn whose speaker is not in the map.
+        val speakerSlots = speakerNames.mapIndexed { index, name -> name to "S${index + 1}" }.toMap()
 
         val varietyNote = ex.audioRequirements.regionalVariety.ifBlank { "natürliches gesprochenes Deutsch" }
         val styleNote = ex.audioRequirements.deliveryStyle.ifBlank { "authentisches Tempo, spontane Intonation" }
@@ -402,26 +463,26 @@ class HybridC1AudioController(
             ex.transcriptTurns.map { turn ->
                 GeminiSpeechTurn(
                     text = turn.line.trim(),
-                    speaker = if (turn.speaker.trim() == s1Name) "S1" else "S2"
+                    speaker = speakerSlots[turn.speaker.trim()] ?: "S2"
                 )
             }
         } else {
             listOf(GeminiSpeechTurn(text = ex.transcript, speaker = "S1"))
         }
         val scriptLines = turns.joinToString("\n") { "${it.speaker}: ${it.text}" }
-        val cacheKey = sha256("multi_v2_${ex.id}_${scriptLines}")
-        val cachedFile = File(cacheDir, "$cacheKey.wav")
-        if (cachedFile.exists() && cachedFile.length() > 128L) {
-            return cachedFile
-        }
+        // Cache key bumped to multi_v3: the slot assignment changed, so a v2
+        // file would serve the old S2-collapsed audio.
+        val cacheKey = sha256("multi_v3_${ex.id}_${scriptLines}")
+        readCachedWav(cacheKey)?.let { return it }
 
-        val voice1 = pickVoiceForSpeaker(s1Name, isFirst = true)
-        val voice2 = pickVoiceForSpeaker(s2Name, isFirst = false)
+        val voices = speakerNames.mapIndexed { index, name ->
+            "S${index + 1}" to pickVoiceForSpeaker(name, isFirst = index == 0)
+        }.toMap()
 
         val audio = withTimeout(60_000L) {
             GeminiApiClient.generateSpeech(
                 turns = turns.map { it.copy(style = "$varietyNote, $styleNote") },
-                voices = mapOf("S1" to voice1, "S2" to voice2)
+                voices = voices
             )
         }
 
@@ -432,18 +493,12 @@ class HybridC1AudioController(
             WavPcmEncoder.wrapPcm16MonoToWav(audio.bytes, sampleRate = sr)
         }
 
-        withContext(Dispatchers.IO) {
-            cachedFile.writeBytes(wavBytes)
-        }
-        return cachedFile
+        return writeCachedWav(cacheKey, wavBytes)
     }
 
     private suspend fun getOrGenerateSingleVoiceWav(phrase: String, voice: String? = null): File {
         val cacheKey = sha256("single_v3_$phrase")
-        val cachedFile = File(cacheDir, "$cacheKey.wav")
-        if (cachedFile.exists() && cachedFile.length() > 128L) {
-            return cachedFile
-        }
+        readCachedWav(cacheKey)?.let { return it }
 
         val audio = withTimeout(45_000L) {
             GeminiApiClient.generateSpeech(
@@ -459,10 +514,7 @@ class HybridC1AudioController(
             WavPcmEncoder.wrapPcm16MonoToWav(audio.bytes, sampleRate = sr)
         }
 
-        withContext(Dispatchers.IO) {
-            cachedFile.writeBytes(wavBytes)
-        }
-        return cachedFile
+        return writeCachedWav(cacheKey, wavBytes)
     }
 
     private fun playLocalWavFile(file: File, speed: Float) {
@@ -532,12 +584,17 @@ class HybridC1AudioController(
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true
-                pendingSeekMs?.let { target ->
-                    val bounded = target.coerceIn(0, mp.duration.coerceAtLeast(0))
-                    runCatching { mp.seekTo(bounded) }
-                    this@HybridC1AudioController.positionMs = bounded
+                // D-14/D-51: apply a queued seek only if it belongs to this
+                // episode; a seek queued for a previous episode is dropped.
+                if (pendingSeekKey == activeKey) {
+                    pendingSeekMs?.let { target ->
+                        val bounded = target.coerceIn(0, mp.duration.coerceAtLeast(0))
+                        runCatching { mp.seekTo(bounded) }
+                        this@HybridC1AudioController.positionMs = bounded
+                    }
                 }
                 pendingSeekMs = null
+                pendingSeekKey = null
                 mp.start()
                 startProgressTicker()
             }
@@ -551,6 +608,10 @@ class HybridC1AudioController(
             }
             setOnErrorListener { failedPlayer, what, extra ->
                 Log.e(TAG, "Stream MP3 MediaPlayer error what=$what extra=$extra")
+                // D-14 (29 Nov 2026): a failed stream must not leave a queued
+                // seek for the next episode to pick up.
+                pendingSeekMs = null
+                pendingSeekKey = null
                 runCatching { failedPlayer.release() }
                 if (mediaPlayer === failedPlayer) {
                     mediaPlayer = null
@@ -587,15 +648,25 @@ class HybridC1AudioController(
 
     private fun cleanupPlayerOnly() {
         progressJob?.cancel()
-        runCatching {
-            mediaPlayer?.let { mp ->
-                if (mp.isPlaying) mp.stop()
-                mp.reset()
-                mp.release()
-            }
-        }
+        mediaPlayer?.let { stopResetRelease(it) }
         mediaPlayer = null
         audioSessionId = 0
+    }
+
+    /**
+     * D-48 (29 Nov 2026): stop, reset and release a player, guaranteeing
+     * release() even if stop() throws. The old single runCatching skipped
+     * reset()/release() on the first failure, leaking the player.
+     */
+    private fun stopResetRelease(mp: MediaPlayer) {
+        try {
+            if (mp.isPlaying) mp.stop()
+        } catch (e: Exception) {
+            Log.e(TAG, "MediaPlayer stop failed", e)
+        } finally {
+            runCatching { mp.reset() }
+            runCatching { mp.release() }
+        }
     }
 
     private fun pickVoiceForSpeaker(name: String, isFirst: Boolean): String {
@@ -618,9 +689,43 @@ class HybridC1AudioController(
         }
     }
 
-    private fun sha256(input: String): String {
-        val bytes = MessageDigest.getInstance("SHA-256").digest(input.toByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
+    /**
+     * D-50 (29 Nov 2026): a cached WAV is only trusted when its sidecar
+     * (`<key>.meta`, written with the file) matches — expected byte length AND
+     * SHA-256. The old size-only check (`length > 128`) accepted any truncated
+     * or corrupt file over 128 bytes. Entries without a sidecar, or with a
+     * mismatch, are treated as a miss and regenerated; a partial write (killed
+     * between the .wav and the .meta) can never be served.
+     */
+    private suspend fun readCachedWav(cacheKey: String): File? = withContext(Dispatchers.IO) {
+        val cachedFile = File(cacheDir, "$cacheKey.wav")
+        val metaFile = File(cacheDir, "$cacheKey.meta")
+        if (!cachedFile.exists() || !metaFile.exists()) return@withContext null
+        val meta = runCatching { metaFile.readText().trim() }.getOrNull() ?: return@withContext null
+        val parts = meta.split(" ")
+        val expectedLength = parts.getOrNull(0)?.toLongOrNull() ?: return@withContext null
+        val expectedHash = parts.getOrNull(1) ?: return@withContext null
+        if (cachedFile.length() != expectedLength) return@withContext null
+        val actualHash = runCatching { sha256(cachedFile.readBytes()) }.getOrNull()
+            ?: return@withContext null
+        if (actualHash != expectedHash) return@withContext null
+        cachedFile
+    }
+
+    private suspend fun writeCachedWav(cacheKey: String, wavBytes: ByteArray): File =
+        withContext(Dispatchers.IO) {
+            val cachedFile = File(cacheDir, "$cacheKey.wav")
+            val metaFile = File(cacheDir, "$cacheKey.meta")
+            cachedFile.writeBytes(wavBytes)
+            metaFile.writeText("${wavBytes.size} ${sha256(wavBytes)}")
+            cachedFile
+        }
+
+    private fun sha256(input: String): String = sha256(input.toByteArray())
+
+    private fun sha256(bytes: ByteArray): String {
+        val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
+        return digest.joinToString("") { "%02x".format(it) }
     }
 }
 
