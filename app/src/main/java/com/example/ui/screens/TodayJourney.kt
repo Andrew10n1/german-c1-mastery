@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -369,7 +370,9 @@ internal fun DurationSegments(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(44.dp)
+                    // (Bug scan A-04, 29 Nov 2026.) 44 dp was 4 dp under
+                    // the 48 dp touch-target directive.
+                    .heightIn(min = 48.dp)
                     .clip(DsShape.pill)
                     .background(if (on) palette.primaryAccent else palette.cardSurface)
                     .clickable { onSelect(minutes) }
