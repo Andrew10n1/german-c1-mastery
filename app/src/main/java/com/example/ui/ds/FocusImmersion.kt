@@ -545,21 +545,20 @@ fun DsSkeletonLine(
 ) {
     val palette = com.example.ui.theme.LocalVibePalette.current
     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val alpha = if (reducedMotion) {
-        0.4f
-    } else {
-        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
-        val pulse by transition.animateFloat(
-            initialValue = 0.25f,
-            targetValue = 0.5f,
-            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                animation = tween(durationMillis = 900),
-                repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
-            ),
-            label = "skeletonPulse"
-        )
-        pulse
-    }
+    // The transition is created unconditionally and only the animated value
+    // is gated: a remember below the reduced-motion branch would shift
+    // slots if the flag ever flipped at runtime (P2-5).
+    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
+    val pulse by transition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 0.5f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = tween(durationMillis = 900),
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "skeletonPulse"
+    )
+    val alpha = if (reducedMotion) 0.4f else pulse
     Box(
         modifier = modifier
             .fillMaxWidth(widthFraction.coerceIn(0.05f, 1f))

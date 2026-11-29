@@ -39,23 +39,23 @@ fun DsSkeletonBox(
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
     val base = palette.textSecondary.copy(alpha = 0.14f)
-    val pulse = if (reducedMotion) {
-        1f
-    } else {
-        val transition = rememberInfiniteTransition(label = "skeleton")
-        transition.animateFloat(
-            initialValue = 0.6f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(
-                    durationMillis = 900,
-                    easing = LinearEasing
-                ),
-                repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+    // The transition is created unconditionally and only the animated value
+    // is gated: a remember below the reduced-motion branch would shift
+    // slots if the flag ever flipped at runtime (P2-5).
+    val transition = rememberInfiniteTransition(label = "skeleton")
+    val pulseAlpha by transition.animateFloat(
+        initialValue = 0.6f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(
+                durationMillis = 900,
+                easing = LinearEasing
             ),
-            label = "skeletonPulse"
-        ).value
-    }
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "skeletonPulse"
+    )
+    val pulse = if (reducedMotion) 1f else pulseAlpha
     Box(
         modifier
             .clip(RoundedCornerShape(radiusDp.dp))
