@@ -78,31 +78,46 @@ import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.tactilePressScale
 
 /**
- * German C1 Mastery design system ("Editorial Intelligence" direction).
+ * German C1 Mastery design system — governing art direction (user, 29 Nov 2026):
+ * the app is THREE things at once — an editorial language publication, a
+ * modern learning instrument, and an immersive media product. Deep ink, never
+ * flat black; asymmetric editorial composition, never equal-sized card grids;
+ * large expressive serif headlines (Spectral) + precise sans UI (Plus Jakarta
+ * Sans); German as the visual centerpiece; large cinematic crops; restrained,
+ * meaningful accents — one stage-amber signal (DsMood.PRIMARY, hero / CTA
+ * only); quiet navigation; variable density.
  *
- * One design for the whole app: a premium German learning magazine crossed
- * with an intelligent coach. Obsidian canvas, graphite cards, editorial-white
- * type, one stage-amber signal color used with restraint (DsMood.PRIMARY, hero,
- * CTA only). Article surfaces read in Spectral serif (DsArticleTitle /
- * DsReadingBody in ui/theme/Type.kt); app chrome stays sans.
- * (29 Nov 2026, lane E: this header previously said "acid-lime" and "Playfair
- * serif" — corrected to the shipped system, amber #E8A33D + Spectral. The
- * spec's lime / Literata ratification is inventory gap G10 and still an
- * owner decision; this edit decides nothing, it only stops the comment
- * contradicting the code.)
+ * Fixed rules — typography scale, spacing, elevation, interaction states,
+ * iconography, accessibility — live here and do not vary per screen. Flexible
+ * rules — hero height, image placement, density, composition, number of
+ * visual elements, layout direction, media treatment — vary per content type:
+ * an article, a grammar lesson, a podcast and a speaking session must NOT
+ * have identical layouts because they share components. Consistency without
+ * uniformity.
+ *
+ * Cards ONLY when content genuinely requires separation. No decorative
+ * gradients or glow without a purpose; no generic card-based dashboards; no
+ * large heading followed by multiple identical rounded boxes; no statistics
+ * that do not inform the learner's next action; no gamification competing
+ * with the educational content. Every screen must pass five tests: art
+ * direction, learning purpose, hierarchy, originality, execution — a dark
+ * background + nice type + rounded containers does NOT pass.
+ *
+ * (29 Nov 2026, lane E: this header replaces the old "one focal hero per
+ * screen, compact cards, tight vertical rhythm, detail behind taps" density
+ * principle, which prescribed the uniformity the new direction removes. The
+ * repo-specific redesign directive at
+ * docs/design/redesign-directive-2026-11-29.md governs the per-screen
+ * redesign; this header records the direction it must follow. The shipped
+ * system is amber #E8A33D + Spectral; the spec's lime / Literata
+ * ratification is inventory gap G10 and still an owner decision.)
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
  * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / Zinnober / Lagune / Safran)
- * swap the accent only; layout, typography, navigation and component
- * structure stay identical across themes (master spec §28.2).
- * Screens compose these primitives; they do not invent local styling.
- *
- * Density principle (from first user review): glanceable over exhaustive.
- * One focal hero per screen, 1-2 lines max per text block (truncate with
- * ellipsis, never paragraphs), compact cards, tight vertical rhythm. Detail
- * belongs behind taps, not on the first screen.
- *
- * Reference implementation: DailyPlanNavigatorScreen (Tagesplan).
+ * swap the accent only — a theme change never re-lays-out a screen; layout
+ * varies by content type, not by theme (master spec §28.2).
+ * Screens compose these primitives for the FIXED rules and compose their own
+ * layout for the FLEXIBLE ones.
  */
 
 // ---------------------------------------------------------------------------
@@ -180,7 +195,13 @@ val DsKickerStyle: TextStyle
 
 /**
  * Full-screen scaffold: ambient vibe glow backdrop + vertically scrolling,
- * width-capped content column. Every screen starts here.
+ * width-capped content column. The DEFAULT scaffold for uniform flows — not
+ * a mandate. Editorial and immersive surfaces (article reader, audio, video,
+ * speaking) compose their own asymmetric, full-bleed layout instead of
+ * forcing every screen through this one column: under the governing art
+ * direction (see the file header) layouts vary by content type, and this
+ * scaffold is one composition among several, not the shape of the app.
+ * (29 Nov 2026, lane E.)
  */
 @Composable
 fun DsScreen(
