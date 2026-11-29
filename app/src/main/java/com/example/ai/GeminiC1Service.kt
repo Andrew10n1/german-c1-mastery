@@ -149,6 +149,18 @@ class GeminiC1Service(
     private val injectedJsonClient: AdaptiveGeminiJsonClient? = adaptiveJsonClient
 
     /**
+     * D-29 (29 Nov 2026): bounded in-memory cache for generated domain content,
+     * keyed by the full generation inputs. `getOrGenerateDomainContent` used to
+     * regenerate on every call even for identical inputs. Access-ordered with a
+     * 16-entry cap, so memory stays bounded; generation itself is never done
+     * while holding the lock (see the method).
+     */
+    private val domainContentCache = object : LinkedHashMap<String, DomainSpecificContent>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, DomainSpecificContent>): Boolean =
+            size > 16
+    }
+
+    /**
      * JSON client for one [AiTask], sharing the single orchestrator (D-02):
      * each method is usage-tracked under its own task id, runs its task's
      * model tier, and cacheable tasks can hit the orchestrator cache — instead
@@ -1431,6 +1443,75 @@ class GeminiC1Service(
         }
     }
 
+    /** D-27: parsed WAV header (sample rate, channels, bytes/sample, data size). */
+    private data class WavHeader(
+        val sampleRate: Int,
+        val channels: Int,
+        val bytesPerSample: Int,
+        val dataSize: Long
+    )
+
+    /**
+     * D-27 (29 Nov 2026): parses the RIFF/WAVE header instead of assuming a
+     * 44-byte header and 16 kHz mono 16-bit audio. Walks the subchunks so a
+     * header with extra chunks is still read correctly; non-PCM audio is
+     * rejected explicitly (its duration math would be wrong).
+     */
+    private fun parseWavHeader(bytes: ByteArray): WavHeader {
+        fun ascii(offset: Int): String = String(bytes, offset, 4, Charsets.US_ASCII)
+        fun u16(offset: Int): Int =
+            (bytes[offset].toInt() and 0xFF) or ((bytes[offset + 1].toInt() and 0xFF) shl 8)
+        fun u32(offset: Int): Long =
+            (u16(offset).toLong() and 0xFFFF) or ((u16(offset + 2).toLong() and 0xFFFF) shl 16)
+        require(bytes.size >= 44) { "Audio is too short to be a WAV file." }
+        require(ascii(0) == "RIFF" && ascii(8) == "WAVE") { "Audio is not a WAV file." }
+        var offset = 12
+        var sampleRate = 0
+        var channels = 0
+        var bytesPerSample = 0
+        var dataSize: Long? = null
+        while (offset + 8 <= bytes.size) {
+            val chunkId = ascii(offset)
+            val chunkSize = u32(offset + 4).toInt()
+            if (chunkSize < 0) throw IllegalStateException("WAV chunk size is corrupt.")
+            when (chunkId) {
+                "fmt " -> {
+                    require(chunkSize >= 16) { "WAV fmt chunk is truncated." }
+                    val audioFormat = u16(offset + 8)
+                    require(audioFormat == 1) {
+                        "Pronunciation assessment requires PCM WAV audio (format $audioFormat)."
+                    }
+                    channels = u16(offset + 10)
+                    sampleRate = u32(offset + 12).toInt()
+                    val bitsPerSample = u16(offset + 22)
+                    require(bitsPerSample in setOf(8, 16, 24, 32)) {
+                        "Unsupported WAV bit depth: $bitsPerSample."
+                    }
+                    bytesPerSample = bitsPerSample / 8
+                }
+                "data" -> {
+                    dataSize = u32(offset + 4)
+                    break
+                }
+                else -> {
+                    // Any other chunk must fit inside the file; the data chunk is
+                    // handled above and never advanced past.
+                    require(offset + 8L + chunkSize <= bytes.size) {
+                        "WAV chunk '$chunkId' runs past the end of the file."
+                    }
+                }
+            }
+            // Chunks are word-aligned: odd sizes are padded by one byte.
+            offset += 8 + chunkSize + (chunkSize and 1)
+        }
+        val data = requireNotNull(dataSize) { "WAV file has no data chunk." }
+        require(sampleRate > 0 && channels > 0 && bytesPerSample > 0 && data > 0) {
+            "WAV header is incomplete (sampleRate=$sampleRate, channels=$channels, " +
+                "bytesPerSample=$bytesPerSample, dataSize=$data)."
+        }
+        return WavHeader(sampleRate, channels, bytesPerSample, data)
+    }
+
     suspend fun evaluateGermanPronunciationAudio(
         wavBytes: ByteArray,
         spokenTranscript: String,
@@ -1469,7 +1550,11 @@ class GeminiC1Service(
             val flagged = (0 until minOf(flaggedArr.length(), 4)).map { requiredStringFromArray(flaggedArr, it) }
             val alignmentArray = obj.getJSONArray("phonemeAlignments")
             if (alignmentArray.length() == 0) throw IllegalStateException("Pronunciation response has no model-estimated timed phoneme segments.")
-            val audioDurationMs = ((wavBytes.size - 44L).coerceAtLeast(0L) * 1000L / (16_000L * 2L)).toInt()
+            // D-27: duration from the parsed WAV header, not from a fixed 44-byte
+            // header + 16 kHz mono 16-bit assumption.
+            val wavHeader = parseWavHeader(wavBytes)
+            val audioDurationMs = ((wavHeader.dataSize * 1000L) /
+                (wavHeader.sampleRate.toLong() * wavHeader.channels * wavHeader.bytesPerSample)).toInt()
             val transcriptWords = spokenTranscript.split(Regex("\\s+")).map { it.trim(',', '.', '!', '?', ';', ':') }
             val alignments = (0 until alignmentArray.length()).map { index ->
                 val item = alignmentArray.getJSONObject(index)
@@ -1767,7 +1852,11 @@ class GeminiC1Service(
                 contextTrack = contextTrack,
                 difficultyTier = difficultyTier,
                 generatedAt = System.currentTimeMillis(),
-                qualityScore = 0.85f // Base quality; could be calibrated from gate results
+                qualityScore = domainQualityScore(
+                    slideGate.report.checks,
+                    vocabGate.report.checks,
+                    reviewedProbes.mapNotNull { it.qualityGateChecksJson }
+                )
             )
         )
     } catch (e: TimeoutCancellationException) {
@@ -1781,6 +1870,40 @@ class GeminiC1Service(
     }
 
     /**
+     * D-29: the quality score is the fraction of passed gate checks across the
+     * slide gate, the vocab gate and every reviewed probe's drill-gate checks —
+     * not a hardcoded constant. A gate that failed never reaches this point
+     * (it throws above), so the score reflects how cleanly the content passed.
+     */
+    private fun domainQualityScore(
+        slideChecks: Map<String, Boolean>,
+        vocabChecks: Map<String, Boolean>,
+        probeChecksJson: List<String>
+    ): Float {
+        var passed = 0
+        var total = 0
+        fun add(checks: Map<String, Boolean>) {
+            passed += checks.count { it.value }
+            total += checks.size
+        }
+        add(slideChecks)
+        add(vocabChecks)
+        for (checksJson in probeChecksJson) {
+            runCatching {
+                val obj = JSONObject(checksJson)
+                val keys = obj.keys()
+                while (keys.hasNext()) {
+                    total++
+                    if (obj.optBoolean(keys.next())) passed++
+                }
+            }
+        }
+        // Both gates always emit checks and at least one probe is reviewed, so
+        // total == 0 is unreachable in practice; 0.5f is a neutral fallback.
+        return if (total == 0) 0.5f else passed.toFloat() / total.toFloat()
+    }
+
+    /**
      * Checks if domain-specific content exists for a pillar/domain combo, generates if missing.
      * Returns cached or newly generated content.
      */
@@ -1791,14 +1914,24 @@ class GeminiC1Service(
         contextTrack: String = "GENERAL",
         difficultyTier: Int = 2
     ): Result<DomainSpecificContent> {
-        // In a full implementation, this would check a local cache/database first
-        // For now, always generate fresh (could be optimized with caching layer)
+        // D-29: identical inputs now hit the bounded in-memory cache instead of
+        // regenerating (an AI call + three gate passes) on every invocation.
+        // The slow generation runs outside the lock; the cache write re-checks
+        // nothing — a duplicate generation only overwrites with equal content.
+        val cacheKey = listOf(
+            domain.id, targetPillar.id, contextTrack, difficultyTier.toString(), diagnosticBriefing
+        ).joinToString("|")
+        synchronized(domainContentCache) { domainContentCache[cacheKey] }?.let {
+            return Result.success(it)
+        }
         return generateDomainSpecificContent(
             diagnosticBriefing = diagnosticBriefing,
             domain = domain,
             targetPillar = targetPillar,
             contextTrack = contextTrack,
             difficultyTier = difficultyTier
-        )
+        ).onSuccess { content ->
+            synchronized(domainContentCache) { domainContentCache[cacheKey] = content }
+        }
     }
 }
