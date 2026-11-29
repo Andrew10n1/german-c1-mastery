@@ -30,6 +30,12 @@ import com.example.ui.theme.LocalVibePalette
  * ViewModel capabilities — AI custom drills (`generateAdaptiveAiDrills` +
  * the arena answer flow), the Socratic tutor stream (`askSocraticCoach`),
  * and visible recording errors — behind one learner-facing panel.
+ *
+ * 29 Nov 2026 (lane D): the visual-pass DsScreen change passed
+ * `modifier = modifier` to [DsScreen] without declaring a `modifier`
+ * parameter, so the file did not compile at HEAD `a7ac5317` (unresolved
+ * reference `:50`). The parameter is now declared (defaulted, so the
+ * existing call site is unaffected).
  */
 @Composable
 fun AiTrainingScreen(
@@ -42,6 +48,7 @@ fun AiTrainingScreen(
     onSubmitArenaAnswer: () -> Unit,
     onAdvanceArena: () -> Unit,
     onExit: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val palette = LocalVibePalette.current
     // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure,
