@@ -388,8 +388,10 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
             )
             Spacer(Modifier.height(DsSpace.md))
         } else {
-            // No photo for this domain: deterministic generated scene as the hero.
-            com.example.ui.components.GeneratedSceneCanvas(
+            // No photo for this domain: licensed photo if lane 5 supplied
+            // one for this passage, otherwise visual silence (a 1dp rule)
+            // — never a generated stand-in scene (lane 7, 29 Nov 2026).
+            com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
                 accent = palette.primaryAccent,
                 ground = palette.cardSurface
@@ -504,8 +506,10 @@ private fun PassageReader(
                 color = palette.textSecondary
             )
         } ?: run {
-            // No photo for this domain: deterministic generated scene as the reader hero.
-            com.example.ui.components.GeneratedSceneCanvas(
+            // No photo for this domain: licensed photo if lane 5 supplied
+            // one for this passage, otherwise visual silence (a 1dp rule)
+            // — never a generated stand-in scene (lane 7, 29 Nov 2026).
+            com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
                 accent = palette.primaryAccent,
                 ground = palette.cardSurface
