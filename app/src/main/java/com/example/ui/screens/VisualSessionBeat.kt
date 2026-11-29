@@ -115,6 +115,7 @@ import com.example.ui.components.ReadingContext
 import com.example.ui.components.SentenceBuilder
 import com.example.ui.components.UnitVisualLearningExperience
 import com.example.ui.components.visuallearning.ArgumentMap
+import com.example.ui.components.visuallearning.CollocationPartnerChoice
 import com.example.ui.components.visuallearning.CollocationWeb
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.GrammarVisualChoice
@@ -126,6 +127,7 @@ import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WordFormation
 import com.example.ui.components.visuallearning.WritingStructureCard
 import com.example.ui.components.visuallearning.argumentMapForPassage
+import com.example.ui.components.visuallearning.collocationPartnerTaskFor
 import com.example.ui.components.visuallearning.collocationWebFor
 import com.example.ui.components.visuallearning.decompositionIsComplete
 import com.example.ui.components.visuallearning.discussionMapFromTopic
@@ -347,7 +349,13 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEMORY -> {
-                        renderVisualMemoryBeat(beat, pillarColor, onRateSrsCard, audioController, onAssessVocabulary) {
+                        renderVisualMemoryBeat(
+                            beat, pillarColor, onRateSrsCard, audioController,
+                            onAssessVocabulary,
+                            allCards = C1CurriculumRepository.getInstance(
+                                androidx.compose.ui.platform.LocalContext.current.applicationContext
+                            ).getAllVocabCards()
+                        ) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -1393,12 +1401,15 @@ private fun renderVisualStoryBeat(
 }
 
 @Composable
-private fun renderVisualMemoryBeat(
+// internal (29 Nov 2026, Partnerwahl): testable like renderVisualLessonBeat
+// — the wiring test calls this directly with fixture cards.
+internal fun renderVisualMemoryBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onRateCard: (C1VocabCard, Int) -> Unit,
     audioController: HybridC1AudioController?,
     onAssessVocabulary: (C1VocabCard, String, String, (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit) -> Unit,
+    allCards: List<C1VocabCard> = emptyList(),
     onComplete: () -> Unit
 ) {
     // Imprint-style mini-deck: every queued card for this pillar, one card
@@ -1528,6 +1539,21 @@ private fun renderVisualMemoryBeat(
                 val webNodes = collocationWebFor(headword, deckCards)
                 if (webNodes.isNotEmpty()) {
                     CollocationWeb(headword = headword, nodes = webNodes)
+                }
+                // Partnerwahl (29 Nov 2026, innovation run): the collocation
+                // partner choice for the card on stage — the learner completes
+                // the dictionary-form frame from four real bank words, then
+                // sees the attested sentence as evidence. Renders only when
+                // the card decomposes cleanly (602/750 bank entries); when
+                // the task is null, nothing renders and the beat is exactly
+                // the current UI. The choice writes nothing to SRS.
+                collocationPartnerTaskFor(entry.card, allCards)?.let { task ->
+                    CollocationPartnerChoice(
+                        task = task,
+                        audioController = audioController,
+                        isDue = entry.isDue,
+                        retrievabilityPercent = entry.retrievabilityPercent
+                    )
                 }
                 val formation = wordFormationFor(headword)
                 if (decompositionIsComplete(formation)) {

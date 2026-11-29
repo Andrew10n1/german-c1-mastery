@@ -6,10 +6,14 @@ import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.PrioritizedSrsCard
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.VisualSupportKind
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1VocabCard
+import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.C1ReadingPassage
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Rule
@@ -32,6 +36,10 @@ import org.robolectric.annotation.Config
  * ("Fiktives Verwaltungsschreiben") — paragraphs 0, 3, 5, 8, 10 and 13,
  * as in `GrammarVisualSelectionTest`, which documents the attested
  * markers (5 blocks, 4 links: deshalb / allerdings / deshalb / dagegen).
+ *
+ * Plus Partnerwahl wiring tests (29 Nov 2026, innovation run): a
+ * SEMANTIC_MAP memory beat renders the partner choice for a decomposable
+ * card, and renders no choice when the card does not decompose cleanly.
  *
  * NOT run here: no JDK/SDK in this workspace. CI is the arbiter.
  */
@@ -107,5 +115,135 @@ class VisualSessionBeatTest {
 
         compose.onNodeWithTag("pilot_reading_text").assertIsDisplayed()
         compose.onNodeWithTag("konnektoren_map").assertDoesNotExist()
+    }
+
+    // --- Partnerwahl wiring (29 Nov 2026, innovation run) ---
+    //
+    // The memory beat reads/writes DraftPrefs (DataStore) on composition
+    // (seenAt); if Robolectric's DataStore misbehaves here, CI will show
+    // it — the assertions below are about the wiring, not the store.
+    // Fixtures are VERBATIM bank entries (see CollocationPartnerTaskTest);
+    // every card is built with C1Pillar.NOMEN_VERB, which is what the
+    // runtime produces for all bank cards (parseVocabCards fallback).
+
+    private fun vocabCard(
+        id: String,
+        expression: String,
+        meaningEn: String,
+        exampleDe: String,
+        register: String,
+        trapWarning: String = ""
+    ) = C1VocabCard(
+        id = id, pillar = C1Pillar.NOMEN_VERB, expression = expression,
+        grammarTag = "", register = register, meaningEn = meaningEn,
+        exampleDe = exampleDe, trapWarning = trapWarning,
+        visualHint = "", diagramType = VisualDiagramType.COLLOCATION_NETWORK
+    )
+
+    /** Small real-bank pool: enough same-form partners for a task. */
+    private val partnerPool = listOf(
+        vocabCard(
+            "col_bild_001", "eine Untersuchung durchführen",
+            "to conduct an investigation/study",
+            "Das Institut führte eine Untersuchung zur Lesekompetenz durch.",
+            "Goethe C1 / Bildung & Wissenschaft"
+        ),
+        vocabCard(
+            "col_bild_002", "Kritik üben",
+            "to voice criticism",
+            "Die Opposition übte scharfe Kritik an der Bildungsreform.",
+            "Goethe C1 / Bildung & Wissenschaft",
+            "Nicht ‚Kritik machen‘ – immer üben."
+        ),
+        vocabCard(
+            "col_arb_005", "eine Entscheidung treffen",
+            "to make a decision",
+            "Der Vorstand traf eine einstimmige Entscheidung.",
+            "Goethe C1 / Arbeit & Wirtschaft",
+            "Entscheidung treffen; ‚eine Wahl treffen‘, aber ‚einen Entschluss fassen‘."
+        ),
+        vocabCard(
+            "col_med_069", "eine Anfrage stellen",
+            "to submit a request",
+            "Über das Kontaktformular lassen sich Anfragen stellen.",
+            "Goethe C1 / Medien & Technik"
+        ),
+        vocabCard(
+            "col_bild_016", "einen Beitrag leisten",
+            "to make a contribution",
+            "Die Weiterbildung leistet einen wichtigen Beitrag zur Chancengleichheit.",
+            "Goethe C1 / Bildung & Wissenschaft",
+            "Beitrag leisten, nicht ‚geben‘."
+        ),
+        vocabCard(
+            "col_bild_046", "in Einklang bringen",
+            "to reconcile, bring into accord",
+            "Die Universität brachte Forschung und Lehre in Einklang.",
+            "Goethe C1 / Bildung & Wissenschaft"
+        )
+    )
+
+    private fun memoryBeat(card: C1VocabCard) = DailySessionBeat(
+        id = "beat_memory", sectorNumber = 1,
+        beatType = DailyBeatType.SRS_VOCAB_BURST,
+        title = "Wortschatz", controllerReason = "Test",
+        estimatedMinutes = 10, targetPillar = C1Pillar.NOMEN_VERB,
+        visualSupport = VisualSupportKind.SEMANTIC_MAP,
+        srsCards = listOf(
+            PrioritizedSrsCard(
+                card = card, state = null, isDue = true,
+                retrievabilityPercent = 62, roiScore = 0f,
+                priorityScore = 0f, controllerTag = "test"
+            )
+        )
+    )
+
+    @Test
+    fun semanticMapMemoryBeat_rendersPartnerwahlForDecomposableCard() {
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualMemoryBeat(
+                    beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
+                    pillarColor = Color(0xFFE8A33D),
+                    onRateCard = { _, _ -> },
+                    audioController = null,
+                    onAssessVocabulary = { _, _, _, _ -> },
+                    allCards = partnerPool,
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("collocation_partner_choice").assertIsDisplayed()
+        compose.onNodeWithText("Fällig · Abruf 62%").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_partner_frame").assertIsDisplayed()
+    }
+
+    @Test
+    fun semanticMapMemoryBeat_noPartnerwahlWhenCardDoesNotDecompose() {
+        // "von Dauer sein" (col_bild_048, VERB_ADVERB in the bank) has no
+        // clean partner — the beat renders exactly as before, no choice.
+        val card = vocabCard(
+            "col_bild_048", "von Dauer sein", "to be lasting",
+            "Nur verankerte Lesestrategien sind von Dauer.",
+            "Goethe C1 / Bildung & Wissenschaft"
+        )
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualMemoryBeat(
+                    beat = memoryBeat(card),
+                    pillarColor = Color(0xFFE8A33D),
+                    onRateCard = { _, _ -> },
+                    audioController = null,
+                    onAssessVocabulary = { _, _, _, _ -> },
+                    allCards = partnerPool + card,
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("collocation_partner_choice").assertDoesNotExist()
     }
 }
