@@ -178,6 +178,8 @@ fun ProfileScreen(
         lastSeenLearnerProfile = learnerProfile
     }
     var confirmDeleteData by remember { mutableStateOf(false) }
+    // 29 Nov 2026 (AI-report): in-app report for AI-generated content (Play).
+    var showAiReportDialog by remember { mutableStateOf(false) }
     // 29 Nov 2026 (§09, move 11 — progressively revealed archive): the
     // archive opens with the journey (ProgressionCard) and the saved
     // words (SavedWordsCard); the collection and the settings reveal in
@@ -837,7 +839,7 @@ fun ProfileScreen(
             DsCard {
                 DsSectionHeader(title = "Rechtliches")
                 Text(
-                    text = "Datenschutzerklärung, Impressum, Nutzungsbedingungen und Bildnachweise.",
+                    text = "Datenschutzerklärung, Impressum, Nutzungsbedingungen und Bildnachweise. Hier kannst du auch unangemessene KI-Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -845,6 +847,11 @@ fun ProfileScreen(
                 DsGhostAction(text = "Impressum", onClick = { onOpenLegal("imprint") })
                 DsGhostAction(text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
                 DsGhostAction(text = "Bildnachweise", onClick = { onOpenLegal("credits") })
+                DsGhostAction(text = "KI-Inhalte melden", onClick = { showAiReportDialog = true })
+            }
+
+            if (showAiReportDialog) {
+                AiContentReportDialog(onDismiss = { showAiReportDialog = false })
             }
 
             DsCard {

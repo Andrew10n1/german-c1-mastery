@@ -105,6 +105,8 @@ object ContentPrefs {
     val COACH_FEEDBACK_REQUESTS = stringPreferencesKey("coach_feedback_requests_v1")
     /** Encoded last AI Coach Debrief, so it survives app restarts. */
     val LAST_COACH_DEBRIEF = stringPreferencesKey("coach_last_debrief_v1")
+    /** Encoded history of in-app reports for AI-generated content (Play requirement), newest last. */
+    val AI_CONTENT_REPORTS = stringPreferencesKey("ai_content_reports_v1")
 }
 
 object CommanderPrefs {
