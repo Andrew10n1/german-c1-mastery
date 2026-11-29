@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -832,7 +834,7 @@ private fun DiagramWordChip(
         }
     }
     val chipModifier = Modifier
-        .alpha(if (dimmed) 0.35f else 1f)
+        .alpha(if (dimmed) 0.75f else 1f)
         .testTag(testTag)
         .semantics {
             contentDescription = "${word.text}, Rolle: ${word.role.labelDe}" +
@@ -899,6 +901,7 @@ private fun TogglePill(label: String, selected: Boolean, onClick: () -> Unit, te
         onClick = onClick,
         modifier = Modifier
             .testTag(testTag)
+            .heightIn(min = 48.dp)
             .semantics {
                 contentDescription = label
                 stateDescription = if (selected) "ausgewählt" else "nicht ausgewählt"
@@ -960,6 +963,7 @@ private fun RevealStepper(
             if (current > 0) {
                 Surface(
                     onClick = { onStep(current - 1) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     shape = DsShape.pill,
                     color = palette.elevatedSurface,
                     border = BorderStroke(1.dp, palette.borderStroke)
@@ -975,6 +979,7 @@ private fun RevealStepper(
             if (current < steps.lastIndex) {
                 Surface(
                     onClick = { onStep(current + 1) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     shape = DsShape.pill,
                     color = palette.primaryAccent.copy(alpha = 0.18f),
                     border = BorderStroke(1.dp, palette.primaryAccent)
@@ -1040,9 +1045,9 @@ fun KonjunktivIiFork(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var branch by remember { mutableStateOf(KonjunktivBranch.REALITY) }
-    var isolated by remember { mutableStateOf<ForkPart?>(null) }
-    var revealed by remember { mutableStateOf(0) }
+    var branch by rememberSaveable { mutableStateOf(KonjunktivBranch.REALITY) }
+    var isolated by rememberSaveable { mutableStateOf<ForkPart?>(null) }
+    var revealed by rememberSaveable { mutableStateOf(0) }
     val steps = listOf(
         "Die Wirklichkeit: Was ist?",
         "Die Gabelung: Was wäre, wenn …?",
@@ -1080,7 +1085,7 @@ fun KonjunktivIiFork(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .alpha(if (branch == KonjunktivBranch.HYPOTHETICAL) 0.45f else 1f),
+                    .alpha(if (branch == KonjunktivBranch.HYPOTHETICAL) 0.75f else 1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
@@ -1110,7 +1115,7 @@ fun KonjunktivIiFork(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .alpha(if (branch == KonjunktivBranch.REALITY) 0.45f else 1f),
+                        .alpha(if (branch == KonjunktivBranch.REALITY) 0.75f else 1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
@@ -1195,7 +1200,7 @@ private fun ForkBlock(
     Surface(
         onClick = onClick,
         modifier = modifier
-            .alpha(if (dimmed) 0.35f else 1f)
+            .alpha(if (dimmed) 0.75f else 1f)
             .testTag(testTag)
             .semantics {
                 contentDescription = "$label: $text" + if (isolated) ", isoliert" else ""
@@ -1263,14 +1268,17 @@ fun VerbToEndDiagram(
 ) {
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
-    var revealed by remember { mutableStateOf(0) }
-    var isolatedIndex by remember { mutableStateOf<Int?>(null) }
+    var revealed by rememberSaveable { mutableStateOf(0) }
+    // The isolation index belongs to one clause only: keying it on the clause
+    // switch clears it when the learner moves main -> subordinate (B-P1-11),
+    // so it can never dim the wrong word in the other clause.
+    val subordinateShown = revealed >= 1
+    var isolatedIndex by rememberSaveable(subordinateShown) { mutableStateOf<Int?>(null) }
     val steps = listOf(
         "Der Hauptsatz: Das Verb steht an zweiter Stelle.",
         "Die Konjunktion erscheint — das Verb wandert ans Ende.",
         "Die Regel: Im Nebensatz steht das finite Verb am Satzende."
     )
-    val subordinateShown = revealed >= 1
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -1460,8 +1468,13 @@ fun PrepositionMap(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var isolatedAxis by remember { mutableStateOf<PrepositionAxis?>(null) }
-    var selected by remember { mutableStateOf<PrepositionEntry?>(null) }
+    var isolatedAxis by rememberSaveable { mutableStateOf<PrepositionAxis?>(null) }
+    // The entry is saved as "preposition|axis" — a preposition alone is not
+    // unique across axes ("an" the place vs "an" the time are two entries).
+    var selectedKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected: PrepositionEntry? = selectedKey?.let { key ->
+        model.entries.firstOrNull { "${it.preposition}|${it.axis.name}" == key }
+    }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -1541,7 +1554,7 @@ fun PrepositionMap(
                             lane.forEach { entry ->
                                 val isSelected = selected == entry
                                 Surface(
-                                    onClick = { selected = if (isSelected) null else entry },
+                                    onClick = { selectedKey = if (isSelected) null else "${entry.preposition}|${entry.axis.name}" },
                                     shape = DsShape.pill,
                                     color = if (isSelected) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
                                     border = BorderStroke(
@@ -1550,6 +1563,7 @@ fun PrepositionMap(
                                     ),
                                     modifier = Modifier
                                         .testTag("preposition_chip_${entry.preposition}_${axis.name}")
+                                        .heightIn(min = 48.dp)
                                         .semantics {
                                             contentDescription = "Präposition ${entry.preposition}, Achse: ${axis.labelDe}"
                                             stateDescription = if (isSelected) "ausgewählt" else "nicht ausgewählt"
@@ -1638,8 +1652,10 @@ fun PassivFocusShift(
 ) {
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
-    var passive by remember { mutableStateOf(false) }
-    var isolatedIndex by remember { mutableStateOf<Int?>(null) }
+    var passive by rememberSaveable { mutableStateOf(false) }
+    // Keyed on the sentence switch (B-P1-11): the index belongs to one
+    // sentence only, so switching active <-> passive clears the isolation.
+    var isolatedIndex by rememberSaveable(passive) { mutableStateOf<Int?>(null) }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -1693,7 +1709,7 @@ fun PassivFocusShift(
                                 // The agent drops out — shown struck through, never silently deleted.
                                 Surface(
                                     modifier = Modifier
-                                        .alpha(if (dimmed) 0.35f else 0.6f)
+                                        .alpha(0.75f)
                                         .testTag("passiv_agent_$index")
                                         .semantics { contentDescription = "Agens ${word.text}, fällt im Passiv weg" },
                                     shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
@@ -1779,7 +1795,7 @@ fun NominalisierungMorph(
 ) {
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
-    var nominalised by remember { mutableStateOf(false) }
+    var nominalised by rememberSaveable { mutableStateOf(false) }
     // Marker position on the register scale: 0 = spoken, 1 = written/formal.
     val markerFraction by animateFloatAsState(
         targetValue = if (nominalised) 1f else 0f,
@@ -1932,9 +1948,14 @@ fun KonnektorenArgumentMap(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var selectedLink by remember { mutableStateOf<ArgumentLink?>(null) }
     val blockIds = model.blocks.map { it.id }.toSet()
     val validLinks = model.links.filter { it.fromId in blockIds && it.toId in blockIds }
+    // The link is saved as "fromId|toId" and resolved against the valid links,
+    // so a stale key simply deselects instead of restoring a broken link.
+    var selectedLinkKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedLink: ArgumentLink? = selectedLinkKey?.let { key ->
+        validLinks.firstOrNull { "${it.fromId}|${it.toId}" == key }
+    }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -1978,7 +1999,7 @@ fun KonnektorenArgumentMap(
                         ArgumentLinkRow(
                             link = link,
                             selected = selectedLink == link,
-                            onClick = { selectedLink = if (selectedLink == link) null else link }
+                            onClick = { selectedLinkKey = if (selectedLink == link) null else "${link.fromId}|${link.toId}" }
                         )
                     }
                 }
@@ -2015,7 +2036,7 @@ private fun ArgumentBlockCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .alpha(if (dimmed) 0.35f else 1f),
+            .alpha(if (dimmed) 0.75f else 1f),
         shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
         color = if (highlighted) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
         border = BorderStroke(
@@ -2123,7 +2144,7 @@ fun StructuralErrorDiagram(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var isolatedSide by remember { mutableStateOf<String?>(null) }
+    var isolatedSide by rememberSaveable { mutableStateOf<String?>(null) }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -2263,7 +2284,7 @@ private fun StructuralErrorWord(
         }
     }
     val chipModifier = Modifier
-        .alpha(if (dimmed && !differing) 0.35f else 1f)
+        .alpha(if (dimmed && !differing) 0.75f else 1f)
         .testTag(testTag)
         .semantics {
             contentDescription = "${word.text}, Rolle: ${word.role.labelDe}" +
