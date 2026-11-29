@@ -98,6 +98,7 @@ fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
 @Composable
 fun C1RadarChart(
     snapshots: List<PillarDiagnosticSnapshot>,
+    hasMeasuredMastery: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -163,9 +164,15 @@ fun C1RadarChart(
                     )
                 }
 
+                // A pillar plots only on real evaluated data: session attempts,
+                // or a completed placement (hasMeasuredMastery — the placement
+                // writes measured mastery but leaves attemptsCount at 0, so
+                // attempts alone would hide real data). Day-1 seeded priors
+                // (attempts 0, uncalibrated) never plot. The ratio has no
+                // floor: a measured 3% plots at 3%, never inflated to 12%.
                 val assessedPoints = ordered.mapIndexedNotNull { i, snap ->
-                    if (snap == null || snap.attemptsCount == 0) return@mapIndexedNotNull null
-                    val ratio = (snap.mastery / 100f).coerceIn(0.12f, 1f)
+                    if (snap == null || (!hasMeasuredMastery && snap.attemptsCount == 0)) return@mapIndexedNotNull null
+                    val ratio = (snap.mastery / 100f).coerceIn(0f, 1f)
                     val angle = (-PI / 2.0 + i * (2 * PI / count)).toFloat()
                     i to Offset(
                         center.x + radius * ratio * cos(angle),
@@ -226,7 +233,8 @@ fun C1RadarChart(
             )
             ordered.forEachIndexed { i, snap ->
                 val (alignment, placement) = labelPlacements[i % labelPlacements.size]
-                RadarLabelBadge(snap, alignment, placement)
+                val assessed = snap != null && (hasMeasuredMastery || snap.attemptsCount > 0)
+                RadarLabelBadge(snap, assessed, alignment, placement)
             }
         }
     }
@@ -235,6 +243,7 @@ fun C1RadarChart(
 @Composable
 private fun RadarLabelBadge(
     snapshot: PillarDiagnosticSnapshot?,
+    assessed: Boolean,
     alignment: Alignment,
     modifier: Modifier = Modifier
 ) {
@@ -256,11 +265,11 @@ private fun RadarLabelBadge(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(if (snapshot.attemptsCount > 0) color else palette.textSecondary)
+                    .background(if (assessed) color else palette.textSecondary)
             )
             Text(
                 text = "${snapshot.pillar.shortLabel} ${
-                    if (snapshot.attemptsCount > 0) "${snapshot.mastery.roundToInt()}%" else "—"
+                    if (assessed) "${snapshot.mastery.roundToInt()}%" else "—"
                 }",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textPrimary

@@ -67,9 +67,11 @@ internal fun evidenceSummaryWithoutEstimate(summaryDe: String): String =
  * arcs, the decision-feed "Warum diese Empfehlung?" card (the evidence
  * report's own why answers the same question for today's focus), the goal
  * ring and the stat pills in the masthead, and the auroraWash on the
- * masthead (decorative gradient, §4.2). The radar chart is untouched:
- * "Deine Säulen", gated on pillarSnapshots.isNotEmpty(), exactly where
- * the visual pass put it.
+ * masthead (decorative gradient, §4.2). The radar chart is gated on real
+ * evaluated data (29 Nov 2026, graph lane): a completed placement or at
+ * least one pillar with session attempts — Day-1 priors alone no longer
+ * render an empty chart. "Deine Säulen" sits exactly where the visual
+ * pass put it.
  *
  * Signature stays stable for the paused screen-contract test. Parameters
  * that no longer render anything on this screen (learningObservations,
@@ -319,15 +321,27 @@ fun CoachHomeScreen(
         // Skill map (28 Nov 2026, visual pass, worker B): the six-pillar radar
         // from VisualInfographics.kt, fed by the live diagnostic snapshots
         // already carried by controlState — no new data pipeline, no signature
-        // change. Hidden until at least one pillar snapshot exists, so an
-        // empty grid never renders as a false profile. UNTOUCHED by the
-        // 29 Nov 2026 Heute redesign (W1): same position, same gating,
-        // same "Deine Säulen" header — it is a diagnostic instrument, not
-        // a dashboard widget.
-        if (controlState.pillarSnapshots.isNotEmpty()) {
+        // change. UNTOUCHED by the 29 Nov 2026 Heute redesign (W1): same
+        // position, same "Deine Säulen" header — it is a diagnostic
+        // instrument, not a dashboard widget.
+        //
+        // Gating (29 Nov 2026, graph lane): the radar renders ONLY on real
+        // evaluated data — a completed placement (controlState.calibrated)
+        // or at least one pillar with session attempts. Day-1 seeding
+        // writes all eight pillars with invented prior mastery (45–56%)
+        // and zero attempts, so the old gate (snapshots.isNotEmpty()) always
+        // passed and the home screen showed an empty octagon ringed with
+        // "—" badges — a graph of nothing, labelling verb pillars
+        // ("Verb+Adverb", "Funktionsverb") the learner never practised.
+        // Experience direction §01: no invented numbers. With no evaluated
+        // data the section is gone entirely, not an empty chart.
+        val hasEvaluatedData = controlState.calibrated ||
+            controlState.pillarSnapshots.any { it.attemptsCount > 0 }
+        if (hasEvaluatedData) {
             DsSectionHeader(title = "Deine Säulen")
             C1RadarChart(
                 snapshots = controlState.pillarSnapshots,
+                hasMeasuredMastery = controlState.calibrated,
                 modifier = Modifier.testTag("c1RadarChart")
             )
         }

@@ -83,6 +83,56 @@ class CoachHomeScreenTest {
     }
 
     @Test
+    fun hidesPillarRadarWhenSnapshotsAreUnmeasuredPriors() {
+        // Day-1 seeding: all eight pillars exist with prior mastery and zero
+        // attempts — the old gate (snapshots.isNotEmpty()) rendered an empty
+        // octagon ringed with "—" badges. No evaluated data, no graph.
+        val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
+            pillarSnapshot(pillar, mastery = 45f + index * 8f, attemptsCount = 0)
+        }
+
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = {},
+                    controlState = controlState(pillarSnapshots = snapshots, calibrated = false),
+                    learningObservations = emptyList(),
+                    onStartSession = {},
+                    onOpenProfile = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
+        compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
+    }
+
+    @Test
+    fun showsPillarRadarWhenCalibratedEvenWithoutAttempts() {
+        // A completed placement writes measured mastery but leaves
+        // attemptsCount at 0 — the radar must still render, with % labels.
+        val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
+            pillarSnapshot(pillar, mastery = 45f + index * 8f, attemptsCount = 0)
+        }
+
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = {},
+                    controlState = controlState(pillarSnapshots = snapshots, calibrated = true),
+                    learningObservations = emptyList(),
+                    onStartSession = {},
+                    onOpenProfile = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText("Deine Säulen").assertExists()
+        compose.onNodeWithTag("c1RadarChart").assertExists()
+        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
+    }
+
+    @Test
     fun hidesPillarRadarWhenNoSnapshots() {
         compose.setContent {
             GermanC1Theme {
@@ -100,7 +150,7 @@ class CoachHomeScreenTest {
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
     }
 
-    private fun pillarSnapshot(pillar: C1Pillar, mastery: Float) = PillarDiagnosticSnapshot(
+    private fun pillarSnapshot(pillar: C1Pillar, mastery: Float, attemptsCount: Int = 12) = PillarDiagnosticSnapshot(
         pillar = pillar,
         mastery = mastery,
         confidenceSigma = 8f,
@@ -110,14 +160,17 @@ class CoachHomeScreenTest {
         isParetoVital20 = false,
         urgencyScore = 20f,
         statusTag = PillarStatusTag.DEVELOPING,
-        attemptsCount = 12,
+        attemptsCount = attemptsCount,
         accuracyPercent = 70,
         visualSlidesCompleted = 0,
         unresolvedMistakesCount = 0,
         aiSlidesAddedCount = 0
     )
 
-    private fun controlState(pillarSnapshots: List<PillarDiagnosticSnapshot> = emptyList()) =
+    private fun controlState(
+        pillarSnapshots: List<PillarDiagnosticSnapshot> = emptyList(),
+        calibrated: Boolean = false
+    ) =
         MasterControlState(
         overallC1Index = 0f,
         cefrLevel = "",
@@ -126,7 +179,7 @@ class CoachHomeScreenTest {
         selectedContextTrack = ContextTrack.GENERAL,
         strategyMode = ControllerStrategyMode.BALANCED_GROWTH,
         cognitiveLoad = CognitiveLoadLevel.UNKNOWN,
-        calibrated = false,
+        calibrated = calibrated,
         paretoSummary = ParetoSummary(
             vitalPillars = emptyList(),
             vitalGainSharePercent = 0,
