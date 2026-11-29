@@ -794,7 +794,18 @@ fun ArticleReaderOverlay(
             onDismiss = onDismissWordSheet,
             sentenceTranslationState = sentenceTranslationState,
             onTranslateSentence = onTranslateSentence,
-            onSpeakWord = onSpeakWord
+            onSpeakWord = onSpeakWord,
+            // (Bug scan P2-18, 29 Nov 2026.) The sheet offers "Erneut
+            // versuchen" on a failed lookup when the call site supplies
+            // onRetry (Lane B). Re-run the lookup for the failed word
+            // in its sentence — the word comes from the Failed state
+            // itself, the sentence from the last tap (the two are
+            // always recorded together by onReaderWordTapped).
+            onRetry = (wordLookupState as? WordLookupUiState.Failed)?.let { failed ->
+                lastTappedSentence?.let { sentence ->
+                    { onReaderWordTapped(failed.word, sentence) }
+                }
+            }
         )
     }
 }
