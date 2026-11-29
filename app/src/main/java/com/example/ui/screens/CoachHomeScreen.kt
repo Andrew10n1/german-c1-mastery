@@ -82,18 +82,22 @@ fun CoachHomeScreen(
     // §7.9: flexible per-session duration; defaults to the curated plan length,
     // snapped to the nearest selectable option (15/25/35/45/60).
     val durationOptions = listOf(15, 25, 35, 45, 60)
-    var selectedMinutes by remember(totalMinutes) {
+    // (Bug scan A-10, 29 Nov 2026.) The choice was keyed on totalMinutes, so
+    // any queue refresh that changed the total silently reset the user's
+    // explicit pick back to the nearest option. Seeded once from the plan
+    // length; the user's pick is theirs until they change it.
+    var selectedMinutes by remember {
         mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
     }
-    val dateline = remember {
-        SimpleDateFormat("EEEE · d MMMM", Locale.GERMAN).format(Date())
-    }
-    val greeting = remember {
-        when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
-            in 5..10 -> "Guten Morgen."
-            in 11..17 -> "Guten Tag."
-            else -> "Guten Abend."
-        }
+    // (Bug scan A-11, 29 Nov 2026.) Dateline and greeting were frozen at
+    // first composition — an app open across midnight or an hour boundary
+    // kept showing yesterday's date and the wrong greeting. Both are cheap
+    // to compute, so they are read fresh on every composition.
+    val dateline = SimpleDateFormat("EEEE · d MMMM", Locale.GERMAN).format(Date())
+    val greeting = when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
+        in 5..10 -> "Guten Morgen."
+        in 11..17 -> "Guten Tag."
+        else -> "Guten Abend."
     }
     val directive = controlState.directive
 
