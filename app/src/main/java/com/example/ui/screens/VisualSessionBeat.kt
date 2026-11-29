@@ -161,7 +161,9 @@ import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.tactilePressScale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
@@ -1435,14 +1437,32 @@ internal fun renderVisualMemoryBeat(
     // review pending; every surfaced node names its entry id plus the
     // review-pending label (see VocabularySources.kt).
     val context = androidx.compose.ui.platform.LocalContext.current
-    val synonymAntonymPairs = remember(beat.id) {
-        runCatching {
-            context.assets.open("c1_synonym_antonym_bank.json").bufferedReader().use { it.readText() }
-        }.getOrNull()?.let { parseSynonymAntonymBank(it) }.orEmpty()
+    // (Bug scan A-01, 29 Nov 2026.) The bank JSON was read and parsed on the
+    // main thread inside remember during composition. The asset read now
+    // runs on Dispatchers.IO in a LaunchedEffect; only the pure parse stays
+    // in remember, so a missing or malformed bank still yields emptyList().
+    var synonymBankJson by remember(beat.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(beat.id) {
+        synonymBankJson = withContext(Dispatchers.IO) {
+            runCatching {
+                context.assets.open("c1_synonym_antonym_bank.json").bufferedReader().use { it.readText() }
+            }.getOrNull()
+        }
+    }
+    val synonymAntonymPairs = remember(beat.id, synonymBankJson) {
+        synonymBankJson?.let { parseSynonymAntonymBank(it) }.orEmpty()
     }
     var seenAt by remember(beat.id, cardIndex) { mutableStateOf(0L) }
+    // (Bug scan S-07, 29 Nov 2026.) productionMode used to be seeded once
+    // from the 0L seenAt default ("never seen") and never corrected when the
+    // real seenAt arrived — and the effect below then wrote a fresh "seen"
+    // timestamp from that stale mode, corrupting future scheduling. The
+    // remember is now keyed on seenAt so it re-seeds from the corrected
+    // eligibility, and nothing is written until seenAt has actually loaded.
+    var seenLoaded by remember(beat.id, cardIndex) { mutableStateOf(false) }
     LaunchedEffect(beat.id, cardIndex) {
         seenAt = DraftPrefs.readSeen(draftsDataStore, entry.card.id)
+        seenLoaded = true
     }
     val delayedEligible = remember(beat.id, cardIndex, seenAt) {
         com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
@@ -1450,9 +1470,9 @@ internal fun renderVisualMemoryBeat(
             entry.card.meaningEn, entry.card.expression, System.currentTimeMillis()
         )
     }
-    var productionMode by remember(beat.id, cardIndex) { mutableStateOf(delayedEligible) }
-    LaunchedEffect(entry.card.id, productionMode) {
-        if (!productionMode) DraftPrefs.writeSeen(draftsDataStore, entry.card.id, System.currentTimeMillis())
+    var productionMode by remember(beat.id, cardIndex, seenAt) { mutableStateOf(delayedEligible) }
+    LaunchedEffect(entry.card.id, productionMode, seenLoaded) {
+        if (seenLoaded && !productionMode) DraftPrefs.writeSeen(draftsDataStore, entry.card.id, System.currentTimeMillis())
     }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
