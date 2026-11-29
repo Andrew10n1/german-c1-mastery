@@ -561,7 +561,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 ## 31 Notifications
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| User-controlled notifications, quiet hours, no manipulation | IMPLEMENTED | 23 Nov implementation pass: `LearningReminderWorker` + `LearningReminderScheduler` (WorkManager periodic), enable/hour toggles, editable quiet-hours start/end in Profile, startup schedule reconcile, and a `POST_NOTIFICATIONS` settings gate before enabling. Copy is pressure-free ("Ohne Druck, in deinem Tempo"). Device delivery not yet verified. |
+| User-controlled notifications, quiet hours, no manipulation | IMPLEMENTED | 23 Nov implementation pass: `LearningReminderWorker` + `LearningReminderScheduler` (WorkManager periodic), enable/hour toggles, editable quiet-hours start/end in Profile, startup schedule reconcile, and a `POST_NOTIFICATIONS` settings gate before enabling. Copy is pressure-free ("Ohne Druck, in deinem Tempo"). Device delivery not yet verified. **29 Nov 2026 (bug-scan fix E-P1-3):** reminder deep link was dropped when the app was already running (extra read only in `onCreate`); `MainActivity.onNewIntent` now routes it into the `NavController` (`singleTop` declared in the manifest so the contract is explicit). Code read only — no compile/test/device; notification-tap delivery on a real device still unverified. Row status unchanged. |
 
 ## 32–35 Technology, architecture, session engine, data model
 | Requirement | Status | Evidence / note |

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bug-scan fix E-P2-12 (29 Nov 2026): cleartext policy was implicit
+     (platform default for targetSdk 36). Pin it explicitly: no cleartext
+     traffic anywhere; add per-domain <domain-config> entries here if a
+     cleartext host is ever needed, instead of flipping a global flag. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

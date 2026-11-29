@@ -1,6 +1,9 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
@@ -175,6 +178,17 @@ private val TopLevelRouteSet = setOf(
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    // Bug-scan fix E-P1-3 (29 Nov 2026): reminder deep links arrive via
+    // onNewIntent when the activity is already alive (singleTop); without
+    // this the open_destination extra was read only in onCreate and dropped.
+    private val pendingOpenDestination = MutableStateFlow<String?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingOpenDestination.value = intent.getStringExtra(EXTRA_OPEN_DESTINATION)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -209,7 +223,12 @@ class MainActivity : ComponentActivity() {
                     window.navigationBarColor = canvasColor.toArgb()
                 }
                 CompositionLocalProvider(LocalVibePalette provides styledPalette) {
-                    GermanC1AppRoot(viewModel = rootViewModel, openDestination = openDestinationExtra)
+                    GermanC1AppRoot(
+                        viewModel = rootViewModel,
+                        openDestination = openDestinationExtra,
+                        pendingOpenDestination = pendingOpenDestination,
+                        onPendingDestinationConsumed = { pendingOpenDestination.value = null }
+                    )
                 }
             }
         }
@@ -219,7 +238,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel(),
-    openDestination: String? = null
+    openDestination: String? = null,
+    pendingOpenDestination: StateFlow<String?> = MutableStateFlow(null),
+    onPendingDestinationConsumed: () -> Unit = {}
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
@@ -231,6 +252,16 @@ fun GermanC1AppRoot(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    // Bug-scan fix E-P1-3 (29 Nov 2026): a reminder tap while the app is
+    // already running delivers a new intent to the live activity; route its
+    // open_destination into the NavController instead of dropping it.
+    val pendingDestination by pendingOpenDestination.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingDestination) {
+        if (pendingDestination == DEST_REVIEWS) {
+            navController.navigate(ROUTE_UBEN) { launchSingleTop = true }
+            onPendingDestinationConsumed()
+        }
+    }
     // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
     // screens too — the dock must not stay visible (and navigable) mid-exam
     // or mid-purchase.
