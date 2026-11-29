@@ -17,6 +17,12 @@ import org.junit.Test
  *
  * The exact-hero expectations below are computed from `String.hashCode()`, which
  * the JDK specifies, so they are stable across devices and runs.
+ *
+ * Second set (29 Nov 2026, photo-licences lane): [SECONDARY_HEROES] — the
+ * seven `chapter_stage` AI illustrations with the credit
+ * `Illustration: KI-generiert` — is a separate pool on purpose, so the
+ * photo pool above stays exactly eight and photo/illustration credits
+ * never mix.
  */
 class DomainHeroRotationTest {
 
@@ -95,5 +101,50 @@ class DomainHeroRotationTest {
             domainHero("ACADEMIC_RESEARCH"),
             variedDomainHero("ACADEMIC_RESEARCH", "s0-diagnose")
         )
+    }
+
+    @Test
+    fun `rhetoric pillar no longer maps to the science photo`() {
+        // 29 Nov 2026: the lab photo over rhetoric content, seen on device.
+        assertEquals(
+            DOMAIN_HEROES["CULTURE_ARTS"],
+            pillarHero(C1Pillar.RHETORIK)
+        )
+        assertNotEquals(
+            DOMAIN_HEROES["SCIENCE_TECHNOLOGY"],
+            pillarHero(C1Pillar.RHETORIK)
+        )
+    }
+
+    @Test
+    fun `second set is exactly the seven chapter-stage illustrations`() {
+        assertEquals(7, SECONDARY_HERO_LIST.size)
+        assertEquals(SECONDARY_HEROES, SECONDARY_HERO_LIST)
+        assertEquals(
+            listOf(
+                com.example.R.drawable.chapter_stage0,
+                com.example.R.drawable.chapter_stage1,
+                com.example.R.drawable.chapter_stage2,
+                com.example.R.drawable.chapter_stage3,
+                com.example.R.drawable.chapter_stage4,
+                com.example.R.drawable.chapter_stage5,
+                com.example.R.drawable.chapter_stage6
+            ),
+            SECONDARY_HERO_LIST.map { it.resId }
+        )
+        // Every second-set hero carries the illustration credit — and none
+        // of the photo credits, so the pools can never be confused.
+        assertTrue(SECONDARY_HERO_LIST.all { it.credit == AI_ILLUSTRATION_CREDIT })
+        assertTrue(SECONDARY_HERO_LIST.none { it in DOMAIN_HERO_LIST })
+    }
+
+    @Test
+    fun `secondaryHero returns null for a blank key and a pooled illustration otherwise`() {
+        assertNull(secondaryHero(""))
+        assertNull(secondaryHero("   "))
+        val first = secondaryHero("entdecken-featured")
+        val second = secondaryHero("entdecken-featured")
+        assertEquals(first, second)
+        assertTrue(first in SECONDARY_HERO_LIST)
     }
 }

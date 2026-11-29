@@ -1,24 +1,42 @@
 # Credits — German C1 Mastery
 
-> **Status (28 Nov 2026, base HEAD `d5b6f78b`): this file was created because
-> `LICENSE` points here (`app/src/main/res/raw/CREDITS.md`) and the file did
-> not exist. Every provenance claim below is taken from repo evidence only.
-> Anything marked **UNVERIFIED** has no per-item source record in the repo:
-> no Pixabay page URL, no photo ID and no licence text is recorded for any
-> bundled photograph anywhere in the repo, so none is stated here. Do not
-> treat the in-app credit strings as verified licences — they are code
-> strings, not checked against the source site.
+> **Status (29 Nov 2026, push HEAD `4d251078`): revised from the 28 Nov 2026
+> version (base HEAD `d5b6f78b`). What changed in this revision:
+> - **§5 Fonts — VERIFIED.** All six bundled fonts are SIL Open Font
+>   License 1.1 (evidence: the licence URL and copyright notice embedded
+>   in each file's own name table, matched against the upstream OFL text).
+>   The `spectral_semibold.ttf` blob SHA in the old table was stale and is
+>   corrected here.
+> - **§7 corrected.** The old claim “no code reads this file” is
+>   SUPERSEDED: `LegalDocumentScreen` now loads and renders this file
+>   (Profil → “Bildnachweise”). A new wording gap is recorded: the legal
+>   screen attributes “CC0” to whisper.cpp, which is MIT-licensed.
+> - **§4 corrected.** `hero_editorial_focus.png` is now an orphan (no code
+>   references it at this HEAD); the “`c1x-*` expansion covers” do not
+>   exist at this HEAD.
+> - **§9 added.** The second hero set: the seven bundled `chapter_stage`
+>   AI illustrations, defined in `DomainHeroes.kt`.
+> - **§1 context added.** Pixabay's three licence eras, so the
+>   UNVERIFIED verdicts can be read correctly.
+> - Every blob SHA below was re-verified live at `4d251078` (see Sources). The logo commit `829d0afc` changed `res/` (new launcher-icon XMLs, foreground layer-lists, Sonare rename strings) but none of the photo/font binaries cited below; all photo/font blob SHAs below were re-verified unchanged at `4d251078`. Three files moved since the lane's first verification at `fe65fe90` and are corrected here: `TodayJourney.kt`, `RoadmapPathScreen.kt`, `privacy.html`. `DomainHeroes.kt` and `DomainHeroRotationTest.kt` change with this push (D7 merge + second set); their SHAs below are the post-push blobs.
+> Every provenance claim below is taken from repo evidence only. Anything
+> marked **UNVERIFIED** has no per-item source record in the repo: no
+> Pixabay page URL, no photo ID, no upload date and no licence text is
+> recorded for any bundled photograph anywhere in the repo, so none is
+> stated here. Do not treat the in-app credit strings as verified
+> licences — they are code strings, not checked against the source site.
 
 ## 1. The eight domain-hero photographs — UNVERIFIED
 
 The eight photographs in `app/src/main/res/drawable-nodpi/img_reader_hero_*.jpg`,
 declared as the single shared set in
 `app/src/main/java/com/example/ui/components/DomainHeroes.kt`
-(blob SHA `c3d78ef85456c64943bce135d12772ed1477bcac`). The credit line shown
-in-app is quoted verbatim from that file. The Pixabay username in each line
-is a string in code only: the repo records no Pixabay photo page URL, no
-photo ID, no upload date and no licence for any of the eight, so the
-photographer attribution and the licence are both **UNVERIFIED**.
+(blob SHA `0557dc6a3f0d2bd0dac26dcab40e132306b970a4`, this push — D7 merge + second set; was `34e90b3b3d885002dc25f32a1b6337bb842be49b` at `fe65fe90`, `c3d78ef85456c64943bce135d12772ed1477bcac` at `d5b6f78b`).
+The credit line shown in-app is quoted verbatim from that file. The
+Pixabay username in each line is a string in code only: the repo records
+no Pixabay photo page URL, no photo ID, no upload date and no licence for
+any of the eight, so the photographer attribution and the licence are
+both **UNVERIFIED**. All eight file blob SHAs below were re-verified unchanged at `4d251078`.
 
 | Domain key | File | Blob SHA | In-app credit (verbatim) | Status |
 |---|---|---|---|---|
@@ -36,32 +54,54 @@ Note on the last row: the credit string records the photographer name as
 the repo does not resolve whether the photo came from Pexels or Pixabay, so
 this row is UNVERIFIED on both counts.
 
+Pixabay licence eras (checked 29 Nov 2026 — this is platform context, not
+a per-photo verdict): content published before 9 January 2019 is CC0;
+content published 9 January 2019 – 17 April 2023 is under the Pixabay
+License; content published from 17 April 2023 is under the Pixabay
+Content License (free commercial and non-commercial use, attribution not
+required, no standalone resale/distribution, no use as a trademark, no
+model/property releases warranted). Which era covers each photo above
+depends on its publish date — and no publish date is recorded for any of
+them — so no photo here can be assigned to an era, and the per-photo
+licence stays **UNVERIFIED**. In particular, do not read the legal
+screens' blanket “CC0” (see §7) as established for any of these eight.
+
+Pillar mapping note (29 Nov 2026): the `RHETORIK` pillar mapping in `DomainHeroes.kt` (at :164 in the merged file; :93 in the base file) no longer points to
+`SCIENCE_TECHNOLOGY` (the laboratory photo the
+user saw over rhetoric content on device). It now maps to
+`CULTURE_ARTS` — a best-fit choice within the existing eight, made
+without visually inspecting the photos; the true fix is a rhetoric
+photograph in the owner-sourced photo set (see §9). The mapping change
+is recorded in the code comment at that line, not as a licence claim.
+
 ## 2. Other bundled photographs described as Pixabay-sourced — UNVERIFIED, no photographer recorded
 
 `app/src/main/res/drawable-nodpi/topic_*.jpg`, used by the interest cards
 (`app/src/main/java/com/example/ui/components/DsTopicInterestCard.kt`,
-blob SHA `8d8a180466ee197dc6a9272a78389f95dd8061d5`):
+blob SHA `96e87279aca85765c7aa388f7268a00c9146be37`, re-verified at `4d251078`; was `8d8a180466ee197dc6a9272a78389f95dd8061d5` at `d5b6f78b`):
 
 | File | Blob SHA | What the repo records |
 |---|---|---|
-| `topic_technologie.jpg` | `ca59a19562f8d041646224768ea66b7f4439d9db` | `docs/changes/2026-11-25-goal-knob-interest-image-cards.md` (blob SHA `c10f9625ecf2914109b29305f69bdfacbc443dfb`) calls these “real photos from the existing Pixabay source set”. No photographer name, no source URL, no licence is recorded for any of the three. |
+| `topic_technologie.jpg` | `ca59a19562f8d041646224768ea66b7f4439d9db` | `docs/changes/2026-11-25-goal-knob-interest-image-cards.md` (blob SHA `c10f9625ecf2914109b29305f69bdfacbc443dfb`, re-verified unchanged at `4d251078`) calls these “real photos from the existing Pixabay source set”. No photographer name, no source URL, no licence is recorded for any of the three. |
 | `topic_gesellschaft.jpg` | `2c211e27f67b9f41ef0a608e3cbd683b04be14e2` | Same as above. |
 | `topic_sport.jpg` | `bf6a5b4107ab5a591271fa824599b491c90be092` | Same as above. |
 
 Gap recorded here, not fixed: `DsTopicInterestCard.kt` renders these three
-photos with **no credit line at all** (no `ImageCredit` in that component),
-unlike the eight heroes in §1, which always render with their credit.
+photos with **no credit line at all** (re-checked at `4d251078` — blob unchanged since `fe65fe90`: no
+`ImageCredit`, `credit` or `Foto` reference in that component), unlike
+the eight heroes in §1, which always render with their credit. The §1
+Pixabay-eras note applies here too: no publish date, no per-photo licence.
 
 ## 3. Other bundled photographs with no credit recorded anywhere in the repo — UNVERIFIED
 
 `app/src/main/res/drawable/*.jpg`. `HeroArt.kt`
-(blob SHA `4a74a6b88bb347a2e1246fc6b2c883b201463b1c`) describes them as “real
-bundled photography, never generated decoration”, but records no
-photographer, no source site and no licence for any of them. `SceneStage.kt`
-(blob SHA `b58784c0de40405aed11856f7fd001a1a25055be`) states it explicitly:
-“The `img_*` plates carry no credit anywhere in the repo, so they render
-without one”. All eight are therefore **UNVERIFIED** and render in-app
-without a credit line.
+(blob SHA `4a74a6b88bb347a2e1246fc6b2c883b201463b1c`, re-verified unchanged at `4d251078`) describes them as “real bundled photography, never
+generated decoration”, but records no photographer, no source site and no
+licence for any of them. `SceneStage.kt`
+(blob SHA `2165e0068e3f5364307fa081031d2fd38de2be61`, re-verified at `4d251078`; was `b58784c0de40405aed11856f7fd001a1a25055be` at `d5b6f78b`)
+still states it explicitly: “The `img_*` plates carry no credit anywhere
+in the repo, so they render without one”. All eight are therefore
+**UNVERIFIED** and render in-app without a credit line. All eight file blob SHAs below were re-verified unchanged at `4d251078`.
 
 | File | Blob SHA | Used as |
 |---|---|---|
@@ -77,41 +117,86 @@ without a credit line.
 ## 4. Bundled images that are not photographs
 
 - `app/src/main/res/drawable-nodpi/hero_editorial_focus.png`
-  (blob SHA `c4ba159e82477e1752406b609836dfee7de29e36`): a drawn brand
-  graphic, not a photograph. Recorded in `TodayJourney.kt`
-  (blob SHA `8ac3464fb64a542c58ff25544616566637b7fd9b`): “The file is a
-  drawn graphic (dark ground, lime arc, 1600x640), not a photograph, so
-  no photo credit applies”. No photo credit applies.
-- `app/src/main/res/drawable-nodpi/chapter_stage0–6.webp` and
-  `unit_*.webp` (46 unit covers + `c1x-*` expansion covers): AI-generated
-  illustrations, credited in-app as `Illustration: KI-generiert`.
-  Recorded in `SceneStage.kt` (“The `chapter_stage*` plates are
-  AI-generated illustrations”) and in `RoadmapPathScreen.kt`
-  (blob SHA `2596633a867747b85ab408ba172a2a6f780417df`):
-  “Lektions- und Kapitelbilder sind KI-generierte Illustrationen.”
+  (blob SHA `c4ba159e82477e1752406b609836dfee7de29e36`, re-verified unchanged at `4d251078`): a drawn brand graphic, not a photograph.
+  **CORRECTED 29 Nov 2026:** the old text said it was recorded in
+  `TodayJourney.kt` — at `4d251078` no code anywhere in the repo references this file (repo-wide search, 29 Nov 2026). It is an
+  **orphan**: still bundled, rendered nowhere. `TodayJourney.kt`
+  (blob SHA `a0a646ada7a8c6f241603d7fb3e75ae2db1526a2`, re-verified at `4d251078`; was `7bc3be777a804209a1aa7d9ba3af59fe56a4fab7` at `fe65fe90`) states the Heute cover deliberately carries no photograph
+  at all — the cover is typographic. No photo credit applies to the
+  file itself; whether to keep shipping an unreferenced 14,554-byte
+  asset is a cleanup decision, not a licence question. **Deletion staged 29 Nov 2026 (lane 7) — owed via desktop push; the file is still bundled at this HEAD.**
+- `app/src/main/res/drawable-nodpi/chapter_stage0–6.webp` (7 files) and
+  `unit_*.webp` (46 unit covers): AI-generated illustrations, credited
+  in-app as `Illustration: KI-generiert`. Recorded in `SceneStage.kt`
+  (blob SHA `2165e0068e3f5364307fa081031d2fd38de2be61` — “The
+  `chapter_stage*` plates are AI-generated illustrations”) and in
+  `RoadmapPathScreen.kt`
+  (blob SHA `b9070db0c472ba33bbb156b4d5360b9d2839417b`, re-verified at `4d251078`; was `632e9be9c86be5d89858ca2c411b410f4bfe5b48` at `fe65fe90`, `2596633a867747b85ab408ba172a2a6f780417df` at `d5b6f78b`): “Lektions- und Kapitelbilder sind KI-generierte
+  Illustrationen.” **CORRECTED 29 Nov 2026:** the old text claimed
+  “46 unit covers + `c1x-*` expansion covers” — no `c1x-*` file exists
+  at `fe65fe90` (`drawable-nodpi/` lists 72 files: 8 heroes, 3 topic,
+  6 character, 7 chapter-stage, 46 unit, `hero_editorial_focus.png`,
+  `ic_launcher_mark_letter.png`). The seven `chapter_stage` plates now
+  form the second hero set — see §9.
 - `app/src/main/res/drawable-nodpi/char_*.webp` (6 character portraits):
-  provenance is **not recorded anywhere in the repo** found by search.
-  No credit is stated here; do not assume they are photographs or
-  illustrations.
+  provenance is **not recorded anywhere in the repo** found by search
+  (re-checked 29 Nov 2026: the only code reference found is usage in
+  `StorySceneView.kt`, which records no provenance). No credit is
+  stated here; do not assume they are photographs or illustrations.
+- `app/src/main/res/drawable-nodpi/ic_launcher_mark_letter.png`: a brand
+  mark (retired launcher icon letter — replaced by the vector section mark in `829d0afc`, file still on disk), not a photograph; no photo credit applies.
 - Remote publisher photographs (Explore articles, video posters) are not
   bundled files: each carries its own per-item credit from the provider
   (`imageCreditDe`) and is out of scope for this file.
 
-## 5. Fonts — licence NOT recorded in the repo
+## 5. Fonts — VERIFIED: SIL Open Font License 1.1
 
-`app/src/main/res/font/` ships six font files. The repo records no licence
-file or licence statement for any of them, so no licence is claimed here
-— the licence of each font is **UNVERIFIED** until the owner adds the
-licence text that came with the file.
+`app/src/main/res/font/` ships six font files, all six referenced by
+`app/src/main/java/com/example/ui/theme/Type.kt`
+(blob SHA `af9c5f2bffb82623d203cb6caa30ffaa2efbcdf8`, verified at `4d251078`): `SpaceGroteskFamily`, `PlusJakartaSansFamily`,
+`JetBrainsMonoFamily`, `SpectralReadingFamily` (regular/medium/semibold).
 
-| File | Blob SHA |
-|---|---|
-| `jetbrains_mono.ttf` | `782d62044b89a4c85489948200b30b8edc00e3e1` |
-| `plus_jakarta_sans.ttf` | `1f61e250dc577b8f9785bd440d41054a4c7b75a3` |
-| `space_grotesk.ttf` | `c057ee6d30a1b11d30f3dbdf52c871bb14ad4949` |
-| `spectral_medium.ttf` | `3f68b8c56dbe0e7efac6b5468783a4424ce47f3c` |
-| `spectral_regular.ttf` | `3dc172aac303a7a6233a4c2b526be4ed6c1d6964` |
-| `spectral_semibold.ttf` | `2b075cf23b72670b9d270e15a4698d945ba4a18f` |
+**Verdict: every file below is licensed under the SIL Open Font License,
+Version 1.1 (OFL 1.1).** Evidence, per file, read from the bundled file
+itself on 29 Nov 2026 (the TrueType `name` table): nameID 0 (copyright
+notice) names the project authors and their upstream repository, and
+nameID 14 (licence URL) points at the OFL homepage
+(`https://scripts.sil.org/OFL`, or `https://openfontlicense.org` for
+Spectral). Each copyright string below matches the header of that
+family's upstream `OFL.txt` verbatim (google/fonts `main`,
+`ofl/<family>/OFL.txt`, fetched 29 Nov 2026), and each upstream `OFL.txt`
+states “This Font Software is licensed under the SIL Open Font License,
+Version 1.1.”
+
+| File | Blob SHA | Copyright (nameID 0, verbatim from the file) | Licence URL (nameID 14) | Licence |
+|---|---|---|---|---|
+| `jetbrains_mono.ttf` | `782d62044b89a4c85489948200b30b8edc00e3e1` | `Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
+| `plus_jakarta_sans.ttf` | `1f61e250dc577b8f9785bd440d41054a4c7b75a3` | `Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
+| `space_grotesk.ttf` | `c057ee6d30a1b11d30f3dbdf52c871bb14ad4949` | `Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
+| `spectral_medium.ttf` | `3f68b8c56dbe0e7efac6b5468783a4424ce47f3c` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
+| `spectral_regular.ttf` | `3dc172aac303a7a6233a4c2b526be4ed6c1d6964` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
+| `spectral_semibold.ttf` | `2563a12ceeabe96bd2edae1867bd2cd9f5545413` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
+
+**CORRECTED 29 Nov 2026:** the old table listed `spectral_semibold.ttf`
+as blob `2b075cf23b72670b9d270e15a4698d945ba4a18f` — stale. The live blob at `4d251078` is `2563a12ceeabe96bd2edae1867bd2cd9f5545413` (171,516 bytes). The other five blob SHAs were re-verified unchanged.
+
+Honest limits on this verification: a byte-identical match against an
+upstream build was NOT established (the bundled files are static
+single-weight cuts; upstream distributes variable fonts), so the verdict
+rests on the embedded copyright + licence-URL records in the bundled
+files and the matching upstream licence text — not on a hash match.
+No licence text file is bundled in the repo: the OFL's own condition 2
+is satisfied as written, because the copyright notice and the licence
+are carried in the files' machine-readable name-table fields (“in the
+appropriate machine-readable metadata fields within text or binary
+files”), but bundling the full OFL 1.1 text (e.g. under
+`app/src/main/res/raw/`) would still be the belt-and-braces step — it is
+open, not done in this revision.
+
+Non-licence observation (29 Nov 2026): `space_grotesk.ttf`'s nameID 1
+reads “Space Grotesk Light” — the bundled file is the Light cut, while
+`Type.kt` uses it at Normal/Medium/SemiBold/Bold weights. That is a
+visual-weight question for the type owner, not a licence problem.
 
 ## 6. Software
 
@@ -121,67 +206,157 @@ licence text that came with the file.
 
 ## 7. Legal texts that cite this file — wording gaps recorded
 
-- `docs/legal-pages/privacy.html` §5 (blob SHA
-  `fa05d92a70bc6398a2be773423509291c11e3fa8`) says the app's photo sources
-  (Pixabay) are “frei lizenziert” and points the reader at “CREDITS” in
-  the app. That blanket claim is **UNVERIFIED**: no per-photo licence
-  record backs it (see §1–§3).
+- `docs/legal-pages/privacy.html` §5 (blob SHA `5e82a8e097e1f31400cf9336cfc2cbe65923c671`, re-verified at `4d251078`; was `fa05d92a70bc6398a2be773423509291c11e3fa8` at `fe65fe90`) says the app's photo sources (Pixabay) are “frei
+  lizenziert” and points the reader at “CREDITS” in the app. That
+  blanket claim is **UNVERIFIED**: no per-photo licence record backs it
+  (see §1–§3, including the Pixabay-eras note in §1).
 - `app/src/main/java/com/example/legal/LegalDocumentScreen.kt`
-  (blob SHA `00e169a9af072e3acbabd47fb806765ed3bd519d`) says the same
-  sources are “CC0/Open Source”. The two legal texts therefore word the
-  licence claim differently (“frei lizenziert” vs “CC0/Open Source”),
-  and neither wording is backed by a per-photo record in the repo.
-- At HEAD `d5b6f78b` no code in the repo reads this file: a repo-wide
-  search for `openRawResource` returns zero hits, so nothing loads
-  `R.raw.credits` in-app. The Explore “QUELLEN & LIZENZEN” card
-  (`ExploreScreen.kt`) lists content providers and opens them at the
-  provider; it does not list photo credits. Creating this file fills
-  the path `LICENSE` points to; surfacing it in-app is still open work.
+  (blob SHA `0e22274409d4f8df4f70f20c51a5a796f11f2864`, re-verified at `4d251078`; was `00e169a9af072e3acbabd47fb806765ed3bd519d` at `d5b6f78b`) says the same sources are “CC0/Open Source”. The two legal
+  texts therefore word the licence claim differently (“frei lizenziert”
+  vs “CC0/Open Source”), and neither wording is backed by a per-photo
+  record in the repo.
+- **NEW GAP (29 Nov 2026):** the legal screen's sentence reads “Die von
+  der App genutzten Fotoquellen (Pixabay) und Sprachmodelle (whisper.cpp,
+  CC0/Open Source) sind frei lizenziert” — the parenthetical attaches
+  “CC0/Open Source” to whisper.cpp, but whisper.cpp is MIT-licensed
+  (see §6 and the repo `LICENSE`). The “CC0” is wrong for whisper.cpp,
+  and for the Pixabay photos it is only correct for pre-9-January-2019
+  uploads (see §1) — per-photo dates are unknown, so it is unverified
+  there too. Both legal texts also still point the reader at “CREDITS”
+  (uppercase) while the file is lowercase `credits.md` and the in-app
+  entry is Profil → “Bildnachweise” — a wording mismatch, cosmetic.
+- **SUPERSEDED 29 Nov 2026 — the old “no code reads this file” claim:**
+  at HEAD `d5b6f78b` no code in the repo read this file. That is no
+  longer true. `LegalDocumentScreen.kt` now loads it
+  (`loadCreditsMarkdown`, `resources.openRawResource(R.raw.credits)`)
+  and renders it line by line as the “Bildnachweise” document, reached
+  from Profil via the existing legal route; `CreditsReaderTest.kt`
+  (7 tests) covers the load. The Explore “QUELLEN & LIZENZEN” card
+  (`ExploreScreen.kt`) still lists content providers and opens them at
+  the provider; it does not list photo credits — this file, surfaced
+  under “Bildnachweise”, is now the in-app photo-credit surface.
 
 ## 8. What would verify the UNVERIFIED rows
 
 For each photograph in §1–§3, the owner (or whoever sourced the file)
 adds, per file: the source photo page URL, the photo ID, the
-photographer name as shown on the source page, and the licence name as
-stated on that page — then this file is updated to cite those values
-instead of the UNVERIFIED marker. Until then, no source URL or licence
-may be added from memory or guesswork. For §5, add the licence text
-that was distributed with each font file.
+photographer name as shown on the source page, the publish date, and
+the licence name as stated on that page — then this file is updated to
+cite those values instead of the UNVERIFIED marker. The publish date
+matters: for Pixabay it decides which of the three licence eras (§1)
+applies. Until then, no source URL or licence may be added from memory
+or guesswork. §5 (fonts) no longer needs this: the licences were
+verified from the files themselves on 29 Nov 2026.
 
-## Sources consulted (base HEAD `d5b6f78b`, 28 Nov 2026)
+## 9. The second hero set — the seven `chapter_stage` illustrations
 
-- `LICENSE` (blob SHA `8365afc4a14b2bd94dcae805f9ce8b442072a67c`) — cites
+**What it is.** The second hero set is `SECONDARY_HEROES` in
+`app/src/main/java/com/example/ui/components/DomainHeroes.kt`: the seven
+bundled `chapter_stage0–6.webp` illustrations, in declared order, each
+with the credit `Illustration: KI-generiert`. Deterministic rotation by
+context key is provided by `secondaryHero(contextKey)` (same
+`String.hashCode()` scheme as `variedHero`). It is deliberately a
+separate pool from the eight photos: photo credits and illustration
+credits must never mix, and `DOMAIN_HERO_LIST` stays exactly the eight
+photos (pinned by `DomainHeroRotationTest`).
+
+**Where it comes from / licence.** The plates are AI-generated
+illustrations produced for this app (see §4: `SceneStage.kt`,
+`RoadmapPathScreen.kt`). No third-party photograph, no photographer to
+credit, no stock licence to clear. They already render in-app — as
+`SceneStage` key art and as the Roadmap stage header — always with the
+credit `Illustration: KI-generiert`, and that same credit travels with
+each hero in the new pool. The 46 `unit_*` covers are not in the pool:
+each belongs to one unit, so they are not generic covers.
+
+**What it is not.** No new photograph was sourced, downloaded or
+licensed in this lane, and no new image file is staged: the governing
+direction (redesign directive, inventory G6) is that owner-licensed
+photos are needed and lanes do not source, download or commit photos.
+The two governing art-direction reference screenshots in
+`docs/design/assets/` (`dweller-editorial-reader.jpg`,
+`natgeo-adaptive-board.jpg`) are NOT usable as heroes and are NOT in
+this pool: they are screenshots of third-party products (Dweller, National
+Geographic) kept as design references, and the governing doc states
+external references “are inspiration, not templates to copy … Do not
+treat any of them as an asset to ship.” A second set of eight licensed
+photographs — including a true rhetoric photograph to replace the
+best-fit `RHETORIK → CULTURE_ARTS` mapping (§1) — still needs the owner
+to source and license the photos and record per file the source URL,
+photo ID, photographer, publish date and licence (§8). Until that
+happens, this seven-illustration set is the complete verifiable second
+set.
+
+**Wiring status.** No call site is wired to `secondaryHero` yet — that is
+deliberate: choosing where an illustration cover replaces a photo cover
+(Entdecken covers / session art) is a UI decision for the owning lane.
+The pool, the rotation and the credit are ready to use through the
+existing `DomainHeroBand` / `DsPhotoThumb` / `ImageCredit` components,
+which render any `DomainHero` with its credit.
+
+## Sources consulted (base HEAD `4d251078`, 29 Nov 2026; first verified at `fe65fe90`, re-verified at `4d251078`)
+
+- `LICENSE` (blob SHA `8d5bdd0d9400dfde6ce22775044c0b9df182bb37`) — cites
   this path for “Fonts and image sources … (Pixabay photos)”.
 - `app/src/main/java/com/example/ui/components/DomainHeroes.kt`
-  (`c3d78ef85456c64943bce135d12772ed1477bcac`) — the eight heroes and
-  their in-app credit strings.
+  (`0557dc6a3f0d2bd0dac26dcab40e132306b970a4`) — the eight heroes and their in-app credit strings; `pillarHero` `RHETORIK` mapping at :164 (merged file: D7 branches preserved, second set added).
 - `app/src/main/java/com/example/ui/theme/HeroArt.kt`
   (`4a74a6b88bb347a2e1246fc6b2c883b201463b1c`) — §3 photos as “real
   bundled photography”.
 - `app/src/main/java/com/example/ui/ds/SceneStage.kt`
-  (`b58784c0de40405aed11856f7fd001a1a25055be`) — chapter plates as
-  AI-generated; `img_*` plates carry no credit anywhere in the repo.
+  (`2165e0068e3f5364307fa081031d2fd38de2be61`) — chapter plates as
+  AI-generated; `img_*` plates carry no credit anywhere in the repo;
+  `sceneKeyArtCredit` renders `Illustration: KI-generiert`.
 - `app/src/main/java/com/example/ui/screens/RoadmapPathScreen.kt`
-  (`2596633a867747b85ab408ba172a2a6f780417df`) — lesson/chapter images as
-  AI-generated illustrations.
+  (`b9070db0c472ba33bbb156b4d5360b9d2839417b`) — lesson/chapter images as
+  AI-generated illustrations; `Illustration: KI-generiert` credit.
 - `app/src/main/java/com/example/ui/screens/TodayJourney.kt`
-  (`8ac3464fb64a542c58ff25544616566637b7fd9b`) — `hero_editorial_focus`
-  as a drawn graphic, not a photograph.
+  (`a0a646ada7a8c6f241603d7fb3e75ae2db1526a2`) — Heute cover is
+  typographic, deliberately no photograph; the device screenshot showed
+  a laboratory stock photo over a reading lesson.
 - `app/src/main/java/com/example/ui/components/DsTopicInterestCard.kt`
-  (`8d8a180466ee197dc6a9272a78389f95dd8061d5`) — §2 photos rendered
+  (`96e87279aca85765c7aa388f7268a00c9146be37`) — §2 photos rendered
   without a credit line.
+- `app/src/main/java/com/example/ui/theme/Type.kt`
+  (`af9c5f2bffb82623d203cb6caa30ffaa2efbcdf8`) — all six font files
+  referenced.
+- `app/src/main/java/com/example/legal/LegalDocumentScreen.kt`
+  (`0e22274409d4f8df4f70f20c51a5a796f11f2864`) — loads and renders this
+  file (`loadCreditsMarkdown`, `R.raw.credits`); Profil “Bildnachweise”;
+  the “CC0/Open Source” wording at :57.
+- `app/src/test/java/com/example/ui/components/DomainHeroRotationTest.kt`
+  (`ba5a5986345a864025e7b5a3b85670400cae6487`) — pins `DOMAIN_HERO_LIST` at 8; +3 tests (second set, `RHETORIK` mapping).
 - `docs/changes/2026-11-25-goal-knob-interest-image-cards.md`
   (`c10f9625ecf2914109b29305f69bdfacbc443dfb`) — §2 photos as “real
   photos from the existing Pixabay source set”.
 - `docs/legal-pages/privacy.html`
-  (`fa05d92a70bc6398a2be773423509291c11e3fa8`) and
+  (`5e82a8e097e1f31400cf9336cfc2cbe65923c671`) and
   `app/src/main/java/com/example/legal/LegalDocumentScreen.kt`
-  (`00e169a9af072e3acbabd47fb806765ed3bd519d`) — the legal licence claims.
-- Directory listings at HEAD: `app/src/main/res/drawable-nodpi/`
-  (72 files), `app/src/main/res/drawable/` (19 files),
-  `app/src/main/res/font/` (6 files), `app/src/main/res/raw/` (9 files,
-  no `CREDITS.md` — confirmed missing before this file was written).
+  (`0e22274409d4f8df4f70f20c51a5a796f11f2864`) — the legal licence claims.
+- `docs/design/governing-art-direction-2026-11-29.md`
+  (`993b4b91772ccea691dd01a4a6f624a4f473f581`) — the two reference
+  screenshots are design references, not assets to ship.
+- Directory listings at HEAD `fe65fe90`: `app/src/main/res/drawable-nodpi/`
+  (72 files: 8 heroes, 3 topic, 6 character, 7 chapter-stage, 46 unit,
+  `hero_editorial_focus.png`, `ic_launcher_mark_letter.png`),
+  `app/src/main/res/drawable/` (19 files),
+  `app/src/main/res/font/` (6 files), `app/src/main/res/raw/` (10 files;
+  no uppercase `CREDITS.md` — it no longer exists at this HEAD).
+- Font binaries read live at HEAD (29 Nov 2026): the six `res/font/`
+  files were downloaded and their TrueType `name` tables parsed
+  (nameID 0 copyright, nameID 14 licence URL); sizes match the repo
+  listing exactly. Upstream licence texts fetched 29 Nov 2026 from
+  google/fonts `main` (`ofl/spectral/OFL.txt`,
+  `ofl/plusjakartasans/OFL.txt`, `ofl/spacegrotesk/OFL.txt`,
+  `ofl/jetbrainsmono/OFL.txt`): each states “licensed under the SIL
+  Open Font License, Version 1.1”, with copyright headers matching the
+  embedded nameID 0 strings verbatim.
+- Pixabay licence eras checked 29 Nov 2026 (Pixabay Content License /
+  terms summaries and independent reviews): CC0 before 9 Jan 2019,
+  Pixabay License 9 Jan 2019 – 17 Apr 2023, Pixabay Content License
+  from 17 Apr 2023.
 - Repo-wide code searches at HEAD for `Pixabay`, `Foto:`,
-  `photographer`, `credit`, `CREDITS`, `openRawResource` and `OFL`:
-  no per-photo source URL, photo ID or licence text was found for any
-  bundled photograph or font.
+  `photographer`, `credit`, `CREDITS`, `openRawResource`, `OFL`,
+  `hero_editorial_focus`, `chapter_stage`, `char_learner`: no per-photo
+  source URL, photo ID, publish date or licence text was found for any
+  bundled photograph; no provenance record was found for `char_*`.

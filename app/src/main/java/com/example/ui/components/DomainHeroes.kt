@@ -36,6 +36,16 @@ import com.example.ui.theme.DsArticleTitle
  * that wants a full-bleed topic photograph: the reading library, the Explore
  * cards and the daily cover. The credit is mandatory wherever the image is
  * rendered, so it travels with the hero.
+ *
+ * Second set (29 Nov 2026, photo-licences lane): [SECONDARY_HEROES] — the
+ * seven bundled `chapter_stage0–6` AI-generated illustrations, credited
+ * `Illustration: KI-generiert`. The two pools are deliberately separate:
+ * photo credits and illustration credits must never mix, and
+ * [DOMAIN_HERO_LIST] stays exactly the eight photos (pinned by
+ * `DomainHeroRotationTest`). No call site is wired to the second set yet —
+ * wiring it into a cover is a UI decision for the owning lane; the pool,
+ * the rotation ([secondaryHero]) and the credit are ready. See
+ * `app/src/main/res/raw/credits.md` §9 for the licence record.
  */
 data class DomainHero(val resId: Int, val credit: String)
 
@@ -81,9 +91,59 @@ fun variedDomainHero(domain: String?, contextKey: String): DomainHero? =
 fun variedPillarHero(pillar: com.example.domain.model.C1Pillar?, contextKey: String): DomainHero? =
     if (contextKey.isBlank()) pillarHero(pillar) else variedHero("$pillar|$contextKey")
 
+/**
+ * Second hero set: the seven bundled `chapter_stage0–6` illustrations.
+ *
+ * Provenance (see `credits.md` §4/§9): AI-generated illustrations produced
+ * for this app — no third-party photograph, no photographer to credit, no
+ * stock licence to clear. They already render in-app as stage key art
+ * (`SceneStage.sceneKeyArtCredit`) and as the Roadmap stage header, always
+ * with the credit `Illustration: KI-generiert`; that same credit travels
+ * with each hero here. The 46 `unit_*` covers are NOT in this pool: each
+ * belongs to one unit, so they are not generic covers. The two governing
+ * art-direction reference screenshots (`docs/design/assets/`, Dweller /
+ * National Geographic) are NOT in this pool either: the governing doc
+ * forbids shipping them as assets.
+ *
+ * The scene names in the comments are the `SceneStage` mappings for each
+ * plate, i.e. what each illustration was drawn to stand for — not a visual
+ * inspection of the file.
+ */
+val AI_ILLUSTRATION_CREDIT = "Illustration: KI-generiert"
+
+val SECONDARY_HEROES: List<DomainHero> = listOf(
+    DomainHero(R.drawable.chapter_stage0, AI_ILLUSTRATION_CREDIT), // Steering committee / ethics board
+    DomainHero(R.drawable.chapter_stage1, AI_ILLUSTRATION_CREDIT), // Transformation workshop
+    DomainHero(R.drawable.chapter_stage2, AI_ILLUSTRATION_CREDIT), // Press club
+    DomainHero(R.drawable.chapter_stage3, AI_ILLUSTRATION_CREDIT), // Academic podium
+    DomainHero(R.drawable.chapter_stage4, AI_ILLUSTRATION_CREDIT), // Consultation room
+    DomainHero(R.drawable.chapter_stage5, AI_ILLUSTRATION_CREDIT), // Admin document flow
+    DomainHero(R.drawable.chapter_stage6, AI_ILLUSTRATION_CREDIT) // Literaturhaus
+)
+
+/** The seven second-set heroes in their declared order — the rotation pool. */
+val SECONDARY_HERO_LIST: List<DomainHero> = SECONDARY_HEROES
+
+/**
+ * Deterministic rotation over the seven second-set illustrations, keyed by
+ * [contextKey] — the same `String.hashCode()` scheme as [variedHero], so the
+ * same key always picks the same illustration on every device and run.
+ * Kept separate from [variedHero] on purpose: the two pools carry different
+ * kinds of credit, and callers choose photo vs illustration explicitly.
+ * A blank key returns null (no exact-illustration fallback exists, unlike
+ * the domain/pillar lookups above).
+ */
+fun secondaryHero(contextKey: String): DomainHero? {
+    if (contextKey.isBlank() || SECONDARY_HERO_LIST.isEmpty()) return null
+    val index = ((contextKey.hashCode() % SECONDARY_HERO_LIST.size) + SECONDARY_HERO_LIST.size) % SECONDARY_HERO_LIST.size
+    return SECONDARY_HERO_LIST[index]
+}
+
 
 /** Learning pillar → the photograph that stands for that kind of work.
- *  Used by the Heute cover, where the beat's pillar picks the topic image. */
+ *  The Heute cover no longer renders a photo (typographic cover since the
+ *  visual-first pass, 29 Nov 2026 — `TodayJourney.kt`); this is the
+ *  blank-key fallback for [variedPillarHero]. */
 fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (pillar) {
     com.example.domain.model.C1Pillar.NOMINALISIERUNG -> DOMAIN_HEROES["ACADEMIC_RESEARCH"]
     com.example.domain.model.C1Pillar.KONJUNKTIV -> DOMAIN_HEROES["POLITICS_SOCIETY"]
@@ -93,7 +153,15 @@ fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (
     com.example.domain.model.C1Pillar.ADJEKTIV_NOMEN,
     com.example.domain.model.C1Pillar.VERB_ADVERB -> DOMAIN_HEROES["LEGAL_ADMINISTRATIVE"]
     com.example.domain.model.C1Pillar.MODALPARTIKELN -> DOMAIN_HEROES["PSYCHOLOGY_SOCIETY"]
-    com.example.domain.model.C1Pillar.RHETORIK -> DOMAIN_HEROES["SCIENCE_TECHNOLOGY"]
+    // RHETORIK → CULTURE_ARTS (29 Nov 2026, photo-licences lane): the old
+    // mapping was SCIENCE_TECHNOLOGY, and the user saw that laboratory
+    // stock photo over rhetoric content on device. Best fit within the
+    // existing eight: rhetoric is performed public speech, and this keeps
+    // every pillar on a distinct hero. Stated honestly: no one on this lane
+    // visually inspected the eight photos, so this is a domain-fit choice,
+    // not a verified picture-content match — the true fix is a rhetoric
+    // photograph in the owner-sourced second photo set (see credits.md §9).
+    com.example.domain.model.C1Pillar.RHETORIK -> DOMAIN_HEROES["CULTURE_ARTS"]
     null -> null
 }
 
