@@ -32,23 +32,21 @@ fun Modifier.auroraWash(
 ): Modifier = composed {
     // Graceful degradation (item 19): under reduced motion the aurora renders
     // as a calm static wash instead of an infinite drift.
+    // Both remembers stay unconditional (P2-5): the two branches used to
+    // remember different slot counts, which crashes if reduced motion flips.
     val reducedMotion = LocalReducedMotion.current
-    val phase = if (reducedMotion) {
-        val static = rememberStaticPhase(0.9f)
-        static
-    } else {
-        val transition = rememberInfiniteTransition(label = "aurora")
-        val animated by transition.animateFloat(
-            initialValue = 0f,
-            targetValue = (2 * Math.PI).toFloat(),
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 18_000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "auroraPhase"
-        )
-        animated
-    }
+    val transition = rememberInfiniteTransition(label = "aurora")
+    val animatedPhase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 18_000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "auroraPhase"
+    )
+    val staticPhase = rememberStaticPhase(0.9f)
+    val phase = if (reducedMotion) staticPhase else animatedPhase
     drawWithContent {
         val w = size.width
         val h = size.height
@@ -89,23 +87,24 @@ fun Modifier.particleDrift(
     seed: Int = 42
 ): Modifier = composed {
     // Reduced motion: a fixed sprinkle of particles, no drift.
+    // Both remembers stay unconditional (P2-5): the two branches used to
+    // remember different slot counts, which crashes if reduced motion flips.
     val reducedMotion = LocalReducedMotion.current
-    val t = if (reducedMotion) {
-        rememberStaticPhase(0.35f)
-    } else {
-        val transition = rememberInfiniteTransition(label = "drift")
-        val animated by transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 24_000, easing = LinearEasing)
-            ),
-            label = "driftT"
-        )
-        animated
-    }
-    val rnd = androidx.compose.runtime.remember(seed) { Random(seed) }
-    val pts = androidx.compose.runtime.remember(seed) {
+    val transition = rememberInfiniteTransition(label = "drift")
+    val animatedT by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 24_000, easing = LinearEasing)
+        ),
+        label = "driftT"
+    )
+    val staticT = rememberStaticPhase(0.35f)
+    val t = if (reducedMotion) staticT else animatedT
+    // Keyed on seed AND count (P2-19): a count change used to keep the stale
+    // list, so the surface showed the old particle count.
+    val rnd = androidx.compose.runtime.remember(seed, count) { Random(seed) }
+    val pts = androidx.compose.runtime.remember(seed, count) {
         List(count) {
             Triple(rnd.nextFloat(), rnd.nextFloat(), 0.4f + rnd.nextFloat() * 0.6f)
         }
@@ -135,9 +134,10 @@ fun Modifier.shimmerSheen(
     durationMillis: Int = 5_200,
     alpha: Float = 0.10f
 ): Modifier = composed {
-    // Reduced motion: no travelling sheen at all.
+    // Reduced motion: no travelling sheen at all. The transition is
+    // remembered BEFORE the early return (P2-5): returning first meant the
+    // remember slot count changed if reduced motion flipped.
     val reducedMotion = LocalReducedMotion.current
-    if (reducedMotion) return@composed Modifier
     val transition = rememberInfiniteTransition(label = "sheen")
     val t by transition.animateFloat(
         initialValue = -1f,
@@ -148,6 +148,7 @@ fun Modifier.shimmerSheen(
         ),
         label = "sheenT"
     )
+    if (reducedMotion) return@composed Modifier
     drawWithContent {
         drawContent()
         val w = size.width
@@ -170,8 +171,11 @@ fun Modifier.shimmerSheen(
 
 /** Static vignette: darkens edges slightly to pull the eye to the center. */
 fun Modifier.edgeVignette(strength: Float = 0.30f): Modifier = drawWithContent {
+    // Content first, vignette over it (B-P1-8): the vignette used to be drawn
+    // before the content, so the content painted over it and it was invisible.
     val w = size.width
     val h = size.height
+    drawContent()
     drawRect(
         brush = Brush.radialGradient(
             colors = listOf(Color.Transparent, Color.Black.copy(alpha = strength)),
@@ -179,7 +183,6 @@ fun Modifier.edgeVignette(strength: Float = 0.30f): Modifier = drawWithContent {
             radius = maxOf(w, h) * 0.75f
         )
     )
-    drawContent()
 }
 
 /** A fixed phase value for the static (reduced-motion) variant of an effect. */
