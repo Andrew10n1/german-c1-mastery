@@ -2,9 +2,11 @@ package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -47,6 +49,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.domain.engine.VisualSupportKind
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.ui.components.ConceptVisual
@@ -58,7 +61,10 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
+import com.example.ui.theme.reducedDuration
 
 /**
  * Bite-sized visual lesson. One thing on screen at a time, revealed on tap or swipe:
@@ -72,6 +78,16 @@ import com.example.ui.theme.LocalVibePalette
  * Insight/gloss/trap prose is tucked behind a tap instead of stacked. Slides come from
  * [VisualLessonModule] data, so every module renders here without per-module UI code.
  * [onCheckpoint] reports the FIRST tap per slide only (later taps are not evidence).
+ *
+ * Grammar hosting (29 Nov 2026, worker W3, directive §3.3/§5.2): the deck
+ * accepts the session beat's stamped [VisualSupportKind] plus the matching
+ * visualisation as [grammarVisual]; SEHEN renders it in place of the
+ * slide's own [ConceptVisual]. A beat with no declared support passes
+ * null and renders no visual beyond the slide's diagram — never a generic
+ * placeholder. The trap stage is a trap being sprung, not another quiz
+ * card (fast snap-in reveal, the misconception large, the rule that
+ * defuses it). Deck step transitions honour reduced motion, read once
+ * per function.
  */
 private enum class Stage(val label: String) {
     SEHEN("SEHEN"), VERDICHTEN("VERDICHTEN"), BEISPIEL("BEISPIEL"), FALLE("FALLE"), CHECK("CHECK")
@@ -96,9 +112,20 @@ fun VisualLessonDeck(
     modifier: Modifier = Modifier,
     finishText: String = "Weiter",
     onCheckpoint: (slideId: String, correctOnFirstTap: Boolean) -> Unit = { _, _ -> },
+    /**
+     * The session beat's stamped visual support (see [VisualSupportKind]):
+     * the beat renderer passes `beat.visualSupport` plus the matching
+     * library visualisation as [grammarVisual]. Null = no declared
+     * support = no hosted visual, never a generic placeholder.
+     */
+    visualSupport: VisualSupportKind? = null,
+    grammarVisual: @Composable (() -> Unit)? = null,
     onFinished: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    // Reduced motion, read once per function (directive §5.3): the step
+    // transitions below collapse to instant under reduced motion.
+    val reducedMotion = LocalReducedMotion.current
     val slides = module.slides
     if (slides.isEmpty()) return
     val steps = remember(module.id) { stepsFor(slides) }
@@ -175,8 +202,11 @@ fun VisualLessonDeck(
             targetState = index,
             transitionSpec = {
                 val dir = if (forward) 1 else -1
-                (slideInHorizontally { it / 4 * dir } + fadeIn()) togetherWith
-                    (slideOutHorizontally { -it / 4 * dir } + fadeOut())
+                val ms = reducedDuration(reducedMotion, Motion.ENTER_MS)
+                (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 4 * dir } +
+                    fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
+                    (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 4 * dir } +
+                        fadeOut(animationSpec = tween(durationMillis = ms)))
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 420.dp),
             label = "deckStep"
@@ -188,7 +218,7 @@ fun VisualLessonDeck(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 when (st.stage) {
-                    Stage.SEHEN -> SeeStage(sl)
+                    Stage.SEHEN -> SeeStage(sl, visualSupport, grammarVisual)
                     Stage.VERDICHTEN -> CompressStage(sl, compressed)
                     Stage.BEISPIEL -> ExampleStage(sl)
                     Stage.FALLE -> TrapStage(sl, trapShown)
@@ -217,15 +247,33 @@ fun VisualLessonDeck(
 }
 
 @Composable
-private fun SeeStage(slide: VisualSlide) {
+private fun SeeStage(
+    slide: VisualSlide,
+    visualSupport: VisualSupportKind?,
+    grammarVisual: @Composable (() -> Unit)?
+) {
     val palette = LocalVibePalette.current
     Text(slide.headline, style = DsArticleTitle, color = palette.textPrimary)
-    ConceptVisual(
-        diagramType = slide.diagramType,
-        formulaBefore = slide.formulaBefore,
-        formulaAfter = slide.formulaAfter,
-        highlightRule = slide.highlightRule
-    )
+    // Hosted visual: only when the beat declared support AND the host
+    // supplied the matching visualisation. Anything else renders the
+    // slide's own diagram — a beat with no declared support never gets a
+    // generic placeholder visual.
+    if (visualSupport != null && grammarVisual != null) {
+        Text(
+            visualSupport.labelDe.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent,
+            modifier = Modifier.testTag("visual_see_supported")
+        )
+        grammarVisual()
+    } else {
+        ConceptVisual(
+            diagramType = slide.diagramType,
+            formulaBefore = slide.formulaBefore,
+            formulaAfter = slide.formulaAfter,
+            highlightRule = slide.highlightRule
+        )
+    }
     Text(slide.subheadline, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
 }
 
@@ -318,8 +366,13 @@ private fun ExampleStage(slide: VisualSlide) {
 @Composable
 private fun TrapStage(slide: VisualSlide, shown: Boolean) {
     val palette = LocalVibePalette.current
+    // Reduced motion, read once per function: the snap-in below collapses
+    // to an instant reveal under reduced motion.
+    val reducedMotion = LocalReducedMotion.current
     Text("Achtung, Falle", style = DsArticleTitle, color = palette.textPrimary)
     if (!shown) {
+        // The bait: a closed trap. Warning-red frame, the dare — the
+        // learner knows something is wrong here before they see what.
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
             color = palette.warningRed.copy(alpha = 0.1f),
@@ -327,18 +380,61 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
         ) {
             Box(Modifier.fillMaxSize().padding(18.dp), contentAlignment = Alignment.Center) {
-                Text(
-                    "Hier passieren die meisten Fehler. Tippe auf „Falle zeigen“.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textSecondary,
-                    textAlign = TextAlign.Center
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        "DIE FALLE",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.warningRed,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        "Hier passieren die meisten Fehler. Tippe auf „Falle zeigen“ — und sie schnappt zu.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     } else {
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.padding(top = 6.dp).size(10.dp).clip(CircleShape).background(palette.warningRed))
-            Text(slide.commonTrap, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+        // The trap springs: a fast scale+fade snap (not another quiz
+        // card), the misconception large, then the rule that defuses it.
+        AnimatedVisibility(
+            visible = true,
+            enter = fadeIn(animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.FAST_MS))) +
+                scaleIn(
+                    initialScale = 0.94f,
+                    animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.FAST_MS))
+                ),
+            modifier = Modifier.testTag("visual_trap_sprung")
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(palette.warningRed))
+                    Text(
+                        "FALLE GESCHNAPPT",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.warningRed
+                    )
+                }
+                Text(slide.commonTrap, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    color = palette.primaryAccent.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
+                ) {
+                    Text(
+                        "Merke: ${slide.highlightRule}",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
+                    )
+                }
+            }
         }
     }
 }

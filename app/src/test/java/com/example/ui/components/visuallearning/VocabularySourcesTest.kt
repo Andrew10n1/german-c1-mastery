@@ -17,7 +17,10 @@ import org.junit.Test
  * registers — so the tests certify the providers against real repo data,
  * not synthetic German. The morpheme assertions certify the vetted table
  * (154 splits); the "Entscheidung" test certifies the honesty rule (a word
- * with no attested split gets no chips).
+ * with no attested split gets no chips). Synonym/antonym fixtures are
+ * VERBATIM entries from app/src/main/assets/c1_synonym_antonym_bank.json
+ * (SHA 106d9497 @ a7ac5317) — syn_001 / syn_013 / syn_029 / syn_030 with
+ * their real ids, relations, partners, examples and sources.
  */
 class VocabularySourcesTest {
 
@@ -95,6 +98,112 @@ class VocabularySourcesTest {
         )
     )
 
+    /**
+     * Verbatim synonym/antonym bank entries (syn_001 / syn_013 / syn_029 /
+     * syn_030 from c1_synonym_antonym_bank.json, SHA 106d9497) plus two
+     * malformed entries that the parser must skip: one with a blank
+     * partner, one with an unknown relation. The malformed ids are
+     * synthetic (syn_998 / syn_999) and never asserted as parsed pairs.
+     */
+    private val synonymBankJson = """
+        {
+          "entryCount": 30,
+          "reviewStatus": "ai-curated-editorial-review-pending",
+          "entries": [
+            {"id":"syn_001","headword":"erheblich","relation":"SYNONYM","partner":"deutlich","register":"Bildungssprache C1","exampleDe":"Der Unterschied ist erheblich beziehungsweise deutlich sichtbar.","source":"repo golden-seed pair; standard usage"},
+            {"id":"syn_013","headword":"erheblich","relation":"ANTONYM","partner":"unerheblich","register":"Bildungssprache C1","exampleDe":"Der Unterschied ist erheblich, nicht unerheblich.","source":"morphological antonym; standard usage"},
+            {"id":"syn_029","headword":"ansteigend","relation":"ANTONYM","partner":"rückläufig","register":"Bildungssprache C1","exampleDe":"Die Fallzahlen sind ansteigend, nicht rückläufig.","source":"repo ai-evaluation-cases pair; standard usage"},
+            {"id":"syn_030","headword":"deutlich","relation":"SYNONYM","partner":"markant","register":"Bildungssprache C1","exampleDe":"Der Unterschied ist deutlich beziehungsweise markant.","source":"standard German C1 usage"},
+            {"id":"syn_998","headword":"erheblich","relation":"SYNONYM","partner":"","register":"Bildungssprache C1","exampleDe":"","source":"malformed fixture: blank partner"},
+            {"id":"syn_999","headword":"erheblich","relation":"HYPERNYM","partner":"bedeutend","register":"Bildungssprache C1","exampleDe":"","source":"malformed fixture: unknown relation"}
+          ]
+        }
+    """.trimIndent()
+
+    @Test
+    fun `synonym antonym bank parses verbatim entries and skips malformed ones`() {
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        assertEquals(4, pairs.size)
+        val syn001 = pairs.first { it.id == "syn_001" }
+        assertEquals("erheblich", syn001.headword)
+        assertEquals(SemanticRelation.SYNONYM, syn001.relation)
+        assertEquals("deutlich", syn001.partner)
+        assertEquals("Bildungssprache C1", syn001.register)
+        assertEquals(
+            "Der Unterschied ist erheblich beziehungsweise deutlich sichtbar.",
+            syn001.exampleDe
+        )
+        assertEquals("repo golden-seed pair; standard usage", syn001.source)
+        val syn013 = pairs.first { it.id == "syn_013" }
+        assertEquals(SemanticRelation.ANTONYM, syn013.relation)
+        assertEquals("unerheblich", syn013.partner)
+        assertEquals("Der Unterschied ist erheblich, nicht unerheblich.", syn013.exampleDe)
+        val syn029 = pairs.first { it.id == "syn_029" }
+        assertEquals("ansteigend", syn029.headword)
+        assertEquals(SemanticRelation.ANTONYM, syn029.relation)
+        assertEquals("rückläufig", syn029.partner)
+        assertEquals("Die Fallzahlen sind ansteigend, nicht rückläufig.", syn029.exampleDe)
+        val syn030 = pairs.first { it.id == "syn_030" }
+        assertEquals("deutlich", syn030.headword)
+        assertEquals(SemanticRelation.SYNONYM, syn030.relation)
+        assertEquals("markant", syn030.partner)
+        assertEquals("Der Unterschied ist deutlich beziehungsweise markant.", syn030.exampleDe)
+    }
+
+    @Test
+    fun `synonym antonym bank parser returns empty for malformed json`() {
+        assertTrue(parseSynonymAntonymBank("{not json").isEmpty())
+        assertTrue(parseSynonymAntonymBank("").isEmpty())
+        assertTrue(parseSynonymAntonymBank("{}").isEmpty())
+    }
+
+    @Test
+    fun `semantic map shows synonym and antonym from the bank with id and review label`() {
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        val map = semanticMapFor("erheblich", bankCards, pairs)
+        val synonyms = map.nodes.filter { it.relation == SemanticRelation.SYNONYM }
+        assertEquals(listOf("deutlich"), synonyms.map { it.word })
+        val antonyms = map.nodes.filter { it.relation == SemanticRelation.ANTONYM }
+        assertEquals(listOf("unerheblich"), antonyms.map { it.word })
+        val synNode = synonyms.first()
+        assertTrue(synNode.note?.contains("Synonymbank: syn_001") == true)
+        assertTrue(synNode.note?.contains("KI-kuratiert, Prüfung ausstehend") == true)
+        assertTrue(
+            synNode.note?.contains("Der Unterschied ist erheblich beziehungsweise deutlich sichtbar.") == true
+        )
+        val antNode = antonyms.first()
+        assertTrue(antNode.note?.contains("Synonymbank: syn_013") == true)
+        assertTrue(antNode.note?.contains("KI-kuratiert, Prüfung ausstehend") == true)
+    }
+
+    @Test
+    fun `synonym antonym lookup is symmetric via partner matches`() {
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        val map = semanticMapFor("deutlich", bankCards, pairs)
+        val synonyms = map.nodes.filter { it.relation == SemanticRelation.SYNONYM }
+        // "deutlich" is the partner of syn_001 (erheblich → deutlich) and the
+        // headword of syn_030 (deutlich → markant): both directions surface.
+        assertEquals(listOf("erheblich", "markant"), synonyms.map { it.word })
+        assertTrue(synonyms.first { it.word == "erheblich" }.note?.contains("Synonymbank: syn_001") == true)
+        assertTrue(synonyms.first { it.word == "markant" }.note?.contains("Synonymbank: syn_030") == true)
+        val rising = semanticMapFor("ansteigend", bankCards, pairs)
+        val antonyms = rising.nodes.filter { it.relation == SemanticRelation.ANTONYM }
+        assertEquals(listOf("rückläufig"), antonyms.map { it.word })
+        assertTrue(antonyms.first().note?.contains("Synonymbank: syn_029") == true)
+    }
+
+    @Test
+    fun `semantic map stays empty of synonyms when the bank holds none for the word`() {
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        val map = semanticMapFor("anfrage", bankCards, pairs)
+        assertTrue(
+            "no pairs supplied for this headword → groups stay empty",
+            map.nodes.none {
+                it.relation == SemanticRelation.SYNONYM || it.relation == SemanticRelation.ANTONYM
+            }
+        )
+    }
+
     @Test
     fun `collocation web returns attested collocations with example gloss and source`() {
         val nodes = collocationWebFor("untersuchung", bankCards)
@@ -142,7 +251,7 @@ class VocabularySourcesTest {
                 registers.first().note?.contains("Goethe C1 / Medien & Technik") == true
         )
         assertTrue(
-            "no synonym/antonym group: the repo has no source for either",
+            "no pairs supplied → groups stay empty",
             map.nodes.none {
                 it.relation == SemanticRelation.SYNONYM || it.relation == SemanticRelation.ANTONYM
             }

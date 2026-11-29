@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.domain.engine.ErrorMicroDrill
 import com.example.domain.model.GrammarRole
 import com.example.ui.components.grammarRoleColor
 import com.example.ui.ds.DsShape
@@ -72,6 +73,18 @@ import com.example.ui.theme.LocalVibePalette
  *   AND border AND icon (never colour alone), reports it once via
  *   [onFirstWrong], and leaves the order editable for a retry. A right
  *   check shows the completion state and calls [onSolved] once.
+ * - Structural feedback (lane B push 3, directive §3.5 Üben rules):
+ *   a puzzle may carry [StructuralFeedback]. Correct → the completion
+ *   state reveals WHY the sentence works (rule + distinction, relevant
+ *   words emphasised). Incorrect → the feedback names the linguistic
+ *   difference: the learner's word against the correct word per
+ *   differing slot. Difficult → a scaffold hint narrows the space
+ *   without revealing the answer (shown after the first wrong attempt).
+ *   Repeated error → the next exercise targets the misconception: the
+ *   caller passes an [ErrorMicroDrill] (from
+ *   ErrorPatternEngine.generateMicroDrills data, diagnosed elsewhere)
+ *   and it is shown after the second wrong attempt. This file invents
+ *   no error-tracking model; it only displays what the caller supplies.
  *
  * TalkBack: every chip announces its word, its position and (after a
  * check) whether it is right or wrong; feedback is an assertive live
@@ -97,11 +110,40 @@ data class BuilderWord(
 )
 
 /**
+ * Structural feedback for one puzzle (lane B push 3). Every field is
+ * caller-supplied and optional — a puzzle without feedback behaves
+ * exactly as before.
+ *
+ * - [whyCorrect] / [ruleDe]: shown on a correct solve, explaining WHY
+ *   the sentence works (the rule, the pattern, the distinction — in the
+ *   sentence, with [emphasisedWords] picked out). A green check alone
+ *   teaches nothing.
+ * - [scaffoldHint]: a hint that narrows the space without revealing the
+ *   answer; shown only after a first wrong attempt.
+ * - [nextDrill]: the next exercise targeting the misconception, shown
+ *   after the second wrong attempt. The drill comes from
+ *   ErrorPatternEngine.generateMicroDrills data (diagnosed elsewhere);
+ *   this file tracks no error model of its own.
+ * The incorrect-case difference itself needs no data: the builder
+ * computes the differing slots (learner's word vs. correct word) and
+ * shows them.
+ */
+data class StructuralFeedback(
+    val whyCorrect: String? = null,
+    val ruleDe: String? = null,
+    val emphasisedWords: Set<String> = emptySet(),
+    val scaffoldHint: String? = null,
+    val nextDrill: ErrorMicroDrill? = null
+)
+
+/**
  * A builder puzzle. [words] is the SHUFFLED pool as shown to the learner;
  * [correctOrder] lists pool indices in the correct sentence order, so the
  * same pool can serve any sentence without the library knowing German.
  * [topic] ties the puzzle to one of the 16 §18.1 topics for progress
  * reporting; [hint] is shown under the instruction when present.
+ * [feedback] carries the optional structural feedback (see
+ * [StructuralFeedback]); null means the classic verdict-only behaviour.
  */
 data class SentenceBuilderPuzzle(
     val id: String,
@@ -109,7 +151,8 @@ data class SentenceBuilderPuzzle(
     val words: List<BuilderWord>,
     val correctOrder: List<Int>,
     val topic: GrammarTopic? = null,
-    val hint: String? = null
+    val hint: String? = null,
+    val feedback: StructuralFeedback? = null
 ) {
     init {
         require(words.isNotEmpty()) { "SentenceBuilderPuzzle needs at least one word" }
@@ -135,7 +178,8 @@ fun SentenceBuilder(
     puzzle: SentenceBuilderPuzzle,
     modifier: Modifier = Modifier,
     onSolved: () -> Unit = {},
-    onFirstWrong: ((submittedOrder: List<String>) -> Unit)? = null
+    onFirstWrong: ((submittedOrder: List<String>) -> Unit)? = null,
+    onSecondWrong: ((submittedOrder: List<String>) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
 
@@ -146,6 +190,7 @@ fun SentenceBuilder(
     var completed by rememberSaveable(puzzle.id) { mutableStateOf(false) }
     var attempts by rememberSaveable(puzzle.id) { mutableStateOf(0) }
     var firstWrongReported by rememberSaveable(puzzle.id) { mutableStateOf(false) }
+    var secondWrongReported by rememberSaveable(puzzle.id) { mutableStateOf(false) }
 
     val selected: List<Int> = selectedCsv
         .split(",")
@@ -306,9 +351,19 @@ fun SentenceBuilder(
                         if (selected == puzzle.correctOrder) {
                             completed = true
                             onSolved()
-                        } else if (!firstWrongReported) {
-                            firstWrongReported = true
-                            onFirstWrong?.invoke(selected.map { puzzle.words[it].text })
+                        } else {
+                            if (!firstWrongReported) {
+                                firstWrongReported = true
+                                onFirstWrong?.invoke(selected.map { puzzle.words[it].text })
+                            }
+                            // Second wrong attempt: the error is repeating, so
+                            // the misconception — not just this try — is the
+                            // signal. Reported once; the drill itself is shown
+                            // from puzzle.feedback below.
+                            if (attempts >= 2 && !secondWrongReported) {
+                                secondWrongReported = true
+                                onSecondWrong?.invoke(selected.map { puzzle.words[it].text })
+                            }
                         }
                     },
                     enabled = isFull && !completed,
@@ -355,34 +410,99 @@ fun SentenceBuilder(
             }
 
             // --- Feedback: assertive live region, text + icon + border. ---
+            // Structural feedback (lane B push 3): not a verdict — a lesson.
+            // Incorrect exposes the linguistic difference (the learner's word
+            // against the correct word per differing slot); a scaffold hint
+            // narrows the space without revealing the answer; a repeated
+            // error surfaces the next exercise targeting the misconception.
             if (checked && !completed) {
                 val wrongCount = slotCorrect.count { !it }
+                // Differing slots: learner's word vs. the word that belongs there.
+                val differingSlots: List<Pair<String, String>> = selected.mapIndexedNotNull { slot, poolIndex ->
+                    val correctPoolIndex = puzzle.correctOrder.getOrNull(slot)
+                    if (correctPoolIndex != null && correctPoolIndex != poolIndex) {
+                        puzzle.words[poolIndex].text to puzzle.words[correctPoolIndex].text
+                    } else {
+                        null
+                    }
+                }
                 Surface(
                     shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                     color = palette.warningRed.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(12.dp)
                             .testTag("grammar_builder_feedback")
                             .semantics { liveRegion = LiveRegionMode.Assertive },
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = "Falsch",
-                            tint = palette.warningRed,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = "Nicht ganz — $wrongCount von ${selected.size} Positionen stimmen nicht. " +
-                                "Tippe ein falsches Wort an, um es zurückzulegen, und versuche es erneut.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Falsch",
+                                tint = palette.warningRed,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = "Nicht ganz — $wrongCount von ${selected.size} Positionen stimmen nicht. " +
+                                    "Tippe ein falsches Wort an, um es zurückzulegen, und versuche es erneut.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                        }
+                        if (differingSlots.isNotEmpty()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "DER UNTERSCHIED",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.warningRed
+                                )
+                                differingSlots.forEach { (learnerWord, correctWord) ->
+                                    Text(
+                                        text = "Dein Wort: „$learnerWord“ → richtig: „$correctWord“",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textPrimary,
+                                        modifier = Modifier.testTag("grammar_builder_diff")
+                                    )
+                                }
+                            }
+                        }
+                        puzzle.feedback?.scaffoldHint?.takeIf { it.isNotBlank() }?.let { hint ->
+                            Text(
+                                text = "Hinweis: $hint",
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("grammar_builder_scaffold")
+                            )
+                        }
+                        if (attempts >= 2) {
+                            puzzle.feedback?.nextDrill?.let { drill ->
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(
+                                        text = "NÄCHSTE ÜBUNG · ZIELT AUF DIESES MUSTER",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.primaryAccent
+                                    )
+                                    Text(
+                                        text = drill.instructionDe,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textPrimary,
+                                        modifier = Modifier.testTag("grammar_builder_next_drill")
+                                    )
+                                    Text(
+                                        text = drill.retrievalPromptDe,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -423,6 +543,54 @@ fun SentenceBuilder(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
+                            // Why it works (lane B push 3): the rule and the
+                            // distinction, in the sentence, with the relevant
+                            // words emphasised. Not a green check — a lesson.
+                            puzzle.feedback?.let { feedback ->
+                                if (feedback.ruleDe != null || feedback.whyCorrect != null) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(
+                                            text = "WARUM ES STIMMT",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = palette.primaryAccent,
+                                            modifier = Modifier
+                                                .padding(top = 8.dp)
+                                                .testTag("grammar_builder_why")
+                                        )
+                                        feedback.ruleDe?.takeIf { it.isNotBlank() }?.let {
+                                            Text(
+                                                text = it,
+                                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                                color = palette.textPrimary
+                                            )
+                                        }
+                                        feedback.whyCorrect?.takeIf { it.isNotBlank() }?.let {
+                                            Text(
+                                                text = it,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = palette.textPrimary
+                                            )
+                                        }
+                                        if (feedback.emphasisedWords.isNotEmpty()) {
+                                            FlowRow(
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                puzzle.correctOrder.forEach { poolIndex ->
+                                                    val word = puzzle.words[poolIndex]
+                                                    Text(
+                                                        text = word.text,
+                                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                                            fontWeight = if (word.text in feedback.emphasisedWords) FontWeight.Bold else FontWeight.Normal
+                                                        ),
+                                                        color = if (word.text in feedback.emphasisedWords) palette.primaryAccent else palette.textPrimary
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

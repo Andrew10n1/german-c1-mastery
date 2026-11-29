@@ -1,7 +1,16 @@
 package com.example.ui.components.visuallearning
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -11,10 +20,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -24,16 +35,22 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.GrammarRole
 import com.example.ui.components.grammarRoleColor
@@ -69,10 +86,14 @@ import com.example.ui.theme.reducedDuration
  * - Motion: there are NO infinite animations in this file (the infinite
  *   1300 ms pulse in `NominalTransformDiagram` is what makes
  *   `ReusableLessonRolesTest` need a frozen test clock and causes
- *   AppNotIdleException in full-suite runs). The only animation is a
- *   finite `animateColorAsState` highlight fade, routed through
- *   [Motion.reducedDuration] so [LocalReducedMotion] collapses it to
- *   0 ms. Reduced motion therefore shows the final state instantly.
+ *   AppNotIdleException in full-suite runs). The animations are finite
+ *   only: the `animateColorAsState` highlight fade in
+ *   [TransformationCompare] and, in the §3.3 visualisations below,
+ *   finite `AnimatedContent` transforms (a clause order changing, a
+ *   focus shifting, a form morphing) plus one `animateFloatAsState`
+ *   register marker — every one routed through
+ *   [Motion.reducedDuration] with [LocalReducedMotion] read once per
+ *   function, so reduced motion shows the final state instantly.
  * - This package (`...ui.components.visuallearning`) is intentionally
  *   separate from `...ui.components`, which already owns the lesson-role
  *   wrappers `SentenceBuilder` (delegates to `InteractiveClauseSnapCard`)
@@ -742,5 +763,1521 @@ private fun AnnotatedSentenceLine(
                 }
             }
         }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Directive §3.3 visualisations (29 Nov 2026, worker W3) — GRAMMAR IS A
+// DIAGRAM. Each pattern below is an interactive instrument, not a page of
+// rules: the German sentence is the centrepiece (large, serif); the diagram
+// serves the sentence; the learner touches the structure (tap a part to
+// isolate it, toggle reality/hypothetical, reveal step by step).
+//
+// Content rule (same as the rest of this library): every model is plain
+// data supplied by the caller from curriculum data — except
+// [konjunktivIiForkDefault], whose two sentences are verbatim from the
+// governing directive §3.3, so the default is quoted content, not
+// invented content. No other example sentence is hard-coded here.
+// Motion rule: every animation is finite, shows a linguistic
+// transformation, and routes through [reducedDuration] with
+// [LocalReducedMotion] read once per function — under reduced motion the
+// end state renders instantly. There are no infinite animations in this
+// file.
+// ---------------------------------------------------------------------------
+
+/** ContentTransform for a linguistic change: the new form slides in from the direction of the change. */
+private fun AnimatedContentScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
+    val ms = reducedDuration(reducedMotion, Motion.LAYOUT_MS)
+    return (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 3 } +
+        fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
+        (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 3 } +
+            fadeOut(animationSpec = tween(durationMillis = ms)))
+}
+
+/** One tappable word chip: role colour + role label, amber border when emphasised, dimmed when another part is isolated. */
+@Composable
+private fun DiagramWordChip(
+    word: DiagramWord,
+    dimmed: Boolean,
+    emphasised: Boolean,
+    onClick: (() -> Unit)?,
+    testTag: String
+) {
+    val palette = LocalVibePalette.current
+    val roleColor = grammarRoleColor(word.role)
+    val content: @Composable () -> Unit = {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+        ) {
+            Text(
+                text = word.text,
+                style = DsReadingBody.copy(
+                    fontWeight = if (emphasised || word.isFiniteVerb) FontWeight.Bold else FontWeight.Normal
+                ),
+                color = if (emphasised) palette.primaryAccent else roleColor
+            )
+            Text(
+                text = word.role.labelDe,
+                style = MaterialTheme.typography.labelSmall,
+                color = roleColor
+            )
+            if (word.isFiniteVerb) {
+                Text(
+                    text = "VERB",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
+            }
+        }
+    }
+    val chipModifier = Modifier
+        .alpha(if (dimmed) 0.35f else 1f)
+        .testTag(testTag)
+        .semantics {
+            contentDescription = "${word.text}, Rolle: ${word.role.labelDe}" +
+                if (word.isFiniteVerb) ", finites Verb" else "" +
+                    if (emphasised) ", hervorgehoben" else ""
+        }
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            modifier = chipModifier,
+            shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+            color = if (emphasised) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+            border = BorderStroke(
+                if (emphasised) 1.5.dp else 1.dp,
+                if (emphasised) palette.primaryAccent else palette.borderStroke
+            )
+        ) { content() }
+    } else {
+        Surface(
+            modifier = chipModifier,
+            shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+            color = if (emphasised) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+            border = BorderStroke(
+                if (emphasised) 1.5.dp else 1.dp,
+                if (emphasised) palette.primaryAccent else palette.borderStroke
+            )
+        ) { content() }
+    }
+}
+
+/** Two-option toggle (e.g. Realität / Hypothetisch, Aktiv / Passiv): text + border, never colour alone. */
+@Composable
+private fun TwoWayToggle(
+    firstLabel: String,
+    secondLabel: String,
+    firstSelected: Boolean,
+    onSelectFirst: () -> Unit,
+    onSelectSecond: () -> Unit,
+    firstTestTag: String,
+    secondTestTag: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TogglePill(
+            label = firstLabel,
+            selected = firstSelected,
+            onClick = onSelectFirst,
+            testTag = firstTestTag
+        )
+        TogglePill(
+            label = secondLabel,
+            selected = !firstSelected,
+            onClick = onSelectSecond,
+            testTag = secondTestTag
+        )
+    }
+}
+
+@Composable
+private fun TogglePill(label: String, selected: Boolean, onClick: () -> Unit, testTag: String) {
+    val palette = LocalVibePalette.current
+    Surface(
+        onClick = onClick,
+        modifier = Modifier
+            .testTag(testTag)
+            .semantics {
+                contentDescription = label
+                stateDescription = if (selected) "ausgewählt" else "nicht ausgewählt"
+            },
+        shape = DsShape.pill,
+        color = if (selected) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
+        border = BorderStroke(
+            if (selected) 1.5.dp else 1.dp,
+            if (selected) palette.primaryAccent else palette.borderStroke
+        )
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+            color = if (selected) palette.primaryAccent else palette.textSecondary,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+        )
+    }
+}
+
+/**
+ * Progressive reveal, step by step: the learner uncovers the structure one
+ * labelled step at a time instead of receiving the whole diagram at once.
+ * Dots + "Schritt X von N" + Zurück/Weiter; the caller decides what each
+ * step reveals. The step labels are text, so the progression is readable
+ * without colour or motion.
+ */
+@Composable
+private fun RevealStepper(
+    steps: List<String>,
+    current: Int,
+    onStep: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Column(modifier = modifier.testTag("grammar_reveal_stepper"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = "Schritt ${current + 1} von ${steps.size}: ${steps[current]}",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = palette.textPrimary
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                steps.indices.forEach { i ->
+                    Box(
+                        modifier = Modifier
+                            .size(if (i == current) 10.dp else 8.dp)
+                            .background(
+                                if (i <= current) palette.primaryAccent else palette.borderStroke,
+                                DsShape.pill
+                            )
+                    )
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            if (current > 0) {
+                Surface(
+                    onClick = { onStep(current - 1) },
+                    shape = DsShape.pill,
+                    color = palette.elevatedSurface,
+                    border = BorderStroke(1.dp, palette.borderStroke)
+                ) {
+                    Text(
+                        text = "Zurück",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = palette.textPrimary,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+            }
+            if (current < steps.lastIndex) {
+                Surface(
+                    onClick = { onStep(current + 1) },
+                    shape = DsShape.pill,
+                    color = palette.primaryAccent.copy(alpha = 0.18f),
+                    border = BorderStroke(1.dp, palette.primaryAccent)
+                ) {
+                    Text(
+                        text = "Weiter",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Konjunktiv II — reality-vs-hypothetical fork (directive §3.3).
+// ---------------------------------------------------------------------------
+
+enum class KonjunktivBranch { REALITY, HYPOTHETICAL }
+
+enum class ForkPart { CONDITION, CONSEQUENCE }
+
+/**
+ * The Konjunktiv II fork. The two sentences are the directive's own
+ * verbatim pair — reality against hypothetical — with the condition and
+ * the hypothetical consequence as structurally separate, labelled blocks
+ * on the hypothetical track. The learner sees which part is the
+ * condition and which is the consequence without reading an explanation
+ * first: the fork drawing splits one line into two tracks, each block
+ * carries its label as text, and tapping a block isolates it.
+ */
+data class KonjunktivIiForkModel(
+    val realitySentence: String,
+    val conditionText: String,
+    val consequenceText: String,
+    val realityLabel: String = "Realität",
+    val hypotheticalLabel: String = "Hypothetische Situation",
+    val conditionLabel: String = "Bedingung",
+    val consequenceLabel: String = "Hypothetische Folge"
+)
+
+/** Verbatim from directive §3.3 — quoted content, not invented content. */
+fun konjunktivIiForkDefault(): KonjunktivIiForkModel = KonjunktivIiForkModel(
+    realitySentence = "Ich habe keine Zeit.",
+    conditionText = "Wenn ich Zeit hätte",
+    consequenceText = "würde ich mitkommen."
+)
+
+/**
+ * Two tracks, one fork. Toggle switches which track is in focus (the other
+ * dims); tapping the condition or the consequence isolates that block;
+ * progressive reveal walks Realität → Gabelung → Bedingung → Folge.
+ *
+ * Test tags: `konjunktiv_fork`, `konjunktiv_toggle_reality`,
+ * `konjunktiv_toggle_hypothetical`, `konjunktiv_reality`,
+ * `konjunktiv_condition`, `konjunktiv_consequence`.
+ */
+@Composable
+fun KonjunktivIiFork(
+    model: KonjunktivIiForkModel = konjunktivIiForkDefault(),
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var branch by remember { mutableStateOf(KonjunktivBranch.REALITY) }
+    var isolated by remember { mutableStateOf<ForkPart?>(null) }
+    var revealed by remember { mutableStateOf(0) }
+    val steps = listOf(
+        "Die Wirklichkeit: Was ist?",
+        "Die Gabelung: Was wäre, wenn …?",
+        "Die Bedingung: Was müsste anders sein?",
+        "Die Folge: Was würde dann passieren?"
+    )
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("konjunktiv_fork")
+            .semantics { contentDescription = "Konjunktiv II: Wirklichkeit gegen Möglichkeit" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "KONJUNKTIV II", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Wirklichkeit oder Möglichkeit?", style = DsArticleTitle, color = palette.textPrimary)
+            TwoWayToggle(
+                firstLabel = model.realityLabel,
+                secondLabel = model.hypotheticalLabel,
+                firstSelected = branch == KonjunktivBranch.REALITY,
+                onSelectFirst = { branch = KonjunktivBranch.REALITY },
+                onSelectSecond = { branch = KonjunktivBranch.HYPOTHETICAL },
+                firstTestTag = "konjunktiv_toggle_reality",
+                secondTestTag = "konjunktiv_toggle_hypothetical"
+            )
+
+            // Reality track — the single line that is actually true.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(if (branch == KonjunktivBranch.HYPOTHETICAL) 0.45f else 1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = model.realityLabel.uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = model.realitySentence,
+                    style = DsArticleTitle,
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("konjunktiv_reality")
+                )
+                if (branch == KonjunktivBranch.HYPOTHETICAL) {
+                    Text(
+                        text = "So ist es — nicht so, wie es sein könnte.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+
+            if (revealed >= 1) {
+                // The fork: one line splitting into two tracks.
+                ForkDrawing(color = palette.primaryAccent)
+                // Hypothetical track: condition and consequence as separate, labelled blocks.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (branch == KonjunktivBranch.REALITY) 0.45f else 1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = model.hypotheticalLabel.uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        ForkBlock(
+                            label = model.conditionLabel,
+                            text = model.conditionText,
+                            isolated = isolated == ForkPart.CONDITION,
+                            dimmed = isolated == ForkPart.CONSEQUENCE,
+                            emphasised = revealed >= 2,
+                            onClick = { isolated = if (isolated == ForkPart.CONDITION) null else ForkPart.CONDITION },
+                            testTag = "konjunktiv_condition",
+                            modifier = Modifier.weight(1f)
+                        )
+                        ForkBlock(
+                            label = model.consequenceLabel,
+                            text = model.consequenceText,
+                            isolated = isolated == ForkPart.CONSEQUENCE,
+                            dimmed = isolated == ForkPart.CONDITION,
+                            emphasised = revealed >= 3,
+                            onClick = { isolated = if (isolated == ForkPart.CONSEQUENCE) null else ForkPart.CONSEQUENCE },
+                            testTag = "konjunktiv_consequence",
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    Text(
+                        text = when (isolated) {
+                            ForkPart.CONDITION -> "Die Bedingung steht im Konjunktiv II („hätte“) — sie ist nicht wahr."
+                            ForkPart.CONSEQUENCE -> "Die Folge steht mit „würde“ — sie passiert nur, wenn die Bedingung gilt."
+                            null -> "Tippe auf einen Baustein, um ihn allein zu sehen."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+            RevealStepper(steps = steps, current = revealed, onStep = { revealed = it })
+        }
+    }
+}
+
+/** The fork itself: one horizontal line splitting into an upper and a lower track. */
+@Composable
+private fun ForkDrawing(color: Color, modifier: Modifier = Modifier) {
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(28.dp)
+    ) {
+        val midY = size.height / 2f
+        val splitX = size.width * 0.3f
+        val stroke = 2.dp.toPx()
+        drawLine(color, Offset(0f, midY), Offset(splitX, midY), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawLine(color, Offset(splitX, midY), Offset(size.width, 4.dp.toPx()), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawLine(color, Offset(splitX, midY), Offset(size.width, size.height - 4.dp.toPx()), strokeWidth = stroke, cap = StrokeCap.Round)
+        // Arrowheads on both branches.
+        val head = 8.dp.toPx()
+        drawLine(color, Offset(size.width, 4.dp.toPx()), Offset(size.width - head, 4.dp.toPx() + head * 0.5f), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawLine(color, Offset(size.width, size.height - 4.dp.toPx()), Offset(size.width - head, size.height - 4.dp.toPx() - head * 0.5f), strokeWidth = stroke, cap = StrokeCap.Round)
+    }
+}
+
+@Composable
+private fun ForkBlock(
+    label: String,
+    text: String,
+    isolated: Boolean,
+    dimmed: Boolean,
+    emphasised: Boolean,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        onClick = onClick,
+        modifier = modifier
+            .alpha(if (dimmed) 0.35f else 1f)
+            .testTag(testTag)
+            .semantics {
+                contentDescription = "$label: $text" + if (isolated) ", isoliert" else ""
+                stateDescription = if (isolated) "isoliert" else "nicht isoliert"
+            },
+        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+        color = if (emphasised || isolated) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+        border = BorderStroke(
+            if (emphasised || isolated) 1.5.dp else 1.dp,
+            if (emphasised || isolated) palette.primaryAccent else palette.borderStroke
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = label.uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.primaryAccent
+            )
+            Text(
+                text = text,
+                style = DsReadingBody.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Nebensatz word order — verb-to-end animation (directive §3.3).
+// ---------------------------------------------------------------------------
+
+/**
+ * The verb-to-end model. The caller supplies both clause orders as
+ * [DiagramWord] lists (the finite verb flagged with `isFiniteVerb`) and
+ * the subordinating conjunction; the diagram shows the verb travelling
+ * from its V2 slot to the end of the clause when the conjunction appears.
+ */
+data class VerbToEndModel(
+    val verbText: String,
+    val mainClause: List<DiagramWord>,
+    val subordinateClause: List<DiagramWord>,
+    val conjunction: String,
+    /** e.g. "„dass“ schickt das finite Verb ans Satzende." */
+    val ruleDe: String? = null
+)
+
+/**
+ * The motion IS the lesson: revealing step 2 swaps the clause order with a
+ * slide in the direction of travel (gated on reduced motion — instant
+ * under reduced motion), the verb stays amber in both states, and a drawn
+ * arrow traces its path from the V2 slot to the end slot. Tapping a word
+ * isolates it.
+ *
+ * Test tags: `verb_to_end`, `verb_to_end_main`, `verb_to_end_subordinate`,
+ * `verb_to_end_arrow`, `verb_to_end_word_<index>`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun VerbToEndDiagram(
+    model: VerbToEndModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
+    var revealed by remember { mutableStateOf(0) }
+    var isolatedIndex by remember { mutableStateOf<Int?>(null) }
+    val steps = listOf(
+        "Der Hauptsatz: Das Verb steht an zweiter Stelle.",
+        "Die Konjunktion erscheint — das Verb wandert ans Ende.",
+        "Die Regel: Im Nebensatz steht das finite Verb am Satzende."
+    )
+    val subordinateShown = revealed >= 1
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("verb_to_end")
+            .semantics { contentDescription = "Verbstellung: Das Verb wandert im Nebensatz ans Ende" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "NEBENSATZ · VERBENDSTELLUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Das Verb wandert ans Ende", style = DsArticleTitle, color = palette.textPrimary)
+
+            AnimatedContent(
+                targetState = subordinateShown,
+                transitionSpec = { grammarTransform(reducedMotion) },
+                label = "verbToEnd"
+            ) { subordinate ->
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (!subordinate) {
+                        Text(
+                            text = "HAUPTSATZ",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textSecondary
+                        )
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("verb_to_end_main"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            model.mainClause.forEachIndexed { index, word ->
+                                DiagramWordChip(
+                                    word = word,
+                                    dimmed = isolatedIndex != null && isolatedIndex != index,
+                                    emphasised = word.isFiniteVerb,
+                                    onClick = { isolatedIndex = if (isolatedIndex == index) null else index },
+                                    testTag = "verb_to_end_word_$index"
+                                )
+                            }
+                        }
+                        Text(
+                            text = "Das finite Verb „${model.verbText}“ steht an zweiter Stelle (V2).",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    } else {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "NEBENSATZ",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Surface(
+                                shape = DsShape.pill,
+                                color = palette.primaryAccent,
+                                border = BorderStroke(1.dp, palette.primaryAccent)
+                            ) {
+                                Text(
+                                    text = model.conjunction,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.onPrimaryAccent,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+                            Text(
+                                text = "Konnektor",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.primaryAccent
+                            )
+                        }
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("verb_to_end_subordinate"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            model.subordinateClause.forEachIndexed { index, word ->
+                                DiagramWordChip(
+                                    word = word,
+                                    dimmed = isolatedIndex != null && isolatedIndex != index,
+                                    emphasised = word.isFiniteVerb,
+                                    onClick = { isolatedIndex = if (isolatedIndex == index) null else index },
+                                    testTag = "verb_to_end_word_$index"
+                                )
+                            }
+                        }
+                        // The verb's path: drawn arrow from the V2 slot to the end slot.
+                        VerbTravelArrow(
+                            color = palette.primaryAccent,
+                            modifier = Modifier.testTag("verb_to_end_arrow")
+                        )
+                        Text(
+                            text = "Das finite Verb „${model.verbText}“ ist ans Satzende gewandert.",
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = palette.primaryAccent
+                        )
+                    }
+                }
+            }
+
+            if (revealed >= 2) {
+                Text(
+                    text = model.ruleDe
+                        ?: "Die unterordnende Konjunktion „${model.conjunction}“ schickt das finite Verb ans Satzende — das ist das Zeichen eines Nebensatzes.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            }
+            RevealStepper(steps = steps, current = revealed, onStep = { revealed = it })
+        }
+    }
+}
+
+/** Schematic travel path: a horizontal arrow from the verb's old slot to the end slot. */
+@Composable
+private fun VerbTravelArrow(color: Color, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(16.dp)
+        ) {
+            val y = size.height / 2f
+            val stroke = 2.dp.toPx()
+            val startX = size.width * 0.12f
+            val endX = size.width * 0.95f
+            drawLine(color, Offset(startX, y), Offset(endX, y), strokeWidth = stroke, cap = StrokeCap.Round)
+            val head = 8.dp.toPx()
+            drawLine(color, Offset(endX, y), Offset(endX - head, y - head * 0.5f), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(color, Offset(endX, y), Offset(endX - head, y + head * 0.5f), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawCircle(color, radius = 4.dp.toPx(), center = Offset(startX, y))
+        }
+        Text(
+            text = "Verb wandert ans Ende →",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = color
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Präpositionen — space–time–cause map (directive §3.3).
+// ---------------------------------------------------------------------------
+
+/** The three axes a preposition can sit on: position in space, in time, or in a causal chain. */
+enum class PrepositionAxis(val labelDe: String, val questionDe: String) {
+    SPACE("Raum", "Wo?"),
+    TIME("Zeit", "Wann?"),
+    CAUSE("Grund", "Warum?")
+}
+
+/** One preposition on the map. The example is caller-supplied; null renders no example, never an invented one. */
+data class PrepositionEntry(
+    val preposition: String,
+    val axis: PrepositionAxis,
+    val exampleDe: String? = null,
+    val note: String? = null
+)
+
+data class PrepositionMapModel(val entries: List<PrepositionEntry>)
+
+/**
+ * Prepositions as positions, not a list: three labelled lanes (Raum / Zeit /
+ * Grund). Tapping an axis isolates that lane; tapping a preposition shows
+ * its authored example. A preposition can sit on more than one axis — the
+ * model carries one entry per use, so "an" the place and "an" the time are
+ * two honest positions, not one blurred chip.
+ *
+ * Test tags: `preposition_map`, `preposition_axis_<NAME>`,
+ * `preposition_chip_<preposition>_<axis>`, `preposition_detail`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PrepositionMap(
+    model: PrepositionMapModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var isolatedAxis by remember { mutableStateOf<PrepositionAxis?>(null) }
+    var selected by remember { mutableStateOf<PrepositionEntry?>(null) }
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("preposition_map")
+            .semantics { contentDescription = "Präpositionen-Karte: Raum, Zeit, Grund" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "PRÄPOSITIONEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Wo? Wann? Warum?", style = DsArticleTitle, color = palette.textPrimary)
+            Text(
+                text = "Eine Präposition ist eine Position — im Raum, in der Zeit oder in einer Begründung. Tippe auf eine Achse, um sie allein zu sehen.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                TogglePill(
+                    label = "Alle Achsen",
+                    selected = isolatedAxis == null,
+                    onClick = { isolatedAxis = null },
+                    testTag = "preposition_axis_ALL"
+                )
+                PrepositionAxis.entries.forEach { axis ->
+                    TogglePill(
+                        label = "${axis.labelDe} · ${axis.questionDe}",
+                        selected = isolatedAxis == axis,
+                        onClick = { isolatedAxis = if (isolatedAxis == axis) null else axis },
+                        testTag = "preposition_axis_${axis.name}"
+                    )
+                }
+            }
+            if (model.entries.isEmpty()) {
+                Text(
+                    text = "Keine Präpositionen hinterlegt.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("preposition_map_empty")
+                )
+            }
+            PrepositionAxis.entries.forEach { axis ->
+                val lane = model.entries.filter { it.axis == axis }
+                if (isolatedAxis != null && isolatedAxis != axis) return@forEach
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = axis.labelDe.uppercase(),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.primaryAccent
+                        )
+                        Text(text = axis.questionDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                        Text(text = "· ${lane.size}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
+                    if (lane.isEmpty()) {
+                        Text(
+                            text = "Keine Präpositionen für diese Achse hinterlegt.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    } else {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            lane.forEach { entry ->
+                                val isSelected = selected == entry
+                                Surface(
+                                    onClick = { selected = if (isSelected) null else entry },
+                                    shape = DsShape.pill,
+                                    color = if (isSelected) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
+                                    border = BorderStroke(
+                                        if (isSelected) 1.5.dp else 1.dp,
+                                        if (isSelected) palette.primaryAccent else palette.borderStroke
+                                    ),
+                                    modifier = Modifier
+                                        .testTag("preposition_chip_${entry.preposition}_${axis.name}")
+                                        .semantics {
+                                            contentDescription = "Präposition ${entry.preposition}, Achse: ${axis.labelDe}"
+                                            stateDescription = if (isSelected) "ausgewählt" else "nicht ausgewählt"
+                                        }
+                                ) {
+                                    Text(
+                                        text = entry.preposition,
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                        color = palette.textPrimary,
+                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            selected?.let { entry ->
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                    color = palette.elevatedSurface,
+                    border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.5f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("preposition_detail")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "„${entry.preposition}“ · ${entry.axis.labelDe} (${entry.axis.questionDe})",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+                        if (entry.exampleDe.isNullOrBlank()) {
+                            Text(
+                                text = "Kein Beispielsatz hinterlegt.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        } else {
+                            Text(text = "„${entry.exampleDe}“", style = DsReadingBody, color = palette.textPrimary)
+                        }
+                        entry.note?.takeIf { it.isNotBlank() }?.let {
+                            Text(text = it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Passiv — focus shift (directive §3.3).
+// ---------------------------------------------------------------------------
+
+/**
+ * The same event, re-framed. The caller supplies the active and the
+ * passive sentence plus which word texts are the agent and which are the
+ * patient; the diagram shows what moves into focus (the patient) and what
+ * drops out (the agent). The agent is never silently deleted: in the
+ * passive state it is shown struck through with a "fällt weg" label.
+ */
+data class PassivFocusModel(
+    val active: AnnotatedSentence,
+    val passive: AnnotatedSentence,
+    val agentTexts: Set<String> = emptySet(),
+    val patientTexts: Set<String> = emptySet()
+)
+
+/**
+ * Toggle Aktiv / Passiv; the sentence swaps with a slide in the direction
+ * of the change (gated on reduced motion). In the passive state the
+ * patient is amber + "im Fokus", the agent is struck through + "fällt weg".
+ *
+ * Test tags: `passiv_shift`, `passiv_toggle_active`, `passiv_toggle_passive`,
+ * `passiv_sentence`, `passiv_patient_<index>`, `passiv_agent_<index>`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PassivFocusShift(
+    model: PassivFocusModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
+    var passive by remember { mutableStateOf(false) }
+    var isolatedIndex by remember { mutableStateOf<Int?>(null) }
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("passiv_shift")
+            .semantics { contentDescription = "Passiv: Der Fokus wechselt vom Handelnden zum Betroffenen" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "PASSIV", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Wer handelt — und wer steht im Fokus?", style = DsArticleTitle, color = palette.textPrimary)
+            TwoWayToggle(
+                firstLabel = "Aktiv",
+                secondLabel = "Passiv",
+                firstSelected = !passive,
+                onSelectFirst = { passive = false },
+                onSelectSecond = { passive = true },
+                firstTestTag = "passiv_toggle_active",
+                secondTestTag = "passiv_toggle_passive"
+            )
+            AnimatedContent(
+                targetState = passive,
+                transitionSpec = { grammarTransform(reducedMotion) },
+                label = "passivShift"
+            ) { isPassive ->
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = if (isPassive) "PASSIV" else "AKTIV",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = if (isPassive) palette.primaryAccent else palette.textSecondary
+                    )
+                    val sentence = if (isPassive) model.passive else model.active
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("passiv_sentence"),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        sentence.flatWords.forEachIndexed { index, word ->
+                            val isAgent = word.text in model.agentTexts
+                            val isPatient = word.text in model.patientTexts
+                            val dimmed = isolatedIndex != null && isolatedIndex != index
+                            if (isPassive && isAgent) {
+                                // The agent drops out — shown struck through, never silently deleted.
+                                Surface(
+                                    modifier = Modifier
+                                        .alpha(if (dimmed) 0.35f else 0.6f)
+                                        .testTag("passiv_agent_$index")
+                                        .semantics { contentDescription = "Agens ${word.text}, fällt im Passiv weg" },
+                                    shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+                                    color = palette.elevatedSurface,
+                                    border = BorderStroke(1.dp, palette.borderStroke)
+                                ) {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                                    ) {
+                                        Text(
+                                            text = word.text,
+                                            style = DsReadingBody.copy(textDecoration = TextDecoration.LineThrough),
+                                            color = palette.textSecondary
+                                        )
+                                        Text(
+                                            text = "fällt weg",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = palette.warningRed
+                                        )
+                                    }
+                                }
+                            } else {
+                                DiagramWordChip(
+                                    word = word,
+                                    dimmed = dimmed,
+                                    emphasised = isPassive && isPatient,
+                                    onClick = { isolatedIndex = if (isolatedIndex == index) null else index },
+                                    testTag = if (isPassive && isPatient) "passiv_patient_$index" else "passiv_word_$index"
+                                )
+                            }
+                        }
+                    }
+                    Text(
+                        text = if (isPassive) {
+                            "Im Passiv steht das Betroffene (Patiens) im Mittelpunkt — der Handelnde (Agens) kann wegfallen."
+                        } else {
+                            "Im Aktiv handelt der Agens — das Betroffene steht hinten."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Nominalisierung — morph with register shift (directive §3.3).
+// ---------------------------------------------------------------------------
+
+enum class NominalBaseKind(val labelDe: String) {
+    VERB("Verb"),
+    ADJECTIVE("Adjektiv")
+}
+
+/**
+ * Verb/adjective → noun. The caller supplies both forms; the diagram
+ * morphs between them and makes the register shift visible on a scale
+ * from spoken to written/formal — the marker travels the scale when the
+ * form changes, so the register shift is a movement, not a footnote.
+ */
+data class NominalisierungModel(
+    val baseForm: String,
+    val baseKind: NominalBaseKind,
+    val nounForm: String,
+    val registerFrom: String = "gesprochen",
+    val registerTo: String = "geschrieben · formell"
+)
+
+/**
+ * Toggle between the base form and the noun; the register marker animates
+ * along its scale (gated on reduced motion — instant under reduced motion).
+ *
+ * Test tags: `nominalisierung_morph`, `nominalisierung_base`,
+ * `nominalisierung_noun`, `nominalisierung_register`.
+ */
+@Composable
+fun NominalisierungMorph(
+    model: NominalisierungModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val reducedMotion = LocalReducedMotion.current
+    var nominalised by remember { mutableStateOf(false) }
+    // Marker position on the register scale: 0 = spoken, 1 = written/formal.
+    val markerFraction by animateFloatAsState(
+        targetValue = if (nominalised) 1f else 0f,
+        animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS)),
+        label = "registerMarker"
+    )
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("nominalisierung_morph")
+            .semantics { contentDescription = "Nominalisierung: ${model.baseKind.labelDe} wird zum Nomen, Register wechselt" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "NOMINALISIERUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Aus dem ${model.baseKind.labelDe} wird ein Nomen", style = DsArticleTitle, color = palette.textPrimary)
+            TwoWayToggle(
+                firstLabel = "${model.baseKind.labelDe}: ${model.baseForm}",
+                secondLabel = "Nomen: ${model.nounForm}",
+                firstSelected = !nominalised,
+                onSelectFirst = { nominalised = false },
+                onSelectSecond = { nominalised = true },
+                firstTestTag = "nominalisierung_base",
+                secondTestTag = "nominalisierung_noun"
+            )
+            AnimatedContent(
+                targetState = nominalised,
+                transitionSpec = { grammarTransform(reducedMotion) },
+                label = "nominalMorph"
+            ) { isNoun ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = if (isNoun) model.nounForm else model.baseForm,
+                        style = DsArticleTitle,
+                        color = if (isNoun) palette.primaryAccent else palette.textPrimary,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = if (isNoun) "Nomen" else model.baseKind.labelDe,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textSecondary
+                    )
+                }
+            }
+            // Register scale: the marker travels from spoken to written/formal.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("nominalisierung_register"),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Spacer(Modifier.weight(markerFraction.coerceIn(0.02f, 0.98f)))
+                    Box(
+                        modifier = Modifier
+                            .size(14.dp)
+                            .background(palette.primaryAccent, DsShape.pill)
+                            .semantics {
+                                contentDescription = if (nominalised) "Register: ${model.registerTo}" else "Register: ${model.registerFrom}"
+                            }
+                    )
+                    Spacer(Modifier.weight((1f - markerFraction).coerceIn(0.02f, 0.98f)))
+                }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .background(palette.borderStroke, DsShape.pill)
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = model.registerFrom,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (!nominalised) FontWeight.Bold else FontWeight.Normal),
+                        color = if (!nominalised) palette.textPrimary else palette.textSecondary
+                    )
+                    Text(
+                        text = model.registerTo,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (nominalised) FontWeight.Bold else FontWeight.Normal),
+                        color = if (nominalised) palette.primaryAccent else palette.textSecondary
+                    )
+                }
+                Text(
+                    text = if (nominalised) {
+                        "Nominalisiert klingt der Satz schriftlicher und formeller — das ist der Registerwechsel."
+                    } else {
+                        "Die Grundform klingt gesprochener und direkter."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Konnektoren — argument links (directive §3.3).
+// ---------------------------------------------------------------------------
+
+/** One block of an argument: a claim, a reason, a concession — caller-supplied text. */
+data class ArgumentBlock(
+    val id: String,
+    val labelDe: String,
+    val text: String
+)
+
+/** One connector as a link between two blocks: the connector IS the link, not a table row. */
+data class ArgumentLink(
+    val fromId: String,
+    val toId: String,
+    val connector: String,
+    val relationLabel: String
+)
+
+data class KonnektorenModel(
+    val blocks: List<ArgumentBlock>,
+    val links: List<ArgumentLink>
+)
+
+/**
+ * Connectors as links between argument blocks. Blocks stack in argument
+ * order; a link pill with a drawn arrow joins the two blocks it connects.
+ * Tapping a connector isolates exactly the two blocks it links — the rest
+ * dims — so the learner sees the argument's structure, not a connector
+ * table. Links naming unknown block ids are skipped, never rendered broken.
+ *
+ * Test tags: `konnektoren_map`, `konnektoren_block_<id>`,
+ * `konnektoren_link_<connector>`.
+ */
+@Composable
+fun KonnektorenArgumentMap(
+    model: KonnektorenModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var selectedLink by remember { mutableStateOf<ArgumentLink?>(null) }
+    val blockIds = model.blocks.map { it.id }.toSet()
+    val validLinks = model.links.filter { it.fromId in blockIds && it.toId in blockIds }
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("konnektoren_map")
+            .semantics { contentDescription = "Argumentations-Karte: Konnektoren verbinden die Bausteine" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(text = "KONNEKTOREN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Wie hängt das Argument zusammen?", style = DsArticleTitle, color = palette.textPrimary)
+            if (model.blocks.isEmpty()) {
+                Text(
+                    text = "Keine Argument-Bausteine hinterlegt.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("konnektoren_map_empty")
+                )
+            }
+            model.blocks.forEachIndexed { index, block ->
+                val linkedIds = selectedLink?.let { setOf(it.fromId, it.toId) }
+                val dimmed = linkedIds != null && block.id !in linkedIds
+                val highlighted = linkedIds != null && block.id in linkedIds
+                ArgumentBlockCard(
+                    block = block,
+                    dimmed = dimmed,
+                    highlighted = highlighted,
+                    modifier = Modifier.testTag("konnektoren_block_${block.id}")
+                )
+                // Link to the next block, if one connects these two.
+                if (index < model.blocks.lastIndex) {
+                    val next = model.blocks[index + 1]
+                    val link = validLinks.firstOrNull { it.fromId == block.id && it.toId == next.id }
+                    if (link != null) {
+                        ArgumentLinkRow(
+                            link = link,
+                            selected = selectedLink == link,
+                            onClick = { selectedLink = if (selectedLink == link) null else link }
+                        )
+                    }
+                }
+            }
+            selectedLink?.let { link ->
+                val from = model.blocks.first { it.id == link.fromId }
+                val to = model.blocks.first { it.id == link.toId }
+                Text(
+                    text = "„${link.connector}“ verbindet ${from.labelDe} und ${to.labelDe} — ${link.relationLabel}.",
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.textPrimary,
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .testTag("konnektoren_link_detail")
+                )
+            } ?: Text(
+                text = "Tippe auf einen Konnektor, um die zwei Bausteine zu sehen, die er verbindet.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ArgumentBlockCard(
+    block: ArgumentBlock,
+    dimmed: Boolean,
+    highlighted: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (dimmed) 0.35f else 1f),
+        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+        color = if (highlighted) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
+        border = BorderStroke(
+            if (highlighted) 1.5.dp else 1.dp,
+            if (highlighted) palette.primaryAccent else palette.borderStroke
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = block.labelDe.uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = if (highlighted) palette.primaryAccent else palette.textSecondary
+            )
+            Text(text = block.text, style = DsReadingBody, color = palette.textPrimary)
+        }
+    }
+}
+
+@Composable
+private fun ArgumentLinkRow(link: ArgumentLink, selected: Boolean, onClick: () -> Unit) {
+    val palette = LocalVibePalette.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 2.dp)
+    ) {
+        Canvas(
+            modifier = Modifier
+                .width(24.dp)
+                .height(28.dp)
+        ) {
+            val x = size.width / 2f
+            val stroke = 2.dp.toPx()
+            drawLine(palette.textSecondary, Offset(x, 0f), Offset(x, size.height - 8.dp.toPx()), strokeWidth = stroke, cap = StrokeCap.Round)
+            val head = 6.dp.toPx()
+            drawLine(palette.textSecondary, Offset(x, size.height), Offset(x - head, size.height - head), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(palette.textSecondary, Offset(x, size.height), Offset(x + head, size.height - head), strokeWidth = stroke, cap = StrokeCap.Round)
+        }
+        Surface(
+            onClick = onClick,
+            shape = DsShape.pill,
+            color = if (selected) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
+            border = BorderStroke(
+                if (selected) 1.5.dp else 1.dp,
+                if (selected) palette.primaryAccent else palette.borderStroke
+            ),
+            modifier = Modifier
+                .testTag("konnektoren_link_${link.connector}")
+                .semantics {
+                    contentDescription = "Konnektor ${link.connector}, ${link.relationLabel}"
+                    stateDescription = if (selected) "ausgewählt" else "nicht ausgewählt"
+                }
+        ) {
+            Text(
+                text = link.connector,
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                color = palette.primaryAccent,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+            )
+        }
+        Text(
+            text = link.relationLabel,
+            style = MaterialTheme.typography.labelMedium,
+            color = palette.textSecondary
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Structural-error visualisation (lane B push 2): the learner's wrong form
+// against the correct form, the differing element marked.
+// ---------------------------------------------------------------------------
+
+/**
+ * A wrong sentence against the right one. The caller supplies both
+ * [AnnotatedSentence]s plus which word texts differ; the diagram marks the
+ * differing element on BOTH sides (warning red + "Falsch" on the learner's
+ * form, amber + "Richtig" on the correct form) and names the fault in
+ * words, so the learner sees WHAT is different, not just THAT it is wrong.
+ * Tapping a differing word isolates the differing pair.
+ */
+data class StructuralErrorModel(
+    val wrong: AnnotatedSentence,
+    val correct: AnnotatedSentence,
+    val differingWrongTexts: Set<String> = emptySet(),
+    val differingCorrectTexts: Set<String> = emptySet(),
+    val faultNote: String
+)
+
+/**
+ * Test tags: `structural_error`, `structural_error_wrong`,
+ * `structural_error_correct`, `structural_error_fault`,
+ * `structural_error_diff_wrong_<index>`,
+ * `structural_error_diff_correct_<index>`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun StructuralErrorDiagram(
+    model: StructuralErrorModel,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var isolatedSide by remember { mutableStateOf<String?>(null) }
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("structural_error")
+            .semantics { contentDescription = "Fehlerbild: Falsche Form gegen richtige Form, Unterschied markiert" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "FEHLERBILD", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
+            Text(text = "Was ist hier falsch?", style = DsArticleTitle, color = palette.textPrimary)
+
+            Text(
+                text = "DEINE FORM · FALSCH",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.warningRed
+            )
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("structural_error_wrong"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                model.wrong.flatWords.forEachIndexed { index, word ->
+                    val differing = word.text in model.differingWrongTexts
+                    val dimmed = isolatedSide != null && isolatedSide != "wrong"
+                    StructuralErrorWord(
+                        word = word,
+                        differing = differing,
+                        dimmed = dimmed,
+                        differingColor = palette.warningRed,
+                        differingLabel = "Falsch",
+                        differingSuffix = "hier liegt der Fehler",
+                        testTag = if (differing) "structural_error_diff_wrong_$index" else "structural_error_wrong_word_$index",
+                        onClick = if (differing) {
+                            { isolatedSide = if (isolatedSide == "wrong") null else "wrong" }
+                        } else {
+                            null
+                        }
+                    )
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                color = palette.warningRed.copy(alpha = 0.10f),
+                border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("structural_error_fault")
+            ) {
+                Text(
+                    text = "Fehler: ${model.faultNote}",
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.textPrimary,
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+
+            Text(
+                text = "RICHTIG",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.tertiaryAccent
+            )
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("structural_error_correct"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                model.correct.flatWords.forEachIndexed { index, word ->
+                    val differing = word.text in model.differingCorrectTexts
+                    val dimmed = isolatedSide != null && isolatedSide != "correct"
+                    StructuralErrorWord(
+                        word = word,
+                        differing = differing,
+                        dimmed = dimmed,
+                        differingColor = palette.primaryAccent,
+                        differingLabel = "Richtig",
+                        differingSuffix = "so ist es richtig",
+                        testTag = if (differing) "structural_error_diff_correct_$index" else "structural_error_correct_word_$index",
+                        onClick = if (differing) {
+                            { isolatedSide = if (isolatedSide == "correct") null else "correct" }
+                        } else {
+                            null
+                        }
+                    )
+                }
+            }
+            Text(
+                text = "Tippe auf das markierte Wort, um den Unterschied allein zu sehen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+        }
+    }
+}
+
+/** One word of the structural-error diagram: only the differing word is tappable (the rest is plain text, never a no-op button). */
+@Composable
+private fun StructuralErrorWord(
+    word: DiagramWord,
+    differing: Boolean,
+    dimmed: Boolean,
+    differingColor: Color,
+    differingLabel: String,
+    differingSuffix: String,
+    testTag: String,
+    onClick: (() -> Unit)?
+) {
+    val palette = LocalVibePalette.current
+    val content: @Composable () -> Unit = {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+        ) {
+            Text(
+                text = word.text,
+                style = DsReadingBody.copy(fontWeight = if (differing) FontWeight.Bold else FontWeight.Normal),
+                color = if (differing) differingColor else palette.textPrimary
+            )
+            Text(
+                text = if (differing) differingLabel else word.role.labelDe,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = if (differing) FontWeight.Bold else FontWeight.Normal
+                ),
+                color = if (differing) differingColor else palette.textSecondary
+            )
+        }
+    }
+    val chipModifier = Modifier
+        .alpha(if (dimmed && !differing) 0.35f else 1f)
+        .testTag(testTag)
+        .semantics {
+            contentDescription = "${word.text}, Rolle: ${word.role.labelDe}" +
+                if (differing) ", $differingSuffix" else ""
+        }
+    val shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)
+    val color = if (differing) differingColor.copy(alpha = 0.16f) else palette.elevatedSurface
+    val border = BorderStroke(
+        if (differing) 1.5.dp else 1.dp,
+        if (differing) differingColor else palette.borderStroke
+    )
+    if (onClick != null) {
+        Surface(onClick = onClick, modifier = chipModifier, shape = shape, color = color, border = border) { content() }
+    } else {
+        Surface(modifier = chipModifier, shape = shape, color = color, border = border) { content() }
     }
 }

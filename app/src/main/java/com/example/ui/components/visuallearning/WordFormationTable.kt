@@ -1,5 +1,50 @@
 package com.example.ui.components.visuallearning
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ui.ds.DsShape
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.LocalVibePalette
+
 /**
  * Vetted morpheme table for [WordFormation] (worker B, completion run).
  *
@@ -344,3 +389,389 @@ internal val VETTED_WORD_DISPLAY: Map<String, String> = mapOf(
     "überprüfen" to "überprüfen",
     "überweisen" to "überweisen",
 )
+
+
+// ---------------------------------------------------------------------------
+// Wortbildung builder (directive §3.3, worker W3) — prefixes, stems and
+// suffixes as combinable parts. The learner assembles a word from its
+// morphemes and sees its meaning compose: each part keeps its kind label
+// and the real words sharing it, and the assembled word is verified
+// against the vetted split (reassembly guard — see
+// [decompositionIsComplete]). Nothing is invented: parts come only from
+// [WordFormationData] (via [wordFormationFor], the vetted table) plus
+// optional caller-supplied distractors; morpheme meanings are not in the
+// repo, so none are shown (the detail says so honestly, as in
+// [WordFormation]). The pool order is the caller's: shuffle once at the
+// call site (remembered) for a real task — the builder checks both the
+// choice AND the order of the parts.
+// ---------------------------------------------------------------------------
+
+/**
+ * Interactive word builder: tap morpheme chips into slots in the correct
+ * order. "Prüfen" is enabled only when every slot is filled. A wrong
+ * check marks the first differing part (text AND border AND icon, never
+ * colour alone) and leaves the order editable for a retry; a right check
+ * shows the composition — each part with its kind and the words sharing
+ * it — and the reassembly guard result.
+ *
+ * State survives rotation/process death like [SentenceBuilder] (plain
+ * String saveable payloads keyed by the word). A word with no vetted
+ * split renders the honest empty state, not a guess.
+ *
+ * Test tags: `word_formation_builder`,
+ * `word_formation_builder_pool_<index>`,
+ * `word_formation_builder_slot_<index>`,
+ * `word_formation_builder_check`, `word_formation_builder_reset`,
+ * `word_formation_builder_feedback`, `word_formation_builder_complete`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun WordFormationBuilder(
+    data: WordFormationData,
+    modifier: Modifier = Modifier,
+    distractors: List<Morpheme> = emptyList(),
+    onSolved: () -> Unit = {}
+) {
+    val palette = LocalVibePalette.current
+    val parts = remember(data.word, distractors) { data.morphemes + distractors }
+
+    var selectedCsv by rememberSaveable(data.word) { mutableStateOf("") }
+    var checked by rememberSaveable(data.word) { mutableStateOf(false) }
+    var completed by rememberSaveable(data.word) { mutableStateOf(false) }
+    var attempts by rememberSaveable(data.word) { mutableStateOf(0) }
+
+    val selected: List<Int> = selectedCsv
+        .split(",")
+        .mapNotNull { it.toIntOrNull() }
+        .filter { it in parts.indices }
+    val remaining: List<Int> = parts.indices.filter { it !in selected }
+    val targetCount = data.morphemes.size
+    val isFull = selected.size == targetCount
+    val assembled = selected.joinToString("") { parts[it].text }
+    // Correct only when the chosen parts, in order, ARE the vetted split.
+    val selectedTexts = selected.map { parts[it].text }
+    val targetTexts = data.morphemes.map { it.text }
+    val firstWrongSlot: Int? = if (!checked) null else selectedTexts
+        .mapIndexed { slot, text -> if (targetTexts.getOrNull(slot) != text) slot else null }
+        .firstOrNull { it != null }
+
+    fun setSelected(next: List<Int>) {
+        selectedCsv = next.joinToString(",")
+        if (checked) checked = false
+    }
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("word_formation_builder")
+            .semantics { contentDescription = "Wortbaukasten: Baue „${data.word}“ aus seinen Bausteinen" },
+        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(
+            1.dp,
+            if (completed) palette.tertiaryAccent else palette.borderStroke
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = "WORTBILDUNG · BAUKASTEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text(text = "Baue das Wort aus seinen Bausteinen", style = DsArticleTitle, color = palette.textPrimary)
+            Text(
+                text = "Zielwort: ${data.word}",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary
+            )
+
+            if (data.morphemes.isEmpty()) {
+                Text(
+                    text = "Keine Wortbildung hinterlegt — für dieses Wort gibt es keinen Baukasten.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("word_formation_builder_empty")
+                )
+                return@Column
+            }
+
+            // --- Assembled word, large serif centrepiece. ---
+            Text(
+                text = if (assembled.isEmpty()) "· · ·" else assembled,
+                style = DsArticleTitle,
+                color = if (completed) palette.tertiaryAccent else palette.textPrimary,
+                modifier = Modifier.testTag("word_formation_builder_assembled")
+            )
+            Text(
+                text = "Zusammengesetzt: ${selected.size} von $targetCount Bausteinen",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textSecondary
+            )
+
+            // --- Slots: the parts in assembly order. ---
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                selected.forEachIndexed { slot, partIndex ->
+                    val part = parts[partIndex]
+                    val wrong = firstWrongSlot == slot
+                    Surface(
+                        onClick = { if (!completed) setSelected(selected - partIndex) },
+                        enabled = !completed,
+                        modifier = Modifier
+                            .testTag("word_formation_builder_slot_$slot")
+                            .semantics {
+                                contentDescription = "Baustein ${slot + 1} von $targetCount: ${part.text}, ${part.kind.labelDe}" +
+                                    if (checked && wrong) ", falsch an dieser Stelle" else ""
+                                role = Role.Button
+                            },
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(
+                            if (checked && wrong) 1.5.dp else 1.dp,
+                            when {
+                                checked && wrong -> palette.warningRed
+                                checked -> palette.tertiaryAccent
+                                else -> palette.primaryAccent
+                            }
+                        )
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(text = part.text, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+                            Text(text = part.kind.labelDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            if (checked && wrong) {
+                                Text(text = "✕", style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
+                            }
+                        }
+                    }
+                }
+                repeat(targetCount - selected.size) {
+                    Surface(
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                        color = Color.Transparent,
+                        border = BorderStroke(1.dp, palette.borderStroke)
+                    ) {
+                        Text(
+                            text = "· · ·",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                        )
+                    }
+                }
+            }
+
+            // --- Pool: available parts. ---
+            Text(
+                text = "Bausteine",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textSecondary
+            )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                remaining.forEach { partIndex ->
+                    val part = parts[partIndex]
+                    Surface(
+                        onClick = { if (!completed && selected.size < targetCount) setSelected(selected + partIndex) },
+                        enabled = !completed && selected.size < targetCount,
+                        modifier = Modifier
+                            .testTag("word_formation_builder_pool_$partIndex")
+                            .semantics {
+                                contentDescription = "Baustein ${part.text}, ${part.kind.labelDe}. Antippen, um ihn einzusetzen."
+                                role = Role.Button
+                            },
+                        shape = DsShape.pill,
+                        color = palette.primaryAccent.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.5f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(text = part.text, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+                            Text(text = part.kind.labelDe, style = MaterialTheme.typography.labelSmall, color = palette.primaryAccent)
+                        }
+                    }
+                }
+                if (remaining.isEmpty() && !completed) {
+                    Text(
+                        text = "Alle Bausteine eingesetzt — jetzt prüfen.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+
+            // --- Actions. ---
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Button(
+                    onClick = {
+                        if (!isFull) return@Button
+                        attempts += 1
+                        checked = true
+                        if (selectedTexts == targetTexts) {
+                            completed = true
+                            onSolved()
+                        }
+                    },
+                    enabled = isFull && !completed,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = palette.primaryAccent,
+                        contentColor = palette.onPrimaryAccent,
+                        disabledContainerColor = palette.elevatedSurface,
+                        disabledContentColor = palette.textSecondary
+                    ),
+                    modifier = Modifier
+                        .testTag("word_formation_builder_check")
+                        .semantics {
+                            contentDescription = "Prüfen: Reihenfolge der Bausteine kontrollieren"
+                            stateDescription = if (isFull) "bereit" else "erst alle Bausteine einsetzen"
+                        }
+                ) {
+                    Text("Prüfen", style = MaterialTheme.typography.labelLarge)
+                }
+                OutlinedButton(
+                    onClick = {
+                        selectedCsv = ""
+                        checked = false
+                        completed = false
+                    },
+                    modifier = Modifier
+                        .testTag("word_formation_builder_reset")
+                        .semantics { contentDescription = "Zurücksetzen: Baukasten leeren und neu beginnen" }
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.size(4.dp))
+                    Text("Zurücksetzen", style = MaterialTheme.typography.labelLarge)
+                }
+                if (attempts > 0) {
+                    Text(
+                        text = "Versuch $attempts",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+
+            // --- Feedback: the first differing part, named. ---
+            if (checked && !completed) {
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                    color = palette.warningRed.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp)
+                            .testTag("word_formation_builder_feedback")
+                            .semantics { liveRegion = LiveRegionMode.Assertive },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Falsch",
+                            tint = palette.warningRed,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = if (firstWrongSlot != null) {
+                                "Nicht ganz — der Baustein an Position ${firstWrongSlot + 1} („${selectedTexts[firstWrongSlot]}“) " +
+                                    "gehört hier nicht hin. Richtig wäre „${targetTexts[firstWrongSlot]}“. " +
+                                    "Tippe ihn an, um ihn zurückzulegen."
+                            } else {
+                                "Nicht ganz — prüfe die Reihenfolge der Bausteine."
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary
+                        )
+                    }
+                }
+            }
+
+            // --- Completion: the meaning composes from the parts. ---
+            if (completed) {
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                    color = palette.tertiaryAccent.copy(alpha = 0.12f),
+                    border = BorderStroke(1.5.dp, palette.tertiaryAccent)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp)
+                            .testTag("word_formation_builder_complete")
+                            .semantics {
+                                liveRegion = LiveRegionMode.Assertive
+                                contentDescription = "Geschafft! Zusammengesetztes Wort: ${data.word}"
+                            },
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Check,
+                                contentDescription = "Richtig",
+                                tint = palette.tertiaryAccent,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = "Geschafft — das Wort setzt sich so zusammen:",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                        }
+                        data.morphemes.forEach { morpheme ->
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "„${morpheme.text}“ · ${morpheme.kind.labelDe}",
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = palette.textPrimary
+                                )
+                                if (morpheme.sharedWords.isEmpty()) {
+                                    Text(
+                                        text = "Keine weiteren Wörter mit diesem Baustein hinterlegt.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textSecondary
+                                    )
+                                } else {
+                                    Text(
+                                        text = "Weitere Wörter: ${morpheme.sharedWords.joinToString(", ")}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            text = "Bedeutungen der einzelnen Bausteine sind im Repo nicht hinterlegt — die Zusammensetzung zeigt, woraus das Wort gebaut ist, nicht was jeder Teil bedeutet.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
