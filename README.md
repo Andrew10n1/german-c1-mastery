@@ -1,10 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Sonare — German C1 Mastery
 
-# German C1 Mastery
+**Sonare** (Latin: "to sound, to ring out") is the brand for all languages; German C1 is the first product under it. An immersive, visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions, an editorial reading and listening experience, and an AI coach that teaches from real evidence.
 
-An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard amber · Safran saffron · Zinnober vermilion · Lagune cyan).
+The governing product spec is the **experience direction** ([`docs/design/experience-direction-2026-11-29.md`](docs/design/experience-direction-2026-11-29.md)): ten experiences — Today, Discover, Reading, Listen, Train, Speak, Write, Coach, Profile — under one quiet navigation. The master specification ([`docs/MASTER-SPEC.md`](docs/MASTER-SPEC.md)) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status.
+
+Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Üben was renamed Trainieren by the experience direction, 29 Nov 2026).
 
 ## Status (29 Nov 2026)
 
@@ -20,6 +20,10 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
   updates, Fisher-information probe selection, personal RT baseline, CUSUM drift, EVPM v2,
   learned gap weights); the 3-answer tier gate is enforced on every promotion path (`205ead4`);
   reliability pass (`8be3e7c`) removed main-thread blocking and added migration/crash tests.
+- **Main compiles:** `41dfc4c6` (Codemagic build #3, 29 Nov 2026) was the first green main
+  compile. The 24 Phase 2 bug-fix batches (`e656c39a`) and the Entdecken / visual-maps /
+  visual-first lanes (`6721e415`) landed after it and are **uncompiled** — the next Codemagic
+  build is the arbiter. No device verification of the new work yet.
 - **Visuals:** Focus Stage immersion batches (`5ef748c`, `04564c5`); photography-first surfaces
   (Entdecken card heroes, Heute visual session cover, Üben scenario artwork) and the §47.7
   Coach-hub compliance are on `main`. **Premium visual/UX mission** (`a60263c`, `3f8ba4b`,
@@ -27,6 +31,12 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
   has a designed fallback cover, `DsStateView`/`DsIconAction` carry states and 48 dp targets,
   German session labels. Per-item status:
   [visual/UX audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
+- **Design system:** dark editorial identity — Spectral + Plus Jakarta Sans + Space Grotesk +
+  amber `#E8A33D` — with a light reading mode ("paper mode") for reading surfaces only.
+  No theme picker, no colour customisation. Colours are exact: Obsidian `#111214`,
+  Editorial Paper `#EEE9DF`, Graphite `#252528`, Antique Gold `#D2A452`.
+  The spec's Literata/Manrope/Inter + acid lime `#D5FF55` do not apply (see the dated
+  correction below); lime references in older docs are being removed.
 
 > **Dated correction (29 Nov 2026):** "Standard acid lime" in the header above and in the
 > theme lists below describes the spec palette, not the shipped code. What ships is amber
@@ -39,17 +49,20 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 > for the two dated notes added in this pass.
 - **Verified:** `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
   79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`) — that figure is frozen at its
-  27 Nov snapshot, not a current result. No full-suite run on `3ce0aa4` or later is recorded, and
-  the unit-test suite does **not** compile at HEAD `373cb4f5` (29 Nov 2026): lane F fixed 269/270
-  unresolved-reference sites at `a7ac5317` and exactly 1 error remains
-  (`VocabularySourcesTest.kt:48/53`, `col_ges_095`), whose fix is a `C1Pillar` taxonomy change
-  needing owner approval + a JDK/compile check. Python suites were last re-run for real at
-  `a7ac5317`: **73 pass + 2 infra errors**. CI is not running (minutes used up). Device evidence:
+  27 Nov snapshot, not a current result. The unit-test suite has exactly 1 known error at
+  current HEAD (`VocabularySourcesTest.kt:48/53`, `col_ges_095`), whose fix is a `C1Pillar`
+  taxonomy change needing owner approval + a JDK/compile check. Python suites were last
+  re-run for real at `e656c39a`: **73 pass + 2 infra errors** (29 Nov 2026; 9 of 23 files
+  were mirrored from the `0ef71cae` mirror during a GitHub rate-limit window — re-run pending).
+  CI is not running (minutes used up). Device evidence:
   an automated pass ran 28–29 Nov 2026 on an emulator and a physical SM-S918B
   ([summary](docs/qa/device-pass-summary-2026-11-28.md)); the instrumented suite was
   interrupted at 5/22, no device row is marked done. The `PodcastPlayerCard` finding is no
   longer open as written: the scroll fix landed at `2396fd8f` and the play-button move at
-  `b95dbf21`; device verification of both is still pending.
+  `b95dbf21`; device verification of both is still pending. The user's S23 Ultra run of
+  build #3 (29 Nov 2026) found no crashes but major visual/content gaps; the Entdecken,
+  visual-maps and visual-first fixes for those gaps landed at `6721e415` and are not yet
+  device-verified.
 
 ## What's new (26 Nov 2026)
 
@@ -135,6 +148,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 
 ### Visual-first learning experience
 - Four **accent themes** — Standard (amber `#E8A33D`), Safran (saffron yellow), Zinnober (vermilion `#F0705F`), Lagune (lagoon cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
+  > **Dated correction (29 Nov 2026):** the theme decision changed after this section was written. The shipped system is now the dark editorial identity only (Spectral + Plus Jakarta Sans + Space Grotesk + amber `#E8A33D`), plus a light reading mode ("paper mode") for reading surfaces only. There is no theme picker and no colour customisation. The four accent themes above are history, not the current product.
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
@@ -150,10 +164,10 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 
 ## Architecture
 
-- **Navigation**: Five primary destinations — Heute, Entdecken, Üben, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
-- **Theming**: 4 dark accent themes (Standard amber, Safran saffron, Zinnober vermilion, Lagune cyan) with shared layout, typography and component structure; the accent color differs
+- **Navigation**: Five primary destinations — Heute, Entdecken, Trainieren, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
+- **Theming**: dark editorial identity (Obsidian `#111214`, Graphite `#252528`, Antique Gold `#D2A452`) with a light paper mode (`#EEE9DF`) for reading surfaces only; no theme picker
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
-- **Data**: Room persistence with migrations from schema version 3 → 25
+- **Data**: Room persistence with migrations from schema version 3 → 26
 - **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content
 
 ## Learning & assessment
@@ -231,4 +245,4 @@ Previously listed gaps are now closed:
 - **P1** Passiv/Partizipialkonstruktionen module — shipped (`mod_passiv`)
 - **P2** General C1 collocations across Goethe domains — shipped, extended 26 Nov to 750 entries in 10 domains (`c1_collocations_bank.json`), wired into the vocab pipeline via `YearExpansionLoader`, pinned by `C1ContentExpansionIntegrityTest`.
 
-The [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.
+The [experience direction](docs/design/experience-direction-2026-11-29.md) is the governing product spec; the [master specification](docs/MASTER-SPEC.md) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status. See the [project documentation index](docs/README.md) for architecture, content, engine, UI, visuals, data flow, and QA guides.
