@@ -271,7 +271,7 @@ fun ArgumentMap(
                         }
                 }
         ) {
-            val layout = argumentMapLayout(data.nodes, size.width, size.height, density)
+            val layout = argumentMapLayout(data.nodes, size.width, size.height, Density(density))
             val placementById = layout.placements.associateBy { it.node.id }
             val labelPaint = Paint().apply {
                 color = palette.textSecondary.toArgb()

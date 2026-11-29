@@ -792,7 +792,7 @@ private fun AnnotatedSentenceLine(
 // ---------------------------------------------------------------------------
 
 /** ContentTransform for a linguistic change: the new form slides in from the direction of the change. */
-private fun AnimatedContentScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
+private fun AnimatedContentScope.grammarTransform(reducedMotion: Boolean): ContentTransform {
     val ms = reducedDuration(reducedMotion, Motion.LAYOUT_MS)
     return (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 3 } +
         fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
@@ -1999,14 +1999,14 @@ fun NominalisierungMorph(
 // ---------------------------------------------------------------------------
 
 /** One block of an argument: a claim, a reason, a concession — caller-supplied text. */
-data class ArgumentBlock(
+data class KonnektorenBlock(
     val id: String,
     val labelDe: String,
     val text: String
 )
 
 /** One connector as a link between two blocks: the connector IS the link, not a table row. */
-data class ArgumentLink(
+data class KonnektorenLink(
     val fromId: String,
     val toId: String,
     val connector: String,
@@ -2014,8 +2014,8 @@ data class ArgumentLink(
 )
 
 data class KonnektorenModel(
-    val blocks: List<ArgumentBlock>,
-    val links: List<ArgumentLink>
+    val blocks: List<KonnektorenBlock>,
+    val links: List<KonnektorenLink>
 )
 
 /**
@@ -2039,7 +2039,7 @@ fun KonnektorenArgumentMap(
     // The link is saved as "fromId|toId" and resolved against the valid links,
     // so a stale key simply deselects instead of restoring a broken link.
     var selectedLinkKey by rememberSaveable { mutableStateOf<String?>(null) }
-    val selectedLink: ArgumentLink? = selectedLinkKey?.let { key ->
+    val selectedLink: KonnektorenLink? = selectedLinkKey?.let { key ->
         validLinks.firstOrNull { "${it.fromId}|${it.toId}" == key }
     }
     Surface(
@@ -2071,7 +2071,7 @@ fun KonnektorenArgumentMap(
                 val linkedIds = selectedLink?.let { setOf(it.fromId, it.toId) }
                 val dimmed = linkedIds != null && block.id !in linkedIds
                 val highlighted = linkedIds != null && block.id in linkedIds
-                ArgumentBlockCard(
+                KonnektorenBlockCard(
                     block = block,
                     dimmed = dimmed,
                     highlighted = highlighted,
@@ -2082,7 +2082,7 @@ fun KonnektorenArgumentMap(
                     val next = model.blocks[index + 1]
                     val link = validLinks.firstOrNull { it.fromId == block.id && it.toId == next.id }
                     if (link != null) {
-                        ArgumentLinkRow(
+                        KonnektorenLinkRow(
                             link = link,
                             selected = selectedLink == link,
                             onClick = { selectedLinkKey = if (selectedLink == link) null else "${link.fromId}|${link.toId}" }
@@ -2112,8 +2112,8 @@ fun KonnektorenArgumentMap(
 }
 
 @Composable
-private fun ArgumentBlockCard(
-    block: ArgumentBlock,
+private fun KonnektorenBlockCard(
+    block: KonnektorenBlock,
     dimmed: Boolean,
     highlighted: Boolean,
     modifier: Modifier = Modifier
@@ -2145,7 +2145,7 @@ private fun ArgumentBlockCard(
 }
 
 @Composable
-private fun ArgumentLinkRow(link: ArgumentLink, selected: Boolean, onClick: () -> Unit) {
+private fun KonnektorenLinkRow(link: KonnektorenLink, selected: Boolean, onClick: () -> Unit) {
     val palette = LocalVibePalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically,

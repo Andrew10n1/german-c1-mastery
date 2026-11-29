@@ -100,7 +100,7 @@ fun selectGrammarVisual(beat: DailySessionBeat): GrammarVisualChoice? {
     val isRhetoric = beat.targetPillar == C1Pillar.RHETORIK ||
         beat.remediationPlan?.targetPillar == C1Pillar.RHETORIK
     if (!isRhetoric) return null
-    val passage = beat.readingPassage ?: beat.repoUnit?.unit.asReadingPassage()
+    val passage = beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage()
     val text = passage?.text.orEmpty()
     if (text.isBlank()) return null
     val model = konnektorenModelForPassage(passage?.title, text) ?: return null
@@ -139,7 +139,7 @@ fun konnektorenModelForPassage(title: String?, text: String): KonnektorenModel? 
         it.index == 0 && it.heading == null && it.text.isNotBlank()
     } ?: return null
     val blocks = mutableListOf(
-        ArgumentBlock(
+        KonnektorenBlock(
             id = "claim_0",
             labelDe = ArgumentRole.CLAIM.labelDe,
             text = firstSentence(claim.text)
@@ -157,7 +157,7 @@ fun konnektorenModelForPassage(title: String?, text: String): KonnektorenModel? 
             DiscourseRelation.CONCLUSION -> ArgumentRole.CONCLUSION
             else -> null
         } ?: continue
-        blocks += ArgumentBlock(
+        blocks += KonnektorenBlock(
             id = "arg_${paragraph.index}",
             labelDe = role.labelDe,
             text = firstSentence(paragraph.text)
@@ -165,13 +165,13 @@ fun konnektorenModelForPassage(title: String?, text: String): KonnektorenModel? 
         argumentParagraphs += paragraph
     }
     if (blocks.size < 2) return null
-    val links = mutableListOf<ArgumentLink>()
+    val links = mutableListOf<KonnektorenLink>()
     for ((position, paragraph) in argumentParagraphs.withIndex()) {
         val relation = paragraph.relation ?: continue
         val connector = paragraph.markers.firstOrNull { marker ->
             catalogueEntry(marker)?.relation == relation
         } ?: continue
-        links += ArgumentLink(
+        links += KonnektorenLink(
             fromId = blocks[position].id,
             toId = blocks[position + 1].id,
             connector = connector,
