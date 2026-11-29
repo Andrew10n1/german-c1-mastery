@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,9 @@ import com.example.domain.engine.MasterControlState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArgumentMove
@@ -79,7 +82,9 @@ import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun SpeakHomeScreen(
@@ -117,6 +122,17 @@ fun SpeakHomeScreen(
     )
     val contextHint = listOfNotNull(baseHint, wordReuseHint).joinToString(" ")
     val scrollState = rememberScrollState()
+    // (Bug scan A-02, 29 Nov 2026.) Mediation / quick-reply answers used to
+    // live in remember() calls inside forEach loops: remember slots are
+    // positional, so a list change reset or shuffled typed input. The answers
+    // now live in these keyed maps owned by the screen. The answer maps are
+    // rememberSaveable (A-14: rotation/process death); the feedback and
+    // coverage results are re-derivable via their buttons, so they stay
+    // plain remember.
+    var mediationAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var mediationFeedbacks by remember { mutableStateOf(mapOf<String, com.example.domain.engine.MediationPracticeEngine.MediationFeedback>()) }
+    var drillAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var drillCoverages by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
     val drillSummary = remember(pronunciationDrills) {
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
@@ -318,6 +334,10 @@ fun SpeakHomeScreen(
                 color = palette.textPrimary
             )
             mediationScenarios.forEach { med ->
+                // A-02: reads from the keyed maps above — no remember()
+                // inside this loop.
+                val mediationAnswer = mediationAnswers[med.id].orEmpty()
+                val mediationFeedback = mediationFeedbacks[med.id]
                 DsCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
@@ -347,13 +367,9 @@ fun SpeakHomeScreen(
                             color = palette.textSecondary
                         )
                         // Mediation depth: free answer instead of only reading the model.
-                        var mediationAnswer by remember(med.id) { mutableStateOf("") }
-                        var mediationFeedback by remember(med.id) {
-                            mutableStateOf<com.example.domain.engine.MediationPracticeEngine.MediationFeedback?>(null)
-                        }
                         OutlinedTextField(
                             value = mediationAnswer,
-                            onValueChange = { mediationAnswer = it },
+                            onValueChange = { mediationAnswers = mediationAnswers + (med.id to it) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("speak_mediation_input_${med.id}"),
@@ -363,8 +379,8 @@ fun SpeakHomeScreen(
                         DsGhostAction(
                             text = "Bewerten",
                             onClick = {
-                                mediationFeedback =
-                                    com.example.domain.engine.MediationPracticeEngine.evaluate(med, mediationAnswer)
+                                mediationFeedbacks = mediationFeedbacks + (med.id to
+                                    com.example.domain.engine.MediationPracticeEngine.evaluate(med, mediationAnswers[med.id].orEmpty()))
                             }
                         )
                         mediationFeedback?.let { fb ->
@@ -405,14 +421,16 @@ fun SpeakHomeScreen(
                 color = palette.textPrimary
             )
             com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
-                var drillAnswer by remember(drill.id) { mutableStateOf("") }
-                var drillCoverage by remember(drill.id) { mutableStateOf<Int?>(null) }
+                // A-02: reads from the keyed maps above — no remember()
+                // inside this loop.
+                val drillAnswer = drillAnswers[drill.id].orEmpty()
+                val drillCoverage = drillCoverages[drill.id]
                 DsCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         OutlinedTextField(
                             value = drillAnswer,
-                            onValueChange = { drillAnswer = it },
+                            onValueChange = { drillAnswers = drillAnswers + (drill.id to it) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("speak_quickreply_input_${drill.id}"),
@@ -422,8 +440,8 @@ fun SpeakHomeScreen(
                         DsGhostAction(
                             text = "Antwort prüfen",
                             onClick = {
-                                drillCoverage =
-                                    com.example.domain.engine.SimulationEngine.checkQuickReply(drill, drillAnswer)
+                                drillCoverages = drillCoverages + (drill.id to
+                                    com.example.domain.engine.SimulationEngine.checkQuickReply(drill, drillAnswers[drill.id].orEmpty()))
                             }
                         )
                         drillCoverage?.let { cov ->
@@ -766,10 +784,21 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
     // Durable discussion progression (completion run; MASTER-SPEC §19):
     // the DAO behind the stored discussion turns (Room v25).
     val context = LocalContext.current
-    val discussionDao = remember(context) { AppDatabase.getInstance(context).diagnosticDao() }
+    // (Bug scan A-01, 29 Nov 2026.) The Room database handle was built during
+    // composition. It is now obtained off the main thread; the restore effect
+    // below keys on it, so it runs once the handle is ready, and the save
+    // paths no-op until then (early turns are re-applied by the restore
+    // effect's beforeLoad merge).
+    var discussionDao by remember { mutableStateOf<com.example.data.local.DiagnosticDao?>(null) }
+    LaunchedEffect(context) {
+        discussionDao = withContext(Dispatchers.IO) { AppDatabase.getInstance(context).diagnosticDao() }
+    }
     val discussionScope = rememberCoroutineScope()
-    var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.first().id) }
-    val curated = remember(selectedTopicId) { DiscussionEngine.topic(selectedTopicId) }
+    // (Bug scan A-17, 29 Nov 2026.) topics.first() crashed if the list were
+    // ever empty; the selection is now null-tolerant (an empty list renders
+    // no chips and no topic card).
+    var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.firstOrNull()?.id) }
+    val curated = remember(selectedTopicId) { selectedTopicId?.let { DiscussionEngine.topic(it) } }
     val topic = aiTopic ?: curated
     DsCard(modifier = Modifier.testTag("speak_discussion_card")) {
         DsSectionHeader(title = "Diskussion (§19)")
@@ -794,11 +823,14 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                     shape = DsShape.pill,
                     color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { selectedTopicId = t.id }
+                    // (Bug scan A-03, 29 Nov 2026.) The chip was ~26 dp tall;
+                    // heightIn(48.dp) + symmetric 16 dp vertical padding make
+                    // it a 48 dp touch target with a centred label.
+                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
                         color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
@@ -823,10 +855,11 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
         // restored together — the map only shows this topic's turns).
         // Turns recorded before the load finishes are re-applied on top
         // and saved, so a fast tap cannot lose them.
-        LaunchedEffect(topic?.id) {
+        LaunchedEffect(topic?.id, discussionDao) {
+            val dao = discussionDao ?: return@LaunchedEffect
             val topicId = topic?.id ?: return@LaunchedEffect
             val beforeLoad = progress
-            val restored = runCatching { discussionDao.getDiscussionTurnsOnce().toDiscussionProgress() }
+            val restored = runCatching { dao.getDiscussionTurnsOnce().toDiscussionProgress() }
                 .getOrDefault(DiscussionProgress.EMPTY)
             var merged = restored
             beforeLoad.turnsFor(topicId).forEach { turn -> merged = merged.recordTurn(turn) }
@@ -835,7 +868,7 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
             if (beforeLoad.turnsFor(topicId).isNotEmpty()) {
                 discussionScope.launch {
                     runCatching {
-                        discussionDao.replaceDiscussionTurnsForTopic(
+                        dao.replaceDiscussionTurnsForTopic(
                             topicId,
                             merged.toTurnEntities().filter { it.topicId == topicId }
                         )
@@ -843,8 +876,12 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                 }
             }
         }
-        var replyText by remember(topic?.id) { mutableStateOf("") }
-        var turnPerspectiveId by remember(topic?.id) { mutableStateOf<String?>(null) }
+        // (Bug scan A-14, 29 Nov 2026.) The reply draft and the selected
+        // perspective were remember-only and vanished on rotation/process
+        // death. (progress stays remember: DiscussionProgress is not
+        // saveable, and it is restored from Room by the effect above.)
+        var replyText by rememberSaveable(topic?.id) { mutableStateOf("") }
+        var turnPerspectiveId by rememberSaveable(topic?.id) { mutableStateOf<String?>(null) }
         topic?.let { currentTopic ->
             DiscussionMapCard(
                 data = discussionMapFromTopic(
@@ -890,8 +927,9 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                         // save here could not overwrite stored turns).
                         if (discussionLoaded) {
                             discussionScope.launch {
+                                val dao = discussionDao ?: return@launch
                                 runCatching {
-                                    discussionDao.replaceDiscussionTurnsForTopic(
+                                    dao.replaceDiscussionTurnsForTopic(
                                         currentTopic.id,
                                         updated.toTurnEntities().filter { it.topicId == currentTopic.id }
                                     )
@@ -912,10 +950,14 @@ private fun SimulationCard(
     onGenerate: (String, String, String, Int, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
-    var selectedId by remember { mutableStateOf(SimulationEngine.scenarios.first().id) }
-    var turnIndex by remember(selectedId) { mutableStateOf(0) }
-    var learnerReply by remember { mutableStateOf("") }
-    val scenario = remember(selectedId) { SimulationEngine.scenario(selectedId) }
+    // (Bug scan A-17, 29 Nov 2026.) scenarios.first() crashed if the list
+    // were ever empty; the selection is now null-tolerant.
+    var selectedId by remember { mutableStateOf(SimulationEngine.scenarios.firstOrNull()?.id) }
+    // (Bug scan A-14, 29 Nov 2026.) Turn position and the reply draft were
+    // remember-only and vanished on rotation/process death.
+    var turnIndex by rememberSaveable(selectedId) { mutableIntStateOf(0) }
+    var learnerReply by rememberSaveable { mutableStateOf("") }
+    val scenario = remember(selectedId) { selectedId?.let { SimulationEngine.scenario(it) } }
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
     DsCard(modifier = Modifier.testTag("speak_simulation_card")) {
@@ -926,11 +968,12 @@ private fun SimulationCard(
                     shape = DsShape.pill,
                     color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
+                    // A-03: 48 dp touch target (see discussion chips above).
+                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
                         color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
@@ -1008,11 +1051,12 @@ private fun ListeningCard(
                     shape = DsShape.pill,
                     color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
                     border = BorderStroke(1.dp, if (mode == idx) palette.primaryAccent else palette.borderStroke),
-                    modifier = Modifier.padding(end = DsSpace.sm).clip(DsShape.pill).clickable { mode = idx }
+                    // A-03: 48 dp touch target (see discussion chips above).
+                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
                         color = if (mode == idx) palette.primaryAccent else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
