@@ -3,13 +3,9 @@ package com.example.billing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,13 +21,14 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
-import com.example.ui.theme.edgeVignette
-import com.example.ui.theme.shimmerSheen
 
 /**
  * Paywall for the premium unlock. Shows the Play offers fetched from the store;
  * restore covers reinstalls. Pricing text comes from Play, never hardcoded.
+ *
+ * Set like an editorial subscription page (directive §3.7): headline, what you
+ * get, price, one action. No auroraWash, no crest, no glow, no urgency theatre
+ * (§1.6, §4.2 — the wash and the shimmer crest were deleted 29 Nov 2026).
  */
 @Composable
 fun PaywallScreen(
@@ -56,28 +53,18 @@ fun PaywallScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        // Hero: the same immersive sky as the home, with the offer crest above the headline.
+        // Headline + what you get. One offer set below, one action per offer.
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                .auroraWash(base = palette.canvasBg, accent = palette.goldAccent)
-                .edgeVignette()
-                .padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .shimmerSheen(color = palette.primaryAccent, alpha = 0.35f, durationMillis = 4_000)
-                    .background(palette.goldAccent.copy(alpha = 0.18f))
-                    .border(1.dp, palette.goldAccent.copy(alpha = 0.5f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("★", color = palette.goldAccent, style = MaterialTheme.typography.titleMedium)
-            }
+            Text(
+                "Premium",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = palette.primaryAccent
+            )
             Text(
                 "German C1 Mastery Premium",
                 style = MaterialTheme.typography.headlineSmall,

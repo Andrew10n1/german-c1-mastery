@@ -1,18 +1,11 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,12 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import com.example.domain.model.C1SkillDomain
 import com.example.ui.ds.accentFor
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefEngine
@@ -37,20 +26,28 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
-import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
  * Dedicated AI Coach Debrief after every completed daily session (§7.15–7.20).
- * Shows six evidence-based feedback elements, the visible "Mein Plan für dich",
- * and lets the learner accept, adjust, or disagree — without losing data.
+ * The session just finished, read four ways — grammatically correct, naturalness,
+ * precision, C1 alternative — plus the plan: the next three actions. No single
+ * score, no ring, no per-skill percentage bars: a number that does not change
+ * what the learner does next is decoration (§1.6).
+ *
+ * Engine note (29 Nov 2026, lane W6b — verified live in CoachDebriefEngine.kt):
+ * CoachFeedback carries strength / weakness / pattern / correction / retention /
+ * action and CoachPlanItem carries headlineDe / detailDe — no per-concept fields
+ * and no per-item dates exist. The four readings below are therefore fed from
+ * the engine elements that evidence each concept, verbatim, and say so plainly
+ * where a session produced no observation for a concept; nothing is invented.
+ * Per-concept engine fields and dated plan items are an engine task, not a
+ * presentation task — see the lane log.
  */
 @Composable
 fun CoachDebriefScreen(
@@ -83,7 +80,9 @@ fun CoachDebriefScreen(
     DsScreen(modifier = modifier) {
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
         // instead of the old ring-plus-particle-drift block. Reduced motion
-        // keeps the verdict only.
+        // keeps the verdict only. No ring, no minute/area pills: the session
+        // length and the count of assessed skills do not change what the
+        // learner does next (§1.6). The strongest moment leads, in words.
         DsCard {
             Box {
                 FocusCelebration(
@@ -91,62 +90,59 @@ fun CoachDebriefScreen(
                     modifier = Modifier.matchParentSize(),
                     onFinished = { /* bloom is one-shot; the card remains */ }
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    DsProgressRing(
-                        progress = 1f, size = 64.dp, mood = DsMood.SUCCESS,
-                        center = {
-                            com.example.ui.components.ThemeIcon(
-                                icon = AppIcon.STREAK,
-                                size = 28.dp,
-                                tint = palette.accentFor(DsMood.SUCCESS)
-                            )
-                        }
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
+                    Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(
+                        current.feedback.strength,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
                     )
-                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                        Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
-                        Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                            DsPill(text = "${current.durationMinutes} Min", mood = DsMood.SECONDARY, icon = AppIcon.TIMER)
-                            DsPill(text = "${current.assessedSkills.size} Bereiche", mood = DsMood.PRIMARY, icon = AppIcon.PROGRESS)
-                        }
-                    }
                 }
             }
         }
 
-        // Six feedback elements, concise
+        // Four readings of the session just finished (§3.5): each concept gets
+        // its own reading, in its own words — never collapsed into one score.
         DsCard {
-            DsSectionHeader(title = "DEIN COACH-FEEDBACK")
-            FeedbackRow("DEIN STÄRKSTER MOMENT", current.feedback.strength, DsMood.SUCCESS, palette)
-            current.feedback.weakness?.let { FeedbackRow("DARAN ARBEITEN WIR", it, DsMood.DANGER, palette) }
-            FeedbackRow("MUSTER", current.feedback.pattern, DsMood.PRIMARY, palette)
-            current.feedback.correction?.takeIf { it.isNotBlank() }?.let { FeedbackRow("KORREKTUR", it, DsMood.PRIMARY, palette) }
-            current.feedback.retention?.takeIf { it.isNotBlank() }?.let { FeedbackRow("ZUM BEHALTEN", it, DsMood.GOLD, palette) }
-            FeedbackRow("DEIN NÄCHSTER SCHRITT", current.feedback.action, DsMood.SECONDARY, palette)
+            DsSectionHeader(title = "VIER LESARTEN DEINER SESSION")
+            ConceptReading(
+                number = 1,
+                title = "Grammatisch richtig",
+                text = current.feedback.correction
+                    ?: "Keine Korrektur in dieser Session vermerkt.",
+                palette = palette
+            )
+            ConceptReading(
+                number = 2,
+                title = "Natürlichkeit",
+                text = current.feedback.pattern,
+                palette = palette
+            )
+            ConceptReading(
+                number = 3,
+                title = "Präzision",
+                text = current.feedback.weakness
+                    ?: "Kein wiederkehrender Schwachpunkt in dieser Session.",
+                palette = palette
+            )
+            ConceptReading(
+                number = 4,
+                title = "C1-Alternative",
+                text = current.feedback.retention
+                    ?: "Keine Ausdrücke zum Wiederholen in dieser Session.",
+                palette = palette
+            )
         }
 
-        // Visible adaptation plan
+        // The plan — the next three actions. CoachPlanItem carries no date, so
+        // the plan is dated to the next session as a whole (see
+        // nextSessionSummaryDe below), not per item.
         DsCard {
-            DsSectionHeader(title = "MEIN PLAN FÜR DICH")
-            Text("Auf Basis deiner heutigen Leistung", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-            current.plan.forEach { item ->
-                PlanRow(item)
-            }
-        }
-
-        // The emotional payoff (item 3): today's real per-skill numbers, animated
-        // in when the debrief opens — progress is felt, not reported.
-        if (current.assessedSkills.isNotEmpty()) {
-            DsCard {
-                DsSectionHeader(title = "HEUTE BEWIESEN")
-                DebriefSkillBars(
-                    scores = current.skillScores,
-                    palette = palette
-                )
+            DsSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
+            Text("Für die nächste Session", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            current.plan.take(3).forEachIndexed { index, item ->
+                PlanRow(index = index + 1, item = item)
             }
         }
 
@@ -235,98 +231,29 @@ fun CoachDebriefScreen(
     }
 }
 
+/** One of the four readings (§3.5): a numbered concept, its own words, no score. */
 @Composable
-private fun FeedbackRow(kicker: String, text: String, mood: DsMood, palette: com.example.ui.theme.VibePalette) {
-    val icon = when (kicker) {
-        "DEIN STÄRKSTER MOMENT" -> AppIcon.STREAK
-        "DARAN ARBEITEN WIR" -> AppIcon.ADAPTATION
-        "MUSTER" -> AppIcon.REPO
-        "KORREKTUR" -> AppIcon.WRITE
-        "ZUM BEHALTEN" -> AppIcon.SRS
-        else -> AppIcon.TRANSFER
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-        verticalAlignment = Alignment.Top
-    ) {
-        DsIconChip(icon = icon, mood = mood, size = 34.dp)
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            Text(kicker, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(mood))
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-        }
-    }
-}
-
-@Composable
-private fun PlanRow(item: CoachPlanItem) {
-    val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-        Text("• ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-        Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-    }
-}
-
-/**
- * Item 3: the debrief's emotional payoff — today's real per-skill scores as
- * bars that sweep in from zero (staggered, motion-token durations, tabular
- * numerals). Under reduced motion the bars render at full width immediately.
- */
-@Composable
-private fun DebriefSkillBars(
-    scores: Map<C1SkillDomain, Int>,
+private fun ConceptReading(
+    number: Int,
+    title: String,
+    text: String,
     palette: com.example.ui.theme.VibePalette
 ) {
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val appeared = remember { androidx.compose.runtime.mutableStateOf(false) }
-    LaunchedEffect(Unit) { appeared.value = true }
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        scores.forEach { (skill, score) ->
-            val target = score.coerceIn(0, 100)
-            val progress by animateFloatAsState(
-                targetValue = if (appeared.value || reducedMotion) target / 100f else 0f,
-                animationSpec = tween(
-                    durationMillis = com.example.ui.theme.reducedDuration(reducedMotion, com.example.ui.theme.Motion.DRAMATIC_MS),
-                    delayMillis = if (reducedMotion) 0 else 120,
-                    easing = com.example.ui.theme.Motion.easeReveal
-                ),
-                label = "skillBar-${skill.name}"
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    skill.labelDe,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = palette.textSecondary,
-                    modifier = Modifier.width(120.dp),
-                    maxLines = 1
-                )
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(6.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
-                        .background(palette.primaryAccent.copy(alpha = 0.14f))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(progress)
-                            .height(6.dp)
-                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
-                            .background(palette.primaryAccent)
-                    )
-                }
-                Text(
-                    "$target%",
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        fontFeatureSettings = "tnum"
-                    ),
-                    color = palette.textPrimary
-                )
-            }
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        Text(
+            "$number · $title",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.accentFor(DsMood.PRIMARY)
+        )
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+    }
+}
+
+@Composable
+private fun PlanRow(index: Int, item: CoachPlanItem) {
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        Text("$index. ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+        Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
     }
 }

@@ -28,8 +28,6 @@ import com.example.ui.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
-import com.example.ui.theme.particleDrift
 
 /**
  * Hybrid player, story half (owner-approved Nov 22): narration, dialogue and
@@ -69,11 +67,6 @@ fun StoryPlayerScreen(
             modifier = modifier.fillMaxSize().background(palette.canvasBg),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f)
-            )
             androidx.compose.material3.Text(
                 text = "Diese Geschichte wird gerade vorbereitet.",
                 style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
@@ -134,11 +127,6 @@ fun StoryPlayerScreen(
                     )
                 }
                 is StoryScene.BranchPrompt -> Box(modifier = Modifier.fillMaxSize()) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent, accentAlpha = 0.10f)
-                    )
                     BranchSceneContent(
                         scene = scene,
                         onWordTapped = onWordTapped,
@@ -150,15 +138,9 @@ fun StoryPlayerScreen(
             }
         }
 
-        // Immersion layer: gold motes drift over narration scenes only.
-        if (scenes.getOrNull(pagerState.currentPage) is StoryScene.Narration) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .particleDrift(color = palette.goldAccent, seed = 131 + pagerState.currentPage)
-            )
-        }
-
+        // Immersion layer removed (29 Nov 2026, directive §1.6): the gold-mote
+        // particle drift over narration scenes was decoration that competed
+        // with the dialogue panel for attention. The story is the immersion.
         if (audioError != null) {
             // 29 Nov 2026 (visual pass, worker E): the error sat bare over the
             // full-bleed scene photo — warningRed 2.98:1 worst-case (white
@@ -192,7 +174,9 @@ fun StoryPlayerScreen(
         ) {
             Surface(
                 shape = CircleShape,
-                color = palette.cardSurface.copy(alpha = 0.85f),
+                // G9 legibility contract: chrome over scene art sits on a
+                // 0.92-opaque surface, never bare over the photo.
+                color = palette.cardSurface.copy(alpha = 0.92f),
                 onClick = onClose,
                 // 28 Nov 2026 (completion run, worker A): 36dp -> 48dp, the
                 // 48dp minimum touch target. The 18dp icon is unchanged; only

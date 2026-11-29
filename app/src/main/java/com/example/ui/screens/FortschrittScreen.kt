@@ -3,16 +3,12 @@ package com.example.ui.screens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.draw.clip
-import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,14 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
@@ -52,8 +44,6 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.StyleCrest
-import com.example.ui.theme.auroraWash
-import com.example.ui.theme.particleDrift
 
 /**
  * Fortschritt — one of the five primary destinations (master spec §5.4):
@@ -61,6 +51,11 @@ import com.example.ui.theme.particleDrift
  *
  * Every number here derives from evaluated, valid answers — never XP,
  * minutes, completions or invented percentages (spec §24.3).
+ *
+ * 29 Nov 2026 (lane W6b): MiniRing is deleted, not just demoted — after the
+ * ring was removed from both of its call sites (the Sprachprofil lead and the
+ * per-competency rows) the private composable had no use left. A ring that
+ * does not change what the learner does next is decoration (§1.6, §4.2).
  */
 @Composable
 fun FortschrittScreen(
@@ -76,23 +71,17 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        // Redesign 26 Nov 2026 (Instinct): decorative gallery scene removed from the top;
-        // status content leads the first viewport.
-        Box {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.16f, fillBase = false)
-            )
-            DsScreenHeader(
-                kicker = "Fortschritt",
-                title = "Wo du gerade stehst.",
-                subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
-                    "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
-                else "Dein echtes Niveau aus bewerteten Antworten.",
-                trailing = { StyleCrest(style = accentStyle) }
-            )
-        }
+        // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
+        // is deleted (§4.2) — a wash that carries no information is not a
+        // header. The header leads plain.
+        DsScreenHeader(
+            kicker = "Fortschritt",
+            title = "Wo du gerade stehst.",
+            subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
+                "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
+            else "Dein echtes Niveau aus bewerteten Antworten.",
+            trailing = { StyleCrest(style = accentStyle) }
+        )
 
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
@@ -239,37 +228,25 @@ fun FortschrittScreen(
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
                 DsCard {
                     DsSectionHeader(title = "Sprachprofil")
-                    // Visual anchor: weighted overall ring, then the per-skill bars
+                    // 29 Nov 2026 (lane W6b): the overall ring led this card — a
+                    // ring never leads and never outranks learning content
+                    // (§3.6, §4.2). The level leads in words, with its evidence
+                    // count; the per-skill bars below carry the numbers. The
+                    // weighted overall percentage is not shown separately: it
+                    // duplicated the bars and changed no next action.
                     val competencies = proficiencyProfile.demonstratedCompetencies
                     val totalEvidence = competencies.sumOf { it.assessmentCount }
-                    val overall = if (totalEvidence > 0) {
-                        competencies.sumOf { it.averageScorePercent * it.assessmentCount } / totalEvidence
-                    } else {
-                        0
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                    ) {
-                        MiniRing(
-                            percent = overall,
-                            color = palette.accentFor(DsMood.PRIMARY),
-                            size = 64.dp,
-                            strokeWidth = 5.dp,
-                            centerText = "$overall"
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Text(
+                            text = "Gesamtniveau",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
                         )
-                        Column {
-                            Text(
-                                text = "Gesamtniveau",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = "$totalEvidence Belege · ${competencies.size} Kompetenzen",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = palette.textSecondary
-                            )
-                        }
+                        Text(
+                            text = "$totalEvidence Belege · ${competencies.size} Kompetenzen",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textSecondary
+                        )
                     }
                     Spacer(Modifier.height(DsSpace.sm))
                     proficiencyProfile.demonstratedCompetencies
@@ -309,12 +286,6 @@ fun FortschrittScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                         ) {
-                            MiniRing(
-                                percent = comp.averageScorePercent,
-                                color = palette.accentFor(DsMood.PRIMARY),
-                                size = 28.dp,
-                                strokeWidth = 3.dp
-                            )
                             Text(
                                 text = comp.competencyLabelDe,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
@@ -403,54 +374,6 @@ fun FortschrittScreen(
                 color = palette.textSecondary
             )
             DsPill(text = "Roadmap öffnen", mood = DsMood.PRIMARY)
-        }
-    }
-}
-
-@Composable
-private fun MiniRing(
-    percent: Int,
-    color: Color,
-    modifier: Modifier = Modifier,
-    size: Dp = 40.dp,
-    strokeWidth: Dp = 4.dp,
-    centerText: String? = null
-) {
-    val palette = LocalVibePalette.current
-    Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(size)) {
-            val strokePx = strokeWidth.toPx()
-            val diameter = this.size.minDimension - strokePx
-            val topLeft = Offset((this.size.width - diameter) / 2f, (this.size.height - diameter) / 2f)
-            val arcSize = Size(diameter, diameter)
-            drawArc(
-                color = palette.elevatedSurface,
-                startAngle = 0f,
-                sweepAngle = 360f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-            )
-            drawArc(
-                color = color,
-                startAngle = -90f,
-                sweepAngle = percent.coerceIn(0, 100) * 3.6f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-            )
-        }
-        if (centerText != null) {
-            Text(
-                text = centerText,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontFeatureSettings = "tnum"
-                ),
-                color = palette.textPrimary
-            )
         }
     }
 }

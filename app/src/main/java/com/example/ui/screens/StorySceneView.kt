@@ -336,6 +336,10 @@ fun FullBleedSceneView(
         // panel opaque, contrast is independent of line count, and capping
         // would hide story content for no contrast benefit; the panel simply
         // grows and covers more of the image on very long scenes.
+        // 29 Nov 2026 (lane W6b): G9 re-verified live at HEAD a61460ff — the
+        // contract holds: dialogue on a fully opaque panel (stronger than
+        // the 0.92-opaque contract), gradient scrim to 0.92 at the base,
+        // speaker chip on opaque cardSurface. No change made; see log.
         Surface(
             color = palette.canvasBg,
             shape = RoundedCornerShape(
@@ -527,29 +531,52 @@ fun BranchSceneContent(
         StorySpeakerChip(scene.interlocutorName, null)
         TappableStoryText(text = scene.promptDe, onWordTapped = onWordTapped)
 
+        // The choice is a FORK in the story (directive §3.6), not two buttons
+        // in a card: each reply is a labelled path (Weg A / Weg B …) and the
+        // counterpart's reaction continues the path the learner chose.
         Text(
-            "Wie antwortest du?",
+            "Die Geschichte gabelt sich.",
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
             color = palette.primaryAccent
         )
-        scene.options.forEach { option ->
+        Text(
+            "Wähle einen Weg — jede Antwort führt die Geschichte anders weiter.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+        scene.options.forEachIndexed { index, option ->
+            val pathLetter = ('A' + index).toString()
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
                 color = if (chosen?.id == option.id) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
                 onClick = { chosen = option; ownFeedback = null },
                 modifier = Modifier.fillMaxWidth().testTag("story_branch_option_${option.id}")
             ) {
-                Text(
-                    option.textDe,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary,
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
-                )
+                ) {
+                    Text(
+                        "WEG $pathLetter",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    Text(
+                        option.textDe,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary
+                    )
+                }
             }
         }
 
         chosen?.let { option ->
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Text(
+                    "Die Geschichte geht weiter:",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
                 Text(
                     "${scene.interlocutorName}: ${option.reactionDe}",
                     style = MaterialTheme.typography.bodyMedium,

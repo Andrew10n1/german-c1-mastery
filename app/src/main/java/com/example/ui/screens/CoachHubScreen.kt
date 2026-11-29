@@ -27,7 +27,6 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsScreen
@@ -40,9 +39,18 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SegmentedPillMenu
 
 /**
- * Coach — adaptive intelligence center (MASTER-SPEC §47.7). Four sections:
- * Rückblick, Dein Lernprofil, Lernplan and Gespräch mit deinem Coach.
- * Uses only real evidence; skills without data are named, not zero-filled.
+ * Coach — a person-shaped reflective surface (directive §3.6), not a dashboard.
+ * Four sections: Rückblick, Dein Lernprofil, Lernplan and Gespräch mit deinem Coach.
+ * Dominant element: the Rückblick editorial summary — what improved, in words,
+ * with one example. Every number on this screen must answer one of three
+ * questions (where am I, what changed, what do I do next?) or it is deleted
+ * (§1.6). Uses only real evidence; skills without data are named, not zero-filled.
+ *
+ * 29 Nov 2026 (lane W6b): the Rückblick is now an editorial summary instead of a
+ * promo card + strength snippet; the content-library count card is gone (a count
+ * of sources answers none of the three questions — the library lives in
+ * Entdecken). `contentLibrarySummary` stays in the signature for call-site
+ * stability and is intentionally not rendered here.
  */
 @Composable
 fun CoachHubScreen(
@@ -73,7 +81,6 @@ fun CoachHubScreen(
         "Gespräch" to CoachSection.GESPRÄCH
     )
     var showDecisionEvidence by remember { mutableStateOf(false) }
-    var showSourceDetails by remember { mutableStateOf(false) }
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
     DsScreen(modifier = modifier) {
@@ -92,46 +99,48 @@ fun CoachHubScreen(
 
         when (section) {
             CoachSection.RUECKBLICK -> {
-                DsCard(
-                    onClick = onOpenAiTraining,
-                    modifier = Modifier.testTag("coach_ai_training_btn"),
-                    contentPadding = DsSpace.md
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-                    ) {
-                        DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.PRIMARY, size = 42.dp)
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                            Text("KI-Training", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                            Text("Dein Wissen gezielt stärken", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                        }
-                        DsIconChip(icon = AppIcon.PLAY, mood = DsMood.NEUTRAL, size = 32.dp)
-                    }
-                }
-                DsCard {
-                    DsSectionHeader(title = "LETZTE SESSION")
-                    val debrief = adaptation?.coachDebrief
-                    if (debrief != null) {
+                // Editorial summary of the period: what improved, in words, with
+                // one example — the debrief's strongest observed moment. No
+                // promo card, no numbers table.
+                val debrief = adaptation?.coachDebrief
+                val improvements = learnerEvidenceReport?.improvements.orEmpty()
+                if (debrief == null && improvements.isEmpty()) {
+                    DsStateView(
+                        kind = DsStateKind.EMPTY,
+                        title = "Noch kein Rückblick",
+                        body = "Dein erster Rückblick erscheint nach einer bewerteten Session. Starte sie unter Heute; bis dahin kannst du dem Coach direkt eine Frage stellen.",
+                        actionLabel = "Mit dem Coach sprechen",
+                        onAction = onTalkToCoach
+                    )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                         Text(
-                            debrief.feedback.strength,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                            "RÜCKBLICK",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.accentFor(DsMood.PRIMARY)
                         )
-                        DsGhostAction(text = "Debrief öffnen", onClick = onOpenDebrief)
-                    } else {
-                        DsStateView(
-                            kind = DsStateKind.EMPTY,
-                            title = "Noch kein Rückblick",
-                            body = "Dein erster Rückblick erscheint nach einer bewerteten Session. Starte sie unter Heute; bis dahin kannst du dem Coach direkt eine Frage stellen.",
-                            actionLabel = "Mit dem Coach sprechen",
-                            onAction = onTalkToCoach
-                        )
+                        improvements.take(2).forEach { improvement ->
+                            Text(
+                                improvement.answerDe,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                        }
+                        debrief?.let {
+                            Text(
+                                it.feedback.strength,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                            DsGhostAction(text = "Debrief öffnen", onClick = onOpenDebrief)
+                        }
                     }
                 }
+                DsGhostAction(
+                    text = "KI-Training öffnen",
+                    testTag = "coach_ai_training_btn",
+                    onClick = onOpenAiTraining
+                )
                 if (decisionFeed.isNotEmpty()) {
                     DsCard(
                         onClick = { showDecisionEvidence = !showDecisionEvidence },
@@ -149,7 +158,6 @@ fun CoachHubScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.weight(1f)
                             )
-                            DsPill(text = "${decisionFeed.size}", mood = DsMood.NEUTRAL)
                             DsIconChip(
                                 icon = if (showDecisionEvidence) AppIcon.CHEVRON_UP else AppIcon.CHEVRON_DOWN,
                                 mood = DsMood.NEUTRAL,
@@ -237,48 +245,6 @@ fun CoachHubScreen(
                         }
                     }
                     DsGhostAction(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
-                }
-                // Reusable content library (spec 6.5): validated authentic assets,
-                // reused across sessions instead of disposable day content.
-                contentLibrarySummary?.let { library ->
-                    if (library.readyCount > 0) {
-                        DsCard(
-                            onClick = { showSourceDetails = !showSourceDetails },
-                            contentPadding = DsSpace.md
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-                            ) {
-                                DsIconChip(icon = AppIcon.REPO, mood = DsMood.SECONDARY, size = 36.dp)
-                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    Text("Inhaltsbibliothek", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                                    Text(
-                                        "${library.readyCount} geprüfte Quellen",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textSecondary
-                                    )
-                                }
-                                DsIconChip(
-                                    icon = if (showSourceDetails) AppIcon.CHEVRON_UP else AppIcon.CHEVRON_DOWN,
-                                    mood = DsMood.NEUTRAL,
-                                    size = 30.dp
-                                )
-                            }
-                            if (showSourceDetails) {
-                                library.assets.forEach { asset ->
-                                    Text(
-                                        "${asset.title} · ${asset.sourceName} · ${asset.usageCount}×",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textPrimary,
-                                        maxLines = 2,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-                        }
-                    }
                 }
                 // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
                 // seven questions, each with the evidence behind the claim.

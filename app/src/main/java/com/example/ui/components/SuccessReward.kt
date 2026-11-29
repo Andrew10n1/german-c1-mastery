@@ -19,12 +19,20 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
+import com.example.ui.theme.LocalReducedMotion
+
 /**
  * Success-reward layer for learner micro-interactions (Imprint-style tactile feedback).
  *
- * [SuccessBurst] draws a one-shot lime particle burst over its host when [trigger] changes
+ * [SuccessBurst] draws a one-shot amber particle burst over its host when [trigger] changes
  * to a new non-null token; [SnapScale] gives the host a springy pop on the same signal.
- * Hosts keep their own layout — the reward is pure overlay.
+ * Hosts keep their own layout — the reward is pure overlay. The accent is supplied by
+ * the host (amber in the shipped palette). Celebration is quiet and specific: it marks
+ * what was achieved and never competes with the learning content that earned it.
+ *
+ * Reduced motion (lane D P8, 29 Nov 2026): both animations are gated on
+ * [LocalReducedMotion], read once per function. Under reduced motion the burst
+ * never draws and the pop never scales — the host content simply appears.
  */
 data class SuccessToken(val id: Long)
 
@@ -36,6 +44,7 @@ fun SuccessBurst(
     particleCount: Int = 14
 ) {
     val progress = remember { Animatable(1f) }
+    val reducedMotion = LocalReducedMotion.current
     val seed = trigger?.id ?: 0L
     val particles = remember(seed) {
         if (seed == 0L) emptyList() else List(particleCount) { i ->
@@ -45,13 +54,13 @@ fun SuccessBurst(
         }
     }
     LaunchedEffect(trigger) {
-        if (trigger != null) {
+        if (trigger != null && !reducedMotion) {
             progress.snapTo(0f)
             progress.animateTo(1f, tween(durationMillis = 550, easing = LinearEasing))
         }
     }
     val p = progress.value
-    if (p < 1f && particles.isNotEmpty()) {
+    if (!reducedMotion && p < 1f && particles.isNotEmpty()) {
         Canvas(modifier.fillMaxSize()) {
             val radiusBase = size.minDimension * 0.42f
             particles.forEach { (dx, dy, jitter) ->
@@ -76,15 +85,16 @@ fun SuccessBurst(
     }
 }
 
-/** Springy success pop; wrap the answer card content in this and bump [trigger] on correct. */
+/** Springy success pop; wrap the answer card content in this and bump [trigger] on correct. Under reduced motion the content renders unscaled — no pop. */
 @Composable
 fun SnapScale(
     trigger: SuccessToken?,
     content: @Composable () -> Unit
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val scale = remember { Animatable(1f) }
     LaunchedEffect(trigger) {
-        if (trigger != null) {
+        if (trigger != null && !reducedMotion) {
             scale.snapTo(0.94f)
             scale.animateTo(1f, tween(durationMillis = 260))
         }

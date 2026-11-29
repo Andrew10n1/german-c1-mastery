@@ -9,7 +9,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -29,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -49,9 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalUriHandler
@@ -61,7 +57,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
-import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.local.SavedWordReviewItem
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
@@ -83,9 +78,7 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
-import com.example.ui.theme.contentColorOnAccent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -190,19 +183,15 @@ fun ProfileScreen(
     }
 
     DsScreen(modifier = modifier) {
-        Box {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .auroraWash(base = palette.canvasBg, accent = palette.goldAccent, accentAlpha = 0.14f, fillBase = false)
-            )
-            DsScreenHeader(
-                kicker = "Profil",
-                title = "Dein Profil.",
-                subtitle = "Ziele, Stil und Einstellungen.",
-                trailing = { StyleCrest(style = accentStyle) }
-            )
-        }
+        // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
+        // is deleted (§4.2). Profil is the quietest screen in the app (§3.6);
+        // the header leads plain.
+        DsScreenHeader(
+            kicker = "Profil",
+            title = "Dein Profil.",
+            subtitle = "Ziele, Stil und Einstellungen.",
+            trailing = { StyleCrest(style = accentStyle) }
+        )
 
         ProgressionCard(progressionReport)
 
@@ -216,44 +205,21 @@ fun ProfileScreen(
         )
 
         // §47.10: My learning library — distinct from settings below.
+        // 29 Nov 2026 (lane W6b): the 2×2 photo-tile grid is deleted (§1.6 — a
+        // grid of equal cards with 64dp catalogue thumbnails is the composition
+        // this directive removes). The library is a quiet list of four entries
+        // on the quietest screen in the app; each entry opens its area.
         DsSectionHeader(
             title = "Meine Bibliothek",
             modifier = Modifier.padding(top = DsSpace.md)
         )
-        // Redesign 26 Nov 2026 (Instinct): library as a tile grid instead of a text list.
-        run {
-            val libraryAreas = listOf(
-                LibraryArea("Wortschatz", "${savedWords.size} gespeichert", com.example.ui.icons.AppIcon.VOCABULARY, "BUSINESS_CORPORATE", "Besprechungstisch mit Notizen und Papieren"),
-                LibraryArea("Verlauf", "Bearbeitete Inhalte", com.example.ui.icons.AppIcon.REPO, "ACADEMIC_RESEARCH", "Stoppuhr auf dunklem Hintergrund"),
-                LibraryArea("Meine Notizen", "Eigene Notizen", com.example.ui.icons.AppIcon.WRITE, "LEGAL_ADMINISTRATIVE", "Säulen eines klassischen Gebäudes"),
-                LibraryArea("Wiederholung", "Geplante Wiederholungen", com.example.ui.icons.AppIcon.SRS, "PSYCHOLOGY_SOCIETY", "Hand mit Smartphone")
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                libraryAreas.chunked(2).forEach { pair ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                        pair.forEach { area ->
-                            com.example.ui.ds.DsCard(
-                                modifier = Modifier.weight(1f),
-                                onClick = { onOpenLibraryArea(area.label) },
-                                contentPadding = DsSpace.md
-                            ) {
-                                com.example.ui.components.domainHero(area.heroDomain)?.let { hero ->
-                                    com.example.ui.components.DsPhotoThumb(
-                                        hero = hero,
-                                        contentDescription = area.description,
-                                        height = 64.dp
-                                    )
-                                }
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(area.label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, maxLines = 1)
-                                    Text(area.subtitle, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                                }
-                            }
-                        }
-                        if (pair.size == 1) Spacer(Modifier.weight(1f))
-                    }
-                }
-            }
+        listOf(
+            LibraryArea("Wortschatz", "${savedWords.size} gespeichert"),
+            LibraryArea("Verlauf", "Bearbeitete Inhalte"),
+            LibraryArea("Meine Notizen", "Eigene Notizen"),
+            LibraryArea("Wiederholung", "Geplante Wiederholungen")
+        ).forEach { area ->
+            DsGhostAction(text = "${area.label} — ${area.subtitle}", onClick = { onOpenLibraryArea(area.label) })
         }
 
         // Einstellungen: everything below configures, nothing here is an insight
@@ -955,10 +921,7 @@ fun ProfileScreen(
 
 private data class LibraryArea(
     val label: String,
-    val subtitle: String,
-    val icon: com.example.ui.icons.AppIcon,
-    val heroDomain: String,
-    val description: String
+    val subtitle: String
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -1233,6 +1196,7 @@ private fun SelectablePill(
 @Composable
 private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportEngine.Report?) {
     if (report == null) return
+    val palette = LocalVibePalette.current
     DsCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -1274,6 +1238,19 @@ private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportE
                     )
                     DsPill(text = "$arrow ${level}%", mood = mood)
                 }
+            }
+        // Next-action rule (§3.6): the levels name where the learner stands; the
+        // lowest level in this window names the next focus. Derived from the
+        // report itself — no new data, no invented target.
+        report.skills
+            .filter { it.currentLevelPercent != null }
+            .minByOrNull { it.currentLevelPercent!! }
+            ?.let { weakest ->
+                Text(
+                    text = "Nächster Fokus: ${weakest.skill.labelDe}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
             }
         report.narrative.honestCaveatDe?.let { caveat ->
             Text(

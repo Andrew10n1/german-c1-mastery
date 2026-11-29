@@ -3,7 +3,6 @@ package com.example.legal
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -13,14 +12,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.example.R
+import com.example.ui.theme.SpectralReadingFamily
 
 /**
  * Static legal documents shipped in the app: privacy policy, Impressum (required
  * for a commercial app operated from Germany) and terms of use. Play also needs a
  * hosted privacy-policy URL; deploy docs/legal-pages/index.html for that.
+ *
+ * A serious document reader (directive §3.7): Lesen rules at document density —
+ * serif reading type, generous line height, narrow-feeling column. The legal
+ * wording itself is NOT touched here: the wording gap (directive §7.2, G7) is a
+ * content/legal matter, not a design task.
  */
 data class LegalDoc(val title: String, val body: String)
 
@@ -151,23 +157,32 @@ fun CreditsDocumentScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Bildnachweise", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            "Bildnachweise",
+            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
+        )
         if (markdown == null) {
             Text(
                 "Die Bildnachweise konnten nicht geladen werden.",
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = SpectralReadingFamily,
+                    lineHeight = 26.sp
+                )
             )
         } else {
             parseCreditsMarkdown(markdown).forEach { line ->
                 Text(
                     line.text,
                     style = when (line.level) {
-                        1 -> MaterialTheme.typography.headlineSmall
-                        2 -> MaterialTheme.typography.titleLarge
-                        3 -> MaterialTheme.typography.titleMedium
-                        else -> MaterialTheme.typography.bodyMedium
+                        1 -> MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
+                        2 -> MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily)
+                        3 -> MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily)
+                        else -> MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = SpectralReadingFamily,
+                            lineHeight = 26.sp
+                        )
                     }
                 )
             }
@@ -188,10 +203,19 @@ fun LegalDocumentScreen(documentId: String, onBack: () -> Unit) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(doc.title, style = MaterialTheme.typography.headlineSmall)
-        Text(doc.body, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            doc.title,
+            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
+        )
+        Text(
+            doc.body,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontFamily = SpectralReadingFamily,
+                lineHeight = 26.sp
+            )
+        )
         Button(onClick = onBack) { Text("Zurück") }
     }
 }
