@@ -38,10 +38,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -453,7 +453,9 @@ private fun PassageReader(
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
     // Selected option index per question, keyed by task index.
-    val marginaleAnswers = remember(passage.id) { mutableStateMapOf<Int, Int>() }
+    // (Bug scan A-14, 29 Nov 2026.) The answers were plain remember and
+    // vanished on rotation/process death; the map is rememberSaveable now.
+    var marginaleAnswers by rememberSaveable(passage.id) { mutableStateOf(mapOf<Int, Int>()) }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         // Quiet progress cue: an amber hairline that fills as the page is read.
         val readFraction = if (scrollState.maxValue > 0) {
@@ -552,7 +554,7 @@ private fun PassageReader(
                         index = index + 1,
                         task = task,
                         selectedOption = marginaleAnswers[index],
-                        onAnswered = { optionIndex -> marginaleAnswers[index] = optionIndex }
+                        onAnswered = { optionIndex -> marginaleAnswers = marginaleAnswers + (index to optionIndex) }
                     )
                 }
             }
