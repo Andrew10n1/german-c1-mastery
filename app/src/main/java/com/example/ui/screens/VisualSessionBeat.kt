@@ -1815,7 +1815,10 @@ private fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, Stri
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-private fun renderVisualProductionBeat(
+// GAP-2 option C (29 Nov 2026): internal (was private) so the standalone
+// writing route (SkillRouteScreens.kt) can render the same writing cycle
+// with a synthetic beat; the session host is unchanged.
+internal fun renderVisualProductionBeat(
     beat: DailySessionBeat,
     evalState: AdaptiveProductionEvalUiState,
     pillarColor: Color,

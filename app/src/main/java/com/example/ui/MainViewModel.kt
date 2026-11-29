@@ -2438,6 +2438,14 @@ class MainViewModel internal constructor(
         _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Idle
     }
 
+    // GAP-2 option C (29 Nov 2026): the standalone writing route picks a new
+    // prompt after the previous one completes; reset the shared eval state so
+    // no stale feedback leaks across prompts (evaluateWriting only resets
+    // per-prompt round state, not the eval result itself).
+    fun resetWritingEval() {
+        _writingState.value = WritingEvalUiState.Idle
+    }
+
     fun completeOnboarding(
         track: ContextTrack? = null,
         dailyGoalMinutes: Int

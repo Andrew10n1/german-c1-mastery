@@ -107,6 +107,11 @@ object NavRoutes {
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
+// GAP-2 option C (29 Nov 2026, owner decision): dedicated Hören + Schreiben
+// routes — the hub tiles promise "Szenen und Podcasts" / "Entwurf und
+// Korrektur" and now open their own route instead of the generic session.
+const val ROUTE_LISTENING = "listening"
+const val ROUTE_WRITING = "writing"
 // §47.1: definitive destinations Üben and Coach; old screens remain as sub-screens.
 const val ROUTE_UBEN = "uben"
 const val ROUTE_COACH = "coach"
@@ -165,7 +170,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 /** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
 internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_COACH
-    ROUTE_SPEAK, ROUTE_LESESAAL -> ROUTE_UBEN
+    ROUTE_SPEAK, ROUTE_LESESAAL, ROUTE_LISTENING, ROUTE_WRITING -> ROUTE_UBEN
     else -> route
 }
 
@@ -292,6 +297,10 @@ fun GermanC1AppRoot(
         // DsBackAction wired to popOrGoHome(); until then the system back
         // gesture/button is the only way back from ROUTE_SPEAK.
         currentRoute == ROUTE_SPEAK ||
+        // GAP-2 option C (29 Nov 2026): the dedicated listening/writing
+        // routes are focus screens too — the dock vanishes inside them.
+        currentRoute == ROUTE_LISTENING ||
+        currentRoute == ROUTE_WRITING ||
         // Roleplay story (§06 conversation): dialogue scenes with audio;
         // StoryRoute wires onClose through to StoryPlayerScreen.
         currentRoute?.startsWith("story/") == true ||
@@ -570,9 +579,9 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.UebenHubScreen(
                             onSpontaneousSpeaking = { openSubScreen(ROUTE_SPEAK) },
-                            onListening = { openSubScreen(ROUTE_SESSION) },
+                            onListening = { openSubScreen(ROUTE_LISTENING) },
                             onReading = { openSubScreen(ROUTE_LESESAAL) },
-                            onWriting = { openSubScreen(ROUTE_SESSION) },
+                            onWriting = { openSubScreen(ROUTE_WRITING) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
@@ -583,6 +592,43 @@ fun GermanC1AppRoot(
                             quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllQuizItems() },
                             onQuizAnswer = { item, index -> viewModel.submitEmbeddedQuizProbe(item, index, 1_500L) },
                             onCheckpointAnswer = { pillar, slideIndex, correct -> viewModel.recordSlideSeen(pillar, slideIndex, correct) }
+                        )
+                    }
+
+                    // GAP-2 option C (29 Nov 2026): dedicated listening route —
+                    // the hub tile promises "Szenen und Podcasts"; it now opens
+                    // the listening immersion instead of the generic session.
+                    composable(ROUTE_LISTENING) {
+                        com.example.ui.screens.ListeningRouteScreen(
+                            onBack = { popOrGoHome() },
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onRecordMediaMission = { missionId, ok ->
+                                viewModel.recordMediaMissionCompleted(missionId, ok)
+                            },
+                            savedVocabularyWords = controlState?.savedVocabularyWords.orEmpty()
+                        )
+                    }
+
+                    // GAP-2 option C (29 Nov 2026): dedicated writing route —
+                    // the hub tile promises "Entwurf und Korrektur"; it now opens
+                    // the writing studio instead of the generic session.
+                    composable(ROUTE_WRITING) {
+                        val writingEvalState by viewModel.writingState.collectAsStateWithLifecycle()
+                        val adaptiveProductionEval by viewModel.adaptiveProductionEval.collectAsStateWithLifecycle()
+                        com.example.ui.screens.WritingRouteScreen(
+                            evalState = adaptiveProductionEval,
+                            writingEvalState = writingEvalState,
+                            onEvaluate = viewModel::evaluateAdaptiveProductionResponse,
+                            onReset = viewModel::resetAdaptiveProductionEval,
+                            onEvaluateWriting = { text, topic, isRevision, previous ->
+                                viewModel.evaluateWriting(text, topic, isRevision, previous)
+                            },
+                            onRetryWriting = { topic ->
+                                viewModel.retryLastWritingEvaluation(topic ?: "")
+                            },
+                            onSaveWritingSubmission = viewModel::saveWritingSubmission,
+                            onResetWritingEval = viewModel::resetWritingEval,
+                            onBack = { popOrGoHome() }
                         )
                     }
 
