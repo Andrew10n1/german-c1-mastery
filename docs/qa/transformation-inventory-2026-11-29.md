@@ -1,5 +1,29 @@
 # Transformation inventory — German C1 Mastery (Phase 1, directive §2/§24)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+This inventory's base is `37a7a6f7` (29 Nov 2026, morning). The closures below landed after
+that base; the inventoried counts are unchanged (30 surfaces, 20 gaps G1–G20 + G21) — this
+section only records what closed.
+
+- **G1 fixed** (`b33b785d`, 28 Nov): transcript word-tap now invokes `onWordTapped`. UNVERIFIED
+  on device.
+- **G2 fixed** via G2a (`b95dbf21`, play button moved below the header) + G2b (`04702715`,
+  video buffering fix). Both UNVERIFIED on device.
+- **G3 — 269/270 fixed** (`a7ac5317`, 29 Nov): 270 unresolved-reference sites in 32 files,
+  269 fixed; 1 error remains (`VocabularySourcesTest.kt:48/53`, `col_ges_095`), blocked on a
+  `C1Pillar` taxonomy decision.
+- **G5 summary updated** (`6ece95a3`, 28 Nov) — the "Not fixed here" note in
+  `device-pass-summary-2026-11-28.md` was superseded by the G5 update.
+- **G9 decision record landed** (`373cb4f5`, 29 Nov): `docs/qa/session-stage-legibility-2026-11-29.md`.
+- **G11 deleted** (`eb905ae3`): `OnboardingIntroScreen` (never wired as a first-run gate).
+- **G20 deleted** (`c7928495`): Explore fallback deleted.
+- **GlowHero deleted** (`a61460ff`, 29 Nov): confirmed unreferenced.
+- **Finish lanes landed** (29 Nov): Entdecken `9af42af7`, Lesen/Hören/video `dc6a3b9f`, Heute
+  `0e3227c1`, Sprechen `887a70a0`, grammar `74ddf89a`, reflective `12639652`, Üben `373cb4f5`.
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 **Date:** 29 Nov 2026 · **Repo:** `Andrew10n1/german-c1-mastery`, branch `main`
 **Base HEAD:** `37a7a6f7` ("Add PodcastPlayerCard scroll regression test (29 Nov 2026, visual pass)",
 2026-11-28T23:41:10Z) — verified live via `list_commits` at inventory time (96 commits since audit HEAD `3ce0aa4`).

@@ -1,5 +1,14 @@
 # Session-stage legibility — G9 decision record (29 Nov 2026)
 
+
+## Landing note — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- Landed as part of `373cb4f5` ("Üben one-task-one-focus + G9 record", 29 Nov 2026).
+- This document is accurate and honest as written: the 0.16-alpha `SceneStageMotif` correction,
+  the pill contrast figures carried from code comments (not re-measured), the `DiscussionMap`
+  % demotion still open (`DiscussionMap.kt:297`), and device re-measurement open. No
+  correction was needed in this pass.
+
 **Decision (binding for the session surfaces): backdrops are atmosphere, not
 competition. If a backdrop reduces the legibility of the sentence or the task
 by any amount, the backdrop loses.**

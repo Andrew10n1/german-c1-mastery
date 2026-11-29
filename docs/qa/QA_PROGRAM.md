@@ -1,5 +1,28 @@
 # German C1 Mastery QA Programme
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **"Last status (27 Nov 2026)" is a frozen snapshot, not the current state.** The 929-test
+  suite-green figure is frozen at its 27 Nov snapshot (`main` @ `291f323`). There is no
+  full-suite run on `3ce0aa4` or later, and the unit-test suite does **not** compile at HEAD
+  `373cb4f5` (lane F fixed 269/270 unresolved-reference sites at `a7ac5317`; 1 error remains,
+  `VocabularySourcesTest.kt:48/53` `col_ges_095`). Python suites were last re-run for real at
+  `a7ac5317`: **73 pass + 2 infra errors**.
+- **SUPERSEDED 29 Nov 2026 — "any on-device pass newer than the 25 Nov run":** an automated
+  pass ran 28–29 Nov 2026 ([summary](device-pass-summary-2026-11-28.md), instrumented suite
+  interrupted at 5/22, no device row done). Run A: 13 tests / 3 failures (G1 word-tap,
+  G2a play-button, G2b video buffering); Run B: crashed on setup. Fixes landed — G1 `b33b785d`,
+  G2a `b95dbf21`, G2b `04702715` — all UNVERIFIED on device. Run B's crash is still unverified.
+- **SUPERSEDED 29 Nov 2026 — "Macrobenchmark (R8 gate still failing)":** the R8 *build* gate is
+  fixed locally (`60d6c1f`, `:macrobenchmark:assembleBenchmark` + `:app:assembleDebug` BUILD
+  SUCCESSFUL). What is still missing is physical-device baselines (battery 7% +
+  NOT-SELF-INSTRUMENTING blocked the runs; benchmark variants are now unshrunk, so future
+  numbers must be labelled unminified).
+- **CI is not running** (minutes used up). No CI run exists for any recent commit, so CI green
+  cannot be confirmed and there is no CI-built APK for the device pass.
+- **NOT verified in this pass:** no compile, no test run, no device, no CI, no screenshots.
+
 > **Last status (27 Nov 2026, evening):** unit/integration suite green —
 > `:app:testDebugUnitTest` 159 classes, 929 tests, 0 failures, 0 errors, 79 skipped
 > (screenshot-workflow tests), `main` @ `291f323`, `--rerun-tasks`.

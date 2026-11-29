@@ -3,6 +3,12 @@
 **Status: PARTIAL-DEVICE.** A bounded automated run was completed on one physical phone on 25 Nov 2026. Manual checks below remain pending unless explicitly noted.
 
 > **Reconciliation (28 Nov 2026):** the "Latest full suite" figure below (929 tests, 0 failures @ `291f323`) is frozen at 27 Nov 2026 evening. On `main` @ `2f05ad5` (28 Nov) the suite was uncompilable until the `ConnectivityMonitorTest` fix, then ran 926 completed, 5 failed, 1 skipped. No full-suite run on `3ce0aa4` or later is recorded yet. Current `main` is `2da12646` (28 Nov 2026, `3ce0aa4` plus the 1.2.6 version bump and doc corrections, no code changes since `3ce0aa4`).
+>
+> **Update (29 Nov 2026, HEAD `373cb4f5`, 130 commits since audit HEAD `3ce0aa4`):** the reconciliation above is frozen at 28 Nov (`main` @ `2da12646`) and `main` has moved on — 12 commits since `e1b7023f` (finish-lane redesigns `9af42af7`/`dc6a3b9f`/`0e3227c1`/`887a70a0`/`74ddf89a`/`12639652`/`373cb4f5`, photos `eaca91c0`). The unit-test suite does **not** compile at this HEAD (lane F fixed 269/270 sites at `a7ac5317`; 1 error remains, `VocabularySourcesTest.kt:48/53` `col_ges_095`). No full-suite run on `3ce0aa4` or later is recorded. CI is not running (minutes used up). Device verification remains pending.
+>
+> **SUPERSEDED 29 Nov 2026 — ":macrobenchmark:assembleBenchmark still fails at R8":** the R8 *build* gate is fixed locally (`60d6c1f`, `:macrobenchmark:assembleBenchmark` + `:app:assembleDebug` BUILD SUCCESSFUL); what is still missing is physical-device baselines (battery 7% + NOT-SELF-INSTRUMENTING blocked the runs).
+>
+> **The 25 Nov run table is a snapshot, not current state.** The `PodcastTranscriptPlayerDeviceTest` PASS row predates the word-tap failure found in the 28–29 Nov automated pass (tapping a transcript cue did not invoke `onWordTapped`); the fix landed at `b33b785d` (G1) and is UNVERIFIED on device — the unchanged device test re-run decides it. An automated pass ran 28–29 Nov 2026 ([summary](device-pass-summary-2026-11-28.md), 5/22 interrupted, no device row done).
 
 ## Workspace verification status — 27 Nov 2026
 

@@ -1,5 +1,14 @@
 # Lessons: device-smoke test cycle, 2026-11-23
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **"Latest verification remains … 159 classes, 929 tests, 0 failures (27 Nov 2026 evening)"
+  is frozen at 27 Nov.** There is no full-suite run on `3ce0aa4` or later, and the unit-test
+  suite does **not** compile at HEAD `373cb4f5` (lane F fixed 269/270 sites at `a7ac5317`;
+  1 error remains, `col_ges_095`). No device-instrumented run has happened since 23 Nov.
+  The lessons themselves are still accurate as lessons.
+
 > **Last status (27 Nov 2026):** historical lessons record — still accurate as lessons; the
 > device-instrumented route it discusses has not been re-run since (no device attached to this
 > workspace). Latest verification remains unit/Robolectric suites: 159 classes, 929 tests,

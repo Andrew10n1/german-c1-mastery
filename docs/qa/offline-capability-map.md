@@ -1,5 +1,12 @@
 # Offline capability map (§37)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **27 Nov header is a frozen snapshot.** Since then: TTS timeouts landed (`7390b9a5`) and
+  RSS cancellation landed (`d9459e50`).
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** the offline behaviour audited below is unchanged in scope; the
 > only relevant code change since the audit date is session warm-up now having an overall 8 s
 > timeout so a stalled flow cannot block the session start (`d8aa421`). Re-run the audit on the

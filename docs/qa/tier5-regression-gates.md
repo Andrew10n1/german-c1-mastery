@@ -1,5 +1,17 @@
 # Tier 5 regression gates
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **FSRS note.** FSRS vocabulary scheduling landed at `3f9d18b7` (29 Nov) behind a rollout flag
+  at 0% (stable per-install cohort key; saved-vocabulary review only). The invariant tests in
+  this document still describe the legacy power-law retrievability model; `DiagnosticController`
+  still scores cards with the legacy curve, so FSRS cards read slightly inconsistently in the
+  diagnostic path until that path is scheduler-aware.
+- **"No reference PNGs are committed yet" still true** — `docs/qa/visual-baselines/` holds only
+  its README; no baselines exist and none are claimed.
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 ## Learning-loop integration
 
 `AdaptiveLearningTrackLoopIntegrationTest` executes the production planner,

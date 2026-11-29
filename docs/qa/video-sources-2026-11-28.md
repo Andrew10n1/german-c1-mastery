@@ -1,5 +1,11 @@
 # Video sources — live-check verdicts and N1 (28 Nov 2026)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **N1 commit SHA:** the provider-embed fallback (N1) landed at `1d676e71`. This dated record
+  is otherwise accurate as written.
+
 Dated record of the per-source video verdicts gathered 28 Nov 2026 and of
 the N1 change (Failed → provider embed) that landed with them. Nothing here
 claims a check that did not happen.

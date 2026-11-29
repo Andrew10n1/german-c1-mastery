@@ -1,5 +1,16 @@
 # Device-pass checklist — German C1 Mastery (v1.2.6, completion run)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Prepared against `c2851069` (28 Nov 2026, 18:05 UTC)** — the finish-lane redesigns that
+  landed after that head (12 commits since `e1b7023f`: `9af42af7`/`dc6a3b9f`/`0e3227c1`/
+  `887a70a0`/`74ddf89a`/`12639652`/`373cb4f5`, photos `eaca91c0`) are **not** reflected in the
+  checklist below. The device steps remain the plan to run; re-check screen-specific steps
+  against the redesigned screens (notably the ArticleReader contextual drawer — tests must open
+  `article_context_btn` first — and the Heute editorial composition).
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 **Status: PREPARATION ONLY — the pass has NOT been run.** This file is the complete
 plan, ready to execute when the user provides the phone. Nothing below is marked
 done; every row is `PENDING-DEVICE` until a tester records an observed result

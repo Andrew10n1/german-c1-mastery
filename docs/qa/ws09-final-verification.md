@@ -1,5 +1,15 @@
 # WS09 — Final QA and release verification (23 Nov 2026)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **The 929-test figure is frozen at 27 Nov 2026 evening** (`main` @ `291f323`). There is no
+  full-suite run on `3ce0aa4` or later, and the unit-test suite does **not** compile at HEAD
+  `373cb4f5` (lane F fixed 269/270 sites at `a7ac5317`; 1 error remains, `col_ges_095`). The
+  "every failing group … is resolved on the current tree" sentence therefore describes the
+  27 Nov tree, not the current one. This document remains a valid dated record of the 23 Nov
+  verification.
+
 > **Last status (27 Nov 2026):** historical verification of the 23 Nov tree. Since then the
 > suite grew from 426 tests (63 failed) to 929 tests, 0 failures, 0 errors (27 Nov 2026 evening,
 > `main` @ `291f323`), so every failing group listed below is resolved on the current tree;

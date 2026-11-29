@@ -1,5 +1,16 @@
 # Automated device pass — 28–29 Nov 2026
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **G2a and G2b fixes landed.** The two Run A failure modes now have fixes: play-button move
+  G2a (`b95dbf21`) and video buffering fix G2b (`04702715`). Both are UNVERIFIED on device —
+  the unchanged device test re-run decides them. G1 (word-tap) fix `b33b785d` is likewise
+  UNVERIFIED on device. Run B's crash is still unverified.
+- **"Not fixed here"** was already superseded by the G5 summary update in `6ece95a3`.
+- This document remains the dated record of the 28–29 Nov automated pass (5/22 interrupted,
+  no device row done). No new device evidence was produced in this pass.
+
 `scripts/device_pass.py` booted `german-c1-api35` and connected to a physical
 `SM-S918B` (Android 17). Raw evidence is in `docs/qa/device-pass-evidence/`.
 

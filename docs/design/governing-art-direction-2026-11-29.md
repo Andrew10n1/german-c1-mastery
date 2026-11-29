@@ -1,5 +1,14 @@
 # Governing art direction — German C1 Mastery (29 Nov 2026)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Photos landed.** The two reference photos this document links to were pushed by the user
+  at `eaca91c0` (29 Nov 2026, "docs: add governing art direction reference photos") and both
+  were verified downloadable on `main` (SHAs `3945c9ef…` / `ff56b80e…`; bytes differ from the
+  staged copies — recompressed on export, presumably). The image links in this document now
+  resolve; no broken-link note is needed.
+
 **Status: GOVERNING.** This document is the art direction for the German C1 Mastery
 redesign, as sent by the user on 29 Nov 2026 at 01:01 CET. It is a requirements
 document: it defines the visual direction through actual visual decisions, screen

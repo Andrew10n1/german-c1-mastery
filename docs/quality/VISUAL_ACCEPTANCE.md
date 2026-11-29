@@ -93,6 +93,15 @@ in "Status reporting":
   video playback — no emulator or phone in this workspace, so those rows stay unchecked on
   purpose.
 
-Rows still unchecked by design: immersive player distinctness (video path is still a WebView),
-second hero set, one credit component, and a computed contrast check. Do not mark the
-product-wide premium review complete until those and a device pass are in.
+Rows still unchecked by design: immersive player distinctness, second hero set, and a device
+pass. Do not mark the product-wide premium review complete until those and a device pass are in.
+
+> **SUPERSEDED 29 Nov 2026 (old sentence kept as the pre-change record):** the "video path is
+> still a WebView" clause is stale — native video landed 28 Nov 2026 (`VideoLearningPlayer`,
+> `4b8f396`); the WebView remains only as the provider-embed fallback for unresolvable sources
+> (N1, `1d676e71`). "One credit component" is closed as Phase 2 (`f2cd27c4`) — the component is
+> now used in several surfaces (`DsPhotoThumb`, `DsHeroCard` art band, `SceneStage`,
+> `PassageCard`). "A computed contrast check" now exists — `ThemeContrastTest` plus the
+> photo-hero scrim contrast pass (`docs/qa/contrast-pass-photo-hero-scrim-2026-11-28.md`,
+> 28 Nov 2026; worst case `DomainHeroBand` 4.51:1 after the scrim fixes `22b1e3c4`/`4a6da119`/
+> `6d5ccb65`). All three are UNVERIFIED on device.

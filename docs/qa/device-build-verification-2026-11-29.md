@@ -1,5 +1,19 @@
 # Build, R8 and device verification record — 29 Nov 2026
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **SUPERSEDED 29 Nov 2026 — §3 "11 pre-existing errors".** Lane F (worker B, 28–29 Nov)
+  re-ran the compile locally and found **270 unresolved-reference sites in 32 files**, not 11;
+  269 were fixed at `a7ac5317` and exactly 1 error remains (`VocabularySourcesTest.kt:48/53`,
+  `col_ges_095`), whose fix is a `C1Pillar` taxonomy change needing owner approval + a
+  JDK/compile check. The "11 errors" figure was the count from an earlier, partial compile
+  attempt and is superseded.
+- The R8 build gate recorded here is fixed locally (`60d6c1f`, `:macrobenchmark:assembleBenchmark`
+  + `:app:assembleDebug` BUILD SUCCESSFUL); physical-device baselines are still missing
+  (battery 7% + NOT-SELF-INSTRUMENTING).
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 Scope: everything executed between the 28 Nov completion run and 29 Nov 2026,
 on a Windows workstation (JDK 17.0.20.1, Gradle 9.3.1) with a connected physical
 phone. This is a source-and-execution record: results are what the commands
@@ -46,7 +60,7 @@ never compiled until it moved to `src/main/java` and its import was corrected to
 
 ## 3. Unit tests
 
-`:app:testDebugUnitTest` could **not compile** at HEAD: 11 pre-existing errors in
+`:app:testDebugUnitTest` could **not compile** at HEAD: 11 pre-existing errors (see the 29 Nov dated note above) in
 test sources (`assertExists`, `assertDoesNotExist`, `assertCountEquals`,
 `compositeOver`, `ADJEKTIV_NOMEN`/`VERB_ADVERB` used as `C1Pillar` values). The new
 `chipsExposeButtonRoleAndSpokenLabel` test in `SentenceBuilderTest` is therefore

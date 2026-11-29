@@ -1,5 +1,14 @@
 # Theme accessibility audit (§28.6)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Header status is stale.** "Last status (27 Nov 2026)" is the last *verified* status at that date; it is not the current state. What has changed since is recorded below; nothing below is device-verified.
+- **SUPERSEDED 29 Nov 2026 — Zinnober `#D64B45` in the Color blindness section:** the token changed to `#F0705F` at `886659c3` (28 Nov 2026, warmer mid-tone, better legibility at small sizes). The `#D64B45` value is kept in the body as the pre-change record.
+- **Reduced motion, unified.** The mechanism is now shared, not per-screen: `LocalReducedMotion.current` (`e4723771`, 29 Nov) replaces the one-off `rememberEditorialMotionEnabled()` in `RoadmapPathScreen`; NavHost transitions route through `reducedDuration(LocalReducedMotion.current, N)` (`04ecf9d9`, 12 hardcoded tweens); lane E gated `DsProgressRing`/`DsLinearProgress` (`32806e00`), the Theme accent-swap cross-fade (`3509ffb`, 23 call sites) and press/menu/dock motion (`f6780711`); `DsStateView` gained SUCCESS + ACHIEVEMENT kinds (`d41435a1`). What is still missing is an app-level reduced-motion *preference* (removed by owner decision 26 Nov) — the mechanism exists, the setting does not.
+- **Scrims.** The §15/§16 contrast note's scrim fixes landed (`22b1e3c4` hero scrim, `4a6da119` `Stage` caption scrims, `6d5ccb65` image-legibility pass) and the post-fix recomputation (worst case `DomainHeroBand` 4.51:1) is recorded in `docs/qa/contrast-pass-photo-hero-scrim-2026-11-28.md` (af0ecd5a). The scrim-failure rows in this audit are therefore superseded *as code state* by those commits; they are not device-verified.
+- **NOT verified:** no device measurement (TalkBack, font scaling, touch targets), no photo-brightness re-measurement, no CI, no compile, no test run in this pass.
+
 > **Last status (27 Nov 2026):** no palette or accent colour has changed since this audit; the
 > contrast findings below still apply. New UI since the audit (photo heroes with scrim overlays,
 > amber badges on photography) got contrast fixes in the committed batch — credit-chip contrast
