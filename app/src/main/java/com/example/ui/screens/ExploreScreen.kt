@@ -89,6 +89,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.variedDomainHero
+import com.example.ui.components.secondaryHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
@@ -1282,7 +1283,14 @@ private fun VideoStory(
     onOpen: () -> Unit,
     onToggleSave: () -> Unit
 ) {
-    val hero = variedDomainHero(resource.heroDomain, resource.id)
+    // 29 Nov 2026 (second hero set — first call site): the video cover is
+    // already a stand-in (a rotated stock photo, never the video's real
+    // frame), so the second-set illustration loses no meaning here; the
+    // source's own credited photo still wins above, and DomainHeroBand
+    // renders the "Illustration: KI-generiert" credit through the same
+    // ImageCredit path. FeaturedStory (lead, 340dp) and PodcastStory
+    // (square episode identity) keep photos.
+    val hero = secondaryHero(resource.id)
     val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         Box(
