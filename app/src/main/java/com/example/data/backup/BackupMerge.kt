@@ -46,6 +46,10 @@ object BackupMerge {
     fun parse(json: String): Snapshot? = runCatching {
         val root = JSONObject(json)
         if (root.optString("type") != TYPE) return null
+        // D25 (29 Nov 2026): never import a backup written against a
+        // different schema — its rows may not match the current entities,
+        // and silently applying them could corrupt local state.
+        if (root.optInt("schemaVersion", -1) != SCHEMA_VERSION) return null
         val tables = mutableMapOf<String, List<Row>>()
         val t = root.getJSONObject("tables")
         t.keys().asSequence().forEach { name ->

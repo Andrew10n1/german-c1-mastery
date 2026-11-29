@@ -119,6 +119,16 @@ class BackupMergeTest {
     }
 
     @Test
+    fun parse_rejects_foreign_schema_version() {
+        val snap = BackupMerge.Snapshot(
+            BackupMerge.SCHEMA_VERSION, "Pixel", 1_700_000_000_000,
+            mapOf("srs_card_state" to listOf(row("card-1", 5, "a")))
+        )
+        val json = BackupMerge.envelope(snap).put("schemaVersion", 99).toString()
+        assertNull(BackupMerge.parse(json))
+    }
+
+    @Test
     fun merge_newer_stamp_wins_and_ties_keep_local() {
         val local = mapOf("t" to listOf(row("a", 100, "local"), row("b", 10, "local-only")))
         val incoming = mapOf("t" to listOf(row("a", 200, "newer-remote"), row("a", 50, "older-remote"), row("c", 1, "remote-only")))
